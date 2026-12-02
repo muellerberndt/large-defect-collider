@@ -81,18 +81,27 @@ fn green_matrix(n: usize, edges: &[(usize, usize)]) -> Result<Vec<f64>, &'static
 pub struct Ensemble {
     pub mode: usize,
     pub pairs: usize,
+    pub inverse_temperature: f64,
     pub sweep: usize,
     pub attempts: usize,
     pub accepted: usize,
     pub blocked: usize,
     pub idle: usize,
     pub rejected: usize,
+    pub closed_proposals: usize,
+    /// Cumulative model energy received / supplied by the thermostat at accepted hops.
+    pub bath_received: f64,
+    pub bath_supplied: f64,
     pub last_status: i32,
     pub last_from: Option<usize>,
     pub last_to: Option<usize>,
     pub cells: Vec<i32>,
     pub potential: Vec<f64>,
     edges: Vec<(usize, usize)>,
+    pub crossings: Vec<usize>,
+    pub population_flow: Vec<i64>,
+    pub charge_flow: Vec<i64>,
+    closed_edges: Vec<bool>,
     green: Vec<f64>,
     rng: Random,
 }
@@ -102,7 +111,7 @@ impl Ensemble {
         let n = graph.nodes();
         if n < 2
             || (mode == 1 && n > MAX_DENSE_PLASMA_NODES)
-            || mode > 1
+            || mode > 2
             || pairs == 0
             || pairs > n / 2
             || graph.edges().is_empty()
@@ -115,6 +124,7 @@ impl Ensemble {
             return Err("disconnected ensemble patch");
         }
         let edges = graph.edges().to_vec();
+        let gateways = edges.len();
         let green = if mode == 1 {
             green_matrix(n, &edges)?
         } else {
@@ -131,18 +141,26 @@ impl Ensemble {
         let mut result = Self {
             mode,
             pairs,
+            inverse_temperature: 1.0,
             sweep: 0,
             attempts: 0,
             accepted: 0,
             blocked: 0,
             idle: 0,
             rejected: 0,
+            closed_proposals: 0,
+            bath_received: 0.0,
+            bath_supplied: 0.0,
             last_status: -1,
             last_from: None,
             last_to: None,
             cells,
             potential: vec![0.0; n],
             edges,
+            crossings: vec![0; gateways],
+            population_flow: vec![0; gateways],
+            charge_flow: vec![0; gateways],
+            closed_edges: vec![false; gateways],
             green,
             rng,
         };
@@ -151,7 +169,7 @@ impl Ensemble {
     }
 
     fn solve(&mut self) {
-        if self.mode == 0 {
+        if self.mode != 1 {
             return;
         }
         for (i, row) in self.green.chunks(self.cells.len()).enumerate() {
@@ -165,7 +183,8 @@ impl Ensemble {
 
     fn proposal(&mut self) {
         let pick = self.rng.index(2 * self.edges.len());
-        let (u, v) = self.edges[pick / 2];
+        let gateway = pick / 2;
+        let (u, v) = self.edges[gateway];
         let (a, b) = if pick % 2 == 0 { (u, v) } else { (v, u) };
         // Consume the Metropolis draw even for the gas, empty sources and blocked
         // targets so two models advance on the same directed-edge proposals.
@@ -174,7 +193,10 @@ impl Ensemble {
         self.last_from = Some(a);
         self.last_to = Some(b);
         let sign = self.cells[a];
-        self.last_status = if sign == 0 {
+        self.last_status = if self.closed_edges[gateway] {
+            self.closed_proposals += 1;
+            4
+        } else if sign == 0 {
             self.idle += 1;
             0
         } else if self.cells[b] != 0 {
@@ -183,7 +205,7 @@ impl Ensemble {
         } else {
             let n = self.cells.len();
             let q = f64::from(sign);
-            let delta = if self.mode == 0 {
+            let delta = if self.mode != 1 {
                 0.0
             } else {
                 q * (self.potential[b] - self.potential[a])
@@ -194,13 +216,21 @@ impl Ensemble {
                             - self.green[a * n + b]
                             - self.green[b * n + a])
             };
-            if delta > 0.0 && chance >= (-delta).exp() {
+            if delta > 0.0 && chance >= (-self.inverse_temperature * delta).exp() {
                 self.rejected += 1;
                 2
             } else {
+                let orientation = if a == u { 1 } else { -1 };
+                self.crossings[gateway] += 1;
+                self.population_flow[gateway] += orientation;
+                if self.mode == 1 {
+                    self.charge_flow[gateway] += orientation * i64::from(sign);
+                }
                 self.cells[b] = sign;
                 self.cells[a] = 0;
                 if self.mode == 1 {
+                    self.bath_received += (-delta).max(0.0);
+                    self.bath_supplied += delta.max(0.0);
                     for i in 0..n {
                         self.potential[i] += q * (self.green[i * n + b] - self.green[i * n + a]);
                     }
@@ -209,6 +239,25 @@ impl Ensemble {
                 3
             }
         };
+    }
+
+    pub fn set_inverse_temperature(&mut self, beta: f64) -> Result<(), &'static str> {
+        if self.mode != 1 || self.attempts != 0 || !beta.is_finite() || beta < 0.0 {
+            return Err("set a finite nonnegative inverse temperature on a fresh charged preparation");
+        }
+        self.inverse_temperature = beta;
+        Ok(())
+    }
+
+    pub fn close_gateway(&mut self, gateway: usize) -> Result<(), &'static str> {
+        if self.attempts > 0 {
+            return Err("fix gateway access before the first proposal");
+        }
+        *self
+            .closed_edges
+            .get_mut(gateway)
+            .ok_or("unknown gateway")? = true;
+        Ok(())
     }
 
     pub fn step(&mut self) -> usize {
@@ -220,7 +269,7 @@ impl Ensemble {
         self.sweep
     }
     pub fn net_charge(&self) -> i32 {
-        if self.mode == 0 {
+        if self.mode != 1 {
             0
         } else {
             self.cells.iter().sum()
@@ -230,7 +279,7 @@ impl Ensemble {
         self.cells.iter().filter(|&&s| s != 0).count()
     }
     pub fn energy(&self) -> f64 {
-        if self.mode == 0 {
+        if self.mode != 1 {
             return 0.0;
         }
         0.5 * self
@@ -241,7 +290,7 @@ impl Ensemble {
             .sum::<f64>()
     }
     pub fn residual(&self) -> f64 {
-        if self.mode == 0 {
+        if self.mode != 1 {
             return 0.0;
         }
         let mut mismatch = self
@@ -262,6 +311,78 @@ impl Ensemble {
 mod tests {
     use super::*;
     #[test]
+    fn zero_inverse_temperature_follows_matched_passive_dye_hops() {
+        let mut graph = Engine::new(6).unwrap();
+        for i in 0..6 {
+            graph.add_edge(i, (i + 1) % 6).unwrap();
+        }
+        let mut plasma = Ensemble::new(&graph, 1, 2481, 2).unwrap();
+        let mut dye = Ensemble::new(&graph, 2, 2481, 2).unwrap();
+        assert!(plasma.set_inverse_temperature(f64::NAN).is_err());
+        assert!(plasma.set_inverse_temperature(-1.0).is_err());
+        assert!(dye.set_inverse_temperature(0.0).is_err());
+        plasma.set_inverse_temperature(0.0).unwrap();
+        for _ in 0..128 {
+            plasma.step();
+            dye.step();
+            assert_eq!(plasma.cells, dye.cells);
+            assert_eq!(plasma.crossings, dye.crossings);
+            assert_eq!(plasma.rejected, 0);
+        }
+        assert!(plasma.set_inverse_temperature(2.0).is_err());
+    }
+
+    #[test]
+    fn passive_marks_follow_neutral_gas_without_a_field() {
+        let mut graph = Engine::new(6).unwrap();
+        for i in 0..6 {
+            graph.add_edge(i, (i + 1) % 6).unwrap();
+        }
+        let mut gas = Ensemble::new(&graph, 0, 91, 2).unwrap();
+        let mut marked = Ensemble::new(&graph, 2, 91, 2).unwrap();
+        for _ in 0..100 {
+            gas.step();
+            marked.step();
+            assert_eq!(
+                gas.cells,
+                marked.cells.iter().map(|s| s.abs()).collect::<Vec<_>>()
+            );
+            assert_eq!(gas.crossings, marked.crossings);
+            assert_eq!(marked.cells.iter().sum::<i32>(), 0);
+            assert_eq!(
+                (marked.net_charge(), marked.energy(), marked.bath_received),
+                (0, 0.0, 0.0)
+            );
+        }
+    }
+
+    #[test]
+    fn a_closed_gateway_keeps_its_ledger_empty() {
+        let mut patch = Engine::new(4).unwrap();
+        for i in 0..4 {
+            patch.add_edge(i, (i + 1) % 4).unwrap();
+        }
+        let mut run = Ensemble::new(&patch, 1, 17, 1).unwrap();
+        run.close_gateway(0).unwrap();
+        let initial = run.cells.clone();
+        for _ in 0..150 {
+            run.step();
+        }
+        assert!(run.closed_proposals > 0);
+        assert_eq!(run.crossings[0], 0);
+        assert_eq!(run.crossings.iter().sum::<usize>(), run.accepted);
+        let mut net = vec![0_i64; 4];
+        for (&(a, b), signed) in run.edges.iter().zip(run.charge_flow.iter()) {
+            net[a] -= signed;
+            net[b] += signed;
+        }
+        for i in 0..4 {
+            assert_eq!(net[i], i64::from(run.cells[i] - initial[i]));
+        }
+        assert!(run.close_gateway(1).is_err());
+    }
+
+    #[test]
     fn conservation_poisson_and_shared_proposals() {
         let mut patch = Engine::new(9).unwrap();
         for i in 0..9 {
@@ -269,6 +390,7 @@ mod tests {
         }
         let mut gas = Ensemble::new(&patch, 0, 32, 3).unwrap();
         let mut plasma = Ensemble::new(&patch, 1, 32, 3).unwrap();
+        let initial_energy = plasma.energy();
         assert!(gas
             .cells
             .iter()
@@ -277,6 +399,11 @@ mod tests {
         for _ in 0..250 {
             gas.step();
             plasma.step();
+            assert!(
+                (plasma.energy() + plasma.bath_received - plasma.bath_supplied - initial_energy)
+                    .abs()
+                    < 1e-10
+            );
             assert_eq!(
                 (gas.last_from, gas.last_to),
                 (plasma.last_from, plasma.last_to)

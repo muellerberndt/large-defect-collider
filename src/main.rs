@@ -12,9 +12,9 @@ use std::{
     process::ExitCode,
 };
 
-const HELP: &str = "lss --board l13|l202 --protocol travel|park|sustain|split|fuse|decay|gas|plasma
+const HELP: &str = "lss --board l13|l202 --protocol travel|park|sustain|split|fuse|decay|gas|tracer|plasma
     [--steps N] [--holds N] [--region-offset native_offset] [--radius N]
-    [--seed U32] [--pairs N] [--fixture path]
+    [--seed U32] [--pairs N] [--inverse-temperature BETA] [--fixture path] [--closed-edge-index I ...]
 
 Writes one JSON observer snapshot per model step (including step zero).
 The parity sector uses patch-cut readers. The ensemble sector advances seeded
@@ -31,6 +31,8 @@ struct Options {
     steps: Option<usize>,
     center: Option<StationAddress>,
     fixture: Option<String>,
+    closed_edges: Vec<usize>,
+    inverse_temperature: Option<f64>,
 }
 
 fn options() -> Result<Options, String> {
@@ -44,6 +46,8 @@ fn options() -> Result<Options, String> {
         steps: None,
         center: None,
         fixture: None,
+        closed_edges: Vec::new(),
+        inverse_temperature: None,
     };
     let mut args = env::args().skip(1);
     while let Some(arg) = args.next() {
@@ -56,16 +60,24 @@ fn options() -> Result<Options, String> {
             "--protocol" => config.protocol = value,
             "--steps" => config.steps = Some(value.parse().map_err(|_| bad())?),
             "--holds" => config.holds = value.parse().map_err(|_| bad())?,
+            "--inverse-temperature" => config.inverse_temperature = Some(value.parse().map_err(|_| bad())?),
             "--pairs" => config.pairs = value.parse().map_err(|_| bad())?,
             "--radius" => config.radius = value.parse().map_err(|_| bad())?,
             "--seed" => config.seed = value.parse().map_err(|_| bad())?,
             "--region-offset" => config.center = Some(StationAddress::parse(&value)?),
             "--fixture" => config.fixture = Some(value),
+            "--closed-edge-index" => config.closed_edges.push(value.parse().map_err(|_| bad())?),
             _ => return Err(format!("unknown option {arg}")),
         }
     }
     if !["l13", "l202"].contains(&config.board.as_str()) {
         return Err("unknown board".into());
+    }
+    if !config.closed_edges.is_empty() && !["gas","plasma","tracer"].contains(&config.protocol.as_str()) {
+        return Err("--closed-edge-index applies to a gas or plasma preparation".into());
+    }
+    if config.inverse_temperature.is_some() && config.protocol != "plasma" {
+        return Err("--inverse-temperature applies to a charged plasma preparation".into());
     }
     if config.steps.unwrap_or(0) > 1_000_000 {
         return Err("maximum --steps is 1,000,000".into());
@@ -234,10 +246,16 @@ fn parity(out: &mut impl Write, p: &mut Fixture, c: &Options) -> Result<(), Stri
 fn ensemble_run(out: &mut impl Write, p: &Fixture, c: &Options) -> Result<(), String> {
     let mut run = Ensemble::new(
         &p.graph,
-        usize::from(c.protocol == "plasma"),
+        match c.protocol.as_str() { "plasma"=>1, "tracer"=>2, _=>0 },
         c.seed,
         c.pairs,
     )?;
+    if let Some(beta) = c.inverse_temperature {
+        run.set_inverse_temperature(beta)?;
+    }
+    for &gateway in &c.closed_edges {
+        run.close_gateway(gateway)?;
+    }
     for tick in 0..=c.steps.unwrap_or(10) {
         if tick > 0 {
             run.step();
@@ -269,10 +287,11 @@ fn ensemble_run(out: &mut impl Write, p: &Fixture, c: &Options) -> Result<(), St
              "\"protocol\":\"{}\",\"seed\":{},\"pairs\":{},\"sweep\":{},\"carriers\":{},\"net_charge\":{},",
              "\"occupied\":[{}],\"potential_order\":[{}],\"potential\":[{}],\"energy\":{},\"residual\":{},",
              "\"attempts\":{},\"accepted\":{},\"blocked\":{},\"idle\":{},\"rejected\":{},",
+             "\"bath_received\":{},\"bath_supplied\":{},\"closed_proposals\":{},",
              "\"last_from\":{},\"last_to\":{},\"last_status\":{}}}"),
             c.board,p.digest,c.protocol,c.seed,run.pairs,run.sweep,run.count(),run.net_charge(),cells,order,
             fields,run.energy(),run.residual(),run.attempts,run.accepted,run.blocked,run.idle,run.rejected,
-            from,to,run.last_status).map_err(|x|x.to_string())?;
+            run.bath_received,run.bath_supplied,run.closed_proposals,from,to,run.last_status).map_err(|x|x.to_string())?;
     }
     Ok(())
 }
@@ -294,7 +313,7 @@ fn execute() -> Result<(), String> {
     };
     let mut p = fixture(&raw, &c.board)?;
     let mut out = io::BufWriter::new(io::stdout().lock());
-    if matches!(c.protocol.as_str(), "gas" | "plasma") {
+    if matches!(c.protocol.as_str(), "gas" | "plasma" | "tracer") {
         ensemble_run(&mut out, &p, &c)?;
     } else {
         parity(&mut out, &mut p, &c)?;

@@ -1,0 +1,68 @@
+const byId=id=>document.getElementById(id);
+const site=new URL('./',location.href),q=new URLSearchParams(location.search);
+const base=new URL(q.get('dataBase')||'data/',site);
+if(!base.pathname.endsWith('/'))base.pathname+='/';
+const fmt=new Intl.NumberFormat('en-US');
+function link(route,opts={}){const u=new URL(route,site);for(const [k,v] of Object.entries(opts))u.searchParams.set(k,v);if(q.has('dataBase'))u.searchParams.set('dataBase',base.href);return u.href;}
+const probes='campaign-probes.html',dynamics='campaign-dynamics.html',volume='campaign-volume.html',archive='campaign-archive.html';
+const experimentList=[
+ ['archives','Withhold a strict write',archive,{},'Follow the two changed loads through subsequent gateway appointments and compare the repairs, work and settled records.','Complete catalogues · paired interventions'],
+ ['archives','Follow a signed load difference',archive,{board:'l202',case:'rim:two_rims_follow'},'Compare two enclosing gateway surveys before and after the signed discrepancy moves to its next native observer.','Independent boundary currents · unchanged partner'],
+ ['energy','Read a plasma thermometer','campaign-calorimetry.html',{trial:'l202-disk-heat-b100-r193'},'Infer the bath setting from held-out field energies and compare fluctuation and finite heat-capacity readings.','Accessible sectors · independent terminal spectra'],
+ ['archives','Change both sides of an encounter',archive,{board:'l202',case:'enc:activated_contact',arm:'2'},'Withhold each forming write separately, then withhold both. Read whether the same later contact stays quiet or books a strict repair.','Four matched schedules · two forming sources'],
+ ['energy','Compare a spectral gap with charge', 'campaign-guide.html',{trial:'l202-4293383343-guide-p0-1-triple-weak'},'Measure the turn with two independent clock settings. Compare the moving direction with the independently read weak charge.','Six reciprocal gateways · controlled coherent walk'],
+ ['interactions','Open a passing place','campaign-equilibrium.html',{trial:'l202-bypass-plasma-p2-r193'},'Follow charged stocks along an archived loop. Opening one side gateway lets them exchange cyclic order.','Exact finite ensemble · surveyed bypass'],
+ ['energy','Measure fission and fusion',dynamics,{trial:'l202-p01-fission-m1-b4'},'Watch a link split. Compare the weight delivered to storage with a matched hold and the inverse fusion.','Two-station gauges · controlled strands'],
+ ['interactions','Follow a plasma',dynamics,{trial:'l202-p01-plasma-d3-r1-e'},'Read accepted hops, signed flux, electric potential and energy deposited in the bath. Compare with the exclusion gas at the same seed.','Native gateway graph · many-body comparison'],
+ ['interactions','Collide two facing halves',dynamics,{trial:'l202-p05-collision-strict_control-facing-ZZ'},'Compare a parked encounter, an ordinary service, and a fresh strict preparation at facing stations.','Archive encounter · controlled replicas'],
+ ['interactions','Send an optical probe',probes,{trial:'l202-4293383343-beam-2_0_3_0'},'Launch one quantum into the native wiring and read first clicks at the target and witness. Turn the target’s phase word off to compare.','Added optical guide · two counters'],
+ ['energy','Read a rest-frequency gap',probes,{trial:'l202-4293383343-gap-0.5_0.95_0.2_15'},'Fit two moving modes using local antennas. Test the predicted rest frequency against a separate uniform-mode reading.','Controlled scalar field · held-out spectra'],
+ ['energy','Weigh a recoiling target',probes,{trial:'l202-4293383343-recoil-1_0.4_excite_0.00001'},'Measure the impulse, light energy, and stopping weight independently. Compare the estimate with a target that also retained internal energy.','Relativistic calibration · positive and null controls'],
+ ['interactions','Prepare three colour stocks',probes,{trial:'l202-4293383343-colour-singlet_common_1'},'Compare singlet returns and the work to separate one stock. A symmetric preparation has the same one-site colour entropy.','Supplied triplet registers · exchange benchmark'],
+ ['archives','Probe a tagged weak stock',probes,{trial:'l202-4293383343-port-lower_p0_1_antipodal_Y_open'},'The source receives a signed material-port word on one interferometer path. Compare its exit readings with the vacant and marked arms.','Registered weak turns · added local probe'],
+ ['volume','Reconstruct a spherical volume',volume,{case:'l202-depths-000',frame:2},'Decode measured direction and depth from a central circular aperture. An additional radial reading tests whether one source could explain the echoes.','Calibrated aperture · 3D time series'],
+ ['volume','Resolve two different skies',volume,{board:'l202',view:'shadows',variant:0,q:1},'Two disjoint four-source skies give the same nine measured moments. Read the extra quadrupole pointer to distinguish them.','Matched full records · signed quadrupole'],
+ ['volume','Survey the bearing reference',volume,{board:'l202',view:'orientation',variant:0,third:1},'Read the calibration lamps and compare directions that coincide on a two-bearing aperture.','Three-dimensional orientation · held-out lamp'],
+ ['volume','Compare two compatible charts',volume,{board:'l202',view:'charts'},'The same central causal records permit two different ranges for one landmark. Inspect both placements.','Archived central journal · 19 events']
+];
+function updateList(){
+ const filter=byId('filter').value,host=byId('experiments');host.replaceChildren();
+ for(const [kind,title,path,opts,desc,scope] of experimentList){
+  if(filter!=='all'&&filter!==kind)continue;
+  const card=document.createElement('article');card.className='experiment-card';
+  const a=document.createElement('a');a.href=link(path,opts);a.textContent=title;
+  const p=document.createElement('p');p.textContent=desc;
+  const meta=document.createElement('span');meta.className='run-meta';meta.textContent=scope;card.append(a,p,meta);host.append(card);
+ }
+}
+updateList();byId('filter').onchange=updateList;
+for(const a of document.querySelectorAll('header a'))if(q.has('dataBase'))a.href=link(a.getAttribute('href'));
+async function json(name){const r=await fetch(new URL(name,base));if(!r.ok)throw Error('Missing '+name);return r.json();}
+const files=[['archive-campaign.json','Complete footprint census','python3 science/archive_campaign.py'],
+ ['dynamics-campaign.json','Dynamics campaign','node tools/dynamics-campaign.mjs --help'],
+ ['volume-campaign.json','Volume reconstruction campaign','node tools/volume-campaign.mjs --help'],
+ ['probe-campaign.json','Spectroscopy, recoil and optical probes','node tools/probe-campaign.mjs --verify'],
+ ['guide-campaign.json','Charge and motion','node tools/guide-campaign.mjs --verify'],
+ ['plasma-equilibrium.json','Equilibrium and the side gateway','node tools/plasma-equilibrium.mjs --help'],
+ ['repair-interventions.json','Single source interventions','python3 science/repair_history_trials.py --help'],
+ ['encounter-interventions.json','Paired source interventions','python3 science/encounter_interventions.py --help'],
+ ['plasma-calorimetry.json','Finite plasma calorimetry','node tools/plasma-calorimetry.mjs --help']];
+for(const [file,name,cmd] of files){const li=document.createElement('li'),a=document.createElement('a');a.href=new URL(file,base);a.textContent=name;
+ const code=document.createElement('code');code.textContent=cmd;li.append(a,' · ',code);byId('repro').append(li);}
+(async()=>{
+ const [ar,dy,vo,pr,gu,eq,supplemental,enc,cal]=await Promise.all(files.map(([name])=>json(name)));
+ const counts=Object.values(ar.boards).map(b=>b.census);
+ byId('footprint-count').textContent=fmt.format(counts.reduce((a,b)=>a+b.footprints,0));
+ const withheld=Object.values(supplemental.boards).reduce((all,b)=>all+b.complete.closed+b.supplemental.closed,0);
+ const encounters=Object.values(enc.boards).reduce((sum,b)=>sum+b.all.closed,0);
+ byId('intervention-count').textContent=fmt.format(withheld+encounters);
+ byId('trial-count').textContent=fmt.format(dy.counts.all+vo.trials+vo.shadowComparisons.trials+vo.orientationComparisons.trials+pr.completed+gu.completed+eq.totals.trajectories+cal.totals.trajectories);
+ const pairs=ar.boards.l202.charge_twins.both_forming_station_rows;
+ for(const twin of [pairs.first,pairs.second]){const a=document.createElement('a');
+   a.href=link('./',{board:'l202',id:twin.component,source:twin.source,observer:twin.receiver,stage:'delivery'});
+   const s=document.createElement('strong');s.textContent='Corrected Z = '+twin.corrected_z;
+   const n=document.createElement('small');n.textContent='Receiver '+twin.receiver;
+   const f=document.createElement('small');f.textContent='Footprint '+twin.component+' ↗';
+   a.append(n,s,f);byId('twins').append(a);}
+ byId('status').textContent='Measurement files loaded for Level 13 and Level 202. Each run’s settings can be replayed independently.';
+})().catch(e=>byId('status').textContent=e.message);

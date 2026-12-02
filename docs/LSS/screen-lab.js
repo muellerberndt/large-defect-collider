@@ -14,6 +14,7 @@ let currentBoard = query.get('board') in names ? query.get('board') : 'l202';
 let wireData, wireLayer, wireLayerKey, wireLoading = 0, wireRequestKey;
 let tracedSeam, traceDetail, traceMaterial, materialAbort, detailAbort;
 let observerOffset, requestedObserver = query.get('observer'), requestedStage = query.get('stage');
+let requestedSource = query.get('source'), requestedEncounter = query.get('encounter');
 let chartData, selected, index = 0, playing = false, stamp = 0, phases = [], frameTime = 0;
 let animation = 0, replayReq = 0, collisionReq = 0, collisionOffset = 0, collisionTotal = 0, lastLocation;
 let miningLoaded = false, miningPending = false, panDrag = null, hitTargets = [];
@@ -365,7 +366,10 @@ function chooseTrace(row) {
   traceDetail=null;
   const sel=el('trace-source');sel.replaceChildren();
   for(const [i,seam] of (row?.seams||[]).entries()) sel.add(new Option(String(seam.source_offset)+' · '+pretty(seam.disposition),String(i)));
-  const choice=(row?.seams||[]).findIndex(s=>s.disposition==='third_in_core');
+  const seams=row?.seams||[];
+  const requested=seams.findIndex(s=>String(s.source_offset)===requestedSource);
+  if (requested>=0) requestedSource=null;
+  const choice=requested>=0?requested:seams.findIndex(s=>s.disposition==='third_in_core');
   sel.selectedIndex=Math.max(choice,0);
   selectSeam(row?.seams?.[sel.selectedIndex]||null);
   if(row?.component_id!=null) {
@@ -437,7 +441,9 @@ function chooseRow(row, redraw = true) {
       field(meter,'Source / receiver sum', native(seam.source_star_sum)+' / '+native(seam.receiver_star_sum));
     if (seam.outbound_clock_steps != null) field(meter,'Outbound / roundtrip word steps',native(seam.outbound_clock_steps)+' / '+native(seam.roundtrip_clock_steps));
     if (seam.active_axis) field(meter,'Axis / corrected bit',seam.active_axis+' / '+native(seam.corrected_active));
-    details.append(meter); routeBox.append(details);
+    const hold=element('a','Withhold this write and replay its repair history');
+    hold.href=href('campaign-archive.html',{board:currentBoard,case:'custom',id:row.component_id,station:row.station_offset,source:seam.source_offset},'trial-title');
+    details.append(meter,hold); routeBox.append(details);
   }
   panel.append(routeBox);
   for (const btn of el('record-list').querySelectorAll('button')) btn.setAttribute('aria-pressed', String(btn.dataset.key===rowKey(row)));
@@ -648,7 +654,10 @@ function showCollision(data) {
 }
 async function loadCollision(reset=false) {
   const request=++collisionReq;
-  if(reset) collisionOffset=0;
+  if(reset) {
+    collisionOffset=requestedEncounter!=null && /^\d{1,5}$/.test(requestedEncounter)?Number(requestedEncounter):0;
+    requestedEncounter=null;
+  }
   const params = new URLSearchParams(new FormData(collisionForm));
   params.set('offset',String(collisionOffset));
   if(!params.has('pair')) params.set('pair',collisionForm.elements.pair.value);
@@ -748,6 +757,7 @@ if(query.has('dataBase')) {
   el('propagation-link').href=href('propagation.html',{});
   el('ensemble-link').href=href('ensembles.html',{});
   el('slice-link').href=href('slices.html',{});
+  el('campaign-link').href=href('campaign.html',{});
 }
 el('offline').hidden=location.protocol!=='file:';
 const start=initialParams();collisionForm.elements.board.value=start.board;

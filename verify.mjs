@@ -69,9 +69,13 @@ for (const [board, patch] of Object.entries(boards)) {
     }
     assert.equal(w.step(),-1);w.restart();assert.equal(w.odd_count(),0);
   }
-  for(const seed of [0,87,4294967295])for(const [mode,label] of ['gas','plasma'].entries()){
-    const out=execFileSync(resolve(binPath),['--board',board,'--protocol',label,'--steps','35','--pairs','8','--seed',String(seed)],{encoding:'utf8'}).trim().split('\n').map(JSON.parse);
+  const thermalPreparations=[['gas',0],['plasma',1],['tracer',2],...([0,.5,1.25,2].map(beta=>['plasma',1,beta]))];
+  for(const seed of [0,87,4294967295])for(const [label,mode,beta] of thermalPreparations){
+    const args=['--board',board,'--protocol',label,'--steps','35','--pairs','8','--seed',String(seed)];
+    if(beta!==undefined)args.push('--inverse-temperature',String(beta));
+    const out=execFileSync(resolve(binPath),args,{encoding:'utf8'}).trim().split('\n').map(JSON.parse);
     assert.equal(w.ensemble_init(mode,seed,8),0);
+    if(beta!==undefined)assert.equal(w.ensemble_set_inverse_temperature(beta),0);
     for(const row of out){
       if(row.sweep)assert.equal(w.ensemble_step(),row.sweep);
       assert.equal(row.patch_sha256,digest);
@@ -83,6 +87,7 @@ for (const [board, patch] of Object.entries(boards)) {
       assert.equal(offset(w.ensemble_last_from()),row.last_from);assert.equal(offset(w.ensemble_last_to()),row.last_to);
       assert.equal(w.ensemble_count(),row.carriers);assert.equal(row.carriers,16);assert.equal(row.net_charge,0);
       close(w.ensemble_energy(),row.energy);close(w.ensemble_residual(),row.residual);
+      close(w.ensemble_bath_received(),row.bath_received);close(w.ensemble_bath_supplied(),row.bath_supplied);
       assert.ok(row.residual<1e-10);
       for(const [i,v] of row.potential.entries())close(w.ensemble_potential(i),v);
       maxResidual=Math.max(maxResidual,row.residual);ensembleSnapshots++;

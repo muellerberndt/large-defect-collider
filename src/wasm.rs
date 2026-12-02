@@ -194,6 +194,24 @@ pub extern "C" fn ensemble_step() -> i32 {
             .unwrap_or(INVALID)
     })
 }
+#[no_mangle]
+pub extern "C" fn ensemble_set_inverse_temperature(beta: f64) -> i32 {
+    MANY.with(|m| {
+        m.borrow_mut()
+            .as_mut()
+            .and_then(|e| e.set_inverse_temperature(beta).ok())
+            .map_or(INVALID, |_| 0)
+    })
+}
+#[no_mangle]
+pub extern "C" fn ensemble_close_edge(edge: i32) -> i32 {
+    MANY.with(|m| {
+        m.borrow_mut()
+            .as_mut()
+            .and_then(|e| e.close_gateway(edge as usize).ok())
+            .map_or(INVALID, |_| 0)
+    })
+}
 fn stat(reader: impl FnOnce(&Ensemble) -> i32) -> i32 {
     MANY.with(|m| m.borrow().as_ref().map(reader).unwrap_or(INVALID))
 }
@@ -234,6 +252,38 @@ pub extern "C" fn ensemble_rejected() -> i32 {
     stat(|e| size(e.rejected))
 }
 #[no_mangle]
+pub extern "C" fn ensemble_closed_proposals() -> i32 {
+    stat(|e| size(e.closed_proposals))
+}
+#[no_mangle]
+pub extern "C" fn ensemble_crossings(edge: i32) -> i32 {
+    stat(|e| {
+        e.crossings
+            .get(edge as usize)
+            .copied()
+            .map(size)
+            .unwrap_or(INVALID)
+    })
+}
+#[no_mangle]
+pub extern "C" fn ensemble_population_flow(edge: i32) -> i64 {
+    MANY.with(|m| {
+        m.borrow()
+            .as_ref()
+            .and_then(|e| e.population_flow.get(edge as usize).copied())
+            .unwrap_or(i64::MIN)
+    })
+}
+#[no_mangle]
+pub extern "C" fn ensemble_charge_flow(edge: i32) -> i64 {
+    MANY.with(|m| {
+        m.borrow()
+            .as_ref()
+            .and_then(|e| e.charge_flow.get(edge as usize).copied())
+            .unwrap_or(i64::MIN)
+    })
+}
+#[no_mangle]
 pub extern "C" fn ensemble_last_from() -> i32 {
     stat(|e| e.last_from.map(size).unwrap_or(-1))
 }
@@ -264,6 +314,24 @@ pub extern "C" fn ensemble_energy() -> f64 {
         m.borrow()
             .as_ref()
             .map(Ensemble::energy)
+            .unwrap_or(f64::NAN)
+    })
+}
+#[no_mangle]
+pub extern "C" fn ensemble_bath_received() -> f64 {
+    MANY.with(|m| {
+        m.borrow()
+            .as_ref()
+            .map(|e| e.bath_received)
+            .unwrap_or(f64::NAN)
+    })
+}
+#[no_mangle]
+pub extern "C" fn ensemble_bath_supplied() -> f64 {
+    MANY.with(|m| {
+        m.borrow()
+            .as_ref()
+            .map(|e| e.bath_supplied)
             .unwrap_or(f64::NAN)
     })
 }

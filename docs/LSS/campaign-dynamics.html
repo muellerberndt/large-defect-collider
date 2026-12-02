@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamics campaign · Large Defect Collider</title>
+<link rel="stylesheet" href="../atlas-theme.css"><link rel="stylesheet" href="screen-lab.css"><link rel="stylesheet" href="campaign-dynamics.css">
+<script type="module" src="campaign-dynamics.js"></script></head>
+<body class="atlas-page lab-page"><main>
+<header class="atlas-masthead"><a href="./">Pragma Research · Large Defect Collider</a><a href="campaign.html">Experiment campaign</a></header>
+<header class="lab-heading"><h1>Dynamics on the screen</h1><p>Replay individually metered experiments on the native gateways of catalogued formations. Select a station to inspect its own readings.</p></header>
+<section aria-labelledby="bench"><h2 id="bench">Trial replay</h2>
+<div id="examples" class="examples" aria-label="Selected experiments"></div>
+<form id="picker" class="controls"><label>Sphere<select name="board"><option value="l202">Level 202</option><option value="l13">Level 13</option></select></label>
+<label>Experiment<select name="category"></select></label><label>Preparation<select name="trial"></select></label><button class="primary">Replay</button></form>
+<p class="caption"><a id="archive-link">Source footprint</a> · <a id="slice-link">Native slice in 3D</a> · <a id="share">Link to this preparation</a></p>
+<p id="status" role="status"></p>
+<div id="experiment" hidden>
+<div class="dyn-grid"><section class="screen"><header class="dyn-bar"><strong id="graph-name"></strong><span id="graph-size"></span></header>
+<canvas id="native-graph" aria-label="Exact native wiring with local station readings and gateway records"></canvas>
+<div id="legend" class="caption"></div>
+<div class="transport"><div class="transport-top"><button id="run" class="primary">Play</button><button id="previous">Previous</button><button id="next">Step</button><button id="reset">Reset</button><strong id="stage"></strong></div>
+<input id="timeline" type="range" min="0" max="1" step="1" aria-label="Experiment readout time">
+<div id="jumps" class="examples" hidden><button id="next-fission">Next releasing fission</button><button id="next-fusion">Next releasing fusion</button></div>
+<strong id="record-focus"></strong><p class="caption" id="frame-caption"></p></div></section>
+<aside class="readers"><label for="station">Native observer</label><select id="station"></select>
+<dl class="readout" id="local"></dl><h3>Compared readings</h3><dl class="readout" id="joined"></dl></aside></div>
+<p id="scope" class="scope"></p>
+<details><summary>Preparation, controls and checksums</summary><dl class="readout" id="protocol"></dl><p class="caption" id="provenance"></p></details>
+</div></section>
+<section aria-labelledby="sample-title"><h2 id="sample-title">Measurements across the campaign</h2><div id="summary"></div>
+<details><summary>Independent held-out seeds and detector comparisons</summary><div id="heldout"></div></details>
+<details><summary>Frozen-end thermal calibration</summary><div id="fixed-control"></div></details>
+<a id="download">Download complete trial ledger</a> · <a href="campaign-equilibrium.html">Exact finite plasma and native side gates</a></section>
+</main></body></html>

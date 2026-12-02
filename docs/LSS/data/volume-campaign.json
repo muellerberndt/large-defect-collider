@@ -1,0 +1,398 @@
+{
+  "format": 1,
+  "construction": "signed radial modes and calibrated angular readers with explicit native relay",
+  "conditions": "Five acquisition epochs per independently seeded trial. Simultaneous bounds are conditional on independent Bernoulli readouts and the declared linear instrument.",
+  "confidence": 0.99,
+  "trials": 1184,
+  "frames": 5920,
+  "totalPointerExposures": 1205231616,
+  "inputs": {
+    "aperture_sha256": "26fb800e624bde991b2fe811d335d525a721474262174025e6b43ccc4c6db482",
+    "kernel_sha256": "6ce2a2885b5a97c0fb34c99efd7e6589e283968b93004a799244f08bdb1c50e0",
+    "reader_sha256": "4e644aca27683db7dfc4e8d7bae8acee8c7de8ed091a05b295d98bfa7f54c39c",
+    "case_summaries_sha256": "70ae8fbe521f4af86d39d291fab30bfe82766b231182669bed6df5d181bccd9d",
+    "shadow_summaries_sha256": "268a3d4366f1e46f9a39913cf847758753837c95011f50e3acc07095a39c5e97",
+    "orientation_summaries_sha256": "e318d82512d56f701891f1c7ab1624e40eecf0d6486bd150bbeee7a3cec735ed"
+  },
+  "boards": {
+    "l202": {
+      "trials": 864,
+      "frames": 4320,
+      "apertureStations": 126,
+      "archivedReports": 126,
+      "gateways": 173,
+      "categories": {
+        "parked": {
+          "trials": 128,
+          "frames": 640,
+          "statuses": {
+            "localized": 615,
+            "wide-bearing": 25
+          },
+          "maximumRangeError": 0.18951220586651418,
+          "maximumAngleError": 8.448341222825219,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": 128,
+          "assayedSingleTrials": 128,
+          "rejectedR3": 0,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 120,
+          "representative": "l202-parked-000"
+        },
+        "radial": {
+          "trials": 128,
+          "frames": 640,
+          "statuses": {
+            "wide-bearing": 143,
+            "localized": 497
+          },
+          "maximumRangeError": 0.5577821845085682,
+          "maximumAngleError": 11.60631633731549,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": 128,
+          "assayedSingleTrials": 128,
+          "rejectedR3": 0,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 57,
+          "motionEstimates": 57,
+          "representative": "l202-radial-000"
+        },
+        "turn": {
+          "trials": 128,
+          "frames": 640,
+          "statuses": {
+            "wide-bearing": 34,
+            "localized": 606
+          },
+          "maximumRangeError": 0.25929393172632365,
+          "maximumAngleError": 6.483635823226389,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": 128,
+          "assayedSingleTrials": 128,
+          "rejectedR3": 0,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 121,
+          "representative": "l202-turn-000"
+        },
+        "depths": {
+          "trials": 128,
+          "frames": 640,
+          "statuses": {
+            "pair-compatible": 640
+          },
+          "maximumRangeError": null,
+          "maximumAngleError": null,
+          "recoveredPairs": 640,
+          "coveredPairs": 640,
+          "maximumPairRangeError": 0.16651118090449524,
+          "coveredSingleTrials": null,
+          "assayedSingleTrials": 0,
+          "rejectedR3": 640,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l202-depths-000"
+        },
+        "bearings": {
+          "trials": 128,
+          "frames": 640,
+          "statuses": {
+            "wide-bearing": 452,
+            "incompatible": 188
+          },
+          "maximumRangeError": null,
+          "maximumAngleError": null,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": null,
+          "assayedSingleTrials": 0,
+          "rejectedR3": 0,
+          "rejectedNorm": 188,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l202-bearings-000"
+        },
+        "split": {
+          "trials": 48,
+          "frames": 240,
+          "statuses": {
+            "localized": 94,
+            "wide-bearing": 2,
+            "pair-compatible": 144
+          },
+          "maximumRangeError": 0.08888977693092048,
+          "maximumAngleError": 4.830469949180586,
+          "recoveredPairs": 144,
+          "coveredPairs": 144,
+          "maximumPairRangeError": 0.1891977133497864,
+          "coveredSingleTrials": 48,
+          "assayedSingleTrials": 48,
+          "rejectedR3": 144,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l202-split-000"
+        },
+        "merge": {
+          "trials": 48,
+          "frames": 240,
+          "statuses": {
+            "pair-compatible": 144,
+            "localized": 94,
+            "wide-bearing": 2
+          },
+          "maximumRangeError": 0.12112874932858197,
+          "maximumAngleError": 6.393515252285464,
+          "recoveredPairs": 144,
+          "coveredPairs": 144,
+          "maximumPairRangeError": 0.2786890499705932,
+          "coveredSingleTrials": 48,
+          "assayedSingleTrials": 48,
+          "rejectedR3": 144,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l202-merge-000"
+        },
+        "blank": {
+          "trials": 128,
+          "frames": 640,
+          "statuses": {
+            "no-resolved-signal": 640
+          },
+          "maximumRangeError": null,
+          "maximumAngleError": null,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": null,
+          "assayedSingleTrials": 0,
+          "rejectedR3": 0,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l202-blank-000"
+        }
+      }
+    },
+    "l13": {
+      "trials": 320,
+      "frames": 1600,
+      "apertureStations": 124,
+      "archivedReports": 124,
+      "gateways": 171,
+      "categories": {
+        "parked": {
+          "trials": 48,
+          "frames": 240,
+          "statuses": {
+            "wide-bearing": 28,
+            "localized": 212
+          },
+          "maximumRangeError": 0.15438300355570345,
+          "maximumAngleError": 8.74189528882258,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": 48,
+          "assayedSingleTrials": 48,
+          "rejectedR3": 0,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 41,
+          "representative": "l13-parked-000"
+        },
+        "radial": {
+          "trials": 48,
+          "frames": 240,
+          "statuses": {
+            "wide-bearing": 67,
+            "localized": 173
+          },
+          "maximumRangeError": 0.4541025400351071,
+          "maximumAngleError": 9.166820967368881,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": 48,
+          "assayedSingleTrials": 48,
+          "rejectedR3": 0,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 19,
+          "motionEstimates": 19,
+          "representative": "l13-radial-000"
+        },
+        "turn": {
+          "trials": 48,
+          "frames": 240,
+          "statuses": {
+            "wide-bearing": 21,
+            "localized": 219
+          },
+          "maximumRangeError": 0.16894004253136874,
+          "maximumAngleError": 7.282216288281322,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": 48,
+          "assayedSingleTrials": 48,
+          "rejectedR3": 0,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 43,
+          "representative": "l13-turn-000"
+        },
+        "depths": {
+          "trials": 48,
+          "frames": 240,
+          "statuses": {
+            "pair-compatible": 240
+          },
+          "maximumRangeError": null,
+          "maximumAngleError": null,
+          "recoveredPairs": 240,
+          "coveredPairs": 240,
+          "maximumPairRangeError": 0.17362019606198498,
+          "coveredSingleTrials": null,
+          "assayedSingleTrials": 0,
+          "rejectedR3": 240,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l13-depths-000"
+        },
+        "bearings": {
+          "trials": 48,
+          "frames": 240,
+          "statuses": {
+            "wide-bearing": 187,
+            "incompatible": 53
+          },
+          "maximumRangeError": null,
+          "maximumAngleError": null,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": null,
+          "assayedSingleTrials": 0,
+          "rejectedR3": 0,
+          "rejectedNorm": 53,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l13-bearings-000"
+        },
+        "split": {
+          "trials": 16,
+          "frames": 80,
+          "statuses": {
+            "localized": 30,
+            "wide-bearing": 2,
+            "pair-compatible": 48
+          },
+          "maximumRangeError": 0.051736051151234363,
+          "maximumAngleError": 4.159815255597955,
+          "recoveredPairs": 48,
+          "coveredPairs": 48,
+          "maximumPairRangeError": 0.11797664719194767,
+          "coveredSingleTrials": 16,
+          "assayedSingleTrials": 16,
+          "rejectedR3": 48,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l13-split-000"
+        },
+        "merge": {
+          "trials": 16,
+          "frames": 80,
+          "statuses": {
+            "pair-compatible": 48,
+            "wide-bearing": 3,
+            "localized": 29
+          },
+          "maximumRangeError": 0.07445459269306465,
+          "maximumAngleError": 7.074181338889997,
+          "recoveredPairs": 48,
+          "coveredPairs": 48,
+          "maximumPairRangeError": 0.11144143300804132,
+          "coveredSingleTrials": 16,
+          "assayedSingleTrials": 16,
+          "rejectedR3": 48,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l13-merge-000"
+        },
+        "blank": {
+          "trials": 48,
+          "frames": 240,
+          "statuses": {
+            "no-resolved-signal": 240
+          },
+          "maximumRangeError": null,
+          "maximumAngleError": null,
+          "recoveredPairs": 0,
+          "coveredPairs": 0,
+          "maximumPairRangeError": null,
+          "coveredSingleTrials": null,
+          "assayedSingleTrials": 0,
+          "rejectedR3": 0,
+          "rejectedNorm": 0,
+          "rejectedA4": 0,
+          "signedOutwardRates": 0,
+          "motionEstimates": 0,
+          "representative": "l13-blank-000"
+        }
+      }
+    }
+  },
+  "shadowComparisons": {
+    "trials": 640,
+    "matchedChannelsPerTrial": 9,
+    "allBaseRecordsIdentical": 640,
+    "additionalQuadrupoleDistinguished": 640,
+    "trialsByBoard": {
+      "l202": 512,
+      "l13": 128
+    },
+    "totalPointerExposures": 524288000
+  },
+  "orientationComparisons": {
+    "trials": 256,
+    "trialsByBoard": {
+      "l202": 192,
+      "l13": 64
+    },
+    "certifiedRankThree": 256,
+    "heldLampPassed": 256,
+    "partialApertureIdentical": 256,
+    "thirdDistinguished": 256,
+    "maximumAxisError": 0.9542050460326632,
+    "maximumHalfAngle": 6.602053342267807,
+    "totalPointerExposures": 629145600
+  }
+}

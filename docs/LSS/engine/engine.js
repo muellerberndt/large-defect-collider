@@ -32,6 +32,7 @@ export async function createEngine(patch,{mode='travel',holds=3,module}={}) {
     return checked(w.select_protocol(protocols.indexOf(protocol),holdSteps),'protocol');
   }
   if (mode !== null) select(mode,holds);
+  let gatewayLedger=false;
   return {
     nodeOffsets:offsets,select,
     get stepCount(){return w.step_count();},
@@ -46,22 +47,42 @@ export async function createEngine(patch,{mode='travel',holds=3,module}={}) {
       const bonds=new Set(patch.edges.flatMap(([a,b],i)=>w.edge_active(i)===1?[bondKey(a,b)]:[]));
       return {step:w.step_no(),kind:kinds[w.event_kind()],edge:patch.edges[w.event_edge()]||null,bonds,endpoints,flips:w.flip_count()};
     },
+    driveBond(edgeIndex){
+      if(!Number.isInteger(edgeIndex)||edgeIndex<0||edgeIndex>=patch.edges.length)throw new Error('Unknown driven gateway.');
+      checked(w.flip_edge(edgeIndex),'driven bond');
+      return this.snapshot();
+    },
+    hold(){checked(w.hold(),'hold');return this.snapshot();},
     survey(region){
       w.region_clear();
       for(const offset of region)checked(w.region_set(idx(offset),1),'enclosure');
       return {cutParity:w.cut_parity(),enclosedParity:w.enclosed_parity(),activeCrossings:w.cut_count(),enclosedCount:w.enclosed_count()};
     },
-    startEnsemble(type,seed,pairs){
-      if(!['gas','plasma'].includes(type)||!Number.isInteger(seed)||seed<0||seed>2147483647||!Number.isInteger(pairs)||pairs<1)throw new Error('Invalid ensemble settings.');
-      checked(w.ensemble_init(type==='gas'?0:1,seed,pairs),'ensemble preparation');
+    startEnsemble(type,seed,pairs,{closedEdges=[],gatewayReadings=false,inverseTemperature}={}){
+      if(!['gas','plasma','tracer'].includes(type)||!Number.isInteger(seed)||seed<0||seed>2147483647||!Number.isInteger(pairs)||pairs<1)throw new Error('Invalid ensemble settings.');
+      if(!Array.isArray(closedEdges)||closedEdges.some(i=>!Number.isInteger(i)||i<0||i>=patch.edges.length))throw new Error('Invalid closed gateway.');
+      checked(w.ensemble_init(['gas','plasma','tracer'].indexOf(type),seed,pairs),'ensemble preparation');
+      if(inverseTemperature!==undefined){
+        if(type!=='plasma'||!Number.isFinite(inverseTemperature)||inverseTemperature<0)throw new Error('Invalid plasma inverse temperature.');
+        checked(w.ensemble_set_inverse_temperature(inverseTemperature),'plasma thermostat');
+      }
+      for(const edge of closedEdges)checked(w.ensemble_close_edge(edge),'gateway closure');
+      gatewayLedger=gatewayReadings;
       return this.ensembleSnapshot();
     },
     sweep(){checked(w.ensemble_step(),'ensemble sweep');return this.ensembleSnapshot();},
     ensembleSnapshot(){
-      return {step:w.ensemble_sweep(),occupied:offsets.map((_,i)=>w.ensemble_cell(i)),potential:offsets.map((_,i)=>w.ensemble_potential(i)),
+      const result={step:w.ensemble_sweep(),occupied:offsets.map((_,i)=>w.ensemble_cell(i)),potential:offsets.map((_,i)=>w.ensemble_potential(i)),
         count:w.ensemble_count(),net:w.ensemble_net_charge(),energy:w.ensemble_energy(),residual:w.ensemble_residual(),
-        attempts:w.ensemble_attempts(),accepted:w.ensemble_accepted(),blocked:w.ensemble_blocked(),idle:w.ensemble_idle(),rejected:w.ensemble_rejected(),
+        bathReceived:w.ensemble_bath_received(),bathSupplied:w.ensemble_bath_supplied(),
+        attempts:w.ensemble_attempts(),accepted:w.ensemble_accepted(),blocked:w.ensemble_blocked(),idle:w.ensemble_idle(),rejected:w.ensemble_rejected(),closedProposals:w.ensemble_closed_proposals(),
         from:offsets[w.ensemble_last_from()]??null,to:offsets[w.ensemble_last_to()]??null,status:w.ensemble_last_status()};
+      if(gatewayLedger){
+        result.crossings=patch.edges.map((_,i)=>w.ensemble_crossings(i));
+        result.populationFlow=patch.edges.map((_,i)=>Number(w.ensemble_population_flow(i)));
+        result.chargeFlow=patch.edges.map((_,i)=>Number(w.ensemble_charge_flow(i)));
+      }
+      return result;
     }
   };
 }

@@ -2,6 +2,8 @@
 
 Large Defect Collider is a Pragma Research playground for finite experiments on OPH holographic screens. Its Large Slice Simulator (LSS) runs in a browser or at the command line. The browser and the native runner execute the same Rust simulation rules. [Open the collider](https://ldc.floatingpragma.ai/)
 
+[Open the collider run log](https://ldc.floatingpragma.ai/LSS/campaign.html) to replay the complete archive census, paired repair interventions, gas and plasma measurements, spectrometers, recoil controls and Observer 0’s spherical aperture. Each experiment identifies the reader, preparation, units and eligible comparisons. For a local checkout, open `/LSS/campaign.html` from the server below.
+
 ## Choose an experiment
 
 - **Native screen replay.** Locate a repair footprint or a station on Level 13 or Level 202. The map draws reciprocal native gateways, identifies mutual enrollment, and lets you inspect the two ports and their receipts. The playback follows formation, the registered outbound booking, the receiving record and the programmed return. Intermediate display positions interpolate between observed stations. The source archive supplies dependency depths and instrument exposure counts.
