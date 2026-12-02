@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "acquisition_date": "2026-12-02",
+  "archive": {
+    "complete_footprints": {
+      "l13": 39823,
+      "l202": 528330
+    },
+    "total": 568153,
+    "manifest_sha256": "6b832f8ce8010d7a2afd4ebf3a66867e56c23a4e14e2f7994bddf07ad066b003",
+    "examples": {
+      "first": {
+        "bond_work_half_gaps": 1,
+        "component": 4649180402,
+        "corrected_z": 1,
+        "formation_rank": 1,
+        "incoming_byte": 19,
+        "outbound_exposures": 98,
+        "partner": 1549727520,
+        "primary_rank": 4,
+        "primary_receipt": 5,
+        "receiver": 1549726803,
+        "receiver_slot": 2,
+        "receiver_star_sum": 2,
+        "roundtrip_exposures": 182,
+        "source": 1549726800,
+        "source_route_slot": 1,
+        "source_star_sum": 0
+      },
+      "matched_signature_sha256": "a5208ec993491cf75b0ca6e5d39e98aa45e0dae6be62bd24081755875e68a8c1",
+      "second": {
+        "bond_work_half_gaps": 1,
+        "component": 4793101250,
+        "corrected_z": 0,
+        "formation_rank": 1,
+        "incoming_byte": 16,
+        "outbound_exposures": 98,
+        "partner": 1597701760,
+        "primary_rank": 4,
+        "primary_receipt": 5,
+        "receiver": 1597700419,
+        "receiver_slot": 2,
+        "receiver_star_sum": 1,
+        "roundtrip_exposures": 182,
+        "source": 1597700416,
+        "source_route_slot": 1,
+        "source_star_sum": 0
+      }
+    }
+  },
+  "archive_interventions": {
+    "configurations": 638530,
+    "by_board": {
+      "l13": 44923,
+      "l202": 593607
+    }
+  },
+  "instrument_trials": {
+    "configurations": 97546,
+    "by_board": {
+      "l13": 23620,
+      "l202": 73926
+    }
+  },
+  "all_completed": {
+    "configurations": 736076,
+    "by_board": {
+      "l13": 68543,
+      "l202": 667533
+    }
+  },
+  "chamber": {
+    "status": "complete",
+    "started": "2026-12-02T12:51:34.684Z",
+    "scheduled_finish": "2026-12-02T13:21:34.684Z",
+    "completed_blocks": 9,
+    "planned_blocks": 9,
+    "last_completed": "2026-12-02T13:21:36.184Z",
+    "last_block_sha256": "9ce291e2df684b19b61b6fa1913eb946b7b61de4034d39bc64fc49c13871cc8f"
+  },
+  "suites": [
+    {
+      "name": "Withhold each forming write",
+      "category": "Archive intervention",
+      "configurations": 621942,
+      "by_board": {
+        "l13": 43806,
+        "l202": 578136
+      },
+      "file": "repair-interventions.json",
+      "sha256": "d2956e76076fa2645fe1fdf297bd90ee6683a11d9c0d19026d6e98782da6e107",
+      "producer": "science/repair_history_trials.py"
+    },
+    {
+      "name": "Withhold both writes at an encounter",
+      "category": "Archive intervention",
+      "configurations": 16588,
+      "by_board": {
+        "l13": 1117,
+        "l202": 15471
+      },
+      "file": "encounter-interventions.json",
+      "sha256": "72f42096c360bf183c6dd1a3ade9c808fe396ab08c4556f09f2081991221b5de",
+      "producer": "science/encounter_interventions.py"
+    },
+    {
+      "name": "Gas, plasma, strands and collisions",
+      "category": "Instrument preparation",
+      "configurations": 9144,
+      "by_board": {
+        "l202": 6852,
+        "l13": 2292
+      },
+      "file": "dynamics-campaign.json",
+      "sha256": "9de42cf023d9af7569359a0e28395850fc45352cb805551bb05a472ed4e11b6a",
+      "producer": "tools/dynamics-campaign.mjs"
+    },
+    {
+      "name": "Equilibrium and the side gateway",
+      "category": "Instrument preparation",
+      "configurations": 9216,
+      "by_board": {
+        "l202": 4608,
+        "l13": 4608
+      },
+      "file": "plasma-equilibrium.json",
+      "sha256": "096f6f1b1dfd58fab958ce0c864a4207092fb86bd7bc428f8d4215d981536c94",
+      "producer": "tools/plasma-equilibrium.mjs"
+    },
+    {
+      "name": "Plasma calorimetry",
+      "category": "Instrument preparation",
+      "configurations": 13440,
+      "by_board": {
+        "l13": 5376,
+        "l202": 8064
+      },
+      "file": "plasma-calorimetry.json",
+      "sha256": "ae2abfd1ffe0557be719e16abba812843a4899de202df285984e6ae85433aef0",
+      "producer": "tools/plasma-calorimetry.mjs"
+    },
+    {
+      "name": "Paced chamber interventions",
+      "category": "Instrument preparation",
+      "configurations": 6048,
+      "by_board": {
+        "l13": 0,
+        "l202": 6048
+      },
+      "file": "thermal-chamber.json",
+      "sha256": "48fd1ef783dbc72617466035cbffb8407ba770d443a10f9561dce364eb45c67f",
+      "producer": "tools/thermal-chamber.mjs"
+    },
+    {
+      "name": "Weak, optical, scalar, colour and recoil probes",
+      "category": "Instrument preparation",
+      "configurations": 8472,
+      "by_board": {
+        "l202": 5648,
+        "l13": 2824
+      },
+      "file": "probe-campaign.json",
+      "sha256": "0447b47906ff6f3b95cf8786c28509181021fa6e247dc548cf159a50fbd7a4cf",
+      "producer": "tools/probe-campaign.mjs"
+    },
+    {
+      "name": "Guided charge and motion",
+      "category": "Instrument preparation",
+      "configurations": 2016,
+      "by_board": {
+        "l13": 672,
+        "l202": 1344
+      },
+      "file": "guide-campaign.json",
+      "sha256": "a6bdda49564a77f3aff0e5a647dc20962029e65ec24efe19831d92371a5b86e5",
+      "producer": "tools/guide-campaign.mjs"
+    },
+    {
+      "name": "Native material exchange",
+      "category": "Instrument preparation",
+      "configurations": 1728,
+      "by_board": {
+        "l202": 1152,
+        "l13": 576
+      },
+      "file": "exchange-campaign.json",
+      "sha256": "ef01010e306524883f0d0461c0397bf11e3e79c8e93abba35ed3a8da861cac20",
+      "producer": "tools/exchange-campaign.mjs"
+    },
+    {
+      "name": "Three-colour exchange",
+      "category": "Instrument preparation",
+      "configurations": 540,
+      "by_board": {
+        "l13": 180,
+        "l202": 360
+      },
+      "file": "colour-exchange.json",
+      "sha256": "c90ab5e9823a4bb26116b5d545f1e3b52145e6a96c159062630dea21a12376a3",
+      "producer": "tools/colour-exchange.mjs"
+    },
+    {
+      "name": "Capture and dissociation with a receiver",
+      "category": "Instrument preparation",
+      "configurations": 3240,
+      "by_board": {
+        "l13": 1080,
+        "l202": 2160
+      },
+      "file": "capture-campaign.json",
+      "sha256": "b4236100529b93db510215ca8d5c01c8169ca45beacd9281ac2659522b726ac2",
+      "producer": "tools/capture-campaign.mjs"
+    },
+    {
+      "name": "Momentum, current and kinetic energy",
+      "category": "Instrument preparation",
+      "configurations": 1584,
+      "by_board": {
+        "l13": 528,
+        "l202": 1056
+      },
+      "file": "momentum-campaign.json",
+      "sha256": "f16e0abfe676c63f3215396a5fac92fb4ec6cf299cd259b168c63e0e33c4bd64",
+      "producer": "tools/momentum-campaign.mjs"
+    },
+    {
+      "name": "Confined charge and stationary energy",
+      "category": "Instrument preparation",
+      "configurations": 2400,
+      "by_board": {
+        "l202": 1600,
+        "l13": 800
+      },
+      "file": "compact-campaign.json",
+      "sha256": "90656c4fe7611396e872508260e59069ece3b4a8f8a6a3f0d6f9016eb7292331",
+      "producer": "tools/compact-campaign.mjs"
+    },
+    {
+      "name": "Weigh the weak singlet produced by a strict repair",
+      "category": "Instrument preparation",
+      "configurations": 864,
+      "by_board": {
+        "l13": 288,
+        "l202": 576
+      },
+      "file": "birth-campaign.json",
+      "sha256": "27f4818c3dc2fab2dea0957ad20866c62c3d73eb9617dde748335480539eb3c7",
+      "producer": "tools/birth-campaign.mjs"
+    },
+    {
+      "name": "Convert a strict birth into a measured stationary charge",
+      "category": "Instrument preparation",
+      "configurations": 48,
+      "by_board": {
+        "l13": 16,
+        "l202": 32
+      },
+      "file": "birth-herald.json",
+      "sha256": "d48fb39c1d2665685fe0643e905d3169adefd1d7db3b0ef539636ccef72d1995",
+      "producer": "tools/birth-herald.mjs"
+    },
+    {
+      "name": "Opposed phase impulses at a strict forming seam",
+      "category": "Instrument preparation",
+      "configurations": 324,
+      "by_board": {
+        "l202": 216,
+        "l13": 108
+      },
+      "file": "birth-recoil.json",
+      "sha256": "a845b44f731aefbd7d8e26630e02b78d10ee895137a62e8f44db5878c9d55516",
+      "producer": "tools/birth-recoil.mjs"
+    },
+    {
+      "name": "Phase gradients on two neighbouring compact modes",
+      "category": "Instrument preparation",
+      "configurations": 144,
+      "by_board": {
+        "l13": 48,
+        "l202": 96
+      },
+      "file": "compact-recoil.json",
+      "sha256": "8bd53071dfc8f3a88f2fc410ffeace27a3a84f5d9dc0ae99aa79ed2fb78c6f41",
+      "producer": "science/compact_recoil.py"
+    },
+    {
+      "name": "Transfer an original compact excitation or its receipt",
+      "category": "Instrument preparation",
+      "configurations": 336,
+      "by_board": {
+        "l13": 120,
+        "l202": 216
+      },
+      "file": "compact-custody.json",
+      "sha256": "a401d71fd06e494b357b22bf65ed5fd4e177cc72a453cae3f5c6d26df32db39d",
+      "producer": "tools/custody-campaign.mjs"
+    },
+    {
+      "name": "Native gateway tomography",
+      "category": "Instrument preparation",
+      "configurations": 192,
+      "by_board": {
+        "l13": 96,
+        "l202": 96
+      },
+      "file": "compact-mouth-readings.json",
+      "sha256": "5ba872e64de38d62c5f1cf9781ee5bbb61240fee7240432049e5b3e935783139",
+      "producer": "science/compact_mouth_readings.py"
+    },
+    {
+      "name": "Interior clocks on exceptional mouth geometries",
+      "category": "Instrument preparation",
+      "configurations": 114,
+      "by_board": {
+        "l13": 114,
+        "l202": 0
+      },
+      "file": "compact-frequency-gaps.json",
+      "sha256": "9d275e3df987d89307b03630eceb0a5a3aab21e0df811fe6787269c49acc59ec",
+      "producer": "science/compact_frequency_gaps.py"
+    },
+    {
+      "name": "Conditional remote stock comparisons",
+      "category": "Instrument preparation",
+      "configurations": 33496,
+      "by_board": {
+        "l13": 2394,
+        "l202": 31102
+      },
+      "file": "encounter-swap.json",
+      "sha256": "3e009e363ce222e1ab3bd49e602cb2706b652af8840c153c29fe10f6e10f5852",
+      "producer": "tools/encounter-swap.mjs"
+    },
+    {
+      "name": "Six-stock route controls",
+      "category": "Instrument preparation",
+      "configurations": 96,
+      "by_board": {
+        "l13": 48,
+        "l202": 48
+      },
+      "file": "encounter-swap-routes.json",
+      "sha256": "e979af487f815ee7e16a707d7cf58ed0db10df663dd1aee35af5dd3f800323d9",
+      "producer": "science/swap_routing.py"
+    },
+    {
+      "name": "Independent analyzer preparations",
+      "category": "Instrument preparation",
+      "configurations": 512,
+      "by_board": {
+        "l13": 256,
+        "l202": 256
+      },
+      "file": "encounter-swap-analyzers.json",
+      "sha256": "4b6a6c5ba2a26428a5912705ee1583917ce02dcd9ff153f1eae18ba0981a7788",
+      "producer": "science/swap_analyzer_calibration.py"
+    },
+    {
+      "name": "Remote stock return and weight transfer",
+      "category": "Instrument preparation",
+      "configurations": 1176,
+      "by_board": {
+        "l13": 588,
+        "l202": 588
+      },
+      "file": "encounter-swap-work.json",
+      "sha256": "fcb605fd07db47a847f89a88acbea6fdfbde5f126ace4c991f1b0aebea2af480",
+      "producer": "science/swap_return_work.py"
+    },
+    {
+      "name": "Aperture trajectories, skies and bearing references",
+      "category": "Instrument preparation",
+      "configurations": 2080,
+      "by_board": {
+        "l13": 512,
+        "l202": 1568
+      },
+      "file": "volume-campaign.json",
+      "sha256": "c2c45e9f21fff8d3de559e4bd6846d2084cabd36fa5c79b62afa50b2e4b6a32e",
+      "producer": "tools/volume-campaign.mjs"
+    },
+    {
+      "name": "Fixed-volume boundary comparisons",
+      "category": "Instrument preparation",
+      "configurations": 144,
+      "by_board": {
+        "l13": 48,
+        "l202": 96
+      },
+      "file": "volume-boundary.json",
+      "sha256": "9c8ba641b0b573fbef6bb331f0d30b326e5364fb711d4d5b7f29b167645fd13f",
+      "producer": "tools/volume-boundary.mjs"
+    },
+    {
+      "name": "Mark or erase a two-path record",
+      "category": "Instrument preparation",
+      "configurations": 64,
+      "by_board": {
+        "l202": 48,
+        "l13": 16
+      },
+      "file": "volume-interferometer.json",
+      "sha256": "530abcfb0e47d5bab75d46d207498d91e101857a787fd4b505cdbdd4251fe64a",
+      "producer": "tools/volume-interferometer.mjs"
+    },
+    {
+      "name": "Two-source angular and radial tomography",
+      "category": "Instrument preparation",
+      "configurations": 64,
+      "by_board": {
+        "l202": 48,
+        "l13": 16
+      },
+      "file": "volume-pair.json",
+      "sha256": "560390f40e6dbbb16ceac0085bb09b9159c4a8931b024758dafdcb2f56b6416e",
+      "producer": "tools/volume-pair.mjs"
+    },
+    {
+      "name": "Two tagged endpoints control the central emission coincidences",
+      "category": "Instrument preparation",
+      "configurations": 24,
+      "by_board": {
+        "l202": 16,
+        "l13": 8
+      },
+      "file": "volume-coincidence.json",
+      "sha256": "e5947d79b08d6f6d1dc93c3511b2171d395296c822fdfa0fb16d6cb0024c6ada",
+      "producer": "tools/volume-coincidence.mjs"
+    },
+    {
+      "name": "Mark the path with a catalogued source",
+      "category": "Instrument preparation",
+      "configurations": 40,
+      "by_board": {
+        "l202": 32,
+        "l13": 8
+      },
+      "file": "volume-marker.json",
+      "sha256": "9ac63776aa7a0a29db410a6adf42174285631fb8f2c267384098efaecc587588",
+      "producer": "tools/volume-marker.mjs"
+    }
+  ]
+}

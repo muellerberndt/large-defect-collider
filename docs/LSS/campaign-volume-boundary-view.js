@@ -4,7 +4,7 @@ import {boundaryTrial} from './campaign-volume-boundary-core.js';
 
 const $=name=>document.getElementById(name),parameters=new URLSearchParams(location.search);
 const fmt=new Intl.NumberFormat('en-US'),n=(x,d=3)=>Number(x).toFixed(d),bounds=v=>'['+v.map(z=>n(z)).join(', ')+']';
-let models,native,wm,release,active,result,cut,selected;
+let models,native,crossShard,wm,release,active,result,cut,selected;
 function field(id,name,value){
   const row=document.createElement('div'),term=document.createElement('dt'),out=document.createElement('dd');
   term.textContent=name;out.textContent=value;row.append(term,out);$(id).append(row);
@@ -64,7 +64,7 @@ function paint(){if(result&&cut){paintNative();paintShell();}}
 function update(){
   if(!result)return;
   const hops=Number($('radius').value),loops=$('loops').checked;
-  cut=result.regionalSurvey.find(c=>c.hops===hops);$('cut-size').textContent=cut.region.length+' stations · '+cut.cut.length+' cut bonds';
+  cut=(active.name==='l13'?crossShard.cuts:result.regionalSurvey).find(c=>c.hops===hops);$('cut-size').textContent=cut.region.length+' stations · '+cut.cut.length+' cut bonds';
   $('native-data').replaceChildren();$('chart-data').replaceChildren();
   field('native-data','Complete triple-gateway stations',cut.region.length);
   field('native-data','Distinct reciprocal cut bonds',cut.cut.length);
@@ -73,7 +73,11 @@ function update(){
   field('native-data','Regional sharp stock change',cut.balance?String(cut.balance.observed_regional_change):'Incomplete local word');
   field('native-data','Net outward stock units',cut.balance?String(cut.balance.outward_stock_units):'Incomplete boundary coverage');
   field('native-data','Origin ingress–load entropy',n(cut.origin_class_entropy_bits,6)+' bits per uniformly selected regional origin');
-  $('native-note').textContent=active.name==='l13'?'The complete geometric neighborhood crosses an archive shard. Regional origin reports are authenticated. The available local material rows supply the displayed subset of reciprocal boundary words.':
+  if(active.name==='l13'){
+    field('native-data','Initial / settled sharp-load sampling entropy',n(cut.origin_sampling_initial_entropy_bits,6)+' / '+n(cut.origin_sampling_settled_entropy_bits,6)+' bits');
+    field('native-data','Coverage in the original single-shard view',cut.previous_local_shard_cut_links+' / '+cut.cut.length+' cut bonds');
+  }
+  $('native-note').textContent=active.name==='l13'?'Five authenticated material shards cover the circular aperture. Every boundary link has its own material mouths, reciprocal words and appointment record. The outward crossing sum agrees with the independently replayed regional stock change.':
     'The Level 202 central origin reports agree with the local initial loads. Each enrolled boundary word has an independently verified opposite endpoint and appointment rank.';
   field('chart-data','Shared parked detector reports',result.commonHistory.flat().length+' · five epochs at nine readers');
   field('chart-data','Identical proper volume in all charts',n(result.chartAlternatives[0].volume)+' chart units³');
@@ -121,6 +125,7 @@ $('form').onsubmit=e=>{e.preventDefault();try{configure();}catch(e){failure(e);}
 $('download').onclick=()=>{
   if(!result)return;
   const data={...result,selectedNativeCut:cut,readTangential:$('loops').checked};
+  if(active.name==='l13')data.crossShardNativeSurvey=crossShard;
   if(!$('loops').checked)delete data.tangentialSurvey;
   const uri=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');
   a.href=uri;a.download=active.name+'-boundary-'+selected+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(uri),500);
@@ -135,11 +140,13 @@ async function check(data,expected){
 }
 async function init(){
   const base=window.catalogueDataBase??new URL('data/',location.href);
-  const [a,b,s,w,reader,primary]=await Promise.all([...['volume-apertures.json','volume-boundary-native.json','volume-boundary.json'].map(n=>new URL(n,base)),
+  const [a,b,s,x,w,reader,primary]=await Promise.all([...['volume-apertures.json','volume-boundary-native.json','volume-boundary.json','volume-boundary-l13-complete.json'].map(n=>new URL(n,base)),
     ...['engine/aperture-pointer.wasm','campaign-volume-boundary-core.js','campaign-volume-engine.js'].map(n=>new URL(n,import.meta.url))].map(load));
-  const parse=x=>JSON.parse(new TextDecoder().decode(x));release=parse(s);native=parse(b);
+  const parse=x=>JSON.parse(new TextDecoder().decode(x));release=parse(s);native=parse(b);crossShard=parse(x);
+  if(crossShard.aperture_sha256!==release.inputs.aperture||crossShard.earlier_cut_sha256!==release.inputs.native)throw Error('The Level 13 survey uses a different circular aperture.');
   await Promise.all([check(a,release.inputs.aperture),check(b,release.inputs.native),check(w,release.inputs.wasm),
-    check(reader,release.inputs.reader),check(primary,release.inputs.primary)]);
+    check(reader,release.inputs.reader),check(primary,release.inputs.primary),
+    check(x,'80091718d95bb5067ceac5062bb912820b9a193f3dc3eaad58b9bc01cd7978c8')]);
   models=Object.fromEntries(Object.entries(parse(a).boards).map(([key,board])=>[key,mount(key,board)]));
   wm=(await WebAssembly.instantiate(w)).instance.exports;
   for(let k=1;k<=6;k++)$('radius').append(new Option(k+' gateway hop'+(k===1?'':'s'),k));

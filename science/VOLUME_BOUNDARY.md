@@ -18,7 +18,18 @@ The control deliberately holds or executes that one last appointment. It reuses 
 
 The reversible weight is the registered OPH apparatus applied to this exact target with its incident native records at rank 43. The independent reference repair at 1597149967–1597149965 excites a one-gap secondary load in both energy completions. At footprint 4791453344, an initially empty site weight receives two half-units and subsequently excites the separate one-gap load. The enrolled-bond weight receives one half-unit and leaves that load unexcited. Their work scale, preloading, reversal and downstream unload operation are the same. The guarded target was tested on all nine material pairs and nine initial weight positions in each completion, giving 162 exact involution, stock and energy checks. Both models also recover the ordinary target’s actual two settled stocks. To identify the work delivered by an OPH excitation, observers need an independently identified coupling at precisely a discriminating service such as this one. [Native remeasurement and work-model import](volume_boundary.py) · [Registered reversible weight](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam/v3/thermal_probes/work)
 
-The six cut radii on each screen are bounded by the previously released aperture. On the Level 202 four-hop cut, one sharp unit enters the 31-site region across a different boundary appointment. Its 21 boundary bonds have two local readings apiece. Net stock change equals the opposite outward flux at all six Level 202 radii. The Level 13 central origin ledger spans the true cross-shard neighborhood. At radius two it contains all ten origins and ten reciprocal geometric crossings. Two of these crossings have both material rows in the local shard, so the complete native stock balance at that radius remains unmeasured.
+The six cut radii on each screen are bounded by the previously released aperture. On the Level 202 four-hop cut, one sharp unit enters the 31-site region across a different boundary appointment. Its 21 boundary bonds have two local readings apiece. Net stock change equals the opposite outward flux at all six Level 202 radii. The Level 13 central origin ledger spans the true cross-shard neighborhood. Initially the local shard exposed two out of ten material crossings at radius two. A subsequent five-shard read of the same 124 already mounted stations supplies both independent endpoint receipts for all ten crossings and the complete material inventory on each of the six cuts. The archive manifest and every selected raw shard were verified against their SHA-256 registrations. The Level 13 v3 whole-carrier material-identity certificate joins those raw rows to the law. [Cross-shard material source and six observed cuts](../docs/LSS/data/volume-boundary-l13-complete.json)
+
+| Level 13 native radius | Stations | Individually surveyed cut bonds | Mutually enrolled | Strict crossings | Regional stock change | Initial / settled sharp-load sampling entropy, bits |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 4 | 6 | 5 | 1 | +1 | 1.000000 / 0.811278 |
+| 2 | 10 | 10 | 9 | 0 | 0 | 1.370951 / 0.921928 |
+| 3 | 18 | 14 | 11 | 0 | 0 | 1.299737 / 1.052941 |
+| 4 | 29 | 17 | 16 | 0 | 0 | 1.233257 / 0.869996 |
+| 5 | 42 | 22 | 19 | 2 | +2 | 1.296283 / 0.946373 |
+| 6 | 58 | 24 | 22 | 0 | 0 | 1.274191 / 0.942405 |
+
+At radius one, station 3 receives a sharp unit from station 1 at rank 38. At radius five, station 11 receives one from station 10 at rank 33 and station 134217742 receives another from 134217743 at rank 23. The first of those five-hop transfers is also the target in the tagged seam interferometer. The region’s sharp-load distribution changes entropy even at the four radii with zero net outward flow. Internal strictly repairing contacts redistribute the initially vacant and doubled stocks among single stocks. Counting a sampled site's sharp-load entropy, crossing stock, and later registered paired entropy therefore answers three distinct operational questions. Chart area and proper volume retain the calibration obligations below. [Five-hop boundary replay](../docs/LSS/campaign-volume-boundary.html?board=l13&radius=5) · [Registered native pair probe](VOLUME_NATIVE_MARKER.md)
 
 ## An exact obstruction at fixed proper volume
 
@@ -51,6 +62,7 @@ The conditional stationarity statement requires an independently registered prop
 
 ```sh
 python3 science/volume_boundary.py --rer ../reverse-engineering-reality --verify
+python3 science/volume_l13_boundary.py --cache /tmp/ldc-native-central-relay --verify
 node tools/volume-boundary.mjs --board l202 --variant 0
 node tools/volume-boundary.mjs --board l13 --variant 0
 node tools/volume-boundary.mjs --all --verify

@@ -249,3 +249,116 @@ mod tests {
         near(x(5, 2, 1, 1) + x(5, 3, 1, 1), 0.125);
     }
 }
+
+/// Joint probability of the initial pointer branch and the fresh terminal
+/// antisymmetric (one) or symmetric (zero) energy measurement. The two final
+/// physical mouths can receive any named original stock or an independent spare.
+#[no_mangle]
+pub extern "C" fn swap_return_joint(
+    mode: u32,
+    branch: u32,
+    first: u32,
+    second: u32,
+    high: u32,
+) -> f64 {
+    if first >= 6
+        || second >= 6
+        || first == second
+        || high > 1
+        || mode as usize >= MODES
+        || branch as usize >= branches(mode as usize)
+    {
+        return f64::NAN;
+    }
+    let Some(density) = density(mode as usize, branch as usize) else {
+        return f64::NAN;
+    };
+    let a = 1 << (5 - first);
+    let b = 1 << (5 - second);
+    let mut trace = 0.0;
+    let mut exchange = 0.0;
+    for i in 0..64 {
+        let j = if (i & a != 0) == (i & b != 0) {
+            i
+        } else {
+            i ^ (a | b)
+        };
+        trace += density[i >> 2][i >> 2] / 4.0;
+        if i & 3 == j & 3 {
+            exchange += density[i >> 2][j >> 2] / 4.0;
+        }
+    }
+    (trace + if high == 0 { exchange } else { -exchange }) / 2.0
+}
+
+/// Independently contract outgoing stock energy and load occupation after a
+/// pulse joining |singlet,blank> and |triplet-zero,paid>. Sector zero is the
+/// singlet, sectors one through three span the full symmetric stock subspace.
+/// The outcome index is twice final stock energy plus load occupation.
+#[no_mangle]
+pub extern "C" fn swap_weight_law(sector: u32, coupling: u32, outcome: u32) -> f64 {
+    if sector > 3 || coupling > 2 || outcome > 3 {
+        return f64::NAN;
+    }
+    let h = std::f64::consts::FRAC_1_SQRT_2;
+    let (cosine, sine) = match coupling {
+        0 => (0.0, 1.0),
+        1 => (h, h),
+        _ => (1.0, 0.0),
+    };
+    let mut v = [0.0; 8];
+    match sector {
+        0 => {
+            v[2] = h;
+            v[4] = -h;
+        }
+        1 => {
+            v[2] = h;
+            v[4] = h;
+        }
+        2 => v[0] = 1.0,
+        _ => v[6] = 1.0,
+    }
+    let upper = h * (v[2] - v[4]);
+    let lower = h * (v[3] + v[5]);
+    let upper_shift = (cosine - 1.0) * upper - sine * lower;
+    let lower_shift = sine * upper + (cosine - 1.0) * lower;
+    v[2] += h * upper_shift;
+    v[4] -= h * upper_shift;
+    v[3] += h * lower_shift;
+    v[5] += h * lower_shift;
+    let load = (outcome & 1) as usize;
+    let high = (h * (v[2 + load] - v[4 + load])).powi(2);
+    let total = (0..4).map(|stock| v[2 * stock + load].powi(2)).sum::<f64>();
+    if outcome < 2 {
+        total - high
+    } else {
+        high
+    }
+}
+
+#[cfg(test)]
+mod work_tests {
+    use super::*;
+    #[test]
+    fn returned_originals_and_real_missed_ports() {
+        let near = |a: f64, b: f64| assert!((a - b).abs() < 1e-12);
+        near(swap_return_joint(0, 1, 0, 3, 1), 0.25);
+        near(swap_return_joint(0, 0, 0, 3, 1), 0.0);
+        near(swap_return_joint(0, 1, 4, 3, 1), 1.0 / 16.0);
+        near(swap_return_joint(0, 1, 1, 2, 1), 0.25);
+        for sector in 0..4 {
+            for coupling in 0..3 {
+                let law = (0..4)
+                    .map(|k| swap_weight_law(sector, coupling, k))
+                    .collect::<Vec<_>>();
+                near(law.iter().sum(), 1.0);
+                near(law[3], 0.0);
+                near(law[1] + law[2], if sector == 0 { 1.0 } else { 0.0 });
+            }
+        }
+        near(swap_weight_law(0, 0, 1), 1.0);
+        near(swap_weight_law(0, 1, 1), 0.5);
+        near(swap_weight_law(0, 2, 1), 0.0);
+    }
+}

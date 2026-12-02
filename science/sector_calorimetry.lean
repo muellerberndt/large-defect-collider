@@ -39,6 +39,53 @@ theorem measured_mean (e : ι → ℝ) (b : ℝ) :
     ∑ i, e i * probability e b i = energy e b := by
   simp only [probability, div_eq_mul_inv, ← mul_assoc, ← Finset.sum_mul, energy, first]
 
+omit [Nonempty ι] in
+/-- Uniformity among the configurations in an energy bin licenses the
+degeneracy correction from the finite spectrum to a terminal word law. -/
+theorem energy_bin_probability (e : ι → ℝ) (b level : ℝ)
+    (bin : Finset ι) (agreement : ∀ i ∈ bin, e i = level) :
+    ∑ i ∈ bin, probability e b i = (bin.card : ℝ) * (weight level b / z e b) := by
+  calc
+    _ = ∑ _i ∈ bin, (weight level b / z e b) := Finset.sum_congr rfl
+      (fun i hi => by rw [probability, agreement i hi])
+    _ = _ := by simp
+
+theorem variance_is_measured_spread (e : ι → ℝ) (b : ℝ) :
+    ∑ i, (e i - energy e b)^2 * probability e b i = variance e b := by
+  have secondMoment : ∑ i, e i^2 * probability e b i = second e b / z e b := by
+    simp only [probability,div_eq_mul_inv,← mul_assoc,← Finset.sum_mul,second]
+  have expansion (i : ι) : (e i - energy e b)^2 * probability e b i =
+      e i^2 * probability e b i - (2 * energy e b) * (e i * probability e b i) +
+      (energy e b)^2 * probability e b i := by ring
+  simp only [expansion,Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum,
+    secondMoment,measured_mean,probability_sums_to_one,mul_one,variance]
+  ring
+
+theorem shift_weight (e c b : ℝ) : weight (e+c) b = weight e b * weight c b := by
+  simp [weight,mul_add,Real.exp_add]
+
+omit [Nonempty ι] in
+theorem shift_partition (e : ι → ℝ) (b c : ℝ) :
+    z (fun i => e i + c) b = z e b * weight c b := by
+  simp only [z,shift_weight,Finset.sum_mul]
+
+/-- Every terminal word has the same canonical reading after an arbitrary
+change of the energy zero within its conserved sector. -/
+theorem shift_preserves_probability (e : ι → ℝ) (b c : ℝ) (i : ι) :
+    probability (fun j => e j + c) b i = probability e b i := by
+  rw [probability,probability,shift_weight,shift_partition]
+  have hc : weight c b ≠ 0 := (Real.exp_pos _).ne'
+  field_simp [(z_pos e b).ne',hc]
+
+theorem shift_preserves_every_transfer (before after c : ℝ) :
+    (before+c) - (after+c) = before-after := by ring
+
+theorem sector_zero_changes_mean (e : ι → ℝ) (b c : ℝ) :
+    energy (fun i => e i + c) b = energy e b + c := by
+  rw [← measured_mean,← measured_mean]
+  simp only [shift_preserves_probability,add_mul,Finset.sum_add_distrib,← Finset.mul_sum,
+    probability_sums_to_one,mul_one]
+
 theorem entropy_is_shannon (e : ι → ℝ) (b : ℝ) : entropy e b = shannon e b := by
   classical
   have logarithm (i : ι) : Real.log (probability e b i) = -b * e i - Real.log (z e b) := by
@@ -50,6 +97,11 @@ theorem entropy_is_shannon (e : ι → ℝ) (b : ℝ) : entropy e b = shannon e 
   simp only [termwise, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul,
     measured_mean,probability_sums_to_one,one_mul,entropy]
   ring
+
+theorem shift_preserves_entropy (e : ι → ℝ) (b c : ℝ) :
+    entropy (fun i => e i + c) b = entropy e b := by
+  rw [entropy_is_shannon,entropy_is_shannon]
+  simp only [shannon,shift_preserves_probability]
 
 theorem weightD (e b : ℝ) : HasDerivAt (weight e) (-e * weight e b) b := by
   change HasDerivAt (fun t => Real.exp (-t*e)) (-e*Real.exp (-b*e)) b

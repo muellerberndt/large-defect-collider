@@ -40,7 +40,16 @@ export function compactGraph(c,internal,radius,pattern){
  const fullPorts=sites.length;
  return {cells,sites,edges,weights,groups,fullPorts,ring:edges.length,style:'cell'};
 }
+export function birthMenu(packet) {
+ const result = [];
+ for (const c of packet.cases) for (const radius of [1,3,5]) for (const pattern of patterns)
+  for (const prep of ['birth-singlet','birth-marked','birth-symmetric']) for (const t of [1,4,12,60]) {
+   result.push({id:[c.board,c.id,'birth',radius,pattern,prep,t].join('-'),board:c.board,fixture:c.id,radius,pattern,prep,t});
+  }
+ return result;
+}
 function arms(prep,c){
+ if(prep==='birth-marked')return [['gateway',.5],['partner-gateway',.5]];
  if(prep==='dephased')return c.source.modes[0].flatMap((x,i)=>x*x>1e-15?[['point:'+i,x*x]]:[]);
  return prep==='half-marked'?[['gateway',.5],['internal',.5]]:[[prep,1]];}
 function prepare(api,c,g,source){
@@ -51,6 +60,11 @@ function prepare(api,c,g,source){
  if(source==='uniform'){for(let i=0;i<g.sites.length;i++)set(i,1/Math.sqrt(g.sites.length));}
  else if(source.startsWith('point:'))set(Number(source.slice(6)),1);
  else if(source==='phase-flat')c.source.modes[0].forEach((a,i)=>set(i,Math.abs(a)));
+ else if(source==='partner-gateway')set(12*c.partner_cell+c.partner.gateway,1);
+ else if(source==='birth-singlet'||source==='birth-symmetric'){
+  set(gate,Math.SQRT1_2);
+  set(12*c.partner_cell+c.partner.gateway,(source==='birth-singlet'?-1:1)*Math.SQRT1_2);
+ }
  else if(source==='gateway')set(gate,1);else if(source==='internal')set(p,1);
  else if(source==='half-exchange'){set(gate,.5,-.5);set(p,.5,.5);}
  else{
@@ -82,9 +96,19 @@ function acquirePosition(ports,random){
  return hits;
 }
 export function compactTrial(cfg,c,packet,api,detail=false){
- const g=compactGraph(c,packet.internal,cfg.radius,cfg.pattern),sources=arms(cfg.prep,c),mix=sources.map(a=>a[1]),trajectories=[],energies=[],early=[],reads=[],initials=[];
+ const g=compactGraph(c,packet.internal,cfg.radius,cfg.pattern),sources=arms(cfg.prep,c),mix=sources.map(a=>a[1]),trajectories=[],energies=[],early=[],reads=[],initials=[],birthContacts=[];
+ const birth=cfg.prep.startsWith('birth-');
  for(const [s] of sources){
-  prepare(api,c,g,s);const initial=readCut(api,g,c,0);initials.push(initial);const sampled=[];if(detail)sampled.push(initial);
+  prepare(api,c,g,s);
+  if(birth){
+   const edge=g.edges.findIndex(([a,b])=>a===c.source.gateway&&b===12*c.partner_cell+c.partner.gateway);
+   check(edge>=0,'Birth gateway absent from this patch.');
+   // Read the local singlet projector even when that gateway is held during the later evolution.
+   const a=c.source.gateway,b=12*c.partner_cell+c.partner.gateway;
+   let projection=0;for(const k of [0,1])projection+=(api.material_component(a,k)-api.material_component(b,k))**2/2;
+   birthContacts.push(projection);
+  }
+  const initial=readCut(api,g,c,0);initials.push(initial);const sampled=[];if(detail)sampled.push(initial);
   for(let j=1;j<=cfg.t*4;j++){
    check(api.material_step(tau),'Native material wave failed.');
    if(j===1)early.push([api.material_overlap(0),api.material_overlap(1)]);
@@ -98,7 +122,7 @@ export function compactTrial(cfg,c,packet,api,detail=false){
  const energyRadius=Math.sqrt(weight.length*Math.log(2*24/.01)/(2*shots));
  const initial=combine(initials,mix);
  const commonKey=[cfg.board,c.formation.source_offset,cfg.radius,cfg.pattern,cfg.t,
-    ['compact-a','phase-flat','dephased'].includes(cfg.prep)?'same-ports':cfg.prep,'first-cut'].join('/');
+    ['compact-a','phase-flat','dephased'].includes(cfg.prep)?'same-ports':birth?'same-birth-ports':cfg.prep,'first-cut'].join('/');
  const firstHits=acquirePosition(initial.ports,rng(commonKey));
  const positions=acquirePosition(result.ports,rr),same=positions.slice(0,12).reduce((a,b)=>a+b);
  const gate=c.source.gateway,gateHits=positions[gate],returnCut=pointer(result.compact,shots,rr),returnPartner=pointer(result.partner,shots,rr);
@@ -125,6 +149,11 @@ export function compactTrial(cfg,c,packet,api,detail=false){
   clock_early:pre.hits,clock_final:late.hits,central_port_hits:positions.slice(0,12),all_cell_hits:g.cells.map((_,i)=>positions.slice(i*12,i*12+12).reduce((a,b)=>a+b)),
   home_clicks:same,outside_clicks:shots-same,source_gateway_clicks:gateHits,center_compact_clicks:returnCut,partner_compact_clicks:returnPartner,
   observed_position_entropy_bits:n8(entropy(positions.map(h=>h/shots))),shots,archived_endpoint_rest_mass:null};
+ if(birth){
+  reading.forming_singlet_clicks=pointer(birthContacts.reduce((t,v,i)=>t+v*mix[i],0),shots,rr);
+  reading.initial_both_mouth_hits=[firstHits[c.source.gateway],firstHits[12*c.partner_cell+c.partner.gateway]];
+  reading.remaining_in_forming_cells=reading.all_cell_hits[0]+reading.all_cell_hits[c.partner_cell];
+ }
  const frames=detail?trajectories[0].map((_,i)=>combine(trajectories.map(t=>t[i]),mix)):[];
  return {reading,frames,graph:g,idealEnergy:idealE,idealCompact:result.compact,idealPartner:result.partner,idealHome:result.homes[0]};
 }

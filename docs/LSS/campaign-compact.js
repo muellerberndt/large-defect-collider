@@ -1,4 +1,4 @@
-import {compactMenu,compactTrial} from './compact-exchange.js';
+import {birthMenu,compactMenu,compactTrial} from './compact-exchange.js';
 import {catalogueCell} from './compact-source.js';
 import {MaterialLoopView} from './material-loop-view.js';
 import {sha256} from './digest.js';
@@ -36,6 +36,10 @@ function uri(c){
 async function select(c){
  if(!c)throw Error('Unknown compact-mode setting.');
  const token=++version;stop();cfg=c;source=c.custom?custom.cell:packet.cases.find(s=>s.id===c.fixture);
+ document.querySelector('h1').textContent=c.prep.startsWith('birth-')?'Weigh the pair from a strict repair':'A stationary charge inside one observer';
+ document.querySelector('.lab-heading p').textContent=c.prep.startsWith('birth-')?
+  'Prepare the weak pair written by the catalogued double–vacancy service. Open the native contacts into a weak-upper neighborhood and compare local gateway energy, total exchange energy and travel.':
+  'Open the thirty internal seams and all available native gateways. A signed material-port preparation can retain one weak charge entirely within a single echosahedron, at a measured nonzero exchange frequency.';
  el('fixture').value=c.custom?'custom':String(c.fixture);el('radius').value=c.radius;el('pattern').value=c.pattern;el('prep').value=c.prep;
  const times=c.custom?[1,4,12,60]:menu.filter(x=>x.fixture===c.fixture&&x.radius===c.radius&&x.pattern===c.pattern&&x.prep===c.prep).map(x=>x.t);
  el('exposure').replaceChildren(...times.map(t=>new Option(t,t)));el('exposure').value=c.t;
@@ -54,11 +58,12 @@ async function select(c){
  el('scope').textContent=r.stations+' complete echosahedrons, '+r.internal_seams+' internal seams, '+(r.measured_seams-r.internal_seams)+' reciprocal intercell gateways. '+r.matchings+' disjoint sets of local energy detectors cover every surveyed contact. The outside edge of this finite chart is reflecting.';
  if(c.custom&&custom.cell.completed_radius<c.radius)el('scope').textContent+=' The archive certifies complete rings to '+custom.cell.completed_radius+' hops.';
  el('legend').textContent='Source port numbers 0–11. Amber marks the three actual material mouths. The bars count final charge arrivals in '+f(r.shots)+' preparations; other cells account for '+f(r.outside_clicks)+' arrivals.';
- const match=c.prep==='gateway'?'internal':c.prep==='internal'?'gateway':c.prep==='compact-a'?'compact-b':'compact-a';
+ if(r.forming_singlet_clicks!=null){item('Forming-gateway singlet clicks before travel',f(r.forming_singlet_clicks)+' / '+f(r.shots));item('Final clicks in the two forming cells',f(r.remaining_in_forming_cells)+' / '+f(r.shots));}
+ const match=c.prep==='birth-singlet'?'birth-marked':c.prep.startsWith('birth-')?'birth-singlet':c.prep==='gateway'?'internal':c.prep==='internal'?'gateway':c.prep==='compact-a'?'compact-b':'compact-a';
  const matched=c.custom?{...c,prep:match}:menu.find(x=>x.fixture===c.fixture&&x.radius===c.radius&&x.pattern===c.pattern&&x.t===c.t&&x.prep===match);
  el('matched').href=uri(matched??{...c,id:menu.find(x=>x.fixture===c.fixture&&x.radius===c.radius&&x.pattern===c.pattern&&x.t===12&&x.prep===match)?.id});el('share').href=uri(c);history.replaceState(null,'',el('share').href);
  el('tag').href=link('./',{board:c.board,id:source.formation.component_id,station:source.formation.station_offset,source:source.formation.source_offset,stage:'formation'});
- el('command').textContent=c.custom?'node tools/compact-catalogue.mjs --board '+c.board+' --'+(custom.component!=null?'id '+custom.component:'station '+custom.station)+' --source '+source.formation.source_offset+' --radius '+c.radius+' --prep '+c.prep+' --pattern '+c.pattern+' --time '+c.t:'node tools/compact-campaign.mjs --trial '+c.id+' --detail';
+ el('command').textContent=c.custom?'node tools/compact-catalogue.mjs --board '+c.board+' --'+(custom.component!=null?'id '+custom.component:'station '+custom.station)+' --source '+source.formation.source_offset+' --radius '+c.radius+' --prep '+c.prep+' --pattern '+c.pattern+' --time '+c.t:'node tools/'+(c.prep.startsWith('birth-')?'birth':'compact')+'-campaign.mjs --trial '+c.id+' --detail';
  const hash=new Uint8Array(await sha256(new TextEncoder().encode(JSON.stringify(r))));
  if(token!==version)return;
  if(c.custom){el('status').textContent='Fresh catalogue acquisition · receipt '+[...hash].map(v=>v.toString(16).padStart(2,'0')).join('').slice(0,16);return;}
@@ -87,8 +92,8 @@ el('port').onchange=()=>{pick=Number(el('port').value);paint();};el('view').onch
 el('play').onclick=()=>{if(clock){stop();return;}if(el('tick').value===el('tick').max)el('tick').value='0';paint();el('play').textContent='Pause';clock=setInterval(()=>{el('tick').value=Number(el('tick').value)+1;paint();if(el('tick').value===el('tick').max)stop();},150);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});new ResizeObserver(histogram).observe(el('meters'));
 async function read(url,k){const r=await fetch(url);if(!r.ok)throw Error('Missing '+url.pathname);return r[k]();}
-(async()=>{const [r,m,d,w]=await Promise.all([read(new URL('compact-cells.json',base),'json'),read(new URL('compact-campaign.json',base),'json'),read(new URL('compact-receipts.bin',base),'arrayBuffer'),read(new URL('engine/material-wave.wasm',site),'arrayBuffer')]);
- packet=r;manifest=m;receipts=new Uint8Array(d);api=(await WebAssembly.instantiate(w)).instance.exports;menu=compactMenu(packet);
+(async()=>{const [r,m,d,w,birthReceipts]=await Promise.all([read(new URL('compact-cells.json',base),'json'),read(new URL('compact-campaign.json',base),'json'),read(new URL('compact-receipts.bin',base),'arrayBuffer'),read(new URL('engine/material-wave.wasm',site),'arrayBuffer'),read(new URL('birth-receipts.bin',base),'arrayBuffer')]);
+ packet=r;manifest=m;receipts=new Uint8Array(d.byteLength+birthReceipts.byteLength);receipts.set(new Uint8Array(d));receipts.set(new Uint8Array(birthReceipts),d.byteLength);api=(await WebAssembly.instantiate(w)).instance.exports;menu=[...compactMenu(packet),...birthMenu(packet)];
  if(menu.length*32!==receipts.length)throw Error('Incomplete compact-sector release.');
  for(const c of r.cases)el('fixture').add(new Option(c.board.toUpperCase()+' · '+c.id,c.id));
  if(q.has('dataBase'))for(const a of document.querySelectorAll('header a[href]'))a.href=link(a.getAttribute('href'));

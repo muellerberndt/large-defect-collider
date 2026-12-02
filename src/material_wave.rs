@@ -153,6 +153,22 @@ pub extern "C" fn material_energy(e: usize) -> f64 {
             .map_or(f64::NAN, |&(a, b, w)| 0.5 * w * g.v[a].minus(g.v[b]).abs2())
     })
 }
+/// Full pi dwell on exactly one registered native seam, with the other exchanges held.
+#[no_mangle]
+pub extern "C" fn material_swap(a: usize, b: usize) -> i32 {
+    W.with(|v| {
+        let mut g = v.borrow_mut();
+        if !g
+            .edges
+            .iter()
+            .any(|&(i, j, w)| w == 1. && ((i == a && j == b) || (i == b && j == a)))
+        {
+            return 0;
+        }
+        g.v.swap(a, b);
+        1
+    })
+}
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -34,7 +34,27 @@ export async function prepareSwap(module,sources,operators){
       bySetting[tag]={law,labels};
     }
     arms[name]={branches,...bySetting,panels:declared.panels};
-  }return arms;
+  }
+  Object.defineProperty(arms,'workEngine',{value:w});return arms;
+}
+export function verifyWorkLaw(arms,dossier){
+  const w=arms.workEngine,incident={return:[0,3],park:[1,2],miss:[4,5]};
+  for(const [plan,methods] of Object.entries(dossier.plans)){
+    const first=incident[methods[0]][0],second=incident[methods[1]][1];
+    for(const [mode,law] of Object.entries(dossier.terminalLaws[plan])){
+      const m=modes.indexOf(mode);
+      for(const [branch,entry] of law.entries())for(let energy=0;energy<2;energy++){
+        const measured=w.swap_return_joint(m,branch,first,second,energy);
+        check(near(measured,entry.terminalNumerators[energy]/dossier.branchDenominator),'Rust and the exact physical return-work survey differ.');
+      }
+    }
+  }
+  for(const [coupling,tag] of ['resonant','half-dwell','park-load'].entries()){
+    for(let sector=0;sector<4;sector++)for(let outcome=0;outcome<4;outcome++){
+      const predicted=dossier.couplings[tag].jointTerminalAndLoad[Number(sector===0)][outcome];
+      check(near(w.swap_weight_law(sector,coupling,outcome),predicted),'Independent outgoing stock and weight readout differs.');
+    }
+  }
 }
 function rng(seed){
   let a=seed>>>0;

@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "completed": 324,
+  "by_board": {
+    "l202": 216,
+    "l13": 108
+  },
+  "resolved": 108,
+  "null_controls": 216,
+  "expected_curvature_covered": 108,
+  "expected_current_covered": 324,
+  "independent_displacement_signed": 108,
+  "native_physical_impulse": null,
+  "native_rest_mass": null,
+  "examples": [
+    {
+      "id": "l202-4293383343-birth-kick-singlet-open-0.4-0.25",
+      "reading": {
+        "shots_per_register": 131072,
+        "arms": [
+          {
+            "applied_phase": -0.4,
+            "reference_cosine": 125960,
+            "reference_sine": 40269,
+            "phase": -0.39606428,
+            "phase_error": 0.01542231,
+            "positive_current_clicks": 91013,
+            "current": 0.19437408,
+            "neutral_current_clicks": 0,
+            "forming_exchange_clicks": 125821,
+            "receiver_cell_clicks": 71349
+          },
+          {
+            "applied_phase": 0.4,
+            "reference_cosine": 125726,
+            "reference_sine": 90948,
+            "phase": 0.39949356,
+            "phase_error": 0.01545998,
+            "positive_current_clicks": 39843,
+            "current": -0.19602203,
+            "neutral_current_clicks": 0,
+            "forming_exchange_clicks": 125872,
+            "receiver_cell_clicks": 59140
+          }
+        ],
+        "phase_difference": 0.79555784,
+        "current_difference": -0.39039611,
+        "current_difference_interval": [
+          -0.40129393,
+          -0.37949829
+        ],
+        "differential_phase_per_current": -2.03782215,
+        "response_interval": [
+          -2.17771769,
+          -1.90552482
+        ],
+        "later_receiver_difference": -0.09314728,
+        "later_receiver_interval": [
+          -0.1040451,
+          -0.08224945
+        ],
+        "exact_current_difference": -0.38941834,
+        "physical_impulse": null,
+        "archived_particle_rest_mass": null
+      }
+    },
+    {
+      "id": "l202-4293383343-birth-kick-singlet-hold-0.4-0.25",
+      "reading": {
+        "shots_per_register": 131072,
+        "arms": [
+          {
+            "applied_phase": -0.4,
+            "reference_cosine": 125925,
+            "reference_sine": 40053,
+            "phase": -0.3993106,
+            "phase_error": 0.01541022,
+            "positive_current_clicks": 0,
+            "current": 0,
+            "neutral_current_clicks": 131072,
+            "forming_exchange_clicks": 125979,
+            "receiver_cell_clicks": 65666
+          },
+          {
+            "applied_phase": 0.4,
+            "reference_cosine": 125891,
+            "reference_sine": 91313,
+            "phase": 0.40363933,
+            "phase_error": 0.01539059,
+            "positive_current_clicks": 0,
+            "current": 0,
+            "neutral_current_clicks": 131072,
+            "forming_exchange_clicks": 125936,
+            "receiver_cell_clicks": 65270
+          }
+        ],
+        "phase_difference": 0.80294993,
+        "current_difference": 0,
+        "current_difference_interval": [
+          0,
+          0
+        ],
+        "differential_phase_per_current": null,
+        "response_interval": null,
+        "later_receiver_difference": -0.00302124,
+        "later_receiver_interval": [
+          -0.01391906,
+          0.00787658
+        ],
+        "exact_current_difference": 0,
+        "physical_impulse": null,
+        "archived_particle_rest_mass": null
+      }
+    },
+    {
+      "id": "l202-4293383343-birth-kick-marked-open-0.4-0.25",
+      "reading": {
+        "shots_per_register": 131072,
+        "arms": [
+          {
+            "applied_phase": -0.4,
+            "reference_cosine": 125973,
+            "reference_sine": 39831,
+            "phase": -0.40214075,
+            "phase_error": 0.01537953,
+            "positive_current_clicks": 65738,
+            "current": 0.00154114,
+            "neutral_current_clicks": 0,
+            "forming_exchange_clicks": 65525,
+            "receiver_cell_clicks": 65487
+          },
+          {
+            "applied_phase": 0.4,
+            "reference_cosine": 125902,
+            "reference_sine": 90919,
+            "phase": 0.39804023,
+            "phase_error": 0.01542435,
+            "positive_current_clicks": 65376,
+            "current": -0.0012207,
+            "neutral_current_clicks": 0,
+            "forming_exchange_clicks": 65175,
+            "receiver_cell_clicks": 65751
+          }
+        ],
+        "phase_difference": 0.80018098,
+        "current_difference": -0.00276184,
+        "current_difference_interval": [
+          -0.01365966,
+          0.00813598
+        ],
+        "differential_phase_per_current": null,
+        "response_interval": null,
+        "later_receiver_difference": 0.00201416,
+        "later_receiver_interval": [
+          -0.00888366,
+          0.01291198
+        ],
+        "exact_current_difference": 0,
+        "physical_impulse": null,
+        "archived_particle_rest_mass": null
+      }
+    },
+    {
+      "id": "l202-4293383343-birth-kick-marked-hold-0.4-0.25",
+      "reading": {
+        "shots_per_register": 131072,
+        "arms": [
+          {
+            "applied_phase": -0.4,
+            "reference_cosine": 125879,
+            "reference_sine": 39754,
+            "phase": -0.40378122,
+            "phase_error": 0.01539272,
+            "positive_current_clicks": 0,
+            "current": 0,
+            "neutral_current_clicks": 131072,
+            "forming_exchange_clicks": 65697,
+            "receiver_cell_clicks": 65321
+          },
+          {
+            "applied_phase": 0.4,
+            "reference_cosine": 125868,
+            "reference_sine": 90885,
+            "phase": 0.39776268,
+            "phase_error": 0.01543484,
+            "positive_current_clicks": 0,
+            "current": 0,
+            "neutral_current_clicks": 131072,
+            "forming_exchange_clicks": 65444,
+            "receiver_cell_clicks": 65600
+          }
+        ],
+        "phase_difference": 0.8015439,
+        "current_difference": 0,
+        "current_difference_interval": [
+          0,
+          0
+        ],
+        "differential_phase_per_current": null,
+        "response_interval": null,
+        "later_receiver_difference": 0.0021286,
+        "later_receiver_interval": [
+          -0.00876922,
+          0.01302643
+        ],
+        "exact_current_difference": 0,
+        "physical_impulse": null,
+        "archived_particle_rest_mass": null
+      }
+    },
+    {
+      "id": "l202-4293383343-birth-kick-symmetric-open-0.4-0.25",
+      "reading": {
+        "shots_per_register": 131072,
+        "arms": [
+          {
+            "applied_phase": -0.4,
+            "reference_cosine": 125866,
+            "reference_sine": 39901,
+            "phase": -0.40179694,
+            "phase_error": 0.01540906,
+            "positive_current_clicks": 40008,
+            "current": -0.19476318,
+            "neutral_current_clicks": 0,
+            "forming_exchange_clicks": 5087,
+            "receiver_cell_clicks": 59789
+          },
+          {
+            "applied_phase": 0.4,
+            "reference_cosine": 125944,
+            "reference_sine": 91286,
+            "phase": 0.4029442,
+            "phase_error": 0.01538165,
+            "positive_current_clicks": 91064,
+            "current": 0.19476318,
+            "neutral_current_clicks": 0,
+            "forming_exchange_clicks": 5212,
+            "receiver_cell_clicks": 72076
+          }
+        ],
+        "phase_difference": 0.80474114,
+        "current_difference": 0.38952636,
+        "current_difference_interval": [
+          0.37862854,
+          0.40042418
+        ],
+        "differential_phase_per_current": 2.06594783,
+        "response_interval": [
+          1.93282639,
+          2.20673238
+        ],
+        "later_receiver_difference": 0.09374237,
+        "later_receiver_interval": [
+          0.08284455,
+          0.10464019
+        ],
+        "exact_current_difference": 0.38941834,
+        "physical_impulse": null,
+        "archived_particle_rest_mass": null
+      }
+    },
+    {
+      "id": "l202-4293383343-birth-kick-symmetric-hold-0.4-0.25",
+      "reading": {
+        "shots_per_register": 131072,
+        "arms": [
+          {
+            "applied_phase": -0.4,
+            "reference_cosine": 125907,
+            "reference_sine": 39841,
+            "phase": -0.4023942,
+            "phase_error": 0.01539469,
+            "positive_current_clicks": 0,
+            "current": 0,
+            "neutral_current_clicks": 131072,
+            "forming_exchange_clicks": 5165,
+            "receiver_cell_clicks": 65197
+          },
+          {
+            "applied_phase": 0.4,
+            "reference_cosine": 125840,
+            "reference_sine": 91211,
+            "phase": 0.40251376,
+            "phase_error": 0.01541101,
+            "positive_current_clicks": 0,
+            "current": 0,
+            "neutral_current_clicks": 131072,
+            "forming_exchange_clicks": 5244,
+            "receiver_cell_clicks": 65766
+          }
+        ],
+        "phase_difference": 0.80490796,
+        "current_difference": 0,
+        "current_difference_interval": [
+          0,
+          0
+        ],
+        "differential_phase_per_current": null,
+        "response_interval": null,
+        "later_receiver_difference": 0.00434113,
+        "later_receiver_interval": [
+          -0.0065567,
+          0.01523895
+        ],
+        "exact_current_difference": 0,
+        "physical_impulse": null,
+        "archived_particle_rest_mass": null
+      }
+    }
+  ],
+  "inputs_sha256": [
+    "5b2dd1d617b3b8d2d4d9a3ac8e63960f9452390faf55b7cd200ec60a483b3413",
+    "b8c0194fa0318be4c373d70b116053d1f71bab0c5eabc65ca867e342145cc3d6"
+  ],
+  "receipt_sha256": "297a8476f673b6a8ebe40b82c89105f1d38955eeb80eb5a794b476d9a12835e5"
+}

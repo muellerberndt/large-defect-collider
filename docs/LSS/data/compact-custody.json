@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "completed": 336,
+  "by_board": {
+    "l13": 120,
+    "l202": 216
+  },
+  "certified_receiver_energy": 335,
+  "full_original_returns": 180224,
+  "full_original_shots": 180224,
+  "partial_gateway_controls": 252,
+  "central": [
+    {
+      "id": "l202-observer0-custody-stock-6",
+      "reading": {
+        "stock_swaps": 126,
+        "intercell_swaps": 18,
+        "journal_handoffs": 0,
+        "destination_has_source_receipt": false,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 8192,
+        "terminal_energy": 3.00805664,
+        "energy_interval": [
+          2.95039078,
+          3.06572251
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": null,
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l202-observer0-custody-both-6",
+      "reading": {
+        "stock_swaps": 126,
+        "intercell_swaps": 18,
+        "journal_handoffs": 3,
+        "destination_has_source_receipt": true,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 8192,
+        "terminal_energy": 3.00634766,
+        "energy_interval": [
+          2.94868179,
+          3.06401352
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": {
+          "origin": 1597151114,
+          "setting": "joint projection on the two compact source modes",
+          "outcome": 1,
+          "trial": "l202-observer0-custody-both-6"
+        },
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l202-observer0-custody-measured-code-6",
+      "reading": {
+        "stock_swaps": 126,
+        "intercell_swaps": 18,
+        "journal_handoffs": 3,
+        "destination_has_source_receipt": true,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 4116,
+        "terminal_energy": 2.99060059,
+        "energy_interval": [
+          2.93293472,
+          3.04826645
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": true,
+        "source_receipt": {
+          "origin": 1597151114,
+          "setting": "joint projection on the two compact source modes",
+          "outcome": 1,
+          "trial": "l202-observer0-custody-measured-code-6"
+        },
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l202-observer0-custody-replacement-6",
+      "reading": {
+        "stock_swaps": 126,
+        "intercell_swaps": 18,
+        "journal_handoffs": 0,
+        "destination_has_source_receipt": false,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 2086,
+        "terminal_energy": 2.9942627,
+        "energy_interval": [
+          2.93659683,
+          3.05192856
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": null,
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l202-observer0-custody-wrong-reference-6",
+      "reading": {
+        "stock_swaps": 126,
+        "intercell_swaps": 18,
+        "journal_handoffs": 0,
+        "destination_has_source_receipt": false,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 0,
+        "terminal_energy": 3.00378418,
+        "energy_interval": [
+          2.94611831,
+          3.06145005
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": null,
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l202-observer0-custody-report-only-6",
+      "reading": {
+        "stock_swaps": 0,
+        "intercell_swaps": 0,
+        "journal_handoffs": 3,
+        "destination_has_source_receipt": true,
+        "terminal_charge_hits": 0,
+        "code_hits": 0,
+        "reference_reunion_hits": 0,
+        "terminal_energy": 0,
+        "energy_interval": [
+          0,
+          0.05766587
+        ],
+        "receiver_orientation": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": {
+          "origin": 1597151114,
+          "setting": "joint projection on the two compact source modes",
+          "outcome": 1,
+          "trial": "l202-observer0-custody-report-only-6"
+        },
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l13-observer0-custody-stock-6",
+      "reading": {
+        "stock_swaps": 336,
+        "intercell_swaps": 48,
+        "journal_handoffs": 0,
+        "destination_has_source_receipt": false,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 8192,
+        "terminal_energy": 3.00671387,
+        "energy_interval": [
+          2.949048,
+          3.06437973
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": null,
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l13-observer0-custody-both-6",
+      "reading": {
+        "stock_swaps": 336,
+        "intercell_swaps": 48,
+        "journal_handoffs": 8,
+        "destination_has_source_receipt": true,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 8192,
+        "terminal_energy": 3.00854492,
+        "energy_interval": [
+          2.95087906,
+          3.06621079
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": {
+          "origin": 10,
+          "setting": "joint projection on the two compact source modes",
+          "outcome": 1,
+          "trial": "l13-observer0-custody-both-6"
+        },
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l13-observer0-custody-measured-code-6",
+      "reading": {
+        "stock_swaps": 336,
+        "intercell_swaps": 48,
+        "journal_handoffs": 8,
+        "destination_has_source_receipt": true,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 4107,
+        "terminal_energy": 3.02539063,
+        "energy_interval": [
+          2.96772476,
+          3.08305649
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": true,
+        "source_receipt": {
+          "origin": 10,
+          "setting": "joint projection on the two compact source modes",
+          "outcome": 1,
+          "trial": "l13-observer0-custody-measured-code-6"
+        },
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l13-observer0-custody-replacement-6",
+      "reading": {
+        "stock_swaps": 336,
+        "intercell_swaps": 48,
+        "journal_handoffs": 0,
+        "destination_has_source_receipt": false,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 2062,
+        "terminal_energy": 3.00134277,
+        "energy_interval": [
+          2.94367691,
+          3.05900864
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": null,
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l13-observer0-custody-wrong-reference-6",
+      "reading": {
+        "stock_swaps": 336,
+        "intercell_swaps": 48,
+        "journal_handoffs": 0,
+        "destination_has_source_receipt": false,
+        "terminal_charge_hits": 8192,
+        "code_hits": 8192,
+        "reference_reunion_hits": 0,
+        "terminal_energy": 2.99267578,
+        "energy_interval": [
+          2.93500992,
+          3.05034165
+        ],
+        "receiver_orientation": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": null,
+        "original_archive_mass": null
+      }
+    },
+    {
+      "id": "l13-observer0-custody-report-only-6",
+      "reading": {
+        "stock_swaps": 0,
+        "intercell_swaps": 0,
+        "journal_handoffs": 8,
+        "destination_has_source_receipt": true,
+        "terminal_charge_hits": 0,
+        "code_hits": 0,
+        "reference_reunion_hits": 0,
+        "terminal_energy": 0,
+        "energy_interval": [
+          0,
+          0.05766587
+        ],
+        "receiver_orientation": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "orthogonal_which_stock_record_retained": false,
+        "source_receipt": {
+          "origin": 10,
+          "setting": "joint projection on the two compact source modes",
+          "outcome": 1,
+          "trial": "l13-observer0-custody-report-only-6"
+        },
+        "original_archive_mass": null
+      }
+    }
+  ],
+  "examples": {
+    "original": "l202-observer0-custody-both-6",
+    "report": "l202-observer0-custody-report-only-6",
+    "dephased": "l202-observer0-custody-measured-code-6",
+    "replacement": "l202-observer0-custody-replacement-6",
+    "level13": "l13-observer0-custody-both-6"
+  },
+  "receipt_sha256": "0a58742cd41857a334741b586fa4b61c86f97bb0ebe6854c87763fc9ff899939",
+  "input_sha256": [
+    "9a0eea08f07dd2dbd07b2727707a497c994b189888b3bacc5407f0d4b1c12bda",
+    "b8c0194fa0318be4c373d70b116053d1f71bab0c5eabc65ca867e342145cc3d6"
+  ]
+}

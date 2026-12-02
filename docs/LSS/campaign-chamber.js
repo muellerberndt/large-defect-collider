@@ -39,7 +39,9 @@ function updateArms(graphID){
 function updateCapture(){
   const first=manifest.receipts[0],last=manifest.receipts.at(-1);
   el('capture').textContent=last?fmt(manifest.receipts.length)+' of '+manifest.plannedBlocks+' UTC blocks recorded between '+stamp(first.started)+' and '+stamp(last.completed)+
-    '. Each complete block adds '+fmt(last.totals.trials)+' independent arm/seed preparations. Wall blocks are scheduled '+fmt(manifest.intervalWallMilliseconds/60000)+' minutes apart. Each model trajectory runs '+fmt(manifest.modelSweepsPerTrial)+' sweeps.':'Waiting for the first completed acquisition block.';
+    '. The ledger holds '+fmt(manifest.totals.trials)+' arm and seed preparations. Blocks are scheduled '+fmt(manifest.intervalWallMilliseconds/60000)+' minutes apart. Each model trajectory runs '+fmt(manifest.modelSweepsPerTrial)+' sweeps.':'Waiting for the first completed acquisition block.';
+  if(nativeAudit?.throughBlock&&nativeAudit.blocks?.at(-1)?.sha256===manifest.receipts[nativeAudit.throughBlock-1]?.sha256)
+    el('capture').textContent+=' An independent CPU receiver has verified '+fmt(nativeAudit.matchedSweepSnapshots)+' sweep snapshots through block '+nativeAudit.throughBlock+'.';
 }
 function drawMomentum(){
   if(!lastSeries.length)return;
@@ -61,7 +63,7 @@ function drawMomentum(){
 function displayReceipt(){
   if(!trial||!receipt||!result)return;
   const native=nativeAudit?.blocks.find(b=>b.block===receipt.block&&b.sha256===receipt.sha256);
-  dl(el('receipt'),[['UTC block start',stamp(receipt.started)],['UTC block end',stamp(receipt.completed)],['Preparation seed',trial.seed],['Native sweep clock',fmt(finalSweep)],
+  dl(el('receipt'),[['Booked UTC start',receipt.scheduled],['Observed UTC start',receipt.started],['Start delay in wall seconds',fmt((Date.parse(receipt.started)-Date.parse(receipt.scheduled))/1000)],['Observed UTC completion',receipt.completed],['Preparation seed',trial.seed],['Native sweep clock',fmt(finalSweep)],
     ['Native CPU block comparison',native?fmt(native.matchedSweepSnapshots)+' matching sweep snapshots':'Independent native audit pending'],
     ['Maximum field closure residual',result.maxFieldResidual.toExponential(3)],['Maximum bath closure residual',result.maxBathResidual.toExponential(3)],
     ['Run SHA-256',trial.digest],['Block SHA-256',receipt.sha256],['Prior block',receipt.previousSHA256??'First acquisition'],['Chamber Wasm SHA-256',manifest.engineSHA256]]);

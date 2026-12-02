@@ -40,3 +40,5 @@
 
 .lab-page [hidden]{display:none!important;}
 .view-controls{padding:0 .8rem;margin:.4rem 0;}
+#work-panel .controls label,#work-panel .controls select,#route-panel .controls label,#route-panel .controls select{min-width:0;max-width:100%;}
+#work-phase{accent-color:var(--accent);max-width:100%;}

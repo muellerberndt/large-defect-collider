@@ -4,6 +4,8 @@ Large Defect Collider is a Pragma Research playground for finite experiments on 
 
 [Open the collider run log](https://ldc.floatingpragma.ai/LSS/campaign.html) to replay the complete archive census, paired repair interventions, gas and plasma measurements, spectrometers, recoil controls and Observer 0’s spherical aperture. Each experiment identifies the reader, preparation, units and eligible comparisons. For a local checkout, open `/LSS/campaign.html` from the server below.
 
+The 2 December 2026 campaign covers every released forming source and the eligible two-birth encounters on the captured Level 13 and Level 202 patches. Direct links, operational energy units, simulated detector readings and the counted preparation classes are in the [campaign report](science/COLLIDER_RUN_LOG.md) and [machine-readable run register](docs/LSS/data/collider-run-log.json). Verify the register against every acquisition manifest with `node tools/campaign-register.mjs --verify`.
+
 ## Choose an experiment
 
 - **Native screen replay.** Locate a repair footprint or a station on Level 13 or Level 202. The map draws reciprocal native gateways, identifies mutual enrollment, and lets you inspect the two ports and their receipts. The playback follows formation, the registered outbound booking, the receiving record and the programmed return. Intermediate display positions interpolate between observed stations. The source archive supplies dependency depths and instrument exposure counts.

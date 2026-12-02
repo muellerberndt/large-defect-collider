@@ -29,6 +29,12 @@ async function main(){
   const wasm=(await WebAssembly.instantiate(kernel)).instance.exports;
   if(!opts.all){
     const selected=boundaryTrial(boards[opts.board],native,Number(opts.variant??0),wasm);
+    if(opts.board==='l13'){
+      const bytes=await readFile(join(root,'data/volume-boundary-l13-complete.json')),full=JSON.parse(bytes);
+      if(hash(bytes)!=='80091718d95bb5067ceac5062bb912820b9a193f3dc3eaad58b9bc01cd7978c8'||
+         full.aperture_sha256!==hash(rawA)||full.earlier_cut_sha256!==hash(rawN))throw Error('The Level 13 boundary survey differs from its registered inputs.');
+      selected.crossShardNativeSurvey=full;
+    }
     console.log(JSON.stringify(selected,null,2));return;
   }
   const cases=[];

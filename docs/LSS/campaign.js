@@ -6,7 +6,18 @@ const fmt=new Intl.NumberFormat('en-US');
 function link(route,opts={}){const u=new URL(route,site);for(const [k,v] of Object.entries(opts))u.searchParams.set(k,v);if(q.has('dataBase'))u.searchParams.set('dataBase',base.href);return u.href;}
 const probes='campaign-probes.html',dynamics='campaign-dynamics.html',volume='campaign-volume.html',archive='campaign-archive.html';
 const experimentList=[
+ ['energy','Form a stationary charge from a catalogued repair','campaign-herald.html',{board:'l202',id:4293383343,operation:'source',herald:'true',branch:0,time:16},'Move one original stock inward through a real internal seam. Read the compact-mode detector and weigh the accepted and rejected preparations separately.','One full internal swap · measured local formation'],
  ['energy','Weigh a charge inside one observer','campaign-compact.html',{trial:'l202-4293383343-compact-5-open-compact-a-60'},'Open all available native seams. Compare a stationary charged mode’s independently counted exchange energy and clocked return.','Full echosahedral contacts · 552 measured ports'],
+ ['energy','Weigh the pair written by a strict repair','campaign-compact.html',{trial:'l202-4293383343-birth-5-open-birth-singlet-4'},'Weigh the new weak singlet at its actual forming mouth. Follow both native cells and compare the energy after one endpoint is read.','Matched singlet, measured endpoint and symmetric preparations'],
+ ['energy','Kick the pair at its forming seam','campaign-birth-recoil.html',{trial:'l202-4293383343-birth-kick-singlet-open-0.4-0.25'},'Apply opposite phase impulses. Compare the change in signed gateway current with independent charge arrivals in the receiving native cell.','Phase kick · local recoil response'],
+ ['energy','Push a confined charge','campaign-flat.html',{board:'l202',id:4293383343,field:'up',kind:'balanced'},'Vary the potential from cell to cell. Compare the accumulated relative phase with a receiving-cell charge survey.','Driven compact doublet · free bright-stock control'],
+ ['volume','Resolve two moving sources in a sphere','campaign-volume-pair.html',{board:'l202',epoch:0,second:1},'Acquire their bearings and ranges on the same aperture. Follow the sources through a coincident range and read how a quadrupole can distinguish two compatible skies.','Matched native counters · independent reference lamps'],
+ ['archives','Send the original excitation to Observer 0','campaign-custody.html',{trial:'l202-observer0-custody-both-6'},'Compare receiving the original charged mode with receiving only its journal entry. An untouched reference distinguishes original, inspected and replacement stocks.','Three Level 202 native handoffs · eight on Level 13'],
+ ['energy','Listen to an exceptional native cell','campaign-gaps.html',{station:67108867,line:2,channel:0,port:4},'The three service mouths include two opposite ports. Read two frequency components beating at an interior detector while all three gateway counters stay quiet.','Level 13 · native occupation clocks'],
+ ['volume','Let a forming pair gate two spatial detectors','campaign-volume-coincidence.html',{board:'l202',mode:'strong',variant:0},'Use the two original endpoint signs to enable independent emissions. Compare separately reported single clicks with coincidences that reach the central journal.','Matched near and far windows · native tagged readout'],
+ ['volume','Mark one path with a strict forming pair','campaign-catalogue-marker.html',{board:'l202',turns:6,basis:'ZZ'},'Couple the aperture to a freshly prepared replica of the recorded rank-43 pair. Read the two marker endpoints and compare their common path report.','Source, marker and receiver · two-path measurement'],
+ ['energy','Weigh the returned collision partners','campaign-swap.html',{trial:'l202-s2-coherent-held-chsh-reference',work:'return-both',load:'resonant',wshot:2},'Bring the original remote partners to a calibrated exchange weight. Read whether it rises following the first singlet or symmetric tag.','Tagged stock custody · reversible gap transfer'],
+ ['archives','Read what the three gateways can detect','campaign-mouth.html',{board:'l202',frame:0,prep:'compact-visible-inside'},'Compare the three mouth journals with a new detector inside the native cell. The additional detector can read a component invisible at every gateway.','Held-out local tomography · signed material-port preparations'],
  ['archives','Search every forming source','campaign-index.html',{board:'l202',category:'two_rim'},'Filter the complete per-source intervention records. Open the exact replay of a transported load, hidden repair or separately calibrated recoil probe.','621,942 forming sources · searchable column shards'],
  ['interactions','Bind two charges and collect the work','campaign-capture.html',{trial:'l202-4293383343-capture-d2-pi-4-hold-current-full-0'},'Resolve the energy-lowering component of the native current. The added work receiver stores a gap when the separated pair binds.','Matched fission and fusion · conserved charge and energy'],
  ['energy','Test a relativistic mass assignment','campaign-momentum.html',{trial:'l202-4293383343-momentum-18-exchange-8'},'Compare the momentum phase, oriented current and kinetic frequency of the same stock with a finite mass identity.','Independent impulse and energy comparisons · Dirac controls'],
@@ -48,42 +59,31 @@ function updateList(){
  }
 }
 updateList();byId('filter').onchange=updateList;
-for(const a of document.querySelectorAll('header a'))if(q.has('dataBase'))a.href=link(a.getAttribute('href'));
+for(const a of document.querySelectorAll('header a,.run-reading a[href^="campaign-"]'))if(q.has('dataBase'))a.href=link(a.getAttribute('href'));
 async function json(name){const r=await fetch(new URL(name,base));if(!r.ok)throw Error('Missing '+name);return r.json();}
-const files=[['archive-campaign.json','Complete footprint census','python3 science/archive_campaign.py'],
- ['dynamics-campaign.json','Dynamics campaign','node tools/dynamics-campaign.mjs --help'],
- ['volume-campaign.json','Volume reconstruction campaign','node tools/volume-campaign.mjs --help'],
- ['probe-campaign.json','Spectroscopy, recoil and optical probes','node tools/probe-campaign.mjs --verify'],
- ['guide-campaign.json','Charge and motion','node tools/guide-campaign.mjs --verify'],
- ['plasma-equilibrium.json','Equilibrium and the side gateway','node tools/plasma-equilibrium.mjs --help'],
- ['repair-interventions.json','Single source interventions','python3 science/repair_history_trials.py --help'],
- ['encounter-interventions.json','Paired source interventions','python3 science/encounter_interventions.py --help'],
- ['plasma-calorimetry.json','Finite plasma calorimetry','node tools/plasma-calorimetry.mjs --help'],
- ['exchange-campaign.json','Native material exchange and translation','node tools/exchange-campaign.mjs --verify'],
- ['colour-exchange.json','Three-colour orbital and energy records','node tools/colour-exchange.mjs --verify'],
- ['volume-boundary.json','Fixed volume and surface readout','node tools/volume-boundary.mjs --help'],
- ['thermal-chamber.json','Longitudinal chamber records','node tools/thermal-chamber.mjs --status'],
- ['compact-campaign.json','Compact material modes','node tools/compact-campaign.mjs --verify'],
- ['momentum-campaign.json','Momentum, current and frequency spectra','node tools/momentum-campaign.mjs --verify'],
- ['capture-campaign.json','Resonant capture and release','node tools/capture-campaign.mjs --verify'],
- ['encounter-swap.json','Four-stock encounter acquisition','node tools/encounter-swap.mjs --help'],
- ['volume-interferometer.json','Two-path interferometer','node tools/volume-interferometer.mjs --help']];
-for(const [file,name,cmd] of files){const li=document.createElement('li'),a=document.createElement('a');a.href=new URL(file,base);a.textContent=name;
- const code=document.createElement('code');code.textContent=cmd;li.append(a,' · ',code);byId('repro').append(li);}
+function appendSource(row) {
+ const li=document.createElement('li'), a=document.createElement('a'), code=document.createElement('code');
+ a.href=new URL(row.file,base);a.textContent=row.name;
+ code.textContent=row.producer;
+ li.append(a,' · '+fmt.format(row.configurations)+' · ',code);
+ byId('repro').append(li);
+}
 (async()=>{
- const [ar,dy,vo,pr,gu,eq,supplemental,enc,cal,exchange,colour,boundary,chamber,compact,momentum,capture,swap,interferometer]=await Promise.all(files.map(([name])=>json(name)));
- const counts=Object.values(ar.boards).map(b=>b.census);
- byId('footprint-count').textContent=fmt.format(counts.reduce((a,b)=>a+b.footprints,0));
- const withheld=Object.values(supplemental.boards).reduce((all,b)=>all+b.complete.closed+b.supplemental.closed,0);
- const encounters=Object.values(enc.boards).reduce((sum,b)=>sum+b.all.closed,0);
- byId('intervention-count').textContent=fmt.format(withheld+encounters);
- byId('trial-count').textContent=fmt.format(dy.counts.all+vo.trials+vo.shadowComparisons.trials+vo.orientationComparisons.trials+pr.completed+gu.completed+eq.totals.trajectories+cal.totals.trajectories+exchange.completed+colour.completed+boundary.configurations+chamber.totals.trials+compact.completed+momentum.completed+capture.completed+swap.experiments+interferometer.trials);
- const pairs=ar.boards.l202.charge_twins.both_forming_station_rows;
- for(const twin of [pairs.first,pairs.second]){const a=document.createElement('a');
-   a.href=link('./',{board:'l202',id:twin.component,source:twin.source,observer:twin.receiver,stage:'delivery'});
-   const s=document.createElement('strong');s.textContent='Corrected Z = '+twin.corrected_z;
-   const n=document.createElement('small');n.textContent='Receiver '+twin.receiver;
-   const f=document.createElement('small');f.textContent='Footprint '+twin.component+' ↗';
-   a.append(n,s,f);byId('twins').append(a);}
- byId('status').textContent='Measurement files loaded for Level 13 and Level 202. Each run’s settings can be replayed independently.';
+ const report=await json('collider-run-log.json');
+ byId('footprint-count').textContent=fmt.format(report.archive.total);
+ byId('intervention-count').textContent=fmt.format(report.archive_interventions.configurations);
+ byId('trial-count').textContent=fmt.format(report.instrument_trials.configurations);
+ byId('total').textContent=fmt.format(report.all_completed.configurations)+' completed configurations. Level 202 contributed '+fmt.format(report.all_completed.by_board.l202)+' and Level 13 contributed '+fmt.format(report.all_completed.by_board.l13)+'.';
+ byId('register').href=new URL('collider-run-log.json',base);
+ report.suites.forEach(appendSource);
+ const pairs=report.archive.examples;
+ for(const twin of [pairs.first,pairs.second]){
+  const a=document.createElement('a');
+  a.href=link('./',{board:'l202',id:twin.component,source:twin.source,observer:twin.receiver,stage:'delivery'});
+  const s=document.createElement('strong');s.textContent='Corrected Z = '+twin.corrected_z;
+  const n=document.createElement('small');n.textContent='Receiver '+twin.receiver;
+  const f=document.createElement('small');f.textContent='Footprint '+twin.component+' ↗';
+  a.append(n,s,f);byId('twins').append(a);
+ }
+ byId('status').textContent='Acquisition register loaded. The paced chamber completed '+report.chamber.completed_blocks+' of '+report.chamber.planned_blocks+' blocks.';
 })().catch(e=>byId('status').textContent=e.message);

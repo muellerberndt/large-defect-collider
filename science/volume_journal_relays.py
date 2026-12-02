@@ -57,7 +57,7 @@ def l13_material(rer,cache,paths):
                 (wA>>4,wA&3,wA>>2&3)==(wB>>4,wB>>2&3,wB&3),"Unenrolled or inconsistent edge")
         require(portsA[i]==portsB[3+j] and portsB[j]==portsA[3+i],"Physical mouth chart differs")
         return {"from":a,"to":b,"slots":[i,j],"material_ports":[portsA[i],portsB[j]],"native_rank":ra,"material_words":[wA,wB]}
-    return edge,{"identity_sha256":sha256(cert).hexdigest(),"manifest_sha256":identity["archived_manifest_sha256"],"shards":sources},{str(i):rows[i][1][:3] for i in owners}
+    return edge,{"identity_sha256":sha256(cert).hexdigest(),"manifest_sha256":identity["archived_manifest_sha256"],"shards":sources},{str(i):rows[i][1][:3] for i in owners},rows
 
 
 def validate_path(board,origins,edges,canonical_ingress):
@@ -97,7 +97,7 @@ def run(rer,cache):
             candidates=[[10,11,9,14,2,67108865,67108867,67108864,0],
                         [10,11,9,67108870,67108876,67108865,67108867,67108864,0],
                         [10,13,15,14,2,67108865,67108867,67108864,0]]
-            read,provenance,station_ports=l13_material(rer,cache,candidates)
+            read,provenance,station_ports,_=l13_material(rer,cache,candidates)
             sets=[[read(a,b) for a,b in zip(p,p[1:])] for p in candidates]
             edges=sets[0];alternatives=[validate_path(aperture,origins,es,2) for es in sets[1:]]
         source=edges[0]["from"];ingress=origins[source][1];primary=validate_path(aperture,origins,edges,ingress)

@@ -68,6 +68,7 @@ function show(row,scroll=false){
     measurement('Changed final homes inside radius 2',String(row.changed_final_inside_r2)),
     measurement('Recoil mass',recoil));
   by('open-trial').href=experiment(row);
+  by('open-herald').href=href('campaign-herald.html',{board:by('board').value,...ref(row),source:row.source,catalogue:1,operation:'source',herald:'true',branch:0,time:16});
   by('open-material').href=href('campaign-compact.html',{board:by('board').value,...ref(row),source:row.source,radius:3,prep:'gateway',time:4});
   by('open-native').href=href('./',{board:by('board').value,...ref(row),source:row.source,observer:'source',stage:'formation'});
   by('open-probe').hidden=!(bits&flags.recoil_reference);
@@ -111,3 +112,28 @@ by('key').addEventListener('input',()=>{clearTimeout(typing);typing=setTimeout((
 by('clear').onclick=()=>{for(const k of fields)by(k).value=defaults[k];submit(true);};
 by('previous').onclick=()=>{page--;submit();};by('next').onclick=()=>{page++;submit();};
 submit();
+
+let predictionPacket;
+async function localPrediction(){
+  if(!by('prediction').open)return;
+  try{
+    predictionPacket??=(async()=>{
+      const {sha256}=await import('./digest.js'),u=new URL('formation-predictors.json',base),resp=await fetch(u);
+      if(!resp.ok)throw Error('Cannot read the signature census.');
+      const bytes=await resp.arrayBuffer(),hash=Array.from(new Uint8Array(await sha256(bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+      if(hash!=='d0fa24bc5c09d8885f3876e59d57014a22bdde3814749ad13bfe15a3adca0b2c')throw Error('The signature census differs from the verified release.');
+      by('predictors-data').href=u;return JSON.parse(new TextDecoder().decode(bytes));
+    })();
+    const packet=await predictionPacket,board=by('board').value,key=by('prediction-case').value,block=packet.boards[board],pair=block.witnesses[key];
+    const metric={different_rim_motion:'two_rim_hop',different_bond_work:'two_meter_gain',opposite_site_work:'site_gain',different_motion:'any_signed_hop'}[key];
+    const tier=block.tiers[pair.tier],score=tier.outcomes[metric];
+    by('prediction-source').textContent='Matched birth readings. '+packet.tiers[pair.tier]+'. '+fmt.format(tier.compared_sources)+' complete forming sources had the required meters.';
+    by('prediction-pairs').replaceChildren(...[pair.first,pair.second].map(row=>{
+      const card=tag('article'),a=tag('a','Replay source '+row.source);a.href=href('campaign-archive.html',{board,case:'custom',id:row.component,source:row.source},'trial-title');
+      card.append(a,tag('p','Footprint '+row.component+' · forming rank '+row.rank+' · sign '+signed(row.birth_sign)),tag('p','Held site / bond work difference '+signed(row.held_site_gaps)+' / '+signed(row.held_bond_half_gaps)+' · native signed hops '+(row.positive_hops+row.negative_hops)+' · two-rim hops '+row.two_rim_hops),tag('p','Source port records '+row.source_primary.join(' ')+' · partner port records '+row.partner_primary.join(' ')));return card;
+    }));
+    by('prediction-bound').textContent=fmt.format(score.ambiguous_signature_groups)+' local signatures admitted different outcomes. Any deterministic lookup from these readings must disagree with at least '+fmt.format(score.minimum_disagreements_for_any_deterministic_lookup)+' measured cases in this finite catalogue. Every complete source-and-three-neighbour signature appeared only once on this board, so its predictive value remains untested by repeats.';
+  }catch(e){by('prediction-source').textContent=e.message;predictionPacket=null;}
+}
+by('prediction').addEventListener('toggle',localPrediction);by('prediction-case').addEventListener('change',localPrediction);by('board').addEventListener('change',localPrediction);
+if(location.hash==='#prediction')by('prediction').open=true;

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "independent_energy_columns": 144,
+  "scipy_position_comparisons": 16,
+  "uncut_energy_variance": 1.25,
+  "birth_singlet_exchange_energy": 3.5,
+  "position_marked_exchange_energy": 3,
+  "symmetric_exchange_energy": 2.5,
+  "equal_load_internal_contribution": 2.5,
+  "forming_gateway_singlet_contribution": 1,
+  "inputs_sha256": {
+    "compact-cells.json": "5b2dd1d617b3b8d2d4d9a3ac8e63960f9452390faf55b7cd200ec60a483b3413",
+    "birth-campaign.json": "27f4818c3dc2fab2dea0957ad20866c62c3d73eb9617dde748335480539eb3c7"
+  }
+}

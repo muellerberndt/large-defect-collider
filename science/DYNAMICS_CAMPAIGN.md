@@ -50,6 +50,9 @@ The [finite sector-calorimetry theorem](sector_calorimetry.lean) proves the ener
 
 A sector-stratified entropy estimate allocates each empirically counted energy bin over its exhaustively enumerated same-sector multiplicity. This uses the finite equilibration premise. The shortfall of a sparse empirical bin entropy and any remaining finite-time bias remain visible. The largest terminal-to-sector-equilibrium distance across the complete thermostat scan was 0.00993 total variation. The corresponding held-out Level 202 branched disk at inverse temperature one was below 0.00000014. These model energy and entropy readings operationalize calibrated comparisons for the declared thermostat law. A physical mass or gravity inference would require the corresponding measurements and a connecting theorem on the same particle preparation.
 
+
+The [four-stock encounter](ENCOUNTER_SWAP.md) follows both strict births through native material routes, verifies a heralded remote weak correlation and measures one unit exchange gap on the separately booked work receiver. It compares correct stock delivery, retained path marks, missed native gateways and a parked load on fresh replicas. The [timed thermal chamber](THERMAL_CHAMBER.md) applies staged bath and gateway pulses on two Level 202 patches and replays each register with an independently scheduled CPU receiver.
+
 ## Reproduction
 
 The browser reads the graph, Rust/Wasm and gzip ledger checksums before rerunning the selected seed. The sample history signature rounds finite floating readings to eight decimal places for cross-platform equality. Underlying observer readings retain their precision. All simulations run without a backend.

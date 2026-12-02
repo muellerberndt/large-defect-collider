@@ -3,7 +3,7 @@ import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {createHash} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
-import {prepareSwap,acquireSwap,sourceAt,stats,sumCounts,modes,unpackReceipt,tagInformation} from '../docs/LSS/encounter-swap-core.js';
+import {prepareSwap,acquireSwap,sourceAt,stats,sumCounts,modes,unpackReceipt,tagInformation,verifyWorkLaw} from '../docs/LSS/encounter-swap-core.js';
 const {values}=parseArgs({options:{help:{type:'boolean'},trial:{type:'string'},verify:{type:'boolean'},shots:{type:'boolean'}}});
 const base=new URL('../docs/LSS/data/',import.meta.url),moduleURL=new URL('../docs/LSS/engine/encounter-swap.wasm',import.meta.url);
 const digest=b=>createHash('sha256').update(b).digest('hex'),raw=x=>Buffer.from(JSON.stringify(x)+'\n'),check=(x,msg)=>{if(!x)throw Error(msg);};
@@ -23,7 +23,10 @@ async function main(){
   check(calibration.sourceSHA256===digest(s),'Analyzer calibration and facing source roster have different provenance.');
   const routeBytes=await readFile(new URL('encounter-swap-routes.json',base)),route=JSON.parse(routeBytes);
   check(route.sourceSHA256===digest(s),'Material routing assay has different source provenance.');
-  const hashes={routeSHA256:digest(routeBytes),engineSHA256:digest(w),sourceSHA256:digest(s),operatorSHA256:digest(o),analyzerSHA256:digest(instrumentBytes)};
+  const workBytes=await readFile(new URL('encounter-swap-work.json',base)),work=JSON.parse(workBytes);
+  check(work.sourceSHA256===digest(s)&&work.operatorSHA256===digest(o),'Downstream work assay has different source or exchange provenance.');
+  verifyWorkLaw(arms,work);
+  const hashes={workSHA256:digest(workBytes),routeSHA256:digest(routeBytes),engineSHA256:digest(w),sourceSHA256:digest(s),operatorSHA256:digest(o),analyzerSHA256:digest(instrumentBytes)};
   if(values.trial){
     const board=values.trial.split('-')[0],release=JSON.parse(await readFile(new URL('encounter-swap.json',base))),ref=release.ledgers[board];
     check(Object.entries(hashes).every(([k,v])=>release[k]===v),'The archived instrument inputs differ from this release.');

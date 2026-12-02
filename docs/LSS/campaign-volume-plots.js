@@ -119,7 +119,7 @@ export function screenPlot(canvas,model,{mode,frame,cut,station,metric,field,sha
   return at;
 }
 
-export function volumePlot(canvas,{mode,frame,result,cut,metric,placement,truth,yaw,pitch,shadow,orientation}) {
+export function volumePlot(canvas,{mode,frame,result,cut,metric,placement,truth,yaw,pitch,shadow,orientation,pair}) {
   const {ctx,width,height}=context(canvas);
   const radius=Math.min(width,height)*.405,cx=width/2,cy=height/2;
   const cos=Math.cos(yaw),sin=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
@@ -140,6 +140,26 @@ export function volumePlot(canvas,{mode,frame,result,cut,metric,placement,truth,
     path(ctx,pts,'#203b28',1);
   }
   const center=project([0,0,0]);dot(ctx,center,3,mint);
+  if(mode==='paired'){
+    if(!pair)return;
+    if(pair.showSources)for(const [j,s] of pair.sources.entries()){
+      const where=project(scale(s.direction,s.range/10));dot(ctx,where,6.5,null,amber);
+      label(ctx,where,'prepared '+(j+1),amber,7,13);
+    }
+    const result=pair.result;if(!result)return;
+    if(!result.solutions){
+      for(const r of [result.near,result.far])dot(ctx,[cx,cy],radius*r.value/10,null,'#476a50');
+      if(pair.discriminated){ctx.fillStyle='#a5f8b6';ctx.textAlign='center';ctx.fillText('Quadrupole distinguishes the two booked skies',cx,height-8);ctx.textAlign='left';}
+      return;
+    }
+    for(const [i,v] of result.solutions.entries()){
+      const colour=i?'#93d9e1':mint,point=project(scale(v.direction,v.range.value/10));
+      path(ctx,[center,point],colour,1,[2,4]);path(ctx,[project(scale(v.direction,v.range.bounds[0]/10)),project(scale(v.direction,v.range.bounds[1]/10))],colour,4);
+      ring(ctx,project,v.direction,v.range.value/10,Math.min(90,v.halfAngle)*Math.PI/180,colour);
+      dot(ctx,point,4.1,colour);label(ctx,point,result.plane?'ray '+(i+1):i?'far':'near',colour,9,-6);
+    }
+    return;
+  }
   if (mode==='archive'||mode==='field') {
     label(ctx,center,'O₀',mint,6,-7);
     ctx.fillStyle='#9eb2a2';ctx.textAlign='center';ctx.fillText(mode==='field'?'Both arms return the same central journal':'Bearing and range unmeasured',cx,height-10);ctx.textAlign='left';

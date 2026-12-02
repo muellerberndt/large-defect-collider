@@ -42,6 +42,9 @@ export class MaterialLoopView {
     segment(this.points[a],this.points[b],changed?'#bf8e67':outer?'#76ad83':'#36543f',changed?2.2:outer?1.8:.8);
    }else segment(this.points[a],this.points[b],i>=this.graph.ring?'#c89a66':'#7bc58e',i>=this.graph.ring?1.8:2.25);
   });
+  if(this.active&&this.active.every(i=>this.points[i])){
+   const [a,b]=this.active;segment(this.points[a],this.points[b],this.activeInk||'#aeffbd',4);
+  }
   this.points.forEach((p,i)=>{
    const value=this.weights[i]||0;
    ctx.beginPath();ctx.arc(p[0],p[1],(this.graph.style==='cell'?1.2:2.5)+10*Math.sqrt(Math.min(1,value)),0,2*Math.PI);

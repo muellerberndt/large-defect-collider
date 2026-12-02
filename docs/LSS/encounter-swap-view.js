@@ -31,6 +31,7 @@ export class SwapView {
   read(display){this.display=display;this.camera.request();}
   draw(c){
     if(!this.g||!this.display)return;
+    if(this.display.kind==="return-work"){this.drawWork(c);return;}
     const {cells,links,src,geometry,size,bound}=this.g,{stage,shot,chosen,remoteRoutes,remoteSigns,parked}=this.display;
     const ctx=c.ctx,project=c.projector(.42/bound);
     this.centers=cells.map(n=>project(n.tangent));this.radiusPx=Math.min(c.width,c.height)*.42*c.zoom*size/bound;
@@ -70,4 +71,40 @@ export class SwapView {
       ctx.fillStyle='#f2d18f';ctx.font='12px monospace';ctx.fillText(shot.branchLabel,(u[0]+v[0])/2,(u[1]+v[1])/2-11);
     }
   }
+  drawWork(c){
+    const {cells,links,src,geometry,size,bound}=this.g,{stage,actions,high,work,remaining,first,chosen}=this.display;
+    const {ctx}=c,project=c.projector(.42/bound),ports=cells.map(n=>projectedMaterialPorts(n,geometry,size,project));
+    this.centers=cells.map(n=>project(n.tangent));this.radiusPx=Math.min(c.width,c.height)*.42*c.zoom*size/bound;
+    const link=(a,b,col,w)=>{ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();};
+    const dot=(p,color,r)=>{ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();};
+    const label=(p,s,color='#e5efe6',shift=0)=>{ctx.font='600 12px monospace';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(s,p[0],p[1]+shift);};
+    for(const [j,[a,b,g,h]] of links.entries()){
+      const returning=j!==1&&actions[j===0?0:1]==='return',bright=j===1?stage>=4:stage===1&&returning;
+      link(ports[a][g[1]],ports[b][h[1]],bright?(j===1?'#ffcf8e':'#9fffb6'):'#4c6854',bright?3.2:1.3);
+    }
+    for(const i of cells.map((_,j)=>j).sort((a,b)=>this.centers[a][2]-this.centers[b][2])){
+      const ps=ports[i];for(const [a,b] of internalSeams)link(ps[a],ps[b],'#2c4834',.9);
+      for(const face of icosahedron.faces){
+        const [a,b,d]=face.map(p=>ps[p]);if((b[0]-a[0])*(d[1]-a[1])-(d[0]-a[0])*(b[1]-a[1])>=0)continue;
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();
+        ctx.fillStyle='#14291a';ctx.fill();ctx.strokeStyle='#57795e';ctx.lineWidth=1;ctx.stroke();
+      }
+      label(this.centers[i],['A′','A','B','B′'][i]);
+      if(i===chosen){ctx.strokeStyle='#dac692';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(...this.centers[i].slice(0,2),this.radiusPx+4,0,2*Math.PI);ctx.stroke();}
+    }
+    for(let side=0;side<2;side++){
+      const f=side?2:1,r=side?3:0,route=side?src.routeB:src.routeA,
+        origin=side?src.gateB[1][1]:src.gateA[1][1],action=actions[side],remote=stage===0||action!=='return',
+        terminal=stage>=3?2:Math.max(0,stage-1),location=remote?ports[r][origin]:ports[f][route[terminal]];
+      if(action!=='park'&&stage>=2)for(let j=1;j<=terminal;j++)link(ports[f][route[j-1]],ports[f][route[j]],action==='miss'?'#beb5a5':'#98eeb0',2.8);
+      dot(location,'#9ceeb2',4.5);
+      if(action==='miss'&&stage>=1)dot(ports[f][route[terminal]],'#c7bfb2',3.8);
+      if(action==='park'||stage===0)dot(ports[f][route[2]],'#e7c288',3.8);
+    }
+    const pos=links[1],a=ports[1][pos[2][1]],b=ports[2][pos[3][1]],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    if(stage===0)label(mid,first===1?'first 1':first===0?'first 0':'parked','#efc98d',-10);
+    if(stage===4)label(mid,'E '+high,'#efc98d',-10);
+    if(stage===5)label(mid,'E '+remaining+' · W +'+work,'#efc98d',-10);
+  }
+
 }
