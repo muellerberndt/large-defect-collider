@@ -31,6 +31,14 @@ function render(){
   const text=by('filter').value.trim(),available=experiments.filter(e=>searchMatches(e,text)),groups=new Map();
   for(const e of available){const group=e.group==='herald-replication'?'Herald replication':e.category;
     if(!groups.has(group))groups.set(group,[]);groups.get(group).push(e);}
+  const studies=by('mario-poneder'),terms=text.toLowerCase().split(/\s+/);
+  for(const study of studies.querySelectorAll('article')){
+    const words=(studies.querySelector('h2').textContent+' '+study.textContent).toLowerCase();
+    study.hidden=!terms.every(term=>words.includes(term));
+    study.style.display=study.hidden?'none':'';
+  }
+  const studyCount=studies.querySelectorAll('article:not([hidden])').length;
+  studies.hidden=!studyCount;
   const nodes=[];
   for(const [name,records] of groups){
     const replicas=name==='Herald replication',section=element(replicas?'details':'section',null,'group');
@@ -38,8 +46,8 @@ function render(){
     section.append(element(replicas?'summary':'h2',replicas?name+' · '+records.length:name));
     records.forEach(e=>section.append(article(e)));nodes.push(section);
   }
-  by('entries').replaceChildren(...nodes);by('count').textContent=available.length+' searchable replays';
-  if(!nodes.length)by('entries').append(element('p','No matching observations.','empty'));
+  by('entries').replaceChildren(...nodes);by('count').textContent=available.length+' searchable replays · '+studyCount+' research entries';
+  if(!nodes.length&&!studyCount)by('entries').append(element('p','No matching observations.','empty'));
 }
 function reveal(){const target=document.getElementById(location.hash.slice(1));if(target){const group=target.closest('details');if(group)group.open=true;target.scrollIntoView();}}
 by('filter').oninput=render;render();requestAnimationFrame(reveal);addEventListener('hashchange',reveal);
