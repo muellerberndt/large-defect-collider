@@ -7,6 +7,12 @@ function link(route,opts={}){const u=new URL(route,site);for(const [k,v] of Obje
 const probes='campaign-probes.html',dynamics='campaign-dynamics.html',volume='campaign-volume.html',archive='campaign-archive.html';
 const experimentList=[
  ['archives','Withhold a strict write',archive,{},'Follow the two changed loads through subsequent gateway appointments and compare the repairs, work and settled records.','Complete catalogues · paired interventions'],
+ ['volume','Measure a fixed-volume boundary','campaign-volume-boundary.html',{board:'l202',radius:2,loops:1},'Withhold the only stock-changing service in a ten-observer ball. Compare the complete regional word, the separate work receivers and a tangential survey.','Level 202 rank 43 · fixed-volume chart controls'],
+ ['interactions','Monitor a bath change','campaign-chamber.html',{trial:'l202-bypass-wall-pulse-b1-r1',sweep:333},'Follow the same preparation across a timed intervention. Measure charge order, seam crossings and energy exchange after the side gate closes.','Successive acquisition blocks · durable receipts'],
+ ['energy','Weigh a bound pair','campaign-exchange.html',{trial:'l202-4293383343-exchange-ring-paired-9-6'},'Compare the joint clock and contact energy against two independently weighed stocks at the same total translation phase.','Eighteen surveyed material ports · closed coherent exchange'],
+ ['energy','Kick one fixed charge','campaign-exchange.html',{trial:'l202-4293383343-exchange-ring-single-1-3'},'Read the translation phase and current separately. The same single charge has a uniform preparation with zero exchange frequency.','Original stocks · opposed momentum settings'],
+ ['interactions','Test three-colour binding','campaign-colour.html',{trial:'l202-4293383343-colour-exchange-18-singlet-packed-3'},'Exchange three distinct colours on the surveyed material loop and compare all occupied triples with the free orbital prediction.','Antisymmetric singlet · symmetric control'],
+ ['archives','Inspect fixed outer journals',archive,{board:'l202',case:'fixed:identical_remote_motion'},'Change a central formation and read every entry at two fixed remote groups. Both entire journals can agree even while an interior load moves.','Complete remote journals · matched schedules'],
  ['archives','Follow a signed load difference',archive,{board:'l202',case:'rim:two_rims_follow'},'Compare two enclosing gateway surveys before and after the signed discrepancy moves to its next native observer.','Independent boundary currents · unchanged partner'],
  ['energy','Read a plasma thermometer','campaign-calorimetry.html',{trial:'l202-disk-heat-b100-r193'},'Infer the bath setting from held-out field energies and compare fluctuation and finite heat-capacity readings.','Accessible sectors · independent terminal spectra'],
  ['archives','Change both sides of an encounter',archive,{board:'l202',case:'enc:activated_contact',arm:'2'},'Withhold each forming write separately, then withhold both. Read whether the same later contact stays quiet or books a strict repair.','Four matched schedules · two forming sources'],
@@ -46,17 +52,21 @@ const files=[['archive-campaign.json','Complete footprint census','python3 scien
  ['plasma-equilibrium.json','Equilibrium and the side gateway','node tools/plasma-equilibrium.mjs --help'],
  ['repair-interventions.json','Single source interventions','python3 science/repair_history_trials.py --help'],
  ['encounter-interventions.json','Paired source interventions','python3 science/encounter_interventions.py --help'],
- ['plasma-calorimetry.json','Finite plasma calorimetry','node tools/plasma-calorimetry.mjs --help']];
+ ['plasma-calorimetry.json','Finite plasma calorimetry','node tools/plasma-calorimetry.mjs --help'],
+ ['exchange-campaign.json','Native material exchange and translation','node tools/exchange-campaign.mjs --verify'],
+ ['colour-exchange.json','Three-colour orbital and energy records','node tools/colour-exchange.mjs --verify'],
+ ['volume-boundary.json','Fixed volume and surface readout','node tools/volume-boundary.mjs --help'],
+ ['thermal-chamber.json','Longitudinal chamber records','node tools/thermal-chamber.mjs --status']];
 for(const [file,name,cmd] of files){const li=document.createElement('li'),a=document.createElement('a');a.href=new URL(file,base);a.textContent=name;
  const code=document.createElement('code');code.textContent=cmd;li.append(a,' · ',code);byId('repro').append(li);}
 (async()=>{
- const [ar,dy,vo,pr,gu,eq,supplemental,enc,cal]=await Promise.all(files.map(([name])=>json(name)));
+ const [ar,dy,vo,pr,gu,eq,supplemental,enc,cal,exchange,colour,boundary,chamber]=await Promise.all(files.map(([name])=>json(name)));
  const counts=Object.values(ar.boards).map(b=>b.census);
  byId('footprint-count').textContent=fmt.format(counts.reduce((a,b)=>a+b.footprints,0));
  const withheld=Object.values(supplemental.boards).reduce((all,b)=>all+b.complete.closed+b.supplemental.closed,0);
  const encounters=Object.values(enc.boards).reduce((sum,b)=>sum+b.all.closed,0);
  byId('intervention-count').textContent=fmt.format(withheld+encounters);
- byId('trial-count').textContent=fmt.format(dy.counts.all+vo.trials+vo.shadowComparisons.trials+vo.orientationComparisons.trials+pr.completed+gu.completed+eq.totals.trajectories+cal.totals.trajectories);
+ byId('trial-count').textContent=fmt.format(dy.counts.all+vo.trials+vo.shadowComparisons.trials+vo.orientationComparisons.trials+pr.completed+gu.completed+eq.totals.trajectories+cal.totals.trajectories+exchange.completed+colour.completed+boundary.configurations+chamber.totals.trials);
  const pairs=ar.boards.l202.charge_twins.both_forming_station_rows;
  for(const twin of [pairs.first,pairs.second]){const a=document.createElement('a');
    a.href=link('./',{board:'l202',id:twin.component,source:twin.source,observer:twin.receiver,stage:'delivery'});

@@ -92,3 +92,41 @@ export function drawEnclosure(canvas,measurement,selected,rim,trajectory) {
     g.fillStyle=fill;g.font='bold 13px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(p.sign>0?'+':'−',...at);
   }
 }
+
+export function fixedShellJournals(wiring,trial) {
+  const measured=measureEnclosure(wiring,trial.events,Infinity),nodes=measured.nodes;
+  const revised=new Map(),final=new Map(trial.settled_observers.map(p=>[p.station,p.withheld]));
+  for(const e of trial.events)for(const [i,a] of [e.a,e.b].entries()){
+    const slot=i===0?e.slot_a:e.slot_b;
+    revised.set(key(a,slot),[e.rank,['withheld','quiet','strict'].indexOf(e.control_service),e.control_incoming[i],e.control_incoming[1-i]]);
+  }
+  function word(node,s,arm) {
+    const rank=node.service_ranks[s],raw=node.service_receipts[s];
+    if(rank==null||raw==null)return null;
+    return arm===1&&revised.has(key(node.offset,s))?revised.get(key(node.offset,s)):[rank,1+(raw>>4),raw&3,(raw>>2)&3];
+  }
+  let previous=new Set([trial.source]);const result=[];
+  for(let radius=1;radius<=3;radius++) {
+    const rim=measured.readRim(trial.source,radius);
+    const shell=[...rim.inner].filter(p=>!previous.has(p)).sort((a,b)=>a-b);previous=rim.inner;
+    const crossing=[[],[]],journal=[[],[]];let complete=rim.complete,shellComplete=complete;
+    for(const e of [...rim.gateways].sort((x,y)=>x.a-y.a||x.slot_a-y.slot_a)){
+      const a=nodes.get(e.a),b=nodes.get(e.b);
+      for(const arm of [0,1])crossing[arm].push([e.a,e.slot_a,e.b,e.slot_b,Number(a.neighbors[e.slot_a].enrolled),
+        Number(b.neighbors[e.slot_b].enrolled),word(a,e.slot_a,arm),word(b,e.slot_b,arm)]);
+    }
+    for(const station of shell){
+      const n=nodes.get(station);
+      if(!n||n.neighbors.some(g=>!g.verified||!nodes.has(g.offset)||(g.enrolled&&g.peer_enrolled&&(g.service_rank==null||g.service_receipt==null))))shellComplete=false;
+      if(!n)continue;
+      for(const arm of [0,1])journal[arm].push([n.offset,n.native_flags,n.initial_load,arm===0?n.settled_load:final.get(n.offset)??n.settled_load,
+        n.neighbors.map(g=>g.offset),[0,1,2].map(s=>word(n,s,arm))]);
+    }
+    const differs=(p,q)=>JSON.stringify(p)!==JSON.stringify(q);
+    const changedShell=journal[0].filter((p,i)=>differs(p,journal[1][i])).length;
+    const changedCrossings=crossing[0].filter((p,i)=>differs(p,crossing[1][i])).length;
+    result.push({radius,complete,shellComplete,crossing,journal,changedShell,changedCrossings,
+                 inside:trial.settled_observers.filter(p=>rim.inner.has(p.station)),local:rim.local});
+  }
+  return result;
+}

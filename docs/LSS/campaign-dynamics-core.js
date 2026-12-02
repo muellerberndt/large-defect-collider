@@ -1,3 +1,4 @@
+import {sha256} from './digest.js';
 // Observer protocols shared by the static replay and the command-line campaign.
 import {bondKey,createEngine} from './engine/engine.js';
 import {endpointWork,thermalStrands} from './campaign-strand-instruments.js';
@@ -30,7 +31,7 @@ function rounded(value) {
 export async function historyDigest(records) {
   // Only the signature is rounded. The actual browser and CLI readings retain full precision.
   const raw=new TextEncoder().encode(JSON.stringify(rounded(records)));
-  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',raw));
+  const digest=new Uint8Array(await sha256(raw));
   return [...digest].map(n=>n.toString(16).padStart(2,'0')).join('');
 }
 

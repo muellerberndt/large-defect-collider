@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {withholdFormation} from '../docs/LSS/archived-repair.js';
-import {measureEnclosure} from '../docs/LSS/enclosing-current.js';
+import {measureEnclosure,fixedShellJournals} from '../docs/LSS/enclosing-current.js';
 import {wiringWindow} from '../docs/LSS/wiring-data.js';
 import {screenPoint} from '../docs/LSS/replay-data.js';
 
@@ -11,8 +11,9 @@ const files=async name=>JSON.parse(await readFile(new URL(name,assets),'utf8'));
 const wasm=await WebAssembly.instantiate(await readFile(new URL('../docs/LSS/engine/lss.wasm',import.meta.url)));
 const singles=await files('repair-interventions.json'),encounters=await files('encounter-interventions.json');
 const rims=await files('enclosing-currents.json');
+const fixed=await files('fixed-apertures.json');
 const options={base:new URL('native-wiring/',assets),load:async url=>new Response(await readFile(new URL(url)))};
-let comparisons=0,perimeters=0;
+let comparisons=0,perimeters=0,fullShells=0;
 
 function normalized(events) {
   return events.map(e=>{
@@ -53,6 +54,19 @@ for(const board of ['l13','l202']){
       }
     }
   }
+  for(const c of Object.values(fixed.boards[board].cases)){
+    const chart=await wiringWindow({board,center:screenPoint(board,c.source),radius:32},options);
+    const trial=await withholdFormation(board,{source_offset:c.source,partner_offset:c.partner,formation_rank:c.formation_rank},wasm.instance.exports,options);
+    const measurements=fixedShellJournals(chart,trial);
+    for(const r of c.fixed_apertures){
+      const m=measurements[r.radius-1];
+      assert.deepEqual(m.crossing,r.crossing_records);
+      assert.deepEqual(m.journal,r.shell_records);
+      assert.equal(m.changedShell,r.changed_shell_reporters);
+      assert.equal(m.changedCrossings,r.changed_crossing_words);fullShells++;
+    }
+  }
 }
 console.log(comparisons+' native histories agree in headless Rust and the on-demand browser reader, including complete and boundary preparations.');
 console.log(perimeters+' independently reconstructed perimeter domains, absolute current sums and signed load readings agree in Rust, Python and the browser engine.');
+console.log(fullShells+' complete fixed shell and crossing journals agree byte-for-byte with the independent forward-schedule oracle.');

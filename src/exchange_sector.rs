@@ -225,6 +225,29 @@ pub extern "C" fn exchange_return(imag: i32) -> f64 {
             .sum()
     })
 }
+/// Ramsey overlap with an independently commanded cyclic permutation of the
+/// ring material ports. Side ports are stationary during this comparison.
+#[no_mangle]
+pub extern "C" fn exchange_translation(imag: i32) -> f64 {
+    G.with(|v| {
+        let g = v.borrow();
+        let mask = (1u32 << g.ring) - 1;
+        g.labels
+            .iter()
+            .zip(&g.state)
+            .map(|(&bits, a)| {
+                let primary = bits & mask;
+                let rotated = (bits & !mask) | ((primary << 1) & mask) | (primary >> (g.ring - 1));
+                let b = g.state[g.labels.binary_search(&rotated).unwrap()];
+                if imag != 0 {
+                    b.re * a.im - b.im * a.re
+                } else {
+                    b.re * a.re + b.im * a.im
+                }
+            })
+            .sum()
+    })
+}
 #[no_mangle]
 pub extern "C" fn exchange_at(site: usize) -> f64 {
     G.with(|v| {
@@ -259,6 +282,18 @@ pub extern "C" fn exchange_adjacent() -> f64 {
 #[no_mangle]
 pub extern "C" fn exchange_norm() -> f64 {
     G.with(|v| v.borrow().state.iter().map(|a| a.abs2()).sum())
+}
+#[no_mangle]
+pub extern "C" fn exchange_basis_count() -> usize {
+    G.with(|v| v.borrow().labels.len())
+}
+#[no_mangle]
+pub extern "C" fn exchange_basis_mask(i: usize) -> u32 {
+    G.with(|v| v.borrow().labels.get(i).copied().unwrap_or(0))
+}
+#[no_mangle]
+pub extern "C" fn exchange_basis_weight(i: usize) -> f64 {
+    G.with(|v| v.borrow().state.get(i).map_or(f64::NAN, |z| z.abs2()))
 }
 #[cfg(test)]
 mod tests {

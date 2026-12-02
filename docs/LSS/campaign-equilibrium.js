@@ -1,3 +1,5 @@
+import {sha256} from './digest.js';
+import {NativeThermalView} from './native-thermal-view.js';
 import {enumerateGraph,prepareReplay,simulate,metricKeys} from './campaign-equilibrium-core.js';
 import {historyDigest} from './campaign-dynamics-core.js';
 
@@ -7,7 +9,7 @@ if(!data.pathname.endsWith('/'))data.pathname+='/';
 const graphNames={cycle:'Six-station cycle',disk:'Ten-station branched disk',bypass:'Cycle with one side gate'};
 const metricNames={diagnosticEnergy:'Surveyed field energy',oppositeEdges:'Adjacent opposite signs',likeEdges:'Adjacent equal signs',meanUnlikeDistance:'Mean unlike distance, gateways'};
 const number=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}),fmt=x=>number.format(x);
-let report,ledger,module,trial,patch,phase,run,group,cohort,at=0,reader=0,positions=[],timer,generation=0;
+let report,ledger,module,trial,patch,phase,run,group,cohort,at=0,reader=0,timer,generation=0;
 function add(tag,text){const node=document.createElement(tag);node.textContent=text;return node;}
 function reading(dl,rows){
   dl.replaceChildren(...rows.map(([name,value])=>{const pair=add('div','');pair.append(add('dt',name),add('dd',String(value)));return pair;}));
@@ -25,7 +27,7 @@ async function fetchBytes(url){
   const response=await fetch(url);if(!response.ok)throw Error(response.status+' reading '+url.pathname);return response.arrayBuffer();
 }
 async function verified(url,expected){
-  const bytes=await fetchBytes(url),hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  const bytes=await fetchBytes(url),hash=new Uint8Array(await sha256(bytes));
   if([...hash].map(x=>x.toString(16).padStart(2,'0')).join('')!==expected)throw Error('Released checksum differs for '+url.pathname);
   return bytes;
 }
@@ -44,26 +46,8 @@ function surface(target) {
   const ctx=target.getContext('2d');ctx.scale(scale,scale);
   return {ctx,w:box.width,h:box.height};
 }
-function drawGraph(){
-  if(!run)return;
-  const {ctx,w,h}=surface(canvas),frame=run.frames[at];
-  const xy=patch.nodes.map(n=>[n.x+n.y*.5,-Math.sqrt(3)*n.y*.5]);
-  const xs=xy.map(v=>v[0]),ys=xy.map(v=>v[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  const k=Math.min((w-58)/Math.max(1,x1-x0),(h-55)/Math.max(1,y1-y0));
-  positions=xy.map(([x,y])=>[(x-(x0+x1)*.5)*k+w*.5,(y-(y0+y1)*.5)*k+h*.5]);
-  ctx.lineWidth=2;
-  for(const [i,j] of phase.edgeIndices){
-    const [a,b]=[patch.nodes[i].offset,patch.nodes[j].offset],side=patch.side!=null&&[a,b].includes(patch.side);
-    ctx.strokeStyle=side?'#e3b56a':'#47624b';ctx.beginPath();ctx.moveTo(...positions[i]);ctx.lineTo(...positions[j]);ctx.stroke();
-  }
-  ctx.font='600 15px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
-  patch.nodes.forEach((node,i)=>{
-    const [x,y]=positions[i],q=frame.word[i];ctx.beginPath();ctx.arc(x,y,q?12:6,0,2*Math.PI);
-    ctx.fillStyle=q>0?'#9cebb2':q<0?'#a5c5e5':'#49684f';ctx.fill();
-    if(q){ctx.fillStyle='#07140c';ctx.fillText(q>0?'+':'−',x,y+.6);}
-    if(i===reader){ctx.strokeStyle='#f0ce89';ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,16,0,2*Math.PI);ctx.stroke();}
-  });
-}
+const screen=new NativeThermalView(canvas,i=>{reader=i;el('station').value=i;render();});
+function drawGraph(){if(run)screen.read(run.frames[at].word,reader);}
 function drawHistogram(){
   if(!group||!cohort)return;
   const {ctx,w,h}=surface(el('spectrum'));
@@ -152,23 +136,18 @@ async function replay(id,sweep=0){
   const replayed=simulate(engine,localPhase,selected.mode,selected.seed,selected.sweeps,true);
   if(await historyDigest(replayed.journal)!==selected.digest)throw Error('Native replay journal differs from the release.');
   if(revision!==generation)return;
+  await screen.load(graph,info.sha256,data);if(revision!==generation)return;
   patch=graph;phase=localPhase;trial=selected;run=replayed;
   group=report.groups.find(g=>g.graph===trial.graph&&g.mode===trial.mode&&g.pairs===trial.pairs);
   at=Math.max(0,Math.min(trial.sweeps,Number.parseInt(sweep)||0));reader=Math.max(0,graph.nodes.findIndex(n=>n.offset===graph.center));
   el('station').replaceChildren(...graph.nodes.map((n,i)=>option(n.offset+(n.offset===graph.side?' · side station':''),i)));
   el('station').value=reader;el('timeline').max=trial.sweeps;el('experiment').hidden=false;
   el('graph-name').textContent=graphLabel(info);el('graph-size').textContent=graph.nodes.length+' stations · '+graph.edges.length+' native gateways';
-  el('legend').textContent='Green + and blue − show the signed station readings. '+(graph.side!=null?'Gold marks the archived side gate. ':'')+'Select a station to inspect its gateway ports.';
+  el('legend').textContent='Green + and blue − show the signed station readings. '+(graph.side!=null?'Gold marks the archived side gate. ':'')+'Drag to rotate the native icosahedra or select one to inspect its material ports.';
   menus(id);comparison();render();history.replaceState(null,'',link(id,at));
   showStatus('Reproduced the released journal across '+trial.sweeps+' sweeps.');
 }
 function fail(error){showStatus(error.message,true);}
-canvas.addEventListener('click',ev=>{
-  if(!positions.length)return;
-  const box=canvas.getBoundingClientRect(),x=ev.clientX-box.left,y=ev.clientY-box.top;
-  const distances=positions.map(([a,b])=>(x-a)**2+(y-b)**2);reader=distances.indexOf(Math.min(...distances));
-  el('station').value=reader;render();
-});
 el('station').onchange=()=>{reader=Number(el('station').value);render();};
 el('timeline').oninput=()=>{stop();at=Number(el('timeline').value);render();};
 el('previous').onclick=()=>{stop();at=Math.max(0,at-1);render();};

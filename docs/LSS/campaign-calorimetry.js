@@ -1,3 +1,5 @@
+import {sha256} from './digest.js';
+import {NativeThermalView} from './native-thermal-view.js';
 import {enumerateGraph,prepareReplay,simulate} from './campaign-equilibrium-core.js';
 import {historyDigest} from './campaign-dynamics-core.js';
 import {canonical} from './campaign-calorimetry-core.js';
@@ -9,7 +11,7 @@ const words={cycle:'Six-station cycle',bypass:'Cycle with a side gate',disk:'Ten
 const fmt=x=>x==null?'Unresolved':new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(x);
 const ci=x=>x?.length?x.map(fmt).join(' to '):'Unresolved';
 const graphName=g=>'Level '+g.board.slice(1)+' · '+words[g.shape];
-let report,rows,module,chosen,group,graph,phase,run,reader=0,at=0,positions=[],timer,serial=0;
+let report,rows,module,chosen,group,graph,phase,run,reader=0,at=0,timer,serial=0;
 function tag(name,text){const node=document.createElement(name);node.textContent=text;return node;}
 function pair(dl,items){dl.replaceChildren(...items.map(([k,v])=>{const row=tag('div','');row.append(tag('dt',k),tag('dd',v));return row;}));}
 function table(headers,rows){
@@ -22,7 +24,7 @@ async function read(url){
   const res=await fetch(url);if(!res.ok)throw Error('HTTP '+res.status+' reading '+url.pathname);return res.arrayBuffer();
 }
 async function verify(url,digest){
-  const bytes=await read(url),hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  const bytes=await read(url),hash=new Uint8Array(await sha256(bytes));
   if([...hash].map(k=>k.toString(16).padStart(2,'0')).join('')!==digest)throw Error('Checksum mismatch for '+url.pathname);return bytes;
 }
 function status(message,error=false){el('status').textContent=message;el('status').dataset.error=error;}
@@ -39,25 +41,8 @@ function renderCanvas(c){
   c.width=Math.round(box.width*dpr);c.height=Math.round(box.height*dpr);
   const ctx=c.getContext('2d');ctx.scale(dpr,dpr);return {ctx,w:box.width,h:box.height};
 }
-function drawGraph(){
-  if(!run)return;
-  const {ctx,w,h}=renderCanvas(canvas),q=run.frames[at].word;
-  const points=graph.nodes.map(n=>[n.x+n.y*.5,-Math.sqrt(3)*n.y*.5]);
-  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
-  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-  const scale=Math.min((w-50)/Math.max(1,x1-x0),(h-50)/Math.max(1,y1-y0));
-  positions=points.map(([x,y])=>[(x-(x1+x0)/2)*scale+w/2,(y-(y1+y0)/2)*scale+h/2]);
-  for(const [i,j] of phase.edgeIndices){
-    ctx.strokeStyle=graph.side!=null&&[graph.nodes[i].offset,graph.nodes[j].offset].includes(graph.side)?'#dbbb79':'#4a6650';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(...positions[i]);ctx.lineTo(...positions[j]);ctx.stroke();
-  }
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 15px monospace';
-  for(const [i,[x,y]] of positions.entries()){
-    const signed=q[i];ctx.beginPath();ctx.arc(x,y,signed?12:5,0,2*Math.PI);ctx.fillStyle=signed>0?'#abedb8':signed<0?'#b1cce4':'#526f57';ctx.fill();
-    if(signed){ctx.fillStyle='#08140c';ctx.fillText(signed>0?'+':'−',x,y+.5);}
-    if(i===reader){ctx.strokeStyle='#efd18b';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,16,0,2*Math.PI);ctx.stroke();}
-  }
-}
+const screen=new NativeThermalView(canvas,i=>{reader=i;el('station').value=i;render();});
+function drawGraph(){if(run)screen.read(run.frames[at].word,reader);}
 function drawThermometer(){
   if(!chosen||!group)return;
   const {ctx,w,h}=renderCanvas(el('thermometer'));
@@ -123,7 +108,7 @@ async function replay(id,sweep=0){
   const native=enumerateGraph(fixture,2),engine=await prepareReplay(fixture,module);
   const trace=simulate(engine,native,'plasma',entry.seed,entry.sweeps,true,entry.beta);
   if(await historyDigest(trace.journal)!==entry.digest)throw Error('Thermometer history differs from the release.');
-  if(version!==serial)return;chosen=entry;graph=fixture;phase=native;run=trace;
+  if(version!==serial)return;await screen.load(fixture,info.sha256,data);if(version!==serial)return;chosen=entry;graph=fixture;phase=native;run=trace;
   group=report.groups.find(g=>g.graph===entry.graph&&g.beta===entry.beta&&g.cohort===entry.cohort);
   at=Math.max(0,Math.min(entry.sweeps,Number.parseInt(sweep)||0));reader=Math.max(0,graph.nodes.findIndex(n=>n.offset===graph.center));
   el('station').replaceChildren(...graph.nodes.map((n,i)=>new Option(String(n.offset),i)));el('station').value=reader;
@@ -135,10 +120,6 @@ function fail(err){status(err.message,true);}
 for(const field of [picker.graph,picker.beta])field.onchange=()=>menu(null);
 picker.onsubmit=e=>{e.preventDefault();replay(picker.trial.value).catch(fail);};
 el('station').onchange=()=>{reader=Number(el('station').value);render();};
-canvas.onclick=e=>{
-  const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top,d=positions.map(([a,b])=>(a-x)**2+(b-y)**2);
-  if(d.length){reader=d.indexOf(Math.min(...d));el('station').value=reader;render();}
-};
 el('timeline').oninput=()=>{stop();at=Number(el('timeline').value);render();};
 el('previous').onclick=()=>{stop();at=Math.max(0,at-1);render();};el('next').onclick=()=>{stop();at=Math.min(chosen.sweeps,at+1);render();};
 el('run').onclick=()=>{if(timer){stop();return;}if(at===chosen.sweeps)at=0;el('run').textContent='Pause';

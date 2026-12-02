@@ -26,8 +26,9 @@ async function unpack(url, reference) {
   }
   if (reference) {
     if (bytes.length !== reference.expanded) fail('Incomplete measurement file. Reload to retry.',502);
-    if (self.crypto?.subtle) {
-      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    {
+      if (!self.crypto?.subtle && !self.sha256) importScripts('vendor/js-sha256.js');
+      const digest = new Uint8Array(self.crypto?.subtle ? await crypto.subtle.digest('SHA-256',bytes) : self.sha256.arrayBuffer(bytes));
       const hex = Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('');
       if (hex !== reference.sha256) fail('Measurement digest mismatch.',502);
     }

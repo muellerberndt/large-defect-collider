@@ -14,3 +14,7 @@ rustc --edition=2021 --test src/exchange_sector.rs -o target/exchange-sector-tes
 target/exchange-sector-tests
 rustc --edition=2021 --crate-type cdylib --target wasm32-unknown-unknown \
   -C opt-level=s -C panic=abort -C strip=symbols src/exchange_sector.rs -o docs/LSS/engine/exchange.wasm
+rustc --edition=2021 --test src/colour_sector.rs -o target/colour-sector-tests
+target/colour-sector-tests
+rustc --edition=2021 --crate-type cdylib --target wasm32-unknown-unknown \
+  -C opt-level=s -C panic=abort -C strip=symbols src/colour_sector.rs -o docs/LSS/engine/colour.wasm

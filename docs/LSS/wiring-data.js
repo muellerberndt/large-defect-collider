@@ -1,3 +1,4 @@
+import {sha256} from './digest.js';
 // Native slot order, service decisions and receipt words come from the archived
 // station. Screen chart arithmetic only reconstructs an address for the cell.
 const DEFAULT = new URL('./data/native-wiring/', import.meta.url);
@@ -50,8 +51,8 @@ async function loadTile(root,board,spec,byteLength,signal,load) {
   if (!resp.ok) throw new Error('Native wiring tile unavailable (HTTP '+resp.status+').');
   let raw=new Uint8Array(await resp.arrayBuffer());
   const compressed=raw[0]===31 && raw[1]===139;
-  if (globalThis.crypto?.subtle) {
-    const digest=await crypto.subtle.digest('SHA-256',raw);
+  {
+    const digest=await sha256(raw);
     const hex=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
     if (hex!==spec[compressed?3:4]) throw new Error('Native wiring tile digest differs from the release.');
   }
@@ -120,7 +121,7 @@ export async function wiringWindow(query, {base,signal,load=fetch}={}) {
       const offset=stationAt(depth,x,y);
       if (offset==null) throw new Error('Stored station lies outside the native ancestor chart.');
       const visible=x>=x0 && x<=x1 && y>=y0 && y<=y1;
-      const node={offset,x,y,z,coverage:flags&64?'core':'halo',enrollment_mask:flags&7,
+      const node={offset,x,y,z,coverage:flags&64?'core':'halo',enrollment_mask:flags&7,native_flags:flags,
                   initial_load:bytes[cells+k]&3,settled_load:bytes[cells+k]>>2,
                   slot_directions:bytes[2*cells+k],service_ranks:[],service_receipts:[],neighbors:[],visible};
       for(let s=0;s<3;s++) {

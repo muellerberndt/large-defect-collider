@@ -1,3 +1,4 @@
+import {sha256} from './digest.js';
 import {configureGraph,runProbe,trialMenu} from './probe-instruments.js';
 const el=id=>document.getElementById(id);
 const page=new URL(location.href),query=page.searchParams,site=new URL('./',location.href);
@@ -210,8 +211,7 @@ async function show(selected){
   history.replaceState(null,'',el('permalink').href);
   el('command').textContent='node tools/probe-campaign.mjs --trial '+cfg.id+' --detail';
   el('loading').hidden=true;el('bench').hidden=false;paintGraph();paintMeters();
-  if(!globalThis.crypto?.subtle){el('validation').textContent='Executed locally · digest check requires a secure connection';return;}
-  const actual=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(result.reading))));
+  const actual=hex(await sha256(new TextEncoder().encode(JSON.stringify(result.reading))));
   if(id!==generation)return;
   const ordinal=indices.get(cfg.id),expected=hex(hashes.slice(32*ordinal,32*(ordinal+1)));
   el('validation').textContent=actual===expected?'Local replay matches the campaign receipt · '+actual.slice(0,12):'Replay differs from the published receipt';

@@ -1,3 +1,4 @@
+import {sha256} from './digest.js';
 import {guideTrial,guideMenu} from './guide-meter.js';
 const el=id=>document.getElementById(id),base=new URL('./',location.href),cfgParams=new URLSearchParams(location.search);
 const dataBase=new URL(cfgParams.get('dataBase')||'data/',base);
@@ -65,8 +66,7 @@ async function select(c){
  el('paired').href=link('campaign-guide.html',{trial:cfg.id.replace(/-(separate|weak)$/,'-'+(cfg.register==='weak'?'separate':'weak'))});
  el('share').href=link('campaign-guide.html',{trial:cfg.id});history.replaceState(null,'',el('share').href);
  el('experiment').hidden=false;makeTable();plot();
- if(!crypto.subtle){el('status').textContent='Executed locally · digest check requires a secure connection';return;}
- const actual=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(r))));
+ const actual=new Uint8Array(await sha256(new TextEncoder().encode(JSON.stringify(r))));
  if(i!==generation)return;
  const start=lookup.get(c.id)*32,bytes=new Uint8Array(hashes,start,32);
  el('status').textContent=actual.every((v,i)=>v===bytes[i])?'Local spectrum and current replay match the campaign receipt.':'The local readings differ from the campaign receipt.';

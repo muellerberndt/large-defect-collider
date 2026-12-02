@@ -1,3 +1,4 @@
+import {sha256} from './digest.js';
 import {programs,guideLength,frameCount,caseKey,identify,mount,runVolumeCase,decode,shadowTrial,orientationTrial} from './campaign-volume-engine.js';
 import {screenPlot,volumePlot} from './campaign-volume-plots.js';
 
@@ -361,8 +362,7 @@ async function asset(name,base=dataBase()) {
   return res.arrayBuffer();
 }
 async function checked(data,expected,name){
-  if(!window.crypto.subtle)return;
-  const result=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+  const result=new Uint8Array(await sha256(data));
   const hex=Array.from(result,b=>b.toString(16).padStart(2,'0')).join('');
   if(hex!==expected)throw Error('The '+name+' differs from the registered volume campaign.');
 }

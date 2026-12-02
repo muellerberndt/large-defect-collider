@@ -36,6 +36,18 @@ Adding one side station with one archived gateway gives four native hops as a sh
 
 Regional symbol entropy in the dynamics runs describes what one uniformly sampled interior station reports. Ensemble configuration entropy describes a distribution across complete joined signed occupation words. Counting distinct words in a finite seed block gives a biased plug-in estimate on sparse supports. The release also reports model entropy, sample cross-entropy and independent terminal standard errors. These estimands differ from a thermodynamic entropy or gravitational source assigned to an archived particle.
 
+The analytic detailed-balance figures above use the continuous uniform acceptance law. The Rust sampler compares a discrete midpoint from a 32-bit uniform draw. The release separately tabulates its detailed-balance residual and a conservative finite-time total-variation bound on this rounding effect. The formal cyclic-order result covers every finite history on an arbitrary loop. The concrete seven-station theorem checks a four-hop pass and verifies that none of the 30 branch-empty alternating initial words can reach grouped order in three hops. [Verified finite theorem](cyclic_passing.lean)
+
+## 13,440 sector-aware calorimeter histories
+
+Five archived native graphs each received seven independently selected thermostat settings and 384 seeded two-pair preparations per setting. The fixed native terminal sweep is 1,024. The acquisition recorded 55,050,240 proposals and 11,858,072 accepted hops. Another 80 passive-dye controls matched every occupied address, proposal outcome and accepted hop of the charged zero-inverse-temperature arm across 81,920 control sweeps.
+
+The terminal energy bin, native bin multiplicity and recorded transport class supply a thermometer. A class with fixed initial weight keeps that weight across the scan. For every class, its partition function is the complete sum of degeneracy times Boltzmann weight over its rational field energies. Its mean energy decreases with inverse temperature with derivative equal to minus its within-class variance. The conditional maximum-likelihood temperature uses only measured terminal energies, calibrated field units and the accessible class weights. Unrestricted fits are published separately. The conditional profile intervals use the asymptotic one-parameter 95% likelihood threshold. The release exposes the independently evolved finite-time distribution and Rust sampler rounding bound for every thermostat cohort.
+
+The held-out Level 202 branched disk at imposed inverse temperature one gave a terminal-energy estimate of 1.0725, with 95% profile interval 0.8683 to 1.2886. The local field fluctuation meter gave heat capacity 0.4686 and the finite equilibrium predicted 0.4809. In a separately imposed two-arm perturbation, inverse temperatures 0.75 and 1.25 gave heat capacity 0.6094, with paired bootstrap 95% interval 0.4062 to 0.8125. The corresponding predicted secant is 0.4866. The wider interval 0.5 to 1.5 gave entropy change divided by energy change of 0.9567 inverse gaps, with 95% interval 0.7666 to 1.1383. The predicted secant was 0.9296. The ten-station disk has one communicating class. On the closed Level 202 cycle, fitting the two recorded cyclic classes gave inverse temperature 1.070 versus 0.456 for the unrestricted fit that ignores them. [Replay the held-out disk thermometer](../docs/LSS/campaign-calorimetry.html?trial=l202-disk-heat-b100-r193&sweep=1024)
+
+A sector-stratified entropy estimate allocates each empirically counted energy bin over its exhaustively enumerated same-sector multiplicity. This uses the finite equilibration premise. The shortfall of a sparse empirical bin entropy and any remaining finite-time bias remain visible. The largest terminal-to-sector-equilibrium distance across the complete thermostat scan was 0.00993 total variation. The corresponding held-out Level 202 branched disk at inverse temperature one was below 0.00000014. These model energy and entropy readings operationalize calibrated comparisons for the declared thermostat law. A physical mass or gravity inference would require the corresponding measurements and a connecting theorem on the same particle preparation.
+
 ## Reproduction
 
 The browser reads the graph, Rust/Wasm and gzip ledger checksums before rerunning the selected seed. The sample history signature rounds finite floating readings to eight decimal places for cross-platform equality. Underlying observer readings retain their precision. All simulations run without a backend.
@@ -45,8 +57,9 @@ The browser reads the graph, Rust/Wasm and gzip ledger checksums before rerunnin
 node verify.mjs docs/LSS/engine/lss.wasm docs/LSS/data/propagation-patches.json docs/LSS/data/collision-laws.json
 node tools/dynamics-campaign.mjs --verify
 node tools/plasma-equilibrium.mjs --verify
+node tools/plasma-calorimetry.mjs --verify
 node tools/dynamics-campaign.mjs --trial l202-p01-thermal-mobile-a50-r2 --frames
 node tools/plasma-equilibrium.mjs --trial l202-bypass-plasma-p2-r193 --frames
 ```
 
-Full ledgers, SHA-256 hashes, graph fixtures and cohort outputs are in the shipped [dynamics release](../docs/LSS/data/dynamics-campaign.json) and [finite plasma release](../docs/LSS/data/plasma-equilibrium.json).
+Full ledgers, SHA-256 hashes, graph fixtures and cohort outputs are in the shipped [dynamics release](../docs/LSS/data/dynamics-campaign.json) [finite plasma release](../docs/LSS/data/plasma-equilibrium.json) and [sector calorimetry release](../docs/LSS/data/plasma-calorimetry.json).

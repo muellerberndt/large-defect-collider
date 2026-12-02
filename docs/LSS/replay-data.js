@@ -1,3 +1,4 @@
+import {sha256} from './digest.js';
 // Query native, content-addressed spatial tiles. No application server is required.
 const DEFAULT = new URL('./data/screen-replay/', import.meta.url);
 const depths = {l13: 10, l202: 16};
@@ -69,7 +70,7 @@ async function manifestFor(root, signal, load) {
 }
 
 async function digest(bytes) {
-  const buf = await crypto.subtle.digest('SHA-256', bytes);
+  const buf = await sha256(bytes);
   return Array.from(new Uint8Array(buf), v => v.toString(16).padStart(2, '0')).join('');
 }
 
@@ -87,7 +88,7 @@ async function readTile(root, board, spec, signal, load) {
   // Static hosts can supply the gzipped file as media or transparently decode
   // Content-Encoding. Both bytestrings have registered digests in the manifest.
   const gzipped = bytes[0] === 31 && bytes[1] === 139;
-  if (globalThis.crypto?.subtle && await digest(bytes) !== spec[gzipped ? 3 : 4])
+  if (await digest(bytes) !== spec[gzipped ? 3 : 4])
     throw new Error('Spatial tile digest differs from the release manifest.');
   if (gzipped) {
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));

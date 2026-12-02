@@ -1,14 +1,14 @@
 import {screenPoint,replayWindow} from './replay-data.js';
 import {wiringWindow} from './wiring-data.js';
 import {withholdFormation} from './archived-repair.js';
-import {measureEnclosure,drawEnclosure} from './enclosing-current.js';
+import {measureEnclosure,drawEnclosure,fixedShellJournals} from './enclosing-current.js';
 
 const el=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat('en-US');
 const q=new URLSearchParams(location.search);
 const data=new URL(q.get('dataBase')||'./data/',location.href);
 if(!data.pathname.endsWith('/'))data.pathname+='/';
-let archive, trials, pairs, rims, kernel, board='l202', sample, caseKey, cut=1, observer, wiring, request, timer;
+let archive, trials, pairs, rims, fixed, kernel, board='l202', sample, caseKey, cut=1, observer, wiring, request, timer,fixedReadings;
 let lookup,custom,customRows;
 const names={
   two_replacements:'One archived repair → two replacement repairs',
@@ -31,6 +31,12 @@ const rimNames={
   rematched_closure:'The two signed contrasts close',
   longest_signed_route:'Longest signed route',
   boundary_read:'Rim reading near the reporting boundary'
+};
+const fixedNames={
+  identical_remote_motion:'Interior motion, identical remote journals',
+  identical_remote_work:'Changed repair work, identical remote journals',
+  quiet_shell_distinguishes:'Quiet words distinguish the preparations',
+  visible_crossing:'A signed current crosses a fixed rim'
 };
 function words(n){return fmt.format(n);}
 function signed(n){return (n>0?'+':'')+n;}
@@ -168,6 +174,15 @@ function findings() {
     a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();showCase('rim:'+key,null).then(()=>el('rim-heading').scrollIntoView({block:'start'})).catch(fail);};
     el('rim-links').append(a);
   }
+  const f=fixed.boards[board],fc=f.complete;
+  metrics('fixed-metrics',[[words(fc.all_three_domains_complete),'complete preparations with all three fixed shells'],[words(fc.identical_radius_two_and_three_shell_journals),'identical full radius-two and radius-three journals'],[words(fc.identical_remote_shells_with_interior_motion),'unseen interior motions'],[words(fc.identical_remote_shells_with_changed_site_gain),'distinct site payouts with identical remote journals']]);
+  el('fixed-links').replaceChildren();
+  for(const key of Object.keys(fixedNames))if(f.cases[key]){
+    const a=make('a',fixedNames[key]);const u=new URL(location.href);
+    u.searchParams.set('board',board);u.searchParams.set('case','fixed:'+key);u.searchParams.delete('cut');u.searchParams.delete('arm');u.hash='fixed-aperture';a.href=u;
+    a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();showCase('fixed:'+key,null).then(()=>el('fixed-heading').scrollIntoView({block:'start'})).catch(fail);};
+    el('fixed-links').append(a);
+  }
   const en=el('entropy-table');en.replaceChildren();
   for(const v of s.settled_histogram_response)tableRow(en,[v.delta_load_counts.map(signed).join(' / '),v.entropy_delta_bits_per_station.toExponential(5),words(v.histories)]);
   rankChart(a.rank_occupancy);
@@ -296,6 +311,23 @@ function renderRims() {
   el('rim-readout').textContent=caption;
   drawEnclosure(canvas,mr,at?.station,active,route.length?route:[sample.source,sample.partner]);
 }
+function showFixed() {
+  const t=el('fixed-journal');t.replaceChildren();el('fixed-interior').textContent='';el('fixed-work').textContent='';
+  if(!fixedReadings){el('fixed-reading').textContent=caseKey?.startsWith('enc:')?'Select a single formation to inspect its fixed reporter shells.':'Loading fixed native shell journals…';el('fixed-station').replaceChildren();return;}
+  const radius=Number(el('fixed-radius').value),r=fixedReadings[radius-1],old=el('fixed-station').value;
+  const list=r.journal[0].map(p=>p[0]);el('fixed-station').replaceChildren(...list.map(p=>new Option(String(p),String(p))));
+  const diff=r.journal[0].findIndex((row,i)=>JSON.stringify(row)!==JSON.stringify(r.journal[1][i]));
+  const which=list.includes(Number(old))?list.indexOf(Number(old)):Math.max(0,diff);
+  el('fixed-station').value=String(list[which]);
+  const a=r.journal[0][which],b=r.journal[1][which];
+  if(!r.shellComplete||!a||!b){el('fixed-reading').textContent='The displayed native chart has incomplete coverage of this shell.';return;}
+  el('fixed-reading').textContent=words(r.changedShell)+' of '+words(list.length)+' complete reporter journals differ at fixed radius '+radius+'. '+words(r.changedCrossings)+' crossing-gateway records differ. Reporter '+a[0]+' started with sharp load '+a[2]+' in both arms and settled at '+a[3]+' / '+b[3]+'.';
+  const word=w=>w?'Rank '+w[0]+' · '+['held','quiet','strict'][w[1]]+' · own '+w[2]+', facing '+w[3]:'No enrolled appointment';
+  for(let s=0;s<3;s++)tableRow(t,[s,a[4][s]??'Exterior',word(a[5][s]),word(b[5][s])]);
+  el('fixed-interior').textContent=r.inside.length?'Different settled home readings inside this fixed shell (archived → held) · '+r.inside.map(p=>p.station+' ('+p.archived+' → '+p.withheld+')').join(', ')+'.':'All settled home readings inside this shell agree across arms.';
+  const m=sample.readings;
+  el('fixed-work').textContent='Across the matched schedule, held minus archived site work was '+signed(m.added_strict-m.removed_strict)+' gaps and bond work was '+signed(m.bond_work_delta_half_gaps)+' half-gaps.';
+}
 function oneArm(title,text){const p=make('p');p.append(make('strong',title),document.createTextNode(text));return p;}
 function step(updateURL=true) {
   const e=stageEvent(),r=sample.readings;
@@ -339,9 +371,9 @@ async function showCase(key,initial=1) {
   const signal=request.signal;
   caseKey=key;
   el('wire-status').textContent='Loading the selected native formation…';
-  sample=null;wiring=null;
+  sample=null;wiring=null;fixedReadings=null;showFixed();
   for(const item of ['play','back','forward','cut','prior-rim','next-rim','station','focus-current'])el(item).disabled=true;
-  const isPair=key.startsWith('enc:'),isRim=key.startsWith('rim:');
+  const isPair=key.startsWith('enc:'),isRim=key.startsWith('rim:'),isFixed=key.startsWith('fixed:');
   el('arm-choice').hidden=!isPair;
   if(isPair) {
     const pair=pairs.boards[board].cases[key.slice(4)];
@@ -356,11 +388,11 @@ async function showCase(key,initial=1) {
     el('seed-link').textContent='Open the original two-birth encounter';
     el('seed-link').href=replayURL({encounter:pair.encounter_index},'collisions');
   } else {
-    if(isRim){
-      const r=rims.boards[board].cases[key.slice(4)];
+    if(isRim||isFixed){
+      const r=isRim?rims.boards[board].cases[key.slice(4)]:fixed.boards[board].cases[key.slice(6)];
       const fresh=await withholdFormation(board,{source_offset:r.source,partner_offset:r.partner,formation_rank:r.formation_rank},kernel,{base:asset('native-wiring/'),signal});
       if(signal.aborted)return;
-      sample={...fresh,component:r.component??null,station:r.station??null,rimReference:r};
+      sample={...fresh,component:r.component??null,station:r.station??null,rimReference:isRim?r:null,fixedReference:isFixed?r:null};
       if(initial==null){
         let goal=r.cuts.at(-1)?.rank;
         if(key==='rim:two_rims_follow'||key==='rim:one_rim_follows'){
@@ -401,7 +433,15 @@ async function showCase(key,initial=1) {
       const w=observed.get(Math.min(event.a,event.b)+'/'+Math.max(event.a,event.b));
       if(!w||w.service_rank!==event.rank||(w.a===event.a?w.receipt_a:w.receipt_b)!==event.native_receipts[0])throw Error('Archived case disagrees with the current native wiring release.');
     }
-    wiring=native;el('wire-status').textContent='Displayed links use the archived native gateway chart. Both arms were checked with the collider’s shared Rust service rule.';step(false);
+    wiring=native;
+    if(!isPair){
+      fixedReadings=fixedShellJournals(wiring,sample);
+      if(isFixed)for(let j=0;j<3;j++){
+        const live=fixedReadings[j],stored=sample.fixedReference.fixed_apertures[j];
+        if(JSON.stringify(live.journal)!==JSON.stringify(stored.shell_records)||JSON.stringify(live.crossing)!==JSON.stringify(stored.crossing_records))throw Error('Browser shell journals disagree with the full forward finite preparation.');
+      }
+    }
+    showFixed();el('wire-status').textContent='Displayed links use the archived native gateway chart. Both arms were checked with the collider’s shared Rust service rule.';step(false);
   }catch(err){if(!signal.aborted)el('wire-status').textContent='Only the stored case gateways could be drawn. '+err.message;}
 }
 function selectBoard(value,initial=false) {
@@ -416,10 +456,12 @@ function selectBoard(value,initial=false) {
   }
   const rimGroup=make('optgroup');rimGroup.label='Enclosing signed currents';
   for(const key of Object.keys(rimNames))if(rims.boards[board].cases[key]){options.push('rim:'+key);rimGroup.append(new Option(rimNames[key],'rim:'+key));}
-  el('trial').replaceChildren(single,group,rimGroup);el('trial').disabled=false;
+  const fixedGroup=make('optgroup');fixedGroup.label='Fixed native observer shells';
+  for(const key of Object.keys(fixedNames))if(fixed.boards[board].cases[key]){options.push('fixed:'+key);fixedGroup.append(new Option(fixedNames[key],'fixed:'+key));}
+  el('trial').replaceChildren(single,group,rimGroup,fixedGroup);el('trial').disabled=false;
   el('pair-arm').value=initial&&['0','1','2'].includes(q.get('arm'))?q.get('arm'):'2';
   const key=initial&&options.includes(q.get('case'))?q.get('case'):options[0];
-  const cut=initial&&/^\d+$/.test(q.get('cut')||'')?Number(q.get('cut')):key.startsWith('rim:')?null:1;
+  const cut=initial&&/^\d+$/.test(q.get('cut')||'')?Number(q.get('cut')):key.startsWith('rim:')||key.startsWith('fixed:')?null:1;
   findings();
   if(initial&&q.get('case')==='custom'&&(q.has('id')||q.has('station'))){
     const kind=q.has('id')?'component_id':'station_offset';
@@ -467,7 +509,8 @@ function advance(direction) {
   step();if(cut===sample.events.length+1)pause();
 }
 el('board').addEventListener('change',e=>selectBoard(e.target.value));
-el('trial').addEventListener('change',e=>{lookup?.abort();showCase(e.target.value,e.target.value.startsWith('rim:')?null:1).catch(fail);});
+el('trial').addEventListener('change',e=>{lookup?.abort();showCase(e.target.value,e.target.value.startsWith('rim:')||e.target.value.startsWith('fixed:')?null:1).catch(fail);});
+el('fixed-radius').addEventListener('change',()=>{el('fixed-station').value='';showFixed();});el('fixed-station').addEventListener('change',showFixed);
 el('polarity').addEventListener('change',renderRims);el('radius').addEventListener('change',renderRims);
 el('custom-form').addEventListener('submit',e=>{e.preventDefault();runCustom(null).catch(()=>{});});
 el('custom-source').addEventListener('change',e=>runCustom(e.target.value,1,true).catch(()=>{}));
@@ -485,11 +528,12 @@ el('play').addEventListener('click',()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 new ResizeObserver(()=>{drawPlot(el('archived-plot'),false);drawPlot(el('intervention-plot'),true);renderRims();}).observe(el('archived-plot'));
 try {
-  const results=await Promise.all([loadJSON(asset('archive-campaign.json')),loadJSON(asset('repair-interventions.json')),loadJSON(asset('encounter-interventions.json')),loadJSON(asset('enclosing-currents.json')),
+  const results=await Promise.all([loadJSON(asset('archive-campaign.json')),loadJSON(asset('repair-interventions.json')),loadJSON(asset('encounter-interventions.json')),loadJSON(asset('enclosing-currents.json')),loadJSON(asset('fixed-apertures.json')),
     fetch(new URL('engine/lss.wasm',import.meta.url)).then(async r=>{if(!r.ok)throw Error('Collider WebAssembly kernel unavailable.');return WebAssembly.instantiate(await r.arrayBuffer());})]);
-  [archive,trials,pairs,rims]=results;kernel=results[4].instance.exports;
+  [archive,trials,pairs,rims,fixed]=results;kernel=results[5].instance.exports;
   el('download-archive').href=asset('archive-campaign.json');el('download-trials').href=asset('repair-interventions.json');
   el('download-pairs').href=asset('encounter-interventions.json');
   el('download-rims').href=asset('enclosing-currents.json');
+  el('download-fixed').href=asset('fixed-apertures.json');
   selectBoard(q.get('board')==='l13'?'l13':'l202',true);el('status').textContent='';
 }catch(error){fail(error);}

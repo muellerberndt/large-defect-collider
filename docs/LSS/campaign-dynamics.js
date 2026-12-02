@@ -1,3 +1,4 @@
+import {sha256} from './digest.js';
 import {instrument,runTrial,historyDigest,ensembleModes,strandModes,jointOutcomes} from './campaign-dynamics-core.js';
 import {bondKey} from './engine/engine.js';
 
@@ -35,7 +36,7 @@ async function get(url){
 }
 async function verified(url,digest){
   const bytes=await(await get(url)).arrayBuffer();
-  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  const hash=new Uint8Array(await sha256(bytes));
   if([...hash].map(x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error('Input checksum differs from the campaign.');
   return bytes;
 }

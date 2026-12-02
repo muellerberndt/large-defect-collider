@@ -12,8 +12,8 @@ for(const face of icosahedron.faces) {
   }
 }
 export const materialNeighbors=internalNeighbors.map(n=>[...n].sort((a,b)=>a-b));
-const internalSeams=materialNeighbors.flatMap((neighbors,a)=>neighbors.filter(b=>a<b).map(b=>[a,b]));
-function projectedMaterialPorts(node,geometry,cellRadius,project) {
+export const internalSeams=materialNeighbors.flatMap((neighbors,a)=>neighbors.filter(b=>a<b).map(b=>[a,b]));
+export function projectedMaterialPorts(node,geometry,cellRadius,project) {
   // Same tangent frame convention as the native carrier port chart.
   const normal=node.world;
   const right=unit(cross(Math.abs(normal[2])>.9?[1,0,0]:[0,0,1],normal));
@@ -34,7 +34,7 @@ const mesh=[0,1,2,3,4].map((depth)=>{
   }
   return faces;
 });
-class Camera {
+export class Camera {
   constructor(canvas,paint,pick) {
     this.canvas=canvas;this.paint=paint;this.pick=pick;this.zoom=1;
     this.ctx=canvas.getContext('2d');this.front([0,0,1]);

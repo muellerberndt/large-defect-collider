@@ -1,3 +1,4 @@
+import {sha256} from './digest.js';
 // The release encodes the three actual material mouth labels at each archived
 // address. Every triple was compared with the published native port table.
 const dataFolder = new URL('./data/', import.meta.url);
@@ -44,8 +45,8 @@ export async function loadMaterialPortChart(board, {base = dataFolder, signal, l
     const response = await load(path, {signal});
     if (!response.ok) throw new Error('The archived material port chart is unavailable.');
     const bytes = await response.arrayBuffer();
-    if (globalThis.crypto?.subtle) {
-      const checksum = await crypto.subtle.digest('SHA-256', bytes);
+    {
+      const checksum = await sha256(bytes);
       const hex = Array.from(new Uint8Array(checksum), b => b.toString(16).padStart(2, '0')).join('');
       if (hex !== releaseDigest) throw new Error('Material port chart differs from the verified release.');
     }

@@ -2,7 +2,7 @@
 // receipts on geodesic rims. Bin simultaneous independent comparisons by rank.
 #[allow(dead_code)]
 #[path = "repair-history.rs"]
-mod history;
+pub(crate) mod history;
 use history::{Archive, Change, Trial, MISSING, STRIDE};
 use std::collections::HashMap;
 use std::env;
@@ -14,13 +14,13 @@ type Book = HashMap<(u32,u32),i32>;
 
 fn current(own:u8,strict:bool)->i32 {if strict {i32::from(own)-1} else {0}}
 
-struct Rim {
-    region:Vec<u32>,
-    edges:Vec<(u32,usize,u32,usize)>,
-    complete:bool,
+pub(crate) struct Rim {
+    pub(crate) region:Vec<u32>,
+    pub(crate) edges:Vec<(u32,usize,u32,usize)>,
+    pub(crate) complete:bool,
 }
 impl Rim {
-    fn measure_geometry(ar:&Archive,center:u32,radius:usize)->Self {
+    pub(crate) fn measure_geometry(ar:&Archive,center:u32,radius:usize)->Self {
         let mut region=vec![center];
         let mut complete=true;
         let mut first=0;
