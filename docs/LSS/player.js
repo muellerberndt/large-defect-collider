@@ -270,6 +270,7 @@ function search(){
   by('find').removeAttribute('aria-activedescendant');
 }
 function choose(e){
+  if(e.standalone){location.assign(scientificLink(e));return;}
   closeSearch();by('find').value='';by('find').blur();history.pushState(null,'',replayLink(e.id));open(e);
 }
 by('find').addEventListener('focus',search);by('find').addEventListener('input',search);
@@ -316,6 +317,7 @@ async function readInstrument(e,signal) {
   return data;
 }
 async function open(e){
+  if(e?.standalone){location.replace(scientificLink(e));return;}
   controller?.abort();const own=controller=new AbortController();stop();screen=null;volume=null;progress=0;
   trackLookup?.abort();selectedTrack=null;by('track-tools').hidden=true;by('track-example').textContent='Track a formation';
   by('track-reading').hidden=true;by('track-reading').dataset.help='Homes are the original endpoint addresses. The count gives their later primary comparisons reached in the replay.';by('track-record').hidden=true;by('track-record').removeAttribute('href');

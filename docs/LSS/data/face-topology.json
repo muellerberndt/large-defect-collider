@@ -1,0 +1,761 @@
+{
+  "face": [
+    4,
+    5,
+    11
+  ],
+  "ring": [
+    2,
+    3,
+    9,
+    1,
+    0,
+    10
+  ],
+  "register_positions": [
+    [
+      10,
+      2
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "repair_transfer_seams": [
+    [
+      2,
+      3
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      0,
+      10
+    ]
+  ],
+  "chart_station": 1431127797,
+  "gauge_orbit_sizes_by_flux": [
+    7776,
+    7776,
+    7776,
+    7776,
+    7776,
+    7776
+  ],
+  "historical": {
+    "declared_centre_flux": 3,
+    "loop_sign": -1,
+    "opposite_orientation_same_flux": true,
+    "single_unit_probe_three_turn_phase": -1,
+    "paired_probe_three_turn_phase": 1,
+    "neutral_register_three_turn_phase": 1,
+    "register_characters": [
+      0,
+      1,
+      -1
+    ],
+    "scope": "The original model supplies the class-3 flux and neutral generation register. The signed clock drive changes the frequency split independently of this flux."
+  },
+  "native_blank_hopping": {
+    "ring": {
+      "active_edges": 6,
+      "loop_phase": [
+        1,
+        0
+      ],
+      "known_hopping_phase_all_edges": [
+        1,
+        0
+      ]
+    },
+    "cell": {
+      "active_edges": 30,
+      "loop_phase": [
+        1,
+        0
+      ],
+      "known_hopping_phase_all_edges": [
+        1,
+        0
+      ]
+    }
+  },
+  "phase_calibration": {
+    "routes": [
+      [
+        2,
+        3,
+        9,
+        1
+      ],
+      [
+        2,
+        10,
+        0,
+        1
+      ]
+    ],
+    "pulse_dwell_pi_per_edge": true,
+    "trials_per_quadrature": 65536,
+    "seed": 2026120317,
+    "simultaneous_99_xy_radius": 0.017094013764072116,
+    "panels": [
+      {
+        "supplied_flux": 0,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          65536,
+          32819
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 0,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          65536,
+          32821
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 0,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          65536,
+          32624
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0
+        ]
+      },
+      {
+        "supplied_flux": 0,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          65536,
+          32747
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0
+        ]
+      },
+      {
+        "supplied_flux": 0,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          65536,
+          33059
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          3
+        ]
+      },
+      {
+        "supplied_flux": 0,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          65536,
+          32641
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          3
+        ]
+      },
+      {
+        "supplied_flux": 1,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          65536,
+          32676
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 1,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          65536,
+          32779
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 1,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          49235,
+          61214
+        ],
+        "inferred_phase_index_mod_6": 1,
+        "compatible_fluxes_mod_6": [
+          1
+        ]
+      },
+      {
+        "supplied_flux": 1,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          48992,
+          61237
+        ],
+        "inferred_phase_index_mod_6": 1,
+        "compatible_fluxes_mod_6": [
+          1
+        ]
+      },
+      {
+        "supplied_flux": 1,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          16464,
+          61200
+        ],
+        "inferred_phase_index_mod_6": 2,
+        "compatible_fluxes_mod_6": [
+          1,
+          4
+        ]
+      },
+      {
+        "supplied_flux": 1,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          16505,
+          61172
+        ],
+        "inferred_phase_index_mod_6": 2,
+        "compatible_fluxes_mod_6": [
+          1,
+          4
+        ]
+      },
+      {
+        "supplied_flux": 2,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          65536,
+          32825
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 2,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          65536,
+          32771
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 2,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          16336,
+          61186
+        ],
+        "inferred_phase_index_mod_6": 2,
+        "compatible_fluxes_mod_6": [
+          2
+        ]
+      },
+      {
+        "supplied_flux": 2,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          16240,
+          61105
+        ],
+        "inferred_phase_index_mod_6": 2,
+        "compatible_fluxes_mod_6": [
+          2
+        ]
+      },
+      {
+        "supplied_flux": 2,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          16434,
+          4279
+        ],
+        "inferred_phase_index_mod_6": 4,
+        "compatible_fluxes_mod_6": [
+          2,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 2,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          16412,
+          4575
+        ],
+        "inferred_phase_index_mod_6": 4,
+        "compatible_fluxes_mod_6": [
+          2,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 3,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          65536,
+          32774
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 3,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          65536,
+          32687
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 3,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          0,
+          32797
+        ],
+        "inferred_phase_index_mod_6": 3,
+        "compatible_fluxes_mod_6": [
+          3
+        ]
+      },
+      {
+        "supplied_flux": 3,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          0,
+          32870
+        ],
+        "inferred_phase_index_mod_6": 3,
+        "compatible_fluxes_mod_6": [
+          3
+        ]
+      },
+      {
+        "supplied_flux": 3,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          65536,
+          32725
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          3
+        ]
+      },
+      {
+        "supplied_flux": 3,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          65536,
+          32837
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          3
+        ]
+      },
+      {
+        "supplied_flux": 4,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          65536,
+          32663
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 4,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          65536,
+          32567
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 4,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          16419,
+          4401
+        ],
+        "inferred_phase_index_mod_6": 4,
+        "compatible_fluxes_mod_6": [
+          4
+        ]
+      },
+      {
+        "supplied_flux": 4,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          16554,
+          4367
+        ],
+        "inferred_phase_index_mod_6": 4,
+        "compatible_fluxes_mod_6": [
+          4
+        ]
+      },
+      {
+        "supplied_flux": 4,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          16493,
+          61094
+        ],
+        "inferred_phase_index_mod_6": 2,
+        "compatible_fluxes_mod_6": [
+          1,
+          4
+        ]
+      },
+      {
+        "supplied_flux": 4,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          16282,
+          61150
+        ],
+        "inferred_phase_index_mod_6": 2,
+        "compatible_fluxes_mod_6": [
+          1,
+          4
+        ]
+      },
+      {
+        "supplied_flux": 5,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          65536,
+          32901
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 5,
+        "probe_centre_character": 0,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          65536,
+          32824
+        ],
+        "inferred_phase_index_mod_6": 0,
+        "compatible_fluxes_mod_6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 5,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          49167,
+          4441
+        ],
+        "inferred_phase_index_mod_6": 5,
+        "compatible_fluxes_mod_6": [
+          5
+        ]
+      },
+      {
+        "supplied_flux": 5,
+        "probe_centre_character": 1,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          49223,
+          4348
+        ],
+        "inferred_phase_index_mod_6": 5,
+        "compatible_fluxes_mod_6": [
+          5
+        ]
+      },
+      {
+        "supplied_flux": 5,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          2,
+          3
+        ],
+        "positive_xy_counts": [
+          16421,
+          4352
+        ],
+        "inferred_phase_index_mod_6": 4,
+        "compatible_fluxes_mod_6": [
+          2,
+          5
+        ]
+      },
+      {
+        "supplied_flux": 5,
+        "probe_centre_character": 2,
+        "twisted_directed_edge": [
+          10,
+          2
+        ],
+        "positive_xy_counts": [
+          16301,
+          4416
+        ],
+        "inferred_phase_index_mod_6": 4,
+        "compatible_fluxes_mod_6": [
+          2,
+          5
+        ]
+      }
+    ]
+  },
+  "scope": "Blank-collar transport and deliberately supplied loop phases on the stated six-link chart. A full hypercharge turn identifying a stock representation and a recorded repair circulation are separate readers. No native class-3 flux is attached to a propagating stock by these measurements."
+}

@@ -49,6 +49,11 @@ h1{font-size:clamp(1.8rem,3.2vw,3.25rem);font-weight:540;letter-spacing:-.055em;
 .definition{color:#a9bcad;max-width:58ch;margin:.2rem 0 1.5rem}
 .group{margin:2.1rem 0}.group>h2,.group>summary{margin:0 0 .9rem;font:500 .86rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 .entry{display:grid;grid-template-columns:minmax(13rem,.85fr) minmax(0,1.6fr);gap:1.2rem;border-top:1px solid var(--line);padding:1.3rem 0;scroll-margin-top:1rem}
+.entry>div{min-width:0}
+.journal-index,.journal-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}
+.journal-actions button,.journal-pages select{font:.78rem var(--mono);color:var(--bright)}
+.journal-pages{margin:.8rem 0}
+.journal-pages select{border:1px solid #476c50;border-radius:3px;background:#0b130e;padding:.32rem .5rem}
 .entry:target{background:#102116}.entry h3{font-size:1.15rem;font-weight:570;line-height:1.24;letter-spacing:-.024em;margin:.35rem 0 .7rem}
 .entry p,.observation{font-size:.95rem;color:#bfcfc3;max-width:83ch;margin-bottom:.55rem}
 .entry .scope{color:#95ac9c;font:.78rem/1.55 var(--mono)}.entry a{font:.82rem var(--mono)}
@@ -86,6 +91,10 @@ dialog{width:min(37rem,calc(100vw - 2rem));max-height:90svh;overflow:auto;backgr
 .mast .help-toggle,.detail-head .help-toggle{align-self:center;display:grid;place-items:center;flex:0 0 auto;min-width:27px;height:27px;padding:0;border:1px solid #45634d;border-radius:50%;background:transparent;color:#c3dac9;font:600 .83rem var(--mono)}
 .help-toggle[aria-pressed=true]{color:#082513;background:var(--green);border-color:var(--green)}
 .mast .help-toggle[aria-pressed=true],.detail-head .help-toggle[aria-pressed=true]{background:var(--green);color:#082513}
+@media(max-width:410px){
+  .mast{flex-wrap:wrap;min-height:78px;align-content:space-between;padding-top:.65rem}
+  .mast nav{width:100%;min-height:38px;justify-content:space-between;gap:.45rem}
+}
 .detail-head .help-toggle{margin-left:.65rem}.detail-head .close{margin-left:auto}
 #ldc-tooltip{position:fixed;z-index:50;width:max-content;max-width:min(38ch,calc(100vw - 16px));max-height:65vh;overflow-y:auto;padding:.62rem .82rem;background:#142019;border:1px solid #708d78;border-radius:4px;box-shadow:0 5px 18px #0009;color:#e1eee4;font:.84rem/1.5 var(--sans);white-space:normal;text-align:left;pointer-events:auto}
 .viewport :is(header,.readout,.field-tag,.volume-empty) [data-help],.viewport [data-help].field-tag,.viewport [data-help].volume-empty p{pointer-events:auto}

@@ -1,0 +1,81 @@
+{
+  "station_and_inlet": [
+    1431127797,
+    3
+  ],
+  "native_cycle": [
+    3,
+    9,
+    8,
+    6,
+    7,
+    10,
+    11,
+    0,
+    1,
+    5,
+    4,
+    2
+  ],
+  "two_address_selector_sites": [
+    3,
+    9
+  ],
+  "geometry_sha256": "5b2dd1d617b3b8d2d4d9a3ac8e63960f9452390faf55b7cd200ec60a483b3413",
+  "common_reservoir": [
+    1431127786,
+    0
+  ],
+  "two_address_matched_native_routes": [
+    [
+      "3-9",
+      "3-9",
+      "gateway"
+    ],
+    [
+      "3-9",
+      "gateway",
+      "3-9"
+    ]
+  ],
+  "raised": {
+    "material_words": 792,
+    "reference_words": 924,
+    "off_diagonal_gram": "3/11",
+    "diagonal_gram": "1/2",
+    "gram_on_zero_sum": "5/22",
+    "gram_on_uniform": "7/2",
+    "two_equal_normalized_envelope_operator_square_norm_squared": "5/22",
+    "two_address_selector_first_joint_flag_probability": "5/44",
+    "two_address_selector_both_rounds_joint_flag_probability": "5/88",
+    "second_round_probability_given_first": "1/2",
+    "full_n_address_uniform_return_both_rounds_probability": "5/3168",
+    "same_two_source_positions_exchange_phase": 1
+  },
+  "lowered": {
+    "material_words": 792,
+    "reference_words": 924,
+    "off_diagonal_gram": "3/11",
+    "diagonal_gram": "1/2",
+    "gram_on_zero_sum": "5/22",
+    "gram_on_uniform": "7/2",
+    "two_equal_normalized_envelope_operator_square_norm_squared": "5/22",
+    "two_address_selector_first_joint_flag_probability": "5/44",
+    "two_address_selector_both_rounds_joint_flag_probability": "5/88",
+    "second_round_probability_given_first": "1/2",
+    "full_n_address_uniform_return_both_rounds_probability": "5/3168",
+    "same_two_source_positions_exchange_phase": 1
+  },
+  "dispersion": {
+    "plane_wave_energy_above_same_Dicke_reference": "1 - cos(k), k = 2 pi s/n",
+    "plane_wave_energy_variance": 0,
+    "uniform_energy": 0,
+    "smallest_nonuniform_energy": "1 - sqrt(3)/2",
+    "long_wave_limit_energy_over_k_squared": "1/2",
+    "finite_ring_gap_limit": "1-cos(2 pi/n) tends to zero as 2 pi^2/n^2",
+    "any_mean_zero_normalized_envelope": "local excess Q_j = sign*(1-2|f_j|^2)/(n-2); directed seam current = -sign*2 Im(conj(f_j)f_k)/(n-2)"
+  },
+  "instrument": "Address input (|i>-|j>)/sqrt(2), return (|i>+|j>)/sqrt(2), a known upper or lower reservoir stock, full controlled stock SWAP, and the opposite spent-stock flag. Both successes require a second freshly supplied identical reservoir and retention of all misses.",
+  "reference": "All n material sites are unit-load weak singles, with the coherent symmetric half-upper Dicke preparation. The other native seams are held. Exact fractions are conditional on this reference being ready. Symmetric zero-energy heralding from a single sharp half-upper word succeeds separately with probability 1/924",
+  "consequence": "The tested weak-flip operations admit two successes in one identical signed envelope and have gapless relative-energy lines. They reverse the registered charge contrast on the prepared reference. A separate spatial-spin or field assignment requires its own instrument."
+}

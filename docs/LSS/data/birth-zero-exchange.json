@@ -1,0 +1,50 @@
+{
+  "fixture": 4293383343,
+  "geometry_sha256": "5b2dd1d617b3b8d2d4d9a3ac8e63960f9452390faf55b7cd200ec60a483b3413",
+  "source": [
+    1431127786,
+    0
+  ],
+  "partner": [
+    1431127797,
+    3
+  ],
+  "pulse_and_pointer": [
+    1431127787,
+    1
+  ],
+  "ports": 552,
+  "seams": 1437,
+  "splitters_per_pass": 551,
+  "free_exposure": 4,
+  "launch_mean_exchange_energy": 3.5,
+  "probability_outside_forming_cells_before_pulse": 0.08873722670964238,
+  "receiver_port_probability_before_pulse": 0.013783252239546432,
+  "accepted_exchange_energy": 0,
+  "trials_per_arm": 4194304,
+  "sampling_seed": 20261202,
+  "readings": {
+    "before_flight_pi": {
+      "yes": 0,
+      "predicted_probability": 0.0
+    },
+    "after_flight_idle": {
+      "yes": 0,
+      "predicted_probability": 0.0
+    },
+    "after_flight_pi": {
+      "yes": 434,
+      "predicted_probability": 9.987863941700304e-05
+    },
+    "uniform_reference": {
+      "yes": 4194304,
+      "predicted_probability": 1.0
+    },
+    "same_stock_arrival_then_mode": {
+      "arrival_yes": 57605,
+      "both_yes": 119,
+      "predicted_joint_probability": 2.4969659854250783e-05,
+      "predicted_mode_probability_given_arrival": 0.0018115942028985507
+    }
+  }
+}

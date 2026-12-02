@@ -1,0 +1,264 @@
+{
+  "fixture": 4293383343,
+  "chamber": 1431127699,
+  "cycle": [
+    0,
+    1,
+    5,
+    4,
+    2,
+    3,
+    9,
+    8,
+    6,
+    7,
+    10,
+    11
+  ],
+  "stationary_energy_above_empty": 16,
+  "seed": 2026120218,
+  "releases_per_register": 67108864,
+  "confidence": "At least 99% jointly for the twelve energy and mean-position registers.",
+  "modes": [
+    {
+      "mode": 1,
+      "wavelength_ports": 12.0,
+      "energy": 0.13346846305701904,
+      "energy_interval": [
+        0.1317412136849222,
+        0.13521028530949797
+      ],
+      "signed_mode_speed": 0.49852915040427065,
+      "speed_interval": [
+        0.48274520520820324,
+        0.5143426226187968
+      ],
+      "initial_difference": -0.001835703039795078,
+      "centroid_difference_after_dwell": 1.4559433727894504,
+      "exact_mode_speed": 0.49999999999999994,
+      "required_squared_speed_scale": 15.083437901686587,
+      "scale_interval": [
+        13.963501051075204,
+        16.263409680327708
+      ],
+      "frames": [
+        {
+          "direction": 1,
+          "exposure": 0,
+          "arrivals": 923879,
+          "position_counts_in_cycle_order": [
+            0,
+            10311,
+            38539,
+            77130,
+            115582,
+            143732,
+            153956,
+            142981,
+            115656,
+            77227,
+            38481,
+            10284
+          ],
+          "mean_position": 5.99926505527239,
+          "confidence_radius": 0.02257615118577097
+        },
+        {
+          "direction": 1,
+          "exposure": 3,
+          "arrivals": 924503,
+          "position_counts_in_cycle_order": [
+            6152,
+            546,
+            15623,
+            47059,
+            86744,
+            123776,
+            147509,
+            153791,
+            138408,
+            106868,
+            67553,
+            30474
+          ],
+          "mean_position": 6.6849280099685995,
+          "confidence_radius": 0.02256853093128795
+        },
+        {
+          "direction": -1,
+          "exposure": 0,
+          "arrivals": 924817,
+          "position_counts_in_cycle_order": [
+            0,
+            10351,
+            38294,
+            76856,
+            116107,
+            143825,
+            154201,
+            143498,
+            115426,
+            77204,
+            38681,
+            10374
+          ],
+          "mean_position": 6.001100758312185,
+          "confidence_radius": 0.022564699297391723
+        },
+        {
+          "direction": -1,
+          "exposure": 3,
+          "arrivals": 926132,
+          "position_counts_in_cycle_order": [
+            6139,
+            30870,
+            68231,
+            107411,
+            138613,
+            153386,
+            148154,
+            123618,
+            86588,
+            47001,
+            15511,
+            610
+          ],
+          "mean_position": 5.228984637179149,
+          "confidence_radius": 0.02254867397920509
+        }
+      ],
+      "energy_banks": [
+        {
+          "matching": 0,
+          "arrivals": 924772,
+          "exchange_clicks": 61591
+        },
+        {
+          "matching": 1,
+          "arrivals": 926613,
+          "exchange_clicks": 61960
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "wavelength_ports": 6.0,
+      "energy": 0.49967758252616945,
+      "energy_interval": [
+        0.49667313404139835,
+        0.50269044490454
+      ],
+      "signed_mode_speed": 0.8620998554942549,
+      "speed_interval": [
+        0.8350146002969642,
+        0.8895052686711443
+      ],
+      "initial_difference": -0.008761770072945652,
+      "centroid_difference_after_dwell": 1.7208714701552754,
+      "exact_mode_speed": 0.8660254037844386,
+      "required_squared_speed_scale": 12.45940037875336,
+      "scale_interval": [
+        11.621915223595552,
+        13.340749128873806
+      ],
+      "frames": [
+        {
+          "direction": 1,
+          "exposure": 0,
+          "arrivals": 923736,
+          "position_counts_in_cycle_order": [
+            0,
+            38631,
+            115265,
+            154009,
+            116196,
+            38715,
+            0,
+            38542,
+            115828,
+            153283,
+            114848,
+            38419
+          ],
+          "mean_position": 5.993704911359956,
+          "confidence_radius": 0.022577898581501787
+        },
+        {
+          "direction": 1,
+          "exposure": 3,
+          "arrivals": 924861,
+          "position_counts_in_cycle_order": [
+            71760,
+            7659,
+            13167,
+            82753,
+            146447,
+            140734,
+            71854,
+            7777,
+            13408,
+            82174,
+            146100,
+            141028
+          ],
+          "mean_position": 6.39708129113456,
+          "confidence_radius": 0.02256416253642009
+        },
+        {
+          "direction": -1,
+          "exposure": 0,
+          "arrivals": 925535,
+          "position_counts_in_cycle_order": [
+            0,
+            38439,
+            115902,
+            153987,
+            115445,
+            38351,
+            0,
+            38812,
+            116299,
+            154084,
+            115454,
+            38762
+          ],
+          "mean_position": 6.002466681432901,
+          "confidence_radius": 0.02255594511875158
+        },
+        {
+          "direction": -1,
+          "exposure": 3,
+          "arrivals": 924083,
+          "position_counts_in_cycle_order": [
+            71203,
+            140649,
+            146408,
+            82328,
+            13095,
+            7670,
+            71686,
+            141215,
+            146239,
+            82339,
+            13318,
+            7933
+          ],
+          "mean_position": 4.676209820979285,
+          "confidence_radius": 0.022573659099535903
+        }
+      ],
+      "energy_banks": [
+        {
+          "matching": 0,
+          "arrivals": 925035,
+          "exchange_clicks": 230964
+        },
+        {
+          "matching": 1,
+          "arrivals": 925710,
+          "exchange_clicks": 231424
+        }
+      ]
+    }
+  ]
+}

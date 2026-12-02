@@ -1,0 +1,82 @@
+{
+  "geometry_sha256": "5b2dd1d617b3b8d2d4d9a3ac8e63960f9452390faf55b7cd200ec60a483b3413",
+  "arrival_cycle_from_inlet": [
+    3,
+    9,
+    8,
+    6,
+    7,
+    10,
+    11,
+    0,
+    1,
+    5,
+    4,
+    2
+  ],
+  "sectors": [
+    {
+      "weak_stocks": 0,
+      "labelled_k0_dimension": 110,
+      "exterior_k0_dimension": 19,
+      "floor": 18.967741935482632,
+      "next_line": 33.937500000476454,
+      "literal_residual": 5.582306309148984e-15,
+      "unequal_load_probability_per_seam": 0.16701352757555019,
+      "odd_swap_probability_per_seam": 0.2445369406858176,
+      "k0_probability_from_contiguous_source": 0.08333333333333333,
+      "floor_probability_given_k0": 0.997919917359127,
+      "floor_probability_from_contiguous_source": 0.08315999311326058
+    },
+    {
+      "weak_stocks": 1,
+      "labelled_k0_dimension": 990,
+      "exterior_k0_dimension": 165,
+      "floor": 18.26237374232533,
+      "next_line": 18.9696106071003,
+      "literal_residual": 2.049031874812966e-14,
+      "unequal_load_probability_per_seam": 0.16697794616100317,
+      "odd_swap_probability_per_seam": 0.18604090923908562,
+      "k0_probability_from_contiguous_source": 0.08333333333333333,
+      "floor_probability_given_k0": 0.07301197962253955,
+      "floor_probability_from_contiguous_source": 0.006084331635211629
+    },
+    {
+      "weak_stocks": 2,
+      "labelled_k0_dimension": 7920,
+      "exterior_k0_dimension": 660,
+      "floor": 18.042363222393803,
+      "next_line": 18.762399448644636,
+      "literal_residual": 3.0555424025190186e-14,
+      "unequal_load_probability_per_seam": 0.16696212473688554,
+      "odd_swap_probability_per_seam": 0.16783327063773285,
+      "k0_probability_from_contiguous_source": 0.08333333333333333,
+      "floor_probability_given_k0": 0.0023035451457571027,
+      "floor_probability_from_contiguous_source": 0.00019196209547975854
+    }
+  ],
+  "comparisons": {
+    "singlet": {
+      "down_over_up_from_counts": 0.9511681181027518,
+      "simultaneous_99_ratio_interval": [
+        0.9492784257312772,
+        0.9530614778850495
+      ],
+      "simultaneous_99_difference_interval": [
+        -0.9631188593006684,
+        -0.8895585455798553
+      ]
+    },
+    "doublet": {
+      "down_over_up_from_counts": 0.9998312965819993,
+      "simultaneous_99_ratio_interval": [
+        0.997819357375041,
+        1.0018472921917305
+      ],
+      "simultaneous_99_difference_interval": [
+        -0.03986085272794502,
+        0.033699460992868115
+      ]
+    }
+  }
+}

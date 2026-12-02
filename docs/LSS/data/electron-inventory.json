@@ -1,0 +1,953 @@
+{
+  "boards": {
+    "l13": {
+      "indexed_sources": 43806,
+      "complete_footprints": 39823,
+      "complete_sources": 43540,
+      "supplemental_station_rows": 457,
+      "supplemental_sources": 266,
+      "source_descriptor_sha256": "531ce4790fbf1130578021835e38d266e9304a1e2edb5f537462786ca5ba8e03",
+      "weak_readings": {
+        "complete_footprint": {
+          "original_partner": {
+            "sources": 6895,
+            "active_lower": 1161,
+            "active_upper": 1125,
+            "partner_lower": 1188,
+            "partner_upper": 1180,
+            "lower_at_either_endpoint": 2327,
+            "lower_at_both_endpoints": 22,
+            "any_Z_endpoint_reading": 3853,
+            "neither_endpoint_read_in_Z": 3042
+          },
+          "third_in_core": {
+            "sources": 5544,
+            "active_lower": 895,
+            "active_upper": 986,
+            "partner_lower": 921,
+            "partner_upper": 890,
+            "lower_at_either_endpoint": 1796,
+            "lower_at_both_endpoints": 20,
+            "any_Z_endpoint_reading": 3060,
+            "neither_endpoint_read_in_Z": 2484
+          },
+          "exterior_participant": {
+            "sources": 0,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 0
+          },
+          "unacquired": {
+            "sources": 31101,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 31101
+          },
+          "passive_partner": {
+            "sources": 0,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 0
+          }
+        },
+        "supplemental": {
+          "original_partner": {
+            "sources": 29,
+            "active_lower": 2,
+            "active_upper": 3,
+            "partner_lower": 3,
+            "partner_upper": 3,
+            "lower_at_either_endpoint": 4,
+            "lower_at_both_endpoints": 1,
+            "any_Z_endpoint_reading": 8,
+            "neither_endpoint_read_in_Z": 21
+          },
+          "third_in_core": {
+            "sources": 30,
+            "active_lower": 2,
+            "active_upper": 5,
+            "partner_lower": 3,
+            "partner_upper": 3,
+            "lower_at_either_endpoint": 5,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 11,
+            "neither_endpoint_read_in_Z": 19
+          },
+          "exterior_participant": {
+            "sources": 12,
+            "active_lower": 5,
+            "active_upper": 1,
+            "partner_lower": 1,
+            "partner_upper": 2,
+            "lower_at_either_endpoint": 6,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 7,
+            "neither_endpoint_read_in_Z": 5
+          },
+          "unacquired": {
+            "sources": 160,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 160
+          },
+          "passive_partner": {
+            "sources": 35,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 35
+          }
+        },
+        "all": {
+          "original_partner": {
+            "sources": 6924,
+            "active_lower": 1163,
+            "active_upper": 1128,
+            "partner_lower": 1191,
+            "partner_upper": 1183,
+            "lower_at_either_endpoint": 2331,
+            "lower_at_both_endpoints": 23,
+            "any_Z_endpoint_reading": 3861,
+            "neither_endpoint_read_in_Z": 3063
+          },
+          "third_in_core": {
+            "sources": 5574,
+            "active_lower": 897,
+            "active_upper": 991,
+            "partner_lower": 924,
+            "partner_upper": 893,
+            "lower_at_either_endpoint": 1801,
+            "lower_at_both_endpoints": 20,
+            "any_Z_endpoint_reading": 3071,
+            "neither_endpoint_read_in_Z": 2503
+          },
+          "exterior_participant": {
+            "sources": 12,
+            "active_lower": 5,
+            "active_upper": 1,
+            "partner_lower": 1,
+            "partner_upper": 2,
+            "lower_at_either_endpoint": 6,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 7,
+            "neither_endpoint_read_in_Z": 5
+          },
+          "unacquired": {
+            "sources": 31261,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 31261
+          },
+          "passive_partner": {
+            "sources": 35,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 35
+          }
+        }
+      },
+      "footprint_database_statuses": {
+        "candidate_interpretation": {
+          "charged_lepton_like_or_scalar_doublet_component": 891,
+          "multiple_weak_component_readouts": 4,
+          "neutral_lepton_like_or_scalar_doublet_component": 981,
+          "unclassified_footprint": 34339,
+          "unresolved_weak_branch": 3608
+        },
+        "physical_spin": {
+          "no_entry": 34339,
+          "open": 5484
+        },
+        "physical_colour": {
+          "no_entry": 34339,
+          "open": 5484
+        }
+      },
+      "source_specific_branch_conditioned_meters": [
+        {
+          "component": 7796,
+          "source": 2598,
+          "partner": 2604,
+          "receiver": 2599,
+          "archive": {
+            "chart": 30,
+            "trial": 86,
+            "active_axis": "Z",
+            "partner_axis": "Y",
+            "corrected_active_bit": 0,
+            "corrected_partner_bit": 1,
+            "active_Z_branch": "lower",
+            "partner_Z_branch": "not_measured_in_Z",
+            "incoming_receiver_byte": 18
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -1.0003956266833578,
+            -1.0490014963011296,
+            -0.9550101463918292
+          ],
+          "upper_charge_and_95_interval": [
+            -0.0028997183816898975,
+            -0.0372141419507655,
+            0.03290351309316275
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.0030872011919038066,
+            0.0030796688617741527
+          ]
+        },
+        {
+          "component": 11631,
+          "source": 3877,
+          "partner": 3885,
+          "receiver": 3879,
+          "archive": {
+            "chart": 30,
+            "trial": 35,
+            "active_axis": "Z",
+            "partner_axis": "X",
+            "corrected_active_bit": 1,
+            "corrected_partner_bit": 1,
+            "active_Z_branch": "upper",
+            "partner_Z_branch": "not_measured_in_Z",
+            "incoming_receiver_byte": 17
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -0.9992507864485267,
+            -1.0478933453906571,
+            -0.9538310444361744
+          ],
+          "upper_charge_and_95_interval": [
+            0.002591256117077445,
+            -0.03182864756577325,
+            0.03864424433829161
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.003098093695841515,
+            0.0030857860746988023
+          ]
+        },
+        {
+          "component": 18110,
+          "source": 6036,
+          "partner": 6120,
+          "receiver": 6039,
+          "archive": {
+            "chart": 30,
+            "trial": 138,
+            "active_axis": "Z",
+            "partner_axis": "X",
+            "corrected_active_bit": 0,
+            "corrected_partner_bit": 0,
+            "active_Z_branch": "lower",
+            "partner_Z_branch": "not_measured_in_Z",
+            "incoming_receiver_byte": 18
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -0.9982649427015966,
+            -1.0468271012682246,
+            -0.9529202605493139
+          ],
+          "upper_charge_and_95_interval": [
+            -0.0011789002358081335,
+            -0.035575015501567664,
+            0.0347534665057494
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.003084419360703715,
+            0.00306369111574918
+          ]
+        },
+        {
+          "component": 61464,
+          "source": 20488,
+          "partner": 204804,
+          "receiver": 20491,
+          "archive": {
+            "chart": 30,
+            "trial": 87,
+            "active_axis": "Z",
+            "partner_axis": "X",
+            "corrected_active_bit": 1,
+            "corrected_partner_bit": 1,
+            "active_Z_branch": "upper",
+            "partner_Z_branch": "not_measured_in_Z",
+            "incoming_receiver_byte": 19
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -0.9950990311211806,
+            -1.0435965311514197,
+            -0.9498147029753927
+          ],
+          "upper_charge_and_95_interval": [
+            -0.004867110957409659,
+            -0.03922908193849034,
+            0.03093578027230448
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.003079762789042762,
+            0.0030699782749306543
+          ]
+        },
+        {
+          "component": 128787,
+          "source": 42929,
+          "partner": 42940,
+          "receiver": 42931,
+          "archive": {
+            "chart": 30,
+            "trial": 0,
+            "active_axis": "Z",
+            "partner_axis": "Z",
+            "corrected_active_bit": 1,
+            "corrected_partner_bit": 0,
+            "active_Z_branch": "upper",
+            "partner_Z_branch": "lower",
+            "incoming_receiver_byte": 17
+          },
+          "weak_angular_assay": null,
+          "preparation": "idle_ZZ_repeat",
+          "lower_charge_and_95_interval": [
+            -0.9951998746975713,
+            -1.0436916074826452,
+            -0.9499209083146206
+          ],
+          "upper_charge_and_95_interval": [
+            -0.003212958400742927,
+            -0.03747651564564175,
+            0.032529011882349246
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.0030805144135004742,
+            0.0030743712615039095
+          ]
+        },
+        {
+          "component": 1268796,
+          "source": 423112,
+          "partner": 423160,
+          "receiver": 423115,
+          "archive": {
+            "chart": 30,
+            "trial": 0,
+            "active_axis": "Z",
+            "partner_axis": "X",
+            "corrected_active_bit": 1,
+            "corrected_partner_bit": 0,
+            "active_Z_branch": "upper",
+            "partner_Z_branch": "not_measured_in_Z",
+            "incoming_receiver_byte": 17
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -1.0033408132600312,
+            -1.052110455441397,
+            -0.9578024008964867
+          ],
+          "upper_charge_and_95_interval": [
+            -0.0007354209152732327,
+            -0.03505513521690934,
+            0.03512829817074786
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.0030792932099850097,
+            0.0030818306394643467
+          ]
+        },
+        {
+          "component": 1719147,
+          "source": 573049,
+          "partner": 573054,
+          "receiver": 573051,
+          "archive": {
+            "chart": 30,
+            "trial": 0,
+            "active_axis": "Z",
+            "partner_axis": "Z",
+            "corrected_active_bit": 0,
+            "corrected_partner_bit": 1,
+            "active_Z_branch": "lower",
+            "partner_Z_branch": "upper",
+            "incoming_receiver_byte": 18
+          },
+          "weak_angular_assay": "named_charged_rotation_meter",
+          "preparation": "idle_ZZ_repeat",
+          "lower_charge_and_95_interval": [
+            -0.996571394746135,
+            -1.0450248714631458,
+            -0.9513280040583009
+          ],
+          "upper_charge_and_95_interval": [
+            -0.00291945800260901,
+            -0.03728653866588194,
+            0.03293835122519262
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.0030924010781466947,
+            0.003063040587481683
+          ]
+        }
+      ],
+      "selected_assays_unique_sources": 48,
+      "source_counts_by_selected_assay": {
+        "branch_conditioned_charge_colour": 7,
+        "six_fixture_birth_energy_recoil_and_compact_conversion": 2,
+        "stratified_birth_compact_conversion": 40
+      }
+    },
+    "l202": {
+      "indexed_sources": 578136,
+      "complete_footprints": 528330,
+      "complete_sources": 576998,
+      "supplemental_station_rows": 1864,
+      "supplemental_sources": 1138,
+      "source_descriptor_sha256": "3d64b3c9b7b82ed1da9355fe67b6ad5a15c4eda114529592a925fad35da8a31f",
+      "weak_readings": {
+        "complete_footprint": {
+          "original_partner": {
+            "sources": 90680,
+            "active_lower": 14817,
+            "active_upper": 15051,
+            "partner_lower": 15191,
+            "partner_upper": 15030,
+            "lower_at_either_endpoint": 29656,
+            "lower_at_both_endpoints": 352,
+            "any_Z_endpoint_reading": 50208,
+            "neither_endpoint_read_in_Z": 40472
+          },
+          "third_in_core": {
+            "sources": 74020,
+            "active_lower": 12311,
+            "active_upper": 12389,
+            "partner_lower": 12370,
+            "partner_upper": 12477,
+            "lower_at_either_endpoint": 24373,
+            "lower_at_both_endpoints": 308,
+            "any_Z_endpoint_reading": 41210,
+            "neither_endpoint_read_in_Z": 32810
+          },
+          "exterior_participant": {
+            "sources": 0,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 0
+          },
+          "unacquired": {
+            "sources": 412298,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 412298
+          },
+          "passive_partner": {
+            "sources": 0,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 0
+          }
+        },
+        "supplemental": {
+          "original_partner": {
+            "sources": 108,
+            "active_lower": 21,
+            "active_upper": 19,
+            "partner_lower": 16,
+            "partner_upper": 13,
+            "lower_at_either_endpoint": 36,
+            "lower_at_both_endpoints": 1,
+            "any_Z_endpoint_reading": 57,
+            "neither_endpoint_read_in_Z": 51
+          },
+          "third_in_core": {
+            "sources": 87,
+            "active_lower": 11,
+            "active_upper": 12,
+            "partner_lower": 16,
+            "partner_upper": 18,
+            "lower_at_either_endpoint": 27,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 48,
+            "neither_endpoint_read_in_Z": 39
+          },
+          "exterior_participant": {
+            "sources": 71,
+            "active_lower": 9,
+            "active_upper": 11,
+            "partner_lower": 15,
+            "partner_upper": 9,
+            "lower_at_either_endpoint": 22,
+            "lower_at_both_endpoints": 2,
+            "any_Z_endpoint_reading": 37,
+            "neither_endpoint_read_in_Z": 34
+          },
+          "unacquired": {
+            "sources": 663,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 663
+          },
+          "passive_partner": {
+            "sources": 209,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 209
+          }
+        },
+        "all": {
+          "original_partner": {
+            "sources": 90788,
+            "active_lower": 14838,
+            "active_upper": 15070,
+            "partner_lower": 15207,
+            "partner_upper": 15043,
+            "lower_at_either_endpoint": 29692,
+            "lower_at_both_endpoints": 353,
+            "any_Z_endpoint_reading": 50265,
+            "neither_endpoint_read_in_Z": 40523
+          },
+          "third_in_core": {
+            "sources": 74107,
+            "active_lower": 12322,
+            "active_upper": 12401,
+            "partner_lower": 12386,
+            "partner_upper": 12495,
+            "lower_at_either_endpoint": 24400,
+            "lower_at_both_endpoints": 308,
+            "any_Z_endpoint_reading": 41258,
+            "neither_endpoint_read_in_Z": 32849
+          },
+          "exterior_participant": {
+            "sources": 71,
+            "active_lower": 9,
+            "active_upper": 11,
+            "partner_lower": 15,
+            "partner_upper": 9,
+            "lower_at_either_endpoint": 22,
+            "lower_at_both_endpoints": 2,
+            "any_Z_endpoint_reading": 37,
+            "neither_endpoint_read_in_Z": 34
+          },
+          "unacquired": {
+            "sources": 412961,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 412961
+          },
+          "passive_partner": {
+            "sources": 209,
+            "active_lower": 0,
+            "active_upper": 0,
+            "partner_lower": 0,
+            "partner_upper": 0,
+            "lower_at_either_endpoint": 0,
+            "lower_at_both_endpoints": 0,
+            "any_Z_endpoint_reading": 0,
+            "neither_endpoint_read_in_Z": 209
+          }
+        }
+      },
+      "footprint_database_statuses": {
+        "candidate_interpretation": {
+          "charged_lepton_like_or_scalar_doublet_component": 12253,
+          "multiple_weak_component_readouts": 43,
+          "neutral_lepton_like_or_scalar_doublet_component": 12323,
+          "unclassified_footprint": 455107,
+          "unresolved_weak_branch": 48604
+        },
+        "physical_spin": {
+          "no_entry": 455107,
+          "open": 73223
+        },
+        "physical_colour": {
+          "no_entry": 455107,
+          "open": 73223
+        }
+      },
+      "source_specific_branch_conditioned_meters": [
+        {
+          "component": 4290795087,
+          "source": 1430265029,
+          "partner": 1430265037,
+          "receiver": 1430265031,
+          "archive": {
+            "chart": 30,
+            "trial": 109,
+            "active_axis": "Z",
+            "partner_axis": "Z",
+            "corrected_active_bit": 1,
+            "corrected_partner_bit": 0,
+            "active_Z_branch": "upper",
+            "partner_Z_branch": "lower",
+            "incoming_receiver_byte": 19
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -0.9976109783834404,
+            -1.046156328574574,
+            -0.952281916161579
+          ],
+          "upper_charge_and_95_interval": [
+            -0.0029576252931225455,
+            -0.03725198821664544,
+            0.03282306282671088
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.0030754480563108945,
+            0.0030822539510007253
+          ]
+        },
+        {
+          "component": 4290827250,
+          "source": 1430275750,
+          "partner": 1430275929,
+          "receiver": 1430275751,
+          "archive": {
+            "chart": 30,
+            "trial": 136,
+            "active_axis": "Z",
+            "partner_axis": "Z",
+            "corrected_active_bit": 0,
+            "corrected_partner_bit": 0,
+            "active_Z_branch": "lower",
+            "partner_Z_branch": "lower",
+            "incoming_receiver_byte": 18
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -0.9925901025795001,
+            -1.040954606621304,
+            -0.9474300366590314
+          ],
+          "upper_charge_and_95_interval": [
+            -0.0015865694410191478,
+            -0.03596912968224514,
+            0.03432118994728384
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.0030826303255598337,
+            0.0030755417262900995
+          ]
+        },
+        {
+          "component": 4290841757,
+          "source": 1430280585,
+          "partner": 1430280966,
+          "receiver": 1430280587,
+          "archive": {
+            "chart": 30,
+            "trial": 3,
+            "active_axis": "Z",
+            "partner_axis": "Y",
+            "corrected_active_bit": 0,
+            "corrected_partner_bit": 1,
+            "active_Z_branch": "lower",
+            "partner_Z_branch": "not_measured_in_Z",
+            "incoming_receiver_byte": 16
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -0.9991184430028615,
+            -1.0477083474390665,
+            -0.9537477655305837
+          ],
+          "upper_charge_and_95_interval": [
+            0.002357013585516432,
+            -0.03218916534699939,
+            0.03853601788035477
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.0030757759262032267,
+            0.003081266404919717
+          ]
+        },
+        {
+          "component": 4293383343,
+          "source": 1431127786,
+          "partner": 1431127797,
+          "receiver": 1431127787,
+          "archive": {
+            "chart": 30,
+            "trial": 50,
+            "active_axis": "Z",
+            "partner_axis": "Y",
+            "corrected_active_bit": 0,
+            "corrected_partner_bit": 1,
+            "active_Z_branch": "lower",
+            "partner_Z_branch": "not_measured_in_Z",
+            "incoming_receiver_byte": 18
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -0.9964710273515085,
+            -1.0450137311853291,
+            -0.951144465781758
+          ],
+          "upper_charge_and_95_interval": [
+            -0.0015806471221740392,
+            -0.03593247038519709,
+            0.03429519774110018
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.003074698901832555,
+            0.0030900826032741573
+          ]
+        },
+        {
+          "component": 4293609368,
+          "source": 1431203122,
+          "partner": 1431203134,
+          "receiver": 1431203123,
+          "archive": {
+            "chart": 30,
+            "trial": 0,
+            "active_axis": "Z",
+            "partner_axis": "Z",
+            "corrected_active_bit": 1,
+            "corrected_partner_bit": 0,
+            "active_Z_branch": "upper",
+            "partner_Z_branch": "lower",
+            "incoming_receiver_byte": 17
+          },
+          "weak_angular_assay": null,
+          "preparation": "idle_ZZ_repeat",
+          "lower_charge_and_95_interval": [
+            -0.9982715420820093,
+            -1.0467300137184394,
+            -0.9530236371143987
+          ],
+          "upper_charge_and_95_interval": [
+            -0.0031237417906408993,
+            -0.037497636318445715,
+            0.032735803749336934
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.0030807963672649535,
+            0.0030839483606830143
+          ]
+        },
+        {
+          "component": 4391485517,
+          "source": 1463828505,
+          "partner": 1464008742,
+          "receiver": 1463828507,
+          "archive": {
+            "chart": 30,
+            "trial": 0,
+            "active_axis": "Z",
+            "partner_axis": "Z",
+            "corrected_active_bit": 0,
+            "corrected_partner_bit": 1,
+            "active_Z_branch": "lower",
+            "partner_Z_branch": "upper",
+            "incoming_receiver_byte": 16
+          },
+          "weak_angular_assay": null,
+          "preparation": "idle_ZZ_repeat",
+          "lower_charge_and_95_interval": [
+            -0.9947057219362055,
+            -1.0431798432789345,
+            -0.9494432343161809
+          ],
+          "upper_charge_and_95_interval": [
+            0.002654401501997028,
+            -0.031638352580629914,
+            0.03857608733164852
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.003070678441401126,
+            0.0030847020297791903
+          ]
+        },
+        {
+          "component": 4645980392,
+          "source": 1548660137,
+          "partner": 1548660182,
+          "receiver": 1548660139,
+          "archive": {
+            "chart": 30,
+            "trial": 0,
+            "active_axis": "Z",
+            "partner_axis": "Z",
+            "corrected_active_bit": 1,
+            "corrected_partner_bit": 0,
+            "active_Z_branch": "upper",
+            "partner_Z_branch": "lower",
+            "incoming_receiver_byte": 19
+          },
+          "weak_angular_assay": null,
+          "preparation": "idle_ZZ_repeat",
+          "lower_charge_and_95_interval": [
+            -0.9921786925765285,
+            -1.0405013781440584,
+            -0.9470575539844714
+          ],
+          "upper_charge_and_95_interval": [
+            0.0027367240630915557,
+            -0.03156079172013471,
+            0.038665433874084554
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.0030792932099850097,
+            0.003069838279950756
+          ]
+        },
+        {
+          "component": 4648674870,
+          "source": 1549558290,
+          "partner": 1549582625,
+          "receiver": 1549558291,
+          "archive": {
+            "chart": 30,
+            "trial": 25,
+            "active_axis": "Z",
+            "partner_axis": "X",
+            "corrected_active_bit": 1,
+            "corrected_partner_bit": 0,
+            "active_Z_branch": "upper",
+            "partner_Z_branch": "not_measured_in_Z",
+            "incoming_receiver_byte": 19
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -0.9980153454912436,
+            -1.0466368391263168,
+            -0.9526153410741607
+          ],
+          "upper_charge_and_95_interval": [
+            -0.0021682456704325004,
+            -0.03654736611129539,
+            0.033721217184121466
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.003081031368165271,
+            0.0030873427750133585
+          ]
+        },
+        {
+          "component": 4826270652,
+          "source": 1608756904,
+          "partner": 1608756948,
+          "receiver": 1608756907,
+          "archive": {
+            "chart": 30,
+            "trial": 18,
+            "active_axis": "Z",
+            "partner_axis": "X",
+            "corrected_active_bit": 1,
+            "corrected_partner_bit": 0,
+            "active_Z_branch": "upper",
+            "partner_Z_branch": "not_measured_in_Z",
+            "incoming_receiver_byte": 19
+          },
+          "weak_angular_assay": null,
+          "preparation": "new_idle_ZZ_herald",
+          "lower_charge_and_95_interval": [
+            -1.001389223503025,
+            -1.0500875098139146,
+            -0.9559174000800001
+          ],
+          "upper_charge_and_95_interval": [
+            -0.00023047237483131422,
+            -0.034594417686217294,
+            0.0356922194778409
+          ],
+          "colour_triplet_limits_lower_and_upper": [
+            0.003073575854195173,
+            0.003065272121092989
+          ]
+        }
+      ],
+      "selected_assays_unique_sources": 49,
+      "source_counts_by_selected_assay": {
+        "birth-impulse": 1,
+        "birth-vacancy-recoil": 1,
+        "birth-zero-exchange": 1,
+        "branch_conditioned_charge_colour": 9,
+        "six_fixture_birth_energy_recoil_and_compact_conversion": 4,
+        "stratified_birth_compact_conversion": 40
+      }
+    }
+  },
+  "footprint_database_shards": 139,
+  "distinct_strict_sources": 621942,
+  "electron_species_identification": "Unresolved for these records. Each native lower/upper refers to one booked analyzer. Eigenvalue of the registered code and an electron species identification are distinct measurements.",
+  "coverage": "original_partner and third_in_core have in-core participants. exterior_participant has an incomplete independent core witness. A source without a Z reading has an unresolved branch.",
+  "selected_assays": "Individually authenticated charge/colour panel, six-fixture and stratified collider birth conversions and the named moving-stock chain. Additional catalogue interventions are reported by their own instruments.",
+  "input_files_sha256": "425b4104860d1131ae2d2ac88495a50b4bf1f7c868615b5c1c036203e3965565"
+}

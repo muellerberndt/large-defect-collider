@@ -78,6 +78,18 @@ const records = [
   wideRepairs(202,1597151118,698,20626,16069),
   protectedEndpoint(202,4293383343),
   {
+    id:'face-defect-topology', board:'L202', category:'Topology', kind:'instrument',
+    title:'Classify the face defect by its loop phase',
+    href:'face-defect.html', standalone:true, component:4293383343, offset:1431127797,
+    suiteFiles:['face-topology.json','face-defect-replay.json','historical-lepton-readout.json'],
+    scope:'Historical prepared register and a blank-collar Reciprocal Seam control on the matched port chart.',
+    summary:'Compare a unit probe with a paired probe on the same closed route, then change the winding without changing the flux.',
+    observations:[
+      'Two equal-length routes around face 4–5–11 distinguish all six supplied centre fluxes. Class 3 gives a minus sign to a unit probe in either direction. The paired probe gives a plus sign, which is also compatible with class 0.',
+      'The three historical clock modes share one supplied class-3 flux. On the same chart, the blank-collar Reciprocal Seam stock gives a plus sign around the loop. Opposite launch windings have identical clock spectra on this native preparation.'
+    ]
+  },
+  {
     id:'crowded-gas',board:'L202',category:'Transport',kind:'instrument',
     title:'52 carriers in a crowded gas',
     href:'campaign-dynamics.html?trial=l202-p03-gas-d4-r1-a',
