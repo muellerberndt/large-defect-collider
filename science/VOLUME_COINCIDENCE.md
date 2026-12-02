@@ -22,7 +22,7 @@ Let the two binary shutters be A and B with fair individual marginals, and put C
 
 The four calibrated gains supply a positive interval for ag+bf. The two window means and coincidence rate therefore give an independent interval for C. The nonzero af+bg term matters because a given emitter can brighten both parked windows. Accordingly the normalized optical coincidence can exceed one even for uncorrelated native signs. The raw local sign comparison tests the inferred C on the same exposures. The proof requires the same native pair, calibrated local gate interface, fair local signs, linear window response on the tested inputs, independent conditioned receiver noise and an identifiable gain denominator. The simulator supplies these operations explicitly, and the independent controls test their records and uncertainty. [Finite covariance, inversion and marginal identities in Lean](volume_coincidence.lean)
 
-Level 202 variant zero gives the following readings. Each preparation uses 65,536 tagged coincidences. The listed normalized quantity is the joint click rate divided by the product of the two measured single click rates.
+Level 202 variant zero gives the following readings. Each preparation uses 65,536 tagged coincidences. The listed second-order cross-coincidence, g⁽²⁾, is the joint click rate divided by the product of the two measured single click rates for the same exposure ordinal.
 
 | Native preparation | Near clicks | Far clicks | Joint clicks | Normalized coincidence | Inferred native sign product and interval |
 | --- | ---: | ---: | ---: | ---: | --- |

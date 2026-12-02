@@ -26,3 +26,5 @@
 .run-reading h2{font:600 1.14rem/1.3 var(--mono);margin:0 0 .55rem;}
 .run-reading p{line-height:1.55;margin:.5rem 0;}
 .run-reading strong{color:var(--accent);}
+
+#sample-source{max-width:100%;margin:.4rem 0;}

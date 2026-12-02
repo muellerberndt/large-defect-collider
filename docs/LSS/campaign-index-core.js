@@ -1,8 +1,9 @@
+import {sha256} from './digest.js';
 const types={'<u4':Uint32Array,'<i4':Int32Array,u1:Uint8Array,i1:Int8Array};
 const little=new Uint8Array(new Uint32Array([1]).buffer)[0]===1;
 const decoder=new TextDecoder();
 const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
-const sha=async bytes=>hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)));
+const sha=async bytes=>hex(new Uint8Array(await sha256(bytes)));
 
 export const categories={
   all:'All forming sources',motion:'A signed load contrast moved',
@@ -17,7 +18,6 @@ export const sortNames={source:'Source address',rank:'Formation rank',site_delta
 export async function readIndexManifest(base,{load=fetch,pin}={}) {
   const response=await load(new URL('manifest.json',base));if(!response.ok)throw Error('The per-source release manifest is unavailable.');
   const bytes=await response.arrayBuffer();
-  if(!crypto?.subtle)throw Error('A secure origin is required to verify the catalogue release.');
   if(pin&&await sha(bytes)!==pin)throw Error('The per-source manifest differs from the pinned campaign release.');
   const m=JSON.parse(decoder.decode(bytes));if(m.schema!=='oph.ldc.archive-outcome-index.v1')throw Error('Unknown per-source release format.');
   return m;

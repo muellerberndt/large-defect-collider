@@ -87,3 +87,19 @@ function appendSource(row) {
  }
  byId('status').textContent='Acquisition register loaded. The paced chamber completed '+report.chamber.completed_blocks+' of '+report.chamber.planned_blocks+' blocks.';
 })().catch(e=>byId('status').textContent=e.message);
+
+let sourceStudy;
+byId('stratified').addEventListener('toggle',async()=>{
+ if(!byId('stratified').open||sourceStudy)return;
+ try{
+  sourceStudy=await json('birth-herald-strata.json');const select=byId('sample-source');
+  sourceStudy.cases.forEach((r,i)=>select.add(new Option(r.board.toUpperCase()+' · '+r.stratum.split('/')[0].replaceAll('_',' ')+' · '+r.source,i)));
+  function update(){
+   const r=sourceStudy.cases[Number(select.value)],receipt=r.records.find(v=>v.operation==='source'&&v.herald);
+   const replay=new URL(r.replay,site);
+   byId('sample-replay').href=link(replay.pathname.split('/').at(-1),Object.fromEntries(replay.searchParams));
+   byId('sample-reading').textContent='Rank '+r.rank+' · '+fmt.format(receipt.cohort[0])+' of '+fmt.format(receipt.cohort.reduce((a,b)=>a+b))+' births accepted at the source · measured energy '+receipt.branch_readings[0].energy.toFixed(4)+' exchange units.';
+  }
+  select.value=String(sourceStudy.cases.findIndex(r=>r.board==='l202'));select.onchange=update;update();
+ }catch(e){sourceStudy=null;byId('sample-reading').textContent=e.message;}
+});

@@ -19,7 +19,7 @@ function update(){
  $('meter').replaceChildren();$('stock').replaceChildren();$('journal').tBodies[0].replaceChildren();$('summary').tBodies[0].replaceChildren();
  field('meter','Current exposure',done?'Near '+shot.click[0]+' · far '+shot.click[1]+' · coincidence '+(shot.click[0]*shot.click[1]):'Window reports in flight');
  field('meter','Completed ensemble · coincident clicks',Math.round(r.joint*trial.shots)+' / '+fmt.format(trial.shots));
- field('meter','Normalized coincidence g²',n(r.g2)+' '+band(r.g2Bounds));
+ field('meter','Normalized coincidence g⁽²⁾',n(r.g2)+' '+band(r.g2Bounds));
  field('meter','Parked windows after changing the two range assignments',trial.spatial.alternativeSingles.map(n).join(' / ')+' · six-turn control');
  field('stock','Native endpoint addresses',trial.source.map(i=>fmt.format(i)).join(' / '));
  field('stock','Independently compared local sign product',n(r.directSignProduct));

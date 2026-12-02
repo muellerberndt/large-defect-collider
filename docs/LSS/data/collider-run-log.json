@@ -56,17 +56,17 @@
     }
   },
   "instrument_trials": {
-    "configurations": 97546,
+    "configurations": 97866,
     "by_board": {
-      "l13": 23620,
-      "l202": 73926
+      "l13": 23780,
+      "l202": 74086
     }
   },
   "all_completed": {
-    "configurations": 736076,
+    "configurations": 736396,
     "by_board": {
-      "l13": 68543,
-      "l202": 667533
+      "l13": 68703,
+      "l202": 667693
     }
   },
   "chamber": {
@@ -246,6 +246,18 @@
       "file": "birth-campaign.json",
       "sha256": "27f4818c3dc2fab2dea0957ad20866c62c3d73eb9617dde748335480539eb3c7",
       "producer": "tools/birth-campaign.mjs"
+    },
+    {
+      "name": "Independent conversions across eighty catalogue sources",
+      "category": "Instrument preparation",
+      "configurations": 320,
+      "by_board": {
+        "l13": 160,
+        "l202": 160
+      },
+      "file": "birth-herald-strata.json",
+      "sha256": "0236111f51ec99b486d5e6e0466583d4b1025a24c5dedc43796e570202d914a6",
+      "producer": "tools/birth-herald-strata.mjs"
     },
     {
       "name": "Convert a strict birth into a measured stationary charge",

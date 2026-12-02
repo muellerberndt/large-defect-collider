@@ -30,6 +30,7 @@ const suites = [
   ['momentum-campaign', 'Momentum, current and kinetic energy', group, ordinary, 'tools/momentum-campaign.mjs'],
   ['compact-campaign', 'Confined charge and stationary energy', group, ordinary, 'tools/compact-campaign.mjs'],
   ['birth-campaign', 'Weigh the weak singlet produced by a strict repair', group, ordinary, 'tools/birth-campaign.mjs'],
+  ['birth-herald-strata', 'Independent conversions across eighty catalogue sources', group, ordinary, 'tools/birth-herald-strata.mjs'],
   ['birth-herald', 'Convert a strict birth into a measured stationary charge', group, d => countBy(d.runs, r=>r.board), 'tools/birth-herald.mjs'],
   ['birth-recoil', 'Opposed phase impulses at a strict forming seam', group, ordinary, 'tools/birth-recoil.mjs'],
   ['compact-recoil', 'Phase gradients on two neighbouring compact modes', group, d => countBy(d.runs, r=>r.board), 'science/compact_recoil.py'],
