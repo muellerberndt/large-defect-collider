@@ -5,6 +5,9 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {followFormation} from '../docs/LSS/material-follow.js';
+import {loadMaterialPortChart} from '../docs/LSS/material-ports.js';
+import {observerStations, observerStage, observerStageKeys} from '../docs/LSS/native-observer.js';
+import {replayWindow, screenPoint} from '../docs/LSS/replay-data.js';
 import {join, resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 
@@ -13,9 +16,12 @@ const help = `Replay registered Reciprocal Seam v3 formations, settled contours 
 
   node tools/replay.mjs --board l13 --id 1719147
   node tools/replay.mjs --board l202 --id 4293383343 --id 4290841757
+  node tools/replay.mjs --board l202 --id 4293383343 --observer 1431127787
   node tools/replay.mjs --board l202 --verify-sample 100
 
 --contacts        Include corroborated later ordinary service records for each strict seam.
+--observer        Focus on one station offset or full address. Also accepts source, partner or receiver
+                  relative to each seam. Prints the local register and separately sourced comparisons.
 --id              Complete footprint ID on this board. Repeat for a batch.
 --verify-sample   Check N distinct real footprints distributed across the board's shards.
 --board           l13 or l202. Defaults to l13.
@@ -43,11 +49,17 @@ function argumentsFor(input) {
     if (arg==='--board') options.board=value;
     else if (arg==='--id') options.ids.push(number(value));
     else if (arg==='--verify-sample') options.sample=number(value);
+    else if (arg==='--observer') options.observer=value;
     else if (arg==='--assets') options.root=resolve(value);
     else throw new Error('Unknown option '+arg);
   }
   check(['l13','l202'].includes(options.board), 'Supported boards are l13 and l202.');
   check(options.ids.length > 0 || options.sample > 0, 'Supply --id or --verify-sample (or --help).');
+  if (options.observer !== undefined) {
+    check(options.ids.length > 0 && options.sample === null, 'Use --observer with one or more --id values.');
+    check(['source','partner','receiver'].includes(options.observer) || /^\d{1,160}$/.test(options.observer),
+      'Enter a native station offset, a full decimal address, source, partner or receiver.');
+  }
   return options;
 }
 function query(db, sql, parameters) {
@@ -161,7 +173,54 @@ async function run(options) {
           'Expanded measurement shard failed its registered digest.');
     activeDb=new SQL.Database(raw);opened=part;return activeDb;
   };
-  const wiring={base:pathToFileURL(join(home,'data/native-wiring')+'/'),load:async(url)=>new Response(readFileSync(fileURLToPath(url)))};
+  const localLoad=async url=>new Response(readFileSync(fileURLToPath(url)));
+  const wiring={base:pathToFileURL(join(home,'data/native-wiring')+'/'),load:localLoad};
+  const replay={base:pathToFileURL(join(home,'data/screen-replay')+'/'),load:localLoad};
+  const materialChart=options.observer === undefined ? null : await loadMaterialPortChart(board.id,
+    {base:pathToFileURL(join(home,'data')+'/'),load:localLoad});
+  const numericObserver=options.observer && /^\d+$/.test(options.observer);
+  let fixedObserver=null;
+  if (numericObserver) {
+    const key=BigInt(options.observer);
+    fixedObserver=Number(key>=base?key-base:key);
+    check(screenPoint(board.id,fixedObserver)?.x!=null, 'Station lies outside this board’s archived address chart.');
+  }
+  async function nativeViews(id, events) {
+    const window=await replayWindow({board:board.id,component_id:id,radius:2,limit:1},replay);
+    const record=window.rows[0];
+    const births=events.filter(row=>row.event==='formation');
+    const dispositions=new Map(events.filter(row=>row.event==='terminal_disposition').map(row=>[row.source.offset,row]));
+    check(record?.component_id===id && record.seams.length===births.length,'Catalogue and native replay footprint differ.');
+    const role=options.observer;
+    for(const seam of record.seams) {
+      const birth=births.find(row=>row.source.offset===seam.source_offset);
+      check(birth?.partner.offset===seam.partner_offset && birth.rank===seam.formation_rank && birth.seam_sign===seam.seam_sign,
+        'Catalogue and native observer views disagree on the formation.');
+      const terminal=dispositions.get(seam.source_offset);
+      check(terminal?.disposition===seam.disposition && (terminal.receiver?.offset??null)===seam.receiver_offset &&
+        terminal.incoming_byte===seam.incoming_byte,'Catalogue and native observer views disagree on the booking.');
+      const station=numericObserver?fixedObserver:seam[role+'_offset'];
+      const context={event:'native_observer_replay',release:manifest.release,board:board.id,component_id:id,
+        forming_source_offset:seam.source_offset,station_offset:station,station_address:station==null?null:(base+BigInt(station)).toString()};
+      if (station==null) {
+        console.log(JSON.stringify({...context,roles:[],stages:[],coverage:'no registered '+role+' for this seam'}));
+        continue;
+      }
+      const trace=await followFormation(board.id,seam,wiring);
+      const roles=observerStations(seam,trace).find(n=>n.offset===station)?.roles??[];
+      const stages=observerStageKeys(trace).map(key=>observerStage(seam,trace,station,key,terminal));
+      const ports=materialChart(station);
+      for (const stage of stages) {
+        for (const reading of stage.local) if (Number.isInteger(reading.gateway_slot)) {
+          reading.material_port=ports?.[reading.gateway_slot]??null;
+        }
+        for (const comparison of stage.comparisons) if (Number.isInteger(comparison.gateway_slot)) {
+          comparison.material_port=materialChart(comparison.peer_offset)?.[comparison.gateway_slot]??null;
+        }
+      }
+      console.log(JSON.stringify({...context,roles,material_ports_by_gateway_slot:ports,stages}));
+    }
+  }
   async function contactRows(event) {
     const [first,second]=event.subsequent_quiet_endpoint_appointments;
     return followFormation(board.id,{source_offset:event.source.offset,partner_offset:event.partner.offset,formation_rank:event.rank,
@@ -172,7 +231,9 @@ async function run(options) {
     for(const id of options.ids) {
       const shard=shards.find(part=>id>=part.first && id<=part.last);
       check(shard,`Unknown footprint ${options.board}/${id}.`);
-      for(const e of eventRecords(shardDb(shard),kernel,board.id,id,base,manifest.release,shard)) {
+      const events=eventRecords(shardDb(shard),kernel,board.id,id,base,manifest.release,shard);
+      if (options.observer !== undefined) {await nativeViews(id,events);continue;}
+      for(const e of events) {
         console.log(JSON.stringify(e));
         if(options.contacts && e.event==='formation') {
           const trace=await contactRows(e);

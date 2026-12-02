@@ -14,6 +14,10 @@ The captured Level 13 region is the first ordinal shard with an eight-ring trim.
 
 ## Follow one excitation on the screen
 
+One station is one native observer. Its echosahedron has twelve material ports joined by thirty internal seams. Three material ports also connect to neighboring cells. A gateway slot numbers one of those three connections. Select an observer in the replay to read its own gateway receipt or terminal register at the current stage. Change observers while keeping the same formation selected to see what another station recorded. The tagged formation in the catalogue is identified by comparing these local records. A single gateway byte contains the service outcome and the two incoming loads. [Inspect a source and its neighbor in 3D](https://ldc.floatingpragma.ai/LSS/slices.html?board=l202&station=1431127786&radius=1#native-cell) · [Native cell specification](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/executable_model/carrier.py)
+
+Try standing at the eventual receiver at formation. It has no entry for that repair. At rank 3 its own gateway records a quiet meeting with the source. At delivery its terminal inbox contains the two active detector bits. The source register identifies the active analyzer, and the original partner can corroborate its held reading. The enclosing sum is another observable, assembled by comparing records around a boundary. A protected particle label would require an enclosing measurement that follows the same excitation through a controlled transfer. [Receiver at formation](https://ldc.floatingpragma.ai/LSS/?board=l202&id=4293383343&observer=receiver&stage=formation) · [Receiver at delivery](https://ldc.floatingpragma.ai/LSS/?board=l202&id=4293383343&observer=receiver&stage=delivery)
+
 Level 202 footprint 4293383343 contains three distinct forming seams. On the seam with a booked third receiver, stations 1431127786 and 1431127797 agreed on a strict double–vacancy repair at rank 1. Their two reciprocal words are 18 and 24. Three later ordinary endpoint readings are present. At rank 3 the source met station 1431127787. Both ports read byte 5 for a quiet contact between single loads. After settlement a separate booking delivered the weak half to that same station. Its terminal inbox read byte 18, which records the raw and corrected detector bits 1 and 0. The primary gateway word and terminal inbox have different registered meanings. The source's enclosing sum was −2 and the receiver's was −2. On comparison footprint 4290841757 the source read −1 and the receiver zero, even though the receiver again registered the lower weak branch. This is a testable distinction between repair geometry and detector identity. [Follow the formation](https://ldc.floatingpragma.ai/LSS/?board=l202&id=4293383343) · [Compare the quiet receiver](https://ldc.floatingpragma.ai/LSS/?board=l202&id=4290841757)
 
 ## Command line and headless execution
@@ -31,6 +35,7 @@ The archive reader accepts any catalogued component ID and emits its native form
 
 ```sh
 node tools/replay.mjs --board l202 --id 4293383343 --contacts
+node tools/replay.mjs --board l202 --id 4293383343 --observer 1431127787
 node tools/encounter.mjs --board l202 --index 0 --pair encounter --axis-a Z --axis-b Z
 ```
 

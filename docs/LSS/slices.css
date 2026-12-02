@@ -26,6 +26,10 @@
 .readings dt{font-size:.86rem; color:var(--muted);}
 .readings dd{font:.86rem/1.42 var(--mono); margin:0;text-align:right;overflow-wrap:anywhere;max-width:68%;}
 .station-links{display:flex;gap:.35rem;flex-wrap:wrap;margin:.55rem 0;}
+.port-selector{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;font:.85rem/1.4 var(--mono);}
+#cell{width:100%;height:13rem;display:block;background:#020703;border:1px solid var(--line);cursor:grab;touch-action:none;margin:.65rem 0;}
+#cell:active{cursor:grabbing;}
+#port-reading{min-height:2.8em;margin:.55rem 0;}
 .launch-controls{margin-bottom:.4rem;}
 .launch-controls select{max-width:100%;}
 .transport-top{margin:.7rem 0;}

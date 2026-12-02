@@ -10,7 +10,7 @@
 <label>Slice source<select name="mode"><option value="archive">Archived station records</option><option value="geometry">Generated sphere geometry</option></select></label>
 <label>Seed type<select name="target"><option value="component_id">Footprint ID</option><option value="station_offset">Station offset</option></select></label>
 <label>Native identifier<input name="key" type="text" inputmode="numeric" pattern="[0-9]+" required value="4293383343" autocomplete="off"></label>
-<label>Native radius <span><input type="number" name="radius" value="12" min="0" step="1" required> rings</span></label>
+<label>Native radius <span><input type="number" name="radius" value="4" min="0" step="1" required> rings</span></label>
 <label>Station budget<input name="budget" type="number" value="4096" min="1" max="65536" step="1" required></label><button type="submit" class="primary">Build slice</button></form>
 <output role="status" id="build-status" class="status">Loading the default slice…</output>
 <div id="built" hidden>
@@ -27,7 +27,13 @@
   </section>
 </div>
 <div class="slice-grid readout-grid">
-<section class="panel" aria-labelledby="address-title"><h2 id="address-title">Station inspection</h2><dl class="readings" id="station-info"></dl><div class="station-links" id="station-links"></div><details><summary>Sphere and slice coordinates</summary><dl class="readings" id="geometry-info"></dl></details></section>
+<section class="panel" id="native-cell" aria-labelledby="address-title"><h2 id="address-title">Inside one native observer</h2>
+  <p class="caption">Each station on the slice is one echosahedron. Its 12 material ports meet along 30 internal seams. Three of its ports also connect to neighboring observers.</p>
+  <canvas id="cell" tabindex="0" aria-label="Rotatable echosahedron. Click a material port or choose its number below to inspect its five internal seams. Arrow keys rotate the view."></canvas>
+  <div class="port-selector"><label for="material-port">Material port</label><select id="material-port"></select><button type="button" id="face-port">Face this port</button></div>
+  <p class="caption" id="port-reading" aria-live="polite"></p>
+  <dl class="readings" id="station-info"></dl><div class="station-links" id="station-links" aria-label="Inspect a neighboring native observer"></div>
+  <details><summary>Sphere and slice coordinates</summary><dl class="readings" id="geometry-info"></dl></details></section>
 <section class="panel" aria-labelledby="launch-title"><h2 id="launch-title">Particle launch</h2>
   <div class="controls launch-controls"><label>Formation<select id="formation"></select></label><label>Protocol<select id="protocol">
     <option value="recorded">Archived preparation and readout</option><option value="travel">Comparison · travel and close</option><option value="park">Comparison · park</option><option value="sustain">Comparison · sustain</option><option value="split">Comparison · split</option><option value="fuse">Comparison · fuse</option><option value="decay">Comparison · neutral-pair removal</option><option value="gas">Comparison · exclusion gas</option><option value="plasma">Comparison · two-charge plasma</option></select></label></div>

@@ -1,4 +1,5 @@
 import {rowsFor,selectedPhases,renderLedger} from './substrate-ledger.js';
+import {renderObserverJournal} from './observer-journal-view.js';
 const el = id => document.getElementById(id);
 const locator = el('locator');
 const collisionForm = el('collision-settings');
@@ -12,6 +13,7 @@ const query = new URLSearchParams(location.search);
 let currentBoard = query.get('board') in names ? query.get('board') : 'l202';
 let wireData, wireLayer, wireLayerKey, wireLoading = 0, wireRequestKey;
 let tracedSeam, traceDetail, traceMaterial, materialAbort, detailAbort;
+let observerOffset, requestedObserver = query.get('observer'), requestedStage = query.get('stage');
 let chartData, selected, index = 0, playing = false, stamp = 0, phases = [], frameTime = 0;
 let animation = 0, replayReq = 0, collisionReq = 0, collisionOffset = 0, collisionTotal = 0, lastLocation;
 let miningLoaded = false, miningPending = false, panDrag = null, hitTargets = [];
@@ -91,6 +93,11 @@ async function loadWiring() {
     if(request!==wireLoading)return;
     data.byOffset=new Map(data.nodes.map(n=>[n.offset,n]));
     wireData=data;
+    if (requestedObserver!=null && /^\d+$/.test(requestedObserver)) {
+      const offset = Number(requestedObserver);
+      if (tracedSeam && data.byOffset.has(offset)) observerOffset=offset;
+      requestedObserver=null;
+    }
     el('wiring-status').textContent=data.detail==='zoom_in'?'Zoom in to inspect the native gateways within this window.':fmt.format(data.nodes.length)+' stations · '+fmt.format(data.edges.length)+' verified native gateways';
     ledger();draw();
   } catch(err) {
@@ -167,7 +174,7 @@ function draw() {
           circle(project(node.x,node.y),Math.max(1.9,Math.min(highlight?5:3.5,scale*.53)),stroke,null);
         if (unitPoint(seam.source)&&unitPoint(seam.partner)) line(project(seam.source.x,seam.source.y),project(seam.partner.x,seam.partner.y),stroke,highlight?2:1.2);
       }
-      if (highlight && (!selectedOnly||traced) && unitPoint(seam.source)) {
+      if (highlight && !selectedOnly && unitPoint(seam.source)) {
         const center = project(seam.source.x,seam.source.y);
         circle(center, Math.max(5, Math.min(12,scale*1.7)),null,'#e9fff6');
       }
@@ -178,8 +185,11 @@ function draw() {
         const a=project(seam.source.x,seam.source.y), b=project(seam.receiver.x,seam.receiver.y);
         line(a,b,highlight?'#ffc779':'#b88753', highlight?2.6:1.5,[2,2]);
         const progress = phase.fraction <= .5 ? 2*phase.fraction : 2*(1-phase.fraction);
-        if (phase.fraction >= .5) circle(b,highlight?6:4,null,'#ffc779');
-        circle([a[0]+(b[0]-a[0])*progress,a[1]+(b[1]-a[1])*progress],highlight?4.8:3,'#ffc779',highlight?'#fff2c8':null);
+        const receiverRead=Number.isInteger(seam.incoming_byte)&&seam.incoming_byte>=16&&seam.incoming_byte<=19;
+        if (phase.fraction >= .5 && (!selectedOnly || receiverRead)) circle(b,highlight?6:4,null,'#ffc779');
+        if (selectedOnly && phase.fraction===.5 && receiverRead) circle(b,4.8,'#ffc779','#fff2c8');
+        if (selectedOnly && phase.fraction===1 && Number.isInteger(seam.roundtrip_clock_steps)) circle(a,4.8,'#ffc779','#fff2c8');
+        if (!selectedOnly) circle([a[0]+(b[0]-a[0])*progress,a[1]+(b[1]-a[1])*progress],highlight?4.8:3,'#ffc779',highlight?'#fff2c8':null);
         hitTargets.push({row,at:b});
       }
     }
@@ -212,6 +222,17 @@ function draw() {
       ctx.textAlign='start';ctx.textBaseline='alphabetic';
     }
   }
+  if (selectedOnly) {
+    const observer = wireData?.byOffset.get(observerOffset) ?? [tracedSeam.source,tracedSeam.partner,tracedSeam.receiver].find(n=>n?.offset===observerOffset);
+    if (unitPoint(observer)) {
+      const at = project(observer.x,observer.y);
+      for (const port of observer.neighbors ?? []) {
+        if (port.verified && unitPoint(port)) line(at,project(port.x,port.y),'#8de39b',1.3);
+      }
+      circle(at,Math.max(6,Math.min(10,scale*.9)),null,'#dcffd5');
+      circle(at,2.3,'#dcffd5',null);
+    }
+  }
   if (chartData.rows.length === 0) { ctx.fillStyle='#aac4c7'; ctx.textAlign='center';ctx.font='15px ui-monospace,monospace';ctx.fillText('No catalogued anchors in this window',width/2,height/2); ctx.textAlign='start'; }
 }
 function replayPhases(data) {
@@ -229,7 +250,7 @@ function stageLabel(phase) {
   if (phase.type === 'initial') return 'Before formation';
   if (phase.type === 'settled') return 'Settled repair records';
   if (phase.type === 'rank') return 'Service rank ' + phase.rank;
-  if (phase.fraction === 1) return 'Return complete · receiver copy';
+  if (phase.fraction === 1) return 'Roundtrip comparison';
   if (phase.fraction === .5) return 'Receiver readout';
   return phase.fraction < .5 ? 'Booked outbound transfer' : 'Programmed return';
 }
@@ -241,15 +262,42 @@ function stageDisplay() {
   el('step-back').disabled = !phase || index===0;
   el('step-next').disabled = !phase || index===phases.length-1;
   el('stage-note').textContent = phase?.type === 'terminal'
-    ? 'The amber marker illustrates the booked outward and return legs. The open ring marks the receiving record. The endpoints and word counts are archived. Intermediate positions use display interpolation.'
+    ? el('trace-scope').value==='selected'
+      ? 'The dashed gateway connects the booked endpoints. Amber marks the receiver’s readout or the source’s roundtrip comparison when that record is reached.'
+      : 'The amber marker illustrates the booked outward and return legs. The open ring marks the receiving record. The endpoints and word counts are archived. Intermediate positions use display interpolation.'
     : el('trace-scope').value==='selected'
       ? (phase?.type==='quiet-contact'?'The highlighted reciprocal service leaves the half at its named endpoint. The original partner is retained.':
         phase?.type==='unacquired'?'This history has no complete booked third-receiver readout for this seam.':
         'Neighboring formations show the settled screen context. Replay stages follow the chosen source seam and its original partner.')
       : 'Formation frames group local appointment ranks. Each colored seam stays at its forming stations after settlement. Playback speed sets display time.';
   for(const row of el('trace-rows').rows)row.dataset.current=String(phase?.group===row.dataset.key);
+  showJournal();
   draw();
 }
+function showJournal() {
+  const scoped = el('trace-scope').value === 'selected' && Boolean(tracedSeam);
+  const disposition=traceDetail?.dispositions?.find(row=>row.source_offset===tracedSeam?.source_offset);
+  const gateway=renderObserverJournal({seam:tracedSeam,follow:traceMaterial,disposition,wiring:wireData,phases,index,scoped,offset:observerOffset,choose:chooseObserver,label:stageLabel});
+  const model = el('observer-model');
+  if (scoped && Number.isSafeInteger(observerOffset)) model.href = href('slices.html', {board:currentBoard,station:observerOffset,radius:1,gateway},'native-cell');
+  const faces=el('face-reading');
+  faces.hidden=!el('show-faces').checked || !selected;
+  if (!faces.hidden) {
+    const source=tracedSeam?.source_star_sum, receiver=tracedSeam?.receiver_star_sum;
+    const reading=scoped && Number.isInteger(source) && Number.isInteger(receiver)?' The enclosing perimeter reads '+source+' around the source and '+receiver+' around the receiver.':'';
+    faces.textContent='Each violet number adds signed repair receipts around a closed face.'+reading+' A fixed loop of these settled receipts gives the same reading if the terminal transfer is withheld.';
+  }
+}
+function chooseObserver(offset) {
+  if (!Number.isSafeInteger(offset)) return;
+  observerOffset = offset;
+  showJournal();draw();
+}
+el('observer-select').addEventListener('change', event=>chooseObserver(Number(event.target.value)));
+el('next-local').addEventListener('click', event=>{
+  const next = Number(event.currentTarget.dataset.index);
+  if (next>index && next<phases.length) {halt();index=next;stageDisplay();}
+});
 function halt() { cancelAnimationFrame(animation); playing=false; stamp=0; el('play').textContent='Play replay'; }
 function animate(now) {
   if (!playing) return;
@@ -274,6 +322,7 @@ function ledger() {
   });
   const group=phases[index]?.group;
   for(const row of el('trace-rows').rows) row.dataset.current=String(group===row.dataset.key);
+  showJournal();
 }
 function resetTrace(preserve=false) {
   const scoped=el('trace-scope').value==='selected'&&tracedSeam;
@@ -281,6 +330,10 @@ function resetTrace(preserve=false) {
   phases=scoped?selectedPhases(tracedSeam,traceDetail,traceMaterial):chartData?replayPhases(chartData):[];
   index=Math.max(0,old?phases.findIndex(p=>p.type===old.type && (p.fraction===old.fraction) &&
     (p.contact ? p.contact.rank===old.contact?.rank&&p.contact.end===old.contact?.end : true)):scoped?0:phases.findIndex(p=>p.type==='settled'));
+  if (scoped && requestedStage) {
+    const at = phases.findIndex(p=>p.group===requestedStage && (p.type!=='terminal' || p.fraction===.5 || p.fraction===1));
+    if (at>=0) {index=at;requestedStage=null;}
+  }
   el('timeline').max=Math.max(phases.length-1,0);el('trace-source-label').hidden=el('trace-scope').value!=='selected'||!tracedSeam;
   ledger();stageDisplay();
 }
@@ -295,7 +348,17 @@ async function loadMaterial(seam) {
   } catch(err) { if(!signal.aborted && tracedSeam===seam){ledger();} }
 }
 function selectSeam(seam){
-  halt();tracedSeam=seam;traceMaterial=null;resetTrace();loadMaterial(seam);
+  halt();tracedSeam=seam;traceMaterial=null;
+  observerOffset = seam?.source_offset;
+  if (seam && requestedObserver != null) {
+    if (['source','partner','receiver'].includes(requestedObserver)) {
+      observerOffset = seam[requestedObserver+'_offset'] ?? observerOffset;
+      requestedObserver = null;
+    } else if ([seam.source_offset,seam.partner_offset,seam.receiver_offset].includes(Number(requestedObserver))) {
+      observerOffset=Number(requestedObserver);requestedObserver=null;
+    }
+  }
+  resetTrace();loadMaterial(seam);
 }
 function chooseTrace(row) {
   detailAbort?.abort();detailAbort=new AbortController();const signal=detailAbort.signal;
@@ -312,9 +375,13 @@ function chooseTrace(row) {
   }
 }
 el('trace-source').addEventListener('change',()=>selectSeam(selected?.seams?.[Number(el('trace-source').value)]));
-el('trace-scope').addEventListener('change',()=>{halt();resetTrace();});
+el('trace-scope').addEventListener('change',()=>{
+  halt();el('selected-record-details').open=el('trace-scope').value==='window'||!tracedSeam;resetTrace();
+});
 function chooseRow(row, redraw = true) {
   selected=row;chooseTrace(row);
+  el('selected-record-details').open=!tracedSeam || el('trace-scope').value==='window';
+  el('inspect-title').textContent='Footprint details';
   const panel=el('inspector'); panel.replaceChildren();
   if (!row) {panel.append(element('p','Pan or locate an identifier to inspect a formation.')); return;}
   panel.append(element('h4', row.component_id!=null ? 'Footprint '+row.component_id : 'Station '+row.station_offset));
@@ -379,6 +446,7 @@ function chooseRow(row, redraw = true) {
 function inspectStation(station) {
   const panel=el('inspector');panel.replaceChildren();
   selected=null;chooseTrace(null);
+  el('selected-record-details').open=true;el('inspect-title').textContent='Station records';
   for(const btn of el('record-list').querySelectorAll('button'))btn.setAttribute('aria-pressed','false');
   panel.append(element('h4','Station '+station.offset));
   const dl=element('dl');
@@ -387,7 +455,7 @@ function inspectStation(station) {
   field(dl,'Screen x / y / z',[station.x,station.y,station.z].join(' / '));
   panel.append(dl,element('h3','Reciprocal contacts'));
   for(const port of station.neighbors||[]) {
-    const link=element('button','Port '+port.slot+' · '+native(port.offset));
+    const link=element('button','Gateway '+port.slot+' · '+native(port.offset));
     link.type='button'; link.disabled=!wireData.byOffset.has(port.offset);
     link.addEventListener('click',()=>{const peer=wireData.byOffset.get(port.offset);if(peer)inspectStation(peer);});
     panel.append(link,element('p',(port.verified?'Reciprocal slot '+native(port.reverse_slot):'Exterior slot')+
@@ -415,9 +483,10 @@ async function readReplay(params, options = {}) {
   try {
     const data = await replayRequest(params);
     if (request!==replayReq) return;
+    if (wireData && wireData.board!==data.board) {wireData=null;wireRequestKey=null;}
     chartData=data; currentBoard=data.board; lastLocation={...params}; collisionForm.elements.board.value=data.board;
     el('plot-board').textContent=names[data.board];
-    el('plot-center').textContent='Center '+[data.center.x,data.center.y,data.center.z].join(' / ');
+    el('plot-center').textContent='Screen chart center '+[data.center.x,data.center.y,data.center.z].join(' / ');
     const selectedKey=params.component_id!=null?'f'+params.component_id:params.station_offset!=null?'s'+params.station_offset:null;
     listRecords(); chooseRow(data.rows.find(r=>rowKey(r)===selectedKey) || data.rows[0] || null,false);
     el('timeline').max=phases.length-1; el('timeline').disabled=!data.rows.length; el('play').disabled=!data.rows.length;
@@ -652,15 +721,17 @@ canvas.addEventListener('pointerup',e=>{
     const box=canvas.getBoundingClientRect(),px=e.clientX-box.left,py=e.clientY-box.top;
     let nearest=null,d=Infinity;
     for(const target of hitTargets) {const distance=Math.hypot(px-target.at[0],py-target.at[1]);if(distance<d){nearest=target;d=distance;}}
-    if(nearest && d<Math.max(3.5,Math.min(8,scale*.7))) chooseRow(nearest.row);
-    else if(wireData) {
-      let closest=null, best=Infinity;
+    let closest=null, best=Infinity;
+    if(wireData) {
       for(const station of wireData.nodes) {
         const [x,y]=project(station.x,station.y),distance=Math.hypot(x-px,y-py);
         if(distance<best){best=distance;closest=station;}
       }
-      if(closest&&best<=Math.max(5,Math.min(11,scale*.82))) inspectStation(closest);
     }
+    const onStation=closest && best<=Math.max(5,Math.min(11,scale*.82));
+    if (tracedSeam && el('trace-scope').value==='selected' && onStation) chooseObserver(closest.offset);
+    else if (nearest && d<Math.max(3.5,Math.min(8,scale*.7))) chooseRow(nearest.row);
+    else if (onStation) inspectStation(closest);
   }
 });
 collisionForm.addEventListener('change',()=>loadCollision(true));
@@ -670,7 +741,7 @@ el('next-encounter').addEventListener('click',()=>{if(collisionOffset+1<collisio
 el('trace-equal').href=href('index.html',{board:'l202',id:'4293383343'},'screen');
 el('trace-quiet').href=href('index.html',{board:'l202',id:'4290841757'},'screen');
 window.addEventListener('hashchange',showTab);
-el('show-faces').addEventListener('change',draw);
+el('show-faces').addEventListener('change',()=>{showJournal();draw();});
 new ResizeObserver(()=>{draw();loadWiring();}).observe(canvas);
 if(query.has('dataBase')) {
   document.querySelector('.atlas-masthead nav a[href*="particle-catalogue"]').href=href('../reciprocal-seam-particle-catalogue.html',{});

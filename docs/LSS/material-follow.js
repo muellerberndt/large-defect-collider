@@ -48,8 +48,10 @@ export async function followFormation(board,seam,options={}) {
   const counts=[source,partner].map(s=>later.filter(c=>c.endpoint_offset===s).length);
   const exact=expected.every(n=>Number.isSafeInteger(n));
   if(forming.length===2 && exact && counts.some((v,i)=>v!==expected[i]))throw Error('Later services differ from the independently reconstructed catalogue.');
+  const routePort=stations.get(source)?.neighbors.find(p=>p.offset===seam.receiver_offset && p.verified);
+  const route=routePort?{source_slot:routePort.slot,receiver_slot:routePort.reverse_slot}:null;
   return {formation:{rank:reportedRank,source_offset:source,partner_offset:partner,slots:forming.map(s=>s.slot),
     loads_before:forming.length===2?forming.map(s=>s.endpoint_load):null,loads_after:forming.length===2?[1,1]:null,
-    receipts:forming.map(s=>s.receipt),reciprocal:forming.length===2&&forming.every(s=>s.reciprocal)},
-    later,coverage:forming.length===2&&later.every(s=>s.reciprocal)?'complete':'partial',expected_endpoint_readings:exact?expected:null};
+    receipts:forming.map(s=>s.receipt),endpoint_records:forming,reciprocal:forming.length===2&&forming.every(s=>s.reciprocal)},
+    later,route,coverage:forming.length===2&&later.every(s=>s.reciprocal)?'complete':'partial',expected_endpoint_readings:exact?expected:null};
 }

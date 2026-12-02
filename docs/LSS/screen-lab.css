@@ -116,3 +116,34 @@ body.lab-page .atlas-masthead,.selection,.mining-card,.encounter-panel,.instrume
 #charge-comparison {padding:.6rem .8rem;border-top:1px solid var(--line);}
 #charge-comparison span {color:var(--muted);}
 @media(max-width:35rem){.substrate-ledger th,.substrate-ledger td{padding:.35rem;min-width:6.2rem;}.trace-controls label{flex-wrap:wrap;}}
+.swatch.focus {border:1.5px solid #dcffd5;border-radius:50%;}
+#observer-lens h3 {font-size:1.05rem;margin-bottom:.35rem;}
+.observer-select-label {display:block;margin:.8rem 0 .24rem;font:.8rem var(--mono);color:var(--muted);}
+#observer-select {width:100%;font:500 .82rem/1.35 var(--mono);}
+.observer-ports {margin:.45rem 0 .15rem;background:#040a05;}
+.observer-ports svg {width:100%;height:8rem;display:block;}
+.observer-ports line,.observer-ports circle {stroke:#598864;stroke-width:1.5;}
+.observer-ports circle {fill:#245532;}
+.observer-ports text {font:500 10px var(--mono);fill:#acbcae;}
+.observer-ports .material-slot {fill:#a6b4a9;font-size:9px;}
+.observer-ports .port-hit {stroke:none;fill:transparent;}
+.observer-ports g[role=button] {cursor:pointer;}
+.observer-ports g[role=button]:is(:hover,:focus) circle:not(.port-hit) {stroke:#effff0;fill:#eaffeb;}
+.observer-ports .port-active,.observer-ports .port-active circle:not(.port-hit) {stroke:#ffc779;}
+.observer-ports .port-active text {fill:#ffc779;stroke:none;}
+.observer-ports .local-port-center circle {fill:#d8ffdc;stroke:#d8ffdc;}
+.observer-ports small {display:block;padding:.2rem .4rem;}
+#observer-model {font-size:.78rem;}
+.journal-head {display:flex;align-items:baseline;gap:.45rem;margin:.85rem 0 .35rem;border-top:1px solid var(--line);padding-top:.7rem;}
+.journal-head h4 {font:600 .94rem/1.35 var(--mono);margin:0;color:var(--ink);}
+#journal-stage {margin-left:auto;color:var(--muted);font:.74rem var(--mono);}
+#local-journal,#peer-readings {list-style:none;padding:0;margin:.3rem 0;font-size:.85rem;line-height:1.45;}
+#local-journal li {margin:.45rem 0 0;padding:0 0 .35rem .6rem;border-left:2px solid #324c36;}
+#local-journal li.journal-current {border-color:var(--accent);}
+#local-journal small {display:block;color:var(--muted);font:500 .73rem/1.3 var(--mono);margin-bottom:.12rem;}
+#local-journal li.journal-current small {color:var(--accent);}
+#journal-note {font-size:.84rem;line-height:1.45;}
+#face-reading {margin:0 .95rem .6rem;color:#d6c4e0;line-height:1.45;}
+#next-local {min-height:1.85rem;margin-top:.4rem;padding:.2rem .45rem;font-size:.76rem;}
+#peer-comparison,#selected-record-details {margin:.7rem 0 0;border-left:0;border-top:1px solid var(--line);padding:.6rem 0 0;}
+#peer-readings li+li {margin-top:.45rem;}

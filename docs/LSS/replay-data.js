@@ -57,10 +57,10 @@ function stationNumber(val, board, data) {
   return Number(key);
 }
 
-async function manifestFor(root, signal) {
+async function manifestFor(root, signal, load) {
   const address = new URL('manifest.json', root).href;
   if (manifestCache.has(address)) return manifestCache.get(address);
-  const response = await fetch(address, {signal});
+  const response = await load(address, {signal});
   if (!response.ok) throw new Error('Replay manifest could not be loaded (HTTP ' + response.status + ').');
   const meta = await response.json();
   if (meta.version !== 1) throw new Error('Unsupported replay release.');
@@ -73,7 +73,7 @@ async function digest(bytes) {
   return Array.from(new Uint8Array(buf), v => v.toString(16).padStart(2, '0')).join('');
 }
 
-async function readTile(root, board, spec, signal) {
+async function readTile(root, board, spec, signal, load) {
   const address = new URL(board + '/' + spec[0], root).href;
   if (tileCache.has(address)) {
     const old = tileCache.get(address);
@@ -81,7 +81,7 @@ async function readTile(root, board, spec, signal) {
     tileCache.set(address, old);
     return old;
   }
-  const response = await fetch(address, {signal});
+  const response = await load(address, {signal});
   if (!response.ok) throw new Error('Spatial tile could not be loaded (HTTP ' + response.status + ').');
   let bytes = new Uint8Array(await response.arrayBuffer());
   // Static hosts can supply the gzipped file as media or transparently decode
@@ -126,9 +126,9 @@ function unpack(board, meta, row, denominator) {
           seams: seams.map(s => seamObject(board, meta, s))};
 }
 
-export async function replayWindow(query = {}, {signal, base} = {}) {
+export async function replayWindow(query = {}, {signal, base, load=fetch} = {}) {
   const p = query instanceof URLSearchParams ? Object.fromEntries(query) : query;
-  const board = p.board || 'l202', root = folder(base), meta = await manifestFor(root, signal);
+  const board = p.board || 'l202', root = folder(base), meta = await manifestFor(root, signal, load);
   if (!Object.hasOwn(meta.boards, board)) throw new Error('Unknown sphere.');
   const data = meta.boards[board], den = data.denominator;
   const radius = integer('radius', p.radius ?? 30, 2, 240);
@@ -155,7 +155,7 @@ export async function replayWindow(query = {}, {signal, base} = {}) {
   for (let tx = Math.floor((center.x - reach) / tileWidth); tx <= Math.floor((center.x + reach) / tileWidth); tx++) {
     for (let ty = Math.floor((center.y - reach) / tileWidth); ty <= Math.floor((center.y + reach) / tileWidth); ty++) {
       const spec = data.tiles[tx + ',' + ty];
-      if (spec) slices.push(readTile(root, board, spec, signal));
+      if (spec) slices.push(readTile(root, board, spec, signal, load));
     }
   }
   const selected = [], counts = {footprints: 0, supplemental: 0};

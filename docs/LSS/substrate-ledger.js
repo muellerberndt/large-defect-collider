@@ -20,8 +20,7 @@ export function selectedPhases(seam,details,follow) {
   const phases=[{type:'source-formation',group:'formation'},...quiet];
   const acquired=['third_in_core','original_partner'].includes(seam.disposition);
   if(acquired) {
-    // Each marker motion is display interpolation of the declared legs.
-    // Leave a separate, fully stopped receiving and returning frame.
+    // Separate the booked intervals from the observable receiving and clock frames.
     phases.push({type:'terminal',fraction:.25,group:'delivery'},
                 {type:'terminal',fraction:.5,group:'delivery'},
                 {type:'terminal',fraction:.75,group:'return'},
@@ -37,7 +36,7 @@ function pointer(code) {
 function port(wiring,a,b) {
   return wiring?.byOffset.get(a)?.neighbors.find(p=>p.offset===b && p.verified);
 }
-const portText=(a,pa,b,pb)=>a+(pa==null?'':' [port '+pa+']')+' ↔ '+b+(pb==null?'':' [port '+pb+']');
+const portText=(a,pa,b,pb)=>a+(pa==null?'':' [gate '+pa+']')+' ↔ '+b+(pb==null?'':' [gate '+pb+']');
 function joined(phrases){return phrases.filter(Boolean).join(' · ');}
 export function rowsFor(seam,details,wiring,follow) {
   if(!seam)return [];
@@ -83,8 +82,8 @@ export function rowsFor(seam,details,wiring,follow) {
         seam.source_star_sum!=null&&seam.receiver_star_sum!=null?'enclosing sums '+seam.source_star_sum+' at source, '+seam.receiver_star_sum+' at receiver':null])});
     rows.push({key:'return',title:'Programmed return',stations:r+' → '+a,reading:
       seam.outbound_clock_steps!=null&&seam.roundtrip_clock_steps!=null?
-      'Outbound / roundtrip comparison word counts '+seam.outbound_clock_steps+' / '+seam.roundtrip_clock_steps+'. The animation interpolates between the registered stations.':
-      'The booked comparison includes a return leg. The motion between the endpoints is interpolated.'});
+      'Outbound / roundtrip comparison word counts '+seam.outbound_clock_steps+' / '+seam.roundtrip_clock_steps+'.':
+      'The booked comparison includes a return leg. A word count for that comparison is unavailable.'});
   } else {
     const ending={exterior_participant:'Acquisition has an exterior participant; route coverage ends at the reporting boundary.',passive_partner:'This station retained the passive partner. A terminal route is not identified on this row.',unacquired:'The source has no acquired terminal booking in this history.'};
     rows.push({key:'delivery',title:seam.disposition==='unacquired'?'No booking':'Terminal record',stations:r==null?'Source '+a:portText(a,null,r,null),

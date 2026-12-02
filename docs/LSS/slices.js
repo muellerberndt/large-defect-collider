@@ -2,7 +2,8 @@ import {generateNativeSlice,sliceLimits,fullSphereAddress} from './native-slice.
 import {sphereAddress} from './sphere-geometry.js';
 import {replayWindow} from './replay-data.js';
 import {createEngine,bondKey} from './engine/engine.js';
-import {SliceVisual} from './slice-view.js';
+import {SliceVisual,ObserverCellView,materialNeighbors} from './slice-view.js';
+import {loadMaterialPortChart} from './material-ports.js';
 
 const el=id=>document.getElementById(id), fmt=new Intl.NumberFormat('en-US');
 const form=el('carve'), f=form.elements, query=new URLSearchParams(location.search);
@@ -13,6 +14,56 @@ const names={recorded:'Archived preparation',travel:'Travel',park:'Park',sustain
 const nativeStages=['Before strict repair','Formed pair','Receiving readout','Programmed return'];
 let patch, byId, inspected, candidates=[], state=null, buildId=0, launchId=0, timer=0, controller;
 const view=new SliceVisual(el('globe'),el('patch'),inspect);
+const cellView=new ObserverCellView(el('cell'),chooseMaterialPort);
+const portSelect=el('material-port');
+materialNeighbors.forEach((_,i)=>portSelect.add(new Option(String(i),String(i))));
+portSelect.addEventListener('change',()=>chooseMaterialPort(Number(portSelect.value)));
+el('face-port').addEventListener('click',()=>cellView.facePort());
+let gatewayPorts=null,portRequest=0,chartReady=null,chosenByUser=false;
+function chooseMaterialPort(port,manual=true) {
+  if(manual)chosenByUser=true;
+  portSelect.value=String(port);
+  cellView.select(port,gatewayPorts??[]);
+  const lines=['Internal seams join port '+port+' to '+materialNeighbors[port].join(', ')+'.'];
+  const node=byId?.get(inspected),slot=gatewayPorts?.indexOf(port);
+  if(slot>=0&&node) {
+    const gate=node.neighbors.find(g=>g.slot===slot);
+    if(gate) {
+      lines.push('Gateway slot '+slot+' connects here to observer '+native(gate.offset)+'.');
+      const word=gate.service_receipt,kind=word==null?null:word>>4;
+      if((kind===0||kind===1)&&gate.service_rank!=null)lines.push('At rank '+gate.service_rank+' this observer recorded a '+(kind?'strict repair':'quiet contact')+
+        ' (receipt '+word+'). Its own load was '+(word&3)+' and its facing reading was '+((word>>2)&3)+'.');
+      else lines.push('This gateway has no completed primary load comparison in the displayed records.');
+    }
+  } else if(gatewayPorts) lines.push('This material port has only its five internal connections.');
+  else if(node) lines.push('The gateway-to-port assignments need a registered chart for this observer.');
+  el('port-reading').textContent=lines.join(' ');
+}
+function labelGateways(chart) {
+  for(const button of el('station-links').querySelectorAll('button[data-slot]')) {
+    const slot=Number(button.dataset.slot);
+    button.textContent='Gateway '+slot+' · port '+chart[slot]+(button.disabled?' · outside':' →');
+    button.title='Material port '+chart[slot]+' · '+button.dataset.peer;
+  }
+}
+function inspectCell(node,arrivalSlot) {
+  const request=++portRequest;
+  gatewayPorts=null;chosenByUser=false;
+  chooseMaterialPort(0,false);
+  if(!chartReady)return;
+  chartReady.then(resolver=>{
+    const chart=resolver?.(node);
+    if(request!==portRequest||!chart)return;
+    gatewayPorts=chart;
+    const representative=node.neighbors.find(p=>p.service_receipt!=null&&(p.service_receipt>>4)===1)
+      ??node.neighbors.find(p=>p.service_rank!=null)??node.neighbors[0];
+    const slot=arrivalSlot??representative.slot;
+    chooseMaterialPort(chosenByUser?Number(portSelect.value):chart[slot],false);
+    labelGateways(chart);
+  }).catch(()=>{
+    if(request===portRequest)el('port-reading').textContent+=' The archived port chart could not be loaded.';
+  });
+}
 function native(v) {return v==null?'Unrecorded':String(v);}
 function link(path,params={}) {
   const u=new URL(path,location.href);
@@ -26,8 +77,9 @@ function measurement(list,label,value) {
 }
 function report(id,text,err=false){const e=el(id);e.textContent=text;e.dataset.error=String(err);}
 function address(offset){return patch.mode==='geometry'?fullSphereAddress(patch.board,offset):sphereAddress(patch.board,offset);}
-function inspect(offset) {
+function inspect(offset,arrivalSlot=null) {
   const node=byId?.get(offset);if(!node)return;
+  const changed=inspected!==offset||cellView.node!==node;
   inspected=offset;const a=address(offset);
   view.inspect(offset);view.showAddress(a);
   el('root-face').textContent='Root face '+a.root_face+' / 19';
@@ -46,10 +98,12 @@ function inspect(offset) {
   if(node.x!=null)measurement(geom,'Screen x / y / z',[node.x,node.y,node.z].join(' / '));
   for(const p of node.neighbors) {
     const b=document.createElement('button');b.type='button';b.disabled=!byId.has(p.offset);
-    b.textContent='Port '+p.slot+(b.disabled?' · outside':' · inspect');
-    b.title=p.offset==null?'Unobserved native port':'Native peer '+p.offset;
-    b.onclick=()=>inspect(p.offset);ports.append(b);
+    b.textContent='Gateway '+p.slot+(b.disabled?' · outside':' → neighbor');b.dataset.slot=p.slot;
+    b.dataset.peer=p.offset==null?'Peer address unavailable':'Observer '+p.offset;b.title=b.dataset.peer;
+    b.onclick=()=>inspect(p.offset,p.reverse_slot);ports.append(b);
   }
+  if(changed){cellView.node=node;inspectCell(node,arrivalSlot);}
+  else if(gatewayPorts)labelGateways(gatewayPorts);
 }
 function stop(){clearInterval(timer);timer=0;el('play').textContent='Play';}
 function clearShot() {
@@ -112,15 +166,19 @@ async function build(update=true) {
     report('build-status','Completed '+fmt.format(patch.completed_radius)+' of '+fmt.format(patch.requested_radius)+' requested rings · '+
       fmt.format(patch.nodes.length)+' of '+fmt.format(patch.budget)+' budgeted stations'+
       (!closed?' · '+(patch.stop_reason==='station_budget'?'next complete ring exceeds budget':'unobserved archive boundary'):'')+'.');
+    chartReady=patch.mode==='archive'?loadMaterialPortChart(patch.board,assetOptions):null;
+    chartReady?.then(resolver=>{if(id===buildId)view.setPortChart(resolver);},()=>{});
     el('built').hidden=false;
-    view.load(patch,address(patch.center));clearShot();inspect(patch.center);
+    const gateway=!update&&query.has('station')&&/^[0-2]$/.test(query.get('gateway'))?Number(query.get('gateway')):null;
+    view.load(patch,address(patch.center));clearShot();inspect(patch.center,gateway);
+    if(!update&&location.hash==='#native-cell')el('native-cell').scrollIntoView({block:'start'});
     const maxW=patch.nodes.reduce((max,n)=>Math.max(max,Math.abs(n.tangent[2])),0);
     el('graph-size').textContent=fmt.format(patch.nodes.length)+' stations · '+fmt.format(patch.edges.length)+' gateways';
-    el('patch-info').textContent='Orbit by dragging. Scroll over the focused view to zoom. Each axis uses the same local scale. One local unit spans '+
-      patch.geometry.local_scale.toExponential(3)+' sphere radii. Maximum normal displacement in this slice is '+maxW.toExponential(3)+' local units.';
+    el('patch-info').textContent='Each echosahedron is one observer. Its drawn size is illustrative. Links identify neighboring cells. Drag to orbit, or select a cell to read its ports below. One chart unit spans '+
+      patch.geometry.local_scale.toExponential(3)+' sphere radii. Maximum normal displacement here is '+maxW.toExponential(3)+' chart units.';
     el('protocol').value=candidates.length?'recorded':'travel';setupLaunch();
     if(update) {
-      const url=new URL(location.href);for(const k of ['id','station','address','radius','budget','board','mode'])url.searchParams.delete(k);
+      const url=new URL(location.href);for(const k of ['id','station','address','radius','budget','board','mode','gateway'])url.searchParams.delete(k);
       for(const [k,v] of Object.entries({board:input.board,mode:input.mode,[target==='component_id'?'id':target==='station_offset'?'station':'address']:input[target],radius:input.radius,budget:input.budget}))url.searchParams.set(k,v);
       history.replaceState(null,'',url);
     }
