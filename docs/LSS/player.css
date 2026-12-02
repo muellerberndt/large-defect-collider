@@ -76,3 +76,10 @@ dialog{width:min(37rem,calc(100vw - 2rem));max-height:90svh;overflow:auto;backgr
 .candidate-label{display:block;margin-top:.2rem;color:var(--green);font:.74rem/1.3 var(--mono)}
 .candidate-title{margin:.9rem 0 .3rem;color:var(--bright);font-size:1rem}
 .candidate-evidence{color:#bfcfc3;font-size:.9rem;line-height:1.5}
+.track-tools,.track-tools nav{display:flex;align-items:baseline;gap:.5rem 1.1rem;flex-wrap:wrap}
+.track-tools{padding:.65rem 0;font:.78rem/1.5 var(--mono);color:#a1bea9}
+.track-tools nav{margin-left:auto}
+.track-tools a,.track-tools button{color:#b4e6bf}
+.track-tools button{font:inherit;cursor:pointer;border:1px solid #335240;border-radius:3px;padding:.18rem .48rem;background:#09110c}
+.field-tag{position:absolute;top:3rem;left:1rem;display:flex;align-items:center;gap:.46rem;font:.75rem/1.4 var(--mono);background:#06110ced;padding:.18rem .36rem;color:#c8dace;pointer-events:none}
+.field-tag strong{padding:0 .3rem;border:1px solid currentColor;color:var(--tag-color)}

@@ -49,6 +49,7 @@ function draw(row){
 async function load(){
   clearTimeout(timer);const id=++serial;controls();headers();by('prev').disabled=true;by('next').disabled=true;
   const candidates=kind==='footprints'&&by('candidates').checked;
+  by('candidate-scope').hidden=!candidates;
   const q=by('query').value.trim(),p=new URLSearchParams({limit:size,offset:page*size});
   if(board)p.set('board',board);if(q)p.set('q',q);
   if(candidates)p.set('candidate','sm');
@@ -92,14 +93,22 @@ async function inspect(row){
       const count=item.lower_z+item.upper_z;
       const evidence=count===1?'The tagged receiver recorded the '+candidate.branch+' weak component.':
         'All '+number(count)+' resolved weak-component readings selected the '+candidate.branch+' branch.';
-      body.append(element('p',evidence+' Its code charge is '+candidate.codeCharge+'. A conjugate scalar doublet shares these internal quantum numbers. Physical spin and lepton generation remain open.','candidate-evidence'));
+      const generations=candidate.branch==='lower'?' The electron, muon and tau share this charge.':'';
+      body.append(element('p',evidence+' Its code charge is '+candidate.codeCharge+'.'+generations+' A conjugate scalar doublet shares these internal quantum numbers. Measuring the tagged excitation’s physical spin would test the lepton assignment. Rest energy or a decay signature could distinguish generations.','candidate-evidence'));
     }
     body.append(fieldList(cells));
     const source=detail?.dispositions[0]?.source_offset??detail?.deliveries[0]?.source_offset??item.anchor_offset??ref;
     const replay=element('a','Play native repair');replay.href=localLink('./',{board:row.board,...(mode==='footprints'?{id:ref}:{station:ref}),source});
     const original=element('a','Full measurement record');
     original.href=localLink('../reciprocal-seam-particle-catalogue.html',{board:row.board,...(mode==='footprints'?{id:ref}:{station_q:ref})})+(mode==='unmapped'?'#unmapped':'');
-    const actions=element('div',null,'sources');actions.append(replay,original);body.append(actions);
+    const actions=element('div',null,'sources');
+    const delivery=detail?.deliveries?.find(d=>d.active_axis==='Z')??detail?.deliveries?.[0];
+    if(delivery){
+      const follow=element('a','Follow tagged excitation');
+      follow.href=localLink('./',{board:row.board,id:ref,source:delivery.source_offset,track:'tag'});
+      actions.append(follow);
+    }
+    actions.append(replay,original);body.append(actions);
     const form=element('form'),inputs={};
     for(const [key,caption] of [['name','Local name'],['tags','Tags, separated by commas'],['note','Observer note']]){
       const label=element('label',caption);const input=element(key==='note'?'textarea':'input');input.value=key==='tags'?note.tags.join(', '):(note[key]||'');input.maxLength=key==='note'?12000:key==='name'?160:2600;

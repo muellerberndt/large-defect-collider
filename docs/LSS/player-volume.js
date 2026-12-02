@@ -1,6 +1,7 @@
 // Orthographic 3D volume. Fine graticules are coordinate guides; bright shells,
 // intervals and cones are drawn exclusively from the selected acquisition.
 export { loadVolumeScene } from './player-volume-data.js';
+import {tagStyles,drawTag} from './player-tags.js';
 
 const TAU = Math.PI * 2;
 const clamp = (x, lo, hi) => Math.min(hi,Math.max(lo,x));
@@ -8,6 +9,10 @@ const rgb = (r,g,b,alpha=1) => 'rgba('+r+','+g+','+b+','+clamp(alpha,0,1)+')';
 const lineGreen = alpha => rgb(74,228,133,alpha);
 const mint = alpha => rgb(176,255,201,alpha);
 const turquoise = alpha => rgb(92,220,202,alpha);
+const tagColors=Object.fromEntries(Object.entries(tagStyles).map(([key,hex])=>{
+  const channels=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  return [key,alpha=>rgb(...channels,alpha)];
+}));
 const scale = (p,n) => p.map(v=>v*n);
 const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const unit = a => scale(a,1/Math.hypot(...a));
@@ -57,7 +62,7 @@ function camera(width,height,yaw,pitch) {
     const dx=v[0]*c+v[2]*s, z=-v[0]*s+v[2]*c;
     return [cx+radius*r*dx,cy-radius*r*(v[1]*t-z*u),r*(v[1]*u+z*t)];
   }
-  return {cx,cy,radius,project};
+  return {cx,cy,radius,project,height};
 }
 function segmentGrid(ctx, camera, mesh, radius, color, width=1) {
   const {project} = camera;
@@ -198,37 +203,44 @@ function localSignal(ctx, cam, current, phase) {
 }
 function readoutMeter(ctx,cam,frame) {
   const {cx,cy,radius:r}=cam;
-  const w=clamp(r*1.12,96,236),left=cx-w/2,y=cy+r*1.07;
+  const w=clamp(r*1.12,96,236),y=Math.min(cy+r*1.07,cam.height-76);
   if(frame.loads) {
-    // Three fixed dashboard channels, each monitored on the same report scale.
-    const block=w/3,gap=6,table=frame.loads,limit=Math.max(1,...table);
-    ctx.font='11px ui-monospace, monospace';ctx.textBaseline='alphabetic';
+    const width=Math.min(cx*1.86,clamp(r*1.5,216,306)),block=width/3;
+    const table=frame.loads,limit=Math.max(1,...table),names=['Empty','Single','Double'];
+    ctx.save();ctx.font='11px ui-monospace, monospace';ctx.textBaseline='alphabetic';ctx.textAlign='center';
+    ctx.fillStyle='rgba(5,13,8,.88)';ctx.fillRect(cx-width/2-4,y-29,width+8,39);
+    ctx.fillStyle=mint(.8);ctx.fillText('New reports by initial load',cx,y-15);
     for(const [i,n] of table.entries()){
-      const x=left+i*block;
-      ctx.fillStyle=sampleColors[i](.68);ctx.fillText('L'+i+' · '+n,x,y);
-      ctx.fillStyle=sampleColors[i](.15);ctx.fillRect(x,y+4,block-gap,2.5);
-      if(n){ctx.fillStyle=sampleColors[i](.93);ctx.fillRect(x,y+4,(block-gap)*n/limit,2.5);}
+      const x=cx-width/2+i*block;
+      ctx.fillStyle=sampleColors[i](.95);ctx.fillText(names[i]+' '+n,x+block/2,y);
+      ctx.fillStyle=sampleColors[i](.20);ctx.fillRect(x+4,y+4,block-8,2.5);
+      if(n){ctx.fillStyle=sampleColors[i](.93);ctx.fillRect(x+4,y+4,(block-8)*n/limit,2.5);}
     }
+    ctx.restore();
   } else if(frame.slotRegister) {
     const bw=clamp(r*.14,13,30),gap=5,x0=cx-(bw*3+gap*2)/2,y0=cy+clamp(r*.27,28,64);
-    ctx.font='10px ui-monospace, monospace';ctx.textAlign='center';
+    ctx.save();ctx.font='11px ui-monospace, monospace';ctx.textAlign='center';ctx.fillStyle=mint(.86);
+    ctx.fillText('Gateway slots',cx,y0-5);
     for(const {acquired,fresh,slot} of frame.slotRegister) {
       const x=x0+slot*(bw+gap);
       ctx.fillStyle=lineGreen(fresh?.8:acquired?.31:.06);ctx.fillRect(x, y0,bw,16);
       ctx.strokeStyle=lineGreen(acquired?.96:.34);ctx.lineWidth=1;ctx.strokeRect(x+.5,y0+.5,bw-1,15);
       ctx.fillStyle=fresh?'#041a0d':mint(acquired?.94:.38);ctx.fillText(String(slot),x+bw/2,y0+12);
     }
-    ctx.textAlign='start';
+    ctx.restore();
   } else if(frame.totalReceipts>0) {
     const width=Math.min(w,frame.totalReceipts*11),cellWidth=width/frame.totalReceipts;
+    ctx.save();ctx.font='11px ui-monospace, monospace';ctx.textAlign='center';ctx.fillStyle=mint(.82);
+    ctx.fillText('Records received · '+frame.receiptCount+' / '+frame.totalReceipts,cx,y-5);
     for(let i=0;i<frame.totalReceipts;i++) {
       ctx.fillStyle=i<frame.receiptCount?mint(.85):lineGreen(.18);
       ctx.fillRect(cx-width/2+i*cellWidth,y,Math.max(1,cellWidth-2),3);
     }
+    ctx.restore();
   }
 }
 function readCoordinate(ctx,cam,mark,index,phase,retained) {
-  const {project,cx,cy,radius:r}=cam, color=index%2?turquoise:mint;
+  const {project,cx,cy,radius:r}=cam, color=tagColors[mark.tag?.key]??mint;
   const gain=retained?.65:1;
   if(mark.type==='range') {
     const lo=Math.max(0,mark.bounds[0]),hi=Math.max(0,mark.bounds[1]);
@@ -237,14 +249,16 @@ function readCoordinate(ctx,cam,mark,index,phase,retained) {
       [.90,color(.34*gain)],[.925,color(.47*gain)],[1,color(0)]]);
     circle(ctx,cx,cy,lo*r,color(.82*gain),true,1.25);circle(ctx,cx,cy,hi*r,color(.88*gain),true,1.25);
     segmentGrid(ctx,cam,shellGrid,mark.radius,front=>color((front?.46:.18)*gain),1);
+    if(mark.tag)drawTag(ctx,cx+(index%2?-1:1)*radius*.85,cy-radius*.50,mark.tag);
     return;
   }
   if(mark.type==='candidate') {
-    const p=project(mark.position), col=mark.arm?turquoise:mint, size=Math.max(7,r*.052);
+    const p=project(mark.position), col=tagColors[mark.tag?.key]??(mark.arm?turquoise:mint), size=Math.max(7,r*.052);
     ctx.setLineDash([2,4]);line(ctx,[[cx,cy],p],col(mark.distinguishing?.68:.43),1);ctx.setLineDash([]);
     glow(ctx,p[0],p[1],size*1.5,[[0,col(mark.distinguishing?.8:.48)],[.30,col(.38)],[1,col(0)]]);
     circle(ctx,p[0],p[1],size*.55,col(.92),true,1.5);
     if(mark.distinguishing)circle(ctx,p[0],p[1],2.5,col(1));
+    if(mark.tag)drawTag(ctx,p[0],p[1]-size-8,mark.tag);
     return;
   }
   const dir=mark.direction, tangent=unit(cross(dir,Math.abs(dir[1])<.85?[0,1,0]:[1,0,0])), bitangent=cross(dir,tangent);
@@ -265,7 +279,18 @@ function readCoordinate(ctx,cam,mark,index,phase,retained) {
   for(const radial of mark.bounds)line(ctx,ring(radial,alpha),color(.43),1);
   for(const i of [0,14,28,42])line(ctx,[[cx,cy],outer[i]],color(.35),.85);
   line(ctx,[[cx,cy],a],color(.6),1.2);line(ctx,mid,color(.94),1.6);line(ctx,[lo,hi],color(.97),3.5);
-  if(!clippedWindow) {
+  if(mark.tag && !mark.window){
+    // Uniform sampling on the fitted range shell outlines the measured cone.
+    // The small open ring identifies the fit axis within that interval.
+    const threshold=Math.cos(alpha);
+    ctx.fillStyle=color(.55);
+    for(const point of graticule){
+      if(point[0]*dir[0]+point[1]*dir[1]+point[2]*dir[2]<threshold)continue;
+      const p=project(point,mark.radius);
+      ctx.fillRect(p[0],p[1],1,1);
+    }
+    circle(ctx,a[0],a[1],4,color(.98),true,1.5);
+  } else if(!clippedWindow) {
     const size=r*(mark.window?.235:.133),core=Math.max(3,r*.021);
     glow(ctx,a[0],a[1],size,[[0,color(1)],[.16,color(.92)],[.42,color(mark.window?.61:.47)],[.75,color(.12)],[1,color(0)]]);
     circle(ctx,a[0],a[1],core,color(1));
@@ -274,6 +299,7 @@ function readCoordinate(ctx,cam,mark,index,phase,retained) {
     circle(ctx,a[0],a[1],Math.max(4,r*.034),color(mark.click===0?.95:.57),true,1.45);
   }
   ctx.restore();
+  if(mark.tag)drawTag(ctx,a[0],a[1]+(index%2?18:-18),mark.tag);
 }
 
 export function createVolumeView(canvas) {

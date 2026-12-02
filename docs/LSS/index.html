@@ -12,11 +12,13 @@
 <section class="viewport"><header><span class="view-icon globe-icon" aria-hidden="true"></span><h2>Observer 0</h2><span id="volume-meta" class="pane-meta"></span></header>
 <canvas id="volume" tabindex="0" aria-label="Three-dimensional central observer reconstruction. Drag to rotate."></canvas>
 <div class="volume-empty" id="volume-empty" hidden><p>Spatial position was not measured.</p></div>
+<div class="field-tag" id="field-tag" hidden><strong>A</strong><span id="field-tag-note"></span></div>
 <div class="readout volume-readout"><span id="volume-reading"></span><a id="opening-replay" hidden></a><a id="spatial-replay" hidden>Watch two resolved sources</a></div></section>
 </div>
 <footer class="transport"><button id="play" class="play" disabled aria-label="Play replay"><span aria-hidden="true"></span></button>
 <div class="now"><span id="level" class="technical"></span><h3 id="now">Loading replay…</h3></div>
 <div class="scrub"><input type="range" id="timeline" aria-label="Replay position" min="0" max="1000" value="0" disabled><output id="stage" for="timeline"></output></div>
 <a class="journal-icon" id="notes" aria-label="Read experiment journal" title="Read experiment journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14v16H7a2 2 0 0 1-2-2z M8 4v16 M11 9h5 M11 13h4"/></svg></a></footer>
+<div class="track-tools" id="track-tools" hidden><button id="track-example" type="button" hidden>Track a formation</button><span id="track-reading" hidden></span><a id="track-record" hidden></a><nav id="related-replays" aria-label="Related replays"></nav></div>
 <p class="feedback" id="status" role="status"></p></main>
 </body></html>

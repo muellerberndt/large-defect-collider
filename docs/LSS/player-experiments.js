@@ -17,6 +17,38 @@ function wideOpening(level, center, cells, reports, lastArrival) {
     ]
   };
 }
+function wideRepairs(level,center,strict,quiet,interior) {
+  const board='l'+level;
+  return {
+    id:'level-'+level+'-wide-repairs',board:board.toUpperCase(),category:'Repairs',group:'opening',
+    title:'Track formations through seam repairs on Level '+level,
+    href:'native-inspection.html?board='+board+'&station='+center,
+    suiteFiles:['player-context/manifest.json'],kind:'archive',offset:center,defaultZoom:.08,
+    scope:'Native sharp-load law · 104 gateway hops · service ranks',
+    summary:'Select a strict formation and follow its two homes through their later primary comparisons.',
+    observations:[
+      'The Rust repair kernel evolves the measured initial loads in the registered service order. It reproduces '+strict.toLocaleString('en-US')+' strict repairs and '+quiet.toLocaleString('en-US')+' quiet comparisons. Both endpoint receipts agree on every service.',
+      'All '+interior.toLocaleString('en-US')+' fully enclosed stations reproduce their settled load. At the edge of the cut a station can meet an exterior neighbor, so each visible appointment there uses its recorded incoming boundary load.',
+      'A selectable formation identifies its gateway, birth rank and original partner. The native quiet write restores each single stock to its home. Later appointments show where that comparison was made. A third-station handoff requires the source booking and its own receiver record.'
+    ]
+  };
+}
+function protectedEndpoint(level,component) {
+  const board='l'+level;
+  return {
+    id:'level-'+level+'-protected-endpoint',board:board.toUpperCase(),category:'Topology',
+    title:'Follow a protected parity endpoint on Level '+level,
+    href:'propagation.html?board='+board+'&protocol=travel&survey=apex&radius=2&step=5',
+    suiteFiles:['propagation-patches.json'],kind:'instrument',component,
+    scope:'Added binary bond registers · moving and parked controls',
+    summary:'Follow an odd endpoint as seams change inside two fixed enclosing cuts on a native patch.',
+    observations:[
+      'Each of 109 observers counts its incident marked bonds. Two fixed boundaries independently count marked bonds that cross them. Steps 4 through 6 give odd parity on both boundaries of the moving arm and even parity in the parked control.',
+      'Two successive interior flips move an endpoint while preserving both boundary readings. Each internal bond contributes twice, which proves parity protection under such flips. At step 14 the marked path closes with 14 bonds and zero odd endpoints.',
+      'This experiment equips the native patch with binary bond registers and commanded flips. An archived particle assignment needs a co-moving invariant measured on that same original excitation.'
+    ]
+  };
+}
 const records = [
   {
     "id": "level-202-opening",
@@ -43,6 +75,46 @@ const records = [
     "group": "opening"
   },
   wideOpening(202,1597151118,16381,16349,118),
+  wideRepairs(202,1597151118,698,20626,16069),
+  protectedEndpoint(202,4293383343),
+  {
+    id:'crowded-gas',board:'L202',category:'Transport',kind:'instrument',
+    title:'52 carriers in a crowded gas',
+    href:'campaign-dynamics.html?trial=l202-p03-gas-d4-r1-a',
+    suiteFiles:['dynamics-campaign.json'],offset:1463828505,
+    scope:'Exclusion gas · measured occupations and gateway hops',
+    summary:'Watch 52 occupied sites on a 64-observer patch. A carrier can cross a native gateway when its destination is vacant.',
+    observations:[
+      'Across 81 gateways the booked gas made 1,664 proposals. Observers recorded 262 accepted hops, 1,079 attempts blocked by an occupied destination and 323 idle proposals.',
+      'The occupancy readers show where carriers are present. Gateway counts show which transfers were accepted. This many-body instrument supplies site exclusion and stochastic hopping. Its records carry no individual carrier names or mechanical rebound velocities.'
+    ]
+  },
+  {
+    id:'tagged-charge-handoff', board:'L202', category:'Excitations', kind:'archive',
+    title:'Follow one tagged excitation to its receiver',
+    href:'native-inspection.html?board=l202&id=4293383343&source=1431127786&observer=receiver&stage=delivery',
+    suiteFiles:['screen-replay/manifest.json'], component:4293383343, offset:1431127786,
+    scope:'Named forming seam · original partner · booked third receiver',
+    summary:'Track the excitation from its forming seam through primary contacts to a receiver’s weak-component reading.',
+    observations:[
+      'At rank 1, stations 1431127786 and 1431127797 corroborated a strict repair. At rank 3 the source met station 1431127787 in a quiet primary comparison. That station later recorded the booked weak-component delivery.',
+      'The booking and the receiver record identify the handoff. The original partner supplies an independent weak-pair check on matched preparations. Evidence for a subsequent freely moving particle requires another tagged acquisition.'
+    ]
+  },
+  {
+    id:'repair-to-observer-0',board:'L202',category:'Repairs',kind:'instrument',
+    title:'Follow a seam repair’s effect to Observer 0',
+    href:'campaign-catalogue-marker.html?board=l202&variant=0&turns=6&basis=ZZ&panel=formed-slit&phase=0&shot=11',
+    suiteFiles:['volume-marker-native.json','volume-marker.json','volume-journal-relays.json'],
+    screenSpec:{centerOffset:1597151118},
+    scope:'Rank-43 native repair · added optical probe and routed endpoint reports',
+    summary:'Execute the forming write, compare pre-repair and formed probes, then follow their named readouts to the central detector.',
+    observations:[
+      'At rank 43, native reciprocal words 24 and 18 identify a vacancy and a double at the two mouths. The Wasm write yields two singles. Holding the service retains the incoming loads.',
+      'With the registered probe, Observer 0 recorded 122 positive outputs in 4,096 pre-repair preparations and 2,035 in 4,096 formed preparations. Driving both ends in the aligned control gave 119 in 4,096 for each preparation.',
+      'On the illustrated formed trial, Observer 0 reads its probe output in round 3 and compares both forwarded endpoint signs in round 7. The repair rank and the probe rounds belong to separately recorded stages.'
+    ]
+  },
   {
     "id": "three-hop-report",
     "playerTimeline": "journal-relay",
@@ -119,6 +191,8 @@ const records = [
     "group": "opening"
   },
   wideOpening(13,0,13729,13681,120),
+  wideRepairs(13,0,591,17329,13468),
+  protectedEndpoint(13,1719147),
   {
     "id": "level-13-repairs",
     "title": "First scheduled repairs on Level 13",
@@ -248,6 +322,18 @@ const records = [
     "rank": 1
   },
   {
+    id:'tagged-source-position',board:'L202',category:'Holography',kind:'instrument',
+    title:'Locate one tagged source in the observer’s volume',
+    href:'campaign-volume.html?case=l202-parked-000&frame=0',
+    suiteFiles:['volume-apertures.json','volume-campaign.json'],screenSpec:{centerOffset:1597151118},
+    summary:'Match a stationary reference emitter on a catalogued forming seam to the range and bearing inferred from returned aperture readings.',
+    observations:[
+      'The emitter is mounted at native observer 1597150810 on Level 202 footprint 4791452431. Gold A identifies its station and the compatible volume reading on this single-source preparation.',
+      'In the first acquisition, nine returned detector records put the emitter at 3.79 guide units, with a range interval of 2.91–4.31 and a bearing cone of half-angle 86.1°. The cone shows how much direction remains unresolved.',
+      'At each detector, the emitter changes the probability of a binary reading. Observer 0 fits the returned counts against reference-lamp measurements. This apparatus models that detector response directly. Locating the original excitation requires a spatial readout coupled to that excitation.'
+    ],scope:'Parked reference emitter · independently calibrated aperture · guide units'
+  },
+  {
     "id": "resolved-source-motion",
     "title": "Two sources across five spatial readings",
     "category": "Holography",
@@ -339,7 +425,8 @@ const records = [
     "summary": "Use the two original endpoint signs to enable independent emissions. Compare separately reported single clicks with coincidences that reach the central journal.",
     "observations": [
       "In the featured Level 202 preparations the normalized coincidence reading rose from 0.372 for the idle pair to 1.086 after a durable endpoint record and 1.803 after six turns. The single-window rates changed little.",
-      "Two local click counters routed their records to the centre. Independent native parity and optical inference agreed within all 192 tested intervals across both boards."
+      "Two local click counters routed their records to the centre. Independent native parity and optical inference agreed within all 192 tested intervals across both boards.",
+      "N and F identify the near and far detector windows and the native observers that read them. Each window has a measured background rate and responds to both sources. A single click identifies its detector. The two-source correlation comes from repeated comparisons."
     ],
     "kind": "instrument",
     "scope": "Matched near and far windows · native tagged readout",
@@ -816,6 +903,7 @@ const records = [
     "summary": "Read accepted hops, signed flux, electric potential and energy deposited in the bath. Compare with the exclusion gas at the same seed.",
     "observations": [
       "At three-fifths occupancy the charged plasma accepted fewer hops than the neutral gas in 95 of 96 held-out matched Level 202 pairs. The mean reduction was 5.35 percentage points [4.95, 5.74].",
+      "In this 18-carrier replay the bath received 22.399 and supplied 19.490 graph-energy units. Its net heat gain of 2.909 agrees with the measured drop in field energy. The heat ledger counts energy exchanged on accepted hops.",
       "The charge stocks, potential and bath are specified preparations on the archived gateway graph."
     ],
     "kind": "instrument",

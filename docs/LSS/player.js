@@ -1,15 +1,17 @@
-import {assetBase, element, level, localLink, mountHeader, replayLink, searchMatches} from './player-shell.js';
+import {assetBase, element, level, localLink, mountHeader, replayLink, scientificLink, searchMatches} from './player-shell.js';
 import {experiments} from './player-experiments.js';
 import {loadScreenScene,createScreenView} from './player-screen.js';
 import {loadVolumeScene,createVolumeView} from './player-volume.js';
 import {recordedInstruments} from './player-readings.js';
 import {centralReadout} from './player-center-readout.js';
+import {tagStyles} from './player-tags.js';
 
 mountHeader('Player');
 const by = id => document.getElementById(id);
 let screen,volume,current,controller,playing=false,progress=0,lastTime=0,animation=0,duration=16000;
 let surrounding=null,wideRanks=null,contextJob=null,loadedTarget=0,cameraZoom=1,viewCount,viewError='',zoomSave;
-const screenView = createScreenView(by('screen'),{onZoom:cameraChanged,onViewport:viewChanged});
+let selectedTrack=null,trackLookup;
+const screenView = createScreenView(by('screen'),{onZoom:cameraChanged,onViewport:viewChanged,onTrack:trackChanged});
 const volumeView = createVolumeView(by('volume'));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let matches=[],selected=-1;
@@ -28,8 +30,8 @@ function cameraMeta() {
   if(contextJob && wideView){line.textContent='Loading wider cut…';return;}
   if(surrounding && viewCount!=null){
     line.textContent=fmt(viewCount)+' in view';
-    line.title=screen.wideJournal
-      ? fmt(surrounding.cells.length)+' observers in the wide journal survey.'
+    line.title=screen.wideJournal || screen.repairSurvey
+      ? fmt(surrounding.cells.length)+' observers in the wide survey.'
       : fmt(count)+' cells in the replay cut. '+fmt(surrounding.cells.length)+' observers loaded around its center.';
   }else{
     line.textContent=(screen.aperture?'Central cut':'Local cut')+' · '+fmt(count)+' cells';
@@ -92,6 +94,14 @@ function paint() {
   const vp=volume.progressForScreen ? volume.progressForScreen(screen,progress) : progress;
   volumeView.draw(volume,vp);
   const f=frameAt(screen,progress), v=frameAt(volume,vp);
+  const tag=by('field-tag');
+  const nativeOnly=f?.taggedExcitation || selectedTrack && f?.rank>=selectedTrack.birth.rank;
+  tag.hidden=!nativeOnly;
+  if(volume.label==='No volume reading')by('volume-empty').hidden=!!nativeOnly;
+  if(nativeOnly){
+    tag.style.setProperty('--tag-color',tagStyles.A);
+    by('field-tag-note').textContent='Bulk position unmeasured';
+  }
   const label=f?.label || v?.label || 'Recorded comparison';
   const arrival=f?.version!=null && f.activeOffsets ? f.activeOffsets.length+' newly recorded '+(f.activeOffsets.length===1?'origin':'origins') : '';
   const counts=cameraZoom<.85 && f?.rank>0 ? wideRanks?.get(f.rank) : null;
@@ -105,6 +115,91 @@ function paint() {
   const index=Math.floor(progress*(Math.max(1,screen.frames?.length||volume.frames?.length||1)-1)+1e-8);
   by('stage').textContent = label.length<=23 ? label : String(index+1)+' / '+String(screen.frames.length);
   by('stage').title=label;
+  if(selectedTrack && screen.repairSurvey){
+    const {birth,contacts}=selectedTrack;
+    const reached=f.rank>=birth.rank;
+    const later=contacts.filter(contact=>contact.rank<=f.rank).length;
+    by('track-reading').textContent=reached
+      ? 'Homes '+birth.a+' / '+birth.b+' · '+later+' of '+contacts.length+' later primary comparisons'
+      : 'Awaiting the selected formation at rank '+birth.rank;
+    by('track-record').hidden=!reached || !by('track-record').hasAttribute('href');
+  }
+}
+async function trackChanged(track){
+  trackLookup?.abort();selectedTrack=track;
+  const link=by('track-record');
+  link.hidden=true;link.removeAttribute('href');
+  by('track-reading').hidden=!track;
+  by('track-example').textContent=track?'Clear track':'Track a formation';
+  paint();
+  if(!track || !screen?.repairSurvey)return;
+  const own=trackLookup=new AbortController(),board=screen.board;
+  try{
+    const {findIndexedFormation}=await import('./campaign-index-core.js');
+    const record=await findIndexedFormation(board,track.birth,new URL('archive-index/',assetBase),own.signal);
+    if(own.signal.aborted||selectedTrack!==track||!record)return;
+    if(record.shape_class && record.terminal==='third_in_core'){
+      link.href=localLink('./',{board,id:record.record,source:record.source,track:'tag'});
+      link.textContent='Follow recorded handoff';
+    }else{
+      const recordKey=record.shape_class?{id:record.record}:{station:record.record};
+      link.href=localLink('catalogue.html',{board,...recordKey});
+      link.textContent='Open formation record';
+    }
+    paint();
+  }catch(error){if(!own.signal.aborted)by('track-reading').title='Catalogue lookup unavailable. '+error.message;}
+}
+function trackExample(){
+  if(selectedTrack){screenView.setTrack(null);return;}
+  const rings=new Map(screen.preloadedContext.cells.map(c=>[c.offset,c.ring]));
+  const preferred=screen.repairSurvey.tracks.filter(t=>t.contacts.length>0).sort((a,b)=>
+    Math.min(rings.get(a.birth.a),rings.get(a.birth.b))-Math.min(rings.get(b.birth.a),rings.get(b.birth.b)) ||
+    a.birth.rank-b.birth.rank)[0];
+  if(!preferred)return;
+  const birthFrame=screen.frames.findIndex(f=>f.rank===preferred.birth.rank);
+  stop();progress=birthFrame/(screen.frames.length-1);
+  screenView.setTrack(preferred);screenView.focusTrack(preferred);paint();
+  if(matchMedia('(max-width:640px)').matches)by('screen').closest('.viewport').scrollIntoView({block:'start',behavior:'instant'});
+}
+by('track-example').onclick=trackExample;
+function showTrackTools(e,s){
+  const links=by('related-replays'),n=s.board.slice(1);
+  links.replaceChildren();
+  const wideId='level-'+n+'-wide-repairs',protectedId='level-'+n+'-protected-endpoint';
+  const add=(id,title)=>{
+    const next=experiments.find(x=>x.id===id);
+    const a=element('a',title);
+    a.href=replayLink(id);
+    a.onclick=event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();choose(next);
+    };
+    links.append(a);
+  };
+  if(s.repairSurvey){
+    add(protectedId,'Test endpoint protection');
+    if(n==='202')add('repair-to-observer-0','Follow a repair to Observer 0');
+  }else if(e.id==='tagged-charge-handoff'||e.screenSpec?.trackTag||e.id==='repair-to-observer-0'){
+    add('tagged-source-position','Locate a calibrated source');
+    add('pair-gated-emission','Compare tagged detector windows');
+    add(wideId,'Track seam repairs');
+  }else if(e.id==='pair-gated-emission'||e.id==='tagged-source-position'){
+    add('tagged-charge-handoff','Follow a tagged excitation');
+    add('resolved-source-motion','Compare five spatial readings');
+  }else if(['crowded-gas','signed-plasma','plasma-thermometer'].includes(e.id)){
+    if(e.id!=='crowded-gas')add('crowded-gas','Watch the crowded gas');
+    if(e.id!=='signed-plasma')add('signed-plasma','Read plasma heat exchange');
+    if(e.id!=='plasma-thermometer')add('plasma-thermometer','Read the thermometer');
+    if(e.id==='plasma-thermometer'){
+      const calibration=element('a','Inspect the temperature fit');
+      calibration.href=scientificLink(e);links.append(calibration);
+    }
+  }else if(e.group==='opening'||e.id===protectedId){
+    add(wideId,'Track seam repairs');
+    if(n==='202')add('tagged-charge-handoff','Follow a tagged excitation');
+  }
+  by('track-example').hidden=!s.repairSurvey;
+  by('track-tools').hidden=!s.repairSurvey && !links.children.length;
 }
 function stop() {
   cancelAnimationFrame(animation);playing=false;lastTime=0;
@@ -196,11 +291,16 @@ function fromURL(){
     const native=localLink('native-inspection.html',Object.fromEntries(params));
     return {id:'custom-record',board:board.toUpperCase(),title:component?'Footprint '+component:'Station '+source,
       category:'Recorded repair',kind:'archive',path:'native-inspection.html',href:native,params:Object.fromEntries(params),
-      screenSpec:{componentId:number(component),centerOffset:number(source),archive:true,radius:3},observations:[]};
+      screenSpec:{componentId:number(component),centerOffset:number(source),archive:true,radius:3,
+        trackTag:number(component)!=null && params.get('track')==='tag'},observations:[]};
   }
   return experiments.find(e=>e.id==='level-202-opening');
 }
 async function readInstrument(e,signal) {
+  if(e.path==='campaign-dynamics.html' && /-(gas|plasma)-d\d+-/.test(e.params?.trial)){
+    const {loadGasReplay}=await import('./player-gas.js');
+    return loadGasReplay(e,assetBase,signal);
+  }
   if(!recordedInstruments.has(e.id))return null;
   const response=await fetch(new URL('player-readings/'+e.id+'.json.gz',assetBase),{signal});
   if(!response.ok)throw Error('Instrument cuts could not load ('+response.status+').');
@@ -212,7 +312,10 @@ async function readInstrument(e,signal) {
 }
 async function open(e){
   controller?.abort();const own=controller=new AbortController();stop();screen=null;volume=null;progress=0;
+  trackLookup?.abort();selectedTrack=null;by('track-tools').hidden=true;by('track-example').textContent='Track a formation';
+  by('track-reading').hidden=true;by('track-reading').title='';by('track-record').hidden=true;by('track-record').removeAttribute('href');
   clearTimeout(zoomSave);surrounding=null;wideRanks=null;contextJob=null;loadedTarget=0;viewCount=undefined;viewError='';cameraZoom=1;
+  by('field-tag').hidden=true;
   screenView.setContext?.(null);
   for(const id of ['zoom-in','zoom-out','zoom-reset'])by(id).disabled=true;
   by('zoom-reset').textContent='1×';
@@ -242,7 +345,7 @@ async function open(e){
         }
         return {...v.nativeFrames[i],activeOffsets:[...stations],reading:stations.size+' stations contributed to this acquisition'};
       });
-      v={...v,label:'Measured positions',frames:indices.map(i=>v.frames[i]),nativeFrames};
+      v={...v,label:'Detector-inferred positions',frames:indices.map(i=>v.frames[i]),nativeFrames};
     }
     if(v.nativeFrames?.length){s.frames=v.nativeFrames;s.kind='instrument';}
     if(instrument){
@@ -250,7 +353,9 @@ async function open(e){
       s.frames=instrument.frames;s.instrumentLabel=instrument.label;
       if(v.label==='No volume reading')v=centralReadout(e,s,instrument)??v;
     }
-    if(s.wideJournal){
+    if(s.preloadedContext){
+      surrounding=s.preloadedContext;loadedTarget=s.contextTarget;
+    }else if(s.wideJournal){
       const {loadScreenContext}=await import('./player-context.js');
       const context=await loadScreenContext(s,{...opts,targetCells:s.contextTarget});
       if(controller!==own)return;
@@ -263,6 +368,7 @@ async function open(e){
     by('volume-empty').hidden=!missing;
     by('spatial-replay').hidden=!(missing || v.localOnly || v.label==='Central gateway receipts');
     showOpeningLink(e);
+    showTrackTools(e,s);
     by('volume-meta').textContent=missing?'No central spatial survey':v.label||'Central journal';
     by('volume-meta').title=v.description||'';by('volume').setAttribute('aria-description',v.description||'');
     by('screen').setAttribute('aria-description',s.description||e.scope||'');

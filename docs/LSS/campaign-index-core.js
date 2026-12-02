@@ -1,4 +1,5 @@
 import {sha256} from './digest.js';
+import {archiveIndexSHA256} from './archive-index-pin.js';
 const types={'<u4':Uint32Array,'<i4':Int32Array,u1:Uint8Array,i1:Int8Array};
 const little=new Uint8Array(new Uint32Array([1]).buffer)[0]===1;
 const decoder=new TextDecoder();
@@ -97,6 +98,26 @@ export function outcomeRow(index,i) {
   r.shape=index.manifest.classes[r.shape_class]||null;
   r.supplemental_stations=r.shape_class?[]:[...(r.record_flags&4?[r.source]:[]),...(r.record_flags&8?[r.partner]:[])];
   r.terminal=index.manifest.dispositions[r.disposition]??'unreported';return r;
+}
+// A selected strict seam names one forming pair. Fetch only shards that
+// could contain either original address and corroborate its partner and rank.
+export async function findIndexedFormation(board,birth,base,signal){
+  const load=url=>fetch(url,{signal});
+  const manifest=await readIndexManifest(base,{load,pin:archiveIndexSHA256});
+  const ids=[birth.a,birth.b];
+  for(const block of manifest.boards[board].shards){
+    if(!ids.some(id=>id>=block.source_min&&id<=block.source_max))continue;
+    const response=await load(new URL(block.file,base));
+    if(!response.ok)throw Error('The forming-source index is unavailable.');
+    const columns=await decodeShard(await response.arrayBuffer(),block,manifest.columns);
+    for(const [j,source] of ids.entries()){
+      const i=columns.source_delta.indexOf(source);
+      if(i<0)continue;
+      const row=outcomeRow({manifest,columns},i);
+      if(row.partner===ids[1-j]&&row.formation_rank===birth.rank)return row;
+    }
+  }
+  return null;
 }
 export function queryIndex(index,f={}) {
   const c=index.columns,flags=index.manifest.fixed_flags;

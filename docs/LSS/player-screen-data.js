@@ -9,6 +9,9 @@ import {wiringWindow} from './wiring-data.js';
 import {loadMaterialPortChart} from './material-ports.js';
 import {sha256} from './digest.js';
 import {withholdFormation} from './archived-repair.js';
+import {wideRepairScene} from './player-repair-law.js';
+import {protectedEndpointScene} from './player-protected-endpoint.js';
+import {taggedHandoffScene} from './player-tagged-handoff.js';
 
 const defaultBase = new URL('./data/', import.meta.url);
 const jsonCache = new Map();
@@ -251,7 +254,7 @@ function archiveFrames(scene,row) {
 }
 
 const kernels=new Map();
-async function repairKernel(opts) {
+export async function repairKernel(opts) {
   const url=import.meta.url.startsWith('file:')?new URL('../engine/lss.wasm',opts.base):new URL('engine/lss.wasm',import.meta.url);
   if(kernels.has(url.href))return kernels.get(url.href);
   const response=await fetch(url,{signal:opts.signal});
@@ -310,6 +313,12 @@ export async function loadScreenScene(experiment,{base=defaultBase,signal}={}) {
   if (!Object.hasOwn(centralOffset,board)) throw Error('Unknown screen board '+board+'.');
   const spec=experiment.screenSpec??{}, params=experiment.params??{};
   const path=experiment.path??'', trial=params.trial??'';
+  if(experiment.id==='level-'+board.slice(1)+'-protected-endpoint')return protectedEndpointScene(board,opts,exactCut);
+  if(experiment.id==='tagged-charge-handoff'||spec.trackTag)return taggedHandoffScene(experiment,board,opts,nativeFootprint,cutAt,repairKernel);
+  if(experiment.id==='level-'+board.slice(1)+'-wide-repairs'){
+    const [scene,law]=await Promise.all([apertureScene(board,opts),repairKernel(opts)]);
+    return wideRepairScene(board,opts,scene,law);
+  }
   if(wideOpenings.has(experiment.id))return wideOpening(board,opts);
   if(experiment.id==='three-hop-report')return journalRelay(board,opts);
   if(experiment.id==='level-202-repairs'){

@@ -42,7 +42,9 @@ function product(label, description, frames) {
     nativeFrames: frames.map(f => {
       const activeOffsets = [...new Set(f.activeOffsets || [])];
       const local = activeOffsets.length === 1 ? '1 native observer' : activeOffsets.length+' native observers';
-      return {label:f.label,activeOffsets,events:[],reading:f.peerReading || local};
+      const emitter=f.observerTags?.find(tag=>tag.label==='A');
+      const reading=emitter?'Emitter A at '+emitter.offset+' · '+local+' active':local;
+      return {label:f.label,activeOffsets,events:[],reading:f.peerReading || reading,observerTags:f.observerTags};
     }),
   };
 }
@@ -130,7 +132,10 @@ function retainEpochFits(frames) {
     if(f.complete) {
       last=f.marks.length?{epoch:f.epoch,marks:f.marks}:null;
     } else if(last && f.epoch!==last.epoch) {
-      f.marks=last.marks;
+      // A retained earlier fit can identify a current screen source only when
+      // that source still has the same registered transmitter address.
+      f.marks=last.marks.map(mark=>mark.tag?.offset!=null && !f.observerTags?.some(t=>t.offset===mark.tag.offset)
+        ? {...mark,tag:null} : mark);
       f.previousEpoch=last.epoch;
       f.reading='Last measured epoch '+last.epoch+' · acquiring '+f.epoch+' ('+f.receiptCount+'/'+f.totalReceipts+')';
     } else if(!f.marks.length) {
@@ -140,16 +145,32 @@ function retainEpochFits(frames) {
 }
 function ordinary(model, key, wasm) {
   const trial = runVolumeCase(model, key, wasm);
-  const frames = trial.frames.flatMap(f => sorted([0,...f.records.map(r => r.trigger),...f.records.map(r => r.arrival)]).map(cut => {
-    const result = decode(model, f.records, trial.calibrations, cut);
-    return {epoch:f.epoch,complete:cut===f.end,label:'Epoch '+f.epoch+' · relay '+cut, reading:result.received+' / '+f.records.length+' reports',
-      centralPulse:f.records.filter(r=>r.arrival===cut).length, receiptCount:result.received, totalReceipts:f.records.length,
-      activeOffsets:nativeReceipts(model,f.records,cut), marks:insideModelFit(result)};
-  }));
+  const singleHead=['parked','turn','radial'].includes(trial.program);
+  const frames = trial.frames.flatMap(f=>{
+    // A single-source preparation fixes the launch owner. Its address comes
+    // from the enrolled routes; the spatial inverse receives only meter data.
+    const launch=singleHead?f.records[0].paths[0][0]:null;
+    if(singleHead && !f.records.every(r=>r.paths.length===1 && r.paths[0][0]===launch))
+      throw Error('Single-head aperture routes disagree on the emitting observer.');
+    const source=singleHead?{key:'A',label:'A',offset:model.nodes[launch].offset}:null;
+    return sorted([0,...f.records.map(r=>r.trigger),...f.records.map(r=>r.arrival)]).map(cut=>{
+      const result=decode(model,f.records,trial.calibrations,cut),complete=cut===f.end;
+      const marks=insideModelFit(result);
+      if(complete && source && ['localized','wide-bearing'].includes(result.status) && marks.length===1)
+        marks[0].tag=source;
+      return {epoch:f.epoch,complete,label:'Epoch '+f.epoch+' · relay '+cut,reading:result.received+' / '+f.records.length+' reports',
+        centralPulse:f.records.filter(r=>r.arrival===cut).length,receiptCount:result.received,totalReceipts:f.records.length,
+        observerTags:source?[source]:undefined,activeOffsets:nativeReceipts(model,f.records,cut),marks};
+    });
+  });
   retainEpochFits(frames);
   for(const f of frames.filter(f=>f.complete)) {
     const values=f.marks.map(m=>(m.radius*guideLength).toFixed(2));
-    if(values.length)f.reading=(values.length===1?'Range ':'Ranges ')+values.join(' / ')+' guide units';
+    const tagged=f.marks.length===1 && f.marks[0].tag?f.marks[0]:null;
+    if(tagged){
+      const bearing=tagged.type==='range'?'bearing unresolved':'bearing cone '+tagged.halfAngle.toFixed(1)+'° half-angle';
+      f.reading=tagged.tag.label+' · range '+tagged.bounds.map(x=>(x*guideLength).toFixed(2)).join('–')+' guide units · '+bearing;
+    }else if(values.length)f.reading=(values.length===1?'Range ':'Ranges ')+values.join(' / ')+' guide units';
     else f.reading='Completed aperture · no compatible source fit';
   }
   return product('Calibrated volume', 'Radial intervals and angular cones come from the returned signed pointer counts and the independent lamp survey. Distance is in units of the ten-unit guide. A failed fit draws no source.', frames);
@@ -195,15 +216,29 @@ function coincidence(model, target, routes, prior, variant, query, wasm) {
   const trial = coincidenceTrial(model.name,target,routes,prior,variant,wasm);
   const shot = oneCoincidence(trial,query.get('mode')||'strong',Number(query.get('shot')||1),wasm,model);
   const windows = trial.spatial.rangeFit.map(s=>fitted(s.direction,s.range,s.halfAngle));
+  // Each commissioned window has one enrolled native counter and its own
+  // route to the journal. Either emitter can contribute to either counter.
+  const observerTags=trial.windows.map((window,i)=>{
+    if(model.nodes[window.center_route[0]].offset!==window.station ||
+       model.nodes[window.center_route.at(-1)].offset!==trial.center)
+      throw Error('A spatial window and its original receiving observer disagree.');
+    return {key:i?'B':'A',label:i?'F':'N',offset:window.station};
+  });
   const frames = sorted(shot.rows.map(r=>r.round)).map(round=>{
     const isReceived = trial.windows.map(w => round >= trial.wait+w.center_route.length-1);
     const bits = isReceived.map((known,i) => known ? shot.click[i] : '·');
-    return {label:'Relay '+round,reading:'Near '+bits[0]+' · far '+bits[1],
+    let label='Relay '+round,peerReading;
+    if(round===-8){label='Forming seam';peerReading='Endpoint owners compare the rank-'+trial.service.native_rank+' forming receipts';}
+    else if(round<0){label=round===-1?'Local sign copy':'Prepare emitters';}
+    else if(round===0){label='Gate emission';peerReading='Endpoint shutter readings '+shot.emit.join(' / ');}
+    else if(round===trial.wait){label='Read windows';peerReading='Local detectors record N '+shot.click[0]+' · F '+shot.click[1];}
+    else if(round===trial.centralRound){label='Compare at Observer 0';peerReading='Observer 0 compares both returned detector records';}
+    return {label,peerReading,reading:'Near '+bits[0]+' · far '+bits[1],
       centralPulse:shot.rows.filter(r=>r.round===round && r.observer===trial.center).length,
-      activeOffsets:shot.rows.filter(r=>r.round===round).map(r=>r.observer),
-      marks:windows.map((s,i)=>({...s,window:true,click:isReceived[i]?shot.click[i]:null}))};
+      observerTags,activeOffsets:shot.rows.filter(r=>r.round===round).map(r=>r.observer),
+      marks:windows.map((s,i)=>({...s,tag:observerTags[i],window:true,click:isReceived[i]?shot.click[i]:null}))};
   });
-  return product('Calibrated windows','Two installed spatial windows use independently fitted bearings and range intervals. A bright center records a positive outcome only after the routed report reaches Observer 0. A dark center denotes a reported zero.',frames);
+  return product('Calibrated windows','N and F identify the near and far installed windows and their corresponding native click counters. Their angular cones and range intervals come from an independent calibration. A window acquires its click or zero at Observer 0 when that counter’s report arrives.',frames);
 }
 function survey(model, trial, type, query) {
   const shadow = type === 'shadows';
@@ -266,7 +301,8 @@ function localJournal(log, center, last, title) {
 // The foreign receipt is compared to the word held at the enrolled local mouth.
 function centralServices(screen) {
   const center=screen.center, central=screen.cells.find(n=>n.offset===center);
-  const services=screen.gateways.filter(e=>e.rank!=null && (e.a===center || e.b===center)).map(e=>{
+  const gateways=screen.repairSurvey?.centralGateways??screen.gateways;
+  const services=gateways.filter(e=>e.rank!=null && (e.a===center || e.b===center)).map(e=>{
     const reverse=e.b===center, localWord=e.receipts?.[reverse?1:0], peerWord=e.receipts?.[reverse?0:1];
     if(localWord==null || peerWord==null || ((localWord&240)|((localWord&3)<<2)|((localWord>>2)&3))!==peerWord)
       throw Error('The central service lacks reciprocal material words.');
@@ -296,8 +332,16 @@ export async function loadVolumeScene(experiment, {base,signal,screen}={}) {
   const board = String(experiment.board || query.get('board') || 'l202').toLowerCase();
   const get = name => registered(name, root, signal);
   const getBoard = async name => (await get(name)).boards[board];
+  if(experiment.id==='repair-to-observer-0'){
+    const [{repairRelay},{repairKernel},target,relay,optics]=await Promise.all([
+      import('./player-repair-relay.js'),import('./player-screen-data.js'),getBoard('volume-marker-native.json'),
+      getBoard('volume-journal-relays.json'),get('engine/aperture-pointer.wasm')
+    ]);
+    const law=await repairKernel({base:root,signal});
+    return repairRelay(screen,target,relay,law,optics);
+  }
   if (experiment.id === 'level-202-wide-opening' || experiment.id === 'level-13-wide-opening') return wideOpening(screen,board);
-  if (experiment.id === 'level-202-repairs') return centralServices(screen);
+  if (experiment.id === 'level-202-repairs' || experiment.id==='level-'+board.slice(1)+'-wide-repairs') return centralServices(screen);
   if (experiment.id === 'three-hop-report') {
     const [relay,aperture] = await Promise.all([getBoard('volume-journal-relays.json'),getBoard('volume-apertures.json')]);
     const path = relay.source_path, source = aperture.stations.find(s=>s.offset===relay.source);
