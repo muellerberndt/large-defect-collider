@@ -1,3 +1,5 @@
+import {mountHelp} from './player-help.js';
+
 const params = new URLSearchParams(location.search);
 export const assetBase = new URL(params.get('dataBase') || './data/', location.href);
 if (!assetBase.pathname.endsWith('/')) assetBase.pathname += '/';
@@ -20,10 +22,12 @@ export function mountHeader(current) {
   for (const [label, path] of [['Player','./'],['Excitations','catalogue.html'],['Journal','journal.html']]) {
     const a = element('a', label);
     a.href = localLink(path);
+    a.dataset.help={Player:'Watch the native screen and the central observer’s readings on the same replay.',Excitations:'Browse individual recorded repair footprints and the candidate readouts linked to each.',Journal:'Read what each experiment measured, which preparation was used, and where its records are stored.'}[label];
     if (label === current) a.setAttribute('aria-current','page');
     nav.append(a);
   }
   document.querySelector('.brand').href = localLink('./');
+  mountHelp();
 }
 export function level(board) {
   return {L202:'Level 202', L13:'Level 13', l202:'Level 202', l13:'Level 13'}[board] || board;

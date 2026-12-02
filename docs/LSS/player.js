@@ -3,8 +3,9 @@ import {experiments} from './player-experiments.js';
 import {loadScreenScene,createScreenView} from './player-screen.js';
 import {loadVolumeScene,createVolumeView} from './player-volume.js';
 import {recordedInstruments} from './player-readings.js';
-import {centralReadout} from './player-center-readout.js';
+import {centralReadout,measuredQuantity} from './player-center-readout.js';
 import {tagStyles} from './player-tags.js';
+import {whatToWatch,stageHelp} from './player-replay-help.js';
 
 mountHeader('Player');
 const by = id => document.getElementById(id);
@@ -26,16 +27,16 @@ function cameraMeta() {
   const count=screen.cells.length,fmt=n=>n.toLocaleString('en-US');
   const line=by('screen-meta');
   const wideView=cameraZoom<.85||Number.isInteger(screen.contextTarget);
-  if(viewError && wideView){line.textContent='Wide cut unavailable';line.title=viewError;return;}
-  if(contextJob && wideView){line.textContent='Loading wider cut…';return;}
+  if(viewError && wideView){line.textContent='Wide cut unavailable';line.dataset.help=viewError;return;}
+  if(contextJob && wideView){line.textContent='Loading wider cut…';line.dataset.help='Loading more neighboring native observers for the wider camera view.';return;}
   if(surrounding && viewCount!=null){
     line.textContent=fmt(viewCount)+' in view';
-    line.title=screen.wideJournal || screen.repairSurvey
+    line.dataset.help=screen.wideJournal || screen.repairSurvey
       ? fmt(surrounding.cells.length)+' observers in the wide survey.'
       : fmt(count)+' cells in the replay cut. '+fmt(surrounding.cells.length)+' observers loaded around its center.';
   }else{
     line.textContent=(screen.aperture?'Central cut':'Local cut')+' · '+fmt(count)+' cells';
-    line.title=screen.aperture && current.board==='L202'
+    line.dataset.help=screen.aperture && current.board==='L202'
       ? 'This local cut surrounds Observer 0 within the 13,504,501-observer reporting core.'
       : screen.description||'Selected cut of the native screen';
   }
@@ -107,14 +108,14 @@ function paint() {
   const counts=cameraZoom<.85 && f?.rank>0 ? wideRanks?.get(f.rank) : null;
   const source=counts ? 'Wide cut · '+counts[0]+' strict · '+counts[1]+' quiet' : (f?.reading || arrival || screen.reading || '');
   by('screen-reading').textContent=(source.length>115?source.slice(0,112)+'…':source);
-  by('screen-reading').title=source;
+  by('screen-reading').dataset.help=[source,whatToWatch(current)].filter(Boolean).join('. ');
   by('volume-reading').textContent=v?.reading || volume.reading || '';
   const range=by('timeline');
   range.value=Math.round(progress*1000);
   range.setAttribute('aria-valuetext',label);
   const index=Math.floor(progress*(Math.max(1,screen.frames?.length||volume.frames?.length||1)-1)+1e-8);
   by('stage').textContent = label.length<=23 ? label : String(index+1)+' / '+String(screen.frames.length);
-  by('stage').title=label;
+  by('stage').dataset.help=stageHelp(f,label);
   if(selectedTrack && screen.repairSurvey){
     const {birth,contacts}=selectedTrack;
     const reached=f.rank>=birth.rank;
@@ -147,7 +148,7 @@ async function trackChanged(track){
       link.textContent='Open formation record';
     }
     paint();
-  }catch(error){if(!own.signal.aborted)by('track-reading').title='Catalogue lookup unavailable. '+error.message;}
+  }catch(error){if(!own.signal.aborted)by('track-reading').dataset.help='Catalogue lookup unavailable. '+error.message;}
 }
 function trackExample(){
   if(selectedTrack){screenView.setTrack(null);return;}
@@ -170,6 +171,7 @@ function showTrackTools(e,s){
     const next=experiments.find(x=>x.id===id);
     const a=element('a',title);
     a.href=replayLink(id);
+    a.dataset.help=whatToWatch(next);
     a.onclick=event=>{
       if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
       event.preventDefault();choose(next);
@@ -192,6 +194,7 @@ function showTrackTools(e,s){
     if(e.id!=='plasma-thermometer')add('plasma-thermometer','Read the thermometer');
     if(e.id==='plasma-thermometer'){
       const calibration=element('a','Inspect the temperature fit');
+      calibration.dataset.help='Open the original thermometer and compare the observed energy frequencies with the calibrated bath settings.';
       calibration.href=scientificLink(e);links.append(calibration);
     }
   }else if(e.group==='opening'||e.id===protectedId){
@@ -212,12 +215,13 @@ function tick(now) {
   if(progress===1)stop();else animation=requestAnimationFrame(tick);
 }
 function start() {
-  if(!screen||by('play').disabled)return;
+  if(!screen||by('play').disabled||document.body.classList.contains('inspecting-help'))return;
   if(progress>=1)progress=0;
   playing=true;lastTime=0;by('play').dataset.playing='true';
   by('play').setAttribute('aria-label','Pause replay');animation=requestAnimationFrame(tick);
 }
 by('play').onclick=()=>playing?stop():start();
+document.addEventListener('ldc-help-mode',e=>{if(e.detail.active)stop();});
 const spatialExample=experiments.find(e=>e.id==='resolved-source-motion');
 by('spatial-replay').href=replayLink(spatialExample.id);
 by('spatial-replay').onclick=event=>{
@@ -257,6 +261,7 @@ function search(){
   selected=-1;const box=by('matches');box.replaceChildren();box.hidden=false;by('find').setAttribute('aria-expanded','true');
   for(const [i,e] of matches.entries()){
     const opt=element('div');opt.id='match-'+i;opt.setAttribute('role','option');opt.setAttribute('aria-selected','false');
+    opt.dataset.help=whatToWatch(e);
     opt.append(element('strong',e.title),element('small',level(e.board)+' · '+e.category));
     opt.onmousedown=event=>event.preventDefault();opt.onclick=()=>choose(e);
     box.append(opt);
@@ -313,7 +318,7 @@ async function readInstrument(e,signal) {
 async function open(e){
   controller?.abort();const own=controller=new AbortController();stop();screen=null;volume=null;progress=0;
   trackLookup?.abort();selectedTrack=null;by('track-tools').hidden=true;by('track-example').textContent='Track a formation';
-  by('track-reading').hidden=true;by('track-reading').title='';by('track-record').hidden=true;by('track-record').removeAttribute('href');
+  by('track-reading').hidden=true;by('track-reading').dataset.help='Homes are the original endpoint addresses. The count gives their later primary comparisons reached in the replay.';by('track-record').hidden=true;by('track-record').removeAttribute('href');
   clearTimeout(zoomSave);surrounding=null;wideRanks=null;contextJob=null;loadedTarget=0;viewCount=undefined;viewError='';cameraZoom=1;
   by('field-tag').hidden=true;
   screenView.setContext?.(null);
@@ -326,6 +331,9 @@ async function open(e){
   current=e;by('notes').hidden=!e;
   if(!e){by('now').textContent='Unknown experiment';by('status').textContent='Use experiment search to open a published replay.';return;}
   by('now').textContent=e.title;by('level').textContent=level(e.board)+' / '+e.category;
+  by('now').dataset.help=whatToWatch(e);
+  document.querySelector('.mast .help-toggle').dataset.help=whatToWatch(e)+' Turn on ? to pause and inspect a mark or control. Turn it off to resume using the controls.';
+  by('notes').dataset.help=e.id==='custom-record'?'Open this footprint or station in the excitation catalogue.':'Open the observations, scope and original records for this experiment.';
   by('notes').href=e.id==='custom-record'?localLink('catalogue.html',{board:e.board.toLowerCase(),id:e.params.id,station:e.params.station}):localLink('journal.html')+'#'+e.id;
   by('status').textContent='Reading archived records…';
   try{
@@ -350,7 +358,7 @@ async function open(e){
     if(v.nativeFrames?.length){s.frames=v.nativeFrames;s.kind='instrument';}
     if(instrument){
       if(v.nativeFrames?.length)throw Error('Two different acquisition clocks were assigned to this replay.');
-      s.frames=instrument.frames;s.instrumentLabel=instrument.label;
+      s.frames=instrument.frames;s.instrumentLabel=instrument.label;s.readingQuantity=measuredQuantity(e);
       if(v.label==='No volume reading')v=centralReadout(e,s,instrument)??v;
     }
     if(s.preloadedContext){
@@ -370,7 +378,9 @@ async function open(e){
     showOpeningLink(e);
     showTrackTools(e,s);
     by('volume-meta').textContent=missing?'No central spatial survey':v.label||'Central journal';
-    by('volume-meta').title=v.description||'';by('volume').setAttribute('aria-description',v.description||'');
+    by('volume-meta').dataset.help=v.description||'Identifies the central readout used by this experiment.';
+    by('volume-reading').dataset.help=v.description||'This is the central reading at the current stage.';
+    by('volume').setAttribute('aria-description',v.description||'');
     by('screen').setAttribute('aria-description',s.description||e.scope||'');
     by('status').textContent='';
     const count=Math.max(s.frames?.length||0,v.frames?.length||0);

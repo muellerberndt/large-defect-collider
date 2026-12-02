@@ -8,7 +8,7 @@ const predictedPorts = new Set([
 const signedEnsembles = new Set(['campaign-chamber.html','campaign-calorimetry.html','campaign-equilibrium.html']);
 const format = new Intl.NumberFormat('en-US',{maximumFractionDigits:5});
 
-function measuredQuantity(experiment) {
+export function measuredQuantity(experiment) {
   const path=experiment.path,trial=experiment.params?.trial??'';
   if(predictedPorts.has(path))return {field:'portWeights',source:'prediction',kind:'occupation',label:'Predicted port occupation'};
   if(path==='campaign-gaps.html'||path==='campaign-enclosure.html')

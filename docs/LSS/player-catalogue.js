@@ -11,13 +11,67 @@ const leptonCandidates=new Map([
   ['lower_only',{label:'Charged lepton candidate',branch:'lower',codeCharge:'−1'}],
   ['upper_only',{label:'Neutral lepton candidate',branch:'upper',codeCharge:'0'}]
 ]);
+const measurements={
+  component_id:'ID of this connected group of recorded repair seams on the selected sphere level.',
+  board:'The sphere refinement used for this run. Each level has its own screen addresses and recorded region.',
+  shape:'How the faces touching repaired seams connect, and where a walk around a face gives a nonzero signed sum.',
+  edges:'Number of seams in this footprint where both ends recorded a strict repair. A double and a vacancy became two singles.',
+  site_work_gaps:'Work received by the added site meter, summed over separate preparations of each marked seam. A gap is one step of this meter. Particle rest energy needs its own measurement.',
+  information_bits:'How rare this signed pattern is among complete footprints on its own level. Each halving of its frequency adds one bit.',
+  station_offset:'The recorded address of one native observer, written as an offset within the archived region.',
+  formation_rank:'The repair’s place in the service order. Equal ranks allow independent appointments to happen together.',
+  partner_offset:'The other native observer whose reciprocal receipt corroborates the forming repair.',
+  disposition:'What the terminal records say happened to the two halves created in this repair.',
+  faces:'Number of distinct screen faces joined by recorded strict repairs in this footprint.',
+  third_receipts:'Number of recorded deliveries to a third observer, corroborated by that receiver and the original forming pair.',
+  bond_work_half_gaps:'Work received by the bond meter across separate seam preparations. Two half-gaps equal one apparatus gap.',
+  endpoint_load_entropy_change_nats:'Change in uncertainty about a randomly chosen endpoint’s load. Before repair, empty and double were equally frequent. Afterwards every endpoint was single. Nats use natural logarithms.',
+  topology_status:'Coverage of the signed loop readings around a source and a booked receiver. Establishing a travelling defect requires an enclosing signal that follows the tag.',
+  coordinates:'Three integer coordinates locate the footprint’s reference station in its triangle on the native screen. A position in the observer’s effective volume needs a separate spatial readout.'
+};
+const shapeHelp={
+  single_seam_dipole:'One repaired seam joins two faces with equal and opposite signed sums.',
+  extended_balanced_path:'A chain of repaired seams has opposite signed sums at its ends and zero sums on the interior faces.',
+  path_with_internal_face_sum:'The repairs form a chain. At least one face inside the chain has a nonzero signed sum.',
+  branched_component:'At least three marked seams meet the same face, so the connected footprint branches.',
+  cycle:'The repaired seams form a closed path through the joined faces.'
+};
+const dispositionHelp={
+  unacquired:'This source retained its half through the archived terminal stage without a booked acquisition.',
+  passive_partner:'This station held the other half of the original pair. The active source owns the booking record.',
+  original_partner:'The booking sent the active half to its original forming partner.',
+  third_in_core:'A third observer in the recorded region corroborated receipt of the active half.',
+  exterior_participant:'The booking involved a participant outside the reporting region. The archive preserves the available local record.'
+};
+const comparisonHelp={
+  no_delivery:'This footprint has no linked delivery to a third observer at which to compare enclosing readings.',
+  coverage_partial:'A third-observer delivery is linked, but none has a complete survey of the three receiver faces.',
+  screen_compared:'At least one delivery has complete readings on all three receiver faces. This status reports coverage, whether the signed readings match or differ.'
+};
+function valueHelp(key,value){
+  if(key==='shape')return shapeHelp[value]??measurements.shape;
+  if(key==='disposition')return dispositionHelp[value]??measurements.disposition;
+  if(key==='topology_status')return comparisonHelp[value]??measurements.topology_status;
+  return measurements[key];
+}
+function candidateHelp(candidate){
+  return 'At least one tagged receiver read the '+candidate.branch+' weak component on the Z setting, and every resolved Z reading here agreed. This counts one footprint. Spin and lepton species are still open.';
+}
 const buttons=(host,options,current,change)=>{
-  host.replaceChildren(...options.map(([value,label])=>{const b=element('button',label);b.setAttribute('aria-pressed',String(value===current));b.onclick=()=>change(value);return b;}));
+  host.replaceChildren(...options.map(([value,label,help])=>{const b=element('button',label);b.dataset.help=help;b.setAttribute('aria-pressed',String(value===current));b.onclick=()=>change(value);return b;}));
 };
 function controls(){
   by('candidate-filter').hidden=kind!=='footprints';
-  buttons(by('boards'),[['','Both levels'],['l13','Level 13'],['l202','Level 202']],board,v=>{board=v;page=0;load();});
-  buttons(by('kinds'),[['footprints','Footprints'],['unmapped','Additional stations']],kind,v=>{kind=v;page=0;sort='component_id';order='asc';load();});
+  by('query').dataset.help='Enter a '+(kind==='footprints'?'footprint ID':'station offset or full station address')+', or search for words in a local name, note or tag.';
+  buttons(by('boards'),[
+    ['','Both levels','Include both archived runs. Each footprint is counted once within its own level.'],
+    ['l13','Level 13','Show records from the interior of the first archived Level 13 patch.'],
+    ['l202','Level 202','Show records from the reporting core of the archived Level 202 slice.']
+  ],board,v=>{board=v;page=0;load();});
+  buttons(by('kinds'),[
+    ['footprints','Footprints','Browse connected repair patterns whose complete geometry lies inside the reporting region.'],
+    ['unmapped','Additional stations','Browse observers that recorded a formed half where the region’s edge cut through the footprint.']
+  ],kind,v=>{kind=v;page=0;sort='component_id';order='asc';load();});
 }
 function columns(){
   return kind==='footprints'?[['component_id','Footprint'],['board','Level'],['shape','Shape'],['edges','Seams'],['site_work_gaps','Site work (gaps)'],['information_bits','Information (bits)']]:[['station_offset','Station'],['board','Level'],['disposition','Disposition'],['partner_offset','Partner'],['formation_rank','Service rank']];
@@ -28,9 +82,10 @@ function headers(){
     const h=element('th');h.scope='col';
     if(kind==='footprints'){
       const btn=element('button',label+(key===sort?(order==='asc'?' ↑':' ↓'):''));
+      btn.dataset.help=measurements[key]+' Select to sort.';
       btn.onclick=()=>{order=key===sort&&order==='asc'?'desc':'asc';sort=key;page=0;load();};h.append(btn);
       if(key===sort)h.setAttribute('aria-sort',order==='asc'?'ascending':'descending');
-    }else h.textContent=label;tr.append(h);
+    }else{h.textContent=label;h.dataset.help=measurements[key];h.tabIndex=0;}tr.append(h);
   }by('columns').replaceChildren(tr);
 }
 function draw(row){
@@ -38,10 +93,15 @@ function draw(row){
   if(candidate)tr.classList.add('candidate-row');
   for(const [i,[key]] of columns().entries()){
     const td=element('td'),value=row[key];
-    if(!i){const b=element('button',row.name||row.annotation?.name||String(value),'row-link');b.onclick=()=>inspect(row);td.append(b);
-      if(candidate)td.append(element('span',candidate.label,'candidate-label'));
+    if(!i){const b=element('button',row.name||row.annotation?.name||String(value),'row-link');b.onclick=()=>inspect(row);b.dataset.help=measurements[key]+' Open its measurements and local notes.';td.append(b);
+      if(candidate){
+        const badge=element('span',candidate.label,'candidate-label');badge.dataset.help=candidateHelp(candidate);badge.tabIndex=0;td.append(badge);
+      }
     }
-    else td.textContent=key==='board'?level(value):key==='shape'||key==='disposition'?human(value):key.endsWith('_offset')?String(value??'—'):number(value);
+    else{
+      td.textContent=key==='board'?level(value):key==='shape'||key==='disposition'?human(value):key.endsWith('_offset')?String(value??'—'):number(value);
+      td.dataset.help=valueHelp(key,value);
+    }
     tr.append(td);
   }
   return tr;
@@ -72,7 +132,12 @@ const dialog=by('detail');
 by('detail').querySelector('.close').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{detailSerial++;const u=new URL(location.href);u.searchParams.delete('id');u.searchParams.delete('station');if(board)u.searchParams.set('board',board);else u.searchParams.delete('board');history.replaceState(null,'',u);});
 function fieldList(fields){
-  const dl=element('dl',null,'details');for(const [k,v] of fields){dl.append(element('dt',k),element('dd',v));}return dl;
+  const dl=element('dl',null,'details');
+  for(const [label,reading,help] of fields){
+    const term=element('dt',label),value=element('dd',reading);
+    term.dataset.help=help;term.tabIndex=0;value.dataset.help=help;dl.append(term,value);
+  }
+  return dl;
 }
 async function inspect(row){
   const mode=kind,ref=idFor(row),id=++detailSerial,path='/api/'+mode+'/'+row.board+'/'+ref;
@@ -86,32 +151,57 @@ async function inspect(row){
     const item=detail?.footprint||row;
     let note=detail?.annotation||item.annotation||{name:null,tags:[],note:'',version:0};
     const body=by('detail-body');by('detail-status').textContent='';
-    const cells=mode==='footprints'?[['Shape',human(item.shape)],['Connected faces',number(item.faces)],['Tagged deliveries',number(item.third_receipts)],['Site work (gaps)',number(item.site_work_gaps)],['Bond work (half-gaps)',number(item.bond_work_half_gaps)],['Endpoint ΔH (nats)',number(item.endpoint_load_entropy_change_nats)],['Signed-class information (bits)',number(item.information_bits)],['Enclosing comparison',human(item.topology_status)],['Screen x / y / z',[item.x,item.y,item.z].map(number).join(' / ')]]:[['Disposition',human(item.disposition)],['Source offset',String(ref)],['Partner',String(item.partner_offset??'—')],['Formation rank',number(item.formation_rank)]];
+    const cells=mode==='footprints'?[
+      ['Shape',human(item.shape),valueHelp('shape',item.shape)],
+      ['Connected faces',number(item.faces),measurements.faces],
+      ['Tagged deliveries',number(item.third_receipts),measurements.third_receipts],
+      ['Site work (gaps)',number(item.site_work_gaps),measurements.site_work_gaps],
+      ['Bond work (half-gaps)',number(item.bond_work_half_gaps),measurements.bond_work_half_gaps],
+      ['Endpoint ΔH (nats)',number(item.endpoint_load_entropy_change_nats),measurements.endpoint_load_entropy_change_nats],
+      ['Signed-class information (bits)',number(item.information_bits),measurements.information_bits],
+      ['Enclosing comparison',human(item.topology_status),valueHelp('topology_status',item.topology_status)],
+      ['Screen x / y / z',[item.x,item.y,item.z].map(number).join(' / '),measurements.coordinates]
+    ]:[
+      ['Disposition',human(item.disposition),valueHelp('disposition',item.disposition)],
+      ['Station offset',String(ref),measurements.station_offset],
+      ['Partner',String(item.partner_offset??'—'),measurements.partner_offset],
+      ['Formation rank',number(item.formation_rank),measurements.formation_rank]
+    ];
     const candidate=leptonCandidates.get(item.readout_group);
     if(candidate){
-      body.append(element('h3',candidate.label,'candidate-title'));
+      const heading=element('h3',candidate.label,'candidate-title');heading.dataset.help=candidateHelp(candidate);heading.tabIndex=0;body.append(heading);
       const count=item.lower_z+item.upper_z;
       const evidence=count===1?'The tagged receiver recorded the '+candidate.branch+' weak component.':
         'All '+number(count)+' resolved weak-component readings selected the '+candidate.branch+' branch.';
       const generations=candidate.branch==='lower'?' The electron, muon and tau share this charge.':'';
-      body.append(element('p',evidence+' Its code charge is '+candidate.codeCharge+'.'+generations+' A conjugate scalar doublet shares these internal quantum numbers. Measuring the tagged excitation’s physical spin would test the lepton assignment. Rest energy or a decay signature could distinguish generations.','candidate-evidence'));
+      const explanation=element('p',evidence+' Its code charge is '+candidate.codeCharge+'.'+generations+' A spin-zero excitation can share these internal readings.','candidate-evidence');
+      const spin=element('span',' A whole-excitation rotation tests physical spin.');
+      spin.dataset.help='Rotate the same tagged excitation relative to calibrated spatial axes, control its orbital motion, and compare the interference with an unrotated reference. Turning only the internal weak readout probes a different property.';
+      const color=element('span',' Color requires a separate gauge-response measurement.');
+      color.dataset.help='On 32 matched preparations of 16 footprints, a color probe bounded the weight in the model’s three-component color sector. Physical color requires linking this response to the strong interaction on the same excitation.';
+      color.tabIndex=0;spin.tabIndex=0;explanation.append(spin,color,document.createTextNode(' Rest energy or a decay signature could distinguish generations.'));
+      body.append(explanation);
     }
     body.append(fieldList(cells));
     const source=detail?.dispositions[0]?.source_offset??detail?.deliveries[0]?.source_offset??item.anchor_offset??ref;
     const replay=element('a','Play native repair');replay.href=localLink('./',{board:row.board,...(mode==='footprints'?{id:ref}:{station:ref}),source});
+    replay.dataset.help='Watch the recorded native seam comparisons at this location in service order.';
     const original=element('a','Full measurement record');
+    original.dataset.help='Inspect the forming seams, named participants and recorded measurements in the detailed Atlas catalogue.';
     original.href=localLink('../reciprocal-seam-particle-catalogue.html',{board:row.board,...(mode==='footprints'?{id:ref}:{station_q:ref})})+(mode==='unmapped'?'#unmapped':'');
     const actions=element('div',null,'sources');
     const delivery=detail?.deliveries?.find(d=>d.active_axis==='Z')??detail?.deliveries?.[0];
     if(delivery){
       const follow=element('a','Follow tagged excitation');
       follow.href=localLink('./',{board:row.board,id:ref,source:delivery.source_offset,track:'tag'});
+      follow.dataset.help='Watch the active half and its original partner. The active tag reaches a new observer when the receiving register corroborates the delivery.';
       actions.append(follow);
     }
     actions.append(replay,original);body.append(actions);
     const form=element('form'),inputs={};
     for(const [key,caption] of [['name','Local name'],['tags','Tags, separated by commas'],['note','Observer note']]){
       const label=element('label',caption);const input=element(key==='note'?'textarea':'input');input.value=key==='tags'?note.tags.join(', '):(note[key]||'');input.maxLength=key==='note'?12000:key==='name'?160:2600;
+      input.dataset.help={name:'Your searchable name for this one record in this browser.',tags:'Add searchable labels for this record. Separate labels with commas.',note:'Write your own observation for this record. It is stored in this browser.'}[key];
       label.append(input);form.append(label);inputs[key]=input;
     }
     const save=element('button','Save in this browser');save.type='submit';form.append(save);body.append(form);
@@ -127,6 +217,7 @@ async function inspect(row){
   }catch(err){if(id===detailSerial)by('detail-status').textContent=err.message;}
 }
 by('query').value=params.get('q')||'';
+by('candidates').dataset.help=by('candidate-filter').dataset.help;
 by('candidates').checked=params.get('candidate')==='sm';
 by('candidates').onchange=()=>{page=0;load();};
 if(params.get('kind')==='unmapped')kind='unmapped';

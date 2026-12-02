@@ -23,4 +23,5 @@ export function drawTag(ctx,x,y,{key,label}) {
   ctx.fill();
   ctx.fillText(label,left+w/2+4.2,gy+.5);
   ctx.restore();
+  return {left,top,width:w,height:h};
 }

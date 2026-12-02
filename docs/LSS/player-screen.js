@@ -2,6 +2,8 @@ import {icosahedron} from './sphere-geometry.js';
 import {internalSeams,projectedMaterialPorts} from './slice-view.js';
 import {drawTag,tagStyles} from './player-tags.js';
 import {drawStocks} from './player-gas.js';
+import {canvasHelp} from './player-help.js';
+import {screenMarkReading,screenSummary} from './player-screen-help.js';
 export {loadScreenScene} from './player-screen-data.js';
 
 const TAU=Math.PI*2;
@@ -69,8 +71,8 @@ function strokeCell(ctx,node,color,width) {
 function gatewayEnds(nodes,edge) {
   const left=nodes.get(edge.a),right=nodes.get(edge.b);
   if(!left||!right)return null;
-  return [left.ports?.[edge.port_a??left.cell.mouths?.[edge.slot_a]]??left.position,
-          right.ports?.[edge.port_b??right.cell.mouths?.[edge.slot_b]]??right.position];
+  return [left.ports?.[edge.port_a??edge.ports?.[0]??left.cell.mouths?.[edge.slot_a]]??left.position,
+          right.ports?.[edge.port_b??edge.ports?.[1]??right.cell.mouths?.[edge.slot_b]]??right.position];
 }
 
 // A tip indicates the recorded direction of a transfer. Its position along
@@ -167,6 +169,7 @@ function drawTaggedExcitation(ctx,nodes,tag){
 
 function drawObserverTags(ctx,render,tags){
   const positions=[];
+  render.tagBounds=[];
   for(const tag of tags){
     const node=render.byOffset.get(tag.offset);
     if(!node)continue;
@@ -180,7 +183,8 @@ function drawObserverTags(ctx,render,tags){
     positions.push({x,y:labelY});
     strokeCell(ctx,node,tagStyles[tag.key],1.6);
     dot(ctx,node.position,clamp(r*.12,1.8,3.2),tagStyles[tag.key]);
-    drawTag(ctx,x,labelY,tag);
+    const box=drawTag(ctx,x,labelY,tag);
+    if(box)render.tagBounds.push({tag,box});
   }
 }
 
@@ -295,10 +299,13 @@ function baseFrame(canvas,mesh,scene,context,yaw,tilt,zoom,focus) {
   ambience.addColorStop(0,'#06160f');ambience.addColorStop(.56,'#040d0a');ambience.addColorStop(1,'#020705');
   g.fillStyle=ambience;g.fillRect(0,0,w,h);
 
+  const readableGates=[];
   function ends(e) {
     const a=byOffset.get(e.a),b=byOffset.get(e.b);
     if(!a||!b)return null;
-    return [a.ports?.[e.port_a]??a.position,b.ports?.[e.port_b]??b.position];
+    const ends=[a.ports?.[e.port_a]??a.position,b.ports?.[e.port_b]??b.position];
+    if(Math.hypot(ends[1].x-ends[0].x,ends[1].y-ends[0].y)>8)readableGates.push(e);
+    return ends;
   }
   // At low magnification each station becomes a single junction. The edge
   // list still has exactly the native incidences; glyph size changes only.
@@ -352,7 +359,7 @@ function baseFrame(canvas,mesh,scene,context,yaw,tilt,zoom,focus) {
     g.stroke();
   }
   const surveyRanks=scene.wideServiceRanks && (zoom<.991 || Math.hypot(...focus)>mesh.extent*.14);
-  return {buffer,byOffset,dpr,w,h,camera,scale,visibleCount,wideRanks:surveyRanks?context?.byRank:null};
+  return {buffer,byOffset,dpr,w,h,camera,scale,visibleCount,readableGates,wideRanks:surveyRanks?context?.byRank:null};
 }
 
 
@@ -441,6 +448,7 @@ function overlays(ctx,render,scene,frame,selectedTrack) {
   }
   const expanded=render.wideRanks?.get(frame.rank)??[];
   const events=expanded.length?[...(frame.events??[]),...expanded]:(frame.events??[]);
+  render.activeEdges=events;
   // Thousands of simultaneous service records have subpixel mouths in the
   // wide view. Batch quiet and strict wires and keep the strict midpoint bright.
   const batch=events.length>96 ? {quiet:new Path2D(),strict:new Path2D(),spots:new Path2D()} : null;
@@ -506,6 +514,8 @@ function overlays(ctx,render,scene,frame,selectedTrack) {
 
 export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
   const ctx=canvas.getContext('2d'),pointers=new Map(),handlers=new AbortController();
+  const help=canvasHelp(canvas);
+  let hover=null;
   const baseLabel=canvas.getAttribute('aria-label')||'Native screen substrate';
   let scene,mesh,render,rawContext,context,progress=0,lastFrame=null,redraw=0;
   let yaw=-.36,tilt=.60,zoom=1,focus=[0,0],selectedTrack=null;
@@ -515,6 +525,7 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
     const clearTrack=next!==scene && selectedTrack!=null;
     if(next!==scene){
       selectedTrack=null;
+      hover=null;help.setText(null);
       scene=next;mesh=prepareMesh(scene);render=null;lastFrame=null;
       if(rawContext?.board!==scene.board||rawContext?.center!==scene.center)rawContext=null;
       context=prepareContext(rawContext,mesh);
@@ -533,6 +544,8 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
     overlays(ctx,render,scene,frame,selectedTrack);lastFrame=frame;
     const accessible=frame?baseLabel+' '+screenReading(frame,selectedTrack):baseLabel;
     if(canvas.getAttribute('aria-label')!==accessible)canvas.setAttribute('aria-label',accessible);
+    help.setSummary(screenSummary(scene,frame));
+    if(hover && !pointers.size)tooltip(hover);
     if(clearTrack)onTrack?.(null);
   }
   function repaint(){
@@ -610,53 +623,14 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
     if(previous!==zoom)onZoom?.(zoom);
     return true;
   }
-  function tooltip(point){
-    if(!render)return;
-    const hit=nearestBirth(point);
+  function tooltip(client){
+    if(!render || !lastFrame)return;
+    const point=local(client),hit=nearestBirth(point);
     canvas.style.cursor=hit?'pointer':'';
-    if(hit){
-      canvas.title='Strict repair at rank '+hit.birth.rank+' · '+hit.birth.a+' / '+hit.birth.b+' · '+(hit===selectedTrack?'click to clear':'click to follow both endpoints');
-      return;
-    }
-    let nearest=null,nearestDistance=Infinity;
-    for(const node of render.byOffset.values()){
-      const d=Math.hypot(node.position.x-point.x,node.position.y-point.y);
-      if(d<nearestDistance&&d<=Math.max(3,node.projectedRadius*1.25)){nearest=node;nearestDistance=d;}
-    }
-    if(!nearest){canvas.title='Drag to orbit · Shift-drag to pan · scroll to zoom';return;}
-    const c=nearest.cell,frame=scene.frames[Math.floor(progress*Math.max(0,scene.frames.length-1)+1e-8)];
-    const match=e=>e.a===c.offset||e.b===c.offset;
-    const e=frame?.events?.find(match)??render.wideRanks?.get(frame?.rank)?.find(match);
-    let reading='';
-    if(e?.service==='journal'||e?.service==='probe'){
-      const sending=c.offset===e.a;
-      reading=' · '+(e.service==='probe'?'coherent probe arm':'report from '+e.origin+(e.payloadLabel?' · '+e.payloadLabel:''))+
-        ' · '+(sending?'outgoing slot '+e.slot_a:'incoming slot '+e.slot_b)+' · round '+(frame.round??frame.version);
-    }else if(e?.receipts){
-      const word=e.receipts[Number(e.b===c.offset)];
-      reading=' · rank '+e.rank+' · '+(e.service==='withheld'?'withheld':e.strict?'strict repair':'quiet service')+
-        (e.originalStrict!=null?' · archived':'')+' local/peer incoming loads '+(word&3)+'/'+((word>>2)&3);
-    }else if(c.report && !scene.wideJournal)reading=' · journal '+c.report[0]+' · initial load '+c.report[2];
-    else if(c.initial_load!=null)reading=' · initial load '+c.initial_load;
-    if(scene.wideJournal && frame){
-      const arrival=scene.wideJournal.byOffset.get(c.offset);
-      reading=arrival && frame.version>=arrival[0]
-        ? ' · Observer 0 first recorded this origin at journal version '+arrival[0]+' · initial load '+arrival[2]
-        : ' · No central receipt for this origin through journal version '+frame.version;
-    }
-    if(frame?.protectedEndpoints && scene.cells.some(cell=>cell.offset===c.offset)){
-      const measurement=frame.protectedEndpoints;
-      reading=' · incident bond parity '+(measurement.endpoints.includes(c.offset)?'odd':'even');
-      if(c.offset===measurement.anchor)reading+=' · source';
-      if(c.offset===measurement.surveyCenter)reading+=' · center of both boundary surveys';
-    }
-    if(frame?.taggedExcitation){
-      if(c.offset===frame.taggedExcitation.partner)reading+=' · original comparing partner';
-      if(c.offset===frame.taggedExcitation.holder)reading+=' · tagged '+frame.taggedExcitation.holderRole;
-    }
-    const mouths=c.mouths?' · gateway slots 0, 1, 2 → material ports '+c.mouths.join(', '):' · native gateway geometry';
-    const labels=frame?tagsAt(frame,selectedTrack).filter(tag=>tag.offset===c.offset).map(tag=>tag.label):[];
-    canvas.title=(labels.length?labels.join(' / ')+' · ':'')+'Station '+c.offset+mouths+reading;
+    const tags=tagsAt(lastFrame,selectedTrack);
+    const text=screenMarkReading(point,render,scene,lastFrame,tags,hit,selectedTrack,
+      edge=>gatewayEnds(render.byOffset,edge));
+    help.setText(text,{x:client.clientX,y:client.clientY});
   }
   const resize=new ResizeObserver(repaint);resize.observe(canvas);
   on('contextmenu',e=>e.preventDefault());
@@ -669,7 +643,10 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
   });
   on('pointermove',e=>{
     const point=local(e),old=pointers.get(e.pointerId);
-    if(!old){tooltip(point);return;}
+    if(!old){
+      hover={clientX:e.clientX,clientY:e.clientY};tooltip(hover);return;
+    }
+    hover=null;
     const before=pair();
     pointers.set(e.pointerId,{...old,...point,tap:old.tap && Math.hypot(point.x-old.start.x,point.y-old.start.y)<5});
     const after=pair();
@@ -682,11 +659,14 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
     const point=local(e),pointer=pointers.get(e.pointerId);
     if(pointer?.tap && Math.hypot(point.x-pointer.start.x,point.y-pointer.start.y)<5){
       const hit=nearestBirth(point);
-      if(hit)setTrack(hit===selectedTrack?null:hit);
+      if(hit && !help.inspecting)setTrack(hit===selectedTrack?null:hit);
+      hover={clientX:e.clientX,clientY:e.clientY};tooltip(hover);
     }
     release(e);
   });on('pointercancel',release);on('lostpointercapture',release);
-  on('dblclick',resetCamera);
+  on('pointerleave',e=>{if(e.pointerType!=='touch')hover=null;canvas.style.cursor='';});
+  on('blur',()=>{hover=null;});
+  on('dblclick',()=>{if(!help.inspecting)resetCamera();});
   on('wheel',e=>{
     e.preventDefault();
     const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);
