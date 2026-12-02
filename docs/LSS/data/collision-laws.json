@@ -1,0 +1,165 @@
+{
+  "schema": "oph.reciprocal-seam.collision-laws.v1",
+  "law": "Reciprocal Seam v3",
+  "outcome_order": [
+    "++",
+    "+-",
+    "-+",
+    "--"
+  ],
+  "quiet_identity_columns": 47,
+  "meaning": {
+    "original": "Read meeting half A and its initial remote partner A′.",
+    "encounter": "Read the two facing stations A and B.",
+    "service": "Ordinary enrolled quiet contact on two singles. The complete primary return is the identity.",
+    "withhold": "Withhold the facing service on an otherwise identical pair preparation.",
+    "strict_control": "On a fresh matched replica replace both facing stocks with double and vacancy and retain the remote marginals. The native strict write forms a new singlet across the facing stations."
+  },
+  "scope": "Exact corrected X/Z readout on controlled replicas of two initially separate sharp strict births. Recorded encounters locate the qualifying material service. The additional analyzers were evaluated on replicas.",
+  "laws": {
+    "service/original/X/X": [
+      0.0,
+      0.5,
+      0.5,
+      0.0
+    ],
+    "service/original/X/Z": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "service/original/Z/X": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "service/original/Z/Z": [
+      0.0,
+      0.5,
+      0.5,
+      0.0
+    ],
+    "service/encounter/X/X": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "service/encounter/X/Z": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "service/encounter/Z/X": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "service/encounter/Z/Z": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "withhold/original/X/X": [
+      0.0,
+      0.5,
+      0.5,
+      0.0
+    ],
+    "withhold/original/X/Z": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "withhold/original/Z/X": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "withhold/original/Z/Z": [
+      0.0,
+      0.5,
+      0.5,
+      0.0
+    ],
+    "withhold/encounter/X/X": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "withhold/encounter/X/Z": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "withhold/encounter/Z/X": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "withhold/encounter/Z/Z": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "strict_control/original/X/X": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "strict_control/original/X/Z": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "strict_control/original/Z/X": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "strict_control/original/Z/Z": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "strict_control/encounter/X/X": [
+      0.0,
+      0.5,
+      0.5,
+      0.0
+    ],
+    "strict_control/encounter/X/Z": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "strict_control/encounter/Z/X": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "strict_control/encounter/Z/Z": [
+      0.0,
+      0.5,
+      0.5,
+      0.0
+    ]
+  }
+}

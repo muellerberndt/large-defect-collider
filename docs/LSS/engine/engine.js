@@ -1,0 +1,63 @@
+/** The native and browser runners share the Rust engine. Each instance owns one experiment. */
+const protocols=['travel','park','sustain','split','fuse','decay'];
+const kinds=['initial','create','move','hold','split','fuse','decay','close'];
+let compiled;
+async function loadModule() {
+  if (!compiled) compiled=(async()=>{
+    const r=await fetch(new URL('lss.wasm',import.meta.url));
+    if(!r.ok)throw new Error('Could not load the Rust simulation engine.');
+    return WebAssembly.compile(await r.arrayBuffer());
+  })().catch(err=>{compiled=undefined;throw err;});
+  return compiled;
+}
+function checked(n, operation) {
+  if(n<0)throw new Error('Invalid '+operation+' in the supplied native graph.');
+  return n;
+}
+export async function createEngine(patch,{mode='travel',holds=3,module}={}) {
+  const {exports:w}=await WebAssembly.instantiate(module||await loadModule());
+  if(w.abi_version()!==1)throw new Error('Incompatible LSS engine version.');
+  const offsets=patch.nodes.map(n=>n.offset), index=new Map(offsets.map((n,i)=>[n,i]));
+  if(index.size!==offsets.length)throw new Error('Duplicate station address.');
+  const idx=offset=>{if(!index.has(offset))throw new Error('Unknown native station.');return index.get(offset);};
+  checked(w.reset_graph(offsets.length),'station count');
+  for(const [i,[a,b]] of patch.edges.entries()) if(w.add_edge(idx(a),idx(b))!==i) throw new Error('Inconsistent reciprocal edge order.');
+  for(const n of patch.path) checked(w.path_push(idx(n)),'route station');
+  function select(protocol,holdSteps=3) {
+    if(!protocols.includes(protocol)||!Number.isInteger(holdSteps)||holdSteps<0)throw new Error('Invalid protocol settings.');
+    return checked(w.select_protocol(protocols.indexOf(protocol),holdSteps),'protocol');
+  }
+  select(mode,holds);
+  return {
+    nodeOffsets:offsets,select,
+    get stepCount(){return w.step_count();},
+    seek(target){
+      if(!Number.isInteger(target)||target<0||target>w.step_count())throw new Error('Unknown simulation step.');
+      if(target<w.step_no())checked(w.restart(),'restart');
+      while(w.step_no()<target)checked(w.step(),'step');
+      return this.snapshot();
+    },
+    snapshot(){
+      const endpoints=new Set(offsets.filter((_,i)=>w.q(i)===1));
+      const bonds=new Set(patch.edges.flatMap(([a,b],i)=>w.edge_active(i)===1?[Math.min(a,b)+'/'+Math.max(a,b)]:[]));
+      return {step:w.step_no(),kind:kinds[w.event_kind()],edge:patch.edges[w.event_edge()]||null,bonds,endpoints,flips:w.flip_count()};
+    },
+    survey(region){
+      w.region_clear();
+      for(const offset of region)checked(w.region_set(idx(offset),1),'enclosure');
+      return {cutParity:w.cut_parity(),enclosedParity:w.enclosed_parity(),activeCrossings:w.cut_count(),enclosedCount:w.enclosed_count()};
+    },
+    startEnsemble(type,seed,pairs){
+      if(!['gas','plasma'].includes(type)||!Number.isInteger(seed)||seed<0||seed>2147483647||!Number.isInteger(pairs)||pairs<1)throw new Error('Invalid ensemble settings.');
+      checked(w.ensemble_init(type==='gas'?0:1,seed,pairs),'ensemble preparation');
+      return this.ensembleSnapshot();
+    },
+    sweep(){checked(w.ensemble_step(),'ensemble sweep');return this.ensembleSnapshot();},
+    ensembleSnapshot(){
+      return {step:w.ensemble_sweep(),occupied:offsets.map((_,i)=>w.ensemble_cell(i)),potential:offsets.map((_,i)=>w.ensemble_potential(i)),
+        count:w.ensemble_count(),net:w.ensemble_net_charge(),energy:w.ensemble_energy(),residual:w.ensemble_residual(),
+        attempts:w.ensemble_attempts(),accepted:w.ensemble_accepted(),blocked:w.ensemble_blocked(),idle:w.ensemble_idle(),rejected:w.ensemble_rejected(),
+        from:offsets[w.ensemble_last_from()]??null,to:offsets[w.ensemble_last_to()]??null,status:w.ensemble_last_status()};
+    }
+  };
+}
