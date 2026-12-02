@@ -6,9 +6,11 @@ from math import log,sqrt
 from pathlib import Path
 
 import numpy as np
+import networkx as nx
 from scipy.sparse.linalg import expm_multiply
 
 from birth_herald_audit import BASE,patch
+from compact_custody_audit import port_permutations
 
 
 SHOTS=32768
@@ -19,11 +21,16 @@ OUTPUT=BASE/"data/compact-enclosure.json"
 def build():
     paths=["compact-cells.json","compact-exchange-audit.json"]
     raw=[(BASE/"data"/p).read_bytes() for p in paths];cells,cert=map(json.loads,raw)
+    internal=nx.Graph();internal.add_nodes_from(range(12));internal.add_edges_from(cert["edges"]);symmetries=port_permutations(internal)
     runs=[];settings=0;named=[]
     for f in cells["cases"]:
         h,edge_a,edge_b,groups=patch(f,cells["internal"]);sites=f["cells"]
         inside=np.array([c["ring"]<=1 for c in sites]).repeat(12);shell=np.array([c["ring"] in (1,2) for c in sites]).repeat(12)
         distant=next(i for i,c in enumerate(sites) if c["ring"]==3)
+        frames=[next(m for m in cert["frames"] if m["mouths_by_slot"]==sites[j]["mouths"]) for j in (0,distant)]
+        va,vb=(np.array(m["basis_columns"][0]) for m in frames)
+        assert any(set(perm[p] for p in sites[0]["mouths"])==set(sites[distant]["mouths"])
+                   and (np.array_equal(va,vb[list(perm)]) or np.array_equal(va,-vb[list(perm)])) for perm in symmetries)
         assert len(sites)==46 and int(shell.sum())==108
         cross=[(int(a),int(b)) if inside[a] else (int(b),int(a)) for a,b in zip(edge_a,edge_b) if inside[a]!=inside[b]]
         assert len(cross)==6 and all(shell[a] and shell[b] for a,b in cross)
