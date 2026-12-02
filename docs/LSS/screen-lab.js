@@ -443,7 +443,9 @@ function chooseRow(row, redraw = true) {
     if (seam.active_axis) field(meter,'Axis / corrected bit',seam.active_axis+' / '+native(seam.corrected_active));
     const hold=element('a','Withhold this write and replay its repair history');
     hold.href=href('campaign-archive.html',{board:currentBoard,case:'custom',id:row.component_id,station:row.station_offset,source:seam.source_offset},'trial-title');
-    details.append(meter,hold); routeBox.append(details);
+    const compact=element('a','Measure the material modes at this formation');
+    compact.href=href('campaign-compact.html',{board:currentBoard,id:row.component_id,station:row.station_offset,source:seam.source_offset,radius:3,prep:'gateway',time:4});
+    details.append(meter,hold,document.createElement('br'),compact); routeBox.append(details);
   }
   panel.append(routeBox);
   for (const btn of el('record-list').querySelectorAll('button')) btn.setAttribute('aria-pressed', String(btn.dataset.key===rowKey(row)));

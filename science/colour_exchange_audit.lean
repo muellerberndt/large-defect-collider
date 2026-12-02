@@ -143,4 +143,104 @@ theorem orbital_floor (energy : ℕ → ℝ) (ordered : Monotone energy)
     energy 0 + energy 1 + energy 2 ≤ energy i + energy j + energy k := by
   exact add_le_add (add_le_add (ordered (Nat.zero_le i)) (ordered (by omega))) (ordered (by omega))
 
+section Complete
+
+open scoped ExteriorAlgebra
+open Module
+
+variable {I : Type*} [LinearOrder I] [LinearOrder V] [Fintype V]
+
+abbrev Triples (X : Type*) := Set.powersetCard X 3
+abbrev ColourSpace (scalar vertices : Type*) [Field scalar] := ⋀[scalar]^3 (vertices → scalar)
+
+noncomputable def vertex {X : Type*} [LinearOrder X] (s : Triples X) (i : Fin 3) : X :=
+  Set.powersetCard.ofFinEmbEquiv.symm s i
+
+noncomputable def sortedRead {V K : Type*} [Field K] [LinearOrder V] [Fintype V]
+    (v : ColourSpace K V) (s : Triples V) : K := ((Pi.basisFun K V).exteriorPower 3).repr v s
+
+omit [DecidableEq V] in
+theorem eyes_separate (x y : ColourSpace K V) (agreement : ∀ s, sortedRead x s = sortedRead y s) : x = y := by
+  apply ((Pi.basisFun K V).exteriorPower 3).repr.injective
+  ext s
+  exact agreement s
+
+omit [DecidableEq V] in
+/-- The observable sorted-triple coordinate of each complete exterior
+eigenbasis vector is precisely the six-term determinant audited above. -/
+theorem basis_word (b : Basis I K (V → K)) (m : Triples I) (s : Triples V) :
+    sortedRead ((b.exteriorPower 3) m) s =
+    determinant (b (vertex m 0)) (b (vertex m 1)) (b (vertex m 2))
+      (vertex s 0) (vertex s 1) (vertex s 2) := by
+  unfold sortedRead
+  rw [exteriorPower.basis_repr_apply, exteriorPower.basis_apply]
+  unfold exteriorPower.ιMulti_family
+  rw [exteriorPower.ιMultiDual_apply_ιMulti, Matrix.det_fin_three]
+  simp only [Matrix.of_apply, Basis.coord_apply, Pi.basisFun_repr, Function.comp_apply,
+    determinant, tensor, vertex]
+  ring
+
+/-- Every eigenvalue of a linear operator on a *complete* diagonal basis is
+one of the recorded diagonal entries. -/
+theorem eigenvalue_in_basis {M J : Type*} [AddCommGroup M] [Module K M]
+    (b : Basis J K M) (H : M →ₗ[K] M) (strength : J → K)
+    (diagonal : ∀ j, H (b j) = strength j • b j) (v : M) (nonzero : v ≠ 0)
+    (level : K) (eigen : H v = level • v) : ∃ j, level = strength j := by
+  classical
+  have support : ∃ j, b.coord j v ≠ 0 := by
+    by_contra! h
+    apply nonzero
+    apply b.repr.injective
+    ext j
+    simpa [Basis.coord_apply] using h j
+  obtain ⟨j, hj⟩ := support
+  have equalMaps : (b.coord j).comp H = strength j • b.coord j := by
+    apply b.ext
+    intro k
+    by_cases eq : k = j <;> simp [diagonal, Basis.coord_apply, eq, Ne.symm]
+  have hv := LinearMap.congr_fun equalMaps v
+  simp only [LinearMap.comp_apply, eigen, map_smul, LinearMap.smul_apply, smul_eq_mul] at hv
+  exact ⟨j, mul_right_cancel₀ hj hv⟩
+
+/-- The native exchange law specified on the sorted-triple readings has no
+hidden singlet level outside the sums of three *different* orbital modes. -/
+theorem spectrum_exhausted (edges : Finset E) (src dst : E → V) (w : E → K)
+    (valid : ∀ e ∈ edges, src e ≠ dst e)
+    (b : Basis I K (V → K)) (energy : I → K)
+    (orbital : ∀ i p, oneBody edges src dst w (b i) p = energy i * b i p)
+    (H : ColourSpace K V →ₗ[K] ColourSpace K V)
+    (native : ∀ m s, sortedRead (H ((b.exteriorPower 3) m)) s =
+        ∑ e ∈ edges, w e / 2 * nativeEdge
+          (determinant (b (vertex m 0)) (b (vertex m 1)) (b (vertex m 2)))
+          (src e) (dst e) (vertex s 0) (vertex s 1) (vertex s 2))
+    (v : ColourSpace K V) (nonzero : v ≠ 0) (level : K) (reading : H v = level • v) :
+    ∃ m : Triples I, level = energy (vertex m 0) + energy (vertex m 1) + energy (vertex m 2) := by
+  apply eigenvalue_in_basis (b.exteriorPower 3) H _ _ v nonzero level reading
+  intro m
+  apply eyes_separate
+  intro s
+  have inj := (Set.powersetCard.ofFinEmbEquiv.symm s).injective
+  have distinct (i j : Fin 3) (h : i ≠ j) : vertex s i ≠ vertex s j := fun h' => h (inj h')
+  rw [native, native_slater_eigen edges src dst w valid _ _ _ _ _ _
+      (orbital (vertex m 0)) (orbital (vertex m 1)) (orbital (vertex m 2)) _ _ _
+      (distinct 0 1 (by decide)) (distinct 0 2 (by decide)) (distinct 1 2 (by decide))]
+  rw [← basis_word]
+  simp [sortedRead, smul_eq_mul]
+
+/-- Apply spectral exhaustion on an ordered finite orbital basis. -/
+theorem no_level_below_first_three {n : ℕ} (energy : Fin (n+3) → ℝ)
+    (ordered : Monotone energy) (level : ℝ)
+    (exhausted : ∃ m : Triples (Fin (n+3)),
+      level = energy (vertex m 0) + energy (vertex m 1) + energy (vertex m 2)) :
+    energy ⟨0, by omega⟩ + energy ⟨1, by omega⟩ + energy ⟨2, by omega⟩ ≤ level := by
+  obtain ⟨m, rfl⟩ := exhausted
+  have h₁ : (vertex m 0).val < (vertex m 1).val :=
+    (Set.powersetCard.ofFinEmbEquiv.symm m).strictMono (by decide : (0 : Fin 3) < 1)
+  have h₂ : (vertex m 1).val < (vertex m 2).val :=
+    (Set.powersetCard.ofFinEmbEquiv.symm m).strictMono (by decide : (1 : Fin 3) < 2)
+  exact add_le_add (add_le_add (ordered (show 0 ≤ (vertex m 0).val by omega))
+    (ordered (show 1 ≤ (vertex m 1).val by omega))) (ordered (show 2 ≤ (vertex m 2).val by omega))
+
+end Complete
+
 end Collider.ColourExchange

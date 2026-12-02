@@ -36,11 +36,15 @@ export class MaterialLoopView {
   }
   this.points=this.graph.sites.map(s=>ports.get(s.station)[s.port]);
   this.graph.edges.forEach(([a,b],i)=>{
-   segment(this.points[a],this.points[b],i>=this.graph.ring?'#c89a66':'#7bc58e',i>=this.graph.ring?1.8:2.25);
+   if(this.graph.style==='cell'){
+    const outer=this.graph.sites[a].station!==this.graph.sites[b].station;
+    const changed=this.graph.weights?.[i]<1;
+    segment(this.points[a],this.points[b],changed?'#bf8e67':outer?'#76ad83':'#36543f',changed?2.2:outer?1.8:.8);
+   }else segment(this.points[a],this.points[b],i>=this.graph.ring?'#c89a66':'#7bc58e',i>=this.graph.ring?1.8:2.25);
   });
   this.points.forEach((p,i)=>{
    const value=this.weights[i]||0;
-   ctx.beginPath();ctx.arc(p[0],p[1],2.5+10*Math.sqrt(Math.min(1,value)),0,2*Math.PI);
+   ctx.beginPath();ctx.arc(p[0],p[1],(this.graph.style==='cell'?1.2:2.5)+10*Math.sqrt(Math.min(1,value)),0,2*Math.PI);
    ctx.fillStyle=this.weights[i]>0.001?'#a5f8b9':'#3d7450';ctx.fill();
    if(this.selected===i){ctx.beginPath();ctx.arc(p[0],p[1],14,0,2*Math.PI);ctx.strokeStyle='#f3f7dd';ctx.lineWidth=1.5;ctx.stroke();}
   });

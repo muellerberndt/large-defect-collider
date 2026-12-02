@@ -6,6 +6,12 @@ const fmt=new Intl.NumberFormat('en-US');
 function link(route,opts={}){const u=new URL(route,site);for(const [k,v] of Object.entries(opts))u.searchParams.set(k,v);if(q.has('dataBase'))u.searchParams.set('dataBase',base.href);return u.href;}
 const probes='campaign-probes.html',dynamics='campaign-dynamics.html',volume='campaign-volume.html',archive='campaign-archive.html';
 const experimentList=[
+ ['energy','Weigh a charge inside one observer','campaign-compact.html',{trial:'l202-4293383343-compact-5-open-compact-a-60'},'Open all available native seams. Compare a stationary charged mode’s independently counted exchange energy and clocked return.','Full echosahedral contacts · 552 measured ports'],
+ ['archives','Search every forming source','campaign-index.html',{board:'l202',category:'two_rim'},'Filter the complete per-source intervention records. Open the exact replay of a transported load, hidden repair or separately calibrated recoil probe.','621,942 forming sources · searchable column shards'],
+ ['interactions','Bind two charges and collect the work','campaign-capture.html',{trial:'l202-4293383343-capture-d2-pi-4-hold-current-full-0'},'Resolve the energy-lowering component of the native current. The added work receiver stores a gap when the separated pair binds.','Matched fission and fusion · conserved charge and energy'],
+ ['energy','Test a relativistic mass assignment','campaign-momentum.html',{trial:'l202-4293383343-momentum-18-exchange-8'},'Compare the momentum phase, oriented current and kinetic frequency of the same stock with a finite mass identity.','Independent impulse and energy comparisons · Dirac controls'],
+ ['interactions','Read the remote partners after a collision','campaign-swap.html',{trial:'l202-s2-coherent-held-chsh-reference',shot:6,stage:5},'Read the local exchange of two meeting stocks. Compare the remaining partners after their own observers receive the local result.','Disjoint archived strict births · four-stock comparison'],
+ ['volume','Record a two-path interference experiment','campaign-interferometer.html',{board:'l202',mode:'erase'},'The native observers at the two paths can mark the passage. Compare local clicks, erased or durable records, and the final Observer 0 reception.','Two mutually enrolled native routes · actual terminal pointers'],
  ['archives','Withhold a strict write',archive,{},'Follow the two changed loads through subsequent gateway appointments and compare the repairs, work and settled records.','Complete catalogues · paired interventions'],
  ['volume','Measure a fixed-volume boundary','campaign-volume-boundary.html',{board:'l202',radius:2,loops:1},'Withhold the only stock-changing service in a ten-observer ball. Compare the complete regional word, the separate work receivers and a tangential survey.','Level 202 rank 43 · fixed-volume chart controls'],
  ['interactions','Monitor a bath change','campaign-chamber.html',{trial:'l202-bypass-wall-pulse-b1-r1',sweep:333},'Follow the same preparation across a timed intervention. Measure charge order, seam crossings and energy exchange after the side gate closes.','Successive acquisition blocks · durable receipts'],
@@ -56,17 +62,22 @@ const files=[['archive-campaign.json','Complete footprint census','python3 scien
  ['exchange-campaign.json','Native material exchange and translation','node tools/exchange-campaign.mjs --verify'],
  ['colour-exchange.json','Three-colour orbital and energy records','node tools/colour-exchange.mjs --verify'],
  ['volume-boundary.json','Fixed volume and surface readout','node tools/volume-boundary.mjs --help'],
- ['thermal-chamber.json','Longitudinal chamber records','node tools/thermal-chamber.mjs --status']];
+ ['thermal-chamber.json','Longitudinal chamber records','node tools/thermal-chamber.mjs --status'],
+ ['compact-campaign.json','Compact material modes','node tools/compact-campaign.mjs --verify'],
+ ['momentum-campaign.json','Momentum, current and frequency spectra','node tools/momentum-campaign.mjs --verify'],
+ ['capture-campaign.json','Resonant capture and release','node tools/capture-campaign.mjs --verify'],
+ ['encounter-swap.json','Four-stock encounter acquisition','node tools/encounter-swap.mjs --help'],
+ ['volume-interferometer.json','Two-path interferometer','node tools/volume-interferometer.mjs --help']];
 for(const [file,name,cmd] of files){const li=document.createElement('li'),a=document.createElement('a');a.href=new URL(file,base);a.textContent=name;
  const code=document.createElement('code');code.textContent=cmd;li.append(a,' · ',code);byId('repro').append(li);}
 (async()=>{
- const [ar,dy,vo,pr,gu,eq,supplemental,enc,cal,exchange,colour,boundary,chamber]=await Promise.all(files.map(([name])=>json(name)));
+ const [ar,dy,vo,pr,gu,eq,supplemental,enc,cal,exchange,colour,boundary,chamber,compact,momentum,capture,swap,interferometer]=await Promise.all(files.map(([name])=>json(name)));
  const counts=Object.values(ar.boards).map(b=>b.census);
  byId('footprint-count').textContent=fmt.format(counts.reduce((a,b)=>a+b.footprints,0));
  const withheld=Object.values(supplemental.boards).reduce((all,b)=>all+b.complete.closed+b.supplemental.closed,0);
  const encounters=Object.values(enc.boards).reduce((sum,b)=>sum+b.all.closed,0);
  byId('intervention-count').textContent=fmt.format(withheld+encounters);
- byId('trial-count').textContent=fmt.format(dy.counts.all+vo.trials+vo.shadowComparisons.trials+vo.orientationComparisons.trials+pr.completed+gu.completed+eq.totals.trajectories+cal.totals.trajectories+exchange.completed+colour.completed+boundary.configurations+chamber.totals.trials);
+ byId('trial-count').textContent=fmt.format(dy.counts.all+vo.trials+vo.shadowComparisons.trials+vo.orientationComparisons.trials+pr.completed+gu.completed+eq.totals.trajectories+cal.totals.trajectories+exchange.completed+colour.completed+boundary.configurations+chamber.totals.trials+compact.completed+momentum.completed+capture.completed+swap.experiments+interferometer.trials);
  const pairs=ar.boards.l202.charge_twins.both_forming_station_rows;
  for(const twin of [pairs.first,pairs.second]){const a=document.createElement('a');
    a.href=link('./',{board:'l202',id:twin.component,source:twin.source,observer:twin.receiver,stage:'delivery'});

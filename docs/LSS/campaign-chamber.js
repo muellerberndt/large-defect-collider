@@ -8,7 +8,7 @@ const fmt=x=>x==null?'Unresolved':new Intl.NumberFormat('en-US',{maximumFraction
 const stamp=s=>new Date(s).toISOString().slice(11,19)+' UTC';
 const scope=id=>id.endsWith('disk')?'Ten-station branched disk':'Cycle with one side gate';
 const toURI=(id,sweep)=>{const url=new URL(location.href);url.searchParams.set('trial',id);url.searchParams.set('sweep',sweep);return url.href;};
-let manifest,analysis,wasm,trial,graph,result,arm,receipt,reader=0,at=0,timer,armGeneration=0,lastSeries=[];
+let manifest,analysis,nativeAudit,wasm,trial,graph,result,arm,receipt,reader=0,at=0,timer,armGeneration=0,lastSeries=[];
 const blocks=new Map();
 function status(message,error=false){el('status').textContent=message;el('status').dataset.error=error;}
 function fail(e){status(e.message,true);}
@@ -57,6 +57,17 @@ function drawMomentum(){
     ctx.fillStyle='#9cddb0';ctx.beginPath();ctx.arc(x(v.sweep),y(v.measured),2.8,0,2*Math.PI);ctx.fill();});
   ctx.strokeStyle='#687b6a';ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(x(at),top);ctx.lineTo(x(at),bottom);ctx.stroke();ctx.setLineDash([]);
   ctx.textAlign='center';ctx.fillStyle='#b3c4b6';for(const t of [0,320,832,1344])ctx.fillText(String(t),x(t),bottom+13);ctx.fillText('Native sweep',(right+left)/2,h-2);
+}
+function displayReceipt(){
+  if(!trial||!receipt||!result)return;
+  const native=nativeAudit?.blocks.find(b=>b.block===receipt.block&&b.sha256===receipt.sha256);
+  dl(el('receipt'),[['UTC block start',stamp(receipt.started)],['UTC block end',stamp(receipt.completed)],['Preparation seed',trial.seed],['Native sweep clock',fmt(finalSweep)],
+    ['Native CPU block comparison',native?fmt(native.matchedSweepSnapshots)+' matching sweep snapshots':'Independent native audit pending'],
+    ['Maximum field closure residual',result.maxFieldResidual.toExponential(3)],['Maximum bath closure residual',result.maxBathResidual.toExponential(3)],
+    ['Run SHA-256',trial.digest],['Block SHA-256',receipt.sha256],['Prior block',receipt.previousSHA256??'First acquisition'],['Chamber Wasm SHA-256',manifest.engineSHA256]]);
+}
+async function readOptional(file){
+  try{return JSON.parse(new TextDecoder().decode(await bytes(new URL(file,data),true)));}catch(_){return null;}
 }
 function cohort(){
   if(!analysis||analysis.headSHA256!==manifest.receipts.at(-1)?.sha256){
@@ -119,9 +130,7 @@ async function replay(id,sweep=0){
   for(const [t,caption] of stops){const b=tag('button',caption);b.onclick=()=>go(t);jump.append(b);}
   const firstSwitch=trace.frames.find(f=>f.order&&trace.initialOrder&&f.order!==trace.initialOrder);
   if(firstSwitch){const b=tag('button','First changed sign order');b.onclick=()=>go(firstSwitch.sweep);jump.append(b);}
-  dl(el('receipt'),[['UTC block start',stamp(r.started)],['UTC block end',stamp(r.completed)],['Preparation seed',row.seed],['Native sweep clock',fmt(finalSweep)],
-    ['Maximum field closure residual',trace.maxFieldResidual.toExponential(3)],['Maximum bath closure residual',trace.maxBathResidual.toExponential(3)],
-    ['Run SHA-256',row.digest],['Block SHA-256',r.sha256],['Prior block',r.previousSHA256??'First acquisition'],['Chamber Wasm SHA-256',manifest.engineSHA256]]);
+  displayReceipt();
   cohort();render();history.replaceState(null,'',toURI(id,at));status('Verified against wall block '+r.block+' · '+stamp(r.completed));
 }
 picker.graph.onchange=()=>updateArms(picker.graph.value);
@@ -129,15 +138,29 @@ picker.onsubmit=e=>{e.preventDefault();replay(picker.graph.value+'-wall-'+picker
 el('station').onchange=()=>{reader=Number(el('station').value);render();};el('timeline').oninput=()=>go(Number(el('timeline').value));el('previous').onclick=()=>go(at-1);el('next').onclick=()=>go(at+1);
 el('run').onclick=()=>{if(timer){stop();return;}if(at===finalSweep)at=0;el('run').textContent='Pause';timer=setInterval(()=>{at++;render();if(at===finalSweep)stop();},80);};
 new ResizeObserver(()=>drawMomentum()).observe(document.querySelector('main'));
+async function refreshCapture(){
+  const newer=JSON.parse(new TextDecoder().decode(await bytes(new URL('thermal-chamber.json',data),true)));
+  if(newer.schema!==manifest.schema||newer.engineSHA256!==manifest.engineSHA256)throw Error('The chamber capture was replaced. Reload to inspect it.');
+  if(newer.receipts.length>=manifest.receipts.length){
+    const active=picker.block.value;manifest=newer;
+    picker.block.replaceChildren(...manifest.receipts.map(r=>new Option(r.block+' · '+stamp(r.started),r.block)));
+    if(active)picker.block.value=active;
+    [analysis,nativeAudit]=await Promise.all([readOptional('thermal-chamber-analysis.json'),readOptional('thermal-chamber-native-audit.json')]);
+    updateCapture();if(trial){cohort();displayReceipt();}
+  }
+  if(manifest.status!=='complete'||analysis?.headSHA256!==manifest.receipts.at(-1)?.sha256||nativeAudit?.throughBlock!==manifest.receipts.length)
+    setTimeout(()=>refreshCapture().catch(fail),30000);
+}
 async function init(){
   manifest=JSON.parse(new TextDecoder().decode(await bytes(new URL('thermal-chamber.json',data),true)));if(manifest.schema!=='ldc.live-thermal-chamber/v1')throw Error('Unknown live chamber schema.');
   const w=await verified(new URL('engine/thermal-chamber.wasm',location.href),manifest.engineSHA256);wasm=await WebAssembly.compile(w);
-  try{analysis=JSON.parse(new TextDecoder().decode(await bytes(new URL('thermal-chamber-analysis.json',data),true)));}catch(_){analysis=null;}
+  [analysis,nativeAudit]=await Promise.all([readOptional('thermal-chamber-analysis.json'),readOptional('thermal-chamber-native-audit.json')]);
   updateCapture();picker.graph.replaceChildren(...Object.keys(manifest.graphs).map(k=>new Option('Level 202 · '+scope(k),k)));
   picker.block.replaceChildren(...manifest.receipts.map(r=>new Option(r.block+' · '+stamp(r.started),r.block)));
   picker.replica.replaceChildren(...Array.from({length:manifest.seedsPerBlockGraph},(_,i)=>new Option(String(i+1),i+1)));
   const cases=[['l202-bypass-wall-pulse-b1-r1',333,'Freeze a changed sign order'],['l202-disk-wall-hot-cold-b1-r1',321,'Reverse a bath pulse'],['l202-disk-wall-cold-hot-b1-r1',321,'Reverse pulse order'],['l202-disk-wall-unsigned-pulse-b1-r1',321,'Unsigned control']];
   for(const [id,t,name] of cases){const b=tag('button',name);b.onclick=()=>replay(id,t).catch(fail);el('examples').append(b);}
   if(manifest.receipts.length)await replay(params.get('trial')||cases[0][0],params.get('sweep')??cases[0][1]);
+  if(manifest.status!=='complete'||nativeAudit?.throughBlock!==manifest.receipts.length)setTimeout(()=>refreshCapture().catch(fail),30000);
 }
 init().catch(fail);

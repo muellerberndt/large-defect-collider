@@ -1,0 +1,774 @@
+{
+  "schema": 1,
+  "completed": 2400,
+  "by_board": {
+    "l202": 1600,
+    "l13": 800
+  },
+  "compact_preparations": 228,
+  "compact_escaped": 0,
+  "compact_position_trials": 3735552,
+  "exact_spectral_reads": 774,
+  "spectral_passed": 774,
+  "first_gateway_reads": 983040,
+  "gateway_prepared_dark_clicks": 0,
+  "internal_port_reads": 884736,
+  "internal_port_dark_clicks": 295301,
+  "two_home_trials": 1867776,
+  "two_home_external_clicks": 0,
+  "examples": {
+    "localized": "l202-4293383343-compact-5-open-compact-a-12",
+    "long": "l202-4293383343-compact-5-open-compact-a-60",
+    "gateway": "l202-4293383343-compact-5-open-gateway-12",
+    "delivery": "l202-4293383343-compact-5-open-internal-12",
+    "broken": "l202-4293383343-compact-5-cut-seam-compact-a-12",
+    "protected": "l202-4293383343-compact-5-cut-seam-compact-b-12"
+  },
+  "diagnostics": [
+    {
+      "id": "l202-4293383343-compact-5-open-compact-a-12",
+      "frequency": {
+        "value": 2.99986852,
+        "interval": [
+          2.99797272,
+          3.00176431
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 3.01306152,
+      "energy_interval": [
+        2.97050864,
+        3.05561441
+      ],
+      "outside": 0,
+      "compact": 16384,
+      "entropy": 2.24570359
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-compact-a-60",
+      "frequency": {
+        "value": 2.99997019,
+        "interval": [
+          2.99958957,
+          3.00035081
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 2.99926758,
+      "energy_interval": [
+        2.95671469,
+        3.04182047
+      ],
+      "outside": 0,
+      "compact": 16384,
+      "entropy": 2.25222369
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-compact-b-12",
+      "frequency": {
+        "value": 3.00006315,
+        "interval": [
+          2.99816731,
+          3.00195899
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 2.99029541,
+      "energy_interval": [
+        2.94774252,
+        3.0328483
+      ],
+      "outside": 0,
+      "compact": 16384,
+      "entropy": 1.99991886
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-compact-b-60",
+      "frequency": {
+        "value": 3.00002193,
+        "interval": [
+          2.99964155,
+          3.00040232
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 3.01275635,
+      "energy_interval": [
+        2.97020346,
+        3.05530924
+      ],
+      "outside": 0,
+      "compact": 16384,
+      "entropy": 1.99990445
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-phase-flat-12",
+      "frequency": null,
+      "energy": 1.66253662,
+      "energy_interval": [
+        1.61998373,
+        1.70508951
+      ],
+      "outside": 8368,
+      "compact": 1798,
+      "entropy": 5.24813197
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-dephased-12",
+      "frequency": null,
+      "energy": 2.49188232,
+      "energy_interval": [
+        2.44932944,
+        2.53443521
+      ],
+      "outside": 5814,
+      "compact": 5394,
+      "entropy": 4.91173312
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-gateway-12",
+      "frequency": null,
+      "energy": 3.0055542,
+      "energy_interval": [
+        2.96300131,
+        3.04810709
+      ],
+      "outside": 9066,
+      "compact": 0,
+      "entropy": 5.06279197
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-gateway-60",
+      "frequency": null,
+      "energy": 3.00195313,
+      "energy_interval": [
+        2.95940024,
+        3.04450601
+      ],
+      "outside": 14693,
+      "compact": 0,
+      "entropy": 6.97868233
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-internal-12",
+      "frequency": null,
+      "energy": 2.49737549,
+      "energy_interval": [
+        2.4548226,
+        2.53992838
+      ],
+      "outside": 5994,
+      "compact": 5490,
+      "entropy": 4.43755447
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-half-exchange-12",
+      "frequency": null,
+      "energy": 2.74884033,
+      "energy_interval": [
+        2.70628744,
+        2.79139322
+      ],
+      "outside": 8120,
+      "compact": 2672,
+      "entropy": 4.97151357
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-half-marked-12",
+      "frequency": null,
+      "energy": 2.74822998,
+      "energy_interval": [
+        2.70567709,
+        2.79078287
+      ],
+      "outside": 7532,
+      "compact": 2717,
+      "entropy": 5.10080313
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-uniform-12",
+      "frequency": {
+        "value": -0.00002035,
+        "interval": [
+          -0.00191596,
+          0.00187527
+        ],
+        "predicted": 0,
+        "passed": true
+      },
+      "energy": 0,
+      "energy_interval": [
+        0,
+        0.04255289
+      ],
+      "outside": 16021,
+      "compact": 0,
+      "entropy": 9.08244429
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-two-plus-12",
+      "frequency": {
+        "value": 2.9999094,
+        "interval": [
+          2.99801448,
+          3.00180433
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 3.01635742,
+      "energy_interval": [
+        2.97380453,
+        3.05891031
+      ],
+      "outside": 8179,
+      "compact": 8162,
+      "entropy": 3.24981935
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-two-i-12",
+      "frequency": {
+        "value": 2.99992125,
+        "interval": [
+          2.99802571,
+          3.00181679
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 3.0045166,
+      "energy_interval": [
+        2.96196371,
+        3.04706949
+      ],
+      "outside": 8141,
+      "compact": 8011,
+      "entropy": 3.25647246
+    },
+    {
+      "id": "l202-4293383343-compact-5-open-two-i-60",
+      "frequency": {
+        "value": 3.00004537,
+        "interval": [
+          2.99966616,
+          3.00042459
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 3.00201416,
+      "energy_interval": [
+        2.95946127,
+        3.04456705
+      ],
+      "outside": 8151,
+      "compact": 8188,
+      "entropy": 3.25664583
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-compact-a-12",
+      "frequency": {
+        "value": 2.99989252,
+        "interval": [
+          2.99799823,
+          3.00178681
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 3.00378418,
+      "energy_interval": [
+        2.96123129,
+        3.04633707
+      ],
+      "outside": 0,
+      "compact": 16384,
+      "entropy": 2.26685587
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-compact-b-12",
+      "frequency": {
+        "value": 3.00043395,
+        "interval": [
+          2.99853605,
+          3.00233184
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 2.99951172,
+      "energy_interval": [
+        2.95695883,
+        3.04206461
+      ],
+      "outside": 0,
+      "compact": 16384,
+      "entropy": 1.99993496
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-phase-flat-12",
+      "frequency": null,
+      "energy": 1.66894531,
+      "energy_interval": [
+        1.62639242,
+        1.7114982
+      ],
+      "outside": 4865,
+      "compact": 1774,
+      "entropy": 4.52118218
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-dephased-12",
+      "frequency": null,
+      "energy": 2.49682617,
+      "energy_interval": [
+        2.45427328,
+        2.53937906
+      ],
+      "outside": 3157,
+      "compact": 5547,
+      "entropy": 4.24284684
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-gateway-12",
+      "frequency": null,
+      "energy": 2.50128174,
+      "energy_interval": [
+        2.45872885,
+        2.54383463
+      ],
+      "outside": 3525,
+      "compact": 0,
+      "entropy": 3.80453504
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-internal-12",
+      "frequency": null,
+      "energy": 2.48565674,
+      "energy_interval": [
+        2.44310385,
+        2.52820963
+      ],
+      "outside": 3419,
+      "compact": 5535,
+      "entropy": 3.80156381
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-half-exchange-12",
+      "frequency": null,
+      "energy": 2.5201416,
+      "energy_interval": [
+        2.47758871,
+        2.56269449
+      ],
+      "outside": 3513,
+      "compact": 2652,
+      "entropy": 3.91833037
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-half-marked-12",
+      "frequency": null,
+      "energy": 2.49847412,
+      "energy_interval": [
+        2.45592123,
+        2.54102701
+      ],
+      "outside": 3435,
+      "compact": 2708,
+      "entropy": 4.05928293
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-uniform-12",
+      "frequency": {
+        "value": 0.00009664,
+        "interval": [
+          -0.00179898,
+          0.00199226
+        ],
+        "predicted": 0,
+        "passed": true
+      },
+      "energy": 0,
+      "energy_interval": [
+        0,
+        0.04255289
+      ],
+      "outside": 16010,
+      "compact": 0,
+      "entropy": 9.08332662
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-two-plus-12",
+      "frequency": {
+        "value": 2.99984684,
+        "interval": [
+          2.99795262,
+          3.00174105
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 3.01019287,
+      "energy_interval": [
+        2.96763998,
+        3.05274576
+      ],
+      "outside": 8118,
+      "compact": 8215,
+      "entropy": 3.25645736
+    },
+    {
+      "id": "l202-4293383343-compact-5-external-cut-two-i-12",
+      "frequency": {
+        "value": 3.00020475,
+        "interval": [
+          2.99830809,
+          3.00210141
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 2.99377441,
+      "energy_interval": [
+        2.95122153,
+        3.0363273
+      ],
+      "outside": 8122,
+      "compact": 8295,
+      "entropy": 3.25266089
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-compact-a-12",
+      "frequency": null,
+      "energy": 2.93481445,
+      "energy_interval": [
+        2.89226157,
+        2.97736734
+      ],
+      "outside": 5116,
+      "compact": 803,
+      "entropy": 3.45025
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-compact-b-12",
+      "frequency": {
+        "value": 3.00013605,
+        "interval": [
+          2.9982404,
+          3.00203169
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 2.97918701,
+      "energy_interval": [
+        2.93663412,
+        3.0217399
+      ],
+      "outside": 0,
+      "compact": 16384,
+      "entropy": 1.99977759
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-phase-flat-12",
+      "frequency": null,
+      "energy": 1.58441162,
+      "energy_interval": [
+        1.54185873,
+        1.62696451
+      ],
+      "outside": 6519,
+      "compact": 2349,
+      "entropy": 4.73025426
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-dephased-12",
+      "frequency": null,
+      "energy": 2.41467285,
+      "energy_interval": [
+        2.37211996,
+        2.45722574
+      ],
+      "outside": 6275,
+      "compact": 2082,
+      "entropy": 5.01571507
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-gateway-12",
+      "frequency": null,
+      "energy": 2.75067139,
+      "energy_interval": [
+        2.7081185,
+        2.79322427
+      ],
+      "outside": 6842,
+      "compact": 4602,
+      "entropy": 5.05390179
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-internal-12",
+      "frequency": null,
+      "energy": 2.25695801,
+      "energy_interval": [
+        2.21440512,
+        2.2995109
+      ],
+      "outside": 6640,
+      "compact": 1175,
+      "entropy": 4.59137126
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-half-exchange-12",
+      "frequency": null,
+      "energy": 2.4987793,
+      "energy_interval": [
+        2.45622641,
+        2.54133218
+      ],
+      "outside": 6165,
+      "compact": 1556,
+      "entropy": 4.59729038
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-half-marked-12",
+      "frequency": null,
+      "energy": 2.50299072,
+      "energy_interval": [
+        2.46043784,
+        2.54554361
+      ],
+      "outside": 6734,
+      "compact": 2897,
+      "entropy": 4.98225733
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-uniform-12",
+      "frequency": {
+        "value": -0.0004425,
+        "interval": [
+          -0.00233809,
+          0.00145309
+        ],
+        "predicted": 0,
+        "passed": true
+      },
+      "energy": 0,
+      "energy_interval": [
+        0,
+        0.04255289
+      ],
+      "outside": 16030,
+      "compact": 0,
+      "entropy": 9.08485475
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-two-plus-12",
+      "frequency": null,
+      "energy": 2.95904541,
+      "energy_interval": [
+        2.91649252,
+        3.0015983
+      ],
+      "outside": 10873,
+      "compact": 404,
+      "entropy": 3.86305591
+    },
+    {
+      "id": "l202-4293383343-compact-5-half-seam-two-i-12",
+      "frequency": null,
+      "energy": 2.95239258,
+      "energy_interval": [
+        2.90983969,
+        2.99494547
+      ],
+      "outside": 10871,
+      "compact": 415,
+      "entropy": 3.74736461
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-compact-a-12",
+      "frequency": null,
+      "energy": 2.81884766,
+      "energy_interval": [
+        2.77629477,
+        2.86140054
+      ],
+      "outside": 1775,
+      "compact": 12898,
+      "entropy": 3.04597886
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-compact-b-12",
+      "frequency": {
+        "value": 3.00004633,
+        "interval": [
+          2.99814978,
+          3.00194288
+        ],
+        "predicted": 3,
+        "passed": true
+      },
+      "energy": 2.99926758,
+      "energy_interval": [
+        2.95671469,
+        3.04182047
+      ],
+      "outside": 0,
+      "compact": 16384,
+      "entropy": 1.9999051
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-phase-flat-12",
+      "frequency": null,
+      "energy": 1.50360107,
+      "energy_interval": [
+        1.46104819,
+        1.54615396
+      ],
+      "outside": 5661,
+      "compact": 1611,
+      "entropy": 5.00052619
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-dephased-12",
+      "frequency": null,
+      "energy": 2.33612061,
+      "energy_interval": [
+        2.29356772,
+        2.37867349
+      ],
+      "outside": 5005,
+      "compact": 4817,
+      "entropy": 4.92365044
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-gateway-12",
+      "frequency": null,
+      "energy": 2.50006104,
+      "energy_interval": [
+        2.45750815,
+        2.54261392
+      ],
+      "outside": 7589,
+      "compact": 231,
+      "entropy": 4.9094389
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-internal-12",
+      "frequency": null,
+      "energy": 1.99414063,
+      "energy_interval": [
+        1.95158774,
+        2.03669351
+      ],
+      "outside": 5436,
+      "compact": 3341,
+      "entropy": 4.52209528
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-half-exchange-12",
+      "frequency": null,
+      "energy": 2.25152588,
+      "energy_interval": [
+        2.20897299,
+        2.29407877
+      ],
+      "outside": 6799,
+      "compact": 2601,
+      "entropy": 4.96754789
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-half-marked-12",
+      "frequency": null,
+      "energy": 2.25439453,
+      "energy_interval": [
+        2.21184164,
+        2.29694742
+      ],
+      "outside": 6421,
+      "compact": 1790,
+      "entropy": 5.02080865
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-uniform-12",
+      "frequency": {
+        "value": 0.00011698,
+        "interval": [
+          -0.00177863,
+          0.0020126
+        ],
+        "predicted": 0,
+        "passed": true
+      },
+      "energy": 0,
+      "energy_interval": [
+        0,
+        0.04255289
+      ],
+      "outside": 16025,
+      "compact": 0,
+      "entropy": 9.08731246
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-two-plus-12",
+      "frequency": null,
+      "energy": 2.91418457,
+      "energy_interval": [
+        2.87163168,
+        2.95673746
+      ],
+      "outside": 9152,
+      "compact": 6410,
+      "entropy": 3.69738088
+    },
+    {
+      "id": "l202-4293383343-compact-5-cut-seam-two-i-12",
+      "frequency": null,
+      "energy": 2.90185547,
+      "energy_interval": [
+        2.85930258,
+        2.94440836
+      ],
+      "outside": 9123,
+      "compact": 6445,
+      "entropy": 3.66432219
+    }
+  ],
+  "equal_position_comparisons": 216,
+  "position_witness": {
+    "entropy": 2.24543536,
+    "energy": [
+      3.01306152,
+      1.66253662,
+      2.49188232
+    ],
+    "intervals": [
+      [
+        2.97050864,
+        3.05561441
+      ],
+      [
+        1.61998373,
+        1.70508951
+      ],
+      [
+        2.44932944,
+        2.53443521
+      ]
+    ],
+    "outside": [
+      0,
+      8368,
+      5814
+    ]
+  },
+  "receipt_sha256": "7b760040362799dd01dcb609b919fc7ec06e3655eddf24b8257584aecfc230fc",
+  "inputs": [
+    "5b2dd1d617b3b8d2d4d9a3ac8e63960f9452390faf55b7cd200ec60a483b3413",
+    "6f5d8fe3f9c2ec736696ce23bc1d753c1a12f9b52ffc484298aedf8860313c62"
+  ]
+}

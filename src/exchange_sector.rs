@@ -295,6 +295,68 @@ pub extern "C" fn exchange_basis_mask(i: usize) -> u32 {
 pub extern "C" fn exchange_basis_weight(i: usize) -> f64 {
     G.with(|v| v.borrow().state.get(i).map_or(f64::NAN, |z| z.abs2()))
 }
+/// Two disjoint, oppositely directed three-port wave packets on the supplied ring.
+/// "near" moves their centres four ports apart while retaining disjoint supports.
+#[no_mangle]
+pub extern "C" fn exchange_packets(near: i32) -> i32 {
+    G.with(|v| {
+        let mut g = v.borrow_mut();
+        if g.q != 2 || g.ring < 12 {
+            return 0;
+        }
+        let n = g.ring;
+        let center = 2;
+        let other = if near != 0 {
+            center + 4
+        } else {
+            center + n / 2
+        };
+        g.state.fill(C::default());
+        let k = 2. * std::f64::consts::PI * 3. / (n as f64);
+        let envelope = [0.5, 1. / 2f64.sqrt(), 0.5];
+        for u in 0..3 {
+            for w in 0..3 {
+                let a = center + u - 1;
+                let b = other + w - 1;
+                let index = g.labels.binary_search(&((1 << a) | (1 << b))).unwrap();
+                g.state[index] =
+                    C::phase(k * (a as f64 - b as f64)).scaled(envelope[u] * envelope[w]);
+            }
+        }
+        g.initial = g.state.clone();
+        1
+    })
+}
+#[no_mangle]
+pub extern "C" fn exchange_single_seam(e: usize, t: f64) -> i32 {
+    G.with(|v| {
+        let mut g = v.borrow_mut();
+        if e >= g.pairs.len() || !t.is_finite() {
+            return 0;
+        }
+        let p = C::phase(-t).minus(C { re: 1., im: 0. }).scaled(0.5);
+        for h in 0..g.pairs[e].len() {
+            let (i, j) = g.pairs[e][h];
+            let d = g.state[i].minus(g.state[j]);
+            let delta = C {
+                re: p.re * d.re - p.im * d.im,
+                im: p.re * d.im + p.im * d.re,
+            };
+            g.state[i].add(delta);
+            g.state[j].add(delta.scaled(-1.));
+        }
+        1
+    })
+}
+#[no_mangle]
+pub extern "C" fn exchange_component(i: usize, imag: i32) -> f64 {
+    G.with(|v| {
+        v.borrow()
+            .state
+            .get(i)
+            .map_or(f64::NAN, |a| if imag != 0 { a.im } else { a.re })
+    })
+}
 #[cfg(test)]
 mod tests {
     use super::*;

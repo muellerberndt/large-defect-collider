@@ -18,3 +18,7 @@ rustc --edition=2021 --test src/colour_sector.rs -o target/colour-sector-tests
 target/colour-sector-tests
 rustc --edition=2021 --crate-type cdylib --target wasm32-unknown-unknown \
   -C opt-level=s -C panic=abort -C strip=symbols src/colour_sector.rs -o docs/LSS/engine/colour.wasm
+rustc --edition=2021 --test src/material_wave.rs -o target/material-wave-tests
+target/material-wave-tests
+rustc --edition=2021 --crate-type cdylib --target wasm32-unknown-unknown \
+  -C opt-level=s -C panic=abort -C strip=symbols src/material_wave.rs -o docs/LSS/engine/material-wave.wasm

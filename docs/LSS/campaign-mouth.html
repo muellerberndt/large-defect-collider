@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mouth records · Large Defect Collider</title>
+<link rel="stylesheet" href="../atlas-theme.css"><link rel="stylesheet" href="screen-lab.css"><link rel="stylesheet" href="campaign-archive.css"><link rel="stylesheet" href="campaign-index.css">
+<style>.mouth-inputs{display:flex;gap:1rem;flex-wrap:wrap}.mouth-inputs label{display:grid;gap:.3rem}.mouth-inputs select{max-width:100%}.mouth-graph canvas{width:100%;height:clamp(14rem,26vw,22rem);display:block;border:1px solid var(--line);touch-action:none}.mouth-graph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1rem}.mouth-graph h2{font:1rem var(--mono)}.mouth-graph p{margin:.65rem 0}.mouth-key{color:var(--muted);font:.85rem/1.5 var(--mono)}#time{width:min(36rem,100%);display:block;accent-color:var(--accent)}@media(max-width:43rem){.mouth-graph{grid-template-columns:minmax(0,1fr)}.mouth-inputs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}.mouth-inputs .wide{grid-column:1/-1}}</style>
+<script type="module" src="campaign-mouth.js"></script>
+</head><body class="atlas-page lab-page"><main>
+<header class="atlas-masthead"><div class="atlas-brand"><a data-local href="./">Pragma Research · Large Defect Collider</a></div><nav aria-label="Collider navigation"><a data-local href="campaign.html">Campaign</a><a data-local href="campaign-compact.html">Attached cells</a></nav></header>
+<header class="lab-heading"><h1>Mouth records</h1><p>Three gateway observers measure a prepared twelve-port cell. An independent interior detector can distinguish two preparations whose complete gateway distributions agree.</p></header>
+<p id="status" role="status">Verifying native frames and detector journals…</p>
+<div id="bench" hidden><div class="mouth-inputs">
+<label>Screen<select id="board"><option value="l202">Level 202</option><option value="l13">Level 13</option></select></label>
+<label>Native mouth frame<select id="frame"></select></label>
+<label class="wide">Preparation<select id="prep"></select></label>
+<label>Gateway readout<select id="port"></select></label></div>
+<p id="source"></p>
+<div class="mouth-graph"><div><h2>Registered material cell</h2><canvas id="cell" tabindex="0" role="img" aria-label="Rotatable native twelve-port cell, green mouth detectors and numbered material ports"></canvas><p class="mouth-key" id="ports"></p></div>
+<div><h2>Calibrated gateway readings</h2><canvas id="plot" role="img" aria-label="Measured X and Y quadratures at seven exposure times"></canvas><p class="mouth-key">Green X and amber Y are signed pointer means. Filled points trained the reconstruction. Open points tested its prediction.</p></div></div>
+<label for="time">Exposure <output id="reading"></output></label><input type="range" min="0" max="6" value="0" step="1" id="time">
+<div class="metrics" aria-live="polite"><div class="metric"><b id="x"></b><span>X plus outcomes</span></div><div class="metric"><b id="y"></b><span>Y plus outcomes</span></div><div class="metric"><b id="residual"></b><span>Largest held-out amplitude residual</span></div></div>
+<section id="inside" class="selected" hidden><h2>Independent interior detector</h2><p id="click"></p><p id="frequency"></p><a id="companion">Compare the other compact preparation</a></section>
+<details class="measurement-key"><summary>Readout, uncertainty and replay</summary><p>Every preparation used an equal-exposure one-stock material cell with all 30 internal seams active and exterior gateways parked. A separate reference arm supplies the phase convention. Independent X and Y analyzers convert their + outcomes to signed quadratures through twice the recorded fraction minus one. Each setting has 65,536 independent simulated trials.</p><p id="uncertainty"></p><p>Four exposures determine ten independent visible directions. A two-dimensional compact sector has zero amplitude at all three mouths for every free exposure. Its internal phase clock uses a coherent local reference. The displayed rate is in native exchange units.</p><p id="headless"></p><p><a id="raw" download>Download the detector journals</a> · <a href="https://github.com/muellerberndt/large-defect-collider/blob/main/science/compact_exchange_audit.lean">Finite proof</a> · <a href="https://github.com/muellerberndt/large-defect-collider/blob/main/science/compact_mouth_readings.py">Detector and calibration</a></p></details></div>
+</main></body></html>

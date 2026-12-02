@@ -447,6 +447,7 @@ async function showCase(key,initial=1) {
 function selectBoard(value,initial=false) {
   lookup?.abort();custom=null;customRows=null;el('custom-source-picker').hidden=true;el('custom-status').textContent='';
   board=value;el('board').value=value;
+  const index=new URL('campaign-index.html',location.href);index.searchParams.set('board',board);if(q.has('dataBase'))index.searchParams.set('dataBase',data.href);el('index-nav').href=index;
   const single=make('optgroup');single.label='Withhold one formation';
   const options=Object.keys(names).filter(key=>trials.boards[board].cases[key]);
   single.append(...options.map(key=>new Option(names[key],key)));

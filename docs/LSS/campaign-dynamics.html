@@ -13,7 +13,9 @@
 <p id="status" role="status"></p>
 <div id="experiment" hidden>
 <div class="dyn-grid"><section class="screen"><header class="dyn-bar"><strong id="graph-name"></strong><span id="graph-size"></span></header>
-<canvas id="native-graph" aria-label="Exact native wiring with local station readings and gateway records"></canvas>
+<div class="examples view-controls"><button id="view-material" aria-pressed="true">Native 3D</button><button id="view-diagram" aria-pressed="false">Gateway diagram</button><button id="magnify" aria-label="Zoom in">+</button><button id="minify" aria-label="Zoom out">−</button><button id="home-camera">Reset view</button></div>
+<canvas id="material-graph" aria-label="Rotatable native icosahedra connected at the measured material ports"></canvas>
+<canvas id="native-graph" hidden aria-label="Exact native wiring with local station readings and gateway records"></canvas>
 <div id="legend" class="caption"></div>
 <div class="transport"><div class="transport-top"><button id="run" class="primary">Play</button><button id="previous">Previous</button><button id="next">Step</button><button id="reset">Reset</button><strong id="stage"></strong></div>
 <input id="timeline" type="range" min="0" max="1" step="1" aria-label="Experiment readout time">
@@ -27,5 +29,5 @@
 <section aria-labelledby="sample-title"><h2 id="sample-title">Measurements across the campaign</h2><div id="summary"></div>
 <details><summary>Independent held-out seeds and detector comparisons</summary><div id="heldout"></div></details>
 <details><summary>Frozen-end thermal calibration</summary><div id="fixed-control"></div></details>
-<a id="download">Download complete trial ledger</a> · <a href="campaign-equilibrium.html">Exact finite plasma and native side gates</a></section>
+<a id="download">Download complete trial ledger</a> · <a href="campaign-equilibrium.html">Exact finite plasma and native side gates</a> · <a href="campaign-swap.html">Exchange receipts from four native partners</a></section>
 </main></body></html>

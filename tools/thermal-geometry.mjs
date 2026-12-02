@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile,rename} from 'node:fs/promises';
 import {generateNativeSlice} from '../docs/LSS/native-slice.js';
 import {loadMaterialPortChart} from '../docs/LSS/material-ports.js';
-const {values}=parseArgs({options:{verify:{type:'boolean'}}});
+const {values}=parseArgs({options:{verify:{type:'boolean'},dynamics:{type:'boolean'}}});
 const data=new URL('../docs/LSS/data/',import.meta.url);
 const original=globalThis.fetch;
 globalThis.fetch=async(url,options)=>{
@@ -14,10 +14,11 @@ globalThis.fetch=async(url,options)=>{
 };
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function check(ok,msg){if(!ok)throw Error(msg);}
-const release=JSON.parse(await readFile(new URL('plasma-equilibrium.json',data))),views={};
-for(const [id,info] of Object.entries(release.graphs)){
+const releaseFile=values.dynamics?'dynamics-campaign.json':'plasma-equilibrium.json';
+const release=JSON.parse(await readFile(new URL(releaseFile,data))),views={};
+for(const [id,info] of Object.entries(values.dynamics?release.patches:release.graphs)){
   const bytes=await readFile(new URL(info.file,data));check(sha(bytes)===info.sha256,'Archived native fixture differs.');
-  const patch=JSON.parse(bytes),subset=await generateNativeSlice({board:patch.board,station_offset:patch.center,radius:5,budget:128},{base:data});
+  const patch=JSON.parse(bytes),subset=await generateNativeSlice({board:patch.board,station_offset:patch.center,radius:patch.radius??5,budget:128},{base:data});
   const chart=await loadMaterialPortChart(patch.board,{base:data}),byOffset=new Map(subset.nodes.map(n=>[n.offset,n]));
   const cells=patch.nodes.map(({offset})=>{
     const n=byOffset.get(offset);check(n,'Bounding native radius missed a registered station.');
@@ -31,7 +32,7 @@ for(const [id,info] of Object.entries(release.graphs)){
   });
   views[id]={sourceSHA256:info.sha256,geometry:subset.geometry,cells};
 }
-const packet=Buffer.from(JSON.stringify({schema:'ldc.native-thermal-cells/v1',views})+'\n'),file=new URL('thermal-geometry.json',data);
+const packet=Buffer.from(JSON.stringify({schema:'ldc.native-thermal-cells/v1',views})+'\n'),file=new URL(values.dynamics?'dynamics-geometry.json':'thermal-geometry.json',data);
 if(values.verify)check((await readFile(file)).equals(packet),'Released 3D native geometry differs.');
 else{const temporary=new URL(file.href+'.tmp');await writeFile(temporary,packet);await rename(temporary,file);}
 console.log(JSON.stringify({charts:Object.keys(views).length,stations:Object.values(views).reduce((s,v)=>s+v.cells.length,0),sha256:sha(packet)}));

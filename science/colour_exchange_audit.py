@@ -8,6 +8,10 @@ from pathlib import Path
 
 import numpy as np
 from scipy.sparse import coo_matrix, csc_matrix, eye
+from scipy.sparse.linalg import expm_multiply
+
+from archive_campaign import Release, positions
+from exchange_rings import chart
 
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -119,6 +123,35 @@ def named_examples(bases):
             "all_background_edge":{"occupied":list(sites),"edge":[1,6],"singlet_action_is_zero":b.native_edge(1,6,7).getcol(6*col).nnz==0}}
 
 
+def slow_exit(basis):
+    """Prepare three adjacent occupied homes. Vary one exit rate while monitoring a joint position reader."""
+    n=basis.n;pos=np.asarray(basis.positions);initial=(0,1,2);col=basis.at[initial]
+    times=np.arange(17,dtype=float)
+    data={}
+    for name,bridge in (("uniform_exit",16),("slow_exit",1)):
+        edges=[(i,i+1,bridge if i==2 else 16) for i in range(n-1)]
+        dim=len(basis.words);native=csc_matrix((dim,dim),dtype=np.int64);lap=np.zeros((n,n))
+        for u,v,w in edges:
+            factor,_=basis.verify_edge(u,v,w)
+            native+=factor;lap[u,u]+=w;lap[v,v]+=w;lap[u,v]-=w;lap[v,u]-=w
+        native=native/32;lap/=32
+        stable,vec=np.linalg.eigh(lap)
+        start=basis.P.getcol(col).toarray().ravel()/np.sqrt(6)
+        native_history=expm_multiply((-1j)*native,start,start=0,stop=16,num=len(times))
+        region=[]
+        for t,v in zip(times,native_history):
+            from_native=np.sum(abs(v.reshape(len(pos),6))**2,axis=1)
+            one=(vec*np.exp(-1j*t*stable))@vec.T
+            from_orbitals=abs(np.linalg.det(one[:,initial][pos]))**2
+            assert np.max(abs(from_native-from_orbitals))<1e-10
+            region.append(clean(from_native[col]))
+        data[name]={"exit_weight":bridge/16,"joint_position_probability":region,
+                    "independent_orbital_floor":clean(sum(stable[:3])),"native_cluster_energy_prediction_shift":0,
+                    "full_position_distributions_agree_to_1e-10":True}
+    return {"domain":"Nine-site laboratory path, prepared in its first three sites. Compare the joint detection of all three colours in that same region.",
+            "times_in_exchange_units":times.astype(int).tolist(),**data}
+
+
 def native_routes(data):
     raw=(data/"colour-routes.json").read_bytes()
     rings_raw=(data/"exchange-rings.json").read_bytes()
@@ -130,6 +163,24 @@ def native_routes(data):
     sys.path.insert(0,str(ROOT.parent/"reverse-engineering-reality"))
     from model.executable_model.carrier import CELL_SEAMS
     allowed={tuple(sorted((int(a),int(b)))) for a,b in CELL_SEAMS}
+    material=json.loads((data/"material-ports.json").read_bytes())
+    assert digest((data/"material-ports.json").read_bytes())==base["inputs"]["material-ports.json"]
+    assert digest((ROOT.parent/"reverse-engineering-reality/model/executable_model/carrier.py").read_bytes())==base["inputs"]["carrier.py"]
+    release=Release(data);table=release.manifest("native-wiring/manifest.json")
+    width,side=table["tile_width"],table["cells_per_side"];cells=2*side*side
+    tiles={}
+    def faces(board,a,slot,b):
+        depth=table["boards"][board]["depth"]
+        xy=positions(depth,np.asarray([a,b]));x,y=int(xy[0][0]),int(xy[1][0]);xt,yt=int(xy[0][1]),int(xy[1][1])
+        key=f"{x//width},{y//width}"
+        if (board,key) not in tiles:
+            spec=table["boards"][board]["tiles"][key]
+            tiles[board,key]=np.frombuffer(release.tile("native-wiring",board,spec),dtype=np.uint8).reshape(9,cells)
+        k=2*(side*((y%width)//3)+(x%width)//3)+int(x%3==2)
+        row=tiles[board,key][:,k];assert row[0]>=128
+        d=(int(row[2])>>(2*slot))&3
+        orientation=1 if x%3==1 else -1
+        return d!=3 and (x+orientation*(-2 if d==1 else 1),y+orientation*(-2 if d==2 else 1))==(xt,yt)
     verified=[]
     for route in rel["routes"]:
         sites=[(int(s["station"]),int(s["port"])) for s in route["sites"]]
@@ -140,16 +191,23 @@ def native_routes(data):
         edges=list(zip(sites,sites[1:]+sites[:1]))
         assert {frozenset((a,b)) for a,b in edges if a[0]!=b[0]}==crossings and len(crossings)==6
         assert all(a[0]!=b[0] or tuple(sorted((a[1],b[1]))) in allowed for a,b in edges)
+        for a,b in zip(route["sites"],route["sites"][1:]+route["sites"][:1]):
+            if a["station"]==b["station"]:continue
+            for x,y in ((a,b),(b,a)):
+                assert chart(material,route["board"],x["station"])[x["slot"]]==x["port"]
+                assert faces(route["board"],x["station"],x["slot"],y["station"])
         ids={p:i for i,p in enumerate(sorted(sites))}
         verified.append((route,[(ids[a],ids[b],1) for a,b in edges]))
-    return verified,digest(raw)
+    inputs=digest("".join(f"{k}\0{v}\n" for k,v in sorted(release.files.items())).encode())
+    return verified,digest(raw),inputs
 
 
 def assemble(data):
     bases={n:NativeWords(n) for n in (4,5,6,7,8,9,18,24,30)}
     report={"schema":"oph.ldc.colour-exchange-audit.v1","domain":"One site per mode, fixed real symmetric blank-collar exchange edge weights, integer matrices for twice the specified Hamiltonian. Exactly one red, one green, one blue, and weak-upper background on every other site.",
             "basis":"The unprojected word explicitly stores all local colours. Six signed internal permutations per occupied triple embed the singlet; its normalized coefficient is epsilon/sqrt(6).",
-            "finite_edge_enumerations":[],"negative_controls":named_examples(bases),"weighted_graphs":{},"material_routes":[]}
+            "finite_edge_enumerations":[],"negative_controls":named_examples(bases),"slow_exit_control":slow_exit(bases[9]),
+            "weighted_graphs":{},"material_routes":[]}
     for n in (4,5,6,7,8,9):
         b=bases[n];edges=list(combinations(range(n),2));m=len(b.positions);counter=0
         for u,v in edges:
@@ -166,7 +224,8 @@ def assemble(data):
        "weighted_complete_graph":(8,11,[(i,j,1+(7*i+j)%17) for i,j in combinations(range(8),2)])}
     for label,(n,d,edges) in graphs.items():
         report["weighted_graphs"][label]={**eigensystem(bases[n],edges,d),"weight_denominator":d,"weighted_edges":[list(e) for e in edges]}
-    routes,dg=native_routes(data);report["material_routes_sha256"]=dg
+    routes,dg,wiring_digest=native_routes(data);report["material_routes_sha256"]=dg
+    report["material_route_native_wiring_sha256"]=wiring_digest
     for route,edges in routes:
         n=len(edges)
         r=eigensystem(bases[n],edges,1,False)

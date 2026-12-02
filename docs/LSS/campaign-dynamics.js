@@ -1,3 +1,4 @@
+import {NativeThermalView} from './native-thermal-view.js';
 import {sha256} from './digest.js';
 import {instrument,runTrial,historyDigest,ensembleModes,strandModes,jointOutcomes} from './campaign-dynamics-core.js';
 import {bondKey} from './engine/engine.js';
@@ -14,7 +15,8 @@ const fmt=n=>typeof n==='number'?format.format(n):String(n);
 const signed=n=>(n>0?'+':'')+fmt(n);
 const $=selector=>document.querySelector(selector);
 const option=(text,value)=>new Option(text,value);
-let module,release,rows,patch,trial,frames,station,stage=0,timer,version=0,positions=[];
+let module,release,rows,patch,trial,frames,station,stage=0,timer,version=0,positions=[],showMaterial=true;
+const material=new NativeThermalView(byId('material-graph'),index=>{station=patch.nodes[index].offset;byId('station').value=station;render();});
 function textNode(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
 function grouped(dl,pairs) {
   dl.replaceChildren();
@@ -72,7 +74,24 @@ function localPorts(offset){
 }
 function draw(){
   if(!patch||!frames)return;
-  const frame=current(),box=canvas.getBoundingClientRect(),scale=Math.min(devicePixelRatio||1,2);
+  const frame=current(),before=stage?frames[stage-1]:null,active=new Set(frame.bonds??[]),hit=patch.encounter;
+  const held=trial.category==='collision'?(trial.pair==='facing'?[hit.offset_a,hit.offset_b]:[hit.offset_a,hit.partner_a]):[];
+  const links=patch.edges.map(([a,b],i)=>{
+    const key=bondKey(a,b),g=patch.gatewayFacts[i];
+    if(frame.command&&key===bondKey(...frame.command))return 'command';
+    if(active.has(key)||frame.crossings?.[i]>(before?.crossings?.[i]??0))return 'active';
+    if(trial.category==='collision'){
+      if(key===bondKey(hit.offset_a,hit.offset_b))return 'active';
+      if([bondKey(hit.offset_a,hit.partner_a),bondKey(hit.offset_b,hit.partner_b)].includes(key))return 'source';
+    }
+    return ensembleModes.includes(trial.category)&&trial.gatePolicy==='enrolled'&&!g.mutual?'closed':'quiet';
+  });
+  if(showMaterial){
+    const word=frame.occupied??patch.nodes.map(n=>Number(held.includes(n.offset)));
+    material.read(word,patch.nodes.findIndex(n=>n.offset===station),null,{edges:links,symbols:trial.category==='plasma'});
+    return;
+  }
+  const box=canvas.getBoundingClientRect(),scale=Math.min(devicePixelRatio||1,2);
   if(!box.width||!box.height)return;
   canvas.width=Math.round(box.width*scale);canvas.height=Math.round(box.height*scale);
   const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
@@ -82,22 +101,14 @@ function draw(){
   const k=Math.min((box.width-60)/Math.max(1,xmax-xmin),(box.height-55)/Math.max(1,ymax-ymin));
   positions=xy.map(([x,y])=>[(x-.5*(xmin+xmax))*k+.5*box.width,(y-.5*(ymin+ymax))*k+.5*box.height]);
   const ids=new Map(patch.nodes.map((n,i)=>[n.offset,i]));
-  const active=new Set(frame.bonds??[]),before=stage?frames[stage-1]:null;
-  const hit=patch.encounter;
-  const held=trial.category==='collision'?(trial.pair==='facing'?[hit.offset_a,hit.offset_b]:[hit.offset_a,hit.partner_a]):[];
   const observed=patch.nodes.find(n=>n.offset===station);
   if(observed){
     const [x,y]=positions[ids.get(station)];ctx.strokeStyle='#9bb89d';ctx.lineWidth=1;
     ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.stroke();
   }
   for(const [i,[a,b]] of patch.edges.entries()){
-    const g=patch.gatewayFacts[i],recent=frame.crossings?(frame.crossings[i]-(before?.crossings[i]??0)):0;
-    const command=frame.command&&bondKey(a,b)===bondKey(...frame.command),isOn=active.has(bondKey(a,b));
-    const closed=ensembleModes.includes(trial.category)&&trial.gatePolicy==='enrolled'&&!g.mutual;
-    const meeting=trial.category==='collision'&&bondKey(a,b)===bondKey(hit.offset_a,hit.offset_b);
-    const preparing=trial.category==='collision'&&[bondKey(hit.offset_a,hit.partner_a),bondKey(hit.offset_b,hit.partner_b)].includes(bondKey(a,b));
-    ctx.strokeStyle=command?'#f3c27a':isOn||recent||meeting?'#94edaa':preparing?'#74aa7c':closed?'#4e5351':'#283d2d';
-    ctx.lineWidth=command||meeting?3:isOn||recent?2.4:1;ctx.setLineDash(closed?[3,4]:[]);
+    const kind=links[i],ink={command:'#f3c27a',active:'#94edaa',source:'#74aa7c',closed:'#4e5351',quiet:'#283d2d'};
+    ctx.strokeStyle=ink[kind];ctx.lineWidth=kind==='command'?3:kind==='active'?2.4:1;ctx.setLineDash(kind==='closed'?[3,4]:[]);
     ctx.beginPath();ctx.moveTo(...positions[ids.get(a)]);ctx.lineTo(...positions[ids.get(b)]);ctx.stroke();
   }
   ctx.setLineDash([]);ctx.font='600 11px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -195,7 +206,7 @@ function render() {
       '. A strict control supplies a fresh double and vacancy at the two facing stations. The 256 seeded sharp acquisitions are new simulated readings.';
   }
   grouped(byId('local'),local);grouped(byId('joined'),joined);
-  byId('record-focus').textContent=focus;byId('frame-caption').textContent=caption;byId('legend').textContent=legend;byId('scope').textContent=scope;draw();
+  byId('record-focus').textContent=focus;byId('frame-caption').textContent=caption;byId('legend').textContent=legend+(showMaterial?' Drag to rotate the native icosahedra.':'');byId('scope').textContent=scope;draw();
 }
 
 async function start(id,updateURL,initialFrame=0) {
@@ -206,6 +217,7 @@ async function start(id,updateURL,initialFrame=0) {
   const hash=await historyDigest(result.frames);
   if(hash!==next.digest)throw Error('Recorded and recomputed observation histories differ.');
   if(version!==generation)return;
+  await material.load(geometry,spec.sha256,dataBase,'dynamics');if(generation!==version)return;
   trial=next;patch=geometry;frames=result.frames;stage=Number.isSafeInteger(initialFrame)?Math.min(Math.max(initialFrame,0),frames.length-1):0;station=geometry.center;
   byId('station').replaceChildren(...patch.nodes.map(n=>option(String(n.offset)+(n.offset===patch.center?' · center':''),String(n.offset))));
   byId('station').value=station;byId('timeline').max=frames.length-1;
@@ -235,6 +247,16 @@ function toggle(){
   timer=setInterval(()=>{seek(stage+1);if(stage===frames.length-1)stop();},300);
 }
 function onError(e){setStatus(e.message,true);}
+function changeView(useMaterial){
+  showMaterial=useMaterial;
+  byId('view-material').setAttribute('aria-pressed',String(useMaterial));byId('view-diagram').setAttribute('aria-pressed',String(!useMaterial));
+  byId('material-graph').hidden=!useMaterial;canvas.hidden=useMaterial;
+  for(const id of ['magnify','minify','home-camera'])byId(id).hidden=!useMaterial;
+  render();
+}
+byId('view-material').onclick=()=>changeView(true);byId('view-diagram').onclick=()=>changeView(false);
+byId('magnify').onclick=()=>material.camera.magnify(1.25);byId('minify').onclick=()=>material.camera.magnify(.8);
+byId('home-camera').onclick=()=>material.camera.front([-.18,.34,1]);
 canvas.addEventListener('pointerup',event=>{
   const box=canvas.getBoundingClientRect(),x=event.clientX-box.left,y=event.clientY-box.top;
   let closest=-1,min=15*15;
