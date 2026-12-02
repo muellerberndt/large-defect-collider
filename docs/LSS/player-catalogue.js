@@ -6,10 +6,16 @@ let board=['l13','l202'].includes(params.get('board'))?params.get('board'):'',ki
 const number=n=>n==null?'—':format.format(n);
 const human=s=>shapes[s]||String(s??'—').replaceAll('_',' ');
 const idFor=row=>kind==='footprints'?row.component_id:row.station_offset;
+// These are the two footprint groups identified in the Reciprocal Seam defect census.
+const leptonCandidates=new Map([
+  ['lower_only',{label:'Charged lepton candidate',branch:'lower',codeCharge:'−1'}],
+  ['upper_only',{label:'Neutral lepton candidate',branch:'upper',codeCharge:'0'}]
+]);
 const buttons=(host,options,current,change)=>{
   host.replaceChildren(...options.map(([value,label])=>{const b=element('button',label);b.setAttribute('aria-pressed',String(value===current));b.onclick=()=>change(value);return b;}));
 };
 function controls(){
+  by('candidate-filter').hidden=kind!=='footprints';
   buttons(by('boards'),[['','Both levels'],['l13','Level 13'],['l202','Level 202']],board,v=>{board=v;page=0;load();});
   buttons(by('kinds'),[['footprints','Footprints'],['unmapped','Additional stations']],kind,v=>{kind=v;page=0;sort='component_id';order='asc';load();});
 }
@@ -28,10 +34,13 @@ function headers(){
   }by('columns').replaceChildren(tr);
 }
 function draw(row){
-  const tr=element('tr');
+  const tr=element('tr'),candidate=leptonCandidates.get(row.readout_group);
+  if(candidate)tr.classList.add('candidate-row');
   for(const [i,[key]] of columns().entries()){
     const td=element('td'),value=row[key];
-    if(!i){const b=element('button',row.name||row.annotation?.name||String(value),'row-link');b.onclick=()=>inspect(row);td.append(b);}
+    if(!i){const b=element('button',row.name||row.annotation?.name||String(value),'row-link');b.onclick=()=>inspect(row);td.append(b);
+      if(candidate)td.append(element('span',candidate.label,'candidate-label'));
+    }
     else td.textContent=key==='board'?level(value):key==='shape'||key==='disposition'?human(value):key.endsWith('_offset')?String(value??'—'):number(value);
     tr.append(td);
   }
@@ -39,17 +48,21 @@ function draw(row){
 }
 async function load(){
   clearTimeout(timer);const id=++serial;controls();headers();by('prev').disabled=true;by('next').disabled=true;
+  const candidates=kind==='footprints'&&by('candidates').checked;
   const q=by('query').value.trim(),p=new URLSearchParams({limit:size,offset:page*size});
   if(board)p.set('board',board);if(q)p.set('q',q);
+  if(candidates)p.set('candidate','sm');
   if(kind==='footprints'){p.set('sort',sort);p.set('order',order);}
   const url=new URL(location.href);
-  for(const [k,v] of Object.entries({board,q,kind:kind==='footprints'?'':kind,sort:sort==='component_id'?'':sort,order:order==='asc'?'':order,page:page?String(page+1):''})){
+  for(const [k,v] of Object.entries({board,q,candidate:candidates?'sm':'',kind:kind==='footprints'?'':kind,sort:sort==='component_id'?'':sort,order:order==='asc'?'':order,page:page?String(page+1):''})){
     if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);
   }
   history.replaceState(null,'',url);by('count').textContent='Reading catalogue…';
   try{
     const data=await window.catalogueRequest('/api/'+kind+'?'+p);if(id!==serial)return;
-    by('rows').replaceChildren(...data.rows.map(draw));by('count').textContent=number(data.total)+(kind==='footprints'?' complete footprints':' additional station records');
+    by('rows').replaceChildren(...data.rows.map(draw));
+    const record=candidates?'candidate footprint':kind==='footprints'?'complete footprint':'additional station record';
+    by('count').textContent=number(data.total)+' '+record+(data.total===1?'':'s');
     by('page').textContent=data.total?number(page*size+1)+'–'+number(Math.min((page+1)*size,data.total)):'No matches';
     by('prev').disabled=page===0;by('next').disabled=(page+1)*size>=data.total;
   }catch(err){if(id===serial){by('count').textContent=err.message;by('rows').replaceChildren();by('page').textContent='';}}
@@ -73,6 +86,14 @@ async function inspect(row){
     let note=detail?.annotation||item.annotation||{name:null,tags:[],note:'',version:0};
     const body=by('detail-body');by('detail-status').textContent='';
     const cells=mode==='footprints'?[['Shape',human(item.shape)],['Connected faces',number(item.faces)],['Tagged deliveries',number(item.third_receipts)],['Site work (gaps)',number(item.site_work_gaps)],['Bond work (half-gaps)',number(item.bond_work_half_gaps)],['Endpoint ΔH (nats)',number(item.endpoint_load_entropy_change_nats)],['Signed-class information (bits)',number(item.information_bits)],['Enclosing comparison',human(item.topology_status)],['Screen x / y / z',[item.x,item.y,item.z].map(number).join(' / ')]]:[['Disposition',human(item.disposition)],['Source offset',String(ref)],['Partner',String(item.partner_offset??'—')],['Formation rank',number(item.formation_rank)]];
+    const candidate=leptonCandidates.get(item.readout_group);
+    if(candidate){
+      body.append(element('h3',candidate.label,'candidate-title'));
+      const count=item.lower_z+item.upper_z;
+      const evidence=count===1?'The tagged receiver recorded the '+candidate.branch+' weak component.':
+        'All '+number(count)+' resolved weak-component readings selected the '+candidate.branch+' branch.';
+      body.append(element('p',evidence+' Its code charge is '+candidate.codeCharge+'. A conjugate scalar doublet shares these internal quantum numbers. Physical spin and lepton generation remain open.','candidate-evidence'));
+    }
     body.append(fieldList(cells));
     const source=detail?.dispositions[0]?.source_offset??detail?.deliveries[0]?.source_offset??item.anchor_offset??ref;
     const replay=element('a','Play native repair');replay.href=localLink('./',{board:row.board,...(mode==='footprints'?{id:ref}:{station:ref}),source});
@@ -97,6 +118,8 @@ async function inspect(row){
   }catch(err){if(id===detailSerial)by('detail-status').textContent=err.message;}
 }
 by('query').value=params.get('q')||'';
+by('candidates').checked=params.get('candidate')==='sm';
+by('candidates').onchange=()=>{page=0;load();};
 if(params.get('kind')==='unmapped')kind='unmapped';
 if(kind==='footprints'&&columns().some(c=>c[0]===params.get('sort')))sort=params.get('sort');
 if(params.get('order')==='desc')order='desc';

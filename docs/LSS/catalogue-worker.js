@@ -179,6 +179,7 @@ async function search(base,m,p,n) {
   for(const [param,column] of Object.entries({board:'board',shape:'shape',class_id:'class_id',status:'topology_status',receiver:'readout_group'})) {
     if(p.get(param)){clauses.push('f.'+column+'=?');args.push(p.get(param));}
   }
+  if(p.get('candidate')==='sm') clauses.push("f.readout_group IN ('lower_only','upper_only')");
   if(p.get('q')) {
     const q=p.get('q');
     clauses.push("(f.component_id=? OR (f.board,f.component_id) IN (SELECT board,component_id FROM notes WHERE instr(lower(coalesce(name,'')),lower(?)) OR instr(lower(note),lower(?)) OR EXISTS(SELECT 1 FROM json_each(tags) WHERE instr(lower(value),lower(?)))))");
