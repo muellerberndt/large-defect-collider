@@ -12,6 +12,10 @@ Large Defect Collider is a Pragma Research playground for finite experiments on 
 
 The captured Level 13 region is the first ordinal shard with an eight-ring trim. The Level 202 region is the radius-3,000 core with a 96-ring halo. Raw coverage includes 1,048,576 and 14,382,469 stations, respectively. The simulations reuse native geometry and declare their own dynamics. A species assignment, autonomous OPH propagation or a physical decay requires corresponding observer evidence. [Archived transport implication](science/settled_contours.lean)
 
+## Follow one excitation on the screen
+
+Level 202 footprint 4293383343 contains three distinct forming seams. On the seam with a booked third receiver, stations 1431127786 and 1431127797 agreed on a strict double–vacancy repair at rank 1. Their two reciprocal words are 18 and 24. Three later ordinary endpoint readings are present. At rank 3 the source met station 1431127787. Both ports read byte 5 for a quiet contact between single loads. After settlement a separate booking delivered the weak half to that same station. Its terminal inbox read byte 18, which records the raw and corrected detector bits 1 and 0. The primary gateway word and terminal inbox have different registered meanings. The source's enclosing sum was −2 and the receiver's was −2. On comparison footprint 4290841757 the source read −1 and the receiver zero, even though the receiver again registered the lower weak branch. This is a testable distinction between repair geometry and detector identity. [Follow the formation](https://ldc.floatingpragma.ai/LSS/?board=l202&id=4293383343) · [Compare the quiet receiver](https://ldc.floatingpragma.ai/LSS/?board=l202&id=4290841757)
+
 ## Command line and headless execution
 
 Rust builds the native runner without network dependencies. Once built, it writes JSON Lines to standard output without a browser, display, or application server.
@@ -26,7 +30,7 @@ cargo build --offline --release
 The archive reader accepts any catalogued component ID and emits its native formation and booked-receiver records. It uses the repository’s local measurement files and the shared WebAssembly kernel.
 
 ```sh
-node tools/replay.mjs --board l202 --id 4293383343
+node tools/replay.mjs --board l202 --id 4293383343 --contacts
 node tools/encounter.mjs --board l202 --index 0 --pair encounter --axis-a Z --axis-b Z
 ```
 
@@ -53,3 +57,22 @@ node verify.mjs docs/LSS/engine/lss.wasm docs/LSS/data/propagation-patches.json 
 ```
 
 The static SQLite reader uses sql.js 1.13.0, distributed with its license. [Third-party notices](docs/LSS/vendor/LICENSE)
+
+## Create a slice and follow a formation
+
+The 3D slice builder displays the refined faces of the native icosahedron and the reciprocal wiring among selected stations. Choose an archived footprint to inspect its strict repairs, later enrolled services and booked receiver. The **full catalogue** remains searchable by address, class and measurement. An exact native face address can also seed a fresh graph anywhere on either sphere. For these generated graphs, enrollment, initial loads and detector outcomes require a separately specified preparation. Each expansion finishes a native ring before admitting it into the slice and reports any boundary or station budget it reached.
+
+```sh
+node tools/slice.mjs --board l202 --footprint 4293383343 --radius 8 --budget 4096 --fixture /tmp/ldc.patch
+./target/release/lss --board l202 --fixture /tmp/ldc.patch --protocol travel
+node tools/slice.mjs --mode geometry --board l13 --address 0 --radius 12 --budget 4096
+```
+
+The station budget currently spans 1–65,536, with requested radii up to 3,000 native hops. The plasma solver uses a dense finite graph and supports up to 256 stations. The neutral gas uses the ordinary graph budget. On Level 202, local offsets, magnification and exact decimal addresses keep neighboring cells distinguishable when their difference would disappear in a full-sphere floating-point view. [Slice builder](https://ldc.floatingpragma.ai/LSS/slices.html) · [Offline slice generator](tools/slice.mjs)
+
+The Observer 0 view follows the reports delivered to the selected station's registered journal. Its shell diagrams count handoffs, and two compatible spatial charts display the range ambiguity on a measured 19-event interval. A separate two-mode detector is a reproducible experiment on a fresh preparation. One exposure writes a local pointer bit. Explicitly relaying that receipt lets a second station record the same trial and outcome. The catalogue records, these new simulated acquisitions, and the compatible spacetime charts each have their own readout. [Observer journal and scientific scope](science/OBSERVER_VOLUME.md)
+
+```sh
+node tools/observe.mjs --board l202 --prep plus --reader local --trials 4 --relay
+node tools/observe.mjs --board l202 --prep minus --reader recombined --trials 4
+```

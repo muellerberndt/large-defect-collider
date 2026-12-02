@@ -1,4 +1,6 @@
 #[allow(dead_code)]
+mod detector;
+#[allow(dead_code)]
 mod engine;
 mod ensemble;
 
@@ -27,7 +29,7 @@ struct Options {
     pairs: usize,
     seed: u32,
     steps: Option<usize>,
-    center: Option<u64>,
+    center: Option<StationAddress>,
     fixture: Option<String>,
 }
 
@@ -57,7 +59,7 @@ fn options() -> Result<Options, String> {
             "--pairs" => config.pairs = value.parse().map_err(|_| bad())?,
             "--radius" => config.radius = value.parse().map_err(|_| bad())?,
             "--seed" => config.seed = value.parse().map_err(|_| bad())?,
-            "--region-offset" => config.center = Some(value.parse().map_err(|_| bad())?),
+            "--region-offset" => config.center = Some(StationAddress::parse(&value)?),
             "--fixture" => config.fixture = Some(value),
             _ => return Err(format!("unknown option {arg}")),
         }
@@ -71,9 +73,40 @@ fn options() -> Result<Options, String> {
     Ok(config)
 }
 
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+struct StationAddress(String);
+
+impl StationAddress {
+    fn parse(digits: &str) -> Result<Self, String> {
+        if digits.is_empty() || digits.len() > 160 || !digits.bytes().all(|b| b.is_ascii_digit()) {
+            return Err("invalid decimal native address".into());
+        }
+        let canonical = digits.trim_start_matches('0');
+        Ok(Self(
+            if canonical.is_empty() { "0" } else { canonical }.to_owned(),
+        ))
+    }
+}
+
+// Small historical offsets remain JSON numbers. Full addresses that exceed
+// the exact integer range of browser readers are emitted as decimal strings.
+impl std::fmt::Display for StationAddress {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        if self
+            .0
+            .parse::<u64>()
+            .map_or(false, |n| n <= 9_007_199_254_740_991)
+        {
+            write!(f, "{}", self.0)
+        } else {
+            write!(f, "\"{}\"", self.0)
+        }
+    }
+}
+
 struct Fixture {
     graph: Engine,
-    offsets: Vec<u64>,
+    offsets: Vec<StationAddress>,
     center: usize,
     digest: String,
 }
@@ -98,7 +131,7 @@ fn fixture(data: &str, board: &str) -> Result<Fixture, String> {
             ["nodes", ids @ ..] if graph.is_none() => {
                 offsets = ids
                     .iter()
-                    .map(|s| s.parse::<u64>())
+                    .map(|s| StationAddress::parse(s))
                     .collect::<Result<Vec<_>, _>>()
                     .map_err(|_| "invalid native offset")?;
                 let mut unique = offsets.clone();
@@ -136,7 +169,7 @@ fn fixture(data: &str, board: &str) -> Result<Fixture, String> {
     })
 }
 
-fn join_offsets(stations: impl Iterator<Item = u64>) -> String {
+fn join_offsets<'a>(stations: impl Iterator<Item = &'a StationAddress>) -> String {
     stations
         .map(|k| k.to_string())
         .collect::<Vec<_>>()
@@ -149,10 +182,10 @@ fn parity(out: &mut impl Write, p: &mut Fixture, c: &Options) -> Result<(), Stri
         .ok_or("unknown protocol")?;
     let e = &mut p.graph;
     let limit = e.select_protocol(mode, c.holds)?;
-    let survey = if let Some(target) = c.center {
+    let survey = if let Some(target) = &c.center {
         p.offsets
             .iter()
-            .position(|&o| o == target)
+            .position(|o| o == target)
             .ok_or("region center outside patch")?
     } else {
         p.center
@@ -173,7 +206,7 @@ fn parity(out: &mut impl Write, p: &mut Fixture, c: &Options) -> Result<(), Stri
                 .iter()
                 .enumerate()
                 .filter(|(i, _)| e.q(*i) == Some(true))
-                .map(|(_, o)| *o),
+                .map(|(_, o)| o),
         );
         let edge = match e.event_edge().and_then(|id| e.edge_nodes(id)) {
             Some((a, b)) => format!("[{},{}]", p.offsets[a], p.offsets[b]),
@@ -223,7 +256,7 @@ fn ensemble_run(out: &mut impl Write, p: &Fixture, c: &Options) -> Result<(), St
             .map(f64::to_string)
             .collect::<Vec<_>>()
             .join(",");
-        let order = join_offsets(p.offsets.iter().copied());
+        let order = join_offsets(p.offsets.iter());
         let from = run
             .last_from
             .map(|i| p.offsets[i].to_string())

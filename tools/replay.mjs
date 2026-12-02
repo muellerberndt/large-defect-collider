@@ -3,7 +3,8 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {followFormation} from '../docs/LSS/material-follow.js';
 import {join, resolve} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 
@@ -14,6 +15,7 @@ const help = `Replay registered Reciprocal Seam v3 formations, settled contours 
   node tools/replay.mjs --board l202 --id 4293383343 --id 4290841757
   node tools/replay.mjs --board l202 --verify-sample 100
 
+--contacts        Include corroborated later ordinary service records for each strict seam.
 --id              Complete footprint ID on this board. Repeat for a batch.
 --verify-sample   Check N distinct real footprints distributed across the board's shards.
 --board           l13 or l202. Defaults to l13.
@@ -33,7 +35,8 @@ function number(text) {
   return Number(text);
 }
 function argumentsFor(input) {
-  const options = {root, board:'l13', ids:[], sample:null};
+  const options = {root, board:'l13', ids:[], sample:null,contacts:input.includes('--contacts')};
+  input=input.filter(arg=>arg!=='--contacts');
   for (let i=0;i<input.length;i+=2) {
     const [arg,value] = input.slice(i,i+2);
     check(value !== undefined, 'Missing argument for '+arg);
@@ -158,13 +161,23 @@ async function run(options) {
           'Expanded measurement shard failed its registered digest.');
     activeDb=new SQL.Database(raw);opened=part;return activeDb;
   };
-  let checked=0, formations=0, deliveries=0, fingerprints=new Set();
+  const wiring={base:pathToFileURL(join(home,'data/native-wiring')+'/'),load:async(url)=>new Response(readFileSync(fileURLToPath(url)))};
+  async function contactRows(event) {
+    const [first,second]=event.subsequent_quiet_endpoint_appointments;
+    return followFormation(board.id,{source_offset:event.source.offset,partner_offset:event.partner.offset,formation_rank:event.rank,
+      seam_sign:event.seam_sign,first_later_quiet_contacts:first,second_later_quiet_contacts:second},wiring);
+  }
+  let checked=0, formations=0, deliveries=0, quietReadings=0, fingerprints=new Set();
   try {
     for(const id of options.ids) {
       const shard=shards.find(part=>id>=part.first && id<=part.last);
       check(shard,`Unknown footprint ${options.board}/${id}.`);
       for(const e of eventRecords(shardDb(shard),kernel,board.id,id,base,manifest.release,shard)) {
         console.log(JSON.stringify(e));
+        if(options.contacts && e.event==='formation') {
+          const trace=await contactRows(e);
+          console.log(JSON.stringify({event:'ordinary_services_by_endpoint',board:board.id,component_id:id,...trace}));
+        }
       }
     }
     if(options.sample!==null) {
@@ -179,6 +192,9 @@ async function run(options) {
                           [board.id,ordinal-start]);
         check(row,'Missing sampled station record.');
         const events=eventRecords(db,kernel,board.id,row.component_id,base,manifest.release,sh);
+        if(options.contacts) for(const event of events.filter(e=>e.event==='formation')) {
+          quietReadings+=(await contactRows(event)).later.length;
+        }
         checked++;
         fingerprints.add(sh.sha256);
         formations+=events.filter(e=>e.event==='formation').length;
@@ -186,7 +202,7 @@ async function run(options) {
       }
       console.log(JSON.stringify({event:'verified_finite_sample',release:manifest.release,board:board.id,
         distinct_footprints:checked,strict_formations:formations,third_readings:deliveries,
-        distinct_checked_shards:fingerprints.size,selection:'midpoints of equally spaced strata in component ID order'}));
+        ...(options.contacts?{later_endpoint_receipts_checked:quietReadings}:{}), distinct_checked_shards:fingerprints.size,selection:'midpoints of equally spaced strata in component ID order'}));
     }
   } finally {activeDb?.close();}
 }

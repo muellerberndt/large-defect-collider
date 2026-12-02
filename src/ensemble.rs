@@ -1,6 +1,6 @@
 use crate::engine::Engine;
 
-const MAX_ENSEMBLE_NODES: usize = 256;
+const MAX_DENSE_PLASMA_NODES: usize = 256;
 
 #[derive(Clone)]
 struct Random(u64);
@@ -101,7 +101,7 @@ impl Ensemble {
     pub fn new(graph: &Engine, mode: usize, seed: u32, pairs: usize) -> Result<Self, &'static str> {
         let n = graph.nodes();
         if n < 2
-            || n > MAX_ENSEMBLE_NODES
+            || (mode == 1 && n > MAX_DENSE_PLASMA_NODES)
             || mode > 1
             || pairs == 0
             || pairs > n / 2

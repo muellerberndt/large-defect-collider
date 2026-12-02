@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Replay registered repairs on the native Reciprocal Seam screen, compare the Level 13 and Level 202 regions, and examine encounters between formed weak halves.">
-  <title>Large Slice Simulator · Observer Patch Holography</title>
+  <title>Substrate replay · Large Defect Collider</title>
   <link rel="stylesheet" href="../atlas-theme.css">
   <link rel="stylesheet" href="screen-lab.css">
   <script defer src="static-catalogue.js"></script>
@@ -15,11 +15,11 @@
     <div class="atlas-brand"><a href="../index.html"><svg class="atlas-mark" viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg>Pragma Research</a></div>
     <nav aria-label="Atlas pages"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="../reciprocal-seam-particle-catalogue.html">Excitation catalogue</a></nav>
   </header>
-  <header class="lab-heading"><h1>Large Slice Simulator</h1><p>Follow a forming repair, find the observer who received its weak half, and compare encounters across the two archived regions.</p></header>
-  <nav class="lab-tabs" aria-label="Lab views"><a href="#screen" aria-current="page">Screen replay</a><a href="#mining">Data mining</a><a href="#collisions">Collision bench</a><a href="propagation.html" id="propagation-link">Simulate a moving defect</a><a id="ensemble-link" href="ensembles.html">Gas &amp; plasma</a></nav>
+  <header class="lab-heading"><h1>Large Defect Collider</h1><p>Follow a weak excitation on the native screen, from the seam that formed it to the stations that serviced it and the observer who received it.</p></header>
+  <nav class="lab-tabs" aria-label="Lab views"><a href="#screen" aria-current="page">Substrate replay</a><a href="slices.html" id="slice-link">3D slice builder</a><a href="#mining">Data mining</a><a href="#collisions">Collision bench</a><a href="propagation.html" id="propagation-link">Simulate a moving defect</a><a id="ensemble-link" href="ensembles.html">Gas &amp; plasma</a><a id="observer-link" href="observer-volume.html">Observer 0 volume</a></nav>
   <p id="offline" class="notice" hidden>Open this page through an HTTP or HTTPS address to load its static measurement files.</p>
   <section id="screen" class="view" aria-labelledby="screen-title">
-    <div class="view-head"><div><h2 id="screen-title">Native screen replay</h2><p>Choose a recorded region and a footprint or station to locate its native screen cells.</p></div></div>
+    <div class="view-head"><div><h2 id="screen-title">Native substrate</h2><p>Locate a footprint or station to inspect its repair, ordinary contacts and terminal receipts.</p></div></div>
     <form id="locator" class="controls">
       <label>Region<select name="board"><option value="l202">Level 202 slice</option><option value="l13">Level 13 patch</option></select></label>
       <label>Locate by<select name="target"><option value="component_id">Footprint ID</option><option value="station_offset">Station offset</option></select></label>
@@ -36,6 +36,7 @@
         </div>
         <div class="plot-key"><span><i class="swatch gateway"></i>Native gateway</span><span><i class="swatch seam"></i>Settled repair</span><span><i class="swatch stock"></i>Booked weak half</span><span><i class="swatch incomplete"></i>Incomplete footprint</span><label class="face-toggle"><input type="checkbox" id="show-faces" checked> Selected signed faces</label></div>
         <div class="transport">
+          <div class="trace-controls"><label>Replay scope<select id="trace-scope"><option value="selected">Selected excitation</option><option value="window">All window repairs</option></select></label><label id="trace-source-label">Forming source<select id="trace-source"></select></label></div>
           <div class="transport-top"><button type="button" id="play" class="primary" disabled>Play replay</button><button type="button" id="step-back" aria-label="Previous stage" disabled>Previous</button><button type="button" id="step-next" aria-label="Next stage" disabled>Step</button>
             <label class="speed">Speed<select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
           </div>
@@ -47,6 +48,8 @@
       <aside class="selection" aria-labelledby="inspect-title"><h3 id="inspect-title">Selected record</h3><div id="inspector"><p>Loading the screen window…</p></div></aside>
     </div>
     <div class="below-chart"><div><p id="wiring-status" class="caption"></p><p class="caption">Drag to pan. Select a station to inspect its actual reciprocal ports. Brighter green gateways have mutual enrollment.</p></div><div class="pan-tools" aria-label="Pan screen chart"><button data-pan="-1,0" aria-label="Pan left">←</button><button data-pan="0,1" aria-label="Pan up">↑</button><button data-pan="0,-1" aria-label="Pan down">↓</button><button data-pan="1,0" aria-label="Pan right">→</button></div></div>
+    <section id="substrate-ledger" class="substrate-ledger" aria-labelledby="ledger-title"><div class="ledger-heading"><h3 id="ledger-title">Observer record ledger</h3><span class="caption" id="trace-id"></span></div><div class="ledger-scroll"><table><thead><tr><th scope="col">Stage</th><th scope="col">Observers and ports</th><th scope="col">Recorded comparison</th></tr></thead><tbody id="trace-rows"></tbody></table></div>
+      <nav id="charge-comparison" aria-label="Compare Level 202 charged-branch preparations"><span>Compare Level 202 lower branches</span><a id="trace-equal" href="?board=l202&amp;id=4293383343#screen">Equal −2 source and receiver perimeters</a><a id="trace-quiet" href="?board=l202&amp;id=4290841757#screen">Source −1, receiver 0</a></nav></section>
     <details class="window-list" id="window-list" open><summary id="window-summary">Window records</summary><div class="window-nav"><span id="range" class="caption"></span><div><button id="prev-page" type="button" disabled>Previous page</button> <button id="next-page" type="button" disabled>Next page</button></div></div><div id="record-list"></div></details>
   </section>
   <section id="mining" class="view" aria-labelledby="mining-title" hidden><div class="view-head"><div><h2 id="mining-title">Cross-board data mining</h2><p>Compare the same measurement on the Level 13 patch and the Level 202 slice.</p></div></div><div id="mining-content" aria-live="polite">Loading measurements…</div></section>

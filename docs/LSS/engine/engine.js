@@ -14,6 +14,10 @@ function checked(n, operation) {
   if(n<0)throw new Error('Invalid '+operation+' in the supplied native graph.');
   return n;
 }
+export function bondKey(a,b) {
+  const first = typeof a === 'string' || typeof b === 'string' ? BigInt(a) < BigInt(b) : a < b;
+  return first ? a+'/'+b : b+'/'+a;
+}
 export async function createEngine(patch,{mode='travel',holds=3,module}={}) {
   const {exports:w}=await WebAssembly.instantiate(module||await loadModule());
   if(w.abi_version()!==1)throw new Error('Incompatible LSS engine version.');
@@ -27,7 +31,7 @@ export async function createEngine(patch,{mode='travel',holds=3,module}={}) {
     if(!protocols.includes(protocol)||!Number.isInteger(holdSteps)||holdSteps<0)throw new Error('Invalid protocol settings.');
     return checked(w.select_protocol(protocols.indexOf(protocol),holdSteps),'protocol');
   }
-  select(mode,holds);
+  if (mode !== null) select(mode,holds);
   return {
     nodeOffsets:offsets,select,
     get stepCount(){return w.step_count();},
@@ -39,7 +43,7 @@ export async function createEngine(patch,{mode='travel',holds=3,module}={}) {
     },
     snapshot(){
       const endpoints=new Set(offsets.filter((_,i)=>w.q(i)===1));
-      const bonds=new Set(patch.edges.flatMap(([a,b],i)=>w.edge_active(i)===1?[Math.min(a,b)+'/'+Math.max(a,b)]:[]));
+      const bonds=new Set(patch.edges.flatMap(([a,b],i)=>w.edge_active(i)===1?[bondKey(a,b)]:[]));
       return {step:w.step_no(),kind:kinds[w.event_kind()],edge:patch.edges[w.event_edge()]||null,bonds,endpoints,flips:w.flip_count()};
     },
     survey(region){

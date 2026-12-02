@@ -418,6 +418,9 @@ function showDetailContents(data) {
   const dataBase = new URLSearchParams(location.search).get('dataBase');
   if (dataBase) lab.searchParams.set('dataBase', dataBase);
   byId('lab-record').href = lab.href;
+  const slice = new URL('LSS/slices.html', location.href);
+  slice.search = lab.search;
+  byId('slice-record').href = slice.href;
   setEditor(data.annotation);
   byId('record-title').textContent = data.annotation.name || 'Footprint ' + row.component_id;
   const identity = [boards.get(row.board), row.component_id, label(row.shape), 'Signed class ' + display(row.class_id)];

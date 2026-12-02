@@ -28,10 +28,10 @@ export function stationAt(depth, x, y) {
   return a===1 && b===1 && c===1 ? offset : null;
 }
 
-async function getManifest(root, signal) {
+async function getManifest(root, signal, load) {
   const address = new URL('manifest.json', root).href;
   if (manifests.has(address)) return manifests.get(address);
-  const resp = await fetch(address,{signal});
+  const resp = await load(address,{signal});
   if (!resp.ok) throw new Error('Native wiring manifest unavailable (HTTP '+resp.status+').');
   const manifest = await resp.json();
   if (manifest.version !== 1 || manifest.bytes_per_cell !== 9) throw new Error('Unrecognized native wiring release.');
@@ -39,14 +39,14 @@ async function getManifest(root, signal) {
   return manifest;
 }
 
-async function loadTile(root,board,spec,byteLength,signal) {
+async function loadTile(root,board,spec,byteLength,signal,load) {
   const url=new URL(board+'/'+spec[0],root).href;
   if (tiles.has(url)) {
     const found=tiles.get(url);
     tiles.delete(url); tiles.set(url,found);
     return found;
   }
-  const resp=await fetch(url,{signal});
+  const resp=await load(url,{signal});
   if (!resp.ok) throw new Error('Native wiring tile unavailable (HTTP '+resp.status+').');
   let raw=new Uint8Array(await resp.arrayBuffer());
   const compressed=raw[0]===31 && raw[1]===139;
@@ -84,8 +84,8 @@ function neighborCoords(node,dir) {
   return {x:node.x + (dir===1?-2:1)*sign, y:node.y + (dir===2?-2:1)*sign};
 }
 
-export async function wiringWindow(query, {base,signal}={}) {
-  const board=query.board || 'l202', root=folder(base), manifest=await getManifest(root,signal);
+export async function wiringWindow(query, {base,signal,load=fetch}={}) {
+  const board=query.board || 'l202', root=folder(base), manifest=await getManifest(root,signal,load);
   if (!Object.hasOwn(manifest.boards,board)) throw new Error('Unknown native wiring board.');
   const meta=manifest.boards[board], depth=meta.depth, denominator=meta.denominator;
   const {center,radius,bounds}=limits(query,denominator);
@@ -102,7 +102,7 @@ export async function wiringWindow(query, {base,signal}={}) {
   for (let tx=Math.floor((x0-shell)/width); tx<=Math.floor((x1+shell)/width); tx++) {
     for (let ty=Math.floor((y0-shell)/width); ty<=Math.floor((y1+shell)/width); ty++) {
       const spec=meta.tiles[tx+','+ty];
-      if (spec) requests.push(loadTile(root,board,spec,manifest.bytes_per_cell*cells,signal)
+      if (spec) requests.push(loadTile(root,board,spec,manifest.bytes_per_cell*cells,signal,load)
                                .then(bytes=>({tx,ty,bytes})));
     }
   }

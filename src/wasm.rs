@@ -1,4 +1,6 @@
 #[allow(dead_code)]
+mod detector;
+#[allow(dead_code)]
 mod engine;
 mod ensemble;
 use engine::Engine;
@@ -273,4 +275,19 @@ pub extern "C" fn ensemble_residual() -> f64 {
             .map(Ensemble::residual)
             .unwrap_or(f64::NAN)
     })
+}
+
+#[no_mangle]
+pub extern "C" fn detector_halves(prep: i32, reader: i32, open: i32) -> i32 {
+    detector::probability_halves(prep, reader, open).map_or(INVALID, |x| x as i32)
+}
+#[no_mangle]
+pub extern "C" fn detector_acquire(
+    prep: i32,
+    reader: i32,
+    open: i32,
+    seed: u32,
+    trial: u32,
+) -> i32 {
+    detector::acquire(prep, reader, open, seed, trial).map_or(INVALID, |x| x as i32)
 }

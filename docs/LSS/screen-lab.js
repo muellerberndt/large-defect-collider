@@ -1,3 +1,4 @@
+import {rowsFor,selectedPhases,renderLedger} from './substrate-ledger.js';
 const el = id => document.getElementById(id);
 const locator = el('locator');
 const collisionForm = el('collision-settings');
@@ -10,6 +11,7 @@ const sqrt3over2 = Math.sqrt(3)/2;
 const query = new URLSearchParams(location.search);
 let currentBoard = query.get('board') in names ? query.get('board') : 'l202';
 let wireData, wireLayer, wireLayerKey, wireLoading = 0, wireRequestKey;
+let tracedSeam, traceDetail, traceMaterial, materialAbort, detailAbort;
 let chartData, selected, index = 0, playing = false, stamp = 0, phases = [], frameTime = 0;
 let animation = 0, replayReq = 0, collisionReq = 0, collisionOffset = 0, collisionTotal = 0, lastLocation;
 let miningLoaded = false, miningPending = false, panDrag = null, hitTargets = [];
@@ -90,7 +92,7 @@ async function loadWiring() {
     data.byOffset=new Map(data.nodes.map(n=>[n.offset,n]));
     wireData=data;
     el('wiring-status').textContent=data.detail==='zoom_in'?'Zoom in to inspect the native gateways within this window.':fmt.format(data.nodes.length)+' stations · '+fmt.format(data.edges.length)+' verified native gateways';
-    draw();
+    ledger();draw();
   } catch(err) {
     if(request!==wireLoading)return;
     wireRequestKey=null;
@@ -151,27 +153,28 @@ function draw() {
   hitTargets=[];
   if (!chartData) return;
   drawWiring();
-  const phase=phases[index];
+  const phase=phases[index], selectedOnly=el('trace-scope').value==='selected'&&tracedSeam;
   const rows = [...chartData.rows];
   if (selected) rows.sort((a,b) => Number(a===selected)-Number(b===selected));
   for (const row of rows) {
     const highlight = row === selected, incomplete = row.component_id == null;
     for (const seam of row.seams || []) {
-      const formed = matchPhase(seam,phase);
-      const stroke = incomplete ? '#b7b1c2' : highlight ? '#c3ffc4' : '#53d479';
+      const traced=selectedOnly && seam===tracedSeam;
+      const formed = selectedOnly?true:matchPhase(seam,phase);
+      const stroke = incomplete ? '#b7b1c2' : traced ? '#d6ffcd' : highlight ? '#78b983' : selectedOnly ? '#477f52' : '#53d479';
       if (formed) {
         for(const node of [seam.source,seam.partner]) if(unitPoint(node))
           circle(project(node.x,node.y),Math.max(1.9,Math.min(highlight?5:3.5,scale*.53)),stroke,null);
         if (unitPoint(seam.source)&&unitPoint(seam.partner)) line(project(seam.source.x,seam.source.y),project(seam.partner.x,seam.partner.y),stroke,highlight?2:1.2);
       }
-      if (highlight && unitPoint(seam.source)) {
+      if (highlight && (!selectedOnly||traced) && unitPoint(seam.source)) {
         const center = project(seam.source.x,seam.source.y);
         circle(center, Math.max(5, Math.min(12,scale*1.7)),null,'#e9fff6');
       }
       for (const point of [seam.source,seam.partner]) if (unitPoint(point) && (formed||highlight)) {
         hitTargets.push({row,at:project(point.x,point.y)});
       }
-      if (phase?.type==='terminal' && issued(seam)) {
+      if (phase?.type==='terminal' && issued(seam) && (!selectedOnly||traced)) {
         const a=project(seam.source.x,seam.source.y), b=project(seam.receiver.x,seam.receiver.y);
         line(a,b,highlight?'#ffc779':'#b88753', highlight?2.6:1.5,[2,2]);
         const progress = phase.fraction <= .5 ? 2*phase.fraction : 2*(1-phase.fraction);
@@ -181,7 +184,19 @@ function draw() {
       }
     }
   }
-  if (selected && el('show-faces').checked && (phase?.type==='settled' || phase?.type==='terminal')) {
+  if (selectedOnly && phase?.type==='source-formation') {
+    for(const point of [tracedSeam.source,tracedSeam.partner]) if(unitPoint(point))
+      circle(project(point.x,point.y),4.2,'#ffca76','#fff3ce');
+  }
+  if (selectedOnly && phase?.type==='quiet-contact') {
+    const origin=phase.contact.end==='source'?tracedSeam.source:tracedSeam.partner;
+    const peer=wireData?.byOffset.get(phase.contact.peer);
+    if(unitPoint(origin)&&unitPoint(peer)) {
+      const a=project(origin.x,origin.y),b=project(peer.x,peer.y);
+      line(a,b,'#ffca76',2.4,[3,2]);circle(a,5,'#ffca76','#fff3ce');circle(b,5,null,'#ffca76');
+    }
+  }
+  if (selected && el('show-faces').checked && (selectedOnly || phase?.type==='settled' || phase?.type==='terminal')) {
     const faces = new Map();
     for (const seam of selected.seams || []) {
       const a=seam.left_face, b=seam.right_face;
@@ -207,6 +222,10 @@ function replayPhases(data) {
 }
 function stageLabel(phase) {
   if (!phase) return 'Waiting for records';
+  if (phase.type==='source-formation')return 'Forming service · rank '+native(tracedSeam?.formation_rank);
+  if (phase.type==='quiet-contact')return 'Quiet '+phase.contact.end+' contact · rank '+phase.contact.rank;
+  if (phase.type==='quiet-count')return 'Ordinary quiet contacts';
+  if (phase.type==='unacquired')return tracedSeam?.disposition==='unacquired'?'No booked receiver':'Terminal coverage';
   if (phase.type === 'initial') return 'Before formation';
   if (phase.type === 'settled') return 'Settled repair records';
   if (phase.type === 'rank') return 'Service rank ' + phase.rank;
@@ -223,7 +242,12 @@ function stageDisplay() {
   el('step-next').disabled = !phase || index===phases.length-1;
   el('stage-note').textContent = phase?.type === 'terminal'
     ? 'The amber marker illustrates the booked outward and return legs. The open ring marks the receiving record. The endpoints and word counts are archived. Intermediate positions use display interpolation.'
-    : 'Formation frames group local appointment ranks. Each colored seam stays at its forming stations after settlement. Playback speed sets display time.';
+    : el('trace-scope').value==='selected'
+      ? (phase?.type==='quiet-contact'?'The highlighted reciprocal service leaves the half at its named endpoint. The original partner is retained.':
+        phase?.type==='unacquired'?'This history has no complete booked third-receiver readout for this seam.':
+        'Neighboring formations show the settled screen context. Replay stages follow the chosen source seam and its original partner.')
+      : 'Formation frames group local appointment ranks. Each colored seam stays at its forming stations after settlement. Playback speed sets display time.';
+  for(const row of el('trace-rows').rows)row.dataset.current=String(phase?.group===row.dataset.key);
   draw();
 }
 function halt() { cancelAnimationFrame(animation); playing=false; stamp=0; el('play').textContent='Play replay'; }
@@ -231,15 +255,66 @@ function animate(now) {
   if (!playing) return;
   if (!stamp) stamp=now;
   frameTime+=now-stamp; stamp=now;
-  const interval=(phases[index]?.type==='terminal'?95:300)/Number(el('speed').value);
+  const interval=(el('trace-scope').value==='selected'?950:(phases[index]?.type==='terminal'?95:300))/Number(el('speed').value);
   if (frameTime>=interval) {
     frameTime=0; index=Math.min(index+1,phases.length-1); stageDisplay();
     if (index===phases.length-1) { halt(); return; }
   }
   animation=requestAnimationFrame(animate);
 }
+function ledger() {
+  const tag=tracedSeam;
+  el('trace-id').textContent=tag?'Station '+tag.source_offset+' with original partner '+tag.partner_offset:'Select a footprint to read its observer ledger';
+  const rows=tag?rowsFor(tag,traceDetail,wireData,traceMaterial):[];
+  renderLedger(rows,key=>{
+    halt();
+    if(el('trace-scope').value!=='selected'){el('trace-scope').value='selected';resetTrace();}
+    const found=phases.findIndex(p=>p.group===key && (key==='delivery'?p.fraction==null||p.fraction===.5:key==='return'?p.fraction===1:true));
+    if(found>=0){index=found;stageDisplay();}
+  });
+  const group=phases[index]?.group;
+  for(const row of el('trace-rows').rows) row.dataset.current=String(group===row.dataset.key);
+}
+function resetTrace(preserve=false) {
+  const scoped=el('trace-scope').value==='selected'&&tracedSeam;
+  const old=preserve?phases[index]:null;
+  phases=scoped?selectedPhases(tracedSeam,traceDetail,traceMaterial):chartData?replayPhases(chartData):[];
+  index=Math.max(0,old?phases.findIndex(p=>p.type===old.type && (p.fraction===old.fraction) &&
+    (p.contact ? p.contact.rank===old.contact?.rank&&p.contact.end===old.contact?.end : true)):scoped?0:phases.findIndex(p=>p.type==='settled'));
+  el('timeline').max=Math.max(phases.length-1,0);el('trace-source-label').hidden=el('trace-scope').value!=='selected'||!tracedSeam;
+  ledger();stageDisplay();
+}
+async function loadMaterial(seam) {
+  materialAbort?.abort();materialAbort=new AbortController();const signal=materialAbort.signal;
+  traceMaterial=null;
+  if(!seam)return;
+  try{
+    const {followFormation}=await import('./material-follow.js');
+    const data=await followFormation(currentBoard,seam,{base:new URL('native-wiring/',window.catalogueDataBase),signal});
+    if(!signal.aborted && tracedSeam===seam){traceMaterial=data;resetTrace(true);}
+  } catch(err) { if(!signal.aborted && tracedSeam===seam){ledger();} }
+}
+function selectSeam(seam){
+  halt();tracedSeam=seam;traceMaterial=null;resetTrace();loadMaterial(seam);
+}
+function chooseTrace(row) {
+  detailAbort?.abort();detailAbort=new AbortController();const signal=detailAbort.signal;
+  traceDetail=null;
+  const sel=el('trace-source');sel.replaceChildren();
+  for(const [i,seam] of (row?.seams||[]).entries()) sel.add(new Option(String(seam.source_offset)+' · '+pretty(seam.disposition),String(i)));
+  const choice=(row?.seams||[]).findIndex(s=>s.disposition==='third_in_core');
+  sel.selectedIndex=Math.max(choice,0);
+  selectSeam(row?.seams?.[sel.selectedIndex]||null);
+  if(row?.component_id!=null) {
+    window.catalogueRequest('/api/footprints/'+currentBoard+'/'+row.component_id,{signal}).then(data=>{
+      if(!signal.aborted&&selected===row){traceDetail=data;resetTrace(true);}
+    }).catch(()=>{});
+  }
+}
+el('trace-source').addEventListener('change',()=>selectSeam(selected?.seams?.[Number(el('trace-source').value)]));
+el('trace-scope').addEventListener('change',()=>{halt();resetTrace();});
 function chooseRow(row, redraw = true) {
-  selected=row;
+  selected=row;chooseTrace(row);
   const panel=el('inspector'); panel.replaceChildren();
   if (!row) {panel.append(element('p','Pan or locate an identifier to inspect a formation.')); return;}
   panel.append(element('h4', row.component_id!=null ? 'Footprint '+row.component_id : 'Station '+row.station_offset));
@@ -303,7 +378,7 @@ function chooseRow(row, redraw = true) {
 }
 function inspectStation(station) {
   const panel=el('inspector');panel.replaceChildren();
-  selected=null;
+  selected=null;chooseTrace(null);
   for(const btn of el('record-list').querySelectorAll('button'))btn.setAttribute('aria-pressed','false');
   panel.append(element('h4','Station '+station.offset));
   const dl=element('dl');
@@ -343,8 +418,6 @@ async function readReplay(params, options = {}) {
     chartData=data; currentBoard=data.board; lastLocation={...params}; collisionForm.elements.board.value=data.board;
     el('plot-board').textContent=names[data.board];
     el('plot-center').textContent='Center '+[data.center.x,data.center.y,data.center.z].join(' / ');
-    phases=replayPhases(data);
-    index=phases.findIndex(p=>p.type==='settled');
     const selectedKey=params.component_id!=null?'f'+params.component_id:params.station_offset!=null?'s'+params.station_offset:null;
     listRecords(); chooseRow(data.rows.find(r=>rowKey(r)===selectedKey) || data.rows[0] || null,false);
     el('timeline').max=phases.length-1; el('timeline').disabled=!data.rows.length; el('play').disabled=!data.rows.length;
@@ -594,6 +667,8 @@ collisionForm.addEventListener('change',()=>loadCollision(true));
 el('only-selected').addEventListener('change',()=>loadCollision(true));
 el('prev-encounter').addEventListener('click',()=>{if(collisionOffset>0){collisionOffset--;loadCollision();}});
 el('next-encounter').addEventListener('click',()=>{if(collisionOffset+1<collisionTotal){collisionOffset++;loadCollision();}});
+el('trace-equal').href=href('index.html',{board:'l202',id:'4293383343'},'screen');
+el('trace-quiet').href=href('index.html',{board:'l202',id:'4290841757'},'screen');
 window.addEventListener('hashchange',showTab);
 el('show-faces').addEventListener('change',draw);
 new ResizeObserver(()=>{draw();loadWiring();}).observe(canvas);
@@ -601,7 +676,10 @@ if(query.has('dataBase')) {
   document.querySelector('.atlas-masthead nav a[href*="particle-catalogue"]').href=href('../reciprocal-seam-particle-catalogue.html',{});
   el('propagation-link').href=href('propagation.html',{});
   el('ensemble-link').href=href('ensembles.html',{});
+  el('slice-link').href=href('slices.html',{});
 }
 el('offline').hidden=location.protocol!=='file:';
 const start=initialParams();collisionForm.elements.board.value=start.board;
 showTab();readReplay(start);
+
+if(query.has('dataBase')){const a=document.getElementById('observer-link');if(a){const u=new URL(a.href);u.searchParams.set('dataBase',query.get('dataBase'));a.href=u.href;}}
