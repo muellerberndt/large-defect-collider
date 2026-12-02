@@ -1,6 +1,22 @@
 // Each entry names the archived preparation, its original instrument and the records
 // supporting its journal text. A component is a group of connected strict seams.
 // An offset names a native observer in the released board chart.
+function wideOpening(level, center, cells, reports, lastArrival) {
+  const board='l'+level;
+  const number=n=>n.toLocaleString('en-US');
+  return {
+    id:'level-'+level+'-wide-opening', board:board.toUpperCase(), category:'Opening', group:'opening',
+    title:'The wide opening on Level '+level,
+    href:'observer-volume.html?board='+board, suiteFiles:['player-context/'+board+'-origins.json.gz'],
+    kind:'archive', offset:center, screenSpec:{centerOffset:center}, defaultZoom:0.08,
+    scope:'104 gateway hops · central journal versions 0–128',
+    summary:'Watch initial-load reports from a wide native surface cut reach Observer 0.',
+    observations:[
+      'The cut contains '+number(cells)+' wired observers within 104 gateway hops. Observer 0 recorded the original loads of '+number(reports)+' of them by journal version '+lastArrival+'. The remaining '+number(cells-reports)+' have no matched arrival in this cut through version 128.',
+      'The screen lights each origin at its first central receipt. The sphere groups those same receipts by journal version. Shell depth gives the order of arrival. A physical distance and sky bearing require additional measurements.'
+    ]
+  };
+}
 const records = [
   {
     "id": "level-202-opening",
@@ -26,6 +42,7 @@ const records = [
     },
     "group": "opening"
   },
+  wideOpening(202,1597151118,16381,16349,118),
   {
     "id": "three-hop-report",
     "playerTimeline": "journal-relay",
@@ -101,6 +118,7 @@ const records = [
     },
     "group": "opening"
   },
+  wideOpening(13,0,13729,13681,120),
   {
     "id": "level-13-repairs",
     "title": "First scheduled repairs on Level 13",

@@ -15,8 +15,11 @@ const jsonCache = new Map();
 const recordPins = {
   'volume-apertures.json':'26fb800e624bde991b2fe811d335d525a721474262174025e6b43ccc4c6db482',
   'volume-journal-relays.json':'035a7cad3e39e7a9d7b455001d994cafbe8721ad6b13f79ed4cb618bd46c7e40',
+  'player-context/l13-origins.json.gz':'ae1280a662128634e577fb354da5b93c67b6892df7a0da6e843bd43af550601c',
+  'player-context/l202-origins.json.gz':'5c563453ec525535db173a3d49cf9087b76e40bffc9c740709f9c9bec744508f',
 };
 const openings = new Set(['level-13-opening','level-202-opening']);
+const wideOpenings = new Set(['level-13-wide-opening','level-202-wide-opening']);
 const centralOffset = {l202:1597151118,l13:0};
 
 async function json(name, {base,signal}) {
@@ -24,7 +27,11 @@ async function json(name, {base,signal}) {
   if (jsonCache.has(url)) return jsonCache.get(url);
   const response = await fetch(url,{signal});
   if (!response.ok) throw Error('Missing replay resource '+name+' ('+response.status+').');
-  const bytes = await response.arrayBuffer();
+  let bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes[0]===31 && bytes[1]===139) {
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+  }
   if (recordPins[name]) {
     const hash = Array.from(new Uint8Array(await sha256(bytes)), b=>b.toString(16).padStart(2,'0')).join('');
     if (hash !== recordPins[name]) throw Error(name+' differs from its registered observer record.');
@@ -112,6 +119,48 @@ async function apertureScene(board,opts) {
       reading:arriving.length+' newly reported '+(arriving.length===1?'origin':'origins'),
       ingress:[...new Set(arriving.map(s=>s.report[1]).filter(s=>s<3))],events:[]};
   });
+  return scene;
+}
+
+async function wideOpening(board,opts) {
+  const [scene,record]=await Promise.all([apertureScene(board,opts),json('player-context/'+board+'-origins.json.gz',opts)]);
+  if(record.format!==1 || record.board!==board || record.center!==scene.center || record.through!==128 ||
+     record.radius!==104 || record.inputs?.central_journal!==scene.aperture.journal_sha256 ||
+     !Number.isInteger(record.cells) || record.reported!==record.origins.length ||
+     record.reported>record.cells)throw Error('The wider central journal and its registered cut disagree.');
+  const byOffset=new Map(), frames=Array.from({length:record.through+1},(_,version)=>({
+    version,label:'Journal '+version,activeOffsets:[],ingress:[],loads:[0,0,0],events:[]
+  }));
+  let previous=-1;
+  for(const [offset,version,slot,load] of record.origins) {
+    if(!Number.isSafeInteger(offset) || offset<=previous || !Number.isInteger(version) || version<0 ||
+       version>record.through || ![0,1,2,3].includes(slot) || ![0,1,2].includes(load) ||
+       (version===0)!==(offset===scene.center) || (version===0)!==(slot===3))
+      throw Error('Invalid central receipt for native observer '+offset+'.');
+    previous=offset;
+    byOffset.set(offset,[version,slot,load]);
+    const frame=frames[version];
+    frame.activeOffsets.push(offset);
+    frame.loads[load]++;
+    if(slot<3 && !frame.ingress.includes(slot))frame.ingress.push(slot);
+  }
+  for(const station of scene.aperture.stations) {
+    const receipt=byOffset.get(station.offset);
+    if(station.report && (!receipt || !station.report.every((value,i)=>value===receipt[i])))
+      throw Error('A wide journal receipt disagrees with the calibrated central aperture.');
+  }
+  let cumulative=0;
+  for(const frame of frames) {
+    cumulative+=frame.activeOffsets.length;
+    frame.received=cumulative;
+    frame.ingress.sort();
+    const count=frame.activeOffsets.length;
+    frame.reading=count+' newly reported '+(count===1?'origin':'origins');
+  }
+  scene.frames=frames;
+  scene.contextTarget=record.cells;
+  scene.wideJournal={cells:record.cells,reported:record.reported,radius:record.radius,through:record.through,byOffset};
+  scene.description='A native observer lights up at the first journal version when Observer 0 received its initial load. The 104-hop screen cut is fixed throughout the replay. Cells without a recorded receipt by version 128 remain visible as wiring.';
   return scene;
 }
 
@@ -261,6 +310,7 @@ export async function loadScreenScene(experiment,{base=defaultBase,signal}={}) {
   if (!Object.hasOwn(centralOffset,board)) throw Error('Unknown screen board '+board+'.');
   const spec=experiment.screenSpec??{}, params=experiment.params??{};
   const path=experiment.path??'', trial=params.trial??'';
+  if(wideOpenings.has(experiment.id))return wideOpening(board,opts);
   if(experiment.id==='three-hop-report')return journalRelay(board,opts);
   if(experiment.id==='level-202-repairs'){
     const scene=await apertureScene(board,opts);

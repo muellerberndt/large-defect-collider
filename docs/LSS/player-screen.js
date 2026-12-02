@@ -120,7 +120,6 @@ function baseFrame(canvas,mesh,scene,context,yaw,tilt,zoom,focus) {
   const camera=chartCamera(mesh,w,h,yaw,tilt,zoom,focus);
   const {project,scale}=camera,byOffset=new Map(),core=[],coarse=[],detailed=[];
   let visibleCount=0;
-  const showContext=context&&(zoom<.991 || Math.hypot(...focus)>mesh.extent*.14);
   function insert(cell,coreVertices) {
     const position=project(cell.tangent);
     const r=Math.max(.35,mesh.radius*scale*position.depthScale);
@@ -141,7 +140,7 @@ function baseFrame(canvas,mesh,scene,context,yaw,tilt,zoom,focus) {
     if(coreVertices)core.push(node);else (ports?detailed:coarse).push(node);
   }
   for(const c of mesh.cells)insert(c.cell,c.vertices);
-  if(showContext)for(const c of context.extra)insert(c,null);
+  if(context)for(const c of context.extra)insert(c,null);
   const origin=project([0,0,0]);
   // Ambient illumination records no measured quantity.
   const gx=clamp(origin.x,-w,2*w),gy=clamp(origin.y,-h,2*h);
@@ -156,8 +155,10 @@ function baseFrame(canvas,mesh,scene,context,yaw,tilt,zoom,focus) {
   }
   // At low magnification each station becomes a single junction. The edge
   // list still has exactly the native incidences; glyph size changes only.
-  if(showContext) {
-    const fade=clamp(Math.max((1-zoom)*3,Math.hypot(...focus)/mesh.extent),.22,1);
+  if(context) {
+    // Keep the surrounding wiring readable at close range without giving it
+    // the intensity of the cells enrolled in the replay.
+    const fade=clamp(.25+Math.max(0,1-zoom)*2.4,.25,1);
     g.globalAlpha=fade;g.beginPath();g.strokeStyle='#22653f';g.lineWidth=Math.min(.98,Math.max(.52,scale*mesh.radius*.32));
     for(const e of context.gates){const pts=ends(e);if(pts)line(g,...pts);}
     g.stroke();g.fillStyle='#41a65f';g.beginPath();
@@ -203,16 +204,30 @@ function baseFrame(canvas,mesh,scene,context,yaw,tilt,zoom,focus) {
     }
     g.stroke();
   }
-  return {buffer,byOffset,dpr,w,h,camera,scale,visibleCount,wideRanks:showContext&&scene.wideServiceRanks?context.byRank:null};
+  const surveyRanks=scene.wideServiceRanks && (zoom<.991 || Math.hypot(...focus)>mesh.extent*.14);
+  return {buffer,byOffset,dpr,w,h,camera,scale,visibleCount,wideRanks:surveyRanks?context?.byRank:null};
 }
 
 
 function overlays(ctx,render,scene,frame,phase) {
   if(!frame)return;
   const nodes=render.byOffset;
-  for(const offset of frame.seenOffsets??[]) {
-    const node=nodes.get(offset);
-    if (node)strokeCell(ctx,node,'rgba(109,255,160,.37)',.8);
+  if(scene.wideJournal && Number.isInteger(frame.version)) {
+    // A soft center mark records Observer 0's accumulated receipts. Batch
+    // the visible origins so distant cells need no additional port strokes.
+    ctx.fillStyle='rgba(157,232,174,.48)';ctx.beginPath();
+    for(const node of nodes.values()) {
+      const receipt=scene.wideJournal.byOffset.get(node.cell.offset);
+      if(!receipt||receipt[0]>frame.version)continue;
+      const r=clamp(node.projectedRadius*.20,.52,2);
+      ctx.rect(node.position.x-r,node.position.y-r,2*r,2*r);
+    }
+    ctx.fill();
+  }else{
+    for(const offset of frame.seenOffsets??[]) {
+      const node=nodes.get(offset);
+      if (node)strokeCell(ctx,node,'rgba(109,255,160,.37)',.8);
+    }
   }
   const active=frame.activeOffsets??(!frame.portWeights&&!frame.cellWeights?scene.readers:[])??[];
   for(const offset of active) {
@@ -356,8 +371,14 @@ export function createScreenView(canvas,{onZoom,onViewport}={}) {
     }else if(e?.receipts){
       const word=e.receipts[Number(e.b===c.offset)];
       reading=' · rank '+e.rank+' · local/peer incoming loads '+(word&3)+'/'+((word>>2)&3);
-    }else if(c.report)reading=' · journal '+c.report[0]+' · initial load '+c.report[2];
+    }else if(c.report && !scene.wideJournal)reading=' · journal '+c.report[0]+' · initial load '+c.report[2];
     else if(c.initial_load!=null)reading=' · initial load '+c.initial_load;
+    if(scene.wideJournal && frame){
+      const arrival=scene.wideJournal.byOffset.get(c.offset);
+      reading=arrival && frame.version>=arrival[0]
+        ? ' · Observer 0 first recorded this origin at journal version '+arrival[0]+' · initial load '+arrival[2]
+        : ' · No central receipt for this origin through journal version '+frame.version;
+    }
     const mouths=c.mouths?' · gateway slots 0, 1, 2 → material ports '+c.mouths.join(', '):' · native gateway geometry';
     canvas.title='Station '+c.offset+mouths+reading;
   }

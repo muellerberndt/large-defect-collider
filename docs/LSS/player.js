@@ -8,7 +8,7 @@ import {centralReadout} from './player-center-readout.js';
 mountHeader('Player');
 const by = id => document.getElementById(id);
 let screen,volume,current,controller,playing=false,progress=0,lastTime=0,animation=0,duration=16000;
-let surrounding=null,wideRanks=null,contextJob=null,cameraZoom=1,viewCount,viewError='',zoomSave;
+let surrounding=null,wideRanks=null,contextJob=null,loadedTarget=0,cameraZoom=1,viewCount,viewError='',zoomSave;
 const screenView = createScreenView(by('screen'),{onZoom:cameraChanged,onViewport:viewChanged});
 const volumeView = createVolumeView(by('volume'));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,11 +23,14 @@ function cameraMeta() {
   if(!screen)return;
   const count=screen.cells.length,fmt=n=>n.toLocaleString('en-US');
   const line=by('screen-meta');
-  if(viewError){line.textContent='Wide cut unavailable';line.title=viewError;return;}
-  if(contextJob && !surrounding){line.textContent='Loading wider cut…';return;}
-  if(surrounding && (cameraZoom<.85 || viewCount>screen.cells.length) && viewCount!=null){
+  const wideView=cameraZoom<.85||Number.isInteger(screen.contextTarget);
+  if(viewError && wideView){line.textContent='Wide cut unavailable';line.title=viewError;return;}
+  if(contextJob && wideView){line.textContent='Loading wider cut…';return;}
+  if(surrounding && viewCount!=null){
     line.textContent=fmt(viewCount)+' in view';
-    line.title=fmt(surrounding.cells.length)+' observers loaded around the central cut. The replay follows its registered acquisition.';
+    line.title=screen.wideJournal
+      ? fmt(surrounding.cells.length)+' observers in the wide journal survey.'
+      : fmt(count)+' cells in the replay cut. '+fmt(surrounding.cells.length)+' observers loaded around its center.';
   }else{
     line.textContent=(screen.aperture?'Central cut':'Local cut')+' · '+fmt(count)+' cells';
     line.title=screen.aperture && current.board==='L202'
@@ -38,15 +41,22 @@ function cameraMeta() {
 function viewChanged(view){
   viewCount=view.cells;cameraMeta();
 }
+function contextTarget(){
+  if(Number.isInteger(screen.contextTarget))return screen.contextTarget;
+  // At close range only the cells around the experiment can enter the frame.
+  return cameraZoom<.85?10000:Math.min(10000,Math.max(384,screen.cells.length*4));
+}
 async function loadWide() {
-  if(!wideAvailable()||surrounding||contextJob||cameraZoom>=.85)return;
+  if(!wideAvailable()||contextJob)return;
+  const targetCells=contextTarget();
+  if(loadedTarget>=targetCells)return;
   const own=controller,target=screen,job={};contextJob=job;viewError='';cameraMeta();
   try{
     const {loadScreenContext}=await import('./player-context.js');
-    const ctx=await loadScreenContext(target,{base:assetBase,signal:own.signal,zoom:cameraZoom,targetCells:10000});
+    const ctx=await loadScreenContext(target,{base:assetBase,signal:own.signal,targetCells});
     if(controller!==own||own.signal.aborted)return;
     if(!ctx){viewError='This centre lies outside the released wide-screen wiring.';return;}
-    surrounding=ctx;
+    surrounding=ctx;loadedTarget=targetCells;
     if(screen.wideServiceRanks){
       wideRanks=new Map();
       for(const gate of ctx.gateways){
@@ -56,7 +66,10 @@ async function loadWide() {
     }
     screenView.setContext(ctx);paint();
   }catch(error){if(controller===own&&!own.signal.aborted)viewError=error.message;}
-  finally{if(contextJob===job){contextJob=null;cameraMeta();}}
+  finally{if(contextJob===job){
+    contextJob=null;cameraMeta();
+    if(wideAvailable()&&contextTarget()>targetCells)loadWide();
+  }}
 }
 function cameraChanged(zoom){
   cameraZoom=zoom;
@@ -65,13 +78,13 @@ function cameraChanged(zoom){
   if(screen){loadWide();cameraMeta();paint();
     clearTimeout(zoomSave);const own=controller;
     zoomSave=setTimeout(()=>{if(own!==controller)return;const u=new URL(location.href);
-      if(Math.abs(zoom-1)<.001)u.searchParams.delete('zoom');else u.searchParams.set('zoom',String(Number(zoom.toFixed(3))));
+      if(Math.abs(zoom-(current.defaultZoom??1))<.001)u.searchParams.delete('zoom');else u.searchParams.set('zoom',String(Number(zoom.toFixed(3))));
       history.replaceState(null,'',u);},160);
   }
 }
 by('zoom-in').onclick=()=>screenView.setZoom(Math.min(9.5,cameraZoom*1.75));
 by('zoom-out').onclick=()=>screenView.setZoom(Math.max(.022,cameraZoom/1.75));
-by('zoom-reset').onclick=()=>{screenView.resetCamera();};
+by('zoom-reset').onclick=()=>{screenView.resetCamera();screenView.setZoom(current.defaultZoom??1);};
 
 function paint() {
   if (!screen || !volume) return;
@@ -116,6 +129,19 @@ by('spatial-replay').onclick=event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();choose(spatialExample);
 };
+function showOpeningLink(e){
+  const link=by('opening-replay');
+  const match=/^level-(13|202)-(wide-)?opening$/.exec(e.id);
+  if(!match){link.hidden=true;return;}
+  const targetId='level-'+match[1]+(match[2]?'-opening':'-wide-opening');
+  link.textContent=match[2]?'View central close-up':'Open wide cut';
+  link.href=replayLink(targetId);
+  link.onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();choose(experiments.find(r=>r.id===targetId));
+  };
+  link.hidden=false;
+}
 by('timeline').oninput=()=>{stop();progress=Number(by('timeline').value)/1000;paint();};
 new ResizeObserver(()=>paint()).observe(document.querySelector('.views'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lastTime=0;});
@@ -186,11 +212,11 @@ async function readInstrument(e,signal) {
 }
 async function open(e){
   controller?.abort();const own=controller=new AbortController();stop();screen=null;volume=null;progress=0;
-  clearTimeout(zoomSave);surrounding=null;wideRanks=null;contextJob=null;viewCount=undefined;viewError='';cameraZoom=1;
+  clearTimeout(zoomSave);surrounding=null;wideRanks=null;contextJob=null;loadedTarget=0;viewCount=undefined;viewError='';cameraZoom=1;
   screenView.setContext?.(null);
   for(const id of ['zoom-in','zoom-out','zoom-reset'])by(id).disabled=true;
   by('zoom-reset').textContent='1×';
-  by('volume-empty').hidden=true;by('spatial-replay').hidden=true;
+  by('volume-empty').hidden=true;by('spatial-replay').hidden=true;by('opening-replay').hidden=true;
   for(const name of ['screen','volume']){const canvas=by(name);canvas.style.visibility='hidden';}
   for(const name of ['screen-reading','volume-reading','screen-meta','volume-meta','stage'])by(name).textContent='';
   by('play').disabled=true;by('timeline').disabled=true;by('timeline').value=0;
@@ -224,11 +250,19 @@ async function open(e){
       s.frames=instrument.frames;s.instrumentLabel=instrument.label;
       if(v.label==='No volume reading')v=centralReadout(e,s,instrument)??v;
     }
+    if(s.wideJournal){
+      const {loadScreenContext}=await import('./player-context.js');
+      const context=await loadScreenContext(s,{...opts,targetCells:s.contextTarget});
+      if(controller!==own)return;
+      if(!context || context.cells.length!==s.contextTarget)throw Error('The complete recorded wide cut could not be loaded.');
+      surrounding=context;loadedTarget=s.contextTarget;
+    }
     screen=s;volume=v;by('screen').style.visibility='visible';by('volume').style.visibility='visible';
     cameraMeta();
     const missing=v.label==='No volume reading';
     by('volume-empty').hidden=!missing;
     by('spatial-replay').hidden=!(missing || v.localOnly || v.label==='Central gateway receipts');
+    showOpeningLink(e);
     by('volume-meta').textContent=missing?'No central spatial survey':v.label||'Central journal';
     by('volume-meta').title=v.description||'';by('volume').setAttribute('aria-description',v.description||'');
     by('screen').setAttribute('aria-description',s.description||e.scope||'');
@@ -236,11 +270,13 @@ async function open(e){
     const count=Math.max(s.frames?.length||0,v.frames?.length||0);
     by('play').disabled=count<=1;by('timeline').disabled=count<=1;
     duration=Math.min(60000,Math.max(9500,count*900));
-    const requestedZoom=Number(new URLSearchParams(location.search).get('zoom')??1);
+    const defaultZoom=e.defaultZoom??1;
+    const requestedZoom=Number(new URLSearchParams(location.search).get('zoom')??defaultZoom);
     paint();
+    if(surrounding)screenView.setContext(surrounding);
     by('zoom-reset').disabled=false;
     screenView.resetCamera?.();
-    screenView.setZoom?.(Number.isFinite(requestedZoom)&&requestedZoom>0?Math.max(.022,Math.min(9.5,requestedZoom)):1);
+    screenView.setZoom?.(Number.isFinite(requestedZoom)&&requestedZoom>0?Math.max(.022,Math.min(9.5,requestedZoom)):defaultZoom);
     cameraChanged(screenView.getZoom?.()??1);
     if(!reducedMotion.matches&&count>1)start();
   }catch(error){

@@ -293,7 +293,8 @@ export function createVolumeView(canvas) {
     const exact=clamp(progress,0,1)*(scene.frames.length-1),index=clamp(Math.floor(exact+1e-8),0,scene.frames.length-1);
     const current=scene.frames[index];
     if(!current)return;
-    const animated=current.centralPulse>0 || current.shells?.length || current.marks?.some(m=>m.window && m.click===1);
+    const animated=!current.retainedShell &&
+      (current.centralPulse>0 || current.shells?.length || current.marks?.some(m=>m.window && m.click===1));
     const phase=animated && index<scene.frames.length-1?Math.floor(clamp(exact-index,0,1)*18)/18:1;
     if(drawnScene===scene && drawnIndex===index && drawnPhase===phase && snapshot===key)return;
     drawnScene=scene; drawnIndex=index; drawnPhase=phase;

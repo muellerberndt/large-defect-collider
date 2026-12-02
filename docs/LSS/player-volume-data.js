@@ -72,6 +72,33 @@ function opening(aperture, screen) {
     frames, center:aperture.stations[aperture.center_index].offset,
   };
 }
+
+function wideOpening(screen,board) {
+  const journal=screen?.wideJournal;
+  if(!journal || screen.board!==board || screen.frames.length!==journal.through+1 ||
+     screen.frames.at(-1).received!==journal.reported)throw Error('The wide receipt volume needs its matching screen journal.');
+  const checkpoints=[],format=new Intl.NumberFormat('en-US');
+  let previous=null,latest=null;
+  const frames=screen.frames.map(f=>{
+    const count=f.activeOffsets.length;
+    if(count) {
+      previous=latest;
+      latest={version:f.version,radius:f.version/journal.through,count,loads:f.loads};
+      if(f.version%8===0)checkpoints.push(latest);
+    }
+    // Keep eight-version graticules and both latest observed depths. Every
+    // batch, including every empty version, remains in the acquisition timeline.
+    const shells=checkpoints.filter(shell=>shell!==previous && shell!==latest);
+    if(previous)shells.push(previous);
+    if(latest)shells.push(latest);
+    return {label:f.label,reading:'+'+format.format(count)+(count===1?' report · ':' reports · ')+
+      format.format(f.received)+' / '+format.format(journal.cells)+' origins received',
+      shells,loads:f.loads,centralPulse:count,retainedShell:count===0,count:f.received};
+  });
+  return {label:'Receipt shells',frames,center:screen.center,
+    description:'Observer 0 receives tagged initial loads from this 104-hop screen cut. Shell radius shows the first-receipt journal version on a scale of 0 to 128. The counters give the three recorded load totals for the current version. The journal supplies no sky bearing or proper radius for these origins.'};
+}
+
 function insideModelFit(result) {
   const marks = [];
   if (!result?.depth || ['incompatible','no-resolved-signal'].includes(result.status)) return marks;
@@ -269,6 +296,7 @@ export async function loadVolumeScene(experiment, {base,signal,screen}={}) {
   const board = String(experiment.board || query.get('board') || 'l202').toLowerCase();
   const get = name => registered(name, root, signal);
   const getBoard = async name => (await get(name)).boards[board];
+  if (experiment.id === 'level-202-wide-opening' || experiment.id === 'level-13-wide-opening') return wideOpening(screen,board);
   if (experiment.id === 'level-202-repairs') return centralServices(screen);
   if (experiment.id === 'three-hop-report') {
     const [relay,aperture] = await Promise.all([getBoard('volume-journal-relays.json'),getBoard('volume-apertures.json')]);
