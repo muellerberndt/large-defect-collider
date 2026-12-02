@@ -1,81 +1,21 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Replay registered repairs on the native Reciprocal Seam screen, compare the Level 13 and Level 202 regions, and examine encounters between formed weak halves.">
-  <title>Substrate replay · Large Defect Collider</title>
-  <link rel="stylesheet" href="../atlas-theme.css">
-  <link rel="stylesheet" href="screen-lab.css">
-  <script defer src="static-catalogue.js"></script>
-  <script type="module" src="screen-lab.js"></script>
-</head>
-<body class="atlas-page lab-page">
-<main>
-  <header class="atlas-masthead">
-    <div class="atlas-brand"><a href="../index.html"><svg class="atlas-mark" viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg>Pragma Research</a></div>
-    <nav aria-label="Atlas pages"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="../reciprocal-seam-particle-catalogue.html">Excitation catalogue</a></nav>
-  </header>
-  <header class="lab-heading"><h1>Large Defect Collider</h1><p>Every station on the holographic screen is a native observer. Follow one excitation through the records those observers can compare.</p></header>
-  <nav class="lab-tabs" aria-label="Lab views"><a href="#screen" aria-current="page">Substrate replay</a><a href="campaign.html" id="campaign-link">Collider run log</a><a href="slices.html" id="slice-link">3D slice builder</a><a href="#mining">Data mining</a><a href="#collisions">Collision bench</a><a href="propagation.html" id="propagation-link">Simulate a moving defect</a><a id="ensemble-link" href="ensembles.html">Gas &amp; plasma</a><a id="observer-link" href="observer-volume.html">Observer 0 volume</a></nav>
-  <p id="offline" class="notice" hidden>Open this page through an HTTP or HTTPS address to load its static measurement files.</p>
-  <section id="screen" class="view" aria-labelledby="screen-title">
-    <div class="view-head"><div><h2 id="screen-title">Native substrate</h2><p>Choose a station to inspect its local records. Step the replay to see when that observer acquires evidence of the selected excitation.</p></div></div>
-    <form id="locator" class="controls">
-      <label>Region<select name="board"><option value="l202">Level 202 slice</option><option value="l13">Level 13 patch</option></select></label>
-      <label>Locate by<select name="target"><option value="component_id">Footprint ID</option><option value="station_offset">Station offset</option></select></label>
-      <label>Native identifier<input name="key" inputmode="numeric" pattern="[0-9]+" required value="4293383343"></label>
-      <label>Window radius<select name="radius"><option value="12">12 chart units</option><option value="24" selected>24 chart units</option><option value="48">48 chart units</option><option value="96">96 chart units</option></select></label>
-      <button class="primary" type="submit">Locate</button>
-    </form>
-    <output id="screen-status" role="status"></output>
-    <div class="instrument">
-      <div class="plot-area">
-        <header class="plot-head"><strong id="plot-board">Level 202 slice</strong><span id="plot-center" class="mono"></span></header>
-        <div class="canvas-wrap"><canvas id="chart" aria-label="Native observer wiring. Choose a station in the Native observer selector for a text account of its measurements."></canvas>
-          <div class="plot-tools"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button></div>
-        </div>
-        <div class="plot-key"><span><i class="swatch focus"></i>Selected observer</span><span><i class="swatch gateway"></i>Native gateway</span><span><i class="swatch seam"></i>Settled repair</span><span><i class="swatch stock"></i>Replay event</span><span><i class="swatch incomplete"></i>Incomplete footprint</span><label class="face-toggle"><input type="checkbox" id="show-faces"> Enclosing face sums</label></div>
-        <p id="face-reading" class="caption" hidden></p>
-        <div class="transport">
-          <div class="trace-controls"><label>Replay scope<select id="trace-scope"><option value="selected">Selected excitation</option><option value="window">All window repairs</option></select></label><label id="trace-source-label">Forming source<select id="trace-source"></select></label></div>
-          <div class="transport-top"><button type="button" id="play" class="primary" disabled>Play replay</button><button type="button" id="step-back" aria-label="Previous stage" disabled>Previous</button><button type="button" id="step-next" aria-label="Next stage" disabled>Step</button>
-            <label class="speed">Speed<select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-          </div>
-          <div class="scrub"><label for="timeline">Replay stage</label><output id="stage-value" for="timeline">Waiting for records</output></div>
-          <input type="range" id="timeline" min="0" max="1" value="0" step="1" disabled>
-          <p id="stage-note" class="caption">Formation frames group recorded service ranks. Each terminal arc connects the booked sender and receiver. Playback speed sets display time.</p>
-        </div>
-      </div>
-      <aside class="selection" aria-label="Station records and footprint details">
-        <section id="observer-lens" aria-labelledby="observer-lens-title" hidden>
-          <h3 id="observer-lens-title">Native observer</h3><p class="caption">One echosahedron occupies this screen cell. Three gateways connect it to neighbors.</p>
-          <label for="observer-select" class="observer-select-label">Station · role in this replay</label><select id="observer-select"></select>
-          <div id="observer-ports" class="observer-ports" aria-label="Native gateway slots"></div>
-          <a id="observer-model" href="slices.html">Inspect its 12 material ports in 3D</a>
-          <div class="journal-head"><h4>My local records</h4><span id="journal-stage"></span></div>
-          <ol id="local-journal"></ol><p id="journal-note" class="caption" role="status"></p>
-          <button id="next-local" type="button" disabled>Next local entry</button>
-          <details id="peer-comparison"><summary>Compare observers at this stage</summary><ul id="peer-readings"></ul></details>
-        </section>
-        <details id="selected-record-details"><summary id="inspect-title">Footprint details</summary><div id="inspector"><p>Loading the screen window…</p></div></details>
-      </aside>
-    </div>
-    <div class="below-chart"><div><p id="wiring-status" class="caption"></p><p class="caption">Drag to pan. Select a station to read from it. Brighter green gateways have mutual enrollment.</p></div><div class="pan-tools" aria-label="Pan screen chart"><button data-pan="-1,0" aria-label="Pan left">←</button><button data-pan="0,1" aria-label="Pan up">↑</button><button data-pan="0,-1" aria-label="Pan down">↓</button><button data-pan="1,0" aria-label="Pan right">→</button></div></div>
-    <section id="substrate-ledger" class="substrate-ledger" aria-labelledby="ledger-title"><div class="ledger-heading"><h3 id="ledger-title">Compare the screen records</h3><span class="caption" id="trace-id"></span></div><div class="ledger-scroll"><table><thead><tr><th scope="col">Stage</th><th scope="col">Observers and gateways</th><th scope="col">Recorded comparison</th></tr></thead><tbody id="trace-rows"></tbody></table></div>
-      <nav id="charge-comparison" aria-label="Compare Level 202 charged-branch preparations"><span>Compare Level 202 lower branches</span><a id="trace-equal" href="?board=l202&amp;id=4293383343#screen">Equal −2 source and receiver perimeters</a><a id="trace-quiet" href="?board=l202&amp;id=4290841757#screen">Source −1, receiver 0</a></nav></section>
-    <details class="window-list" id="window-list" open><summary id="window-summary">Window records</summary><div class="window-nav"><span id="range" class="caption"></span><div><button id="prev-page" type="button" disabled>Previous page</button> <button id="next-page" type="button" disabled>Next page</button></div></div><div id="record-list"></div></details>
-  </section>
-  <section id="mining" class="view" aria-labelledby="mining-title" hidden><div class="view-head"><div><h2 id="mining-title">Cross-board data mining</h2><p>Compare the same measurement on the Level 13 patch and the Level 202 slice.</p></div></div><div id="mining-content" aria-live="polite">Loading measurements…</div></section>
-  <section id="collisions" class="view" aria-labelledby="collision-title" hidden>
-    <div class="view-head"><div><h2 id="collision-title">Collision bench</h2><p>Select an archived encounter between independently formed weak halves. Compare its native service with controlled preparations at the same facing stations.</p></div></div>
-    <form id="collision-settings" class="controls"><label>Region<select name="board"><option value="l202">Level 202 slice</option><option value="l13">Level 13 patch</option></select></label>
-      <label>Source geometry<select name="kind"><option value="all">All encounters</option><option value="within">Same footprint</option><option value="across">Different footprints</option><option value="incomplete">Incomplete geometry</option></select></label>
-      <label>Preparation<select name="mode"><option value="service">Native service</option><option value="withhold">Withheld service replica</option><option value="strict_control">Double–vacancy control</option></select></label>
-      <label>Measure pair<select name="pair"><option value="original">Original partners</option><option value="encounter">Facing halves</option></select></label>
-      <label>Analyzer A<select name="axis_a"><option>Z</option><option>X</option></select></label><label>Analyzer B<select name="axis_b"><option>Z</option><option>X</option></select></label>
-    </form>
-    <div class="encounter-nav"><div class="scope-controls"><label><input id="only-selected" type="checkbox"> Encounters involving the selected footprint</label></div><div><button id="prev-encounter">Previous</button> <button id="next-encounter">Next</button></div></div>
-    <output id="collision-status" role="status"></output>
-    <div id="collision-results"></div>
-  </section>
-</main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060a08"><title>Player · Large Defect Collider</title>
+<link rel="stylesheet" href="player.css"><script type="module" src="player.js"></script></head><body><header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span>Pragma Research</span></a><nav aria-label="Main navigation"></nav></header>
+<main class="player">
+<div class="titlebar"><h1>Large Defect Collider</h1><div class="finder"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg><input type="search" id="find" aria-label="Find an experiment" placeholder="Find an experiment" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list"><kbd>/</kbd></label><div class="results" id="matches" role="listbox" aria-label="Experiments" hidden></div></div></div>
+<div class="views">
+<section class="viewport"><header><span class="view-icon screen-icon" aria-hidden="true"></span><h2>Screen substrate</h2><span id="screen-meta" class="pane-meta"></span></header>
+<canvas id="screen" tabindex="0" aria-label="Three-dimensional wired native observers. Drag to rotate, scroll or pinch to zoom."></canvas>
+<div class="readout screen-readout"><span id="screen-reading"></span></div>
+<div class="zoom-controls" role="group" aria-label="Screen camera"><button type="button" id="zoom-out" aria-label="Zoom out on the native screen" title="Zoom out" disabled>−</button><button type="button" id="zoom-reset" aria-label="Reset screen camera" title="Reset screen camera" disabled>1×</button><button type="button" id="zoom-in" aria-label="Zoom in on the native screen" title="Zoom in" disabled>+</button></div></section>
+<section class="viewport"><header><span class="view-icon globe-icon" aria-hidden="true"></span><h2>Observer 0</h2><span id="volume-meta" class="pane-meta"></span></header>
+<canvas id="volume" tabindex="0" aria-label="Three-dimensional central observer reconstruction. Drag to rotate."></canvas>
+<div class="readout"><span id="volume-reading"></span></div></section>
+</div>
+<footer class="transport"><button id="play" class="play" disabled aria-label="Play replay"><span aria-hidden="true"></span></button>
+<div class="now"><span id="level" class="technical"></span><h3 id="now">Loading replay…</h3></div>
+<div class="scrub"><input type="range" id="timeline" aria-label="Replay position" min="0" max="1000" value="0" disabled><output id="stage" for="timeline"></output></div>
+<a class="journal-icon" id="notes" aria-label="Read experiment journal" title="Read experiment journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14v16H7a2 2 0 0 1-2-2z M8 4v16 M11 9h5 M11 13h4"/></svg></a></footer>
+<p class="feedback" id="status" role="status"></p></main>
+</body></html>
