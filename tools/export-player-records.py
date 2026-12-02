@@ -83,7 +83,7 @@ async def capture(browser, base, e):
             await page.wait_for_function("document.getElementById('validation').textContent.includes('match')")
         if key == 'herald' and e['params'].get('catalogue'):
             await page.wait_for_function("(s)=>document.getElementById('status').textContent.includes(s)",arg=str(e['params']['source']))
-        frames = await page.evaluate("""({slider,clock,meter,key,settings})=>{
+        acquisition = await page.evaluate("""({slider,clock,meter,key,settings})=>{
           const node=id=>document.getElementById(id);
           const brief=id=>{const el=node(id);if(!el)return '';if(el.tagName==='DL'){
             const terms=[...el.querySelectorAll('dt')];
@@ -95,20 +95,29 @@ async def capture(browser, base, e):
           const count=Math.min(81,hi-lo+1),cuts=new Set();
           for(let i=0;i<count;i++) cuts.add(Math.round(lo+(hi-lo)*i/Math.max(1,count-1)));
           for (const value of [settings.sweep,settings.stage,settings.time]) if(value!=null&&+value>=lo&&+value<=hi)cuts.add(+value);
-          return [...cuts].sort((a,b)=>a-b).map(cut=>{
+          let coverage;
+          const frames=[...cuts].sort((a,b)=>a-b).map(cut=>{
             if(input) {input.value=cut;input.dispatchEvent(new Event('input',{bubbles:true}));}
             let label=brief(clock);if(key==='momentum'||label.length>60)label='Acquisition '+(cut+1);
             const readout=brief(meter),f={cut,label:label||'Acquisition '+(cut+1),reading:readout};
             const values=window.playerSites?.()||{};
+            const channels={
+              cellOffsets:(values.cellWeights||[]).map(r=>r[0]),
+              ports:(values.portWeights||[]).map(r=>[r[0],r[1]])
+            };
+            if(!coverage)coverage=channels;
+            else if(JSON.stringify(coverage)!==JSON.stringify(channels))throw Error('Instrument channel set changed during replay');
             for(const [field,rows] of Object.entries(values)){
               if(rows.some(row=>row.some(n=>!Number.isFinite(n))))throw Error('Unidentified local record');
               f[field]=rows.filter(r=>r.at(-1)!==0).map(r=>[...r.slice(0,-1),Number(r.at(-1).toPrecision(7))]);
             }
             return f;
           });
+          return {frames,coverage};
         }""",{'slider':slider,'clock':clock,'meter':meter,'key':key,'settings':e['params']})
+        frames=acquisition['frames']
         if not frames or not any(f['reading'] for f in frames): raise ValueError('Missing meter on reference preparation')
-        result={'schema':1,'href':e['href'],'label':SCOPE.get(key,'Predicted port occupation'),'frames':frames}
+        result={'schema':1,'href':e['href'],'label':SCOPE.get(key,'Predicted port occupation'),'frames':frames,'coverage':acquisition['coverage']}
         dest=SITE/'data/player-readings'/(e['id']+'.json.gz')
         dest.parent.mkdir(exist_ok=True)
         dest.write_bytes(gzip.compress(json.dumps(result,ensure_ascii=False,separators=(',',':')).encode(),mtime=0))

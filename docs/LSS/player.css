@@ -65,3 +65,7 @@ dialog{width:min(37rem,calc(100vw - 2rem));max-height:90svh;overflow:auto;backgr
 .zoom-controls button:hover{color:var(--green);background:#19291c}
 .zoom-controls #zoom-reset{font-size:.72rem;border-right:1px solid #2d4834;border-left:1px solid #2d4834;border-radius:0;min-width:39px}
 .screen-readout{padding-right:8rem}
+.volume-empty{position:absolute;inset:40% 6% auto;display:flex;justify-content:center;pointer-events:none;text-align:center}
+.volume-empty p{padding:.5rem .85rem;color:#cee5d3;background:#08110be6;border:1px solid #336040;border-radius:3px;font:.83rem/1.55 var(--mono)}
+.volume-readout{display:flex;align-items:flex-end;gap:.4rem 1rem;justify-content:space-between;flex-wrap:wrap}
+.volume-readout a{margin-left:auto;pointer-events:auto;white-space:nowrap;color:#a3dcb2}

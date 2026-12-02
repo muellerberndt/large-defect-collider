@@ -61,12 +61,14 @@ function opening(aperture, screen) {
   const frames = versions.map(version => {
     const received = shells.filter(s => s.version <= version);
     const count = received.reduce((sum, s) => sum + s.count, 0);
-    return {label:'Journal '+version, shells:received, reading:count+' / '+stations.length+' origins received', count,
-      loads:shells.find(s => s.version === version)?.loads || [0,0,0]};
+    const batch=received.at(-1);
+    return {label:'Journal '+version, shells:received, count,
+      reading:'+'+batch.count+(batch.count===1?' report · ':' reports · ')+count+' / '+stations.length+' received',
+      loads:batch.loads, centralPulse:batch.count};
   });
   return {
     label:'Receipt shells',
-    description:'Observer 0 receives the initial loads of this exact circular cut. Each shell is a first-receipt journal version. Shell brightness tracks new reports. Its smooth angular texture represents an unresolved bearing. The archive contains no measured plasma density, sky direction or proper radius.',
+    description:'Observer 0 receives the initial loads of this exact circular cut. Each shell is a first-receipt journal version. Brightness and texture density track new reports. The three load counters encode the new batch. The moving annulus is a visual transition within the acquired receipt depth. Bearings are unresolved. The archive contains no measured plasma density, sky direction or proper radius.',
     frames, center:aperture.stations[aperture.center_index].offset,
   };
 }
@@ -95,13 +97,34 @@ function nativeReceipts(model, records, cut) {
   }
   return [...new Set(sites)];
 }
+function retainEpochFits(frames) {
+  let last=null;
+  for(const f of frames) {
+    if(f.complete) {
+      last=f.marks.length?{epoch:f.epoch,marks:f.marks}:null;
+    } else if(last && f.epoch!==last.epoch) {
+      f.marks=last.marks;
+      f.previousEpoch=last.epoch;
+      f.reading='Last measured epoch '+last.epoch+' · acquiring '+f.epoch+' ('+f.receiptCount+'/'+f.totalReceipts+')';
+    } else if(!f.marks.length) {
+      f.reading='Acquiring range and bearing · '+f.receiptCount+'/'+f.totalReceipts;
+    }
+  }
+}
 function ordinary(model, key, wasm) {
   const trial = runVolumeCase(model, key, wasm);
   const frames = trial.frames.flatMap(f => sorted([0,...f.records.map(r => r.trigger),...f.records.map(r => r.arrival)]).map(cut => {
     const result = decode(model, f.records, trial.calibrations, cut);
-    return {label:'Epoch '+f.epoch+' · relay '+cut, reading:result.received+' / '+f.records.length+' reports',
+    return {epoch:f.epoch,complete:cut===f.end,label:'Epoch '+f.epoch+' · relay '+cut, reading:result.received+' / '+f.records.length+' reports',
+      centralPulse:f.records.filter(r=>r.arrival===cut).length, receiptCount:result.received, totalReceipts:f.records.length,
       activeOffsets:nativeReceipts(model,f.records,cut), marks:insideModelFit(result)};
   }));
+  retainEpochFits(frames);
+  for(const f of frames.filter(f=>f.complete)) {
+    const values=f.marks.map(m=>(m.radius*guideLength).toFixed(2));
+    if(values.length)f.reading=(values.length===1?'Range ':'Ranges ')+values.join(' / ')+' guide units';
+    else f.reading='Completed aperture · no compatible source fit';
+  }
   return product('Calibrated volume', 'Radial intervals and angular cones come from the returned signed pointer counts and the independent lamp survey. Distance is in units of the ten-unit guide. A failed fit draws no source.', frames);
 }
 function pair(model, prior, query) {
@@ -124,10 +147,21 @@ function pair(model, prior, query) {
         marks = solutions ? solutions.map(x=>fitted(x.direction,x.range,x.halfAngle)) :
           [fit.near,fit.far].map(r=>({type:'range',radius:r.value/guideLength,bounds:scaled(r.bounds,1/guideLength)}));
       }
-      return {label:'Epoch '+epoch+' · relay '+cut, reading:received.length+' / '+records.length+' reports',
+      return {epoch,complete:received.length===records.length,label:'Epoch '+epoch+' · relay '+cut, reading:received.length+' / '+records.length+' reports',
+        centralPulse:records.filter(r=>r.arrival===cut).length, receiptCount:received.length, totalReceipts:records.length,
         activeOffsets:nativeReceipts(model,records,cut),marks};
     });
   });
+  retainEpochFits(frames);
+  for(const f of frames.filter(f=>f.complete && f.marks.length===2)) {
+    const [near,far]=f.marks;
+    const overlap=near.bounds[1]>=far.bounds[0] && far.bounds[1]>=near.bounds[0];
+    const formatted=f.marks.map(m=>(m.radius*guideLength).toFixed(2)).join(' / ');
+    if(f.marks.every(m=>m.type==='range') && overlap)
+      f.reading='Overlapping ranges '+formatted+' guide units · bearings unresolved';
+    else
+      f.reading='Ranges '+formatted+' guide units'+(mirror?' · unordered rays':near.type==='range'?' · bearings unresolved':'');
+  }
   return product('Calibrated pair', 'Returned range intervals and bearing cones for the prepared two-source family. At coincident depths the ordinary readings leave angular assignments unresolved. Each epoch uses its own calibrated preparation.',frames);
 }
 function coincidence(model, target, routes, prior, variant, query, wasm) {
@@ -138,6 +172,7 @@ function coincidence(model, target, routes, prior, variant, query, wasm) {
     const isReceived = trial.windows.map(w => round >= trial.wait+w.center_route.length-1);
     const bits = isReceived.map((known,i) => known ? shot.click[i] : '·');
     return {label:'Relay '+round,reading:'Near '+bits[0]+' · far '+bits[1],
+      centralPulse:shot.rows.filter(r=>r.round===round && r.observer===trial.center).length,
       activeOffsets:shot.rows.filter(r=>r.round===round).map(r=>r.observer),
       marks:windows.map((s,i)=>({...s,window:true,click:isReceived[i]?shot.click[i]:null}))};
   });
@@ -155,7 +190,7 @@ function survey(model, trial, type, query) {
     const marks = shadow ? trial.signals.flatMap((arm,i)=>arm.map(s=>({type:'candidate',position:scaled(s.direction,s.range/guideLength),arm:i,distinguishing}))) :
       trial.rays.map((ray,i)=>({type:'candidate',position:scaled(ray,trial.range/guideLength),arm:i,distinguishing}));
     return {label:'Relay '+cut,reading:distinguishing?'Two preparations distinguished':got.length+' paired records received',
-      marks,activeOffsets:records.flatMap(r=>{
+      marks,centralPulse:records.filter(r=>r.arrival===cut).length,receiptCount:got.length,totalReceipts:records.length,activeOffsets:records.flatMap(r=>{
         const step=cut-r.arrival+r.route.length-1;
         return r.route[step] == null ? [] : [model.nodes[r.route[step]].offset];
       })};
@@ -185,7 +220,7 @@ function boundary(model, native, variant, query, wasm) {
     const marks = seen.flatMap(loop=>loop.arms.map(a=>({
       type:'range', radius:a.length.value/(2*Math.PI*guideLength*1.1), bounds:scaled(a.length.bounds,1/(2*Math.PI*guideLength*1.1)),
     })));
-    return {label:'Relay '+round,reading:seen.length+' / '+loops.length+' surveyed loops',marks,
+    return {label:'Relay '+round,reading:seen.length+' / '+loops.length+' surveyed loops',marks,centralPulse:loops.filter(l=>l.arrivalRound===round).length,
       activeOffsets:loops.map(r=>r.relay[round-r.arrivalRound+r.relay.length-1]).filter(Number.isFinite)};
   });
   return product('Boundary survey','The shells compare the circumference readings of calibrated tangential rulers in three prepared charts. A physical proper-area change of the rank-43 native transfer remains unmeasured.',frames);
@@ -194,10 +229,36 @@ function localJournal(log, center, last, title) {
   const frames = Array.from({length:last+1},(_,round)=>{
     const local = log.filter(r=>r.round===round);
     const seen = log.filter(r=>r.station===center && r.round<=round);
-    return {label:'Relay '+round,reading:seen.length+' central receipts',central:seen.length>0,
+    return {label:'Relay '+round,reading:seen.length+' central receipts',central:seen.length>0,centralPulse:local.filter(r=>r.station===center).length,
       activeOffsets:local.map(r=>r.station),marks:[]};
   });
   return product(title,'These native apparatus records identify local output or marker bits. The center marker lights on a central receipt. This exposure contains no calibrated spatial range or bearing.',frames);
+}
+
+// Only the service at a mouth of this very observer changes its local ledger.
+// The foreign receipt is compared to the word held at the enrolled local mouth.
+function centralServices(screen) {
+  const center=screen.center, central=screen.cells.find(n=>n.offset===center);
+  const services=screen.gateways.filter(e=>e.rank!=null && (e.a===center || e.b===center)).map(e=>{
+    const reverse=e.b===center, localWord=e.receipts?.[reverse?1:0], peerWord=e.receipts?.[reverse?0:1];
+    if(localWord==null || peerWord==null || ((localWord&240)|((localWord&3)<<2)|((localWord>>2)&3))!==peerWord)
+      throw Error('The central service lacks reciprocal material words.');
+    return {rank:e.rank,slot:reverse?e.slot_b:e.slot_a,peer:reverse?e.a:e.b,localWord,peerWord};
+  }).sort((a,b)=>a.rank-b.rank || a.slot-b.slot);
+  if(!central || screen.kind!=='services' || !screen.frames.every(f=>Number.isInteger(f.rank)) ||
+      services.some(s=>!screen.frames.some(f=>f.rank===s.rank)))
+    throw Error('A central receipt does not belong to the native service timeline.');
+  const frames=screen.frames.map(f=>{
+    const acquired=services.filter(s=>s.rank<=f.rank), fresh=acquired.filter(s=>s.rank===f.rank);
+    const last=acquired.at(-1);
+    const reading=fresh.length?'Slot '+last.slot+' · local '+last.localWord+' / peer '+last.peerWord:
+      acquired.length===0?'Awaiting first central service':
+      acquired.length+' / '+services.length+' booked receipts · last slot '+last.slot;
+    return {label:f.label,reading,central:!!last,centralPulse:fresh.length,
+      slotRegister:[0,1,2].map(slot=>({slot,acquired:acquired.some(s=>s.slot===slot),fresh:fresh.some(s=>s.slot===slot)})),
+      localReceipt:last||null,marks:[]};
+  });
+  return {label:'Central gateway receipts',center,frames,description:'Observer 0 compares the enrolled material words at its own three gateways. The local meter lights the receiving slot at its service rank. A pulse marks an update to this register. The meter has no sky bearing or spatial range.'};
 }
 
 export async function loadVolumeScene(experiment, {base,signal,screen}={}) {
@@ -208,6 +269,7 @@ export async function loadVolumeScene(experiment, {base,signal,screen}={}) {
   const board = String(experiment.board || query.get('board') || 'l202').toLowerCase();
   const get = name => registered(name, root, signal);
   const getBoard = async name => (await get(name)).boards[board];
+  if (experiment.id === 'level-202-repairs') return centralServices(screen);
   if (experiment.id === 'three-hop-report') {
     const [relay,aperture] = await Promise.all([getBoard('volume-journal-relays.json'),getBoard('volume-apertures.json')]);
     const path = relay.source_path, source = aperture.stations.find(s=>s.offset===relay.source);
@@ -217,7 +279,7 @@ export async function loadVolumeScene(experiment, {base,signal,screen}={}) {
         ingress!==path.central_ingress || screen.frames.length!==arrival+1 || screen.frames.some((f,i)=>f.version!==i) ||
         path.central_origin_words[0].some((v,i)=>v!==source.report[i]))
       throw Error('The tagged native relay and its central acquisition disagree.');
-    const frames=screen.frames.map((f,i)=>({label:f.label,central:i===arrival,
+    const frames=screen.frames.map((f,i)=>({label:f.label,central:i===arrival,centralPulse:i===arrival?1:0,
       reading:i===arrival?'Load '+load+' received · slot '+ingress:'Awaiting tagged origin',
       shells:i===arrival?[{radius:1,count:1,version:arrival}]:[]}));
     return {label:'Tagged receipt',description:'Observer 0 first records this source’s initial load at journal version '+arrival+' through ingress slot '+ingress+'. The shell labels receipt depth only. No sky direction is measured.',frames,center:relay.center};

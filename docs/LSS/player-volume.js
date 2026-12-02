@@ -74,6 +74,7 @@ function segmentGrid(ctx, camera, mesh, radius, color, width=1) {
 function backdrop(ctx,w,h,cam,empty) {
   const {cx,cy,radius:r,project}=cam;
   ctx.clearRect(0,0,w,h);
+  ctx.save();ctx.globalAlpha=empty?.38:.49;
   glow(ctx,cx,cy,r*1.2,[[0,rgb(11,57,35,.20)],[.67,rgb(9,47,29,.18)],[.82,rgb(14,61,36,.3)],[1,lineGreen(0)]]);
   const shine=ctx.createRadialGradient(cx-r*.25,cy-r*.32,r*.06,cx,cy,r);
   shine.addColorStop(0,rgb(4,20,14,.38));
@@ -109,64 +110,170 @@ function backdrop(ctx,w,h,cam,empty) {
     const p=project(v),tick=i%12===0?.055:i%3===0?.025:.011;
     line(ctx,[p,project(v,1+tick)],lineGreen(p[2]>0?.6:.16),i%12===0?1.1:.66);
   }
+  ctx.restore();
 }
-function shell(ctx,cam,record,latest) {
+// Load classes share an angularly uniform shell. The histogram below the sphere
+// carries the actual class counts. No point in the texture is a localized origin.
+const loadPalette=[[177,250,93],[44,251,127],[79,248,229]];
+const sampleColors=[(a)=>rgb(177,250,93,a),lineGreen,turquoise];
+function shell(ctx,cam,record,latest,phase,previous) {
   const {radius,cx,cy,project}=cam, d=record.radius, r=radius*d;
-  if(!r) return;
-  const power=.24+.74*Math.log1p(record.count)/Math.log(24);
-  const a=latest?.67:.13, color=latest?mint:lineGreen;
-  if(latest) {
-    glow(ctx,cx,cy,r*1.08,[[0,lineGreen(.02*power)],[.54,lineGreen(.035*power)],[.85,lineGreen(.08*power)],
-      [.917,lineGreen(.24*power)],[.925,mint(.32*power)],[.96,lineGreen(.11*power)],[1,lineGreen(0)]]);
+  if(!r)return;
+  const loads=record.loads;
+  const hue=loads ? [0,1,2].map(j=>Math.round(loads.reduce((sum,n,i)=>sum+n*loadPalette[i][j],0)/record.count)) : [73,253,157];
+  const col=a=>rgb(...hue,a), intensity=Math.min(1,.48+.55*Math.log1p(record.count)/Math.log(24));
+  if(!latest) {
+    circle(ctx,cx,cy,r,col(.27*intensity),true,.8);
+    segmentGrid(ctx,cam,[parallels[7]],d,front=>col(front?.17:.06),.7);
+    return;
   }
-  circle(ctx,cx,cy,r,color(a*power),true,latest?1.25:.7);
-  segmentGrid(ctx,cam,latest?shellGrid:shellGrid.slice(0,1),d,front=>color(power*a*(front?.68:.22)),latest?.86:.60);
-  if(latest) {
-    ctx.fillStyle = mint(power*.55);
-    // Uniform diagram texture: density responds to the count, bearing is free.
-    const stride=Math.max(2,Math.round(20/(1+Math.sqrt(record.count))));
-    for(let i=0;i<graticule.length;i+=stride) {
-      const p=project(graticule[i],d);
-      if(p[2]<0)continue;
-      const size=Math.max(.66,r/185);
-      ctx.fillRect(p[0],p[1],size,size);
+  // The luminous layer fills the spherical cross-section. Its geometric radius
+  // is entirely determined by the observed version, even on a paused frame.
+  glow(ctx,cx,cy,r*1.08,[[0,col(.09*intensity)],[.43,col(.16*intensity)],[.77,col(.38*intensity)],
+    [.87,col(.53*intensity)],[.92,col(.76*intensity)],[.93,mint(.69*intensity)],[.97,col(.18*intensity)],[1,col(0)]]);
+  circle(ctx,cx,cy,r,mint(.81),true,1.6);
+  segmentGrid(ctx,cam,shellGrid,d,front=>col(front?.61:.18),1);
+  // A sweep inside the newly attested layer marks its acquisition. It never
+  // crosses the actual receipt boundary or anticipates an unreceived report.
+  const inner=Math.max(0,previous || 0), sweep=(inner+(d-inner)*(.17+.83*phase))*radius;
+  circle(ctx,cx,cy,sweep,col(.67-.39*phase),true,Math.max(1,radius*.013*(1-phase)));
+  const stride=Math.max(2,Math.round(24/(1+Math.sqrt(record.count))));
+  for(let i=0;i<graticule.length;i+=stride) {
+    const pt=project(graticule[i],d), facing=pt[2]/d;
+    if(facing<-.30)continue;
+    const size=Math.max(.7,r/175)*(1+.48*(1-Math.abs(facing)));
+    ctx.fillStyle=mint(.20+.48*(1-Math.abs(facing)));
+    ctx.fillRect(pt[0],pt[1],size,size);
+  }
+}
+function ringGauge(ctx,x,y,r,value,col,width=3) {
+  const start=-Math.PI/2;
+  circle(ctx,x,y,r,lineGreen(.24),true,width);
+  if(value<=0)return;
+  ctx.beginPath();ctx.arc(x,y,r,start,start+TAU*clamp(value,0,1));
+  ctx.lineWidth=width;ctx.strokeStyle=col;ctx.stroke();
+}
+function localSignal(ctx, cam, current, phase) {
+  const {cx,cy,radius:r}=cam;
+  const fresh=!!current.centralPulse,local=current.local;
+  const actual=Number.isFinite(local?.value), span=actual?local.max-local.min:0;
+  const normalized=actual && span>0?clamp((local.value-local.min)/span,0,1):0;
+  const hasLocal=current.central || actual || current.count>0;
+  const predicted=local?.sampled===false||local?.source==='prediction';
+  const pulse=fresh?.64+.36*(1-phase):actual?.45+.45*normalized:hasLocal?.28:0;
+  if(pulse>0) {
+    const size=r*(fresh?.39+.10*phase:actual?.18+.26*normalized:.16);
+    const shade=predicted || local?.kind==='signed' && local.value<0 ? turquoise : mint;
+    glow(ctx,cx,cy,size,[[0,shade(.96)],[.075,shade(.9)],[.22,lineGreen(.70*pulse)],
+      [.48,lineGreen(.33*pulse)],[.81,lineGreen(.10*pulse)],[1,lineGreen(0)]]);
+    if(fresh) {
+      const front=r*(.07+.17*phase);
+      circle(ctx,cx,cy,front,mint(.8-.36*phase),true,r*.012);
+      circle(ctx,cx,cy,front*1.11,lineGreen(.42-.17*phase),true,1);
+    }
+  }
+  circle(ctx,cx,cy,hasLocal?3.7:2,hasLocal?mint(1):lineGreen(.65));
+  circle(ctx,cx,cy,hasLocal?9:5.3,lineGreen(hasLocal?.8:.45),true,hasLocal?1.45:.8);
+  if(local) {
+    const radius=clamp(r*.30,24,72),shade=predicted || local.kind==='signed' && local.value<0 ? turquoise:mint;
+    if(normalized>0) {
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,radius,-Math.PI/2,-Math.PI/2+TAU*normalized);ctx.closePath();
+      ctx.fillStyle=shade(.16+.14*normalized);ctx.fill();
+    }
+    ringGauge(ctx,cx,cy,radius,normalized,shade(.97),Math.max(2,r*.028));
+    for(let i=0;i<24;i++) {
+      const angle=-Math.PI/2+i*TAU/24,v=[Math.cos(angle),Math.sin(angle)];
+      line(ctx,[[cx+v[0]*(radius+6),cy+v[1]*(radius+6)],[cx+v[0]*(radius+9),cy+v[1]*(radius+9)]],lineGreen(.48),1);
+    }
+    if(local.ports?.length) {
+      const barWidth=Math.min(9,r*.064),count=local.ports.length;
+      const left=cx-count*barWidth*.5,hi=Math.max(...local.ports.map(p=>Math.abs(p.value)),1e-12);
+      for(const [i,port] of local.ports.entries()) {
+        const base=cy+radius+23,height=12*clamp(Math.abs(port.value)/hi,0,1);
+        ctx.fillStyle=lineGreen(.26);ctx.fillRect(left+barWidth*i,base-12,barWidth-1,12);
+        ctx.fillStyle=predicted?turquoise(.84):mint(.89);ctx.fillRect(left+barWidth*i,base-height,barWidth-1,height);
+      }
     }
   }
 }
-function readCoordinate(ctx,cam,mark,index) {
-  const {project,cx,cy,radius:r}=cam;
-  const color=index%2?turquoise:mint;
+function readoutMeter(ctx,cam,frame) {
+  const {cx,cy,radius:r}=cam;
+  const w=clamp(r*1.12,96,236),left=cx-w/2,y=cy+r*1.07;
+  if(frame.loads) {
+    // Three fixed dashboard channels, each monitored on the same report scale.
+    const block=w/3,gap=6,table=frame.loads,limit=Math.max(1,...table);
+    ctx.font='11px ui-monospace, monospace';ctx.textBaseline='alphabetic';
+    for(const [i,n] of table.entries()){
+      const x=left+i*block;
+      ctx.fillStyle=sampleColors[i](.68);ctx.fillText('L'+i+' · '+n,x,y);
+      ctx.fillStyle=sampleColors[i](.15);ctx.fillRect(x,y+4,block-gap,2.5);
+      if(n){ctx.fillStyle=sampleColors[i](.93);ctx.fillRect(x,y+4,(block-gap)*n/limit,2.5);}
+    }
+  } else if(frame.slotRegister) {
+    const bw=clamp(r*.14,13,30),gap=5,x0=cx-(bw*3+gap*2)/2,y0=cy+clamp(r*.27,28,64);
+    ctx.font='10px ui-monospace, monospace';ctx.textAlign='center';
+    for(const {acquired,fresh,slot} of frame.slotRegister) {
+      const x=x0+slot*(bw+gap);
+      ctx.fillStyle=lineGreen(fresh?.8:acquired?.31:.06);ctx.fillRect(x, y0,bw,16);
+      ctx.strokeStyle=lineGreen(acquired?.96:.34);ctx.lineWidth=1;ctx.strokeRect(x+.5,y0+.5,bw-1,15);
+      ctx.fillStyle=fresh?'#041a0d':mint(acquired?.94:.38);ctx.fillText(String(slot),x+bw/2,y0+12);
+    }
+    ctx.textAlign='start';
+  } else if(frame.totalReceipts>0) {
+    const width=Math.min(w,frame.totalReceipts*11),cellWidth=width/frame.totalReceipts;
+    for(let i=0;i<frame.totalReceipts;i++) {
+      ctx.fillStyle=i<frame.receiptCount?mint(.85):lineGreen(.18);
+      ctx.fillRect(cx-width/2+i*cellWidth,y,Math.max(1,cellWidth-2),3);
+    }
+  }
+}
+function readCoordinate(ctx,cam,mark,index,phase,retained) {
+  const {project,cx,cy,radius:r}=cam, color=index%2?turquoise:mint;
+  const gain=retained?.65:1;
   if(mark.type==='range') {
     const lo=Math.max(0,mark.bounds[0]),hi=Math.max(0,mark.bounds[1]);
-    circle(ctx,cx,cy,lo*r,color(.55),true,.8);circle(ctx,cx,cy,hi*r,color(.65),true,.8);
-    segmentGrid(ctx,cam,shellGrid,mark.radius,front=>color(front?.34:.11),.8);
+    const radius=mark.radius*r;
+    glow(ctx,cx,cy,radius*1.1,[[0,color(.025*gain)],[.6,color(.055*gain)],[.84,color(.20*gain)],
+      [.90,color(.34*gain)],[.925,color(.47*gain)],[1,color(0)]]);
+    circle(ctx,cx,cy,lo*r,color(.82*gain),true,1.25);circle(ctx,cx,cy,hi*r,color(.88*gain),true,1.25);
+    segmentGrid(ctx,cam,shellGrid,mark.radius,front=>color((front?.46:.18)*gain),1);
     return;
   }
   if(mark.type==='candidate') {
-    const p=project(mark.position), col=mark.arm?turquoise:mint;
-    ctx.setLineDash([2,4]);line(ctx,[[cx,cy],p],col(mark.distinguishing?.46:.27),.9);ctx.setLineDash([]);
-    circle(ctx,p[0],p[1],4,col(.88),true,1.15);
-    if(mark.distinguishing) circle(ctx,p[0],p[1],1.75,col(.86));
+    const p=project(mark.position), col=mark.arm?turquoise:mint, size=Math.max(7,r*.052);
+    ctx.setLineDash([2,4]);line(ctx,[[cx,cy],p],col(mark.distinguishing?.68:.43),1);ctx.setLineDash([]);
+    glow(ctx,p[0],p[1],size*1.5,[[0,col(mark.distinguishing?.8:.48)],[.30,col(.38)],[1,col(0)]]);
+    circle(ctx,p[0],p[1],size*.55,col(.92),true,1.5);
+    if(mark.distinguishing)circle(ctx,p[0],p[1],2.5,col(1));
     return;
   }
   const dir=mark.direction, tangent=unit(cross(dir,Math.abs(dir[1])<.85?[0,1,0]:[1,0,0])), bitangent=cross(dir,tangent);
   function ring(depth,angle) {
-    return angularRing(48,t=>dir.map((v,j)=>depth*(v*Math.cos(angle)+(tangent[j]*Math.cos(t)+bitangent[j]*Math.sin(t))*Math.sin(angle)))).map(v=>project(v));
+    return angularRing(56,t=>dir.map((v,j)=>depth*(v*Math.cos(angle)+(tangent[j]*Math.cos(t)+bitangent[j]*Math.sin(t))*Math.sin(angle)))).map(v=>project(v));
   }
-  const alpha=mark.halfAngle*Math.PI/180;
-  const a=project(dir,mark.radius), lo=project(dir,mark.bounds[0]), hi=project(dir,mark.bounds[1]);
-  const mid=ring(mark.radius,alpha);
-  ctx.beginPath();ctx.moveTo(mid[0][0],mid[0][1]);
-  for(const p of mid)ctx.lineTo(p[0],p[1]);
-  ctx.closePath();ctx.fillStyle=color(.075);ctx.fill();
-  ctx.setLineDash([2,4]);line(ctx,[[cx,cy],a],color(.5),1);ctx.setLineDash([]);
-  line(ctx,mid,color(.72),1.15);
-  for(const radial of mark.bounds)line(ctx,ring(radial,alpha),color(.24),.8);
-  line(ctx,[lo,hi],color(.92),2.2);
-  if(!mark.window || mark.click===1) {
-    glow(ctx,a[0],a[1],12,[[0,color(.85)],[.22,color(.62)],[1,color(0)]]);
-    circle(ctx,a[0],a[1],2.5,color(1));
-  } else circle(ctx,a[0],a[1],3.8,color(mark.click===0?.9:.38),true,1);
+  const alpha=mark.halfAngle*Math.PI/180,a=project(dir,mark.radius),lo=project(dir,mark.bounds[0]),hi=project(dir,mark.bounds[1]);
+  const mid=ring(mark.radius,alpha), outer=ring(mark.bounds[1],alpha), clippedWindow=mark.window && mark.click!==1;
+  // A cone is a bound on bearing, not a connection traced by a particle. The
+  // two closed curves delimit the registered radial interval on that cone.
+  ctx.save();ctx.globalAlpha=gain;
+  for(let i=0;i<outer.length-1;i++) {
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(outer[i][0],outer[i][1]);ctx.lineTo(outer[i+1][0],outer[i+1][1]);ctx.closePath();
+    ctx.fillStyle=color(clippedWindow?.055:.13);ctx.fill();
+  }
+  ctx.beginPath();ctx.moveTo(mid[0][0],mid[0][1]);for(const p of mid)ctx.lineTo(p[0],p[1]);
+  ctx.closePath();ctx.fillStyle=color(clippedWindow?.09:.29);ctx.fill();
+  for(const radial of mark.bounds)line(ctx,ring(radial,alpha),color(.43),1);
+  for(const i of [0,14,28,42])line(ctx,[[cx,cy],outer[i]],color(.35),.85);
+  line(ctx,[[cx,cy],a],color(.6),1.2);line(ctx,mid,color(.94),1.6);line(ctx,[lo,hi],color(.97),3.5);
+  if(!clippedWindow) {
+    const size=r*(mark.window?.235:.133),core=Math.max(3,r*.021);
+    glow(ctx,a[0],a[1],size,[[0,color(1)],[.16,color(.92)],[.42,color(mark.window?.61:.47)],[.75,color(.12)],[1,color(0)]]);
+    circle(ctx,a[0],a[1],core,color(1));
+    if(mark.window)circle(ctx,a[0],a[1],size*(.32+.20*phase),color(.77),true,1.5);
+  } else {
+    circle(ctx,a[0],a[1],Math.max(4,r*.034),color(mark.click===0?.95:.57),true,1.45);
+  }
+  ctx.restore();
 }
 
 export function createVolumeView(canvas) {
@@ -174,7 +281,7 @@ export function createVolumeView(canvas) {
   if(!ctx) throw Error('The observer volume needs a canvas renderer.');
   const offscreen=document.createElement('canvas');
   const grid=offscreen.getContext('2d');
-  let yaw=-.82,pitch=.34,lastScene,lastProgress=0,snapshot='',drawnScene,drawnIndex,drag;
+  let yaw=-.82,pitch=.34,lastScene,lastProgress=0,snapshot='',drawnScene,drawnIndex,drawnPhase,drag;
   function draw(scene,progress=0) {
     if(!scene)return;
     lastScene=scene; lastProgress=progress;
@@ -183,9 +290,13 @@ export function createVolumeView(canvas) {
     const dpr=Math.min(window.devicePixelRatio||1,2),width=Math.round(w*dpr),height=Math.round(h*dpr);
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
     const cam=camera(w,h,yaw,pitch),key=[width,height,yaw,pitch,scene.label].join('/');
-    const index=clamp(Math.floor(progress*(scene.frames.length-1)+1e-8),0,scene.frames.length-1);
-    if(drawnScene===scene && drawnIndex===index && snapshot===key)return;
-    drawnScene=scene; drawnIndex=index;
+    const exact=clamp(progress,0,1)*(scene.frames.length-1),index=clamp(Math.floor(exact+1e-8),0,scene.frames.length-1);
+    const current=scene.frames[index];
+    if(!current)return;
+    const animated=current.centralPulse>0 || current.shells?.length || current.marks?.some(m=>m.window && m.click===1);
+    const phase=animated && index<scene.frames.length-1?Math.floor(clamp(exact-index,0,1)*18)/18:1;
+    if(drawnScene===scene && drawnIndex===index && drawnPhase===phase && snapshot===key)return;
+    drawnScene=scene; drawnIndex=index; drawnPhase=phase;
     ctx.setTransform(dpr,0,0,dpr,0,0);
     if(snapshot!==key){
       offscreen.width=width;offscreen.height=height;grid.setTransform(dpr,0,0,dpr,0,0);
@@ -193,14 +304,11 @@ export function createVolumeView(canvas) {
     }
     ctx.clearRect(0,0,w,h);
     ctx.drawImage(offscreen,0,0,w,h);
-    const current=scene.frames[index];
-    if(!current)return;
-    for(const [i,s] of (current.shells||[]).entries())shell(ctx,cam,s,i===current.shells.length-1);
-    for(const [i,mark] of (current.marks||[]).entries())readCoordinate(ctx,cam,mark,i);
-    const strength=current.central||current.shells?.length?1:.62;
-    glow(ctx,cam.cx,cam.cy,13,[[0,mint(strength)],[.15,mint(.75*strength)],[1,lineGreen(0)]]);
-    circle(ctx,cam.cx,cam.cy,1.9,mint(.96));
-    circle(ctx,cam.cx,cam.cy,5.6,lineGreen(.60),true,.8);
+    const shells=current.shells||[];
+    for(const [i,rec] of shells.entries())shell(ctx,cam,rec,i===shells.length-1,phase,shells[i-1]?.radius);
+    for(const [i,mark] of (current.marks||[]).entries())readCoordinate(ctx,cam,mark,i,phase,current.previousEpoch!=null);
+    localSignal(ctx,cam,current,phase);
+    readoutMeter(ctx,cam,current);
   }
   function down(e) {
     if(e.button!==0||drag)return;

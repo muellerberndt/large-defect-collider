@@ -230,6 +230,28 @@ const records = [
     "rank": 1
   },
   {
+    "id": "resolved-source-motion",
+    "title": "Two sources across five spatial readings",
+    "category": "Holography",
+    "board": "L202",
+    "href": "campaign-volume-pair.html?board=l202&epoch=0&second=1",
+    "suiteFiles": [
+      "volume-pair.json",
+      "volume-pair-routes.json"
+    ],
+    "summary": "Five complete measurements from the central aperture show the ranges and bearings of two prepared sources.",
+    "observations": [
+      "Each frame uses the final received detector records for one acquisition epoch. The screen highlights the native stations that contributed during that acquisition. The first epoch resolves ranges near 2.25 and 7.75 guide units. By the middle epoch the two ranges agree within the measurement resolution, and their angular assignment is ambiguous.",
+      "The final epoch resolves the near and far sources again with their bearings exchanged. The replay displays five measured configurations. It supplies no intermediate particle trajectory."
+    ],
+    "kind": "instrument",
+    "scope": "Completed spatial fits · five acquisition epochs",
+    "screenSpec": {
+      "centerOffset": 1597151118
+    },
+    "playerTimeline": "resolved-epochs"
+  },
+  {
     "id": "two-moving-sources",
     "title": "Resolve two moving sources in a sphere",
     "category": "Holography",

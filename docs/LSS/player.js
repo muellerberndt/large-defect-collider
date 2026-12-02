@@ -3,6 +3,7 @@ import {experiments} from './player-experiments.js';
 import {loadScreenScene,createScreenView} from './player-screen.js';
 import {loadVolumeScene,createVolumeView} from './player-volume.js';
 import {recordedInstruments} from './player-readings.js';
+import {centralReadout} from './player-center-readout.js';
 
 mountHeader('Player');
 const by = id => document.getElementById(id);
@@ -109,6 +110,12 @@ function start() {
   by('play').setAttribute('aria-label','Pause replay');animation=requestAnimationFrame(tick);
 }
 by('play').onclick=()=>playing?stop():start();
+const spatialExample=experiments.find(e=>e.id==='resolved-source-motion');
+by('spatial-replay').href=replayLink(spatialExample.id);
+by('spatial-replay').onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();choose(spatialExample);
+};
 by('timeline').oninput=()=>{stop();progress=Number(by('timeline').value)/1000;paint();};
 new ResizeObserver(()=>paint()).observe(document.querySelector('.views'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lastTime=0;});
@@ -183,6 +190,7 @@ async function open(e){
   screenView.setContext?.(null);
   for(const id of ['zoom-in','zoom-out','zoom-reset'])by(id).disabled=true;
   by('zoom-reset').textContent='1×';
+  by('volume-empty').hidden=true;by('spatial-replay').hidden=true;
   for(const name of ['screen','volume']){const canvas=by(name);canvas.style.visibility='hidden';}
   for(const name of ['screen-reading','volume-reading','screen-meta','volume-meta','stage'])by(name).textContent='';
   by('play').disabled=true;by('timeline').disabled=true;by('timeline').value=0;
@@ -194,16 +202,34 @@ async function open(e){
   try{
     const opts={base:assetBase,signal:own.signal};
     const [s,instrument]=await Promise.all([loadScreenScene(e,opts),readInstrument(e,own.signal)]);
-    const v=await loadVolumeScene(e,{...opts,screen:s});
+    let v=await loadVolumeScene(e,{...opts,screen:s});
     if(controller!==own)return;
+    if(e.playerTimeline==='resolved-epochs'){
+      const readings=new Map();
+      v.frames.forEach((f,index)=>{if(f.complete&&Number.isInteger(f.epoch))readings.set(f.epoch,index);});
+      if(readings.size!==5||v.nativeFrames?.length!==v.frames.length)throw Error('Incomplete paired spatial acquisition.');
+      const indices=[...readings.values()];
+      const nativeFrames=indices.map(i=>{
+        const stations=new Set();
+        for(const [j,frame] of v.frames.entries()){
+          if(frame.epoch===v.frames[i].epoch)for(const offset of v.nativeFrames[j].activeOffsets)stations.add(offset);
+        }
+        return {...v.nativeFrames[i],activeOffsets:[...stations],reading:stations.size+' stations contributed to this acquisition'};
+      });
+      v={...v,label:'Measured positions',frames:indices.map(i=>v.frames[i]),nativeFrames};
+    }
     if(v.nativeFrames?.length){s.frames=v.nativeFrames;s.kind='instrument';}
     if(instrument){
       if(v.nativeFrames?.length)throw Error('Two different acquisition clocks were assigned to this replay.');
       s.frames=instrument.frames;s.instrumentLabel=instrument.label;
+      if(v.label==='No volume reading')v=centralReadout(e,s,instrument)??v;
     }
     screen=s;volume=v;by('screen').style.visibility='visible';by('volume').style.visibility='visible';
     cameraMeta();
-    by('volume-meta').textContent=v.label||'Central journal';
+    const missing=v.label==='No volume reading';
+    by('volume-empty').hidden=!missing;
+    by('spatial-replay').hidden=!(missing || v.localOnly || v.label==='Central gateway receipts');
+    by('volume-meta').textContent=missing?'No central spatial survey':v.label||'Central journal';
     by('volume-meta').title=v.description||'';by('volume').setAttribute('aria-description',v.description||'');
     by('screen').setAttribute('aria-description',s.description||e.scope||'');
     by('status').textContent='';

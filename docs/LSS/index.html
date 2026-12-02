@@ -11,7 +11,8 @@
 <div class="zoom-controls" role="group" aria-label="Screen camera"><button type="button" id="zoom-out" aria-label="Zoom out on the native screen" title="Zoom out" disabled>−</button><button type="button" id="zoom-reset" aria-label="Reset screen camera" title="Reset screen camera" disabled>1×</button><button type="button" id="zoom-in" aria-label="Zoom in on the native screen" title="Zoom in" disabled>+</button></div></section>
 <section class="viewport"><header><span class="view-icon globe-icon" aria-hidden="true"></span><h2>Observer 0</h2><span id="volume-meta" class="pane-meta"></span></header>
 <canvas id="volume" tabindex="0" aria-label="Three-dimensional central observer reconstruction. Drag to rotate."></canvas>
-<div class="readout"><span id="volume-reading"></span></div></section>
+<div class="volume-empty" id="volume-empty" hidden><p>Spatial position was not measured.</p></div>
+<div class="readout volume-readout"><span id="volume-reading"></span><a id="spatial-replay" hidden>Watch two resolved sources</a></div></section>
 </div>
 <footer class="transport"><button id="play" class="play" disabled aria-label="Play replay"><span aria-hidden="true"></span></button>
 <div class="now"><span id="level" class="technical"></span><h3 id="now">Loading replay…</h3></div>
