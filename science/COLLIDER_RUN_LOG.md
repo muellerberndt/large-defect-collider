@@ -2,7 +2,7 @@
 
 The collider measured **the weak pair created at a strict native repair** and **a stationary charged mode inside one native observer**. They have different energies and travel records in the same homogeneous equal-load exchange apparatus. Every figure below comes from a specified simulated preparation and an observer acquisition. Every replay supplies its source, settings and unit convention. [Open the run log](http://ldc.floatingpragma.ai/LSS/campaign.html) · [Download the full per-board register](../docs/LSS/data/collider-run-log.json)
 
-**736,396 completed configurations** spanned 31 experiment suites. Level 202 contributed **667,693**, and Level 13 contributed **68,703**. These are **638,530 matched interventions** and **97,866 other instrument preparations**. The register excludes an additional 80 calorimeter verification controls and all repeat verification runs.
+**736,420 completed configurations** spanned 32 experiment suites. Level 202 contributed **667,709**, and Level 13 contributed **68,711**. These are **638,530 matched interventions** and **97,890 other instrument preparations**. The register excludes an additional 80 calorimeter verification controls and all repeat verification runs.
 
 ## Coverage and counting
 
@@ -30,9 +30,17 @@ The full geometry audit checked both original ranked strict receipts, their reci
 
 An independent replication froze **80 additional sources** before opening their detectors. Four source addresses were drawn at fixed address quantiles from each of five footprint or supplemental categories, each strict orientation and each board. Each source received four preparations. Untreated controls gave **zero** acceptances. A source-only inward swap gave **437,039 / 2,621,440** positive records (16.67%). Operating both ends gave **874,900 / 2,621,440** (33.37%). All 240 accepted branch energy and clock intervals covered three. The terminal survey found the charge inside the accepting cell in **1,311,259 / 1,311,259** acquisitions. Each of the eighty sources is individually replayable from the web run log. [Frozen selection and per-source receipts](../docs/LSS/data/birth-herald-strata.json)
 
+## Does an enclosing survey identify a topological particle?
+
+On six registered charts, prepare the stationary compact charge either in the interior or in a disjoint cell beyond a two-ring shell. Total charge and exchange energy agree. In the Level 202 example all **108 shell ports** and both signs of all **six crossing-current meters** gave zero on every cut in both preparations. The independent regional reader gave **32,768 inside clicks versus zero**. Calibrated outward and inward stocks on the actual cut seam gave opposite current records. The compact-eigenvector argument extends the equal passive shell probabilities to every free exposure. These specific enclosure readings cannot certify that the charge they surround is present. Identifying it as a topological particle would need a distinguishing enclosing observable and evidence connecting its reading to the same tag under motion. [Native shell readings](../docs/LSS/data/compact-enclosure.json) · [Replay the enclosure](http://ldc.floatingpragma.ai/LSS/campaign-enclosure.html?board=l202&id=4293383343)
+
 ## Receiving the original excitation
 
 On Level 202, three authenticated native gateways carry the rank-43 source at 1597151114 to Observer 0 at 1597151118. The source's journal can travel those three hops while the receiver reads zero local charge. A controlled transfer of the original compact material code used 126 native full swaps, including 18 intercell crossings. Observer 0 then measured **3.00635** exchange units and **8,192 / 8,192** successful reunions with the untouched reference. Reading the logical mode en route gave 4,116 reunions. An independently supplied replacement gave 2,086. On Level 13 the complete route requires eight hops. One of 336 individual finite-sample energy intervals missed its exact prediction. All 180,224 full original-stock reference comparisons passed. [Original-stock experiment](COMPACT_CUSTODY.md) · [Replay on Level 202](http://ldc.floatingpragma.ai/LSS/campaign-custody.html?trial=l202-observer0-custody-both-6)
+
+## Optical scattering and recoil controls
+
+The optical guide launched one quantum onto the commissioned native wiring in **540** settings. In the selected Level 202 target and idle comparison, changing the target phase word lowered witness click probability by **4.69 percentage points**. Parking the target reader prevented every target click. A separate calibrated recoil apparatus used independent incident and outgoing optical energies, impulse and stopping-weight readings. It resolved 312 of 540 reference configurations. The reference-target readings and the forming-pair phase/current readings carry distinct units and recruitment protocols. [Target probe](http://ldc.floatingpragma.ai/LSS/campaign-probes.html?trial=l202-4293383343-beam-2_0_3_0) · [Recoil control](http://ldc.floatingpragma.ai/LSS/campaign-probes.html?trial=l202-4293383343-recoil-1_0.4_excite_0.00001)
 
 ## Binding, release and matter
 

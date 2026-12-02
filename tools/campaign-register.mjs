@@ -33,6 +33,7 @@ const suites = [
   ['birth-herald-strata', 'Independent conversions across eighty catalogue sources', group, ordinary, 'tools/birth-herald-strata.mjs'],
   ['birth-herald', 'Convert a strict birth into a measured stationary charge', group, d => countBy(d.runs, r=>r.board), 'tools/birth-herald.mjs'],
   ['birth-recoil', 'Opposed phase impulses at a strict forming seam', group, ordinary, 'tools/birth-recoil.mjs'],
+  ['compact-enclosure', 'Test whether a passive enclosing survey locates the charge', group, d => countBy(d.runs, r=>r.board), 'science/compact_enclosure.py'],
   ['compact-recoil', 'Phase gradients on two neighbouring compact modes', group, d => countBy(d.runs, r=>r.board), 'science/compact_recoil.py'],
   ['compact-custody', 'Transfer an original compact excitation or its receipt', group, ordinary, 'tools/custody-campaign.mjs'],
   ['compact-mouth-readings', 'Native gateway tomography', group, d => countBy(d.runs, r => r.board), 'science/compact_mouth_readings.py'],

@@ -56,17 +56,17 @@
     }
   },
   "instrument_trials": {
-    "configurations": 97866,
+    "configurations": 97890,
     "by_board": {
-      "l13": 23780,
-      "l202": 74086
+      "l13": 23788,
+      "l202": 74102
     }
   },
   "all_completed": {
-    "configurations": 736396,
+    "configurations": 736420,
     "by_board": {
-      "l13": 68703,
-      "l202": 667693
+      "l13": 68711,
+      "l202": 667709
     }
   },
   "chamber": {
@@ -282,6 +282,18 @@
       "file": "birth-recoil.json",
       "sha256": "a845b44f731aefbd7d8e26630e02b78d10ee895137a62e8f44db5878c9d55516",
       "producer": "tools/birth-recoil.mjs"
+    },
+    {
+      "name": "Test whether a passive enclosing survey locates the charge",
+      "category": "Instrument preparation",
+      "configurations": 24,
+      "by_board": {
+        "l13": 8,
+        "l202": 16
+      },
+      "file": "compact-enclosure.json",
+      "sha256": "769ccf38ce0630ded18beb5a7de03f093ba3298ea836465a172813405054a2ab",
+      "producer": "science/compact_enclosure.py"
     },
     {
       "name": "Phase gradients on two neighbouring compact modes",
