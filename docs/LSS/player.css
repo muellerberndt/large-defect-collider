@@ -27,6 +27,8 @@ h1{font-size:clamp(1.8rem,3.2vw,3.25rem);font-weight:540;letter-spacing:-.055em;
 .results [aria-selected=true],.results [role=option]:hover{background:#18281c;border-left-color:var(--green)}
 .results strong,.results small{display:block}.results strong{font-size:.9rem;font-weight:600}.results small,.empty{font:.75rem/1.6 var(--mono);color:var(--soft)}.empty{padding:.8rem}
 .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,1.25vw,1.5rem)}
+.views[data-record-only]{grid-template-columns:minmax(0,1fr)}
+.views[data-record-only] > .viewport:first-child,.views[data-record-only] .view-switch,.views[data-record-only] #volume-meta{display:none}
 .viewport{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:radial-gradient(ellipse at 50% 58%,#0b180f,#050b07 69%);height:clamp(390px,calc(100svh - 260px),960px)}
 .viewport header{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:.55rem;padding:1rem 1.2rem;z-index:1;pointer-events:none;background:linear-gradient(#070e0bfa,#070e0b80,transparent)}
 .viewport h2{font:500 .88rem var(--mono);color:#daefdf}.pane-meta{margin-left:auto;font:.75rem var(--mono);color:#95b39d;text-align:right}

@@ -1,4 +1,5 @@
-import {experiments as playerExperiments} from './player-experiments.js';
+import {experiments as playerExperiments,runExperiment} from './player-experiments.js';
+import {dataDirectory} from './asset-directory.js';
 import {loadKernel} from './electric-kernel.js';
 import {observe,runs,release,supplementaryRuns} from './electric-archive.js';
 import {materialTerms,ElectricField,rational,showFraction} from './electric-field.js';
@@ -117,9 +118,11 @@ async function selectExperiment(id){
   byId('experiment-result').hidden=true;
   byId('experiment-status').textContent='Running the replay…';
   try{
-    const [run,kernel]=await Promise.all([spec.load(),loadKernel()]);
+    const kernel=await loadKernel();
     if(generation!==loadNumber)return;
-    stages=run(kernel);
+    const loaded=await runExperiment(spec,kernel,{base:dataDirectory(query.get('dataBase'))});
+    if(generation!==loadNumber)return;
+    stages=loaded;
     showStep(0);
     byId('experiment-result').hidden=false;
     byId('experiment-status').textContent='';

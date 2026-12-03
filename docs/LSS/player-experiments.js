@@ -1,21 +1,30 @@
+import {openWaveStudies} from './openwave-row-evidence.js';
 const records='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/';
 export const experiments=[
-  {id:'row-9',label:'Row 9 · Neutral daughter from a material repair',title:'Neutral daughter from a material repair',
-   category:'Matter production',board:'L202',cut:'row9',record:'row_09/README.md',
-   summary:'Compare a witnessed occupied neutral daughter with a vacant receiver, an ordinary quiet service and a booked transfer.',
-   scope:'The Level 2 birth was measured in the settlement. The onward comparisons use fresh preparations on Level 202 wiring.',
-   load:async()=>(await import('./row-09-experiment.js')).runRow9},
-  {id:'row-30',label:'Row 30 · Matter phase after release',title:'Matter phase after release',
-   category:'Material phase',board:'L202',cut:'face',record:'row_30/README.md',
-   summary:'Compare the complete field after translation, free evolution and reversal on the same six-station face.',
-   scope:'The phase values are predictions for a commissioned coherent analyzer. The simulator independently reads the terminal electric field.',
-   load:async()=>(await import('./row-30-experiment.js')).runRow30},
+  {id:'row-9',label:'Row 9 · Follow the daughter in the Level 202 archive',title:'Follow the daughter in the Level 202 archive',
+   category:'Decay records',board:'L202',cut:'row9',archive:true,record:'row_09/SHARD_RECEIVER.md',
+   summary:'Read the original birth, the receiver load and the order of contacts. Compare the named event with the other complete births in the cut.',
+   scope:'The archived signed charge and load identify the products. Assigning an energy to the neutral product requires an independent energy reading.',
+   load:async()=>(await import('./row-09-shard.js')).runRow9Shard},
+  {id:'row-30',label:'Row 30 · Test the matter-wave preparation at birth',title:'Test the matter-wave preparation at birth',
+   category:'Matter-wave preparation',board:'L202',cut:'face',archive:true,record:'row_30/SHARD_DIMER_GUARD.md',
+   summary:'Follow the two births on the archived face and test whether their material records preserve the dimer orientation used in the dispersion proof.',
+   scope:'The sharp archive records establish which loads survived repair. Fresh comparisons test the same detector on known preparations.',
+   load:async()=>(await import('./row-30-shard.js')).runRow30Shard},
   {id:'field-tag',label:'Field tag · Neutral, vacant and charged receivers',title:'Neutral, vacant and charged receivers',
    category:'Electric field tag',board:'L202',cut:'face',record:'row_30/FIELD_TAG_CONTROL.md',
    summary:'Read the distant electric seam in three preparations through six face steps.',
    scope:'The engine compares material and flux on a registered native face. No distance or flight time is assigned to a step.',
    load:async()=>(await import('./field-tag-experiment.js')).runFieldTag},
-].map(e=>({...e,receiptURL:records+e.record}));
+].map(e=>({...e,receiptURL:records+e.record})).concat(openWaveStudies);
+
+export async function runExperiment(spec,kernel,options) {
+  const run=await spec.load();
+  if(spec.evidence)return run(kernel,options);
+  if(!spec.archive)return run(kernel);
+  const camera=options.camera??await (await import('./player-camera.js')).loadCamera(spec.cut,options);
+  return run(kernel,{camera});
+}
 
 export const setups=[
   {id:'central-journal',title:'The first records on Level 202',board:'L202',category:'Settled journal',cut:'journal',

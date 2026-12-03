@@ -609,17 +609,19 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
     if(selectedTrack===track)return;
     selectedTrack=track;lastFrame=null;draw(scene,progress);onTrack?.(track);
   }
-  function focusTrack(track){
-    if(!scene?.repairSurvey?.tracks.includes(track))return false;
+  function focusOffsets(offsets){
     const cells=rawContext?.cells??scene.cells;
-    const a=cells.find(n=>n.offset===track.birth.a),b=cells.find(n=>n.offset===track.birth.b);
-    if(!a||!b)return false;
-    const midpoint=[(a.tangent[0]+b.tangent[0])/2,(a.tangent[1]+b.tangent[1])/2];
+    const selected=cells.filter(c=>offsets.includes(c.offset));
+    if(!selected.length)return false;
+    const midpoint=[0,1].map(axis=>selected.reduce((sum,c)=>sum+c.tangent[axis],0)/selected.length);
     const previous=zoom;zoom=1;render=null;
     keepAnchor(midpoint,{x:canvas.clientWidth*.5,y:canvas.clientHeight*.5});
     repaint();
     if(previous!==zoom)onZoom?.(zoom);
     return true;
+  }
+  function focusTrack(track){
+    return scene?.repairSurvey?.tracks.includes(track)&&focusOffsets([track.birth.a,track.birth.b]);
   }
   function tooltip(client){
     if(!render || !lastFrame)return;
@@ -681,7 +683,7 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
       e.preventDefault();if(e.key==='Home')resetCamera();else setZoom(zoom*(e.key==='-'?1/1.25:1.25));
     }
   });
-  return {draw,setContext,setZoom,setTrack,focusTrack,getZoom:()=>zoom,resetCamera,destroy(){
+  return {draw,setContext,setZoom,setTrack,focusTrack,focusOffsets,getZoom:()=>zoom,resetCamera,destroy(){
     cancelAnimationFrame(redraw);resize.disconnect();handlers.abort();pointers.clear();
     render=null;mesh=null;scene=null;context=null;rawContext=null;
   }};

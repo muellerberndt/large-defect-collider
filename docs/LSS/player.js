@@ -1,5 +1,5 @@
 import {assetBase,element,mountHeader,localLink,level,searchMatches} from './player-shell.js';
-import {experiments,setups} from './player-experiments.js';
+import {experiments,runExperiment,setups} from './player-experiments.js';
 import {loadCamera,fitCamera,catalogueCamera,arrivals,repairs} from './player-camera.js';
 import {loadKernel} from './electric-kernel.js';
 import {createScreenView} from './player-screen.js';
@@ -13,8 +13,9 @@ const by=id=>document.getElementById(id);
 const choices=[...experiments,...setups];
 const number=new Intl.NumberFormat('en-US');
 const recordsURL=new URL('level202-r3000/manifest.json',archiveRoot).href;
-let screen,volume,current,job,study,pointer,wide,track,birthScreen,birthWide,drawnScreen,progress=0,playing=false,last=0,loop,visible,view='volume';
+let screen,volume,current,job,study,pointer,wide,track,drawnScreen,progress=0,playing=false,last=0,loop,visible,view='volume';
 let matches=[],selected=-1,duration=16000;
+let framedStage,framedCenter;
 const screenView=createScreenView(by('screen'),{onZoom:cameraChanged,onViewport:v=>{visible=v.cells;cameraMeta();},onTrack:selectTrack});
 const volumeView=createVolumeView(by('volume'));
 const stateView=createObserverStateView(by('observer-state'),{onSettings:resetPointer,onFresh:resetPointer,onPerspective:paint,
@@ -28,7 +29,7 @@ function uri(item){
 function cameraMeta(){
   if(!screen)return;
   by('screen-meta').textContent=number.format(visible??screen.cells.length)+' observers in view';
-  by('screen-meta').dataset.help=number.format((birthScreen&&progress===0?birthWide:wide)?.cells.length??screen.cells.length)+' native observers and '+number.format((birthScreen&&progress===0?birthWide:wide)?.gateways.length??screen.gateways.length)+' reciprocal gateways available in this cut.'+(wide?.clippedOwners?' '+number.format(wide.clippedOwners)+' neighboring sites outside the certified reporting core are omitted.':'');
+  by('screen-meta').dataset.help=number.format(wide?.cells.length??screen.cells.length)+' native observers and '+number.format(wide?.gateways.length??screen.gateways.length)+' reciprocal gateways available in this cut.'+(wide?.clippedOwners?' '+number.format(wide.clippedOwners)+' neighboring sites outside the certified reporting core are omitted.':'');
 }
 function cameraChanged(zoom){
   by('zoom-reset').textContent=(zoom>=1?Number(zoom.toFixed(1)):Number(zoom.toFixed(2)))+'×';
@@ -54,16 +55,20 @@ function stepTo(i){
 }
 function paint(){
   if(!screen||!volume)return;
-  const index=Math.floor(progress*(screen.frames.length-1)+1e-8),f=birthScreen&&index===0?birthScreen.frames[0]:screen.frames[index];
-  const level2=birthScreen&&index===0;
-  const shown=level2?birthScreen:screen;
-  if(drawnScreen!==shown){
-    screenView.setContext(null);screenView.draw(shown,level2?0:progress);
-    const context=level2?birthWide:wide;
-    if(context&&context.cells.length>shown.cells.length)screenView.setContext(context);
-    drawnScreen=shown;
-  }else screenView.draw(shown,level2?0:progress);
-  if(current?.id==='row-9')by('level').textContent=(level2?'Level 2':'Level 202')+' / '+current.category;
+  const index=Math.floor(progress*(screen.frames.length-1)+1e-8),f=screen.frames[index];
+  if(!current?.evidence&&drawnScreen!==screen){
+    screenView.setContext(null);screenView.draw(screen,progress);
+    if(wide&&wide.cells.length>screen.cells.length)screenView.setContext(wide);
+    drawnScreen=screen;
+  }else if(!current?.evidence)screenView.draw(screen,progress);
+  if(current?.archive&&f!==framedStage){
+    framedStage=f;
+    const offsets=f.activeOffsets??[];
+    const first=offsets[0];
+    const target=first!=null&&!screen.cells.some(c=>c.offset===first)?first:screen.center;
+    if(framedCenter!=null&&framedCenter!==target)screenView.focusOffsets(target===screen.center?[screen.center]:offsets);
+    framedCenter=target;
+  }
   if(view==='volume')volumeView.draw(volume,progress);
   if(study)studyView.draw(index);
   if(pointer)stateView.draw(index);
@@ -142,42 +147,41 @@ function fromURL(){
   return setups[0];
 }
 function studyFrames(e,stages){
-  const face=[1597173462,1597173417,1597173422,1597173410,1597173457,1597173468], birth=[1597173463,1597173462];
-  const r9=[1569394661,1569394682,1569394663],receiver=[1597173419,1597173417];
+  const birth=[1597173463,1597173462],receiver=[1597173419,1597173417];
   return stages.map((s,index)=>{
-    let holders;
-    if(e.id==='row-9')holders=index===0||index===4?[]:r9;
-    else if(e.id==='row-30')holders=index===0?[...birth,1597173460,1597173461,1597173416]:face;
-    else holders=index===0?[...birth,...receiver]:receiver;
-    return {label:s.title,reading:e.id==='row-9'&&index===0?'Measured Level 2 birth · Level 202 wiring prepared for the next stage':s.rows[0].join(' · '),
+    if(e.archive||e.evidence)return {label:s.title,reading:s.rows[0].join(' · '),activeOffsets:s.activeOffsets??[],events:s.events??[]};
+    const holders=index===0?[...birth,...receiver]:receiver;
+    return {label:s.title,reading:s.rows[0].join(' · '),
       activeOffsets:holders,events:[],observerTags:holders.length===2?holders.map((offset,i)=>({offset,key:i?'B':'A',label:i?'B':'A'})):[]};
   });
 }
 async function open(e){
   job?.abort();const own=job=new AbortController();const signal=own.signal;
-  stop();screen=volume=pointer=study=track=wide=birthScreen=birthWide=drawnScreen=null;progress=0;visible=null;screenView.setContext(null);
+  stop();screen=volume=pointer=study=track=wide=drawnScreen=null;progress=0;visible=null;screenView.setContext(null);
+  framedStage=framedCenter=null;
   by('track-tools').hidden=true;by('track-reading').hidden=true;by('track-record').hidden=true;by('track-example').hidden=true;by('related-replays').replaceChildren();
   by('field-tag').hidden=true;by('volume-empty').hidden=true;by('opening-replay').hidden=true;by('spatial-replay').hidden=true;
   for(const name of ['play','timeline','zoom-in','zoom-out','zoom-reset'])by(name).disabled=true;
   for(const name of ['screen','volume'])by(name).style.visibility='hidden';
   for(const name of ['screen-reading','volume-reading','screen-meta','volume-meta','stage'])by(name).textContent='';
   stateView.start(null);studyView.start(null);by('notes').hidden=!e;current=e;
+  document.querySelector('.views').toggleAttribute('data-record-only',!!e?.evidence);
   if(!e){by('now').textContent='Unknown experiment';by('status').textContent='Use the finder to open an experiment or setup.';return;}
   if(e.href){location.replace(uri(e));return;}
   const query=new URLSearchParams(location.search),wideOpening=query.get('wide')==='1';
   const wantedZoom=Number(query.get('zoom')??1);
-  by('now').textContent=e.title;by('now').dataset.help=e.summary;by('level').textContent=level(e.board)+' / '+e.category;
+  by('now').textContent=e.title;by('now').dataset.help=e.summary;by('level').textContent=[level(e.board),e.category].filter(Boolean).join(' / ');
   by('notes').href=e.id==='custom-record'?localLink('catalogue.html',Object.fromEntries(query)):
     experiments.includes(e)?localLink('journal.html')+'#'+e.id:e.id===pointerId?localLink('observer-volume.html'):recordsURL;
-  by('status').textContent='Reading native records…';changeView(query.get('view')??(e.id===pointerId||experiments.includes(e)?'state':'volume'));
+  by('status').textContent='Reading records…';changeView(e.evidence?'state':query.get('view')??(e.id===pointerId||experiments.includes(e)?'state':'volume'));
   try{
     const opts={base:assetBase,signal};
-    const registeredRecord=e.id==='custom-record'&&query.has('run');
-    const all=registeredRecord?await (await import('./player-archive-camera.js')).archiveCamera(query.get('run'),query.get('station')??query.get('source'),{
+    const registeredRecord=e.id==='custom-record'&&query.has('run')&&(query.has('station')||query.has('source'));
+    const all=e.evidence?null:registeredRecord?await (await import('./player-archive-camera.js')).archiveCamera(query.get('run'),query.get('station')??query.get('source'),{
       signal,row:query.get('row'),partner:query.get('partner'),radius:wideOpening?82:6}):
       e.id==='custom-record'?await catalogueCamera(query,opts):await loadCamera(e.cut,opts);
     if(signal.aborted)return;
-    const s=fitCamera(all,wideOpening?82:6);
+    const s=all?fitCamera(all,wideOpening?82:6):{cells:[],gateways:[]};
     let v={label:'No volume reading',description:'This preparation does not supply measured physical range and bearing at Observer 0.',frames:[{label:'',reading:'',marks:[]}]};
     if(e.id==='central-journal'||e.id==='native-repairs'){
       const source=e.id==='central-journal'?arrivals(s):repairs(s);
@@ -202,32 +206,22 @@ async function open(e){
       }else{s.frames=[{label:'Catalogue origin',reading:e.summary,activeOffsets:[s.center],events:[]}];s.kind='instrument';}
       const dest=element('a','Inspect native record');dest.href=localLink('native-inspection.html',Object.fromEntries(query));by('related-replays').append(dest);
     }else{
-      const [run,kernel]=await Promise.all([e.load(),loadKernel()]);if(signal.aborted)return;
-      const stages=run(kernel);
-      if(e.id==='row-9'){
-        const measured=await loadCamera('birth-level2',opts);if(signal.aborted)return;
-        birthWide=measured;birthScreen=fitCamera(measured,3);
-        const gate=birthScreen.gateways.find(g=>g.a===122&&g.b===125&&g.strict);
-        const home=birthScreen.cells.find(c=>c.offset===122);
-        if(!gate||gate.outward!==3||home.electric[5]!==-3||home.electric[6]!==0)throw Error('The Level 2 birth disagrees with its settled electric record.');
-        birthScreen.frames=[{label:stages[0].title,reading:'122 → 125 · opposite outward flux changes +3 / −3 thirds of e',
-          activeOffsets:[122,123,125],events:[gate],observerTags:[{key:'A',label:'A',offset:122},{key:'B',label:'B',offset:125}]}];
-      }
-      const sd={journal:e.id,status:'Electric seam replay',scope:e.scope,receiptURL:e.receiptURL,
+      const stages=await runExperiment(e,await loadKernel(),{...opts,camera:all});if(signal.aborted)return;
+      const sd={journal:e.id,status:e.evidence?'Observer measurement record':e.archive?'Level 202 archive and detector controls':'Electric seam replay',scope:e.scope,receiptURL:e.receiptURL,
         frames:stages.map(s=>({title:s.title,caption:s.description,phase:e.category,rows:s.rows.map(([label,value])=>({label,value}))}))};
       study=sd;studyView.start(sd);by('state-unavailable').hidden=true;
       s.frames=studyFrames(e,stages);s.kind='instrument';
-      for(const related of experiments.filter(other=>other!==e))addRelated(related);
+      for(const related of experiments.filter(other=>other!==e&&!other.evidence&&!e.evidence))addRelated(related);
     }
     screen=s;volume=v;wide=all;by('screen').style.visibility='visible';by('volume').style.visibility='visible';
     by('volume-meta').textContent=v.label==='No volume reading'?'Range and bearing unmeasured':v.label;
     by('volume-meta').dataset.help=v.description;by('volume-empty').hidden=v.label!=='No volume reading';
     by('track-tools').hidden=by('track-example').hidden&&!by('related-replays').children.length;
     by('status').textContent='';by('play').disabled=by('timeline').disabled=s.frames.length<2;
-    for(const id of ['zoom-reset','zoom-in','zoom-out'])by(id).disabled=false;
+    for(const id of ['zoom-reset','zoom-in','zoom-out'])by(id).disabled=!!e.evidence;
     duration=Math.min(60000,Math.max(9500,s.frames.length*900));
     paint();
-    screenView.resetCamera();if(Number.isFinite(wantedZoom)&&wantedZoom>0)screenView.setZoom(wantedZoom);cameraChanged(screenView.getZoom());paint();
+    if(!e.evidence){screenView.resetCamera();if(Number.isFinite(wantedZoom)&&wantedZoom>0)screenView.setZoom(wantedZoom);cameraChanged(screenView.getZoom());}paint();
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&s.frames.length>1&&e.id!==pointerId)start();
   }catch(error){
     if(signal.aborted)return;by('status').textContent=error.message+' ';
