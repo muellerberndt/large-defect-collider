@@ -37,17 +37,20 @@ byId('archive').addEventListener('submit',async event=>{
 for(const id of ['left','right'])stockNames.forEach((name,i)=>byId(id).append(option(i,name)));
 byId('left').value=6;
 let law;
+function loadKernel(){
+  law??=fetch(new URL('./engine/lss.wasm',import.meta.url)).then(async r=>{
+    if(!r.ok)throw new Error('Collider engine unavailable.');
+    const {instance}=await WebAssembly.instantiate(await r.arrayBuffer());
+    if(instance.exports.electric_abi_version()!==1)throw new Error('Collider engine version mismatch.');
+    return instance.exports;
+  }).catch(e=>{law=undefined;throw e;});
+  return law;
+}
 async function terms(){
   const body=byId('terms');
   body.replaceChildren();
   try{
-    law??=fetch(new URL('./engine/lss.wasm',import.meta.url)).then(async r=>{
-      if(!r.ok)throw new Error('Collider engine unavailable.');
-      const {instance}=await WebAssembly.instantiate(await r.arrayBuffer());
-      if(instance.exports.electric_abi_version()!==1)throw new Error('Collider engine version mismatch.');
-      return instance.exports;
-    }).catch(e=>{law=undefined;throw e;});
-    const kernel=await law;
+    const kernel=await loadKernel();
     const l=Number(byId('left').value),r=Number(byId('right').value),op=byId('operation').value;
     const initial=byId('initial').value.trim();
     if(!/^-?\d+(\/\d+)?$/.test(initial))throw new Error('Use an integer or fraction for the incoming flux.');
@@ -66,3 +69,87 @@ async function terms(){
 }
 byId('local').addEventListener('submit',event=>{event.preventDefault();terms();});
 terms();
+
+const recordBase='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/';
+const experiments=new Map([
+  ['row-9',{label:'Row 9 · Neutral daughter from a material repair',record:'row_09/README.md',
+    load:async()=>(await import('./row-09-experiment.js')).runRow9}],
+  ['row-30',{label:'Row 30 · Matter phase after release',record:'row_30/README.md',
+    load:async()=>(await import('./row-30-experiment.js')).runRow30}],
+  ['field-tag',{label:'Field tag · Neutral, vacant and charged receivers',record:'row_30/FIELD_TAG_CONTROL.md',
+    load:async()=>(await import('./field-tag-experiment.js')).runFieldTag}],
+]);
+const experimentSelect=byId('experiment');
+for(const [id,experiment] of experiments)experimentSelect.append(option(id,experiment.label));
+const play=byId('stage-play');
+let stages=[],step=0,timer=null,loadNumber=0;
+
+function stopPlaying(){
+  clearInterval(timer);
+  timer=null;
+  play.textContent='Play';
+}
+
+function showStep(index){
+  step=index;
+  const current=stages[step];
+  byId('stage-title').textContent=current.title;
+  byId('stage-description').textContent=current.description;
+  const rows=current.rows.map(([label,value])=>{
+    const row=document.createElement('tr');
+    const name=document.createElement('th');
+    name.scope='row';
+    name.textContent=label;
+    row.append(name);
+    cells(row,[value]);
+    return row;
+  });
+  byId('stage-readings').replaceChildren(...rows);
+  const last=index===stages.length-1;
+  if(last)stopPlaying();
+  byId('stage-number').textContent=`Step ${index+1} of ${stages.length}`;
+  byId('stage-back').disabled=index===0;
+  byId('stage-reset').disabled=index===0 && timer===null;
+  byId('stage-next').disabled=last;
+  play.disabled=last;
+}
+
+async function selectExperiment(id){
+  stopPlaying();
+  const generation=++loadNumber;
+  const spec=experiments.get(id)??experiments.get('row-9');
+  experimentSelect.value=experiments.has(id)?id:'row-9';
+  byId('experiment-method').href=recordBase+spec.record;
+  byId('experiment-result').hidden=true;
+  byId('experiment-status').textContent='Running the replay…';
+  try{
+    const [run,kernel]=await Promise.all([spec.load(),loadKernel()]);
+    if(generation!==loadNumber)return;
+    stages=run(kernel);
+    showStep(0);
+    byId('experiment-result').hidden=false;
+    byId('experiment-status').textContent='';
+  }catch(err){
+    if(generation===loadNumber)byId('experiment-status').textContent='Replay unavailable. '+err.message;
+  }
+}
+
+experimentSelect.addEventListener('change',()=>{
+  const url=new URL(window.location.href);
+  url.searchParams.set('experiment',experimentSelect.value);
+  url.hash='experiment-player';
+  history.pushState(null,'',url);
+  selectExperiment(experimentSelect.value);
+});
+const selectFromUrl=()=>selectExperiment(new URL(window.location.href).searchParams.get('experiment'));
+window.addEventListener('popstate',selectFromUrl);
+byId('stage-back').addEventListener('click',()=>{stopPlaying();showStep(step-1);});
+byId('stage-next').addEventListener('click',()=>{stopPlaying();showStep(step+1);});
+byId('stage-reset').addEventListener('click',()=>{stopPlaying();showStep(0);});
+play.addEventListener('click',()=>{
+  if(timer!==null){stopPlaying();showStep(step);return;}
+  play.textContent='Pause';
+  byId('stage-reset').disabled=false;
+  timer=setInterval(()=>showStep(step+1),2800);
+});
+selectFromUrl();
