@@ -12,7 +12,7 @@
       "signed_discovery_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r2582-defect-catalogue/discovery.json",
       "signed_assay_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r2582-defect-catalogue/assays/lepton-triple.json",
       "verification_url": "https://ldc.floatingpragma.ai/LSS/data/excitations/level202-r2582-verification.json",
-      "verification_sha256": "0281a5aa91e25e52ba036a171eaa106a8178e53c0645011b592a70035c971274"
+      "verification_sha256": "dc4742c4b3eb5dd48870ea05b70458dd2635e19159a5f0a381bb349996b02223"
     },
     "level202-r3000": {
       "measurement_file": "LSS/data/excitations/level202-r3000.json",
@@ -22,7 +22,7 @@
       "signed_discovery_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r3000-defect-catalogue/discovery.json",
       "signed_assay_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r3000-defect-catalogue/assays/lepton-triple.json",
       "verification_url": "https://ldc.floatingpragma.ai/LSS/data/excitations/level202-r3000-verification.json",
-      "verification_sha256": "c4b350e631b52c6422b34980dfff8fd7dd6b85570ed083ee1ffb644e875d2779"
+      "verification_sha256": "11cdc9e2ca38ab5de021ae6acdad5125da4b63206141d52a6475315378f79bda"
     },
     "level202-r7904": {
       "measurement_file": "LSS/data/excitations/level202-r7904.json",
@@ -32,7 +32,7 @@
       "signed_assay_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r7904-defect-catalogue/assays/lepton-triple.json",
       "measurement_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
       "verification_url": "https://ldc.floatingpragma.ai/LSS/data/excitations/level202-r7904-verification.json",
-      "verification_sha256": "c379c326f7150cb2bc8e9249dc3cee074750dfb0f6ebbdb587a3cf9f0fe575e8"
+      "verification_sha256": "213d395fc8a5ef978b701e6caf31f4fd7ede09314052cfe3be3d3b93029a1a21"
     }
   },
   "studies": {
