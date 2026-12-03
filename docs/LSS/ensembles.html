@@ -1,15 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gas &amp; plasma · Large Defect Collider</title><link rel="stylesheet" href="../atlas-theme.css"><link rel="stylesheet" href="screen-lab.css"><link rel="stylesheet" href="ensembles.css">
-<script src="static-catalogue.js" defer></script><script src="ensembles.js" type="module"></script></head>
-<body class="atlas-page lab-page"><main><header class="atlas-masthead"><a href="./">Pragma Research · Large Defect Collider</a><a href="../reciprocal-seam-particle-catalogue.html">Excitation catalogue</a></header>
-<header class="lab-heading"><h1>Gas &amp; plasma</h1><p>Prepare two clouds on the same native screen. Compare their motion through the same reciprocal gates under the same seeded sequence of proposals.</p></header>
-<nav class="lab-tabs" aria-label="Lab views"><a href="./">Screen replay</a><a href="propagation.html">Defect propagation</a><a href="./#collisions">Collision bench</a><a href="ensembles.html" aria-current="page">Gas &amp; plasma</a></nav>
-<form class="controls" id="prepare"><label>Native patch<select name="board"><option value="l202">Level 202</option><option value="l13">Level 13</option></select></label>
-<label>Preparation seed<input name="seed" type="number" min="0" max="2147483647" value="87" required></label>
-<label>Pairs<input name="pairs" type="number" min="1" max="54" value="8" required></label><button type="submit">Prepare</button>
-<button type="button" id="run" class="primary" disabled>Run</button><button type="button" id="once" disabled>Step one sweep</button></form>
-<div class="ensemble-head"><output id="status" role="status">Loading the native patch…</output><strong id="frame"></strong></div>
-<section class="ensemble-pair" aria-label="Matched preparations"><article><header><h2>Exclusion gas</h2><span>Neutral carriers</span></header><canvas id="gas" aria-label="Occupied stations of the exclusion gas"></canvas></article>
-<article><header><h2>Two-charge plasma</h2><span>Positive + · Negative −</span></header><canvas id="plasma" aria-label="Charged carriers of the graph plasma"></canvas></article></section>
-<table class="ensemble-readings"><caption>Observer readings after the same number of proposals</caption><thead><tr><th>Reading</th><th>Gas</th><th>Plasma</th></tr></thead><tbody id="readings"></tbody></table>
-<details><summary>Simulation rules and units</summary><p>Each sweep proposes one uniformly sampled directed native bond per carrier. A hard-core occupancy rule admits at most one carrier per station. An empty source idles and an occupied target blocks the hop. The gas accepts every admissible hop. Both experiments begin with the same occupied stations.</p><p>The plasma starts with equal positive and negative populations. It solves a discrete Poisson equation on this finite native patch with zero exterior flux. A Metropolis test at dimensionless inverse temperature one accepts or rejects each eligible hop from its change in electrostatic energy. The Poisson residual measures numerical agreement between the graph field and the source charges. These are specified comparison models on archived wiring.</p></details></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Large Defect Collider</title>
+<link rel="canonical" href="https://ldc.floatingpragma.ai/ensembles.html">
+<script defer src="legacy-page.js"></script>
+</head><body><main>
+<p><a id="legacy-page-link" href="../ensembles.html">Open the Large Defect Collider</a></p>
+</main></body></html>

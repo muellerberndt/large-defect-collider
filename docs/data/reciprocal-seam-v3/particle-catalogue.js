@@ -412,13 +412,13 @@ function setEditor(annotation) {
 function showDetailContents(data) {
   const row = data.footprint;
   selected = row;
-  const lab = new URL('LSS/index.html', location.href);
+  const lab = new URL('./', location.href);
   lab.searchParams.set('board', row.board);
   lab.searchParams.set('id', row.component_id);
   const dataBase = new URLSearchParams(location.search).get('dataBase');
   if (dataBase) lab.searchParams.set('dataBase', dataBase);
   byId('lab-record').href = lab.href;
-  const slice = new URL('LSS/slices.html', location.href);
+  const slice = new URL('slices.html', location.href);
   slice.search = lab.search;
   byId('slice-record').href = slice.href;
   setEditor(data.annotation);
@@ -694,7 +694,7 @@ start();
 
 const labDataBase = new URLSearchParams(location.search).get('dataBase');
 if (labDataBase) {
-  const lab = new URL('LSS/index.html', location.href);
+  const lab = new URL('./', location.href);
   lab.searchParams.set('dataBase', labDataBase);
   byId('lab-home').href = lab.href;
 }

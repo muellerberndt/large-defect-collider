@@ -1,3 +1,4 @@
+import {dataDirectory} from './asset-directory.js';
 import {sha256} from './digest.js';
 import {NativeThermalView} from './native-thermal-view.js';
 import {enumerateGraph,prepareReplay,simulate} from './campaign-equilibrium-core.js';
@@ -5,7 +6,7 @@ import {historyDigest} from './campaign-dynamics-core.js';
 import {canonical} from './campaign-calorimetry-core.js';
 
 const el=id=>document.getElementById(id),picker=el('picker'),canvas=el('native-graph');
-const query=new URLSearchParams(location.search),data=new URL(query.get('dataBase')||'./data/',location.href);
+const query=new URLSearchParams(location.search),data=dataDirectory(query.get('dataBase'));
 if(!data.pathname.endsWith('/'))data.pathname+='/';
 const words={cycle:'Six-station cycle',bypass:'Cycle with a side gate',disk:'Ten-station branched disk'};
 const fmt=x=>x==null?'Unresolved':new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(x);
@@ -128,7 +129,7 @@ new ResizeObserver(()=>{drawGraph();drawThermometer();}).observe(document.queryS
 async function init(){
   report=JSON.parse(new TextDecoder().decode(await read(new URL('plasma-calorimetry.json',data))));
   if(report.schema!=='ldc.sector-calorimetry/v1')throw Error('Unsupported calorimeter release.');
-  const [w,gz]=await Promise.all([verify(new URL('engine/lss.wasm',location.href),report.engineSHA256),verify(new URL(report.ledger.file,data),report.ledger.sha256)]);
+  const [w,gz]=await Promise.all([verify(new URL('engine/lss.wasm',import.meta.url),report.engineSHA256),verify(new URL(report.ledger.file,data),report.ledger.sha256)]);
   module=await WebAssembly.compile(w);rows=await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
   picker.graph.replaceChildren(...Object.values(report.geometry).map(v=>new Option(graphName(v),v.name)));
   picker.beta.replaceChildren(...report.betas.map(b=>new Option(fmt(b),b)));el('download').href=new URL(report.ledger.file,data).href;

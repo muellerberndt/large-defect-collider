@@ -1,6 +1,7 @@
+import {dataDirectory} from './asset-directory.js';
 import {Camera,internalSeams,projectedMaterialPorts} from './slice-view.js';
 import {sha256} from './digest.js';
-const q=new URLSearchParams(location.search),base=new URL(q.get('dataBase')||'data/',location.href);
+const q=new URLSearchParams(location.search),base=dataDirectory(q.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const el=id=>document.getElementById(id),fmt=new Intl.NumberFormat('en-US'),num=x=>Number(x.toFixed(5)).toString();
 const fields={up:'Sustained +1',down:'Sustained −1','reverse-up':'+1 then −1','reverse-down':'−1 then +1',held:'Held at zero',uniform:'Equal on both cells'};

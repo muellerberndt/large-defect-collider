@@ -1,3 +1,4 @@
+import {dataDirectory} from './asset-directory.js';
 import {createEngine} from './engine/engine.js';
 const el = id => document.getElementById(id);
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -199,7 +200,7 @@ async function loadBoard(value,useQuery=false) {
   el('model-board').textContent=boardNames[board];
   el('geometry-size').textContent=part.nodes.length+' stations · '+part.edges.length+' native contacts';
   el('phase').max=active.stepCount;
-  el('native-link').href=href('../reciprocal-seam-particle-catalogue.html',{board,id:part.component_id});
+  el('native-link').href=href('reciprocal-seam-particle-catalogue.html',{board,id:part.component_id});
   el('audit').textContent='For this patch, the archived validation checked '+part.validation.comparisons.toLocaleString('en-US')+
     ' enclosed-endpoint and crossing-bond comparisons across the moving and held preparations.';
   for(const a of document.querySelectorAll('[data-lab]')) {
@@ -209,14 +210,14 @@ async function loadBoard(value,useQuery=false) {
   render();
 }
 async function init() {
-  const base=new URL(q.get('dataBase')||'data/',location.href);
+  const base=dataDirectory(q.get('dataBase'));
   if(!base.pathname.endsWith('/'))base.pathname+='/';
   try {
     const res=await fetch(new URL('propagation-patches.json',base));
     if(!res.ok)throw Error('HTTP '+res.status);
     const data=await res.json();boards=data.boards;
     el('board').value=Object.hasOwn(boards,q.get('board'))?q.get('board'):'l202';
-    el('catalogue').href=href('../reciprocal-seam-particle-catalogue.html');
+    el('catalogue').href=href('reciprocal-seam-particle-catalogue.html');
     el('ensemble-link').href=href('ensembles.html');
     await loadBoard(el('board').value,true);
     el('sim-status').textContent='';

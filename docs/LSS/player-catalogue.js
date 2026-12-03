@@ -188,7 +188,7 @@ async function inspect(row){
     replay.dataset.help='Watch the recorded native seam comparisons at this location in service order.';
     const original=element('a','Full measurement record');
     original.dataset.help='Inspect the forming seams, named participants and recorded measurements in the detailed Atlas catalogue.';
-    original.href=localLink('../reciprocal-seam-particle-catalogue.html',{board:row.board,...(mode==='footprints'?{id:ref}:{station_q:ref})})+(mode==='unmapped'?'#unmapped':'');
+    original.href=localLink('reciprocal-seam-particle-catalogue.html',{board:row.board,...(mode==='footprints'?{id:ref}:{station_q:ref})})+(mode==='unmapped'?'#unmapped':'');
     const actions=element('div',null,'sources');
     const delivery=detail?.deliveries?.find(d=>d.active_axis==='Z')??detail?.deliveries?.[0];
     if(delivery){

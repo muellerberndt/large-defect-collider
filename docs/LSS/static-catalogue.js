@@ -1,4 +1,4 @@
-/* Browser entry point shared by the static Atlas catalogue and LSS. */
+/* Browser entry point shared by the static Atlas catalogue and the collider. */
 (() => {
   const folder = new URL('.', document.currentScript.src);
   const override = new URL(location.href).searchParams.get('dataBase');

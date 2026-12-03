@@ -1,3 +1,4 @@
+import {dataDirectory} from './asset-directory.js';
 import {screenPoint,replayWindow} from './replay-data.js';
 import {wiringWindow} from './wiring-data.js';
 import {withholdFormation} from './archived-repair.js';
@@ -6,7 +7,7 @@ import {measureEnclosure,drawEnclosure,fixedShellJournals} from './enclosing-cur
 const el=id=>document.getElementById(id);
 const fmt=new Intl.NumberFormat('en-US');
 const q=new URLSearchParams(location.search);
-const data=new URL(q.get('dataBase')||'./data/',location.href);
+const data=dataDirectory(q.get('dataBase'));
 if(!data.pathname.endsWith('/'))data.pathname+='/';
 let archive, trials, pairs, rims, fixed, kernel, board='l202', sample, caseKey, cut=1, observer, wiring, request, timer,fixedReadings;
 let lookup,custom,customRows;

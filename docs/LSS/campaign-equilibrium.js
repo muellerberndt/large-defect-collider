@@ -1,10 +1,11 @@
+import {dataDirectory} from './asset-directory.js';
 import {sha256} from './digest.js';
 import {NativeThermalView} from './native-thermal-view.js';
 import {enumerateGraph,prepareReplay,simulate,metricKeys} from './campaign-equilibrium-core.js';
 import {historyDigest} from './campaign-dynamics-core.js';
 
 const el=id=>document.getElementById(id),picker=el('picker'),canvas=el('native-graph');
-const params=new URLSearchParams(location.search),data=new URL(params.get('dataBase')||'./data/',location.href);
+const params=new URLSearchParams(location.search),data=dataDirectory(params.get('dataBase'));
 if(!data.pathname.endsWith('/'))data.pathname+='/';
 const graphNames={cycle:'Six-station cycle',disk:'Ten-station branched disk',bypass:'Cycle with one side gate'};
 const metricNames={diagnosticEnergy:'Surveyed field energy',oppositeEdges:'Adjacent opposite signs',likeEdges:'Adjacent equal signs',meanUnlikeDistance:'Mean unlike distance, gateways'};
@@ -162,7 +163,7 @@ picker.onsubmit=e=>{e.preventDefault();replay(picker.trial.value).catch(fail);};
 new ResizeObserver(()=>{drawGraph();drawHistogram();}).observe(document.querySelector('main'));
 async function init(){
   report=JSON.parse(new TextDecoder().decode(await fetchBytes(new URL('plasma-equilibrium.json',data))));
-  const [bytes,book]=await Promise.all([verified(new URL('engine/lss.wasm',location.href),report.engineSHA256),verified(new URL(report.ledger.file,data),report.ledger.sha256)]);
+  const [bytes,book]=await Promise.all([verified(new URL('engine/lss.wasm',import.meta.url),report.engineSHA256),verified(new URL(report.ledger.file,data),report.ledger.sha256)]);
   module=await WebAssembly.compile(bytes);ledger=await new Response(new Blob([book]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
   const sorted=Object.values(report.graphs).sort((a,b)=>a.board===b.board?['cycle','bypass','disk'].indexOf(a.shape)-['cycle','bypass','disk'].indexOf(b.shape):a.board==='l202'?-1:1);
   picker.graph.replaceChildren(...sorted.map(info=>option(graphLabel(info),info.name)));

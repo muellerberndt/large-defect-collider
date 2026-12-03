@@ -1,8 +1,9 @@
+import {dataDirectory} from './asset-directory.js';
 import {sha256} from './digest.js';
 import {chamber,runChamber,diskArms,bypassArms,warmup,firstExposure,releaseSweep,finalSweep} from './thermal-chamber-core.js';
 import {NativeThermalView} from './native-thermal-view.js';
 
-const el=id=>document.getElementById(id),picker=el('picker'),params=new URLSearchParams(location.search),data=new URL(params.get('dataBase')||'./data/',location.href);
+const el=id=>document.getElementById(id),picker=el('picker'),params=new URLSearchParams(location.search),data=dataDirectory(params.get('dataBase'));
 if(!data.pathname.endsWith('/'))data.pathname+='/';
 const fmt=x=>x==null?'Unresolved':new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(x);
 const stamp=s=>new Date(s).toISOString().slice(11,19)+' UTC';
@@ -155,7 +156,7 @@ async function refreshCapture(){
 }
 async function init(){
   manifest=JSON.parse(new TextDecoder().decode(await bytes(new URL('thermal-chamber.json',data),true)));if(manifest.schema!=='ldc.live-thermal-chamber/v1')throw Error('Unknown live chamber schema.');
-  const w=await verified(new URL('engine/thermal-chamber.wasm',location.href),manifest.engineSHA256);wasm=await WebAssembly.compile(w);
+  const w=await verified(new URL('engine/thermal-chamber.wasm',import.meta.url),manifest.engineSHA256);wasm=await WebAssembly.compile(w);
   [analysis,nativeAudit]=await Promise.all([readOptional('thermal-chamber-analysis.json'),readOptional('thermal-chamber-native-audit.json')]);
   updateCapture();picker.graph.replaceChildren(...Object.keys(manifest.graphs).map(k=>new Option('Level 202 · '+scope(k),k)));
   picker.block.replaceChildren(...manifest.receipts.map(r=>new Option(r.block+' · '+stamp(r.started),r.block)));

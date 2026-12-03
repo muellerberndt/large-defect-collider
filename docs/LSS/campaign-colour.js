@@ -1,8 +1,9 @@
+import {dataDirectory} from './asset-directory.js';
 import {colourMenu,colourTrial} from './colour-exchange.js';
 import {MaterialLoopView} from './material-loop-view.js';
 import {sha256} from './digest.js';
 const by=id=>document.getElementById(id),params=new URLSearchParams(location.search),site=new URL('./',location.href);
-const base=new URL(params.get('dataBase')||'data/',site);if(!base.pathname.endsWith('/'))base.pathname+='/';
+const base=dataDirectory(params.get('dataBase'));if(!base.pathname.endsWith('/'))base.pathname+='/';
 const fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:5}),f=x=>fmt.format(x);
 let menu,routes,original,api,manifest,digests,cfg,result,graph,selected=0,timer=0,version=0;
 function link(p,q={}){const v=new URL(p,site);for(const [k,b] of Object.entries(q))v.searchParams.set(k,b);if(params.has('dataBase'))v.searchParams.set('dataBase',base.href);return v.href;}
@@ -60,7 +61,7 @@ by('port').onchange=()=>{selected=Number(by('port').value);showFrame();};by('tic
 by('play').onclick=()=>{if(timer){stop();return;}if(by('tick').value===by('tick').max)by('tick').value='0';showFrame();by('play').textContent='Pause';timer=setInterval(()=>{by('tick').value=String(Number(by('tick').value)+1);showFrame();if(by('tick').value===by('tick').max)stop();},180);};
 new ResizeObserver(plot).observe(by('meters'));document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 async function fetchData(p,k='json'){const r=await fetch(p);if(!r.ok)throw Error('Missing '+p.pathname);return r[k]();}
-(async()=>{const [a,b,c,d,e]=await Promise.all([fetchData(new URL('colour-routes.json',base)),fetchData(new URL('exchange-rings.json',base)),fetchData(new URL('colour-exchange.json',base)),fetchData(new URL('colour-exchange-receipts.bin',base),'arrayBuffer'),fetchData(new URL('engine/colour.wasm',site),'arrayBuffer')]);
+(async()=>{const [a,b,c,d,e]=await Promise.all([fetchData(new URL('colour-routes.json',base)),fetchData(new URL('exchange-rings.json',base)),fetchData(new URL('colour-exchange.json',base)),fetchData(new URL('colour-exchange-receipts.bin',base),'arrayBuffer'),fetchData(new URL('engine/colour.wasm',import.meta.url),'arrayBuffer')]);
  routes=a;original=b;manifest=c;digests=new Uint8Array(d);api=(await WebAssembly.instantiate(e)).instance.exports;menu=colourMenu(a);
  if(digests.length!==32*menu.length)throw Error('Incomplete colour campaign release.');
  for(const r of b.rings)by('fixture').add(new Option(r.board.toUpperCase()+' · '+r.id,r.id));

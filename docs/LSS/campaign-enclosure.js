@@ -1,5 +1,6 @@
+import {dataDirectory} from './asset-directory.js';
 import {sha256} from './digest.js';
-const el=k=>document.getElementById(k),q=new URLSearchParams(location.search),base=new URL(q.get('dataBase')||'data/',location.href);
+const el=k=>document.getElementById(k),q=new URLSearchParams(location.search),base=dataDirectory(q.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const fmt=new Intl.NumberFormat('en-US'),num=n=>Number(n.toFixed(5)).toString();
 let dossier,geometry,source,run,meta;

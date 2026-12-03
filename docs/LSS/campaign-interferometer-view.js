@@ -147,7 +147,7 @@ async function check(bytes,expected){
   const digest=new Uint8Array(await sha256(bytes));if(Array.from(digest,r=>r.toString(16).padStart(2,'0')).join('')!==expected)throw Error('Two-path asset differs from the registered inputs.');
 }
 async function init(){
-  const base=window.catalogueDataBase??new URL('data/',location.href);
+  const base=window.catalogueDataBase??new URL('data/',import.meta.url);
   const [rawRoutes,rawBoards,summary,kernel,model]=await Promise.all([...['volume-interferometer-native.json','volume-apertures.json','volume-interferometer.json'].map(n=>new URL(n,base)),
     ...['engine/aperture-pointer.wasm','campaign-interferometer-core.js'].map(n=>new URL(n,import.meta.url))].map(load));
   const parse=x=>JSON.parse(new TextDecoder().decode(x));manifest=parse(summary);

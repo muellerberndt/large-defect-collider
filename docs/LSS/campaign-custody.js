@@ -1,7 +1,8 @@
+import {dataDirectory} from './asset-directory.js';
 import {custodyMenu,custodyTrial} from './compact-custody.js';
 import {MaterialLoopView} from './material-loop-view.js';
 import {sha256} from './digest.js';
-const el=k=>document.getElementById(k),q=new URLSearchParams(location.search),root=new URL('./',location.href),base=new URL(q.get('dataBase')||'data/',root);
+const el=k=>document.getElementById(k),q=new URLSearchParams(location.search),root=new URL('./',location.href),base=dataDirectory(q.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';const format=new Intl.NumberFormat('en-US',{maximumFractionDigits:5}),f=x=>format.format(x);
 const labels={'stock':'Transfer original stock','both':'Transfer stock and source receipt','report-only':'Relay only the source receipt','measured-code':'Record which mode before transfer','replacement':'Independently replace the delivered stock','wrong-reference':'Use a rotated comparison frame'};
 let dataset,api,menu,digests,manifest,c,r,out,timer=0,version=0,selected=0;
@@ -56,7 +57,7 @@ el('station').onchange=()=>{selected=12*Number(el('station').value);draw();};el(
 el('play').onclick=()=>{if(timer){stop();return;}if(el('cut').value===el('cut').max)el('cut').value='0';el('play').textContent='Pause';draw();timer=setInterval(()=>{el('cut').value=Number(el('cut').value)+1;draw();if(el('cut').value===el('cut').max)stop();},125);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 async function fetchAs(u,k){const p=await fetch(u);if(!p.ok)throw Error('Missing '+u.pathname);return p[k]();}
-(async()=>{const [d,m,h,w]=await Promise.all([fetchAs(new URL('compact-custody-routes.json',base),'json'),fetchAs(new URL('compact-custody.json',base),'json'),fetchAs(new URL('custody-receipts.bin',base),'arrayBuffer'),fetchAs(new URL('engine/material-wave.wasm',root),'arrayBuffer')]);
+(async()=>{const [d,m,h,w]=await Promise.all([fetchAs(new URL('compact-custody-routes.json',base),'json'),fetchAs(new URL('compact-custody.json',base),'json'),fetchAs(new URL('custody-receipts.bin',base),'arrayBuffer'),fetchAs(new URL('engine/material-wave.wasm',import.meta.url),'arrayBuffer')]);
  dataset=d;manifest=m;digests=new Uint8Array(h);api=(await WebAssembly.instantiate(w)).instance.exports;menu=custodyMenu(d);
  if(digests.length!==menu.length*32)throw Error('Incomplete custody release.');
  for(const r of [...d.routes].sort((a,b)=>Number(b.central)-Number(a.central)))el('route').add(new Option(r.board.toUpperCase()+' · '+(r.central?'Observer 0 via '+r.hops.length+' hops':r.id),r.board+'/'+r.id));

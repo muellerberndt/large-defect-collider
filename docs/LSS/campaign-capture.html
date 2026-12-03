@@ -1,16 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capture and release · Large Defect Collider</title>
-<link rel="stylesheet" href="../atlas-theme.css"><link rel="stylesheet" href="screen-lab.css"><link rel="stylesheet" href="campaign-probes.css"><script type="module" src="campaign-capture.js"></script></head>
-<body class="atlas-page lab-page"><main><header class="atlas-masthead"><div class="atlas-brand"><a href="./">Pragma Research · Large Defect Collider</a></div><nav><a href="campaign.html">Run log</a><a href="campaign-exchange.html">Material exchange</a></nav></header>
-<header class="lab-heading"><h1>Capture and release</h1><p>Send two charged stocks toward one another. A frequency-selective work receiver tests whether the meeting can make a bound pair and deliver energy.</p></header>
-<output id="status" role="status">Loading the resonant contact…</output><section id="experiment" hidden>
-<form id="settings" class="controls"><label>Footprint<select id="fixture"></select></label><label>Two-stock source<select id="source"><option value="far-fronts">Separated moving fronts</option><option value="near-fronts">Nearby moving fronts</option><option value="localized">Two specified ports</option><option value="d2-pi">Resonant separated mode</option><option value="bound-pi">Bound mode</option><option value="d3-pi">Separated inert mode</option></select></label>
-<label>Free exposure<select id="exposure"><option value="2">2</option><option value="4">4</option><option value="7">7</option></select></label>
-<label>Local seam operation<select id="kick"><option value="hold">Hold</option><option value="half-contact">Half exchange</option><option value="swap">Full swap</option></select></label>
-<label>Work contact<select id="sensor"><option value="idle">Uncoupled</option><option value="even-exchange">Symmetric exchange</option><option value="detuned">Detuned receiver</option><option value="current-quarter">Partial current transfer</option><option value="current-full">Full current transfer</option></select></label>
-<label>Initial work register<select id="stored"><option value="0">Empty</option><option value="1">One gap stored</option></select></label></form>
-<div class="probe-grid"><section class="probe-panel"><div class="probe-head"><h2>Charged-stock arrivals</h2><span id="board"></span></div><canvas id="frame" tabindex="0" aria-label="Material circuit and time-resolved charged-stock arrival probabilities. Drag to rotate or select a port."></canvas>
-<div class="scrubber"><button id="play" type="button">Play</button><label>Cut <input id="tick" type="range" min="0"></label><output id="clock"></output></div><label class="caption">Inspect a port <select id="port"></select></label><p class="caption" id="local"></p></section>
-<section class="probe-panel"><div class="probe-head"><h2>Work and pair readings</h2></div><div class="probe-inset"><dl id="readings" class="measurements"></dl><p class="caption" id="conditional"></p></div></section></div>
-<section class="probe-panel"><div class="probe-head"><h2>Meeting and capture</h2></div><div class="probe-inset"><canvas id="meters" aria-label="Evolution of adjacent-stock, bound-mode and reactive-mode probabilities."></canvas><p class="caption">Green is the probability that both charges occupy neighbouring ports. Amber is a coherent return to the bound mode. Blue is the separated mode that can lower its energy into this receiver. The final two cuts apply the selected local seam and then the work contact.</p></div></section>
-<details class="receipt"><summary>What the receiver measures</summary><p>The exposed exchange circuit has a bound mode at one unit of energy and separated modes at two, all at total translation phase π. The registered oriented seam current couples exactly one separated mode to the bound mode. A symmetric exchange does not couple them. An added two-level work receiver admits the energy-conserving matrix element at its measured frequency gap and selected translation phase.</p><p>Read both weak stocks, the storage level, a separately loaded receiver and the joint bound-return / storage pointer on matched preparations. The additional apparatus is a resonant work receiver. A free photon or a physical nucleus would need its own preparation and identified output records.</p><a href="https://github.com/muellerberndt/large-defect-collider/blob/main/science/capture_filter.py">Exact native current projection</a></details>
-<div class="receipt"><a id="inverse">Matched reverse experiment</a> · <a id="share">Replay link</a><pre id="command"></pre></div></section></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Large Defect Collider</title>
+<link rel="canonical" href="https://ldc.floatingpragma.ai/campaign-capture.html">
+<script defer src="legacy-page.js"></script>
+</head><body><main>
+<p><a id="legacy-page-link" href="../campaign-capture.html">Open the Large Defect Collider</a></p>
+</main></body></html>

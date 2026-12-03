@@ -1,8 +1,9 @@
+import {dataDirectory} from './asset-directory.js';
 import {sha256} from './digest.js';
 import {prepareSwap,acquireSwap,sourceAt,stats,modes,modeLabels,unpackReceipt,names} from './encounter-swap-core.js';
 import {SwapView} from './encounter-swap-view.js';
 import {EncounterWorkView} from './encounter-work-view.js';
-const el=id=>document.getElementById(id),picker=el('picker'),params=new URLSearchParams(location.search),data=new URL(params.get('dataBase')||'./data/',location.href);
+const el=id=>document.getElementById(id),picker=el('picker'),params=new URLSearchParams(location.search),data=dataDirectory(params.get('dataBase'));
 if(!data.pathname.endsWith('/'))data.pathname+='/';
 const number=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}),fmt=x=>x==null?'Unresolved':number.format(x);
 const roles=['Remote A′','Facing A','Facing B','Remote B′'];
@@ -201,7 +202,7 @@ const workView=new EncounterWorkView({base:data,context:()=>({manifest,source,tr
   sync:()=>{if(trial){el('share').href=link();history.replaceState(null,'',link());}}});
 async function init(){
   manifest=decode(await bytes(new URL('encounter-swap.json',data)));if(manifest.schema!=='ldc.local-exchange/v1')throw Error('Unsupported four-stock release.');
-  const [s,o,w,cal,r]=await Promise.all([verified(new URL('encounter-swap-sources.json',data),manifest.sourceSHA256),verified(new URL('encounter-swap-operators.json',data),manifest.operatorSHA256),verified(new URL('engine/encounter-swap.wasm',location.href),manifest.engineSHA256),verified(new URL('encounter-swap-analyzers.json',data),manifest.analyzerSHA256),verified(new URL('encounter-swap-routes.json',data),manifest.routeSHA256)]);
+  const [s,o,w,cal,r]=await Promise.all([verified(new URL('encounter-swap-sources.json',data),manifest.sourceSHA256),verified(new URL('encounter-swap-operators.json',data),manifest.operatorSHA256),verified(new URL('engine/encounter-swap.wasm',import.meta.url),manifest.engineSHA256),verified(new URL('encounter-swap-analyzers.json',data),manifest.analyzerSHA256),verified(new URL('encounter-swap-routes.json',data),manifest.routeSHA256)]);
   source=decode(s);operators=decode(o);calibration=decode(cal);routeAudit=decode(r);if(routeAudit.sourceSHA256!==manifest.sourceSHA256)throw Error('Material route archive differs.');arms=await prepareSwap(await WebAssembly.compile(w),source,operators);
   for(const id of manifest.examples){const m=id.split('-')[2],btn=tag('button',modeLabels[m]);btn.onclick=()=>replay(id,1,0).catch(fail);el('examples').append(btn);}
   if(params.has('work')){

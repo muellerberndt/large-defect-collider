@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060a08">
+  <title>Face defect replay · Large Defect Collider</title>
+  <link rel="stylesheet" href="LSS/player.css">
+  <link rel="stylesheet" href="LSS/face-defect.css">
+  <script type="module" src="LSS/face-defect.js"></script>
+<link rel="canonical" href="https://ldc.floatingpragma.ai/face-defect.html">
+</head>
+<body>
+<header class="mast">
+  <a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span>Pragma Research</span></a>
+  <nav aria-label="Main navigation"></nav>
+</header>
+<main class="ledger face-ledger">
+  <div class="ledger-title">
+    <div><p class="technical">Large Defect Collider</p><h1>Face defect replay</h1></div>
+    <a href="#face-topology">Topology and loop readings ↓</a>
+  </div>
+  <p class="face-intro">Prepare one marked address or a coherent winding around face 4–5–11. Follow it around the carrier, then compare clock readings from the historical class-3 register and a fresh Reciprocal Seam preparation on the same port chart.</p>
+  <p id="load-status" role="status">Loading the replay and the native port chart…</p>
+  <div id="face-replay" hidden>
+    <div class="face-settings">
+      <label>Experiment<select id="arm"><option value="historical">Historical class-3 register</option><option value="ring">Reciprocal Seam · six-link ring</option><option value="cell">Reciprocal Seam · all 30 internal links</option></select></label>
+      <label>Preparation<select id="launch"><option value="site">One marked address</option><option value="uniform">Uniform across the three marks</option><option value="forward">Forward winding</option><option value="reverse">Reverse winding</option></select></label>
+      <label id="phase-control">Supplied phase<select id="phase"><option value="forward">+2/9</option><option value="zero">0</option><option value="reverse">−2/9</option></select></label>
+    </div>
+    <div class="face-panels">
+      <section class="face-panel" aria-labelledby="face-board-title">
+        <h2 id="face-board-title">Observer port chart</h2>
+        <p id="geometry-note"></p>
+        <div class="face-transport">
+          <button type="button" id="play" aria-pressed="false">Play</button>
+          <label for="exposure">Elapsed <output id="elapsed" for="exposure"></output></label>
+          <input type="range" id="exposure" min="0" value="0" aria-label="Elapsed native exposure">
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <canvas id="face-map" width="600" height="460" role="img" aria-label="Face-axis projection of twelve named material ports and three marked repair-current seams. Current probabilities are printed below."></canvas>
+        <p id="port-summary" class="clock-meta"></p>
+      </section>
+      <section class="face-panel face-detector" aria-labelledby="detector-title">
+        <h2 id="detector-title">Fourier clock</h2>
+        <p id="comparison"></p>
+        <div class="face-table">
+          <table aria-label="Exact energy-clock lines for the selected preparation"><thead><tr><th scope="col">Line</th><th scope="col">Frequency</th><th scope="col">Weight</th></tr></thead><tbody id="lines"></tbody></table>
+        </div>
+        <div class="face-acquire">
+          <button type="button" id="read">Read fresh copy</button>
+          <button type="button" id="read-series">Read 100 copies</button>
+        </div>
+        <p id="clock-settings" class="clock-meta"></p>
+        <p id="clock-summary" role="status">No reads yet.</p>
+        <div class="face-table">
+          <table aria-label="Detected clock bins"><thead><tr><th scope="col">Clock bin</th><th scope="col">Frequency estimate</th><th scope="col">Reads</th></tr></thead><tbody id="clock-bins"></tbody></table>
+        </div>
+      </section>
+    </div>
+    <footer class="face-links">
+      <a href="LSS/data/face-defect-replay.json">Full comparison receipt</a>
+      <a href="LSS/data/historical-lepton-readout.json">Original 30,000-read record</a>
+      <a href="catalogue.html?board=l202&amp;id=4293383343" id="source-link">Native footprint 4293383343</a>
+    </footer>
+  </div>
+  <section class="face-panel face-topology" id="face-topology" aria-labelledby="topology-title">
+    <h2 id="topology-title">Which defect class does the loop identify?</h2>
+    <p>The historical excitation has one supplied class-3 centre flux. A probe that reads the elementary centre phase comes back with a minus sign around the hexagon. Reversing the loop gives the same sign. The three clock modes belong to the neutral register on that face. They are the uniform mode and the two senses of the one-third turn.</p>
+    <p>The blank-collar Reciprocal Seam comparison has a plus sign around the same loop. Its winding preparations change the launch pattern. They leave that hopping phase unchanged.</p>
+    <div class="face-settings loop-settings">
+      <label>Supplied loop for detector calibration
+        <select id="loop-flux" disabled>
+          <option value="0">0 · no twist</option><option value="1">1</option><option value="2">2</option>
+          <option value="3" selected>3 · historical minus sign</option><option value="4">4</option><option value="5">5</option>
+        </select>
+      </label>
+      <label>Probe
+        <select id="loop-probe" disabled>
+          <option value="1">Single centre probe</option><option value="2">Two identical probes</option><option value="0">Neutral register</option>
+        </select>
+      </label>
+    </div>
+    <p id="loop-reading" role="status">Loading the calibrated loop readings…</p>
+    <div class="face-links">
+      <a href="LSS/data/face-topology.json">Both routes and all detector counts</a>
+      <a href="standard-model.html#lepton-hierarchy">Lepton hierarchy evidence</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

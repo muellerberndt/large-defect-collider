@@ -93,7 +93,7 @@ new ResizeObserver(paint).observe(sky);document.addEventListener('visibilitychan
 async function load(url){const r=await fetch(url);if(!r.ok)throw Error('Could not load '+url.pathname);return r.arrayBuffer();}
 async function check(b,h){const sum=Array.from(new Uint8Array(await sha256(b)),v=>v.toString(16).padStart(2,'0')).join('');if(sum!==h)throw Error('The paired-volume asset differs from its registered inputs');}
 async function init(){
-  const base=window.catalogueDataBase??new URL('data/',location.href);
+  const base=window.catalogueDataBase??new URL('data/',import.meta.url);
   const [a,t,c,rr,w,reader,orig]=await Promise.all([...['volume-apertures.json','volume-marker-native.json','volume-pair.json','volume-pair-routes.json'].map(v=>new URL(v,base)),
     ...['engine/aperture-pointer.wasm','campaign-volume-pair-core.js','campaign-volume-engine.js'].map(v=>new URL(v,import.meta.url))].map(load));
   const parse=b=>JSON.parse(new TextDecoder().decode(b));release=parse(c);

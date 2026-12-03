@@ -1,8 +1,9 @@
+import {dataDirectory} from './asset-directory.js';
 import {birthMenu,compactMenu,compactTrial} from './compact-exchange.js';
 import {catalogueCell} from './compact-source.js';
 import {MaterialLoopView} from './material-loop-view.js';
 import {sha256} from './digest.js';
-const el=k=>document.getElementById(k),q=new URLSearchParams(location.search),site=new URL('./',location.href),base=new URL(q.get('dataBase')||'data/',site);
+const el=k=>document.getElementById(k),q=new URLSearchParams(location.search),site=new URL('./',location.href),base=dataDirectory(q.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const n=new Intl.NumberFormat('en-US',{maximumFractionDigits:5}),f=x=>n.format(x);
 let packet,menu,manifest,api,receipts,cfg,source,run,custom=null,clock=0,version=0,pick=0;
@@ -92,7 +93,7 @@ el('port').onchange=()=>{pick=Number(el('port').value);paint();};el('view').onch
 el('play').onclick=()=>{if(clock){stop();return;}if(el('tick').value===el('tick').max)el('tick').value='0';paint();el('play').textContent='Pause';clock=setInterval(()=>{el('tick').value=Number(el('tick').value)+1;paint();if(el('tick').value===el('tick').max)stop();},150);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});new ResizeObserver(histogram).observe(el('meters'));
 async function read(url,k){const r=await fetch(url);if(!r.ok)throw Error('Missing '+url.pathname);return r[k]();}
-(async()=>{const [r,m,d,w,birthReceipts]=await Promise.all([read(new URL('compact-cells.json',base),'json'),read(new URL('compact-campaign.json',base),'json'),read(new URL('compact-receipts.bin',base),'arrayBuffer'),read(new URL('engine/material-wave.wasm',site),'arrayBuffer'),read(new URL('birth-receipts.bin',base),'arrayBuffer')]);
+(async()=>{const [r,m,d,w,birthReceipts]=await Promise.all([read(new URL('compact-cells.json',base),'json'),read(new URL('compact-campaign.json',base),'json'),read(new URL('compact-receipts.bin',base),'arrayBuffer'),read(new URL('engine/material-wave.wasm',import.meta.url),'arrayBuffer'),read(new URL('birth-receipts.bin',base),'arrayBuffer')]);
  packet=r;manifest=m;receipts=new Uint8Array(d.byteLength+birthReceipts.byteLength);receipts.set(new Uint8Array(d));receipts.set(new Uint8Array(birthReceipts),d.byteLength);api=(await WebAssembly.instantiate(w)).instance.exports;menu=[...compactMenu(packet),...birthMenu(packet)];
  if(menu.length*32!==receipts.length)throw Error('Incomplete compact-sector release.');
  for(const c of r.cases)el('fixture').add(new Option(c.board.toUpperCase()+' · '+c.id,c.id));

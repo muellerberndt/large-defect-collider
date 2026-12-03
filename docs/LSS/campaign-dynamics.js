@@ -1,10 +1,11 @@
+import {dataDirectory} from './asset-directory.js';
 import {NativeThermalView} from './native-thermal-view.js';
 import {sha256} from './digest.js';
 import {instrument,runTrial,historyDigest,ensembleModes,strandModes,jointOutcomes} from './campaign-dynamics-core.js';
 import {bondKey} from './engine/engine.js';
 
 const byId=id=>document.getElementById(id),picker=byId('picker'),canvas=byId('native-graph');
-const params=new URLSearchParams(location.search),dataBase=new URL(params.get('dataBase')||'./data/',location.href);
+const params=new URLSearchParams(location.search),dataBase=dataDirectory(params.get('dataBase'));
 if(!dataBase.pathname.endsWith('/'))dataBase.pathname+='/';
 const names={gas:'Exclusion gas',plasma:'Two-charge plasma',fission:'Strand fission',fusion:'Strand fusion',
   decay:'Pair removal',sustain:'Held strand',collision:'Facing-stock collision',endpoint_work:'Endpoint work scan',

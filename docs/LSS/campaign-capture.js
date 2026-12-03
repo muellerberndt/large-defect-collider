@@ -1,8 +1,9 @@
+import {dataDirectory} from './asset-directory.js';
 import {captureMenu,captureTrial} from './capture-lab.js';
 import {MaterialLoopView} from './material-loop-view.js';
 import {sha256} from './digest.js';
 const el=id=>document.getElementById(id),params=new URLSearchParams(location.search),root=new URL('./',location.href);
-const base=new URL(params.get('dataBase')||'data/',root);if(!base.pathname.endsWith('/'))base.pathname+='/';
+const base=dataDirectory(params.get('dataBase'));if(!base.pathname.endsWith('/'))base.pathname+='/';
 const ff=new Intl.NumberFormat('en-US',{maximumFractionDigits:5}),f=x=>ff.format(x);
 let menu,survey,api,kernel,receipts,cfg,ring,out,choice=0,waiting=0,version=0;
 function link(route,opts={}){const url=new URL(route,root);for(const [k,v] of Object.entries(opts))url.searchParams.set(k,v);if(params.has('dataBase'))url.searchParams.set('dataBase',base.href);return url.href;}
@@ -60,7 +61,7 @@ el('play').onclick=()=>{if(waiting){stop();return;}if(el('tick').value===el('tic
 new ResizeObserver(plots).observe(el('meters'));document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 async function get(p,as){const r=await fetch(p);if(!r.ok)throw Error('Missing '+p.pathname);return r[as]();}
 (async()=>{const [s,k,r,w]=await Promise.all([get(new URL('exchange-rings.json',base),'json'),get(new URL('capture-kernel.json',base),'json'),
- get(new URL('capture-receipts.bin',base),'arrayBuffer'),get(new URL('engine/exchange.wasm',root),'arrayBuffer')]);
+ get(new URL('capture-receipts.bin',base),'arrayBuffer'),get(new URL('engine/exchange.wasm',import.meta.url),'arrayBuffer')]);
  survey=s;kernel=k;receipts=new Uint8Array(r);api=(await WebAssembly.instantiate(w)).instance.exports;menu=captureMenu(survey);
  if(menu.length*32!==receipts.length)throw Error('Incomplete capture campaign release.');
  for(const r of survey.rings)el('fixture').add(new Option(r.board.toUpperCase()+' · '+r.id,r.id));

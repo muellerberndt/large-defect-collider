@@ -103,7 +103,7 @@ new ResizeObserver(paint).observe($('screen'));document.addEventListener('visibi
 async function fetchBytes(url){const r=await fetch(url);if(!r.ok)throw Error('Could not load '+url.pathname);return r.arrayBuffer();}
 async function digest(data,hex){const actual=Array.from(new Uint8Array(await sha256(data)),n=>n.toString(16).padStart(2,'0')).join('');if(actual!==hex)throw Error('A native marker asset differs from its registered source.');}
 async function init(){
-  const base=window.catalogueDataBase??new URL('data/',location.href);
+  const base=window.catalogueDataBase??new URL('data/',import.meta.url);
   const [target,aperture,relays,summary,wasm,model]=await Promise.all([...['volume-marker-native.json','volume-apertures.json','volume-journal-relays.json','volume-marker.json'].map(n=>new URL(n,base)),
     ...['engine/aperture-pointer.wasm','campaign-catalogue-marker-core.js'].map(n=>new URL(n,import.meta.url))].map(fetchBytes));
   const parse=d=>JSON.parse(new TextDecoder().decode(d));registry=parse(summary);

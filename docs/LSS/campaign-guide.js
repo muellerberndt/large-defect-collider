@@ -1,7 +1,8 @@
+import {dataDirectory} from './asset-directory.js';
 import {sha256} from './digest.js';
 import {guideTrial,guideMenu} from './guide-meter.js';
 const el=id=>document.getElementById(id),base=new URL('./',location.href),cfgParams=new URLSearchParams(location.search);
-const dataBase=new URL(cfgParams.get('dataBase')||'data/',base);
+const dataBase=dataDirectory(cfgParams.get('dataBase'));
 if(!dataBase.pathname.endsWith('/'))dataBase.pathname+='/';
 let rings,words,fixtures,api,menu,cfg,patch,ring,out,timer,picked=0,generation=0,hashes,lookup,coords;
 const n=x=>x==null?'Unresolved':Number(x).toLocaleString('en-US',{maximumFractionDigits:4});
@@ -83,7 +84,7 @@ async function fetchAs(url,method){const r=await fetch(url);if(!r.ok)throw Error
 (async()=>{
  [rings,words,fixtures,hashes,api]=await Promise.all([
   ...['guide-rings.json','probe-port-words.json','probe-fixtures.json'].map(p=>fetchAs(new URL(p,dataBase),'json')),
-  fetchAs(new URL('guide-receipts.bin',dataBase),'arrayBuffer'),fetchAs(new URL('engine/guide.wasm',base),'arrayBuffer').then(b=>WebAssembly.instantiate(b)).then(m=>m.instance.exports)]);
+  fetchAs(new URL('guide-receipts.bin',dataBase),'arrayBuffer'),fetchAs(new URL('engine/guide.wasm',import.meta.url),'arrayBuffer').then(b=>WebAssembly.instantiate(b)).then(m=>m.instance.exports)]);
  menu=guideMenu(rings);lookup=new Map(menu.map((s,i)=>[s.id,i]));if(menu.length*32!==hashes.byteLength)throw Error('Guide release inputs differ.');
  for(const p of rings)el('fixture').add(new Option(p.board.toUpperCase()+' · '+p.id,p.id));
  for(let i=0;i<12;i++)el('port').add(new Option(String(i),i));

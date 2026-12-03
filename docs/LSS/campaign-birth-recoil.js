@@ -1,8 +1,9 @@
+import {dataDirectory} from './asset-directory.js';
 import {recoilMenu,runBirthKick} from './birth-recoil.js';
 import {MaterialLoopView} from './material-loop-view.js';
 import {sha256} from './digest.js';
 const el=id=>document.getElementById(id),query=new URLSearchParams(location.search);
-const root=new URL('./',location.href),base=new URL(query.get('dataBase')||'data/',root);
+const root=new URL('./',location.href),base=dataDirectory(query.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const f=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:5}).format(n);
 const range=(n,[a,b])=>f(n)+' ['+f(a)+', '+f(b)+']';
@@ -60,7 +61,7 @@ el('play').onclick=()=>{if(timer){stop();return;}if(el('cut').value==='16')el('c
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 async function read(u,type){const response=await fetch(u);if(!response.ok)throw Error('Missing '+u.pathname);return response[type]();}
 (async()=>{
- const [p,w,b]=await Promise.all([read(new URL('compact-cells.json',base),'json'),read(new URL('engine/material-wave.wasm',root),'arrayBuffer'),read(new URL('birth-recoil.bin',base),'arrayBuffer')]);
+ const [p,w,b]=await Promise.all([read(new URL('compact-cells.json',base),'json'),read(new URL('engine/material-wave.wasm',import.meta.url),'arrayBuffer'),read(new URL('birth-recoil.bin',base),'arrayBuffer')]);
  packet=p;menu=recoilMenu(packet);api=(await WebAssembly.instantiate(w)).instance.exports;receipts=new Uint8Array(b);
  if(receipts.length!==32*menu.length)throw Error('Incomplete impulse journal.');
  for(const c of p.cases)el('source').add(new Option(c.board.toUpperCase()+' · '+c.id,c.id));

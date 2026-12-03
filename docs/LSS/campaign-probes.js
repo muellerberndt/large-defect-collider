@@ -1,8 +1,9 @@
+import {dataDirectory} from './asset-directory.js';
 import {sha256} from './digest.js';
 import {configureGraph,runProbe,trialMenu} from './probe-instruments.js';
 const el=id=>document.getElementById(id);
 const page=new URL(location.href),query=page.searchParams,site=new URL('./',location.href);
-const assets=new URL(query.get('dataBase')||'data/',site);
+const assets=dataDirectory(query.get('dataBase'));
 if(!assets.pathname.endsWith('/'))assets.pathname+='/';
 const labels={port:'Native port interferometer',beam:'Flying one-quantum probe',gap:'Rest-gap spectroscopy',recoil:'Recoil and stopping weight',colour:'Three-colour binding'};
 const facets={port:['tag','port','sign','word','analyzer','marked'],beam:['ring','direction','word','pickup'],
@@ -232,7 +233,7 @@ async function load(url,format){const response=await fetch(url);if(!response.ok)
   [fixtureData,words,report,hashes,kernel]=await Promise.all([
     load(new URL('probe-fixtures.json',assets),'json'),load(new URL('probe-port-words.json',assets),'json'),
     load(new URL('probe-campaign.json',assets),'json'),load(new URL('probe-receipts.bin',assets),'arrayBuffer'),
-    load(new URL('engine/instruments.wasm',site),'arrayBuffer').then(bytes=>WebAssembly.instantiate(bytes)).then(m=>m.instance.exports)]);
+    load(new URL('engine/instruments.wasm',import.meta.url),'arrayBuffer').then(bytes=>WebAssembly.instantiate(bytes)).then(m=>m.instance.exports)]);
   menu=trialMenu(fixtureData);indices=new Map(menu.map((c,i)=>[c.id,i]));
   if(menu.length!==report.completed||hashes.byteLength!==menu.length*32)throw Error('Campaign inputs and receipts have different release lengths.');
   for(const [key,name] of Object.entries(labels))el('kind').add(new Option(name,key));

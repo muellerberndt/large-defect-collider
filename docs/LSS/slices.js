@@ -1,3 +1,4 @@
+import {dataDirectory} from './asset-directory.js';
 import {generateNativeSlice,sliceLimits,fullSphereAddress} from './native-slice.js';
 import {sphereAddress} from './sphere-geometry.js';
 import {replayWindow} from './replay-data.js';
@@ -8,7 +9,7 @@ import {loadMaterialPortChart} from './material-ports.js';
 const el=id=>document.getElementById(id), fmt=new Intl.NumberFormat('en-US');
 const form=el('carve'), f=form.elements, query=new URLSearchParams(location.search);
 const defaults={l13:'1719147',l202:'4293383343'}, full={l13:'0',l202:'0'};
-const assetOptions={base:new URL(window.catalogueDataBase || './data/',location.href)};
+const assetOptions={base:dataDirectory(window.catalogueDataBase)};
 const classes={third_in_core:'Distinct third receiver',original_partner:'Original partner receives',unacquired:'Unacquired forming seam',passive_partner:'Passive partner',exterior_participant:'Exterior participant'};
 const names={recorded:'Archived preparation',travel:'Travel',park:'Park',sustain:'Sustain',split:'Split',fuse:'Fuse',decay:'Neutral-pair removal',gas:'Exclusion gas',plasma:'Two-charge plasma'};
 const nativeStages=['Before strict repair','Formed pair','Receiving readout','Programmed return'];
@@ -223,7 +224,7 @@ function setupLaunch() {
     : ['gas','plasma'].includes(mode)?'Fresh seeded many-carrier preparation on the current slice. Each step advances one proposal sweep in the Rust comparison model.'
     : 'Fresh Z₂ comparison on the selected native forming seam or generated seed. A prescribed bond flip toggles the parity at its two stations. Each step runs the Rust model.';
   const record=el('seed-record');record.hidden=!seam;
-  if(seam)record.href=link('../reciprocal-seam-particle-catalogue.html',seam.component_id!=null?{board:patch.board,id:seam.component_id}:{board:patch.board,station_q:seam.station_offset});
+  if(seam)record.href=link('reciprocal-seam-particle-catalogue.html',seam.component_id!=null?{board:patch.board,id:seam.component_id}:{board:patch.board,station_q:seam.station_offset});
   if(seam?.component_id==null&&seam)record.hash='unmapped';
   let reason='';
   if(mode==='recorded'&&!seam)reason='This slice has no joined archived formation for the selected seed.';

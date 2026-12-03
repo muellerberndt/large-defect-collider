@@ -1,6 +1,6 @@
 # A tagged strict repair as the marker in a two-path probe
 
-A balanced probe interrogates a pair of native observers that actually executed a strict repair. At Level 202 this is footprint `4791453344`, the independently assayed one-unit outward transfer on the two-hop boundary of Observer 0. The central output can lose its interference while either endpoint, sampled alone, continues to give an unbiased sign. Comparing both endpoint reports can identify the probe lane exactly. [Browser replay](../docs/LSS/campaign-catalogue-marker.html?board=l202&turns=6&basis=ZZ) · [Source and measured target](../docs/LSS/data/volume-marker-native.json) · [Headless release](../docs/LSS/data/volume-marker.json)
+A balanced probe interrogates a pair of native observers that actually executed a strict repair. At Level 202 this is footprint `4791453344`, the independently assayed one-unit outward transfer on the two-hop boundary of Observer 0. The central output can lose its interference while either endpoint, sampled alone, continues to give an unbiased sign. Comparing both endpoint reports can identify the probe lane exactly. [Browser replay](../docs/campaign-catalogue-marker.html?board=l202&turns=6&basis=ZZ) · [Source and measured target](../docs/LSS/data/volume-marker-native.json) · [Headless release](../docs/LSS/data/volume-marker.json)
 
 ## Preparation and native address
 

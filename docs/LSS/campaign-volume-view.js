@@ -278,7 +278,7 @@ function redrawCampaign() {
   $('shadow-data').href=new URL('volume-shadow-cases.jsonl.gz',dataBase()).href;
   $('orientation-data').href=new URL('volume-orientation-cases.jsonl.gz',dataBase()).href;
 }
-function dataBase(){return window.catalogueDataBase??new URL('data/',location.href).href;}
+function dataBase(){return window.catalogueDataBase??new URL('data/',import.meta.url).href;}
 function configure({epoch=0,cut=null}={}) {
   stop();model=boards[$('board').value];activeMode=$('program').value;
   for(const item of ['charts','field'])$('program').querySelector('[value='+item+']').disabled=model.name!=='l202';

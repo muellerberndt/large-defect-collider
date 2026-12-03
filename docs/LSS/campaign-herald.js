@@ -1,9 +1,10 @@
+import {dataDirectory} from './asset-directory.js';
 import {compactGraph} from './compact-exchange.js';
 import {catalogueCell} from './compact-source.js';
 import {heraldFrames,heraldTrial} from './birth-herald.js';
 import {MaterialLoopView} from './material-loop-view.js';
 import {sha256} from './digest.js';
-const q=new URLSearchParams(location.search),base=new URL(q.get('dataBase')||'data/',location.href);
+const q=new URLSearchParams(location.search),base=dataDirectory(q.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const el=id=>document.getElementById(id),fmt=new Intl.NumberFormat('en-US'),num=x=>Number(x.toFixed(5)).toString();
 let summary,packet,cert,api,fixture,trial,frames,geometry,chosen,clock,catalogue,catalogueRef;

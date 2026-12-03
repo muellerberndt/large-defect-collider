@@ -1,7 +1,8 @@
+import {dataDirectory} from './asset-directory.js';
 import {categories,sortNames} from './campaign-index-core.js';
 
 const by=id=>document.getElementById(id),fmt=new Intl.NumberFormat('en-US');
-const params=new URLSearchParams(location.search),base=new URL(params.get('dataBase')||'./data/',location.href);
+const params=new URLSearchParams(location.search),base=dataDirectory(params.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const assetRoot=new URL('archive-index/',base).href;
 const worker=new Worker(new URL('campaign-index-worker.js',import.meta.url),{type:'module'});

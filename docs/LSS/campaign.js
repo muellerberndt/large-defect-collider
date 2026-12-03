@@ -1,6 +1,7 @@
+import {dataDirectory} from './asset-directory.js';
 const byId=id=>document.getElementById(id);
 const site=new URL('./',location.href),q=new URLSearchParams(location.search);
-const base=new URL(q.get('dataBase')||'data/',site);
+const base=dataDirectory(q.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const fmt=new Intl.NumberFormat('en-US');
 function link(route,opts={}){const u=new URL(route,site);for(const [k,v] of Object.entries(opts))u.searchParams.set(k,v);if(q.has('dataBase'))u.searchParams.set('dataBase',base.href);return u.href;}

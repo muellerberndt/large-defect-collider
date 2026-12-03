@@ -115,7 +115,7 @@ function tagged(){
       const index=record.shells.findIndex(r=>r.version===tag.first_version);
       if(index>=0){el('version').value=index;readings();}
       text('tag-note','Station '+tag.station_offset+' supplied an initial sharp load of '+tag.initial_load+'. Observer 0 first received the report at version '+tag.first_version+' through slot '+tag.ingress_slot+'. Its bulk position is unresolved.');
-      const a=document.createElement('a'),url=new URL('../reciprocal-seam-particle-catalogue.html',location.href);
+      const a=document.createElement('a'),url=new URL('reciprocal-seam-particle-catalogue.html',location.href);
       url.searchParams.set('board',board);url.searchParams.set('id',tag.component_id);
       if(params.has('dataBase'))url.searchParams.set('dataBase',params.get('dataBase'));
       a.href=url;a.textContent='Open formation '+tag.component_id;el('tag-note').append(' ',a);

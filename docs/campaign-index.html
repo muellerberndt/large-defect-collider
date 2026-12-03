@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Search every catalogued forming source on the two collider archives by measured work, signed transport and complete native shell journals.">
+  <title>Formation index · Large Defect Collider</title>
+  <link rel="stylesheet" href="atlas-theme.css"><link rel="stylesheet" href="LSS/screen-lab.css"><link rel="stylesheet" href="LSS/campaign-index.css">
+  <script type="module" src="LSS/campaign-index.js"></script>
+<link rel="canonical" href="https://ldc.floatingpragma.ai/campaign-index.html">
+</head><body class="atlas-page lab-page"><main>
+  <header class="atlas-masthead"><div class="atlas-brand"><a data-local href="./">Pragma Research · Large Defect Collider</a></div><nav aria-label="Collider navigation"><a data-local href="campaign.html">Campaign</a><a data-local href="campaign-archive.html">Repair histories</a><a data-local href="./">Substrate replay</a></nav></header>
+  <header class="lab-heading"><h1>Formation index</h1><p>Find a native forming write by its footprint, repair work or signed motion. Every indexed write has a verified inward seam for a local stationary-charge experiment. Select a source to open its repair history or run the controlled conversion.</p></header>
+  <form id="lookup">
+    <div class="filters">
+      <label>Recorded screen<select id="board"><option value="l202">Level 202 slice</option><option value="l13">Level 13 patch</option></select></label>
+      <label class="wide">Outcome<select id="category"></select></label>
+      <label>Catalogue coverage<select id="scope"><option value="any">All records</option><option value="complete">Complete footprints</option><option value="supplemental">Additional station rows</option></select></label>
+      <label>Net repair work<select id="work"><option value="any">All payouts</option><option value="unchanged">Both meters unchanged</option><option value="changed">Either meter changed</option><option value="gain">Increased site work</option><option value="loss">Decreased site work</option></select></label>
+      <label>Footprint shape<select id="shape"><option value="any">All shapes</option></select></label>
+      <div class="id-lookup"><label>Identifier type<select id="identity"><option value="any">Any identifier</option><option value="footprint">Footprint</option><option value="source">Forming source</option><option value="station">Forming endpoint</option></select></label><label>Number<input id="key" type="text" inputmode="numeric" placeholder="Exact address" pattern="[0-9]*"></label></div>
+    </div>
+    <div class="sort-row"><label>Order by <select id="sort"></select></label><label>Direction <select id="direction"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label><button id="clear" type="button">Clear filters</button></div>
+  </form>
+  <div id="status" role="status">Loading the source index…</div>
+  <div class="readings" id="counts" aria-live="polite"></div>
+  <div class="page-controls"><span id="page-reading"></span><div><button id="previous" disabled>Previous</button><button id="next" disabled>Next</button></div></div>
+  <div class="results"><table><thead><tr><th>Source</th><th>Footprint / station</th><th>Born at rank</th><th>Site / bond gain</th><th>Signed hops</th><th>Two-rim hops</th><th>Fixed outer journals</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <section class="selected" id="selected" aria-labelledby="selection-heading" hidden><h2 id="selection-heading">Source reading</h2>
+    <p id="selected-title"></p><dl id="measurements"></dl><div class="actions"><a id="open-trial">Replay the held write</a><a id="open-native">Open native formation</a><a id="open-herald">Form and weigh a stationary charge</a><a id="open-material">Measure the material modes</a><a id="open-probe" hidden>Read the separate recoil calibration</a></div>
+  </section>
+  <details class="measurement-key" id="prediction"><summary>Can local birth records predict later work and motion?</summary>
+    <p>Compare two native formations with the same specified birth readings. Each link replays a separate withheld-write trial through settlement.</p>
+    <label>Compare outcomes <select id="prediction-case"><option value="different_rim_motion">Two rims follow the moving sign</option><option value="different_bond_work">Enrolled bond work differs</option><option value="opposite_site_work">Opposite site-work changes</option><option value="different_motion">Signed motion differs</option></select></label>
+    <p id="prediction-source" role="status"></p><div id="prediction-pairs" class="prediction-pairs"></div>
+    <p id="prediction-bound"></p><p><a id="predictors-data" download>Download the signature census</a> · <a href="https://github.com/muellerberndt/large-defect-collider/blob/main/science/formation_predictors.py">Repeat the comparisons</a></p>
+  </details>
+  <details class="measurement-key"><summary>How the columns are measured</summary>
+    <p>One row names one strict forming appointment. A complete footprint may contain several forming sources. Some additional reporting stations refer to opposite ends of the same appointment. The index retains both station addresses and counts the shared formation once.</p>
+    <p>Site and bond gains compare the held-write and original primary schedules through settlement. The site meter reads whole gaps and the bond meter reads half-gaps. Signed motion compares the two schedules. A two-rim hop requires both remote rims to isolate the same sign before and after it changes native home. Fixed outer journals are the complete primary records of the radius-two and radius-three station groups around the preselected birth source.</p>
+    <p>The unchanged-work crossing filter requires a signed hop across the fixed radius-one rim with zero net difference on both work meters. The separate recoil calibrations use prepared reference weights at six matching source addresses. The archived formations still require their own force and momentum readouts.</p>
+    <p id="provenance"></p><p><a id="download" download>Download the index manifest</a> · <a data-local href="campaign-archive.html#enclosing-current">Compare the rim instruments</a> · <a href="https://github.com/muellerberndt/large-defect-collider/blob/main/science/archive_index.py">Reproduce every indexed reading</a></p>
+  </details>
+</main></body></html>

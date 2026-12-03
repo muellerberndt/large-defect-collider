@@ -1,6 +1,6 @@
 # Reading a native defect through two spatial windows
 
-Two observers at the endpoints of a registered strict repair measure their own weak signs. Each sign gates a local source in the already calibrated spherical chart. Two other native observers detect the optical response in parked spatial windows. After their comparisons arrive, Observer 0 can infer the signed native endpoint correlation from the window clicks alone. A separately routed comparison of the two actual endpoint signs checks that inference. [Replay](../docs/LSS/campaign-volume-coincidence.html?board=l202&mode=strong&shot=1) · [Native weak target](VOLUME_NATIVE_MARKER.md) · [Spherical aperture and spatial-window registration](VOLUME_PAIR.md)
+Two observers at the endpoints of a registered strict repair measure their own weak signs. Each sign gates a local source in the already calibrated spherical chart. Two other native observers detect the optical response in parked spatial windows. After their comparisons arrive, Observer 0 can infer the signed native endpoint correlation from the window clicks alone. A separately routed comparison of the two actual endpoint signs checks that inference. [Replay](../docs/campaign-volume-coincidence.html?board=l202&mode=strong&shot=1) · [Native weak target](VOLUME_NATIVE_MARKER.md) · [Spherical aperture and spatial-window registration](VOLUME_PAIR.md)
 
 ## Pair, calibration and transport
 

@@ -139,7 +139,7 @@ async function check(data,expected){
   if(Array.from(bytes,c=>c.toString(16).padStart(2,'0')).join('')!==expected)throw Error('A boundary asset differs from its registered inputs.');
 }
 async function init(){
-  const base=window.catalogueDataBase??new URL('data/',location.href);
+  const base=window.catalogueDataBase??new URL('data/',import.meta.url);
   const [a,b,s,x,w,reader,primary]=await Promise.all([...['volume-apertures.json','volume-boundary-native.json','volume-boundary.json','volume-boundary-l13-complete.json'].map(n=>new URL(n,base)),
     ...['engine/aperture-pointer.wasm','campaign-volume-boundary-core.js','campaign-volume-engine.js'].map(n=>new URL(n,import.meta.url))].map(load));
   const parse=x=>JSON.parse(new TextDecoder().decode(x));release=parse(s);native=parse(b);crossShard=parse(x);

@@ -1,6 +1,7 @@
+import {dataDirectory} from './asset-directory.js';
 import {momentumMenu,momentumTrial} from './recoil-spectrum.js';
 import {sha256} from './digest.js';
-const el=k=>document.getElementById(k),q=new URLSearchParams(location.search),site=new URL('./',location.href),base=new URL(q.get('dataBase')||'data/',site);
+const el=k=>document.getElementById(k),q=new URLSearchParams(location.search),site=new URL('./',location.href),base=dataDirectory(q.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const format=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}),f=n=>format.format(n);
 let menu,report,digests,api,cfg,coords=[],nonce=0;
@@ -47,7 +48,7 @@ async function select(c){
 function change(){const g=menu.filter(c=>c.fixture===Number(el('fixture').value)&&c.n===Number(el('length').value)&&c.instrument===el('instrument').value);select(g.find(r=>r.mode===Number(el('mode').value))||g.find(r=>r.mode===1)).catch(e=>el('status').textContent=e.message);}
 el('settings').onsubmit=e=>e.preventDefault();el('settings').onchange=change;new ResizeObserver(draw).observe(el('frame'));
 async function read(url,k){const r=await fetch(url);if(!r.ok)throw Error('Missing '+url.pathname);return r[k]();}
-(async()=>{const [route,m,d,w]=await Promise.all([read(new URL('colour-routes.json',base),'json'),read(new URL('momentum-campaign.json',base),'json'),read(new URL('momentum-receipts.bin',base),'arrayBuffer'),read(new URL('engine/exchange.wasm',site),'arrayBuffer')]);
+(async()=>{const [route,m,d,w]=await Promise.all([read(new URL('colour-routes.json',base),'json'),read(new URL('momentum-campaign.json',base),'json'),read(new URL('momentum-receipts.bin',base),'arrayBuffer'),read(new URL('engine/exchange.wasm',import.meta.url),'arrayBuffer')]);
  menu=momentumMenu(route);report=m;digests=new Uint8Array(d);api=(await WebAssembly.instantiate(w)).instance.exports;
  if(menu.length*32!==digests.length)throw Error('Incomplete momentum release.');
  for(const r of route.routes.filter(r=>r.length===18))el('fixture').add(new Option(r.board.toUpperCase()+' · '+r.fixture,r.fixture));

@@ -1,8 +1,9 @@
+import {dataDirectory} from './asset-directory.js';
 import {sha256} from './digest.js';
 import {exchangeMenu,exchangeTrial} from './exchange-lab.js';
 import {MaterialLoopView} from './material-loop-view.js';
 const el=id=>document.getElementById(id),query=new URLSearchParams(location.search);
-const site=new URL('./',location.href),assets=new URL(query.get('dataBase')||'data/',site);
+const site=new URL('./',location.href),assets=dataDirectory(query.get('dataBase'));
 if(!assets.pathname.endsWith('/'))assets.pathname+='/';
 const fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}),n=v=>fmt.format(v);
 let menu,ring,api,survey,summary,digests,cfg,res,selected=0,timer=0,request=0;
@@ -87,7 +88,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 async function load(url,kind){const r=await fetch(url);if(!r.ok)throw Error('Missing '+url.pathname);return r[kind]();}
 (async()=>{
  const [a,b,c,d]=await Promise.all([load(new URL('exchange-rings.json',assets),'json'),load(new URL('exchange-campaign.json',assets),'json'),
-  load(new URL('exchange-receipts.bin',assets),'arrayBuffer'),load(new URL('engine/exchange.wasm',site),'arrayBuffer')]);
+  load(new URL('exchange-receipts.bin',assets),'arrayBuffer'),load(new URL('engine/exchange.wasm',import.meta.url),'arrayBuffer')]);
  survey=a;summary=b;digests=new Uint8Array(c);api=(await WebAssembly.instantiate(d)).instance.exports;menu=exchangeMenu(survey);
  if(digests.length!==32*menu.length)throw Error('Mismatched exchange campaign release.');
  for(const r of survey.rings)el('fixture').add(new Option(r.board.toUpperCase()+' · '+r.id,r.id));

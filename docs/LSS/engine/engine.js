@@ -20,7 +20,7 @@ export function bondKey(a,b) {
 }
 export async function createEngine(patch,{mode='travel',holds=3,module}={}) {
   const {exports:w}=await WebAssembly.instantiate(module||await loadModule());
-  if(w.abi_version()!==1)throw new Error('Incompatible LSS engine version.');
+  if(w.abi_version()!==1)throw new Error('Incompatible collider engine version.');
   const offsets=patch.nodes.map(n=>n.offset), index=new Map(offsets.map((n,i)=>[n,i]));
   if(index.size!==offsets.length)throw new Error('Duplicate station address.');
   const idx=offset=>{if(!index.has(offset))throw new Error('Unknown native station.');return index.get(offset);};

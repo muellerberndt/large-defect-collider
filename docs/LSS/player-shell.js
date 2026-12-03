@@ -1,7 +1,8 @@
+import {dataDirectory} from './asset-directory.js';
 import {mountHelp} from './player-help.js';
 
 const params = new URLSearchParams(location.search);
-export const assetBase = new URL(params.get('dataBase') || './data/', location.href);
+export const assetBase = dataDirectory(params.get('dataBase'));
 if (!assetBase.pathname.endsWith('/')) assetBase.pathname += '/';
 
 export function localLink(page, values = {}) {
@@ -35,7 +36,7 @@ export function level(board) {
 export function replayLink(id) { return localLink('./', {experiment:id}); }
 export function scientificLink(experiment) {
   const dest = new URL(experiment.href || './', location.href);
-  if (dest.pathname === new URL('./', location.href).pathname || dest.pathname.endsWith('/LSS/index.html'))
+  if (dest.pathname === new URL('./', location.href).pathname || dest.pathname === new URL('index.html', location.href).pathname)
     dest.pathname = new URL('native-inspection.html', location.href).pathname;
   return localLink(dest);
 }

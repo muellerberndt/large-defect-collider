@@ -42,8 +42,8 @@ function href(path, pairs, hash = '') {
   return url.href;
 }
 function catalogueLink(board, row) {
-  if (row.component_id != null) return href('../reciprocal-seam-particle-catalogue.html', {board,id:row.component_id});
-  return href('../reciprocal-seam-particle-catalogue.html', {board,station_q:row.station_offset}, 'unmapped');
+  if (row.component_id != null) return href('reciprocal-seam-particle-catalogue.html', {board,id:row.component_id});
+  return href('reciprocal-seam-particle-catalogue.html', {board,station_q:row.station_offset}, 'unmapped');
 }
 function field(list, key, value) {
   const entry = element('div');
@@ -564,7 +564,7 @@ async function loadMining() {
   miningPending=true;
   const target=el('mining-content');
   try {
-    const res=await fetch(new URL('mining-results.json',window.catalogueDataBase || new URL('./data/',location.href)));
+    const res=await fetch(new URL('mining-results.json',window.catalogueDataBase || new URL('./data/',import.meta.url)));
     if(!res.ok) throw Error('HTTP '+res.status);
     const data=await res.json();
     if(!Array.isArray(data.findings)) throw Error('Invalid findings index.');
@@ -755,7 +755,7 @@ window.addEventListener('hashchange',showTab);
 el('show-faces').addEventListener('change',()=>{showJournal();draw();});
 new ResizeObserver(()=>{draw();loadWiring();}).observe(canvas);
 if(query.has('dataBase')) {
-  document.querySelector('.atlas-masthead nav a[href*="particle-catalogue"]').href=href('../reciprocal-seam-particle-catalogue.html',{});
+  document.querySelector('.atlas-masthead nav a[href*="particle-catalogue"]').href=href('reciprocal-seam-particle-catalogue.html',{});
   el('propagation-link').href=href('propagation.html',{});
   el('ensemble-link').href=href('ensembles.html',{});
   el('slice-link').href=href('slices.html',{});

@@ -1,6 +1,7 @@
+import {dataDirectory} from './asset-directory.js';
 import {ObserverCellView} from './slice-view.js';
 import {sha256} from './digest.js';
-const q=new URLSearchParams(location.search),base=new URL(q.get('dataBase')||'data/',location.href);
+const q=new URLSearchParams(location.search),base=dataDirectory(q.get('dataBase'));
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const el=id=>document.getElementById(id),fmt=new Intl.NumberFormat('en-US'),num=x=>Number(x.toFixed(5)).toString();
 let survey,packet,run,timer;

@@ -47,7 +47,7 @@ new ResizeObserver(paint).observe($('sky'));document.addEventListener('visibilit
 async function load(url){const x=await fetch(url);if(!x.ok)throw Error('Missing '+url.pathname);return x.arrayBuffer();}
 async function check(bytes,h){const v=Array.from(new Uint8Array(await sha256(bytes)),x=>x.toString(16).padStart(2,'0')).join('');if(v!==h)throw Error('A coincidence source differs from the registered preparation');}
 async function init(){
- const base=window.catalogueDataBase??new URL('data/',location.href),file=n=>new URL(n,base),asset=n=>new URL(n,import.meta.url);
+ const base=window.catalogueDataBase??new URL('data/',import.meta.url),file=n=>new URL(n,base),asset=n=>new URL(n,import.meta.url);
  const [data,t,r,a,p,w,c,pc,engine]=await Promise.all([file('volume-coincidence.json'),file('volume-marker-native.json'),file('volume-pair-routes.json'),file('volume-apertures.json'),file('volume-pair.json'),asset('engine/aperture-pointer.wasm'),asset('campaign-volume-coincidence-core.js'),asset('campaign-volume-pair-core.js'),asset('campaign-volume-engine.js')].map(load));
  const parse=d=>JSON.parse(new TextDecoder().decode(d));registry=parse(data);const chart=parse(p);
  await Promise.all([[t,'target'],[r,'routes'],[a,'aperture'],[w,'kernel'],[c,'reader'],[p,'chart']].map(([v,k])=>check(v,registry.inputs[k])));

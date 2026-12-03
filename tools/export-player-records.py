@@ -145,7 +145,7 @@ async def main(args):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--base',default='http://127.0.0.1:8767/LSS/')
+    parser.add_argument('--base',default='http://127.0.0.1:8767/')
     parser.add_argument('--jobs',type=int,default=3)
     parser.add_argument('--id',action='append')
     parser.add_argument('--missing',action='store_true')
