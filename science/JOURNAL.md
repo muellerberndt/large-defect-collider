@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 3 December 2026 · Test the electric field as a weighing reference
+
+On two authenticated Level 202 cameras, moving compensating charges changed the minimum field norm of the same measured charged aperture. An added circulation also changed the field norm while leaving every closed-cut charge fixed. Two separated material readings could have a nonzero joint field contribution. This tests a proposed energy proxy on balanced field preparations. The native rest energy remains open. [Controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/measurement_audit/README.md)
+
 ## 3 December 2026 · Keep a charged reading at an observer aperture
 
 In two 10,210-observer Level 202 camera cuts, ordinary repair formed 834 fully witnessed charged singles. In 401 cases the charged aperture had been vacant. The Rust electric replay verified 775 subsequent quiet contacts at charged apertures with zero flux transfer. Seven native booked exchanges into a vacancy and back give signed transfer and return controls. At offsets 1569296118–1569296124, the charge first appeared at the vacant aperture. The next quiet contact left it there. A booked exchange with that same neighbour moved it, and the inverse restored it.
