@@ -42,6 +42,10 @@
 }
 .candidate-table td { color: #becfc2; font: .91rem/1.54 var(--sans); }
 .candidate-table td strong { color: #e1efe3; font-weight: 600; }
+.candidate-standing { display:block; margin-bottom:.35rem; color:var(--soft); font:.75rem/1.4 var(--mono) }
+.candidate-comparison { margin-top:.65rem; border-top:1px solid var(--line); padding-top:.55rem }
+.candidate-comparison summary { color:var(--bright); cursor:pointer; font:.81rem/1.45 var(--mono) }
+.candidate-comparison p { margin-top:.45rem }
 .candidate-table tr:target { background: #122619; }
 .candidate-table tr { scroll-margin-top: 1.25rem; }
 .candidate-evidence {

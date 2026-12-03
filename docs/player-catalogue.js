@@ -1,4 +1,4 @@
-import {element,level,localLink,mountHeader} from './player-shell.js';
+import {element,level,localLink,mountHeader} from './LSS/player-shell.js';
 mountHeader('Excitations');
 const by=id=>document.getElementById(id),size=24,format=new Intl.NumberFormat('en-US',{maximumFractionDigits:5});
 const params=new URLSearchParams(location.search),shapes={single_seam_dipole:'Single seam dipole',extended_balanced_path:'Balanced path',path_with_internal_face_sum:'Interior-mark path',branched_component:'Branched component',cycle:'Loop'};
@@ -61,7 +61,12 @@ const buttons=(host,options,current,change)=>{
   host.replaceChildren(...options.map(([value,label,help])=>{const b=element('button',label);b.dataset.help=help;b.setAttribute('aria-pressed',String(value===current));b.onclick=()=>change(value);return b;}));
 };
 function controls(){
-  by('candidate-filter').hidden=kind!=='footprints';
+  const checkbox=by('candidates');
+  checkbox.disabled=kind!=='footprints';
+  const explanation=checkbox.disabled
+    ? 'The Standard Model candidate filter applies to complete footprints.'
+    : 'Select footprints for which every recorded weak Z reading chose the same branch. Lower is the charged candidate and upper the neutral candidate.';
+  by('candidate-filter').dataset.help=checkbox.dataset.help=explanation;
   by('query').dataset.help='Enter a '+(kind==='footprints'?'footprint ID':'station offset or full station address')+', or search for words in a local name, note or tag.';
   buttons(by('boards'),[
     ['','Both levels','Include both archived runs. Each footprint is counted once within its own level.'],
@@ -217,7 +222,6 @@ async function inspect(row){
   }catch(err){if(id===detailSerial)by('detail-status').textContent=err.message;}
 }
 by('query').value=params.get('q')||'';
-by('candidates').dataset.help=by('candidate-filter').dataset.help;
 by('candidates').checked=params.get('candidate')==='sm';
 by('candidates').onchange=()=>{page=0;load();};
 if(params.get('kind')==='unmapped')kind='unmapped';
