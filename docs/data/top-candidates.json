@@ -1,5 +1,5 @@
 {
-  "scope": "Reciprocal Seam catalogue and matched or commissioned simulation readouts. Ranking follows same-booking coverage and target-specific controls. A prepared proxy does not identify a physical species.",
+  "scope": "Level 202 candidate anchors and matched or commissioned Reciprocal Seam readouts. The scan retains Level 13 as independent controls and records unavailable anchors without assigning a catalogue footprint.",
   "catalogue": {
     "l13": {
       "shards": 10,
@@ -2002,8 +2002,8 @@
       "status": "Archived lepton-like tag",
       "choice": "Lower weak stock from the strict repair at station 1,431,127,786",
       "reason": "This booking has the original lower receipt, matched charge and colour readouts, independent guide-current readings and a free-release preparation on the same tag. Its connected release puts it ahead of the other metered lower examples.",
-      "control": "The other six lower sources pass the same charge tests. The two-stock weak singlet remains a separate candidate. On separate Level 13 charged-pair guides, the singlet\u2013triplet gap increases at each of twelve tested nonzero momentum labels, the opposite trend to a common relativistic dispersion.",
-      "discriminator": "Read spatial spin and a family-sensitive production or decay on the same mobile stock. Electron, muon and tau remain tied. The earlier three-line face register is a separate prepared comparison.",
+      "control": "Three other Level 202 lower sources pass the same charge tests. The two-stock weak singlet remains a separate candidate. On separate Level 13 charged-pair guides, the singlet\u2013triplet gap increases at each of twelve tested nonzero momentum labels, the opposite trend to a common relativistic dispersion.",
+      "discriminator": "Read spatial spin and a family-sensitive production or decay on the same mobile stock. Electron, muon and tau remain tied.",
       "sources": [
         {
           "label": "Source and exchange audit",
@@ -2012,10 +2012,6 @@
         {
           "label": "Charged-pair phase and motion comparison",
           "href": "data/top-candidates.json"
-        },
-        {
-          "label": "Historical hierarchy comparison",
-          "href": "journal.html#historical-lepton-hierarchy"
         }
       ],
       "archive": {
@@ -2063,7 +2059,7 @@
     "neutrinos": {
       "status": "Archived neutral tag",
       "choice": "Upper weak stock delivered to station 1,608,756,907",
-      "reason": "This booking joins an original upper receipt, charge compatible with zero, and signed circulation readings from both ends. The top example is documented beyond the shared charge criterion. Eight other metered upper sources remain eligible.",
+      "reason": "This booking joins an original upper receipt, charge compatible with zero, and signed circulation readings from both ends. Four other metered upper sources on Level 202 remain eligible.",
       "control": "A calibrated weak command flips the stock label. Undriven transport preserves it, including for three spatial preparations. This gives no independent ordering of the flavours or of neutrino versus antineutrino.",
       "discriminator": "Observe a flavour-tagged charged-current reaction or oscillation on the same neutral carrier and distinguish the conjugate reaction or helicity.",
       "sources": [
@@ -2092,8 +2088,8 @@
     "up-type": {
       "status": "Prepared gauge channel",
       "choice": "Antisymmetric two-colour filling with charge +2/3",
-      "reason": "Both port charts resolve the class. The Level 13 charge reading is +0.66200 \u00b1 0.02075 at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
-      "control": "The symmetric sextet shares charge and centre phase. The swap meter separates Casimir 10/3 from 4/3. The archive provides the geometry. The colour stocks were supplied, and the three flavours in this group remain tied.",
+      "reason": "The Level 202 charge reading is +0.66453 \u00b1 0.02075 at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
+      "control": "The symmetric sextet shares charge and centre phase. The swap meter separates Casimir 10/3 from 4/3. The Level 13 control resolves the same class. The archive provides the geometry and the experiment supplies the colour stocks. The three flavours in this group remain tied.",
       "discriminator": "Link flavour-specific production or a tagged weak daughter to a colour-neutral assembly. Constituent mass also needs an independent binding calibration.",
       "sources": [
         {
@@ -2121,8 +2117,8 @@
     "down-type": {
       "status": "Prepared gauge channel",
       "choice": "Antisymmetric two-colour filling with a lower weak label and charge \u22121/3",
-      "reason": "Both port charts resolve the class. The Level 13 charge reading is -0.34221 \u00b1 0.03112 at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
-      "control": "A weak pulse connects its doublet to the up-type doublet. The two complete colour-neutral assemblies with a common spectator have identical doublet spectra. The archive provides the geometry. The colour stocks were supplied, and the three flavours in this group remain tied.",
+      "reason": "The Level 202 charge reading is -0.33026 \u00b1 0.03112 at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
+      "control": "A weak pulse connects its doublet to the up-type doublet. The two complete colour-neutral assemblies with a common spectator have identical doublet spectra. The Level 13 control resolves the same class. The archive provides the geometry and the experiment supplies the colour stocks. The three flavours in this group remain tied.",
       "discriminator": "Link flavour-specific production or a tagged weak daughter to a colour-neutral assembly. Constituent mass also needs an independent binding calibration.",
       "sources": [
         {
@@ -2150,8 +2146,8 @@
     "anti-up-type": {
       "status": "Prepared gauge channel",
       "choice": "One-colour filling with a lower weak label and charge \u22122/3",
-      "reason": "Both port charts resolve the class. The Level 13 charge reading is -0.66986 \u00b1 0.02075 at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
-      "control": "The centre phase is conjugate to the two-colour branch. Its weak partner has charge +1/3. The archive provides the geometry. The colour stocks were supplied, and the three flavours in this group remain tied.",
+      "reason": "The Level 202 charge reading is -0.66266 \u00b1 0.02075 at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
+      "control": "The centre phase is conjugate to the two-colour branch. Its weak partner has charge +1/3. The Level 13 control resolves the same class. The archive provides the geometry and the experiment supplies the colour stocks. The three flavours in this group remain tied.",
       "discriminator": "Link flavour-specific production or a tagged weak daughter to a colour-neutral assembly. Constituent mass also needs an independent binding calibration.",
       "sources": [
         {
@@ -2179,8 +2175,8 @@
     "anti-down-type": {
       "status": "Prepared gauge channel",
       "choice": "One-colour filling with charge +1/3",
-      "reason": "Both port charts resolve the class. The Level 13 charge reading is +0.33287 \u00b1 0.01037 at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
-      "control": "Its weak partner has charge \u22122/3. The colour-conjugate representatives have the same Casimir as the two-colour branch. The archive provides the geometry. The colour stocks were supplied, and the three flavours in this group remain tied.",
+      "reason": "The Level 202 charge reading is +0.33744 \u00b1 0.01037 at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
+      "control": "Its weak partner has charge \u22122/3. The colour-conjugate representatives have the same Casimir as the two-colour branch. The Level 13 control resolves the same class. The archive provides the geometry and the experiment supplies the colour stocks. The three flavours in this group remain tied.",
       "discriminator": "Link flavour-specific production or a tagged weak daughter to a colour-neutral assembly. Constituent mass also needs an independent binding calibration.",
       "sources": [
         {

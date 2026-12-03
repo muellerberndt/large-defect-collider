@@ -72,6 +72,9 @@ def make_leads(data, reference):
         for row in summary["source_specific_branch_conditioned_meters"]:
             signed[row["archive"]["active_Z_branch"]].append((board, row))
     assert {sign: len(rows) for sign, rows in signed.items()} == {"lower": 7, "upper": 9}
+    level202 = {sign: [(board, row) for board, row in rows if board == "l202"]
+                for sign, rows in signed.items()}
+    assert {sign: len(rows) for sign, rows in level202.items()} == {"lower": 4, "upper": 5}
     motion = data("source-family-test")
     assert motion["added_free_release_exposure"] > 0
     motion_detail = data("birth-relative-motion")
@@ -93,7 +96,7 @@ def make_leads(data, reference):
     # Prioritize a guide release connected to the original receiver over
     # a count of interventions that test distinct replacement preparations.
     scores = {
-        key: ("Tagged guide release and signed current" in assays, len(assays))
+        key: ("Tagged guide release and signed current" in assays, key[0] == "l202", len(assays))
         for key, assays in discriminator_joins.items()
     }
     (charged_key,) = [key for key, score in scores.items() if score == max(scores.values())]
@@ -154,11 +157,10 @@ def make_leads(data, reference):
     add("charged-leptons", "Archived lepton-like tag",
         "Lower weak stock from the strict repair at station 1,431,127,786", COMMON,
         "This booking has the original lower receipt, matched charge and colour readouts, independent guide-current readings and a free-release preparation on the same tag. Its connected release puts it ahead of the other metered lower examples.",
-        "The other six lower sources pass the same charge tests. The two-stock weak singlet remains a separate candidate. On separate Level 13 charged-pair guides, the singlet–triplet gap increases at each of twelve tested nonzero momentum labels, the opposite trend to a common relativistic dispersion.",
-        "Read spatial spin and a family-sensitive production or decay on the same mobile stock. Electron, muon and tau remain tied. The earlier three-line face register is a separate prepared comparison.",
+        "Three other Level 202 lower sources pass the same charge tests. The two-stock weak singlet remains a separate candidate. On separate Level 13 charged-pair guides, the singlet–triplet gap increases at each of twelve tested nonzero momentum labels, the opposite trend to a common relativistic dispersion.",
+        "Read spatial spin and a family-sensitive production or decay on the same mobile stock. Electron, muon and tau remain tied.",
         ("Source and exchange audit", "journal.html#electron-source-records"),
-        ("Charged-pair phase and motion comparison", "data/top-candidates.json"),
-        ("Historical hierarchy comparison", "journal.html#historical-lepton-hierarchy"))
+        ("Charged-pair phase and motion comparison", "data/top-candidates.json"))
     add("charged-antileptons", "Prepared conjugate comparison",
         "Positive weak-stock disturbance on the common filled reference", COMMON,
         "The source can send opposite unit-charge disturbances to its booked partner on the same stationary reference. The two received excess-charge signals have equal free spectra.",
@@ -168,7 +170,7 @@ def make_leads(data, reference):
         ("Vacant-guide comparison", "LSS/data/conjugate-release.json"))
     add("neutrinos", "Archived neutral tag",
         "Upper weak stock delivered to station 1,608,756,907", NEUTRAL,
-        "This booking joins an original upper receipt, charge compatible with zero, and signed circulation readings from both ends. The top example is documented beyond the shared charge criterion. Eight other metered upper sources remain eligible.",
+        "This booking joins an original upper receipt, charge compatible with zero, and signed circulation readings from both ends. Four other metered upper sources on Level 202 remain eligible.",
         "A calibrated weak command flips the stock label. Undriven transport preserves it, including for three spatial preparations. This gives no independent ordering of the flavours or of neutrino versus antineutrino.",
         "Observe a flavour-tagged charged-current reaction or oscillation on the same neutral carrier and distinguish the conjugate reaction or helicity.",
         ("Neutral transfer and controls", "LSS/data/lepton-candidates.json"),
@@ -189,11 +191,11 @@ def make_leads(data, reference):
         ("anti-down-type", [0], "One-colour filling with charge +1/3",
          "Its weak partner has charge −2/3. The colour-conjugate representatives have the same Casimir as the two-colour branch."),
     ):
-        rows = [
-            next(r for r in p["fillings"] if r["occupied_labels"] == filling)
+        rows = {
+            p["board"]: next(r for r in p["fillings"] if r["occupied_labels"] == filling)
             for p in quarks["fixtures"]
-        ]
-        for r in rows:
+        }
+        for r in rows.values():
             assert abs(r["measured_C2_from_swaps"] - 4/3) <= 5e-10  # nine stored decimals
             assert abs(r["measured_charge"] - r["charge_expected"]) <= r["charge_simultaneous_99_radius"]
             angle = 2 * pi * r["native_colour_triality"] / 3
@@ -201,10 +203,10 @@ def make_leads(data, reference):
                 abs(obs - expected) <= r["centre_simultaneous_99_radius_including_compilation"]
                 for obs,expected in zip(r["independent_colour_centre_XY"], (cos(angle), sin(angle)), strict=True)
             )
-        read = rows[0]
+        read = rows["l202"]
         add(slug, "Prepared gauge channel", choice, COMMON,
-            f"Both port charts resolve the class. The Level 13 charge reading is {read['measured_charge']:+.5f} ± {read['charge_simultaneous_99_radius']:.5f} at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
-            note + " The archive provides the geometry. The colour stocks were supplied, and the three flavours in this group remain tied.",
+            f"The Level 202 charge reading is {read['measured_charge']:+.5f} ± {read['charge_simultaneous_99_radius']:.5f} at simultaneous 99% coverage, with the matching colour-centre phase and Casimir 4/3.",
+            note + " The Level 13 control resolves the same class. The archive provides the geometry and the experiment supplies the colour stocks. The three flavours in this group remain tied.",
             "Link flavour-specific production or a tagged weak daughter to a colour-neutral assembly. Constituent mass also needs an independent binding calibration.",
             ("All charge and colour readouts", "LSS/data/quark-channels.json"),
             ("Common-spectator controls and mass limits", "journal.html#quark-spectroscopy"))
@@ -275,6 +277,7 @@ def run():
 
     leads, signed, gluon, comparisons = make_leads(data, reference)
     anchors = {candidate["anchor"] for candidate in leads.values()} - {None}
+    assert all(board == "l202" for board, _ in anchors)
     coverage, selected = catalogue(release, sorted(anchors))
     assert all(set(board["spin_statuses"]) <= {"open", "unrecorded"} for board in coverage.values())
     for candidate in leads.values():
@@ -298,7 +301,7 @@ def run():
         "stacked_rank": r["colour_turn_transfer"]["stacked_exact_rank"],
     } for r in gluon]
     return {
-        "scope": "Reciprocal Seam catalogue and matched or commissioned simulation readouts. Ranking follows same-booking coverage and target-specific controls. A prepared proxy does not identify a physical species.",
+        "scope": "Level 202 candidate anchors and matched or commissioned Reciprocal Seam readouts. The scan retains Level 13 as independent controls and records unavailable anchors without assigning a catalogue footprint.",
         "catalogue": coverage,
         "retained_branch_tags": retained,
         "colour_response": colour,

@@ -81,7 +81,7 @@ async function loadStudies() {
   if (rows.some(row => !studies[row.id])) throw Error('Candidate rows differ from the catalogue audit');
   for (const row of rows) {
     const alternatives = row.id === 'charged-leptons' ? tags.lower : row.id === 'neutrinos' ? tags.upper : null;
-    showStudy(row, studies[row.id], alternatives);
+    showStudy(row, studies[row.id], alternatives?.filter(tag => tag.board === 'l202'));
   }
   render();
 }
