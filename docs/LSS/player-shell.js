@@ -1,0 +1,46 @@
+import {dataDirectory} from './asset-directory.js';
+import {mountHelp} from './player-help.js';
+
+const params = new URLSearchParams(location.search);
+export const assetBase = dataDirectory(params.get('dataBase'));
+if (!assetBase.pathname.endsWith('/')) assetBase.pathname += '/';
+
+export function localLink(page, values = {}) {
+  const url = new URL(page, location.href);
+  for (const [key, value] of Object.entries(values)) if (value != null) url.searchParams.set(key, value);
+  if (params.has('dataBase')) url.searchParams.set('dataBase', assetBase.href);
+  return url.href;
+}
+
+export function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+export function mountHeader(current) {
+  const nav = document.querySelector('.mast nav');
+  for (const [label, path] of [['Player','./'],['Excitations','catalogue.html'],['Particles','standard-model.html'],['Journal','journal.html']]) {
+    const a = element('a', label);
+    a.href = localLink(path);
+    a.dataset.help={Player:'Watch the native screen and the central observer’s readings on the same replay.',Excitations:'Browse individual recorded repair footprints and the candidate readouts linked to each.',Particles:'Compare current candidates for the Standard Model particles and inspect the evidence for each.',Journal:'Read what each experiment measured, which preparation was used, and where its records are stored.'}[label];
+    if (label === current) a.setAttribute('aria-current','page');
+    nav.append(a);
+  }
+  document.querySelector('.brand').href = localLink('./');
+  mountHelp();
+}
+export function level(board) {
+  return {L202:'Level 202', L13:'Level 13', l202:'Level 202', l13:'Level 13'}[board] || board;
+}
+export function replayLink(id) { return localLink('./', {experiment:id}); }
+export function scientificLink(experiment) {
+  const dest = new URL(experiment.href || './', location.href);
+  if (dest.pathname === new URL('./', location.href).pathname || dest.pathname === new URL('index.html', location.href).pathname)
+    dest.pathname = new URL('native-inspection.html', location.href).pathname;
+  return localLink(dest);
+}
+export function searchMatches(exp, q) {
+  const corpus = [exp.title,exp.id,exp.category,exp.scope,exp.board,level(exp.board),exp.summary,exp.params?.id,exp.params?.station,exp.params?.source,exp.params?.trial,...(exp.observations || [])].join(' ').toLowerCase();
+  return q.toLowerCase().trim().split(/\s+/).every(part=>corpus.includes(part));
+}

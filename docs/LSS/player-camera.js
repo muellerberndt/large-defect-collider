@@ -1,0 +1,142 @@
+import {sha256} from './digest.js';
+import {release} from './electric-archive.js';
+import {screenPoint} from './replay-data.js';
+import {placeSlice} from './sphere-geometry.js';
+import {wholeSpherePorts,placeWholeSphere} from './whole-sphere.js';
+import {loadMaterialPortChart} from './material-ports.js';
+import {generateNativeSlice} from './native-slice.js';
+
+const transpose=w=>(w&240)|((w&3)<<2)|((w>>2)&3);
+const pins=new Map();
+export function decodeCamera(packet) {
+  if(packet.release!==release || (packet.run!=='level2'&&!/^level202-r[1-9][0-9]*$/.test(packet.run)))throw Error('Unexpected camera source.');
+  const data=new Map(packet.nodes.map(row=>[row[0],row]));
+  const addressBase=BigInt(packet.key_offset_base),board=packet.run==='level2'?'l2':'l202';
+  const cells=[],gateways=[];
+  for(const row of data.values()){
+    const [offset,ring,index,mouths,peers,reverse,words,ranks,electric,arrival]=row;
+    if(new Set(mouths).size!==3 || mouths.some(p=>!Number.isInteger(p)||p<0||p>=12))
+      throw Error('Invalid material ports at '+offset);
+    const geometric=wholeSpherePorts(board,addressBase+BigInt(offset));
+    const neighbors=peers.map((other,s)=>{
+      const back=reverse[s],peer=data.get(other);
+      const actual=BigInt(geometric[s].offset)-addressBase;
+      if((back!==255&&geometric[s].reverse_slot!==back) || (other==null?data.has(Number(actual)):actual!==BigInt(other)))
+        throw Error('Native geometry disagrees at '+offset+'/'+s);
+      const engaged=words[s]>>4!==3;
+      if(peer){
+        if(peer[4][back]!==offset || peer[5][back]!==s || peer[6][back]!==transpose(words[s]) || peer[7][back]!==ranks[s])
+          throw Error('Disagreeing service receipts at '+offset+'/'+s);
+        const flux=electric[s],opposite=peer[8][back];
+        if((flux===-128)!==(opposite===-128) || (flux!==-128&&flux!==-opposite))
+          throw Error('Disagreeing electric comparison at '+offset+'/'+s);
+        if((electric[7]===s)!==(peer[8][7]===back) || electric[7]===s && (electric[3]===-128 || electric[4]===-128 || electric[3]!==-peer[8][3] || electric[4]!==-peer[8][4] || electric[3]!==flux+peer[8][6]-electric[6] || electric[4]!==flux))
+          throw Error('Disagreeing booked transfer at '+offset+'/'+s);
+        if(offset<other)gateways.push({a:offset,b:other,slot_a:s,slot_b:back,port_a:mouths[s],port_b:peer[3][back],
+          rank:engaged?ranks[s]:null,receipts:[words[s],peer[6][back]],strict:words[s]>>4===1,
+          outward:flux===-128?null:flux,archiveRows:[index,peer[2]]});
+      }
+      return {slot:s,offset:Number(actual),reverse_slot:back,verified:!!peer,enrolled:engaged,
+        service_rank:engaged?ranks[s]:null,service_receipt:words[s]};
+    });
+    if(electric[5]!==-128 && electric[6]!==-128 && electric[6]-electric[5]!==electric.slice(0,3).reduce((sum,f)=>sum+(f===-128?0:f),0))
+      throw Error('Invalid primary charge budget at '+offset);
+    cells.push({...board==='l2'?{}:screenPoint(board,offset),offset,ring,mouths,neighbors,archiveRow:index,electric,arrival,
+      address:(addressBase+BigInt(offset)).toString(),initial_load:arrival?.[2]??null});
+  }
+  const center=packet.center,geometry=board==='l2'?placeWholeSphere(board,center,cells):placeSlice(board,center,cells);
+  return {board,addressBase:packet.key_offset_base,center,cells,gateways,geometry};
+}
+
+export async function loadCamera(name,{base,signal}){
+  if(!['journal','face','row9','birth-level2'].includes(name))throw Error('Unknown registered camera.');
+  const manifestURL=new URL('player-electric/manifest.json',base);
+  let manifest=pins.get(manifestURL.href);
+  if(!manifest){
+    const response=await fetch(manifestURL,{signal});if(!response.ok)throw Error('Camera register unavailable.');
+    manifest=await response.json();pins.set(manifestURL.href,manifest);
+  }
+  if(manifest.release!==release)throw Error('Camera register release mismatch.');
+  const response=await fetch(new URL('player-electric/'+name+'.json',base),{signal});
+  if(!response.ok)throw Error('Native camera file unavailable.');
+  const bytes=await response.arrayBuffer();
+  const sum=Array.from(new Uint8Array(await sha256(bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+  if(sum!==manifest.cameras[name].sha256)throw Error('Camera file differs from its release receipt.');
+  const camera=decodeCamera(JSON.parse(new TextDecoder().decode(bytes)));
+  if(name==='journal')camera.aperture=new Set(manifest.central_aperture);
+  return camera;
+}
+
+export function fitCamera(wide,radius=6) {
+  const cells=wide.cells.filter(c=>radius===6&&wide.aperture?wide.aperture.has(c.offset):c.ring<=radius),inside=new Set(cells.map(c=>c.offset));
+  return {...wide,cells,gateways:wide.gateways.filter(g=>inside.has(g.a)&&inside.has(g.b))};
+}
+
+export async function catalogueCamera(params,{base,signal}) {
+  const board=params.get('board');
+  const component=params.get('id'),station=params.get('station')??params.get('source');
+  if(component!=null)throw Error('Building the catalogue from the new Level 202 radius-7,904 run. Select an exact station or a retained experiment.');
+  const patch=await generateNativeSlice({board,component_id:component??undefined,
+    station_offset:component==null?station:undefined,radius:10,budget:2048},{base,signal});
+  const chart=await loadMaterialPortChart(board,{base,signal});
+  const cells=patch.nodes.map(c=>({...c,mouths:chart(c)}));
+  const byId=new Map(cells.map(c=>[c.offset,c]));
+  const gateways=[];
+  for(const cell of cells)for(const p of cell.neighbors){
+    const peer=byId.get(p.offset);
+    if(!peer||cell.offset>=peer.offset)continue;
+    const reverse=peer.neighbors[p.reverse_slot];
+    if(!p.verified || !reverse?.verified || reverse.offset!==cell.offset || reverse.reverse_slot!==p.slot)
+      throw Error('Catalogue wiring disagrees at '+cell.offset);
+    gateways.push({a:cell.offset,b:peer.offset,slot_a:p.slot,slot_b:p.reverse_slot,port_a:cell.mouths[p.slot],port_b:peer.mouths[p.reverse_slot]});
+  }
+  return {board,center:patch.center,cells,geometry:patch.geometry,gateways};
+}
+
+export function arrivals(camera){
+  const reported=camera.cells.filter(c=>c.arrival);
+  const last=Math.max(...reported.map(c=>c.arrival[0]));
+  const batches=Array.from({length:last+1},()=>[]);
+  for(const cell of reported)batches[cell.arrival[0]].push(cell);
+  let total=0;const shells=[];
+  const native=[],central=[];
+  for(const [version,batch] of batches.entries()){
+    const loads=[0,0,0];for(const cell of batch)loads[cell.arrival[2]]++;
+    total+=batch.length;
+    if(batch.length)shells.push({version,radius:version/Math.max(1,last),count:batch.length,loads});
+    const reading='+'+batch.length+' reports · '+total+' / '+reported.length+' received';
+    const label='Journal '+version;
+    native.push({version,label,reading,activeOffsets:batch.map(c=>c.offset),events:[]});
+    central.push({label,reading,shells:[...shells],count:total,centralPulse:batch.length,loads});
+  }
+  return {native,central,label:'Receipt shells',description:'Shell radius represents first receipt version. Shell texture counts reported origins. The journal supplies neither physical range nor bearing.'};
+}
+
+export function repairs(camera){
+  const served=camera.gateways.filter(g=>g.rank!=null);
+  const batches=new Map();
+  for(const gate of served){if(!batches.has(gate.rank))batches.set(gate.rank,[]);batches.get(gate.rank).push(gate);}
+  const ranks=[0,...[...batches.keys()].filter(r=>r>0).sort((a,b)=>a-b)];
+  const native=[],central=[],seen=new Set(),tracks=[];
+  const contacts=new Map();
+  for(const g of served)for(const end of [g.a,g.b]){if(!contacts.has(end))contacts.set(end,[]);contacts.get(end).push(g);}
+  for(const birth of served.filter(g=>g.strict)){
+    const later=[...new Set([...contacts.get(birth.a),...contacts.get(birth.b)])].filter(g=>g.rank>birth.rank);
+    tracks.push({birth,contacts:later});
+  }
+  for(const rank of ranks) {
+    const events=batches.get(rank)??[];
+    const strict=events.filter(e=>e.strict).length;
+    native.push({rank,label:'Service '+rank,reading:strict+' strict · '+(events.length-strict)+' quiet',events});
+    const gate=events.find(g=>g.a===camera.center||g.b===camera.center);
+    let localReceipt,reading='No new central gateway comparison';
+    if(gate){
+      const i=gate.a===camera.center?0:1,slot=i?gate.slot_b:gate.slot_a;
+      localReceipt={slot,rank,localWord:gate.receipts[i],peerWord:gate.receipts[1-i],peer:i?gate.a:gate.b};
+      seen.add(slot);reading='Slot '+slot+' · outward change '+(gate.outward==null?'unread':(i?-1:1)*gate.outward+' thirds of e');
+    }
+    central.push({label:'Service '+rank,reading,localReceipt,central:!!gate,centralPulse:gate?1:0,
+      slotRegister:[0,1,2].map(slot=>({slot,acquired:seen.has(slot),fresh:localReceipt?.slot===slot}))});
+  }
+  return {native,central,label:'Central gateway receipts',description:'Both ends authenticate each load comparison and signed electric reading. Local service ranks order the agreements.',tracks};
+}

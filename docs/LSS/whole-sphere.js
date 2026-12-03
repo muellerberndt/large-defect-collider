@@ -1,6 +1,6 @@
 import {icosahedron,refinedFace} from './sphere-geometry.js';
 
-const levels={l13:13,l202:202};
+const levels={l2:2,l13:13,l202:202};
 const top=new Map();
 icosahedron.faces.forEach((face,id)=>{
   for(let slot=0;slot<3;slot++)top.set(face[slot]+'/'+face[(slot+1)%3],[BigInt(id),slot]);

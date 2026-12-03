@@ -1,13 +1,13 @@
 import {ElectricField, materialTerms, rational, showFraction} from './electric-field.js';
 
 // The six reciprocal seams, donor and three compensators come from the
-// authenticated rank-10 birth and the adjoining face in the previous release.
+// authenticated rank-10 birth and the adjoining face in the current electric settlement.
 // Stocks, the single-face boundary and analyser are fresh preparations.
 export const row30Chart = {
   donor: 1597173463n,
   face: [1597173462n, 1597173417n, 1597173422n, 1597173410n, 1597173457n, 1597173468n],
   references: [1597173460n, 1597173461n, 1597173416n],
-  archive: '7b0cb2fbf44bc06bb86ce64ee9fb8cf8f8695e40c7859d21940c919c6df0f1ac',
+  archive: 'ac7fd5a465c7db7dba96cd9bba65faa86b1dd4cee0568c6dfcdf692f71af6317',
 };
 const {donor,face,references} = row30Chart;
 const [red,green,blue] = references;

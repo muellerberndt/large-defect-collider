@@ -1,35 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Large Defect Collider · Reciprocal Seam</title><link rel="canonical" href="https://ldc.floatingpragma.ai/">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="atlas-theme.css">
-<style>main{padding-top:1.8rem}header,section{margin-bottom:2rem}form{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end}label{display:grid;gap:.25rem}input,select,button{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:.3rem;padding:.35rem .65rem}button{color:var(--accent);cursor:pointer}button:disabled{color:var(--muted);opacity:.5;cursor:default}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.45rem;border-bottom:1px solid var(--line)}code{overflow-wrap:anywhere}footer{color:var(--muted);font-size:.9rem}
-#experiment-player{padding:1.1rem clamp(.8rem,2vw,1.5rem);background:var(--surface);border:1px solid var(--line);border-radius:.4rem}
-#experiment-player h2{margin-top:0}#experiment-player label{grid-template-columns:minmax(0,1fr)}#experiment-player select{width:100%;max-width:35rem;min-width:0}
-.replay-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .55rem}.replay-controls output{margin-inline-end:.4rem;color:var(--muted);font: .88rem var(--mono)}
-#stage-title{margin:1.05rem 0 .25rem}#stage-description{margin:.25rem 0 .65rem}
-#stage-table{margin-bottom:.9rem}#stage-table th{width: min(40%,24rem);font-weight:500;color:var(--muted);vertical-align:top}#stage-table td{overflow-wrap:anywhere}
-.player-source{margin:.7rem 0 0;font-size:.9rem}</style>
-<script type="module" src="LSS/current-player.js"></script></head>
-<body class="atlas-page"><main><header><h1>Large Defect Collider</h1><p>Read the signed electric flux shared by neighbouring observers on the Reciprocal Seam lattice.</p></header>
-<section id="experiment-player" aria-labelledby="player-heading">
-<h2 id="player-heading">Experiment player</h2>
-<label>Experiment<select id="experiment"></select></label>
-<p id="experiment-status" role="status"></p>
-<div id="experiment-result" hidden>
-<h3 id="stage-title"></h3><p id="stage-description"></p>
-<table id="stage-table" aria-labelledby="stage-title"><tbody id="stage-readings"></tbody></table>
-<div class="replay-controls"><output id="stage-number" aria-live="polite"></output>
-<button id="stage-back" type="button">Previous</button><button id="stage-next" type="button">Next step</button>
-<button id="stage-play" type="button">Play</button><button id="stage-reset" type="button">Reset</button></div></div>
-<p class="player-source"><a id="experiment-method">Experiment record and method</a></p></section>
-<section><h2>Settled observer records</h2><p>Choose a run and a stored row. Each recorded gateway reading is checked against its peer’s copy. On a slice, row numbers index the archive and the core flag identifies the certified region.</p>
-<form id="archive"><label>Run<select id="run"></select></label><label>Archive row<input id="row" type="number" value="0" min="0" step="1" required></label><button>Read observer</button></form>
-<p id="status" role="status"></p><div id="report" hidden><p>Primary material charge <strong id="charge"></strong></p>
-<div class="scroll"><table><thead><tr><th>Gateway</th><th>Peer row / slot</th><th>Outward change</th><th>Peer change</th><th>After booked exchange</th><th>After inverse</th></tr></thead><tbody id="receipts"></tbody></table></div>
-<p>All electric readings are in thirds of e. The primary flux change is relative to the prepared seam. The booked exchange and inverse refer to the separately measured idle comparison.</p>
-<p><a id="source">Download run summary</a> · Electric record SHA-256 <code id="hash"></code></p></div></section>
-<section><h2>Local seam simulator</h2><p>Set the two stocks and their incoming outward flux. Each output row is a term of the same native material write. The squared amplitude gives its measurement probability with the collar and weak labels resolved.</p>
-<form id="local"><label>Comparison<select id="operation"><option value="repair">Primary repair</option><option value="exchange">Booked exchange</option><option value="withhold">Withheld</option></select></label>
-<label>Left stock<select id="left"></select></label><label>Right stock<select id="right"></select></label><label>Incoming flux in e/3<input id="initial" value="0" size="8" required></label><button>Apply comparison</button></form>
-<p id="local-status" role="status"></p><div class="scroll"><table><thead><tr><th>Left / right output</th><th>Collar coin</th><th>Load contrast</th><th>Amplitude</th><th>Left outward flux</th><th>Right outward flux</th></tr></thead><tbody id="terms"></tbody></table></div></section>
-<footer>Law <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams">Reciprocal Seam</a> · Archive <code id="release"></code> · <a href="https://floatingpragma.ai/experiments/lss202-data.html">Simulation data and API</a></footer></main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060a08"><title>Player · Large Defect Collider</title>
+<link rel="stylesheet" href="LSS/player.css"><script type="module" src="LSS/player.js"></script><link rel="canonical" href="https://ldc.floatingpragma.ai/">
+<link rel="icon" href="favicon.ico?v=8" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg?v=8" type="image/svg+xml" sizes="any">
+</head><body><header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span>Pragma Research</span></a><nav aria-label="Main navigation"></nav></header>
+<main class="player" id="experiment-player">
+<div class="titlebar"><h1>Large Defect Collider</h1><div class="finder"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg><input type="search" id="find" data-help="Search by experiment name, sphere level, footprint ID or an observation. Use the arrow keys to choose a replay." aria-label="Find an experiment" placeholder="Find an experiment" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list"><kbd>/</kbd></label><div class="results" id="matches" role="listbox" aria-label="Experiments" hidden></div></div></div>
+<div class="views">
+<section class="viewport"><header><span class="view-icon screen-icon" aria-hidden="true"></span><h2 tabindex="0" data-help="Every wireframe cell is one native observer. The connecting wires are its real gateways on this cut. Bright marks show the selected experiment’s activity.">Screen substrate</h2><span id="screen-meta" data-help="Counts the native observers in the camera view. Zooming changes the view of the recorded cut." tabindex="0" class="pane-meta"></span></header>
+<canvas id="screen" tabindex="0" aria-label="Three-dimensional wired native observers. Drag to rotate, scroll or pinch to zoom."></canvas>
+<div class="readout screen-readout"><span id="screen-reading" data-help="The screen observers’ comparison for the current replay stage." tabindex="0"></span></div>
+<div class="zoom-controls" role="group" aria-label="Screen camera"><button type="button" id="zoom-out" data-help="Widen the native cut in view. Neighboring cells provide wiring context around the experiment." aria-label="Zoom out on the native screen" disabled>−</button><button type="button" id="zoom-reset" data-help="Return to the initial framing of this experiment. The number is the camera magnification." aria-label="Reset screen camera" disabled>1×</button><button type="button" id="zoom-in" data-help="Move closer to see individual cells, their material ports and the seams joining them." aria-label="Zoom in on the native screen" disabled>+</button></div></section>
+<section class="viewport observer-viewport" id="observer-viewport"><header><span class="view-icon globe-icon" aria-hidden="true"></span><h2 tabindex="0" data-help="This pane shows what an observer can infer from its available records. The journal can contain a reading before it can assign a spatial position.">Observer view</h2><div class="view-switch" role="group" aria-label="Right pane"><button type="button" id="right-volume" aria-pressed="true">Volume</button><button type="button" id="right-state" aria-pressed="false">Observer state</button></div><span id="volume-meta" data-help="Names the measurement or reconstruction available to the central observer in this experiment." tabindex="0" class="pane-meta"></span></header>
+<div class="volume-layer" id="volume-layer">
+<canvas id="volume" tabindex="0" aria-label="Three-dimensional central observer reconstruction. Drag to rotate."></canvas>
+<div class="volume-empty" id="volume-empty" data-help="This experiment supplies no calibrated range and bearing for the excitation. Its native records can still be followed on the left." tabindex="0" hidden><p>Spatial position was not measured.</p></div>
+<div class="field-tag" id="field-tag" data-help="The marked excitation has a known native holder. Its position in the observer’s volume still needs a spatial detector reading." tabindex="0" hidden><strong>A</strong><span id="field-tag-note"></span></div>
+<div class="readout volume-readout"><span id="volume-reading" data-help="What the central readout reports at the displayed stage. A pending result appears when its record arrives." tabindex="0"></span><a id="opening-replay" data-help="Switch between the central close-up and the wider cut of this same recorded opening." hidden></a><a id="spatial-replay" data-help="Open a separate preparation whose returned detector counts resolve two sources." hidden>Watch two resolved sources</a></div>
+</div>
+<div class="observer-state" id="observer-state" hidden>
+  <div class="observer-study" id="observer-study" hidden>
+    <div class="state-top"><span class="state-badge" id="study-status"></span><span class="technical" id="study-counter"></span></div>
+    <div class="study-intro"><span class="technical" id="study-phase"></span><h3 id="study-title"></h3><p id="study-caption"></p></div>
+    <dl class="study-records" id="study-records" aria-label="Records available at this stage"></dl>
+    <div class="state-actions"><button type="button" id="study-next">Next stage</button><button type="button" id="study-previous">Previous</button></div>
+    <details class="state-scope"><summary>Instrument, assumptions and data</summary><p id="study-scope"></p><p><a id="study-receipt">Open experiment data</a> · <a id="study-program">Research decisions and next tests</a></p></details>
+  </div>
+  <div id="state-unavailable" class="state-unavailable">
+    <h3>No supported quantum model for this replay</h3>
+    <p>The native records are still visible on the left. This replay does not yet supply the preparations and detector operations needed for an observer-state view.</p>
+    <a id="state-pilot-link">Try the two-path position readout</a>
+  </div>
+  <div id="state-supported" hidden>
+    <div class="state-top"><span class="state-badge">Commissioned model · two modes</span><span id="state-copy" class="technical"></span></div>
+    <div class="state-controls">
+      <label>Observer<select id="state-viewer" aria-label="Observer perspective"><option value="central">Observer 0</option><option value="peer">Supplier</option></select></label>
+      <label>Preparation<select id="state-preparation" aria-label="Preparation"></select></label>
+      <label>Observer 0’s detector<select id="state-reader" aria-label="Observer 0’s detector"><option value="local">Read position mode</option><option value="recombined">Recombine, then read</option></select></label>
+    </div>
+    <div class="state-record">
+      <div><span class="technical">Simulated record</span><strong id="state-record" aria-live="polite">No pointer bit yet</strong></div>
+      <p id="state-update"></p>
+    </div>
+    <div class="state-comparison">
+      <section aria-labelledby="state-matrix-title">
+        <h3 id="state-matrix-title">Mode state</h3>
+        <table class="state-matrix" aria-label="Density matrix in the current detector modes">
+          <thead><tr><td></td><th scope="col">C</th><th scope="col">S</th></tr></thead>
+          <tbody><tr><th scope="row">C</th><td id="state-matrix-0"></td><td id="state-matrix-1"></td></tr>
+          <tr><th scope="row">S</th><td id="state-matrix-2"></td><td id="state-matrix-3"></td></tr>
+        </table>
+        <p class="state-caption" id="state-basis"></p>
+      </section>
+      <section aria-labelledby="state-predictions-title">
+        <h3 id="state-predictions-title">What could click next?</h3>
+        <div class="state-meter"><span id="state-local-label"></span><output id="state-local-prediction"></output><div class="state-rail" aria-hidden="true"><i id="state-local-bar"></i></div></div>
+        <div class="state-meter"><span>Click if recombined next</span><output id="state-phase-prediction"></output><div class="state-rail" aria-hidden="true"><i id="state-phase-bar"></i></div></div>
+        <p class="state-caption" id="state-phase-caption"></p>
+      </section>
+    </div>
+    <div class="state-actions"><button type="button" id="state-read">Read detector</button><button type="button" id="state-share" disabled>Share bit</button><button type="button" id="state-fresh">Fresh copy</button></div>
+    <details class="state-scope"><summary>What does “position” mean here?</summary><p>The diagonal gives the probabilities for the two detector modes. The off-diagonal gives the signed coherence modeled by the calibrated preparation and detector. A null only identifies the other mode because this test assumes exactly one excitation and an ideal detector. Neither mode is a range, bearing or point in reconstructed 3D space.</p><p>This shared pointer bit is not a test of entanglement. <a id="state-pair-link">Inspect the registered observer records</a>.</p></details>
+  </div>
+</div>
+</section>
+</div>
+<footer class="transport"><button id="play" data-help="Play or pause the records in order. At the end, play starts the replay again." class="play" disabled aria-label="Play replay"><span aria-hidden="true"></span></button>
+<div class="now"><span id="level" data-help="The level identifies the native sphere used for this cut. The category describes the kind of experiment." tabindex="0" class="technical"></span><h3 id="now" data-help="What to watch in the current experiment." tabindex="0">Loading replay…</h3></div>
+<div class="scrub"><input type="range" id="timeline" data-help="Move through the recorded stages in order. Scrubbing pauses playback. The stage label tells you which clock or measurement applies." aria-label="Replay position" min="0" max="1000" value="0" disabled><output id="stage" data-help="Names the comparison currently displayed." tabindex="0" for="timeline"></output></div>
+<a class="journal-icon" id="notes" data-help="Open this experiment’s journal entry to read the observations, assumptions and original data." aria-label="Read experiment journal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14v16H7a2 2 0 0 1-2-2z M8 4v16 M11 9h5 M11 13h4"/></svg></a></footer>
+<div class="track-tools" id="track-tools" hidden><button id="track-example" data-help="Select a recorded strict formation and bring its two native homes into view. Select again to clear the track." type="button" hidden>Track a formation</button><span id="track-reading" data-help="Homes are the addresses of the original endpoint observers. The count gives their later primary comparisons reached in this replay." tabindex="0" hidden></span><a id="track-record" data-help="Open the matching entry or follow its independently recorded delivery to another observer." hidden></a><nav id="related-replays" aria-label="Related replays"></nav></div>
+<p class="feedback" id="status" role="status"></p></main>
+</body></html>

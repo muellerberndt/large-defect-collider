@@ -1,3 +1,5 @@
+import {experiments as playerExperiments} from './player-experiments.js';
+import {loadKernel} from './electric-kernel.js';
 import {observe,runs,release,supplementaryRuns} from './electric-archive.js';
 import {materialTerms,ElectricField,rational,showFraction} from './electric-field.js';
 const byId=id=>document.getElementById(id);
@@ -7,16 +9,18 @@ const gateway=byId('receipts'),report=byId('report'),status=byId('status');
 const stockNames=['Vacancy','Red','Green','Blue','Upper weak','Lower weak','Double'];
 function addRun(run){byId('run').append(option(run,run.replace('level','Level ').replace('-',' · ')));}
 runs.forEach(addRun);
-byId('run').value='level13';
+const query=new URLSearchParams(location.search);
+byId('run').value=runs.includes(query.get('run'))?query.get('run'):'level13';
+if(/^\d+$/.test(query.get('row')??''))byId('row').value=query.get('row');
 byId('release').textContent=release;
-supplementaryRuns().then(registered=>registered.forEach(({run})=>addRun(run)))
+supplementaryRuns().then(registered=>{for(const {run} of registered){addRun(run);if(run===query.get('run'))byId('run').value=run;}})
   .catch(()=>{ /* The ten base runs and the native simulator load independently. */ });
 let request;
 byId('archive').addEventListener('submit',async event=>{
   event.preventDefault(); request?.abort();
   request=new AbortController();const signal=request.signal;
   const run=byId('run').value,index=Number(byId('row').value);
-  report.hidden=true;status.textContent='Reading both ends of each gateway…';
+  report.hidden=true;byId('archive-camera').hidden=true;status.textContent='Reading both ends of each gateway…';
   try{
     const obs=await observe(run,index,{signal});
     if(signal.aborted)return;
@@ -32,20 +36,18 @@ byId('archive').addEventListener('submit',async event=>{
     status.textContent=obs.run+' · row '+obs.index.toLocaleString()+' of '+obs.owners.toLocaleString()+
       ' · '+(obs.core?'certified core':'slice halo')+' · sharp shot '+obs.shot;
     report.hidden=false;
+    if(obs.core&&run.startsWith('level202-r')){
+      const {nativeCameraAddress}=await import('./player-archive-camera.js');
+      const address=await nativeCameraAddress(run,index,{signal});
+      if(signal.aborted)return;
+      const camera=new URL('./',location.href);
+      camera.search=new URLSearchParams({run,board:'l202',station:address,row:String(index)});
+      byId('archive-camera').href=camera;byId('archive-camera').hidden=false;
+    }
   }catch(err){if(!signal.aborted)status.textContent=err.message;}
 });
 for(const id of ['left','right'])stockNames.forEach((name,i)=>byId(id).append(option(i,name)));
 byId('left').value=6;
-let law;
-function loadKernel(){
-  law??=fetch(new URL('./engine/lss.wasm',import.meta.url)).then(async r=>{
-    if(!r.ok)throw new Error('Collider engine unavailable.');
-    const {instance}=await WebAssembly.instantiate(await r.arrayBuffer());
-    if(instance.exports.electric_abi_version()!==1)throw new Error('Collider engine version mismatch.');
-    return instance.exports;
-  }).catch(e=>{law=undefined;throw e;});
-  return law;
-}
 async function terms(){
   const body=byId('terms');
   body.replaceChildren();
@@ -70,15 +72,7 @@ async function terms(){
 byId('local').addEventListener('submit',event=>{event.preventDefault();terms();});
 terms();
 
-const recordBase='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/';
-const experiments=new Map([
-  ['row-9',{label:'Row 9 · Neutral daughter from a material repair',record:'row_09/README.md',
-    load:async()=>(await import('./row-09-experiment.js')).runRow9}],
-  ['row-30',{label:'Row 30 · Matter phase after release',record:'row_30/README.md',
-    load:async()=>(await import('./row-30-experiment.js')).runRow30}],
-  ['field-tag',{label:'Field tag · Neutral, vacant and charged receivers',record:'row_30/FIELD_TAG_CONTROL.md',
-    load:async()=>(await import('./field-tag-experiment.js')).runFieldTag}],
-]);
+const experiments=new Map(playerExperiments.map(e=>[e.id,e]));
 const experimentSelect=byId('experiment');
 for(const [id,experiment] of experiments)experimentSelect.append(option(id,experiment.label));
 const play=byId('stage-play');
@@ -119,7 +113,7 @@ async function selectExperiment(id){
   const generation=++loadNumber;
   const spec=experiments.get(id)??experiments.get('row-9');
   experimentSelect.value=experiments.has(id)?id:'row-9';
-  byId('experiment-method').href=recordBase+spec.record;
+  byId('experiment-method').href=spec.receiptURL;
   byId('experiment-result').hidden=true;
   byId('experiment-status').textContent='Running the replay…';
   try{

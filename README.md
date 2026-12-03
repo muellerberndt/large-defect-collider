@@ -1,5 +1,13 @@
 # Large Defect Collider
 
+Large Defect Collider is a Pragma Research simulator for finite experiments on OPH holographic screens. The browser and the native runner execute the same Rust simulation rules. [Open the collider](https://ldc.floatingpragma.ai/)
+
+The player puts a rotatable cut of the native repair network next to the selected observer’s spherical readout. Drag to orbit, scroll or pinch to zoom, and shift-drag to pan. Use the acquisition clock to step through a study or open the observer’s records. [Player](docs/index.html) · [Experimental journal](docs/journal.html)
+
+The excitation catalogue searches both archived levels by formation, station and measurement. Select a station to inspect its reciprocal wiring. The Standard Model table records the particle candidates and the measurements behind each assignment. [Excitation catalogue](docs/catalogue.html) · [Detailed catalogue](docs/reciprocal-seam-particle-catalogue.html) · [Standard Model table](docs/standard-model.html)
+
+In the 3D slice builder, select a formation or enter an exact sphere address, grow a connected patch and inspect its material ports. The moving-defect, gas and plasma controls run their own finite comparison protocols. [Slice builder](docs/slices.html) · [Substrate inspection](docs/native-inspection.html) · [Moving defect](docs/propagation.html) · [Ensembles](docs/ensembles.html) · [Observer volume](docs/observer-volume.html)
+
 The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md)
 
 [Collider research journal](science/JOURNAL.md)
@@ -10,6 +18,8 @@ With Cargo, Rust’s wasm32-unknown-unknown target and Node.js installed, run fr
 
 ~~~sh
 ./build.sh docs/LSS/engine/lss.wasm
+node verify.mjs docs/LSS/engine/lss.wasm docs/LSS/data/propagation-patches.json docs/LSS/data/collision-laws.json
+node tools/verify-slices.mjs
 node tools/verify-electric.mjs
 node tools/verify-electric-archive.mjs
 python3 -m http.server 8080 --directory docs
@@ -23,3 +33,9 @@ The CLI takes the operation, the two stock labels and an optional initial flux i
 ./target/release/lss repair 6 0 0
 python3 -B tools/check-rer.py ../reverse-engineering-reality
 ~~~
+
+The full Level 202 catalogue wiring test checks every stored gateway against the native triangle subdivision and the facing observer’s copy. Run it with NumPy installed.
+
+```sh
+python3 tools/verify-level202-wiring.py
+```

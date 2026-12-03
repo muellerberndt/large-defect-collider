@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Move, hold and fuse two parity endpoints on the native screen graph. Measure the enclosing boundary in a finite Z₂ bond-flip comparison model.">
+  <title>Moving defect experiment · Large Defect Collider</title>
+  <link rel="stylesheet" href="atlas-theme.css"><link rel="stylesheet" href="LSS/screen-lab.css"><link rel="stylesheet" href="LSS/propagation.css">
+  <script type="module" src="LSS/propagation.js"></script>
+<link rel="canonical" href="https://ldc.floatingpragma.ai/propagation.html">
+</head><body class="atlas-page lab-page"><main>
+  <header class="atlas-masthead"><div class="atlas-brand"><a href="index.html"><svg class="atlas-mark" viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg>Pragma Research</a></div>
+    <nav aria-label="Atlas pages"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a id="catalogue" href="reciprocal-seam-particle-catalogue.html">Excitation catalogue</a></nav></header>
+  <header class="lab-heading"><h1>Moving defect experiment</h1><p>Flip a bond to create two endpoints. Move one around the native screen graph and compare what a fixed enclosure reads when that endpoint arrives or stays at its source.</p></header>
+  <nav class="lab-tabs" aria-label="Lab views"><a data-lab href="native-inspection.html#screen">Screen replay</a><a data-lab href="native-inspection.html#mining">Data mining</a><a data-lab href="native-inspection.html#collisions">Collision bench</a><a href="propagation.html" aria-current="page">Simulate a moving defect</a><a href="ensembles.html" id="ensemble-link">Gas &amp; plasma</a></nav>
+  <section class="view" aria-labelledby="title"><div class="view-head"><div><h2 id="title">Driven Z₂ bond experiment</h2><p>The stations and reciprocal contacts come from two archived patches. This experiment adds a binary bond register and a prescribed sequence of flips. A driven step toggles one bond or holds the existing registers. Both arms run the same Rust measurement engine.</p></div></div>
+  <div class="controls"><label>Screen patch<select id="board"><option value="l202">Level 202 slice</option><option value="l13">Level 13 patch</option></select></label>
+    <label>Driven protocol<select id="protocol"><option value="travel">Travel and close loop</option><option value="park">Hold at creation</option><option value="sustain">Sustain at destination</option><option value="split">Split into three local endpoints</option><option value="fuse">Fuse two adjacent endpoints</option><option value="decay">Remove a neutral pair</option></select></label>
+    <label>Hold steps<select id="holds"><option value="0">0</option><option value="1">1</option><option value="3" selected>3</option><option value="8">8</option></select></label>
+    <label>Draw arm<select id="arm"><option value="move">Selected protocol</option><option value="hold">Held control</option></select></label>
+    <label>Enclose station<select id="survey"><option value="apex">Destination</option><option value="source">Source partner</option><option value="first">First moved endpoint</option><option value="current">Follow moving route</option></select></label>
+    <label>Survey radius<select id="radius"><option value="0">Station only</option><option value="1" selected>1 native ring</option><option value="2">2 native rings</option></select></label>
+  </div>
+  <output id="sim-status" role="status">Loading the native patch…</output>
+  <div class="model-instrument">
+    <div class="model-plot"><header class="plot-head"><strong id="model-board">Native screen graph</strong><span id="geometry-size"></span></header>
+      <svg id="graph" viewBox="0 0 660 420" role="img" aria-label="Native reciprocal graph, active bonds, odd endpoints, and edges crossed by the enclosing survey"></svg>
+      <div class="plot-key"><span><i class="swatch seam"></i>Active bond</span><span><i class="swatch stock"></i>Odd endpoint</span><span><i class="swatch cut"></i>Survey crossing</span></div>
+      <div class="transport"><div class="transport-top"><button class="primary" id="play">Play</button><button id="back-step">Previous</button><button id="forward-step">Step</button><button id="reset">Reset</button>
+        <label class="speed">Speed<select id="speed"><option value="1">1×</option><option value=".5">½×</option><option value="2">2×</option></select></label></div>
+      <div class="scrub"><label for="phase">Model step</label><output id="phase-name" for="phase"></output></div><input id="phase" type="range" min="0" max="14" value="7" step="1">
+      <p class="caption" id="phase-note"></p></div>
+    </div>
+    <aside class="model-readout"><h3>Enclosing measurement</h3><p id="region-summary" class="caption"></p>
+      <table class="comparison" aria-label="Boundary and endpoint parities in both preparations"><thead><tr><th scope="col">Reader</th><th scope="col" id="intervention">Move</th><th scope="col">Hold</th></tr></thead>
+        <tbody><tr><th scope="row">Crossing-bond parity</th><td id="move-cut"></td><td id="hold-cut"></td></tr><tr><th scope="row">Enclosed endpoint parity</th><td id="move-star"></td><td id="hold-star"></td></tr><tr><th scope="row">Active crossings</th><td id="move-crossings"></td><td id="hold-crossings"></td></tr></tbody></table>
+      <h3>Displayed preparation</h3><dl id="state-reading"></dl>
+      <p><a id="native-link" href="reciprocal-seam-particle-catalogue.html">Open the native forming footprint</a></p>
+    </aside>
+  </div>
+  <details class="window-list"><summary>Inspect the survey crossings</summary><p class="caption">Each listed native bond has exactly one station inside the selected region. The two arms use the same region and the same crossing list.</p><div class="crossings-table"><table id="crossing-list"><thead><tr><th scope="col">Inside station</th><th scope="col">Outside station</th><th scope="col">Protocol bond</th><th scope="col">Held bond</th></tr></thead><tbody></tbody></table></div></details>
+  <details class="window-list"><summary>Why the enclosure follows an endpoint</summary><p>Observers compare two independent sums modulo two. The first reads the active bonds crossing the region boundary. The second reads each enclosed station's incident-bond parity and combines those readings. Each internal bond occurs twice and cancels. Each crossing bond occurs once, so the readers agree in both arms. Closing the route removes both odd endpoints and leaves a closed string of active bonds.</p><p id="audit" class="caption"></p></details>
+  </section>
+</main></body></html>
