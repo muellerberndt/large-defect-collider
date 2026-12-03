@@ -1,6 +1,9 @@
 import {mountDiscoverySelector} from '../../LSS/discovery-select.js';
-import {discoveryRun} from '../../LSS/discovery-source.js';
+import {discoveryRun,cutRoot} from '../../LSS/discovery-source.js';
+import {mountExcitationClasses,mountExcitationReadings} from '../../LSS/excitation-catalogue.js';
 mountDiscoverySelector();
+mountExcitationClasses();
+mountExcitationReadings();
 import {catalogueCameraParams} from '../../LSS/catalogue-camera-link.js';
 'use strict';
 
@@ -686,11 +689,7 @@ async function start() {
     const local = new URL(byId('local-link').href);
     local.search = params.toString();
     byId('local-link').href = local.href;
-    if (id && board && boards.has(board)) {
-      const census = new URL(byId('static-link').href);
-      census.search = new URLSearchParams({run:board,id}).toString();
-      byId('static-link').href = census.href;
-    }
+    byId('static-link').href=new URL('discovery.json',cutRoot(discoveryRun)).href;
     byId('boot-status').hidden = true;
     byId('offline').hidden = false;
   }

@@ -15,23 +15,31 @@
 <body class="atlas-page">
 <main>
   <header class="atlas-masthead">
-    <div class="atlas-brand"><a href="index.html"><svg class="atlas-mark" viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg>Observer Patch Holography experiments</a></div>
-    <nav aria-label="Atlas pages"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a href="https://floatingpragma.ai/experiments/lss202-data.html">Simulation data</a></nav>
+    <div class="atlas-brand"><a href="index.html"><svg class="atlas-mark" viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg>Large Defect Collider</a></div>
+    <nav aria-label="Atlas pages"><a href="https://floatingpragma.ai/experiments/">Experiments</a><a data-discovery-receipt href="https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r7904-defect-catalogue/discovery.json">Selected simulation data</a></nav>
   </header>
-  <nav class="catalogue-path" aria-label="Related views"><a href="./" id="lab-home">Large Defect Collider</a><a href="https://floatingpragma.ai/experiments/reciprocal-seam-defects.html">Defect census</a><a href="https://floatingpragma.ai/experiments/reciprocal-seam-particles.html">Particle properties</a></nav>
+  <nav class="catalogue-path" aria-label="Related views"><a href="./" id="lab-home">Large Defect Collider</a><a data-selected-page="catalogue.html" href="catalogue.html">Defect catalogue</a><a data-selected-page="standard-model.html" href="standard-model.html">Standard Model candidates</a></nav>
   <h1>Excitation catalogue</h1>
   <p class="catalogue-intro"><label>Level 202 slice <select data-discovery-cut aria-label="Level 202 slice"></select></label> · <a data-discovery-receipt>Signed run receipt</a></p>
 <p class="catalogue-intro">The two smaller slices use the same seed. Every one of the 391,354 complete footprints at radius 2,582 recurs at the same native addresses at radius 3,000. The wider slice adds 136,976 complete footprints. <a href="LSS/data/discovery/nested-small-cuts.json">Compare the two runs</a>.</p>
 <details class="definition" id="lepton-triple" data-lepton-search><summary>Lepton triple search</summary><p data-search-result aria-live="polite">Loading the measured face census…</p><p data-search-links></p></details>
 <p class="catalogue-intro">The selected electric run supplies every record in this catalogue. A footprint joins complete faces across persistent strict repairs. Follow the named stations to compare the partners’ electric readings and the copies retained at a booked receiver.</p>
-  <p class="catalogue-intro">The primary readings measure changes in units of e/3. The catalogue records the initial and settled charges, the booked outward and returned flux, the signed collar and the terminal material readout separately. <a data-catalogue-manifest>Download the catalogue manifest and shard index</a>.</p>
+  <p class="catalogue-intro">The primary readings measure changes in units of e/3. The catalogue records the initial and settled charges, the booked outward and returned flux, the signed collar and the terminal material readout separately. <a data-catalogue-manifest>Download the catalogue manifest and shard index</a> or the <a data-excitation-download href="LSS/data/excitations/level202-r7904.json">complete measured excitation index</a>.</p>
+  <details id="excitation-classes" data-excitation-classes><summary>All signed excitation classes</summary>
+    <p data-census-status role="status">Loading the measured class census…</p>
+    <div class="table-scroll"><table class="ledger" aria-label="Signed excitation classes"><thead><tr><th>Signed class</th><th>Geometry</th><th>Footprints</th><th>Third deliveries</th><th>Native records</th></tr></thead><tbody></tbody></table></div>
+  </details>
+  <details id="excitation-readings" data-excitation-readings><summary>Stock, seam and receiver measurements</summary>
+    <p data-census-status role="status">Loading native comparisons…</p>
+    <div class="table-scroll"><table class="ledger" aria-label="Recorded stock, seam and receiver measurements"><thead><tr><th>Reader</th><th>Observation</th><th>Count</th><th>Named record</th></tr></thead><tbody></tbody></table></div>
+  </details>
   <section id="offline" class="offline-panel" aria-labelledby="offline-title" hidden>
     <h2 id="offline-title">Open the catalogue over HTTP</h2>
     <p>The published Atlas loads its measurement files over HTTPS. A local HTTP server can serve the same static files from the collider checkout.</p>
     <p>For a local static preview, run <code>python3 -m http.server 8766 --bind 127.0.0.1</code> in <code>large-defect-collider/docs</code>.</p>
-    <p><a id="local-link" href="http://127.0.0.1:8766/reciprocal-seam-particle-catalogue.html">Open the local catalogue</a> · <a id="static-link" href="https://floatingpragma.ai/experiments/reciprocal-seam-defects.html#rs3-explorer">Browse the archived footprint tables</a></p>
+    <p><a id="local-link" href="http://127.0.0.1:8766/reciprocal-seam-particle-catalogue.html">Open the local catalogue</a> · <a id="static-link" href="https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r7904-defect-catalogue/discovery.json">Download the signed catalogue register</a></p>
   </section>
-  <noscript><p>Enable JavaScript for database queries, or <a href="https://floatingpragma.ai/experiments/reciprocal-seam-defects.html#rs3-family-downloads">download the archived tables from the census</a>.</p></noscript>
+  <noscript><p>Enable JavaScript for database queries, or <a href="https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r7904-defect-catalogue/discovery.json">download the signed radius-7,904 measurement register</a>.</p></noscript>
   <p id="boot-status" role="status">Connecting to the catalogue…</p>
 
   <div id="browse" hidden>
@@ -96,7 +104,7 @@
       <p><span id="note-storage">Names, tags and notes are saved in this browser on this device.</span></p>
       <p>Use the native station field to find the forming seams and booked receivers associated with one station offset or full address.</p>
       <p>The delivery face and perimeter filters apply to the same tagged delivery. The perimeter sums the outer arcs around a station’s three native faces. Its shared internal seams cancel. <a href="?board=l202&amp;outcome=distinct_sign_match&amp;star=same_nonzero">Find Level 202 deliveries with matching signs on distinct faces and equal nonzero perimeter sums</a>.</p>
-      <p>A topological particle requires an independently measured enclosing invariant that survives contour deformation and follows the same tagged excitation to a distinct receiver. The material and electric assays are separate registered cohorts. A signed face at each end of a route supplies a comparison to investigate. <a href="https://floatingpragma.ai/experiments/reciprocal-seam-defects.html#rs3-defect-census">Surface census and measurement definitions</a></p>
+      <p>A topological particle requires an independently measured enclosing invariant that survives contour deformation and follows the same tagged excitation to a distinct receiver. The material and electric assays are separate registered cohorts. A signed face at each end of a route supplies a comparison to investigate. <a data-selected-page="face-defect.html" href="face-defect.html">Measured face circuits on the selected cut</a></p>
     </details>
   </div>
 

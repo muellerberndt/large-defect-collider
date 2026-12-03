@@ -14,6 +14,13 @@ export function mountDiscoverySelector(){
     url.searchParams.set('run',select.value);
     location.assign(url.href);
   });
+  for(const link of document.querySelectorAll('[data-selected-page]')){
+    const target=new URL('../'+link.dataset.selectedPage,import.meta.url);
+    target.searchParams.set('run',discoveryRun);
+    if(link.dataset.selectedHash)target.hash=link.dataset.selectedHash;
+    link.href=target;
+  }
+  for(const link of document.querySelectorAll('[data-excitation-download]'))link.href=new URL('data/excitations/'+discoveryRun+'.json',import.meta.url);
   for(const link of document.querySelectorAll('[data-catalogue-manifest]'))link.href=new URL('catalogue/catalogue.json',cutRoot(discoveryRun));
   for(const link of document.querySelectorAll('[data-discovery-receipt]'))link.href=new URL('discovery.json',cutRoot(discoveryRun));
 }
