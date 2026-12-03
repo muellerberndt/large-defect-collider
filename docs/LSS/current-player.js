@@ -1,13 +1,16 @@
-import {observe,runs,release} from './electric-archive.js';
+import {observe,runs,release,supplementaryRuns} from './electric-archive.js';
 import {materialTerms,ElectricField,rational,showFraction} from './electric-field.js';
 const byId=id=>document.getElementById(id);
 function option(value,label){const o=document.createElement('option');o.value=value;o.textContent=label;return o;}
 function cells(tr,values){for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td);}}
 const gateway=byId('receipts'),report=byId('report'),status=byId('status');
 const stockNames=['Vacancy','Red','Green','Blue','Upper weak','Lower weak','Double'];
-for(const run of runs)byId('run').append(option(run,run.replace('level','Level ').replace('-',' · ')));
+function addRun(run){byId('run').append(option(run,run.replace('level','Level ').replace('-',' · ')));}
+runs.forEach(addRun);
 byId('run').value='level13';
 byId('release').textContent=release;
+supplementaryRuns().then(registered=>registered.forEach(({run})=>addRun(run)))
+  .catch(()=>{ /* The ten base runs and the native simulator load independently. */ });
 let request;
 byId('archive').addEventListener('submit',async event=>{
   event.preventDefault(); request?.abort();

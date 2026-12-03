@@ -4,6 +4,33 @@ export const release = '20261203-electric-seams-v1';
 export const archiveRoot = new URL('https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/'+release+'/observations/');
 export const runs = ['level1','level2','level3','level4','level8','level10','level13','level15-patch','level202-r2582','level202-r3000'];
 const missing = -128;
+const sha256 = /^[0-9a-f]{64}$/;
+export async function supplementaryRuns({base=archiveRoot,load=fetch,signal}={}) {
+  const response=await load(new URL('supplementary.json',base),{signal});
+  if(response.status===404)return [];
+  if(!response.ok)throw new Error('Supplementary run register unavailable.');
+  const index=await response.json();
+  if(index.schema!=='oph.reciprocal-seam.observations.supplementary.v1'||
+    index.release!==release||!index.runs||typeof index.runs!=='object'||Array.isArray(index.runs))
+    throw new Error('Unrecognized supplementary run register.');
+  return Promise.all(Object.entries(index.runs).map(async ([run,entry])=>{
+    if(!/^level202-r[1-9][0-9]*$/.test(run)||runs.includes(run)||
+      entry?.manifest!==run+'/manifest.json'||!sha256.test(entry.manifest_sha256))
+      throw new Error('Invalid supplementary manifest reference.');
+    const result=await load(new URL(entry.manifest,base),{signal});
+    if(!result.ok)throw new Error('Supplementary manifest unavailable.');
+    const bytes=await result.arrayBuffer();
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    const hex=Array.from(hash,byte=>byte.toString(16).padStart(2,'0')).join('');
+    if(hex!==entry.manifest_sha256)throw new Error('Supplementary manifest digest mismatch.');
+    const manifest=JSON.parse(new TextDecoder().decode(bytes));
+    if(manifest.schema!=='oph.reciprocal-seam.observations.run.v1'||manifest.release!==release||
+      manifest.run!==run||!Number.isSafeInteger(manifest.owners)||manifest.owners<1||
+      manifest.owners!==entry.owners||!sha256.test(manifest.electric_sha256))
+      throw new Error('Supplementary manifest does not match the register.');
+    return {run,owners:manifest.owners,electricSHA256:manifest.electric_sha256};
+  }));
+}
 function validateRow(index,owners) {
   if(!Number.isSafeInteger(index)||index<0||index>=owners)throw new RangeError('Observer row is outside this run.');
 }
@@ -20,14 +47,21 @@ async function readRange(folder,name,index,width,load,signal){
 function signed(bytes){return Array.from(new Int8Array(bytes));}
 function readLinks(bytes){const view=new DataView(bytes);return [0,4,8].map(offset=>view.getUint32(offset,true));}
 export async function observe(run,index,{base=archiveRoot,load=fetch,signal}={}) {
-  if(!runs.includes(run))throw new RangeError('Unknown settled run.');
+  let supplemental;
+  if(!runs.includes(run)){
+    if(!/^level202-r[1-9][0-9]*$/.test(run))throw new RangeError('Unknown settled run.');
+    supplemental=(await supplementaryRuns({base,load,signal})).find(item=>item.run===run);
+    if(!supplemental)throw new RangeError('Unknown settled run.');
+  }
   const folder=new URL(run+'/material/',base);
   const response=await load(new URL('electric-summary.json',folder),{signal});
   if(!response.ok)throw new Error('The verified electric release is unavailable for this run.');
   const summary=await response.json();
   if(summary.schema!=='oph.reciprocal-seam.electric.v1'||summary.record_bytes!==8||
     summary.unit!=='e/3'||!Number.isSafeInteger(summary.owners)||summary.owners<1||
-    !/^[0-9a-f]{64}$/.test(summary.electric_sha256))throw new Error('Unrecognized signed electric archive.');
+    !sha256.test(summary.electric_sha256))throw new Error('Unrecognized signed electric archive.');
+  if(supplemental&&(summary.electric_sha256!==supplemental.electricSHA256||summary.owners!==supplemental.owners))
+    throw new Error('Supplementary electric record does not match its manifest.');
   validateRow(index,summary.owners);
   const get=(name,i,width)=>readRange(folder,name,i,width,load,signal);
   const row=async i=>{
@@ -54,12 +88,18 @@ export async function observe(run,index,{base=archiveRoot,load=fetch,signal}={})
     if(booked!==(remote.electric[7]===back))throw new Error('Peers disagree on the booked route.');
     if(booked&&[3,4].some(k=>home.electric[k]===missing||remote.electric[k]!==-home.electric[k]))
       throw new Error('Peers disagree on booked outward flux.');
+    if(booked&&(value===missing||[home.electric[6],remote.electric[6]].includes(missing)||
+      home.electric[3]!==value+remote.electric[6]-home.electric[6]||home.electric[4]!==value))
+      throw new Error('Booked exchange or inverse disagrees with the measured charge transfer.');
     return {slot,peer,back,primary:value===missing?null:value,booked:booked?[home.electric[3],home.electric[4]]:null};
   }));
   if(home.electric[7]===missing&&[3,4].some(k=>home.electric[k]!==missing))
     throw new Error('Missing booked slot for an electric reading.');
   if(home.electric[7]!==missing && ![0,1,2].includes(home.electric[7]))throw new Error('Invalid booked gateway.');
   const charge=home.electric.slice(5,7).map(v=>v===missing?null:v);
+  const outwardChange=readings.reduce((sum,reading)=>sum+(reading.primary??0),0);
+  if(charge.includes(null)||outwardChange!==charge[1]-charge[0])
+    throw new Error('Primary charge change disagrees with the sum of the recorded electric changes.');
   return {release,run,index,owners:summary.owners,core:!!core,seed:summary.seed,shot:summary.shot,readings,charge,
     digest:summary.electric_sha256,summaryURL:new URL('electric-summary.json',folder).href};
 }

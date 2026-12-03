@@ -1,13 +1,14 @@
 // Validate a bounded pair read, an abstention, an emitted zero, a booked route
 // and incomplete scope without requiring any paid run or shipping test data.
 import assert from 'node:assert/strict';
-import {observe} from '../docs/LSS/electric-archive.js';
+import {createHash} from 'node:crypto';
+import {observe,release,supplementaryRuns} from '../docs/LSS/electric-archive.js';
 const none=-128, outside=0xffffffff;
 const summary={schema:'oph.reciprocal-seam.electric.v1',record_bytes:8,unit:'e/3',owners:3,
   seed:19,shot:0,electric_sha256:'0'.repeat(64)};
 const primary=[
-  [3,0,none,2,3,-3,0,0],
-  [-3,none,none,-2,-3,0,-3,0],
+  [3,0,none,0,3,-3,0,0],
+  [-3,none,none,0,-3,0,-3,0],
   [0,none,none,none,none,0,0,none],
 ];
 const neighbours=[[1,2,outside],[0,2,outside],[0,1,outside]];
@@ -34,7 +35,7 @@ function server({electric=primary,links=neighbours,back=reverse,shape=summary,al
 const params={base:new URL('https://fixture.invalid/'),load:server()};
 const observed=await observe('level202-r3000',0,params);
 assert.equal(observed.core,true);assert.deepEqual(observed.charge,[-3,0]);
-assert.deepEqual(observed.readings.map(a=>[a.primary,a.booked]), [[3,[2,3]],[0,null],[null,null]]);
+assert.deepEqual(observed.readings.map(a=>[a.primary,a.booked]), [[3,[0,3]],[0,null],[null,null]]);
 assert.equal((await observe('level202-r3000',1,params)).core,false);
 const mutated=structuredClone(primary);mutated[1][0]=3;
 await assert.rejects(observe('level202-r3000',0,{...params,load:server({electric:mutated})}),/primary flux/);
@@ -44,6 +45,37 @@ const inverse=structuredClone(primary);inverse[1][4]=0;
 await assert.rejects(observe('level13',0,{...params,load:server({electric:inverse})}),/booked outward flux/);
 const unbooked=structuredClone(primary);unbooked[1][7]=none;
 await assert.rejects(observe('level13',0,{...params,load:server({electric:unbooked})}),/booked route/);
+const falseTransfer=structuredClone(primary);falseTransfer[0][3]=2;falseTransfer[1][3]=-2;
+await assert.rejects(observe('level13',0,{...params,load:server({electric:falseTransfer})}),/measured charge transfer/);
+const falseReturn=structuredClone(primary);falseReturn[0][4]=2;falseReturn[1][4]=-2;
+await assert.rejects(observe('level13',0,{...params,load:server({electric:falseReturn})}),/measured charge transfer/);
+const falseCharge=structuredClone(primary);falseCharge[2][6]=1;
+await assert.rejects(observe('level13',2,{...params,load:server({electric:falseCharge})}),/Primary charge change/);
 await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,schema:'unrecognized'}})}),/Unrecognized/);
 await assert.rejects(observe('level13',0,{...params,load:server({allowRange:false})}),/byte range/);
-console.log('Validated reciprocal archive rows, booked inverse, absent receipts and six independent corruption controls.');
+console.log('Validated reciprocal archive rows, booked transfer and inverse, charge balance, absent receipts and nine corruption controls.');
+
+const extra='level202-r9876';
+const runManifest=JSON.stringify({schema:'oph.reciprocal-seam.observations.run.v1',release,run:extra,
+  owners:summary.owners,electric_sha256:summary.electric_sha256});
+const runEntry={manifest:extra+'/manifest.json',owners:summary.owners,
+  manifest_sha256:createHash('sha256').update(runManifest).digest('hex')};
+function extraServer(entry=runEntry,manifest=runManifest,data=server()){
+  return async (url,options)=>{
+    if(url.pathname==='/supplementary.json')return Response.json({
+      schema:'oph.reciprocal-seam.observations.supplementary.v1',release,runs:{[extra]:entry}});
+    if(url.pathname==='/'+extra+'/manifest.json')return new Response(manifest);
+    return data(url,options);
+  };
+}
+assert.deepEqual(await supplementaryRuns({...params,load:async()=>new Response(null,{status:404})}),[]);
+const extended={...params,load:extraServer()};
+assert.deepEqual((await supplementaryRuns(extended)).map(record=>record.run),[extra]);
+assert.equal((await observe(extra,0,extended)).core,true);
+await assert.rejects(observe('level202-r9877',0,extended),/Unknown settled run/);
+await assert.rejects(supplementaryRuns({...params,load:extraServer({...runEntry,manifest:'../other/manifest.json'})}),
+  /Invalid supplementary manifest reference/);
+await assert.rejects(supplementaryRuns({...params,load:extraServer(runEntry,runManifest+' ')}),/digest mismatch/);
+await assert.rejects(observe(extra,0,{...params,load:extraServer(runEntry,runManifest,
+  server({shape:{...summary,electric_sha256:'1'.repeat(64)}}))}),/does not match its manifest/);
+console.log('Validated optional discovery, its immutable manifest, the registered slice and four rejection controls.');
