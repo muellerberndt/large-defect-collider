@@ -54,6 +54,48 @@ function nativePairReadings(result) {
   return sources;
 }
 
+function colourStringTests(result) {
+  const section = element('section');
+  section.id = 'colour-string-tests';
+  section.append(element('h3', 'Does the fractional transfer produce a colour string?'));
+  const loop = result.string_loop;
+  const outer = loop.faces.find(face => face.kind === 'encloses_both');
+  const phase = element('p');
+  phase.append(element('strong', 'A colour probe walked a closed circuit. '),
+    'Observers compared its return with a copy held at the departure port. On the ' + outer.owner_hops.length +
+    '-gateway circuit around both ends, applying the rotations from the ' + outer.grant_edges +
+    ' archived bookings gave a return amplitude of −1/3. Withholding the fractional transfer gave the same −1/3. ' +
+    'Changing the set of exposed ports changed this geometric signal in both preparations. The detector could resolve a supplied positive or negative one-third colour turn.');
+  const oneEnd = result.string_end_loop;
+  const differences = oneEnd.apertures.flatMap(circuit => circuit.samples.flatMap(bank => bank.measured_source_minus_blank_XY));
+  const largestDifference = Math.max(...differences.map(Math.abs));
+  const crossings = oneEnd.apertures.map(circuit => circuit.fully_readable_electric_inventory.crossings.length);
+  const isolated = element('p');
+  isolated.append(element('strong', 'Observers surrounded each end separately. '),
+    'Three further scheduled transfers separated the original donor’s charge decrease from the receiving stock. Two circuits surrounded only the negative electric change, a third surrounded only the positive change, and a fourth surrounded both. On perimeters with ' +
+    crossings.join(', ') + ' fully readable crossings the electric turns were −1/3, −1/3, +1/3 and zero. ' +
+    'On all four material circuits, in both directions, the exact colour readings agreed with the matched control that withheld the original transfer. The largest measured difference in either phase coordinate was ' +
+    largestDifference.toFixed(4) + ', with a simultaneous 99% uncertainty of ±' +
+    oneEnd.simultaneous_99_difference_XY_radius.toFixed(4) + '. The run selected the first gateway. The later separations and probe tours were prepared on copies.');
+  const work = result.string_work;
+  const contact = work.work_contrasts[0].singlet_minus_octet;
+  const relay = result.string_range.cases;
+  const material = element('p');
+  material.append(element('strong', 'Separating colour preparations. '),
+    'Observers compared a prepared colour singlet and octet with identical charges and port occupancies. At contact, their material energy readings differed by ' +
+    contact.exact + ' meter unit, measured as ' + contact.observed.toFixed(3) + ' ± ' + contact.simultaneous_99_radius.toFixed(3) +
+    ' at simultaneous 99% coverage. At every separation from two through ' + relay.at(-1).contact_distance +
+    ' port contacts their exact difference was zero. Returning to contact restored the difference. The meter reads local material energy. Measuring the total work done by a separating apparatus remains open.');
+  const field = element('p');
+  const distances = [...new Set(result.string_electric.cases.map(test => test.hops))].sort((a, b) => a - b);
+  field.append(element('strong', 'How electric routing can imitate tension. '),
+    'Across ' + result.string_electric.cases.length + ' destinations, deliberately carrying the same fractional charge along ' +
+    distances.join(', ') + ' gateways gave squared electric readings proportional to the number traversed. All three colour labels gave the same readings. ' +
+    'Spreading the field while preserving the two endpoint charges reduced that sum. A linear electric reading on a route chosen by the apparatus therefore leaves ordinary electric dressing tied.');
+  section.append(phase, isolated, material, field);
+  return section;
+}
+
 export async function showObserverWinding(run, survey, roster) {
   const digest = roster.runs[run].observer_winding_sha256;
   if (!digest) return;
@@ -108,10 +150,12 @@ export async function showObserverWinding(run, survey, roster) {
     spectator.append(element('summary', 'How an enlarged contour can change sign'),
       element('p', 'At home 48006088, a three-owner contour changed by −1 turn. Another owner inside that contour transferred −4e/3. Accounting for its transfer gives +e/3 at the neutral home. A seven-owner contour around the same home gave +1/3 turn directly because the other owners’ changes summed to zero.'));
     const sources = nativePairReadings(result);
+    const stringTests = colourStringTests(result);
     readings.replaceChildren(archive, perimeter, spectator, chamber, coincidence, sources, controls,
-      pageLink('Download the observer records, controls and Lean proofs', url));
+      stringTests, pageLink('Download the observer records, controls and Lean proofs', url));
     if (location.hash === '#quark-winding') panel.scrollIntoView();
     if (location.hash === '#native-pair-colour') sources.scrollIntoView();
+    if (location.hash === '#colour-string-tests') stringTests.scrollIntoView();
   } catch (error) {
     readings.textContent = error.message;
   }

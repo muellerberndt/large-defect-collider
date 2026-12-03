@@ -33,6 +33,12 @@ def build(row_directory):
         "winding_colour_custody": "winding-colour-custody.json",
         "winding_colour_readout": "winding-colour-readout.json",
         "winding_colour_frames": "winding-colour-frames.json",
+        "string_loop": "colour_string_tests/loop-return.json",
+        "string_end_loop": "colour_string_tests/single-end-loop.json",
+        "string_work": "colour_string_tests/separation-work.json",
+        "string_load_weight": "colour_string_tests/load-weight.json",
+        "string_range": "colour_string_tests/relay-clock.json",
+        "string_electric": "colour_string_tests/electric-separation.json",
     }
     sources = {key: (row_directory / name).read_bytes() for key, name in filenames.items()}
     records = {key: json.loads(raw) for key, raw in sources.items()}
@@ -89,17 +95,38 @@ def build(row_directory):
             or joint["custody_receipt_sha256"] != hashlib.sha256(sources["winding_colour_custody"]).hexdigest()
             or joint["perimeter_receipt_sha256"] != custody["neutral_cut_receipt_sha256"]):
         raise ValueError("Joint winding and colour readout uses a different custody or perimeter trace")
+    loop = records["string_loop"]
+    work = records["string_work"]
+    relay = records["string_range"]
+    electric = records["string_electric"]
+    separated = records["string_end_loop"]
+    home, donor, stationary = triple
+    if (loop["neutral_reference_cut_sha256"] != custody["neutral_cut_receipt_sha256"]
+            or separated["registered_neutral_reference_cut_sha256"] != loop["neutral_reference_cut_sha256"]
+            or separated["chart_menu_sha256"] != loop["local_chart_check"]["register_sha256"]
+            or [separated["source_gateways"][0][k] for k in ("owner", "peer")] != [donor, home]
+            or records["string_load_weight"]["separation_receipt_sha256"] != hashlib.sha256(sources["string_work"]).hexdigest()
+            or work["winding_readout_sha256"] != hashlib.sha256(sources["winding_colour_readout"]).hexdigest()
+            or work["owners_stationary_home_donor"] != [stationary, home, donor]
+            or relay["station"] != stationary or electric["opening_gateway"] != [donor, home]):
+        raise ValueError("String experiments do not share the registered winding witness")
+    for distance, (site, echo) in enumerate(zip(work["surveyed_route"][1:], relay["cases"], strict=True), 1):
+        owner_index, port = divmod(site, 12)
+        if (distance != echo["contact_distance"]
+                or echo["receiver"] != [work["owners_stationary_home_donor"][owner_index], port]):
+            raise ValueError("Separation meter and elapsed-time reader use different destinations")
     return {
         "schema": "ldc.observer-winding.v1",
         "release": catalogue["release"],
         "run": RUN,
         "native_manifest_sha256": catalogue["native_manifest_sha256"],
         "catalogue_sha256": catalogue["catalogue_sha256"],
-        "scope": "The native births, retained stocks and reservations come from one 512-row midpoint window. Colour counts were acquired on matched copies. The path records use a separately balanced preparation. Footprint 79044077650042 supplies a separate rim comparison.",
+        "scope": "The native births, retained stocks and reservations come from one 512-row midpoint window. Colour counts were acquired on matched copies. The path records use a separately balanced preparation. Footprint 79044077650042 supplies a separate rim comparison. The loop, separation, clock and electric controls use commissioned continuations at the first winding witness with a stationary colour neighbour.",
         "source_files": {key: {"filename": filenames[key], "sha256": hashlib.sha256(raw).hexdigest()}
                          for key, raw in sources.items()},
         "observer_theorems": lean_source(row_directory / "StringEndpoint.lean"),
         "conditional_colour_theorems": lean_source(row_directory / "NativePairColour.lean"),
+        "colour_chart_theorems": lean_source(row_directory / "ColourTurn.lean"),
         **records,
     }
 
