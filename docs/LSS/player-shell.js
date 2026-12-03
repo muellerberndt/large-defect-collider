@@ -9,6 +9,7 @@ export function localLink(page, values = {}) {
   const url = new URL(page, location.href);
   for (const [key, value] of Object.entries(values)) if (value != null) url.searchParams.set(key, value);
   if (params.has('dataBase')) url.searchParams.set('dataBase', assetBase.href);
+  if (!url.searchParams.has('run') && /^level202-r[1-9]\d*$/.test(params.get('run')) && /(?:catalogue|face-defect|native-inspection|slices)\.html$/.test(url.pathname)) url.searchParams.set('run',params.get('run'));
   return url.href;
 }
 

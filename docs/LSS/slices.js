@@ -1,15 +1,15 @@
-import {dataDirectory} from './asset-directory.js';
 import {generateNativeSlice,sliceLimits,fullSphereAddress} from './native-slice.js';
 import {sphereAddress} from './sphere-geometry.js';
-import {replayWindow} from './replay-data.js';
+import {replayWindow,defaultFootprint} from './replay-data.js';
+import {discoveryRun,discoveryAssets} from './discovery-source.js';
 import {createEngine,bondKey} from './engine/engine.js';
 import {SliceVisual,ObserverCellView,materialNeighbors} from './slice-view.js';
 import {loadMaterialPortChart} from './material-ports.js';
 
 const el=id=>document.getElementById(id), fmt=new Intl.NumberFormat('en-US');
 const form=el('carve'), f=form.elements, query=new URLSearchParams(location.search);
-const defaults={l13:'1719147',l202:'4293383343'}, full={l13:'0',l202:'0'};
-const assetOptions={base:dataDirectory(window.catalogueDataBase)};
+const defaults={l13:'',l202:''}, full={l13:'0',l202:'0'};
+function assets(board) { return discoveryAssets(board,query.get('dataBase')); }
 const classes={third_in_core:'Distinct third receiver',original_partner:'Original partner receives',unacquired:'Unacquired forming seam',passive_partner:'Passive partner',exterior_participant:'Exterior participant'};
 const names={recorded:'Archived preparation',travel:'Travel',park:'Park',sustain:'Sustain',split:'Split',fuse:'Fuse',decay:'Neutral-pair removal',gas:'Exclusion gas',plasma:'Two-charge plasma'};
 const nativeStages=['Before strict repair','Formed pair','Receiving readout','Programmed return'];
@@ -35,6 +35,7 @@ function chooseMaterialPort(port,manual=true) {
       if((kind===0||kind===1)&&gate.service_rank!=null)lines.push('At rank '+gate.service_rank+' this observer recorded a '+(kind?'strict repair':'quiet contact')+
         ' (receipt '+word+'). Its own load was '+(word&3)+' and its facing reading was '+((word>>2)&3)+'.');
       else lines.push('This gateway has no completed primary load comparison in the displayed records.');
+      if(node.electric?.[slot]!=null&&node.electric[slot]!==-128)lines.push('This endpoint reads an outward change of '+node.electric[slot]+' thirds of e. Its facing observer reads '+(-node.electric[slot])+'.');
     }
   } else if(gatewayPorts) lines.push('This material port has only its five internal connections.');
   else if(node) lines.push('The gateway-to-port assignments need a registered chart for this observer.');
@@ -69,7 +70,8 @@ function native(v) {return v==null?'Unrecorded':String(v);}
 function link(path,params={}) {
   const u=new URL(path,location.href);
   for(const [key,v] of Object.entries(params))if(v!=null)u.searchParams.set(key,v);
-  if(query.has('dataBase'))u.searchParams.set('dataBase',window.catalogueDataBase);
+  if(query.has('dataBase'))u.searchParams.set('dataBase',query.get('dataBase'));
+  if(query.has('run'))u.searchParams.set('run',discoveryRun);
   return u.href;
 }
 function measurement(list,label,value) {
@@ -92,6 +94,10 @@ function inspect(offset,arrivalSlot=null) {
   measurement(main,'Native graph distance',node.ring+' rings');
   measurement(main,'Coverage',node.coverage);
   if(patch.mode==='archive')measurement(main,'Initial / settled load',native(node.initial_load)+' / '+native(node.settled_load));
+  if(node.electric){
+    measurement(main,'Native storage row',node.archiveRow);
+    measurement(main,'Initial / primary charge',node.electric[5]+' / '+node.electric[6]+' thirds of e');
+  }
   measurement(main,'Neighbors inside slice',node.neighbors.filter(port=>byId.has(port.offset)).length+' of 3');
   measurement(geom,'Full native address',a.address);
   measurement(geom,'Unit-sphere direction',a.world.map(n=>n.toFixed(8)).join(' / '));
@@ -125,7 +131,7 @@ async function findRecords(p,input,signal) {
   const byComponent=input.component_id!=null, centered=p.center;
   const search=byComponent?{component_id:input.component_id}:{station_offset:centered};
   const data=await replayWindow({board:p.board,...search,radius:2,limit:200},
-    {signal,base:new URL('screen-replay/',assetOptions.base)});
+    {signal,base:new URL('screen-replay/',assets(p.board))});
   const matches=data.rows.filter(row=>!byComponent||String(row.component_id)===String(input.component_id))
     .flatMap(row=>row.seams.filter(s=>byComponent||[s.source_offset,s.partner_offset,s.receiver_offset].includes(centered))
     .map(s=>({...s,component_id:row.component_id,station_offset:row.station_offset,kind:row.kind})));
@@ -147,9 +153,15 @@ async function build(update=true) {
   const id=++buildId;stop();launchId++;controller?.abort();controller=new AbortController();const signal=controller.signal;
   const target=f.target.value;
   const input={board:f.board.value,mode:f.mode.value,[target]:f.key.value.trim(),radius:Number(f.radius.value),budget:Number(f.budget.value)};
+  if(input.board==='l202'&&input.mode==='archive'){
+    input.run=discoveryRun;
+    if(!update && query.has('station')){
+      input.storage_row=query.get('row');input.partner=query.get('partner');
+    }
+  }
   el('built').hidden=true;report('build-status','Building complete native graph rings…');
   try {
-    const carved=await generateNativeSlice(input,{...assetOptions,signal});
+    const carved=await generateNativeSlice(input,{base:assets(input.board),signal});
     if(id!==buildId)return;
     const records=await findRecords(carved,input,signal);
     if(id!==buildId)return;
@@ -167,7 +179,7 @@ async function build(update=true) {
     report('build-status','Completed '+fmt.format(patch.completed_radius)+' of '+fmt.format(patch.requested_radius)+' requested rings · '+
       fmt.format(patch.nodes.length)+' of '+fmt.format(patch.budget)+' budgeted stations'+
       (!closed?' · '+(patch.stop_reason==='station_budget'?'next complete ring exceeds budget':'unobserved archive boundary'):'')+'.');
-    chartReady=patch.mode==='archive'?loadMaterialPortChart(patch.board,assetOptions):null;
+    chartReady=patch.mode==='archive'?(input.run?Promise.resolve(node=>node.mouths):loadMaterialPortChart(patch.board,{base:assets(patch.board)})):null;
     chartReady?.then(resolver=>{if(id===buildId)view.setPortChart(resolver);},()=>{});
     el('built').hidden=false;
     const gateway=!update&&query.has('station')&&/^[0-2]$/.test(query.get('gateway'))?Number(query.get('gateway')):null;
@@ -179,7 +191,8 @@ async function build(update=true) {
       patch.geometry.local_scale.toExponential(3)+' sphere radii. Maximum normal displacement here is '+maxW.toExponential(3)+' chart units.';
     el('protocol').value=candidates.length?'recorded':'travel';setupLaunch();
     if(update) {
-      const url=new URL(location.href);for(const k of ['id','station','address','radius','budget','board','mode','gateway'])url.searchParams.delete(k);
+      const url=new URL(location.href);for(const k of ['id','station','address','radius','budget','board','mode','gateway','partner','row','run'])url.searchParams.delete(k);
+      if(input.run)url.searchParams.set('run',input.run);
       for(const [k,v] of Object.entries({board:input.board,mode:input.mode,[target==='component_id'?'id':target==='station_offset'?'station':'address']:input[target],radius:input.radius,budget:input.budget}))url.searchParams.set(k,v);
       history.replaceState(null,'',url);
     }
@@ -316,7 +329,8 @@ function seek(target) {
 }
 const restore=()=>{
   f.board.value=['l13','l202'].includes(query.get('board'))?query.get('board'):'l202';
-  f.mode.value=query.get('mode')==='geometry'||query.has('address')?'geometry':'archive';
+  f.mode.querySelector('[value="archive"]').disabled=f.board.value==='l13';
+  f.mode.value=f.board.value==='l13'||query.get('mode')==='geometry'||query.has('address')?'geometry':'archive';
   seedForm();
   if(f.mode.value==='geometry')f.key.value=query.get('address')||full[f.board.value];
   else if(query.has('station')) {f.target.value='station_offset';f.key.value=query.get('station');}
@@ -328,10 +342,22 @@ el('refinement').addEventListener('input',()=>{view.setLevel(Number(el('refineme
 el('face-reset').addEventListener('click',()=>view.faceFront());
 el('zoom-in').addEventListener('click',()=>view.local.magnify(1.2));el('zoom-out').addEventListener('click',()=>view.local.magnify(1/1.2));
 el('patch-reset').addEventListener('click',()=>view.resetPatch());
-f.mode.addEventListener('change',()=>seedForm());f.board.addEventListener('change',()=>seedForm());
-f.target.addEventListener('change',()=>{
-  if(f.target.value==='component_id')f.key.value=defaults[f.board.value];
-  if(f.target.value==='station_offset')f.key.value=f.board.value==='l13'?'573049':'1431127786';
+f.mode.addEventListener('change',()=>seedForm());
+f.board.addEventListener('change',()=>{
+  f.mode.querySelector('[value="archive"]').disabled=f.board.value==='l13';
+  if(f.board.value==='l13')f.mode.value='geometry';
+  seedForm();
+});
+f.target.addEventListener('change',async()=>{
+  if(f.target.value==='component_id'){
+    const board=f.board.value;
+    try {
+      const id=await defaultFootprint(new URL('screen-replay/',assets(board)),board);
+      defaults[board]=String(id);
+      if(f.board.value===board&&f.target.value==='component_id')f.key.value=defaults[board];
+    }catch(error){report('build-status',error.message,true);}
+  }
+  if(f.target.value==='station_offset')f.key.value=patch?.mode==='archive'?String(inspected):'';
 });
 el('formation').addEventListener('change',setupLaunch);el('protocol').addEventListener('change',setupLaunch);
 form.addEventListener('submit',e=>{e.preventDefault();build();});
@@ -345,4 +371,11 @@ el('play').addEventListener('click',()=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 for(const a of document.querySelectorAll('a[href]'))if(query.has('dataBase'))a.href=link(a.getAttribute('href'));
-restore();build(false);
+async function start(){
+  const geometry=query.get('mode')==='geometry'||query.has('address');
+  if(!geometry && query.get('board')!=='l13'){
+    defaults.l202=String(await defaultFootprint(new URL('screen-replay/',assets('l202'))));
+  }
+  restore();build(false);
+}
+start().catch(error=>report('build-status',error.message,true));

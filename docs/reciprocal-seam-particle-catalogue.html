@@ -7,10 +7,10 @@
   <title>Excitation catalogue · Observer Patch Holography experiments</title>
   <link rel="stylesheet" href="atlas-theme.css">
   <link rel="stylesheet" href="data/reciprocal-seam-v3/particle-catalogue.css">
-
-
-
-
+  <link rel="stylesheet" href="data/reciprocal-seam-v3/defect-weighing.css">
+  <script defer src="LSS/static-catalogue.js"></script>
+  <script defer src="data/reciprocal-seam-v3/defect-weighing.js"></script>
+  <script type="module" src="data/reciprocal-seam-v3/particle-catalogue.js"></script>
 </head>
 <body class="atlas-page">
 <main>
@@ -20,6 +20,105 @@
   </header>
   <nav class="catalogue-path" aria-label="Related views"><a href="./" id="lab-home">Large Defect Collider</a><a href="https://floatingpragma.ai/experiments/reciprocal-seam-defects.html">Defect census</a><a href="https://floatingpragma.ai/experiments/reciprocal-seam-particles.html">Particle properties</a></nav>
   <h1>Excitation catalogue</h1>
-  <p class="catalogue-intro">The Level 202 radius-7904 electric run supplies every record in this catalogue. A footprint joins complete faces across persistent strict repairs. Follow the named stations to compare the partners’ electric readings and the copies retained at a booked receiver.</p>
-  <p class="catalogue-intro">The primary readings measure changes in units of e/3. The catalogue records the initial and settled charges, the booked outward and returned flux, the signed collar and the terminal material readout separately. <a href="LSS/data/catalogue/catalogue.json">Download the catalogue manifest and shard index</a>.</p>
-  <section class="offline-panel"><h2>Excitation catalogue</h2><p role="status">Building the catalogue from the new Level 202 radius-7,904 run.</p><p><a href="catalogue.html">Browse the catalogue</a> · <a href="standard-model.html">Standard Model candidates</a> · <a href="./?setup=native-repairs">Watch a native repair</a></p></section></main></body></html>
+  <p class="catalogue-intro"><label>Level 202 slice <select data-discovery-cut aria-label="Level 202 slice"></select></label> · <a data-discovery-receipt>Signed run receipt</a></p>
+<p class="catalogue-intro">The two smaller slices use the same seed. Every one of the 391,354 complete footprints at radius 2,582 recurs at the same native addresses at radius 3,000. The wider slice adds 136,976 complete footprints. <a href="LSS/data/discovery/nested-small-cuts.json">Compare the two runs</a>.</p>
+<details class="definition" id="lepton-triple" data-lepton-search><summary>Lepton triple search</summary><p data-search-result aria-live="polite">Loading the measured face census…</p><p data-search-links></p></details>
+<p class="catalogue-intro">The selected electric run supplies every record in this catalogue. A footprint joins complete faces across persistent strict repairs. Follow the named stations to compare the partners’ electric readings and the copies retained at a booked receiver.</p>
+  <p class="catalogue-intro">The primary readings measure changes in units of e/3. The catalogue records the initial and settled charges, the booked outward and returned flux, the signed collar and the terminal material readout separately. <a data-catalogue-manifest>Download the catalogue manifest and shard index</a>.</p>
+  <section id="offline" class="offline-panel" aria-labelledby="offline-title" hidden>
+    <h2 id="offline-title">Open the catalogue over HTTP</h2>
+    <p>The published Atlas loads its measurement files over HTTPS. A local HTTP server can serve the same static files from the collider checkout.</p>
+    <p>For a local static preview, run <code>python3 -m http.server 8766 --bind 127.0.0.1</code> in <code>large-defect-collider/docs</code>.</p>
+    <p><a id="local-link" href="http://127.0.0.1:8766/reciprocal-seam-particle-catalogue.html">Open the local catalogue</a> · <a id="static-link" href="https://floatingpragma.ai/experiments/reciprocal-seam-defects.html#rs3-explorer">Browse the archived footprint tables</a></p>
+  </section>
+  <noscript><p>Enable JavaScript for database queries, or <a href="https://floatingpragma.ai/experiments/reciprocal-seam-defects.html#rs3-family-downloads">download the archived tables from the census</a>.</p></noscript>
+  <p id="boot-status" role="status">Connecting to the catalogue…</p>
+
+  <div id="browse" hidden>
+    <dl class="summary-strip" id="coverage"></dl>
+    <details class="measure-guide"><summary>Download the catalogue data</summary>
+      <label>SQLite file <select id="download-product" aria-label="Catalogue file"></select></label>
+      <a id="download-link">Download gzip file</a><p id="download-hash" class="caption"></p>
+    </details>
+    <nav class="ledger-nav" aria-label="Catalogue sections"><a href="#filters">Complete footprints</a><a href="#unmapped">Formed halves outside complete footprints</a><a href="#guide">Measurement guide</a></nav>
+    <form id="filters" aria-label="Filter and order footprints">
+      <div class="filter-row">
+        <label>Sphere<select name="board"><option value="">All recorded footprints</option></select></label>
+        <label class="search-field">Find a footprint<input type="search" name="q" maxlength="256" placeholder="Component ID or annotation" autocomplete="off"></label>
+        <label>Native station<input type="search" name="station" placeholder="Offset or absolute address" inputmode="numeric" autocomplete="off"></label>
+        <button type="submit" class="primary">Search</button>
+      </div>
+      <div class="filter-row filters-secondary">
+        <label>Geometry<select name="shape"><option value="">All geometries</option></select></label>
+        <label>Signed class<select name="class_id"><option value="">All classes</option></select></label>
+        <label>Topology evidence<select name="status"><option value="">All readings</option></select></label>
+        <label>Delivery face sums<select name="outcome"><option value="">All face readings</option></select></label>
+        <label>Station perimeters<select name="star"><option value="">All perimeter readings</option></select></label>
+        <label>Receiver group<select name="receiver"><option value="">All groups</option></select></label>
+        <label>Order by<select name="sort">
+          <option value="component_id">Component ID</option><option value="name">Assigned name</option><option value="edges">Marked seams</option><option value="third_receipts">Deliveries</option><option value="site_work_gaps">Site work</option><option value="bond_work_half_gaps">Bond work</option><option value="ordered_seam_load_entropy_change_nats">Ordered seam ΔH</option><option value="information_bits">Class information</option><option value="x">Screen x</option><option value="y">Screen y</option><option value="z">Screen z</option>
+        </select></label>
+        <label>Direction<select name="order"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label>
+      </div>
+    </form>
+    <div class="results-head"><h2 id="results-title">Footprints</h2><output id="result-count" aria-live="polite"></output><button type="button" id="clear">Clear filters</button></div>
+    <div class="table-scroll" role="region" aria-label="Matching footprints" tabindex="0">
+      <table class="ledger" aria-labelledby="results-title">
+        <thead><tr><th scope="col">Footprint</th><th scope="col">Geometry / class</th><th scope="col">Topology evidence</th><th scope="col" class="number">Deliveries</th><th scope="col" class="number">Bond work<br><small>gaps</small></th><th scope="col" class="number">Seam ΔH<br><small>nats</small></th><th scope="col" class="number">Class info.<br><small>bits</small></th></tr></thead>
+        <tbody id="result-rows"></tbody>
+      </table>
+    </div>
+    <div class="paging"><span id="page-label"></span><div><button type="button" id="prev">Previous</button> <button type="button" id="next">Next</button></div></div>
+    <details id="unmapped" class="archive-records">
+      <summary>Formed weak halves outside complete footprints</summary>
+      <p>These in-region stations record a formed weak half whose repair has no complete footprint in this census. A station offset identifies the record on its own sphere.</p>
+      <p id="station-coverage" class="caption" hidden></p>
+      <form id="station-filters" class="filter-row" aria-label="Find formed weak-half records">
+        <label>Sphere<select name="station_board"><option value="">All recorded footprints</option><option value="l202">Level 202 slice</option></select></label>
+        <label>Find a station<input type="search" name="station_q" placeholder="Offset, full address or annotation" maxlength="256" autocomplete="off"></label>
+        <button type="submit">Find stations</button>
+      </form>
+      <output id="station-status" aria-live="polite"></output>
+      <div class="table-scroll" role="region" aria-label="Formed halves outside complete footprints" tabindex="0">
+        <table class="ledger"><thead id="station-columns"></thead><tbody id="station-rows"></tbody></table>
+      </div>
+      <form id="station-editor" hidden>
+        <h3 id="station-editor-title"></h3>
+        <div class="edit-row"><label>Assigned name<input name="name" maxlength="160" autocomplete="off"></label><label>Tags <small>(comma-separated)</small><input name="tags" autocomplete="off"></label></div>
+        <label>Notes<textarea name="note" maxlength="12000" rows="3"></textarea></label>
+        <div class="save-row"><button class="primary" type="submit">Save station annotation</button><button type="button" id="close-station-editor">Close editor</button><output id="station-save-status" aria-live="polite"></output></div>
+      </form>
+      <div class="paging"><span id="station-range"></span><div><button type="button" id="station-prev" disabled>Previous</button> <button type="button" id="station-next" disabled>Next</button></div></div>
+    </details>
+    <details id="guide" class="measure-guide"><summary>How to read these measurements</summary>
+      <p>Site and bond work evaluate the specified work assignments in apparatus gaps using the sharp loads and formation rank in the native receipts. Ordered seam ΔH compares load-pair entropy after and before repair for a uniformly sampled marked seam. Class information is −log₂ of the signed shape's frequency among complete footprints in its recorded region.</p>
+      <p>The two native field readings at a measured seam have opposite signs. A collar face sum records which end supplied the initial double load; the separate electric column compares the transferred charge. A face with an unread electric seam has an unmeasured electric circulation.</p>
+      <p><span id="note-storage">Names, tags and notes are saved in this browser on this device.</span></p>
+      <p>Use the native station field to find the forming seams and booked receivers associated with one station offset or full address.</p>
+      <p>The delivery face and perimeter filters apply to the same tagged delivery. The perimeter sums the outer arcs around a station’s three native faces. Its shared internal seams cancel. <a href="?board=l202&amp;outcome=distinct_sign_match&amp;star=same_nonzero">Find Level 202 deliveries with matching signs on distinct faces and equal nonzero perimeter sums</a>.</p>
+      <p>A topological particle requires an independently measured enclosing invariant that survives contour deformation and follows the same tagged excitation to a distinct receiver. The material and electric assays are separate registered cohorts. A signed face at each end of a route supplies a comparison to investigate. <a href="https://floatingpragma.ai/experiments/reciprocal-seam-defects.html#rs3-defect-census">Surface census and measurement definitions</a></p>
+    </details>
+  </div>
+
+  <div id="inspection" hidden>
+    <div class="inspection-nav"><a id="back" href="reciprocal-seam-particle-catalogue.html">← Footprint results</a><span id="inspection-board"></span></div>
+    <p id="detail-status" role="status"></p>
+    <article id="record" hidden>
+      <header class="record-head"><h2 id="record-title" tabindex="-1"></h2><p id="record-identity"></p></header>
+      <nav class="record-nav" aria-label="Footprint record"><a href="#evidence">Evidence</a><a href="#meters">Measurements</a><a href="#weighing">Weighing</a><a href="#records">Observer records</a><a href="#annotation">Annotation</a><a id="lab-record" href="./">Replay on screen</a><a id="slice-record" href="LSS/slices.html">Build a 3D slice</a></nav>
+      <section id="evidence" class="record-section" aria-labelledby="evidence-title"><h3 id="evidence-title">Enclosing-invariant evidence</h3><div id="evidence-body"></div></section>
+      <section id="meters" class="record-section" aria-labelledby="meters-title"><h3 id="meters-title">Measurements</h3><dl class="meter-list" id="meter-list"></dl><p id="chart-note" class="caption"></p></section>
+      <section id="weighing" class="record-section observer-weighing" aria-labelledby="weighing-title"><h3 id="weighing-title">What the observer weighed</h3><div id="weighing-body"></div></section>
+      <section id="records" class="record-section" aria-labelledby="records-title"><h3 id="records-title">Observer records</h3><div id="record-tables"></div></section>
+      <section id="annotation" class="record-section" aria-labelledby="annotation-title">
+        <h3 id="annotation-title">Research annotation</h3>
+        <form id="editor"><div class="edit-row"><label>Assigned name<input name="name" maxlength="160" autocomplete="off"></label><label>Tags <small>(comma-separated)</small><input name="tags" autocomplete="off"></label></div>
+          <label>Notes<textarea name="note" maxlength="12000" rows="4"></textarea></label>
+          <div class="save-row"><button class="primary" type="submit">Save annotation</button><output id="save-status" aria-live="polite"></output></div>
+        </form>
+      </section>
+    </article>
+  </div>
+</main>
+</body>
+</html>

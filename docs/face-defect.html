@@ -7,7 +7,7 @@
   <title>Face defect replay · Large Defect Collider</title>
   <link rel="stylesheet" href="LSS/player.css">
   <link rel="stylesheet" href="LSS/face-defect.css">
-
+  <script defer src="LSS/static-catalogue.js"></script><script type="module" src="LSS/face-defect.js"></script>
 <link rel="canonical" href="https://ldc.floatingpragma.ai/face-defect.html">
 </head>
 <body>
@@ -15,4 +15,22 @@
   <a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span>Pragma Research</span></a>
   <nav aria-label="Main navigation"></nav>
 </header>
-<main><header><h1>Face defects</h1></header><section><h2>Native observations</h2><p>Inspect the measured electric links, booked exchanges and shared records on the settled screen.</p><p><a href="./?setup=native-repairs">Open the native repair camera</a> · <a href="instruments.html">Read a settled observer</a> · <a href="slices.html">Build a 3D slice</a></p></section><section><h2>Excitation catalogue</h2><p><a href="catalogue.html">Check the Level 202 radius-7,904 acquisition</a></p></section></main></body></html>
+<main class="ledger face-ledger">
+<div class="ledger-title"><div><p class="technical">Large Defect Collider</p><h1>Face defect replay</h1></div><a href="#face-topology">Loop readings ↓</a></div>
+<p class="face-intro">Follow the named observers around a measured native face. At each gateway the neighbouring observers compare their load, collar and signed electric readings.</p>
+<p id="load-status" role="status">Loading the registered face records…</p>
+<div id="face-replay" hidden>
+<div class="face-settings"><label>Measured face<select id="arm"></select></label>
+<label>Traversal<select id="launch"><option value="forward">Forward around the face</option><option value="reverse">Reverse around the face</option></select></label>
+<label>Display<select id="phase"><option value="electric">Outward electric change</option><option value="collar">Collar increment</option><option value="rank">Service rank</option></select></label></div>
+<div class="face-panels"><section class="face-panel" aria-labelledby="face-board-title"><h2 id="face-board-title">Native face and material ports</h2>
+<div class="face-transport"><button id="play" type="button" aria-pressed="false">Play</button><input id="exposure" type="range" min="0" value="0" aria-label="Gateway along the loop"><button id="reset" type="button">Reset</button></div>
+<canvas id="face-map" width="600" height="460" tabindex="0" aria-label="Closed native face. Use the arrow keys or click a link to inspect its two enrolled endpoints."></canvas>
+<p id="chart-reading" aria-live="polite"></p></section>
+<section class="face-panel" aria-labelledby="detector-title"><h2 id="detector-title">Observer readings</h2><p id="endpoints"></p>
+<table><thead><tr><th scope="col">Reading</th><th scope="col">Own record</th><th scope="col">Peer record</th></tr></thead><tbody id="records"></tbody></table>
+<div class="face-acquire"><button type="button" id="read">Next gateway</button><button type="button" id="read-series">Complete loop</button></div>
+<p><a id="native-owner">Inspect this owner in 3D</a></p></section></div>
+<section class="face-panel" id="face-topology"><h2>Closed loop readings</h2><p id="loop-reading"></p><p id="loop-scope">A complete electric circulation requires a recorded reading at every link. The two loop orientations follow the same native links.</p>
+<div class="face-links"><a id="face-footprint">Open the footprint</a> · <a id="source-data">Download the face records</a> · <a id="source-manifest">Run receipt</a></div></section>
+</div></main></body></html>

@@ -13,6 +13,12 @@ function vector(tag, attrs, text) {
 }
 
 function labelMaterialPorts(board, station, svg) {
+  if (station.mouths?.length===3) {
+    for (const label of svg.querySelectorAll('[data-material-slot]')) {
+      label.textContent='Port '+station.mouths[Number(label.dataset.materialSlot)];
+    }
+    return;
+  }
   const base = window.catalogueDataBase;
   const key = [base,board,station.offset].join(':');
   if (!materials.has(key)) {

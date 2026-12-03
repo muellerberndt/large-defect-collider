@@ -3,6 +3,7 @@ import {replayWindow,screenPoint} from './replay-data.js';
 import {wiringWindow} from './wiring-data.js';
 import {nativeOffset,placeSlice} from './sphere-geometry.js';
 import {fullNativeKey,wholeSpherePorts,placeWholeSphere} from './whole-sphere.js';
+import {registeredCuts,discoveryAssets} from './discovery-source.js';
 export {fullSphereAddress} from './whole-sphere.js';
 
 const assets=new URL('./data/',import.meta.url);
@@ -46,7 +47,8 @@ function cycleFor(nodes,center,preferred) {
 }
 
 export async function generateNativeSlice(query={}, {signal,base}={}) {
-  const board=query.board||'l202',root=folder(base);
+  const board=query.board||'l202',root=query.run?folder(discoveryAssets(board,base,query.run)):folder(base);
+  if(query.run!=null && (board!=='l202'||(!registeredCuts.includes(query.run) && !(base && /^level202-r[1-9]\d*$/.test(query.run)))))throw new Error('Unknown defect discovery run.');
   if(!Object.hasOwn(defaults,board))throw new Error('Choose Level 13 or Level 202.');
   const requested=integer(query.radius??8,0,sliceLimits.maximumRadius,'Graph radius');
   const budget=integer(query.budget??sliceLimits.defaultNodes,1,sliceLimits.maximumNodes,'Station budget');
@@ -56,10 +58,10 @@ export async function generateNativeSlice(query={}, {signal,base}={}) {
   let center, selected=null;
   if(query.station_offset!=null) center=nativeOffset(board,query.station_offset);
   else {
-    const id=query.component_id??defaults[board];
+    const id=query.component_id??(query.run?null:defaults[board]);
     const local=await replayWindow({board,component_id:id,radius:3,limit:1},{signal,base:new URL('screen-replay/',root)});
     const footprint=local.rows[0];
-    if(!footprint||footprint.component_id!==Number(id))throw new Error('No matching footprint on this board.');
+    if(!footprint||id!=null&&footprint.component_id!==Number(id))throw new Error('No matching footprint on this board.');
     const seam=footprint.seams.find(s=>s.disposition==='third_in_core')??footprint.seams[0];
     selected={component_id:footprint.component_id,source_offset:seam.source.offset,partner_offset:seam.partner.offset,
               receiver_offset:seam.receiver?.offset??null,formation_rank:seam.formation_rank,
@@ -90,6 +92,12 @@ export async function generateNativeSlice(query={}, {signal,base}={}) {
   }
   await materialize([point]);
   if(!known.has(center))throw new Error('This station is outside the archived coverage.');
+  if(query.run){
+    const owner=known.get(center);
+    if(owner.run!==query.run || owner.coverage!=='core')throw new Error('Station outside this discovery run’s reporting core.');
+    if(query.storage_row!=null && String(owner.archiveRow)!==String(query.storage_row))throw new Error('Station and storage row identify different owners.');
+    if(query.partner!=null && !owner.neighbors.some(p=>p.offset===nativeOffset(board,query.partner)))throw new Error('Partner is not a facing native observer.');
+  }
   let frontier=[center],completed=0,stop='requested_radius',firstMissing=null,nextRingNodes=null;
   const distance=new Map([[center,0]]);
   for(let hop=1;hop<=requested;hop++){

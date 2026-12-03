@@ -1,0 +1,7 @@
+{
+  "schema": "ldc.electric-benches.pin.v1",
+  "release": "20261203-electric-seams-v1",
+  "run": "level202-r7904",
+  "catalogue_sha256": "288263d7ac90aeccaa828def34a8ed7deef9c4886a909f983947e0ce71854f86",
+  "manifest_sha256": "602005393059d3bd9439b19dddddb6d3580f68656b944f52e2f969836e524933"
+}

@@ -1,3 +1,6 @@
+import {renderEncounter} from './electric-encounters.js';
+import {discoveryAssets,discoveryRun} from './discovery-source.js';
+import {defaultFootprint} from './replay-data.js';
 import {rowsFor,selectedPhases,renderLedger} from './substrate-ledger.js';
 import {renderObserverJournal} from './observer-journal-view.js';
 const el = id => document.getElementById(id);
@@ -7,10 +10,12 @@ const fmt = new Intl.NumberFormat('en-US', {maximumFractionDigits: 3});
 const native = n => n == null ? 'Unrecorded' : String(n);
 const pretty = value => String(value ?? 'Unrecorded').replaceAll('_', ' ');
 const names = {l13:'Level 13 patch', l202:'Level 202 slice'};
-const defaults = {l13:'1719147', l202:'4293383343'};
+const defaults={l202:null};
 const sqrt3over2 = Math.sqrt(3)/2;
 const query = new URLSearchParams(location.search);
-let currentBoard = query.get('board') in names ? query.get('board') : 'l202';
+let currentBoard = 'l202';
+locator.elements.board.options[0].textContent='Level 202 · radius '+Number(discoveryRun.split('-r')[1]).toLocaleString('en-US');
+const dataRoot=discoveryAssets('l202',query.get('dataBase'));
 let wireData, wireLayer, wireLayerKey, wireLoading = 0, wireRequestKey;
 let tracedSeam, traceDetail, traceMaterial, materialAbort, detailAbort;
 let observerOffset, requestedObserver = query.get('observer'), requestedStage = query.get('stage');
@@ -36,6 +41,7 @@ function status(id, text = '', error = false) {
 function href(path, pairs, hash = '') {
   const url = new URL(path, location.href);
   url.search = '';
+  url.searchParams.set('run',discoveryRun);
   for (const [key, value] of Object.entries(pairs)) if (value != null) url.searchParams.set(key, value);
   if (query.has('dataBase')) url.searchParams.set('dataBase', query.get('dataBase'));
   url.hash = hash;
@@ -90,7 +96,7 @@ async function loadWiring() {
   el('wiring-status').textContent='Loading native gateways…';draw();
   try {
     const {wiringWindow}=await import('./wiring-data.js');
-    const data=await wiringWindow(p,query.has('dataBase')?{base:new URL('native-wiring/',window.catalogueDataBase)}:{});
+    const data=await wiringWindow(p,{base:new URL('native-wiring/',dataRoot)});
     if(request!==wireLoading)return;
     data.byOffset=new Map(data.nodes.map(n=>[n.offset,n]));
     wireData=data;
@@ -344,7 +350,7 @@ async function loadMaterial(seam) {
   if(!seam)return;
   try{
     const {followFormation}=await import('./material-follow.js');
-    const data=await followFormation(currentBoard,seam,{base:new URL('native-wiring/',window.catalogueDataBase),signal});
+    const data=await followFormation(currentBoard,seam,{base:new URL('native-wiring/',dataRoot),signal});
     if(!signal.aborted && tracedSeam===seam){traceMaterial=data;resetTrace(true);}
   } catch(err) { if(!signal.aborted && tracedSeam===seam){ledger();} }
 }
@@ -435,6 +441,8 @@ function chooseRow(row, redraw = true) {
     details.append(text);
     const meter=element('dl');
     field(meter,'Terminal record',pretty(seam.disposition));
+    if(seam.primary_flux_thirds!=null)field(meter,'Primary outward change / facing reading',
+      seam.primary_flux_thirds+' / '+(seam.partner_flux_thirds??'unread')+' thirds of e');
     if (seam.first_later_quiet_contacts != null && seam.second_later_quiet_contacts != null)
       field(meter,'Later quiet contacts (ends)',seam.first_later_quiet_contacts+' / '+seam.second_later_quiet_contacts);
     if (seam.source_star_sum != null || seam.receiver_star_sum != null)
@@ -460,6 +468,12 @@ function inspectStation(station) {
   const dl=element('dl');
   field(dl,'Coverage',pretty(station.coverage));
   field(dl,'Initial / settled load',native(station.initial_load)+' / '+native(station.settled_load));
+  if(station.electric){
+    field(dl,'Full native address',station.address);
+    field(dl,'Native storage row',station.archiveRow);
+    field(dl,'Initial / primary charge',station.electric[5]+' / '+station.electric[6]+' thirds of e');
+    field(dl,'Outward changes by gateway',station.electric.slice(0,3).map(f=>f===-128?'unread':f).join(' / ')+' thirds of e');
+  }
   field(dl,'Screen x / y / z',[station.x,station.y,station.z].join(' / '));
   panel.append(dl,element('h3','Reciprocal contacts'));
   for(const port of station.neighbors||[]) {
@@ -545,119 +559,44 @@ function zoom(direction) {
 
 async function replayRequest(params) {
   const {replayWindow} = await import('./replay-data.js');
-  return replayWindow(params, query.has('dataBase') ? {base:new URL('screen-replay/',window.catalogueDataBase)} : {});
-}
-function boardReading(root, datum, unit) {
-  const pair=element('dl',null,'mining-values');
-  for(const board of ['l13','l202']) {
-    const entry=element('div'), data=datum[board];
-    entry.append(element('dt',names[board]));
-    const reading=data?.value;
-    entry.append(element('dd',reading==null?'Unmeasured':fmt.format(reading)+(unit==='%'?'%':unit?' '+unit:'')));
-    if (data?.numerator!=null && data?.denominator!=null) entry.append(element('small',fmt.format(data.numerator)+' / '+fmt.format(data.denominator)));
-    pair.append(entry);
-  }
-  root.append(pair);
+  return replayWindow(params,{base:new URL('screen-replay/',dataRoot)});
 }
 async function loadMining() {
-  if(miningLoaded || miningPending) return;
+  if (miningLoaded || miningPending) return;
   miningPending=true;
   const target=el('mining-content');
   try {
-    const res=await fetch(new URL('mining-results.json',window.catalogueDataBase || new URL('./data/',import.meta.url)));
-    if(!res.ok) throw Error('HTTP '+res.status);
-    const data=await res.json();
-    if(!Array.isArray(data.findings)) throw Error('Invalid findings index.');
+    const meta=await window.catalogueRequest('/api/meta');
+    if(meta.run!==discoveryRun) throw Error('Census belongs to a different preparation.');
+    const board=meta.boards.find(b=>b.id==='l202');
+    const measures=[
+      ['Reporting observers',board.reporting_owners],
+      ['Complete footprints',meta.totals.footprints],
+      ['Persistent forming seams',meta.totals.seams],
+      ['Distinct third-receiver deliveries',meta.totals.deliveries],
+      ['Boundary-truncated components',board.excluded_truncated],
+    ];
     const grid=element('div',null,'mining-grid');
-    for(const finding of data.findings) {
+    for(const [label,value] of measures){
       const card=element('article',null,'mining-card');
-      card.append(element('h3',finding.title),element('p',finding.reading));
-      boardReading(card,finding.boards,finding.unit);
-      if(finding.comparison) {
-        const details=element('details');
-        details.append(element('summary',finding.comparison_label || 'Comparison group'));
-        boardReading(details,finding.comparison,finding.unit);
-        card.append(details);
-      }
-      if(finding.interpretation) card.append(element('p',finding.interpretation,'caption'));
-      const links=element('nav');links.setAttribute('aria-label',finding.title+' examples');
-      for(const board of ['l13','l202']) {
-        const id=finding.subjects?.[board]?.component_id;
-        if(id!=null) {const link=element('a','Replay Level '+board.slice(1)+' example');link.href=href('index.html',{board,id},'screen');links.append(link);}
-      }
-      if(links.children.length) card.append(links);grid.append(card);
+      card.append(element('h3',label),element('p',fmt.format(value)));grid.append(card);
     }
-    target.replaceChildren();
-    if(typeof data.scope==='string') target.append(element('p',data.scope,'caption mining-scope'));
-    target.append(grid);miningLoaded=true;
-  } catch(err) { target.replaceChildren(element('p','The static mining results could not be loaded. '+err.message,'notice')); }
-  finally {miningPending=false;}
-}
-function diagram(record, mode, measuredPair) {
-  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox','0 0 540 176');svg.setAttribute('class','encounter-diagram');
-  svg.setAttribute('role','img');svg.setAttribute('aria-label',mode==='strict_control'?'Two facing sites prepared as a fresh double and vacancy':'Two formed pairs with their active halves facing on one contact');
-  function create(tag,attrs,content) {
-    const e=document.createElementNS(ns,tag);
-    for(const [key,value] of Object.entries(attrs)) e.setAttribute(key,value);
-    if(content!=null)e.textContent=content;
-    svg.append(e);return e;
-  }
-  const y=75, points=[77,203,337,463];
-  const labels=mode==='strict_control'?['Spectator A′','Facing A','Facing B','Spectator B′']:['Partner A','Facing A','Facing B','Partner B'];
-  const offsets=[record.a.partner,record.a.offset,record.b.offset,record.b.partner];
-  const selectedIndices=measuredPair==='original'?[0,1]:[1,2];
-  if(mode!=='strict_control') for(const [a,b] of [[0,1],[2,3]]) create('line',{x1:points[a],y1:y,x2:points[b],y2:y,stroke:'#61c7c4','stroke-width':2.2});
-  const [a,b]=[points[1],points[2]];
-  create('line',{x1:a,y1:y,x2:b,y2:y,stroke:mode==='withhold'?'#72878e':'#ffc779','stroke-width':3,'stroke-dasharray':mode==='withhold'?'3 6':'7 3'});
-  create('text',{x:(a+b)/2,y:y-30,'text-anchor':'middle'},mode==='withhold'?'Withheld':mode==='strict_control'?'Strict repair':'Quiet service');
-  points.forEach((x,i)=>{
-    const active=selectedIndices.includes(i);
-    create('circle',{cx:x,cy:y,r:12,fill:active?'#f2c177':'#173b41',stroke:active?'#ffe5af':'#76dedb','stroke-width':'2'});
-    create('text',{x,y:y+34,'text-anchor':'middle'},labels[i]);create('text',{x,y:y+52,'text-anchor':'middle'},String(offsets[i]??''));
-  });
-  create('text',{x:20,y:160,fill:'#9cb6b9'},'Amber stations carry the selected analyzers');
-  return svg;
+    target.replaceChildren(grid);miningLoaded=true;
+  } catch(error) {
+    target.textContent='The signed discovery census could not be loaded. '+error.message;
+  } finally { miningPending=false; }
 }
 function showCollision(data) {
-  const results=el('collision-results'); results.replaceChildren();
-  collisionTotal=data.total;
-  el('prev-encounter').disabled=collisionOffset<=0;
-  el('next-encounter').disabled=collisionOffset+1>=data.total;
-  if(!data.record||!data.total) {status('collision-status','No recorded encounter matches these selections.');return;}
+  collisionTotal=data.total;el('prev-encounter').disabled=collisionOffset<=0;el('next-encounter').disabled=collisionOffset+1>=data.total;
+  const results=el('collision-results');results.replaceChildren();
+  if(!data.record){status('collision-status','No recorded encounter matches these selections.');return;}
   status('collision-status','Encounter '+fmt.format(collisionOffset+1)+' of '+fmt.format(data.total)+' · '+pretty(data.record.kind));
-  const grid=element('div',null,'encounter-grid'), record=data.record, sim=data.simulation;
-  const geometry=element('article',null,'encounter-panel'), readings=element('article',null,'encounter-panel');
-  geometry.append(element('h3',data.mode==='service'?'Recorded contact':'Controlled replica'),diagram(record,data.mode,data.pair));
-  const meter=element('dl');
-  field(meter,'Local contact rank',native(record.contact_rank));
-  field(meter,'Forming ranks A / B',native(record.a.rank)+' / '+native(record.b.rank));
-  field(meter,'Service outcome',pretty(sim.service_outcome));
-  if(sim.incoming&&sim.outgoing) field(meter,'Incoming / outgoing loads',sim.incoming.join(', ')+' / '+sim.outgoing.join(', '));
-  if(sim.sharp_site_work_gaps!=null) field(meter,'Sharp site work',fmt.format(sim.sharp_site_work_gaps)+' gaps');
-  geometry.append(meter);
-  const footprints=new Map([[record.a.component_id,record.a],[record.b.component_id,record.b]]);
-  const links=element('nav');links.setAttribute('aria-label','Encounter sources');
-  for(const [id,source] of footprints) {
-    const link=element('a',id==null?'Locate station '+source.offset:'Locate '+id);
-    link.href=href('index.html',id==null?{board:collisionForm.elements.board.value,station:source.offset}:{board:collisionForm.elements.board.value,id},'screen');links.append(link);
-  }
-  geometry.append(links);
-  readings.append(element('h3','Joint analyzer probabilities'),element('p',data.axis_a+' × '+data.axis_b+' · '+(data.mode==='strict_control'?(data.pair==='original'?'facing A and independent old partner A′':'newly formed A–B pair'):(data.pair==='original'?'facing A and its original partner':'two facing halves')),'caption'));
-  for(const row of sim.probabilities||[]) {
-    const plot=element('div',null,'plot-probability');
-    const track=element('span',null,'track'), bar=element('i');
-    const percent=Math.min(100,Math.max(0,Number(row.p)*100));
-    bar.style.width=percent+'%';track.append(bar);
-    plot.append(element('span',row.outcome),track,element('strong',fmt.format(percent)+'%')); readings.append(plot);
-  }
-  if(sim.description) readings.append(element('p',sim.description));
-  grid.append(geometry,readings);results.append(grid);
+  renderEncounter(results,data,collisionForm.elements.pair.value,collisionForm.elements.quantity.value);
 }
 async function loadCollision(reset=false) {
   const request=++collisionReq;
   if(reset) {
-    collisionOffset=requestedEncounter!=null && /^\d{1,5}$/.test(requestedEncounter)?Number(requestedEncounter):0;
+    collisionOffset=requestedEncounter!=null && /^\d{1,8}$/.test(requestedEncounter)?Number(requestedEncounter):0;
     requestedEncounter=null;
   }
   const params = new URLSearchParams(new FormData(collisionForm));
@@ -669,7 +608,7 @@ async function loadCollision(reset=false) {
   if(el('only-selected').checked) params.set('component_id',selected.component_id);
   status('collision-status','Loading encounter…');
   try {
-    const data=await window.catalogueRequest('/api/collisions?'+params);
+    const data=await window.catalogueRequest('/api/bench-encounters?'+params);
     if(request===collisionReq) showCollision(data);
   } catch(err) {
     if(request!==collisionReq)return;
@@ -745,12 +684,11 @@ canvas.addEventListener('pointerup',e=>{
     else if (onStation) inspectStation(closest);
   }
 });
-collisionForm.addEventListener('change',()=>loadCollision(true));
+collisionForm.addEventListener('change',event=>loadCollision(!['pair','quantity'].includes(event.target.name)));
 el('only-selected').addEventListener('change',()=>loadCollision(true));
 el('prev-encounter').addEventListener('click',()=>{if(collisionOffset>0){collisionOffset--;loadCollision();}});
 el('next-encounter').addEventListener('click',()=>{if(collisionOffset+1<collisionTotal){collisionOffset++;loadCollision();}});
-el('trace-equal').href=href('index.html',{board:'l202',id:'4293383343'},'screen');
-el('trace-quiet').href=href('index.html',{board:'l202',id:'4290841757'},'screen');
+
 window.addEventListener('hashchange',showTab);
 el('show-faces').addEventListener('change',()=>{showJournal();draw();});
 new ResizeObserver(()=>{draw();loadWiring();}).observe(canvas);
@@ -762,7 +700,11 @@ if(query.has('dataBase')) {
   el('campaign-link').href=href('journal.html',{});
 }
 el('offline').hidden=location.protocol!=='file:';
-const start=initialParams();collisionForm.elements.board.value=start.board;
-showTab();readReplay(start);
+if(location.hash==='#collisions')showTab();
+defaultFootprint(new URL('screen-replay/',dataRoot)).then(id=>{
+  defaults.l202=String(id);
+  const start=initialParams();collisionForm.elements.board.value=start.board;
+  showTab();readReplay(start);
+}).catch(error=>{el('screen-status').textContent=error.message;});
 
 if(query.has('dataBase')){const a=document.getElementById('observer-link');if(a){const u=new URL(a.href);u.searchParams.set('dataBase',query.get('dataBase'));a.href=u.href;}}

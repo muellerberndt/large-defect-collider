@@ -1,3 +1,4 @@
+import {verifiedChartManifest} from './discovery-source.js';
 import {sha256} from './digest.js';
 // Native slot order, service decisions and receipt words come from the archived
 // station. Screen chart arithmetic only reconstructs an address for the cell.
@@ -34,7 +35,7 @@ async function getManifest(root, signal, load) {
   if (manifests.has(address)) return manifests.get(address);
   const resp = await load(address,{signal});
   if (!resp.ok) throw new Error('Native wiring manifest unavailable (HTTP '+resp.status+').');
-  const manifest = await resp.json();
+  const manifest = await verifiedChartManifest(address,resp,'native_wiring',load);
   if (!((manifest.version === 1 && manifest.bytes_per_cell === 9) ||
         (manifest.version === 2 && manifest.bytes_per_cell === 24 && manifest.pack?.name === 'tiles.bin'))) {
     throw new Error('Unrecognized native wiring release.');

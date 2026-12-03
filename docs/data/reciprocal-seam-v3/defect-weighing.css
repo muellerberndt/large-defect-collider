@@ -1,0 +1,18 @@
+.observer-weighing h3 { margin: 0 0 .65rem; }
+.observer-weighing .weighing-readings {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 1fr) minmax(0, 2.2fr);
+  gap: .55rem 1rem;
+  margin: 0;
+}
+.observer-weighing .weighing-readings dt { font-weight: 600; }
+.observer-weighing .weighing-readings dd { margin: 0; min-width: 0; }
+.observer-weighing .weighing-readings small { display: block; margin-top: .18rem; line-height: 1.45; }
+.observer-weighing .weighing-note { margin: .7rem 0; font-size: .88rem; }
+.observer-weighing .weighing-extra { margin: .8rem 0; }
+.observer-weighing .weighing-extra summary { cursor: pointer; font-weight: 600; }
+.observer-weighing .weighing-extra p { margin: .55rem 0 .5rem 1rem; max-width: 70ch; }
+@media (max-width: 530px) {
+  .observer-weighing .weighing-readings { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .observer-weighing .weighing-readings dd { margin: .16rem 0 .72rem; }
+}

@@ -5,6 +5,7 @@ import {placeSlice} from './sphere-geometry.js';
 import {wholeSpherePorts,placeWholeSphere} from './whole-sphere.js';
 import {loadMaterialPortChart} from './material-ports.js';
 import {generateNativeSlice} from './native-slice.js';
+import {discoveryAssets,selectCut} from './discovery-source.js';
 
 const transpose=w=>(w&240)|((w&3)<<2)|((w>>2)&3);
 const pins=new Map();
@@ -73,12 +74,14 @@ export function fitCamera(wide,radius=6) {
 }
 
 export async function catalogueCamera(params,{base,signal}) {
-  const board=params.get('board');
+  const board=params.get('board')??'l202';
   const component=params.get('id'),station=params.get('station')??params.get('source');
-  if(component!=null)throw Error('Building the catalogue from the new Level 202 radius-7,904 run. Select an exact station or a retained experiment.');
-  const patch=await generateNativeSlice({board,component_id:component??undefined,
-    station_offset:component==null?station:undefined,radius:10,budget:2048},{base,signal});
-  const chart=await loadMaterialPortChart(board,{base,signal});
+  const current=board==='l202';
+  const run=current?selectCut(params):undefined;
+  const source=current?discoveryAssets(board,params.get('dataBase'),run):base;
+  const patch=await generateNativeSlice({board,run,component_id:component??undefined,
+    station_offset:component==null?station:undefined,radius:10,budget:2048},{base:source,signal});
+  const chart=current?c=>c.mouths:await loadMaterialPortChart(board,{base:source,signal});
   const cells=patch.nodes.map(c=>({...c,mouths:chart(c)}));
   const byId=new Map(cells.map(c=>[c.offset,c]));
   const gateways=[];

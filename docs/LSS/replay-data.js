@@ -1,3 +1,4 @@
+import {verifiedChartManifest} from './discovery-source.js';
 import {sha256} from './digest.js';
 // Query native, content-addressed spatial tiles. No application server is required.
 const DEFAULT = new URL('./data/screen-replay/', import.meta.url);
@@ -63,10 +64,15 @@ async function manifestFor(root, signal, load) {
   if (manifestCache.has(address)) return manifestCache.get(address);
   const response = await load(address, {signal});
   if (!response.ok) throw new Error('Replay manifest could not be loaded (HTTP ' + response.status + ').');
-  const meta = await response.json();
-  if (meta.version !== 1) throw new Error('Unsupported replay release.');
+  const meta = await verifiedChartManifest(address,response,'screen_replay',load);
+  if (meta.version !== 1 && !(meta.version === 2 && meta.pack?.name === 'tiles.bin' && Number.isSafeInteger(meta.component_namespace))) throw new Error('Unsupported replay release.');
   manifestCache.set(address, meta);
   return meta;
+}
+
+export async function defaultFootprint(base, board='l202', {signal,load=fetch}={}) {
+  const meta=await manifestFor(folder(base),signal,load);
+  return meta.default_footprint ?? defaultIds[board];
 }
 
 async function digest(bytes) {
@@ -75,15 +81,18 @@ async function digest(bytes) {
 }
 
 async function readTile(root, board, spec, signal, load) {
-  const address = new URL(board + '/' + spec[0], root).href;
-  if (tileCache.has(address)) {
-    const old = tileCache.get(address);
-    tileCache.delete(address);
-    tileCache.set(address, old);
+  const offset=spec[5],packed=offset!=null,last=offset+spec[2]-1;
+  const address = new URL(packed?spec[0]:board+'/'+spec[0],root).href;
+  const token=packed?address+'#'+offset:address;
+  if (tileCache.has(token)) {
+    const old = tileCache.get(token);
+    tileCache.delete(token);
+    tileCache.set(token, old);
     return old;
   }
-  const response = await load(address, {signal});
+  const response = await load(address, {signal,...(packed?{headers:{Range:'bytes='+offset+'-'+last}}:{})});
   if (!response.ok) throw new Error('Spatial tile could not be loaded (HTTP ' + response.status + ').');
+  if(packed && (response.status!==206 || !response.headers.get('Content-Range')?.startsWith('bytes '+offset+'-'+last+'/')))throw new Error('Spatial tile pack returned the wrong byte range.');
   let bytes = new Uint8Array(await response.arrayBuffer());
   // Static hosts can supply the gzipped file as media or transparently decode
   // Content-Encoding. Both bytestrings have registered digests in the manifest.
@@ -97,7 +106,7 @@ async function readTile(root, board, spec, signal, load) {
   const rows = JSON.parse(new TextDecoder().decode(bytes));
   if (!Array.isArray(rows) || rows.length !== spec[1]) throw new Error('Incomplete spatial tile.');
   signal?.throwIfAborted();
-  tileCache.set(address, rows);
+  tileCache.set(token, rows);
   if (tileCache.size > 24) tileCache.delete(tileCache.keys().next().value);
   return rows;
 }
@@ -107,10 +116,12 @@ function seamObject(board, meta, values) {
   s.source = screenPoint(board, s.source_offset);
   s.partner = screenPoint(board, s.partner_offset);
   s.receiver = screenPoint(board, s.receiver_offset);
-  s.disposition = meta.dispositions[s.disposition];
-  s.active_axis = meta.axes[s.active_axis] || null;
-  s.partner_axis = meta.axes[s.partner_axis] || null;
-  s.star_comparison = meta.star_comparisons[s.star_comparison] || null;
+  if(meta.version===1){
+    s.disposition = meta.dispositions[s.disposition];
+    s.active_axis = meta.axes[s.active_axis] || null;
+    s.partner_axis = meta.axes[s.partner_axis] || null;
+    s.star_comparison = meta.star_comparisons[s.star_comparison] || null;
+  }
   s.left_face = facePoint(board, s.left_face_id, s.left_curl);
   s.right_face = facePoint(board, s.right_face_id, s.right_curl);
   s.pair_id = s.source_offset + '/' + s.partner_offset;
@@ -122,7 +133,7 @@ function unpack(board, meta, row, denominator) {
   const complete = cls !== 0;
   return {kind: complete ? 'footprint' : 'supplemental', component_id: complete ? id : null,
           station_offset: complete ? null : id, station_role: role,
-          anchor: {offset: complete ? Math.floor(id / 3) : id, x, y, z: denominator - x - y},
+          anchor: {offset: row[6] ?? (complete ? Math.floor(id / 3) : id), x, y, z: denominator - x - y},
           shape: complete ? meta.classes[cls] : null, class_id: complete ? cls : null,
           seams: seams.map(s => seamObject(board, meta, s))};
 }
@@ -147,11 +158,12 @@ export async function replayWindow(query = {}, {signal, base, load=fetch} = {}) 
     station = stationNumber(p.station_offset, board, data);
     center = screenPoint(board, station);
   } else {
-    component = integer('component ID', p.component_id ?? defaultIds[board], 0, 3 * (4 ** depths[board]) - 1);
-    center = screenPoint(board, Math.floor(component / 3));
+    const namespace=meta.component_namespace??0;
+    component = integer('component ID', p.component_id ?? meta.default_footprint ?? defaultIds[board], namespace, namespace+3*(4**depths[board])-1);
+    center = screenPoint(board,Math.floor((component-namespace)/3));
   }
   const tileWidth = meta.tile_width;
-  const reach = Math.max(radius, station == null ? 0 : data.max_anchor_station_distance);
+  const reach = Math.max(radius,(station!=null || component!=null&&meta.version===2)?data.max_anchor_station_distance:0);
   const slices = [];
   for (let tx = Math.floor((center.x - reach) / tileWidth); tx <= Math.floor((center.x + reach) / tileWidth); tx++) {
     for (let ty = Math.floor((center.y - reach) / tileWidth); ty <= Math.floor((center.y + reach) / tileWidth); ty++) {
@@ -170,7 +182,7 @@ export async function replayWindow(query = {}, {signal, base, load=fetch} = {}) 
     const exact = (cls !== 0 && id === component) || (cls === 0 && id === station);
     const onRoute = station != null && row[5].some(s => s[src] === station || s[peer] === station || s[recv] === station);
     if (cls !== 0 && id === component) exactComponent = true;
-    if (distance > radius && !onRoute) continue;
+    if (distance > radius && !onRoute && !exact) continue;
     selected.push({row, distance, priority: exact ? 0 : onRoute ? 1 : 2});
     counts[cls === 0 ? 'supplemental' : 'footprints']++;
   }
