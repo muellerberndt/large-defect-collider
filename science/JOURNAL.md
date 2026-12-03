@@ -1,5 +1,11 @@
 # Collider research journal
 
+## 3 December 2026 · Keep a charged reading at an observer aperture
+
+In two 10,210-observer Level 202 camera cuts, ordinary repair formed 834 fully witnessed charged singles. In 401 cases the charged aperture had been vacant. The Rust electric replay verified 775 subsequent quiet contacts at charged apertures with zero flux transfer. Seven native booked exchanges into a vacancy and back give signed transfer and return controls. At offsets 1569296118–1569296124, the charge first appeared at the vacant aperture. The next quiet contact left it there. A booked exchange with that same neighbour moved it, and the inverse restored it.
+
+The records establish an aperture-localized charged response through ordinary primary contacts. A rest-energy reference on this same response is still under test. [Observer comparisons and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/electric_localization/README.md)
+
 ## 3 December 2026 · Read the lepton charge through two cuts
 
 The archived lower stock on Level 202 footprint 4293383343 is received by observer **1431127787**. The new electric replay uses a three-seam cut and a four-seam cut at each end of its original booking. Both source cuts read −1 in elementary charge units after formation. After the booked crossing, both source cuts read zero and both receiver cuts read −1. Two quiet contacts preserve the receiving read. The complementary herald leaves the charge at the held partner outside the four measured cuts.
