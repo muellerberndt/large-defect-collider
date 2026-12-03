@@ -1,12 +1,15 @@
 {
   "law": "Reciprocal Seam",
-  "revision": "0ef8df799388c62afa034f02be789f2d15de358b",
+  "revision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+  "release": "20261203-electric-seams-v1",
   "records": {
     "1": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_01/lepton-cut.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_01/lepton-cut.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_01/lepton-cut.json",
       "sha256": "81af816003aabdefdb502f1749b8a2e37941bb7ebfdb3f4c05c8b01690dd915c",
+      "upstream_sha256": "81af816003aabdefdb502f1749b8a2e37941bb7ebfdb3f4c05c8b01690dd915c",
+      "standing": "Electric-seam measurement",
       "readings": [
         {
           "label": "Source cut after formation (e/3)",
@@ -31,91 +34,90 @@
       ]
     },
     "2": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_02/defect_comparison/electron_decision/ow02.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_02/defect_comparison/electron_decision/ow02.json",
-      "sha256": "05eb9319c521e73d7e9479e4a8197051733c3522734594e1d894b8c06f129056",
+      "source": "model/candidate_laws/reciprocal_seam/openwave/row_02/energy_exchange/charge-echo.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_02/energy_exchange/charge-echo.json",
+      "sha256": "6c7b831515213dcc236b36e55b50c8bfb68b581f5d1435d7cc00bbf7d8d8657b",
+      "upstream_sha256": "6c7b831515213dcc236b36e55b50c8bfb68b581f5d1435d7cc00bbf7d8d8657b",
+      "standing": "Electric-seam measurement",
       "readings": [
         {
-          "label": "Assigned single anchor (keV)",
-          "pointer": "anchor_keV_assigned_once",
-          "value": 511
+          "label": "Forward field steps",
+          "pointer": "fiveTickEcho.commonForwardTicks",
+          "value": 5
         },
         {
-          "label": "Predicted two-copy energy (keV)",
-          "pointer": "exact_predicted_joint_keV",
-          "value": 1022
-        },
-        {
-          "label": "Withheld reading at exact single anchor (keV)",
-          "pointer": "joint_keV_using_exact_single",
-          "value": 1021.6198844909668
-        },
-        {
-          "label": "Joint 99% interval at exact anchor (keV)",
-          "pointer": "joint_99_using_exact_single",
+          "label": "Two path lengths in hops",
+          "pointer": "fiveTickEcho.traveledLinks",
           "value": [
-            997.6183443039698,
-            1045.621424677964
+            8,
+            6
           ]
         },
         {
-          "label": "Withheld reading at measured single anchor (keV)",
-          "pointer": "joint_keV_using_measured_single",
-          "value": 1022.6159322154707
+          "label": "Common final station",
+          "pointer": "fiveTickEcho.commonFinalMatterOwner",
+          "value": 1597173417
         },
         {
-          "label": "Joint 99% interval at measured anchor (keV)",
-          "pointer": "joint_99_using_measured_single",
+          "label": "Terminal field records",
+          "pointer": "fiveTickEcho.finalElectricAndMagneticBoth",
           "value": [
-            953.7499235796444,
-            1098.276957391939
+            "26/243",
+            "26/243",
+            "26/243",
+            "26/243",
+            "26/243",
+            "26/243",
+            "-88/81"
           ]
         }
       ]
     },
     "3": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_03/local_clock_fringe/results.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_03/local_clock_fringe/results.json",
-      "sha256": "042426aaa6eafdaac9dcb79374be106e2ef137864fde438704cd06b334729cd4",
+      "source": "model/candidate_laws/reciprocal_seam/openwave/row_03/exchange_clock/field-feedback-readout.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_03/exchange_clock/field-feedback-readout.json",
+      "sha256": "e27e194e876f47e93bfb3261eff7826a45341514cc4a4686d2993bdb58f91fc6",
+      "upstream_sha256": "e27e194e876f47e93bfb3261eff7826a45341514cc4a4686d2993bdb58f91fc6",
+      "standing": "Electric-seam measurement",
       "readings": [
         {
-          "label": "Commissioned local exposures",
-          "pointer": "arms.ordinary_quiet.0.commissioned_local_exposures",
+          "label": "Charge in thirds",
+          "pointer": "controls.lower_neg.charge_thirds",
+          "value": -3
+        },
+        {
+          "label": "Early-to-late flux differences in thirds",
+          "pointer": "controls.lower_neg.evolving_final_link_records_in_thirds.late_minus_early",
           "value": [
-            0.22,
-            0.22
+            "128/81",
+            "128/81",
+            "128/81"
           ]
         },
         {
-          "label": "Inferred local exposures",
-          "pointer": "arms.ordinary_quiet.0.exposures_inferred_from_two_local_hands",
-          "value": [
-            0.21972056901034012,
-            0.22016320316155857
-          ]
+          "label": "Native measured phase rate",
+          "pointer": "controls.lower_neg.deposited_rule_timing_phase.measured_signed_phase_rate",
+          "value": 0.0002550535712203113
         },
         {
-          "label": "Measured fringe cosine and sine",
-          "pointer": "arms.ordinary_quiet.0.fringe_cosine_and_sine",
+          "label": "99% interval",
+          "pointer": "controls.lower_neg.deposited_rule_timing_phase.rate_99pct_interval",
           "value": [
-            1.0,
-            1.5735626220703125e-05
+            -0.0031703902317112083,
+            0.003680497374151831
           ]
-        },
-        {
-          "label": "Simulated shots per setting",
-          "pointer": "shots_per_setting",
-          "value": 16777216
         }
       ]
     },
     "4": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_04/flux_phase.py",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_04/flux_phase.py",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_04/flux_phase.py",
       "sha256": "ebc0ff321c6a17bc261bc90d8bb50cc25894a71b71db691969a4a4950c170fa3",
+      "upstream_sha256": "ebc0ff321c6a17bc261bc90d8bb50cc25894a71b71db691969a4a4950c170fa3",
+      "standing": "Electric-seam measurement",
       "readings": [
         {
           "label": "Joint X opposite probability",
@@ -141,9 +143,11 @@
     },
     "5": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_05/stationary_source.py",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_05/stationary_source.py",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_05/stationary_source.py",
       "sha256": "8e1fdd01fef0ae04dfd1b591c082193104d6f350d517ace364f01f1a32ae5c96",
+      "upstream_sha256": "8e1fdd01fef0ae04dfd1b591c082193104d6f350d517ace364f01f1a32ae5c96",
+      "standing": "Electric-seam measurement",
       "readings": [
         {
           "label": "Receiving ports",
@@ -171,151 +175,138 @@
       ]
     },
     "6": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_02/defect_comparison/electron_decision/spin_measurement/weak-lift.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_02/defect_comparison/electron_decision/spin_measurement/weak-lift.json",
-      "sha256": "798fa9da6c1175fd58ecfd4520cbf5b533401cb8754ba71bf7dde30796e3f715",
+      "source": "model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
+      "sha256": "ade21816781305d10a43fb2dd8923f74f88b32b55ff60aedea5e41bfb796bf6e",
+      "upstream_sha256": "ade21816781305d10a43fb2dd8923f74f88b32b55ff60aedea5e41bfb796bf6e",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Material rotation per turn (degrees)",
-          "pointer": "material_angle_degrees_per_turn",
-          "value": 72
-        },
-        {
-          "label": "Weak analyser rotation per turn (degrees)",
-          "pointer": "weak_analyzer_angle_degrees_per_turn",
-          "value": 144
-        },
-        {
-          "label": "Measured flip ratio",
-          "pointer": "fixed_analyzer_simulated_ratio",
-          "value": 0.3847809997981565
-        },
-        {
-          "label": "Joint 99% interval",
-          "pointer": "ratio_interval_joint_99",
+          "label": "X cohort and opposite counts",
+          "pointer": "formed_idle_equal_axis.X",
           "value": [
-            0.36444290080039604,
-            0.40573458394303935
+            765,
+            371,
+            394
+          ]
+        },
+        {
+          "label": "Y cohort and opposite counts",
+          "pointer": "formed_idle_equal_axis.Y",
+          "value": [
+            836,
+            431,
+            411
+          ]
+        },
+        {
+          "label": "Z cohort and opposite counts",
+          "pointer": "formed_idle_equal_axis.Z",
+          "value": [
+            784,
+            536,
+            784
           ]
         }
       ]
     },
     "7": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_02/defect_comparison/electron_decision/spin_measurement/transport.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_02/defect_comparison/electron_decision/spin_measurement/transport.json",
-      "sha256": "e5c546c01dba14d5c79b34a05dabbc7d6b47312e9e911034ee648a3e5523b17e",
+      "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
+      "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
+      "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Receiver offset",
-          "pointer": "receiver_cell",
-          "value": 1431127787
+          "label": "Internal swap eigenvalue",
+          "pointer": "fresh_delivered_pair.swap_eigenvalue",
+          "value": -1
         },
         {
-          "label": "Rotation (degrees)",
-          "pointer": "native_receiver_rotation_of_balanced_code.panels.0.turn_degrees",
-          "value": 120
-        },
-        {
-          "label": "Prepared encoding",
-          "pointer": "native_receiver_rotation_of_balanced_code.panels.0.encoding",
-          "value": "Z+"
-        },
-        {
-          "label": "Code survival interval",
-          "pointer": "native_receiver_rotation_of_balanced_code.panels.0.min_max_code_survival_over_all_qubit_states",
-          "value": [
-            0.000236598,
-            0.155513682
-          ]
+          "label": "Odd exchange probability",
+          "pointer": "fresh_delivered_pair.odd_swap_probability_from_delivered_amplitudes",
+          "value": "1"
         }
       ]
     },
     "8": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/standard_model/conjugate-release.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/standard_model/conjugate-release.json",
-      "sha256": "8175bfa57982817315b2c863054257301712970d152253350b43825caa93a8f3",
+      "source": "docs/LSS/data/excitations/level202-r7904.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
+      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Formation rank",
-          "pointer": "birth.formation_rank",
-          "value": 1
+          "label": "First endpoint gaining 3 thirds",
+          "pointer": "primary_flux.3.seams",
+          "value": 1000682
         },
         {
-          "label": "Source offset",
-          "pointer": "birth.source_offset",
-          "value": 1431127786
-        },
-        {
-          "label": "Complete arrivals with held gateway",
-          "pointer": "guides.minimal.positive_three_colours_and_upper.complete_arrivals_with_held_gateway",
-          "value": 0
-        },
-        {
-          "label": "Complete arrivals with empty source",
-          "pointer": "guides.minimal.positive_three_colours_and_upper.complete_arrivals_with_empty_source",
-          "value": 0
+          "label": "First endpoint losing 3 thirds",
+          "pointer": "primary_flux.-3.seams",
+          "value": 1001052
         }
       ]
     },
     "10": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/standard_model/weak-partners.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/standard_model/weak-partners.json",
-      "sha256": "6ddd1edad995ecb661a0ed01ba853e88b1a0503ce62b9015bd8b387a44efe11e",
+      "source": "docs/LSS/data/excitations/level202-r7904.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
+      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Shots per setting",
-          "pointer": "shots_per_setting",
-          "value": 65536
+          "label": "Upper weak-Z deliveries",
+          "pointer": "weak_branches.upper_z.deliveries",
+          "value": 85748
         },
         {
-          "label": "Maximum difference from the one-stock formula",
-          "pointer": "max_abs_difference_from_one_stock_formula",
-          "value": 0.0
-        },
-        {
-          "label": "Joint 99% absolute error per setting",
-          "pointer": "per_setting_simultaneous_99_absolute_error_bound",
-          "value": 0.00954521
+          "label": "Lower weak-Z deliveries",
+          "pointer": "weak_branches.lower_z.deliveries",
+          "value": 85776
         }
       ]
     },
     "11": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/standard_model/independent-composite-check.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/standard_model/independent-composite-check.json",
-      "sha256": "5667ddbf4c660be062b1c196d8bb943b52ebce562ea95b17adf034955c3c1b0d",
+      "source": "docs/LSS/data/excitations/standard-model-map.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/standard-model-map.json",
+      "sha256": "b810400410cae7e6449caae4fcf6f0ee8d1f4c258897311c3e57a062d698bc70",
+      "upstream_sha256": "b810400410cae7e6449caae4fcf6f0ee8d1f4c258897311c3e57a062d698bc70",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "One-stock inertia",
-          "pointer": "infinite_chain_inertias.symmetric_powers.0",
-          "value": 1
+          "label": "Measured lead",
+          "pointer": "target_groups.0.live_readout",
+          "value": "weak_branches.lower_z"
         },
         {
-          "label": "Symmetric pair inertia",
-          "pointer": "infinite_chain_inertias.symmetric_powers.1",
-          "value": 34
+          "label": "Unresolved alternatives",
+          "pointer": "target_groups.0.alternatives",
+          "value": [
+            "a different charged lepton generation",
+            "a charged scalar weak preparation",
+            "a driven internal code stock"
+          ]
         },
         {
-          "label": "Symmetric triple inertia",
-          "pointer": "infinite_chain_inertias.symmetric_powers.2",
-          "value": 1155
-        },
-        {
-          "label": "Antisymmetric pair inertia",
-          "pointer": "infinite_chain_inertias.antisymmetric_pair",
-          "value": 32
+          "label": "Required family test",
+          "pointer": "target_groups.0.needed",
+          "value": "A transported physical spin doublet and exchange sign, then a common-vacuum rest comparison or a flavour-selective charged-current production or decay. A separate family attachment is needed for three distinct lepton branches."
         }
       ]
     },
     "12": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
-      "sourceRevision": "381dc4568bd4ca9145bd52b30257887e1551d15a",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
       "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
-      "sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
+      "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
+      "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
+      "standing": "Electric-seam measurement",
       "readings": [
         {
           "label": "Enclosing turn (e)",
@@ -601,205 +592,105 @@
       }
     },
     "13": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/colour-binding.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/colour-binding.json",
-      "sha256": "effbdef3ef1780e4a533fc9383e516ada13b0070191c201406ee10114ee03ba5",
+      "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
+      "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
+      "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Pair plus single floor",
-          "pointer": "generic_2_plus_1_floor",
-          "value": 104
+          "label": "Prepared colour sites",
+          "pointer": "fresh_delivered_pair.readings.colour_sites",
+          "value": 2
         },
         {
-          "label": "Three separated singles floor",
-          "pointer": "three_separate_singles_floor",
-          "value": 120
-        },
-        {
-          "label": "Lower bound on singlet weight below 104",
-          "pointer": "singlet_triangle_weight_below_104_lower_bound",
-          "value": 0.99626556
+          "label": "Pair Casimir",
+          "pointer": "fresh_delivered_pair.readings.measured_C2_from_swaps",
+          "value": 1.333333333
         }
       ]
     },
     "14": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/standard_model/quark-spectroscopy.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/standard_model/quark-spectroscopy.json",
-      "sha256": "959baef96c389b3e9df35c23fc7e538c92ebfbd12d7d71d73c446624d0e8593b",
-      "readings": [
-        {
-          "label": "Down to up singlet energy ratio",
-          "pointer": "comparison.singlet.whole_energy_ratio_down_over_up.read_ratio",
-          "value": 0.951168118
-        },
-        {
-          "label": "Joint 99% interval",
-          "pointer": "comparison.singlet.whole_energy_ratio_down_over_up.joint_99_interval",
-          "value": [
-            0.949278426,
-            0.953061478
-          ]
-        },
-        {
-          "label": "Down minus up readout",
-          "pointer": "comparison.singlet.read_difference",
-          "value": -0.9263387
-        }
-      ]
+      "source": "docs/LSS/data/excitations/level202-r7904.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
+      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "standing": "Open measurement",
+      "readings": []
     },
     "15": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/standard_model/quark-spectroscopy.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/standard_model/quark-spectroscopy.json",
-      "sha256": "959baef96c389b3e9df35c23fc7e538c92ebfbd12d7d71d73c446624d0e8593b",
-      "readings": [
-        {
-          "label": "Vacuum energy",
-          "pointer": "panels.vacuum.energy_estimate",
-          "value": 0.0
-        },
-        {
-          "label": "Up singlet energy",
-          "pointer": "panels.up_singlet.energy_estimate",
-          "value": 18.9699571
-        },
-        {
-          "label": "Down singlet energy",
-          "pointer": "panels.down_singlet.energy_estimate",
-          "value": 18.0436184
-        },
-        {
-          "label": "Simultaneous 99% energy radius",
-          "pointer": "simultaneous_99_energy_radius",
-          "value": 0.01839008
-        }
-      ]
+      "source": "docs/LSS/data/excitations/level202-r7904.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
+      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "standing": "Open measurement",
+      "readings": []
     },
     "16": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/standard_model/support-recoil.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/standard_model/support-recoil.json",
-      "sha256": "632a6c98c8ee4fb82ecd469e809ea8870b0759e1f393b12de8f8163ea234bf4b",
-      "readings": [
-        {
-          "label": "Guide length",
-          "pointer": "panels.0.ring_length",
-          "value": 18
-        },
-        {
-          "label": "Mounted side port",
-          "pointer": "panels.0.archived_side_port",
-          "value": [
-            1002002,
-            0
-          ]
-        },
-        {
-          "label": "Measured sine guide change",
-          "pointer": "panels.0.fixed_contact_balance_at_signed_bin_3.measured_sine_guide_change",
-          "value": -0.8363262414932251
-        },
-        {
-          "label": "Copies per bank",
-          "pointer": "copies_per_bank",
-          "value": 2097152
-        }
-      ]
+      "source": "docs/LSS/data/excitations/level202-r7904.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
+      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "standing": "Open measurement",
+      "readings": []
     },
     "17": {
-      "source": "model/candidate_laws/reciprocal_seam/clocks/stock-spectroscopy.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/clocks/stock-spectroscopy.json",
-      "sha256": "9afd63da559717c11ff665c328df355411e406973d1e073024ebefff00899999",
-      "readings": [
-        {
-          "label": "Source preparations",
-          "pointer": "groups.4.acquired_sources",
-          "value": 2273398
-        },
-        {
-          "label": "Registered hand rate",
-          "pointer": "groups.4.fitted_on_registered_clock_branch",
-          "value": 1.3820585614458427
-        },
-        {
-          "label": "Rates surviving the calibrated read",
-          "pointer": "groups.4.surviving_intervals_over_alias_period",
-          "value": [
-            [
-              1.3818175151832706,
-              1.3822835806810807
-            ]
-          ]
-        }
-      ]
+      "source": "docs/LSS/data/excitations/level202-r7904.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
+      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "standing": "Open measurement",
+      "readings": []
     },
     "18": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/standard_model/quark-channels.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/standard_model/quark-channels.json",
-      "sha256": "b0a5192906a2dada6defbed3bbe17258632b7418158cff99ed804975135d2836",
+      "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
+      "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
+      "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Prepared colours",
-          "pointer": "repeated_source_colour_control.different_prepared_colours",
+          "label": "Independent centre X and Y",
+          "pointer": "fresh_delivered_pair.readings.independent_colour_centre_XY",
           "value": [
-            "red",
-            "green"
+            -0.499603271,
+            -0.866516113
           ]
         },
         {
-          "label": "Antisymmetric clicks",
-          "pointer": "repeated_source_colour_control.antisymmetric_clicks",
-          "value": 131282
+          "label": "Measured charge",
+          "pointer": "fresh_delivered_pair.readings.measured_charge",
+          "value": 0.677148742
         },
         {
-          "label": "Prepared trials",
-          "pointer": "repeated_source_colour_control.shots",
-          "value": 262144
-        },
-        {
-          "label": "Common charge readout (e)",
-          "pointer": "repeated_source_colour_control.common_charge_readout",
-          "value": 0.669727475
+          "label": "Simultaneous 99% radius",
+          "pointer": "fresh_delivered_pair.readings.charge_simultaneous_99_radius",
+          "value": 0.020745026
         }
       ]
     },
     "19": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_19/connected-work.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_19/connected-work.json",
-      "sha256": "f2bd3c686630bb6b620afe3a3e926db40f5eac6406c5e81f97e43251e1e8cfc4",
-      "readings": [
-        {
-          "label": "Owner count",
-          "pointer": "observers",
-          "value": 80
-        },
-        {
-          "label": "Driven work difference (apparatus gaps)",
-          "pointer": "reverse_stroke_cost_in_apparatus_gaps.difference",
-          "value": "1/32"
-        },
-        {
-          "label": "Undriven site-energy difference (gaps)",
-          "pointer": "undriven_site_assignment_in_gaps.difference",
-          "value": "0"
-        },
-        {
-          "label": "Local source reader",
-          "pointer": "source_word_reader",
-          "value": 13
-        }
-      ]
+      "source": "docs/LSS/data/excitations/level202-r7904.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
+      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "standing": "Open measurement",
+      "readings": []
     },
     "20": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_20/electrostatic.py",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_20/electrostatic.py",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_20/electrostatic.py",
       "sha256": "63d46b38a37d67fda75fd92c75fbf8793d264d203fe91cd5d406d6af649921ac",
+      "upstream_sha256": "63d46b38a37d67fda75fd92c75fbf8793d264d203fe91cd5d406d6af649921ac",
+      "standing": "Electric-seam measurement",
       "readings": [
         {
           "label": "Exact static voltage contrast",
@@ -825,9 +716,11 @@
     },
     "21": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_21/reciprocity.py",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_21/reciprocity.py",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_21/reciprocity.py",
       "sha256": "8a56045dae3dee0735e7951bd04e6ac910d4ddf66e44901a3f264e3fab412400",
+      "upstream_sha256": "8a56045dae3dee0735e7951bd04e6ac910d4ddf66e44901a3f264e3fab412400",
+      "standing": "Electric-seam measurement",
       "readings": [
         {
           "label": "Birth offsets",
@@ -866,211 +759,177 @@
       ]
     },
     "22": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/colour-binding.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/colour-binding.json",
-      "sha256": "effbdef3ef1780e4a533fc9383e516ada13b0070191c201406ee10114ee03ba5",
+      "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
+      "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
+      "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Colour charge unit",
-          "pointer": "local_Q_per_colour",
-          "value": "1/3"
+          "label": "Original enclosing turn",
+          "pointer": "after_antisymmetric_pair.source_owner.signed_turns",
+          "value": "2/3"
         },
         {
-          "label": "Separated pair and single floor",
-          "pointer": "generic_2_plus_1_floor",
-          "value": 104
+          "label": "Enlarged turn",
+          "pointer": "after_antisymmetric_pair.deformed_owner_cut.signed_turns",
+          "value": "2/3"
         },
         {
-          "label": "Simulated shots per seam",
-          "pointer": "shots_per_seam",
-          "value": 65536
+          "label": "Bypass turn",
+          "pointer": "after_antisymmetric_pair.bypass.signed_turns",
+          "value": "0"
         }
       ]
     },
     "23": {
-      "source": "model/candidate_laws/reciprocal_seam/particles/standard_model/forcing-audit.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/particles/standard_model/forcing-audit.json",
-      "sha256": "f026c854182cb8599413e22a10e5fca7957706cd16657d9894b3301fd6934057",
+      "source": "model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
+      "sha256": "ade21816781305d10a43fb2dd8923f74f88b32b55ff60aedea5e41bfb796bf6e",
+      "upstream_sha256": "ade21816781305d10a43fb2dd8923f74f88b32b55ff60aedea5e41bfb796bf6e",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Rank on the five-stock code",
-          "pointer": "ranks.common_five_stock_rank",
-          "value": 12
+          "label": "Held signed trials",
+          "pointer": "held_signed_trials",
+          "value": 2412415
         },
         {
-          "label": "Rank including vacancy and double",
-          "pointer": "ranks.lift_to_vacancy_single_and_double_rank",
-          "value": 12
+          "label": "Most sampled chart",
+          "pointer": "most_sampled_chart.chart",
+          "value": 30
         },
         {
-          "label": "Simulated shots per lane",
-          "pointer": "shots_per_lane",
-          "value": 262144
+          "label": "Corrected 95% rank lower bound",
+          "pointer": "most_sampled_chart.arms.corrected.rank_lower_95",
+          "value": 5
         },
         {
-          "label": "Joint 99% difference allowance",
-          "pointer": "joint_99_percent_difference_bound",
-          "value": 0.006478401
+          "label": "Raw 95% rank lower bound",
+          "pointer": "most_sampled_chart.arms.raw.rank_lower_95",
+          "value": 0
         }
       ]
     },
     "24": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_25/entropy-control.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_25/entropy-control.json",
-      "sha256": "c8f11024eed01ec91f9fd133acccc9f7f411b0acaa0b9a35a78694886ae7bab3",
+      "source": "docs/LSS/data/openwave-wave/daughter-chamber.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/openwave-wave/daughter-chamber.json",
+      "sha256": "548280121189520f400c0554df721a3897e433af3460fa4a077ce730a21c1a77",
+      "upstream_sha256": "548280121189520f400c0554df721a3897e433af3460fa4a077ce730a21c1a77",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Selected birth offsets",
-          "pointer": "births.0.offsets_candidate_partner",
-          "value": [
-            1597149965,
-            1597149967
-          ]
+          "label": "Charged birth service rank",
+          "pointer": "route.birth_rank",
+          "value": 8
         },
         {
-          "label": "Formation loads",
-          "pointer": "births.0.formation_loads",
-          "value": [
-            2,
-            0
-          ]
+          "label": "Upper product charge in thirds",
+          "pointer": "upper_charge_thirds",
+          "value": 0
         },
         {
-          "label": "Ordered joint charge-axis probabilities",
-          "pointer": "births.0.native_unheralded_pair.Z_joint",
-          "value": [
-            "0",
-            "1/2",
-            "1/2",
-            "0"
-          ]
+          "label": "Shots per calibrated bond",
+          "pointer": "shots_per_bond_and_setting",
+          "value": 262144
         }
       ]
     },
     "25": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_25/entropy-control.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_25/entropy-control.json",
-      "sha256": "c8f11024eed01ec91f9fd133acccc9f7f411b0acaa0b9a35a78694886ae7bab3",
+      "source": "docs/LSS/data/openwave-wave/daughter-chamber.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/openwave-wave/daughter-chamber.json",
+      "sha256": "548280121189520f400c0554df721a3897e433af3460fa4a077ce730a21c1a77",
+      "upstream_sha256": "548280121189520f400c0554df721a3897e433af3460fa4a077ce730a21c1a77",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Formation offsets",
-          "pointer": "births.0.offsets_candidate_partner",
+          "label": "Native chamber route",
+          "pointer": "route.offsets",
           "value": [
-            1597149965,
-            1597149967
+            1569405423,
+            1569405422,
+            1569405423,
+            1569405421,
+            1569405418
           ]
         },
         {
-          "label": "Load contrast",
-          "pointer": "births.0.formation_loads",
-          "value": [
-            2,
-            0
-          ]
-        },
-        {
-          "label": "Opposite X signs before randomisation",
-          "pointer": "births.0.native_unheralded_pair.X_opposite_probability",
-          "value": "1"
-        },
-        {
-          "label": "Local apparatus weight change (gaps)",
-          "pointer": "births.0.native_unheralded_pair.mean_weight_change_in_apparatus_gaps",
-          "value": "-1/4"
+          "label": "Upper product charge in thirds",
+          "pointer": "upper_charge_thirds",
+          "value": 0
         }
       ]
     },
     "26": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_26/exterior-source-probe.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_26/exterior-source-probe.json",
-      "sha256": "f65288a61ca496116bd4c8ff3b4ae0d065ec49715c769b659a414c40af3de0b1",
-      "readings": [
-        {
-          "label": "Third-party receipts",
-          "pointer": "experiments.single_source.sums.third_party_receipts",
-          "value": 492960
-        },
-        {
-          "label": "Changed third-party receipts",
-          "pointer": "experiments.single_source.sums.third_party_changed",
-          "value": 0
-        },
-        {
-          "label": "Positive-control changed routes",
-          "pointer": "positive_enrollment_control.changed_route",
-          "value": 4439
-        }
-      ]
+      "source": "docs/LSS/data/excitations/level202-r7904.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
+      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "standing": "Open measurement",
+      "readings": []
     },
     "27": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_27/material-rays.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_27/material-rays.json",
-      "sha256": "8829fe493d034d34a4713e6220f117bed3335eb94308da46611443755ba4ec62",
+      "source": "model/candidate_laws/reciprocal_seam/runs/level202-r7904/selected-journal-verification.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/runs/level202-r7904/selected-journal-verification.json",
+      "sha256": "739fb1998a9b3c3349307d6e551719b3aee2bbfeb9f70ea34aa17e0c8189ce81",
+      "upstream_sha256": "739fb1998a9b3c3349307d6e551719b3aee2bbfeb9f70ea34aa17e0c8189ce81",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Four-arm ray settings",
-          "pointer": "four_arm_ray_settings",
-          "value": 48984
+          "label": "Validated supplier route length",
+          "pointer": "validated_supplier_route_length",
+          "value": 7904
         },
         {
-          "label": "Ray settings with a changed word",
-          "pointer": "four_arm_ray_settings_with_a_changed_word",
-          "value": 0
+          "label": "Productive journal versions",
+          "pointer": "productive_versions",
+          "value": 7904
         },
         {
-          "label": "Signed-pulse controls",
-          "pointer": "signed_pulse_controls.pairs",
-          "value": 3744
-        },
-        {
-          "label": "Changed signed-pulse controls",
-          "pointer": "signed_pulse_controls.changed",
-          "value": 198
+          "label": "Earliest halo version",
+          "pointer": "first_halo_version",
+          "value": 7905
         }
       ]
     },
     "28": {
-      "source": "model/candidate_laws/reciprocal_seam/openwave/row_28/clock-curvature-test.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_28/clock-curvature-test.json",
-      "sha256": "5f2e29e5dacb12b300eea53ad7a6c19f65bc9dec5c586218b947b9dfae569374",
+      "source": "model/candidate_laws/reciprocal_seam/runs/level202-r7904/selected-journal-verification.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/runs/level202-r7904/selected-journal-verification.json",
+      "sha256": "739fb1998a9b3c3349307d6e551719b3aee2bbfeb9f70ea34aa17e0c8189ce81",
+      "upstream_sha256": "739fb1998a9b3c3349307d6e551719b3aee2bbfeb9f70ea34aa17e0c8189ce81",
+      "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Last central journal version",
-          "pointer": "last_central_journal_version",
-          "value": 16
+          "label": "Origins decoded",
+          "pointer": "decoded_origins",
+          "value": 91149110
         },
         {
-          "label": "Seven-mark phase ratio",
-          "pointer": "preselected_beacon_7_mark_measured_phase_ratio",
-          "value": 0.99997528
+          "label": "Productive journal versions",
+          "pointer": "productive_versions",
+          "value": 7904
         },
         {
-          "label": "Joint 99% ratio interval",
-          "pointer": "preselected_beacon_7_mark_ratio_joint_99",
-          "value": [
-            0.99910304,
-            1.00084828
-          ]
-        },
-        {
-          "label": "Independently measured proper shell area",
-          "pointer": "independently_measured_proper_shell_area",
-          "value": null
+          "label": "Common earlier prefix",
+          "pointer": "shared_earlier_prefix.through_version",
+          "value": 3000
         }
       ]
     },
     "29": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_29/finite-pulse.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/openwave/row_29/finite-pulse.json",
+      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_29/finite-pulse.json",
       "sha256": "227ff8e4f1fb4e4e69f5b1b20ba9388ba93e661956148253986ae4c18e9e3df9",
+      "upstream_sha256": "227ff8e4f1fb4e4e69f5b1b20ba9388ba93e661956148253986ae4c18e9e3df9",
+      "standing": "Electric-seam measurement",
       "readings": [
         {
           "label": "First receiver seam",
@@ -1103,32 +962,13 @@
       ]
     },
     "31": {
-      "source": "model/candidate_laws/reciprocal_seam/clocks/stock-spectroscopy.json",
-      "sourceRevision": "0ef8df799388c62afa034f02be789f2d15de358b",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ef8df799388c62afa034f02be789f2d15de358b/model/candidate_laws/reciprocal_seam/clocks/stock-spectroscopy.json",
-      "sha256": "9afd63da559717c11ff665c328df355411e406973d1e073024ebefff00899999",
-      "readings": [
-        {
-          "label": "Held-reference fitted rate",
-          "pointer": "groups.4.fitted_on_registered_clock_branch",
-          "value": 1.3820585614458427
-        },
-        {
-          "label": "Formed-pair fitted rate",
-          "pointer": "groups.6.fitted_on_registered_clock_branch",
-          "value": 1.3820439150226613
-        },
-        {
-          "label": "Formed-pair rate intervals",
-          "pointer": "groups.6.surviving_intervals_over_alias_period",
-          "value": [
-            [
-              1.381158179985119,
-              1.3828891086149178
-            ]
-          ]
-        }
-      ]
+      "source": "docs/LSS/data/excitations/level202-r7904.json",
+      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
+      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
+      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+      "standing": "Open measurement",
+      "readings": []
     }
   }
 }

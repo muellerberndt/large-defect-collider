@@ -8,7 +8,6 @@
     24,
     1
   ],
-  "quark_records_sha256": "b0a5192906a2dada6defbed3bbe17258632b7418158cff99ed804975135d2836",
   "electrical_rule_sha256": "990a421bad592d30eed5459e770b384b2e7720faafda13c3e87ad98f4c3de76d",
   "port_index": "12 times fixture cell index plus local port",
   "cell_offsets": [
@@ -240,19 +239,6 @@
         8
       ]
     ]
-  },
-  "archived_held_pair": {
-    "occupied_labels": [
-      0,
-      1
-    ],
-    "measured_charge": 0.664527964,
-    "charge_simultaneous_99_radius": 0.020745026,
-    "independent_colour_centre_XY": [
-      -0.49962616,
-      -0.865478516
-    ],
-    "measured_C2_from_swaps": 1.333333333
   },
   "fresh_delivered_pair": {
     "seed": 2026120312,
