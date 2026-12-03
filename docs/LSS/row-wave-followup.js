@@ -7,6 +7,10 @@ const receipts = {
   'r7904-receivers': '73927f484dd7a9ebcba48817733b0e816780d0e95c68b353bdbd6dc669f59b09',
   'field-source-threshold': '8449298753e97770d27c24edf4e354d58ce3b1c23319038be66aa397cef7bc98',
   'cycle-phase-control': '724109451c8d1df6a697da8f1f148cadaaa4a4d4e621f190201904f0619381d0',
+  'daughter-chamber': '548280121189520f400c0554df721a3897e433af3460fa4a077ce730a21c1a77',
+  'ordinary-spectrum': '400b027e2f467afd778eb02168491fc6a4a2736bdc1addf254ef802055a3880c',
+  'sharp-material-disturbance': '2689930da16da12a346498031d873b10092b3d420a5f731d636091ee74f86925',
+  'collective-response': 'e8cc55eb349a435b855d7de57201b4673babcfdd3a0dc1abb8804a8ed9de2ee2',
 };
 
 async function readReceipt(name, {base, signal}) {
@@ -19,12 +23,14 @@ async function readReceipt(name, {base, signal}) {
 }
 
 export async function row9Followup(options) {
-  const [record, wider, field] = await Promise.all([
+  const [record, wider, field, chamber] = await Promise.all([
     readReceipt('compensated-reference', options), readReceipt('r7904-receivers', options),
-    readReceipt('field-source-threshold', options),
+    readReceipt('field-source-threshold', options), readReceipt('daughter-chamber', options),
   ]);
   const offsets = record.source_partner_receiver;
   const controls = Object.values(record.coherent_controls);
+  const ratioAt = vacancies => chamber.six_upper_bath_settings.find(s => s.vacancies===vacancies)
+    .upper_fraction_99pct_interval.map(f => (100*f).toFixed(2)+'%').join('–');
   return [
     {title:'Check the energy detector against an applied phase', activeOffsets:offsets,
       description:'This archived coherent simulation uses fresh copies of the matched birth and booked delivery. The connected detector reads both products and their electric links.',
@@ -43,12 +49,19 @@ export async function row9Followup(options) {
       rows:[['Energy units initially in each field-only preparation',field.arms.map(a=>a.field_only_energy).join(' · ')],
         ['Material created by the field alone',field.arms.map(a=>a.field_only_created_material).join(' · ')],
         ['Mean probe work on the vacant receiver',field.arms.map(a=>a.vacant_probe_mean_change).join(' · ')]]},
+    {title:'Compare the daughter with the parent drop in a chamber', activeOffsets:field.matched_source_offsets,
+      description:'Three commissioned bond meters compare the parent, the charged remnant and the delivered neutral above matched vacant references. Changing the receiver’s neighbors changes the measured ratio.',
+      rows:[['Three vacant and two neutral neighbors',ratioAt(3)],
+        ['All five neighbors vacant',ratioAt(5)],
+        ['Sharp settings below one tenth',chamber.positive_upper_below_tenth_count+' / '+chamber.all_sharp_bath_words]]},
   ];
 }
 
 export async function row30Followup(options) {
-  const [active, phase, guide] = await Promise.all([
+  const [active, phase, guide, ordinary, disturbance, collective] = await Promise.all([
     readReceipt('active-face', options), readReceipt('weak-pair-transport', options), readReceipt('cycle-phase-control', options),
+    readReceipt('ordinary-spectrum', options), readReceipt('sharp-material-disturbance', options),
+    readReceipt('collective-response', options),
   ]);
   const source = phase.panels.find(panel => panel.lags.length > 0);
   const last = source.lags.at(-1);
@@ -76,5 +89,19 @@ export async function row30Followup(options) {
       rows:[['Accepted mixed-guide spectral lines',mixed.map(p=>p.accepted_independent_time_vs_spatial_lines).join(' · ')],
         ['Deliberately mispaired readings rejected',mixed.map(p=>p.cyclically_mispaired_clocks_rejected).join(' · ')],
         ['Clock-hand phase per guide period',guide.guide_period_in_hand_radians.toFixed(5)+' rad']]},
+    {title:'Follow a sharp load difference through ordinary repairs',
+      description:'The sham uses real reciprocal service records. On a matched replay the source begins vacant. Four ordinary contacts shift which receiver can detect a load difference, with no booked exchanges on the path.',
+      rows:[['Comparison ranks in the retained history',disturbance.readings.map(r=>r.rank).join(' · ')],
+        ['Source offset',String(disturbance.source_offset)]]},
+    {title:'Look for a recurring phase in the sharp material reads', activeOffsets:ordinary.ranks_and_stations.map(([,site])=>site),
+      description:'At each appointment the apparatus picks an ordinary contact. A changed load word contains two fewer extreme loads. This orders the exact transition table and fixes its spectrum from its diagonal.',
+      rows:[['Sharp preparations with a change available',ordinary.rows_with_nonzero_change_probability+' / '+ordinary.shape[0]],
+        ['Weights per appointment',ordinary.diagonal_numerator_over_rim_size_with_multiplicity.map(([n])=>n+'/6').join(' · ')],
+        ['Booked three-position control',ordinary.booked_control_initial_to_final_tag_position.join(' · ')]]},
+    {title:'Read a distant probe after removing the neutral daughter',
+      description:'This separate experiment uses a three-face aperture of the radius-7,904 archive. A charged diagnostic probe responds to the electric waveform. The same readings survive removal of the neutral, and an empty circulating field reproduces each time variation.',
+      rows:[['First distant probe work at lag 3',collective.far_field_records[3].far_probe_work_relative_to_zero_lag_in_e_squared_units+' electric units squared'],
+        ['Recovered phase rates per field update',collective.independent_modal_read.modes.map(m=>m.temporal_angle_per_curl_step.toFixed(6)).join(' · ')],
+        ['Equivalent field and remote probe records after removing neutral',collective.all_neutral_removed_absolute_field_and_remote_probe_reads_equal?'Yes':'No']]},
   ];
 }

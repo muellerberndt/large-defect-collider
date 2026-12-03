@@ -2065,8 +2065,12 @@
       "choice": "Upper weak stock delivered to station 1,608,756,907",
       "reason": "This booking joins an original upper receipt, charge compatible with zero, and signed circulation readings from both ends. Four other metered upper sources on Level 202 remain eligible.",
       "control": "A calibrated weak command flips the stock label. Undriven transport preserves it, including for three spatial preparations. This gives no independent ordering of the flavours or of neutrino versus antineutrino.",
-      "discriminator": "Observe a flavour-tagged charged-current reaction or oscillation on the same neutral carrier and distinguish the conjugate reaction or helicity.",
+      "discriminator": "Calibrate the released neutral’s energy on the same tagged event. The separate chamber result changes with its neighbors. Verify a flavour-tagged charged-current reaction or oscillation and distinguish the conjugate reaction or helicity.",
       "sources": [
+        {
+          "label": "Matched daughter chamber and background test",
+          "href": "journal.html#row-9-daughter-chamber"
+        },
         {
           "label": "Neutral transfer and controls",
           "href": "LSS/data/lepton-candidates.json"

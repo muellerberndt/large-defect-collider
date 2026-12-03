@@ -1,5 +1,13 @@
 # Collider research journal
 
+## 3 December 2026 · Weigh the neutral daughter in a matched chamber
+
+The receiver identified an occupied neutral on a booked copy of the measured decay route. A separately prepared chamber read 9.60–9.71% of the source drop at simultaneous 99% coverage. With five neighboring vacancies the same test read 35.37–35.47%. The difference shows how the surroundings enter this particular weighing. [Research record](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_09/DAUGHTER_CHAMBER.md)
+
+## 3 December 2026 · Separate a material arrival from a field frequency
+
+On one authenticated route, changing a source load changed a distant ordinary material reading after four successive contacts. The recorded comparison orders the arrivals. In a separate radius-7,904 test, a charged probe registered work after three field updates, and observers recovered three phase rates. Removing the neutral preserved all those readings. A prepared circulating field on empty sites reproduced every time variation. [Research record](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_30/COLLECTIVE_RESPONSE.md)
+
 ## 3 December 2026 · Reunite a charged tag with a forward field echo
 
 On the Level 202 six-gateway loop, a charged tag returned after either six or eight hops in five forward field steps. The endpoint, six rim fluxes, magnetic value and reference links matched. A terminal detector model recovered a supplied phase when the path record was absent. Keeping a path bit removed the contrast. Measuring the tag’s phase against an independent duration difference remains open. [Wiring, full records and work controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/energy_exchange/README.md)
