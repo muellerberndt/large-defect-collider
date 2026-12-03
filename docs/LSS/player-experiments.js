@@ -1,13 +1,14 @@
 import {openWaveStudies} from './openwave-row-evidence.js';
+import {row9Followup,row30Followup} from './row-wave-followup.js';
 const records='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/';
 export const experiments=[
   {id:'row-9',label:'Row 9 · Follow the daughter in the Level 202 archive',title:'Follow the daughter in the Level 202 archive',
-   category:'Decay records',board:'L202',cut:'row9',archive:true,record:'row_09/SHARD_RECEIVER.md',
+   category:'Decay records',board:'L202',cut:'row9',archive:true,record:'row_09/README.md',followup:row9Followup,
    summary:'Read the original birth, the receiver load and the order of contacts. Compare the named event with the other complete births in the cut.',
    scope:'The archived signed charge and load identify the products. Assigning an energy to the neutral product requires an independent energy reading.',
    load:async()=>(await import('./row-09-shard.js')).runRow9Shard},
   {id:'row-30',label:'Row 30 · Test the matter-wave preparation at birth',title:'Test the matter-wave preparation at birth',
-   category:'Matter-wave preparation',board:'L202',cut:'face',archive:true,record:'row_30/SHARD_DIMER_GUARD.md',
+   category:'Matter-wave preparation',board:'L202',cut:'face',archive:true,record:'row_30/README.md',followup:row30Followup,
    summary:'Follow the two births on the archived face and test whether their material records preserve the dimer orientation used in the dispersion proof.',
    scope:'The sharp archive records establish which loads survived repair. Fresh comparisons test the same detector on known preparations.',
    load:async()=>(await import('./row-30-shard.js')).runRow30Shard},
@@ -23,7 +24,8 @@ export async function runExperiment(spec,kernel,options) {
   if(spec.evidence)return run(kernel,options);
   if(!spec.archive)return run(kernel);
   const camera=options.camera??await (await import('./player-camera.js')).loadCamera(spec.cut,options);
-  return run(kernel,{camera});
+  const stages=run(kernel,{camera});
+  return spec.followup?[...stages,...await spec.followup(options)]:stages;
 }
 
 export const setups=[
