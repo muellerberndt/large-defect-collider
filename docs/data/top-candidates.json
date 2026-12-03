@@ -96,6 +96,16 @@
             "label": "Read the two-face field controls",
             "href": "LSS/data/excitations/level202-r7904-two-face-field.json",
             "reading": "The two measured face circulations seed a fresh zero-magnetic-field continuation. At step two the source-to-receiver seam differs from the field-off control by −e/81. The receiver’s material charge stays fixed."
+          },
+          {
+            "label": "Compare reversible, diffusive and static field predictions",
+            "href": "LSS/data/excitations/level202-r7904-field-response-panel.json",
+            "reading": "A controlled face pulse was replayed at three apertures and three step sizes. The reversible prediction matched the held-out meters on all nine settings. A classical field has the same response."
+          },
+          {
+            "label": "Compare the scored particle leads",
+            "href": "standard-model.html?run=level202-r7904#lead-ranking",
+            "reading": "Measured questions on this footprint · Photon-compatible field 2/5. Species remain open."
           }
         ],
         "79044748757723": [
@@ -122,9 +132,189 @@
             "label": "Check every isolated dipole rim",
             "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json",
             "reading": "Across 3,359,689 isolated dipoles, 278,144 incident faces have a retained +e/3 pair beside both weak endpoints. All face electrodes were acquired in 145,781 of those cases."
+          },
+          {
+            "label": "Read the outer-stock transfer",
+            "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+            "reading": "The outer +e/3 stock has its own booked exit to a neutral receiver. Withholding, ordinary repair and full exchange give 0, 0 and +e/3 there. The inverse restores the source and the reciprocal links."
+          },
+          {
+            "label": "Compare the scored particle leads",
+            "href": "standard-model.html?run=level202-r7904#lead-ranking",
+            "reading": "Measured questions on this footprint · Up-type charge sum 1/5 · Down-type charge sum 1/5 · Anti-up-type charge sum 1/5 · Single-stock anti-down-type charge 2/5. Species remain open."
+          }
+        ],
+        "79044080098360": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads zero. A separate historical exposure at this address gives upper Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          },
+          {
+            "label": "Compare the scored particle leads",
+            "href": "standard-model.html?run=level202-r7904#lead-ranking",
+            "reading": "Measured questions on this footprint · Neutral weak-branch lead 3/5. Species remain open."
+          }
+        ],
+        "79044080114878": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads zero. A separate historical exposure at this address gives lower Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044080123329": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads −e. A separate historical exposure at this address gives upper Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044080344451": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads zero. A separate historical exposure at this address gives upper Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044080540209": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads zero. A separate historical exposure at this address gives lower Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044661207247": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads −e. A separate historical exposure at this address gives upper Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          },
+          {
+            "label": "Inspect the tied receiver bookings",
+            "href": "LSS/data/excitations/level202-r7904-weak-specimen-ranking.json",
+            "reading": "The upper booking from row 48676702 to row 48676704 scores 3/3 for experiment setup. The idle Z/Z reference, vacancy at the settled receiver and both incident face readings are available."
+          }
+        ],
+        "79044661237252": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads zero. A separate historical exposure at this address gives lower Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044661257994": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads −e. A separate historical exposure at this address gives lower Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          },
+          {
+            "label": "Compare the scored particle leads",
+            "href": "standard-model.html?run=level202-r7904#lead-ranking",
+            "reading": "Measured questions on this footprint · Negative charged-lepton lead 3/5. Species remain open."
+          }
+        ],
+        "79044661353356": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads zero. A separate historical exposure at this address gives upper Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044661712977": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads zero. A separate historical exposure at this address gives upper Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044661762034": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads zero. A separate historical exposure at this address gives lower Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044831427069": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads −e. A separate historical exposure at this address gives lower Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044831447604": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads −e. A separate historical exposure at this address gives upper Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044831490036": [
+          {
+            "label": "Read the two-hop occupancy experiment",
+            "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+            "reading": "The sharp source reads zero. A separate historical exposure at this address gives upper Z. On fresh sharp preparations the second receiver detects local occupancy after both exchanges. Withholding either exchange leaves it vacant."
+          }
+        ],
+        "79044080050786": [
+          {
+            "label": "Read the four gate settings",
+            "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+            "reading": "On this lower-endpoint rim the near and far receiver charges track their individually applied gates across all four settings. Free joint motion and binding remain open."
+          }
+        ],
+        "79044080174396": [
+          {
+            "label": "Read the four gate settings",
+            "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+            "reading": "On this upper-endpoint rim the near and far receiver charges track their individually applied gates across all four settings. Free joint motion and binding remain open."
+          }
+        ],
+        "79044312035368": [
+          {
+            "label": "Inspect the tied receiver bookings",
+            "href": "LSS/data/excitations/level202-r7904-weak-specimen-ranking.json",
+            "reading": "The lower booking from row 10459718 to row 10459719 scores 3/3 for experiment setup. The idle Z/Z reference, vacancy at the settled receiver and both incident face readings are available."
+          }
+        ],
+        "79044382025234": [
+          {
+            "label": "Inspect the tied receiver bookings",
+            "href": "LSS/data/excitations/level202-r7904-weak-specimen-ranking.json",
+            "reading": "The lower booking from row 25873610 to row 25873611 scores 3/3 for experiment setup. The idle Z/Z reference, vacancy at the settled receiver and both incident face readings are available."
+          }
+        ],
+        "79044422312126": [
+          {
+            "label": "Inspect the tied receiver bookings",
+            "href": "LSS/data/excitations/level202-r7904-weak-specimen-ranking.json",
+            "reading": "The lower booking from row 33133998 to row 33133999 scores 3/3 for experiment setup. The idle Z/Z reference, vacancy at the settled receiver and both incident face readings are available."
+          }
+        ],
+        "79044641276783": [
+          {
+            "label": "Inspect the tied receiver bookings",
+            "href": "LSS/data/excitations/level202-r7904-weak-specimen-ranking.json",
+            "reading": "The lower booking from row 42033214 to row 42033216 scores 3/3 for experiment setup. The idle Z/Z reference, vacancy at the settled receiver and both incident face readings are available."
+          }
+        ],
+        "79044665820464": [
+          {
+            "label": "Inspect the tied receiver bookings",
+            "href": "LSS/data/excitations/level202-r7904-weak-specimen-ranking.json",
+            "reading": "The upper booking from row 50214441 to row 50214444 scores 3/3 for experiment setup. The idle Z/Z reference, vacancy at the settled receiver and both incident face readings are available."
+          }
+        ],
+        "79044757827686": [
+          {
+            "label": "Inspect the tied receiver bookings",
+            "href": "LSS/data/excitations/level202-r7904-weak-specimen-ranking.json",
+            "reading": "The upper booking from row 75394819 to row 75394820 scores 3/3 for experiment setup. The idle Z/Z reference, vacancy at the settled receiver and both incident face readings are available."
           }
         ]
-      }
+      },
+      "lead_ranking_sha256": "ab1f8011d01ab7c747ebc5b6d768e41832a7568c2722fc39dc9e46171c1bfd9d"
     }
   },
   "studies": {
@@ -146,6 +336,11 @@
         {
           "label": "Three-birth phase comparison on this cut",
           "href": "triple-phase"
+        },
+        {
+          "label": "Two-hop occupancy and vacancy controls",
+          "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -188,6 +383,11 @@
         {
           "label": "Neutral daughter chamber",
           "href": "journal.html#row-9-daughter-chamber"
+        },
+        {
+          "label": "Two-hop occupancy and vacancy controls",
+          "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -231,6 +431,11 @@
         {
           "label": "All radius 7,904 isolated dipole rims",
           "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json"
+        },
+        {
+          "label": "Constituent transfers and four gated arms",
+          "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -263,6 +468,11 @@
         {
           "label": "All radius 7,904 isolated dipole rims",
           "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json"
+        },
+        {
+          "label": "Constituent transfers and four gated arms",
+          "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -300,6 +510,11 @@
         {
           "label": "All radius 7,904 isolated dipole rims",
           "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json"
+        },
+        {
+          "label": "Constituent transfers and four gated arms",
+          "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -331,6 +546,11 @@
         {
           "label": "All radius 7,904 isolated dipole rims",
           "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json"
+        },
+        {
+          "label": "Constituent transfers and four gated arms",
+          "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -363,6 +583,11 @@
         {
           "label": "Two-face field and material controls at radius 7,904",
           "href": "two-face-field"
+        },
+        {
+          "label": "Held-out face-field predictions",
+          "href": "LSS/data/excitations/level202-r7904-field-response-panel.json",
+          "run": "level202-r7904"
         }
       ],
       "targets": [

@@ -1,0 +1,2622 @@
+{
+  "schema": "ldc.weak-two-hop.v1",
+  "run": "level202-r7904",
+  "release": "20261203-electric-seams-v1",
+  "native_manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+  "catalogue_sha256": "288263d7ac90aeccaa828def34a8ed7deef9c4886a909f983947e0ce71854f86",
+  "native_input_sha256": {
+    "rows.u8": "d37f8f258e8775300e87bc6a7cb09c6c1f760f27b807781aa3e7bf3e1c6ee270",
+    "electric.i8": "9e51a4802697cf7e60c8750663a84fcc2a8c2ae604e489609bfa94d2c5ec4278",
+    "keys.u64": "7a376925a8e98be2a0040f5eb4d72857b5b9478c79c51f7ceb95f17163bb26ea",
+    "neighbors.u32": "51b24258b51baea9f8a2e44f865edda062a5afcb1b9248e3c4a25ef59f705d32",
+    "reverse.u8": "23a6996aad953b8dfdef24a78135a4992f1c01639afe548077f387c0acaa1432",
+    "ports.u8": "875401eb7e66e01c1860f7ddba03a4fee3e9e6e16572db42f4bab590355d3afd",
+    "core-mask.u8": "8c8eef54ff1cb05009fd460ea4a89a3ebe7f5e86e9ac52df57de6445eaf708b6"
+  },
+  "candidate": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "selection": "Catalogue-order stratified scan of first, midpoint and last detail shards. Relocated stock starts on the original source. Both receivers began and settled vacant. Both probe owners and all path owners are distinct and in core. Each terminal Z is its own historical material exposure.",
+  "preparation": "Fresh sharp preparations use the original double/vacancy orientation, conditioning on the archived birth flux word. First swap replays the registered idle electric appointment. The second swap is commissioned on an independently enrolled quiet gateway. Each station's separate terminal strict-collar probe uses an added double on a spare gateway. All comparisons use the same input word and held original partner. The inverse arm uses a fresh copy before probing. The two destructive probe arms are read on separate fresh copies; the source, first receiver and final receiver loads are also listed.",
+  "stock_order": [
+    "source",
+    "first_receiver",
+    "second_receiver"
+  ],
+  "field_order": [
+    "source_to_first",
+    "first_to_second"
+  ],
+  "probe_order": [
+    "first_receiver",
+    "second_receiver"
+  ],
+  "arms": {
+    "two_exchanges": [
+      "exchange",
+      "exchange"
+    ],
+    "park_at_source": [
+      "withhold",
+      "exchange"
+    ],
+    "park_at_first_receiver": [
+      "exchange",
+      "withhold"
+    ],
+    "first_gate_ordinary": [
+      "repair",
+      "exchange"
+    ],
+    "second_gate_ordinary": [
+      "exchange",
+      "repair"
+    ],
+    "both_withheld": [
+      "withhold",
+      "withhold"
+    ]
+  },
+  "calibrated_probability_of_strict_collar_given_local_stock": {
+    "0": "1",
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0",
+    "5": "0",
+    "6": "0"
+  },
+  "cohort_windows": [
+    {
+      "detail_shard": 0,
+      "compressed_sha256": "40c559846046e228d9a2e707a3f1c373f1a79633bcebf87c80cc5c170d16fca2",
+      "expanded_sha256": "efa73a415d730c4f7def67f48eb9892ce2fee6943eee0050e9aefcae31cd9d9d",
+      "first_component_id": 79044077649927,
+      "last_component_id": 79044080641342,
+      "counts": {
+        "z_bookings": 394,
+        "with_vacant_first_receiver": 37,
+        "with_two_vacancies_and_probe_arms": 7
+      },
+      "selected_disjoint_sources": 5
+    },
+    {
+      "detail_shard": 223,
+      "compressed_sha256": "50dfc21948ab4f1ece2262a13d57d2c32b0805b23544fce63de253122b15da2f",
+      "expanded_sha256": "485f01505ca377796ea389c6fcdb28c39913edaa4c9d838676d9b21d451da2da",
+      "first_component_id": 79044661157602,
+      "last_component_id": 79044661782516,
+      "counts": {
+        "z_bookings": 365,
+        "with_vacant_first_receiver": 33,
+        "with_two_vacancies_and_probe_arms": 8
+      },
+      "selected_disjoint_sources": 6
+    },
+    {
+      "detail_shard": 447,
+      "compressed_sha256": "9810529aabea23b5c2e8aa18585c2e6f8f69f5202fcadbf91258178c66169438",
+      "expanded_sha256": "4b8a78dcedef9d49a6aedaa45e8514e18273582c5117d12b7dcb11da017f4a9a",
+      "first_component_id": 79044831341880,
+      "last_component_id": 79044831838090,
+      "counts": {
+        "z_bookings": 261,
+        "with_vacant_first_receiver": 33,
+        "with_two_vacancies_and_probe_arms": 4
+      },
+      "selected_disjoint_sources": 3
+    }
+  ],
+  "disjoint_source_count": 14,
+  "strata": [
+    {
+      "sharp_branch": "lower_negative",
+      "historical_terminal_z": "lower",
+      "disjoint_sources": 2
+    },
+    {
+      "sharp_branch": "lower_negative",
+      "historical_terminal_z": "upper",
+      "disjoint_sources": 3
+    },
+    {
+      "sharp_branch": "upper_neutral",
+      "historical_terminal_z": "lower",
+      "disjoint_sources": 4
+    },
+    {
+      "sharp_branch": "upper_neutral",
+      "historical_terminal_z": "upper",
+      "disjoint_sources": 5
+    }
+  ],
+  "sources": [
+    {
+      "component_id": 79044080098360,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311505426",
+          "offset": 1360032786,
+          "row": 87074,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311505438",
+          "offset": 1360032798,
+          "row": 87086,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311505427",
+          "offset": 1360032787,
+          "row": 87075,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311505424",
+          "offset": 1360032784,
+          "row": 87072,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311505425",
+          "offset": 1360032785,
+          "row": 87073,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311502368",
+          "offset": 1360029728,
+          "row": 84016,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044080098360,
+        "class_id": 1,
+        "source_offset": 1360032786,
+        "partner_offset": 1360032798,
+        "receiver_offset": 1360032787,
+        "source_row": 87074,
+        "partner_row": 87086,
+        "receiver_row": 87075,
+        "formation_rank": 4,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 1,
+        "chart": 30,
+        "trial": 68,
+        "active_axis": "Z",
+        "partner_axis": "Z",
+        "raw_active": 1,
+        "raw_partner": 0,
+        "corrected_active": 1,
+        "corrected_partner": 0,
+        "incoming_byte": 19,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 0,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": 0,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 0,
+        "second_primary_flux_thirds": 0,
+        "first_initial_charge_thirds": 0,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": -3,
+        "second_settled_charge_thirds": -3,
+        "first_slot": 2,
+        "second_slot": 0,
+        "source_mouth": 1,
+        "receiver_mouth": 2,
+        "partner_mouth": 8,
+        "source_birth_mouth": 10
+      },
+      "original_electric_stock": "upper_neutral",
+      "historical_terminal_z": "upper",
+      "archived_booked_gate": {
+        "first_row": 87074,
+        "first_slot": 1,
+        "first_port": 1,
+        "second_row": 87075,
+        "second_slot": 1,
+        "second_port": 2
+      },
+      "commissioned_second_gate": {
+        "first_row": 87075,
+        "first_slot": 2,
+        "first_port": 8,
+        "second_row": 87072,
+        "second_slot": 1,
+        "second_port": 10
+      },
+      "commissioned_first_probe": {
+        "first_row": 87075,
+        "first_slot": 0,
+        "first_port": 0,
+        "second_row": 87073,
+        "second_slot": 1,
+        "second_port": 3
+      },
+      "commissioned_second_probe": {
+        "first_row": 87072,
+        "first_slot": 2,
+        "first_port": 3,
+        "second_row": 84016,
+        "second_slot": 0,
+        "second_port": 0
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044080114878,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311510932",
+          "offset": 1360038292,
+          "row": 92580,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311511016",
+          "offset": 1360038376,
+          "row": 92664,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311510935",
+          "offset": 1360038295,
+          "row": 92583,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311510933",
+          "offset": 1360038293,
+          "row": 92581,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311510934",
+          "offset": 1360038294,
+          "row": 92582,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311510941",
+          "offset": 1360038301,
+          "row": 92589,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044080114878,
+        "class_id": 1,
+        "source_offset": 1360038292,
+        "partner_offset": 1360038376,
+        "receiver_offset": 1360038295,
+        "source_row": 92580,
+        "partner_row": 92664,
+        "receiver_row": 92583,
+        "formation_rank": 3,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 2,
+        "chart": 30,
+        "trial": 95,
+        "active_axis": "Z",
+        "partner_axis": "Z",
+        "raw_active": 1,
+        "raw_partner": 0,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 18,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 0,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": 0,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 0,
+        "second_primary_flux_thirds": 0,
+        "first_initial_charge_thirds": 0,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": -3,
+        "second_settled_charge_thirds": -3,
+        "first_slot": 2,
+        "second_slot": 0,
+        "source_mouth": 0,
+        "receiver_mouth": 3,
+        "partner_mouth": 1,
+        "source_birth_mouth": 2
+      },
+      "original_electric_stock": "upper_neutral",
+      "historical_terminal_z": "lower",
+      "archived_booked_gate": {
+        "first_row": 92580,
+        "first_slot": 1,
+        "first_port": 0,
+        "second_row": 92583,
+        "second_slot": 2,
+        "second_port": 3
+      },
+      "commissioned_second_gate": {
+        "first_row": 92583,
+        "first_slot": 0,
+        "first_port": 1,
+        "second_row": 92581,
+        "second_slot": 1,
+        "second_port": 2
+      },
+      "commissioned_first_probe": {
+        "first_row": 92583,
+        "first_slot": 1,
+        "first_port": 10,
+        "second_row": 92582,
+        "second_slot": 1,
+        "second_port": 8
+      },
+      "commissioned_second_probe": {
+        "first_row": 92581,
+        "first_slot": 0,
+        "first_port": 0,
+        "second_row": 92589,
+        "second_slot": 2,
+        "second_port": 3
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044080123329,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311513749",
+          "offset": 1360041109,
+          "row": 95397,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311513782",
+          "offset": 1360041142,
+          "row": 95430,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311513751",
+          "offset": 1360041111,
+          "row": 95399,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311513748",
+          "offset": 1360041108,
+          "row": 95396,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311513750",
+          "offset": 1360041110,
+          "row": 95398,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311513780",
+          "offset": 1360041140,
+          "row": 95428,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044080123329,
+        "class_id": 1,
+        "source_offset": 1360041109,
+        "partner_offset": 1360041142,
+        "receiver_offset": 1360041111,
+        "source_row": 95397,
+        "partner_row": 95430,
+        "receiver_row": 95399,
+        "formation_rank": 35,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "chart": 30,
+        "trial": 114,
+        "active_axis": "Z",
+        "partner_axis": "Y",
+        "raw_active": 1,
+        "raw_partner": 1,
+        "corrected_active": 1,
+        "corrected_partner": 1,
+        "incoming_byte": 19,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 3,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": -3,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": -3,
+        "second_primary_flux_thirds": 3,
+        "first_initial_charge_thirds": 0,
+        "first_settled_charge_thirds": -3,
+        "second_initial_charge_thirds": -3,
+        "second_settled_charge_thirds": 0,
+        "first_slot": 2,
+        "second_slot": 0,
+        "source_mouth": 0,
+        "receiver_mouth": 3,
+        "partner_mouth": 1,
+        "source_birth_mouth": 2
+      },
+      "original_electric_stock": "lower_negative",
+      "historical_terminal_z": "upper",
+      "archived_booked_gate": {
+        "first_row": 95397,
+        "first_slot": 1,
+        "first_port": 0,
+        "second_row": 95399,
+        "second_slot": 0,
+        "second_port": 3
+      },
+      "commissioned_second_gate": {
+        "first_row": 95399,
+        "first_slot": 2,
+        "first_port": 10,
+        "second_row": 95396,
+        "second_slot": 1,
+        "second_port": 8
+      },
+      "commissioned_first_probe": {
+        "first_row": 95399,
+        "first_slot": 1,
+        "first_port": 1,
+        "second_row": 95398,
+        "second_slot": 1,
+        "second_port": 2
+      },
+      "commissioned_second_probe": {
+        "first_row": 95396,
+        "first_slot": 0,
+        "first_port": 2,
+        "second_row": 95428,
+        "second_slot": 2,
+        "second_port": 1
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044080344451,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311587457",
+          "offset": 1360114817,
+          "row": 152329,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311587468",
+          "offset": 1360114828,
+          "row": 152340,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311587459",
+          "offset": 1360114819,
+          "row": 152331,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311587458",
+          "offset": 1360114818,
+          "row": 152330,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311587456",
+          "offset": 1360114816,
+          "row": 152328,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311588225",
+          "offset": 1360115585,
+          "row": 153097,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044080344451,
+        "class_id": 1,
+        "source_offset": 1360114817,
+        "partner_offset": 1360114828,
+        "receiver_offset": 1360114819,
+        "source_row": 152329,
+        "partner_row": 152340,
+        "receiver_row": 152331,
+        "formation_rank": 1,
+        "source_seam_slot": 0,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "chart": 30,
+        "trial": 38,
+        "active_axis": "Z",
+        "partner_axis": "Y",
+        "raw_active": 1,
+        "raw_partner": 0,
+        "corrected_active": 1,
+        "corrected_partner": 0,
+        "incoming_byte": 19,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 0,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": 0,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 3,
+        "second_primary_flux_thirds": -3,
+        "first_initial_charge_thirds": -3,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": 0,
+        "second_settled_charge_thirds": -3,
+        "first_slot": 0,
+        "second_slot": 2,
+        "source_mouth": 3,
+        "receiver_mouth": 0,
+        "partner_mouth": 8,
+        "source_birth_mouth": 10
+      },
+      "original_electric_stock": "upper_neutral",
+      "historical_terminal_z": "upper",
+      "archived_booked_gate": {
+        "first_row": 152329,
+        "first_slot": 1,
+        "first_port": 3,
+        "second_row": 152331,
+        "second_slot": 0,
+        "second_port": 0
+      },
+      "commissioned_second_gate": {
+        "first_row": 152331,
+        "first_slot": 1,
+        "first_port": 2,
+        "second_row": 152330,
+        "second_slot": 1,
+        "second_port": 1
+      },
+      "commissioned_first_probe": {
+        "first_row": 152331,
+        "first_slot": 2,
+        "first_port": 8,
+        "second_row": 152328,
+        "second_slot": 1,
+        "second_port": 10
+      },
+      "commissioned_second_probe": {
+        "first_row": 152330,
+        "first_slot": 0,
+        "first_port": 3,
+        "second_row": 153097,
+        "second_slot": 2,
+        "second_port": 0
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044080540209,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311652709",
+          "offset": 1360180069,
+          "row": 214193,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311652730",
+          "offset": 1360180090,
+          "row": 214214,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311652711",
+          "offset": 1360180071,
+          "row": 214195,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311652710",
+          "offset": 1360180070,
+          "row": 214194,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311652708",
+          "offset": 1360180068,
+          "row": 214192,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311652185",
+          "offset": 1360179545,
+          "row": 213669,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044080540209,
+        "class_id": 1,
+        "source_offset": 1360180069,
+        "partner_offset": 1360180090,
+        "receiver_offset": 1360180071,
+        "source_row": 214193,
+        "partner_row": 214214,
+        "receiver_row": 214195,
+        "formation_rank": 7,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "chart": 30,
+        "trial": 74,
+        "active_axis": "Z",
+        "partner_axis": "X",
+        "raw_active": 0,
+        "raw_partner": 0,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 16,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 0,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": 0,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 3,
+        "second_primary_flux_thirds": -3,
+        "first_initial_charge_thirds": -3,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": 0,
+        "second_settled_charge_thirds": -3,
+        "first_slot": 2,
+        "second_slot": 0,
+        "source_mouth": 2,
+        "receiver_mouth": 1,
+        "partner_mouth": 10,
+        "source_birth_mouth": 8
+      },
+      "original_electric_stock": "upper_neutral",
+      "historical_terminal_z": "lower",
+      "archived_booked_gate": {
+        "first_row": 214193,
+        "first_slot": 1,
+        "first_port": 2,
+        "second_row": 214195,
+        "second_slot": 0,
+        "second_port": 1
+      },
+      "commissioned_second_gate": {
+        "first_row": 214195,
+        "first_slot": 1,
+        "first_port": 10,
+        "second_row": 214194,
+        "second_slot": 1,
+        "second_port": 8
+      },
+      "commissioned_first_probe": {
+        "first_row": 214195,
+        "first_slot": 2,
+        "first_port": 3,
+        "second_row": 214192,
+        "second_slot": 1,
+        "second_port": 0
+      },
+      "commissioned_second_probe": {
+        "first_row": 214194,
+        "first_slot": 0,
+        "first_port": 2,
+        "second_row": 213669,
+        "second_slot": 2,
+        "second_port": 1
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044661207247,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505208389",
+          "offset": 1553735749,
+          "row": 48676702,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505208397",
+          "offset": 1553735757,
+          "row": 48676710,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505208391",
+          "offset": 1553735751,
+          "row": 48676704,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505208388",
+          "offset": 1553735748,
+          "row": 48676701,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505208390",
+          "offset": 1553735750,
+          "row": 48676703,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505209096",
+          "offset": 1553736456,
+          "row": 48677409,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044661207247,
+        "class_id": 1,
+        "source_offset": 1553735749,
+        "partner_offset": 1553735757,
+        "receiver_offset": 1553735751,
+        "source_row": 48676702,
+        "partner_row": 48676710,
+        "receiver_row": 48676704,
+        "formation_rank": 4,
+        "source_seam_slot": 0,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "chart": 30,
+        "trial": 0,
+        "active_axis": "Z",
+        "partner_axis": "Z",
+        "raw_active": 1,
+        "raw_partner": 0,
+        "corrected_active": 1,
+        "corrected_partner": 0,
+        "incoming_byte": 19,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 3,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": -3,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": -3,
+        "second_primary_flux_thirds": 3,
+        "first_initial_charge_thirds": 0,
+        "first_settled_charge_thirds": -3,
+        "second_initial_charge_thirds": -3,
+        "second_settled_charge_thirds": 0,
+        "first_slot": 0,
+        "second_slot": 2,
+        "source_mouth": 2,
+        "receiver_mouth": 1,
+        "partner_mouth": 3,
+        "source_birth_mouth": 0
+      },
+      "original_electric_stock": "lower_negative",
+      "historical_terminal_z": "upper",
+      "archived_booked_gate": {
+        "first_row": 48676702,
+        "first_slot": 1,
+        "first_port": 2,
+        "second_row": 48676704,
+        "second_slot": 0,
+        "second_port": 1
+      },
+      "commissioned_second_gate": {
+        "first_row": 48676704,
+        "first_slot": 2,
+        "first_port": 3,
+        "second_row": 48676701,
+        "second_slot": 1,
+        "second_port": 0
+      },
+      "commissioned_first_probe": {
+        "first_row": 48676704,
+        "first_slot": 1,
+        "first_port": 10,
+        "second_row": 48676703,
+        "second_slot": 1,
+        "second_port": 8
+      },
+      "commissioned_second_probe": {
+        "first_row": 48676701,
+        "first_slot": 2,
+        "first_port": 2,
+        "second_row": 48677409,
+        "second_slot": 0,
+        "second_port": 1
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044661237252,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505218390",
+          "offset": 1553745750,
+          "row": 48686703,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505218396",
+          "offset": 1553745756,
+          "row": 48686709,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505218391",
+          "offset": 1553745751,
+          "row": 48686704,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505218388",
+          "offset": 1553745748,
+          "row": 48686701,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505218389",
+          "offset": 1553745749,
+          "row": 48686702,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505218420",
+          "offset": 1553745780,
+          "row": 48686733,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044661237252,
+        "class_id": 1,
+        "source_offset": 1553745750,
+        "partner_offset": 1553745756,
+        "receiver_offset": 1553745751,
+        "source_row": 48686703,
+        "partner_row": 48686709,
+        "receiver_row": 48686704,
+        "formation_rank": 29,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 1,
+        "chart": 30,
+        "trial": 68,
+        "active_axis": "Z",
+        "partner_axis": "X",
+        "raw_active": 0,
+        "raw_partner": 0,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 16,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 0,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": 0,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 0,
+        "second_primary_flux_thirds": 0,
+        "first_initial_charge_thirds": 0,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": -3,
+        "second_settled_charge_thirds": -3,
+        "first_slot": 2,
+        "second_slot": 0,
+        "source_mouth": 10,
+        "receiver_mouth": 8,
+        "partner_mouth": 0,
+        "source_birth_mouth": 3
+      },
+      "original_electric_stock": "upper_neutral",
+      "historical_terminal_z": "lower",
+      "archived_booked_gate": {
+        "first_row": 48686703,
+        "first_slot": 1,
+        "first_port": 10,
+        "second_row": 48686704,
+        "second_slot": 1,
+        "second_port": 8
+      },
+      "commissioned_second_gate": {
+        "first_row": 48686704,
+        "first_slot": 2,
+        "first_port": 0,
+        "second_row": 48686701,
+        "second_slot": 1,
+        "second_port": 3
+      },
+      "commissioned_first_probe": {
+        "first_row": 48686704,
+        "first_slot": 0,
+        "first_port": 2,
+        "second_row": 48686702,
+        "second_slot": 1,
+        "second_port": 1
+      },
+      "commissioned_second_probe": {
+        "first_row": 48686701,
+        "first_slot": 0,
+        "first_port": 10,
+        "second_row": 48686733,
+        "second_slot": 2,
+        "second_port": 8
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044661257994,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505225304",
+          "offset": 1553752664,
+          "row": 48693617,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505225328",
+          "offset": 1553752688,
+          "row": 48693641,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505225307",
+          "offset": 1553752667,
+          "row": 48693620,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505225305",
+          "offset": 1553752665,
+          "row": 48693618,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505225306",
+          "offset": 1553752666,
+          "row": 48693619,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505225310",
+          "offset": 1553752670,
+          "row": 48693623,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044661257994,
+        "class_id": 1,
+        "source_offset": 1553752664,
+        "partner_offset": 1553752688,
+        "receiver_offset": 1553752667,
+        "source_row": 48693617,
+        "partner_row": 48693641,
+        "receiver_row": 48693620,
+        "formation_rank": 4,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 2,
+        "chart": 30,
+        "trial": 75,
+        "active_axis": "Z",
+        "partner_axis": "Z",
+        "raw_active": 0,
+        "raw_partner": 1,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 16,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 3,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": -3,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 0,
+        "second_primary_flux_thirds": 0,
+        "first_initial_charge_thirds": -3,
+        "first_settled_charge_thirds": -3,
+        "second_initial_charge_thirds": 0,
+        "second_settled_charge_thirds": 0,
+        "first_slot": 2,
+        "second_slot": 0,
+        "source_mouth": 8,
+        "receiver_mouth": 10,
+        "partner_mouth": 3,
+        "source_birth_mouth": 0
+      },
+      "original_electric_stock": "lower_negative",
+      "historical_terminal_z": "lower",
+      "archived_booked_gate": {
+        "first_row": 48693617,
+        "first_slot": 1,
+        "first_port": 8,
+        "second_row": 48693620,
+        "second_slot": 2,
+        "second_port": 10
+      },
+      "commissioned_second_gate": {
+        "first_row": 48693620,
+        "first_slot": 0,
+        "first_port": 3,
+        "second_row": 48693618,
+        "second_slot": 1,
+        "second_port": 0
+      },
+      "commissioned_first_probe": {
+        "first_row": 48693620,
+        "first_slot": 1,
+        "first_port": 1,
+        "second_row": 48693619,
+        "second_slot": 1,
+        "second_port": 2
+      },
+      "commissioned_second_probe": {
+        "first_row": 48693618,
+        "first_slot": 0,
+        "first_port": 8,
+        "second_row": 48693623,
+        "second_slot": 2,
+        "second_port": 10
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044661353356,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505257092",
+          "offset": 1553784452,
+          "row": 48725405,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505257136",
+          "offset": 1553784496,
+          "row": 48725449,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505257095",
+          "offset": 1553784455,
+          "row": 48725408,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505257094",
+          "offset": 1553784454,
+          "row": 48725407,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505257093",
+          "offset": 1553784453,
+          "row": 48725406,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505255753",
+          "offset": 1553783113,
+          "row": 48724066,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044661353356,
+        "class_id": 1,
+        "source_offset": 1553784452,
+        "partner_offset": 1553784496,
+        "receiver_offset": 1553784455,
+        "source_row": 48725405,
+        "partner_row": 48725449,
+        "receiver_row": 48725408,
+        "formation_rank": 17,
+        "source_seam_slot": 0,
+        "source_route_slot": 1,
+        "receiver_slot": 2,
+        "chart": 30,
+        "trial": 135,
+        "active_axis": "Z",
+        "partner_axis": "X",
+        "raw_active": 0,
+        "raw_partner": 0,
+        "corrected_active": 1,
+        "corrected_partner": 0,
+        "incoming_byte": 17,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 0,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": 0,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 3,
+        "second_primary_flux_thirds": -3,
+        "first_initial_charge_thirds": -3,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": 0,
+        "second_settled_charge_thirds": -3,
+        "first_slot": 0,
+        "second_slot": 2,
+        "source_mouth": 0,
+        "receiver_mouth": 3,
+        "partner_mouth": 10,
+        "source_birth_mouth": 8
+      },
+      "original_electric_stock": "upper_neutral",
+      "historical_terminal_z": "upper",
+      "archived_booked_gate": {
+        "first_row": 48725405,
+        "first_slot": 1,
+        "first_port": 0,
+        "second_row": 48725408,
+        "second_slot": 2,
+        "second_port": 3
+      },
+      "commissioned_second_gate": {
+        "first_row": 48725408,
+        "first_slot": 1,
+        "first_port": 10,
+        "second_row": 48725407,
+        "second_slot": 1,
+        "second_port": 8
+      },
+      "commissioned_first_probe": {
+        "first_row": 48725408,
+        "first_slot": 0,
+        "first_port": 1,
+        "second_row": 48725406,
+        "second_slot": 1,
+        "second_port": 2
+      },
+      "commissioned_second_probe": {
+        "first_row": 48725407,
+        "first_slot": 0,
+        "first_port": 2,
+        "second_row": 48724066,
+        "second_slot": 2,
+        "second_port": 1
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044661712977,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505376965",
+          "offset": 1553904325,
+          "row": 48845278,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505377010",
+          "offset": 1553904370,
+          "row": 48845323,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505376967",
+          "offset": 1553904327,
+          "row": 48845280,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505376966",
+          "offset": 1553904326,
+          "row": 48845279,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505376964",
+          "offset": 1553904324,
+          "row": 48845277,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505376873",
+          "offset": 1553904233,
+          "row": 48845186,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044661712977,
+        "class_id": 1,
+        "source_offset": 1553904325,
+        "partner_offset": 1553904370,
+        "receiver_offset": 1553904327,
+        "source_row": 48845278,
+        "partner_row": 48845323,
+        "receiver_row": 48845280,
+        "formation_rank": 3,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "chart": 30,
+        "trial": 122,
+        "active_axis": "Z",
+        "partner_axis": "Z",
+        "raw_active": 0,
+        "raw_partner": 0,
+        "corrected_active": 1,
+        "corrected_partner": 0,
+        "incoming_byte": 17,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 0,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": 0,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 0,
+        "second_primary_flux_thirds": 0,
+        "first_initial_charge_thirds": 0,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": -3,
+        "second_settled_charge_thirds": -3,
+        "first_slot": 2,
+        "second_slot": 0,
+        "source_mouth": 8,
+        "receiver_mouth": 10,
+        "partner_mouth": 3,
+        "source_birth_mouth": 0
+      },
+      "original_electric_stock": "upper_neutral",
+      "historical_terminal_z": "upper",
+      "archived_booked_gate": {
+        "first_row": 48845278,
+        "first_slot": 1,
+        "first_port": 8,
+        "second_row": 48845280,
+        "second_slot": 0,
+        "second_port": 10
+      },
+      "commissioned_second_gate": {
+        "first_row": 48845280,
+        "first_slot": 1,
+        "first_port": 3,
+        "second_row": 48845279,
+        "second_slot": 1,
+        "second_port": 0
+      },
+      "commissioned_first_probe": {
+        "first_row": 48845280,
+        "first_slot": 2,
+        "first_port": 1,
+        "second_row": 48845277,
+        "second_slot": 1,
+        "second_port": 2
+      },
+      "commissioned_second_probe": {
+        "first_row": 48845279,
+        "first_slot": 0,
+        "first_port": 8,
+        "second_row": 48845186,
+        "second_slot": 2,
+        "second_port": 10
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044661762034,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505393318",
+          "offset": 1553920678,
+          "row": 48861631,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505393497",
+          "offset": 1553920857,
+          "row": 48861810,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505393319",
+          "offset": 1553920679,
+          "row": 48861632,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505393317",
+          "offset": 1553920677,
+          "row": 48861630,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505393316",
+          "offset": 1553920676,
+          "row": 48861629,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357505393325",
+          "offset": 1553920685,
+          "row": 48861638,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044661762034,
+        "class_id": 1,
+        "source_offset": 1553920678,
+        "partner_offset": 1553920857,
+        "receiver_offset": 1553920679,
+        "source_row": 48861631,
+        "partner_row": 48861810,
+        "receiver_row": 48861632,
+        "formation_rank": 2,
+        "source_seam_slot": 0,
+        "source_route_slot": 1,
+        "receiver_slot": 1,
+        "chart": 30,
+        "trial": 125,
+        "active_axis": "Z",
+        "partner_axis": "Y",
+        "raw_active": 1,
+        "raw_partner": 1,
+        "corrected_active": 0,
+        "corrected_partner": 0,
+        "incoming_byte": 18,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 0,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": 0,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 3,
+        "second_primary_flux_thirds": -3,
+        "first_initial_charge_thirds": -3,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": 0,
+        "second_settled_charge_thirds": -3,
+        "first_slot": 0,
+        "second_slot": 2,
+        "source_mouth": 8,
+        "receiver_mouth": 10,
+        "partner_mouth": 1,
+        "source_birth_mouth": 2
+      },
+      "original_electric_stock": "upper_neutral",
+      "historical_terminal_z": "lower",
+      "archived_booked_gate": {
+        "first_row": 48861631,
+        "first_slot": 1,
+        "first_port": 8,
+        "second_row": 48861632,
+        "second_slot": 1,
+        "second_port": 10
+      },
+      "commissioned_second_gate": {
+        "first_row": 48861632,
+        "first_slot": 0,
+        "first_port": 1,
+        "second_row": 48861630,
+        "second_slot": 1,
+        "second_port": 2
+      },
+      "commissioned_first_probe": {
+        "first_row": 48861632,
+        "first_slot": 2,
+        "first_port": 3,
+        "second_row": 48861629,
+        "second_slot": 1,
+        "second_port": 0
+      },
+      "commissioned_second_probe": {
+        "first_row": 48861630,
+        "first_slot": 0,
+        "first_port": 0,
+        "second_row": 48861638,
+        "second_slot": 2,
+        "second_port": 3
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044831427069,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561948329",
+          "offset": 1610475689,
+          "row": 95874954,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561948374",
+          "offset": 1610475734,
+          "row": 95874999,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561948331",
+          "offset": 1610475691,
+          "row": 95874956,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561948330",
+          "offset": 1610475690,
+          "row": 95874955,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561948328",
+          "offset": 1610475688,
+          "row": 95874953,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561948341",
+          "offset": 1610475701,
+          "row": 95874966,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044831427069,
+        "class_id": 1,
+        "source_offset": 1610475689,
+        "partner_offset": 1610475734,
+        "receiver_offset": 1610475691,
+        "source_row": 95874954,
+        "partner_row": 95874999,
+        "receiver_row": 95874956,
+        "formation_rank": 18,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "chart": 30,
+        "trial": 43,
+        "active_axis": "Z",
+        "partner_axis": "Z",
+        "raw_active": 0,
+        "raw_partner": 0,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 16,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 3,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": -3,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": -3,
+        "second_primary_flux_thirds": 3,
+        "first_initial_charge_thirds": 0,
+        "first_settled_charge_thirds": -3,
+        "second_initial_charge_thirds": -3,
+        "second_settled_charge_thirds": 0,
+        "first_slot": 2,
+        "second_slot": 0,
+        "source_mouth": 2,
+        "receiver_mouth": 1,
+        "partner_mouth": 10,
+        "source_birth_mouth": 8
+      },
+      "original_electric_stock": "lower_negative",
+      "historical_terminal_z": "lower",
+      "archived_booked_gate": {
+        "first_row": 95874954,
+        "first_slot": 1,
+        "first_port": 2,
+        "second_row": 95874956,
+        "second_slot": 0,
+        "second_port": 1
+      },
+      "commissioned_second_gate": {
+        "first_row": 95874956,
+        "first_slot": 1,
+        "first_port": 10,
+        "second_row": 95874955,
+        "second_slot": 1,
+        "second_port": 8
+      },
+      "commissioned_first_probe": {
+        "first_row": 95874956,
+        "first_slot": 2,
+        "first_port": 3,
+        "second_row": 95874953,
+        "second_slot": 1,
+        "second_port": 0
+      },
+      "commissioned_second_probe": {
+        "first_row": 95874955,
+        "first_slot": 0,
+        "first_port": 2,
+        "second_row": 95874966,
+        "second_slot": 2,
+        "second_port": 1
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044831447604,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561955174",
+          "offset": 1610482534,
+          "row": 95881799,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561955180",
+          "offset": 1610482540,
+          "row": 95881805,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561955175",
+          "offset": 1610482535,
+          "row": 95881800,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561955172",
+          "offset": 1610482532,
+          "row": 95881797,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561955173",
+          "offset": 1610482533,
+          "row": 95881798,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561955192",
+          "offset": 1610482552,
+          "row": 95881817,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044831447604,
+        "class_id": 1,
+        "source_offset": 1610482534,
+        "partner_offset": 1610482540,
+        "receiver_offset": 1610482535,
+        "source_row": 95881799,
+        "partner_row": 95881805,
+        "receiver_row": 95881800,
+        "formation_rank": 27,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 1,
+        "chart": 30,
+        "trial": 95,
+        "active_axis": "Z",
+        "partner_axis": "Y",
+        "raw_active": 0,
+        "raw_partner": 0,
+        "corrected_active": 1,
+        "corrected_partner": 0,
+        "incoming_byte": 17,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 3,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": -3,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 0,
+        "second_primary_flux_thirds": 0,
+        "first_initial_charge_thirds": -3,
+        "first_settled_charge_thirds": -3,
+        "second_initial_charge_thirds": 0,
+        "second_settled_charge_thirds": 0,
+        "first_slot": 2,
+        "second_slot": 0,
+        "source_mouth": 0,
+        "receiver_mouth": 3,
+        "partner_mouth": 1,
+        "source_birth_mouth": 2
+      },
+      "original_electric_stock": "lower_negative",
+      "historical_terminal_z": "upper",
+      "archived_booked_gate": {
+        "first_row": 95881799,
+        "first_slot": 1,
+        "first_port": 0,
+        "second_row": 95881800,
+        "second_slot": 1,
+        "second_port": 3
+      },
+      "commissioned_second_gate": {
+        "first_row": 95881800,
+        "first_slot": 2,
+        "first_port": 1,
+        "second_row": 95881797,
+        "second_slot": 1,
+        "second_port": 2
+      },
+      "commissioned_first_probe": {
+        "first_row": 95881800,
+        "first_slot": 0,
+        "first_port": 10,
+        "second_row": 95881798,
+        "second_slot": 1,
+        "second_port": 8
+      },
+      "commissioned_second_probe": {
+        "first_row": 95881797,
+        "first_slot": 0,
+        "first_port": 0,
+        "second_row": 95881817,
+        "second_slot": 2,
+        "second_port": 3
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    },
+    {
+      "component_id": 79044831490036,
+      "roles": [
+        "source",
+        "held_partner",
+        "first_receiver",
+        "second_receiver",
+        "first_probe_owner",
+        "second_probe_owner"
+      ],
+      "stations": [
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561969321",
+          "offset": 1610496681,
+          "row": 95895946,
+          "initial_load": 0,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561969326",
+          "offset": 1610496686,
+          "row": 95895951,
+          "initial_load": 2,
+          "settled_load": 1,
+          "payload": 2,
+          "initial_charge_thirds": -3,
+          "settled_charge_thirds": -3
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561969323",
+          "offset": 1610496683,
+          "row": 95895948,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561969320",
+          "offset": 1610496680,
+          "row": 95895945,
+          "initial_load": 0,
+          "settled_load": 0,
+          "payload": 0,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561969322",
+          "offset": 1610496682,
+          "row": 95895947,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 0,
+          "settled_charge_thirds": 0
+        },
+        {
+          "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357561969364",
+          "offset": 1610496724,
+          "row": 95895989,
+          "initial_load": 1,
+          "settled_load": 1,
+          "payload": 1,
+          "initial_charge_thirds": 1,
+          "settled_charge_thirds": 1
+        }
+      ],
+      "original_birth_and_booking": {
+        "component_id": 79044831490036,
+        "class_id": 5,
+        "source_offset": 1610496681,
+        "partner_offset": 1610496686,
+        "receiver_offset": 1610496683,
+        "source_row": 95895946,
+        "partner_row": 95895951,
+        "receiver_row": 95895948,
+        "formation_rank": 4,
+        "source_seam_slot": 0,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "chart": 30,
+        "trial": 77,
+        "active_axis": "Z",
+        "partner_axis": "X",
+        "raw_active": 0,
+        "raw_partner": 0,
+        "corrected_active": 1,
+        "corrected_partner": 1,
+        "incoming_byte": 17,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": 0,
+        "booked_returned_thirds": 0,
+        "receiver_outward_thirds": 0,
+        "receiver_returned_thirds": 0,
+        "first_primary_flux_thirds": 0,
+        "second_primary_flux_thirds": 0,
+        "first_initial_charge_thirds": 0,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": -3,
+        "second_settled_charge_thirds": -3,
+        "first_slot": 0,
+        "second_slot": 2,
+        "source_mouth": 8,
+        "receiver_mouth": 10,
+        "partner_mouth": 1,
+        "source_birth_mouth": 2
+      },
+      "original_electric_stock": "upper_neutral",
+      "historical_terminal_z": "upper",
+      "archived_booked_gate": {
+        "first_row": 95895946,
+        "first_slot": 1,
+        "first_port": 8,
+        "second_row": 95895948,
+        "second_slot": 0,
+        "second_port": 10
+      },
+      "commissioned_second_gate": {
+        "first_row": 95895948,
+        "first_slot": 2,
+        "first_port": 1,
+        "second_row": 95895945,
+        "second_slot": 1,
+        "second_port": 2
+      },
+      "commissioned_first_probe": {
+        "first_row": 95895948,
+        "first_slot": 1,
+        "first_port": 3,
+        "second_row": 95895947,
+        "second_slot": 1,
+        "second_port": 0
+      },
+      "commissioned_second_probe": {
+        "first_row": 95895945,
+        "first_slot": 0,
+        "first_port": 0,
+        "second_row": 95895989,
+        "second_slot": 2,
+        "second_port": 3
+      },
+      "condition_probability": "1/2",
+      "calibration": "Sharp birth flux selects this weak word. Both collar coin values give the same route."
+    }
+  ],
+  "panels": {
+    "upper_neutral": {
+      "two_exchanges": {
+        "forward_outward_thirds": [
+          0,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          0,
+          0
+        ],
+        "final_loads": [
+          0,
+          0,
+          1
+        ],
+        "final_charges_thirds": [
+          0,
+          0,
+          0
+        ],
+        "strict_probe_probability": [
+          "1",
+          "0"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "park_at_source": {
+        "forward_outward_thirds": [
+          0,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          0,
+          0
+        ],
+        "final_loads": [
+          1,
+          0,
+          0
+        ],
+        "final_charges_thirds": [
+          0,
+          0,
+          0
+        ],
+        "strict_probe_probability": [
+          "1",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "park_at_first_receiver": {
+        "forward_outward_thirds": [
+          0,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          0,
+          0
+        ],
+        "final_loads": [
+          0,
+          1,
+          0
+        ],
+        "final_charges_thirds": [
+          0,
+          0,
+          0
+        ],
+        "strict_probe_probability": [
+          "0",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "first_gate_ordinary": {
+        "forward_outward_thirds": [
+          0,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          0,
+          0
+        ],
+        "final_loads": [
+          1,
+          0,
+          0
+        ],
+        "final_charges_thirds": [
+          0,
+          0,
+          0
+        ],
+        "strict_probe_probability": [
+          "1",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "second_gate_ordinary": {
+        "forward_outward_thirds": [
+          0,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          0,
+          0
+        ],
+        "final_loads": [
+          0,
+          1,
+          0
+        ],
+        "final_charges_thirds": [
+          0,
+          0,
+          0
+        ],
+        "strict_probe_probability": [
+          "0",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "both_withheld": {
+        "forward_outward_thirds": [
+          0,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          0,
+          0
+        ],
+        "final_loads": [
+          1,
+          0,
+          0
+        ],
+        "final_charges_thirds": [
+          0,
+          0,
+          0
+        ],
+        "strict_probe_probability": [
+          "1",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      }
+    },
+    "lower_negative": {
+      "two_exchanges": {
+        "forward_outward_thirds": [
+          3,
+          3
+        ],
+        "reciprocal_outward_thirds": [
+          -3,
+          -3
+        ],
+        "final_loads": [
+          0,
+          0,
+          1
+        ],
+        "final_charges_thirds": [
+          0,
+          0,
+          -3
+        ],
+        "strict_probe_probability": [
+          "1",
+          "0"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "park_at_source": {
+        "forward_outward_thirds": [
+          0,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          0,
+          0
+        ],
+        "final_loads": [
+          1,
+          0,
+          0
+        ],
+        "final_charges_thirds": [
+          -3,
+          0,
+          0
+        ],
+        "strict_probe_probability": [
+          "1",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "park_at_first_receiver": {
+        "forward_outward_thirds": [
+          3,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          -3,
+          0
+        ],
+        "final_loads": [
+          0,
+          1,
+          0
+        ],
+        "final_charges_thirds": [
+          0,
+          -3,
+          0
+        ],
+        "strict_probe_probability": [
+          "0",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "first_gate_ordinary": {
+        "forward_outward_thirds": [
+          0,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          0,
+          0
+        ],
+        "final_loads": [
+          1,
+          0,
+          0
+        ],
+        "final_charges_thirds": [
+          -3,
+          0,
+          0
+        ],
+        "strict_probe_probability": [
+          "1",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "second_gate_ordinary": {
+        "forward_outward_thirds": [
+          3,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          -3,
+          0
+        ],
+        "final_loads": [
+          0,
+          1,
+          0
+        ],
+        "final_charges_thirds": [
+          0,
+          -3,
+          0
+        ],
+        "strict_probe_probability": [
+          "0",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      },
+      "both_withheld": {
+        "forward_outward_thirds": [
+          0,
+          0
+        ],
+        "reciprocal_outward_thirds": [
+          0,
+          0
+        ],
+        "final_loads": [
+          1,
+          0,
+          0
+        ],
+        "final_charges_thirds": [
+          -3,
+          0,
+          0
+        ],
+        "strict_probe_probability": [
+          "1",
+          "1"
+        ],
+        "returned_loads": [
+          1,
+          0,
+          0
+        ],
+        "returned_outward_thirds": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "inference": "On this controlled aperture a genuinely vacant terminal gives a strict double-probe collar with probability one. An arrived weak single gives zero on that same probe. A remote origin report with local vacancy or an ordinary quiet service predicts the vacant outcome. The charged branch additionally changes both route fields and their reciprocal copies. The neutral branch gives zero route current both when parked and when carried. The intervention identifies local occupancy, sharp charge and route custody. The commissioned second swap and probes are new acquisitions in the finite replay. Scalar matter with the same internal charges, alternative lepton flavours and other preparations implementing the same stock and operations remain tied on these readers."
+}

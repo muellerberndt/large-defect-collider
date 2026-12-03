@@ -1,3 +1,4 @@
+import {showLeadRanking} from './LSS/lead-ranking.js';
 import {element,mountHeader} from './LSS/player-shell.js';
 import {mountDiscoverySelector} from './LSS/discovery-select.js';
 import {discoveryRun,cutRoot} from './LSS/discovery-source.js';
@@ -68,6 +69,7 @@ function show(row,study,s){
     'two-face-field':'LSS/data/excitations/level202-r7904-two-face-field.json',
   };
   for(const receipt of study.receipts){
+    if(receipt.run && receipt.run!==run)continue;
     evidence.append(pageLink(receipt.label,new URL(cutReceipts[receipt.href] || receipt.href,import.meta.url).href));
   }
   cell.append(evidence);
@@ -94,4 +96,7 @@ excitationSurvey().then(({survey:s,roster})=>{
   document.getElementById('receiver-total').textContent=number.format(s.totals.deliveries);
   document.getElementById('source-state').textContent='Radius '+number.format(Number(run.split('-r')[1]))+' · signed native source verified';
   render();
-}).catch(err=>{document.getElementById('source-state').textContent=err.message;});
+  showLeadRanking(run,s,roster,rows).then(render).catch(err=>{
+    document.querySelector('[data-ranking-status]').textContent=err.message;
+  });
+}).catch(err=>{document.getElementById('source-state').textContent=err.message;document.querySelector('[data-ranking-status]').textContent=err.message;});

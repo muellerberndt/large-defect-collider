@@ -1,0 +1,3377 @@
+{
+  "release": "20261203-electric-seams-v1",
+  "run": "level202-r7904",
+  "schema": "ldc.field-response-panel.v1",
+  "component_id": 79044096602096,
+  "native_manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+  "excitation_index_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+  "field_reader_sha256": "6ce1b645705dfc526f1aaf113cae019658b14aa7c821b0f57c1e810334f434c6",
+  "kernel_sha256": "a97684394bbe65fb823c06918fdea557d027bb166f1c154e94cc59d5195fd1a0",
+  "method": "Start at the signed lower-Z specimen’s alternating-birth face. Cross reciprocal seams to depth three, admitting a face only when every primary electric value is recorded oppositely and every owner is in the reporting core. A refused seam stays unavailable. Each aperture enrolls all accepted faces within its stated depth.",
+  "preparation": "Prepare all selected stocks vacant with zero electric baseline and zero magnetic face fields. Add one positive e/3 around the oriented birth face. Ordinary material service on each enrolled seam preserves the vacancies. Reset for a negative launch, field-off arm and swapped source/meter. A separate active background plus pulse and active background-only arm start from the measured primary electric changes. Their difference tests whether the pulse transfers on both backgrounds.",
+  "controls": "Each face electrode is read from both addressed endpoints. Direct launch gives six units of circulation at the source at tick zero. A loop launched on the disjoint meter face calibrates that meter and tests source/meter reciprocity. The withheld-step arm parks the field. The independent face-matrix recurrence checks every signed seam at every tick. The inverse-step sequence restores all vacuum-arm link and face readings.",
+  "prediction": "Commission each setting on the same aperture, electric loop, zero initial magnetic field and step h. Static parks the electric edges. One-step-calibrated diffusion repeats E→(I−h²CCᵀ)E. Reversible propagation retains the preceding step in E_next=(2I−h²CCᵀ)E−E_previous. The latter two predict identical readings at the first update. C is the oriented seam-by-face incidence matrix.",
+  "endpoint": "At dimensionless T=1 compare the signed birth-face circulation and, when present, the smallest-address depth-two enrolled face with no stations shared with the source. Exact agreement on the full available meter vector earns one within-setting match. All nine settings, source reversals and background pairs belong to one field-response experiment.",
+  "units": "Electric readings in thirds of e. The clock is a dimensionless integration parameter.",
+  "chart": {
+    "native_array_sha256": {
+      "keys.u64": "7a376925a8e98be2a0040f5eb4d72857b5b9478c79c51f7ceb95f17163bb26ea",
+      "neighbors.u32": "51b24258b51baea9f8a2e44f865edda062a5afcb1b9248e3c4a25ef59f705d32",
+      "reverse.u8": "23a6996aad953b8dfdef24a78135a4992f1c01639afe548077f387c0acaa1432",
+      "ports.u8": "875401eb7e66e01c1860f7ddba03a4fee3e9e6e16572db42f4bab590355d3afd",
+      "core-mask.u8": "8c8eef54ff1cb05009fd460ea4a89a3ebe7f5e86e9ac52df57de6445eaf708b6",
+      "rows.u8": "d37f8f258e8775300e87bc6a7cb09c6c1f760f27b807781aa3e7bf3e1c6ee270",
+      "electric.i8": "9e51a4802697cf7e60c8750663a84fcc2a8c2ae604e489609bfa94d2c5ec4278"
+    },
+    "examined_incomplete_face_ids": [
+      4096602099,
+      4096602350,
+      4096602352,
+      4096602364,
+      4096603454,
+      4096603468,
+      4096603682,
+      4096603684,
+      4096603696,
+      4096603984,
+      4096603996
+    ],
+    "owners": [
+      {
+        "row": 1686866,
+        "offset": 1365534032,
+        "core": 1,
+        "neighbors": [
+          1686994,
+          1686869,
+          1687394
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          18,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686867,
+        "offset": 1365534033,
+        "core": 1,
+        "neighbors": [
+          1686878,
+          1686869,
+          1686996
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          1,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686868,
+        "offset": 1365534034,
+        "core": 1,
+        "neighbors": [
+          1687395,
+          1686869,
+          1686880
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          4,
+          4,
+          4
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686869,
+        "offset": 1365534035,
+        "core": 1,
+        "neighbors": [
+          1686867,
+          1686868,
+          1686866
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          5,
+          1,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686871,
+        "offset": 1365534037,
+        "core": 1,
+        "neighbors": [
+          1686879,
+          1686873,
+          1686904
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          5,
+          5,
+          9
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686872,
+        "offset": 1365534038,
+        "core": 1,
+        "neighbors": [
+          1687003,
+          1686873,
+          1686878
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          53,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          -128,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686873,
+        "offset": 1365534039,
+        "core": 1,
+        "neighbors": [
+          1686871,
+          1686872,
+          1686870
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686874,
+        "offset": 1365534040,
+        "core": 1,
+        "neighbors": [
+          1687398,
+          1686877,
+          1686898
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          5,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686875,
+        "offset": 1365534041,
+        "core": 1,
+        "neighbors": [
+          1686880,
+          1686877,
+          1687400
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          4,
+          4,
+          0
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686876,
+        "offset": 1365534042,
+        "core": 1,
+        "neighbors": [
+          1686899,
+          1686877,
+          1686879
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          9,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686877,
+        "offset": 1365534043,
+        "core": 1,
+        "neighbors": [
+          1686875,
+          1686876,
+          1686874
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          1,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686878,
+        "offset": 1365534044,
+        "core": 1,
+        "neighbors": [
+          1686872,
+          1686881,
+          1686867
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          4,
+          4,
+          4
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686879,
+        "offset": 1365534045,
+        "core": 1,
+        "neighbors": [
+          1686876,
+          1686881,
+          1686871
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686880,
+        "offset": 1365534046,
+        "core": 1,
+        "neighbors": [
+          1686868,
+          1686881,
+          1686875
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          1,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686881,
+        "offset": 1365534047,
+        "core": 1,
+        "neighbors": [
+          1686879,
+          1686880,
+          1686878
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          5,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686946,
+        "offset": 1365534112,
+        "core": 1,
+        "neighbors": [
+          1687314,
+          1686949,
+          1686994
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          24,
+          4,
+          0
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686947,
+        "offset": 1365534113,
+        "core": 1,
+        "neighbors": [
+          1686958,
+          1686949,
+          1687316
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          1,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686948,
+        "offset": 1365534114,
+        "core": 1,
+        "neighbors": [
+          1686995,
+          1686949,
+          1686960
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686949,
+        "offset": 1365534115,
+        "core": 1,
+        "neighbors": [
+          1686947,
+          1686948,
+          1686946
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          5,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686952,
+        "offset": 1365534118,
+        "core": 1,
+        "neighbors": [
+          1687323,
+          1686953,
+          1686958
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          5,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686954,
+        "offset": 1365534120,
+        "core": 1,
+        "neighbors": [
+          1686998,
+          1686957,
+          1686966
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686955,
+        "offset": 1365534121,
+        "core": 1,
+        "neighbors": [
+          1686960,
+          1686957,
+          1687000
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          4,
+          4,
+          4
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686957,
+        "offset": 1365534123,
+        "core": 1,
+        "neighbors": [
+          1686955,
+          1686956,
+          1686954
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          1,
+          9,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686958,
+        "offset": 1365534124,
+        "core": 1,
+        "neighbors": [
+          1686952,
+          1686961,
+          1686947
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          4,
+          4,
+          4
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686960,
+        "offset": 1365534126,
+        "core": 1,
+        "neighbors": [
+          1686948,
+          1686961,
+          1686955
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          5,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686961,
+        "offset": 1365534127,
+        "core": 1,
+        "neighbors": [
+          1686959,
+          1686960,
+          1686958
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          53,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          -128,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686994,
+        "offset": 1365534160,
+        "core": 1,
+        "neighbors": [
+          1686946,
+          1686997,
+          1686866
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          0,
+          0,
+          24
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686995,
+        "offset": 1365534161,
+        "core": 1,
+        "neighbors": [
+          1687006,
+          1686997,
+          1686948
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          9,
+          1,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686996,
+        "offset": 1365534162,
+        "core": 1,
+        "neighbors": [
+          1686867,
+          1686997,
+          1687008
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          5,
+          1,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686997,
+        "offset": 1365534163,
+        "core": 1,
+        "neighbors": [
+          1686995,
+          1686996,
+          1686994
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          4,
+          4,
+          0
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686998,
+        "offset": 1365534164,
+        "core": 1,
+        "neighbors": [
+          1687030,
+          1687001,
+          1686954
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          1,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1686999,
+        "offset": 1365534165,
+        "core": 1,
+        "neighbors": [
+          1687007,
+          1687001,
+          1687032
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          4,
+          4,
+          4
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687000,
+        "offset": 1365534166,
+        "core": 1,
+        "neighbors": [
+          1686955,
+          1687001,
+          1687006
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          1,
+          5,
+          9
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687001,
+        "offset": 1365534167,
+        "core": 1,
+        "neighbors": [
+          1686999,
+          1687000,
+          1686998
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          1,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687003,
+        "offset": 1365534169,
+        "core": 1,
+        "neighbors": [
+          1687008,
+          1687005,
+          1686872
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          5,
+          5,
+          53
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          -128
+        ]
+      },
+      {
+        "row": 1687004,
+        "offset": 1365534170,
+        "core": 1,
+        "neighbors": [
+          1687027,
+          1687005,
+          1687007
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687005,
+        "offset": 1365534171,
+        "core": 1,
+        "neighbors": [
+          1687003,
+          1687004,
+          1687002
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687006,
+        "offset": 1365534172,
+        "core": 1,
+        "neighbors": [
+          1687000,
+          1687009,
+          1686995
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          6,
+          6,
+          6
+        ],
+        "settled_load": 2,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687007,
+        "offset": 1365534173,
+        "core": 1,
+        "neighbors": [
+          1687004,
+          1687009,
+          1686999
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          5,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687008,
+        "offset": 1365534174,
+        "core": 1,
+        "neighbors": [
+          1686996,
+          1687009,
+          1687003
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687009,
+        "offset": 1365534175,
+        "core": 1,
+        "neighbors": [
+          1687007,
+          1687008,
+          1687006
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          5,
+          5,
+          9
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687314,
+        "offset": 1365534480,
+        "core": 1,
+        "neighbors": [
+          1687490,
+          1687317,
+          1686946
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          5,
+          5,
+          18
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687315,
+        "offset": 1365534481,
+        "core": 1,
+        "neighbors": [
+          1687326,
+          1687317,
+          1687492
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687316,
+        "offset": 1365534482,
+        "core": 1,
+        "neighbors": [
+          1686947,
+          1687317,
+          1687328
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687317,
+        "offset": 1365534483,
+        "core": 1,
+        "neighbors": [
+          1687315,
+          1687316,
+          1687314
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687319,
+        "offset": 1365534485,
+        "core": 1,
+        "neighbors": [
+          1687327,
+          1687321,
+          1687352
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687320,
+        "offset": 1365534486,
+        "core": 1,
+        "neighbors": [
+          1687499,
+          1687321,
+          1687326
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687321,
+        "offset": 1365534487,
+        "core": 1,
+        "neighbors": [
+          1687319,
+          1687320,
+          1687318
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687323,
+        "offset": 1365534489,
+        "core": 1,
+        "neighbors": [
+          1687328,
+          1687325,
+          1686952
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687326,
+        "offset": 1365534492,
+        "core": 1,
+        "neighbors": [
+          1687320,
+          1687329,
+          1687315
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          5,
+          1,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687327,
+        "offset": 1365534493,
+        "core": 1,
+        "neighbors": [
+          1687324,
+          1687329,
+          1687319
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          53,
+          1,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          -128,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687328,
+        "offset": 1365534494,
+        "core": 1,
+        "neighbors": [
+          1687316,
+          1687329,
+          1687323
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          5,
+          1,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687329,
+        "offset": 1365534495,
+        "core": 1,
+        "neighbors": [
+          1687327,
+          1687328,
+          1687326
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          4,
+          4,
+          4
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687394,
+        "offset": 1365534560,
+        "core": 1,
+        "neighbors": [
+          1686866,
+          1687397,
+          1687490
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          5,
+          4,
+          24
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "row": 1687395,
+        "offset": 1365534561,
+        "core": 1,
+        "neighbors": [
+          1687406,
+          1687397,
+          1686868
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          5,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687396,
+        "offset": 1365534562,
+        "core": 1,
+        "neighbors": [
+          1687491,
+          1687397,
+          1687408
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          1,
+          10,
+          3
+        ],
+        "gateways": [
+          6,
+          54,
+          6
+        ],
+        "settled_load": 2,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          -128,
+          0
+        ]
+      },
+      {
+        "row": 1687397,
+        "offset": 1365534563,
+        "core": 1,
+        "neighbors": [
+          1687395,
+          1687396,
+          1687394
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          5,
+          57,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          -128,
+          0
+        ]
+      },
+      {
+        "row": 1687398,
+        "offset": 1365534564,
+        "core": 1,
+        "neighbors": [
+          1687418,
+          1687401,
+          1686874
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          49,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          -128,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687400,
+        "offset": 1365534566,
+        "core": 1,
+        "neighbors": [
+          1686875,
+          1687401,
+          1687406
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          0,
+          4,
+          4
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687401,
+        "offset": 1365534567,
+        "core": 1,
+        "neighbors": [
+          1687399,
+          1687400,
+          1687398
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          5,
+          1,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687403,
+        "offset": 1365534569,
+        "core": 1,
+        "neighbors": [
+          1687408,
+          1687405,
+          1687496
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          5,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687406,
+        "offset": 1365534572,
+        "core": 1,
+        "neighbors": [
+          1687400,
+          1687409,
+          1687395
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          1,
+          53,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          -128,
+          0
+        ]
+      },
+      {
+        "row": 1687408,
+        "offset": 1365534574,
+        "core": 1,
+        "neighbors": [
+          1687396,
+          1687409,
+          1687403
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          9,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687490,
+        "offset": 1365534656,
+        "core": 1,
+        "neighbors": [
+          1687394,
+          1687493,
+          1687314
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          18,
+          6,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687491,
+        "offset": 1365534657,
+        "core": 1,
+        "neighbors": [
+          1687502,
+          1687493,
+          1687396
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          1,
+          5,
+          9
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687492,
+        "offset": 1365534658,
+        "core": 1,
+        "neighbors": [
+          1687315,
+          1687493,
+          1687504
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          0,
+          2,
+          8
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687493,
+        "offset": 1365534659,
+        "core": 1,
+        "neighbors": [
+          1687491,
+          1687492,
+          1687490
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          5,
+          5,
+          9
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 1,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687496,
+        "offset": 1365534662,
+        "core": 1,
+        "neighbors": [
+          1687403,
+          1687497,
+          1687502
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          4,
+          48,
+          0
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          -128,
+          0
+        ]
+      },
+      {
+        "row": 1687499,
+        "offset": 1365534665,
+        "core": 1,
+        "neighbors": [
+          1687504,
+          1687501,
+          1687320
+        ],
+        "reverse": [
+          2,
+          0,
+          0
+        ],
+        "material_ports": [
+          2,
+          8,
+          0
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687502,
+        "offset": 1365534668,
+        "core": 1,
+        "neighbors": [
+          1687496,
+          1687505,
+          1687491
+        ],
+        "reverse": [
+          2,
+          2,
+          0
+        ],
+        "material_ports": [
+          3,
+          1,
+          10
+        ],
+        "gateways": [
+          0,
+          4,
+          4
+        ],
+        "settled_load": 0,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687504,
+        "offset": 1365534670,
+        "core": 1,
+        "neighbors": [
+          1687492,
+          1687505,
+          1687499
+        ],
+        "reverse": [
+          2,
+          1,
+          0
+        ],
+        "material_ports": [
+          10,
+          3,
+          1
+        ],
+        "gateways": [
+          5,
+          5,
+          5
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": -3,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "row": 1687505,
+        "offset": 1365534671,
+        "core": 1,
+        "neighbors": [
+          1687503,
+          1687504,
+          1687502
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ],
+        "material_ports": [
+          8,
+          0,
+          2
+        ],
+        "gateways": [
+          5,
+          5,
+          1
+        ],
+        "settled_load": 1,
+        "settled_charge_thirds": 0,
+        "primary_thirds": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "faces": [
+      {
+        "id": 4096602096,
+        "depth": 0,
+        "path": [
+          [
+            1686866,
+            0
+          ],
+          [
+            1686994,
+            0
+          ],
+          [
+            1686946,
+            0
+          ],
+          [
+            1687314,
+            0
+          ],
+          [
+            1687490,
+            0
+          ],
+          [
+            1687394,
+            0
+          ]
+        ]
+      },
+      {
+        "id": 4096602097,
+        "depth": 1,
+        "path": [
+          [
+            1686866,
+            1
+          ],
+          [
+            1686869,
+            0
+          ],
+          [
+            1686867,
+            2
+          ],
+          [
+            1686996,
+            1
+          ],
+          [
+            1686997,
+            2
+          ],
+          [
+            1686994,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602098,
+        "depth": 1,
+        "path": [
+          [
+            1686866,
+            2
+          ],
+          [
+            1687394,
+            1
+          ],
+          [
+            1687397,
+            0
+          ],
+          [
+            1687395,
+            2
+          ],
+          [
+            1686868,
+            1
+          ],
+          [
+            1686869,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602337,
+        "depth": 1,
+        "path": [
+          [
+            1686946,
+            1
+          ],
+          [
+            1686949,
+            0
+          ],
+          [
+            1686947,
+            2
+          ],
+          [
+            1687316,
+            1
+          ],
+          [
+            1687317,
+            2
+          ],
+          [
+            1687314,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602338,
+        "depth": 1,
+        "path": [
+          [
+            1686946,
+            2
+          ],
+          [
+            1686994,
+            1
+          ],
+          [
+            1686997,
+            0
+          ],
+          [
+            1686995,
+            2
+          ],
+          [
+            1686948,
+            1
+          ],
+          [
+            1686949,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096603441,
+        "depth": 1,
+        "path": [
+          [
+            1687314,
+            1
+          ],
+          [
+            1687317,
+            0
+          ],
+          [
+            1687315,
+            2
+          ],
+          [
+            1687492,
+            1
+          ],
+          [
+            1687493,
+            2
+          ],
+          [
+            1687490,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602100,
+        "depth": 2,
+        "path": [
+          [
+            1686867,
+            1
+          ],
+          [
+            1686869,
+            1
+          ],
+          [
+            1686868,
+            2
+          ],
+          [
+            1686880,
+            1
+          ],
+          [
+            1686881,
+            2
+          ],
+          [
+            1686878,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602102,
+        "depth": 2,
+        "path": [
+          [
+            1686868,
+            0
+          ],
+          [
+            1687395,
+            0
+          ],
+          [
+            1687406,
+            0
+          ],
+          [
+            1687400,
+            0
+          ],
+          [
+            1686875,
+            0
+          ],
+          [
+            1686880,
+            0
+          ]
+        ]
+      },
+      {
+        "id": 4096602339,
+        "depth": 2,
+        "path": [
+          [
+            1686947,
+            0
+          ],
+          [
+            1686958,
+            0
+          ],
+          [
+            1686952,
+            0
+          ],
+          [
+            1687323,
+            0
+          ],
+          [
+            1687328,
+            0
+          ],
+          [
+            1687316,
+            0
+          ]
+        ]
+      },
+      {
+        "id": 4096602340,
+        "depth": 2,
+        "path": [
+          [
+            1686947,
+            1
+          ],
+          [
+            1686949,
+            1
+          ],
+          [
+            1686948,
+            2
+          ],
+          [
+            1686960,
+            1
+          ],
+          [
+            1686961,
+            2
+          ],
+          [
+            1686958,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602342,
+        "depth": 2,
+        "path": [
+          [
+            1686948,
+            0
+          ],
+          [
+            1686995,
+            0
+          ],
+          [
+            1687006,
+            0
+          ],
+          [
+            1687000,
+            0
+          ],
+          [
+            1686955,
+            0
+          ],
+          [
+            1686960,
+            0
+          ]
+        ]
+      },
+      {
+        "id": 4096602484,
+        "depth": 2,
+        "path": [
+          [
+            1686995,
+            1
+          ],
+          [
+            1686997,
+            1
+          ],
+          [
+            1686996,
+            2
+          ],
+          [
+            1687008,
+            1
+          ],
+          [
+            1687009,
+            2
+          ],
+          [
+            1687006,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096603443,
+        "depth": 2,
+        "path": [
+          [
+            1687315,
+            0
+          ],
+          [
+            1687326,
+            0
+          ],
+          [
+            1687320,
+            0
+          ],
+          [
+            1687499,
+            0
+          ],
+          [
+            1687504,
+            0
+          ],
+          [
+            1687492,
+            0
+          ]
+        ]
+      },
+      {
+        "id": 4096603444,
+        "depth": 2,
+        "path": [
+          [
+            1687315,
+            1
+          ],
+          [
+            1687317,
+            1
+          ],
+          [
+            1687316,
+            2
+          ],
+          [
+            1687328,
+            1
+          ],
+          [
+            1687329,
+            2
+          ],
+          [
+            1687326,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096603972,
+        "depth": 2,
+        "path": [
+          [
+            1687491,
+            1
+          ],
+          [
+            1687493,
+            1
+          ],
+          [
+            1687492,
+            2
+          ],
+          [
+            1687504,
+            1
+          ],
+          [
+            1687505,
+            2
+          ],
+          [
+            1687502,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602112,
+        "depth": 3,
+        "path": [
+          [
+            1686871,
+            1
+          ],
+          [
+            1686873,
+            1
+          ],
+          [
+            1686872,
+            2
+          ],
+          [
+            1686878,
+            1
+          ],
+          [
+            1686881,
+            0
+          ],
+          [
+            1686879,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602121,
+        "depth": 3,
+        "path": [
+          [
+            1686874,
+            1
+          ],
+          [
+            1686877,
+            0
+          ],
+          [
+            1686875,
+            2
+          ],
+          [
+            1687400,
+            1
+          ],
+          [
+            1687401,
+            2
+          ],
+          [
+            1687398,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602124,
+        "depth": 3,
+        "path": [
+          [
+            1686875,
+            1
+          ],
+          [
+            1686877,
+            1
+          ],
+          [
+            1686876,
+            2
+          ],
+          [
+            1686879,
+            1
+          ],
+          [
+            1686881,
+            1
+          ],
+          [
+            1686880,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602361,
+        "depth": 3,
+        "path": [
+          [
+            1686954,
+            1
+          ],
+          [
+            1686957,
+            0
+          ],
+          [
+            1686955,
+            2
+          ],
+          [
+            1687000,
+            1
+          ],
+          [
+            1687001,
+            2
+          ],
+          [
+            1686998,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602496,
+        "depth": 3,
+        "path": [
+          [
+            1686999,
+            1
+          ],
+          [
+            1687001,
+            1
+          ],
+          [
+            1687000,
+            2
+          ],
+          [
+            1687006,
+            1
+          ],
+          [
+            1687009,
+            0
+          ],
+          [
+            1687007,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096602508,
+        "depth": 3,
+        "path": [
+          [
+            1687003,
+            1
+          ],
+          [
+            1687005,
+            1
+          ],
+          [
+            1687004,
+            2
+          ],
+          [
+            1687007,
+            1
+          ],
+          [
+            1687009,
+            1
+          ],
+          [
+            1687008,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096603456,
+        "depth": 3,
+        "path": [
+          [
+            1687319,
+            1
+          ],
+          [
+            1687321,
+            1
+          ],
+          [
+            1687320,
+            2
+          ],
+          [
+            1687326,
+            1
+          ],
+          [
+            1687329,
+            0
+          ],
+          [
+            1687327,
+            2
+          ]
+        ]
+      },
+      {
+        "id": 4096603686,
+        "depth": 3,
+        "path": [
+          [
+            1687396,
+            0
+          ],
+          [
+            1687491,
+            0
+          ],
+          [
+            1687502,
+            0
+          ],
+          [
+            1687496,
+            0
+          ],
+          [
+            1687403,
+            0
+          ],
+          [
+            1687408,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "apertures": [
+    {
+      "max_admitted_face_distance": 1,
+      "enrolled_faces": 6,
+      "enrolled_seams": 27,
+      "participating_stations": 22,
+      "calibration_source_circulation_thirds": 6,
+      "remote_meter_face_id": null,
+      "settings": [
+        {
+          "step": "1/3",
+          "held_out_tick": 3,
+          "held_out_field_time": "1",
+          "meters": [
+            4096602096
+          ],
+          "readings_thirds": {
+            "observed": [
+              "-485/81"
+            ],
+            "reversible": [
+              "-485/81"
+            ],
+            "diffusion": [
+              "26/81"
+            ],
+            "static": [
+              "6"
+            ]
+          },
+          "exact_model_matches": {
+            "reversible": 1,
+            "diffusion": 0,
+            "static": 0
+          },
+          "first_remote_curl_if_booked": null
+        },
+        {
+          "step": "1/6",
+          "held_out_tick": 6,
+          "held_out_field_time": "1",
+          "meters": [
+            4096602096
+          ],
+          "readings_thirds": {
+            "observed": [
+              "-5873911591/1088391168"
+            ],
+            "reversible": [
+              "-5873911591/1088391168"
+            ],
+            "diffusion": [
+              "1959480815/1088391168"
+            ],
+            "static": [
+              "6"
+            ]
+          },
+          "exact_model_matches": {
+            "reversible": 1,
+            "diffusion": 0,
+            "static": 0
+          },
+          "first_remote_curl_if_booked": null
+        },
+        {
+          "step": "1/12",
+          "held_out_tick": 12,
+          "held_out_field_time": "1",
+          "meters": [
+            4096602096
+          ],
+          "readings_thirds": {
+            "observed": [
+              "-202127252095541144042882891/39748423601695422066720768"
+            ],
+            "reversible": [
+              "-202127252095541144042882891/39748423601695422066720768"
+            ],
+            "diffusion": [
+              "134580665252319737042479645/39748423601695422066720768"
+            ],
+            "static": [
+              "6"
+            ]
+          },
+          "exact_model_matches": {
+            "reversible": 1,
+            "diffusion": 0,
+            "static": 0
+          },
+          "first_remote_curl_if_booked": null
+        }
+      ]
+    },
+    {
+      "max_admitted_face_distance": 2,
+      "enrolled_faces": 15,
+      "enrolled_seams": 61,
+      "participating_stations": 47,
+      "calibration_source_circulation_thirds": 6,
+      "remote_meter_face_id": 4096602100,
+      "settings": [
+        {
+          "step": "1/3",
+          "held_out_tick": 3,
+          "held_out_field_time": "1",
+          "meters": [
+            4096602096,
+            4096602100
+          ],
+          "readings_thirds": {
+            "observed": [
+              "-1462/243",
+              "107/729"
+            ],
+            "reversible": [
+              "-1462/243",
+              "107/729"
+            ],
+            "diffusion": [
+              "71/243",
+              "17/729"
+            ],
+            "static": [
+              "6",
+              "0"
+            ]
+          },
+          "exact_model_matches": {
+            "reversible": 1,
+            "diffusion": 0,
+            "static": 0
+          },
+          "first_remote_curl_if_booked": {
+            "tick": 1,
+            "contrast_thirds": "-2/9"
+          }
+        },
+        {
+          "step": "1/6",
+          "held_out_tick": 6,
+          "held_out_field_time": "1",
+          "meters": [
+            4096602096,
+            4096602100
+          ],
+          "readings_thirds": {
+            "observed": [
+              "-1475280235/272097792",
+              "2286637/2176782336"
+            ],
+            "reversible": [
+              "-1475280235/272097792",
+              "2286637/2176782336"
+            ],
+            "diffusion": [
+              "977004619/544195584",
+              "-194002139/2176782336"
+            ],
+            "static": [
+              "6",
+              "0"
+            ]
+          },
+          "exact_model_matches": {
+            "reversible": 1,
+            "diffusion": 0,
+            "static": 0
+          },
+          "first_remote_curl_if_booked": {
+            "tick": 1,
+            "contrast_thirds": "-1/18"
+          }
+        },
+        {
+          "step": "1/12",
+          "held_out_tick": 12,
+          "held_out_field_time": "1",
+          "meters": [
+            4096602096,
+            4096602100
+          ],
+          "readings_thirds": {
+            "observed": [
+              "-202988673543206090555087861/39748423601695422066720768",
+              "-104056973779482561587573/2208245755649745670373376"
+            ],
+            "reversible": [
+              "-202988673543206090555087861/39748423601695422066720768",
+              "-104056973779482561587573/2208245755649745670373376"
+            ],
+            "diffusion": [
+              "134539695874098519783185131/39748423601695422066720768",
+              "-193698055856246813748889/2208245755649745670373376"
+            ],
+            "static": [
+              "6",
+              "0"
+            ]
+          },
+          "exact_model_matches": {
+            "reversible": 1,
+            "diffusion": 0,
+            "static": 0
+          },
+          "first_remote_curl_if_booked": {
+            "tick": 1,
+            "contrast_thirds": "-1/72"
+          }
+        }
+      ]
+    },
+    {
+      "max_admitted_face_distance": 3,
+      "enrolled_faces": 23,
+      "enrolled_seams": 94,
+      "participating_stations": 72,
+      "calibration_source_circulation_thirds": 6,
+      "remote_meter_face_id": 4096602100,
+      "settings": [
+        {
+          "step": "1/3",
+          "held_out_tick": 3,
+          "held_out_field_time": "1",
+          "meters": [
+            4096602096,
+            4096602100
+          ],
+          "readings_thirds": {
+            "observed": [
+              "-1462/243",
+              "34/243"
+            ],
+            "reversible": [
+              "-1462/243",
+              "34/243"
+            ],
+            "diffusion": [
+              "71/243",
+              "4/243"
+            ],
+            "static": [
+              "6",
+              "0"
+            ]
+          },
+          "exact_model_matches": {
+            "reversible": 1,
+            "diffusion": 0,
+            "static": 0
+          },
+          "first_remote_curl_if_booked": {
+            "tick": 1,
+            "contrast_thirds": "-2/9"
+          }
+        },
+        {
+          "step": "1/6",
+          "held_out_tick": 6,
+          "held_out_field_time": "1",
+          "meters": [
+            4096602096,
+            4096602100
+          ],
+          "readings_thirds": {
+            "observed": [
+              "-327840433/60466176",
+              "-10584061/2176782336"
+            ],
+            "reversible": [
+              "-327840433/60466176",
+              "-10584061/2176782336"
+            ],
+            "diffusion": [
+              "54277939/30233088",
+              "-196583137/2176782336"
+            ],
+            "static": [
+              "6",
+              "0"
+            ]
+          },
+          "exact_model_matches": {
+            "reversible": 1,
+            "diffusion": 0,
+            "static": 0
+          },
+          "first_remote_curl_if_booked": {
+            "tick": 1,
+            "contrast_thirds": "-1/18"
+          }
+        },
+        {
+          "step": "1/12",
+          "held_out_tick": 12,
+          "held_out_field_time": "1",
+          "meters": [
+            4096602096,
+            4096602100
+          ],
+          "readings_thirds": {
+            "observed": [
+              "-202989046673850633066240527/39748423601695422066720768",
+              "-2076564088347600457974809/39748423601695422066720768"
+            ],
+            "reversible": [
+              "-202989046673850633066240527/39748423601695422066720768",
+              "-2076564088347600457974809/39748423601695422066720768"
+            ],
+            "diffusion": [
+              "134539681434114302133982537/39748423601695422066720768",
+              "-3496260331503354472721489/39748423601695422066720768"
+            ],
+            "static": [
+              "6",
+              "0"
+            ]
+          },
+          "exact_model_matches": {
+            "reversible": 1,
+            "diffusion": 0,
+            "static": 0
+          },
+          "first_remote_curl_if_booked": {
+            "tick": 1,
+            "contrast_thirds": "-1/72"
+          }
+        }
+      ]
+    }
+  ],
+  "exact_held_out_matches_out_of_nine": {
+    "reversible": 9,
+    "diffusion": 0,
+    "static": 0
+  },
+  "sensitivity": "The observed source circulation at T=1 reverses sign in all nine settings. The distant circulation at that time changes sign across step sizes and can change sign across apertures. Its magnitude and sign require their own spatial and temporal refinement. Exact arithmetic gives a zero numerical tolerance within each declared finite treatment.",
+  "scope": "This identifies the finite field-response law in the controlled apertures. Taking the simulation operator as given makes the test a comparison of model and implementation, with no independent physical likelihood. An ordinary reversible classical field gives the same readings as a photon-compatible field. Physical momentum, polarization multiplicity at fixed momentum, quantum emission/absorption and laboratory clock calibration are open."
+}

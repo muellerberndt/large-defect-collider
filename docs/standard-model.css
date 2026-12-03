@@ -69,3 +69,5 @@
     font: .75rem/1.4 var(--mono);
   }
 }
+
+.candidate-table .lead-score { color: var(--bright); font-weight: 600; }

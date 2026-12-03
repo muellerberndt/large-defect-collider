@@ -1,0 +1,1206 @@
+{
+  "schema": "ldc.electric-rim-transfer.v1",
+  "release": "20261203-electric-seams-v1",
+  "run": "level202-r7904",
+  "native_manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+  "catalogue_sha256": "288263d7ac90aeccaa828def34a8ed7deef9c4886a909f983947e0ce71854f86",
+  "input_rim_selection_sha256": "117c48aaac7bbd20854e5a93f128ac964b126b829e46bb2798e496226f366311",
+  "native_input_sha256": {
+    "keys.u64": "7a376925a8e98be2a0040f5eb4d72857b5b9478c79c51f7ceb95f17163bb26ea",
+    "neighbors.u32": "51b24258b51baea9f8a2e44f865edda062a5afcb1b9248e3c4a25ef59f705d32",
+    "reverse.u8": "23a6996aad953b8dfdef24a78135a4992f1c01639afe548077f387c0acaa1432",
+    "core-mask.u8": "8c8eef54ff1cb05009fd460ea4a89a3ebe7f5e86e9ac52df57de6445eaf708b6",
+    "ports.u8": "875401eb7e66e01c1860f7ddba03a4fee3e9e6e16572db42f4bab590355d3afd",
+    "rows.u8": "d37f8f258e8775300e87bc6a7cb09c6c1f760f27b807781aa3e7bf3e1c6ee270",
+    "electric.i8": "9e51a4802697cf7e60c8750663a84fcc2a8c2ae604e489609bfa94d2c5ec4278"
+  },
+  "kernel_pin": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "scope": "Charge-bearing terminal exchanges of retained singles on measured three-station rims. Archive and commissioned detector arms have separate preparations.",
+  "archive": {
+    "selection": "First, middle and penultimate shards in catalogue order. Count each lower or upper face rim with two retained +e/3 neighbours. A visible exterior transfer needs a distinct in-core receiver outside this triad, a nonzero change versus its primary electrode, a facing copy and an inverse restoring the primary. Halo pairs stay separate. Counts refer to rims; repeated stations and reservations can enter more than one rim.",
+    "strata": [
+      {
+        "zero_based_shard": 0,
+        "first_component": 79044077649927,
+        "last_component": 79044080641342,
+        "compressed_sha256": "40c559846046e228d9a2e707a3f1c373f1a79633bcebf87c80cc5c170d16fca2",
+        "expanded_sha256": "efa73a415d730c4f7def67f48eb9892ce2fee6943eee0050e9aefcae31cd9d9d",
+        "footprints": 8192,
+        "isolated_dipoles": 7507,
+        "lower": {
+          "double_booking_control_rims": 3,
+          "eligible_rims": 3183,
+          "one_visible_and_other_two_unbooked": 432,
+          "one_visible_exterior_transfers": 618,
+          "two_visible_exterior_transfers": 14,
+          "zero_visible_exterior_transfers": 2551
+        },
+        "upper": {
+          "double_booking_control_rims": 3,
+          "eligible_rims": 2989,
+          "one_visible_and_other_two_unbooked": 465,
+          "one_visible_exterior_transfers": 629,
+          "two_visible_exterior_transfers": 14,
+          "zero_visible_exterior_transfers": 2346
+        }
+      },
+      {
+        "zero_based_shard": 224,
+        "first_component": 79044661782627,
+        "last_component": 79044662410192,
+        "compressed_sha256": "04fbcb9bdd86bc975f0f07dbfa56d50576bfb9179e933557f51a313d9adebb79",
+        "expanded_sha256": "adfff348d342a7e19514481c8b6e7865b51a858b27d68a09ff831861cd67a1f4",
+        "footprints": 8192,
+        "isolated_dipoles": 7533,
+        "lower": {
+          "double_booking_control_rims": 8,
+          "eligible_rims": 3103,
+          "one_visible_and_other_two_unbooked": 420,
+          "one_visible_exterior_transfers": 602,
+          "two_visible_exterior_transfers": 22,
+          "zero_visible_exterior_transfers": 2479
+        },
+        "upper": {
+          "double_booking_control_rims": 3,
+          "eligible_rims": 3061,
+          "one_visible_and_other_two_unbooked": 481,
+          "one_visible_exterior_transfers": 622,
+          "two_visible_exterior_transfers": 10,
+          "zero_visible_exterior_transfers": 2429
+        }
+      },
+      {
+        "zero_based_shard": 446,
+        "first_component": 79044830712442,
+        "last_component": 79044831341811,
+        "compressed_sha256": "481afde0b68129733ed541d64ed98bab77275a0c1c044752074be1eec6d02370",
+        "expanded_sha256": "bed7abae3e4e9a890329623d420ce817db4fe5896559a1ed5d8466107b85cfb7",
+        "footprints": 8192,
+        "isolated_dipoles": 7517,
+        "lower": {
+          "double_booking_control_rims": 5,
+          "eligible_rims": 3104,
+          "one_visible_and_other_two_unbooked": 426,
+          "one_visible_exterior_transfers": 587,
+          "two_visible_exterior_transfers": 17,
+          "zero_visible_exterior_transfers": 2500
+        },
+        "upper": {
+          "double_booking_control_rims": 4,
+          "eligible_rims": 3184,
+          "one_visible_and_other_two_unbooked": 430,
+          "one_visible_exterior_transfers": 601,
+          "two_visible_exterior_transfers": 10,
+          "zero_visible_exterior_transfers": 2573
+        }
+      }
+    ],
+    "witnesses": {
+      "named_upper": {
+        "component_id": 79044077650042,
+        "face_id": 4077649980,
+        "rim_rows": [
+          52,
+          40,
+          228,
+          248,
+          200,
+          20
+        ],
+        "weak_near_far_rows": [
+          52,
+          20,
+          200
+        ],
+        "stations": [
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689300",
+            "offset": 1359216660,
+            "row": 20,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": 1,
+            "settled_charge_thirds": 1
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689332",
+            "offset": 1359216692,
+            "row": 52,
+            "initial_load": 2,
+            "settled_load": 1,
+            "payload": 2,
+            "initial_charge_thirds": -3,
+            "settled_charge_thirds": 0
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689480",
+            "offset": 1359216840,
+            "row": 200,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": 1,
+            "settled_charge_thirds": 1
+          }
+        ],
+        "booked_routes": [
+          null,
+          null,
+          null
+        ],
+        "internal_routes": [
+          {
+            "row": 52,
+            "peer": 20,
+            "slot": 2,
+            "peer_slot": 0,
+            "material_port": 1,
+            "peer_material_port": 2,
+            "primary_thirds": 0
+          },
+          {
+            "row": 20,
+            "peer": 200,
+            "slot": 2,
+            "peer_slot": 0,
+            "material_port": 0,
+            "peer_material_port": 3,
+            "primary_thirds": 0
+          }
+        ]
+      },
+      "named_lower": {
+        "component_id": 79044077650042,
+        "face_id": 4077649980,
+        "rim_rows": [
+          52,
+          40,
+          228,
+          248,
+          200,
+          20
+        ],
+        "weak_near_far_rows": [
+          40,
+          228,
+          248
+        ],
+        "stations": [
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689320",
+            "offset": 1359216680,
+            "row": 40,
+            "initial_load": 0,
+            "settled_load": 1,
+            "payload": 2,
+            "initial_charge_thirds": 0,
+            "settled_charge_thirds": -3
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689508",
+            "offset": 1359216868,
+            "row": 228,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": 1,
+            "settled_charge_thirds": 1
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689528",
+            "offset": 1359216888,
+            "row": 248,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": 1,
+            "settled_charge_thirds": 1
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689531",
+            "offset": 1359216891,
+            "row": 251,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": 0,
+            "settled_charge_thirds": 0
+          }
+        ],
+        "booked_routes": [
+          null,
+          null,
+          {
+            "row": 248,
+            "peer": 251,
+            "slot": 1,
+            "peer_slot": 2,
+            "material_port": 0,
+            "peer_material_port": 3,
+            "initiating_row": 248,
+            "primary_thirds": 0,
+            "outward_thirds": -1,
+            "returned_thirds": 0,
+            "peer_primary_thirds": 0,
+            "peer_outward_thirds": 1,
+            "peer_returned_thirds": 0,
+            "peer_settled_charge_thirds": 0,
+            "peer_core": true
+          }
+        ],
+        "internal_routes": [
+          {
+            "row": 40,
+            "peer": 228,
+            "slot": 0,
+            "peer_slot": 2,
+            "material_port": 0,
+            "peer_material_port": 3,
+            "primary_thirds": 0
+          },
+          {
+            "row": 228,
+            "peer": 248,
+            "slot": 0,
+            "peer_slot": 2,
+            "material_port": 1,
+            "peer_material_port": 2,
+            "primary_thirds": 0
+          }
+        ]
+      },
+      "double_lower": {
+        "component_id": 79044080050786,
+        "face_id": 4080050784,
+        "rim_rows": [
+          71408,
+          71216,
+          72736,
+          72912,
+          72816,
+          71328
+        ],
+        "weak_near_far_rows": [
+          71216,
+          72736,
+          72912
+        ],
+        "stations": [
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311489568",
+            "offset": 1360016928,
+            "row": 71216,
+            "initial_load": 0,
+            "settled_load": 1,
+            "payload": 2,
+            "initial_charge_thirds": 0,
+            "settled_charge_thirds": -3
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311491088",
+            "offset": 1360018448,
+            "row": 72736,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": 1,
+            "settled_charge_thirds": 1
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311491091",
+            "offset": 1360018451,
+            "row": 72739,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": -3,
+            "settled_charge_thirds": -3
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311491264",
+            "offset": 1360018624,
+            "row": 72912,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": 1,
+            "settled_charge_thirds": 1
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311491267",
+            "offset": 1360018627,
+            "row": 72915,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": -3,
+            "settled_charge_thirds": -3
+          }
+        ],
+        "booked_routes": [
+          null,
+          {
+            "row": 72736,
+            "peer": 72739,
+            "slot": 1,
+            "peer_slot": 2,
+            "material_port": 8,
+            "peer_material_port": 10,
+            "initiating_row": 72739,
+            "primary_thirds": 0,
+            "outward_thirds": -4,
+            "returned_thirds": 0,
+            "peer_primary_thirds": 0,
+            "peer_outward_thirds": 4,
+            "peer_returned_thirds": 0,
+            "peer_settled_charge_thirds": -3,
+            "peer_core": true
+          },
+          {
+            "row": 72912,
+            "peer": 72915,
+            "slot": 1,
+            "peer_slot": 2,
+            "material_port": 3,
+            "peer_material_port": 0,
+            "initiating_row": 72912,
+            "primary_thirds": 0,
+            "outward_thirds": -4,
+            "returned_thirds": 0,
+            "peer_primary_thirds": 0,
+            "peer_outward_thirds": 4,
+            "peer_returned_thirds": 0,
+            "peer_settled_charge_thirds": -3,
+            "peer_core": true
+          }
+        ],
+        "internal_routes": [
+          {
+            "row": 71216,
+            "peer": 72736,
+            "slot": 0,
+            "peer_slot": 2,
+            "material_port": 3,
+            "peer_material_port": 0,
+            "primary_thirds": 0
+          },
+          {
+            "row": 72736,
+            "peer": 72912,
+            "slot": 0,
+            "peer_slot": 2,
+            "material_port": 2,
+            "peer_material_port": 1,
+            "primary_thirds": 0
+          }
+        ]
+      },
+      "double_upper": {
+        "component_id": 79044080174396,
+        "face_id": 4080174396,
+        "rim_rows": [
+          112420,
+          112452,
+          112440,
+          112628,
+          112648,
+          112600
+        ],
+        "weak_near_far_rows": [
+          112452,
+          112440,
+          112628
+        ],
+        "stations": [
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311530792",
+            "offset": 1360058152,
+            "row": 112440,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": 1,
+            "settled_charge_thirds": 1
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311530795",
+            "offset": 1360058155,
+            "row": 112443,
+            "initial_load": 0,
+            "settled_load": 0,
+            "payload": 0,
+            "initial_charge_thirds": 0,
+            "settled_charge_thirds": 0
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311530804",
+            "offset": 1360058164,
+            "row": 112452,
+            "initial_load": 0,
+            "settled_load": 1,
+            "payload": 2,
+            "initial_charge_thirds": 0,
+            "settled_charge_thirds": 0
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311530980",
+            "offset": 1360058340,
+            "row": 112628,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": 1,
+            "settled_charge_thirds": 1
+          },
+          {
+            "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357311530983",
+            "offset": 1360058343,
+            "row": 112631,
+            "initial_load": 1,
+            "settled_load": 1,
+            "payload": 1,
+            "initial_charge_thirds": -3,
+            "settled_charge_thirds": -3
+          }
+        ],
+        "booked_routes": [
+          null,
+          {
+            "row": 112440,
+            "peer": 112443,
+            "slot": 1,
+            "peer_slot": 2,
+            "material_port": 2,
+            "peer_material_port": 1,
+            "initiating_row": 112440,
+            "primary_thirds": 0,
+            "outward_thirds": -1,
+            "returned_thirds": 0,
+            "peer_primary_thirds": 0,
+            "peer_outward_thirds": 1,
+            "peer_returned_thirds": 0,
+            "peer_settled_charge_thirds": 0,
+            "peer_core": true
+          },
+          {
+            "row": 112628,
+            "peer": 112631,
+            "slot": 1,
+            "peer_slot": 2,
+            "material_port": 10,
+            "peer_material_port": 8,
+            "initiating_row": 112628,
+            "primary_thirds": 0,
+            "outward_thirds": -4,
+            "returned_thirds": 0,
+            "peer_primary_thirds": 0,
+            "peer_outward_thirds": 4,
+            "peer_returned_thirds": 0,
+            "peer_settled_charge_thirds": -3,
+            "peer_core": true
+          }
+        ],
+        "internal_routes": [
+          {
+            "row": 112452,
+            "peer": 112440,
+            "slot": 0,
+            "peer_slot": 2,
+            "material_port": 10,
+            "peer_material_port": 8,
+            "primary_thirds": 0
+          },
+          {
+            "row": 112440,
+            "peer": 112628,
+            "slot": 0,
+            "peer_slot": 2,
+            "material_port": 0,
+            "peer_material_port": 3,
+            "primary_thirds": 0
+          }
+        ]
+      }
+    },
+    "named_result": "On the earlier named lower group the outer single has an archived exclusive booking to neutral row 251. Its electric pointer changes by \u2212e/3 and the opposite pointer by +e/3. The inverse restores both. The other two group members have no booking in this wave. The upper counterpart has no booking at any of its three stations."
+  },
+  "commissioned": {
+    "selection": "For each weak endpoint choose the least component and face among the three scanned strata with complete electrodes, an unbooked weak end, two booked retained stocks and two distinct responsive off-face receivers. Receiver loads are zero or one. Reuse the actual reservations on fresh copies.",
+    "readout": "Record the weak, near and far charges, both receiver charge contrasts and both reciprocal field pointers. Zero and one in a pattern mean unchanged and changed charge at the specified near/far receiver. Use all nine compatible sharp colour assignments to the two retained stocks and both service orders. Every arm includes two ordinary repair sweeps of the four enrolled links, then the inverse booked operations.",
+    "predictions": {
+      "independent_local_exchange": [
+        "00",
+        "10",
+        "01",
+        "11"
+      ],
+      "compulsory_joint_arrival_at_the_two_receivers": [
+        "00",
+        "11",
+        "11",
+        "11"
+      ],
+      "stationary_on_all_four_arms": [
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "joint_threshold_at_these_receivers": [
+        "00",
+        "00",
+        "00",
+        "11"
+      ]
+    },
+    "named_selective_control": {
+      "component_id": 79044077650042,
+      "face_id": 4077649980,
+      "booked_source_row": 248,
+      "booked_receiver_row": 251,
+      "compatible_basis_and_sweep_orders_per_arm": 162,
+      "arms": {
+        "withhold": [
+          {
+            "sweeps": 0,
+            "lower_weak_near_far_thirds": [
+              -3,
+              1,
+              1
+            ],
+            "upper_weak_near_far_thirds": [
+              0,
+              1,
+              1
+            ],
+            "receiver_charge_thirds": 0,
+            "source_to_receiver_field_thirds": 0
+          },
+          {
+            "sweeps": 1,
+            "lower_weak_near_far_thirds": [
+              -3,
+              1,
+              1
+            ],
+            "upper_weak_near_far_thirds": [
+              0,
+              1,
+              1
+            ],
+            "receiver_charge_thirds": 0,
+            "source_to_receiver_field_thirds": 0
+          },
+          {
+            "sweeps": 2,
+            "lower_weak_near_far_thirds": [
+              -3,
+              1,
+              1
+            ],
+            "upper_weak_near_far_thirds": [
+              0,
+              1,
+              1
+            ],
+            "receiver_charge_thirds": 0,
+            "source_to_receiver_field_thirds": 0
+          }
+        ],
+        "repair": [
+          {
+            "sweeps": 0,
+            "lower_weak_near_far_thirds": [
+              -3,
+              1,
+              1
+            ],
+            "upper_weak_near_far_thirds": [
+              0,
+              1,
+              1
+            ],
+            "receiver_charge_thirds": 0,
+            "source_to_receiver_field_thirds": 0
+          },
+          {
+            "sweeps": 1,
+            "lower_weak_near_far_thirds": [
+              -3,
+              1,
+              1
+            ],
+            "upper_weak_near_far_thirds": [
+              0,
+              1,
+              1
+            ],
+            "receiver_charge_thirds": 0,
+            "source_to_receiver_field_thirds": 0
+          },
+          {
+            "sweeps": 2,
+            "lower_weak_near_far_thirds": [
+              -3,
+              1,
+              1
+            ],
+            "upper_weak_near_far_thirds": [
+              0,
+              1,
+              1
+            ],
+            "receiver_charge_thirds": 0,
+            "source_to_receiver_field_thirds": 0
+          }
+        ],
+        "exchange": [
+          {
+            "sweeps": 0,
+            "lower_weak_near_far_thirds": [
+              -3,
+              1,
+              0
+            ],
+            "upper_weak_near_far_thirds": [
+              0,
+              1,
+              1
+            ],
+            "receiver_charge_thirds": 1,
+            "source_to_receiver_field_thirds": -1
+          },
+          {
+            "sweeps": 1,
+            "lower_weak_near_far_thirds": [
+              -3,
+              1,
+              0
+            ],
+            "upper_weak_near_far_thirds": [
+              0,
+              1,
+              1
+            ],
+            "receiver_charge_thirds": 1,
+            "source_to_receiver_field_thirds": -1
+          },
+          {
+            "sweeps": 2,
+            "lower_weak_near_far_thirds": [
+              -3,
+              1,
+              0
+            ],
+            "upper_weak_near_far_thirds": [
+              0,
+              1,
+              1
+            ],
+            "receiver_charge_thirds": 1,
+            "source_to_receiver_field_thirds": -1
+          }
+        ]
+      },
+      "scope": "Fresh replay of the actual outer-stock reservation, withhold and ordinary-repair controls, then two ordinary sweeps of the six rim seams and the booked exit before the inverse. The four retained stocks range over every compatible sharp colour basis. The six-station aperture measures each original rim charge and the outside receiver."
+    },
+    "chambers": {
+      "lower": {
+        "component_id": 79044080050786,
+        "face_id": 4080050784,
+        "basis_and_order_checks_per_arm": 18,
+        "stock_and_link_inverse_checks_passed": true,
+        "opening_region_charge_sum_thirds": -1,
+        "arms": [
+          {
+            "arm": "neither",
+            "outcome": "00",
+            "sweeps": [
+              {
+                "completed_rim_sweeps": 0,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  0
+                ],
+                "region_charge_sum_thirds": -1,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  1,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "completed_rim_sweeps": 1,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  0
+                ],
+                "region_charge_sum_thirds": -1,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  1,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "completed_rim_sweeps": 2,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  0
+                ],
+                "region_charge_sum_thirds": -1,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  1,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "restored": true
+          },
+          {
+            "arm": "near_only",
+            "outcome": "10",
+            "sweeps": [
+              {
+                "completed_rim_sweeps": 0,
+                "near_far_receiver_deltas_thirds": [
+                  4,
+                  0
+                ],
+                "region_charge_sum_thirds": -5,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  -3,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  -4,
+                  0
+                ]
+              },
+              {
+                "completed_rim_sweeps": 1,
+                "near_far_receiver_deltas_thirds": [
+                  4,
+                  0
+                ],
+                "region_charge_sum_thirds": -5,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  -3,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  -4,
+                  0
+                ]
+              },
+              {
+                "completed_rim_sweeps": 2,
+                "near_far_receiver_deltas_thirds": [
+                  4,
+                  0
+                ],
+                "region_charge_sum_thirds": -5,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  -3,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  -4,
+                  0
+                ]
+              }
+            ],
+            "restored": true
+          },
+          {
+            "arm": "far_only",
+            "outcome": "01",
+            "sweeps": [
+              {
+                "completed_rim_sweeps": 0,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  4
+                ],
+                "region_charge_sum_thirds": -5,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  1,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  -4
+                ]
+              },
+              {
+                "completed_rim_sweeps": 1,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  4
+                ],
+                "region_charge_sum_thirds": -5,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  1,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  -4
+                ]
+              },
+              {
+                "completed_rim_sweeps": 2,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  4
+                ],
+                "region_charge_sum_thirds": -5,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  1,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  -4
+                ]
+              }
+            ],
+            "restored": true
+          },
+          {
+            "arm": "both",
+            "outcome": "11",
+            "sweeps": [
+              {
+                "completed_rim_sweeps": 0,
+                "near_far_receiver_deltas_thirds": [
+                  4,
+                  4
+                ],
+                "region_charge_sum_thirds": -9,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  -3,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  -4,
+                  -4
+                ]
+              },
+              {
+                "completed_rim_sweeps": 1,
+                "near_far_receiver_deltas_thirds": [
+                  4,
+                  4
+                ],
+                "region_charge_sum_thirds": -9,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  -3,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  -4,
+                  -4
+                ]
+              },
+              {
+                "completed_rim_sweeps": 2,
+                "near_far_receiver_deltas_thirds": [
+                  4,
+                  4
+                ],
+                "region_charge_sum_thirds": -9,
+                "weak_near_far_charge_thirds": [
+                  -3,
+                  -3,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  -4,
+                  -4
+                ]
+              }
+            ],
+            "restored": true
+          }
+        ],
+        "exact_arm_matches": {
+          "independent_local_exchange": 4,
+          "compulsory_joint_arrival_at_the_two_receivers": 2,
+          "stationary_on_all_four_arms": 1,
+          "joint_threshold_at_these_receivers": 2
+        }
+      },
+      "upper": {
+        "component_id": 79044080174396,
+        "face_id": 4080174396,
+        "basis_and_order_checks_per_arm": 18,
+        "stock_and_link_inverse_checks_passed": true,
+        "opening_region_charge_sum_thirds": 2,
+        "arms": [
+          {
+            "arm": "neither",
+            "outcome": "00",
+            "sweeps": [
+              {
+                "completed_rim_sweeps": 0,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  0
+                ],
+                "region_charge_sum_thirds": 2,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  1,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "completed_rim_sweeps": 1,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  0
+                ],
+                "region_charge_sum_thirds": 2,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  1,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "completed_rim_sweeps": 2,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  0
+                ],
+                "region_charge_sum_thirds": 2,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  1,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "restored": true
+          },
+          {
+            "arm": "near_only",
+            "outcome": "10",
+            "sweeps": [
+              {
+                "completed_rim_sweeps": 0,
+                "near_far_receiver_deltas_thirds": [
+                  1,
+                  0
+                ],
+                "region_charge_sum_thirds": 1,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  0,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  -1,
+                  0
+                ]
+              },
+              {
+                "completed_rim_sweeps": 1,
+                "near_far_receiver_deltas_thirds": [
+                  1,
+                  0
+                ],
+                "region_charge_sum_thirds": 1,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  0,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  -1,
+                  0
+                ]
+              },
+              {
+                "completed_rim_sweeps": 2,
+                "near_far_receiver_deltas_thirds": [
+                  1,
+                  0
+                ],
+                "region_charge_sum_thirds": 1,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  0,
+                  1
+                ],
+                "source_flux_after_thirds": [
+                  -1,
+                  0
+                ]
+              }
+            ],
+            "restored": true
+          },
+          {
+            "arm": "far_only",
+            "outcome": "01",
+            "sweeps": [
+              {
+                "completed_rim_sweeps": 0,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  4
+                ],
+                "region_charge_sum_thirds": -2,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  1,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  -4
+                ]
+              },
+              {
+                "completed_rim_sweeps": 1,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  4
+                ],
+                "region_charge_sum_thirds": -2,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  1,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  -4
+                ]
+              },
+              {
+                "completed_rim_sweeps": 2,
+                "near_far_receiver_deltas_thirds": [
+                  0,
+                  4
+                ],
+                "region_charge_sum_thirds": -2,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  1,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  0,
+                  -4
+                ]
+              }
+            ],
+            "restored": true
+          },
+          {
+            "arm": "both",
+            "outcome": "11",
+            "sweeps": [
+              {
+                "completed_rim_sweeps": 0,
+                "near_far_receiver_deltas_thirds": [
+                  1,
+                  4
+                ],
+                "region_charge_sum_thirds": -3,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  0,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  -1,
+                  -4
+                ]
+              },
+              {
+                "completed_rim_sweeps": 1,
+                "near_far_receiver_deltas_thirds": [
+                  1,
+                  4
+                ],
+                "region_charge_sum_thirds": -3,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  0,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  -1,
+                  -4
+                ]
+              },
+              {
+                "completed_rim_sweeps": 2,
+                "near_far_receiver_deltas_thirds": [
+                  1,
+                  4
+                ],
+                "region_charge_sum_thirds": -3,
+                "weak_near_far_charge_thirds": [
+                  0,
+                  0,
+                  -3
+                ],
+                "source_flux_after_thirds": [
+                  -1,
+                  -4
+                ]
+              }
+            ],
+            "restored": true
+          }
+        ],
+        "exact_arm_matches": {
+          "independent_local_exchange": 4,
+          "compulsory_joint_arrival_at_the_two_receivers": 2,
+          "stationary_on_all_four_arms": 1,
+          "joint_threshold_at_these_receivers": 2
+        }
+      }
+    }
+  },
+  "interpretation": "The booked current from one selected constituent can be read separately. Within this tested aperture an enabled exit does not compel an arrival at the other measured receiver during the two ordinary sweeps. The paired positive arm changes both receiver charges. A composite disrupted by an imposed full exchange remains compatible. These comparisons leave binding energy, spontaneous correlated transport, colour representation and flavour open."
+}

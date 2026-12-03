@@ -1,0 +1,888 @@
+{
+  "schema": "ldc.particle-lead-ranking.v1",
+  "run": "level202-r7904",
+  "release": "20261203-electric-seams-v1",
+  "native_manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+  "catalogue_sha256": "288263d7ac90aeccaa828def34a8ed7deef9c4886a909f983947e0ce71854f86",
+  "protocol_revision": "69695400454849f5990d9a4f3c644534399b1888",
+  "questions": {
+    "source": "Source signature",
+    "receiver": "Linked receiver",
+    "control": "Controlled response",
+    "representation": "Physical spin or defining field representation",
+    "species": "Species discriminator"
+  },
+  "designs": {
+    "primary": "Archived sharp stock, seam and face readings",
+    "terminal": "Archived terminal weak comparison with held partner",
+    "occupancy": "Two-hop intervention with a vacancy-sensitive probe",
+    "rim": "Booked sharp constituent exchange and gated rim transfers",
+    "field": "Continuation and pulse on the registered face field"
+  },
+  "input_sha256": {
+    "level202-r7904.json": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
+    "level202-r7904-weak-two-hop.json": "eb46716e665c71c0141014043adaa9b30663a5409192c0601cfdad9d7bd99d99",
+    "level202-r7904-rim-transfer.json": "0abde1f0105b666ac84129a22cdb63b3670795d8cbe5b63c1dca825b03175889",
+    "level202-r7904-quark-rims.json": "117c48aaac7bbd20854e5a93f128ac964b126b829e46bb2798e496226f366311",
+    "level202-r7904-two-face-field.json": "7d96b7b1fbd2bf4fc10dc81f6263a531d320a092ddbc942401313b0b64ce6971",
+    "level202-r7904-field-response-panel.json": "43936cb6ffcab4f0caddf15e7c069ab0386821a7110bd95bdea385d2ebbdb6bb",
+    "level202-r7904-weak-specimen-ranking.json": "f8d6189dc6f84fbec48a89fe920bec6d7c6ecbabde59a766977c693d27659e3e"
+  },
+  "leads": {
+    "charged-leptons": {
+      "targets": [
+        "electron",
+        "muon",
+        "tau"
+      ],
+      "alternative": "A charged weak stock or scalar with the same internal charge and routing.",
+      "measured": {
+        "source": [
+          {
+            "design": "primary",
+            "receipt": "level202-r7904-weak-two-hop.json",
+            "component_id": 79044661257994,
+            "reading": "The signed sharp acquisition reads −e on the formed source stock."
+          }
+        ],
+        "receiver": [
+          {
+            "design": "terminal",
+            "receipt": "level202-r7904-weak-two-hop.json",
+            "component_id": 79044661257994,
+            "reading": "On separately booked terminal trial 75 at this address, the receiver records the lower weak result and the held Z partner records its opposite. This driven exposure was selected for concordance with the sharp charge."
+          }
+        ],
+        "control": [
+          {
+            "design": "occupancy",
+            "receipt": "level202-r7904-weak-two-hop.json",
+            "component_id": 79044661257994,
+            "reading": "On matched copies a second vacant receiver distinguishes arrival from withholding either gate. A calibrated double probe detects occupancy and the inverse restores the opening records."
+          }
+        ]
+      },
+      "bookmarks": [
+        79044661257994
+      ],
+      "credited": {
+        "source": {
+          "design": "primary",
+          "receipt": "level202-r7904-weak-two-hop.json",
+          "component_id": 79044661257994,
+          "reading": "The signed sharp acquisition reads −e on the formed source stock."
+        },
+        "receiver": {
+          "design": "terminal",
+          "receipt": "level202-r7904-weak-two-hop.json",
+          "component_id": 79044661257994,
+          "reading": "On separately booked terminal trial 75 at this address, the receiver records the lower weak result and the held Z partner records its opposite. This driven exposure was selected for concordance with the sharp charge."
+        },
+        "control": {
+          "design": "occupancy",
+          "receipt": "level202-r7904-weak-two-hop.json",
+          "component_id": 79044661257994,
+          "reading": "On matched copies a second vacant receiver distinguishes arrival from withholding either gate. A calibrated double probe detects occupancy and the inverse restores the opening records."
+        }
+      },
+      "score": 3,
+      "rank": 1,
+      "score_range": [
+        2,
+        3
+      ],
+      "rank_range": [
+        1,
+        1
+      ]
+    },
+    "charged-antileptons": {
+      "targets": [
+        "positron",
+        "antimuon",
+        "antitau"
+      ],
+      "alternative": "Positive directed flux at a peer and motion of independently supplied positive stocks.",
+      "measured": {},
+      "bookmarks": [],
+      "credited": {},
+      "score": 0,
+      "rank": 4,
+      "score_range": [
+        0,
+        0
+      ],
+      "rank_range": [
+        3,
+        4
+      ]
+    },
+    "neutrinos": {
+      "targets": [
+        "electron neutrino",
+        "muon neutrino",
+        "tau neutrino",
+        "electron antineutrino",
+        "muon antineutrino",
+        "tau antineutrino"
+      ],
+      "alternative": "A neutral weak stock or scalar with identical occupancy, route and charge.",
+      "measured": {
+        "source": [
+          {
+            "design": "primary",
+            "receipt": "level202-r7904-weak-two-hop.json",
+            "component_id": 79044080098360,
+            "reading": "The signed sharp acquisition reads zero on the formed source stock."
+          }
+        ],
+        "receiver": [
+          {
+            "design": "terminal",
+            "receipt": "level202-r7904-weak-two-hop.json",
+            "component_id": 79044080098360,
+            "reading": "On separately booked terminal trial 68 at this address, the receiver records the upper weak result and the held Z partner records its opposite. This driven exposure was selected for concordance with the sharp charge."
+          }
+        ],
+        "control": [
+          {
+            "design": "occupancy",
+            "receipt": "level202-r7904-weak-two-hop.json",
+            "component_id": 79044080098360,
+            "reading": "On matched copies a second vacant receiver distinguishes arrival from withholding either gate. A calibrated double probe detects occupancy and the inverse restores the opening records."
+          }
+        ]
+      },
+      "bookmarks": [
+        79044080098360
+      ],
+      "credited": {
+        "source": {
+          "design": "primary",
+          "receipt": "level202-r7904-weak-two-hop.json",
+          "component_id": 79044080098360,
+          "reading": "The signed sharp acquisition reads zero on the formed source stock."
+        },
+        "receiver": {
+          "design": "terminal",
+          "receipt": "level202-r7904-weak-two-hop.json",
+          "component_id": 79044080098360,
+          "reading": "On separately booked terminal trial 68 at this address, the receiver records the upper weak result and the held Z partner records its opposite. This driven exposure was selected for concordance with the sharp charge."
+        },
+        "control": {
+          "design": "occupancy",
+          "receipt": "level202-r7904-weak-two-hop.json",
+          "component_id": 79044080098360,
+          "reading": "On matched copies a second vacant receiver distinguishes arrival from withholding either gate. A calibrated double probe detects occupancy and the inverse restores the opening records."
+        }
+      },
+      "score": 3,
+      "rank": 1,
+      "score_range": [
+        2,
+        3
+      ],
+      "rank_range": [
+        1,
+        1
+      ]
+    },
+    "up-type": {
+      "targets": [
+        "up quark",
+        "charm quark",
+        "top quark"
+      ],
+      "alternative": "Two independently retained +e/3 stocks.",
+      "measured": {
+        "source": [
+          {
+            "design": "primary",
+            "receipt": "level202-r7904-quark-rims.json",
+            "component_id": 79044077650042,
+            "reading": "Two adjacent sharp +e/3 stocks give a +2e/3 sum."
+          }
+        ]
+      },
+      "bookmarks": [
+        79044077650042
+      ],
+      "credited": {
+        "source": {
+          "design": "primary",
+          "receipt": "level202-r7904-quark-rims.json",
+          "component_id": 79044077650042,
+          "reading": "Two adjacent sharp +e/3 stocks give a +2e/3 sum."
+        }
+      },
+      "score": 1,
+      "rank": 3,
+      "score_range": [
+        0,
+        1
+      ],
+      "rank_range": [
+        2,
+        3
+      ]
+    },
+    "down-type": {
+      "targets": [
+        "down quark",
+        "strange quark",
+        "bottom quark"
+      ],
+      "alternative": "Two independently retained +e/3 stocks beside a lower weak endpoint.",
+      "measured": {
+        "source": [
+          {
+            "design": "primary",
+            "receipt": "level202-r7904-quark-rims.json",
+            "component_id": 79044077650042,
+            "reading": "A lower endpoint and two adjacent sharp stocks sum to −e/3."
+          }
+        ]
+      },
+      "bookmarks": [
+        79044077650042
+      ],
+      "credited": {
+        "source": {
+          "design": "primary",
+          "receipt": "level202-r7904-quark-rims.json",
+          "component_id": 79044077650042,
+          "reading": "A lower endpoint and two adjacent sharp stocks sum to −e/3."
+        }
+      },
+      "score": 1,
+      "rank": 3,
+      "score_range": [
+        0,
+        1
+      ],
+      "rank_range": [
+        2,
+        3
+      ]
+    },
+    "anti-up-type": {
+      "targets": [
+        "up antiquark",
+        "charm antiquark",
+        "top antiquark"
+      ],
+      "alternative": "A lower weak stock and one independently retained +e/3 neighbour.",
+      "measured": {
+        "source": [
+          {
+            "design": "primary",
+            "receipt": "level202-r7904-quark-rims.json",
+            "component_id": 79044077650042,
+            "reading": "A lower endpoint and its adjacent retained stock sum to −2e/3."
+          }
+        ]
+      },
+      "bookmarks": [
+        79044077650042
+      ],
+      "credited": {
+        "source": {
+          "design": "primary",
+          "receipt": "level202-r7904-quark-rims.json",
+          "component_id": 79044077650042,
+          "reading": "A lower endpoint and its adjacent retained stock sum to −2e/3."
+        }
+      },
+      "score": 1,
+      "rank": 3,
+      "score_range": [
+        0,
+        1
+      ],
+      "rank_range": [
+        2,
+        3
+      ]
+    },
+    "anti-down-type": {
+      "targets": [
+        "down antiquark",
+        "strange antiquark",
+        "bottom antiquark"
+      ],
+      "alternative": "An ordinary seeded +e/3 stock with no measured antiflavour or conjugate colour tag.",
+      "measured": {
+        "source": [
+          {
+            "design": "primary",
+            "receipt": "level202-r7904-quark-rims.json",
+            "component_id": 79044077650042,
+            "reading": "The outer retained single reads +e/3."
+          }
+        ],
+        "receiver": [
+          {
+            "design": "rim",
+            "receipt": "level202-r7904-rim-transfer.json",
+            "component_id": 79044077650042,
+            "reading": "The +e/3 outer stock has a booked full exchange with a neutral receiver. Reciprocal pointers resolve the transfer and inverse at rows 248 and 251."
+          }
+        ],
+        "control": [
+          {
+            "design": "rim",
+            "receipt": "level202-r7904-rim-transfer.json",
+            "component_id": 79044077650042,
+            "reading": "At that same receiver withholding or ordinary repair leaves zero charge. Full exchange delivers +e/3. This shares the booked-transfer design with the receiver reading."
+          }
+        ]
+      },
+      "bookmarks": [
+        79044077650042
+      ],
+      "credited": {
+        "source": {
+          "design": "primary",
+          "receipt": "level202-r7904-quark-rims.json",
+          "component_id": 79044077650042,
+          "reading": "The outer retained single reads +e/3."
+        },
+        "receiver": {
+          "design": "rim",
+          "receipt": "level202-r7904-rim-transfer.json",
+          "component_id": 79044077650042,
+          "reading": "The +e/3 outer stock has a booked full exchange with a neutral receiver. Reciprocal pointers resolve the transfer and inverse at rows 248 and 251."
+        }
+      },
+      "score": 2,
+      "rank": 2,
+      "score_range": [
+        1,
+        2
+      ],
+      "rank_range": [
+        1,
+        3
+      ]
+    },
+    "photon": {
+      "targets": [
+        "photon"
+      ],
+      "alternative": "A reversible classical electric field on the same finite chart.",
+      "measured": {
+        "source": [
+          {
+            "design": "primary",
+            "receipt": "level202-r7904-two-face-field.json",
+            "component_id": 79044096602096,
+            "reading": "The archived birth face and its neighbour have signed electric circulations +e and zero."
+          }
+        ],
+        "receiver": [
+          {
+            "design": "field",
+            "receipt": "level202-r7904-two-face-field.json",
+            "component_id": 79044096602096,
+            "reading": "On a declared continuation the separate receiver seam responds to these electrodes. Both facing signs are checked and its stock charge stays fixed."
+          }
+        ],
+        "control": [
+          {
+            "design": "field",
+            "receipt": "level202-r7904-field-response-panel.json",
+            "component_id": 79044096602096,
+            "reading": "The widened matched experiment resolves reversible field transport against first-step-matched diffusion and field-off. It shares the face-evolution design with the receiver test."
+          }
+        ]
+      },
+      "bookmarks": [
+        79044096602096
+      ],
+      "credited": {
+        "source": {
+          "design": "primary",
+          "receipt": "level202-r7904-two-face-field.json",
+          "component_id": 79044096602096,
+          "reading": "The archived birth face and its neighbour have signed electric circulations +e and zero."
+        },
+        "receiver": {
+          "design": "field",
+          "receipt": "level202-r7904-two-face-field.json",
+          "component_id": 79044096602096,
+          "reading": "On a declared continuation the separate receiver seam responds to these electrodes. Both facing signs are checked and its stock charge stays fixed."
+        }
+      },
+      "score": 2,
+      "rank": 2,
+      "score_range": [
+        1,
+        2
+      ],
+      "rank_range": [
+        1,
+        3
+      ]
+    },
+    "gluon": {
+      "targets": [
+        "gluon"
+      ],
+      "alternative": "Colour-bearing matter and an abelian seam field.",
+      "measured": {},
+      "bookmarks": [],
+      "credited": {},
+      "score": 0,
+      "rank": 4,
+      "score_range": [
+        0,
+        0
+      ],
+      "rank_range": [
+        3,
+        4
+      ]
+    },
+    "w-plus": {
+      "targets": [
+        "W+ boson"
+      ],
+      "alternative": "Positive transfer of the weak stock itself.",
+      "measured": {},
+      "bookmarks": [],
+      "credited": {},
+      "score": 0,
+      "rank": 4,
+      "score_range": [
+        0,
+        0
+      ],
+      "rank_range": [
+        3,
+        4
+      ]
+    },
+    "w-minus": {
+      "targets": [
+        "W− boson"
+      ],
+      "alternative": "Negative transfer of the weak stock itself.",
+      "measured": {},
+      "bookmarks": [],
+      "credited": {},
+      "score": 0,
+      "rank": 4,
+      "score_range": [
+        0,
+        0
+      ],
+      "rank_range": [
+        3,
+        4
+      ]
+    },
+    "z-boson": {
+      "targets": [
+        "Z boson"
+      ],
+      "alternative": "The neutral weak stock and its chosen internal Z analyzer.",
+      "measured": {},
+      "bookmarks": [],
+      "credited": {},
+      "score": 0,
+      "rank": 4,
+      "score_range": [
+        0,
+        0
+      ],
+      "rank_range": [
+        3,
+        4
+      ]
+    },
+    "higgs": {
+      "targets": [
+        "Higgs boson"
+      ],
+      "alternative": "A neutral internal response without an independently tagged radial resonance.",
+      "measured": {},
+      "bookmarks": [],
+      "credited": {},
+      "score": 0,
+      "rank": 4,
+      "score_range": [
+        0,
+        0
+      ],
+      "rank_range": [
+        3,
+        4
+      ]
+    }
+  },
+  "leave_one_design_out": {
+    "primary": {
+      "charged-leptons": {
+        "score": 2,
+        "rank": 1
+      },
+      "charged-antileptons": {
+        "score": 0,
+        "rank": 3
+      },
+      "neutrinos": {
+        "score": 2,
+        "rank": 1
+      },
+      "up-type": {
+        "score": 0,
+        "rank": 3
+      },
+      "down-type": {
+        "score": 0,
+        "rank": 3
+      },
+      "anti-up-type": {
+        "score": 0,
+        "rank": 3
+      },
+      "anti-down-type": {
+        "score": 1,
+        "rank": 2
+      },
+      "photon": {
+        "score": 1,
+        "rank": 2
+      },
+      "gluon": {
+        "score": 0,
+        "rank": 3
+      },
+      "w-plus": {
+        "score": 0,
+        "rank": 3
+      },
+      "w-minus": {
+        "score": 0,
+        "rank": 3
+      },
+      "z-boson": {
+        "score": 0,
+        "rank": 3
+      },
+      "higgs": {
+        "score": 0,
+        "rank": 3
+      }
+    },
+    "terminal": {
+      "charged-leptons": {
+        "score": 2,
+        "rank": 1
+      },
+      "charged-antileptons": {
+        "score": 0,
+        "rank": 3
+      },
+      "neutrinos": {
+        "score": 2,
+        "rank": 1
+      },
+      "up-type": {
+        "score": 1,
+        "rank": 2
+      },
+      "down-type": {
+        "score": 1,
+        "rank": 2
+      },
+      "anti-up-type": {
+        "score": 1,
+        "rank": 2
+      },
+      "anti-down-type": {
+        "score": 2,
+        "rank": 1
+      },
+      "photon": {
+        "score": 2,
+        "rank": 1
+      },
+      "gluon": {
+        "score": 0,
+        "rank": 3
+      },
+      "w-plus": {
+        "score": 0,
+        "rank": 3
+      },
+      "w-minus": {
+        "score": 0,
+        "rank": 3
+      },
+      "z-boson": {
+        "score": 0,
+        "rank": 3
+      },
+      "higgs": {
+        "score": 0,
+        "rank": 3
+      }
+    },
+    "occupancy": {
+      "charged-leptons": {
+        "score": 2,
+        "rank": 1
+      },
+      "charged-antileptons": {
+        "score": 0,
+        "rank": 3
+      },
+      "neutrinos": {
+        "score": 2,
+        "rank": 1
+      },
+      "up-type": {
+        "score": 1,
+        "rank": 2
+      },
+      "down-type": {
+        "score": 1,
+        "rank": 2
+      },
+      "anti-up-type": {
+        "score": 1,
+        "rank": 2
+      },
+      "anti-down-type": {
+        "score": 2,
+        "rank": 1
+      },
+      "photon": {
+        "score": 2,
+        "rank": 1
+      },
+      "gluon": {
+        "score": 0,
+        "rank": 3
+      },
+      "w-plus": {
+        "score": 0,
+        "rank": 3
+      },
+      "w-minus": {
+        "score": 0,
+        "rank": 3
+      },
+      "z-boson": {
+        "score": 0,
+        "rank": 3
+      },
+      "higgs": {
+        "score": 0,
+        "rank": 3
+      }
+    },
+    "rim": {
+      "charged-leptons": {
+        "score": 3,
+        "rank": 1
+      },
+      "charged-antileptons": {
+        "score": 0,
+        "rank": 4
+      },
+      "neutrinos": {
+        "score": 3,
+        "rank": 1
+      },
+      "up-type": {
+        "score": 1,
+        "rank": 3
+      },
+      "down-type": {
+        "score": 1,
+        "rank": 3
+      },
+      "anti-up-type": {
+        "score": 1,
+        "rank": 3
+      },
+      "anti-down-type": {
+        "score": 1,
+        "rank": 3
+      },
+      "photon": {
+        "score": 2,
+        "rank": 2
+      },
+      "gluon": {
+        "score": 0,
+        "rank": 4
+      },
+      "w-plus": {
+        "score": 0,
+        "rank": 4
+      },
+      "w-minus": {
+        "score": 0,
+        "rank": 4
+      },
+      "z-boson": {
+        "score": 0,
+        "rank": 4
+      },
+      "higgs": {
+        "score": 0,
+        "rank": 4
+      }
+    },
+    "field": {
+      "charged-leptons": {
+        "score": 3,
+        "rank": 1
+      },
+      "charged-antileptons": {
+        "score": 0,
+        "rank": 4
+      },
+      "neutrinos": {
+        "score": 3,
+        "rank": 1
+      },
+      "up-type": {
+        "score": 1,
+        "rank": 3
+      },
+      "down-type": {
+        "score": 1,
+        "rank": 3
+      },
+      "anti-up-type": {
+        "score": 1,
+        "rank": 3
+      },
+      "anti-down-type": {
+        "score": 2,
+        "rank": 2
+      },
+      "photon": {
+        "score": 1,
+        "rank": 3
+      },
+      "gluon": {
+        "score": 0,
+        "rank": 4
+      },
+      "w-plus": {
+        "score": 0,
+        "rank": 4
+      },
+      "w-minus": {
+        "score": 0,
+        "rank": 4
+      },
+      "z-boson": {
+        "score": 0,
+        "rank": 4
+      },
+      "higgs": {
+        "score": 0,
+        "rank": 4
+      }
+    }
+  },
+  "panels": [
+    {
+      "label": "Two-hop occupancy",
+      "receipt": "level202-r7904-weak-two-hop.json",
+      "scores": [
+        {
+          "label": "Routed occupied stock",
+          "matched": 6,
+          "comparisons": 6,
+          "rank": 1
+        },
+        {
+          "label": "Vacant sites receiving reports only",
+          "matched": 3,
+          "comparisons": 6,
+          "rank": 2
+        }
+      ],
+      "result": "Both receiving-site probes were compared in both sharp sectors on 14 disjoint source geometries. A scalar carrying the same routed stock remains tied. The selected historical Z signs and sharp charges belong to separately prepared copies."
+    },
+    {
+      "label": "Quark-charge rims",
+      "receipt": "level202-r7904-rim-transfer.json",
+      "scores": [
+        {
+          "label": "Separately routed stocks",
+          "matched": 4,
+          "comparisons": 4,
+          "rank": 1
+        },
+        {
+          "label": "Mandatory joint arrival",
+          "matched": 2,
+          "comparisons": 4,
+          "rank": 2
+        },
+        {
+          "label": "Both gates required",
+          "matched": 2,
+          "comparisons": 4,
+          "rank": 2
+        },
+        {
+          "label": "Stationary under every gate setting",
+          "matched": 1,
+          "comparisons": 4,
+          "rank": 3
+        }
+      ],
+      "result": "Each scored arm must match the pair of receiver readings at both endpoint geometries. The applied full exchange could disrupt a breakable composite. Its binding energy remains open."
+    },
+    {
+      "label": "Field evolution",
+      "receipt": "level202-r7904-field-response-panel.json",
+      "scores": [
+        {
+          "label": "Reversible",
+          "matched": 9,
+          "comparisons": 9,
+          "rank": 1
+        },
+        {
+          "label": "Diffusion",
+          "matched": 0,
+          "comparisons": 9,
+          "rank": 2
+        },
+        {
+          "label": "Static",
+          "matched": 0,
+          "comparisons": 9,
+          "rank": 2
+        }
+      ],
+      "result": "Diffusion was calibrated to match the first step. All meters at the held-out time must match on a setting. A classical reversible field remains tied with the photon-compatible response. The distant meter’s sign depends on aperture and step size."
+    }
+  ],
+  "specimen_receipt": "level202-r7904-weak-specimen-ranking.json",
+  "bookings": {
+    "lower": {
+      "bookings": 85776,
+      "best_score": 3,
+      "first_place_ties": 4,
+      "component_id": 79044312035368
+    },
+    "upper": {
+      "bookings": 85748,
+      "best_score": 3,
+      "first_place_ties": 3,
+      "component_id": 79044661207247,
+      "separate_sharp_charge_thirds": -3
+    }
+  }
+}
