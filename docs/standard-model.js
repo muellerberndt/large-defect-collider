@@ -1,4 +1,4 @@
-import {showLeadRanking} from './LSS/lead-ranking.js';
+import {showLeadRanking,showObserverWinding} from './LSS/lead-ranking.js';
 import {element,mountHeader} from './LSS/player-shell.js';
 import {mountDiscoverySelector} from './LSS/discovery-select.js';
 import {discoveryRun,cutRoot} from './LSS/discovery-source.js';
@@ -96,6 +96,7 @@ excitationSurvey().then(({survey:s,roster})=>{
   document.getElementById('receiver-total').textContent=number.format(s.totals.deliveries);
   document.getElementById('source-state').textContent='Radius '+number.format(Number(run.split('-r')[1]))+' · signed native source verified';
   render();
+  showObserverWinding(run,s,roster);
   showLeadRanking(run,s,roster,rows).then(render).catch(err=>{
     document.querySelector('[data-ranking-status]').textContent=err.message;
   });

@@ -9,10 +9,71 @@ const methods = 'https://github.com/muellerberndt/large-defect-collider/blob/696
 
 async function checked(url, digest) {
   const response = await fetch(url);
-  if (!response.ok) throw Error('Could not load the ranking evidence (HTTP ' + response.status + ').');
+  if (!response.ok) throw Error('Could not load the evidence receipt (HTTP ' + response.status + ').');
   const bytes = await response.arrayBuffer();
-  if (await hashHex(bytes) !== digest) throw Error('Ranking evidence differs from the published checksum.');
+  if (await hashHex(bytes) !== digest) throw Error('Evidence receipt differs from the published checksum.');
   return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+export async function showObserverWinding(run, survey, roster) {
+  const digest = roster.runs[run].observer_winding_sha256;
+  if (!digest) return;
+  const panel = document.querySelector('#quark-winding');
+  const readings = panel.querySelector('[data-winding-readings]');
+  panel.hidden = false;
+  const url = asset(run + '-observer-winding.json');
+  try {
+    const result = await checked(url, digest);
+    if (result.schema !== 'ldc.observer-winding.v1' || result.run !== run ||
+        result.release !== survey.release || result.native_manifest_sha256 !== survey.native_manifest_sha256 ||
+        result.catalogue_sha256 !== survey.catalogue_sha256) throw Error('Winding receipt and selected cut disagree.');
+    const gates = result.archive_transfers;
+    const cuts = result.neutral_reference_cuts;
+    const paths = result.replay_paths.summary;
+    const colour = result.transported_colour;
+    const archive = element('p');
+    archive.append(element('strong', 'Original radius-7,904 bookings. '),
+      'In a window of ' + gates.window_size + ' rows, the native ballot granted ' + gates.retained_single_bookings +
+      ' bookings between retained singles. Of these, ' + gates.fractional + ' gave a fractional electric change. In ' +
+      cuts.neutral_paired_with_one_third + ' bookings, a neutral home faced a donor carrying +e/3.');
+    const perimeter = element('p');
+    perimeter.append(element('strong', 'What the receiving observers agreed on. '),
+      cuts.complete_one_home_perimeters + ' of the ' + cuts.neutral_paired_with_one_third +
+      ' homes had three fully read gateway crossings. Enlarging the other ' + cuts.completed_by_enlargement +
+      ' contours gave fully read circuits of four and nine crossings. The other owners inside each circuit had zero total charge change. ' +
+      'The neutral reference, the +1/3-turn perimeter change and the finite Gauss identity give a final home charge of +e/3 in all ' +
+      cuts.inferred_neutral_to_plus_one_third + ' cases. On the calibrated single-stock code, only the three colour levels carry +e/3. ' +
+      'The receiving stock therefore belongs to that colour subspace. The archive records the reciprocal electric changes and inverse return. The final charge is inferred from those records.');
+    const chamber = element('p');
+    chamber.append(element('strong', 'Separately balanced chamber. '),
+      'On one booked pair, observers measured opposite absolute turns of +1/3 and −1/3. Facing observers certified a connected route at ' +
+      paths.fractional_links + '/' + paths.fractional_snapshots + ' readings, including the opening and every later tick through time one. The zero-charge pair gave ' +
+      paths.zero_links + '/' + paths.zero_snapshots + '. These counts pool three face apertures and three step sizes on the same pair in each arm. ' +
+      'The original gate retained a reciprocal fractional turn throughout. All ' + paths.post_opening_bypasses +
+      ' later readings also admit a five-crossing route around that gate.');
+    const controls = element('p');
+    controls.append(element('strong', 'What remains tied. '),
+      'Stationary ordinary electric dressing gave the same endpoint-and-route result in ' +
+      paths.stationary_dressing_links + '/' + paths.fractional_snapshots +
+      ' readings. The signed winding supports the fractional-charge channels. Identifying quark-specific binding, physical spin or individual flavours requires a further comparison on the same carriers.');
+    const coincidence = element('p');
+    const arms = colour.readings_after_transport;
+    coincidence.append(element('strong', 'Colour comparison at the same gateway. '),
+      'Commissioned antisymmetric and symmetric colour pairs transferred the same +e/3 and gave identical readings on all ' +
+      colour.exterior_pointer_values_per_colour + ' exterior pointers across ' + colour.field_settings_per_colour +
+      ' settings. Comparing material clicks after the constituents separated gave ' + count.format(arms.antisymmetric.equal_clicks) +
+      ' coincidences for the antisymmetric pair, ' + count.format(arms.symmetric.equal_clicks) +
+      ' for the symmetric pair and ' + count.format(arms.independent.equal_clicks) + ' for independent colours, in ' +
+      count.format(colour.protocol.shot_count_per_arm_per_reader) + ' simulated trials per arm. The original archive’s colour representation remains open.');
+    const spectator = element('details', null, 'candidate-comparison');
+    spectator.append(element('summary', 'How an enlarged contour can change sign'),
+      element('p', 'At home 48006088, a three-owner contour changed by −1 turn. Another owner inside that contour transferred −4e/3. Accounting for its transfer gives +e/3 at the neutral home. A seven-owner contour around the same home gave +1/3 turn directly because the other owners’ changes summed to zero.'));
+    readings.replaceChildren(archive, perimeter, spectator, chamber, coincidence, controls,
+      pageLink('Download the observer records, controls and Lean proofs', url));
+    if (location.hash === '#quark-winding') panel.scrollIntoView();
+  } catch (error) {
+    readings.textContent = error.message;
+  }
 }
 
 function annotate(row, ranking, report) {

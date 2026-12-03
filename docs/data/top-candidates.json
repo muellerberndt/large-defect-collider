@@ -142,6 +142,11 @@
             "label": "Compare the scored particle leads",
             "href": "standard-model.html?run=level202-r7904#lead-ranking",
             "reading": "Measured questions on this footprint · Up-type charge sum 1/5 · Down-type charge sum 1/5 · Anti-up-type charge sum 1/5 · Single-stock anti-down-type charge 2/5. Species remain open."
+          },
+          {
+            "label": "Compare the radius-7,904 winding study",
+            "href": "standard-model.html?run=level202-r7904#quark-winding",
+            "reading": "In a separate midpoint sample of the same cut, the native ballot booked 65 exchanges. The archive and a balanced replay of two bookings test how fractional winding appears at a receiving observer."
           }
         ],
         "79044080098360": [
@@ -314,7 +319,8 @@
           }
         ]
       },
-      "lead_ranking_sha256": "ab1f8011d01ab7c747ebc5b6d768e41832a7568c2722fc39dc9e46171c1bfd9d"
+      "lead_ranking_sha256": "ab1f8011d01ab7c747ebc5b6d768e41832a7568c2722fc39dc9e46171c1bfd9d",
+      "observer_winding_sha256": "74835fb22bad3ff1934dae3a6ab52e4f823797f069339815164a03fa014e394f"
     }
   },
   "studies": {
@@ -436,6 +442,11 @@
           "label": "Constituent transfers and four gated arms",
           "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Observer winding at 21 neutral homes and in a balanced chamber",
+          "href": "standard-model.html?run=level202-r7904#quark-winding",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -472,6 +483,11 @@
         {
           "label": "Constituent transfers and four gated arms",
           "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Observer winding at 21 neutral homes and in a balanced chamber",
+          "href": "standard-model.html?run=level202-r7904#quark-winding",
           "run": "level202-r7904"
         }
       ],
@@ -515,6 +531,11 @@
           "label": "Constituent transfers and four gated arms",
           "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Observer winding at 21 neutral homes and in a balanced chamber",
+          "href": "standard-model.html?run=level202-r7904#quark-winding",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -550,6 +571,11 @@
         {
           "label": "Constituent transfers and four gated arms",
           "href": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Observer winding at 21 neutral homes and in a balanced chamber",
+          "href": "standard-model.html?run=level202-r7904#quark-winding",
           "run": "level202-r7904"
         }
       ],
