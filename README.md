@@ -2,6 +2,8 @@
 
 The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md)
 
+[Collider research journal](science/JOURNAL.md)
+
 ## Run locally
 
 With Cargo, Rust’s wasm32-unknown-unknown target and Node.js installed, run from the checkout root.
