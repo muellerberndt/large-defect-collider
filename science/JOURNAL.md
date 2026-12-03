@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 3 December 2026 · Send field energy to the empty Level 202 receiver
+
+The signed detector kept the receiver vacant in 3,072 ordinary and booked comparisons on a six-gateway loop. Its source field kept the same energy budget across all four prepared circulations. A separately supplied gauge-balanced detector model distinguished two synthetic gaps using its specified reference cost. A native conversion and a calibrated cost for its weak reference remain open. [Records, bench and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/vacuum_reference/README.md)
+
 ## 3 December 2026 · Test the electric field as a weighing reference
 
 On two authenticated Level 202 cameras, moving compensating charges changed the minimum field norm of the same measured charged aperture. An added circulation also changed the field norm while leaving every closed-cut charge fixed. Two separated material readings could have a nonzero joint field contribution. This tests a proposed energy proxy on balanced field preparations. The native rest energy remains open. [Controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/measurement_audit/README.md)
