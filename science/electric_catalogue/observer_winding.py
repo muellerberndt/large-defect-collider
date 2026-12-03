@@ -1,4 +1,4 @@
-"""Package original booking records and a separate, commissioned winding replay for the catalogue."""
+"""Package the native bookings, observer comparisons and matched winding replays."""
 
 import argparse
 import hashlib
@@ -11,6 +11,16 @@ RUN = "level202-r7904"
 OUTPUT = DATA / f"{RUN}-observer-winding.json"
 
 
+def lean_source(path):
+    raw = path.read_bytes()
+    return {
+        "filename": path.name,
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "encoding": "UTF-8",
+        "source": raw.decode("utf-8"),
+    }
+
+
 def build(row_directory):
     filenames = {
         "reservations": "observer-reservations.json",
@@ -18,6 +28,11 @@ def build(row_directory):
         "neutral_reference_cuts": "neutral-reference-cuts.json",
         "replay_paths": "observer-path-certificates.json",
         "transported_colour": "transported-colour-control.json",
+        "strict_pair_colour": "native-source-colour.json",
+        "retained_pair_colour": "native-colour-encounters.json",
+        "winding_colour_custody": "winding-colour-custody.json",
+        "winding_colour_readout": "winding-colour-readout.json",
+        "winding_colour_frames": "winding-colour-frames.json",
     }
     sources = {key: (row_directory / name).read_bytes() for key, name in filenames.items()}
     records = {key: json.loads(raw) for key, raw in sources.items()}
@@ -49,22 +64,42 @@ def build(row_directory):
     if (colour["destination_witness_sha256"] != paths["predicted_witnesses_sha256"]
             or colour["exterior_field_receipt_sha256"] != paths["field_receipt_sha256"]):
         raise ValueError("Colour control and commissioned path refer to different witnesses")
-    proof = (row_directory / "StringEndpoint.lean").read_bytes()
+    strict = records["strict_pair_colour"]
+    retained = records["retained_pair_colour"]
+    custody = records["winding_colour_custody"]
+    if any((r["window_start"], r["window_size"]) != (transfers["window_start"], transfers["window_size"])
+           for r in (strict, retained)):
+        raise ValueError("Pair source window differs from the booking window")
+    expected = {(c["source"], c["receiver"]) for c in transfers["cases"]
+                if c["source_charge_thirds"] == c["receiver_charge_thirds"] == 1}
+    if expected != {(c["source"], c["peer"]) for c in retained["encounters"]}:
+        raise ValueError("Retained colours differ from the original charge records")
+    if {(c["home"], c["donor"]) for c in custody["cases"]} != eligible:
+        raise ValueError("Custody audit differs from the 21 neutral-reference transfers")
+    if custody["neutral_cut_receipt_sha256"] != hashlib.sha256(sources["neutral_reference_cuts"]).hexdigest():
+        raise ValueError("Colour custody uses a different winding receipt")
+    joint = records["winding_colour_readout"]
+    observers = joint["observers"]
+    if records["winding_colour_frames"]["observers"] != observers:
+        raise ValueError("The relative colour frame comparison uses different observers")
+    triple = (observers["home"], observers["donor"], observers["stationary"])
+    eligible_triples = {(case["home"], case["donor"], row)
+                        for case in custody["cases"] for row in case["passing_adjacent_owners"]}
+    if (triple not in eligible_triples
+            or joint["custody_receipt_sha256"] != hashlib.sha256(sources["winding_colour_custody"]).hexdigest()
+            or joint["perimeter_receipt_sha256"] != custody["neutral_cut_receipt_sha256"]):
+        raise ValueError("Joint winding and colour readout uses a different custody or perimeter trace")
     return {
         "schema": "ldc.observer-winding.v1",
         "release": catalogue["release"],
         "run": RUN,
         "native_manifest_sha256": catalogue["native_manifest_sha256"],
         "catalogue_sha256": catalogue["catalogue_sha256"],
-        "scope": "The archived bookings are from a 512-row midpoint window. The path records come from a separately balanced preparation on two of those reserved pairs. Footprint 79044077650042 supplies a separate rim comparison.",
+        "scope": "The native births, retained stocks and reservations come from one 512-row midpoint window. Colour counts were acquired on matched copies. The path records use a separately balanced preparation. Footprint 79044077650042 supplies a separate rim comparison.",
         "source_files": {key: {"filename": filenames[key], "sha256": hashlib.sha256(raw).hexdigest()}
                          for key, raw in sources.items()},
-        "observer_theorems": {
-            "filename": "StringEndpoint.lean",
-            "sha256": hashlib.sha256(proof).hexdigest(),
-            "encoding": "UTF-8",
-            "source": proof.decode("utf-8"),
-        },
+        "observer_theorems": lean_source(row_directory / "StringEndpoint.lean"),
+        "conditional_colour_theorems": lean_source(row_directory / "NativePairColour.lean"),
         **records,
     }
 

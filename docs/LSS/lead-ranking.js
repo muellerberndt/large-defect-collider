@@ -15,6 +15,45 @@ async function checked(url, digest) {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
+function nativePairReadings(result) {
+  const sources = element('section');
+  sources.id = 'native-pair-colour';
+  sources.append(element('h3', 'Colour readings on pairs selected by the native run'));
+  const strict = result.strict_pair_colour;
+  const birth = strict.totals.native_all_birth_terms;
+  const born = element('p');
+  born.append(element('strong', 'Pairs with a shared birth. '),
+    'Both halves could be traced in all ' + strict.entered_bookings + ' booked strict formations in the window. ' +
+    'On matched replays the two observers read weak levels in ' + count.format(birth.both_weak) + ' of ' +
+    count.format(birth.offered) + ' trials. No trial admitted two colour readings, so this source has no measured colour parity. ' +
+    'Prepared antisymmetric and symmetric pairs were distinguishable on the same routes.');
+  const retained = result.retained_pair_colour;
+  const independent = retained.readings_after_exchange.independent;
+  const encounter = element('p');
+  encounter.append(element('strong', 'Two retained colour stocks. '),
+    'In ' + retained.archived_two_colour_encounters + ' native bookings both incoming stocks already carried +e/3. ' +
+    'Fresh copies of the first booking gave two colour readings in ' + count.format(independent.admitted) + ' trials, with ' +
+    count.format(independent.equal_clicks) + ' matching outcomes. This agrees with one-third antisymmetric and two-thirds symmetric weight for two independently supplied colours.');
+  const custody = result.winding_colour_custody;
+  const winding = element('p');
+  winding.append(element('strong', 'Colour alongside a fractional winding. '),
+    'Of the ' + custody.total_events + ' neutral homes that received +e/3, ' + custody.events_with_stationary_colour +
+    ' had an enrolled neighbour holding a stationary +e/3 stock. The same transfer could be compared with ' +
+    custody.custody_triples + ' such neighbours across the window. ');
+  const joint = result.winding_colour_readout;
+  const forward = joint.stages.forward;
+  winding.append('At the first eligible site, the stock crossed from row ' + joint.observers.donor +
+    ' to row ' + joint.observers.home + ', beside the stationary stock at row ' + joint.observers.stationary +
+    '. On ' + count.format(forward.colour_admitted) + ' matched copies the same observers recorded a +1/3-turn perimeter change and two colour outcomes. ' +
+    'The outcomes matched ' + count.format(forward.equal_clicks) +
+    ' times, consistent with independent colours. With the exchange withheld, the destination stayed neutral.');
+  const frame = element('details', null, 'candidate-comparison');
+  frame.append(element('summary', 'How the two colour readers were aligned'),
+    element('p', 'The replicas used a common calibrated colour basis. Applying the recorded port rotation to only one reader changed the antisymmetric control’s expected coincidence rate from 0 to 45.2%. The independent-colour rate stayed at one third. Rotating both readers together restored the controls.'));
+  sources.append(born, encounter, winding, frame);
+  return sources;
+}
+
 export async function showObserverWinding(run, survey, roster) {
   const digest = roster.runs[run].observer_winding_sha256;
   if (!digest) return;
@@ -64,13 +103,15 @@ export async function showObserverWinding(run, survey, roster) {
       ' settings. Comparing material clicks after the constituents separated gave ' + count.format(arms.antisymmetric.equal_clicks) +
       ' coincidences for the antisymmetric pair, ' + count.format(arms.symmetric.equal_clicks) +
       ' for the symmetric pair and ' + count.format(arms.independent.equal_clicks) + ' for independent colours, in ' +
-      count.format(colour.protocol.shot_count_per_arm_per_reader) + ' simulated trials per arm. The original archive’s colour representation remains open.');
+      count.format(colour.protocol.shot_count_per_arm_per_reader) + ' simulated trials per arm.');
     const spectator = element('details', null, 'candidate-comparison');
     spectator.append(element('summary', 'How an enlarged contour can change sign'),
       element('p', 'At home 48006088, a three-owner contour changed by −1 turn. Another owner inside that contour transferred −4e/3. Accounting for its transfer gives +e/3 at the neutral home. A seven-owner contour around the same home gave +1/3 turn directly because the other owners’ changes summed to zero.'));
-    readings.replaceChildren(archive, perimeter, spectator, chamber, coincidence, controls,
+    const sources = nativePairReadings(result);
+    readings.replaceChildren(archive, perimeter, spectator, chamber, coincidence, sources, controls,
       pageLink('Download the observer records, controls and Lean proofs', url));
     if (location.hash === '#quark-winding') panel.scrollIntoView();
+    if (location.hash === '#native-pair-colour') sources.scrollIntoView();
   } catch (error) {
     readings.textContent = error.message;
   }
