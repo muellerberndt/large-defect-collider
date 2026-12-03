@@ -1,0 +1,226 @@
+{
+  "schema": "ldc.reciprocal-seam.quark-rims.v1",
+  "run": "level202-r7904",
+  "release": "20261203-electric-seams-v1",
+  "native_manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+  "catalogue_sha256": "288263d7ac90aeccaa828def34a8ed7deef9c4886a909f983947e0ce71854f86",
+  "detail_shard": {
+    "file": "formations-0-efa73a415d730c4f.sqlite.gz",
+    "sha256": "efa73a415d730c4f7def67f48eb9892ce2fee6943eee0050e9aefcae31cd9d9d",
+    "compressed_sha256": "40c559846046e228d9a2e707a3f1c373f1a79633bcebf87c80cc5c170d16fca2",
+    "bytes": 1199703,
+    "expanded": 3805184,
+    "board": "l202",
+    "first": 79044077649927,
+    "last": 79044080641342,
+    "count": 8192
+  },
+  "scope": "All isolated single-seam dipoles in the first ordered detail shard. On each incident face follow two steps away from each strict endpoint along the rim. Both intervening neighbours must retain prepared single stock, load 1 at both cuts and sharp +1/3 charge at both cuts. Electrode completeness is a separate count. This contiguous shard is a bounded locality survey.",
+  "charge_unit": "One third of the elementary charge",
+  "counts": {
+    "faces_passing_at_both_ends": 559,
+    "faces_with_six_or_five_read_electrodes": 7625,
+    "fully_read_faces_passing_at_both_ends": 311,
+    "incident_faces": 15014,
+    "isolated_dipoles": 7507,
+    "shard_footprints": 8192
+  },
+  "endpoint_comparisons": {
+    "lower": {
+      "sharp_strict_endpoint_charge_thirds": -3,
+      "opportunities": 15014,
+      "matching_faces": 3183,
+      "distinct_matching_dipoles": 2877,
+      "fully_read_matching_faces": 1682,
+      "retained_pair_gateway": {
+        "abstained": 353,
+        "quiet": 2830
+      }
+    },
+    "upper": {
+      "sharp_strict_endpoint_charge_thirds": 0,
+      "opportunities": 15014,
+      "matching_faces": 2989,
+      "distinct_matching_dipoles": 2694,
+      "fully_read_matching_faces": 1543,
+      "retained_pair_gateway": {
+        "abstained": 370,
+        "quiet": 2619
+      }
+    }
+  },
+  "distinct_dipoles_with_matches_at_both_ends_on_one_face": 549,
+  "representative": {
+    "component_id": 79044077650042,
+    "face_id": 4077649980,
+    "formation_rank": 35,
+    "paths": {
+      "lower": {
+        "rows": [
+          40,
+          228,
+          248
+        ],
+        "charges_thirds": [
+          -3,
+          1,
+          1
+        ],
+        "retained_pair_sum_thirds": 2,
+        "three_station_sum_thirds": -1
+      },
+      "upper": {
+        "rows": [
+          52,
+          20,
+          200
+        ],
+        "charges_thirds": [
+          0,
+          1,
+          1
+        ],
+        "retained_pair_sum_thirds": 2,
+        "three_station_sum_thirds": 2
+      }
+    },
+    "stations": [
+      {
+        "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689332",
+        "offset": 1359216692,
+        "row": 52,
+        "initial_load": 2,
+        "settled_load": 1,
+        "payload": 2,
+        "initial_charge_thirds": -3,
+        "settled_charge_thirds": 0
+      },
+      {
+        "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689320",
+        "offset": 1359216680,
+        "row": 40,
+        "initial_load": 0,
+        "settled_load": 1,
+        "payload": 2,
+        "initial_charge_thirds": 0,
+        "settled_charge_thirds": -3
+      },
+      {
+        "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689508",
+        "offset": 1359216868,
+        "row": 228,
+        "initial_load": 1,
+        "settled_load": 1,
+        "payload": 1,
+        "initial_charge_thirds": 1,
+        "settled_charge_thirds": 1
+      },
+      {
+        "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689528",
+        "offset": 1359216888,
+        "row": 248,
+        "initial_load": 1,
+        "settled_load": 1,
+        "payload": 1,
+        "initial_charge_thirds": 1,
+        "settled_charge_thirds": 1
+      },
+      {
+        "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689480",
+        "offset": 1359216840,
+        "row": 200,
+        "initial_load": 1,
+        "settled_load": 1,
+        "payload": 1,
+        "initial_charge_thirds": 1,
+        "settled_charge_thirds": 1
+      },
+      {
+        "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357310689300",
+        "offset": 1359216660,
+        "row": 20,
+        "initial_load": 1,
+        "settled_load": 1,
+        "payload": 1,
+        "initial_charge_thirds": 1,
+        "settled_charge_thirds": 1
+      }
+    ],
+    "oriented_rim": [
+      {
+        "first_row": 52,
+        "slot": 0,
+        "first_material_port": 10,
+        "second_row": 40,
+        "reverse_slot": 2,
+        "second_material_port": 8,
+        "first_receipt": 18,
+        "second_receipt": 24,
+        "first_primary_thirds": 3,
+        "second_primary_thirds": -3
+      },
+      {
+        "first_row": 40,
+        "slot": 0,
+        "first_material_port": 0,
+        "second_row": 228,
+        "reverse_slot": 2,
+        "second_material_port": 3,
+        "first_receipt": 4,
+        "second_receipt": 1,
+        "first_primary_thirds": 0,
+        "second_primary_thirds": 0
+      },
+      {
+        "first_row": 228,
+        "slot": 0,
+        "first_material_port": 1,
+        "second_row": 248,
+        "reverse_slot": 2,
+        "second_material_port": 2,
+        "first_receipt": 5,
+        "second_receipt": 5,
+        "first_primary_thirds": 0,
+        "second_primary_thirds": 0
+      },
+      {
+        "first_row": 248,
+        "slot": 0,
+        "first_material_port": 8,
+        "second_row": 200,
+        "reverse_slot": 2,
+        "second_material_port": 10,
+        "first_receipt": 5,
+        "second_receipt": 5,
+        "first_primary_thirds": 0,
+        "second_primary_thirds": 0
+      },
+      {
+        "first_row": 200,
+        "slot": 0,
+        "first_material_port": 3,
+        "second_row": 20,
+        "reverse_slot": 2,
+        "second_material_port": 0,
+        "first_receipt": 5,
+        "second_receipt": 5,
+        "first_primary_thirds": 0,
+        "second_primary_thirds": 0
+      },
+      {
+        "first_row": 20,
+        "slot": 0,
+        "first_material_port": 2,
+        "second_row": 52,
+        "reverse_slot": 2,
+        "second_material_port": 1,
+        "first_receipt": 5,
+        "second_receipt": 5,
+        "first_primary_thirds": 0,
+        "second_primary_thirds": 0
+      }
+    ]
+  },
+  "selection": "Lowest component number and then lowest face ID with both matching endpoint controls and every face electrode read.",
+  "interpretation": "On each selected path the adjacent retained singles contribute +2/3 in total. Including the strictly formed lower endpoint gives -1/3. Including the upper endpoint gives +2/3. These are sums of sharp local stock charges. Independently prepared neighbouring singles and a weak endpoint give these same records. The acquisition supplies no paired colour representation, binding, joint free motion or flavour measurement on the three-station support."
+}

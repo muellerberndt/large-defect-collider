@@ -1,0 +1,430 @@
+{
+  "schema": "ldc.footprint-identity-audit.v1",
+  "release": "20261203-electric-seams-v1",
+  "run": "level202-r2582",
+  "native_manifest_sha256": "51ae4864b4f0fc8c6ad85a5cbd39d03dea83904c1167f4027500914d001621f1",
+  "catalogue_sha256": "a1d774e48009f0b482e68a0f41ce484739d2eea4f1112053b057f60875ae34c9",
+  "survey_sha256": "926ecf61d208aa5a712e8ddd6b269668f2158bccc6054adec3be5f6c1f035467",
+  "discovery_sha256": "913443ac989286aa4625b7b681154d07b591ff5fa4372a1a667c907be702a53e",
+  "detail_shards": 48,
+  "units": "Charge and outward electric readings in thirds of e. Z counts distinct booked deliveries on complete footprints.",
+  "totals": {
+    "footprints": 391354,
+    "classes": 35,
+    "strict_seams": 427361,
+    "lower_z_deliveries": 9121,
+    "upper_z_deliveries": 9191,
+    "classes_with_both_z": 15,
+    "minimum_class_errors": 9108
+  },
+  "classes": [
+    {
+      "class_id": 1,
+      "shape": "single_seam_dipole",
+      "footprints": 358545,
+      "lower_z": 7892,
+      "upper_z": 7906
+    },
+    {
+      "class_id": 2,
+      "shape": "extended_balanced_path",
+      "footprints": 16483,
+      "lower_z": 599,
+      "upper_z": 602
+    },
+    {
+      "class_id": 3,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 13419,
+      "lower_z": 470,
+      "upper_z": 522
+    },
+    {
+      "class_id": 4,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 1232,
+      "lower_z": 75,
+      "upper_z": 72
+    },
+    {
+      "class_id": 5,
+      "shape": "extended_balanced_path",
+      "footprints": 728,
+      "lower_z": 39,
+      "upper_z": 34
+    },
+    {
+      "class_id": 6,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 504,
+      "lower_z": 22,
+      "upper_z": 26
+    },
+    {
+      "class_id": 7,
+      "shape": "branched_component",
+      "footprints": 157,
+      "lower_z": 5,
+      "upper_z": 7
+    },
+    {
+      "class_id": 8,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 52,
+      "lower_z": 2,
+      "upper_z": 4
+    },
+    {
+      "class_id": 9,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 2,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 10,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 44,
+      "lower_z": 4,
+      "upper_z": 4
+    },
+    {
+      "class_id": 11,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 23,
+      "lower_z": 2,
+      "upper_z": 1
+    },
+    {
+      "class_id": 12,
+      "shape": "branched_component",
+      "footprints": 12,
+      "lower_z": 3,
+      "upper_z": 1
+    },
+    {
+      "class_id": 13,
+      "shape": "extended_balanced_path",
+      "footprints": 35,
+      "lower_z": 3,
+      "upper_z": 4
+    },
+    {
+      "class_id": 14,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 25,
+      "lower_z": 1,
+      "upper_z": 3
+    },
+    {
+      "class_id": 15,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 27,
+      "lower_z": 1,
+      "upper_z": 1
+    },
+    {
+      "class_id": 16,
+      "shape": "branched_component",
+      "footprints": 1,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 17,
+      "shape": "branched_component",
+      "footprints": 7,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 18,
+      "shape": "branched_component",
+      "footprints": 22,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 19,
+      "shape": "branched_component",
+      "footprints": 1,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 20,
+      "shape": "branched_component",
+      "footprints": 4,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 21,
+      "shape": "branched_component",
+      "footprints": 1,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 22,
+      "shape": "branched_component",
+      "footprints": 3,
+      "lower_z": 1,
+      "upper_z": 1
+    },
+    {
+      "class_id": 23,
+      "shape": "branched_component",
+      "footprints": 5,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 24,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 2,
+      "lower_z": 0,
+      "upper_z": 1
+    },
+    {
+      "class_id": 25,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 1,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 26,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 6,
+      "lower_z": 1,
+      "upper_z": 0
+    },
+    {
+      "class_id": 27,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 3,
+      "lower_z": 0,
+      "upper_z": 1
+    },
+    {
+      "class_id": 28,
+      "shape": "branched_component",
+      "footprints": 2,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 29,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 2,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 30,
+      "shape": "path_with_internal_face_sum",
+      "footprints": 1,
+      "lower_z": 1,
+      "upper_z": 0
+    },
+    {
+      "class_id": 31,
+      "shape": "branched_component",
+      "footprints": 1,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 32,
+      "shape": "branched_component",
+      "footprints": 1,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 33,
+      "shape": "branched_component",
+      "footprints": 1,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 34,
+      "shape": "branched_component",
+      "footprints": 1,
+      "lower_z": 0,
+      "upper_z": 0
+    },
+    {
+      "class_id": 35,
+      "shape": "extended_balanced_path",
+      "footprints": 1,
+      "lower_z": 0,
+      "upper_z": 1
+    }
+  ],
+  "direct_strict_birth": {
+    "candidate": "161baf823dbdb809627b254cf5c2020964460dc2",
+    "ordered_inputs": 49,
+    "strict_inputs": 2,
+    "quiet_inputs": 47,
+    "strict_terms": 8,
+    "direct_colour_terms": 0,
+    "ordered_weak_output_multiplicities": {
+      "4,5": 4,
+      "5,4": 4
+    }
+  },
+  "sharp_endpoint_pairs": [
+    {
+      "first_charge_thirds": -3,
+      "second_charge_thirds": 0,
+      "seams": 213289
+    },
+    {
+      "first_charge_thirds": 0,
+      "second_charge_thirds": -3,
+      "seams": 214072
+    }
+  ],
+  "isolated_dipoles": {
+    "formation_and_electric": {
+      "fields": [
+        "seam_sign",
+        "first_initial_charge_thirds",
+        "first_settled_charge_thirds",
+        "second_initial_charge_thirds",
+        "second_settled_charge_thirds",
+        "first_primary_flux_thirds",
+        "second_primary_flux_thirds",
+        "left_collar",
+        "right_collar",
+        "left_circulation_thirds",
+        "right_circulation_thirds",
+        "booked_primary_thirds",
+        "booked_outward_thirds",
+        "booked_returned_thirds"
+      ],
+      "signatures": 48,
+      "signatures_with_both_z": 48,
+      "minimum_errors": 7493,
+      "lower_z_deliveries": 7892,
+      "upper_z_deliveries": 7906
+    },
+    "with_booking_settings": {
+      "fields": [
+        "seam_sign",
+        "first_initial_charge_thirds",
+        "first_settled_charge_thirds",
+        "second_initial_charge_thirds",
+        "second_settled_charge_thirds",
+        "first_primary_flux_thirds",
+        "second_primary_flux_thirds",
+        "left_collar",
+        "right_collar",
+        "left_circulation_thirds",
+        "right_circulation_thirds",
+        "booked_primary_thirds",
+        "booked_outward_thirds",
+        "booked_returned_thirds",
+        "formation_rank",
+        "first_slot",
+        "second_slot",
+        "first_material_port",
+        "second_material_port",
+        "source_route_slot",
+        "receiver_slot",
+        "chart",
+        "trial",
+        "partner_axis"
+      ],
+      "signatures": 15791,
+      "signatures_with_both_z": 3,
+      "minimum_errors": 3,
+      "lower_z_deliveries": 7892,
+      "upper_z_deliveries": 7906
+    }
+  },
+  "matched_witnesses": [
+    {
+      "class_id": 1,
+      "signature": {
+        "seam_sign": -1,
+        "first_initial_charge_thirds": 0,
+        "first_settled_charge_thirds": 0,
+        "second_initial_charge_thirds": -3,
+        "second_settled_charge_thirds": -3,
+        "first_primary_flux_thirds": 0,
+        "second_primary_flux_thirds": 0,
+        "left_collar": -1,
+        "right_collar": 1,
+        "left_circulation_thirds": 0,
+        "right_circulation_thirds": 0,
+        "booked_primary_thirds": 0,
+        "booked_outward_thirds": -3,
+        "booked_returned_thirds": 0,
+        "formation_rank": 6,
+        "first_slot": 2,
+        "second_slot": 0,
+        "first_material_port": 1,
+        "second_material_port": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 1,
+        "chart": 30,
+        "trial": 103,
+        "partner_axis": "X"
+      },
+      "matching_fields": [
+        "seam_sign",
+        "first_initial_charge_thirds",
+        "first_settled_charge_thirds",
+        "second_initial_charge_thirds",
+        "second_settled_charge_thirds",
+        "first_primary_flux_thirds",
+        "second_primary_flux_thirds",
+        "left_collar",
+        "right_collar",
+        "left_circulation_thirds",
+        "right_circulation_thirds",
+        "booked_primary_thirds",
+        "booked_outward_thirds",
+        "booked_returned_thirds",
+        "formation_rank",
+        "first_slot",
+        "second_slot",
+        "first_material_port",
+        "second_material_port",
+        "source_route_slot",
+        "receiver_slot",
+        "chart",
+        "trial",
+        "partner_axis"
+      ],
+      "matching_lower_z_deliveries": 1,
+      "matching_upper_z_deliveries": 1,
+      "lower": {
+        "run": "level202-r2582",
+        "component_id": 25824791880856,
+        "corrected_z": 0,
+        "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357548766258",
+        "row_index": 8633373,
+        "partner": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357548766270",
+        "partner_row": 8633385,
+        "receiver": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357548766259",
+        "receiver_row": 8633374
+      },
+      "upper": {
+        "run": "level202-r2582",
+        "component_id": 25824783557200,
+        "corrected_z": 1,
+        "station": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357545991706",
+        "row_index": 5918270,
+        "partner": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357545991709",
+        "partner_row": 5918273,
+        "receiver": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357545991707",
+        "receiver_row": 5918271
+      }
+    }
+  ]
+}

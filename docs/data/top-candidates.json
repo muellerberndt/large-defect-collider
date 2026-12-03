@@ -12,7 +12,32 @@
       "signed_discovery_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r2582-defect-catalogue/discovery.json",
       "signed_assay_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r2582-defect-catalogue/assays/lepton-triple.json",
       "verification_url": "https://ldc.floatingpragma.ai/LSS/data/excitations/level202-r2582-verification.json",
-      "verification_sha256": "dc4742c4b3eb5dd48870ea05b70458dd2635e19159a5f0a381bb349996b02223"
+      "verification_sha256": "dc4742c4b3eb5dd48870ea05b70458dd2635e19159a5f0a381bb349996b02223",
+      "identity_audit_sha256": "c6894d6aaecca0ad9538a88edac88520cb58cc128093fa93b1d72bdc39d77c2a",
+      "electric_weak_sha256": "3add1a0510da6aefc3c686d8488ee9f0e5cf4f4c09f0e25c8201a52f71a1749a",
+      "footprint_studies": {
+        "25824643261484": [
+          {
+            "label": "Read the three-birth phase test",
+            "href": "LSS/data/excitations/level202-r2582-triple-phase.json",
+            "reading": "Three alternating strict births on this face include a corroborated lower weak reading. On a fresh preparation a joint meter on the three pairs and their electric links resolves a phase reversal. Ordinary primary repair gives the settled words a common eigenphase."
+          }
+        ],
+        "25824791880856": [
+          {
+            "label": "Read the matched receiver comparison",
+            "href": "LSS/data/excitations/level202-r2582-identity-audit.json",
+            "reading": "This third receiver read lower Z. Footprint 25824783557200 matches all 24 formation, electric and booking fields and gives the opposite sign."
+          }
+        ],
+        "25824783557200": [
+          {
+            "label": "Read the matched receiver comparison",
+            "href": "LSS/data/excitations/level202-r2582-identity-audit.json",
+            "reading": "This third receiver read upper Z. Footprint 25824791880856 matches all 24 formation, electric and booking fields and gives the opposite sign."
+          }
+        ]
+      }
     },
     "level202-r3000": {
       "measurement_file": "LSS/data/excitations/level202-r3000.json",
@@ -22,7 +47,32 @@
       "signed_discovery_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r3000-defect-catalogue/discovery.json",
       "signed_assay_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r3000-defect-catalogue/assays/lepton-triple.json",
       "verification_url": "https://ldc.floatingpragma.ai/LSS/data/excitations/level202-r3000-verification.json",
-      "verification_sha256": "11cdc9e2ca38ab5de021ae6acdad5125da4b63206141d52a6475315378f79bda"
+      "verification_sha256": "11cdc9e2ca38ab5de021ae6acdad5125da4b63206141d52a6475315378f79bda",
+      "identity_audit_sha256": "2ebce5e9835179fd7513ae3bf7ece2b6db445563dd5b2025654b9172b3ef3d38",
+      "electric_weak_sha256": "a30769b1fd1a021fbbb13e8b308445da37c4c8beb6fdc612f167b88e1d1ff59f",
+      "footprint_studies": {
+        "30004293383343": [
+          {
+            "label": "Read the three-birth phase test",
+            "href": "LSS/data/excitations/level202-r3000-triple-phase.json",
+            "reading": "Three alternating strict births on this face include a corroborated lower weak reading. On a fresh preparation a joint meter on the three pairs and their electric links resolves a phase reversal. Ordinary primary repair gives the settled words a common eigenphase."
+          }
+        ],
+        "30004791880856": [
+          {
+            "label": "Read the matched receiver comparison",
+            "href": "LSS/data/excitations/level202-r3000-identity-audit.json",
+            "reading": "This third receiver read lower Z. Footprint 30004783557200 matches all 24 formation, electric and booking fields and gives the opposite sign."
+          }
+        ],
+        "30004783557200": [
+          {
+            "label": "Read the matched receiver comparison",
+            "href": "LSS/data/excitations/level202-r3000-identity-audit.json",
+            "reading": "This third receiver read upper Z. Footprint 30004791880856 matches all 24 formation, electric and booking fields and gives the opposite sign."
+          }
+        ]
+      }
     },
     "level202-r7904": {
       "measurement_file": "LSS/data/excitations/level202-r7904.json",
@@ -32,14 +82,56 @@
       "signed_assay_url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/level202-r7904-defect-catalogue/assays/lepton-triple.json",
       "measurement_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
       "verification_url": "https://ldc.floatingpragma.ai/LSS/data/excitations/level202-r7904-verification.json",
-      "verification_sha256": "213d395fc8a5ef978b701e6caf31f4fd7ede09314052cfe3be3d3b93029a1a21"
+      "verification_sha256": "213d395fc8a5ef978b701e6caf31f4fd7ede09314052cfe3be3d3b93029a1a21",
+      "identity_audit_sha256": "3e11f3d5b5a18586b61a5c7c857e8f9c4a103a9a0a60483acf33ed35f8663e56",
+      "electric_weak_sha256": "9bd5248c1cb446c52ecccd2869c4b625df03c5442199750aeb2ca1c1276b8266",
+      "footprint_studies": {
+        "79044096602096": [
+          {
+            "label": "Read the three-birth phase test",
+            "href": "LSS/data/excitations/level202-r7904-triple-phase.json",
+            "reading": "Three alternating strict births on this face include a corroborated lower weak reading. On a fresh preparation a joint meter on the three pairs and their electric links resolves a phase reversal. Ordinary primary repair gives the settled words a common eigenphase."
+          },
+          {
+            "label": "Read the two-face field controls",
+            "href": "LSS/data/excitations/level202-r7904-two-face-field.json",
+            "reading": "The two measured face circulations seed a fresh zero-magnetic-field continuation. At step two the source-to-receiver seam differs from the field-off control by −e/81. The receiver’s material charge stays fixed."
+          }
+        ],
+        "79044748757723": [
+          {
+            "label": "Read the matched receiver comparison",
+            "href": "LSS/data/excitations/level202-r7904-identity-audit.json",
+            "reading": "This third receiver read lower Z. Footprint 79044695228459 matches all 24 formation, electric and booking fields and gives the opposite sign."
+          }
+        ],
+        "79044695228459": [
+          {
+            "label": "Read the matched receiver comparison",
+            "href": "LSS/data/excitations/level202-r7904-identity-audit.json",
+            "reading": "This third receiver read upper Z. Footprint 79044748757723 matches all 24 formation, electric and booking fields and gives the opposite sign."
+          }
+        ],
+        "79044077650042": [
+          {
+            "label": "Inspect the six rim stations",
+            "href": "LSS/data/excitations/level202-r7904-quark-rims.json",
+            "reading": "Rows 40, 228 and 248 have sharp charges −e, +e/3 and +e/3. Across the same face, rows 52, 20 and 200 have charges 0, +e/3 and +e/3. The local sums give down-type and up-type charge candidates. Independent neighbouring stocks remain compatible with both."
+          },
+          {
+            "label": "Check every isolated dipole rim",
+            "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json",
+            "reading": "Across 3,359,689 isolated dipoles, 278,144 incident faces have a retained +e/3 pair beside both weak endpoints. All face electrodes were acquired in 145,781 of those cases."
+          }
+        ]
+      }
     }
   },
   "studies": {
     "charged-leptons": {
       "standing": "Measured weak-branch candidate",
       "choice": "Lower weak component at a booked third receiver",
-      "reason": "The receiver’s lower Z reading is linked to a particular reciprocal strict birth. Three alternating births on a closed face also give this lower reading. The sharp electric comparison is separately booked.",
+      "reason": "The third observer and the original partner corroborate a lower weak component on a booked repair. Within every observed combination of birth and route electric readings, other bookings gave upper Z. The sharp electric and terminal weak meters use matched, separately acquired preparations.",
       "discriminator": "Spatial spin and exchange, mass on a shared vacuum, and a generation-sensitive response on the same tag. Two and three distinct squared rates fit the registered face labels and fluxes.",
       "comparison": "lower",
       "receipts": [
@@ -50,6 +142,10 @@
         {
           "label": "Calibrated enclosing charge",
           "href": "./?experiment=row-1"
+        },
+        {
+          "label": "Three-birth phase comparison on this cut",
+          "href": "triple-phase"
         }
       ],
       "targets": [
@@ -62,7 +158,7 @@
         "a charged scalar weak preparation",
         "a driven internal code stock"
       ],
-      "same_source_test": "A transported physical spin doublet and exchange sign, then a common-vacuum rest comparison or a flavour-selective charged-current production or decay. A separate family attachment is needed for three distinct lepton branches."
+      "same_source_test": "On the named three-birth face, a fresh joint phase reader accepts 3/8 of the preparations. Within that selection its symmetric outcome changes from 1 to 1/9 under a one-site phase reversal. Reading just the three first ends gives 1/3 in both cases. Repeated ordinary repairs give the settled weak words one common eigenphase. To distinguish e, μ and τ, follow a physical spin doublet and its exchange sign with a flavour-selective reaction or shared-vacuum rest clock on the same tag."
     },
     "charged-antileptons": {
       "standing": "Identity open",
@@ -85,7 +181,7 @@
     "neutrinos": {
       "standing": "Measured weak-branch candidate",
       "choice": "Upper weak component at a booked third receiver",
-      "reason": "The tagged receiver records an upper Z result on the measured transfer. An occupied neutral branch can also be tested on the separately commissioned daughter apparatus.",
+      "reason": "A booked third observer records the upper weak component. Across each selected cut, the calibrated idle Z comparison gives opposite signs at the receiver and held partner. The same electric records also occur on lower-Z bookings.",
       "discriminator": "Separate particle from antiparticle and a scalar weak component. Identify physical spin, distinct neutrino masses and flavour changes on the same tagged carrier.",
       "comparison": "upper",
       "receipts": [
@@ -111,8 +207,8 @@
     },
     "up-type": {
       "standing": "Commissioned colour and charge candidate",
-      "choice": "Antisymmetric two-colour filling with charge +2/3",
-      "reason": "At the independently prepared source, the electric meter read +0.67715 ± 0.02075 at simultaneous 99% coverage. The pair had Casimir 4/3 and the matching colour-centre response. Two enclosing cuts read +2/3.",
+      "choice": "Natural +2e/3 charge sum and a separately metered colour pair",
+      "reason": "At radius 7,904 two adjacent retained singles on footprint 79044077650042 each read +e/3. Their sum is +2e/3. On a separately prepared two-colour source the electric meter read +0.67715 ± 0.02075 at simultaneous 99% coverage, with Casimir 4/3 and the matching colour-centre response.",
       "discriminator": "Separate u, c and t with calibrated flavour or reaction records. Establish the corresponding circulating colour phase or protected carrier on a freely formed source.",
       "comparison": "colour-single",
       "receipts": [
@@ -123,6 +219,18 @@
         {
           "label": "Source and detector readings",
           "href": "LSS/data/openwave-evidence/row-12-source.json"
+        },
+        {
+          "label": "Radius 7,904 rim charge comparisons",
+          "href": "LSS/data/excitations/level202-r7904-quark-rims.json"
+        },
+        {
+          "label": "Inspect radius 7,904 footprint 79044077650042",
+          "href": "catalogue.html?board=l202&run=level202-r7904&id=79044077650042"
+        },
+        {
+          "label": "All radius 7,904 isolated dipole rims",
+          "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json"
         }
       ],
       "targets": [
@@ -138,34 +246,60 @@
       "same_source_test": "Connect the same naturally formed stock to the colour and exchange readers, physical spin and flavour-selective reactions or gauge-invariant spectroscopy."
     },
     "down-type": {
-      "standing": "Identity open",
-      "choice": "Down-type charge and colour",
-      "reason": "The settled cuts contain separately counted retained +1/3 singly occupied stocks. This constrains a conjugate-charge lead. Identifying the negative down-type branch requires its own signed, coloured preparation.",
-      "discriminator": "A tagged source with charge −1/3 and a calibrated colour-centre and Casimir response, followed by independent d, s or b flavour identification.",
+      "standing": "Measured local charge sum",
+      "choice": "A lower weak endpoint beside two +e/3 singles",
+      "reason": "At radius 7,904 the three adjacent stocks on footprint 79044077650042 read −e, +e/3 and +e/3. They sum to −e/3. On the other end of the same face the neutral weak stock and two retained singles sum to +2e/3.",
+      "discriminator": "Show that the three stations carry a common excitation. Measure its colour representation, binding or correlated transport, physical spin and a d-, s- or b-sensitive reaction.",
       "comparison": "colour-single",
-      "receipts": [],
+      "receipts": [
+        {
+          "label": "Radius 7,904 rim charge comparisons",
+          "href": "LSS/data/excitations/level202-r7904-quark-rims.json"
+        },
+        {
+          "label": "Inspect radius 7,904 footprint 79044077650042",
+          "href": "catalogue.html?board=l202&run=level202-r7904&id=79044077650042"
+        },
+        {
+          "label": "All radius 7,904 isolated dipole rims",
+          "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json"
+        }
+      ],
       "targets": [
         "down quark",
         "strange quark",
         "bottom quark"
       ],
       "alternative_readings": [
-        "down, strange and bottom conjugate assignments",
+        "down, strange or bottom with the same charge",
         "a prepared colour-code component without established physical spin or flavour",
-        "a composite with the same total charge"
+        "a composite with the same total charge",
+        "two neighbouring retained colour stocks alongside a lower weak endpoint"
       ],
       "same_source_test": "A same-preparation centre, colour representation, spin and flavour-selective production/decay or colour-neutral spectroscopy."
     },
     "anti-up-type": {
       "standing": "Identity open",
-      "choice": "Conjugate of the +2/3 source",
-      "reason": "The commissioned enclosing apparatus also reads −2/3 at its partner. That boundary reading alone does not identify an independently prepared conjugate colour carrier.",
+      "choice": "A −2e/3 sum on a named two-station region",
+      "reason": "The sharp lower endpoint at row 40 and its adjacent retained single at row 228 of the radius-7,904 witness read −e and +e/3. Together they give −2e/3. Adding the next single changes the sum to −e/3. Independent neighbouring stocks explain both readings.",
       "discriminator": "A same-tag −2/3 charge and conjugate colour response, a conjugate reaction, and an independent flavour discriminator.",
       "comparison": "commissioned",
       "receipts": [
         {
           "label": "Both oriented cuts of the prepared pair",
           "href": "LSS/data/openwave-evidence/row-12-source.json"
+        },
+        {
+          "label": "Radius 7,904 rim charge comparisons",
+          "href": "LSS/data/excitations/level202-r7904-quark-rims.json"
+        },
+        {
+          "label": "Inspect radius 7,904 footprint 79044077650042",
+          "href": "catalogue.html?board=l202&run=level202-r7904&id=79044077650042"
+        },
+        {
+          "label": "All radius 7,904 isolated dipole rims",
+          "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json"
         }
       ],
       "targets": [
@@ -174,7 +308,7 @@
         "top antiquark"
       ],
       "alternative_readings": [
-        "a compensating reference cut",
+        "independent negative and fractional stocks in the chosen region",
         "a reverse reading of the same prepared source",
         "a separate conjugate colour carrier"
       ]
@@ -185,7 +319,20 @@
       "reason": "A retained singly occupied stock can read +1/3 on the sharp charge cohort. Its measured label identifies a code-charge lead for the conjugate down-type sector.",
       "discriminator": "Measure the conjugate colour representation, confinement, reaction and flavour on this same tagged carrier.",
       "comparison": "colour-single",
-      "receipts": [],
+      "receipts": [
+        {
+          "label": "Radius 7,904 rim charge comparisons",
+          "href": "LSS/data/excitations/level202-r7904-quark-rims.json"
+        },
+        {
+          "label": "Inspect radius 7,904 footprint 79044077650042",
+          "href": "catalogue.html?board=l202&run=level202-r7904&id=79044077650042"
+        },
+        {
+          "label": "All radius 7,904 isolated dipole rims",
+          "href": "LSS/data/excitations/level202-r7904-quark-rims-census.json"
+        }
+      ],
       "targets": [
         "down antiquark",
         "strange antiquark",
@@ -200,8 +347,8 @@
     },
     "photon": {
       "standing": "Field comparison",
-      "choice": "Source-free circulation of the seam field",
-      "reason": "The electric field can circulate while keeping every enclosing charge sum fixed. An addressed Level 202 comparison separates a material arrival from a collective field-frequency reading.",
+      "choice": "Electric circulation received across two native faces",
+      "reason": "At radius 7,904 two incident faces had measured electric sums +e and 0. Continuing them with zero initial magnetic face field changed the source-to-receiver reading by −e/81 at step two relative to field-off. Adding an oriented +e/3 circulation changed that reading by +e/27 at step one relative to the unpulsed active chart. The receiver’s reciprocal pointer reversed each sign.",
       "discriminator": "A freely propagating neutral spin-one mode, two measured transverse polarizations, and an energy–momentum relation on one calibrated vacuum.",
       "comparison": "field",
       "receipts": [
@@ -212,6 +359,10 @@
         {
           "label": "Calibrated field-tag replay",
           "href": "./?experiment=field-tag"
+        },
+        {
+          "label": "Two-face field and material controls at radius 7,904",
+          "href": "two-face-field"
         }
       ],
       "targets": [
@@ -222,7 +373,7 @@
         "a supplied face circulation",
         "a gauge-invariant field readout without a free vector particle"
       ],
-      "same_source_test": "A vacuum-supported propagating electromagnetic mode with two transverse polarizations and a calibrated gapless dispersion on the same experiment."
+      "same_source_test": "The sharp material receiver stayed at +e/3 through 12 field steps. A full stock exchange changed its reading to zero. The two finite field patterns have different frequencies, each with a one-dimensional mode. A photon assignment requires two transverse polarizations at the same momentum and a calibrated gapless dispersion on one vacuum."
     },
     "gluon": {
       "standing": "Identity open",
@@ -249,7 +400,7 @@
     "w-plus": {
       "standing": "Identity open",
       "choice": "Positive directed transfer",
-      "reason": "One endpoint can gain a whole unit in a sharp transfer. The receiver’s weak label belongs to a separately enrolled terminal material comparison.",
+      "reason": "One endpoint can gain a whole unit in a sharp transfer. The receiver’s weak label belongs to a separately enrolled terminal material comparison. Every sharp output of the elementary double–vacancy repair contains the same two weak stock types. The direction of charge transfer identifies neither a distinct mediator nor its spatial spin.",
       "discriminator": "A positive charged spin-one resonance or a calibrated charged-current decay with its independently measured pole and conjugate channel.",
       "comparison": "positive",
       "receipts": [],
@@ -265,7 +416,7 @@
     "w-minus": {
       "standing": "Identity open",
       "choice": "Negative directed transfer",
-      "reason": "One endpoint can lose a whole unit in a sharp transfer. Reversing the seam orientation reverses its reported flux.",
+      "reason": "One endpoint can lose a whole unit in a sharp transfer. Reversing the seam orientation reverses its reported flux. Every sharp output of the elementary double–vacancy repair contains the same two weak stock types. The direction of charge transfer identifies neither a distinct mediator nor its spatial spin.",
       "discriminator": "A negative charged spin-one resonance or a calibrated charged-current decay on the same energy and momentum calibration as the positive candidate.",
       "comparison": "negative",
       "receipts": [],

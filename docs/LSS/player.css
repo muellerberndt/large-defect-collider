@@ -169,3 +169,17 @@ dialog{width:min(37rem,calc(100vw - 2rem));max-height:90svh;overflow:auto;backgr
 .study-records>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.65rem;align-items:baseline;padding:.68rem .68rem;background:#0b190f;border:1px solid #2b4834;border-radius:3px}
 .study-records dt{font-size:.77rem;color:#a9c4af}
 .study-records dd{margin:0;font:.8rem/1.5 var(--mono);color:#c7f2d0;overflow-wrap:anywhere}
+
+.identity-audit {margin:1.7rem 0;border-block:1px solid var(--line);padding:1.1rem 0}
+.identity-audit h2 {margin:0 0 .4rem;font-size:1.16rem}
+.identity-audit h3 {margin:1rem 0 .4rem;font-size:.9rem}
+.identity-audit p {max-width:83ch;margin:.55rem 0;color:#bfcfc3;line-height:1.5}
+.identity-audit details {margin:.55rem 0}
+.identity-audit summary {cursor:pointer;color:var(--bright)}
+.identity-audit .identity-source {font:.78rem/1.5 var(--mono);margin-top:.85rem}
+.identity-audit .table-wrap {margin:.65rem 0;max-height:25rem;overflow:auto}
+.identity-audit th {position:sticky;top:0;background:#0e1912}
+.identity-audit th,.identity-audit td {padding:.5rem .65rem}
+.identity-audit .identity-signature {display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin:.7rem 0}
+.identity-signature dt {font-size:.73rem;color:var(--soft)}
+.identity-signature dd {margin:0;font:.83rem/1.5 var(--mono)}

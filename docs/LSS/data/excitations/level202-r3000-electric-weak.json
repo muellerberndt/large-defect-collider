@@ -1,0 +1,374 @@
+{
+  "schema": "ldc.reciprocal-seam.electric-weak-comparison.v1",
+  "release": "20261203-electric-seams-v1",
+  "run": "level202-r3000",
+  "run_manifest_sha256": "4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47",
+  "catalogue_sha256": "9e8a82ece3dbd36c3c78ba804bfacc3c19dec5c527f6d13ea27c84a27d78a676",
+  "complete_footprints": 528330,
+  "delivery_count": 74020,
+  "detail_shards_checked": 65,
+  "z_deliveries": 24700,
+  "sharp_electrical_signatures_for_z": 12,
+  "sharp_electrical_signatures_with_both_z": 12,
+  "deliveries_in_both_z_signatures": 24700,
+  "first_primary_flux_and_settled_charge_thirds": [
+    {
+      "signature": [
+        -3,
+        -3
+      ],
+      "lower": 3068,
+      "upper": 3021
+    },
+    {
+      "signature": [
+        0,
+        -3
+      ],
+      "lower": 3050,
+      "upper": 3111
+    },
+    {
+      "signature": [
+        0,
+        0
+      ],
+      "lower": 3139,
+      "upper": 3053
+    },
+    {
+      "signature": [
+        3,
+        0
+      ],
+      "lower": 3054,
+      "upper": 3204
+    }
+  ],
+  "electric_signature_fields": [
+    "first_primary_flux_thirds",
+    "second_primary_flux_thirds",
+    "first_initial_charge_thirds",
+    "first_settled_charge_thirds",
+    "second_initial_charge_thirds",
+    "second_settled_charge_thirds",
+    "booked_primary_thirds",
+    "booked_outward_thirds",
+    "booked_returned_thirds",
+    "receiver_outward_thirds",
+    "receiver_returned_thirds"
+  ],
+  "all_electric_signatures": [
+    {
+      "signature": [
+        -3,
+        3,
+        0,
+        -3,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lower": 736,
+      "upper": 724
+    },
+    {
+      "signature": [
+        -3,
+        3,
+        0,
+        -3,
+        -3,
+        0,
+        0,
+        3,
+        0,
+        -3,
+        0
+      ],
+      "lower": 899,
+      "upper": 858
+    },
+    {
+      "signature": [
+        -3,
+        3,
+        0,
+        -3,
+        -3,
+        0,
+        0,
+        4,
+        0,
+        -4,
+        0
+      ],
+      "lower": 1433,
+      "upper": 1439
+    },
+    {
+      "signature": [
+        0,
+        0,
+        -3,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lower": 890,
+      "upper": 926
+    },
+    {
+      "signature": [
+        0,
+        0,
+        -3,
+        -3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        -3,
+        0
+      ],
+      "lower": 718,
+      "upper": 763
+    },
+    {
+      "signature": [
+        0,
+        0,
+        -3,
+        -3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        -4,
+        0
+      ],
+      "lower": 1442,
+      "upper": 1422
+    },
+    {
+      "signature": [
+        0,
+        0,
+        0,
+        0,
+        -3,
+        -3,
+        0,
+        -3,
+        0,
+        3,
+        0
+      ],
+      "lower": 716,
+      "upper": 713
+    },
+    {
+      "signature": [
+        0,
+        0,
+        0,
+        0,
+        -3,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lower": 924,
+      "upper": 891
+    },
+    {
+      "signature": [
+        0,
+        0,
+        0,
+        0,
+        -3,
+        -3,
+        0,
+        1,
+        0,
+        -1,
+        0
+      ],
+      "lower": 1499,
+      "upper": 1449
+    },
+    {
+      "signature": [
+        3,
+        -3,
+        -3,
+        0,
+        0,
+        -3,
+        0,
+        -3,
+        0,
+        3,
+        0
+      ],
+      "lower": 911,
+      "upper": 918
+    },
+    {
+      "signature": [
+        3,
+        -3,
+        -3,
+        0,
+        0,
+        -3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lower": 751,
+      "upper": 723
+    },
+    {
+      "signature": [
+        3,
+        -3,
+        -3,
+        0,
+        0,
+        -3,
+        0,
+        1,
+        0,
+        -1,
+        0
+      ],
+      "lower": 1392,
+      "upper": 1563
+    }
+  ],
+  "idle_corrected_same_axis": {
+    "X": {
+      "opposite": 26,
+      "same": 19
+    },
+    "Y": {
+      "opposite": 21,
+      "same": 31
+    },
+    "Z": {
+      "opposite": 53,
+      "same": 0
+    }
+  },
+  "matching_conditions": [
+    "signed structural class",
+    "signed chart",
+    "terminal trial",
+    "active Z",
+    "held axis",
+    "held corrected bit",
+    "all eleven listed electric readings"
+  ],
+  "address_base": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529355951472640",
+  "native_counterexample_pair": [
+    {
+      "component_id": 30004291208175,
+      "class_id": 1,
+      "source_offset": 1430402725,
+      "partner_offset": 1430402733,
+      "receiver_offset": 1430402727,
+      "source_row": 131137,
+      "partner_row": 131145,
+      "receiver_row": 131139,
+      "formation_rank": 3,
+      "source_seam_slot": 0,
+      "source_route_slot": 1,
+      "receiver_slot": 0,
+      "chart": 30,
+      "trial": 46,
+      "active_axis": "Z",
+      "partner_axis": "Y",
+      "raw_active": 0,
+      "raw_partner": 0,
+      "corrected_active": 0,
+      "corrected_partner": 0,
+      "incoming_byte": 16,
+      "booked_primary_thirds": 0,
+      "booked_outward_thirds": 4,
+      "booked_returned_thirds": 0,
+      "receiver_outward_thirds": -4,
+      "receiver_returned_thirds": 0,
+      "first_primary_flux_thirds": 0,
+      "second_primary_flux_thirds": 0,
+      "first_initial_charge_thirds": -3,
+      "first_settled_charge_thirds": -3,
+      "second_initial_charge_thirds": 0,
+      "second_settled_charge_thirds": 0,
+      "first_slot": 0,
+      "second_slot": 2,
+      "source_mouth": 10,
+      "receiver_mouth": 8,
+      "partner_mouth": 2,
+      "source_birth_mouth": 1
+    },
+    {
+      "component_id": 30004290931412,
+      "class_id": 1,
+      "source_offset": 1430310470,
+      "partner_offset": 1430310476,
+      "receiver_offset": 1430310471,
+      "source_row": 52806,
+      "partner_row": 52812,
+      "receiver_row": 52807,
+      "formation_rank": 3,
+      "source_seam_slot": 2,
+      "source_route_slot": 1,
+      "receiver_slot": 1,
+      "chart": 30,
+      "trial": 46,
+      "active_axis": "Z",
+      "partner_axis": "Y",
+      "raw_active": 1,
+      "raw_partner": 0,
+      "corrected_active": 1,
+      "corrected_partner": 0,
+      "incoming_byte": 19,
+      "booked_primary_thirds": 0,
+      "booked_outward_thirds": 4,
+      "booked_returned_thirds": 0,
+      "receiver_outward_thirds": -4,
+      "receiver_returned_thirds": 0,
+      "first_primary_flux_thirds": 0,
+      "second_primary_flux_thirds": 0,
+      "first_initial_charge_thirds": -3,
+      "first_settled_charge_thirds": -3,
+      "second_initial_charge_thirds": 0,
+      "second_settled_charge_thirds": 0,
+      "first_slot": 2,
+      "second_slot": 0,
+      "source_mouth": 8,
+      "receiver_mouth": 10,
+      "partner_mouth": 3,
+      "source_birth_mouth": 0
+    }
+  ],
+  "scope": "Complete footprints and distinct booked in-core third receivers. The electric and terminal material instruments use fresh matched preparations. The recorded electrical signature is tested as a deterministic predictor of the corrected terminal weak label. Idle compares the source and its original held partner on the corrected arm when both choose the same axis. A weak label supplies no family, physical spin or mass comparison."
+}

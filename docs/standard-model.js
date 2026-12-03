@@ -50,6 +50,7 @@ function show(row,study,s){
   if(match){
     cell.append(element('p',match.text));
     if(match.group)evidence.append(pageLink('Browse '+match.group.split('_')[0]+' weak branch',rich({receiver:match.group})));
+    if(match.group)evidence.append(pageLink('Compare matched lower and upper readings','#matched-weak'));
     const footprint=footprintView(match.owner,run);
     if(footprint)evidence.append(pageLink('Footprint '+match.owner.component_id,footprint));
     evidence.append(pageLink('Locate measured owner in 3D',ownerView(match.owner,run)));
@@ -58,10 +59,16 @@ function show(row,study,s){
       evidence.append(pageLink('Locate booked third receiver in 3D',ownerView(receiver,run)));
     }
   }
+  if(study.comparison==='colour-single')evidence.append(pageLink('Compare direct births with the +e/3 control','#strict-birth'));
   if(study.comparison==='field')evidence.append(pageLink('Measured face circuits',webPage('face-defect.html',run)));
   if(study.comparison==='unclassified')evidence.append(pageLink('Browse measured signed classes',rich()+'#excitation-classes'));
+  const cutReceipts={
+    assay:rich()+'#lepton-triple',
+    'triple-phase':'LSS/data/excitations/'+run+'-triple-phase.json',
+    'two-face-field':'LSS/data/excitations/level202-r7904-two-face-field.json',
+  };
   for(const receipt of study.receipts){
-    evidence.append(pageLink(receipt.label,receipt.href==='assay'?rich()+'#lepton-triple':new URL(receipt.href,import.meta.url).href));
+    evidence.append(pageLink(receipt.label,new URL(cutReceipts[receipt.href] || receipt.href,import.meta.url).href));
   }
   cell.append(evidence);
   const controls=element('details',null,'candidate-comparison');

@@ -1,0 +1,127 @@
+{
+  "schema": "ldc.three-birth-phase-comparison.v1",
+  "run": "level202-r2582",
+  "release": "20261203-electric-seams-v1",
+  "native_manifest_sha256": "51ae4864b4f0fc8c6ad85a5cbd39d03dea83904c1167f4027500914d001621f1",
+  "catalogue_sha256": "a1d774e48009f0b482e68a0f41ce484739d2eea4f1112053b057f60875ae34c9",
+  "signed_assay_sha256": "e3aba502b2ebf67a71c3e1f26f9f9d6d105eeceff14395fd038381c972e5112f",
+  "candidate": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "component_id": 25824643261484,
+  "face_id": 4643261487,
+  "archive": {
+    "oriented_seams": [
+      [
+        "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226477",
+        "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226474"
+      ],
+      [
+        "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226485",
+        "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226493"
+      ],
+      [
+        "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226490",
+        "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226469"
+      ]
+    ],
+    "sharp_receipts": [
+      {
+        "before_load": 0,
+        "formation_rank": 22,
+        "initial_charge_thirds": 0,
+        "partner_before_load": 2,
+        "primary_flux_thirds": 0,
+        "reverse_primary_flux_thirds": 0,
+        "reverse_slot": 2,
+        "settled_charge_thirds": 0,
+        "slot": 0
+      },
+      {
+        "before_load": 2,
+        "formation_rank": 5,
+        "initial_charge_thirds": -3,
+        "partner_before_load": 0,
+        "primary_flux_thirds": 0,
+        "reverse_primary_flux_thirds": 0,
+        "reverse_slot": 2,
+        "settled_charge_thirds": -3,
+        "slot": 0
+      },
+      {
+        "before_load": 0,
+        "formation_rank": 36,
+        "initial_charge_thirds": 0,
+        "partner_before_load": 2,
+        "primary_flux_thirds": -3,
+        "reverse_primary_flux_thirds": 3,
+        "reverse_slot": 2,
+        "settled_charge_thirds": -3,
+        "slot": 0
+      }
+    ],
+    "terminal_labels": [
+      "lower_z",
+      "transverse",
+      "no_booked_terminal"
+    ],
+    "third_receipts": [
+      {
+        "active_axis": "Z",
+        "booked_outward_thirds": 4,
+        "booked_returned_thirds": 0,
+        "corrected_active": 0,
+        "partner": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226477",
+        "partner_row": 585316,
+        "receiver": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226475",
+        "receiver_row": 585314,
+        "source": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226474",
+        "source_row": 585313
+      },
+      {
+        "active_axis": "Y",
+        "booked_outward_thirds": 4,
+        "booked_returned_thirds": 0,
+        "corrected_active": 1,
+        "partner": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226493",
+        "partner_row": 585332,
+        "receiver": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226487",
+        "receiver_row": 585326,
+        "source": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357499226485",
+        "source_row": 585324
+      }
+    ]
+  },
+  "preparation": "Fresh three disjoint sharp double/vacancy inputs in the measured orientations. Each forming seam starts at reference flux zero. Keep the completed stock and electric amplitudes coherent. No sharp record of the selected position is copied. Sum over all eight collar coin words.",
+  "detector": "An added ideal joint projector accepts exactly one lower weak stock among the three oriented first ends without reading its address. A second supplied projector tests the equal-phase superposition of the three complete stock/link words, separately in each collar sector. A matched diagonal phase pulse flips the lower stock at one first end. In the restricted calculation the held ends and electric links are unread.",
+  "baseline": {
+    "accepted": "3/8",
+    "full_symmetric_given_acceptance": "1",
+    "first_ends_only_symmetric_given_acceptance": "1/3",
+    "distinct_unread_words_per_collar": 3
+  },
+  "one_end_phase_flip": [
+    {
+      "accepted": "3/8",
+      "full_symmetric_given_acceptance": "1/9",
+      "first_ends_only_symmetric_given_acceptance": "1/3",
+      "distinct_unread_words_per_collar": 3
+    },
+    {
+      "accepted": "3/8",
+      "full_symmetric_given_acceptance": "1/9",
+      "first_ends_only_symmetric_given_acceptance": "1/3",
+      "distinct_unread_words_per_collar": 3
+    },
+    {
+      "accepted": "3/8",
+      "full_symmetric_given_acceptance": "1/9",
+      "first_ends_only_symmetric_given_acceptance": "1/3",
+      "distinct_unread_words_per_collar": 3
+    }
+  ],
+  "ordinary_primary_repair": {
+    "ordered_weak_inputs_checked": 24,
+    "output_eigenvalue_on_settled_words": 1,
+    "distinct_eigenphases": 1
+  },
+  "implication": "The full supplied detector resolves the phase control. Tracing out the orthogonal held and link words gives the same diagonal three-position density for both preparations. Repeating the ordinary primary repair on these settled weak stocks gives no relative phase. The exposure, selection and phase reference are supplied in this comparison; a naturally transported three-generation register and its rest frequencies remain unresolved."
+}

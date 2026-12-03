@@ -31,6 +31,12 @@
     <div><strong id="receiver-total">—</strong><span>Linked third-receiver readings</span></div>
   </div>
   <p class="candidate-status" id="source-state" role="status">Verifying the selected cut…</p>
+  <section class="identity-audit" id="footprint-identity" aria-labelledby="identity-title">
+    <h2 id="identity-title">What does a footprint identify?</h2>
+    <p data-identity-status role="status">Checking the footprint and receiver comparisons for this cut…</p>
+    <div data-identity-body></div>
+  </section>
+  <script type="module" src="LSS/footprint-identity.js"></script>
   <div class="candidate-controls">
     <div class="switch" id="family-filter" aria-label="Particle family">
       <button type="button" data-family="all" aria-pressed="true">All</button>
@@ -50,7 +56,7 @@
       <tbody>
         <tr id="charged-leptons" data-family="leptons" data-targets="3">
           <th scope="row"><a href="#charged-leptons">Electron, muon, tau</a><small>e⁻ · μ⁻ · τ⁻</small></th>
-          <td><span class="candidate-standing">Measured weak-branch candidate</span><strong>Lower weak component at a booked third receiver.</strong> The receiver’s lower Z reading is linked to a particular reciprocal strict birth. Three alternating births on a closed face also give this lower reading. The sharp electric comparison is separately booked.</td>
+          <td><span class="candidate-standing">Measured weak-branch candidate</span><strong>Lower weak component at a booked third receiver.</strong> The third observer and the original partner corroborate a lower weak component on a booked repair. Within every observed combination of birth and route electric readings, other bookings gave upper Z. The sharp electric and terminal weak meters use matched, separately acquired preparations.</td>
           <td>Spatial spin and exchange, mass on a shared vacuum, and a generation-sensitive response on the same tag. Two and three distinct squared rates fit the registered face labels and fluxes.</td>
         </tr>
         <tr id="charged-antileptons" data-family="leptons" data-targets="3" data-aliases="antielectron anti-electron anti-muon anti-tau">
@@ -60,22 +66,22 @@
         </tr>
         <tr id="neutrinos" data-family="leptons" data-targets="6" data-aliases="nue numu nutau anti-neutrino antineutrino electron muon tau neutrino electron-antineutrino muon-antineutrino tau-antineutrino">
           <th scope="row"><a href="#neutrinos">Electron, muon and tau neutrinos and antineutrinos</a><small>ν<sub>e</sub> · ν<sub>μ</sub> · ν<sub>τ</sub> and conjugates</small></th>
-          <td><span class="candidate-standing">Measured weak-branch candidate</span><strong>Upper weak component at a booked third receiver.</strong> The tagged receiver records an upper Z result on the measured transfer. An occupied neutral branch can also be tested on the separately commissioned daughter apparatus.</td>
+          <td><span class="candidate-standing">Measured weak-branch candidate</span><strong>Upper weak component at a booked third receiver.</strong> A booked third observer records the upper weak component. Across each selected cut, the calibrated idle Z comparison gives opposite signs at the receiver and held partner. The same electric records also occur on lower-Z bookings.</td>
           <td>Separate particle from antiparticle and a scalar weak component. Identify physical spin, distinct neutrino masses and flavour changes on the same tagged carrier.</td>
         </tr>
         <tr id="up-type" data-family="quarks" data-targets="3">
           <th scope="row"><a href="#up-type">Up, charm, top</a><small>u · c · t</small></th>
-          <td><span class="candidate-standing">Commissioned colour and charge candidate</span><strong>Antisymmetric two-colour filling with charge +2/3.</strong> At the independently prepared source, the electric meter read +0.67715 ± 0.02075 at simultaneous 99% coverage. The pair had Casimir 4/3 and the matching colour-centre response. Two enclosing cuts read +2/3.</td>
+          <td><span class="candidate-standing">Commissioned colour and charge candidate</span><strong>Natural +2e/3 charge sum and a separately metered colour pair.</strong> At radius 7,904 two adjacent retained singles on footprint 79044077650042 each read +e/3. Their sum is +2e/3. On a separately prepared two-colour source the electric meter read +0.67715 ± 0.02075 at simultaneous 99% coverage, with Casimir 4/3 and the matching colour-centre response.</td>
           <td>Separate u, c and t with calibrated flavour or reaction records. Establish the corresponding circulating colour phase or protected carrier on a freely formed source.</td>
         </tr>
         <tr id="down-type" data-family="quarks" data-targets="3">
           <th scope="row"><a href="#down-type">Down, strange, bottom</a><small>d · s · b</small></th>
-          <td><span class="candidate-standing">Identity open</span><strong>Down-type charge and colour.</strong> The settled cuts contain separately counted retained +1/3 singly occupied stocks. This constrains a conjugate-charge lead. Identifying the negative down-type branch requires its own signed, coloured preparation.</td>
-          <td>A tagged source with charge −1/3 and a calibrated colour-centre and Casimir response, followed by independent d, s or b flavour identification.</td>
+          <td><span class="candidate-standing">Measured local charge sum</span><strong>A lower weak endpoint beside two +e/3 singles.</strong> At radius 7,904 the three adjacent stocks on footprint 79044077650042 read −e, +e/3 and +e/3. They sum to −e/3. On the other end of the same face the neutral weak stock and two retained singles sum to +2e/3.</td>
+          <td>Show that the three stations carry a common excitation. Measure its colour representation, binding or correlated transport, physical spin and a d-, s- or b-sensitive reaction.</td>
         </tr>
         <tr id="anti-up-type" data-family="quarks" data-targets="3">
           <th scope="row"><a href="#anti-up-type">Anti-up, anti-charm, anti-top</a><small>Conjugate up-type</small></th>
-          <td><span class="candidate-standing">Identity open</span><strong>Conjugate of the +2/3 source.</strong> The commissioned enclosing apparatus also reads −2/3 at its partner. That boundary reading alone does not identify an independently prepared conjugate colour carrier.</td>
+          <td><span class="candidate-standing">Identity open</span><strong>A −2e/3 sum on a named two-station region.</strong> The sharp lower endpoint at row 40 and its adjacent retained single at row 228 of the radius-7,904 witness read −e and +e/3. Together they give −2e/3. Adding the next single changes the sum to −e/3. Independent neighbouring stocks explain both readings.</td>
           <td>A same-tag −2/3 charge and conjugate colour response, a conjugate reaction, and an independent flavour discriminator.</td>
         </tr>
         <tr id="anti-down-type" data-family="quarks" data-targets="3">
@@ -85,7 +91,7 @@
         </tr>
         <tr id="photon" data-family="bosons" data-targets="1">
           <th scope="row"><a href="#photon">Photon</a><small>γ</small></th>
-          <td><span class="candidate-standing">Field comparison</span><strong>Source-free circulation of the seam field.</strong> The electric field can circulate while keeping every enclosing charge sum fixed. An addressed Level 202 comparison separates a material arrival from a collective field-frequency reading.</td>
+          <td><span class="candidate-standing">Field comparison</span><strong>Electric circulation received across two native faces.</strong> At radius 7,904 two incident faces had measured electric sums +e and 0. Continuing them with zero initial magnetic face field changed the source-to-receiver reading by −e/81 at step two relative to field-off. Adding an oriented +e/3 circulation changed that reading by +e/27 at step one relative to the unpulsed active chart. The receiver’s reciprocal pointer reversed each sign.</td>
           <td>A freely propagating neutral spin-one mode, two measured transverse polarizations, and an energy–momentum relation on one calibrated vacuum.</td>
         </tr>
         <tr id="gluon" data-family="bosons" data-targets="1">
@@ -95,12 +101,12 @@
         </tr>
         <tr id="w-plus" data-family="bosons" data-targets="1" data-aliases="w+ w plus">
           <th scope="row"><a href="#w-plus">W⁺ boson</a><small>Positive charged weak channel</small></th>
-          <td><span class="candidate-standing">Identity open</span><strong>Positive directed transfer.</strong> One endpoint can gain a whole unit in a sharp transfer. The receiver’s weak label belongs to a separately enrolled terminal material comparison.</td>
+          <td><span class="candidate-standing">Identity open</span><strong>Positive directed transfer.</strong> One endpoint can gain a whole unit in a sharp transfer. The receiver’s weak label belongs to a separately enrolled terminal material comparison. Every sharp output of the elementary double–vacancy repair contains the same two weak stock types. The direction of charge transfer identifies neither a distinct mediator nor its spatial spin.</td>
           <td>A positive charged spin-one resonance or a calibrated charged-current decay with its independently measured pole and conjugate channel.</td>
         </tr>
         <tr id="w-minus" data-family="bosons" data-targets="1" data-aliases="w- w minus">
           <th scope="row"><a href="#w-minus">W⁻ boson</a><small>Negative charged weak channel</small></th>
-          <td><span class="candidate-standing">Identity open</span><strong>Negative directed transfer.</strong> One endpoint can lose a whole unit in a sharp transfer. Reversing the seam orientation reverses its reported flux.</td>
+          <td><span class="candidate-standing">Identity open</span><strong>Negative directed transfer.</strong> One endpoint can lose a whole unit in a sharp transfer. Reversing the seam orientation reverses its reported flux. Every sharp output of the elementary double–vacancy repair contains the same two weak stock types. The direction of charge transfer identifies neither a distinct mediator nor its spatial spin.</td>
           <td>A negative charged spin-one resonance or a calibrated charged-current decay on the same energy and momentum calibration as the positive candidate.</td>
         </tr>
         <tr id="z-boson" data-family="bosons" data-targets="1" data-aliases="z0">

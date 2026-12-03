@@ -1,0 +1,60 @@
+{
+  "schema": "ldc.reciprocal-seam.quark-rim-census.v1",
+  "release": "20261203-electric-seams-v1",
+  "run": "level202-r7904",
+  "native_manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+  "catalogue_sha256": "288263d7ac90aeccaa828def34a8ed7deef9c4886a909f983947e0ce71854f86",
+  "discovery_sha256": "1751d044ba39a9c3abea913957030860387c67f8bcbe1935c89bd6c0f5c9e0b9",
+  "signed_catalogue_audit_sha256": "59b35f95441f932273d1421ed281df41310e7367b02510b4da70def8025adf98",
+  "native_input_sha256": {
+    "neighbors.u32": "51b24258b51baea9f8a2e44f865edda062a5afcb1b9248e3c4a25ef59f705d32",
+    "reverse.u8": "23a6996aad953b8dfdef24a78135a4992f1c01639afe548077f387c0acaa1432",
+    "core-mask.u8": "8c8eef54ff1cb05009fd460ea4a89a3ebe7f5e86e9ac52df57de6445eaf708b6",
+    "rows.u8": "d37f8f258e8775300e87bc6a7cb09c6c1f760f27b807781aa3e7bf3e1c6ee270",
+    "electric.i8": "9e51a4802697cf7e60c8750663a84fcc2a8c2ae604e489609bfa94d2c5ec4278"
+  },
+  "authenticated_detail_shards": 448,
+  "reference_first_shard": {
+    "file": "level202-r7904-quark-rims.json",
+    "sha256": "117c48aaac7bbd20854e5a93f128ac964b126b829e46bb2798e496226f366311",
+    "reproduced_every_first_shard_count": true,
+    "component_id": 79044077650042,
+    "face_id": 4077649980
+  },
+  "scope": "Every complete isolated single-seam dipole in the radius-7,904 reporting cut. One path per strict endpoint and incident face. Both neighbouring sites must retain load one and sharp +1/3 charge at both cuts.",
+  "full_electrode_coverage": "All face-electrode primary readings available on the incident native face. This classification comes from the authenticated face table and its signed independent reverse-walk verification.",
+  "counts": {
+    "footprints": 3668264,
+    "isolated_dipoles": 3359689,
+    "incident_faces": 6719378,
+    "fully_read_faces": 3432011,
+    "faces_passing_at_both_ends": 278144,
+    "fully_read_faces_passing_at_both_ends": 145781
+  },
+  "endpoint_comparisons": {
+    "lower": {
+      "sharp_strict_endpoint_charge_thirds": -3,
+      "opportunities": 6719378,
+      "matching_faces": 1384686,
+      "distinct_matching_dipoles": 1241653,
+      "fully_read_matching_faces": 717646,
+      "retained_pair_gateway": {
+        "quiet": 1216726,
+        "abstained": 167960
+      }
+    },
+    "upper": {
+      "sharp_strict_endpoint_charge_thirds": 0,
+      "opportunities": 6719378,
+      "matching_faces": 1385509,
+      "distinct_matching_dipoles": 1242730,
+      "fully_read_matching_faces": 717991,
+      "retained_pair_gateway": {
+        "quiet": 1217806,
+        "abstained": 167703
+      }
+    }
+  },
+  "distinct_dipoles_with_matches_at_both_ends_on_one_face": 272561,
+  "interpretation": "Each retained pair supplies a sharp local stock-charge sum +2/3. The measured lower endpoint adds -1, giving -1/3. The neutral upper endpoint preserves +2/3. Independently retained neighbouring stocks give all these records. Binding, colour representation, coherent transport and flavour require a discriminating comparison on the addressed stocks."
+}

@@ -42,13 +42,14 @@ async function manifest(base) {
     if (data.status === 'pending') fail('This catalogue is being verified.',503);
     if (data.format !== 2 || data.schema !== 'ldc.electric-defect-catalogue.v1' || data.release !== release ||
         data.partial_pilot!==false) fail('This catalogue does not match the registered electric run.',502);
+    const catalogueDigest=await benchHash(bytes);
     if(!localProducts.has(base)){
       const registration=signedRegisters.get(base);
       if(!registration || data.run!==registration.run || data.source_hashes?.registry_sha256!==registration.native_manifest_sha256 || data.products_base!==new URL('catalogue/',base).href ||
-         await benchHash(bytes)!==registration.products.catalogue.sha256 || (data.run==='level202-r7904'&&!data.production))
+         catalogueDigest!==registration.products.catalogue.sha256 || (data.run==='level202-r7904'&&!data.production))
         fail('The catalogue differs from the signed discovery release.',502);
     }
-    roots.set(base,data);
+    roots.set(base,{...data,catalogue_sha256:catalogueDigest});
   }
   return roots.get(base);
 }
@@ -165,7 +166,7 @@ async function detail(base,m,board,id,n) {
   const arrivals=receipt.map(r=>({...r,...readings.get(r.receiver_offset),
     source_address:(root+BigInt(r.source_offset)).toString(),partner_address:(root+BigInt(r.partner_offset)).toString(),
     receiver_address:(root+BigInt(r.receiver_offset)).toString()}));
-  return {run:m.run,footprint:row,annotation,evidence:m.evidence,deliveries:arrivals,
+  return {run:m.run,catalogue_sha256:m.catalogue_sha256,footprint:row,annotation,evidence:m.evidence,deliveries:arrivals,
     faces:query(db,'SELECT * FROM faces WHERE component_id=? ORDER BY face_id',params),
     seams,
     dispositions:query(db,'SELECT * FROM seam_dispositions WHERE component_id=? ORDER BY source_offset',params),
