@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 3 December 2026 · Reunite a charged tag with a forward field echo
+
+On the Level 202 six-gateway loop, a charged tag returned after either six or eight hops in five forward field steps. The endpoint, six rim fluxes, magnetic value and reference links matched. A terminal detector model recovered a supplied phase when the path record was absent. Keeping a path bit removed the contrast. Measuring the tag’s phase against an independent duration difference remains open. [Wiring, full records and work controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/energy_exchange/README.md)
+
 ## 3 December 2026 · Send field energy to the empty Level 202 receiver
 
 The signed detector kept the receiver vacant in 3,072 ordinary and booked comparisons on a six-gateway loop. Its source field kept the same energy budget across all four prepared circulations. A separately supplied gauge-balanced detector model distinguished two synthetic gaps using its specified reference cost. A native conversion and a calibrated cost for its weak reference remain open. [Records, bench and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/vacuum_reference/README.md)
