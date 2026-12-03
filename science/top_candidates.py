@@ -158,9 +158,10 @@ def make_leads(data, reference):
         "Lower weak stock from the strict repair at station 1,431,127,786", COMMON,
         "This booking has the original lower receipt, matched charge and colour readouts, independent guide-current readings and a free-release preparation on the same tag. Its connected release puts it ahead of the other metered lower examples.",
         "Three other Level 202 lower sources pass the same charge tests. The two-stock weak singlet remains a separate candidate. On separate Level 13 charged-pair guides, the singlet–triplet gap increases at each of twelve tested nonzero momentum labels, the opposite trend to a common relativistic dispersion.",
-        "Read spatial spin and a family-sensitive production or decay on the same mobile stock. Electron, muon and tau remain tied.",
+        "Read spatial spin and a family-sensitive production or decay on the same mobile stock. Electron, muon and tau remain tied. The native readings leave the energy above vacancy undetermined. The successful two-copy comparison used a separately prepared compact mode.",
         ("Source and exchange audit", "journal.html#electron-source-records"),
-        ("Charged-pair phase and motion comparison", "data/top-candidates.json"))
+        ("Charged-pair phase and motion comparison", "data/top-candidates.json"),
+        ("Row 2 energy audit", "https://floatingpragma.ai/experiments/reciprocal-seam-row-2.html#native-energy"))
     add("charged-antileptons", "Prepared conjugate comparison",
         "Positive weak-stock disturbance on the common filled reference", COMMON,
         "The source can send opposite unit-charge disturbances to its booked partner on the same stationary reference. The two received excess-charge signals have equal free spectra.",

@@ -2003,7 +2003,7 @@
       "choice": "Lower weak stock from the strict repair at station 1,431,127,786",
       "reason": "This booking has the original lower receipt, matched charge and colour readouts, independent guide-current readings and a free-release preparation on the same tag. Its connected release puts it ahead of the other metered lower examples.",
       "control": "Three other Level 202 lower sources pass the same charge tests. The two-stock weak singlet remains a separate candidate. On separate Level 13 charged-pair guides, the singlet\u2013triplet gap increases at each of twelve tested nonzero momentum labels, the opposite trend to a common relativistic dispersion.",
-      "discriminator": "Read spatial spin and a family-sensitive production or decay on the same mobile stock. Electron, muon and tau remain tied.",
+      "discriminator": "Read spatial spin and a family-sensitive production or decay on the same mobile stock. Electron, muon and tau remain tied. The native readings leave the energy above vacancy undetermined. The successful two-copy comparison used a separately prepared compact mode.",
       "sources": [
         {
           "label": "Source and exchange audit",
@@ -2012,6 +2012,10 @@
         {
           "label": "Charged-pair phase and motion comparison",
           "href": "data/top-candidates.json"
+        },
+        {
+          "label": "Row 2 energy audit",
+          "href": "https://floatingpragma.ai/experiments/reciprocal-seam-row-2.html#native-energy"
         }
       ],
       "archive": {
