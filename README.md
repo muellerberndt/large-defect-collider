@@ -16,7 +16,7 @@ The 2 December 2026 campaign covers every released forming source and the eligib
 
 The [electron search](science/ELECTRON_SEARCH.md) follows two named births through exchange, motion and gauge-response comparisons. The [Standard Model roster](../reverse-engineering-reality/model/candidate_laws/reciprocal_seam/v3/particles/standard_model/README.md) gives the measured lepton, quark and boson candidates and the tests that still distinguish their physical identities.
 
-The [particle candidate table](docs/standard-model.html) links the strongest current leads to individual catalogue footprints and detector receipts. Its lepton hierarchy section traces the earlier prepared face register and the native release controls. From this checkout, run `python3 -B science/standard_model_evidence.py --verify` to check the catalogue joins and phase-reversal comparison against the sibling research checkouts.
+The [particle candidate table](docs/standard-model.html) links the strongest current leads to individual catalogue footprints and detector receipts. The [journal’s lepton hierarchy entry](docs/journal.html#historical-lepton-hierarchy) traces the earlier prepared face register and the native release controls. From this checkout, run `python3 -B science/standard_model_evidence.py --verify` to check the catalogue joins and phase-reversal comparison against the sibling research checkouts.
 
 The [top-candidate study](science/TOP_CANDIDATES.md) records how the leading specimens were chosen and which alternatives survive. Run `python3 -B science/top_candidates.py --verify` to repeat the full catalogue scan and confirm the thirteen group comparisons.
 

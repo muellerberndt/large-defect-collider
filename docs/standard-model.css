@@ -3,7 +3,7 @@
   color: #bfcfc3;
   line-height: 1.55;
 }
-.history-link, .candidate-evidence a, .candidate-footer a {
+.candidate-evidence a, .candidate-footer a {
   color: var(--bright);
   font: .81rem/1.45 var(--mono);
 }
@@ -55,35 +55,9 @@
   margin-top: .65rem;
 }
 .candidate-empty { padding: 1.3rem .85rem; border-block: 1px solid var(--line); color: var(--soft); }
-.historical-hierarchy {
-  margin-top: 3rem;
-  border-top: 1px solid #385742;
-  padding: 1.5rem 0;
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
-  gap: 1.5rem 2rem;
-  scroll-margin-top: 1.25rem;
-}
-.historical-hierarchy h2 { margin: .45rem 0 .6rem; font-weight: 560; line-height: 1.15; letter-spacing: -.025em; }
-.historical-hierarchy p:not(.technical) { margin: .6rem 0; color: #becfc2; line-height: 1.52; }
-.hierarchy-ratios {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .7rem;
-  margin: 0 0 1rem;
-}
-.hierarchy-ratios div { background: #0e1912; padding: .65rem; }
-.hierarchy-ratios dt { color: var(--soft); font-size: .75rem; }
-.hierarchy-ratios dd {
-  margin: .25rem 0 0;
-  color: var(--green);
-  font: 600 clamp(.68rem, 1.8vw, 1.05rem)/1.4 var(--mono);
-  overflow-wrap: anywhere;
-}
 .candidate-footer { border-top: 1px solid var(--line); padding: 1rem 0; display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; }
 
 @media (max-width: 670px) {
-  .historical-hierarchy { grid-template-columns: 1fr; gap: .6rem; }
   .candidate-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .candidate-table tbody tr { display: grid; padding: .7rem 0; border-block-start: 1px solid var(--line); }
   .candidate-table th, .candidate-table td { border-bottom: 0; padding: .3rem .55rem; }

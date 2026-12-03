@@ -158,7 +158,7 @@ def make_leads(data, reference):
         "Read spatial spin and a family-sensitive production or decay on the same mobile stock. Electron, muon and tau remain tied. The earlier three-line face register is a separate prepared comparison.",
         ("Source and exchange audit", "journal.html#electron-source-records"),
         ("Charged-pair phase and motion comparison", "data/top-candidates.json"),
-        ("Historical hierarchy comparison", "#lepton-hierarchy"))
+        ("Historical hierarchy comparison", "journal.html#historical-lepton-hierarchy"))
     add("charged-antileptons", "Prepared conjugate comparison",
         "Positive weak-stock disturbance on the common filled reference", COMMON,
         "The source can send opposite unit-charge disturbances to its booked partner on the same stationary reference. The two received excess-charge signals have equal free spectra.",
