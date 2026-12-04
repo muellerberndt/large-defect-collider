@@ -2,6 +2,12 @@
 
 **IT'S NEVER ABOUT THE STATE, IT'S ALWAYS ABOUT WHAT OBSERVERS MEASURE, COMPARE AND RECORD AS SHARED AGREED-ON CONSENSUS FACTS.**
 
+## Emergent universe and observer clocks
+
+**For a specified set of observers, the emergent universe is the causal history they agree on.** Each observer can describe that history effectively from their own perspective. Their descriptions must agree wherever they can compare records, using the stated correspondence between them. Name the exact observer set and the domain of agreement. Smooth 3+1D spacetime is an effective description to establish from those records.
+
+Attribute a clock reading to the observer and the events it times. In Level 202 the central receiver is observer 0. Its first home record is time zero for that observer’s history. Use journal versions and service ranks to report order. Convert them to elapsed time where a named calibrated clock supports the conversion.
+
 Before excluding a particle assignment, cross-check the detector against a known signal and audit the calculation independently. State its sensitivity on the tested preparation. Keep candidates that would give the same records.
 
 Translate benchmark descriptions of a global configuration into the local readings and comparisons that establish the specified physical effect. When an expected reading is missing, check the OPH papers and theorem hypotheses, native geometry and repair, release and slice, simulator, analysis method, preparation, apparatus and detector. For a corrected setup, show which observer comparison changed and rerun its controls.
