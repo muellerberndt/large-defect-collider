@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 5 December 2026 · Compare field and history across sphere levels
+
+Centre and rim readings from matched seven-face apertures predict four held electric updates exactly on Levels 10, 13 and 202. One more face makes the first two coarse readings insufficient, while keeping finer rim readings restores the forecast. Level 13's entire verified central journal also shows why label entropy is not a thermometer and why fixed load and ingress weights cannot turn first receipts into proper diamond areas or volumes. [Level 13 study, records and rate ladder](https://github.com/FloatingPragma/observer-patch-holography/tree/92125f7b63e7e40dbadee7e8c91ac6f47cee47b9/model/candidate_laws/reciprocal_seam/cosmology/level13_observers)
+
 ## 5 December 2026 · Fit curved spacetime to 98 shared events and test the exterior mass
 
 Fifteen Level 202 stations supply 98 events. One smooth three-space, one-time chart reproduces all 2,299 ordered and 2,454 unordered event pairs while realizing the measured six-owner holographic area decrease at matched proper volume. Two static metrics agree on that rest geometry and give different Einstein contractions to a moving observer. Five enrolled paths delivered the same 528 opening-labelled outcomes at three different cuts. Ordinary repair against vacancy pilots changed one additional first-layer reading per 528 preparations. A freely propagating colour mark on the shared guard’s path changed its later profile at both farther receivers. In a spherical Einstein control an independent annular volume recovered the enclosed mass without sensing a pull. A matched annular survey or independent moving-frame source comparison on the same law would distinguish the remaining descriptions. [Charts, native records and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/shell_mass/README.md)
