@@ -1,5 +1,13 @@
 # Collider research journal
 
+## 4 December 2026 · Join the two birth records at a later receiver
+
+On both mounted Level 202 cuts, observer 0 has the same eight named source paths. Replaying commissioned paired tags on those routes admits both verified birth records at local version 45 and, on a separate held aperture, at 57. Either individual record is fair under the two preparations. The joint agreement changes from 1/2 to 3/4 after both records are retained. The archived first-origin table has no field for this comparison. No proper duration or stress was measured. [Routes, exact control and dark-matter premise](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_19/LATE_COLLAR_READOUT.md)
+
+## 4 December 2026 · Count three equal carrier rims
+
+Choose the smallest connected region that can cut two disjoint births. Every selected two-triangle cut has four carrier perimeter sides. The independent coin words at the matched exit have counts 1 and 2, and predict a held count of 4. Knowing the interior copy leaves one exterior continuation for that coin. Independent Python and Collider native outcome tables give the same allowed pairs. Side counts alone do not measure the full physical boundary term. [Exact mounted receipts and count](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/causal_stationarity/BOUNDARY_FIBRES.md)
+
 ## 4 December 2026 · Separate local uniformity from shared source history
 
 We reread the same named stations’ prepared and settled sharp load records within each run of `20261203-electric-seams-v1`. The bounded raw replay checked 2,621,440 address rows, 655,360 per run, with 40 preselected blocks of 16,384 stations on each of Levels 8, 10, 13 and the Level 202 radius-7,904 reporting cut. At one station, the ratio of settled to prepared RMS deviation from load one was about 0.84. At the largest block size the ratios were 0.98973, 1.00034, 1.00009 and 0.98784 respectively. The paired replay does not assert that these are independent runs or that the slice represents every Level 202 station.
