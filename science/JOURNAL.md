@@ -1,5 +1,13 @@
 # Collider research journal
 
+## 4 December 2026 · Find which observers timed the Level 202 field pulse
+
+In the 14-owner electric field chart, two observers had booked hands. Their readings belonged to local exchanges on different seams. Neither birth endpoint nor the remote work receiver had a hand on its row. All 14 rows agreed with independent public byte-range reads. The signed work detector responds at field update 3, and replacing the neutral birth stock with a vacancy preserves that response on the quiet chart. The pulse and the two booked hands therefore supply separate records. [Endpoint deposit and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_27/FIELD_CLOCK_ENDPOINTS.md)
+
+## 4 December 2026 · Compare a neutral cohort with its breakup floor
+
+The commissioned Level 202 chamber reads zero net charge for the eight-stock preparation and a mean energy of 93.5 exchange units against a vacant chamber. An ideal energy filter for outcomes below the 128-unit breakup floor would accept at least 529/531 and give a cohort with connected occupation probability at least 23/32 throughout the commissioned release. An independently calibrated rest energy and free detection of the same excitation remain open. [Chamber inference and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_19/FILTERED_NEUTRAL.md)
+
 ## 3 December 2026 · Weigh the neutral daughter in a matched chamber
 
 The receiver identified an occupied neutral on a booked copy of the measured decay route. A separately prepared chamber read 9.60–9.71% of the source drop at simultaneous 99% coverage. With five neighboring vacancies the same test read 35.37–35.47%. The difference shows how the surroundings enter this particular weighing. [Research record](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_09/DAUGHTER_CHAMBER.md)

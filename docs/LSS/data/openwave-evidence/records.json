@@ -1,12 +1,12 @@
 {
   "law": "Reciprocal Seam",
-  "revision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+  "revision": "57c18a7c0883645039afec08b8c854b7ba29caff",
   "release": "20261203-electric-seams-v1",
   "records": {
     "1": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_01/lepton-cut.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_01/lepton-cut.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_01/lepton-cut.json",
       "sha256": "81af816003aabdefdb502f1749b8a2e37941bb7ebfdb3f4c05c8b01690dd915c",
       "upstream_sha256": "81af816003aabdefdb502f1749b8a2e37941bb7ebfdb3f4c05c8b01690dd915c",
       "standing": "Electric-seam measurement",
@@ -35,8 +35,8 @@
     },
     "2": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_02/energy_exchange/charge-echo.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_02/energy_exchange/charge-echo.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_02/energy_exchange/charge-echo.json",
       "sha256": "6c7b831515213dcc236b36e55b50c8bfb68b581f5d1435d7cc00bbf7d8d8657b",
       "upstream_sha256": "6c7b831515213dcc236b36e55b50c8bfb68b581f5d1435d7cc00bbf7d8d8657b",
       "standing": "Electric-seam measurement",
@@ -76,8 +76,8 @@
     },
     "3": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_03/exchange_clock/field-feedback-readout.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_03/exchange_clock/field-feedback-readout.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_03/exchange_clock/field-feedback-readout.json",
       "sha256": "e27e194e876f47e93bfb3261eff7826a45341514cc4a4686d2993bdb58f91fc6",
       "upstream_sha256": "e27e194e876f47e93bfb3261eff7826a45341514cc4a4686d2993bdb58f91fc6",
       "standing": "Electric-seam measurement",
@@ -113,8 +113,8 @@
     },
     "4": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_04/flux_phase.py",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_04/flux_phase.py",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_04/flux_phase.py",
       "sha256": "ebc0ff321c6a17bc261bc90d8bb50cc25894a71b71db691969a4a4950c170fa3",
       "upstream_sha256": "ebc0ff321c6a17bc261bc90d8bb50cc25894a71b71db691969a4a4950c170fa3",
       "standing": "Electric-seam measurement",
@@ -143,8 +143,8 @@
     },
     "5": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_05/stationary_source.py",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_05/stationary_source.py",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_05/stationary_source.py",
       "sha256": "8e1fdd01fef0ae04dfd1b591c082193104d6f350d517ace364f01f1a32ae5c96",
       "upstream_sha256": "8e1fdd01fef0ae04dfd1b591c082193104d6f350d517ace364f01f1a32ae5c96",
       "standing": "Electric-seam measurement",
@@ -176,8 +176,8 @@
     },
     "6": {
       "source": "model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
       "sha256": "ade21816781305d10a43fb2dd8923f74f88b32b55ff60aedea5e41bfb796bf6e",
       "upstream_sha256": "ade21816781305d10a43fb2dd8923f74f88b32b55ff60aedea5e41bfb796bf6e",
       "standing": "Supporting comparison",
@@ -213,7 +213,7 @@
     },
     "7": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
       "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
       "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
       "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
@@ -302,7 +302,7 @@
     },
     "12": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
       "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
       "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
       "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
@@ -593,7 +593,7 @@
     },
     "13": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
       "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
       "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
       "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
@@ -649,7 +649,7 @@
     },
     "18": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
       "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
       "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
       "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
@@ -676,18 +676,39 @@
       ]
     },
     "19": {
-      "source": "docs/LSS/data/excitations/level202-r7904.json",
-      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
-      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
-      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
-      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
-      "standing": "Open measurement",
-      "readings": []
+      "source": "model/candidate_laws/reciprocal_seam/openwave/row_13/tagged-composites.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_13/tagged-composites.json",
+      "sha256": "918cc601b333f6f44738d0f2bd23b674828c5a0564ad963e88d7e436146d87f0",
+      "upstream_sha256": "918cc601b333f6f44738d0f2bd23b674828c5a0564ad963e88d7e436146d87f0",
+      "standing": "Supporting comparison",
+      "readings": [
+        {
+          "label": "Enclosing charge in thirds",
+          "pointer": "udd.total_charge_thirds",
+          "value": 0
+        },
+        {
+          "label": "Mean chamber energy in exchange units",
+          "pointer": "udd.source_mean",
+          "value": "187/2"
+        },
+        {
+          "label": "Independent breakup floor",
+          "pointer": "udd.disconnected_or_independent_floor",
+          "value": 128
+        },
+        {
+          "label": "Below-breakup probability lower bound",
+          "pointer": "udd.subthreshold_spectral_weight_at_least",
+          "value": "529/531"
+        }
+      ]
     },
     "20": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_20/electrostatic.py",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_20/electrostatic.py",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_20/electrostatic.py",
       "sha256": "63d46b38a37d67fda75fd92c75fbf8793d264d203fe91cd5d406d6af649921ac",
       "upstream_sha256": "63d46b38a37d67fda75fd92c75fbf8793d264d203fe91cd5d406d6af649921ac",
       "standing": "Electric-seam measurement",
@@ -716,8 +737,8 @@
     },
     "21": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_21/reciprocity.py",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_21/reciprocity.py",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_21/reciprocity.py",
       "sha256": "8a56045dae3dee0735e7951bd04e6ac910d4ddf66e44901a3f264e3fab412400",
       "upstream_sha256": "8a56045dae3dee0735e7951bd04e6ac910d4ddf66e44901a3f264e3fab412400",
       "standing": "Electric-seam measurement",
@@ -760,7 +781,7 @@
     },
     "22": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_12/electric-endpoint.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
       "sourceURL": "https://ldc.floatingpragma.ai/LSS/data/openwave-evidence/row-12-source.json",
       "sha256": "ea0d8ba9b86c3c6a13009144d8fa242f3341cf99ebadd63f5440104d9fbd717c",
       "upstream_sha256": "fb9ea46c6f51fb2e41bbafe86af0b1eccd04b71811796033f73c02c79785f575",
@@ -785,8 +806,8 @@
     },
     "23": {
       "source": "model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/runs/level202-r7904/signed-detector-summary.json",
       "sha256": "ade21816781305d10a43fb2dd8923f74f88b32b55ff60aedea5e41bfb796bf6e",
       "upstream_sha256": "ade21816781305d10a43fb2dd8923f74f88b32b55ff60aedea5e41bfb796bf6e",
       "standing": "Supporting comparison",
@@ -865,43 +886,77 @@
       ]
     },
     "26": {
-      "source": "docs/LSS/data/excitations/level202-r7904.json",
-      "sourceRevision": "767df8b4d8bbe863f585d885581b468e44541175",
-      "sourceURL": "https://github.com/muellerberndt/large-defect-collider/blob/767df8b4d8bbe863f585d885581b468e44541175/docs/LSS/data/excitations/level202-r7904.json",
-      "sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
-      "upstream_sha256": "f317b1025e33b4aaa0108a3c5a7ee094f1495b5dd83f7bbf5b4c032225f8863e",
-      "standing": "Open measurement",
-      "readings": []
-    },
-    "27": {
-      "source": "model/candidate_laws/reciprocal_seam/runs/level202-r7904/selected-journal-verification.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/runs/level202-r7904/selected-journal-verification.json",
-      "sha256": "739fb1998a9b3c3349307d6e551719b3aee2bbfeb9f70ea34aa17e0c8189ce81",
-      "upstream_sha256": "739fb1998a9b3c3349307d6e551719b3aee2bbfeb9f70ea34aa17e0c8189ce81",
+      "source": "model/candidate_laws/reciprocal_seam/openwave/row_26/exterior-source-probe.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_26/exterior-source-probe.json",
+      "sha256": "f65288a61ca496116bd4c8ff3b4ae0d065ec49715c769b659a414c40af3de0b1",
+      "upstream_sha256": "f65288a61ca496116bd4c8ff3b4ae0d065ec49715c769b659a414c40af3de0b1",
       "standing": "Supporting comparison",
       "readings": [
         {
-          "label": "Validated supplier route length",
-          "pointer": "validated_supplier_route_length",
-          "value": 7904
+          "label": "Observers in complete sphere",
+          "pointer": "owners",
+          "value": 80
         },
         {
-          "label": "Productive journal versions",
-          "pointer": "productive_versions",
-          "value": 7904
+          "label": "Changed exterior transfers",
+          "pointer": "experiments.single_source.sums.exterior_transfer_changes",
+          "value": 12
         },
         {
-          "label": "Earliest halo version",
-          "pointer": "first_halo_version",
-          "value": 7905
+          "label": "Matched booked clocks",
+          "pointer": "experiments.single_source.sums.exterior_matched_clocks",
+          "value": 1093
+        },
+        {
+          "label": "Changed exposures",
+          "pointer": "experiments.single_source.sums.matched_exposure_changes",
+          "value": 0
+        }
+      ]
+    },
+    "27": {
+      "source": "model/candidate_laws/reciprocal_seam/openwave/row_27/field-clock-endpoints.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_27/field-clock-endpoints.json",
+      "sha256": "2cd7913c2ff305dfc8cf0b860684bdb1ca166cc33efa99ae1e782e12794e96bf",
+      "upstream_sha256": "2cd7913c2ff305dfc8cf0b860684bdb1ca166cc33efa99ae1e782e12794e96bf",
+      "standing": "Supporting comparison",
+      "readings": [
+        {
+          "label": "Birth edge",
+          "pointer": "birth_edge",
+          "value": [
+            1557806150,
+            1557806151
+          ]
+        },
+        {
+          "label": "Work receiver",
+          "pointer": "work_receiver",
+          "value": 1557806886
+        },
+        {
+          "label": "Owners with booked hands",
+          "pointer": "owners_with_booked_hand",
+          "value": 2
+        },
+        {
+          "label": "Owners with incoming comparison copies",
+          "pointer": "owners_with_incoming_copy",
+          "value": 2
+        },
+        {
+          "label": "Run manifest",
+          "pointer": "manifest_sha256",
+          "value": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac"
         }
       ]
     },
     "28": {
       "source": "model/candidate_laws/reciprocal_seam/runs/level202-r7904/selected-journal-verification.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/runs/level202-r7904/selected-journal-verification.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/runs/level202-r7904/selected-journal-verification.json",
       "sha256": "739fb1998a9b3c3349307d6e551719b3aee2bbfeb9f70ea34aa17e0c8189ce81",
       "upstream_sha256": "739fb1998a9b3c3349307d6e551719b3aee2bbfeb9f70ea34aa17e0c8189ce81",
       "standing": "Supporting comparison",
@@ -925,8 +980,8 @@
     },
     "29": {
       "source": "model/candidate_laws/reciprocal_seam/openwave/row_29/finite-pulse.json",
-      "sourceRevision": "ebb5660825c6d8826730e1bae32beb61e0f8e5d6",
-      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/ebb5660825c6d8826730e1bae32beb61e0f8e5d6/model/candidate_laws/reciprocal_seam/openwave/row_29/finite-pulse.json",
+      "sourceRevision": "57c18a7c0883645039afec08b8c854b7ba29caff",
+      "sourceURL": "https://github.com/FloatingPragma/observer-patch-holography/blob/57c18a7c0883645039afec08b8c854b7ba29caff/model/candidate_laws/reciprocal_seam/openwave/row_29/finite-pulse.json",
       "sha256": "227ff8e4f1fb4e4e69f5b1b20ba9388ba93e661956148253986ae4c18e9e3df9",
       "upstream_sha256": "227ff8e4f1fb4e4e69f5b1b20ba9388ba93e661956148253986ae4c18e9e3df9",
       "standing": "Electric-seam measurement",
