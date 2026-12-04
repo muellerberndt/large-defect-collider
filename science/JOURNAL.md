@@ -1,5 +1,13 @@
 # Collider research journal
 
+## 4 December 2026 · Weigh a shared electrical loop and check its clock
+
+On the Level 202 radius-3,000 cut, two births write into one six-link face. The observer pair on link 1597173375–1597173374 predicts its held signed work, 4 units, from the two single-current strokes and the baseline. More agreement adds 3/16 units of ordinary released field storage. The initial field and the recorded birth payments account for this exactly. All ten source owners lack a terminal hand. Seven verified bookings nearby time other links. The bounded replay qualifies the ordinary electric control, not the proper-area measurement or the overlap stress. [Exact circuit and payments](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_19/COFACIAL_WORK.md) · [Clock and same-region tests](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/CONSISTENCY_SETUP.md)
+
+## 4 December 2026 · Count the return boundary on three smaller spheres
+
+On the registered whole Levels 8, 10 and 13, observer 0 compares the link frontier of three booked round-trip windows. On Level 13 the outward-link counts are 183, 408 and 594. Treating the first two as physical areas predicts a third-to-first ratio of 2.738. The recorded ratio is 3.246. Every level rejects that reading; a synthetic de Sitter profile passes. None of the three main receivers has a native terminal hand. Nearby observer pairs have confirmed bookings, but those are separate from the tag. [Exact counts and shareable clock records](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/THREE_LEVEL_FRONTIER.md)
+
 ## 4 December 2026 · Time one tagged return on two routes
 
 Observer 1597173422 sent the lower weak tag round both sides of the same six-edge loop and tracked it home by native stock and signed seam receipts. The commissioned hand read 4.00250 exposures on its held two-gateway check. The extra reflector hold changed the three-gateway return from about six exposures to seven without changing the route. Increasing the two births’ joint entropy by 0.034350 nats left all sixteen native return records identical at each setting. None of the ten chart owners had a native hand. Two neighbouring hands timed other local bookings, confirmed by public byte ranges. The ruler so far measures booked exposure. [Ordinary calibration, held overlap and archive receipts](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/held_ruler/README.md)
