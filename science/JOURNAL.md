@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 4 December 2026 · Catch a field line at a remote receiver without mistaking cadence for redshift
+
+On a Level 202 three-face experiment, a charged loop runs on just one outer face. The other outer face is never driven. A source-side reading predicts all 16 held values of one isolated field line at the remote receiver, with the opposite sign. Reading every other update makes the phase cosine change from 2/3 to −1/9 without changing the field, as predicted in all six held readings. A middle-face launch produces a remote field reading but not that line. This measures transfer of a line and a sampling effect, not a physical redshift, wavelength or sky bearing. The updates are numbered field operations. An independently calibrated reading of the same phase at emission and reception is still required before inferring a spectral shift. [Experiment and clock comparison](https://github.com/FloatingPragma/observer-patch-holography/blob/49c3b35578d76ec5ff983e0beaa75931d813183c/model/candidate_laws/reciprocal_seam/openwave/row_29/two_clock_line/README.md) · [Exact source and receiver records](https://github.com/FloatingPragma/observer-patch-holography/blob/49c3b35578d76ec5ff983e0beaa75931d813183c/model/candidate_laws/reciprocal_seam/openwave/row_29/two_clock_line/line-transfer.json)
+
 ## 4 December 2026 · Follow a charged single after its birth
 
 Each of 37 double–vacancy births on the radius-7,904 camera can produce a load-one stock carrying −e at either end. On balanced copies, station 1557806886 received the charge and load reports for both possible outcomes of every birth. After free service, all 74 charged singles were still at the reported birth address. Reading the location and discarding the answer gives the same result for these sharp preparations.
