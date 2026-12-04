@@ -327,7 +327,7 @@
     "charged-leptons": {
       "standing": "Measured weak-branch candidate",
       "choice": "Lower weak component at a booked third receiver",
-      "reason": "The third receiver and held partner corroborate the lower weak branch. On separate, balanced radius-7,904 releases, enclosing observers read one negative unit at one endpoint and zero at the other. Halving the booked current gives two sharp half-unit readings on the same detectors.",
+      "reason": "The third receiver and held partner corroborate the lower weak branch. On separate, balanced radius-7,904 releases, enclosing observers read one negative unit at one endpoint and zero at the other. Halving the booked current gives two sharp half-unit readings on the same detectors. At 37 births on the radius-7,904 camera, both possible charged singles stayed localized under ordinary free service. A halfway exchange spread 39 of the 74 sharp preparations across several possible addresses when the balancing charges lay outside the exchange paths.",
       "discriminator": "On a radius-7,904 replica, exchanging two charged lower stocks through a junction that restores the electric field gives +1. All 8,192 simulated X readings use the bright port. An intrinsic fermionic exchange sign and a mass or flavour response on the same carrier would distinguish the charged-lepton assignments.",
       "comparison": "lower",
       "receipts": [
@@ -363,6 +363,10 @@
         {
           "label": "Charge-sourced voltage and held-shell test",
           "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_20/CAMERA_VOLTAGE.md"
+        },
+        {
+          "label": "Free localization of the load-one, −e stock",
+          "href": "journal.html#charged-single-release"
         }
       ],
       "targets": [
@@ -584,7 +588,7 @@
     "anti-down-type": {
       "standing": "Charge comparison",
       "choice": "Sharp +1/3 single-stock reading",
-      "reason": "A retained singly occupied stock can read +1/3 on the sharp charge cohort. Its measured label identifies a code-charge lead for the conjugate down-type sector. At radius 7,904 a separate set of 28 colour-to-neutral bookings tests the electric work of routing one third. Forward field updates lower the one-contact contrast in 20 of them.",
+      "reason": "A retained singly occupied stock can read +1/3 on the sharp charge cohort. Its measured label identifies a code-charge lead for the conjugate down-type sector. At radius 7,904 a separate set of 28 colour-to-neutral bookings tests the electric work of routing one third. Forward field updates lower the one-contact contrast in 20 of them. On a separate four-gateway corridor, the receiver and held partner recognized the original +e/3 quantum colour. Transport of an independent colour stock with its ordinary electric current gives the same winding and joint detector readings.",
       "discriminator": "A colour-sensitive separation energy, calibrated string tension and a flavour-selective reaction on the same carrier would distinguish the conjugate quark assignment.",
       "comparison": "colour-single",
       "receipts": [
@@ -613,6 +617,10 @@
         {
           "label": "Colour separation, electric-work controls and enrolled geometry",
           "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_22/README.md"
+        },
+        {
+          "label": "Trace the original +e/3 colour through the interior",
+          "href": "journal.html#colour-interior-reference"
         }
       ],
       "targets": [
@@ -673,7 +681,7 @@
     "gluon": {
       "standing": "Identity open",
       "choice": "Colour generator response",
-      "reason": "The coloured source circuit measures a colour centre and Casimir on prepared matter. A settled +1/3 stock is a matter control. The passive electric seam measures an abelian field. A commissioned material meter on the radius-7,904 chart distinguishes singlet and octet colour channels at contact. Their accessible spectra agree when separated.",
+      "reason": "The coloured source circuit measures a colour centre and Casimir on prepared matter. A settled +1/3 stock is a matter control. The passive electric seam measures an abelian field. A commissioned material meter on the radius-7,904 chart distinguishes singlet and octet colour channels at contact. Their accessible spectra agree when separated. On a separate three-cell chart, transporting quantum colours with ordinary electric currents reproduces the singlet amplitudes of all 7,140 three-stock configurations. A source-dependent colour link response remains open.",
       "discriminator": "Measure a propagating adjoint-colour vector response and colour-dependent work as the identified charges separate. The one-third electric routing cost also occurs on neutral backgrounds.",
       "comparison": "colour-single",
       "receipts": [
@@ -684,6 +692,10 @@
         {
           "label": "Colour spectra, separation work and controls",
           "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_22/README.md"
+        },
+        {
+          "label": "Compare three-stock colour and electric transport",
+          "href": "journal.html#colour-interior-reference"
         }
       ],
       "targets": [
