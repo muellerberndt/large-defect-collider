@@ -327,8 +327,8 @@
     "charged-leptons": {
       "standing": "Measured weak-branch candidate",
       "choice": "Lower weak component at a booked third receiver",
-      "reason": "The third observer and the original partner corroborate a lower weak component on a booked repair. Within every observed combination of birth and route electric readings, other bookings gave upper Z. The sharp electric and terminal weak meters use matched, separately acquired preparations.",
-      "discriminator": "Spatial spin and exchange, mass on a shared vacuum, and a generation-sensitive response on the same tag. Two and three distinct squared rates fit the registered face labels and fluxes.",
+      "reason": "The third receiver and held partner corroborate the lower weak branch. On separate, balanced radius-7,904 releases, enclosing observers read one negative unit at one endpoint and zero at the other. Halving the booked current gives two sharp half-unit readings on the same detectors.",
+      "discriminator": "On a radius-7,904 replica, exchanging two charged lower stocks through a junction that restores the electric field gives +1. All 8,192 simulated X readings use the bright port. An intrinsic fermionic exchange sign and a mass or flavour response on the same carrier would distinguish the charged-lepton assignments.",
       "comparison": "lower",
       "receipts": [
         {
@@ -347,6 +347,22 @@
           "label": "Two-hop occupancy and vacancy controls",
           "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Isolated charge and half-current control",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_01/README.md"
+        },
+        {
+          "label": "Matched two-core exchange",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_07/README.md"
+        },
+        {
+          "label": "Phase readings on six catalogue deliveries",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_04/PERSISTENCE.md"
+        },
+        {
+          "label": "Charge-sourced voltage and held-shell test",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_20/CAMERA_VOLTAGE.md"
         }
       ],
       "targets": [
@@ -359,7 +375,7 @@
         "a charged scalar weak preparation",
         "a driven internal code stock"
       ],
-      "same_source_test": "On the named three-birth face, a fresh joint phase reader accepts 3/8 of the preparations. Within that selection its symmetric outcome changes from 1 to 1/9 under a one-site phase reversal. Reading just the three first ends gives 1/3 in both cases. Repeated ordinary repairs give the settled weak words one common eigenphase. To distinguish e, μ and τ, follow a physical spin doublet and its exchange sign with a flavour-selective reaction or shared-vacuum rest clock on the same tag."
+      "same_source_test": "On the named three-birth face, a fresh joint phase reader accepts 3/8 of the preparations. Within that selection its symmetric outcome changes from 1 to 1/9 under a one-site phase reversal. Reading just the three first ends gives 1/3 in both cases. Repeated ordinary repairs give the settled weak words one common eigenphase. To distinguish e, μ and τ, follow a physical spin doublet and its exchange sign with a flavour-selective reaction or shared-vacuum rest clock on the same tag. Six catalogue deliveries were also replayed on coherent copies. Their joint phase meter gives opposite-X probabilities of 1 intact, 0 after phase reversal and ½ after an unread location record. The sharp archive supplies the bookings. The comparison requires the coherent preparation and calibrated receiver. Six catalogue voltage comparisons recover the charge-sourced potential. All nine withheld shell means miss the inverse-hop prediction on the radius-7,904 camera. Testing Coulomb scaling requires a measured physical radius."
     },
     "charged-antileptons": {
       "standing": "Identity open",
@@ -382,8 +398,8 @@
     "neutrinos": {
       "standing": "Measured weak-branch candidate",
       "choice": "Upper weak component at a booked third receiver",
-      "reason": "A booked third observer records the upper weak component. Across each selected cut, the calibrated idle Z comparison gives opposite signs at the receiver and held partner. The same electric records also occur on lower-Z bookings.",
-      "discriminator": "Separate particle from antiparticle and a scalar weak component. Identify physical spin, distinct neutrino masses and flavour changes on the same tagged carrier.",
+      "reason": "A booked third observer records the upper weak component. Across each selected cut, the calibrated idle Z comparison gives opposite signs at the receiver and held partner. The same electric records also occur on lower-Z bookings. On coherent replicas of the upper- and lower-Z catalogue deliveries from all three cuts, the joint phase readout survives the free wait when the receiver includes the distinguishing field registers.",
+      "discriminator": "Identify helicity and flavour on the delivered neutral stock. A neutral scalar and the neutrino or antineutrino flavours can share the observed upper weak and joint phase readings.",
       "comparison": "upper",
       "receipts": [
         {
@@ -394,6 +410,10 @@
           "label": "Two-hop occupancy and vacancy controls",
           "href": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Catalogue phase preparations, waits and unread-location controls",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_04/PERSISTENCE.md"
         }
       ],
       "targets": [
@@ -415,7 +435,7 @@
       "standing": "Commissioned colour and charge candidate",
       "choice": "Natural +2e/3 charge sum and a separately metered colour pair",
       "reason": "At radius 7,904 two adjacent retained singles on footprint 79044077650042 each read +e/3. Their sum is +2e/3. On a separately prepared two-colour source the electric meter read +0.67715 ± 0.02075 at simultaneous 99% coverage, with Casimir 4/3 and the matching colour-centre response.",
-      "discriminator": "Separate u, c and t with calibrated flavour or reaction records. Establish the corresponding circulating colour phase or protected carrier on a freely formed source.",
+      "discriminator": "Three commissioned colour-pair tags can form charged or neutral composites below their breakup floors. Distinguishing u, c and t still requires a flavour-sensitive record and physical spin on the same freely formed carrier.",
       "comparison": "colour-single",
       "receipts": [
         {
@@ -447,6 +467,10 @@
           "label": "Observer winding at 21 neutral homes and in a balanced chamber",
           "href": "standard-model.html?run=level202-r7904#quark-winding",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Charge-tagged three-constituent binding and controls",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_13/README.md"
         }
       ],
       "targets": [
@@ -465,7 +489,7 @@
       "standing": "Measured local charge sum",
       "choice": "A lower weak endpoint beside two +e/3 singles",
       "reason": "At radius 7,904 the three adjacent stocks on footprint 79044077650042 read −e, +e/3 and +e/3. They sum to −e/3. On the other end of the same face the neutral weak stock and two retained singles sum to +2e/3.",
-      "discriminator": "Show that the three stations carry a common excitation. Measure its colour representation, binding or correlated transport, physical spin and a d-, s- or b-sensitive reaction.",
+      "discriminator": "The separately prepared three-constituent chamber resolves a −e/3 tag made by adding a lower weak stock to an antisymmetric colour pair. Identify a common carrier on the natural three-station rim and distinguish d, s and b through a flavour-sensitive response.",
       "comparison": "colour-single",
       "receipts": [
         {
@@ -489,6 +513,14 @@
           "label": "Observer winding at 21 neutral homes and in a balanced chamber",
           "href": "standard-model.html?run=level202-r7904#quark-winding",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Three-constituent tag and breakup comparison",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_13/README.md"
+        },
+        {
+          "label": "Enrolled-network bounds for the ten-face comparison",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_22/RELAXED_POTENTIAL.md"
         }
       ],
       "targets": [
@@ -502,7 +534,7 @@
         "a composite with the same total charge",
         "two neighbouring retained colour stocks alongside a lower weak endpoint"
       ],
-      "same_source_test": "A same-preparation centre, colour representation, spin and flavour-selective production/decay or colour-neutral spectroscopy."
+      "same_source_test": "A same-preparation centre, colour representation, spin and flavour-selective production/decay or colour-neutral spectroscopy. The ten-face field comparison included six seams the archive refused. Its twelve electric-energy minima fall outside the bounds on the enrolled network at those endpoints."
     },
     "anti-up-type": {
       "standing": "Identity open",
@@ -552,8 +584,8 @@
     "anti-down-type": {
       "standing": "Charge comparison",
       "choice": "Sharp +1/3 single-stock reading",
-      "reason": "A retained singly occupied stock can read +1/3 on the sharp charge cohort. Its measured label identifies a code-charge lead for the conjugate down-type sector.",
-      "discriminator": "Measure the conjugate colour representation, confinement, reaction and flavour on this same tagged carrier.",
+      "reason": "A retained singly occupied stock can read +1/3 on the sharp charge cohort. Its measured label identifies a code-charge lead for the conjugate down-type sector. At radius 7,904 a separate set of 28 colour-to-neutral bookings tests the electric work of routing one third. Forward field updates lower the one-contact contrast in 20 of them.",
+      "discriminator": "A colour-sensitive separation energy, calibrated string tension and a flavour-selective reaction on the same carrier would distinguish the conjugate quark assignment.",
       "comparison": "colour-single",
       "receipts": [
         {
@@ -577,6 +609,10 @@
           "label": "Observer winding at 21 neutral homes and in a balanced chamber",
           "href": "standard-model.html?run=level202-r7904#quark-winding",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Colour separation, electric-work controls and enrolled geometry",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_22/README.md"
         }
       ],
       "targets": [
@@ -592,10 +628,10 @@
       "same_source_test": "A same-preparation centre, colour representation, spin and flavour-selective production/decay or colour-neutral spectroscopy."
     },
     "photon": {
-      "standing": "Field comparison",
-      "choice": "Electric circulation received across two native faces",
-      "reason": "At radius 7,904 two incident faces had measured electric sums +e and 0. Continuing them with zero initial magnetic face field changed the source-to-receiver reading by −e/81 at step two relative to field-off. Adding an oriented +e/3 circulation changed that reading by +e/27 at step one relative to the unpulsed active chart. The receiver’s reciprocal pointer reversed each sign.",
-      "discriminator": "A freely propagating neutral spin-one mode, two measured transverse polarizations, and an energy–momentum relation on one calibrated vacuum.",
+      "standing": "Measured field-wave candidate",
+      "choice": "A field pulse propagates after its material source parks",
+      "reason": "On a radius-7,904 camera replica, a charged stock completes a circuit and parks. Three fixed seams distinguish 206 signed launches and a parked control on the 103 connected faces. On two camera openings, neutral two-contact records predict all 3,504 withheld magnetic readings.",
+      "discriminator": "The regular screen has one gapless transverse channel per primitive momentum. Show a second polarization at the same momentum and a common limiting speed. On the calendar with one exchange per field step, two directed stock tags outrun the wavepacket.",
       "comparison": "field",
       "receipts": [
         {
@@ -614,6 +650,14 @@
           "label": "Held-out face-field predictions",
           "href": "LSS/data/excitations/level202-r7904-field-response-panel.json",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Three receivers and the signed launch controls",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_29/WAVE_RECEIVERS.md"
+        },
+        {
+          "label": "Neutral range, transverse channels and limiting-speed tests",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_29/README.md"
         }
       ],
       "targets": [
@@ -629,13 +673,17 @@
     "gluon": {
       "standing": "Identity open",
       "choice": "Colour generator response",
-      "reason": "The coloured source circuit measures a colour centre and Casimir on prepared matter. A settled +1/3 stock is a matter control. The passive electric seam measures an abelian field.",
-      "discriminator": "A propagating adjoint-colour vector response and a gauge-invariant confinement or scattering comparison in the same preparation.",
+      "reason": "The coloured source circuit measures a colour centre and Casimir on prepared matter. A settled +1/3 stock is a matter control. The passive electric seam measures an abelian field. A commissioned material meter on the radius-7,904 chart distinguishes singlet and octet colour channels at contact. Their accessible spectra agree when separated.",
+      "discriminator": "Measure a propagating adjoint-colour vector response and colour-dependent work as the identified charges separate. The one-third electric routing cost also occurs on neutral backgrounds.",
       "comparison": "colour-single",
       "receipts": [
         {
           "label": "Prepared colour response",
           "href": "LSS/data/openwave-evidence/row-12-source.json"
+        },
+        {
+          "label": "Colour spectra, separation work and controls",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_22/README.md"
         }
       ],
       "targets": [

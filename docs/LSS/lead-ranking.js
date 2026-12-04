@@ -209,7 +209,9 @@ export async function showLeadRanking(run, survey, roster, rows) {
   for (const row of rows) annotate(row, r.leads[row.id], r);
   const tbody = rows[0].parentElement;
   rows.slice().sort((a,b) => r.leads[a.id].rank - r.leads[b.id].rank).forEach(row => tbody.append(row));
-  status.textContent = 'Each lead can earn one point for a measured source signature, a linked receiver, a controlled response, physical spin or a defining field representation, and a species discriminator. ' +
+  const first = rows.filter(row => r.leads[row.id].rank === 1);
+  const leaders = first.map(row => row.cells[0].querySelector('a').textContent).join(' / ');
+  status.textContent = 'The top score on the registered radius-7,904 specimens is ' + r.leads[first[0].id].score + '/5 (' + leaders + '). The linked charge, exchange, binding and wave experiments identify their own preparations. Each lead can earn one point for a measured source signature, a linked receiver, a controlled response, physical spin or a defining field representation, and a species discriminator. ' +
     'Each design earns at most one point. Tied targets share a rank. A score of zero keeps the assignment open. These points measure evidence coverage.';
   const controls = element('details', null, 'candidate-comparison');
   controls.append(element('summary', 'How the competing explanations scored'));
