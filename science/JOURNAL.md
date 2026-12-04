@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 4 December 2026 · Time one tagged return on two routes
+
+Observer 1597173422 sent the lower weak tag round both sides of the same six-edge loop and tracked it home by native stock and signed seam receipts. The commissioned hand read 4.00250 exposures on its held two-gateway check. The extra reflector hold changed the three-gateway return from about six exposures to seven without changing the route. Increasing the two births’ joint entropy by 0.034350 nats left all sixteen native return records identical at each setting. None of the ten chart owners had a native hand. Two neighbouring hands timed other local bookings, confirmed by public byte ranges. The ruler so far measures booked exposure. [Ordinary calibration, held overlap and archive receipts](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/held_ruler/README.md)
+
 ## 4 December 2026 · Test which records can measure a shared volume
 
 Each of the four two-birth overlap words has four possible boundary completions on the matched Level 202 chart. Observers exchanged a stock on either of two opposite rim seams. Both opposite receivers detected their launches and all sixteen source completions gave the same electric replies. In a separate replay, both Level 202 cuts preserved all 171 causal relations of the same 19 events. Two smooth comparison charts kept those relations and all nine marked clock rates but assigned different volumes. The selected causal conversion needs a measured event density or an interior proper ruler before the same overlap can test the compensating area change. [Exact comparisons and next measurement](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/causal_stationarity/README.md)
