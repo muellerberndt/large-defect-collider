@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 4 December 2026 · Keep or drop a label on the same two births
+
+The exact Level 202 replay compares the birth seams 1597173462–1597173463 and 1597173417–1597173422 on a matched ten-owner chart. Each observer’s sign remains fair. Preparing more agreeing pairs raises their agreement from 1/2 to 3/4. With one quarter of pairs drawn from that preparation, the size of the joint score change is 0.068663 nats when the pairing label is kept and 0.015707 when it is discarded. All four matched exits have the same late stock and field readings. The magnetic receiver does respond to an added circulation in the control. These comparisons establish the joint-record input of the finite selection calculation. The next test measures the resting stress of that same source against an ordinary source. [Observer records, exact replay and stress test](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_19/TWO_COLLAR_SOURCE.md)
+
 ## 4 December 2026 · Compare two causal readings on the same events
 
 Both electric Level 202 cuts reproduce all 171 pair relations in the saved nonplanar 19-event chart. Productive ancestry and all consultations agree on that interval. Through version six the same two readings count 43 events but disagree on three relations. Observer 1597151117 offered six origins to observer 1597151114. Five were already known and one was credited to an earlier slot. Neither observer acquired a material hand. A separately timed tag at this enrolled gateway can test physical influence between the two records. [Bounded replay and source receipts](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/observer_tests/causality/CAUSAL_READING.md)
