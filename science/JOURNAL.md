@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 4 December 2026 · Test which records can measure a shared volume
+
+Each of the four two-birth overlap words has four possible boundary completions on the matched Level 202 chart. Observers exchanged a stock on either of two opposite rim seams. Both opposite receivers detected their launches and all sixteen source completions gave the same electric replies. In a separate replay, both Level 202 cuts preserved all 171 causal relations of the same 19 events. Two smooth comparison charts kept those relations and all nine marked clock rates but assigned different volumes. The selected causal conversion needs a measured event density or an interior proper ruler before the same overlap can test the compensating area change. [Exact comparisons and next measurement](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/causal_stationarity/README.md)
+
 ## 4 December 2026 · Follow a field payment out and a reply back
 
 Observer 1557806150 launches on its seam with 1557806151 and reads there again. The third face responds at update 3. Letting that face respond instead of parking it first changes the launch seam at update 5, by +1/19683 charge thirds. Reversing the circulation reverses the reply. Removing the neutral daughter preserves it. The same three-face chart gives 760 exact local energy balances. The far region's meter can predict its storage from a single boundary receipt. On the smaller radius-3,000 chart, the two-collar work meter resolves individual birth payments and reads zero extra work from their agreement. These are field and update-count records. The gravity comparison still needs resting stress and a calibrated proper hand. [Full receipts and finite check](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/field_budget/README.md)
