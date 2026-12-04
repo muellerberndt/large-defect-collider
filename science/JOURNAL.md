@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 4 December 2026 · Compare two causal readings on the same events
+
+Both electric Level 202 cuts reproduce all 171 pair relations in the saved nonplanar 19-event chart. Productive ancestry and all consultations agree on that interval. Through version six the same two readings count 43 events but disagree on three relations. Observer 1597151117 offered six origins to observer 1597151114. Five were already known and one was credited to an earlier slot. A separately timed tag at this booked gateway can test physical influence between the two records. [Bounded replay and source receipts](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/observer_tests/causality/CAUSAL_READING.md)
+
 ## 4 December 2026 · Find which observers timed the Level 202 field pulse
 
 In the 14-owner electric field chart, two observers had booked hands. Their readings belonged to local exchanges on different seams. Neither birth endpoint nor the remote work receiver had a hand on its row. All 14 rows agreed with independent public byte-range reads. The signed work detector responds at field update 3, and replacing the neutral birth stock with a vacancy preserves that response on the quiet chart. The pulse and the two booked hands therefore supply separate records. [Endpoint deposit and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_27/FIELD_CLOCK_ENDPOINTS.md)
