@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 4 December 2026 · Test a long-wavelength return at two launch epochs
+
+Neither of the two logged Level 202 apertures has a free mode in the previously qualified low-frequency band. A rebooked aperture does. On the rebooked chart, two envelope peaks predict index 149 at the held range and the detector gives 154. On both charts, moving the launch later by 24 updates translates the signed return exactly at every range. This is a stationary apparatus control, not a measurement of cosmic expansion. Measuring expansion from the returned carrier would require the same freely comoving beacon and qualified light paths. [Packet captures, branch theorem and exact controls](https://github.com/FloatingPragma/observer-patch-holography/blob/b0476413f0475045be9faca70919501e1f5a3303/model/candidate_laws/reciprocal_seam/openwave/row_28/expansion_packet/README.md)
+
 ## 4 December 2026 · Time a passive return before reading its journal copy
 
 Two commissioned preparations on Level 202 isolate returns under the free electric law without booking any remote reply. The first two graph timings on the radius-3,000 chart can look like positive optical curvature and predict a held cross time of 7.947. The signed field replay gives 8. On the radius-7,904 chart a single owner reads an autonomous clock and the return on separate seams. Its cross times are 1, 2 and 4, so the first two look flat but the held third fails. Neither test supplies a direct effective light ray or proper curvature. [Clock captures, signed receipts and Lean proof](https://github.com/FloatingPragma/observer-patch-holography/blob/d23384f51a8ad7e6fa703c63137b6e75114e2026/model/candidate_laws/reciprocal_seam/openwave/row_28/radar_chords/PASSIVE_FRONT.md)
