@@ -17,11 +17,12 @@ function neighbour(x,step){
   const y=words[0];
   return Number.isFinite(y)?y:x;
 }
-let moved=0;
+let moved=0,calls=0;
 names.forEach((name,index)=>{
   const exact=Math[name];
   Math[name]=function(...args){
     const value=exact.apply(Math,args);
+    calls++;
     if(!Number.isFinite(value)||Number.isInteger(value))return value;
     let h=mix(stream,index+1);
     for(const x of args){words[0]=Number(x);h=mix(mix(h,halves[0]),halves[1]);}
@@ -31,4 +32,4 @@ names.forEach((name,index)=>{
     return neighbour(value,draw===1?-1:1);
   };
 });
-if(process.env.LDC_ROUNDING_REPORT)process.on('exit',()=>console.error('Results moved by one unit in the last place: '+moved+'.'));
+if(process.env.LDC_ROUNDING_REPORT)process.on('exit',()=>console.error('Results moved by one unit in the last place: '+moved+' of '+calls+'.'));

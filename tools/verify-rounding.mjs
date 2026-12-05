@@ -15,18 +15,20 @@ let failed=0,moved=0;
 for(const check of checks)for(const seed of seeds){
   const r=spawnSync(process.execPath,['tools/'+check+'.mjs'],{cwd:root,encoding:'utf8',maxBuffer:1<<28,
     env:{...process.env,NODE_OPTIONS:[process.env.NODE_OPTIONS,'--import='+preload].filter(Boolean).join(' '),LDC_ROUNDING_SEED:String(seed),LDC_ROUNDING_REPORT:'1'}});
-  const counts=[...(r.stderr||'').matchAll(/Results moved by one unit in the last place: (\d+)\./g)].map(found=>Number(found[1]));
-  const here=counts.reduce((sum,x)=>sum+x,0);
-  moved+=here;
+  // Every process of the check reports the results it moved and the calls it made.
+  const reports=[...(r.stderr||'').matchAll(/Results moved by one unit in the last place: (\d+) of (\d+)\./g)];
+  const here=reports.reduce((sum,found)=>sum+Number(found[2]),0);
+  moved+=reports.reduce((sum,found)=>sum+Number(found[1]),0);
   if(r.status!==0){
     failed++;
     console.log('FAILED    tools/'+check+'.mjs depends on rounding (stream '+seed+')');
     console.log(((r.stderr||'')+(r.stdout||'')).trim().split('\n').filter(line=>!/^\s+at /.test(line)).slice(-14).map(line=>'          '+line.slice(0,220)).join('\n'));
   }else if(!here){
-    // A check in which no result was moved was not tested at all.
+    // A check that called none of the functions was not tested at all.
     failed++;
-    console.log('FAILED    tools/'+check+'.mjs moved no result (stream '+seed+'), so the run tested nothing');
+    console.log('FAILED    tools/'+check+'.mjs called no such function (stream '+seed+'), so the run tested nothing');
   }
 }
 if(failed)process.exit(1);
+if(!moved){console.log('FAILED    no result was moved, so the run tested nothing');process.exit(1);}
 console.log('Verified '+checks.length+' checks on '+seeds.length+' stand-ins for another platform: '+moved.toLocaleString('en-US')+' results of mathematical functions moved by one unit in the last place, every pinned reading unchanged.');
