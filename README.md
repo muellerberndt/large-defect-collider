@@ -105,6 +105,7 @@ node tools/causal-set.mjs chart --level 202 --tip 7 --output target/chart.json
 python3 science/causal_charts/largest_margin.py target/chart.json --output target/widest.json --certificate target/weights.json
 node tools/settle.mjs --level 8
 node tools/sphere-study.mjs --levels 1-6 --output target/study.json
+node tools/consensus.mjs --levels 1-3
 node tools/work-meter.mjs
 node tools/observe.mjs --prep plus --reader local --trials 8
 node tools/slice.mjs --help

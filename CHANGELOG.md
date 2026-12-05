@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased
+
+- **Consensus on a complete sphere.** `node tools/consensus.mjs` reads the records of all observers of a complete sphere of level 1 to 4. Two observers each first hold the other’s home record at the same version of their own journals, and all observers agree on one history, which the journal rule entails. The reader scores descriptions of that history as events of flat spacetime on what they predict for the records. One chart with three directions of space holds the records of all observers, predicts a first receipt to 1.5 to 3.7 versions on average and keeps 90 to 97 percent of the pairs of records, against 81 to 82 percent for a chart without places. Its Lorentz transformations give charts that order every pair alike, and each observer has a flat chart of its own in which it rests at the centre. Neither chart keeps every pair, and no chart with one place for each observer and a multiple of the version as chart time can. [Engine reference](ENGINE.md#consensus-on-a-complete-sphere)
+
 ## 1.0.0
 
 Large Defect Collider 1.0.0 reads the electric release `20261203-electric-seams-v1` of the Reciprocal Seam law. The shipped browser module has the SHA-256 recorded in its [receipt](docs/LSS/engine/module.json).

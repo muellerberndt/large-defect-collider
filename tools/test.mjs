@@ -66,6 +66,7 @@ for(const [label,script] of [
   ['headless causal reader, chart search, saved charts and replays','verify-causal-tools'],
   ['primary settlement from the seed','verify-settlement'],
   ['complete-sphere study','verify-sphere-study'],
+  ['consensus on complete spheres against the engine’s order','verify-consensus'],
   ['player register and the journal replay','verify-player-register'],
   ['particle table against its ranking data','verify-particle-table'],
   ['shipped data files against their receipts','data-receipts'],
@@ -81,7 +82,7 @@ run('Level 202 catalogue wiring against the native subdivision',python,['tools/v
   run('native terms against the pinned research law',python,['-B','tools/check-rer.py',research],{skip:native()??(existsSync(research)?null:'no research checkout beside this one')});
 }
 // The documented commands answer.
-for(const tool of ['causal-set','settle','sphere-study','work-meter','slice','observe'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
+for(const tool of ['causal-set','settle','sphere-study','consensus','work-meter','slice','observe'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
 node('documented example: causal growth on Level 202','tools/causal-set.mjs','growth','--level','202','--tip','16');
 node('documented example: four observers of the Level 1 sphere agree','tools/causal-set.mjs','check','--level','1','--observers','0,16,3,4','--tip','11');
 node('documented example: settlement census of Level 4','tools/settle.mjs','--level','4');
@@ -94,6 +95,7 @@ if(v.deep||v.all){
   run('deep: complete Level 8 sphere and the interval at version 128',process.execPath,['--max-old-space-size=8000','tools/verify-causal-set.mjs','--deep']);
   run('deep: Level 10 sphere and the Level 202 region of radius 3,096',process.execPath,['--max-old-space-size=8000','tools/verify-settlement.mjs','--deep']);
   run('deep: every level of the complete-sphere study',process.execPath,['--max-old-space-size=8000','tools/verify-sphere-study.mjs','--deep']);
+  run('deep: consensus on the Level 4 sphere and the own charts of Level 3',process.execPath,['tools/verify-consensus.mjs','--deep']);
 }
 if(v.mutants||v.all)run('mutants: every weakened rule of the readers and tools is caught',process.execPath,['tools/verify-mutants.mjs',...(v.deep||v.all?['--deep']:[])]);
 if(v.online||v.all){

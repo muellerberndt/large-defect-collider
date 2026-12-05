@@ -22,10 +22,10 @@ if(v.help){console.log(usage);process.exit(0);}
 
 const camera='docs/LSS/player-camera.js',live='docs/LSS/player-archive-camera.js',archive='docs/LSS/electric-archive.js',field='docs/LSS/electric-field.js',
   settlement='docs/LSS/native-settlement.js',causal='docs/LSS/causal-set.js',chart='docs/LSS/causal-chart.js',replay='docs/LSS/player-causal.js',
-  reader='tools/causal-set.mjs',study='tools/sphere-study.mjs',census='tools/settle.mjs';
+  reader='tools/causal-set.mjs',study='tools/sphere-study.mjs',census='tools/settle.mjs',consensus='docs/LSS/consensus-sphere.js',consensusTool='tools/consensus.mjs';
 const checks={cameras:['tools/verify-player-cameras.mjs'],liveCamera:['tools/verify-archive-camera.mjs'],archive:['tools/verify-electric-archive.mjs'],
   electric:['tools/verify-electric.mjs'],settlement:['tools/verify-settlement.mjs'],causalSet:['tools/verify-causal-set.mjs'],
-  causalTools:['tools/verify-causal-tools.mjs'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep']};
+  causalTools:['tools/verify-causal-tools.mjs'],consensus:['tools/verify-consensus.mjs'],consensusDeep:['tools/verify-consensus.mjs','--deep'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep']};
 // [check, file, the rule that the change removes, source text, replacement]
 const mutants=[
   // The camera decoder. Its own check also disables every refusal as a whole; these entries weaken parts of them.
@@ -111,6 +111,43 @@ const mutants=[
   ['causalTools','docs/LSS/receipts.js','a page compares a data file with its receipt',"if (!Object.hasOwn(files, name) || files[name] !== sum) throw Error('The data file ' + name + ' differs from its receipt.');",""],
   ['electric','docs/LSS/engine/verified.js','a page compares the compiled engine with its receipt',"if (sum !== (await receipt.json()).sha256) throw Error('The compiled engine differs from its receipt.');",""],
   ['settlement',census,'a region beyond the memory of the machine is refused',"if(needed>.8*memory)throw Error(","if(false)throw Error("],
+  // Consensus on a complete sphere.
+  ['consensus',consensus,'an observer’s last version is its greatest separation',"last[a]=far;","last[a]=far+1;"],
+  ['consensus',consensus,'two observers share an origin when their versions reach their separation',"if(at[a]+at[b]>=separation[a*m+b])sharing++;","if(at[a]+at[b]>separation[a*m+b])sharing++;"],
+  ['consensus',consensus,'a record is in every history when the farthest observer holds it',"const x=at[a]-separation[a*m+b];if(x<least)least=x;","const x=at[a]-separation[a*m+b];if(x>least)least=x;"],
+  ['consensus',consensus,'an observer holds every origin from its last version on',"if(last[a]<=k)complete++;","if(last[a]<k)complete++;"],
+  ['consensus',consensus,'the whole journal fits the sphere chart',"gatewaysPerRadian:(antipodal+1)/Math.PI};","gatewaysPerRadian:antipodal/Math.PI/1.3};"],
+  ['consensus',consensus,'the scaling centres the squared separations',"for(let i=0;i<m;i++)y[i]=-(y[i]-total)/2;","for(let i=0;i<m;i++)y[i]=-y[i]/2;"],
+  ['consensus',consensus,'the first reading of the separations is as chords',"chords:shares(extremeDirections(model,chordSquared(kappa)))","chords:shares(extremeDirections(model,d=>d*d))"],
+  ['consensus',consensus,'the sphere chart predicts a first receipt at the least whole version',"sphere:(model,places)=>(a,b)=>Math.max(1,Math.ceil(model.gatewaysPerRadian*angle(places[a],places[b]))),","sphere:(model,places)=>(a,b)=>Math.max(1,Math.floor(model.gatewaysPerRadian*angle(places[a],places[b]))),"],
+  ['consensus',consensus,'the sphere of one size reaches along the chord',"2*Math.sin(angle(places[a],places[b])/2)","angle(places[a],places[b])"],
+  ['consensus',consensus,'a lost pair is counted in both directions',"lost+=count(last[a],last[b],difference)+count(last[b],last[a],difference);","lost+=count(last[a],last[b],difference);"],
+  ['consensus',consensus,'a first receipt within one version is counted',"if(error<=1)close++;","if(error<1)close++;"],
+  ['consensus',consensus,'the widest error is the greatest',"if(error>widest)widest=error;","if(error>widest&&error<3)widest=error;"],
+  ['consensus',consensus,'the summed error adds every pair of observers',"total+=error;","total+=error>1?error:0;"],
+  ['consensus',consensus,'the floor is the best chart without places',"if(!best||score.kept>best.kept)best={threshold,...score};","if(!best||score.kept<best.kept)best={threshold,...score};"],
+  ['consensus',consensus,'the chart distances of the four observers are above their separations less one',"diagonals=(d(a,c)-1)*(d(a,c)-1)+(d(b,e)-1)*(d(b,e)-1)","diagonals=d(a,c)*d(a,c)+d(b,e)*d(b,e)"],
+  ['consensus',consensus,'the place of a record is its direction over the cosine of its conformal time',"radius=1/Math.cos(eta);","radius=1;"],
+  ['consensus',consensus,'a boost mixes the time with the place along its axis',"return [c*point[0]+s*along,","return [c*point[0],"],
+  ['consensus',consensus,'an own chart holds the records inside its diamond',"const holds=r<room-edge,","const holds=r<room+1,"],
+  ['consensus',consensus,'an own chart is the conformal image of the sphere chart',"early=Math.tan((eta-held)/2),late=Math.tan((eta+held)/2)","early=(eta-held)/2,late=(eta+held)/2"],
+  ['consensus',consensus,'inside the cone the later chart time belongs to the later record',"same=below?order!==0&&(order>0)===(difference>0):order===0","same=below?order!==0:order===0"],
+  ['consensus',consensus,'two own charts are compared on the records inside both',"      if(!first.within[j]||!second.within[j])continue;","      if(!first.within[j])continue;"],
+  ['consensus',consensus,'a pair that two charts order differently is counted',"if(coneOrder(first.points,i,j)===coneOrder(second.points,i,j))alike++;","alike++;"],
+  ['consensusDeep',consensus,'two records at one point of a chart are not ordered by it',"return dt*dt<space||dt*dt+space<1e-18?0:dt>0?1:-1;","return dt*dt<space?0:dt>0?1:-1;"],
+  ['consensus',consensusTool,'the row of the sphere chart scores the sphere chart',"sphere_in_three_directions:score(sphere),","sphere_in_three_directions:score(scoreChart(model,charts.staticSphere(model,places))),"],
+  ['consensus',consensusTool,'the row of the sphere of one size scores that chart',"sphere_of_one_size_with_the_version_as_chart_time:score(scoreChart(model,charts.staticSphere(model,places))),","sphere_of_one_size_with_the_version_as_chart_time:score(sphere),"],
+  ['consensus',consensusTool,'the layout control uses the layout of the screen',"places_from_the_layout_of_the_screen:score(scoreChart(model,charts.sphere(model,model.screen)))","places_from_the_layout_of_the_screen:score(sphere)"],
+  ['consensus',consensusTool,'the shuffled control hands the places to other observers',"places_handed_to_other_observers:score(scoreChart(model,charts.sphere(model,shuffled(places)))),","places_handed_to_other_observers:score(sphere),"],
+  ['consensus',consensusTool,'the patch control reads the patch',"greatest_separation:patch.antipodal,...shape(separationSpectrum(patch))},","greatest_separation:patch.antipodal,...shape(separationSpectrum(model))},"],
+  ['consensus',consensusTool,'the control is the smallest patch with as many observers',"while(patch.observers<m)patch=consensusPatch({radius:++radius});","while(patch.observers<m+40)patch=consensusPatch({radius:++radius});"],
+  ['consensus',consensusTool,'the two readings of the separations keep their names',"name==='chords'?'read_as_chords_of_a_sphere':'as_they_are'","name!=='chords'?'read_as_chords_of_a_sphere':'as_they_are'"],
+  ['consensus',consensusTool,'the second own chart belongs to the farthest observer',"if(model.separation[b]>model.separation[far])far=b;","if(model.separation[b]<model.separation[far])far=b;"],
+  ['consensus',consensusTool,'the exact first receipts and those within one version keep their names',"predicted_exactly:s.exact,predicted_within_one_version:s.within_one,","predicted_exactly:s.within_one,predicted_within_one_version:s.exact,"],
+  ['consensus',consensusTool,'the widest error is printed',"widest_error_in_versions:s.widest_error}","widest_error_in_versions:s.exact}"],
+  ['consensus',consensusTool,'the mean error is printed',"mean_error_in_versions:round(s.mean_error),","mean_error_in_versions:round(s.fraction),"],
+  ['consensus',consensusTool,'an own chart states the records inside it',"records_inside:chart.inside,","records_inside:model.records,"],
+  ['consensus',consensusTool,'an own chart states the pairs inside that keep their order',"pairs_inside_keeping_their_order:s.kept_inside,","pairs_inside_keeping_their_order:s.kept,"],
   // The complete-sphere study.
   ['study',study,'the component of observer 0 is counted on every small sphere',"entry.observers_of_the_component={count:reached,","entry.observers_of_the_component={count:level===5?n:reached,"],
   ['study',study,'the version holding half the origins is exact',"if(half===NONE&&known>=reached/2)half=k;","if(half===NONE&&known>=reached/2)half=level>=5&&level!==8?k+1:k;"],
