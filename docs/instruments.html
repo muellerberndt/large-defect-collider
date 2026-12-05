@@ -9,8 +9,9 @@
 #stage-title{margin:1.05rem 0 .25rem}#stage-description{margin:.25rem 0 .65rem}
 #stage-table{margin-bottom:.9rem}#stage-table th{width: min(40%,24rem);font-weight:500;color:var(--muted);vertical-align:top}#stage-table td{overflow-wrap:anywhere}
 .player-source{margin:.7rem 0 0;font-size:.9rem}</style>
-<script type="module" src="LSS/current-player.js"></script></head>
-<body class="atlas-page"><main><header><a href="./">← Large Defect Collider player</a><h1>Electric instruments</h1><p>Read the signed electric flux shared by neighbouring observers on the Reciprocal Seam lattice.</p></header>
+<script type="module" src="LSS/current-player.js"></script>
+<script type="module" src="LSS/work-meter-controls.js"></script></head>
+<body class="atlas-page"><main><header><a href="./">← Large Defect Collider player</a><h1>Electric instruments</h1><p>Read the signed electric flux shared by neighbouring observers on the Reciprocal Seam lattice. <a href="#work-meter">Open the work-meter bench</a> · <a href="https://github.com/muellerberndt/large-defect-collider/blob/main/FEATURES.md">Full feature guide</a></p></header>
 <section id="experiment-player" aria-labelledby="player-heading">
 <h2 id="player-heading">Experiment player</h2>
 <label>Experiment<select id="experiment"></select></label>
@@ -22,6 +23,35 @@
 <button id="stage-back" type="button">Previous</button><button id="stage-next" type="button">Next step</button>
 <button id="stage-play" type="button">Play</button><button id="stage-reset" type="button">Reset</button></div></div>
 <p class="player-source"><a id="experiment-method">Experiment record and method</a></p></section>
+<section id="work-meter" aria-labelledby="work-meter-heading">
+<h2 id="work-meter-heading">Reversible work meter</h2>
+<p>Load receiver <strong>1597149962</strong> with the tagged charge from <strong>1597149965</strong>, then return it. The weight has nine rungs spaced half a bench unit apart. The bank and donor energies and controller work are supplied test settings. The native donor removal energy is unmeasured.</p>
+<form id="work-meter-form">
+  <label>Donor addition energy<input name="donorExcess" type="number" min="0" max="100" step="0.5" value="2" required></label>
+  <label>Bank addition energy<input name="bankExcess" type="number" min="0" max="100" step="0.5" value="1" required></label>
+  <label>Controller work in<input name="controllerWork" type="number" min="-100" max="100" step="0.5" value="0" required></label>
+  <label>Initial weight rung<input name="initialRung" type="number" min="0" max="8" step="1" value="2" required></label>
+  <label><span id="work-field-label">Field preparation</span><select name="circulation" aria-labelledby="work-field-label">
+    <option value="-1.5">Balanced field energy</option>
+    <option value="0">Field gains half a unit</option>
+    <option value="-3">Field releases half a unit</option>
+  </select></label>
+  <label><span id="work-coupling-label">Coupling</span><select name="connected" aria-labelledby="work-coupling-label"><option value="yes">Connected</option><option value="no">Disconnected</option></select></label>
+  <button>Run work meter</button>
+</form>
+<p id="work-meter-status" role="status"></p>
+<div id="work-meter-result" hidden>
+<div class="scroll" tabindex="0" role="region" aria-label="Work-meter stage readings">
+<table>
+<caption>Charge and flux come from the native replay. Energy columns give the commissioned bench balance.</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">Charge holder / port</th><th scope="col">Model donor / bank energy</th><th scope="col">Outward flux, e/3</th><th scope="col">Field budget</th><th scope="col">Weight energy</th><th scope="col">Work receiver</th><th scope="col">Controller work in</th><th scope="col">Balance residual</th></tr></thead>
+<tbody id="work-meter-rows"></tbody>
+</table></div>
+<button id="work-meter-download" type="button">Download readings</button>
+</div>
+<p>Raise both addition energies by the same amount to test a common offset. Change one alone to test sensitivity. OW‑02 needs an independent reference for the donor’s removal energy on this transfer.</p>
+<p><a href="https://github.com/muellerberndt/large-defect-collider/blob/main/ENGINE.md#reversible-work-meter">Instrument model and controls</a></p>
+</section>
 <section><h2>Settled observer records</h2><p>Choose a run and a stored row. Each recorded gateway reading is checked against its peer’s copy. On a slice, row numbers index the archive and the core flag identifies the certified region.</p>
 <form id="archive"><label>Run<select id="run"></select></label><label>Archive row<input id="row" type="number" value="0" min="0" step="1" required></label><button>Read observer</button></form>
 <p id="status" role="status"></p><div id="report" hidden><p>Primary material charge <strong id="charge"></strong></p>

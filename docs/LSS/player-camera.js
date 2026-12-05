@@ -69,24 +69,25 @@ export function decodeCamera(packet,{ports}={}) {
       address:(addressBase+BigInt(offset)).toString(),initial_load:home??null});
   }
   const center=packet.center,geometry=board==='l2'?placeWholeSphere(board,center,cells):placeSlice(board,center,cells);
-  return {board,addressBase:packet.key_offset_base,center,cells,gateways,geometry};
+  return {board,run:packet.run,release:packet.release,addressBase:packet.key_offset_base,center,cells,gateways,geometry};
 }
 
-export async function loadCamera(name,{base,signal}){
+export async function loadCamera(name,{base,signal,fetcher=fetch}){
   if(!['journal','face','row9','birth-level2'].includes(name))throw Error('Unknown registered camera.');
   const manifestURL=new URL('player-electric/manifest.json',base);
   let manifest=pins.get(manifestURL.href);
   if(!manifest){
-    const response=await fetch(manifestURL,{signal});if(!response.ok)throw Error('Camera register unavailable.');
+    const response=await fetcher(manifestURL,{signal});if(!response.ok)throw Error('Camera register unavailable.');
     manifest=await response.json();pins.set(manifestURL.href,manifest);
   }
   if(manifest.release!==release)throw Error('Camera register release mismatch.');
-  const response=await fetch(new URL('player-electric/'+name+'.json',base),{signal});
+  const response=await fetcher(new URL('player-electric/'+name+'.json',base),{signal});
   if(!response.ok)throw Error('Native camera file unavailable.');
   const bytes=await response.arrayBuffer();
   const sum=Array.from(new Uint8Array(await sha256(bytes)),v=>v.toString(16).padStart(2,'0')).join('');
   if(sum!==manifest.cameras[name].sha256)throw Error('Camera file differs from its release receipt.');
   const camera=decodeCamera(JSON.parse(new TextDecoder().decode(bytes)));
+  camera.cameraSha256=sum;
   if(name==='journal')camera.aperture=new Set(manifest.central_aperture);
   return camera;
 }

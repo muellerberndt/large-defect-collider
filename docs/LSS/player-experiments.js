@@ -55,6 +55,8 @@ export const setups=[
     summary:'Ten whole spheres settled from the seed: when observer 0’s journal stops adding reports, how new reports arrive, how the catalogues of two observers overlap and how many strict births form.'},
   {id:'electric-instruments',title:'Settled records and electric instruments',category:'Native instruments',board:'',href:'instruments.html',
     summary:'Look up a stored row or prepare a local repair, booked exchange or withheld comparison.'},
+  {id:'work-meter',title:'Reversible work meter',category:'Calibration bench',board:'',href:'instruments.html#work-meter',
+    summary:'Load a vacant bank with a tagged charge. Compare the weight, electric field and controller through the forward and inverse strokes.'},
   {id:'native-slices',title:'Build a native slice',category:'Slice builder',board:'',href:'slices.html',summary:'Select a native station or catalogue footprint, adjust the radius and inspect its gateways.'},
   {id:'observer-volume',title:'Explore the observer volume',category:'Observer tools',board:'',href:'observer-volume.html',summary:'Examine the registered records and reconstructions at a central observer.'},
   {id:'ensembles',title:'Prepare an observer ensemble',category:'Ensemble setup',board:'',href:'ensembles.html',summary:'Set up a native comparison and inspect its ensemble readings.'},

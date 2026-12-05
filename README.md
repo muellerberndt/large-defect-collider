@@ -2,6 +2,8 @@
 
 Large Defect Collider is a Pragma Research simulator for finite experiments on OPH holographic screens. The browser and the native runner execute the same Rust simulation rules. [Open the collider](https://ldc.floatingpragma.ai/)
 
+The [feature and evidence guide](FEATURES.md) maps the browser pages, headless instruments, data exports and verification commands to the records they use.
+
 The player puts a rotatable cut of the native repair network next to the selected observer’s spherical readout. Drag to orbit, scroll or pinch to zoom, and shift-drag to pan. Use the acquisition clock to step through a study or open the observer’s records. [Player](docs/index.html) · [Experimental journal](docs/journal.html)
 
 The excitation catalogue searches each registered Level 202 reporting cut by formation, native station and measurement. The signed run selector preserves the acquisition through the catalogue, face bench and 3D camera. Select a station to inspect its reciprocal wiring. The Standard Model table records the particle candidates and the measurements behind each assignment. [Excitation catalogue](docs/catalogue.html) · [Detailed catalogue](docs/reciprocal-seam-particle-catalogue.html) · [Standard Model table](docs/standard-model.html)
@@ -11,6 +13,8 @@ In the 3D slice builder, select a formation or enter an exact sphere address, gr
 The player also draws the causal set of an observer’s recorded history. Every record of every observer is one event. A line joins a record to its owner’s previous record and to each neighbour record that gave it a new report. A second reading links every neighbour record that was read. Its replays step through observer 0’s versions on Level 202 and on the complete Level 2 sphere, compare two readings of the same journal, join the histories of two observers, place a 19-record interval in two saved flat charts and show saved searches for exact flat charts of 58 and 78 records. The number of chart directions that fit grows with the interval, from one to four, so a chart is an auxiliary description and no reading of the dimension of space. Select a record to see what lies below and above it. Search the player for “causal set” to open them. [Player](docs/index.html) · [Complete spheres](docs/spheres.html) · [Causal set engine](ENGINE.md#causal-set-of-an-observers-records)
 
 The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md)
+
+The reversible work meter records the weight, separate work receiver, electric field and controller while a tagged charge crosses a registered Level 202 gateway and returns. The browser bench and `node tools/work-meter.mjs` export the same reading format. [Work meter](docs/instruments.html#work-meter) · [Bench calibration and controls](ENGINE.md#reversible-work-meter)
 
 [Collider research journal](science/JOURNAL.md)
 

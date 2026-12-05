@@ -70,6 +70,20 @@ The browser field stores one exact rational reading per unoriented seam. Two end
 
 The settled reader uses the eight-byte signed record at the named immutable prefix. A missing comparison is −128 and stays absent in the display. At each included neighbour it checks the reverse gateway address and the signed primary copy. At home it checks that the measured charge change equals the sum of the observed primary changes. For a booked exchange it uses the charges of both stocks to check the transfer, then checks that the inverse restores the preceding seam reading. It also reads the core mask for slices. The archive digest identifies the complete electric object. A browser row request reads the requested bytes, their reciprocal copies and the published summary. The primary reading is a change from the preparation reference and the idle booked read is taken on its own sharp cohort. When the publisher registers an additional Level 202 slice, the browser verifies its manifest SHA-256 under the same release and matches the electric object digest before showing records. [Archive reader](docs/LSS/electric-archive.js) · [Verification](tools/verify-electric-archive.mjs)
 
+## Reversible work meter
+
+The [work-meter bench](docs/instruments.html#work-meter) uses the radius-3,000 electric face camera. The browser and headless replay check the camera digest, the reciprocal rank-one birth from donor `1597149965` to herald `1597149967`, and the later gateway to vacant bank `1597149962`. On a fresh matched copy the herald selects the lower stock at donor port 10. Its booked route continues through ports 0 and 1 to bank port 2. The same native WebAssembly terms supply the transfer and its inverse.
+
+The commissioned weight has rungs 0 through 8 at half-unit spacing. After a booked stroke its gain is the supplied donor energy less the supplied bank energy and the measured change of the field budget, plus supplied controller work. With the face parked, the bench field budget is `sum(E²)/18` with electric seam readings in thirds of charge. The default circulation gives the exact field reading `37/36` at both ends of the transfer. The disconnected and capacity controls leave the charge in place. The separate work receiver takes one stored unit when the weight can preserve its starting reserve. The inverse returns that unit, the charge and the full field word. Every stage compares the complete declared energy balance.
+
+Changing one supplied addition energy changes the weight reading. A common shift at both sites leaves the transfer and work readings unchanged. The meter uses bench units and the replay stages order the strokes. A calibration of a named observer's committed write to one Planck time would supply a local duration. Applying it to energy requires a transition phase or equivalent work calibration tied to that clock. OW-02 requires an independent donor removal energy or another calibrated comparison of the same excitation against vacancy. [Parked receiver and identifiability proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/energy_exchange/README.md#three-tests-of-the-parked-receiver)
+
+```sh
+node tools/work-meter.mjs
+node tools/work-meter.mjs --donor-excess 2.5 --circulation=0
+node tools/verify-work-meter.mjs
+```
+
 ## Causal set of an observer’s records
 
 An event is one owner’s home record or one of its productive journal versions. The journal rule of the Reciprocal Seam law gives each event its sources: the owner’s previous version and each neighbour version that supplied a report the owner did not hold. The order is the transitive closure of those links. A second reading counts every enrolled neighbour version that was read, also when it supplied nothing new. Versions count one owner’s own records. The engine assigns no shared clock, distance or duration. [Journal rule](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/SPEC.md#renewal-of-an-observer-record) · [Causal set engine](docs/LSS/causal-set.js)

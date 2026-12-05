@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 5 December 2026 · Follow the tagged charge through a reversible work stroke
+
+On the radius-3,000 face camera, a fresh tagged birth moves its lower stock from port 10 of donor 1597149965 to port 2 of bank 1597149962. The balanced field reads 37/36 before and after. In the commissioned unit-contrast control, the weight reads one unit of gain. A second work receiver takes and returns that unit, then the inverse restores the charge, field and all work readings. Shifting both supplied addition energies together leaves the weight trace unchanged. The bench supplies a control for OW‑02 and leaves the independent donor removal energy to measure. [Workbench](https://ldc.floatingpragma.ai/instruments.html#work-meter) · [Energy model and replay](../ENGINE.md#reversible-work-meter)
+
 ## 5 December 2026 · Separate a coherent pulse from unlabelled swaps
 
 A commissioned replay holds source 1597151117, the birth partner 1597151114 and port 2 fixed. On the compact one-excitation mode, the four orbital matrices of the local rotation action are polynomial in the exchange operator. A coherent invariant drive supplies a common phase and leaves the partner dark. Uniformly choosing one of the thirty bond swaps and discarding the label gives occupation 0.014455 at exchange exposure eight, with the same detector. [Receipt](../docs/LSS/data/scalar-drive-control.json) · [Reproducer](electric_catalogue/scalar_drive_control.py)

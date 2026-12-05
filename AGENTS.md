@@ -10,9 +10,15 @@ In OPH the starting facts are each observer’s own records and the comparisons 
 
 Attribute a clock reading to the observer and the events it times. In Level 202 the central receiver is observer 0. Its first home record is time zero for that observer’s history. Use journal versions and service ranks to report order. Convert them to elapsed time where a named calibrated clock supports the conversion.
 
+When using one Planck time per committed record write, name the observer, the counted write and the comparison that attaches the clock to the reading. Keep other observers' clocks separate unless a comparison supplies their correspondence. A time calibration can set energy units only through an independently linked phase or work relation for the measured transition.
+
 ## Current data and player
 
+Start with the [feature and evidence guide](FEATURES.md) to choose an instrument and understand its evidence source. Document each browser control, headless entry point and verifier when adding or changing a feature.
+
 Use the electric release `20261203-electric-seams-v1`. Open the catalogue, select the radius 2,582, 3,000 or 7,904 cut, and open the recorded formation in 3D. Match both ends of each seam by native address and retain the run and manifest digest with the finding. Serve `docs/` locally using the README command. Use the range reader for a few rows and the My Passport archive for full data. [Local player](README.md) · [Public catalogue](https://ldc.floatingpragma.ai/catalogue.html) · [Simulation data guide](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/RUNS.md#local-data-and-collider)
+
+Keep archived reads, native replay outputs, supplied apparatus and calculated interpretations identifiable in the player and in exported receipts. A force, mass, clock, detector or work value inherits only the premises established on its named construction. For a missing physical reading, preserve the missing value. A chosen energy, a scripted pointer or a synthetic control cannot stand in for an independently acquired reading.
 
 Before excluding a particle assignment, cross-check the detector against a known signal and audit the calculation independently. State its sensitivity on the tested preparation. Keep candidates that would give the same records.
 
