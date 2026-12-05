@@ -1,5 +1,11 @@
 # Collider research journal
 
+## 5 December 2026 · Weigh both ends of a move and listen for a delayed pulse
+
+The same empty slot added 25 material units at a common neighbour on two spheres. The complete preparation gained 16½ or 8 units, or lost ½, depending on who supplied the slot. An outside observer could detect the slot after release. Three nearby receivers distinguished a controlled delay and a change of path. Moving the neutral slot gave exactly the same signed pulse and clock readings across all 64 branch pairs at each level.
+
+Increasing the agreement between two birth signs at fixed individual odds changed the material-energy meter by zero. A routed electrical reference also gave zero. A least-energy electrical reference gave a decrease on both spheres. The local work and detector responses transfer. The observers have yet to link them to a calibrated exterior mass or an extra gravitational delay. [Acquisition and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/guard_reconstruction/JOINT_EXTERIOR.md)
+
 ## 5 December 2026 · Read the signed pulse before the report
 
 On the active electric Level 13 archive, observer 0 and 67108864 share one enrolled face. On a balanced replica of that wiring, a winding released on another face produces opposite signed changes of 2/27 in thirds of elementary charge on their seam at sample 2. A deliberate reporting hold moves its publication to sample 4 without changing that read. The six-face archived aperture has no free mode in the selected band. A rebooked 31-face control has exactly one such mode, but fails the held translated-waveform check even with the frozen shaped launch. Moving either stock on the fixed circuit leaves the signed response unchanged. No proper travel time or expansion rate was inferred. [Full controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/295fd75ce4e0719a92c2c07309ddaeb9a1f0893b/model/candidate_laws/reciprocal_seam/openwave/row_28/volume_readout/level13_field_signal/README.md)
