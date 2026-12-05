@@ -1,5 +1,11 @@
 # Collider research journal
 
+## 5 December 2026 · Try the first clock tick and test the shortcut
+
+A running hand survived all 63 exchanges on the four archived Level 1 relays and read about 1.260 booked ticks. In a separate proper-time control, two paths with the same exposure take 1.260 and 0.756 proper ticks. This hand cannot tell which one reaches its first proper tick. The replay does not pick either native chart. [First-tick controls](https://github.com/FloatingPragma/observer-patch-holography/blob/587558a5108a20ba00b77b5dc1199ef138dceca0/model/candidate_laws/reciprocal_seam/openwave/row_28/emitting_beacon/geometry/clock_simplex/first_tick/README.md)
+
+The early 19-event Level 202 interval admits two 3+1D de Sitter descriptions with the same causal labels and local Planck ticks but fourfold different Λ. The short OW-28 route is to prove the calibrated screen belongs to the same observers’ effective vacuum horizon. The existing theorem then gives Λ without tracking a growing volume. [Causal control and proof route](https://github.com/FloatingPragma/observer-patch-holography/blob/587558a5108a20ba00b77b5dc1199ef138dceca0/model/candidate_laws/reciprocal_seam/openwave/row_28/simpler_route/README.md)
+
 ## 5 December 2026 · Place the interior hand with four echoes and a held fifth
 
 Both Level 202 cuts reproduce the 135-event order. The 98 plotted events are outside the test region. Witnessed causation alone excludes 30 of the remaining 37 events from the interior. Treating the full reconstructed order as faithful excludes the other seven.
