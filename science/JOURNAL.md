@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 5 December 2026 · Weigh both birth currents at one passive station
+
+On both Level 202 cuts, each face beside the first birth had one closed seam. Opening either seam on a fresh replica let outside station 1597173373 recover all nine pairs of birth currents from two passive readings. Their correlation predicted the independently measured increase of 81/880 material-energy units. Five receivers recorded identical signed pilots across source outcomes on each fixed booking. Changing the wiring itself moved the pilot at appointment two from 43/27 to 14/9 in thirds of elementary charge. This identifies a source visible outside the six owners and a detector sensitive to changes in propagation. The spherical mass bound explains which additional identification would imply extra pull. [Collider replay](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_27/optical_transfer/FACE_PROBE.md) · [Exterior-mass proof and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/shell_mass/POSITIVE_SOURCE.md)
+
 ## 5 December 2026 · Compare field and history across sphere levels
 
 Centre and rim readings from matched seven-face apertures predict four held electric updates exactly on Levels 10, 13 and 202. One more face makes the first two coarse readings insufficient, while keeping finer rim readings restores the forecast. Level 13's entire verified central journal also shows why label entropy is not a thermometer and why fixed load and ingress weights cannot turn first receipts into proper diamond areas or volumes. [Level 13 study, records and rate ladder](https://github.com/FloatingPragma/observer-patch-holography/tree/92125f7b63e7e40dbadee7e8c91ac6f47cee47b9/model/candidate_laws/reciprocal_seam/cosmology/level13_observers)
