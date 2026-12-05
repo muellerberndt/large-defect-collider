@@ -1,5 +1,13 @@
 # Collider research journal
 
+## 5 December 2026 · Separate a coherent pulse from unlabelled swaps
+
+A commissioned replay holds source 1597151117, the birth partner 1597151114 and port 2 fixed. On the compact one-excitation mode, the four orbital matrices of the local rotation action are polynomial in the exchange operator. A coherent invariant drive supplies a common phase and leaves the partner dark. Uniformly choosing one of the thirty bond swaps and discarding the label gives occupation 0.014455 at exchange exposure eight, with the same detector. [Receipt](../docs/LSS/data/scalar-drive-control.json) · [Reproducer](electric_catalogue/scalar_drive_control.py)
+
+## 5 December 2026 · Compare source and resident tag events at the colour receiver
+
+On the commissioned five-port route through observer 0, the rank-eight source response is reproduced by full-stock exchange. Selecting the source tag retains all eight readouts. The joint contrast with the resident tag vanishes, while separately modulating the resident gives eight directions with that tag. Closing the last gateway gives a dark transport arm. [Matched colour comparisons](../docs/LSS/data/colour-tagged-response.json) · [Reproducer](electric_catalogue/colour_tagged_response.py)
+
 ## 5 December 2026 · Check one Level 202 report that can never arrive
 
 The radius-3,000 and radius-7,904 cuts agree on all three reciprocal gateway records of one interior owner. None enrolled. Its home tag cannot reach observer 0 by sharp-record renewal, even if the cut grows. This excludes identifying every screen cell with one recoverable home tag. It does not identify or rule out an effective vacuum horizon. [Named owner and bounded replay](https://github.com/FloatingPragma/observer-patch-holography/blob/9e6947d23495646bb11fa3db5525ef2f5bec14fe/model/candidate_laws/reciprocal_seam/openwave/row_28/simpler_route/isolated_owner/README.md)
