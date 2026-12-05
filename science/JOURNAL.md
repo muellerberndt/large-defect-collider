@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 5 December 2026 · Check one Level 202 report that can never arrive
+
+The radius-3,000 and radius-7,904 cuts agree on all three reciprocal gateway records of one interior owner. None enrolled. Its home tag cannot reach observer 0 by sharp-record renewal, even if the cut grows. This excludes identifying every screen cell with one recoverable home tag. It does not identify or rule out an effective vacuum horizon. [Named owner and bounded replay](https://github.com/FloatingPragma/observer-patch-holography/blob/9e6947d23495646bb11fa3db5525ef2f5bec14fe/model/candidate_laws/reciprocal_seam/openwave/row_28/simpler_route/isolated_owner/README.md)
+
 ## 5 December 2026 · Reconstruct the same causal interval on three settled spheres
 
 On Levels 1–3, observer 3’s local records 9, 17 and 33 directly credit observer 0’s records 8, 16 and 32. The two reconstructed histories agree on the named events and their direct dependencies. A separate decoding of the native archive confirms the Collider’s result. A fixed volume per record misses the ratios predicted by the fixed cosmological constant. The fallback rule that includes every consultation counts exact shells of the enrolled graph, not a proper volume. [Replay and scale-matched predictions](https://github.com/FloatingPragma/observer-patch-holography/blob/addc6aeadcf67f5625674b4d4ffa9fe7e378ef1e/model/candidate_laws/reciprocal_seam/openwave/row_28/volume_readout/small_sphere_diamonds/README.md)
