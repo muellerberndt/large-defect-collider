@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 5 December 2026 · Carry a hand through the four relay stations
+
+The held report from (8,2) to (1,6) traverses four authenticated Level 1 gates. An added orbital hand moves intact along those gates. A held service leaves the measured clock near zero when parked and takes it to about 2.5 exposure units when enabled, with identical carrier custody. The passive electric pulse does not reach the arrival observer on the original wiring. Neither test measures proper travel. The two frozen charts put ideal clocks along the recorded relay at 1.504 and 0.820 Planck times, so a second-tick read there cannot distinguish them. A properly qualified first tick on those same milestones would be a separate test. [Relay, clock and field checks](https://github.com/FloatingPragma/observer-patch-holography/blob/e010a4ae51176927a7ae33c13aa2997ba7f27675/model/candidate_laws/reciprocal_seam/openwave/row_28/emitting_beacon/geometry/clock_simplex/two_tick/README.md)
+
 ## 5 December 2026 · Agree on the order, then test the geometry
 
 Four Level 1 observers agree on 326 shared event IDs and all 52,975 associated pair labels. More than one geometric chart passes the held order comparisons. Observers 0 and 4 can both recover the ordered event pair from observer 8's version 2 to observer 1's version 6. Two candidate charts predict about 2.563 and 1.869 Planck times for a freely travelling clock between the pair. An independent second-tick check would distinguish these charts without assigning a volume to the archive. No proper arrival interval was measured. [Order, timing forecast and exact controls](https://github.com/FloatingPragma/observer-patch-holography/blob/0b60471cd07e90c037f37c84bb1e231f21cef7eb/model/candidate_laws/reciprocal_seam/openwave/row_28/emitting_beacon/geometry/README.md)
