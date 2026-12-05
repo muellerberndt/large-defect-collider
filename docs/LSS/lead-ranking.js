@@ -100,6 +100,7 @@ export async function showObserverWinding(run, survey, roster) {
   const digest = roster.runs[run].observer_winding_sha256;
   if (!digest) return;
   const panel = document.querySelector('#quark-winding');
+  if (!panel) return;
   const readings = panel.querySelector('[data-winding-readings]');
   panel.hidden = false;
   const url = asset(run + '-observer-winding.json');
@@ -204,14 +205,14 @@ export async function showLeadRanking(run, survey, roster, rows) {
   const r = await checked(url, roster.runs[run].lead_ranking_sha256);
   if (r.schema !== 'ldc.particle-lead-ranking.v1' || r.run !== run ||
       r.release !== survey.release || r.native_manifest_sha256 !== survey.native_manifest_sha256 ||
-      r.catalogue_sha256 !== survey.catalogue_sha256 || rows.length !== Object.keys(r.leads).length ||
+      r.catalogue_sha256 !== survey.catalogue_sha256 || Object.keys(roster.studies).length !== Object.keys(r.leads).length ||
       rows.some(row => !r.leads[row.id])) throw Error('Ranking and selected catalogue disagree.');
   for (const row of rows) annotate(row, r.leads[row.id], r);
   const tbody = rows[0].parentElement;
   rows.slice().sort((a,b) => r.leads[a.id].rank - r.leads[b.id].rank).forEach(row => tbody.append(row));
-  const first = rows.filter(row => r.leads[row.id].rank === 1);
+  const first = rows.filter(row => r.leads[row.id].rank === Math.min(...rows.map(item => r.leads[item.id].rank)));
   const leaders = first.map(row => row.cells[0].querySelector('a').textContent).join(' / ');
-  status.textContent = 'The top score on the registered radius-7,904 specimens is ' + r.leads[first[0].id].score + '/5 (' + leaders + '). The linked charge, exchange, binding and wave experiments identify their own preparations. Each lead can earn one point for a measured source signature, a linked receiver, a controlled response, physical spin or a defining field representation, and a species discriminator. ' +
+  status.textContent = 'The highest score in this family on the registered radius-7,904 specimens is ' + r.leads[first[0].id].score + '/5 (' + leaders + '). The linked charge, exchange, binding and wave experiments identify their own preparations. Each lead can earn one point for a measured source signature, a linked receiver, a controlled response, physical spin or a defining field representation, and a species discriminator. ' +
     'Each design earns at most one point. Tied targets share a rank. A score of zero keeps the assignment open. These points measure evidence coverage.';
   const controls = element('details', null, 'candidate-comparison');
   controls.append(element('summary', 'How the competing explanations scored'));
