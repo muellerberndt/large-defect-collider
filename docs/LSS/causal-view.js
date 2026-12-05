@@ -98,16 +98,21 @@ export function createCausalView(canvas,{onSelect}={}){
     if(hits.x.length<shown.length)hits={x:new Float32Array(shown.length),y:new Float32Array(shown.length),id:new Int32Array(shown.length),count:0};
     hits.count=shown.length;
     const base=dense?1.1:clamp(scale*.11,1.6,4.2),second=scene.appearSecond;
+    // Near records are drawn larger and brighter than far ones.
+    const far=shown.length?sz[shown[0]]:0,near=shown.length?sz[shown.at(-1)]:1,span=near-far||1;
     shown.forEach((x,i)=>{
       hits.x[i]=sx[x];hits.y[i]=sy[x];hits.id[i]=x;
-      const isNew=enter[x]===step,mine=own?.[x]??0;
-      let name='event',alpha=.82,r=base;
+      const isNew=enter[x]===step,mine=own?.[x]??0,close=(sz[x]-far)/span;
+      let name='event',alpha=.5+.4*close,r=base*(.8+.4*close);
       if(second){
         const a=scene.appear[x]<=step,b=second[x]<=step;
         name=a&&b?'event':a?'first':'second';alpha=a&&b?.9:.78;
       }
       if(mine){name=mine===1?'first':'second';r=base*1.35;alpha=1;}
-      if(isNew&&!mine&&!second){name='fresh';r=base*(1+.5*phase);alpha=.55+.45*phase;}
+      if(isNew&&!mine&&!second){
+        name='fresh';r=base*(1+.5*phase);alpha=.55+.45*phase;
+        if(!dense&&!choose){ctx.fillStyle=paint('fresh',.1+.08*phase);ctx.beginPath();ctx.arc(sx[x],sy[x],r*2.6,0,TAU);ctx.fill();}
+      }
       if(choose){
         if(x===selected){name='mark';r=base*1.9;alpha=1;}
         else if(cones.below[x]){name='below';alpha=.95;}
@@ -191,6 +196,8 @@ export function createCausalView(canvas,{onSelect}={}){
   canvas.addEventListener('dblclick',()=>{yaw=-.62;pitch=.36;zoom=1;draw();});
   const resize=new ResizeObserver(()=>draw());resize.observe(canvas);
   return {draw,select,get selected(){return selected;},
+    // Turn the diagram slowly while a replay runs. A drag takes over.
+    turn(angle){if(!drag)yaw+=angle;},
     reset(){yaw=-.62;pitch=.36;zoom=1;draw();},
     view(angles){if(angles){yaw=angles.yaw??yaw;pitch=angles.pitch??pitch;zoom=angles.zoom??zoom;draw();}return {yaw,pitch,zoom};}};
 }

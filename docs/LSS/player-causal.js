@@ -10,7 +10,7 @@ export const causalLimits={interval:32,past:24};
 // Display placement of the owners around the observer. A slice uses its screen chart. A
 // complete sphere is unrolled around the observer with distance along the sphere as radius.
 // One unit is the typical spacing of one enrolled gateway, so one gateway per version rises at 45 degrees.
-function placement(camera,observer,hops){
+export function placement(camera,observer,hops){
   const cells=new Map(camera.cells.map(c=>[c.offset,c])),home=cells.get(observer),flat=camera.board==='l202',points=new Map();
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{const n=Math.hypot(...a)||1;return a.map(v=>v/n);};
   const up=flat?null:unit(home.world),seed=flat?null:Math.abs(up[2])<.9?[0,0,1]:[1,0,0];
@@ -40,12 +40,14 @@ function sceneOf(camera,set,members,options){
   const name=nameOf(camera),observer=options.observer,hops=new Map();
   for(let x=0;x<set.size;x++)if(!set.version[x])hops.set(set.offsetOf(x),Math.min(options.appear[x],options.appearSecond?.[x]??NEVER));
   const points=options.points??placement(camera,observer,hops),place=new Float32Array(3*set.size);
-  let radius=1,height=1;
+  let radius=1,height=1,floor=0;
   for(const x of members){
     const [px,py,pz=set.version[x]]=options.at?options.at(x):points.get(set.offsetOf(x));
     place[3*x]=px;place[3*x+1]=py;place[3*x+2]=pz;
-    radius=Math.max(radius,Math.hypot(px,py));height=Math.max(height,pz);
+    radius=Math.max(radius,Math.hypot(px,py));floor=Math.min(floor,pz);
   }
+  // A chart may place records below its origin. The diagram starts at the lowest one.
+  for(const x of members){place[3*x+2]-=floor;height=Math.max(height,place[3*x+2]);}
   const describe=x=>{
     const who=name(set.offsetOf(x)),k=set.version[x];
     if(!k)return sentence(who)+', home record. It holds this owner’s own starting load and no report from another owner.';
@@ -179,6 +181,43 @@ async function chartReplay(camera,wiring,{observer,base,signal}){
     description:'The 19 records between '+name(observer)+'’s home record and its version '+tip+', with the two saved flat charts of the research record.'};
 }
 
+// A saved chart experiment written by the headless reader. The player computes the order
+// again from its own camera, requires the saved events and links to equal it, and scores
+// every saved chart again on every pair in exact arithmetic before it draws anything.
+async function savedReplay(camera,wiring,spec,{base,signal}){
+  const response=await fetch(new URL(spec.causal.file,base),{signal});
+  if(!response.ok)throw Error('The saved experiment is unavailable.');
+  const saved=await response.json();
+  if(saved.schema!=='ldc.causal-experiment.v1')throw Error('Unknown saved experiment.');
+  const name=nameOf(camera),observer=saved.observer.offset,tip=saved.tip.used,who=name(observer);
+  const grown=growthReplay(camera,wiring,{observer,tip,scope:'interval',rule:saved.rule}),set=grown.scenes[0].set,members=grown.scenes[0].members;
+  const local=new Map(Array.from(members,(x,i)=>[x,i])),events=saved.events_owner_offset_and_version,links=[];
+  for(const x of members)for(let q=set.parentStart[x];q<set.parentStart[x+1];q++)if(local.has(set.parents[q]))links.push(local.get(set.parents[q])+'>'+local.get(x));
+  if(events.length!==members.length||members.some((x,i)=>events[i][0]!==set.offsetOf(x)||events[i][1]!==set.version[x])||
+    links.join()!==saved.covers_earlier_later_indices.map(pair=>pair.join('>')).join())throw Error('The saved order differs from the order computed here.');
+  const closed=orderStatistics(set,members,{spectrum:false}),found=saved.charts.filter(c=>c.found),none=saved.charts.filter(c=>!c.found);
+  const words=['no','one','two','three'],frames=[...grown.frames],scenes=[grown.scenes[0]];
+  if(none.length)frames.push({scene:0,step:tip,label:'Search for a flat chart',screen:'No chart with '+list(none.map(c=>words[c.space]))+' '+(none.at(-1).space===1?'direction':'directions'),activeOffsets:[],
+    reading:'A flat chart gives each record a place and a time equal to its version. It fits when every ordered pair lies inside the cone and every unordered pair outside it. '+
+      none.map(c=>count(c.searches,'search','searches')+' with '+words[c.space]+' '+(c.space===1?'direction':'directions')+' of space found no such chart').join(', and ')+'. A failed search is no proof.'});
+  for(const chart of found){
+    const agreement=chartAgreement(members,closed,x=>chart.points_t_x_y_z[local.get(x)]);
+    if(agreement.agree!==agreement.pairs)throw Error('A saved chart does not fit the order computed here.');
+    const unit=chart.unit,legend=[['first','Records of '+who],['fresh','Records at this chart time'],['event','Earlier records']];
+    scenes.push(sceneOf(camera,set,members,{observer,legend,appear:Int32Array.from(set.version),own:ownRecords(set,observer),
+      summary:summary.replace('Height is that observer’s own version count.','The three directions are the chart’s directions of space, and chart time advances with the replay.').replace('place each observer over its cell of the screen hardware','follow the saved chart'),
+      captions:[[set.apex,who]],at:x=>{const [,px,py,pz]=chart.points_t_x_y_z[local.get(x)];return [px/unit,py/unit,pz/unit];}}));
+    const score=number.format(agreement.agree)+' of '+number.format(agreement.pairs)+' pairs keep their order: '+number.format(agreement.timelikeOrdered)+' ordered pairs inside the cone, '+
+      number.format(agreement.spacelikeUnordered)+' unordered pairs outside it and none on it.';
+    for(let k=0;k<=tip;k++)frames.push({scene:scenes.length-1,step:k,label:'Chart time '+k,screen:'Chart with '+words[chart.space]+' directions of space',
+      activeOffsets:entering(set,members,set.version,k),
+      reading:'A flat chart with '+words[chart.space]+' directions of space, seen in space at chart time '+k+'. Each record sits at its saved place, and a line joins it to the records it read one step earlier. '+
+        (k===tip?score+' The score was computed again here in exact arithmetic.':'The newest records are bright.')});
+  }
+  return {scenes,frames,screen:grown.screen,meta:(found.length?'Flat chart with '+words[found[0].space]+' directions of space':'Chart search')+' · '+(saved.rule==='credited'?'credited reports':'all consultations'),
+    description:saved.title+'. '+count(members.length,'record')+' between '+who+'’s home record and its version '+tip+', with the charts found by the headless reader.'};
+}
+
 // Build the replay named by an experiment's `causal` settings. Query values choose tip, scope and rule where the replay allows it.
 export async function causalReplay(spec,camera,query,{base,signal}={}){
   const wiring=enrolledWiring(camera),settings=spec.causal,observer=settings.observer??camera.center,reach=certifiedReach(wiring,observer);
@@ -186,6 +225,7 @@ export async function causalReplay(spec,camera,query,{base,signal}={}){
   if(settings.kind==='readings')return readingsReplay(camera,wiring,{observer,tip:settings.tip});
   if(settings.kind==='agreement')return agreementReplay(camera,wiring,{observer,second:settings.second,tip:Math.min(settings.tip,reach.tip,certifiedReach(wiring,settings.second).tip)});
   if(settings.kind==='chart')return chartReplay(camera,wiring,{observer,base,signal});
+  if(settings.kind==='saved')return savedReplay(camera,wiring,spec,{base,signal});
   const scope=query.get('scope')==='past'?'past':query.get('scope')==='interval'?'interval':settings.scope??'interval';
   const rule=query.get('rule')==='consultations'?'consultations':'credited';
   const tip=Math.max(1,Math.min(whole('tip',settings.tip??16),reach.tip,causalLimits[scope]));

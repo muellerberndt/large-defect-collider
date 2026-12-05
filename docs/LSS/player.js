@@ -122,7 +122,7 @@ function paint(){
 function stop(){cancelAnimationFrame(loop);playing=false;last=0;by('play').dataset.playing='false';by('play').setAttribute('aria-label',progress===1?'Replay from beginning':'Play replay');}
 function tick(now){
   if(!playing)return;
-  if(last)progress=Math.min(1,progress+(now-last)/duration);
+  if(last){progress=Math.min(1,progress+(now-last)/duration);if(causal&&view==='causal')causalView.turn((now-last)*.00009);}
   last=now;paint();if(progress===1)stop();else loop=requestAnimationFrame(tick);
 }
 function start(){

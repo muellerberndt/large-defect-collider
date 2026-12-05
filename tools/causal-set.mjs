@@ -8,6 +8,9 @@ import {decodeCamera} from '../docs/LSS/player-camera.js';
 import {enrolledWiring,wiringFromPorts,orderFromLinks,causalSet,canonicalSet,scopeEvents,orderStatistics,orderAxioms,agreement,growth,between,
   certifiedReach,orderRecord,myrheimMeyer,flatOrderingFraction,relationLimit,rules} from '../docs/LSS/causal-set.js';
 import {enrolledBall,enrolledSphere,registeredSeeds} from '../docs/LSS/native-preparation.js';
+import {searchChart} from '../docs/LSS/causal-chart.js';
+import {screenPoint} from '../docs/LSS/replay-data.js';
+import {placeSlice} from '../docs/LSS/sphere-geometry.js';
 
 const usage=`node tools/causal-set.mjs <command> <records> [options]
 
@@ -18,6 +21,9 @@ Commands
   check      The rules of a causal set on each history, and agreement between the named observers
   canonical  The order of a whole settlement or cut, with no observer singled out
   interval   The closed interval between two named events of the canonical order
+  chart      Search for a flat chart of the observer's interval with one, two and three
+             directions of space, score each found chart on every pair in exact arithmetic
+             and save the result as an experiment file that the player can replay
 
 Records (choose one)
   --level N         Replay the registered preparation from its seed: a complete sphere of
@@ -40,6 +46,9 @@ Options
   --from O/V --to O/V   Owner and version of the two ends for interval.
   --through N       Last version listed by canonical (required on Level 202 and on levels above 4).
   --pair-limit N    Largest scope that retains the whole order for the interval census (default ${relationLimit}).
+  --space N         Directions of space for chart: 1, 2 or 3 (default: all three).
+  --searches N      Chart searches per number of directions (default 8). --steps N per search (default 20000).
+  --title TEXT      Title of the saved experiment.
   --output FILE     Write the JSON there. Standard output otherwise.
 
 Events are home records and productive journal versions. A version counts one owner's own
@@ -48,11 +57,11 @@ calibrated clock, ruler or event density on the same events.`;
 
 const {values:v,positionals}=parseArgs({allowPositionals:true,options:{help:{type:'boolean'},level:{type:'string'},seed:{type:'string'},
   camera:{type:'string'},wiring:{type:'string'},order:{type:'string'},observer:{type:'string'},observers:{type:'string'},tip:{type:'string'},rule:{type:'string',default:'credited'},
-  scope:{type:'string',default:'interval'},from:{type:'string'},to:{type:'string'},through:{type:'string'},'pair-limit':{type:'string'},output:{type:'string'}}});
+  scope:{type:'string',default:'interval'},space:{type:'string'},searches:{type:'string'},steps:{type:'string'},title:{type:'string'},from:{type:'string'},to:{type:'string'},through:{type:'string'},'pair-limit':{type:'string'},output:{type:'string'}}});
 if(v.help||process.argv.length<3){console.log(usage);process.exit(0);}
 const fail=message=>{console.error(message+'\nSee --help.');process.exit(2);};
 const command=positionals[0]??'summary';
-if(positionals.length>1||!['summary','growth','events','check','canonical','interval'].includes(command))fail('Unknown command.');
+if(positionals.length>1||!['summary','growth','events','check','canonical','interval','chart'].includes(command))fail('Unknown command.');
 if(!rules.includes(v.rule))fail('Choose --rule credited or consultations.');
 if(!['interval','past'].includes(v.scope))fail('Choose --scope interval or past.');
 if([v.level,v.camera,v.wiring,v.order].filter(x=>x!=null).length!==1)fail('Name the records with one of --level, --camera, --wiring or --order.');
@@ -188,6 +197,33 @@ async function run(){
       row.doubling_exponent=row.version%2||!half?.interior_events||!row.interior_events?null:Math.log2(row.interior_events/half.interior_events);}
     return {schema:'ldc.observer-causal-set.growth.v1',...head,scope:v.scope,rows,flat_references:references,reading};
   }
+  if(command==='chart'){
+    // A screen placement of the owners gives the search a first guess where the records supply one.
+    const members=scopeEvents(set),closed=orderStatistics(set,members,{spectrum:false}),guess=new Map();
+    if(v.level==='202'){
+      const nodes=[...new Set(Array.from(members,x=>set.offsetOf(x)))].map(offset=>({offset,...screenPoint('l202',offset)}));
+      placeSlice('l202',set.observer,nodes);
+      const home=nodes.find(n=>n.offset===set.observer).tangent,spacing=1.7;
+      for(const n of nodes)guess.set(n.offset,[(n.tangent[0]-home[0])/spacing,(n.tangent[1]-home[1])/spacing,0]);
+    }
+    const spaces=v.space==null?[1,2,3]:[whole(v.space,'--space')],searches=v.searches==null?8:whole(v.searches,'--searches'),steps=v.steps==null?20000:whole(v.steps,'--steps');
+    const charts=spaces.map(space=>{
+      let fewest=null,tried=0;
+      for(const margin of [.01,.03])for(let seed=1;seed<=Math.ceil(searches/2);seed++){
+        tried++;
+        const found=searchChart(set,members,closed,{space,margin,apart:.05,seed,steps,restarts:4,
+          start:guess.size?x=>guess.get(set.offsetOf(x)).map(c=>c*(.8+.05*(seed%5))):undefined});
+        if(found.found)return {space,found:true,unit:found.unit,time:'version times unit',points_t_x_y_z:found.points,agreement:found.agreement,search:{margin,seed,steps:found.steps,searches:tried*4}};
+        fewest=fewest==null?found.brokenConstraints:Math.min(fewest,found.brokenConstraints);
+      }
+      return {space,found:false,searches:tried*4,steps,fewest_open_constraints:fewest};
+    });
+    const record=orderRecord(set,members,{addressBase:view.addressBase,scope:'interval',source:view.source});
+    return {schema:'ldc.causal-experiment.v1',title:v.title??'Flat charts of '+members.length+' records',...head,scope:'interval',
+      events:members.length,ordered_pairs:closed.ordered,unordered_pairs:closed.unordered,
+      events_owner_offset_and_version:record.events_owner_offset_and_version,covers_earlier_later_indices:record.covers_earlier_later_indices,charts,
+      chart_reading:'A chart gives each record a place in the stated number of directions of space and a time equal to its version times the unit. It fits when every ordered pair lies inside the cone and every unordered pair outside it. A search that finds no chart proves nothing.',reading};
+  }
   const members=scopeEvents(set,{scope:v.scope});
   if(command==='events')return {...orderRecord(set,members,{addressBase:view.addressBase,scope:v.scope,source:view.source}),reading};
   const interior=v.scope==='interval'&&set.tip>1?counts(set,scopeEvents(set,{scope:'interior'})):null;
@@ -197,6 +233,7 @@ async function run(){
 }
 try{
   const result=await run(),text=JSON.stringify(result,null,command==='events'||result.events_owner_offset_and_version?0:1)+'\n';
-  if(v.output){await writeFile(v.output,text);console.log(JSON.stringify({written:v.output,bytes:text.length,sha256:createHash('sha256').update(text).digest('hex')}));}
+  const brief=command==='chart'?{charts:result.charts.map(c=>c.found?{space:c.space,found:true,pairs:c.agreement.pairs,agree:c.agreement.agree}:c)}:{};
+  if(v.output){await writeFile(v.output,text);console.log(JSON.stringify({written:v.output,bytes:text.length,sha256:createHash('sha256').update(text).digest('hex'),...brief}));}
   else process.stdout.write(text);
 }catch(error){console.error(error.message);process.exitCode=1;}

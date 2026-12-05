@@ -12,6 +12,8 @@ import {decodeCamera} from '../docs/LSS/player-camera.js';
 import {setups} from '../docs/LSS/player-experiments.js';
 import {causalReplay,causalLimits} from '../docs/LSS/player-causal.js';
 import {enrolledBall} from '../docs/LSS/native-preparation.js';
+import {causalSet,scopeEvents,orderStatistics,chartAgreement} from '../docs/LSS/causal-set.js';
+import {searchChart} from '../docs/LSS/causal-chart.js';
 
 const tool=fileURLToPath(new URL('causal-set.mjs',import.meta.url)),folder=mkdtempSync(join(tmpdir(),'ldc-causal-'));
 const run=(...args)=>spawnSync(process.execPath,[tool,...args],{encoding:'utf8',maxBuffer:1<<28});
@@ -22,7 +24,7 @@ const refused=(pattern,status,...args)=>{const r=run(...args);assert.equal(r.sta
 {
   const help=run('--help');
   assert.equal(help.status,0);
-  for(const word of ['summary','growth','events','check','canonical','interval','--level','--camera','--wiring','--order','--observer','--tip','--rule','--scope','--output'])assert.ok(help.stdout.includes(word),word);
+  for(const word of ['summary','growth','events','check','canonical','interval','chart','--space','--searches','--level','--camera','--wiring','--order','--observer','--tip','--rule','--scope','--output'])assert.ok(help.stdout.includes(word),word);
   assert.equal(run().stdout,help.stdout);
   refused(/Unknown command/,2,'measure','--level','1');
   refused(/one of --level/,2,'summary','--level','1','--camera','journal');
@@ -150,7 +152,7 @@ refused(/level 1 to 13/,1,'summary','--level','14');
     return replay;
   };
   const causal=setups.filter(s=>s.causal);
-  assert.deepEqual(causal.map(s=>s.id),['causal-growth','causal-readings','causal-agreement','causal-sphere','causal-charts']);
+  assert.deepEqual(causal.map(s=>s.id),['causal-growth','causal-readings','causal-agreement','causal-sphere','causal-charts','causal-three-directions','causal-three-directions-78']);
   assert.equal(new Set(setups.map(s=>s.id)).size,setups.length);
   const growth=sound(await build('causal-growth'));
   assert.equal(growth.frames.length,17);assert.equal(growth.scope,'interval');
@@ -174,7 +176,44 @@ refused(/level 1 to 13/,1,'summary','--level','14');
   assert.equal(charts.frames.length,8);
   for(const i of [5,7])assert.match(charts.frames[i].reading,/171 of 171 pairs keep their order in this chart: 81 ordered pairs lie inside the cone and 90 unordered pairs outside it\. No pair lies on the cone/);
   assert.ok(charts.scenes[3].plane&&charts.scenes[3].height>0&&charts.scenes[2].height<=1);
+  // Saved chart experiments replay with the order and every chart score computed again.
+  const saved=sound(await build('causal-three-directions'));
+  assert.equal(saved.frames.length,8+1+8);
+  assert.match(saved.frames[8].reading,/with one direction of space found no such chart, and .* with two directions of space found no such chart\. A failed search is no proof/);
+  assert.match(saved.frames.at(-1).reading,/1,653 of 1,653 pairs keep their order: 702 ordered pairs inside the cone, 951 unordered pairs outside it and none on it/);
+  assert.match(sound(await build('causal-three-directions-78')).frames.at(-1).reading,/3,003 of 3,003 pairs keep their order/);
   globalThis.fetch=real;
 }
+
+// The chart search on the 19-record interval: no chart with one direction of space, an exact chart with three.
+{
+  const ball=enrolledBall({level:202,radius:4}),set=causalSet(ball.wiring,ball.observer,{tip:4}),members=scopeEvents(set),closed=orderStatistics(set,members);
+  assert.equal(searchChart(set,members,closed,{space:1,steps:3000,restarts:3}).found,false);
+  const chart=searchChart(set,members,closed,{space:3,steps:12000,margin:.01,apart:.05});
+  assert.ok(chart.found);assert.deepEqual([chart.agreement.pairs,chart.agreement.agree,chart.agreement.misses],[171,171,0]);
+  assert.ok(chart.points.every(p=>p.length===4&&p.every(Number.isSafeInteger)&&p[0]%chart.unit===0));
+  // Moving one record far away breaks the chart, and the exact score shows it.
+  const moved=chart.points.map((p,i)=>i===5?[p[0],p[1]+50*chart.unit,p[2],p[3]]:p),index=new Map(Array.from(members,(x,i)=>[x,i]));
+  assert.ok(chartAgreement(members,closed,x=>moved[index.get(x)]).misses>0);
+  assert.throws(()=>searchChart(set,members,closed,{space:4}),/one, two or three/);
+  // The headless command starts from the screen placement and writes an experiment file with the order and its charts.
+  const file=join(folder,'chart.json'),written=json('chart','--level','202','--tip','5','--searches','2','--steps','5000','--output',file),record=JSON.parse(readFileSync(file));
+  assert.deepEqual(written.charts.map(c=>[c.space,c.found]),[[1,false],[2,true],[3,true]]);
+  assert.deepEqual([record.schema,record.events,record.ordered_pairs+record.unordered_pairs,record.tip.used,record.rule],['ldc.causal-experiment.v1',28,378,5,'credited']);
+  assert.equal(record.charts[2].points_t_x_y_z.length,28);
+  assert.ok(record.charts[1].points_t_x_y_z.every(p=>p[3]===0));
+}
+
+// Every experiment file shipped with the player holds the engine's order and charts that fit it on every pair.
+for(const name of ['chart-credited-7.json','chart-consultations-8.json']){
+  const saved=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/'+name,import.meta.url)));
+  const ball=enrolledBall({level:202,radius:saved.tip.used}),set=causalSet(ball.wiring,saved.observer.offset,{tip:saved.tip.used,rule:saved.rule}),members=scopeEvents(set),closed=orderStatistics(set,members);
+  assert.deepEqual(saved.events_owner_offset_and_version,Array.from(members,x=>[set.offsetOf(x),set.version[x]]));
+  assert.equal(saved.covers_earlier_later_indices.length,closed.directLinks);
+  assert.deepEqual(saved.charts.map(c=>[c.space,c.found]),[[1,false],[2,false],[3,true]]);
+  const chart=saved.charts[2],index=new Map(Array.from(members,(x,i)=>[x,i])),score=chartAgreement(members,closed,x=>chart.points_t_x_y_z[index.get(x)]);
+  assert.deepEqual(score,chart.agreement);assert.equal(score.agree,score.pairs);assert.equal(score.pairs,members.length*(members.length-1)/2);
+  for(const none of saved.charts.slice(0,2))assert.ok(none.searches>0&&none.fewest_open_constraints>0);
+}
 rmSync(folder,{recursive:true});
-console.log('Verified the headless causal set reader, its exports and refusals, and the five causal replays of the player.');
+console.log('Verified the headless causal set reader, its exports and refusals, the chart search, the saved experiments and the causal replays of the player.');

@@ -8,7 +8,7 @@ The excitation catalogue searches each registered Level 202 reporting cut by for
 
 In the 3D slice builder, select a formation or enter an exact sphere address, grow a connected patch and inspect its material ports. The moving-defect, gas and plasma controls run their own finite comparison protocols. [Slice builder](docs/slices.html) · [Substrate inspection](docs/native-inspection.html) · [Moving defect](docs/propagation.html) · [Ensembles](docs/ensembles.html) · [Observer volume](docs/observer-volume.html)
 
-The player also draws the causal set of an observer’s recorded history. Every record of every observer is one event, and a line joins a record to each record it read. Five replays step through observer 0’s versions on Level 202 and on the complete Level 2 sphere, compare two readings of the same journal, join the histories of two observers and place a 19-record interval in two saved flat charts. Select a record to see what lies below and above it. Search the player for “causal set” to open them. [Player](docs/index.html) · [Causal set engine](ENGINE.md#causal-set-of-an-observers-records)
+The player also draws the causal set of an observer’s recorded history. Every record of every observer is one event, and a line joins a record to each record it read. Its replays step through observer 0’s versions on Level 202 and on the complete Level 2 sphere, compare two readings of the same journal, join the histories of two observers, place a 19-record interval in two saved flat charts and show saved searches that found exact charts with three directions of space for 58 and 78 records. Select a record to see what lies below and above it. Search the player for “causal set” to open them. [Player](docs/index.html) · [Causal set engine](ENGINE.md#causal-set-of-an-observers-records)
 
 The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md)
 
@@ -43,6 +43,7 @@ node tools/causal-set.mjs --help
 node tools/causal-set.mjs growth --level 202 --tip 48
 node tools/causal-set.mjs check --level 1 --observers 0,16,3,4 --tip 11
 node tools/causal-set.mjs canonical --level 2
+node tools/causal-set.mjs chart --level 202 --tip 7 --output chart.json
 node tools/verify-causal-set.mjs
 node tools/verify-causal-tools.mjs
 ~~~
