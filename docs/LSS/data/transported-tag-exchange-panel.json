@@ -1,0 +1,1361 @@
+{
+  "scope": "Seven metered archived lower bookings; fresh strict-write and blank-collar interferometer replays at their original receivers. No native calibrated spatial-spin reader, no independent particle-mass claim.",
+  "selection_source_sha256": "e93fbf532955ecac86c94b76306ac9cba93e35adcd565886f2cd1a036fb04425",
+  "input_digests": {
+    "catalogue/catalogue.json": "801fa67cc5f4c615d12ccec5cdf40f08d46fcf45e7dd3613084459d393f7c490",
+    "material-ports.json": "8b5d5f4de59faa63cf13df56eb504d4cfe29d5d4247fe4679a9bc9e7a65aaaca",
+    "native-wiring/manifest.json": "71f7a2678b1e0e7a4676ade9e3e733b526c781f83a830f26e84a1467de9d466e",
+    "catalogue/l13-0-ec0efa4b4f419e1f.gz": "c12e82a4a6ec302e45595d59e4908c473391b5e4a7849117bf3b0cbea6518225",
+    "native-wiring/l13/15_0-1c53047720d0.bin.gz": "1c53047720d0361687505af68f751f16fc615f7e7f2db4d78dccb352dcd059ed",
+    "native-wiring/l13/14_1-b013bfa25ce2.bin.gz": "b013bfa25ce2cab56465c4dc736a9ea454d44c334c167c62221e0d028607e540",
+    "catalogue/l13-5-9dabcf3c87bad570.gz": "57a0a922471ebfff9d182af32854385bebf22891065accc8b2ac304f47087e42",
+    "native-wiring/l13/0_2-948b9e53437c.bin.gz": "948b9e53437cc2c5f79f3ff174ddbc5defa01e524184698634646cf53fad14dd",
+    "catalogue/l202-0-424040427607ab9e.gz": "1d9eb81404ad5fcd67f43f855de286e6261149c13220b8fc0dcb88794fe61fff",
+    "native-wiring/l202/131_576-8bed4f5e4981.bin.gz": "8bed4f5e4981527ed7be7179953fd952de852ca35558e9d3b9ad50e8c771ceed",
+    "native-wiring/l202/130_577-ec5dadf081f2.bin.gz": "ec5dadf081f238def62ff5911ed1cb54fcd0caf60e2ef4db53dbda5f13a31079",
+    "catalogue/l202-4-bbb185a7f505f5f8.gz": "6493ecaf674b333484f2297507205db45abbaab2e0c63dafc62f0041d96b2daf",
+    "native-wiring/l202/132_583-6902e1b5a1da.bin.gz": "6902e1b5a1da10c846419c5cec3ca12a61393c83c8afae11122929a994d1e570",
+    "catalogue/l202-10-3cb84739a3b66dd7.gz": "4811b218a363ac96e9035fe41d3b0b3cc86d73f9556bbb7930745b7572e1a8f4",
+    "native-wiring/l202/131_572-645d397ab6f2.bin.gz": "645d397ab6f2aff213ef1c9596672c07f5046ffaf9692f0be8e12dbae41dfbeb",
+    "native-wiring/l202/132_572-5546946dad3b.bin.gz": "5546946dad3b15d00b10203a01b45ed923cb34e5c1b8b554625e6e849b20ee06",
+    "catalogue/search-223b1fe0c42313ab.gz": "bb52f39367679d9e4b4fe48bc55f0026c78c10df46491ba18ca9ed17c5e77343"
+  },
+  "shots_per_calibration_bank": 524288,
+  "calibration_99_half_width": 0.0034151479951153385,
+  "words_on_receiver_star": {
+    "reference": [
+      1,
+      3,
+      3,
+      1,
+      2,
+      2
+    ],
+    "exchange": [
+      1,
+      3,
+      2,
+      1,
+      3,
+      2
+    ]
+  },
+  "calibration": {
+    "scalar_hard_core_control": [
+      {
+        "static_directed_phase_on_each_spoke": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "X_Y_bright_counts": [
+          524288,
+          262174
+        ],
+        "exact_signed_overlap": 1,
+        "two_exchange_overlap": 1
+      },
+      {
+        "static_directed_phase_on_each_spoke": [
+          0.21,
+          -0.62,
+          1.17
+        ],
+        "X_Y_bright_counts": [
+          524288,
+          262301
+        ],
+        "exact_signed_overlap": 1,
+        "two_exchange_overlap": 1
+      }
+    ],
+    "known_fermionic_two_particle_control": [
+      {
+        "static_directed_phase_on_each_spoke": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "X_Y_bright_counts": [
+          0,
+          262186
+        ],
+        "exact_signed_overlap": -1,
+        "two_exchange_overlap": 1
+      },
+      {
+        "static_directed_phase_on_each_spoke": [
+          0.21,
+          -0.62,
+          1.17
+        ],
+        "X_Y_bright_counts": [
+          0,
+          262398
+        ],
+        "exact_signed_overlap": -1,
+        "two_exchange_overlap": 1
+      }
+    ],
+    "which_path_marked_control": [
+      261814,
+      262147
+    ]
+  },
+  "seven_charged_candidate_fixtures": [
+    {
+      "board": "l13",
+      "footprint": 7796,
+      "source": 2598,
+      "partner": 2604,
+      "receiver": 2599,
+      "charge_and_95_interval": [
+        -1.0003956266833578,
+        -1.0490014963011296,
+        -0.9550101463918292
+      ],
+      "deliver_receipt": {
+        "board": "l13",
+        "component_id": 7796,
+        "source_offset": 2598,
+        "partner_offset": 2604,
+        "receiver_offset": 2599,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 1,
+        "seam_sign": 1,
+        "chart": 30,
+        "trial": 86,
+        "active_axis": "Z",
+        "partner_axis": "Y",
+        "raw_active": 1,
+        "raw_partner": 0,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 18
+      },
+      "primary_formation_link": {
+        "service_rank": 40,
+        "primary_receipt": 18,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "original_receiver_link": {
+        "service_rank": 46,
+        "primary_receipt": 5,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "parked_original_partner": [
+        2604,
+        8
+      ],
+      "assigned_original_stock_route": [
+        [
+          2598,
+          10
+        ],
+        [
+          2598,
+          0
+        ],
+        [
+          2598,
+          1
+        ],
+        [
+          2599,
+          2
+        ]
+      ],
+      "first_capture_partner_singlet_counts_original_dephased_replaced_reversed": [
+        524288,
+        262583,
+        131057,
+        0
+      ],
+      "receiver_exchange_orientation_banks": [
+        {
+          "centre_left_right_spare": [
+            [
+              2599,
+              3
+            ],
+            [
+              2599,
+              2
+            ],
+            [
+              2599,
+              4
+            ],
+            [
+              2599,
+              6
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            2599,
+            5
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131327,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131327,
+                65784
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131327,
+                65858
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131327,
+                65562
+              ]
+            }
+          ]
+        },
+        {
+          "centre_left_right_spare": [
+            [
+              2599,
+              4
+            ],
+            [
+              2599,
+              2
+            ],
+            [
+              2599,
+              3
+            ],
+            [
+              2599,
+              5
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            2599,
+            6
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131696,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131696,
+                65551
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131696,
+                65782
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131696,
+                65774
+              ]
+            }
+          ]
+        }
+      ],
+      "minus_sign_in_blank_full_swap_reader": "excluded on these preparations",
+      "physical_spin_or_fermion_statistics": "unmeasured"
+    },
+    {
+      "board": "l13",
+      "footprint": 18110,
+      "source": 6036,
+      "partner": 6120,
+      "receiver": 6039,
+      "charge_and_95_interval": [
+        -0.9982649427015966,
+        -1.0468271012682246,
+        -0.9529202605493139
+      ],
+      "deliver_receipt": {
+        "board": "l13",
+        "component_id": 18110,
+        "source_offset": 6036,
+        "partner_offset": 6120,
+        "receiver_offset": 6039,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 2,
+        "seam_sign": -1,
+        "chart": 30,
+        "trial": 138,
+        "active_axis": "Z",
+        "partner_axis": "X",
+        "raw_active": 1,
+        "raw_partner": 0,
+        "corrected_active": 0,
+        "corrected_partner": 0,
+        "incoming_byte": 18
+      },
+      "primary_formation_link": {
+        "service_rank": 1,
+        "primary_receipt": 24,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "original_receiver_link": {
+        "service_rank": 4,
+        "primary_receipt": 5,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "parked_original_partner": [
+        6120,
+        1
+      ],
+      "assigned_original_stock_route": [
+        [
+          6036,
+          2
+        ],
+        [
+          6036,
+          10
+        ],
+        [
+          6036,
+          0
+        ],
+        [
+          6039,
+          3
+        ]
+      ],
+      "first_capture_partner_singlet_counts_original_dephased_replaced_reversed": [
+        524288,
+        262021,
+        131317,
+        0
+      ],
+      "receiver_exchange_orientation_banks": [
+        {
+          "centre_left_right_spare": [
+            [
+              6039,
+              2
+            ],
+            [
+              6039,
+              3
+            ],
+            [
+              6039,
+              4
+            ],
+            [
+              6039,
+              6
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            6039,
+            5
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131230,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131230,
+                65526
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131230,
+                65391
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131230,
+                65474
+              ]
+            }
+          ]
+        },
+        {
+          "centre_left_right_spare": [
+            [
+              6039,
+              4
+            ],
+            [
+              6039,
+              3
+            ],
+            [
+              6039,
+              2
+            ],
+            [
+              6039,
+              5
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            6039,
+            6
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131055,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131055,
+                65511
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131055,
+                65544
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131055,
+                65719
+              ]
+            }
+          ]
+        }
+      ],
+      "minus_sign_in_blank_full_swap_reader": "excluded on these preparations",
+      "physical_spin_or_fermion_statistics": "unmeasured"
+    },
+    {
+      "board": "l13",
+      "footprint": 1719147,
+      "source": 573049,
+      "partner": 573054,
+      "receiver": 573051,
+      "charge_and_95_interval": [
+        -0.996571394746135,
+        -1.0450248714631458,
+        -0.9513280040583009
+      ],
+      "deliver_receipt": {
+        "board": "l13",
+        "component_id": 1719147,
+        "source_offset": 573049,
+        "partner_offset": 573054,
+        "receiver_offset": 573051,
+        "source_seam_slot": 0,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "seam_sign": 1,
+        "chart": 30,
+        "trial": 0,
+        "active_axis": "Z",
+        "partner_axis": "Z",
+        "raw_active": 1,
+        "raw_partner": 1,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 18
+      },
+      "primary_formation_link": {
+        "service_rank": 1,
+        "primary_receipt": 18,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "original_receiver_link": {
+        "service_rank": 2,
+        "primary_receipt": 1,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "parked_original_partner": [
+        573054,
+        1
+      ],
+      "assigned_original_stock_route": [
+        [
+          573049,
+          2
+        ],
+        [
+          573049,
+          3
+        ],
+        [
+          573049,
+          8
+        ],
+        [
+          573051,
+          10
+        ]
+      ],
+      "first_capture_partner_singlet_counts_original_dephased_replaced_reversed": [
+        524288,
+        261759,
+        130775,
+        0
+      ],
+      "receiver_exchange_orientation_banks": [
+        {
+          "centre_left_right_spare": [
+            [
+              573051,
+              0
+            ],
+            [
+              573051,
+              10
+            ],
+            [
+              573051,
+              1
+            ],
+            [
+              573051,
+              5
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            573051,
+            7
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131165,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131165,
+                65592
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131165,
+                65488
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131165,
+                65732
+              ]
+            }
+          ]
+        },
+        {
+          "centre_left_right_spare": [
+            [
+              573051,
+              2
+            ],
+            [
+              573051,
+              10
+            ],
+            [
+              573051,
+              3
+            ],
+            [
+              573051,
+              4
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            573051,
+            6
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131067,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131067,
+                65302
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131067,
+                65258
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131067,
+                65313
+              ]
+            }
+          ]
+        }
+      ],
+      "minus_sign_in_blank_full_swap_reader": "excluded on these preparations",
+      "physical_spin_or_fermion_statistics": "unmeasured"
+    },
+    {
+      "board": "l202",
+      "footprint": 4290827250,
+      "source": 1430275750,
+      "partner": 1430275929,
+      "receiver": 1430275751,
+      "charge_and_95_interval": [
+        -0.9925901025795001,
+        -1.040954606621304,
+        -0.9474300366590314
+      ],
+      "deliver_receipt": {
+        "board": "l202",
+        "component_id": 4290827250,
+        "source_offset": 1430275750,
+        "partner_offset": 1430275929,
+        "receiver_offset": 1430275751,
+        "source_seam_slot": 0,
+        "source_route_slot": 1,
+        "receiver_slot": 1,
+        "seam_sign": 1,
+        "chart": 30,
+        "trial": 136,
+        "active_axis": "Z",
+        "partner_axis": "Z",
+        "raw_active": 1,
+        "raw_partner": 0,
+        "corrected_active": 0,
+        "corrected_partner": 0,
+        "incoming_byte": 18
+      },
+      "primary_formation_link": {
+        "service_rank": 13,
+        "primary_receipt": 18,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "original_receiver_link": {
+        "service_rank": 8,
+        "primary_receipt": 6,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "parked_original_partner": [
+        1430275929,
+        10
+      ],
+      "assigned_original_stock_route": [
+        [
+          1430275750,
+          8
+        ],
+        [
+          1430275750,
+          1
+        ],
+        [
+          1430275750,
+          0
+        ],
+        [
+          1430275751,
+          3
+        ]
+      ],
+      "first_capture_partner_singlet_counts_original_dephased_replaced_reversed": [
+        524288,
+        262848,
+        130745,
+        0
+      ],
+      "receiver_exchange_orientation_banks": [
+        {
+          "centre_left_right_spare": [
+            [
+              1430275751,
+              2
+            ],
+            [
+              1430275751,
+              3
+            ],
+            [
+              1430275751,
+              4
+            ],
+            [
+              1430275751,
+              6
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            1430275751,
+            5
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131346,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131346,
+                65560
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131346,
+                65737
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131346,
+                65932
+              ]
+            }
+          ]
+        },
+        {
+          "centre_left_right_spare": [
+            [
+              1430275751,
+              4
+            ],
+            [
+              1430275751,
+              3
+            ],
+            [
+              1430275751,
+              2
+            ],
+            [
+              1430275751,
+              5
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            1430275751,
+            6
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131045,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131045,
+                65557
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131045,
+                65548
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131045,
+                65755
+              ]
+            }
+          ]
+        }
+      ],
+      "minus_sign_in_blank_full_swap_reader": "excluded on these preparations",
+      "physical_spin_or_fermion_statistics": "unmeasured"
+    },
+    {
+      "board": "l202",
+      "footprint": 4290841757,
+      "source": 1430280585,
+      "partner": 1430280966,
+      "receiver": 1430280587,
+      "charge_and_95_interval": [
+        -0.9991184430028615,
+        -1.0477083474390665,
+        -0.9537477655305837
+      ],
+      "deliver_receipt": {
+        "board": "l202",
+        "component_id": 4290841757,
+        "source_offset": 1430280585,
+        "partner_offset": 1430280966,
+        "receiver_offset": 1430280587,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "seam_sign": 1,
+        "chart": 30,
+        "trial": 3,
+        "active_axis": "Z",
+        "partner_axis": "Y",
+        "raw_active": 0,
+        "raw_partner": 1,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 16
+      },
+      "primary_formation_link": {
+        "service_rank": 11,
+        "primary_receipt": 18,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "original_receiver_link": {
+        "service_rank": 12,
+        "primary_receipt": 5,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "parked_original_partner": [
+        1430280966,
+        3
+      ],
+      "assigned_original_stock_route": [
+        [
+          1430280585,
+          0
+        ],
+        [
+          1430280585,
+          1
+        ],
+        [
+          1430280585,
+          8
+        ],
+        [
+          1430280587,
+          10
+        ]
+      ],
+      "first_capture_partner_singlet_counts_original_dephased_replaced_reversed": [
+        524288,
+        262438,
+        130651,
+        0
+      ],
+      "receiver_exchange_orientation_banks": [
+        {
+          "centre_left_right_spare": [
+            [
+              1430280587,
+              0
+            ],
+            [
+              1430280587,
+              10
+            ],
+            [
+              1430280587,
+              1
+            ],
+            [
+              1430280587,
+              5
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            1430280587,
+            7
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131247,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131247,
+                65688
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131247,
+                65587
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131247,
+                65287
+              ]
+            }
+          ]
+        },
+        {
+          "centre_left_right_spare": [
+            [
+              1430280587,
+              2
+            ],
+            [
+              1430280587,
+              10
+            ],
+            [
+              1430280587,
+              3
+            ],
+            [
+              1430280587,
+              4
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            1430280587,
+            6
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131292,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131292,
+                65307
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131292,
+                65644
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131292,
+                65821
+              ]
+            }
+          ]
+        }
+      ],
+      "minus_sign_in_blank_full_swap_reader": "excluded on these preparations",
+      "physical_spin_or_fermion_statistics": "unmeasured"
+    },
+    {
+      "board": "l202",
+      "footprint": 4293383343,
+      "source": 1431127786,
+      "partner": 1431127797,
+      "receiver": 1431127787,
+      "charge_and_95_interval": [
+        -0.9964710273515085,
+        -1.0450137311853291,
+        -0.951144465781758
+      ],
+      "deliver_receipt": {
+        "board": "l202",
+        "component_id": 4293383343,
+        "source_offset": 1431127786,
+        "partner_offset": 1431127797,
+        "receiver_offset": 1431127787,
+        "source_seam_slot": 0,
+        "source_route_slot": 1,
+        "receiver_slot": 1,
+        "seam_sign": 1,
+        "chart": 30,
+        "trial": 50,
+        "active_axis": "Z",
+        "partner_axis": "Y",
+        "raw_active": 1,
+        "raw_partner": 1,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 18
+      },
+      "primary_formation_link": {
+        "service_rank": 1,
+        "primary_receipt": 18,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "original_receiver_link": {
+        "service_rank": 3,
+        "primary_receipt": 5,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "parked_original_partner": [
+        1431127797,
+        3
+      ],
+      "assigned_original_stock_route": [
+        [
+          1431127786,
+          0
+        ],
+        [
+          1431127786,
+          10
+        ],
+        [
+          1431127786,
+          2
+        ],
+        [
+          1431127787,
+          1
+        ]
+      ],
+      "first_capture_partner_singlet_counts_original_dephased_replaced_reversed": [
+        524288,
+        261762,
+        131301,
+        0
+      ],
+      "receiver_exchange_orientation_banks": [
+        {
+          "centre_left_right_spare": [
+            [
+              1431127787,
+              0
+            ],
+            [
+              1431127787,
+              1
+            ],
+            [
+              1431127787,
+              5
+            ],
+            [
+              1431127787,
+              7
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            1431127787,
+            4
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131160,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131160,
+                65636
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131160,
+                65689
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131160,
+                65701
+              ]
+            }
+          ]
+        },
+        {
+          "centre_left_right_spare": [
+            [
+              1431127787,
+              5
+            ],
+            [
+              1431127787,
+              1
+            ],
+            [
+              1431127787,
+              0
+            ],
+            [
+              1431127787,
+              4
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            1431127787,
+            7
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131499,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131499,
+                65797
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131499,
+                65645
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131499,
+                66050
+              ]
+            }
+          ]
+        }
+      ],
+      "minus_sign_in_blank_full_swap_reader": "excluded on these preparations",
+      "physical_spin_or_fermion_statistics": "unmeasured"
+    },
+    {
+      "board": "l202",
+      "footprint": 4391485517,
+      "source": 1463828505,
+      "partner": 1464008742,
+      "receiver": 1463828507,
+      "charge_and_95_interval": [
+        -0.9947057219362055,
+        -1.0431798432789345,
+        -0.9494432343161809
+      ],
+      "deliver_receipt": {
+        "board": "l202",
+        "component_id": 4391485517,
+        "source_offset": 1463828505,
+        "partner_offset": 1464008742,
+        "receiver_offset": 1463828507,
+        "source_seam_slot": 2,
+        "source_route_slot": 1,
+        "receiver_slot": 0,
+        "seam_sign": -1,
+        "chart": 30,
+        "trial": 0,
+        "active_axis": "Z",
+        "partner_axis": "Z",
+        "raw_active": 0,
+        "raw_partner": 1,
+        "corrected_active": 0,
+        "corrected_partner": 1,
+        "incoming_byte": 16
+      },
+      "primary_formation_link": {
+        "service_rank": 18,
+        "primary_receipt": 24,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "original_receiver_link": {
+        "service_rank": 19,
+        "primary_receipt": 5,
+        "reciprocally_enrolled_in_primary": true
+      },
+      "parked_original_partner": [
+        1464008742,
+        8
+      ],
+      "assigned_original_stock_route": [
+        [
+          1463828505,
+          10
+        ],
+        [
+          1463828505,
+          0
+        ],
+        [
+          1463828505,
+          1
+        ],
+        [
+          1463828507,
+          2
+        ]
+      ],
+      "first_capture_partner_singlet_counts_original_dephased_replaced_reversed": [
+        524288,
+        261978,
+        131312,
+        0
+      ],
+      "receiver_exchange_orientation_banks": [
+        {
+          "centre_left_right_spare": [
+            [
+              1463828507,
+              3
+            ],
+            [
+              1463828507,
+              2
+            ],
+            [
+              1463828507,
+              4
+            ],
+            [
+              1463828507,
+              6
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            1463828507,
+            5
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 130867,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                130867,
+                65207
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                130867,
+                65838
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                130867,
+                65455
+              ]
+            }
+          ]
+        },
+        {
+          "centre_left_right_spare": [
+            [
+              1463828507,
+              4
+            ],
+            [
+              1463828507,
+              2
+            ],
+            [
+              1463828507,
+              3
+            ],
+            [
+              1463828507,
+              5
+            ]
+          ],
+          "second_stock_partner_parked_at": [
+            1463828507,
+            6
+          ],
+          "starts": 524288,
+          "both_independent_upper_heralds": 131795,
+          "scoped_native_exchange_readings": [
+            {
+              "route": "crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131795,
+                66088
+              ]
+            },
+            {
+              "route": "uncrossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131795,
+                65981
+              ]
+            },
+            {
+              "route": "inverse_crossed",
+              "unchanged_lower_word": 1,
+              "X_Y_bright_counts": [
+                131795,
+                65867
+              ]
+            }
+          ]
+        }
+      ],
+      "minus_sign_in_blank_full_swap_reader": "excluded on these preparations",
+      "physical_spin_or_fermion_statistics": "unmeasured"
+    }
+  ],
+  "catalogue_eligibility": {
+    "complete": 568153,
+    "linked_receiver": 78707,
+    "has_lower_read": 13191,
+    "tested_here_with_blank_exchange": 7,
+    "validated_native_fermionic_spin_passes": 0,
+    "mass_followup_deferred_gate": "The blanket expansion would repeat an exact tensor-permutation null on the screened protocol. It cannot determine physical spin."
+  }
+}

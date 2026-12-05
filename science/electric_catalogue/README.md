@@ -26,3 +26,11 @@ The radius-2,582 and radius-3,000 acquisitions use the same seed and native addr
 ```sh
 python3 compare_cuts.py R2582/catalogue R3000/catalogue --scratch SCRATCH_DIR --output comparison.json
 ```
+
+## Face and encounter records
+
+The original face and encounter views have a dedicated electric bench manifest. Its SHA-256 references bind the bench to the same native acquisition and complete defect catalogue. The face file contains real 5/6-step loops in both directions, with native addresses, slots, guards, formation ranks, oriented collar increments and reciprocal primary electric readings. The compressed SQLite encounter table contains every in-core enrolled quiet single–single meeting that followed both participants’ independently booked strict births. Both parties retain their distinct original partners. The enclosing component of a censored stock has ID zero in this table. The user can compare an ordinary observed quiet service and the two earlier formations without assigning an unbooked spin probability or energy spectrum to the meeting.
+
+```sh
+python3 benches.py MATERIAL RUN_MANIFEST_JSON OUTPUT/catalogue OUTPUT/benches --scratch SCRATCH_DIR
+```

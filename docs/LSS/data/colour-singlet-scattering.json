@@ -1,0 +1,772 @@
+{
+  "schema": "ldc.colour-singlet-scattering.v1",
+  "footprint": 4293383343,
+  "scope": "Simulated readouts on two fixed Level 202 six-observer routes. Blank and written native operations have distinct declared schedules. Supplied link twists calibrate the comparator, not the native law.",
+  "archive": {
+    "footprint": 4293383343,
+    "raw_inputs_sha256": {
+      "keys.u64": "eb3e9b99de44696aeb2692887bfcb69a1f08691ceb89ca177401c6187e2696dd",
+      "rows.u8": "94063356c603f8ada936597fc05a5af3f8cfc921a9e7220ada3c99a9752e4509",
+      "neighbors.u32": "edde80cace97956c6ab0672199f78c447b9a2c451edbfa9ad36a5534e855b997",
+      "reverse.u8": "5d3467bc03d56bdce9e881f14d6326180d888bb17c4675402370240a098e4298",
+      "core-mask.u8": "88f9c113b65d36cde73fb2f7cb9a1b9179215c07da69c205a3fc92f0a8f5948b",
+      "ports.u8": "5f07ac87c246cc62f26a0b125177d05d791979f4dbe4ed4598cd91efe39578a9"
+    },
+    "certified_cells": 46,
+    "certified_native_gateways": 57,
+    "reciprocally_enrolled_gateways": 51,
+    "formed_pair_source_partner_and_slots": [
+      1431127786,
+      1431127797,
+      0,
+      2
+    ],
+    "third_recipient_slots": [
+      1431127787,
+      1,
+      1
+    ],
+    "original_formed_pair_and_booked_recipient": [
+      {
+        "station": 1431127786,
+        "terminal_kind_byte": 1,
+        "terminal_witness_slot": 1,
+        "clock_reading_bits": 2,
+        "booked_outbound_and_return_exposure": [
+          98,
+          182
+        ],
+        "copy_bytes_by_inbound_gateway_slot": [
+          null,
+          null,
+          null
+        ],
+        "untouched_partner_axis_and_bits": [
+          null,
+          null
+        ]
+      },
+      {
+        "station": 1431127797,
+        "terminal_kind_byte": 3,
+        "terminal_witness_slot": 1,
+        "clock_reading_bits": null,
+        "booked_outbound_and_return_exposure": null,
+        "copy_bytes_by_inbound_gateway_slot": [
+          null,
+          null,
+          null
+        ],
+        "untouched_partner_axis_and_bits": [
+          1,
+          3
+        ]
+      },
+      {
+        "station": 1431127787,
+        "terminal_kind_byte": 7,
+        "terminal_witness_slot": 2,
+        "clock_reading_bits": null,
+        "booked_outbound_and_return_exposure": null,
+        "copy_bytes_by_inbound_gateway_slot": [
+          null,
+          18,
+          null
+        ],
+        "untouched_partner_axis_and_bits": [
+          null,
+          null
+        ]
+      }
+    ],
+    "candidate_detectors": [
+      {
+        "station": 1431127805,
+        "terminal_kind_byte": 3,
+        "terminal_witness_slot": 1,
+        "clock_reading_bits": null,
+        "booked_outbound_and_return_exposure": null,
+        "copy_bytes_by_inbound_gateway_slot": [
+          null,
+          null,
+          null
+        ],
+        "untouched_partner_axis_and_bits": [
+          null,
+          null
+        ]
+      },
+      {
+        "station": 1431127802,
+        "terminal_kind_byte": 7,
+        "terminal_witness_slot": 1,
+        "clock_reading_bits": null,
+        "booked_outbound_and_return_exposure": null,
+        "copy_bytes_by_inbound_gateway_slot": [
+          null,
+          null,
+          null
+        ],
+        "untouched_partner_axis_and_bits": [
+          null,
+          null
+        ]
+      },
+      {
+        "station": 1431127797,
+        "terminal_kind_byte": 3,
+        "terminal_witness_slot": 1,
+        "clock_reading_bits": null,
+        "booked_outbound_and_return_exposure": null,
+        "copy_bytes_by_inbound_gateway_slot": [
+          null,
+          null,
+          null
+        ],
+        "untouched_partner_axis_and_bits": [
+          1,
+          3
+        ]
+      }
+    ],
+    "second_clocked_detection_of_this_excitation": null
+  },
+  "input_fixture_sha256": {
+    "compact-cells.json": "5b2dd1d617b3b8d2d4d9a3ac8e63960f9452390faf55b7cd200ec60a483b3413",
+    "colour-routes.json": "27e0be495d0a889398fd740d5c5cf228dbf723b18070ceda8d9701b7f765b0e4"
+  },
+  "native_program_sha256": "e7e3eca4c5c0129711ca442b88a8e20fea0211ca9a3ad2fdfb5dfa70e08b1cd7",
+  "acquisition": {
+    "seed": 202612030524,
+    "shots": 16777216,
+    "joint_99_rate_error": 0.0005863605749918009,
+    "joint_99_difference_error": 0.0011727211499836018,
+    "counts_sha256": "5dc62d1bb1c3a9831897e8873e85f3ce7208ad87293d9445fb2e90b426f2c02b"
+  },
+  "short_live_circuit_transmission": {
+    "gateways": 6,
+    "dynamics": "Simultaneous blank exchange on the 18-port circuit",
+    "colour_stock_origin_ports": [
+      [
+        1431127786,
+        8
+      ],
+      [
+        1431127786,
+        1
+      ],
+      [
+        1431127786,
+        0
+      ]
+    ],
+    "singlet_receiver_ports": [
+      [
+        1431127802,
+        10
+      ],
+      [
+        1431127802,
+        2
+      ],
+      [
+        1431127802,
+        3
+      ]
+    ],
+    "signed_word_columns": 4896,
+    "intertwiner_mismatches": 0,
+    "comparisons": [
+      {
+        "exposure": 9,
+        "singlet_receipt": 0.004515409469604492,
+        "independent_orbital_receipt": 0.004526422889295126,
+        "certified_probability_comparison_error": 0.0018239631964205812,
+        "singlet_amplitude_seen": [
+          -0.06463396549224854,
+          0.019485116004943848
+        ],
+        "orbital_amplitude_seen": [
+          -0.06434548445922589,
+          0.019648957198860322
+        ],
+        "certified_complex_amplitude_comparison_error": 0.010300962090826406,
+        "exact_model_probability": 0.0045475708743823165
+      },
+      {
+        "exposure": 12,
+        "singlet_receipt": 0.02770233154296875,
+        "independent_orbital_receipt": 0.027660769245277706,
+        "certified_probability_comparison_error": 0.0035358072129400768,
+        "singlet_amplitude_seen": [
+          0.16468310356140137,
+          0.021446585655212402
+        ],
+        "orbital_amplitude_seen": [
+          0.16495059169323023,
+          0.021261974163537794
+        ],
+        "certified_complex_amplitude_comparison_error": 0.010300962090826406,
+        "exact_model_probability": 0.02767692902661045
+      },
+      {
+        "exposure": 15,
+        "singlet_receipt": 0.006685793399810791,
+        "independent_orbital_receipt": 0.00664709798762293,
+        "certified_probability_comparison_error": 0.0020702919852353782,
+        "singlet_amplitude_seen": [
+          0.06953442096710205,
+          0.04290199279785156
+        ],
+        "orbital_amplitude_seen": [
+          0.06939858711861943,
+          0.04278941567212992
+        ],
+        "certified_complex_amplitude_comparison_error": 0.010300962090826406,
+        "exact_model_probability": 0.006659374363530259
+      }
+    ]
+  },
+  "order_benchmark": {
+    "loop_A_length": 18,
+    "loop_B_length": 24,
+    "unit_swap_contacts_in_each_word": 84,
+    "duration_per_swap": "pi exposure",
+    "words": {
+      "cancelled": [
+        "A",
+        "a",
+        "B",
+        "b"
+      ],
+      "commutator": [
+        "A",
+        "B",
+        "a",
+        "b"
+      ]
+    },
+    "routes": {
+      "A": [
+        [
+          1431127786,
+          8
+        ],
+        [
+          1431127786,
+          1
+        ],
+        [
+          1431127786,
+          0
+        ],
+        [
+          1431127797,
+          3
+        ],
+        [
+          1431127797,
+          8
+        ],
+        [
+          1431127797,
+          1
+        ],
+        [
+          1431127805,
+          2
+        ],
+        [
+          1431127805,
+          3
+        ],
+        [
+          1431127805,
+          8
+        ],
+        [
+          1431127802,
+          10
+        ],
+        [
+          1431127802,
+          2
+        ],
+        [
+          1431127802,
+          3
+        ],
+        [
+          1431127781,
+          0
+        ],
+        [
+          1431127781,
+          10
+        ],
+        [
+          1431127781,
+          2
+        ],
+        [
+          1431127789,
+          1
+        ],
+        [
+          1431127789,
+          0
+        ],
+        [
+          1431127789,
+          10
+        ]
+      ],
+      "B": [
+        [
+          1431127786,
+          8
+        ],
+        [
+          1431127786,
+          1
+        ],
+        [
+          1431127786,
+          5
+        ],
+        [
+          1431127786,
+          0
+        ],
+        [
+          1431127797,
+          3
+        ],
+        [
+          1431127797,
+          4
+        ],
+        [
+          1431127797,
+          5
+        ],
+        [
+          1431127797,
+          1
+        ],
+        [
+          1431127805,
+          2
+        ],
+        [
+          1431127805,
+          3
+        ],
+        [
+          1431127805,
+          6
+        ],
+        [
+          1431127805,
+          8
+        ],
+        [
+          1431127802,
+          10
+        ],
+        [
+          1431127802,
+          2
+        ],
+        [
+          1431127802,
+          4
+        ],
+        [
+          1431127802,
+          3
+        ],
+        [
+          1431127781,
+          0
+        ],
+        [
+          1431127781,
+          5
+        ],
+        [
+          1431127781,
+          4
+        ],
+        [
+          1431127781,
+          2
+        ],
+        [
+          1431127789,
+          1
+        ],
+        [
+          1431127789,
+          0
+        ],
+        [
+          1431127789,
+          7
+        ],
+        [
+          1431127789,
+          10
+        ]
+      ]
+    },
+    "probe_link_locations": {
+      "A": [
+        [
+          1431127797,
+          3
+        ],
+        [
+          1431127797,
+          8
+        ]
+      ],
+      "B": [
+        [
+          1431127797,
+          3
+        ],
+        [
+          1431127797,
+          4
+        ]
+      ]
+    },
+    "native_triangles_at_station": 1431127797,
+    "native_triangle_sites_flying_first": {
+      "A": [
+        8,
+        6,
+        7
+      ],
+      "B": [
+        4,
+        2,
+        11
+      ]
+    },
+    "native_triangle_exposure_forward": "pi/32",
+    "native_triangle_exposure_inverse": "3*pi/32",
+    "native_triangle_positive_control": {
+      "positive_quadrature_counts_bright_and_dark": [
+        16777216,
+        8386285
+      ],
+      "probabilities": {
+        "bright": 1.0,
+        "dark": 0.5
+      }
+    },
+    "supplied_colour_link_matrices": {
+      "supplied_commuting_twists": [
+        [
+          [
+            "I",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-I",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "-I",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "I",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "supplied_noncommuting_twists": [
+        [
+          [
+            "I",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-I",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "supplied_centre_only_commutator": [
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2 + sqrt(3)*I/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1/2 - sqrt(3)*I/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      ]
+    },
+    "scattering_records": {
+      "1431127786": {
+        "return_port": 8,
+        "singlet_spectator_ports": [
+          2,
+          3
+        ],
+        "comparison": {
+          "blank_swap": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": 0.0
+          },
+          "native_written": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": 0.0
+          },
+          "supplied_commuting_twists": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": 0.0
+          },
+          "supplied_noncommuting_twists": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 1863903,
+              "other_returns": 14913313,
+              "expected_singlet_return": "1/9",
+              "prediction_trace_over_three": "-1/3",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": -0.8889027237892151
+          },
+          "supplied_centre_only_commutator": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "-1/2 - sqrt(3)*I/2",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": 0.0
+          }
+        }
+      },
+      "1431127802": {
+        "return_port": 10,
+        "singlet_spectator_ports": [
+          0,
+          1
+        ],
+        "comparison": {
+          "blank_swap": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": 0.0
+          },
+          "native_written": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": 0.0
+          },
+          "supplied_commuting_twists": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": 0.0
+          },
+          "supplied_noncommuting_twists": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 1862022,
+              "other_returns": 14915194,
+              "expected_singlet_return": "1/9",
+              "prediction_trace_over_three": "-1/3",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": -0.8890148401260376
+          },
+          "supplied_centre_only_commutator": {
+            "cancelled": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "1",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator": {
+              "singlet_returns": 16777216,
+              "other_returns": 0,
+              "expected_singlet_return": "1",
+              "prediction_trace_over_three": "-1/2 - sqrt(3)*I/2",
+              "independent_chart_transform_error_upper_bound": 2e-13
+            },
+            "commutator_minus_cancelled": 0.0
+          }
+        }
+      }
+    },
+    "native_independent_colour_field_detected": false
+  }
+}

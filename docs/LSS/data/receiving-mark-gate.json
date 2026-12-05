@@ -1,0 +1,711 @@
+{
+  "schema": "ldc.receiving-mark-gate.v1",
+  "gate": {
+    "source_seam": [
+      0,
+      4
+    ],
+    "ordered_material_route": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "preparation": "One stock and a parked separately prepared signed mark (+2, -2 or blank). Fresh far owners read local ports and mark before joining the source log.",
+    "quiet_interval": "No commanded memory write, relay or journal feed; only the tested contact generators. Joint stock and signed mark must be read.",
+    "finite_implication": "A reducing blank projector on each fresh edge stays reducing under all other edge terms, which act trivially on that memory. Holds for any dwell and order in the tested free contact model."
+  },
+  "reciprocal_seam_v3": {
+    "exact_free_contact": {
+      "blank_columns": 49,
+      "written_rows": 490,
+      "blank_to_written_nonzero_entries": 0,
+      "balanced_dwell_exchanges_all_endpoint_stock_levels": true
+    },
+    "matched_arms": {
+      "plus": {
+        "receiver": {
+          "material_ports": [
+            0,
+            1
+          ],
+          "stock_arrival": true,
+          "both_owners_written": false,
+          "owner_contrasts": null
+        },
+        "joined_later": {
+          "launched_owner_contrast": 2,
+          "source_owner_contrast_after": 2,
+          "remote_material_and_same_signed_mark": false
+        }
+      },
+      "minus": {
+        "receiver": {
+          "material_ports": [
+            0,
+            1
+          ],
+          "stock_arrival": true,
+          "both_owners_written": false,
+          "owner_contrasts": null
+        },
+        "joined_later": {
+          "launched_owner_contrast": -2,
+          "source_owner_contrast_after": -2,
+          "remote_material_and_same_signed_mark": false
+        }
+      },
+      "blank": {
+        "receiver": {
+          "material_ports": [
+            0,
+            1
+          ],
+          "stock_arrival": true,
+          "both_owners_written": false,
+          "owner_contrasts": null
+        },
+        "joined_later": {
+          "launched_owner_contrast": null,
+          "source_owner_contrast_after": null,
+          "remote_material_and_same_signed_mark": false
+        }
+      }
+    },
+    "v3_remote_journal_forwarding_foil": {
+      "owner": 3,
+      "initial_load": 0,
+      "productive_updates": 4,
+      "seal_version": 5,
+      "versions": [
+        {
+          "version": 1,
+          "deliveries": [
+            {
+              "port_slot": 0,
+              "supplier": 2,
+              "supplier_version": 0,
+              "readings": [
+                [
+                  2,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "version": 2,
+          "deliveries": [
+            {
+              "port_slot": 0,
+              "supplier": 2,
+              "supplier_version": 1,
+              "readings": [
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "version": 3,
+          "deliveries": [
+            {
+              "port_slot": 0,
+              "supplier": 2,
+              "supplier_version": 2,
+              "readings": [
+                [
+                  0,
+                  2
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "version": 4,
+          "deliveries": [
+            {
+              "port_slot": 0,
+              "supplier": 2,
+              "supplier_version": 3,
+              "readings": [
+                [
+                  4,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "level_202": {
+      "previous_receipt_sha256": "c19622d5aaeca779712c56f7181ba513408fb69e0d540eb9cd0aca4e3e66dad9",
+      "footprint": 4293383343,
+      "native_crossing_with_blank_collars": {
+        "original_collar_before_and_after": [
+          [
+            2,
+            -2
+          ],
+          [
+            2,
+            -2
+          ]
+        ],
+        "stock_path": [
+          [
+            1431127786,
+            0
+          ],
+          [
+            1431127786,
+            1
+          ],
+          [
+            1431127786,
+            8
+          ],
+          [
+            1431127789,
+            10
+          ],
+          [
+            1431127789,
+            2
+          ],
+          [
+            1431127789,
+            3
+          ],
+          [
+            1431127791,
+            0
+          ],
+          [
+            1431127791,
+            1
+          ],
+          [
+            1431127791,
+            8
+          ],
+          [
+            1431127788,
+            10
+          ],
+          [
+            1431127788,
+            0
+          ],
+          [
+            1431127788,
+            1
+          ],
+          [
+            1431127782,
+            2
+          ],
+          [
+            1431127782,
+            10
+          ],
+          [
+            1431127782,
+            0
+          ],
+          [
+            1431127783,
+            3
+          ],
+          [
+            1431127783,
+            2
+          ],
+          [
+            1431127783,
+            10
+          ],
+          [
+            1431127781,
+            8
+          ],
+          [
+            1431127781,
+            1
+          ],
+          [
+            1431127781,
+            0
+          ],
+          [
+            1431127802,
+            3
+          ],
+          [
+            1431127802,
+            8
+          ],
+          [
+            1431127802,
+            1
+          ]
+        ],
+        "paired_load_receipts": [
+          {
+            "owners_and_ports": [
+              [
+                1431127786,
+                8
+              ],
+              [
+                1431127789,
+                10
+              ]
+            ],
+            "before_load": [
+              1,
+              0
+            ],
+            "after_load": [
+              0,
+              1
+            ],
+            "historical_commit_at_this_blank_contact": [
+              0,
+              0
+            ]
+          },
+          {
+            "owners_and_ports": [
+              [
+                1431127789,
+                3
+              ],
+              [
+                1431127791,
+                0
+              ]
+            ],
+            "before_load": [
+              1,
+              0
+            ],
+            "after_load": [
+              0,
+              1
+            ],
+            "historical_commit_at_this_blank_contact": [
+              0,
+              0
+            ]
+          },
+          {
+            "owners_and_ports": [
+              [
+                1431127791,
+                8
+              ],
+              [
+                1431127788,
+                10
+              ]
+            ],
+            "before_load": [
+              1,
+              0
+            ],
+            "after_load": [
+              0,
+              1
+            ],
+            "historical_commit_at_this_blank_contact": [
+              0,
+              0
+            ]
+          },
+          {
+            "owners_and_ports": [
+              [
+                1431127788,
+                1
+              ],
+              [
+                1431127782,
+                2
+              ]
+            ],
+            "before_load": [
+              1,
+              0
+            ],
+            "after_load": [
+              0,
+              1
+            ],
+            "historical_commit_at_this_blank_contact": [
+              0,
+              0
+            ]
+          },
+          {
+            "owners_and_ports": [
+              [
+                1431127782,
+                0
+              ],
+              [
+                1431127783,
+                3
+              ]
+            ],
+            "before_load": [
+              1,
+              0
+            ],
+            "after_load": [
+              0,
+              1
+            ],
+            "historical_commit_at_this_blank_contact": [
+              0,
+              0
+            ]
+          },
+          {
+            "owners_and_ports": [
+              [
+                1431127783,
+                10
+              ],
+              [
+                1431127781,
+                8
+              ]
+            ],
+            "before_load": [
+              1,
+              0
+            ],
+            "after_load": [
+              0,
+              1
+            ],
+            "historical_commit_at_this_blank_contact": [
+              0,
+              0
+            ]
+          },
+          {
+            "owners_and_ports": [
+              [
+                1431127781,
+                0
+              ],
+              [
+                1431127802,
+                3
+              ]
+            ],
+            "before_load": [
+              1,
+              0
+            ],
+            "after_load": [
+              0,
+              1
+            ],
+            "historical_commit_at_this_blank_contact": [
+              0,
+              0
+            ]
+          }
+        ],
+        "remote_owner_collar_receipt": [
+          0,
+          0
+        ]
+      },
+      "supplied_unwrite_and_rewrite_retains_either_sign": [
+        [
+          2,
+          -2
+        ],
+        [
+          -2,
+          2
+        ]
+      ]
+    }
+  },
+  "interval_echo": {
+    "registered_name": "interval_echo",
+    "exact_free_contact": {
+      "blank_columns": 9,
+      "written_rows": 90,
+      "blank_to_written_nonzero_entries": 0,
+      "balanced_dwell_exchanges_all_endpoint_stock_levels": true
+    },
+    "matched_arms": {
+      "plus": {
+        "receiver": {
+          "material_ports": [
+            0,
+            1
+          ],
+          "stock_arrival": true,
+          "both_owners_written": false,
+          "owner_contrasts": null
+        },
+        "joined_later": {
+          "launched_owner_contrast": 2,
+          "source_owner_contrast_after": 2,
+          "remote_material_and_same_signed_mark": false
+        }
+      },
+      "minus": {
+        "receiver": {
+          "material_ports": [
+            0,
+            1
+          ],
+          "stock_arrival": true,
+          "both_owners_written": false,
+          "owner_contrasts": null
+        },
+        "joined_later": {
+          "launched_owner_contrast": -2,
+          "source_owner_contrast_after": -2,
+          "remote_material_and_same_signed_mark": false
+        }
+      },
+      "blank": {
+        "receiver": {
+          "material_ports": [
+            0,
+            1
+          ],
+          "stock_arrival": true,
+          "both_owners_written": false,
+          "owner_contrasts": null
+        },
+        "joined_later": {
+          "launched_owner_contrast": null,
+          "source_owner_contrast_after": null,
+          "remote_material_and_same_signed_mark": false
+        }
+      }
+    },
+    "fresh_local_write_foil_applies_to_all_three_launches": [
+      {
+        "coin": 0,
+        "owner_contrasts": [
+          -1,
+          1
+        ],
+        "after_loads": [
+          0,
+          1
+        ],
+        "weight": "1/2"
+      },
+      {
+        "coin": 1,
+        "owner_contrasts": [
+          -1,
+          1
+        ],
+        "after_loads": [
+          1,
+          0
+        ],
+        "weight": "1/2"
+      }
+    ]
+  },
+  "supplied_reversible_mark_relay_controls": {
+    "relay_plus": {
+      "receiver": {
+        "material_ports": [
+          0,
+          1
+        ],
+        "stock_arrival": true,
+        "both_owners_written": true,
+        "owner_contrasts": [
+          2,
+          -2
+        ]
+      },
+      "joined_later": {
+        "launched_owner_contrast": 2,
+        "source_owner_contrast_after": null,
+        "remote_material_and_same_signed_mark": true
+      }
+    },
+    "relay_minus": {
+      "receiver": {
+        "material_ports": [
+          0,
+          1
+        ],
+        "stock_arrival": true,
+        "both_owners_written": true,
+        "owner_contrasts": [
+          -2,
+          2
+        ]
+      },
+      "joined_later": {
+        "launched_owner_contrast": -2,
+        "source_owner_contrast_after": null,
+        "remote_material_and_same_signed_mark": true
+      }
+    },
+    "mark_only": {
+      "receiver": {
+        "material_ports": [
+          0,
+          0
+        ],
+        "stock_arrival": false,
+        "both_owners_written": true,
+        "owner_contrasts": [
+          2,
+          -2
+        ]
+      },
+      "joined_later": {
+        "launched_owner_contrast": 2,
+        "source_owner_contrast_after": null,
+        "remote_material_and_same_signed_mark": false
+      }
+    },
+    "blocked_native": {
+      "receiver": {
+        "material_ports": [
+          0,
+          0
+        ],
+        "stock_arrival": false,
+        "both_owners_written": false,
+        "owner_contrasts": null
+      },
+      "joined_later": {
+        "launched_owner_contrast": 2,
+        "source_owner_contrast_after": 2,
+        "remote_material_and_same_signed_mark": false
+      }
+    }
+  },
+  "steps": {
+    "receiving-mark-gate": {
+      "center": 1431127786,
+      "status": "Both tested free contact mechanisms fail the mark gate",
+      "scope": "Level 202 shows the Reciprocal Seam record holders only. Interval Echo uses a separate exact contact bench.",
+      "frames": [
+        {
+          "title": "Seal the source record",
+          "phase": "Book",
+          "caption": "Prepare the same stock with either sign on the source collar, or with none. The receiver does not get the source label.",
+          "activeOffsets": [
+            1431127786
+          ],
+          "rows": [
+            {
+              "label": "Held far meter",
+              "value": "Local stock and two owner readings"
+            },
+            {
+              "label": "Forwarded source entries",
+              "value": "Not admitted"
+            }
+          ]
+        },
+        {
+          "title": "Read at the receiving seam",
+          "phase": "Read",
+          "caption": "The prepared quiet route lands the stock. The two far owners have no newly written collar.",
+          "activeOffsets": [
+            1431127802,
+            1431127803
+          ],
+          "rows": [
+            {
+              "label": "Stock",
+              "value": "Arrived"
+            },
+            {
+              "label": "Both far owners",
+              "value": "Blank"
+            },
+            {
+              "label": "Source label",
+              "value": "Still sealed"
+            }
+          ]
+        },
+        {
+          "title": "Join independently booked records",
+          "phase": "Compare",
+          "caption": "The Level 202 route gives seven quiet crossings. On the matched bench all three source preparations give the same far receipts.",
+          "activeOffsets": [
+            1431127786,
+            1431127802,
+            1431127803
+          ],
+          "rows": [
+            {
+              "label": "Original Level 202 collar",
+              "value": "+2, \u22122 at the original site before and after"
+            },
+            {
+              "label": "Both laws",
+              "value": "Plus, minus and blank launch each give stock with blank far mark"
+            },
+            {
+              "label": "Finite obstruction",
+              "value": "49 Reciprocal Seam and 9 Interval Echo blank input columns cannot write a collar in free flight"
+            }
+          ]
+        },
+        {
+          "title": "Check that the detector can pass",
+          "phase": "Control",
+          "caption": "A supplied relay moves either mark. A mark alone does not give a joint event. Interval Echo\u2019s commanded fresh write gives the same signed receipt in every source arm.",
+          "activeOffsets": [
+            1431127802,
+            1431127803
+          ],
+          "rows": [
+            {
+              "label": "Relayed + / \u2212",
+              "value": "Opposite signed far receipts, with stock"
+            },
+            {
+              "label": "Local-write foil",
+              "value": "\u22121, +1 in all arms"
+            },
+            {
+              "label": "Interpretation",
+              "value": "The tested source collar is not a mark that rides with the stock"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

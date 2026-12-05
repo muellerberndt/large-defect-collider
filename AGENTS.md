@@ -10,6 +10,10 @@ In OPH the starting facts are each observer’s own records and the comparisons 
 
 Attribute a clock reading to the observer and the events it times. In Level 202 the central receiver is observer 0. Its first home record is time zero for that observer’s history. Use journal versions and service ranks to report order. Convert them to elapsed time where a named calibrated clock supports the conversion.
 
+## Current data and player
+
+Use the electric release `20261203-electric-seams-v1`. Open the catalogue, select the radius 2,582, 3,000 or 7,904 cut, and open the recorded formation in 3D. Match both ends of each seam by native address and retain the run and manifest digest with the finding. Serve `docs/` locally using the README command. Use the range reader for a few rows and the My Passport archive for full data. [Local player](README.md) · [Public catalogue](https://ldc.floatingpragma.ai/catalogue.html) · [Simulation data guide](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/RUNS.md#local-data-and-collider)
+
 Before excluding a particle assignment, cross-check the detector against a known signal and audit the calculation independently. State its sensitivity on the tested preparation. Keep candidates that would give the same records.
 
 Translate benchmark descriptions of a global configuration into the local readings and comparisons that establish the specified physical effect. When an expected reading is missing, check the OPH papers and theorem hypotheses, native geometry and repair, release and slice, simulator, analysis method, preparation, apparatus and detector. For a corrected setup, show which observer comparison changed and rerun its controls.
