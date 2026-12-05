@@ -266,6 +266,9 @@ for(const [name,expected] of Object.entries(outcomes)){
     const rows=Object.entries(margins[rule]).sort((a,b)=>a[0]-b[0]).map(([,row])=>row);
     for(const row of rows)assert.ok(row.largest_margin>=0&&Math.abs(row.largest_margin-row.dual_bound)<1e-6);
     for(let i=1;i<rows.length;i++)assert.ok(rows[i].largest_margin<rows[i-1].largest_margin&&rows[i].records>=rows[i-1].records);
+    // At version 10 the margin is zero to within the solver's tolerance.
+    assert.deepEqual([margins[rule][10].largest_margin,margins[rule][10].records],[0,127]);
+    assert.ok(Math.abs(margins[rule][10].solver_value)<1e-7&&Math.abs(margins[rule][10].solver_dual_bound)<1e-7);
     const chart=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/chart-'+rule+'-9.json',import.meta.url))).charts[0];
     assert.equal(chart.search.largest_margin,margins[rule][9].largest_margin);
   }

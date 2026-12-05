@@ -1,22 +1,43 @@
 # Large Defect Collider
 
-Large Defect Collider is a Pragma Research simulator for finite experiments on OPH holographic screens. The browser and the native runner execute the same Rust simulation rules. [Open the collider](https://ldc.floatingpragma.ai/)
+Large Defect Collider is a Pragma Research simulator for finite experiments on OPH holographic screens. It replays what named observers on the screen record, compare and agree on. The browser and the native runner execute the same Rust simulation rules. [Open the collider](https://ldc.floatingpragma.ai/) · [Release notes](CHANGELOG.md)
 
-The [feature and evidence guide](FEATURES.md) maps the browser pages, headless instruments, data exports and verification commands to the records they use.
+The [feature and evidence guide](FEATURES.md) maps the browser pages, headless instruments, data exports and verification commands to the records they use. The [engine reference](ENGINE.md) states the implemented operations, units and checks. The [research rules](AGENTS.md) state how a result is worded.
 
-The player puts a rotatable cut of the native repair network next to the selected observer’s spherical readout. Drag to orbit, scroll or pinch to zoom, and shift-drag to pan. Use the acquisition clock to step through a study or open the observer’s records. [Player](docs/index.html) · [Experimental journal](docs/journal.html)
+## The player
+
+The player puts a rotatable cut of the native repair network next to the selected observer’s readout. Every entry replays in these two panes: the screen substrate on the left and the observer’s view on the right. Choose a replay in the finder or in the grouped list under the player. Drag to orbit, scroll or pinch to zoom, and shift-drag to pan. Use the acquisition clock to step through a replay or open its record. [Player](docs/index.html) · [Experimental journal](docs/journal.html)
+
+| Group | Replays |
+| --- | --- |
+| Settled records | The first records that reach observer 0 on Level 202, its certified journal through version 3,000, and the reciprocal repairs of the gateways in the cut. |
+| Recorded experiments | The daughter of a birth in the Level 202 archive, the matter-wave preparation at a birth, and the electric field tag at neutral, vacant and charged receivers. |
+| Detector | The two-path position readout: prepare two modes, read a fresh local pointer and share its bit. |
+| Causal set | The order of an observer’s records: growth by version, two readings of one journal, the joined histories of two observers, a whole settled Level 2 sphere, and saved exact flat charts of 19, 58, 78 and 98 records. |
+
+The causal replays draw every record of every observer as one event. A line joins a record to its owner’s previous record and to each neighbour record that gave it a new report. A second reading links every neighbour record that was read. Select a record to see what lies below and above it. [Causal set engine](ENGINE.md#causal-set-of-an-observers-records) · [Complete spheres](docs/spheres.html)
+
+## The other pages
 
 The excitation catalogue searches each registered Level 202 reporting cut by formation, native station and measurement. The signed run selector preserves the acquisition through the catalogue, face bench and 3D camera. Select a station to inspect its reciprocal wiring. The Standard Model table records the particle candidates and the measurements behind each assignment. [Excitation catalogue](docs/catalogue.html) · [Detailed catalogue](docs/reciprocal-seam-particle-catalogue.html) · [Standard Model table](docs/standard-model.html)
 
+The instruments page holds the interactive benches. The reversible work meter records the weight, separate work receiver, electric field and controller while a tagged charge crosses a registered Level 202 gateway and returns. The browser bench and `node tools/work-meter.mjs` export the same reading format. The page also looks up a stored observer row with its reciprocal receipts and runs a local seam comparison. [Instruments](docs/instruments.html) · [Bench calibration and controls](ENGINE.md#reversible-work-meter)
+
 In the 3D slice builder, select a formation or enter an exact sphere address, grow a connected patch and inspect its material ports. The moving-defect, gas and plasma controls run their own finite comparison protocols. [Slice builder](docs/slices.html) · [Substrate inspection](docs/native-inspection.html) · [Moving defect](docs/propagation.html) · [Ensembles](docs/ensembles.html)
 
-The player also draws the causal set of an observer’s recorded history. Every record of every observer is one event. A line joins a record to its owner’s previous record and to each neighbour record that gave it a new report. A second reading links every neighbour record that was read. Its replays step through observer 0’s versions on Level 202 and on the complete Level 2 sphere, compare two readings of the same journal, join the histories of two observers, place a 19-record interval in two saved flat charts and show saved exact flat charts of 58, 78 and 98 records. A chart with fewer directions is also a chart with more, and the smallest number that fits grows with the interval, so a chart is an auxiliary description and no reading of the dimension of space. Select a record to see what lies below and above it. Search the player for “causal set” to open them. [Player](docs/index.html) · [Complete spheres](docs/spheres.html) · [Causal set engine](ENGINE.md#causal-set-of-an-observers-records)
+The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md) · [Collider research journal](science/JOURNAL.md)
 
-The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md)
+## How to read a result
 
-The reversible work meter records the weight, separate work receiver, electric field and controller while a tagged charge crosses a registered Level 202 gateway and returns. The browser bench and `node tools/work-meter.mjs` export the same reading format. [Work meter](docs/instruments.html#work-meter) · [Bench calibration and controls](ENGINE.md#reversible-work-meter)
-
-[Collider research journal](science/JOURNAL.md)
+- **Records of named observers.** Every reading belongs to the observer, port or register that acquired it. One echosahedron is one native observer. The state of the simulator serves derivation and audit and is no reading.
+- **Order, and no shared clock.** Journal versions, service ranks and replay steps order records. A duration needs a named calibrated clock. A version counts one observer’s own records, and two observers have no common version.
+- **What a cut certifies.** A camera cut certifies an observer through the version at which the first record from outside the cut could arrive. The readers refuse a later version. The replay of first records ends at that version: 8 on the close cut and 82 on the wide cut. The Level 202 run certifies observer 0’s journal through version 3,000 and records no closure.
+- **Four kinds of source.** An archived native acquisition, a native replay, a commissioned apparatus and a reconstruction establish different things. The [feature guide](FEATURES.md#read-a-result-by-its-source) defines each. A booked exchange, a drive, a prepared stock, a clock duty, a chart or a calibration that the experimenter supplies is named with the result, and the result is about that apparatus.
+- **Censuses.** A count over every owner, such as the strict births per owner, is a census of the replay. No single observer holds it.
+- **Charts and dimension.** A flat chart of the journal order gives every observer one common chart time, its version. It is an auxiliary description and measures no range and no clock. A chart with fewer directions is also a chart with more, so descriptions with two, three or nine directions of space are charts of the same records where a chart exists. The smallest number that fits grows with the interval and is no reading of the dimension of space. For observer 0 on Level 202 exact charts exist through version 9, and at version 10 the largest margin of any chart is zero to within 10⁻⁸. The Myrheim–Meyer number describes the journal order, whose records are stored on the two-dimensional screen. The holographic description with three directions of space rests on what observers measure with clocks, ranges and signals.
+- **Particle names are leads.** The Standard Model table scores how many of five questions a lead answers on a named preparation. The points order the next measurements and estimate no probability.
+- **Detector draws.** The two-mode detector draws each trial from its seed and trial number alone. Two settings with the same click probability return identical records under one seed.
+- **The journal.** An entry logs one experiment of the research programme with its preparation and its supplied parts. The linked package holds the full scope.
 
 ## Run locally
 
@@ -27,20 +48,35 @@ git clone https://github.com/muellerberndt/large-defect-collider.git
 cd large-defect-collider
 ~~~
 
-With Cargo, Rust’s wasm32-unknown-unknown target, Node.js and Python 3 installed, run from the checkout root.
+With Cargo, Rust’s wasm32-unknown-unknown target, Node.js 22 or newer and Python 3 installed, run from the checkout root.
 
 ~~~sh
 ./build.sh
-node verify.mjs target/lss.wasm docs/LSS/data/propagation-patches.json docs/LSS/data/collision-laws.json
-node tools/verify-slices.mjs
-node tools/verify-electric.mjs
-node tools/verify-electric-archive.mjs
+node tools/test.mjs
 python3 -m http.server 8080 --directory docs
 ~~~
 
 Open `http://localhost:8080/` in a browser. The local player uses the checked-in browser module. The build writes the native runner and a separate WASM module under `target/`. The seam simulator accepts two material stocks, a comparison operation and an initial outward flux. The settled observer reader requests the named release over HTTPS. On a Level 202 slice choose a stored row index. Each row reports its core membership, signed gateway flux changes, reciprocal peer slots, booked exchange and return where available. The Atlas API supports a lookup by full native address. [User interface](docs/index.html) · [Simulation data and API](https://floatingpragma.ai/experiments/lss202-data.html)
 
 Once the toolchain and checkout are in place, generated preparations and the experiments that use bundled fixtures run offline. For an experiment that needs a signed archive product, download that product beforehand and point the corresponding reader at the local assets. [Offline readers and data requirements](FEATURES.md)
+
+## Test
+
+One command runs every check and prints one line per check. A check whose tool is missing is reported as skipped with the reason.
+
+~~~sh
+node tools/test.mjs             # offline: build, engine tests, parity, receipts, readers, replays, links, documented commands
+node tools/test.mjs --deep      # adds the Level 8 and Level 10 spheres and the Level 202 region of 14 million owners
+node tools/test.mjs --online    # adds the checks that read the published release archive
+node tools/test.mjs --browser   # adds a headless browser run over every page and every replay
+node tools/test.mjs --all
+~~~
+
+The deep tier takes several minutes and about 8 GB of memory. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy. The largest-margin example needs NumPy, SciPy and scs. The source comparison needs the research checkout beside this one.
+
+The checks compare the browser module with the native runner step by step, the shipped module with its [receipt](docs/LSS/engine/module.json), the native terms with the pinned research law, the settlement replay with the archived records, the causal set engine with the research receipts, and every shipped camera with the relations that the release producer writes. Altered packets, altered archive rows and altered engine rules must be refused. [What each check covers](ENGINE.md#audits)
+
+## Headless tools
 
 The CLI takes the operation, the two stock labels and an optional initial flux in integer thirds of e. Each output line is a native material term with its signed amplitude, collar, and both electric readings. The browser field supports arbitrary rational starting values and exact reversible circulation on registered faces. Use the Python environment of the research checkout for the independent source comparison.
 
@@ -49,7 +85,7 @@ The CLI takes the operation, the two stock labels and an optional initial flux i
 python3 -B tools/check-rer.py ../reverse-engineering-reality
 ~~~
 
-The causal set reader runs headless and prints one JSON document. It rebuilds the enrolled gateways of a complete sphere of level 1 to 13, or of any slice of the Level 202 chart, from the registered seed, so it needs no archive. `--help` lists the commands and options.
+The causal set reader runs headless and prints one JSON document. It rebuilds the enrolled gateways of a complete sphere of level 1 to 13, or of any slice of the Level 202 chart, from the registered seed, so it needs no archive. Every reader lists its commands and options with `--help`.
 
 ~~~sh
 node tools/causal-set.mjs --help
@@ -58,12 +94,11 @@ node tools/causal-set.mjs check --level 1 --observers 0,16,3,4 --tip 11
 node tools/causal-set.mjs canonical --level 2
 node tools/causal-set.mjs chart --level 202 --tip 7 --output chart.json
 python3 science/causal_charts/largest_margin.py chart.json --output widest.json
-node tools/verify-causal-set.mjs
-node tools/verify-causal-tools.mjs
 node tools/settle.mjs --level 8
-node tools/verify-settlement.mjs
 node tools/sphere-study.mjs --levels 1-6 --output study.json
-node tools/verify-sphere-study.mjs
+node tools/work-meter.mjs
+node tools/observe.mjs --prep plus --reader local --trials 8
+node tools/slice.mjs --help
 ~~~
 
 The full Level 202 catalogue wiring test checks every stored gateway against the native triangle subdivision and the facing observer’s copy. Run it with NumPy installed.
@@ -71,3 +106,17 @@ The full Level 202 catalogue wiring test checks every stored gateway against the
 ```sh
 python3 tools/verify-level202-wiring.py
 ```
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `src/` | The Rust engine: parity and ensemble comparison protocols, the electric kernel, the detector, the native CLI and the WebAssembly interface. |
+| `docs/` | The site as served: pages, the browser modules in `docs/LSS/`, the compiled module with its receipt in `docs/LSS/engine/`, and the shipped data in `docs/LSS/data/`. |
+| `tools/` | Headless readers, the test command and the verification scripts. |
+| `science/` | The research journal, the electric catalogue with its ranking, and the chart method. |
+| `fixtures/` | Bundled preparations for offline runs. |
+
+## Version
+
+This is version 1.0.0. It reads the electric release `20261203-electric-seams-v1` of the Reciprocal Seam law. The [release notes](CHANGELOG.md) list what the version ships and what it leaves out.

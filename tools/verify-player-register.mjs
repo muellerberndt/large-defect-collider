@@ -56,4 +56,15 @@ assert.match(page,/id="experiment-index"/);
   // Nine tagged stations report inside the certified journal.
   assert.equal(far.native.reduce((n,f)=>n+(f.reading.match(/The tagged /g)?.length??0),0),9);
 }
+// One version number: the package, the engine crate, the page, the README and the release notes.
+{
+  const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url))).version,text=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
+  assert.match(version,/^\d+\.\d+\.\d+$/);
+  assert.ok(text('Cargo.toml').includes('version = "'+version+'"'));
+  assert.ok(page.includes('Large Defect Collider '+version+' ·'));
+  assert.ok(text('README.md').includes('This is version '+version+'.'));
+  assert.ok(text('CHANGELOG.md').includes('\n## '+version+'\n'));
+  const release=(await import('../docs/LSS/electric-archive.js')).release;
+  for(const name of ['README.md','CHANGELOG.md','docs/index.html'])assert.ok(text(name).includes(release),name+' names another release');
+}
 console.log('Verified the player register: '+entries.length+' entries in '+groups.length+' groups, '+Object.keys(pages).length+' earlier page links, and the journal replay of observer 0.');

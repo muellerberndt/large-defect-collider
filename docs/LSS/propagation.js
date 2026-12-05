@@ -148,7 +148,10 @@ function render() {
   el('phase').value=step;el('phase-name').textContent=step+' / '+engines.active.stepCount;
   el('back-step').disabled=step===0;el('forward-step').disabled=step===engines.active.stepCount;
   const isArrival=activeProtocol==='travel'&&arm==='move'&&step===arrivalStep;
-  el('phase-note').textContent=isArrival?'Arrival at the destination. Both readers of its fixed enclosure distinguish the moving protocol from the held control.':eventNotes[prep.event];
+  // The note states what the two readers of the selected enclosure give for the two arms.
+  const distinct=moveRead.cut!==heldRead.cut;
+  el('phase-note').textContent=isArrival?'Arrival at the destination. On the selected enclosure the boundary reader and the enclosed reader '+
+    (distinct?'distinguish the moving protocol from the held control.':'read the same parity for the moving protocol and the held control. Survey the destination to tell them apart.'):eventNotes[prep.event];
   const state=el('state-reading');state.replaceChildren();
   addField(state,'Source partner',part.center+' · '+(prep.odd.has(part.center)?'odd':'even'));
   const others=[...prep.odd].filter(n=>n!==part.center);

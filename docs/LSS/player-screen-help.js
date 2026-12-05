@@ -10,6 +10,7 @@ export function screenSummary(scene,frame) {
   if(frame?.taggedExcitation)return layout+' A follows the tagged half through verified readings. P marks the original partner who supplies the comparison.';
   const tags=frame?.observerTags??[];
   if(tags.some(t=>t.label==='N'))return layout+' N and F mark the two window detectors. Pulses show the stations involved in each step of reading and forwarding their signals.';
+  if(tags.some(t=>t.role==='receiver'))return layout+' R₁ and R₂ mark the two receiving observers. The experiment compares the electric reading at their seam across the three preparations. It measures no range.';
   if(tags.some(t=>t.label==='A'))return layout+' A marks the prepared emitter. The active stations collect or forward the observations used to estimate its position.';
   if(frame?.events?.some(e=>e.service==='probe'))return layout+' The dashed lanes are the two available probe arms. An arrival at the detector supplies the recorded output.';
   if(frame?.events?.some(e=>e.service==='journal'))return layout+' A solid arrow shows a named report being copied across one gateway. Its direction points from the sending station to the receiving station.';
@@ -24,6 +25,7 @@ export function tagReading(tag,frame){
   if(tagged && tag.label==='A')return 'A marks observer '+id+', the '+tagged.holderRole+'. '+(tagged.stage==='delivery'?'The terminal inbox records the booked handoff.':'The tagged half is traced from this forming seam.');
   if(tag.label==='A₁'||tag.label==='A₂')return tag.label+' marks observer '+id+', one of the two original homes of the selected repair. Later contacts are compared at these same addresses.';
   if(tag.label==='N'||tag.label==='F')return tag.label+' marks the '+(tag.label==='N'?'near':'far')+' detector at observer '+id+'. The same color marks its calibrated window in the volume. Observer 0 learns the outcome when the report arrives.';
+  if(tag.role==='receiver')return tag.label+' marks receiving observer '+id+'. Its seam reading is compared across the three preparations. The experiment measures no range.';
   if(tag.label==='A')return 'A marks the prepared emitter at observer '+id+'. When the detector records support a fit, A also marks its measured range in the volume.';
   return tag.label+' identifies the recorded observer at '+id+'.';
 }

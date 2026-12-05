@@ -202,7 +202,7 @@ function studyFrames(e,stages){
     if(e.archive||e.evidence)return {label:s.title,reading:s.rows[0].join(' · '),activeOffsets:s.activeOffsets??[],events:s.events??[]};
     const holders=index===0?[...birth,...receiver]:receiver;
     return {label:s.title,reading:s.rows[0].join(' · '),
-      activeOffsets:holders,events:[],observerTags:holders.length===2?holders.map((offset,i)=>({offset,key:i?'B':'A',label:i?'B':'A'})):[]};
+      activeOffsets:holders,events:[],observerTags:holders.length===2?holders.map((offset,i)=>({offset,key:i?'B':'A',label:i?'R₂':'R₁',role:'receiver'})):[]};
   });
 }
 async function open(e){

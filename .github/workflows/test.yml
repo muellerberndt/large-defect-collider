@@ -1,0 +1,25 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rust with the browser target
+        run: rustup target add wasm32-unknown-unknown
+      - name: Python packages for the wiring check, the chart method and the browser run
+        run: |
+          python3 -m pip install numpy scipy scs playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Every offline check and the headless browser run
+        run: node tools/test.mjs --browser
