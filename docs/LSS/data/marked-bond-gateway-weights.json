@@ -1,0 +1,2599 @@
+{
+  "scope": "Commissioned single-excitation exchange on the archived electric camera. Hold the source, port map and detector fixed while changing positive gateway weights.",
+  "release": "20261203-electric-seams-v1",
+  "run": "level202-r3000",
+  "camera_sha256": "a67a90ed7d4227d971831e03d131a54004b0491b4382afc355f1177881fae5a4",
+  "manifest_sha256": "4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47",
+  "receiver_controls_sha256": "25550ef29cd353568948f3d77186cb4f4c48a5686799c360732e3667684359a7",
+  "frequency": "(sqrt(5)-1)/2",
+  "exact_mouth_certificates": [
+    {
+      "ports": [
+        0,
+        2,
+        8
+      ],
+      "owners": 5043,
+      "exact_gram_determinant": "sqrt(5)/800 + 1/160"
+    },
+    {
+      "ports": [
+        1,
+        3,
+        10
+      ],
+      "owners": 5167,
+      "exact_gram_determinant": "sqrt(5)/800 + 1/160"
+    }
+  ],
+  "uneven_order": "Edges ordered by source and then destination linear port index within the collar.",
+  "exposures": [
+    0.25,
+    1.0,
+    2.0,
+    8.0
+  ],
+  "sites": [
+    {
+      "source_offset": 1597151117,
+      "partner_offset": 1597151114,
+      "partner_port": 2,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.09178959010017147,
+          "held_lines": [
+            {
+              "observer_offset": 1597151114,
+              "port": 1,
+              "hops": 1,
+              "signed_amplitude": -0.09178959010017147
+            },
+            {
+              "observer_offset": 1597151115,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.018251601013418727
+            },
+            {
+              "observer_offset": 1597151113,
+              "port": 8,
+              "hops": 3,
+              "signed_amplitude": 0.004179801889528515
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.5601557391650287e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311295,
+                  0.07068011817343048
+                ],
+                [
+                  0.07738628232971738,
+                  0.20591519717461265
+                ],
+                [
+                  0.2717221166097679,
+                  0.11684521306942178
+                ],
+                [
+                  0.35642952861432453,
+                  0.2177282765827602
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 7.98794044583336e-15,
+              "maximum_quadrature_change_from_original": 0.3776864563382635,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030752365,
+                  0.017706561573416747
+                ],
+                [
+                  -0.001493856281127512,
+                  0.0547708592565881
+                ],
+                [
+                  0.029927873986689377,
+                  0.06215148330724107
+                ],
+                [
+                  -0.0037470036109764904,
+                  0.10406242887329317
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.000507474735012e-15,
+              "maximum_quadrature_change_from_original": 0.3756366120092471,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274668071457156,
+                  0.01770668857606146
+                ],
+                [
+                  -0.0015196265712514312,
+                  0.054879554390014004
+                ],
+                [
+                  0.028969207716882647,
+                  0.06396730840417852
+                ],
+                [
+                  0.007409392012976912,
+                  0.07884772168553097
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.09174995499453696,
+          "held_lines": [
+            {
+              "observer_offset": 1597151114,
+              "port": 1,
+              "hops": 1,
+              "signed_amplitude": -0.09174995499453696
+            },
+            {
+              "observer_offset": 1597151115,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.018130056221973213
+            },
+            {
+              "observer_offset": 1597151113,
+              "port": 8,
+              "hops": 3,
+              "signed_amplitude": 0.003900646202889153
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.471085953391633e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.0045447209733115446,
+                  0.0706801181734304
+                ],
+                [
+                  0.07738628232971735,
+                  0.20591519717461232
+                ],
+                [
+                  0.27172211660976914,
+                  0.11684521306944651
+                ],
+                [
+                  0.3564278481396575,
+                  0.21772825970113005
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 7.59948960831583e-15,
+              "maximum_quadrature_change_from_original": 0.3776848487665869,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030749451,
+                  0.01770656157341667
+                ],
+                [
+                  -0.001493856281127151,
+                  0.054770859256587826
+                ],
+                [
+                  0.02992787398668965,
+                  0.06215148330724094
+                ],
+                [
+                  -0.0037470041641654295,
+                  0.10406243037780638
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 2.781765159856717e-15,
+              "maximum_quadrature_change_from_original": 0.40205985179716625,
+              "partner_quadratures_re_im": [
+                [
+                  0.02654983542896794,
+                  0.13839645434922537
+                ],
+                [
+                  0.31403288712969774,
+                  0.2605199836167384
+                ],
+                [
+                  0.36279383541770244,
+                  -0.27476437116021457
+                ],
+                [
+                  0.45494100400942994,
+                  0.19332760528240683
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150224,
+      "partner_offset": 1597150400,
+      "partner_port": 2,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.09178959010017149,
+          "held_lines": [
+            {
+              "observer_offset": 1597150400,
+              "port": 1,
+              "hops": 1,
+              "signed_amplitude": -0.09178959010017149
+            },
+            {
+              "observer_offset": 1597150403,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.01825160101341872
+            },
+            {
+              "observer_offset": 1597150402,
+              "port": 8,
+              "hops": 3,
+              "signed_amplitude": 0.0041798018895285146
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.6680593319586335e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311184,
+                  0.07068011817343023
+                ],
+                [
+                  0.07738628232971669,
+                  0.20591519717461185
+                ],
+                [
+                  0.27172211660976686,
+                  0.11684521306942149
+                ],
+                [
+                  0.3564295286143211,
+                  0.21772827658276198
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 5.51329812636119e-15,
+              "maximum_quadrature_change_from_original": 0.37768645633826026,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030749035,
+                  0.01770656157341673
+                ],
+                [
+                  -0.0014938562811271372,
+                  0.05477085925658798
+                ],
+                [
+                  0.029927873986689738,
+                  0.06215148330724093
+                ],
+                [
+                  -0.003747003610976296,
+                  0.1040624288732943
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.944869178056835e-15,
+              "maximum_quadrature_change_from_original": 0.37301757124614426,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274622859279543,
+                  0.017706616250702807
+                ],
+                [
+                  -0.001504852996839709,
+                  0.05482051536150815
+                ],
+                [
+                  0.02939410922555516,
+                  0.06308356421747903
+                ],
+                [
+                  0.008147289035347088,
+                  0.08415586157043059
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.09174995499453695,
+          "held_lines": [
+            {
+              "observer_offset": 1597150400,
+              "port": 1,
+              "hops": 1,
+              "signed_amplitude": -0.09174995499453695
+            },
+            {
+              "observer_offset": 1597150403,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.018130056221973223
+            },
+            {
+              "observer_offset": 1597150402,
+              "port": 8,
+              "hops": 3,
+              "signed_amplitude": 0.003900646202889155
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 3.72978519234036e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311406,
+                  0.07068011817343052
+                ],
+                [
+                  0.07738628232971774,
+                  0.20591519717461274
+                ],
+                [
+                  0.2717221166097701,
+                  0.11684521306944708
+                ],
+                [
+                  0.35642784813965805,
+                  0.21772825970112947
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 8.418573241125108e-15,
+              "maximum_quadrature_change_from_original": 0.3776848487665879,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030750284,
+                  0.01770656157341664
+                ],
+                [
+                  -0.0014938562811276368,
+                  0.054770859256587555
+                ],
+                [
+                  0.029927873986688697,
+                  0.06215148330724027
+                ],
+                [
+                  -0.0037470041641649715,
+                  0.10406243037780263
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 7.946754773817756e-15,
+              "maximum_quadrature_change_from_original": 0.3730100280272824,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274622859275453,
+                  0.017706616250702988
+                ],
+                [
+                  -0.001504853000481845,
+                  0.05482051535943828
+                ],
+                [
+                  0.029394103476434067,
+                  0.06308355466449157
+                ],
+                [
+                  0.00812763205071312,
+                  0.08422380104409335
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150241,
+      "partner_offset": 1597171730,
+      "partner_port": 8,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.09178959010017154,
+          "held_lines": [
+            {
+              "observer_offset": 1597171730,
+              "port": 8,
+              "hops": 1,
+              "signed_amplitude": 0.09178959010017154
+            },
+            {
+              "observer_offset": 1597171731,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.01825160101341874
+            },
+            {
+              "observer_offset": 1597171728,
+              "port": 1,
+              "hops": 3,
+              "signed_amplitude": -0.004179801889528516
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 1.8892711937962474e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.00454472097331135,
+                  0.07068011817343037
+                ],
+                [
+                  0.07738628232971742,
+                  0.20591519717461224
+                ],
+                [
+                  0.2717221166097678,
+                  0.11684521306942114
+                ],
+                [
+                  0.356429528614324,
+                  0.21772827658275803
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 5.816229292972681e-15,
+              "maximum_quadrature_change_from_original": 0.3776864563382613,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030750145,
+                  0.017706561573416626
+                ],
+                [
+                  -0.0014938562811273315,
+                  0.05477085925658771
+                ],
+                [
+                  0.029927873986689363,
+                  0.062151483307240664
+                ],
+                [
+                  -0.0037470036109751997,
+                  0.10406242887329244
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 5.749648201516449e-15,
+              "maximum_quadrature_change_from_original": 0.34770135186321677,
+              "partner_quadratures_re_im": [
+                [
+                  5.4919772234249264e-05,
+                  0.035435323903655516
+                ],
+                [
+                  0.011133277542891395,
+                  0.10994032025627778
+                ],
+                [
+                  0.0896549889757645,
+                  0.11513489562807087
+                ],
+                [
+                  0.012598172523608453,
+                  0.16599599791336211
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.09174995499453702,
+          "held_lines": [
+            {
+              "observer_offset": 1597171730,
+              "port": 8,
+              "hops": 1,
+              "signed_amplitude": 0.09174995499453702
+            },
+            {
+              "observer_offset": 1597171731,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.018130056221973233
+            },
+            {
+              "observer_offset": 1597171728,
+              "port": 1,
+              "hops": 3,
+              "signed_amplitude": -0.0039006462028891545
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 3.795142974414221e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311295,
+                  0.0706801181734304
+                ],
+                [
+                  0.0773862823297175,
+                  0.20591519717461249
+                ],
+                [
+                  0.2717221166097692,
+                  0.11684521306944638
+                ],
+                [
+                  0.356427848139657,
+                  0.21772825970112986
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 1.6998445717132266e-14,
+              "maximum_quadrature_change_from_original": 0.37768484876658776,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030750284,
+                  0.017706561573416692
+                ],
+                [
+                  -0.001493856281127276,
+                  0.05477085925658784
+                ],
+                [
+                  0.02992787398668952,
+                  0.06215148330724082
+                ],
+                [
+                  -0.0037470041641663038,
+                  0.10406243037780454
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.0792566791664554e-15,
+              "maximum_quadrature_change_from_original": 0.347594711140762,
+              "partner_quadratures_re_im": [
+                [
+                  5.491977223356925e-05,
+                  0.03543532390365568
+                ],
+                [
+                  0.011133277545142928,
+                  0.10994032025804978
+                ],
+                [
+                  0.08965499092034684,
+                  0.11513490345526468
+                ],
+                [
+                  0.01269328921915755,
+                  0.16606941518482746
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150341,
+      "partner_offset": 1597150386,
+      "partner_port": 0,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.1044804163224087,
+          "held_lines": [
+            {
+              "observer_offset": 1597150386,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.1044804163224087
+            },
+            {
+              "observer_offset": 1597150387,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": 0.02065318310191398
+            },
+            {
+              "observer_offset": 1597150385,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.0044376839510494315
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.360579576785335e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822292,
+                  0.07067983025507135
+                ],
+                [
+                  0.07750308410377983,
+                  0.20569656858599644
+                ],
+                [
+                  0.27510647248283604,
+                  0.11422935120892513
+                ],
+                [
+                  0.3400849901179733,
+                  0.2744491909483136
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 6.2996035606839765e-15,
+              "maximum_quadrature_change_from_original": 0.3886531607710833,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274562186463466,
+                  0.017706543724937344
+                ],
+                [
+                  -0.001483082291649243,
+                  0.05475913265625909
+                ],
+                [
+                  0.030226938380870788,
+                  0.0621116348217049
+                ],
+                [
+                  -0.007639443594309556,
+                  0.1008433224506567
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 5.563129867459013e-15,
+              "maximum_quadrature_change_from_original": 0.38864382477285797,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274532472138299,
+                  0.01770654428851007
+                ],
+                [
+                  -0.0014754252171218715,
+                  0.05476620573814206
+                ],
+                [
+                  0.03026817458654983,
+                  0.062479679256474796
+                ],
+                [
+                  -0.0019069388073976873,
+                  0.08982648626663045
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.10444385151080904,
+          "held_lines": [
+            {
+              "observer_offset": 1597150386,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.10444385151080904
+            },
+            {
+              "observer_offset": 1597150387,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": 0.02053982472609696
+            },
+            {
+              "observer_offset": 1597150385,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.0040526346154147064
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 3.2976391027895927e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822306,
+                  0.07067983025507149
+                ],
+                [
+                  0.07750308410378015,
+                  0.20569656858599697
+                ],
+                [
+                  0.2751064724828377,
+                  0.11422935120895081
+                ],
+                [
+                  0.34008326938035066,
+                  0.27444925850812085
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 9.939863537051499e-15,
+              "maximum_quadrature_change_from_original": 0.3886516513932756,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274562186463744,
+                  0.017706543724937324
+                ],
+                [
+                  -0.0014830822916495207,
+                  0.05475913265625879
+                ],
+                [
+                  0.030226938380870445,
+                  0.06211163482170441
+                ],
+                [
+                  -0.007639444279987112,
+                  0.10084332388775438
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.905865907997311e-15,
+              "maximum_quadrature_change_from_original": 0.07341361415191594,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544742172597427,
+                  0.07067982791781674
+                ],
+                [
+                  0.07746053672443634,
+                  0.20566675209175517
+                ],
+                [
+                  0.27436965811419567,
+                  0.1125826281310773
+                ],
+                [
+                  0.41333699454903294,
+                  0.27929182928793983
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150376,
+      "partner_offset": 1597150420,
+      "partner_port": 0,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.1044804163224087,
+          "held_lines": [
+            {
+              "observer_offset": 1597150420,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.1044804163224087
+            },
+            {
+              "observer_offset": 1597150423,
+              "port": 9,
+              "hops": 2,
+              "signed_amplitude": -0.020653183101913976
+            },
+            {
+              "observer_offset": 1597150421,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.004437683951049432
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.2138917535220634e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822334,
+                  0.07067983025507138
+                ],
+                [
+                  0.07750308410377985,
+                  0.20569656858599655
+                ],
+                [
+                  0.2751064724828361,
+                  0.1142293512089252
+                ],
+                [
+                  0.3400849901179732,
+                  0.27444919094831377
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 7.333318458410568e-15,
+              "maximum_quadrature_change_from_original": 0.3886531607710845,
+              "partner_quadratures_re_im": [
+                [
+                  -0.000527456218646194,
+                  0.017706543724937334
+                ],
+                [
+                  -0.001483082291649479,
+                  0.05475913265625885
+                ],
+                [
+                  0.030226938380870164,
+                  0.06211163482170419
+                ],
+                [
+                  -0.007639443594310083,
+                  0.10084332245065493
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 5.503399384476027e-15,
+              "maximum_quadrature_change_from_original": 0.39568604927485285,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274509949868833,
+                  0.01770654452028496
+                ],
+                [
+                  -0.0014684426236239168,
+                  0.054769173303999705
+                ],
+                [
+                  0.03045016196551166,
+                  0.06264368784746868
+                ],
+                [
+                  -0.009481666880304551,
+                  0.08905608992837365
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.10444385151080907,
+          "held_lines": [
+            {
+              "observer_offset": 1597150420,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.10444385151080907
+            },
+            {
+              "observer_offset": 1597150423,
+              "port": 9,
+              "hops": 2,
+              "signed_amplitude": -0.02053982472609695
+            },
+            {
+              "observer_offset": 1597150421,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.0040526346154147064
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 3.0935916868959545e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822528,
+                  0.07067983025507132
+                ],
+                [
+                  0.07750308410377994,
+                  0.20569656858599644
+                ],
+                [
+                  0.2751064724828371,
+                  0.11422935120895035
+                ],
+                [
+                  0.3400832693803499,
+                  0.2744492585081221
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 6.6172875639245904e-15,
+              "maximum_quadrature_change_from_original": 0.38865165139327573,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274562186463744,
+                  0.017706543724937424
+                ],
+                [
+                  -0.0014830822916496317,
+                  0.054759132656259084
+                ],
+                [
+                  0.030226938380870365,
+                  0.06211163482170455
+                ],
+                [
+                  -0.007639444279987029,
+                  0.10084332388775358
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 6.594262940426543e-15,
+              "maximum_quadrature_change_from_original": 0.38864479149491543,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274532472140806,
+                  0.01770654428851019
+                ],
+                [
+                  -0.0014754252173256673,
+                  0.05476620573785914
+                ],
+                [
+                  0.0302681748673686,
+                  0.062479678129018
+                ],
+                [
+                  -0.0018891509719113895,
+                  0.08978838643571302
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150408,
+      "partner_offset": 1597150456,
+      "partner_port": 3,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.09178959010017153,
+          "held_lines": [
+            {
+              "observer_offset": 1597150456,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": -0.09178959010017153
+            },
+            {
+              "observer_offset": 1597150459,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": -0.018251601013418734
+            },
+            {
+              "observer_offset": 1597150457,
+              "port": 9,
+              "hops": 3,
+              "signed_amplitude": -0.004179801889528515
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.3708911257892296e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311281,
+                  0.07068011817343045
+                ],
+                [
+                  0.07738628232971756,
+                  0.20591519717461249
+                ],
+                [
+                  0.2717221166097683,
+                  0.1168452130694212
+                ],
+                [
+                  0.35642952861432503,
+                  0.21772827658275837
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 4.098023402879414e-15,
+              "maximum_quadrature_change_from_original": 0.3776864563382633,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030749867,
+                  0.017706561573416615
+                ],
+                [
+                  -0.0014938562811272899,
+                  0.054770859256587645
+                ],
+                [
+                  0.029927873986689314,
+                  0.06215148330724047
+                ],
+                [
+                  -0.0037470036109758242,
+                  0.1040624288732918
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 2.571743512158128e-15,
+              "maximum_quadrature_change_from_original": 0.33345247398697475,
+              "partner_quadratures_re_im": [
+                [
+                  5.49287842350199e-05,
+                  0.03543517946014152
+                ],
+                [
+                  0.011161229415757215,
+                  0.10982468623099419
+                ],
+                [
+                  0.09031079775866982,
+                  0.1134614192086106
+                ],
+                [
+                  0.026417337569156152,
+                  0.16995269527178944
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.09174995499453703,
+          "held_lines": [
+            {
+              "observer_offset": 1597150456,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": -0.09174995499453703
+            },
+            {
+              "observer_offset": 1597150459,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": -0.018130056221973223
+            },
+            {
+              "observer_offset": 1597150457,
+              "port": 9,
+              "hops": 3,
+              "signed_amplitude": -0.0039006462028891536
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.561930103574052e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311489,
+                  0.07068011817343038
+                ],
+                [
+                  0.07738628232971745,
+                  0.20591519717461237
+                ],
+                [
+                  0.2717221166097691,
+                  0.11684521306944676
+                ],
+                [
+                  0.3564278481396561,
+                  0.21772825970113227
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 6.012690297138722e-15,
+              "maximum_quadrature_change_from_original": 0.37768484876658637,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030749451,
+                  0.0177065615734167
+                ],
+                [
+                  -0.0014938562811272899,
+                  0.05477085925658786
+                ],
+                [
+                  0.02992787398668926,
+                  0.0621514833072407
+                ],
+                [
+                  -0.003747004164165235,
+                  0.10406243037780541
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 2.7868249175649017e-15,
+              "maximum_quadrature_change_from_original": 0.40644750491248294,
+              "partner_quadratures_re_im": [
+                [
+                  0.026549884979045646,
+                  0.13839602312643157
+                ],
+                [
+                  0.3141860968854271,
+                  0.26019971151853893
+                ],
+                [
+                  0.3664985933170883,
+                  -0.278397742228342
+                ],
+                [
+                  0.4679135687364472,
+                  0.21611981606724334
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150546,
+      "partner_offset": 1597150547,
+      "partner_port": 0,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.10448041632240868,
+          "held_lines": [
+            {
+              "observer_offset": 1597150547,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.10448041632240868
+            },
+            {
+              "observer_offset": 1597150544,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": 0.02065318310191397
+            },
+            {
+              "observer_offset": 1597150672,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.00443768395104943
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.2258859790374523e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822556,
+                  0.07067983025507148
+                ],
+                [
+                  0.07750308410378014,
+                  0.20569656858599686
+                ],
+                [
+                  0.2751064724828365,
+                  0.11422935120892548
+                ],
+                [
+                  0.340084990117973,
+                  0.27444919094831294
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 8.441376018251901e-15,
+              "maximum_quadrature_change_from_original": 0.3886531607710841,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274562186462217,
+                  0.01770654372493731
+                ],
+                [
+                  -0.0014830822916493125,
+                  0.054759132656258785
+                ],
+                [
+                  0.030226938380870698,
+                  0.06211163482170423
+                ],
+                [
+                  -0.007639443594311096,
+                  0.10084332245065686
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 2.6613192426214062e-15,
+              "maximum_quadrature_change_from_original": 0.4059370987465825,
+              "partner_quadratures_re_im": [
+                [
+                  0.026549871540954395,
+                  0.13839587636336398
+                ],
+                [
+                  0.31414810465835624,
+                  0.2600553764487622
+                ],
+                [
+                  0.3658603299453203,
+                  -0.2814329612425789
+                ],
+                [
+                  0.4708300751140707,
+                  0.23429318228448612
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.10444385151080901,
+          "held_lines": [
+            {
+              "observer_offset": 1597150547,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.10444385151080901
+            },
+            {
+              "observer_offset": 1597150544,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": 0.020539824726096945
+            },
+            {
+              "observer_offset": 1597150672,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.004052634615414705
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 3.758295274630348e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.0045447571108225004,
+                  0.07067983025507132
+                ],
+                [
+                  0.07750308410377993,
+                  0.2056965685859962
+                ],
+                [
+                  0.27510647248283704,
+                  0.11422935120894938
+                ],
+                [
+                  0.3400832693803519,
+                  0.2744492585081212
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 1.0062662075235216e-14,
+              "maximum_quadrature_change_from_original": 0.38865165139327795,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274562186462495,
+                  0.01770654372493742
+                ],
+                [
+                  -0.0014830822916492292,
+                  0.054759132656259105
+                ],
+                [
+                  0.030226938380871156,
+                  0.062111634821704856
+                ],
+                [
+                  -0.007639444279988361,
+                  0.1008433238877544
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.0524689797655974e-15,
+              "maximum_quadrature_change_from_original": 0.40593709553930224,
+              "partner_quadratures_re_im": [
+                [
+                  0.026549871540955006,
+                  0.13839587636336395
+                ],
+                [
+                  0.3141481046580845,
+                  0.2600553764494005
+                ],
+                [
+                  0.36586032723324924,
+                  -0.2814329585740595
+                ],
+                [
+                  0.4710425502308995,
+                  0.23427493152262174
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150565,
+      "partner_offset": 1597150573,
+      "partner_port": 0,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.10448041632240869,
+          "held_lines": [
+            {
+              "observer_offset": 1597150573,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.10448041632240869
+            },
+            {
+              "observer_offset": 1597150570,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": 0.020653183101913983
+            },
+            {
+              "observer_offset": 1597150571,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.004437683951049432
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.4824527553213794e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822764,
+                  0.07067983025507141
+                ],
+                [
+                  0.07750308410378033,
+                  0.2056965685859965
+                ],
+                [
+                  0.27510647248283626,
+                  0.11422935120892484
+                ],
+                [
+                  0.3400849901179742,
+                  0.27444919094831133
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 5.606130943384081e-15,
+              "maximum_quadrature_change_from_original": 0.3886531607710843,
+              "partner_quadratures_re_im": [
+                [
+                  -0.000527456218646305,
+                  0.017706543724937285
+                ],
+                [
+                  -0.0014830822916492292,
+                  0.05475913265625889
+                ],
+                [
+                  0.03022693838087067,
+                  0.0621116348217045
+                ],
+                [
+                  -0.007639443594310166,
+                  0.10084332245065526
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 5.4178378426008666e-15,
+              "maximum_quadrature_change_from_original": 0.3863241229151651,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274547342435931,
+                  0.017706544013373387
+                ],
+                [
+                  -0.0014793222926162142,
+                  0.05476274080825039
+                ],
+                [
+                  0.03023921809458764,
+                  0.062296885784892814
+                ],
+                [
+                  -0.002673681805979891,
+                  0.09622792182731443
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.10444385151080905,
+          "held_lines": [
+            {
+              "observer_offset": 1597150573,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.10444385151080905
+            },
+            {
+              "observer_offset": 1597150570,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": 0.02053982472609695
+            },
+            {
+              "observer_offset": 1597150571,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.004052634615414708
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 3.0348582456453242e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822639,
+                  0.07067983025507146
+                ],
+                [
+                  0.0775030841037804,
+                  0.2056965685859966
+                ],
+                [
+                  0.2751064724828381,
+                  0.11422935120894932
+                ],
+                [
+                  0.34008326938035294,
+                  0.2744492585081189
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 1.290171132121803e-14,
+              "maximum_quadrature_change_from_original": 0.3886516513932764,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274562186460829,
+                  0.01770654372493739
+                ],
+                [
+                  -0.001483082291649257,
+                  0.05475913265625906
+                ],
+                [
+                  0.030226938380870923,
+                  0.06211163482170464
+                ],
+                [
+                  -0.007639444279986141,
+                  0.10084332388775316
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 6.8429294666325944e-15,
+              "maximum_quadrature_change_from_original": 0.39834541621040204,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274457754969974,
+                  0.017706545342463933
+                ],
+                [
+                  -0.0014540353674017841,
+                  0.05477954690820856
+                ],
+                [
+                  0.03063924569162486,
+                  0.0631899387258013
+                ],
+                [
+                  -0.007242951789724691,
+                  0.07940165738584724
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150609,
+      "partner_offset": 1597150620,
+      "partner_port": 8,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.09178959010017154,
+          "held_lines": [
+            {
+              "observer_offset": 1597150620,
+              "port": 8,
+              "hops": 1,
+              "signed_amplitude": 0.09178959010017154
+            },
+            {
+              "observer_offset": 1597150614,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.018251601013418734
+            },
+            {
+              "observer_offset": 1597150697,
+              "port": 1,
+              "hops": 3,
+              "signed_amplitude": -0.0041798018895285146
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.7988720514619222e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311572,
+                  0.07068011817343041
+                ],
+                [
+                  0.07738628232971745,
+                  0.20591519717461237
+                ],
+                [
+                  0.27172211660976775,
+                  0.11684521306942158
+                ],
+                [
+                  0.3564295286143235,
+                  0.21772827658275976
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 6.497080121866499e-15,
+              "maximum_quadrature_change_from_original": 0.3776864563382608,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030750561,
+                  0.017706561573416657
+                ],
+                [
+                  -0.0014938562811271927,
+                  0.05477085925658788
+                ],
+                [
+                  0.029927873986689564,
+                  0.06215148330724095
+                ],
+                [
+                  -0.0037470036109747695,
+                  0.10406242887329292
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.8079768260865986e-15,
+              "maximum_quadrature_change_from_original": 0.3514653501593237,
+              "partner_quadratures_re_im": [
+                [
+                  5.4918288359240286e-05,
+                  0.03543532360847762
+                ],
+                [
+                  0.011129547128643051,
+                  0.10993662106758821
+                ],
+                [
+                  0.08964712144508494,
+                  0.11494365756150665
+                ],
+                [
+                  0.008091579853017297,
+                  0.17094616658992556
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.091749954994537,
+          "held_lines": [
+            {
+              "observer_offset": 1597150620,
+              "port": 8,
+              "hops": 1,
+              "signed_amplitude": 0.091749954994537
+            },
+            {
+              "observer_offset": 1597150614,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.01813005622197323
+            },
+            {
+              "observer_offset": 1597150697,
+              "port": 1,
+              "hops": 3,
+              "signed_amplitude": -0.003900646202889155
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 3.358573387008524e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.0045447209733111005,
+                  0.07068011817343048
+                ],
+                [
+                  0.07738628232971703,
+                  0.20591519717461282
+                ],
+                [
+                  0.2717221166097691,
+                  0.11684521306944795
+                ],
+                [
+                  0.3564278481396571,
+                  0.21772825970113258
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 1.068897270889212e-14,
+              "maximum_quadrature_change_from_original": 0.37768484876658776,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030751255,
+                  0.017706561573416633
+                ],
+                [
+                  -0.0014938562811273315,
+                  0.0547708592565877
+                ],
+                [
+                  0.029927873986689432,
+                  0.06215148330724067
+                ],
+                [
+                  -0.0037470041641654295,
+                  0.10406243037780483
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.24345882299772e-15,
+              "maximum_quadrature_change_from_original": 0.40489707054134666,
+              "partner_quadratures_re_im": [
+                [
+                  0.026549871453266094,
+                  0.1383961671261162
+                ],
+                [
+                  0.3141436740150501,
+                  0.2603095738903067
+                ],
+                [
+                  0.3654092723308944,
+                  -0.2770638558612507
+                ],
+                [
+                  0.47266998158849194,
+                  0.20387554406358083
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150633,
+      "partner_offset": 1597150635,
+      "partner_port": 0,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.10448041632240868,
+          "held_lines": [
+            {
+              "observer_offset": 1597150635,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.10448041632240868
+            },
+            {
+              "observer_offset": 1597150632,
+              "port": 9,
+              "hops": 2,
+              "signed_amplitude": -0.020653183101913972
+            },
+            {
+              "observer_offset": 1597150644,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.004437683951049429
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.5055081658793502e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822098,
+                  0.07067983025507137
+                ],
+                [
+                  0.07750308410377935,
+                  0.20569656858599666
+                ],
+                [
+                  0.27510647248283554,
+                  0.11422935120892622
+                ],
+                [
+                  0.34008499011797155,
+                  0.2744491909483141
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 5.967703973763807e-15,
+              "maximum_quadrature_change_from_original": 0.3886531607710822,
+              "partner_quadratures_re_im": [
+                [
+                  -0.000527456218646194,
+                  0.017706543724937435
+                ],
+                [
+                  -0.0014830822916493958,
+                  0.05475913265625923
+                ],
+                [
+                  0.03022693838087054,
+                  0.06211163482170483
+                ],
+                [
+                  -0.007639443594310208,
+                  0.10084332245065755
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 3.405052319824315e-15,
+              "maximum_quadrature_change_from_original": 0.40557831686617535,
+              "partner_quadratures_re_im": [
+                [
+                  0.026549877528168342,
+                  0.13839587706120915
+                ],
+                [
+                  0.31416573226416394,
+                  0.26006414458677996
+                ],
+                [
+                  0.3662184101839947,
+                  -0.280982472906117
+                ],
+                [
+                  0.4678547828722105,
+                  0.22919302032520045
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.10444385151080904,
+          "held_lines": [
+            {
+              "observer_offset": 1597150635,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.10444385151080904
+            },
+            {
+              "observer_offset": 1597150632,
+              "port": 9,
+              "hops": 2,
+              "signed_amplitude": -0.02053982472609695
+            },
+            {
+              "observer_offset": 1597150644,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.0040526346154147064
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 3.3746699238420974e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822473,
+                  0.07067983025507135
+                ],
+                [
+                  0.07750308410378015,
+                  0.2056965685859963
+                ],
+                [
+                  0.2751064724828376,
+                  0.11422935120894984
+                ],
+                [
+                  0.34008326938035005,
+                  0.2744492585081206
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 7.878301071417753e-15,
+              "maximum_quadrature_change_from_original": 0.38865165139327423,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274562186462217,
+                  0.017706543724937417
+                ],
+                [
+                  -0.0014830822916494096,
+                  0.054759132656259174
+                ],
+                [
+                  0.030226938380870535,
+                  0.062111634821704786
+                ],
+                [
+                  -0.007639444279986196,
+                  0.10084332388775402
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.402067323918398e-15,
+              "maximum_quadrature_change_from_original": 0.07924900683467472,
+              "partner_quadratures_re_im": [
+                [
+                  0.00454473919285886,
+                  0.07067982740769646
+                ],
+                [
+                  0.07745244221059977,
+                  0.20566030590230416
+                ],
+                [
+                  0.27427385626636486,
+                  0.1122381220877579
+                ],
+                [
+                  0.4178763975118742,
+                  0.2895699165557911
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150724,
+      "partner_offset": 1597150727,
+      "partner_port": 2,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.0917895901001715,
+          "held_lines": [
+            {
+              "observer_offset": 1597150727,
+              "port": 1,
+              "hops": 1,
+              "signed_amplitude": -0.0917895901001715
+            },
+            {
+              "observer_offset": 1597150726,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.01825160101341873
+            },
+            {
+              "observer_offset": 1597171977,
+              "port": 8,
+              "hops": 3,
+              "signed_amplitude": 0.0041798018895285146
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.4515959146296233e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311295,
+                  0.07068011817343049
+                ],
+                [
+                  0.07738628232971712,
+                  0.20591519717461237
+                ],
+                [
+                  0.2717221166097673,
+                  0.11684521306942112
+                ],
+                [
+                  0.35642952861432564,
+                  0.2177282765827599
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 5.010164709053117e-15,
+              "maximum_quadrature_change_from_original": 0.3776864563382621,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030749312,
+                  0.01770656157341665
+                ],
+                [
+                  -0.001493856281127387,
+                  0.054770859256587714
+                ],
+                [
+                  0.029927873986688898,
+                  0.06215148330724078
+                ],
+                [
+                  -0.003747003610974048,
+                  0.1040624288732934
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 5.055181628348386e-15,
+              "maximum_quadrature_change_from_original": 0.3703417748221383,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274615458047555,
+                  0.017706616408284085
+                ],
+                [
+                  -0.0015030833823389128,
+                  0.05482247565515855
+                ],
+                [
+                  0.029386195709871388,
+                  0.06318142436185739
+                ],
+                [
+                  0.011406460110055333,
+                  0.08314702834100447
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.09174995499453698,
+          "held_lines": [
+            {
+              "observer_offset": 1597150727,
+              "port": 1,
+              "hops": 1,
+              "signed_amplitude": -0.09174995499453698
+            },
+            {
+              "observer_offset": 1597150726,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.018130056221973216
+            },
+            {
+              "observer_offset": 1597171977,
+              "port": 8,
+              "hops": 3,
+              "signed_amplitude": 0.0039006462028891528
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.966278389983744e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311517,
+                  0.07068011817343042
+                ],
+                [
+                  0.07738628232971743,
+                  0.20591519717461243
+                ],
+                [
+                  0.27172211660976925,
+                  0.11684521306944656
+                ],
+                [
+                  0.3564278481396573,
+                  0.21772825970112947
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 9.366206798965155e-15,
+              "maximum_quadrature_change_from_original": 0.3776848487665864,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030748618,
+                  0.01770656157341661
+                ],
+                [
+                  -0.0014938562811271233,
+                  0.05477085925658759
+                ],
+                [
+                  0.029927873986689415,
+                  0.06215148330724078
+                ],
+                [
+                  -0.0037470041641646246,
+                  0.104062430377804
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.823166274790728e-15,
+              "maximum_quadrature_change_from_original": 0.40514890824272914,
+              "partner_quadratures_re_im": [
+                [
+                  0.026549853421053038,
+                  0.13839616600038201
+                ],
+                [
+                  0.3140871540588582,
+                  0.26029576857287745
+                ],
+                [
+                  0.36392743577847236,
+                  -0.2776719816981237
+                ],
+                [
+                  0.47022419458476217,
+                  0.20020679009554376
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150737,
+      "partner_offset": 1597150914,
+      "partner_port": 0,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.1044804163224087,
+          "held_lines": [
+            {
+              "observer_offset": 1597150914,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.1044804163224087
+            },
+            {
+              "observer_offset": 1597150915,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": 0.02065318310191398
+            },
+            {
+              "observer_offset": 1597150913,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.004437683951049432
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.4030316782844973e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822348,
+                  0.07067983025507131
+                ],
+                [
+                  0.07750308410377989,
+                  0.20569656858599641
+                ],
+                [
+                  0.27510647248283604,
+                  0.11422935120892497
+                ],
+                [
+                  0.34008499011797233,
+                  0.274449190948312
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 8.872885501943017e-15,
+              "maximum_quadrature_change_from_original": 0.38865316077108153,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274562186463744,
+                  0.0177065437249374
+                ],
+                [
+                  -0.0014830822916496594,
+                  0.054759132656259014
+                ],
+                [
+                  0.030226938380870316,
+                  0.06211163482170479
+                ],
+                [
+                  -0.007639443594309139,
+                  0.1008433224506563
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.60072767545947e-15,
+              "maximum_quadrature_change_from_original": 0.3886390959203308,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274532472135385,
+                  0.017706544288510127
+                ],
+                [
+                  -0.0014754252171152449,
+                  0.05476620573813443
+                ],
+                [
+                  0.030268174642998698,
+                  0.062479679241932824
+                ],
+                [
+                  -0.0019021563342662418,
+                  0.08982758186847763
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.10444385151080904,
+          "held_lines": [
+            {
+              "observer_offset": 1597150914,
+              "port": 0,
+              "hops": 1,
+              "signed_amplitude": 0.10444385151080904
+            },
+            {
+              "observer_offset": 1597150915,
+              "port": 1,
+              "hops": 2,
+              "signed_amplitude": 0.02053982472609696
+            },
+            {
+              "observer_offset": 1597150913,
+              "port": 0,
+              "hops": 3,
+              "signed_amplitude": 0.004052634615414708
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.9256985640179542e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544757110822528,
+                  0.07067983025507142
+                ],
+                [
+                  0.07750308410377985,
+                  0.2056965685859966
+                ],
+                [
+                  0.2751064724828374,
+                  0.11422935120895038
+                ],
+                [
+                  0.34008326938035,
+                  0.274449258508121
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 9.282748820461602e-15,
+              "maximum_quadrature_change_from_original": 0.3886516513932748,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274562186463189,
+                  0.017706543724937424
+                ],
+                [
+                  -0.0014830822916495207,
+                  0.05475913265625909
+                ],
+                [
+                  0.030226938380870285,
+                  0.0621116348217047
+                ],
+                [
+                  -0.0076394442799862655,
+                  0.1008433238877533
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 8.49860767639657e-15,
+              "maximum_quadrature_change_from_original": 0.38838881377664086,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274554743699708,
+                  0.01770654385580944
+                ],
+                [
+                  -0.0014810943979784918,
+                  0.05476078366283135
+                ],
+                [
+                  0.030245876795692742,
+                  0.062199336417858006
+                ],
+                [
+                  -0.005855880472145003,
+                  0.09789338840984528
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150800,
+      "partner_offset": 1597150803,
+      "partner_port": 8,
+      "collars": [
+        {
+          "radius": 3,
+          "owners": 19,
+          "gateways": 21,
+          "predicted_line_dimension": 36,
+          "predicted_signed_partner_line": 0.0917895901001716,
+          "held_lines": [
+            {
+              "observer_offset": 1597150803,
+              "port": 8,
+              "hops": 1,
+              "signed_amplitude": 0.0917895901001716
+            },
+            {
+              "observer_offset": 1597150801,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.01825160101341875
+            },
+            {
+              "observer_offset": 1597150930,
+              "port": 1,
+              "hops": 3,
+              "signed_amplitude": -0.004179801889528519
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 2.6338549306341107e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.0045447209733114335,
+                  0.07068011817343031
+                ],
+                [
+                  0.0773862823297173,
+                  0.20591519717461204
+                ],
+                [
+                  0.27172211660976703,
+                  0.11684521306942071
+                ],
+                [
+                  0.35642952861432403,
+                  0.21772827658275826
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 6.806484235640117e-15,
+              "maximum_quadrature_change_from_original": 0.3776864563382615,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030749173,
+                  0.01770656157341653
+                ],
+                [
+                  -0.0014938562811272899,
+                  0.05477085925658731
+                ],
+                [
+                  0.029927873986689238,
+                  0.0621514833072401
+                ],
+                [
+                  -0.003747003610975172,
+                  0.10406242887329228
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 3.9638759295042806e-15,
+              "maximum_quadrature_change_from_original": 0.05465425029944988,
+              "partner_quadratures_re_im": [
+                [
+                  0.0045447368260051885,
+                  0.0706799008702355
+                ],
+                [
+                  0.07743952929030035,
+                  0.2057336201333507
+                ],
+                [
+                  0.2734148024214469,
+                  0.11387497921137672
+                ],
+                [
+                  0.4020916180941468,
+                  0.24776260128186842
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "radius": 5,
+          "owners": 46,
+          "gateways": 57,
+          "predicted_line_dimension": 81,
+          "predicted_signed_partner_line": 0.09174995499453707,
+          "held_lines": [
+            {
+              "observer_offset": 1597150803,
+              "port": 8,
+              "hops": 1,
+              "signed_amplitude": 0.09174995499453707
+            },
+            {
+              "observer_offset": 1597150801,
+              "port": 0,
+              "hops": 2,
+              "signed_amplitude": -0.018130056221973244
+            },
+            {
+              "observer_offset": 1597150930,
+              "port": 1,
+              "hops": 3,
+              "signed_amplitude": -0.0039006462028891584
+            }
+          ],
+          "weight_arms": {
+            "original": {
+              "line_vector_error": 3.6085427246062625e-15,
+              "maximum_quadrature_change_from_original": 0.0,
+              "partner_quadratures_re_im": [
+                [
+                  0.004544720973311239,
+                  0.07068011817343046
+                ],
+                [
+                  0.07738628232971746,
+                  0.20591519717461276
+                ],
+                [
+                  0.2717221166097698,
+                  0.11684521306944726
+                ],
+                [
+                  0.3564278481396579,
+                  0.21772825970113074
+                ]
+              ]
+            },
+            "quarter_strength": {
+              "line_vector_error": 1.1804932895923706e-14,
+              "maximum_quadrature_change_from_original": 0.3776848487665893,
+              "partner_quadratures_re_im": [
+                [
+                  -0.0005274596030746953,
+                  0.017706561573416588
+                ],
+                [
+                  -0.0014938562811270678,
+                  0.05477085925658744
+                ],
+                [
+                  0.029927873986689547,
+                  0.06215148330724009
+                ],
+                [
+                  -0.003747004164166845,
+                  0.10406243037780455
+                ]
+              ]
+            },
+            "uneven_positive": {
+              "line_vector_error": 4.44358915518126e-15,
+              "maximum_quadrature_change_from_original": 0.05462245154213746,
+              "partner_quadratures_re_im": [
+                [
+                  0.0045447368260049525,
+                  0.07067990087023573
+                ],
+                [
+                  0.0774395292902799,
+                  0.2057336201333746
+                ],
+                [
+                  0.2734148022387096,
+                  0.1138749792365473
+                ],
+                [
+                  0.40205749179368877,
+                  0.24775404582704783
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
