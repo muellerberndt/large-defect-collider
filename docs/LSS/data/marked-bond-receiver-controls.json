@@ -1,0 +1,1114 @@
+{
+  "release": "20261203-electric-seams-v1",
+  "run": "level202-r3000",
+  "camera_sha256": "a67a90ed7d4227d971831e03d131a54004b0491b4382afc355f1177881fae5a4",
+  "manifest_sha256": "4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47",
+  "prior_panel_sha256": "3fe95261ac43ea9d3b6e96a107617ec7dda4059fd4e8a7306891c3feff4c755e",
+  "frequency": 0.6180339887498949,
+  "scope": "Calculated local held-reference quadratures in the commissioned single-excitation exchange model. Source sites are from the previous panel. Radius-five collars can share observers. The all-bond drive is a control for this prepared compact mode.",
+  "receiver_selection": "Choose the strongest marked-bond port in each of the first three hop rings of the radius-three collar. Reuse its address in the radius-five collar.",
+  "sites": [
+    {
+      "source_offset": 1597151117,
+      "partner_offset": 1597151114,
+      "partner_port": 2,
+      "preparation_port": 4,
+      "marked_bond": [
+        1,
+        7
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.09178959010017146,
+          "closed_seam_partner_amplitude": 3.4636384072094005e-05,
+          "uniform_partner_amplitude": 2.790276950840719e-17,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597151114,
+              "port": 1,
+              "marked_amplitude": 0.09178959010017138,
+              "uniform_amplitude": 2.7218238761745502e-17
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597151115,
+              "port": 0,
+              "marked_amplitude": 0.01825160101341882,
+              "uniform_amplitude": 4.192016385477234e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597151113,
+              "port": 8,
+              "marked_amplitude": 0.004179801889528622,
+              "uniform_amplitude": 1.5272018822533723e-16
+            }
+          ],
+          "partner_quadratures_time_re_im": {
+            "marked": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.25,
+                0.004544720973311306,
+                0.07068011817343048
+              ],
+              [
+                1.0,
+                0.07738628232971732,
+                0.20591519717461262
+              ],
+              [
+                2.0,
+                0.2717221166097677,
+                0.11684521306942214
+              ],
+              [
+                8.0,
+                0.3564295286143222,
+                0.21772827658276125
+              ]
+            ],
+            "closed_birth_seam": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.25,
+                -7.970139692525361e-43,
+                7.705329073297268e-42
+              ],
+              [
+                1.0,
+                -8.68827236947e-18,
+                -8.83650465203886e-18
+              ],
+              [
+                2.0,
+                9.651863556335838e-15,
+                -6.295296892373856e-13
+              ],
+              [
+                8.0,
+                4.963774319647637e-06,
+                -1.6764441049736162e-06
+              ]
+            ],
+            "uniform": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.25,
+                -1.6722308331528738e-18,
+                -2.1986017091478945e-17
+              ],
+              [
+                1.0,
+                -2.6596888452646175e-17,
+                -6.07558828185844e-17
+              ],
+              [
+                2.0,
+                -1.1484180290212488e-16,
+                -3.3623099347808785e-17
+              ],
+              [
+                8.0,
+                -1.4294193787947087e-16,
+                -4.4201704669831676e-17
+              ]
+            ]
+          }
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.09174995499453706,
+          "closed_seam_partner_amplitude": 2.800299121802352e-05,
+          "uniform_partner_amplitude": 2.1633148171112328e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597151114,
+              "port": 1,
+              "marked_amplitude": 0.09174995499453696,
+              "uniform_amplitude": 2.1654445276697883e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597151115,
+              "port": 0,
+              "marked_amplitude": 0.0181300562219733,
+              "uniform_amplitude": 3.556019367126786e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597151113,
+              "port": 8,
+              "marked_amplitude": 0.003900646202889225,
+              "uniform_amplitude": 5.216937246309827e-17
+            }
+          ],
+          "partner_quadratures_time_re_im": {
+            "marked": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.25,
+                0.004544720973311305,
+                0.07068011817343045
+              ],
+              [
+                1.0,
+                0.07738628232971731,
+                0.20591519717461257
+              ],
+              [
+                2.0,
+                0.2717221166097692,
+                0.11684521306944708
+              ],
+              [
+                8.0,
+                0.35642784813965755,
+                0.2177282597011295
+              ]
+            ],
+            "closed_birth_seam": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.25,
+                -7.705608280139025e-43,
+                7.708019421700645e-42
+              ],
+              [
+                1.0,
+                -8.687886099762044e-18,
+                -8.836880247297717e-18
+              ],
+              [
+                2.0,
+                9.878579151884082e-15,
+                -6.29523333936836e-13
+              ],
+              [
+                8.0,
+                4.99574775144526e-06,
+                -1.7753432079324864e-06
+              ]
+            ],
+            "uniform": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.25,
+                -1.702762479019695e-18,
+                -2.2002084662806315e-17
+              ],
+              [
+                1.0,
+                -2.6863225476176336e-17,
+                -6.169979908179865e-17
+              ],
+              [
+                2.0,
+                -1.1356966110494022e-16,
+                -3.880351793145718e-17
+              ],
+              [
+                8.0,
+                -1.4280744830475509e-16,
+                -5.0311304069323903e-17
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150224,
+      "partner_offset": 1597150400,
+      "partner_port": 2,
+      "preparation_port": 4,
+      "marked_bond": [
+        1,
+        7
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.09178959010017156,
+          "closed_seam_partner_amplitude": 3.463638407175465e-05,
+          "uniform_partner_amplitude": 7.935531226550731e-17,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150400,
+              "port": 1,
+              "marked_amplitude": 0.09178959010017165,
+              "uniform_amplitude": 7.83655567022881e-17
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150403,
+              "port": 0,
+              "marked_amplitude": 0.018251601013418866,
+              "uniform_amplitude": 1.4992024801604954e-16
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150402,
+              "port": 8,
+              "marked_amplitude": 0.004179801889528309,
+              "uniform_amplitude": 4.958277098328472e-17
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.0917499549945372,
+          "closed_seam_partner_amplitude": 2.8002991217988826e-05,
+          "uniform_partner_amplitude": 1.2552009821386925e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150400,
+              "port": 1,
+              "marked_amplitude": 0.09174995499453645,
+              "uniform_amplitude": 1.2537297491094393e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150403,
+              "port": 0,
+              "marked_amplitude": 0.01813005622197334,
+              "uniform_amplitude": 8.7049741561739e-18
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150402,
+              "port": 8,
+              "marked_amplitude": 0.0039006462028890456,
+              "uniform_amplitude": 9.625160737971016e-17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150241,
+      "partner_offset": 1597171730,
+      "partner_port": 8,
+      "preparation_port": 4,
+      "marked_bond": [
+        7,
+        10
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.09178959010017133,
+          "closed_seam_partner_amplitude": 3.463638407186914e-05,
+          "uniform_partner_amplitude": 1.593483070594642e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597171730,
+              "port": 8,
+              "marked_amplitude": 0.09178959010017133,
+              "uniform_amplitude": 1.5826517055189935e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597171731,
+              "port": 0,
+              "marked_amplitude": 0.018251601013418765,
+              "uniform_amplitude": 4.078051273001476e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597171728,
+              "port": 1,
+              "marked_amplitude": 0.004179801889528435,
+              "uniform_amplitude": 6.564877843915163e-17
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.09174995499453754,
+          "closed_seam_partner_amplitude": 2.8002991218133676e-05,
+          "uniform_partner_amplitude": 5.988466781199755e-17,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597171730,
+              "port": 8,
+              "marked_amplitude": 0.09174995499453754,
+              "uniform_amplitude": 5.96087234757365e-17
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597171731,
+              "port": 0,
+              "marked_amplitude": 0.018130056221973195,
+              "uniform_amplitude": 5.4421265842161425e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597171728,
+              "port": 1,
+              "marked_amplitude": 0.003900646202888881,
+              "uniform_amplitude": 1.8113610251646363e-16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150341,
+      "partner_offset": 1597150386,
+      "partner_port": 0,
+      "preparation_port": 4,
+      "marked_bond": [
+        3,
+        4
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.10448041632240865,
+          "closed_seam_partner_amplitude": 3.7730235602495554e-17,
+          "uniform_partner_amplitude": 3.140848377723397e-17,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150386,
+              "port": 0,
+              "marked_amplitude": 0.10448041632240866,
+              "uniform_amplitude": 3.0637925884977827e-17
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150387,
+              "port": 1,
+              "marked_amplitude": 0.020653183101913927,
+              "uniform_amplitude": 5.057614867334059e-18
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150385,
+              "port": 0,
+              "marked_amplitude": 0.004437683951049261,
+              "uniform_amplitude": 2.5860790666182287e-16
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.1044438515108086,
+          "closed_seam_partner_amplitude": 1.9168694409543718e-16,
+          "uniform_partner_amplitude": 3.445755022774354e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150386,
+              "port": 0,
+              "marked_amplitude": 0.1044438515108086,
+              "uniform_amplitude": 3.4418509063942405e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150387,
+              "port": 1,
+              "marked_amplitude": 0.020539824726096688,
+              "uniform_amplitude": 2.1215591673524134e-16
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150385,
+              "port": 0,
+              "marked_amplitude": 0.0040526346154145555,
+              "uniform_amplitude": 5.486425342311619e-17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150376,
+      "partner_offset": 1597150420,
+      "partner_port": 0,
+      "preparation_port": 4,
+      "marked_bond": [
+        3,
+        4
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.10448041632240893,
+          "closed_seam_partner_amplitude": 1.3487475025719675e-16,
+          "uniform_partner_amplitude": 1.3976541763824249e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150420,
+              "port": 0,
+              "marked_amplitude": 0.10448041632240894,
+              "uniform_amplitude": 1.40263839401251e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150423,
+              "port": 9,
+              "marked_amplitude": 0.020653183101913993,
+              "uniform_amplitude": 3.053557530169582e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150421,
+              "port": 0,
+              "marked_amplitude": 0.004437683951049317,
+              "uniform_amplitude": 5.366264372650808e-17
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.10444385151080916,
+          "closed_seam_partner_amplitude": 5.4752209710517974e-17,
+          "uniform_partner_amplitude": 1.9225542412838687e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150420,
+              "port": 0,
+              "marked_amplitude": 0.10444385151080916,
+              "uniform_amplitude": 1.9289561068053654e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150423,
+              "port": 9,
+              "marked_amplitude": 0.020539824726097018,
+              "uniform_amplitude": 5.494348728541925e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150421,
+              "port": 0,
+              "marked_amplitude": 0.004052634615414635,
+              "uniform_amplitude": 2.3952280461792887e-17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150408,
+      "partner_offset": 1597150456,
+      "partner_port": 3,
+      "preparation_port": 4,
+      "marked_bond": [
+        0,
+        7
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.09178959010017154,
+          "closed_seam_partner_amplitude": 3.463638407178056e-05,
+          "uniform_partner_amplitude": 1.9858867934004087e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150456,
+              "port": 0,
+              "marked_amplitude": 0.09178959010017143,
+              "uniform_amplitude": 1.9766342231932602e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150459,
+              "port": 1,
+              "marked_amplitude": 0.01825160101341876,
+              "uniform_amplitude": 1.456749732694006e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150457,
+              "port": 9,
+              "marked_amplitude": 0.0041798018895285866,
+              "uniform_amplitude": 5.626182682759372e-17
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.09174995499453756,
+          "closed_seam_partner_amplitude": 2.8002991218091175e-05,
+          "uniform_partner_amplitude": 2.3973673906480566e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150456,
+              "port": 0,
+              "marked_amplitude": 0.09174995499453709,
+              "uniform_amplitude": 2.392999122344934e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150459,
+              "port": 1,
+              "marked_amplitude": 0.01813005622197316,
+              "uniform_amplitude": 1.1259974679203278e-16
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150457,
+              "port": 9,
+              "marked_amplitude": 0.003900646202889078,
+              "uniform_amplitude": 1.039337749214413e-16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150546,
+      "partner_offset": 1597150547,
+      "partner_port": 0,
+      "preparation_port": 4,
+      "marked_bond": [
+        3,
+        4
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.10448041632240831,
+          "closed_seam_partner_amplitude": 5.128276275856436e-17,
+          "uniform_partner_amplitude": 4.266039550018958e-17,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150547,
+              "port": 0,
+              "marked_amplitude": 0.10448041632240833,
+              "uniform_amplitude": 4.2741530125221026e-17
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150544,
+              "port": 1,
+              "marked_amplitude": 0.020653183101913955,
+              "uniform_amplitude": 1.4471995337178095e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150672,
+              "port": 0,
+              "marked_amplitude": 0.004437683951049433,
+              "uniform_amplitude": 6.216383048449705e-18
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.10444385151080962,
+          "closed_seam_partner_amplitude": 1.682681771697503e-16,
+          "uniform_partner_amplitude": 4.548564181081837e-17,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150547,
+              "port": 0,
+              "marked_amplitude": 0.10444385151080961,
+              "uniform_amplitude": 4.553673467075167e-17
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150544,
+              "port": 1,
+              "marked_amplitude": 0.020539824726097,
+              "uniform_amplitude": 1.1459358619563156e-16
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150672,
+              "port": 0,
+              "marked_amplitude": 0.0040526346154147715,
+              "uniform_amplitude": 7.705387349517718e-18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150565,
+      "partner_offset": 1597150573,
+      "partner_port": 0,
+      "preparation_port": 4,
+      "marked_bond": [
+        3,
+        4
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.10448041632240876,
+          "closed_seam_partner_amplitude": 2.2876665839444144e-16,
+          "uniform_partner_amplitude": 1.5102265166494325e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150573,
+              "port": 0,
+              "marked_amplitude": 0.10448041632240876,
+              "uniform_amplitude": 1.519523225614025e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150570,
+              "port": 1,
+              "marked_amplitude": 0.020653183101914007,
+              "uniform_amplitude": 2.79961823357661e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150571,
+              "port": 0,
+              "marked_amplitude": 0.004437683951049237,
+              "uniform_amplitude": 1.9333621633397401e-16
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.1044438515108093,
+          "closed_seam_partner_amplitude": 2.480654570646834e-16,
+          "uniform_partner_amplitude": 2.4227524901849737e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150573,
+              "port": 0,
+              "marked_amplitude": 0.10444385151080929,
+              "uniform_amplitude": 2.422765943310612e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150570,
+              "port": 1,
+              "marked_amplitude": 0.02053982472609712,
+              "uniform_amplitude": 6.022924438206628e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150571,
+              "port": 0,
+              "marked_amplitude": 0.00405263461541463,
+              "uniform_amplitude": 5.136762044076298e-17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150609,
+      "partner_offset": 1597150620,
+      "partner_port": 8,
+      "preparation_port": 4,
+      "marked_bond": [
+        7,
+        10
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.09178959010017153,
+          "closed_seam_partner_amplitude": 3.463638407199545e-05,
+          "uniform_partner_amplitude": 1.3452662980647652e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150620,
+              "port": 8,
+              "marked_amplitude": 0.09178959010017153,
+              "uniform_amplitude": 1.340862450238903e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150614,
+              "port": 0,
+              "marked_amplitude": 0.018251601013418807,
+              "uniform_amplitude": 1.7050582630305158e-16
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150697,
+              "port": 1,
+              "marked_amplitude": 0.004179801889528802,
+              "uniform_amplitude": 1.2467700934798236e-17
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.0917499549945367,
+          "closed_seam_partner_amplitude": 2.8002991218120665e-05,
+          "uniform_partner_amplitude": 3.4737499543041114e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150620,
+              "port": 8,
+              "marked_amplitude": 0.09174995499453671,
+              "uniform_amplitude": 3.4878150923035983e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150614,
+              "port": 0,
+              "marked_amplitude": 0.018130056221972862,
+              "uniform_amplitude": 6.086232389321174e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150697,
+              "port": 1,
+              "marked_amplitude": 0.003900646202889331,
+              "uniform_amplitude": 1.4341532198963828e-16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150633,
+      "partner_offset": 1597150635,
+      "partner_port": 0,
+      "preparation_port": 4,
+      "marked_bond": [
+        3,
+        4
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.10448041632240818,
+          "closed_seam_partner_amplitude": 1.7420418406410842e-16,
+          "uniform_partner_amplitude": 2.451488754797171e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150635,
+              "port": 0,
+              "marked_amplitude": 0.10448041632240816,
+              "uniform_amplitude": 2.4313585628010835e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150632,
+              "port": 9,
+              "marked_amplitude": 0.020653183101914403,
+              "uniform_amplitude": 2.8792957323357926e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150644,
+              "port": 0,
+              "marked_amplitude": 0.0044376839510496,
+              "uniform_amplitude": 2.1408723637688315e-16
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.10444385151080932,
+          "closed_seam_partner_amplitude": 3.365363543395006e-16,
+          "uniform_partner_amplitude": 3.2876031000600963e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150635,
+              "port": 0,
+              "marked_amplitude": 0.10444385151080929,
+              "uniform_amplitude": 3.3047121150931727e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150632,
+              "port": 9,
+              "marked_amplitude": 0.020539824726096858,
+              "uniform_amplitude": 1.3839582788431186e-16
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150644,
+              "port": 0,
+              "marked_amplitude": 0.004052634615414782,
+              "uniform_amplitude": 4.329372669689082e-17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150724,
+      "partner_offset": 1597150727,
+      "partner_port": 2,
+      "preparation_port": 4,
+      "marked_bond": [
+        1,
+        7
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.09178959010017167,
+          "closed_seam_partner_amplitude": 3.463638407212328e-05,
+          "uniform_partner_amplitude": 2.7282789254714767e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150727,
+              "port": 1,
+              "marked_amplitude": 0.09178959010017154,
+              "uniform_amplitude": 2.7283037635475947e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150726,
+              "port": 0,
+              "marked_amplitude": 0.01825160101341845,
+              "uniform_amplitude": 2.3470972349403794e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597171977,
+              "port": 8,
+              "marked_amplitude": 0.004179801889528351,
+              "uniform_amplitude": 7.086686991372304e-17
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.09174995499453711,
+          "closed_seam_partner_amplitude": 2.800299121803393e-05,
+          "uniform_partner_amplitude": 2.777464536142073e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150727,
+              "port": 1,
+              "marked_amplitude": 0.09174995499453661,
+              "uniform_amplitude": 2.77904373192925e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150726,
+              "port": 0,
+              "marked_amplitude": 0.01813005622197307,
+              "uniform_amplitude": 8.801863821049857e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597171977,
+              "port": 8,
+              "marked_amplitude": 0.0039006462028892694,
+              "uniform_amplitude": 1.013470493614878e-16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150737,
+      "partner_offset": 1597150914,
+      "partner_port": 0,
+      "preparation_port": 4,
+      "marked_bond": [
+        3,
+        4
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.10448041632240858,
+          "closed_seam_partner_amplitude": 1.3877787807814457e-17,
+          "uniform_partner_amplitude": 4.4211724881175837e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150914,
+              "port": 0,
+              "marked_amplitude": 0.10448041632240859,
+              "uniform_amplitude": 4.4268017331755877e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150915,
+              "port": 1,
+              "marked_amplitude": 0.020653183101913726,
+              "uniform_amplitude": 6.129614985071618e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150913,
+              "port": 0,
+              "marked_amplitude": 0.004437683951049378,
+              "uniform_amplitude": 1.4432964645354264e-16
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.10444385151080898,
+          "closed_seam_partner_amplitude": 4.371503159461554e-16,
+          "uniform_partner_amplitude": 1.9284334282367785e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150914,
+              "port": 0,
+              "marked_amplitude": 0.10444385151080898,
+              "uniform_amplitude": 1.9189255281701732e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150915,
+              "port": 1,
+              "marked_amplitude": 0.02053982472609705,
+              "uniform_amplitude": 9.334262436740223e-17
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150913,
+              "port": 0,
+              "marked_amplitude": 0.004052634615414399,
+              "uniform_amplitude": 2.6396763494998998e-16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_offset": 1597150800,
+      "partner_offset": 1597150803,
+      "partner_port": 8,
+      "preparation_port": 4,
+      "marked_bond": [
+        7,
+        10
+      ],
+      "collars": [
+        {
+          "radius": 3,
+          "cells": 19,
+          "marked_partner_amplitude": 0.09178959010017183,
+          "closed_seam_partner_amplitude": 3.463638407213499e-05,
+          "uniform_partner_amplitude": 1.480295044713504e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150803,
+              "port": 8,
+              "marked_amplitude": 0.09178959010017185,
+              "uniform_amplitude": 1.5178793134198574e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150801,
+              "port": 0,
+              "marked_amplitude": 0.018251601013418557,
+              "uniform_amplitude": 1.163373735959553e-16
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150930,
+              "port": 1,
+              "marked_amplitude": 0.004179801889528188,
+              "uniform_amplitude": 3.334104672610982e-17
+            }
+          ]
+        },
+        {
+          "radius": 5,
+          "cells": 46,
+          "marked_partner_amplitude": 0.09174995499453693,
+          "closed_seam_partner_amplitude": 2.8002991218057348e-05,
+          "uniform_partner_amplitude": 6.49324075550891e-16,
+          "held_ports_by_hop": [
+            {
+              "hops": 1,
+              "observer_offset": 1597150803,
+              "port": 8,
+              "marked_amplitude": 0.0917499549945369,
+              "uniform_amplitude": 6.4938771119706665e-16
+            },
+            {
+              "hops": 2,
+              "observer_offset": 1597150801,
+              "port": 0,
+              "marked_amplitude": 0.01813005622197328,
+              "uniform_amplitude": 1.6769015262549889e-16
+            },
+            {
+              "hops": 3,
+              "observer_offset": 1597150930,
+              "port": 1,
+              "marked_amplitude": 0.003900646202889253,
+              "uniform_amplitude": 5.4452059311265784e-17
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

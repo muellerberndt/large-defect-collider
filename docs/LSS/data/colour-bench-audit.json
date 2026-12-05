@@ -1,0 +1,125 @@
+{
+  "scope": "Independent calculation from the deposited colour matrices and exact joint records.",
+  "footprint": 4293383343,
+  "input_sha256": {
+    "colour-resonance-gate.json": "df4ffbd4c1abc1273235a69e9270972e4e31407fb5a837e7701f6665fb2d4be1",
+    "colour-link-custody.json": "f704d1966a213231fd444c79f60db8448fb31f9fd466a5945ca6f7dd8339eb7c"
+  },
+  "simultaneous_99_spectral_error_bound": 0.007388192152159713,
+  "matrix_audit": {
+    "open_original": {
+      "red_filled": {
+        "resolved_directions": 4,
+        "smallest_singular_value": 2.1220635498515925e-09,
+        "largest_singular_value": 0.07475289851379707
+      },
+      "isotropic_colour_filled": {
+        "resolved_directions": 8,
+        "smallest_singular_value": 0.02733104208948071,
+        "largest_singular_value": 0.03676199975345578
+      },
+      "upper_weak_filled": {
+        "resolved_directions": 0,
+        "smallest_singular_value": 7.029318939980567e-06,
+        "largest_singular_value": 0.0008132977373956169
+      },
+      "vacant": {
+        "resolved_directions": 0,
+        "smallest_singular_value": 6.738601773622293e-05,
+        "largest_singular_value": 0.0007837327962902183
+      }
+    },
+    "open_held": {
+      "red_filled": {
+        "resolved_directions": 4,
+        "smallest_singular_value": 2.7800120446257385e-08,
+        "largest_singular_value": 0.05897752272656947
+      },
+      "isotropic_colour_filled": {
+        "resolved_directions": 8,
+        "smallest_singular_value": 0.020584338879097944,
+        "largest_singular_value": 0.0272903046229917
+      },
+      "upper_weak_filled": {
+        "resolved_directions": 0,
+        "smallest_singular_value": 1.860274429980052e-05,
+        "largest_singular_value": 0.0008955755516399735
+      },
+      "vacant": {
+        "resolved_directions": 0,
+        "smallest_singular_value": 0.0001569255808394152,
+        "largest_singular_value": 0.0007315276620298747
+      }
+    },
+    "half_outer_original": {
+      "red_filled": {
+        "resolved_directions": 4,
+        "smallest_singular_value": 3.086310033750086e-08,
+        "largest_singular_value": 0.07737377957910571
+      },
+      "isotropic_colour_filled": {
+        "resolved_directions": 8,
+        "smallest_singular_value": 0.028206195132483545,
+        "largest_singular_value": 0.037822758407269653
+      },
+      "upper_weak_filled": {
+        "resolved_directions": 0,
+        "smallest_singular_value": 7.63083869700688e-05,
+        "largest_singular_value": 0.0008319533155167688
+      },
+      "vacant": {
+        "resolved_directions": 0,
+        "smallest_singular_value": 1.6084933551497253e-05,
+        "largest_singular_value": 0.0008139831819852535
+      }
+    },
+    "half_outer_held": {
+      "red_filled": {
+        "resolved_directions": 4,
+        "smallest_singular_value": 4.601872622851968e-08,
+        "largest_singular_value": 0.0653073927988791
+      },
+      "isotropic_colour_filled": {
+        "resolved_directions": 8,
+        "smallest_singular_value": 0.01680893387496314,
+        "largest_singular_value": 0.022611479810659973
+      },
+      "upper_weak_filled": {
+        "resolved_directions": 0,
+        "smallest_singular_value": 1.2674922336993816e-05,
+        "largest_singular_value": 0.0007478922087809431
+      },
+      "vacant": {
+        "resolved_directions": 0,
+        "smallest_singular_value": 2.5924953877716656e-05,
+        "largest_singular_value": 0.000719651225767474
+      }
+    }
+  },
+  "custody_audit": {
+    "cancelled": {
+      "native": {
+        "singlet_at_address": "1",
+        "original_tag_at_receiver": "1",
+        "singlet_given_original_tag_at_receiver": "1"
+      },
+      "supplied_twist": {
+        "singlet_at_address": "1",
+        "original_tag_at_receiver": "1",
+        "singlet_given_original_tag_at_receiver": "1"
+      }
+    },
+    "commutator": {
+      "native": {
+        "singlet_at_address": "11/18",
+        "original_tag_at_receiver": "9/16",
+        "singlet_given_original_tag_at_receiver": "1"
+      },
+      "supplied_twist": {
+        "singlet_at_address": "1/9",
+        "original_tag_at_receiver": "1",
+        "singlet_given_original_tag_at_receiver": "1/9"
+      }
+    }
+  }
+}
