@@ -15,6 +15,8 @@ a{color:var(--bright);text-underline-offset:.23em}button,input,textarea{font:inh
 .titlebar,.ledger-title{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.65rem 0 1.25rem}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(1.8rem,3.2vw,3.25rem);font-weight:540;letter-spacing:-.055em;line-height:1.07}
+.offline-setup{margin-top:.5rem;max-width:66ch;color:var(--soft);font-size:.86rem;line-height:1.5}
+.offline-setup a{color:var(--green);text-underline-offset:.16em}
 .finder{position:relative;z-index:5;width:min(30vw,27rem);min-width:17rem}
 .search{display:flex;align-items:center;gap:.7rem;height:43px;padding:0 .75rem;border:1px solid #34523b;background:#0b130e;border-radius:3px}
 .search:focus-within{border-color:#83c897;box-shadow:0 0 0 2px #24432d}
