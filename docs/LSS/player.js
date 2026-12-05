@@ -1,5 +1,5 @@
 import {assetBase,element,mountHeader,localLink,level,searchMatches} from './player-shell.js';
-import {experiments,runExperiment,setups} from './player-experiments.js';
+import {experiments,runExperiment,setups,groups,pages} from './player-experiments.js';
 import {loadCamera,fitCamera,catalogueCamera,arrivals,repairs} from './player-camera.js';
 import {loadKernel} from './electric-kernel.js';
 import {createScreenView} from './player-screen.js';
@@ -24,6 +24,7 @@ const stateView=createObserverStateView(by('observer-state'),{onSettings:resetPo
 const studyView=createMeasurementReplay(by('observer-study'),stepTo);
 const causalView=createCausalView(by('causal'),{onSelect:describeSelection});
 const causalRecord='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/observer_tests/causality/ORDER.md';
+const detectorRecord='https://github.com/muellerberndt/large-defect-collider/blob/main/ENGINE.md#native-readout-checks-and-webassembly';
 const legends={one:[['first','This observer’s own records'],['fresh','Records added at this version'],['event','Earlier records']],
   two:[['event','In both histories'],['first','Only in the first observer’s'],['second','Only in the second observer’s']],
   chosen:[['mark','Selected record'],['below','Records below it'],['above','Records above it']]};
@@ -154,14 +155,20 @@ function addRelated(item,label=item.title){
 function closeSearch(){by('matches').hidden=true;by('find').setAttribute('aria-expanded','false');by('find').removeAttribute('aria-activedescendant');}
 function focusResult(i){
   if(!matches.length)return;selected=Math.max(0,Math.min(matches.length-1,i));
-  [...by('matches').children].forEach((n,k)=>n.setAttribute('aria-selected',String(k===selected)));
-  const active=by('matches').children[selected];by('find').setAttribute('aria-activedescendant',active.id);active.scrollIntoView({block:'nearest'});
+  const options=[...by('matches').querySelectorAll('[role=option]')];
+  options.forEach((n,k)=>n.setAttribute('aria-selected',String(k===selected)));
+  const active=options[selected];by('find').setAttribute('aria-activedescendant',active.id);active.scrollIntoView({block:'nearest'});
 }
-function choose(e){closeSearch();by('find').value='';if(e.href){location.href=uri(e);return;}history.pushState(null,'',uri(e));open(e);}
+function choose(e){closeSearch();by('find').value='';if(e.href){location.href=uri(e);return;}history.pushState(null,'',uri(e));open(e);scrollTo({top:0,behavior:'smooth'});}
+const grouped=list=>groups.map(name=>[name,list.filter(e=>e.group===name)]).filter(([,items])=>items.length);
 function search(){
   const text=by('find').value.trim();matches=choices.filter(e=>searchMatches(e,text));
   selected=-1;const box=by('matches');box.replaceChildren();box.hidden=false;by('find').setAttribute('aria-expanded','true');
+  // List the matches group by group, in the order of the index under the player.
+  matches=grouped(matches).flatMap(([,items])=>items);
+  let heading='';
   for(const [i,e] of matches.entries()){
+    if(e.group!==heading){heading=e.group;const title=element('p',heading,'group');title.setAttribute('role','presentation');box.append(title);}
     const opt=element('div');opt.id='match-'+i;opt.setAttribute('role','option');opt.setAttribute('aria-selected','false');opt.dataset.help=e.summary;
     opt.append(element('strong',e.title),element('small',[level(e.board),e.category].filter(Boolean).join(' · ')));
     opt.onmousedown=event=>event.preventDefault();opt.onclick=()=>choose(e);box.append(opt);
@@ -183,6 +190,8 @@ function fromURL(){
   // Two saved chart replays were renamed. Their earlier links open the same replays.
   const renamed={'causal-three-directions':'causal-flat-chart-58','causal-three-directions-78':'causal-flat-chart-78'};
   const p=new URLSearchParams(location.search),named=p.get('experiment')??p.get('setup'),id=renamed[named]??named;
+  // An earlier entry that opened a separate page still resolves to that page, or to its replay here.
+  if(pages[id])return {id,href:pages[id]};
   if(id)return choices.find(e=>e.id===id);
   if(p.has('id')||p.has('station')||p.has('source'))return {id:'custom-record',board:p.get('board'),title:p.has('id')?'Footprint '+p.get('id'):'Station '+(p.get('station')??p.get('source')),category:'Catalogue wiring',summary:'Registered catalogue origin and reciprocal native wiring.'};
   return setups[0];
@@ -207,6 +216,7 @@ async function open(e){
   for(const name of ['screen','volume'])by(name).style.visibility='hidden';
   for(const name of ['screen-reading','volume-reading','screen-meta','volume-meta','stage'])by(name).textContent='';
   stateView.start(null);studyView.start(null);by('notes').hidden=!e;current=e;
+  for(const card of by('experiment-index').querySelectorAll('a[data-id]'))card.toggleAttribute('aria-current',card.dataset.id===e?.id);
   document.querySelector('.views').toggleAttribute('data-record-only',!!e?.evidence);
   if(!e){
     // An OpenWave row without a replay: say so and point to its research page.
@@ -221,7 +231,7 @@ async function open(e){
   const wantedZoom=Number(query.get('zoom')??1);
   by('now').textContent=e.title;by('now').dataset.help=e.summary;by('level').textContent=[level(e.board),e.category].filter(Boolean).join(' / ');
   by('notes').href=e.id==='custom-record'?localLink('catalogue.html',Object.fromEntries(query)):
-    experiments.includes(e)?localLink('journal.html')+'#'+e.id:e.id===pointerId?localLink('observer-volume.html'):e.causal?causalRecord:recordsURL;
+    experiments.includes(e)?localLink('journal.html')+'#'+e.id:e.id===pointerId?detectorRecord:e.causal?causalRecord:recordsURL;
   by('status').textContent='Reading records…';changeView(e.evidence?'state':e.causal?'causal':query.get('view')??(e.id===pointerId||experiments.includes(e)?'state':'volume'));
   try{
     const opts={base:assetBase,signal};
@@ -230,7 +240,7 @@ async function open(e){
       signal,row:query.get('row'),partner:query.get('partner'),radius:wideOpening?82:6}):
       e.id==='custom-record'?await catalogueCamera(query,opts):await loadCamera(e.cut,opts);
     if(signal.aborted)return;
-    const s=all?fitCamera(all,wideOpening?82:6):{cells:[],gateways:[]};
+    const s=all?fitCamera(all,wideOpening||e.wide?82:6):{cells:[],gateways:[]};
     let v={label:'No volume reading',description:'This preparation does not supply measured physical range and bearing at Observer 0.',frames:[{label:'',reading:'',marks:[]}]};
     if(e.id==='central-journal'||e.id==='native-repairs'){
       const source=e.id==='central-journal'?arrivals(s):repairs(s);
@@ -238,7 +248,12 @@ async function open(e){
       if(source.tracks?.length){s.repairSurvey={tracks:source.tracks};by('track-example').hidden=false;}
       const toggle=by('opening-replay');const target=new URL(location.href);target.searchParams.set('wide',wideOpening?'0':'1');target.searchParams.delete('zoom');
       toggle.href=target;toggle.hidden=false;toggle.textContent=wideOpening?'View central close-up':'Open wide cut';
-      addRelated(e.id==='central-journal'?setups[1]:setups[0]);
+      addRelated(setups.find(other=>other.id===(e.id==='central-journal'?'native-repairs':'central-journal')));
+      if(e.id==='central-journal')addRelated(setups.find(other=>other.id==='observer-journal'));
+    }else if(e.id==='observer-journal'){
+      const far=await (await import('./player-far-journal.js')).farJournal(s,opts);if(signal.aborted)return;
+      s.frames=far.native;s.kind='origins';v={label:far.label,description:far.description,frames:far.central};
+      addRelated(setups.find(other=>other.id==='central-journal'));
     }else if(e.causal){
       const built=await (await import('./player-causal.js')).causalReplay(e,all,query,opts);if(signal.aborted)return;
       Object.assign(s,built.screen);s.frames=built.frames.map(f=>({label:f.label,reading:f.screen,activeOffsets:f.activeOffsets,events:[]}));s.kind='instrument';
@@ -283,4 +298,19 @@ async function open(e){
   }
 }
 window.addEventListener('popstate',()=>{closeSearch();open(fromURL());});window.addEventListener('pagehide',()=>{stop();job?.abort();});window.addEventListener('pageshow',e=>{if(e.persisted)open(fromURL());});
+// The index under the player lists every entry of the finder with its summary. Each one plays here.
+{
+  const index=by('experiment-index');
+  for(const [name,items] of grouped(choices)){
+    const section=element('section'),list=element('div',null,'cards');
+    section.append(element('h3',name),list);
+    for(const e of items){
+      const card=element('a');card.href=uri(e);card.dataset.id=e.id;
+      card.append(element('strong',e.title),element('small',[level(e.board),e.category].filter(Boolean).join(' · ')),element('span',e.summary));
+      card.onclick=event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.button)return;event.preventDefault();choose(e);};
+      list.append(card);
+    }
+    index.append(section);
+  }
+}
 open(fromURL());

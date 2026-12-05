@@ -54,7 +54,7 @@ export function createObserverStateView(panel,{onSettings,onRead,onShare,onFresh
   const prep=by('state-preparation'),reader=by('state-reader'),viewer=by('state-viewer');
   const fallback=by('state-unavailable'),supported=by('state-supported');
   panel.querySelector('#state-pilot-link').href=localLink('./',{setup:pointerId,view:'state'});
-  by('state-pair-link').href=localLink('observer-volume.html');
+  by('state-pair-link').href=localLink('./',{setup:'observer-journal'});
   for(const [value,label] of Object.entries(preparationNames)){
     const o=element('option',label);o.value=value;prep.append(o);
   }

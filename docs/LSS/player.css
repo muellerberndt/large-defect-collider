@@ -211,3 +211,17 @@ dialog{width:min(37rem,calc(100vw - 2rem));max-height:90svh;overflow:auto;backgr
 .sphere-study canvas{display:block;width:100%;height:clamp(260px,38vh,420px);border:1px solid var(--line);border-radius:4px;background:radial-gradient(ellipse at 50% 58%,#0b180f,#050b07 69%)}
 .sphere-study figcaption{margin-top:.7rem;max-width:92ch;color:#bfcfc3;font-size:.92rem}
 .sphere-study .definition{max-width:92ch}
+.results .group{margin:.6rem .7rem .15rem;font:.68rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#7fa98b}
+.results .group:first-child{margin-top:.3rem}
+.experiment-index{margin-top:2.4rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.experiment-index h2{margin:0 0 .4rem;font:600 1.15rem var(--sans);color:#e1e9e3}
+.experiment-index h3{margin:1.5rem 0 .6rem;font:.72rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#7fa98b}
+.index-note{max-width:86ch;margin:.3rem 0;color:var(--soft);font-size:.86rem;line-height:1.55}
+.experiment-index .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.7rem}
+.experiment-index .cards a{display:block;padding:.8rem .9rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:inherit;text-decoration:none}
+.experiment-index .cards a:hover,.experiment-index .cards a[aria-current]{border-color:#83c897;background:#0c1810}
+.experiment-index .cards strong,.experiment-index .cards small,.experiment-index .cards span{display:block}
+.experiment-index .cards strong{font-size:.92rem;font-weight:600;color:#e1e9e3}
+.experiment-index .cards small{margin:.15rem 0 .4rem;font:.72rem var(--mono);color:#95b39d}
+.experiment-index .cards span{font-size:.82rem;line-height:1.5;color:var(--soft)}
+.experiment-index .index-note:last-child{margin-top:1.6rem}

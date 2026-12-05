@@ -1,30 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Observer 0 · Large Defect Collider</title><link rel="stylesheet" href="atlas-theme.css"><link rel="stylesheet" href="LSS/screen-lab.css"><link rel="stylesheet" href="LSS/observer-volume.css">
-<script src="LSS/static-catalogue.js" defer></script><script src="LSS/observer-volume.js" type="module"></script><link rel="canonical" href="https://ldc.floatingpragma.ai/observer-volume.html">
-</head>
-<body class="atlas-page lab-page"><main>
-<header class="atlas-masthead"><a href="./">Pragma Research · Large Defect Collider</a><a href="reciprocal-seam-particle-catalogue.html">Excitation catalogue</a></header>
-<header class="lab-heading"><h1>Observer 0</h1><p>Follow the reports that reach the central observer. Compare the space those records constrain, then operate a detector on a fresh preparation.</p></header>
-<nav class="lab-tabs" aria-label="Collider views"><a href="./">Screen replay</a><a href="slices.html">3D slices</a><a href="observer-volume.html" aria-current="page">Observer 0</a></nav>
-<div class="controls reader-controls"><label>Recorded region<select id="board"><option value="l202">Level 202</option><option value="l13">Level 13</option></select></label>
-<label>Observer view<select id="view"><option value="shells">Journal shells</option><option value="charts">Compatible 3D charts</option></select></label>
-<label id="chart-control" hidden>Placement<select id="placement"><option value="flat">Planar chart</option><option value="lifted">Lifted chart</option></select></label><button type="button" id="reset-view">Reset view</button></div>
-<p id="status" role="status">Loading observer records…</p>
-<section class="observation"><div class="viewport"><header><strong id="plot-title">Journal shells</strong><span>Drag to orbit</span></header>
-<canvas id="volume" aria-label="Rotatable three-dimensional view of selected observer readings"></canvas>
-<div class="version"><label for="version">Journal version</label><output id="v-label"></output><input type="range" id="version" min="0" max="1" value="0" step="1"><p id="plot-note"></p></div></div>
-<aside><h2 id="record-title">Central journal</h2><dl id="readings"></dl><p id="coverage"></p><details><summary>Central station address</summary><code id="address"></code></details></aside></section>
-<section class="findings"><h2>Tagged reports</h2><p id="tag-note"></p><div id="tags"></div></section>
-<section class="pointer" aria-labelledby="det-title"><h2 id="det-title">Operate the central detector</h2>
-<p>This added two-station experiment prepares one excitation across the central station and its first enrolled supplier. A local occupancy pointer writes one bit to Observer 0’s experimental journal. Each acquisition uses a fresh copy.</p>
-<form class="controls" id="det-form"><label>Preparation<select id="prep"><option value="plus">Coherent equal paths (+)</option><option value="minus">Coherent equal paths (−)</option><option value="mixed">Equal incoherent mixture</option><option value="central">Localized at observer</option><option value="peer">Localized at supplier</option></select></label>
-<label>Readout<select id="det-reader"><option value="local">Local occupancy</option><option value="recombined">Recombine, then read</option></select></label>
-<label>Aperture<select id="shutter"><option value="open">Open</option><option value="closed">Closed control</option></select></label>
-<label>Seed<input id="seed" type="number" min="0" max="4294967295" value="87" required></label></form>
-<div class="meter"><div><span>Predicted click</span><strong id="prediction">—</strong></div><div><span>Recorded clicks / trials</span><strong id="counts">—</strong></div><div><span>Latest pointer record</span><strong id="latest">Unexposed</strong></div></div>
-<div class="actions"><button class="primary" id="acquire" disabled>Acquire one</button><button id="batch" disabled>Acquire 1,024</button><button id="relay" disabled>Relay latest record</button><button id="reset-meter">Clear trials</button></div>
-<p id="delivery" role="status">The remote register is ready to receive a copy.</p>
-<details><summary>Inspect the latest local and relayed records</summary><pre id="journal">No acquisition yet.</pre></details>
-<details><summary>What the bit measures</summary><p>With the aperture open, the pointer clicks for occupation of the central output mode. The detector has ideal efficiency and one screen station of resolution in this model. With exactly one excitation and two exclusive modes, a direct null outcome selects the other mode. Recombination changes which observable is measured. A single exposure supplies neither a holographic range nor a velocity.</p><p>The coherent + and − preparations and the mixed control all predict a 50% direct click rate. After balanced recombination, their click rates are 100%, 0% and 50%. The model evaluates the pointer effects in Rust/WebAssembly and draws a seeded outcome. Relaying the record explicitly copies the same trial identifier, settings and bit into the supplier’s comparison register. These acquisitions are new simulated records.</p></details></section>
-<section class="findings"><h2>What the field measurements fix</h2><p id="field-finding"></p><p id="guide-finding"></p><p>Localizing a tagged excitation in an observer’s volume requires a measured bearing and range, or a finite inference from identified records. To infer a velocity, the observer also needs a momentum-sensitive measurement or a second timed localization of that same tag. The screen address and the journal version supply different readings.</p></section>
-</main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observer 0 · Large Defect Collider</title>
+<link rel="canonical" href="https://ldc.floatingpragma.ai/?setup=observer-journal">
+<meta http-equiv="refresh" content="0; url=./?setup=observer-journal">
+<link rel="stylesheet" href="LSS/player.css"></head>
+<body><main class="ledger"><p class="definition">Observer 0’s journal and detector play in the collider’s player. <a href="./?setup=observer-journal">Open observer 0’s journal</a> or the <a href="./?setup=observer-state-pointer">two-path detector</a>.</p></main></body></html>
