@@ -90,6 +90,12 @@ The collider replays the primary repair of the Reciprocal Seam law for any compl
 
 The replay equals the archive on every gateway word, service rank and home load of the shipped cameras. With `--deep` it also equals the run summaries of the complete Level 10 sphere and of the radius-3,000 Level 202 region, with 14,382,469 owners, 615,378 strict services and highest rank 74. [Verification](tools/verify-settlement.mjs)
 
+## Complete spheres
+
+The study settles each complete sphere of level 1 to 10 from the registered seed and reads the records of observer 0, the owner with address 0. It reports the census of the primary repair, the version at which the journal seals, the origins that first arrive at each version, the growth of the causal interval through the seal on the small levels, the agreement of observer 0’s catalogue with four other observers and a search for flat charts of the whole Level 1 history. The saved study feeds the complete-spheres page. [Study](tools/sphere-study.mjs) · [Saved study](docs/LSS/data/causal/sphere-study.json) · [Page](docs/spheres.html)
+
+On these spheres observer 0’s journal seals at 11, 24, 48, 95, 191, 383, 767, 1,535, 3,072 and 6,143 versions, within one version of six gateways per cell width from Level 2 on. It holds half of all origins at half the seal version. Two observers first share an origin at half their enrolled distance, and their catalogues are equal at the later of their two seals. Strict births settle at 0.0429 per observer on Level 10, and the Level 202 region reads 0.0428. The scaled count of new reports per version is the same on Levels 8 and 10 to within 0.02 and stays level over its middle third. The verification recomputes Levels 2 to 4 and Level 8 and compares the seals and censuses with the archived run summaries. [Verification](tools/verify-sphere-study.mjs)
+
 ## Audits
 
 The Rust tests check all stock inputs, signed weak amplitudes, exchange inverses and charge conservation. The cross-runtime audit compares all 147 local comparisons in the native CLI and WebAssembly and checks an exact reversible circulation and its enclosing budgets. The source audit checks the native CLI against the research implementation for every ordered stock pair at three initial fluxes. The archive-reader controls reject unsupported schemas and altered reciprocal records. [CLI and WASM audit](tools/verify-electric.mjs) · [Research source audit](tools/check-rer.py)

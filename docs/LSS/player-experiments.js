@@ -49,6 +49,8 @@ export const setups=[
     summary:'A saved search: an exact flat chart with three directions of space for observer 0’s first seven versions, where the searches with two directions found none.'},
   {id:'causal-three-directions-78',title:'Three directions of space fit 78 records',board:'L202',category:'Causal set',cut:'journal',causal:{kind:'saved',file:'causal/chart-consultations-8.json'},
     summary:'A saved search on the reading that counts every consultation: an exact flat chart with three directions of space for observer 0’s first eight versions.'},
+  {id:'complete-spheres',title:'Complete spheres from 80 to 21 million observers',category:'Complete spheres',board:'',href:'spheres.html',
+    summary:'Ten whole spheres settled from the seed: when observer 0’s journal seals, how new reports arrive, how two observers come to agree and how many strict births form.'},
   {id:'electric-instruments',title:'Settled records and electric instruments',category:'Native instruments',board:'',href:'instruments.html',
     summary:'Look up a stored row or prepare a local repair, booked exchange or withheld comparison.'},
   {id:'native-slices',title:'Build a native slice',category:'Slice builder',board:'',href:'slices.html',summary:'Select a native station or catalogue footprint, adjust the radius and inspect its gateways.'},

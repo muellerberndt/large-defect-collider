@@ -199,3 +199,9 @@ dialog{width:min(37rem,calc(100vw - 2rem));max-height:90svh;overflow:auto;backgr
 .causal-readout{display:grid;gap:.35rem}
 .causal-readout #causal-selection{color:#e4f6e8}
 @container (max-width:600px){.causal-legend{left:1.1rem;right:auto;top:6.9rem;font-size:.64rem}}
+
+/* Complete-sphere study page. */
+.sphere-study figure{margin:0}
+.sphere-study canvas{display:block;width:100%;height:clamp(260px,38vh,420px);border:1px solid var(--line);border-radius:4px;background:radial-gradient(ellipse at 50% 58%,#0b180f,#050b07 69%)}
+.sphere-study figcaption{margin-top:.7rem;max-width:92ch;color:#bfcfc3;font-size:.92rem}
+.sphere-study .definition{max-width:92ch}
