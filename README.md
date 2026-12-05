@@ -46,6 +46,8 @@ node tools/causal-set.mjs canonical --level 2
 node tools/causal-set.mjs chart --level 202 --tip 7 --output chart.json
 node tools/verify-causal-set.mjs
 node tools/verify-causal-tools.mjs
+node tools/settle.mjs --level 8
+node tools/verify-settlement.mjs
 ~~~
 
 The full Level 202 catalogue wiring test checks every stored gateway against the native triangle subdivision and the facing observer’s copy. Run it with NumPy installed.

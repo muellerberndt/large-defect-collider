@@ -37,6 +37,8 @@ function seedOf(seed){
   if(value>WORD)throw Error('The seed is an unsigned 64-bit integer.');
   return value;
 }
+// The owner's ballot. A gateway is served before another when its higher ballot is higher, then its lower one.
+export const ballot=(seed,key)=>mix(BigInt(key)+seedOf(seed)&WORD);
 // The sharp home load of an owner: 0, 1 or 2 with odds 1, 5 and 1.
 export function homeLoad(seed,key){
   const basis=choice(seedOf(seed),BigInt(key),1n,7n);
