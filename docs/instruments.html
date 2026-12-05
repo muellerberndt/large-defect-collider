@@ -1,32 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Large Defect Collider · Reciprocal Seam</title><link rel="canonical" href="https://ldc.floatingpragma.ai/instruments.html">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="atlas-theme.css">
-<style>main{padding-top:1.8rem}header,section{margin-bottom:2rem}form{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end}label{display:grid;gap:.25rem}input,select,button{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:.3rem;padding:.35rem .65rem}button{color:var(--accent);cursor:pointer}button:disabled{color:var(--muted);opacity:.5;cursor:default}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.45rem;border-bottom:1px solid var(--line)}code{overflow-wrap:anywhere}footer{color:var(--muted);font-size:.9rem}
-#experiment-player{padding:1.1rem clamp(.8rem,2vw,1.5rem);background:var(--surface);border:1px solid var(--line);border-radius:.4rem}
-#experiment-player h2{margin-top:0}#experiment-player label{grid-template-columns:minmax(0,1fr)}#experiment-player select{width:100%;max-width:35rem;min-width:0}
-.replay-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .55rem}.replay-controls output{margin-inline-end:.4rem;color:var(--muted);font: .88rem var(--mono)}
-#stage-title{margin:1.05rem 0 .25rem}#stage-description{margin:.25rem 0 .65rem}
-#stage-table{margin-bottom:.9rem}#stage-table th{width: min(40%,24rem);font-weight:500;color:var(--muted);vertical-align:top}#stage-table td{overflow-wrap:anywhere}
-.player-source{margin:.7rem 0 0;font-size:.9rem}</style>
+<meta name="theme-color" content="#060a08"><title>Electric instruments · Large Defect Collider</title><link rel="canonical" href="https://ldc.floatingpragma.ai/instruments.html">
+<link rel="icon" href="favicon.ico?v=8" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg?v=8" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="LSS/player.css">
+<link rel="stylesheet" href="LSS/instruments.css">
 <script type="module" src="LSS/current-player.js"></script>
 <script type="module" src="LSS/work-meter-controls.js"></script></head>
-<body class="atlas-page"><main><header><a href="./">← Large Defect Collider player</a><h1>Electric instruments</h1><p>Read the signed electric flux shared by neighbouring observers on the Reciprocal Seam lattice. <a href="#work-meter">Open the work-meter bench</a> · <a href="https://github.com/muellerberndt/large-defect-collider/blob/main/FEATURES.md">Full feature guide</a></p></header>
-<section id="experiment-player" aria-labelledby="player-heading">
-<h2 id="player-heading">Experiment player</h2>
-<label>Experiment<select id="experiment"></select></label>
-<p id="experiment-status" role="status"></p>
-<div id="experiment-result" hidden>
-<h3 id="stage-title"></h3><p id="stage-description"></p>
-<table id="stage-table" aria-labelledby="stage-title"><tbody id="stage-readings"></tbody></table>
-<div class="replay-controls"><output id="stage-number" aria-live="polite"></output>
-<button id="stage-back" type="button">Previous</button><button id="stage-next" type="button">Next step</button>
-<button id="stage-play" type="button">Play</button><button id="stage-reset" type="button">Reset</button></div></div>
-<p class="player-source"><a id="experiment-method">Experiment record and method</a></p></section>
-<section id="work-meter" aria-labelledby="work-meter-heading">
-<h2 id="work-meter-heading">Reversible work meter</h2>
+<body>
+<header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span>Pragma Research</span></a><nav aria-label="Main navigation"></nav></header>
+<main class="ledger instrument-ledger">
+<header class="ledger-title"><div><p class="technical">Large Defect Collider</p><h1>Electric instruments</h1></div>
+<a href="https://github.com/muellerberndt/large-defect-collider/blob/main/FEATURES.md">Full feature guide</a></header>
+<nav class="instrument-links" aria-label="Electric instruments">
+<a href="#work-meter">Work meter</a><a href="#experiment-player">Experiment player</a><a href="#observer-records">Observer records</a><a href="#seam-simulator">Seam simulator</a>
+</nav>
+<section class="instrument-panel" id="work-meter" aria-labelledby="work-meter-heading">
+<header class="instrument-heading">
+<div><p class="technical">Level 202 · Radius 3,000</p><h2 id="work-meter-heading">Reversible work meter</h2></div>
+<a href="https://github.com/muellerberndt/large-defect-collider/blob/main/ENGINE.md#reversible-work-meter">Model and controls</a>
+</header>
 <p>Load receiver <strong>1597149962</strong> with the tagged charge from <strong>1597149965</strong>, then return it. The weight has nine rungs spaced half a bench unit apart. The bank and donor energies and controller work are supplied test settings. The native donor removal energy is unmeasured.</p>
-<form id="work-meter-form">
+<form class="instrument-form work-meter-form" id="work-meter-form">
   <label>Donor addition energy<input name="donorExcess" type="number" min="0" max="100" step="0.5" value="2" required></label>
   <label>Bank addition energy<input name="bankExcess" type="number" min="0" max="100" step="0.5" value="1" required></label>
   <label>Controller work in<input name="controllerWork" type="number" min="-100" max="100" step="0.5" value="0" required></label>
@@ -37,29 +31,39 @@
     <option value="-3">Field releases half a unit</option>
   </select></label>
   <label><span id="work-coupling-label">Coupling</span><select name="connected" aria-labelledby="work-coupling-label"><option value="yes">Connected</option><option value="no">Disconnected</option></select></label>
-  <button>Run work meter</button>
+  <button class="instrument-primary" type="submit" disabled>Run work meter</button>
 </form>
-<p id="work-meter-status" role="status"></p>
+<p class="instrument-status" id="work-meter-status" role="status"></p>
 <div id="work-meter-result" hidden>
-<div class="scroll" tabindex="0" role="region" aria-label="Work-meter stage readings">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Work-meter stage readings">
 <table>
 <caption>Charge and flux come from the native replay. Energy columns give the commissioned bench balance.</caption>
 <thead><tr><th scope="col">Stage</th><th scope="col">Charge holder / port</th><th scope="col">Model donor / bank energy</th><th scope="col">Outward flux, e/3</th><th scope="col">Field budget</th><th scope="col">Weight energy</th><th scope="col">Work receiver</th><th scope="col">Controller work in</th><th scope="col">Balance residual</th></tr></thead>
 <tbody id="work-meter-rows"></tbody>
 </table></div>
-<button id="work-meter-download" type="button">Download readings</button>
+<div class="instrument-actions"><button id="work-meter-download" type="button">Download readings</button></div>
 </div>
 <p>Raise both addition energies by the same amount to test a common offset. Change one alone to test sensitivity. OW‑02 needs an independent reference for the donor’s removal energy on this transfer.</p>
-<p><a href="https://github.com/muellerberndt/large-defect-collider/blob/main/ENGINE.md#reversible-work-meter">Instrument model and controls</a></p>
 </section>
-<section><h2>Settled observer records</h2><p>Choose a run and a stored row. Each recorded gateway reading is checked against its peer’s copy. On a slice, row numbers index the archive and the core flag identifies the certified region.</p>
-<form id="archive"><label>Run<select id="run"></select></label><label>Archive row<input id="row" type="number" value="0" min="0" step="1" required></label><button>Read observer</button></form>
-<p id="status" role="status"></p><div id="report" hidden><p>Primary material charge <strong id="charge"></strong></p>
-<div class="scroll"><table><thead><tr><th>Gateway</th><th>Peer row / slot</th><th>Outward change</th><th>Peer change</th><th>After booked exchange</th><th>After inverse</th></tr></thead><tbody id="receipts"></tbody></table></div>
+<section class="instrument-panel" id="experiment-player" aria-labelledby="player-heading">
+<h2 id="player-heading">Experiment player</h2>
+<label>Experiment<select id="experiment"></select></label>
+<p class="instrument-status" id="experiment-status" role="status"></p>
+<div id="experiment-result" hidden>
+<h3 id="stage-title"></h3><p id="stage-description"></p>
+<table id="stage-table" aria-labelledby="stage-title"><tbody id="stage-readings"></tbody></table>
+<div class="replay-controls"><output id="stage-number" aria-live="polite"></output>
+<button id="stage-back" type="button">Previous</button><button id="stage-next" type="button">Next step</button>
+<button id="stage-play" type="button">Play</button><button id="stage-reset" type="button">Reset</button></div></div>
+<p class="player-source"><a id="experiment-method">Experiment record and method</a></p></section>
+<section class="instrument-panel" id="observer-records"><h2>Settled observer records</h2><p>Choose a run and a stored row. Each recorded gateway reading is checked against its peer’s copy. On a slice, row numbers index the archive and the core flag identifies the certified region.</p>
+<form class="instrument-form" id="archive"><label>Run<select id="run"></select></label><label>Archive row<input id="row" type="number" value="0" min="0" step="1" required></label><button>Read observer</button></form>
+<p class="instrument-status" id="status" role="status"></p><div id="report" hidden><p>Primary material charge <strong id="charge"></strong></p>
+<div class="table-wrap"><table><thead><tr><th>Gateway</th><th>Peer row / slot</th><th>Outward change</th><th>Peer change</th><th>After booked exchange</th><th>After inverse</th></tr></thead><tbody id="receipts"></tbody></table></div>
 <p>All electric readings are in thirds of e. The primary flux change is relative to the prepared seam. The booked exchange and inverse refer to the separately measured idle comparison.</p>
 <p><a id="archive-camera" hidden>View this observer on the 3D screen</a> <a id="source">Download run summary</a> · Electric record SHA-256 <code id="hash"></code></p></div></section>
-<section><h2>Local seam simulator</h2><p>Set the two stocks and their incoming outward flux. Each output row is a term of the same native material write. The squared amplitude gives its measurement probability with the collar and weak labels resolved.</p>
-<form id="local"><label>Comparison<select id="operation"><option value="repair">Primary repair</option><option value="exchange">Booked exchange</option><option value="withhold">Withheld</option></select></label>
+<section class="instrument-panel" id="seam-simulator"><h2>Local seam simulator</h2><p>Set the two stocks and their incoming outward flux. Each output row is a term of the same native material write. The squared amplitude gives its measurement probability with the collar and weak labels resolved.</p>
+<form class="instrument-form" id="local"><label>Comparison<select id="operation"><option value="repair">Primary repair</option><option value="exchange">Booked exchange</option><option value="withhold">Withheld</option></select></label>
 <label>Left stock<select id="left"></select></label><label>Right stock<select id="right"></select></label><label>Incoming flux in e/3<input id="initial" value="0" size="8" required></label><button>Apply comparison</button></form>
-<p id="local-status" role="status"></p><div class="scroll"><table><thead><tr><th>Left / right output</th><th>Collar coin</th><th>Load contrast</th><th>Amplitude</th><th>Left outward flux</th><th>Right outward flux</th></tr></thead><tbody id="terms"></tbody></table></div></section>
-<footer>Law <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams">Reciprocal Seam</a> · Archive <code id="release"></code> · <a href="https://floatingpragma.ai/experiments/lss202-data.html">Simulation data and API</a></footer></main></body></html>
+<p class="instrument-status" id="local-status" role="status"></p><div class="table-wrap"><table><thead><tr><th>Left / right output</th><th>Collar coin</th><th>Load contrast</th><th>Amplitude</th><th>Left outward flux</th><th>Right outward flux</th></tr></thead><tbody id="terms"></tbody></table></div></section>
+<footer class="instrument-footer">Law <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams">Reciprocal Seam</a> · Archive <code id="release"></code> · <a href="https://floatingpragma.ai/experiments/lss202-data.html">Simulation data and API</a></footer></main></body></html>

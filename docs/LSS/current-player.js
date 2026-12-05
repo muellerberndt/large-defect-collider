@@ -3,6 +3,9 @@ import {dataDirectory} from './asset-directory.js';
 import {loadKernel} from './electric-kernel.js';
 import {observe,runs,release,supplementaryRuns} from './electric-archive.js';
 import {materialTerms,ElectricField,rational,showFraction} from './electric-field.js';
+import {mountHeader} from './player-shell.js';
+
+mountHeader('Instruments');
 const byId=id=>document.getElementById(id);
 function option(value,label){const o=document.createElement('option');o.value=value;o.textContent=label;return o;}
 function cells(tr,values){for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td);}}

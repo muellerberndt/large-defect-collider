@@ -60,3 +60,5 @@ document.getElementById('work-meter-download').addEventListener('click', () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(source),1000);
 });
+
+button.disabled = false;

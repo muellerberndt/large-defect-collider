@@ -95,15 +95,19 @@ dialog{width:min(37rem,calc(100vw - 2rem));max-height:90svh;overflow:auto;backgr
 .mast .help-toggle,.detail-head .help-toggle{align-self:center;display:grid;place-items:center;flex:0 0 auto;min-width:27px;height:27px;padding:0;border:1px solid #45634d;border-radius:50%;background:transparent;color:#c3dac9;font:600 .83rem var(--mono)}
 .help-toggle[aria-pressed=true]{color:#082513;background:var(--green);border-color:var(--green)}
 .mast .help-toggle[aria-pressed=true],.detail-head .help-toggle[aria-pressed=true]{background:var(--green);color:#082513}
-@media(max-width:410px){
+@media(max-width:700px){
   .mast{flex-wrap:wrap;min-height:78px;align-content:space-between;padding-top:.65rem}
-  .mast nav{width:100%;min-height:38px;justify-content:space-between;gap:.45rem}
+  .mast nav{width:100%;min-height:38px;justify-content:space-between;flex-wrap:wrap;gap:0 .65rem}
+}
+@media(max-width:410px){
+  .mast nav{gap:0 .35rem}
+  .mast nav a{min-height:36px;font-size:.67rem}
 }
 .detail-head .help-toggle{margin-left:.65rem}.detail-head .close{margin-left:auto}
 #ldc-tooltip{position:fixed;z-index:50;width:max-content;max-width:min(38ch,calc(100vw - 16px));max-height:65vh;overflow-y:auto;padding:.62rem .82rem;background:#142019;border:1px solid #708d78;border-radius:4px;box-shadow:0 5px 18px #0009;color:#e1eee4;font:.84rem/1.5 var(--sans);white-space:normal;text-align:left;pointer-events:auto}
 .viewport :is(header,.readout,.field-tag,.volume-empty) [data-help],.viewport [data-help].field-tag,.viewport [data-help].volume-empty p{pointer-events:auto}
 .inspecting-help [data-help]{cursor:help}.journal-term{text-decoration:underline dotted #647a69;text-underline-offset:.2em}
-@media(max-width:390px){.mast{padding:0 .65rem}.mast nav{gap:.55rem}.mast .help-toggle{min-width:24px;height:24px}.mast .brand{gap:.25rem}}
+@media(max-width:390px){.mast{padding-inline:.65rem}.mast nav{gap:0 .28rem}.mast .help-toggle{min-width:24px;height:24px}.mast .brand{gap:.25rem}}
 
 /* The observer register sits beside the native context on the same replay. */
 .observer-viewport{container-type:inline-size}

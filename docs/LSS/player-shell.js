@@ -21,10 +21,16 @@ export function element(tag, text, className) {
 }
 export function mountHeader(current) {
   const nav = document.querySelector('.mast nav');
-  for (const [label, path] of [['Player','./'],['Excitations','catalogue.html'],['Particles','standard-model.html'],['Journal','journal.html']]) {
+  for (const [label, path, help] of [
+    ['Player','./','Watch the native screen and the central observer’s readings on the same replay.'],
+    ['Excitations','catalogue.html','Browse individual recorded repair footprints and the candidate readouts linked to each.'],
+    ['Particles','standard-model.html','Compare current candidates for the Standard Model particles and inspect the evidence for each.'],
+    ['Instruments','instruments.html','Run the work meter, inspect observer records or apply a local seam comparison.'],
+    ['Journal','journal.html','Read what each experiment measured, which preparation was used, and where its records are stored.'],
+  ]) {
     const a = element('a', label);
     a.href = localLink(path);
-    a.dataset.help={Player:'Watch the native screen and the central observer’s readings on the same replay.',Excitations:'Browse individual recorded repair footprints and the candidate readouts linked to each.',Particles:'Compare current candidates for the Standard Model particles and inspect the evidence for each.',Journal:'Read what each experiment measured, which preparation was used, and where its records are stored.'}[label];
+    a.dataset.help=help;
     if (label === current) a.setAttribute('aria-current','page');
     nav.append(a);
   }
