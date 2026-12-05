@@ -46,6 +46,7 @@ function witness(study,s){
 function show(row,study,s){
   row.dataset.aliases=[row.dataset.aliases||'',...study.targets].join(' ');
   const cell=row.cells[1],tests=row.cells[2],evidence=element('div',null,'candidate-evidence');
+  const commissioned = cell.querySelector('[data-commissioned-evidence]');
   cell.replaceChildren(element('span',study.standing,'candidate-standing'),element('strong',study.choice+'.'),document.createTextNode(' '+study.reason));
   const match=witness(study,s);
   if(match){
@@ -72,6 +73,7 @@ function show(row,study,s){
     if(receipt.run && receipt.run!==run)continue;
     evidence.append(pageLink(receipt.label,new URL(cutReceipts[receipt.href] || receipt.href,import.meta.url).href));
   }
+  if(commissioned) cell.append(commissioned);
   cell.append(evidence);
   const controls=element('details',null,'candidate-comparison');
   controls.append(element('summary','Controls and alternatives'),element('p',study.alternative_readings.join(' · ')+'.'));
