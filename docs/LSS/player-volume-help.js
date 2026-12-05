@@ -95,7 +95,7 @@ export function centerExplanation(scene,frame) {
 export function coordinateExplanation(scene,mark,retainedEpoch) {
   if(mark.window){
     const window=mark.tag?(mark.tag.label==='N'?'Near window N':'Far window F')+' is registered to native detector '+mark.tag.offset:'This is an installed detector window';
-    const outcome=mark.click==null?'Its report is still in transit.':mark.click===1?'Observer 0 has received a click.':'Observer 0 has received a zero.';
+    const outcome=mark.click==null?'Its report is in transit.':mark.click===1?'Observer 0 has received a click.':'Observer 0 has received a zero.';
     return window+'. '+outcome+' Either source can contribute to a click in this window.';
   }
   if(mark.type==='candidate'){

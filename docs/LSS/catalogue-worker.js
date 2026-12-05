@@ -14,7 +14,7 @@ const development = ['localhost','127.0.0.1','[::1]'].includes(self.location.hos
 const localProducts = new Set();
 function fail(message,status=400) { throw Object.assign(new Error(message),{status}); }
 async function download(url) {
-  const response = await fetch(url);
+  const response = await fetch(url).catch(() => fail('The release archive at ' + new URL(url).host + ' could not be reached. This page reads its signed records from there.', 503));
   if (!response.ok) fail('Could not load ' + new URL(url).pathname + ' (' + response.status + ').',response.status);
   return new Uint8Array(await response.arrayBuffer());
 }

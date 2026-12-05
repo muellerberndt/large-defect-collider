@@ -16,7 +16,7 @@ const number=new Intl.NumberFormat('en-US');
 const recordsURL=new URL('level202-r3000/manifest.json',archiveRoot).href;
 let screen,volume,current,job,study,pointer,causal,wide,track,drawnScreen,progress=0,playing=false,last=0,loop,visible,view='volume';
 let matches=[],selected=-1,duration=16000;
-let framedStage,framedCenter;
+let framedStage,framedCenter,metaStage;
 const screenView=createScreenView(by('screen'),{onZoom:cameraChanged,onViewport:v=>{visible=v.cells;cameraMeta();},onTrack:selectTrack});
 const volumeView=createVolumeView(by('volume'));
 const stateView=createObserverStateView(by('observer-state'),{onSettings:resetPointer,onFresh:resetPointer,onPerspective:paint,
@@ -55,7 +55,11 @@ function uri(item){
 }
 function cameraMeta(){
   if(!screen)return;
-  by('screen-meta').textContent=number.format(visible??screen.cells.length)+' observers in view';
+  // The owners that the current stage lights: those it names and the two ends of every gateway it draws.
+  const stage=screen.frames?.[frameIndex()],lit=new Set(stage?.activeOffsets??[]);
+  for(const gate of stage?.events??[]){lit.add(gate.a);lit.add(gate.b);}
+  by('screen-meta').textContent=number.format(visible??screen.cells.length)+' observers in view · '+number.format(lit.size)+' lit';
+  by('screen-meta').dataset.lit=lit.size;
   by('screen-meta').dataset.help=number.format(wide?.cells.length??screen.cells.length)+' native observers and '+number.format(wide?.gateways.length??screen.gateways.length)+' reciprocal gateways available in this cut.'+(wide?.clippedOwners?' '+number.format(wide.clippedOwners)+' neighboring sites outside the certified reporting core are omitted.':'');
 }
 function cameraChanged(zoom){
@@ -113,8 +117,11 @@ function paint(){
   }
   if(pointer)stateView.draw(index);
   by('stage').textContent=f.label;
+  if(f!==metaStage){metaStage=f;cameraMeta();}
   by('stage').dataset.help=study?.frames[index]?.caption??f.reading??f.label;
   by('timeline').value=Math.round(progress*1000);by('timeline').setAttribute('aria-valuetext',f.label);
+  by('timeline').dataset.stage=index;by('timeline').dataset.stages=screen.frames.length;
+  by('previous-stage').disabled=by('timeline').disabled||index===0;by('next-stage').disabled=by('timeline').disabled||index===screen.frames.length-1;
   by('screen-reading').textContent=f.reading;by('screen-reading').dataset.help=f.reading;
   const vf=volume.frames[Math.floor(progress*(volume.frames.length-1)+1e-8)];
   by('volume-reading').textContent=vf.reading??'';by('volume-reading').dataset.help=volume.description;
@@ -133,6 +140,17 @@ function start(){
 }
 by('play').onclick=()=>playing?stop():start();
 by('timeline').oninput=()=>{stop();progress=Number(by('timeline').value)/1000;paint();};
+// A key press on the timeline moves whole stages: an arrow one, a page key five, Home and End to the ends.
+by('timeline').addEventListener('keydown',e=>{
+  if(!screen||e.altKey||e.ctrlKey||e.metaKey)return;
+  const last=screen.frames.length-1,move={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];
+  if(move!=null)stepTo(Math.max(0,Math.min(last,frameIndex()+move)));
+  else if(e.key==='Home')stepTo(0);
+  else if(e.key==='End')stepTo(last);
+  else return;
+  e.preventDefault();
+});
+by('previous-stage').onclick=()=>stepTo(frameIndex()-1);by('next-stage').onclick=()=>stepTo(frameIndex()+1);
 document.addEventListener('ldc-help-mode',e=>{if(e.detail.active)stop();});
 new ResizeObserver(paint).observe(document.querySelector('.views'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)last=0;});
@@ -199,7 +217,8 @@ function fromURL(){
 function studyFrames(e,stages){
   const birth=[1597173463,1597173462],receiver=[1597173419,1597173417];
   return stages.map((s,index)=>{
-    if(e.archive||e.evidence)return {label:s.title,reading:s.rows[0].join(' · '),activeOffsets:s.activeOffsets??[],events:s.events??[]};
+    // A stage that reads another cut says so on the screen pane, which keeps the cut of the entry.
+    if(e.archive||e.evidence)return {label:s.title,reading:(s.offCut?'Read in another cut, outside this view · ':'')+s.rows[0].join(' · '),activeOffsets:s.activeOffsets??[],events:s.events??[],...(s.observerTags?{observerTags:s.observerTags}:{})};
     const holders=index===0?[...birth,...receiver]:receiver;
     return {label:s.title,reading:s.rows[0].join(' · '),
       activeOffsets:holders,events:[],observerTags:holders.length===2?holders.map((offset,i)=>({offset,key:i?'B':'A',label:i?'R₂':'R₁',role:'receiver'})):[]};
@@ -209,10 +228,10 @@ async function open(e){
   job?.abort();const own=job=new AbortController();const signal=own.signal;
   stop();screen=volume=pointer=study=causal=track=wide=drawnScreen=null;progress=0;visible=null;screenView.setContext(null);
   by('right-causal').hidden=true;by('causal-scope').hidden=true;by('causal-clear').hidden=true;by('causal-selection').hidden=true;by('causal-reading').textContent='';
-  framedStage=framedCenter=null;
+  framedStage=framedCenter=metaStage=null;
   by('track-tools').hidden=true;by('track-reading').hidden=true;by('track-record').hidden=true;by('track-example').hidden=true;by('related-replays').replaceChildren();
-  by('field-tag').hidden=true;by('volume-empty').hidden=true;by('opening-replay').hidden=true;by('spatial-replay').hidden=true;
-  for(const name of ['play','timeline','zoom-in','zoom-out','zoom-reset'])by(name).disabled=true;
+  by('volume-empty').hidden=true;by('opening-replay').hidden=true;
+  for(const name of ['play','timeline','previous-stage','next-stage','zoom-in','zoom-out','zoom-reset'])by(name).disabled=true;
   for(const name of ['screen','volume'])by(name).style.visibility='hidden';
   for(const name of ['screen-reading','volume-reading','screen-meta','volume-meta','stage'])by(name).textContent='';
   stateView.start(null);studyView.start(null);by('notes').hidden=!e;current=e;
@@ -229,10 +248,19 @@ async function open(e){
   if(e.href){location.replace(uri(e));return;}
   const query=new URLSearchParams(location.search),wideOpening=query.get('wide')==='1';
   const wantedZoom=Number(query.get('zoom')??1);
-  by('now').textContent=e.title;by('now').dataset.help=e.summary;by('level').textContent=[level(e.board),e.category].filter(Boolean).join(' / ');
+  by('now').textContent=e.title;by('now').dataset.help=e.summary;
+  // An experiment lists the readings of each stage. Any other entry shows what one observer holds.
+  {
+    const staged=experiments.includes(e),heading=document.querySelector('#observer-viewport h2');
+    by('right-state').textContent=staged?'Stage readings':'Observer state';
+    heading.textContent=staged?'Readings':'Observer view';
+    heading.dataset.help=staged?'This pane lists the readings of the current stage, each with the observers or the instrument that took it. A count over every owner of the cut is a census of the replay, which no single observer holds.'
+      :'This pane shows what an observer can infer from its available records. The journal can contain a reading before it can assign a spatial position.';
+  }by('level').textContent=[level(e.board),e.category].filter(Boolean).join(' / ');
+  // The record behind the replay: its journal entry, its section of the engine reference or its research record.
   by('notes').href=e.id==='custom-record'?localLink('catalogue.html',Object.fromEntries(query)):
-    experiments.includes(e)?localLink('journal.html')+'#'+e.id:e.id===pointerId?detectorRecord:e.causal?causalRecord:recordsURL;
-  by('status').textContent='Reading records…';changeView(e.evidence?'state':e.causal?'causal':query.get('view')??(e.id===pointerId||experiments.includes(e)?'state':'volume'));
+    !e.notes?recordsURL:/^https:/.test(e.notes)?e.notes:localLink(e.notes.split('#')[0])+'#'+e.notes.split('#')[1];
+  by('status').textContent='Reading records…';changeView(e.evidence?'state':e.causal?(query.get('view')==='volume'?'volume':'causal'):query.get('view')??(e.id===pointerId||experiments.includes(e)?'state':'volume'));
   try{
     const opts={base:assetBase,signal};
     const registeredRecord=e.id==='custom-record'&&query.has('run')&&(query.has('station')||query.has('source'));

@@ -1,4 +1,4 @@
-import {verifiedChartManifest} from './discovery-source.js';
+import {verifiedChartManifest,reach} from './discovery-source.js';
 import {sha256} from './digest.js';
 // Query native, content-addressed spatial tiles. No application server is required.
 const DEFAULT = new URL('./data/screen-replay/', import.meta.url);
@@ -62,7 +62,7 @@ function stationNumber(val, board, data) {
 async function manifestFor(root, signal, load) {
   const address = new URL('manifest.json', root).href;
   if (manifestCache.has(address)) return manifestCache.get(address);
-  const response = await load(address, {signal});
+  const response = await reach(address, {signal}, load);
   if (!response.ok) throw new Error('Replay manifest could not be loaded (HTTP ' + response.status + ').');
   const meta = await verifiedChartManifest(address,response,'screen_replay',load);
   if (meta.version !== 1 && !(meta.version === 2 && meta.pack?.name === 'tiles.bin' && Number.isSafeInteger(meta.component_namespace))) throw new Error('Unsupported replay release.');
@@ -90,7 +90,7 @@ async function readTile(root, board, spec, signal, load) {
     tileCache.set(token, old);
     return old;
   }
-  const response = await load(address, {signal,...(packed?{headers:{Range:'bytes='+offset+'-'+last}}:{})});
+  const response = await reach(address, {signal,...(packed?{headers:{Range:'bytes='+offset+'-'+last}}:{})}, load);
   if (!response.ok) throw new Error('Spatial tile could not be loaded (HTTP ' + response.status + ').');
   if(packed && (response.status!==206 || !response.headers.get('Content-Range')?.startsWith('bytes '+offset+'-'+last+'/')))throw new Error('Spatial tile pack returned the wrong byte range.');
   let bytes = new Uint8Array(await response.arrayBuffer());

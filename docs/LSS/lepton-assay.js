@@ -1,10 +1,10 @@
 import {archiveRoot,release} from './electric-archive.js';
-import {discoveryIndex,cutRoot,readSignedJSON,hashHex} from './discovery-source.js';
+import {discoveryIndex,cutRoot,readSignedJSON,hashHex,reach} from './discovery-source.js';
 
 async function readProduct(assay,folder,key,name){
   const ref=assay.products?.[key],url=new URL(name,folder);
   if(!ref || new URL(ref.path,archiveRoot).href!==url.href)throw Error('An assay product names a different source.');
-  const response=await fetch(url);
+  const response=await reach(url);
   if(!response.ok)throw Error('Could not read '+name+'.');
   const bytes=await response.arrayBuffer();
   if(await hashHex(bytes)!==ref.sha256)throw Error('Assay checksum mismatch in '+name+'.');

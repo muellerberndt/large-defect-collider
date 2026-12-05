@@ -1,4 +1,4 @@
-import {cutRoot,discoveryIndex,discoveryRun,hashHex,readSignedJSON} from './discovery-source.js';
+import {cutRoot,discoveryIndex,discoveryRun,hashHex,readSignedJSON,reach} from './discovery-source.js';
 
 const rosterURL=new URL('../data/top-candidates.json',import.meta.url);
 const loading=new Map();
@@ -25,7 +25,7 @@ export function pageLink(label,href){
   return a;
 }
 async function readJSON(url){
-  const response=await fetch(url);
+  const response=await reach(url);
   if(!response.ok)throw Error('The excitation catalogue could not be read (HTTP '+response.status+').');
   const bytes=await response.arrayBuffer();
   return {bytes,value:JSON.parse(new TextDecoder().decode(bytes))};

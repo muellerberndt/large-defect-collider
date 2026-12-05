@@ -6,12 +6,12 @@ The [feature and evidence guide](FEATURES.md) maps the browser pages, headless i
 
 ## The player
 
-The player puts a rotatable cut of the native repair network next to the selected observer’s readout. Every entry replays in these two panes: the screen substrate on the left and the observer’s view on the right. Choose a replay in the finder or in the grouped list under the player. Drag to orbit, scroll or pinch to zoom, and shift-drag to pan. Use the acquisition clock to step through a replay or open its record. [Player](docs/index.html) · [Experimental journal](docs/journal.html)
+The player puts a rotatable cut of the native repair network next to the selected observer’s readout. Every entry replays in these two panes: the screen substrate on the left and the observer’s view on the right. Choose a replay in the finder or in the grouped list under the player. Drag to orbit, scroll or pinch to zoom, and shift-drag to pan. Play a replay or move through its stages with the timeline, the step buttons or the arrow keys, and open the record behind it with the record icon. The screen pane states how many observers the current stage lights. [Player](docs/index.html) · [Experimental journal](docs/journal.html)
 
 | Group | Replays |
 | --- | --- |
 | Settled records | The first records that reach observer 0 on Level 202, its certified journal through version 3,000, and the reciprocal repairs of the gateways in the cut. |
-| Recorded experiments | The daughter of a birth in the Level 202 archive, the matter-wave preparation at a birth, and the electric field tag at neutral, vacant and charged receivers. |
+| Experiments | The daughter of a birth in the Level 202 archive, the matter-wave preparation at a birth, and the electric field tag for a vacant, a neutral and a charged target on fresh preparations. |
 | Detector | The two-path position readout: prepare two modes, read a fresh local pointer and share its bit. |
 | Causal set | The order of an observer’s records: growth by version, two readings of one journal, the joined histories of two observers, a whole settled Level 2 sphere, and saved exact flat charts of 19, 58, 78 and 98 records. |
 
@@ -34,7 +34,7 @@ The collider reads reciprocal electric records on the native OPH screen. Two nei
 - **What a cut certifies.** A camera cut certifies an observer through the version at which the first record from outside the cut could arrive. The readers refuse a later version. The replay of first records ends at that version: 8 on the close cut and 82 on the wide cut. The Level 202 run certifies observer 0’s journal through version 3,000 and records no closure.
 - **Four kinds of source.** An archived native acquisition, a native replay, a commissioned apparatus and a reconstruction establish different things. The [feature guide](FEATURES.md#read-a-result-by-its-source) defines each. A booked exchange, a drive, a prepared stock, a clock duty, a chart or a calibration that the experimenter supplies is named with the result, and the result is about that apparatus.
 - **Censuses.** A count over every owner, such as the strict births per owner, is a census of the replay. No single observer holds it.
-- **Charts and dimension.** A flat chart of the journal order gives every observer one common chart time, its version. It is an auxiliary description and measures no range and no clock. A chart with fewer directions is also a chart with more, so descriptions with two, three or nine directions of space are charts of the same records where a chart exists. The smallest number that fits grows with the interval and is no reading of the dimension of space. For observer 0 on Level 202 exact charts exist through version 9, and at version 10 the largest margin of any chart is zero to within 10⁻⁸. The Myrheim–Meyer number describes the journal order, whose records are stored on the two-dimensional screen. The holographic description with three directions of space rests on what observers measure with clocks, ranges and signals.
+- **Charts and dimension.** A flat chart of the journal order gives every observer one common chart time, its version. It is an auxiliary description and measures no range and no clock. A chart with fewer directions is also a chart with more, so descriptions with two, three or nine directions of space are charts of the same records where a chart exists. The number of directions belongs to the chart and is no reading of the dimension of space. The saved searches fit one direction through version 2, two through version 6, three at version 7 and four at version 8, and a search that finds no chart with fewer proves nothing. For observer 0 on Level 202 exact charts exist through version 9. At version 10 saved weights prove that no chart has a margin above 2 × 10⁻⁶ squared version units, and a chart with a smaller margin is not excluded. The Myrheim–Meyer number describes the journal order, whose records are stored on the two-dimensional screen. The holographic description with three directions of space rests on what observers measure with clocks, ranges and signals.
 - **Particle names are leads.** The Standard Model table scores how many of five questions a lead answers on a named preparation. The points order the next measurements and estimate no probability.
 - **Detector draws.** The two-mode detector draws each trial from its seed and trial number alone. Two settings with the same click probability return identical records under one seed.
 - **The journal.** An entry logs one experiment of the research programme with its preparation and its supplied parts. The linked package holds the full scope.
@@ -66,15 +66,24 @@ One command runs every check and prints one line per check. A check whose tool i
 
 ~~~sh
 node tools/test.mjs             # offline: build, engine tests, parity, receipts, readers, replays, links, documented commands
-node tools/test.mjs --deep      # adds the Level 8 and Level 10 spheres and the Level 202 region of 14 million owners
+node tools/test.mjs --deep      # adds the Level 8 and Level 10 spheres, the Level 202 region of 14 million owners and every level of the sphere study
+node tools/test.mjs --mutants   # adds the mutation run: one rule is weakened at a time and its check must fail
 node tools/test.mjs --online    # adds the checks that read the published release archive
-node tools/test.mjs --browser   # adds a headless browser run over every page and every replay
+node tools/test.mjs --browser   # adds a headless browser run over every page, every replay and every stage
 node tools/test.mjs --all
 ~~~
 
-The deep tier takes several minutes and about 8 GB of memory. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy. The largest-margin example needs NumPy, SciPy and scs. The source comparison needs the research checkout beside this one.
+The deep tier takes several minutes and about 8 GB of memory, and the mutation run about six minutes. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy. The largest-margin example needs NumPy, SciPy and scs.
 
-The checks compare the browser module with the native runner step by step, the shipped module with its [receipt](docs/LSS/engine/module.json), the native terms with the pinned research law, the settlement replay with the archived records, the causal set engine with the research receipts, and every shipped camera with the relations that the release producer writes. Altered packets, altered archive rows and altered engine rules must be refused. [What each check covers](ENGINE.md#audits)
+The source comparison reads the law from the revision of the research repository that the engine names, and from nothing else. It looks for that repository beside this checkout, in a folder named `reverse-engineering-reality`. One revision without its files is enough, and the comparison then fetches the files it reads:
+
+~~~sh
+git init ../reverse-engineering-reality
+git -C ../reverse-engineering-reality remote add origin https://github.com/FloatingPragma/observer-patch-holography
+git -C ../reverse-engineering-reality fetch --depth 1 --filter=blob:none origin 161baf823dbdb809627b254cf5c2020964460dc2
+~~~
+
+The checks compare the browser module with the native runner step by step, the shipped module with its [receipt](docs/LSS/engine/module.json), the native terms with the pinned research law, the settlement replay with the archived records, the causal set engine with the research receipts, and every shipped camera with the relations that the release producer writes. Altered packets, altered archive rows and altered saved charts must be refused. The mutation run weakens one rule of a reader, of the settlement replay or of a tool at a time and requires the check of that rule to fail, and the engine’s own tests were measured the same way. Every shipped data file has a digest [receipt](docs/LSS/data/receipts.json): the tests compare every file with it, and the pages compare the compiled module and the records they replay before using them. After a deliberate change of data, `node tools/data-receipts.mjs --write` renews the receipts in the same commit. [What each check covers](ENGINE.md#audits)
 
 ## Headless tools
 
@@ -92,14 +101,16 @@ node tools/causal-set.mjs --help
 node tools/causal-set.mjs growth --level 202 --tip 48
 node tools/causal-set.mjs check --level 1 --observers 0,16,3,4 --tip 11
 node tools/causal-set.mjs canonical --level 2
-node tools/causal-set.mjs chart --level 202 --tip 7 --output chart.json
-python3 science/causal_charts/largest_margin.py chart.json --output widest.json
+node tools/causal-set.mjs chart --level 202 --tip 7 --output target/chart.json
+python3 science/causal_charts/largest_margin.py target/chart.json --output target/widest.json --certificate target/weights.json
 node tools/settle.mjs --level 8
-node tools/sphere-study.mjs --levels 1-6 --output study.json
+node tools/sphere-study.mjs --levels 1-6 --output target/study.json
 node tools/work-meter.mjs
 node tools/observe.mjs --prep plus --reader local --trials 8
 node tools/slice.mjs --help
 ~~~
+
+The examples write into `target/`, the build folder, which git ignores. A tool answers a mistyped option, a missing value or a value outside its range with one line and exit status 2, and a refused reading with one line and exit status 1.
 
 The full Level 202 catalogue wiring test checks every stored gateway against the native triangle subdivision and the facing observer’s copy. Run it with NumPy installed.
 

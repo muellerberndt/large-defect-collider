@@ -28,7 +28,7 @@
 <canvas id="face-map" width="600" height="460" tabindex="0" aria-label="Closed native face. Use the arrow keys or click a link to inspect its two enrolled endpoints."></canvas>
 <p id="chart-reading" aria-live="polite"></p></section>
 <section class="face-panel" aria-labelledby="detector-title"><h2 id="detector-title">Observer readings</h2><p id="endpoints"></p>
-<table><thead><tr><th scope="col">Reading</th><th scope="col">Own record</th><th scope="col">Peer record</th></tr></thead><tbody id="records"></tbody></table>
+<div class="face-table" tabindex="0" role="region" aria-label="Readings of the two observers"><table><thead><tr><th scope="col">Reading</th><th scope="col">Own record</th><th scope="col">Peer record</th></tr></thead><tbody id="records"></tbody></table></div>
 <div class="face-acquire"><button type="button" id="read">Next gateway</button><button type="button" id="read-series">Complete loop</button></div>
 <p><a id="native-owner">Inspect this owner in 3D</a></p></section></div>
 <section class="face-panel" id="face-topology"><h2>Closed loop readings</h2><p id="loop-reading"></p><p id="loop-scope">A complete electric circulation requires a recorded reading at every link. The two loop orientations follow the same native links.</p>

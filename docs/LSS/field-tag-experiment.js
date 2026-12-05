@@ -59,7 +59,7 @@ export function runFieldTag(kernel) {
         throw new Error('The distant material receiver registered an unexpected stock.');
     }
     frames.push({
-      title: step === 0 ? 'Read immediately after the birth' : 'Read after face step ' + step,
+      title: step === 0 ? 'Read at face step 0, after the birth' : 'Read after face step ' + step,
       description: 'The endpoints compare outward electric flux relative to the vacant-target preparation. Both distant material ports are checked separately. Each face step is a simulator update.',
       rows: [['Neutral minus vacancy, distant flux (e/3)', showFraction(neutralContrast)],
              ['Charged minus vacancy, distant flux (e/3)', showFraction(chargedContrast)],

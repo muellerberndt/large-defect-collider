@@ -24,7 +24,24 @@ export function selectCut(params=selected){
   const id=params.get('id');
   return registeredCuts.find(run=>id && id.length>10 && id.slice(0,-10)===run.split('-r')[1]) || defaultCut;
 }
-export const discoveryRun=selectCut();
+// A cut that the address names and that has not been released does not stop the page. The page reads the
+// default cut, and `refusedCut` carries the refusal, which is shown above the page.
+export let refusedCut=null;
+export const discoveryRun=(()=>{
+  try{return selectCut();}
+  catch(error){refusedCut={run:String(selected.get('run')).slice(0,40),message:error.message};return defaultCut;}
+})();
+if(refusedCut&&globalThis.document){
+  const show=()=>{
+    const note=document.createElement('p');
+    note.id='cut-notice';note.setAttribute('role','status');
+    note.textContent='The address names the cut “'+refusedCut.run+'”, which has not been released. This page shows the cut of radius '+
+      Number(defaultCut.split('-r')[1]).toLocaleString('en-US')+'.';
+    note.style.cssText='margin:0;padding:.6rem 1rem;background:#fff3cd;color:#3d2f00;font:inherit;text-align:center';
+    document.body.prepend(note);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show();
+}
 export function cutRoot(run) {return new URL('audits/'+run+'-defect-catalogue/',archiveRoot);}
 export const discoveryRoot=cutRoot(discoveryRun);
 export function discoveryAssets(board, override, run=discoveryRun) {
@@ -35,9 +52,17 @@ export function discoveryAssets(board, override, run=discoveryRun) {
   }
   return board==='l202'?cutRoot(run):new URL('./data/',import.meta.url);
 }
+// A request that never reaches the archive fails with the browser's bare "Failed to fetch". Name the archive.
+export async function reach(url,options,load=fetch){
+  try{return await load(url,options);}
+  catch(error){
+    if(error?.name==='AbortError')throw error;
+    throw Error('The release archive at '+new URL(url).host+' could not be reached. This page reads its signed records from there. The player, the journal and the complete-spheres page work without it.');
+  }
+}
 export async function readSignedJSON(root,name,load=fetch){
   const [record,signature]=await Promise.all([name+'.json',name+'.ed25519'].map(async path=>{
-    const response=await load(new URL(path,root));
+    const response=await reach(new URL(path,root),undefined,load);
     if(!response.ok)throw Error('The signed '+name+' register is unavailable (HTTP '+response.status+').');
     return response.arrayBuffer();
   }));
@@ -62,7 +87,7 @@ async function verifyIndex(run,load){
       throw Error('Invalid signed product reference for '+name+'.');
   }
   if(index.products.catalogue.sha256!==reviewedCatalogues.get(run))throw Error('The catalogue is not the reviewed edition for this cut.');
-  const response=await load(new URL(index.native_manifest,archiveRoot));
+  const response=await reach(new URL(index.native_manifest,archiveRoot),undefined,load);
   if(!response.ok)throw Error('The native acquisition manifest could not be loaded.');
   const bytes=await response.arrayBuffer();
   if(await hashHex(bytes)!==index.native_manifest_sha256)throw Error('Native acquisition manifest digest mismatch.');

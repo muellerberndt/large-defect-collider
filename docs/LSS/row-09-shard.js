@@ -166,20 +166,23 @@ export function runRow9Shard(kernel, {camera}) {
   const {named,third} = r, sites = [donorOffset, partnerOffset, receiverOffset];
   const receiverGate = camera.gateways.find(g => [g.a,g.b].includes(donorOffset) && [g.a,g.b].includes(receiverOffset));
   const sourceGate = camera.gateways.find(g => [g.a,g.b].includes(donorOffset) && [g.a,g.b].includes(partnerOffset));
+  // Role tags on the screen: S the source of the birth, P its original partner, R the third receiver.
+  const tag={S:{offset:donorOffset,key:'A',label:'S',role:'source'},P:{offset:partnerOffset,key:'C',label:'P',role:'original partner'},R:{offset:receiverOffset,key:'B',label:'R',role:'receiver'}};
   return [
-    {title:'Read the third receiver before birth', activeOffsets:[donorOffset,receiverOffset], events:[receiverGate],
+    {title:'Read the third receiver before birth', activeOffsets:[donorOffset,receiverOffset], events:[receiverGate], observerTags:[tag.S,tag.R],
       description:'The original electrical settlement records the ordinary comparison on the named receiver gateway before formation. The earlier player control prepares this receiver vacant.',
       rows:[['Service rank',String(named.receiverRank)],['Receiver load and settled charge','One occupied load · 0 thirds of e']]},
-    {title:'Read both daughter endpoints', activeOffsets:[donorOffset,partnerOffset], events:[sourceGate],
+    {title:'Read both daughter endpoints', activeOffsets:[donorOffset,partnerOffset], events:[sourceGate], observerTags:[tag.S,tag.P],
       description:'Read the two reciprocal load words and the sharp electric branch from this shot. The observer at the former vacancy holds the neutral daughter on the named birth.',
       rows:[['Birth rank',String(named.birthRank)],['Former double','One charged lower · −e'],
         ['Former vacancy','One neutral upper · 0'],['Across the complete birth pairs',
         r.neutralAtDonor+' neutral at former double · '+r.neutralAtPartner+' at former vacancy']]},
-    {title:'Replay the recorded booking', activeOffsets:sites, events:[receiverGate],
+    {title:'Replay the recorded booking', activeOffsets:sites, events:[receiverGate], observerTags:[tag.S,tag.P,tag.R],
       description:'On the separate booked exchange after settlement, the named source sends its charged lower component to the occupied third receiver. WebAssembly checks the forward and inverse against both archived electric receipts.',
       rows:[['Receiver during exchange and return',named.receiverFlux.join(' → ')+' thirds of e'],
         ['Neutral daughter on this comparison','Holds at '+named.neutral],['Prepared-vacancy control','Different receiver preparation and birth branch']]},
-    {title:'Follow every neutral birth in the cut', activeOffsets:[],
+    {title:'Follow every neutral birth in the cut', activeOffsets:[...new Set(camera.gateways.filter(g=>g.strict).flatMap(g=>[g.a,g.b]))],
+      events:camera.gateways.filter(g=>g.strict),
       description:'Read every strict edge whose two ends are inside the registered camera. Classify the neutral endpoint’s booking and retain absent and out-of-cut records.',
       rows:[['Owners · complete birth pairs',r.owners.toLocaleString('en-US')+' · '+r.births],
         ['Later ordinary receipts at neutral',''+r.laterQuiet+' quiet · '+r.laterQuietPaired+' paired inside cut'],

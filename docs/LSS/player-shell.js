@@ -48,6 +48,6 @@ export function scientificLink(experiment) {
   return localLink(dest);
 }
 export function searchMatches(exp, q) {
-  const corpus = [exp.title,exp.id,exp.category,exp.scope,exp.board,level(exp.board),exp.summary,exp.params?.id,exp.params?.station,exp.params?.source,exp.params?.trial,...(exp.observations || [])].join(' ').toLowerCase();
+  const corpus = [exp.title,exp.id,exp.group,exp.category,exp.scope,exp.board,level(exp.board),exp.summary].join(' ').toLowerCase();
   return q.toLowerCase().trim().split(/\s+/).every(part=>corpus.includes(part));
 }

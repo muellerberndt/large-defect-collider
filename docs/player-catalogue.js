@@ -81,7 +81,7 @@ function controls(){
   ],kind,v=>{kind=v;page=0;sort='component_id';order='asc';load();});
 }
 function columns(){
-  return kind==='footprints'?[['component_id','Footprint'],['board','Level'],['shape','Shape'],['edges','Seams'],['site_work_gaps','Site work (gaps)'],['information_bits','Information (bits)']]:[['station_offset','Station'],['board','Level'],['disposition','Disposition'],['partner_offset','Partner'],['formation_rank','Service rank']];
+  return kind==='footprints'?[['component_id','Footprint'],['shape','Shape'],['edges','Seams'],['site_work_gaps','Site work (gaps)'],['information_bits','Information (bits)']]:[['station_offset','Station'],['disposition','Disposition'],['partner_offset','Partner'],['formation_rank','Service rank']];
 }
 function headers(){
   const tr=element('tr');

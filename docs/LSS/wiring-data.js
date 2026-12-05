@@ -1,4 +1,4 @@
-import {verifiedChartManifest} from './discovery-source.js';
+import {verifiedChartManifest,reach} from './discovery-source.js';
 import {sha256} from './digest.js';
 // Native slot order, service decisions and receipt words come from the archived
 // station. Screen chart arithmetic only reconstructs an address for the cell.
@@ -33,7 +33,7 @@ export function stationAt(depth, x, y) {
 async function getManifest(root, signal, load) {
   const address = new URL('manifest.json', root).href;
   if (manifests.has(address)) return manifests.get(address);
-  const resp = await load(address,{signal});
+  const resp = await reach(address,{signal},load);
   if (!resp.ok) throw new Error('Native wiring manifest unavailable (HTTP '+resp.status+').');
   const manifest = await verifiedChartManifest(address,resp,'native_wiring',load);
   if (!((manifest.version === 1 && manifest.bytes_per_cell === 9) ||
@@ -54,7 +54,7 @@ async function loadTile(root,board,spec,byteLength,signal,load) {
     return found;
   }
   const last=offset+spec[2]-1;
-  const resp=await load(url,{signal, ...(packed?{headers:{Range:'bytes='+offset+'-'+last}}:{})});
+  const resp=await reach(url,{signal, ...(packed?{headers:{Range:'bytes='+offset+'-'+last}}:{})},load);
   if (!resp.ok) throw new Error('Native wiring tile unavailable (HTTP '+resp.status+').');
   if (packed && (resp.status!==206 || !resp.headers.get('Content-Range')?.startsWith('bytes '+offset+'-'+last+'/'))) {
     throw new Error('Native wiring pack returned the wrong range.');

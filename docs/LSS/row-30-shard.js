@@ -92,7 +92,7 @@ export function runRow30Shard(kernel,{camera}) {
       rows:[['Pulse minus baseline after one face step',collarTransfer[0].reads[1].pulseMinusBaselineMagnetic+' magnetic units'],
         ['Same pulse with curl off',collarTransfer[0].reads[1].curlOffPulseMinusBaselineMagnetic+' magnetic units'],
         ['Changing just the stored sign','All outgoing matter and field records agree at both sources.']]},
-    {title:'Identify the missing wave comparison',description:'Interval Echo evolved the two orientations coherently and restored their material code at whole periods. On these active Reciprocal Seam contacts the primary service consumes the double. A port exposure on a single may read its internal code, but this launch supplies no continuing series of left/right double readings from which to recover its prism frequency.',activeOffsets:offsets,
-      rows:[['OpenWave Row 30','The archived births do not realize the earlier prism source.'],['Service ranks','Event order. The archive supplies no elapsed-time comparison between these services.']]},
+    {title:'Name the reading that these births lack',description:'On these active Reciprocal Seam contacts the primary service consumes the double. A port exposure on a single may read its internal code. The launch supplies no continuing series of left and right double readings, so the archived births give no frequency of an orientation.',activeOffsets:offsets,
+      rows:[['Series of double readings on this face','None after the primary service'],['Service ranks','Event order. The archive supplies no elapsed-time comparison between these services.']]},
   ];
 }

@@ -31,7 +31,7 @@
 #cell:active{cursor:grabbing;}
 #port-reading{min-height:2.8em;margin:.55rem 0;}
 .launch-controls{margin-bottom:.4rem;}
-.launch-controls select{max-width:100%;}
+.launch-controls label{min-width:0;max-width:100%;}.launch-controls select{max-width:100%;min-width:0;width:100%;}
 .transport-top{margin:.7rem 0;}
 #phase{width:100%;accent-color:var(--accent);}
 #stage {color:var(--amber);}
