@@ -1,5 +1,11 @@
 # Collider research journal
 
+## 5 December 2026 · Use three clocks and two radar echoes to read a mass
+
+At two receivers, compare the gaps between a pair of marked pulses. At the sender, measure the round trip from each receiver. On a static spherical Einstein exterior, these five clock records determine the mass and all three radii. The separate dust control recovered mass lengths of 0.08333 and 0.14394 and predicted a fourth station’s clock and radar readings. Mixing an echo from the lighter source with clock readings from the heavier source rejected the model for that mixed record.
+
+On Level 2 and both Level 202 cuts, the outside receivers registered four circuit updates between the marks under both neutral source settings. Only one selected Level 202 receiver had an archived terminal hand, on a different booking. The replay does not supply two identified prompt reflections or proper ticks on the same signals. [Three-clock replay and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/radial_clock_ruler/README.md)
+
 ## 5 December 2026 · Weigh both ends of a move and listen for a delayed pulse
 
 The same empty slot added 25 material units at a common neighbour on two spheres. The complete preparation gained 16½ or 8 units, or lost ½, depending on who supplied the slot. An outside observer could detect the slot after release. Three nearby receivers distinguished a controlled delay and a change of path. Moving the neutral slot gave exactly the same signed pulse and clock readings across all 64 branch pairs at each level.
