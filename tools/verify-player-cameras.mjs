@@ -20,8 +20,14 @@ for(const [name,receipt] of Object.entries(manifest.cameras)){
     camera.aperture=new Set(manifest.central_aperture);
     const close=fitCamera(camera),journal=arrivals(close);
     assert.equal(close.cells.length,126);assert.equal(close.gateways.length,173);
-    assert.equal(journal.central.at(-1).count,126);
+    // The replay of first receipts ends at the last version for which the cut holds every origin. Its counts are
+    // those of the release journal: the close cut through version 8, the wide cut through version 82.
+    assert.deepEqual([journal.last,journal.native.length,journal.central.at(-1).count],[8,9,86]);
     assert.equal(journal.central[0].count,1);
+    const wide=arrivals(fitCamera(camera,82));
+    assert.deepEqual([wide.last,wide.central.at(-1).count],[82,9510]);
+    assert.deepEqual(wide.native.slice(0,13).map(f=>f.activeOffsets.length),[1,3,5,6,5,9,15,19,23,24,24,28,32]);
+    assert.deepEqual(journal.native.map(f=>f.activeOffsets.length),wide.native.slice(0,9).map(f=>f.activeOffsets.length));
     assert.ok(repairs(close).tracks.length);
   }
   if(name==='birth-level2'){

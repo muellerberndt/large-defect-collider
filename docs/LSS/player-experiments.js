@@ -1,4 +1,3 @@
-import {openWaveStudies} from './openwave-row-evidence.js';
 import {row9Followup,row30Followup} from './row-wave-followup.js';
 const records='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/';
 export const experiments=[
@@ -17,11 +16,12 @@ export const experiments=[
    summary:'Read the distant electric seam in three preparations through six face steps.',
    scope:'The engine compares material and flux on a registered native face. No distance or flight time is assigned to a step.',
    load:async()=>(await import('./field-tag-experiment.js')).runFieldTag},
-].map(e=>({...e,receiptURL:records+e.record})).concat(openWaveStudies);
+].map(e=>({...e,receiptURL:records+e.record}));
+// The player lists experiments that were replayed on the substrate. A table of readings copied from a research
+// receipt is no replay and has no substrate view, so the row records of ./openwave-row-evidence.js are not listed.
 
 export async function runExperiment(spec,kernel,options) {
   const run=await spec.load();
-  if(spec.evidence)return run(kernel,options);
   if(!spec.archive)return run(kernel);
   const camera=options.camera??await (await import('./player-camera.js')).loadCamera(spec.cut,options);
   const stages=run(kernel,{camera});

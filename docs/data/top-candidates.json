@@ -158,7 +158,7 @@
           {
             "label": "Compare the scored particle leads",
             "href": "standard-model.html?run=level202-r7904#lead-ranking",
-            "reading": "Measured questions on this footprint · Neutral weak-branch lead 3/5. Species remain open."
+            "reading": "Measured questions on this footprint · Neutral weak-branch lead 2/5. Species remain open."
           }
         ],
         "79044080114878": [
@@ -217,7 +217,7 @@
           {
             "label": "Compare the scored particle leads",
             "href": "standard-model.html?run=level202-r7904#lead-ranking",
-            "reading": "Measured questions on this footprint · Negative charged-lepton lead 3/5. Species remain open."
+            "reading": "Measured questions on this footprint · Negative charged-lepton lead 2/5. Species remain open."
           }
         ],
         "79044661353356": [
@@ -319,7 +319,7 @@
           }
         ]
       },
-      "lead_ranking_sha256": "ab1f8011d01ab7c747ebc5b6d768e41832a7568c2722fc39dc9e46171c1bfd9d",
+      "lead_ranking_sha256": "806eacc4a03c9c1533c3413ae2d357cde93d6559b61b002f9090b6df1c6efa4e",
       "observer_winding_sha256": "52f8f4091e489288bda99c10f28ef2aed148f35b1252e013620ce17ba224a808"
     }
   },

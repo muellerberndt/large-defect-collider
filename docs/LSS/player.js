@@ -208,7 +208,14 @@ async function open(e){
   for(const name of ['screen-reading','volume-reading','screen-meta','volume-meta','stage'])by(name).textContent='';
   stateView.start(null);studyView.start(null);by('notes').hidden=!e;current=e;
   document.querySelector('.views').toggleAttribute('data-record-only',!!e?.evidence);
-  if(!e){by('now').textContent='Unknown experiment';by('status').textContent='Use the finder to open an experiment or setup.';return;}
+  if(!e){
+    // An OpenWave row without a replay: say so and point to its research page.
+    const row=/^row-(\d{1,2})$/.exec(new URLSearchParams(location.search).get('experiment')??'')?.[1];
+    by('now').textContent=row?'Row '+row+' has no replay in the collider':'Unknown experiment';
+    by('status').textContent=row?'The player lists experiments that were replayed on the substrate. The research record of this row is on the experiment atlas.':'Use the finder to open an experiment or setup.';
+    if(row){by('notes').href='https://floatingpragma.ai/experiments/reciprocal-seam-row-'+row+'.html';by('notes').hidden=false;}
+    return;
+  }
   if(e.href){location.replace(uri(e));return;}
   const query=new URLSearchParams(location.search),wideOpening=query.get('wide')==='1';
   const wantedZoom=Number(query.get('zoom')??1);

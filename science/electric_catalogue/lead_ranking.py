@@ -154,14 +154,22 @@ def build(folder, roster):
             cid,
             f"The signed sharp acquisition reads {charge} on the formed source stock.",
         )
-        credit(
-            key,
-            "receiver",
-            "terminal",
-            hop_file,
-            cid,
-            f"On separately booked terminal trial {record['trial']} at this address, the receiver records the {z} weak result and the held Z partner records its opposite. This driven exposure was selected for concordance with the sharp charge.",
-        )
+        # A terminal result and a sharp charge are read on different copies of one address. Across the
+        # sources of this sector they agree no more often than chance allows, so the terminal result of
+        # one address earns no receiver credit.
+        sector_sources = [x for x in hops["sources"] if x["original_electric_stock"] == sector]
+        concordant = sum(x["historical_terminal_z"] == z for x in sector_sources)
+        require(0 < concordant < len(sector_sources), "Terminal results and sharp charges changed their relation")
+        lead = leads[key]
+        lead["uncredited"] = [
+            dict(
+                question="receiver",
+                design="terminal",
+                receipt=hop_file,
+                component_id=cid,
+                reading=f"On separately booked terminal trial {record['trial']} at this address the receiver records the {z} weak result and the held Z partner its opposite. The terminal result and the sharp charge are read on different copies. Across the {len(sector_sources)} two-hop sources of this sector the terminal result agrees with the sharp charge on {concordant}. The agreement at one address therefore identifies no receiver of the source charge.",
+            )
+        ]
         credit(
             key,
             "control",

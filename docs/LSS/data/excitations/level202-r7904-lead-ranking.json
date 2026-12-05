@@ -45,14 +45,6 @@
             "reading": "The signed sharp acquisition reads −e on the formed source stock."
           }
         ],
-        "receiver": [
-          {
-            "design": "terminal",
-            "receipt": "level202-r7904-weak-two-hop.json",
-            "component_id": 79044661257994,
-            "reading": "On separately booked terminal trial 75 at this address, the receiver records the lower weak result and the held Z partner records its opposite. This driven exposure was selected for concordance with the sharp charge."
-          }
-        ],
         "control": [
           {
             "design": "occupancy",
@@ -65,18 +57,21 @@
       "bookmarks": [
         79044661257994
       ],
+      "uncredited": [
+        {
+          "question": "receiver",
+          "design": "terminal",
+          "receipt": "level202-r7904-weak-two-hop.json",
+          "component_id": 79044661257994,
+          "reading": "On separately booked terminal trial 75 at this address the receiver records the lower weak result and the held Z partner its opposite. The terminal result and the sharp charge are read on different copies. Across the 5 two-hop sources of this sector the terminal result agrees with the sharp charge on 2. The agreement at one address therefore identifies no receiver of the source charge."
+        }
+      ],
       "credited": {
         "source": {
           "design": "primary",
           "receipt": "level202-r7904-weak-two-hop.json",
           "component_id": 79044661257994,
           "reading": "The signed sharp acquisition reads −e on the formed source stock."
-        },
-        "receiver": {
-          "design": "terminal",
-          "receipt": "level202-r7904-weak-two-hop.json",
-          "component_id": 79044661257994,
-          "reading": "On separately booked terminal trial 75 at this address, the receiver records the lower weak result and the held Z partner records its opposite. This driven exposure was selected for concordance with the sharp charge."
         },
         "control": {
           "design": "occupancy",
@@ -85,15 +80,15 @@
           "reading": "On matched copies a second vacant receiver distinguishes arrival from withholding either gate. A calibrated double probe detects occupancy and the inverse restores the opening records."
         }
       },
-      "score": 3,
+      "score": 2,
       "rank": 1,
       "score_range": [
-        2,
-        3
+        1,
+        2
       ],
       "rank_range": [
         1,
-        1
+        2
       ]
     },
     "charged-antileptons": {
@@ -107,14 +102,14 @@
       "bookmarks": [],
       "credited": {},
       "score": 0,
-      "rank": 4,
+      "rank": 3,
       "score_range": [
         0,
         0
       ],
       "rank_range": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "neutrinos": {
@@ -136,14 +131,6 @@
             "reading": "The signed sharp acquisition reads zero on the formed source stock."
           }
         ],
-        "receiver": [
-          {
-            "design": "terminal",
-            "receipt": "level202-r7904-weak-two-hop.json",
-            "component_id": 79044080098360,
-            "reading": "On separately booked terminal trial 68 at this address, the receiver records the upper weak result and the held Z partner records its opposite. This driven exposure was selected for concordance with the sharp charge."
-          }
-        ],
         "control": [
           {
             "design": "occupancy",
@@ -156,18 +143,21 @@
       "bookmarks": [
         79044080098360
       ],
+      "uncredited": [
+        {
+          "question": "receiver",
+          "design": "terminal",
+          "receipt": "level202-r7904-weak-two-hop.json",
+          "component_id": 79044080098360,
+          "reading": "On separately booked terminal trial 68 at this address the receiver records the upper weak result and the held Z partner its opposite. The terminal result and the sharp charge are read on different copies. Across the 9 two-hop sources of this sector the terminal result agrees with the sharp charge on 5. The agreement at one address therefore identifies no receiver of the source charge."
+        }
+      ],
       "credited": {
         "source": {
           "design": "primary",
           "receipt": "level202-r7904-weak-two-hop.json",
           "component_id": 79044080098360,
           "reading": "The signed sharp acquisition reads zero on the formed source stock."
-        },
-        "receiver": {
-          "design": "terminal",
-          "receipt": "level202-r7904-weak-two-hop.json",
-          "component_id": 79044080098360,
-          "reading": "On separately booked terminal trial 68 at this address, the receiver records the upper weak result and the held Z partner records its opposite. This driven exposure was selected for concordance with the sharp charge."
         },
         "control": {
           "design": "occupancy",
@@ -176,15 +166,15 @@
           "reading": "On matched copies a second vacant receiver distinguishes arrival from withholding either gate. A calibrated double probe detects occupancy and the inverse restores the opening records."
         }
       },
-      "score": 3,
+      "score": 2,
       "rank": 1,
       "score_range": [
-        2,
-        3
+        1,
+        2
       ],
       "rank_range": [
         1,
-        1
+        2
       ]
     },
     "up-type": {
@@ -216,14 +206,14 @@
         }
       },
       "score": 1,
-      "rank": 3,
+      "rank": 2,
       "score_range": [
         0,
         1
       ],
       "rank_range": [
         2,
-        3
+        2
       ]
     },
     "down-type": {
@@ -255,14 +245,14 @@
         }
       },
       "score": 1,
-      "rank": 3,
+      "rank": 2,
       "score_range": [
         0,
         1
       ],
       "rank_range": [
         2,
-        3
+        2
       ]
     },
     "anti-up-type": {
@@ -294,14 +284,14 @@
         }
       },
       "score": 1,
-      "rank": 3,
+      "rank": 2,
       "score_range": [
         0,
         1
       ],
       "rank_range": [
         2,
-        3
+        2
       ]
     },
     "anti-down-type": {
@@ -355,14 +345,14 @@
         }
       },
       "score": 2,
-      "rank": 2,
+      "rank": 1,
       "score_range": [
         1,
         2
       ],
       "rank_range": [
         1,
-        3
+        2
       ]
     },
     "photon": {
@@ -414,14 +404,14 @@
         }
       },
       "score": 2,
-      "rank": 2,
+      "rank": 1,
       "score_range": [
         1,
         2
       ],
       "rank_range": [
         1,
-        3
+        2
       ]
     },
     "gluon": {
@@ -433,14 +423,14 @@
       "bookmarks": [],
       "credited": {},
       "score": 0,
-      "rank": 4,
+      "rank": 3,
       "score_range": [
         0,
         0
       ],
       "rank_range": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "w-plus": {
@@ -452,14 +442,14 @@
       "bookmarks": [],
       "credited": {},
       "score": 0,
-      "rank": 4,
+      "rank": 3,
       "score_range": [
         0,
         0
       ],
       "rank_range": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "w-minus": {
@@ -471,14 +461,14 @@
       "bookmarks": [],
       "credited": {},
       "score": 0,
-      "rank": 4,
+      "rank": 3,
       "score_range": [
         0,
         0
       ],
       "rank_range": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "z-boson": {
@@ -490,14 +480,14 @@
       "bookmarks": [],
       "credited": {},
       "score": 0,
-      "rank": 4,
+      "rank": 3,
       "score_range": [
         0,
         0
       ],
       "rank_range": [
-        3,
-        4
+        2,
+        3
       ]
     },
     "higgs": {
@@ -509,70 +499,70 @@
       "bookmarks": [],
       "credited": {},
       "score": 0,
-      "rank": 4,
+      "rank": 3,
       "score_range": [
         0,
         0
       ],
       "rank_range": [
-        3,
-        4
+        2,
+        3
       ]
     }
   },
   "leave_one_design_out": {
     "primary": {
       "charged-leptons": {
-        "score": 2,
+        "score": 1,
         "rank": 1
       },
       "charged-antileptons": {
         "score": 0,
-        "rank": 3
+        "rank": 2
       },
       "neutrinos": {
-        "score": 2,
+        "score": 1,
         "rank": 1
       },
       "up-type": {
         "score": 0,
-        "rank": 3
+        "rank": 2
       },
       "down-type": {
         "score": 0,
-        "rank": 3
+        "rank": 2
       },
       "anti-up-type": {
         "score": 0,
-        "rank": 3
+        "rank": 2
       },
       "anti-down-type": {
         "score": 1,
-        "rank": 2
+        "rank": 1
       },
       "photon": {
         "score": 1,
-        "rank": 2
+        "rank": 1
       },
       "gluon": {
         "score": 0,
-        "rank": 3
+        "rank": 2
       },
       "w-plus": {
         "score": 0,
-        "rank": 3
+        "rank": 2
       },
       "w-minus": {
         "score": 0,
-        "rank": 3
+        "rank": 2
       },
       "z-boson": {
         "score": 0,
-        "rank": 3
+        "rank": 2
       },
       "higgs": {
         "score": 0,
-        "rank": 3
+        "rank": 2
       }
     },
     "terminal": {
@@ -631,16 +621,16 @@
     },
     "occupancy": {
       "charged-leptons": {
-        "score": 2,
-        "rank": 1
+        "score": 1,
+        "rank": 2
       },
       "charged-antileptons": {
         "score": 0,
         "rank": 3
       },
       "neutrinos": {
-        "score": 2,
-        "rank": 1
+        "score": 1,
+        "rank": 2
       },
       "up-type": {
         "score": 1,
@@ -685,110 +675,110 @@
     },
     "rim": {
       "charged-leptons": {
-        "score": 3,
+        "score": 2,
         "rank": 1
       },
       "charged-antileptons": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "neutrinos": {
-        "score": 3,
+        "score": 2,
         "rank": 1
       },
       "up-type": {
         "score": 1,
-        "rank": 3
+        "rank": 2
       },
       "down-type": {
         "score": 1,
-        "rank": 3
+        "rank": 2
       },
       "anti-up-type": {
         "score": 1,
-        "rank": 3
+        "rank": 2
       },
       "anti-down-type": {
         "score": 1,
-        "rank": 3
+        "rank": 2
       },
       "photon": {
         "score": 2,
-        "rank": 2
+        "rank": 1
       },
       "gluon": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "w-plus": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "w-minus": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "z-boson": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "higgs": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       }
     },
     "field": {
       "charged-leptons": {
-        "score": 3,
+        "score": 2,
         "rank": 1
       },
       "charged-antileptons": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "neutrinos": {
-        "score": 3,
+        "score": 2,
         "rank": 1
       },
       "up-type": {
         "score": 1,
-        "rank": 3
+        "rank": 2
       },
       "down-type": {
         "score": 1,
-        "rank": 3
+        "rank": 2
       },
       "anti-up-type": {
         "score": 1,
-        "rank": 3
+        "rank": 2
       },
       "anti-down-type": {
         "score": 2,
-        "rank": 2
+        "rank": 1
       },
       "photon": {
         "score": 1,
-        "rank": 3
+        "rank": 2
       },
       "gluon": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "w-plus": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "w-minus": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "z-boson": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       },
       "higgs": {
         "score": 0,
-        "rank": 4
+        "rank": 3
       }
     }
   },

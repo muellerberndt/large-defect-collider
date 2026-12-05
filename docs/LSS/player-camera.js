@@ -120,23 +120,28 @@ export async function catalogueCamera(params,{base,signal}) {
   return {board,center:patch.center,cells,geometry:patch.geometry,gateways};
 }
 
+// First receipts of the centre, version by version. An origin first arrives at the version equal to its
+// enrolled distance. The cut holds every origin of a version only while no enrolled route has left it, so the
+// replay ends at the first receipt version of the nearest owner with an enrolled gateway leading outside the cut.
 export function arrivals(camera){
-  const reported=camera.cells.filter(c=>c.arrival);
-  const last=Math.max(...reported.map(c=>c.arrival[0]));
+  const inside=new Set(camera.cells.map(c=>c.offset)),reported=camera.cells.filter(c=>c.arrival);
+  const open=reported.filter(c=>c.neighbors.some(p=>p.enrolled&&!inside.has(p.offset)));
+  const last=Math.min(...reported.map(c=>c.arrival[0]).sort((a,b)=>b-a).slice(0,1),...open.map(c=>c.arrival[0]));
+  const complete=reported.filter(c=>c.arrival[0]<=last);
   const batches=Array.from({length:last+1},()=>[]);
-  for(const cell of reported)batches[cell.arrival[0]].push(cell);
+  for(const cell of complete)batches[cell.arrival[0]].push(cell);
   let total=0;const shells=[];
   const native=[],central=[];
   for(const [version,batch] of batches.entries()){
     const loads=[0,0,0];for(const cell of batch)loads[cell.arrival[2]]++;
     total+=batch.length;
     if(batch.length)shells.push({version,radius:version/Math.max(1,last),count:batch.length,loads});
-    const reading='+'+batch.length+' reports · '+total+' / '+reported.length+' received';
+    const reading='+'+batch.length+' reports · '+total+' / '+complete.length+' received';
     const label='Journal '+version;
     native.push({version,label,reading,activeOffsets:batch.map(c=>c.offset),events:[]});
     central.push({label,reading,shells:[...shells],count:total,centralPulse:batch.length,loads});
   }
-  return {native,central,label:'Receipt shells',description:'Shell radius represents first receipt version. Shell texture counts reported origins. The journal supplies neither physical range nor bearing.'};
+  return {native,central,last,label:'Receipt shells',description:'Shell radius represents first receipt version. Shell texture counts reported origins. The replay ends at version '+last+', the last one for which this cut holds every origin. The journal supplies neither physical range nor bearing.'};
 }
 
 export function repairs(camera){
