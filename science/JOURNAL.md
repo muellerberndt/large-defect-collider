@@ -1,5 +1,11 @@
 # Collider research journal
 
+## 5 December 2026 · Place the interior hand with four echoes and a held fifth
+
+Both Level 202 cuts reproduce the 135-event order. The 98 plotted events are outside the test region. Witnessed causation alone excludes 30 of the remaining 37 events from the interior. Treating the full reconstructed order as faithful excludes the other seven.
+
+In a geometric control, four timed optical guides locate the centre and quarter-radius clocks. The fifth held echo checks the placement. For two marks 40,000 ticks apart at the centre, the quarter-radius clock reads 40,000 or 39,999 depending on the supplied metric. The outside hand agrees with the centre in both cases. The archived hand readings do not locate a native clock in this region. [Placement proof and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/interior_clock_locator/README.md)
+
 ## 5 December 2026 · Compare two signed marks at three named clocks
 
 On the complete Level 1 sphere, two listeners recover the same marks at different lags. On both Level 202 cuts, three owners from the 98-event spacetime reconstruction identify the pair. The two receiving seams match archived hand bookings. Their archived exposures belong to separate material comparisons. A deliberate wait at emission moves the second mark one update later at both receivers.
