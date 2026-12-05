@@ -1,0 +1,16 @@
+{
+  "name": "large-defect-collider",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Simulator and player for finite experiments on OPH holographic screens",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node tools/test.mjs",
+    "test:deep": "node tools/test.mjs --deep",
+    "test:online": "node tools/test.mjs --online",
+    "test:browser": "node tools/test.mjs --browser",
+    "test:all": "node tools/test.mjs --all",
+    "serve": "python3 -m http.server 8080 --directory docs"
+  }
+}

@@ -22,7 +22,10 @@ The input is a JSON file with `events_owner_offset_and_version` and
 Needs numpy, scipy and scs.
 """
 import argparse, json, sys
-import numpy as np, scipy.sparse as sp, scs
+try:
+    import numpy as np, scipy.sparse as sp, scs
+except ImportError as missing:
+    sys.exit(f"This script needs numpy, scipy and scs ({missing.name} is missing). Install them with: python3 -m pip install numpy scipy scs")
 
 
 def order_of(record):

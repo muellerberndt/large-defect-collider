@@ -6,7 +6,10 @@ import {archiveRoot} from '../docs/LSS/electric-archive.js';
 import {discoveryIndex,cutRoot,readSignedJSON,verifiedChartManifest} from '../docs/LSS/discovery-source.js';
 
 const [run,signatures,materialManifest,products]=process.argv.slice(2);
-if(!run || (signatures && (!materialManifest || !products)))throw Error('Pass RUN to read the CDN, or RUN SIGNED_DIR NATIVE_MANIFEST PRODUCTS_DIR to verify saved bytes.');
+if(!run || (signatures && (!materialManifest || !products))){
+  console.error('node tools/verify-discovery-register.mjs RUN [SIGNED_DIR NATIVE_MANIFEST PRODUCTS_DIR]\n\nPass a registered run such as level202-r7904 to read the published archive, or add the three saved locations to verify saved bytes offline.');
+  process.exit(2);
+}
 const root=cutRoot(run);
 async function load(url){
   if(!signatures)return fetch(url);

@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+/** Run the collider's checks in order and print one line per check. */
+import {parseArgs} from 'node:util';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {existsSync,readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+
+const usage=`node tools/test.mjs [--deep] [--online] [--browser] [--all]
+
+Runs the checks of the collider and prints one line per check.
+  (default)   Offline: the build with the engine's own tests, cross-runtime parity, the module receipt,
+              every reader, replay and register verification, the local links and the documented commands.
+  --deep      Adds the complete Level 8 and Level 10 spheres, the Level 202 region of 14 million owners
+              and the largest published causal interval. Several minutes and about 8 GB of memory.
+  --online    Adds the checks that read the published release archive.
+  --browser   Adds the headless browser run over every page and every replay. Needs Playwright for Python.
+              Set LDC_PYTHON to the interpreter that has it.
+  --all       Every tier.
+
+A check whose tool is missing is reported as skipped with the reason. The exit status is 1 when a check fails.`;
+const {values:v}=parseArgs({options:{help:{type:'boolean'},deep:{type:'boolean'},online:{type:'boolean'},browser:{type:'boolean'},all:{type:'boolean'}}});
+if(v.help){console.log(usage);process.exit(0);}
+const root=fileURLToPath(new URL('..',import.meta.url)),python=process.env.LDC_PYTHON||'python3';
+const has=(command,...args)=>spawnSync(command,args.length?args:['--version'],{stdio:'ignore'}).status===0;
+const results=[];
+function report(status,label,seconds,note=''){
+  results.push(status);
+  console.log(status.padEnd(8)+(seconds==null?'':String(seconds.toFixed(0)).padStart(4)+'s ').padStart(6)+' '+label+(note?'  ('+note+')':''));
+}
+function run(label,command,args,{skip,env}={}){
+  if(skip){report('skipped',label,null,skip);return false;}
+  const started=Date.now(),r=spawnSync(command,args,{cwd:root,encoding:'utf8',maxBuffer:1<<28,env:{...process.env,...env}});
+  const seconds=(Date.now()-started)/1000;
+  if(r.status===77){report('skipped',label,seconds,(r.stderr||'').trim().split('\n').at(-1));return false;}
+  if(r.status===0){report('ok',label,seconds);return true;}
+  report('FAILED',label,seconds);
+  console.log(((r.stderr||'')+(r.stdout||'')).trim().split('\n').slice(-6).map(line=>'         '+line.slice(0,220)).join('\n'));
+  return false;
+}
+const node=(label,...args)=>run(label,process.execPath,args);
+const patches=['docs/LSS/data/propagation-patches.json','docs/LSS/data/collision-laws.json'];
+const cargo=has('cargo'),native=()=>existsSync(root+'/target/release/lss')?null:'the native runner is not built';
+
+// Build: the engine's own tests, the native runner and a fresh browser module.
+const built=run('build the native runner and the browser module, with the engine tests','sh',['build.sh'],{skip:cargo?null:'cargo is not installed'});
+node('cross-runtime parity on the fresh module','verify.mjs','target/lss.wasm',...patches) || 0;
+run('cross-runtime parity on the shipped module and its receipt',process.execPath,['verify.mjs','docs/LSS/engine/lss.wasm',...patches],{skip:native()});
+{
+  const receipt=JSON.parse(readFileSync(root+'/docs/LSS/engine/module.json')),label='a fresh build reproduces the shipped module';
+  const compiler=built?spawnSync('rustc',['--version'],{encoding:'utf8'}).stdout.trim():null;
+  if(!built)report('skipped',label,null,'no build');
+  else if(compiler!==receipt.rustc)report('skipped',label,null,'this compiler is '+compiler+', the receipt records '+receipt.rustc);
+  else report(createHash('sha256').update(readFileSync(root+'/target/lss.wasm')).digest('hex')===receipt.sha256?'ok':'FAILED',label,0);
+}
+run('electric kernel in the native runner and the browser module',process.execPath,['tools/verify-electric.mjs'],{skip:native()});
+for(const [label,script] of [
+  ['archive reader and its corruption controls','verify-electric-archive'],
+  ['shipped cameras and altered packets','verify-player-cameras'],
+  ['generated slices against the archive geometry','verify-slices'],
+  ['causal set engine against the research receipts','verify-causal-set'],
+  ['headless causal reader, chart search, saved charts and replays','verify-causal-tools'],
+  ['primary settlement from the seed','verify-settlement'],
+  ['complete-sphere study','verify-sphere-study'],
+  ['player register and the journal replay','verify-player-register'],
+  ['work meter and its controls','verify-work-meter'],
+  ['row records and their live controls','verify-openwave-evidence'],
+  ['row 4 and row 12 controls','verify-openwave-controls'],
+  ['local links of the pages and the documentation','verify-links'],
+])node(label,'tools/'+script+'.mjs');
+run('Level 202 catalogue wiring against the native subdivision',python,['tools/verify-level202-wiring.py'],{skip:has(python,'-c','import numpy')?null:'NumPy is not installed for '+python});
+{
+  const research=root+'/../reverse-engineering-reality';
+  run('native terms against the pinned research law',python,['-B','tools/check-rer.py',research],{skip:native()??(existsSync(research)?null:'no research checkout beside this one')});
+}
+// The documented commands answer.
+for(const tool of ['causal-set','settle','sphere-study','work-meter','slice','observe'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
+node('documented example: causal growth on Level 202','tools/causal-set.mjs','growth','--level','202','--tip','16');
+node('documented example: four observers of the Level 1 sphere agree','tools/causal-set.mjs','check','--level','1','--observers','0,16,3,4','--tip','11');
+node('documented example: settlement census of Level 4','tools/settle.mjs','--level','4');
+node('documented example: work meter','tools/work-meter.mjs');
+run('documented example: native repair terms',root+'/target/release/lss',['repair','6','0','0'],{skip:native()});
+run('documented example: largest chart margin',python,['science/causal_charts/largest_margin.py','docs/LSS/data/causal/chart-credited-3.json'],
+  {skip:has(python,'-c','import numpy, scipy, scs')?null:'numpy, scipy and scs are not installed for '+python});
+
+if(v.deep||v.all){
+  run('deep: complete Level 8 sphere and the interval at version 128',process.execPath,['--max-old-space-size=8000','tools/verify-causal-set.mjs','--deep']);
+  run('deep: Level 10 sphere and the Level 202 region of radius 3,096',process.execPath,['--max-old-space-size=8000','tools/verify-settlement.mjs','--deep']);
+}
+if(v.online||v.all){
+  const archive='https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/';
+  for(const cut of ['level202-r2582','level202-r3000','level202-r7904'])node('online: signed catalogue and native charts of '+cut,'tools/verify-discovery-register.mjs',cut);
+  node('online: catalogue-to-camera identity on level202-r7904','tools/verify-discovery-view.mjs',archive+'level202-r7904-defect-catalogue/','level202-r7904');
+}
+if(v.browser||v.all)run('browser: every page, every replay and the earlier links',python,['tools/verify-pages.py']);
+
+const failed=results.filter(s=>s==='FAILED').length,skipped=results.filter(s=>s==='skipped').length;
+console.log('\n'+results.filter(s=>s==='ok').length+' passed, '+failed+' failed, '+skipped+' skipped.');
+process.exit(failed?1:0);

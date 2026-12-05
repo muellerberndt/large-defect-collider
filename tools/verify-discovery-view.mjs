@@ -9,7 +9,10 @@ import {wholeSpherePorts} from '../docs/LSS/whole-sphere.js';
 import {catalogueCamera} from '../docs/LSS/player-camera.js';
 
 const [directory,run='level202-r7904'] = process.argv.slice(2);
-if (!directory) throw Error('Pass the discovery root directory or public HTTPS URL and its registered run.');
+if (!directory) {
+  console.error('node tools/verify-discovery-view.mjs DISCOVERY_ROOT [RUN]\n\nPass the discovery root as a local directory or as its public HTTPS URL, and the registered run (default level202-r7904).');
+  process.exit(2);
+}
 const base = directory.startsWith('https://') ? new URL(directory.replace(/\/?$/,'/')) : pathToFileURL(resolve(directory)+sep);
 const http=globalThis.fetch;
 globalThis.fetch=async(input,options={})=>{
