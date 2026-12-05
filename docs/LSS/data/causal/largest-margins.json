@@ -1,0 +1,45 @@
+{
+ "schema": "ldc.causal-chart-margins.v1",
+ "release": "20261203-electric-seams-v1",
+ "level": 202,
+ "seed": "2026120202",
+ "observer_offset": 1597151118,
+ "tool": "science/causal_charts/largest_margin.py",
+ "solver": "scs 3.3.2",
+ "tolerance": 1e-09,
+ "reading": "For the records between observer 0’s home record and its version, the largest margin t of a flat chart with the version as chart time, over every number of chart directions: squared separation at most gap² − t on ordered pairs and at least gap² + t on unordered pairs, gap in versions. The dual bound certifies the value from above. A chart is an auxiliary description with one common chart time and measures no range or clock.",
+ "credited": {
+  "6": {
+   "records": 43,
+   "largest_margin": 0.282203131,
+   "dual_bound": 0.28220313
+  },
+  "7": {
+   "records": 58,
+   "largest_margin": 0.109609649,
+   "dual_bound": 0.10960965
+  },
+  "8": {
+   "records": 78,
+   "largest_margin": 0.059430113,
+   "dual_bound": 0.059430114
+  },
+  "9": {
+   "records": 98,
+   "largest_margin": 0.001234027,
+   "dual_bound": 0.001234027
+  }
+ },
+ "consultations": {
+  "8": {
+   "records": 78,
+   "largest_margin": 0.09732101,
+   "dual_bound": 0.097321009
+  },
+  "9": {
+   "records": 98,
+   "largest_margin": 0.01700811,
+   "dual_bound": 0.017008111
+  }
+ }
+}

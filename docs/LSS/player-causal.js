@@ -172,7 +172,7 @@ async function chartReplay(camera,wiring,{observer,base,signal}){
   const space=chart=>sceneOf(camera,set,members,{...base0,plane:true,at:x=>{const [,px,py,pz]=point(x,chart);return [px/unit,py/unit,pz/unit];}});
   const owners=[...latest.keys()],frames=[...grown.frames,
     {scene:1,step:0,label:'Planar chart, time upward',screen:'Saved flat chart',activeOffsets:owners,
-      reading:'A saved flat chart with two directions of space. Height is chart time, 100 units per version. '+verdict('flat')},
+      reading:'A saved flat chart with two chart directions. Height is chart time, 100 units per version. '+verdict('flat')},
     {scene:2,step:0,label:'Planar chart, seen in space',screen:'Nine observers in a plane',activeOffsets:owners,
       reading:'The same chart seen in space. Each observer stays at one point, and all nine lie in one plane. '+sentence(name(witness.target_offset))+' is '+witness.range_flat+' chart units from '+name(observer)+'.'},
     {scene:3,step:0,label:'Lifted chart, seen in space',screen:'One observer above the plane',activeOffsets:owners,
@@ -196,8 +196,8 @@ async function savedReplay(camera,wiring,spec,{base,signal}){
   if(events.length!==members.length||members.some((x,i)=>events[i][0]!==set.offsetOf(x)||events[i][1]!==set.version[x])||
     links.join()!==saved.covers_earlier_later_indices.map(pair=>pair.join('>')).join())throw Error('The saved order differs from the order computed here.');
   const closed=orderStatistics(set,members,{spectrum:false}),found=saved.charts.filter(c=>c.found),none=saved.charts.filter(c=>!c.found);
-  const words=['no','one','two','three','four','five','six','seven','eight'],frames=[...grown.frames],scenes=[grown.scenes[0]];
-  const caveat=' The chart gives every observer one common chart time, its version. It is an auxiliary description of the order and measures no range and no clock. The number of chart directions that fit grows with the interval, so it is no reading of the dimension of space.';
+  const words=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen'],frames=[...grown.frames],scenes=[grown.scenes[0]];
+  const caveat=' The chart gives every observer one common chart time, its version. It is an auxiliary description of the order and measures no range and no clock. A chart with fewer directions is also a chart with more. The smallest number of chart directions that fits grows with the interval, so it is no reading of the dimension of space.';
   if(none.length)frames.push({scene:0,step:tip,label:'Search for a flat chart',screen:'No chart found with '+list(none.map(c=>words[c.space]))+' '+(none.at(-1).space===1?'direction':'directions'),activeOffsets:[],
     reading:'A flat chart gives each record a place and a chart time equal to its version. It fits when every ordered pair lies inside the cone and every unordered pair outside it. '+
       none.map(c=>count(c.searches,'search','searches')+' with '+words[c.space]+' chart '+(c.space===1?'direction':'directions')+' found no such chart').join(', and ')+'. A failed search is no proof.'});
@@ -217,7 +217,7 @@ async function savedReplay(camera,wiring,spec,{base,signal}){
     for(let k=0;k<=tip;k++)frames.push({scene:scenes.length-1,step:k,label:'Chart time '+k,screen:'Flat chart with '+words[chart.space]+' chart directions',
       activeOffsets:entering(set,members,set.version,k),
       reading:'A flat chart with '+words[chart.space]+' chart directions, seen at chart time '+k+'.'+view+' Each record sits at its saved place, and a line joins it to the records '+(saved.rule==='credited'?'whose reports it credited':'it read')+' one step earlier. '+
-        (k===tip?score+' The score was computed again here in exact arithmetic.'+caveat:'The newest records are bright.')});
+        (k===tip?score+' The score was computed again here in exact arithmetic.'+(chart.search?.largest_margin?' Over every number of chart directions, no chart of these records separates its pairs from the cone by more than '+chart.search.largest_margin+' squared version units.':'')+caveat:'The newest records are bright.')});
   }
   return {scenes,frames,screen:grown.screen,meta:(found.length?'Flat chart with '+words[found[0].space]+' chart directions':'Chart search')+' · '+(saved.rule==='credited'?'credited reports':'all consultations'),
     description:saved.title+'. '+count(members.length,'record')+' between '+who+'’s home record and its version '+tip+', with the charts found by the headless reader.'};

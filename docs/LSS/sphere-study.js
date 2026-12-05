@@ -43,7 +43,7 @@ async function main(){
     chart(by('agree'),{low:true,x:{min:0,max:1,label:'versions written by each observer, as a fraction of the later last productive version'},y:{min:0,max:1.02,label:'shared fraction of known origins'},
       ticksX:[0,.25,.5,.75,1].map(v=>[v,String(v)]),ticksY:[0,.25,.5,.75,1].map(v=>[v,String(v)]),
       series:last.agreement.map(p=>({name:p.pair+' ('+number.format(p.enrolled_distance)+(p.enrolled_distance===1?' gateway)':' gateways)'),points:p.shared_fraction_at_equal_version_counts.map((v,i)=>[fraction(i),v])}))});
-    chart(by('births'),{x:{min:.5,max:last.level+.5,label:'sphere level'},y:{min:.03,max:.07,label:'strict births per observer'},
+    chart(by('births'),{x:{min:.5,max:last.level+.5,label:'sphere level'},y:{min:.03,max:.07,label:'strict births per owner'},
       ticksX:levels.map(l=>[l.level,String(l.level)]),ticksY:[.03,.04,.05,.06,.07].map(v=>[v,v.toFixed(2)]),
       series:[{name:'complete spheres',dots:true,points:levels.map(l=>[l.level,l.strict_per_owner])},{name:'Level 202 slice, 13,504,501 reporting observers',dashed:true,tone:'#ffc857',points:[[.5,slice.births/slice.observers],[last.level+.5,slice.births/slice.observers]]}]});
   };
@@ -58,8 +58,8 @@ async function main(){
     last.agreement.map(p=>number.format(p.least_sum_of_their_versions_with_a_common_origin)+' for '+number.format(p.enrolled_distance)+(p.enrolled_distance===1?' gateway':' gateways')).join(', ')+
     '. Each curve follows one line through those pairs, where both observers have written the same number of versions, and gives the origins that both hold as a fraction of the origins that either holds. Each observer holds the complete catalogue of the component from its own last productive version on. For the farthest observer, '+
     number.format(far.enrolled_distance)+' gateways away, that is version '+number.format(far.last_productive_version_of_the_other)+'.';
-  by('births-note').textContent='A strict birth is a served gateway where a double faced a vacancy and two singles formed. The complete spheres settle at '+last.strict_per_owner.toFixed(4)+
-    ' births per observer on Level '+last.level+'. The radius-3,000 run of the Level 202 slice reads '+(slice.births/slice.observers).toFixed(4)+': '+number.format(slice.births)+' strict births among its '+number.format(slice.observers)+' reporting observers.';
+  by('births-note').textContent='A strict birth is a served gateway where a double faced a vacancy and two singles formed. The replay’s census of every owner’s primary records gives '+last.strict_per_owner.toFixed(4)+
+    ' strict births per owner on Level '+last.level+' and '+(slice.births/slice.observers).toFixed(4)+' on the radius-3,000 run of the Level 202 slice: '+number.format(slice.births)+' strict births among its '+number.format(slice.observers)+' reporting observers. No single observer holds that census.';
   by('ladder').tBodies[0].replaceChildren(...levels.map(l=>{
     const row=document.createElement('tr'),interval=l.causal_interval?.rows.at(-1).records;
     for(const text of [l.level,number.format(l.owners),number.format(l.observer_0.origins_in_its_component),number.format(l.observer_0.last_productive_version),number.format(l.strict),l.highest_rank,interval?number.format(interval):'not listed']){

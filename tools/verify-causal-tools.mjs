@@ -159,7 +159,7 @@ refused(/level 1 to 13/,1,'summary','--level','14');
     return replay;
   };
   const causal=setups.filter(s=>s.causal);
-  assert.deepEqual(causal.map(s=>s.id),['causal-growth','causal-readings','causal-agreement','causal-sphere','causal-charts','causal-flat-chart-58','causal-flat-chart-four','causal-flat-chart-78']);
+  assert.deepEqual(causal.map(s=>s.id),['causal-growth','causal-readings','causal-agreement','causal-sphere','causal-charts','causal-flat-chart-58','causal-flat-chart-four','causal-flat-chart-78','causal-flat-chart-98']);
   assert.equal(new Set(setups.map(s=>s.id)).size,setups.length);
   const growth=sound(await build('causal-growth'));
   assert.equal(growth.frames.length,17);assert.equal(growth.scope,'interval');
@@ -195,6 +195,10 @@ refused(/level 1 to 13/,1,'summary','--level','14');
   assert.match(four.frames[9].reading,/32 searches with three chart directions found no such chart/);
   assert.match(four.frames.at(-1).reading,/four chart directions.*three widest of its four chart directions.*3,003 of 3,003 pairs keep their order/);
   assert.match(sound(await build('causal-flat-chart-78')).frames.at(-1).reading,/3,003 of 3,003 pairs keep their order/);
+  // The largest-margin chart of the 98 records at version 9 has five chart directions. The view shows three.
+  const widest=sound(await build('causal-flat-chart-98'));
+  assert.equal(widest.frames.length,10+10);
+  assert.match(widest.frames.at(-1).reading,/five chart directions.*three widest of its five chart directions.*4,753 of 4,753 pairs keep their order.*by more than 0\.01700811 squared version units/);
   globalThis.fetch=real;
 }
 
@@ -208,7 +212,11 @@ refused(/level 1 to 13/,1,'summary','--level','14');
   // Moving one record far away breaks the chart, and the exact score shows it.
   const moved=chart.points.map((p,i)=>i===5?[p[0],p[1]+50*chart.unit,p[2],p[3]]:p),index=new Map(Array.from(members,(x,i)=>[x,i]));
   assert.ok(chartAgreement(members,closed,x=>moved[index.get(x)]).misses>0);
-  assert.throws(()=>searchChart(set,members,closed,{space:9}),/one to 8 chart directions/);
+  assert.throws(()=>searchChart(set,members,closed,{space:17}),/one to 16 chart directions/);
+  // Nine chart directions are admitted, and a chart with fewer directions is a chart with nine: the rest stay zero.
+  const nine=chart.points.map(p=>[...p,0,0,0,0,0,0]);
+  assert.equal(nine[0].length,10);assert.equal(chartAgreement(members,closed,x=>nine[index.get(x)]).agree,171);
+  assert.ok(searchChart(set,members,closed,{space:9,steps:12000,margin:.01,apart:.05}).found);
   assert.throws(()=>searchChart(set,members,closed,{steps:0}),/at least one step/);
   // A chart with five directions carries five coordinates after its time, and the exact score takes them all.
   const wide=searchChart(set,members,closed,{space:5,steps:12000,margin:.01,apart:.05});
@@ -228,10 +236,10 @@ refused(/level 1 to 13/,1,'summary','--level','14');
 }
 
 // Every experiment file shipped with the player holds the engine's order and charts that fit it on every pair.
-// The smallest number of chart directions that the saved searches fit grows with the interval, from one to four,
-// and at version 9 they found none with up to eight.
-const outcomes={'chart-credited-3.json':[[1,false],[2,true]],'chart-credited-6.json':[[1,false],[2,true]],'chart-credited-7.json':[[1,false],[2,false],[3,true]],
-  'chart-credited-8.json':[[3,false],[4,true]],'chart-credited-9.json':[[4,false],[8,false]],'chart-consultations-8.json':[[2,false],[3,true]],'chart-consultations-9.json':[[3,false],[4,false],[8,false]]};
+// The smallest number of chart directions that the saved searches fit grows with the interval, from one to four.
+// At version 9 the charts come from the largest-margin method and carry the largest margin of any chart.
+const outcomes={'chart-credited-2.json':[[1,true]],'chart-credited-3.json':[[1,false],[2,true]],'chart-credited-6.json':[[1,false],[2,true]],'chart-credited-7.json':[[1,false],[2,false],[3,true]],
+  'chart-credited-8.json':[[3,false],[4,true]],'chart-credited-9.json':[[6,true]],'chart-consultations-8.json':[[2,false],[3,true]],'chart-consultations-9.json':[[5,true]]};
 assert.deepEqual(readdirSync(new URL('../docs/LSS/data/causal/',import.meta.url)).filter(name=>name.startsWith('chart-')).sort(),Object.keys(outcomes).sort());
 for(const [name,expected] of Object.entries(outcomes)){
   const saved=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/'+name,import.meta.url)));
@@ -246,6 +254,20 @@ for(const [name,expected] of Object.entries(outcomes)){
     assert.ok(chart.points.every(p=>p.length===1+Math.max(3,chart.space)));
     const score=chartAgreement(members,closed,x=>chart.points[index.get(x)]);
     assert.deepEqual(score,chart.agreement);assert.equal(score.agree,score.pairs);assert.equal(score.pairs,members.length*(members.length-1)/2);
+    if(saved.tip.used===9)assert.ok(chart.search.largest_margin>0&&chart.search.largest_margin<.02&&Math.abs(chart.search.largest_margin-chart.search.dual_bound)<1e-6);
+  }
+}
+// The saved largest margins shrink as the interval grows, each dual bound certifies its value, and the two
+// version-9 entries are those of the saved charts.
+{
+  const margins=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/largest-margins.json',import.meta.url)));
+  assert.equal(margins.schema,'ldc.causal-chart-margins.v1');
+  for(const rule of ['credited','consultations']){
+    const rows=Object.entries(margins[rule]).sort((a,b)=>a[0]-b[0]).map(([,row])=>row);
+    for(const row of rows)assert.ok(row.largest_margin>=0&&Math.abs(row.largest_margin-row.dual_bound)<1e-6);
+    for(let i=1;i<rows.length;i++)assert.ok(rows[i].largest_margin<rows[i-1].largest_margin&&rows[i].records>=rows[i-1].records);
+    const chart=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/chart-'+rule+'-9.json',import.meta.url))).charts[0];
+    assert.equal(chart.search.largest_margin,margins[rule][9].largest_margin);
   }
 }
 rmSync(folder,{recursive:true});

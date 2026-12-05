@@ -1,15 +1,20 @@
 // Search for a flat chart of a causal set. A chart gives every event a place along one to
-// eight chart directions. Its time is the event's version, counted in chart units. The chart
+// sixteen chart directions. Its time is the event's version, counted in chart units. The chart
 // therefore supplies one common time to all owners. It is an auxiliary description of the
 // order and measures no range and no clock. The chart fits when every direct link stays
 // inside the cone and every unordered pair lies outside it. An ordered pair then lies inside
 // the cone as well, because it is joined by a chain of links that each advance one version.
 // A found chart is rounded to integers and scored pair by pair in exact arithmetic. A search
-// that finds no chart proves nothing. The number of directions that fit grows with the set,
-// so it is no reading of the dimension of space.
+// that finds no chart proves nothing. A chart with fewer directions is also a chart with more:
+// the extra coordinates stay zero. Where an order has a flat chart at all, descriptions with
+// two, three or nine directions of space are charts of the same records, and the count of
+// directions belongs to the description. The smallest count that fits grows with the set, so
+// it is no reading of the dimension of space. This search asks for a fixed margin. The
+// largest margin of any chart, over every number of directions, comes from the convex
+// method in science/causal_charts/largest_margin.py.
 import {chartAgreement} from './causal-set.js';
 
-export const maxDirections=8;
+export const maxDirections=16;
 
 function random(seed){
   let s=seed>>>0||1;
