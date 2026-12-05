@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 5 December 2026 · Agree on the order, then test the geometry
+
+Four Level 1 observers agree on 326 shared event IDs and all 52,975 associated pair labels. More than one geometric chart passes the held order comparisons. Observers 0 and 4 can both recover the ordered event pair from observer 8's version 2 to observer 1's version 6. Two candidate charts predict about 2.563 and 1.869 Planck times for a freely travelling clock between the pair. An independent second-tick check would distinguish these charts without assigning a volume to the archive. No proper arrival interval was measured. [Order, timing forecast and exact controls](https://github.com/FloatingPragma/observer-patch-holography/blob/0b60471cd07e90c037f37c84bb1e231f21cef7eb/model/candidate_laws/reciprocal_seam/openwave/row_28/emitting_beacon/geometry/README.md)
+
 ## 5 December 2026 · Count what observer 0 can learn each Planck time
 
 On the agreed local clock of one Planck time per committed book update, the Level 1 observer advances one enrolled hop per tick, knowing all 80 origins after 11 ticks. Its separately checked causal interval from the home record grows from one to 120 credited snapshot events. Level 2 reaches 874 such events in 24 ticks. Counting uncredited consultations changes the Level 1 interval total to 154. These are growth rates of a declared order, not a physical volume estimate. On a separate Level 1 experiment, a changed emitter and a changed near receiver duty both pass the same near fourth-period prediction. The independently dated source and far records distinguish them. [Histories, beacon controls and finite proof](https://github.com/FloatingPragma/observer-patch-holography/blob/0807450a7437bd4197f35405d54f21be2d1cd7b4/model/candidate_laws/reciprocal_seam/openwave/row_28/emitting_beacon/README.md)
