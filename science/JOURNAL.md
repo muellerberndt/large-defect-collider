@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 5 December 2026 · Count what observer 0 can learn each Planck time
+
+On the agreed local clock of one Planck time per committed book update, the Level 1 observer advances one enrolled hop per tick, knowing all 80 origins after 11 ticks. Its separately checked causal interval from the home record grows from one to 120 credited snapshot events. Level 2 reaches 874 such events in 24 ticks. Counting uncredited consultations changes the Level 1 interval total to 154. These are growth rates of a declared order, not a physical volume estimate. On a separate Level 1 experiment, a changed emitter and a changed near receiver duty both pass the same near fourth-period prediction. The independently dated source and far records distinguish them. [Histories, beacon controls and finite proof](https://github.com/FloatingPragma/observer-patch-holography/blob/0807450a7437bd4197f35405d54f21be2d1cd7b4/model/candidate_laws/reciprocal_seam/openwave/row_28/emitting_beacon/README.md)
+
 ## 5 December 2026 · Leave energy in a loop and listen outside
 
 On the complete Level 2 sphere, a charged stock returns home after a nine-seam tour. The electric meter gains 40½ units in either direction. Every stock returns to its initial owner. When every enrolled face is active, 402 exterior electric seams and all 68 magnetic faces give the same readings as the parked-stock reference. The sender and the outside receiver can still distinguish a change of the reflector.
