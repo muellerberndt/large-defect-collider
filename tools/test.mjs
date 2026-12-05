@@ -38,7 +38,8 @@ function run(label,command,args,{skip,env}={}){
   if(r.status===77){report('skipped',label,seconds,(r.stderr||'').trim().split('\n').at(-1));return false;}
   if(r.status===0){report('ok',label,seconds);return true;}
   report('FAILED',label,seconds);
-  console.log(((r.stderr||'')+(r.stdout||'')).trim().split('\n').slice(-6).map(line=>'         '+line.slice(0,220)).join('\n'));
+  // The end of the output without the lines of a stack trace, so that a failed comparison shows both of its sides.
+  console.log(((r.stderr||'')+(r.stdout||'')).trim().split('\n').filter(line=>!/^\s+at /.test(line)).slice(-14).map(line=>'         '+line.slice(0,220)).join('\n'));
   return false;
 }
 const node=(label,...args)=>run(label,process.execPath,args);
@@ -67,6 +68,8 @@ for(const [label,script] of [
   ['primary settlement from the seed','verify-settlement'],
   ['complete-sphere study','verify-sphere-study'],
   ['consensus on complete spheres against the engine’s order','verify-consensus'],
+  ['rulers from records against exact chain weights and the engine’s links','verify-rulers'],
+  ['pinned readings with every sine, tangent and logarithm moved in its last place','verify-rounding'],
   ['player register and the journal replay','verify-player-register'],
   ['particle table against its ranking data','verify-particle-table'],
   ['shipped data files against their receipts','data-receipts'],
@@ -82,7 +85,7 @@ run('Level 202 catalogue wiring against the native subdivision',python,['tools/v
   run('native terms against the pinned research law',python,['-B','tools/check-rer.py',research],{skip:native()??(existsSync(research)?null:'no research checkout beside this one')});
 }
 // The documented commands answer.
-for(const tool of ['causal-set','settle','sphere-study','consensus','work-meter','slice','observe'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
+for(const tool of ['causal-set','settle','sphere-study','consensus','rulers','work-meter','slice','observe'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
 node('documented example: causal growth on Level 202','tools/causal-set.mjs','growth','--level','202','--tip','16');
 node('documented example: four observers of the Level 1 sphere agree','tools/causal-set.mjs','check','--level','1','--observers','0,16,3,4','--tip','11');
 node('documented example: settlement census of Level 4','tools/settle.mjs','--level','4');
@@ -96,6 +99,7 @@ if(v.deep||v.all){
   run('deep: Level 10 sphere and the Level 202 region of radius 3,096',process.execPath,['--max-old-space-size=8000','tools/verify-settlement.mjs','--deep']);
   run('deep: every level of the complete-sphere study',process.execPath,['--max-old-space-size=8000','tools/verify-sphere-study.mjs','--deep']);
   run('deep: consensus on the Level 4 sphere and the own charts of Level 3',process.execPath,['tools/verify-consensus.mjs','--deep']);
+  run('deep: rulers from records on the Level 8 sphere',process.execPath,['tools/verify-rulers.mjs','--deep']);
 }
 if(v.mutants||v.all)run('mutants: every weakened rule of the readers and tools is caught',process.execPath,['tools/verify-mutants.mjs',...(v.deep||v.all?['--deep']:[])]);
 if(v.online||v.all){

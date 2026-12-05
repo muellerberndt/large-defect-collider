@@ -162,7 +162,7 @@ refused(/level 1 to 13/,1,'summary','--level','14');
     return replay;
   };
   const causal=setups.filter(s=>s.causal);
-  assert.deepEqual(causal.map(s=>s.id),['causal-growth','causal-readings','causal-agreement','causal-sphere','causal-charts','causal-flat-chart-58','causal-flat-chart-four','causal-flat-chart-78','causal-flat-chart-98']);
+  assert.deepEqual(causal.map(s=>s.id),['causal-growth','causal-readings','causal-agreement','causal-sphere','causal-consensus','causal-charts','causal-flat-chart-58','causal-flat-chart-four','causal-flat-chart-78','causal-flat-chart-98']);
   assert.equal(new Set(setups.map(s=>s.id)).size,setups.length);
   const growth=sound(await build('causal-growth'));
   assert.equal(growth.frames.length,17);assert.equal(growth.scope,'interval');
@@ -206,6 +206,35 @@ refused(/level 1 to 13/,1,'summary','--level','14');
       const shown=[scene.place[3*x],scene.place[3*x+1],scene.place[3*x+2]+floor],saved=widest.map(k=>chart.points[i][k]/chart.unit);
       for(let k=0;k<3;k++)assert.ok(Math.abs(shown[k]-saved[k])<1e-3,'record '+i+' direction '+k);
     });
+  }
+  // Every observer of the Level 2 sphere at its own version, and the agreed records in the sphere chart. The
+  // counts and scores are those of the consensus reader.
+  {
+    const consensus=sound(await build('causal-consensus'));
+    assert.deepEqual([consensus.frames.length,consensus.scenes.length,consensus.scenes[0].members.length,consensus.screen.cells.length],[29+29+1,2,7852,317]);
+    assert.match(consensus.frames[0].reading,/0 pairs of observers share an origin, of 50,086\. The joint history holds 317 records, and 0 of them lie in every history/);
+    assert.match(consensus.frames[14].reading,/50,086 pairs of observers share an origin, of 50,086\. The joint history holds 4,755 records/);
+    assert.match(consensus.frames[28].reading,/317 observers hold every origin of the sphere\. The joint history holds 7,852 records, and 496 of them lie in every history\. Every journal has closed.*no independent measurement/);
+    assert.match(consensus.frames[29].screen,/sphere of radius 18\.47/);assert.match(consensus.frames[43].screen,/sphere of radius 1\.00/);
+    assert.match(consensus.frames.at(-1).reading,/keeps the order of 28,512,433 of 30,823,026 pairs, 92\.5 percent, and predicts the version of a first receipt to 2\.5 versions on average\. A chart without places keeps 82\.0 percent\. Neither keeps every pair/);
+    assert.match(consensus.frames.at(-1).reading,/observer 0 holds 6,585 of the 7,852 records and keeps 93\.1 percent of the pairs inside\. It and the chart of observer 161, the farthest observer, order all 14,501,805 pairs of records inside both alike/);
+    assert.match(consensus.frames.at(-1).reading,/A chart time is no clock, a chart distance is no measured range and the number of chart directions is no measured dimension\.$/);
+    // Every stage lights the observers that write a record at its version, and the last one the two chart owners.
+    assert.deepEqual([consensus.frames[0].activeOffsets.length,consensus.frames[28].activeOffsets.length,consensus.frames.at(-1).activeOffsets],[317,5,[0,161]]);
+    // In the first scene every record stands at its version, and observer 0's own records on one vertical line.
+    const scene=consensus.scenes[0],own=scene.members.filter(x=>scene.set.offsetOf(x)===0);
+    for(const x of scene.members)assert.equal(scene.place[3*x+2],scene.set.version[x]);
+    for(const x of own)assert.ok(Math.abs(scene.place[3*x])<1e-6&&Math.abs(scene.place[3*x+1])<1e-6);
+    // In the sphere chart the records of one version lie on one sphere about the centre.
+    // The diagram starts at its lowest record, so the height of the centre follows from two records of one version.
+    const chart=consensus.scenes[1],radii=new Map(),square=x=>chart.place[3*x]**2+chart.place[3*x+1]**2+chart.place[3*x+2]**2;
+    const homes=chart.members.filter(x=>chart.set.version[x]===0).sort((a,b)=>chart.place[3*a+2]-chart.place[3*b+2]),[low,high]=[homes[0],homes.at(-1)];
+    const centre=(square(high)-square(low))/(2*(chart.place[3*high+2]-chart.place[3*low+2]));
+    for(const x of chart.members){
+      const r=Math.hypot(chart.place[3*x],chart.place[3*x+1],chart.place[3*x+2]-centre),v=chart.set.version[x];
+      if(!radii.has(v))radii.set(v,r);assert.ok(Math.abs(radii.get(v)-r)<1e-3*r,'version '+v);
+    }
+    assert.ok(Math.abs(radii.get(14)-1)<2e-3&&Math.abs(radii.get(0)-18.47)<.01&&Math.abs(radii.get(28)-18.47)<.01);
   }
   assert.match(sound(await build('causal-flat-chart-78')).frames.at(-1).reading,/3,003 of 3,003 pairs keep their order/);
   // The largest-margin chart of the 98 records at version 9 has five chart directions. The view shows three.

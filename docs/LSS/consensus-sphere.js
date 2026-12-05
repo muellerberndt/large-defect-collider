@@ -198,11 +198,17 @@ export function directionsFromSeparations(model){
 }
 
 const angle=(p,q)=>Math.acos(Math.max(-1,Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2])));
+// A chart decides an order by comparing two computed numbers. Where the two are equal in exact arithmetic, as
+// for two observers at opposite places, rounding would decide, and the rounding of a sine or a tangent differs
+// from one processor to the next. Every such comparison therefore treats two numbers within one part in a
+// billion as equal, and a pair of records on the cone of a chart counts as ordered.
+const TIE=1e-9;
+const wholeAtLeast=x=>Math.ceil(x-TIE);
 // The least version difference at which a chart orders a record of a below a record of b.
 export const charts={
-  sphere:(model,places)=>(a,b)=>Math.max(1,Math.ceil(model.gatewaysPerRadian*angle(places[a],places[b]))),
+  sphere:(model,places)=>(a,b)=>Math.max(1,wholeAtLeast(model.gatewaysPerRadian*angle(places[a],places[b]))),
   // The same sphere held at one size, with the version as chart time: the cone reaches along the chord.
-  staticSphere:(model,places)=>(a,b)=>Math.max(1,Math.ceil(model.gatewaysPerRadian*2*Math.sin(angle(places[a],places[b])/2))),
+  staticSphere:(model,places)=>(a,b)=>Math.max(1,wholeAtLeast(model.gatewaysPerRadian*2*Math.sin(angle(places[a],places[b])/2))),
   // No places at all: one threshold for every pair of observers.
   placeless:threshold=>()=>threshold,
 };
@@ -318,12 +324,13 @@ export function flatChart(model,places,{pole=0,edge=.02}={}){
   return {points,inside,within};
 }
 
-// The order of two points [time, x, y] of a flat chart: 1 when the second lies in the future cone of the
-// first, -1 when in its past cone, 0 when outside both. Two observers with the same separations to all others
-// get one place from the scaling, so their records of one version share a point, which a chart does not order.
+// The order of two points [time, x, y] of a flat chart: 1 when the second lies in or on the future cone of
+// the first, -1 when in or on its past cone, 0 when outside both. Two observers with the same separations to
+// all others get one place from the scaling, so their records of one version share a point, which a chart does
+// not order. Two records of one observer that are put at the edge of a chart lie on each other's cone exactly.
 const coneOrder=(points,i,j)=>{
   const dt=points[3*j]-points[3*i],dx=points[3*j+1]-points[3*i+1],dy=points[3*j+2]-points[3*i+2],space=dx*dx+dy*dy;
-  return dt*dt<space||dt*dt+space<1e-18?0:dt>0?1:-1;
+  return dt*dt<space*(1-TIE)||dt*dt+space<1e-18?0:dt>0?1:-1;
 };
 
 // Score an observer's own flat chart on the pairs of records: a pair is kept when the cone order of its two

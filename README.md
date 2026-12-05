@@ -106,6 +106,7 @@ python3 science/causal_charts/largest_margin.py target/chart.json --output targe
 node tools/settle.mjs --level 8
 node tools/sphere-study.mjs --levels 1-6 --output target/study.json
 node tools/consensus.mjs --levels 1-3
+node tools/rulers.mjs --level 7
 node tools/work-meter.mjs
 node tools/observe.mjs --prep plus --reader local --trials 8
 node tools/slice.mjs --help

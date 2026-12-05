@@ -1,6 +1,7 @@
 // Replays of an observer's causal set for the player. Each replay reads a verified camera
 // cut, computes the order with the shared engine and steps through the observer's versions.
-import {enrolledWiring,causalSet,scopeEvents,growth,orderStatistics,agreement,joinHistories,chartAgreement,certifiedReach,NEVER} from './causal-set.js';
+import {enrolledWiring,causalSet,canonicalSet,scopeEvents,growth,orderStatistics,agreement,joinHistories,chartAgreement,certifiedReach,NEVER} from './causal-set.js';
+import {consensusFromWiring,consensusGrowth,directionsFromSeparations,charts,scoreChart,placelessFloor,spherePoint,flatChart,scoreFlatChart,flatChartsCompared} from './consensus-sphere.js';
 import {prepareScene} from './causal-view.js';
 import {maxDirections} from './causal-chart.js';
 import {checkedJSON} from './receipts.js';
@@ -228,6 +229,63 @@ async function savedReplay(camera,wiring,spec,{base,signal}){
     description:saved.title+'. '+count(members.length,'record')+' between '+who+'’s home record and its version '+tip+', with the charts found by the headless reader.'};
 }
 
+// Every observer of a complete sphere at its own version k, drawn as one order, and the agreed records in the
+// sphere chart with three directions of space. The counts and scores come from the consensus reader.
+function consensusReplay(camera,wiring,{observer}){
+  const name=nameOf(camera),who=name(observer),model=consensusFromWiring(wiring,observer),m=model.observers,index=new Map(model.keys.map((key,i)=>[key,i]));
+  if(!model.closed)throw Error('The consensus replay needs a complete sphere, on which every journal closes.');
+  const set=canonicalSet(wiring,{rule:'consultations'}),members=Int32Array.from(Array.from({length:set.size},(_,x)=>x).filter(x=>index.has(set.offsetOf(x))));
+  if(members.length!==model.records)throw Error('The canonical order lists other records than the consensus reader.');
+  const rows=consensusGrowth(model),places=directionsFromSeparations(model),last=model.antipodal,pairs=m*(m-1)/2,home=index.get(observer);
+  // First scene: the sphere unrolled around the observer from the places that the agreed separations give.
+  // The distance from the observer's line is the angle between two places in gateways, so the first receipt
+  // of the chart rises at 45 degrees.
+  const p=places[home],ahead=Math.abs(p[2])<.9?[0,0,1]:[1,0,0],along=ahead[0]*p[0]+ahead[1]*p[1]+ahead[2]*p[2];
+  const east=ahead.map((v,k)=>v-along*p[k]),length=Math.sqrt(east[0]*east[0]+east[1]*east[1]+east[2]*east[2]);
+  for(let k=0;k<3;k++)east[k]/=length;
+  const north=[p[1]*east[2]-p[2]*east[1],p[2]*east[0]-p[0]*east[2],p[0]*east[1]-p[1]*east[0]],points=new Map();
+  model.keys.forEach((key,i)=>{
+    const n=places[i],angle=Math.acos(Math.max(-1,Math.min(1,n[0]*p[0]+n[1]*p[1]+n[2]*p[2]))),turn=Math.atan2(n[0]*north[0]+n[1]*north[1]+n[2]*north[2],n[0]*east[0]+n[1]*east[1]+n[2]*east[2]);
+    points.set(key,[model.gatewaysPerRadian*angle*Math.cos(turn),model.gatewaysPerRadian*angle*Math.sin(turn)]);
+  });
+  const appear=Int32Array.from(set.version),own=ownRecords(set,observer),axis=ownLine(set,observer,model.last[home]);
+  const drawing='Each dot is one record of one observer. A line joins a record to the records it read: its own previous record and the previous records of its enrolled neighbours. Drag to turn, scroll to zoom, select a dot to see what lies below and above it.';
+  const order=sceneOf(camera,set,members,{observer,appear,own,axis,points,captions:[[set.id(observer,0),who]],
+    summary:drawing+' Height is each observer’s own version count. The two horizontal directions unroll the sphere around '+who+': the distance from its line is the angle between two places, which the reader fits to the agreed separations of all pairs. It is no measured range.'});
+  const chart=sceneOf(camera,set,members,{observer,appear,own,points,captions:[[set.id(observer,0),who]],
+    at:x=>spherePoint(model,places[index.get(set.offsetOf(x))],set.version[x]).slice(1),
+    summary:drawing+' The three directions are the space directions of the sphere chart. Every observer stays on one direction from the centre, and the records of one version lie on one sphere. A chart time is no clock, a chart distance is no measured range and the number of chart directions is no measured dimension.'});
+  const writing=k=>model.keys.filter((_,i)=>model.last[i]>=k),frames=rows.map(row=>{
+    const k=row.version;
+    return {scene:0,step:k,label:'Each observer at its own version '+k,
+      screen:number.format(row.pairs_of_observers_sharing_an_origin)+' of '+number.format(pairs)+' pairs share an origin',
+      reading:'Every observer at its own version '+k+'. A version counts one observer’s own records, and the row names no common time. '+
+        count(row.pairs_of_observers_sharing_an_origin,'pair')+' of observers share an origin, of '+number.format(pairs)+'. '+
+        (row.observers_holding_every_origin?count(row.observers_holding_every_origin,'observer holds','observers hold')+' every origin of the sphere. ':'')+
+        'The joint history holds '+count(row.records_in_the_joint_history,'record')+', and '+number.format(row.records_in_every_history)+' of them lie in every history.'+
+        (k===last?' Every journal has closed. The histories form one order, of which each is a past-closed part. The agreement follows from the journal rule, which copies records, and is no independent measurement.':''),
+      activeOffsets:writing(k)};
+  });
+  const sphere=scoreChart(model,charts.sphere(model,places)),floor=placelessFloor(model),percent=s=>(100*s.fraction).toFixed(1)+' percent';
+  for(let k=0;k<=last;k++){
+    const radius=1/Math.cos((k-last/2)/model.gatewaysPerRadian);
+    frames.push({scene:1,step:k,label:'Sphere chart at the records of version '+k,screen:'Three directions of space · sphere of radius '+radius.toFixed(2),activeOffsets:writing(k),
+      reading:'The agreed records as events of flat spacetime with three directions of space. Every observer stays on one direction, read from the agreed separations. The records of version '+k+' lie on a sphere of radius '+radius.toFixed(2)+
+        ', which shrinks through the first half of the versions and grows through the second. The chart time is a function of the version and no multiple of it.'});
+  }
+  let far=0;for(let b=1;b<m;b++)if(model.separation[home*m+b]>model.separation[home*m+far])far=b;
+  const mine=flatChart(model,places,{pole:home}),other=flatChart(model,places,{pole:far}),scored=scoreFlatChart(model,mine),compared=flatChartsCompared(model,mine,other);
+  if(compared.ordered_alike!==compared.pairs_inside_both)throw Error('Two observers’ own charts order a pair of records differently.');
+  frames.push({scene:1,step:last,label:'What the charts predict',screen:'Sphere chart keeps '+percent(sphere)+' of the pairs',activeOffsets:[observer,model.keys[far]],
+    reading:'A chart predicts, for every pair of records, whether one has been read into the other. The sphere chart keeps the order of '+number.format(sphere.kept)+' of '+number.format(sphere.pairs)+' pairs, '+percent(sphere)+
+      ', and predicts the version of a first receipt to '+sphere.mean_error.toFixed(1)+' versions on average. A chart without places keeps '+percent(floor)+'. Neither keeps every pair: the gateways between two observers are a count and no round distance. '+
+      'Each observer also has a flat chart of its own with two directions of space, in which it rests at the centre. That of '+who+' holds '+number.format(mine.inside)+' of the '+number.format(model.records)+' records and keeps '+
+      (100*scored.kept_inside/scored.pairs_inside).toFixed(1)+' percent of the pairs inside. It and the chart of '+name(model.keys[far])+', the farthest observer, order all '+number.format(compared.pairs_inside_both)+
+      ' pairs of records inside both alike. A chart time is no clock, a chart distance is no measured range and the number of chart directions is no measured dimension.'});
+  return {scenes:[order,chart],frames,screen:screenOf(camera,model.keys),meta:'All '+number.format(m)+' observers · all consultations',
+    description:'The history that the '+number.format(m)+' observers of the enrolled component of '+who+' agree on: '+number.format(model.records)+' records through each observer’s last version, and the same records in a chart with three directions of space.'};
+}
+
 // Build the replay named by an experiment's `causal` settings. Query values choose tip, scope and rule where the replay allows it.
 export async function causalReplay(spec,camera,query,{base,signal}={}){
   const wiring=enrolledWiring(camera),settings=spec.causal,observer=settings.observer??camera.center,reach=certifiedReach(wiring,observer);
@@ -236,6 +294,7 @@ export async function causalReplay(spec,camera,query,{base,signal}={}){
   if(settings.kind==='agreement')return agreementReplay(camera,wiring,{observer,second:settings.second,tip:Math.min(settings.tip,reach.tip,certifiedReach(wiring,settings.second).tip)});
   if(settings.kind==='chart')return chartReplay(camera,wiring,{observer,base,signal});
   if(settings.kind==='saved')return savedReplay(camera,wiring,spec,{base,signal});
+  if(settings.kind==='consensus')return consensusReplay(camera,wiring,{observer});
   const scope=query.get('scope')==='past'?'past':query.get('scope')==='interval'?'interval':settings.scope??'interval';
   const rule=query.get('rule')==='consultations'?'consultations':'credited';
   const tip=Math.max(1,Math.min(whole('tip',settings.tip??16),reach.tip,causalLimits[scope]));
