@@ -16,7 +16,7 @@ function reader(certificate, board) {
     from = start + spec.coverage_gap_length_pairs[i + 1];
     coverage.push([start, from]);
   }
-  return function chartFor(node) {
+  function chartFor(node) {
     if (node == null || (typeof node === 'object' && node.coverage != null &&
         !['core', 'halo'].includes(node.coverage))) return null;
     const key = typeof node === 'object' ? node.offset : node;
@@ -28,12 +28,20 @@ function reader(certificate, board) {
       else hi = mid;
     }
     if (lo === coverage.length || coverage[lo][0] > key) return null;
+    return frameOf(key);
+  };
+  // The frame rule itself, for every key of the chart. The archived coverage above restricts the chart to the
+  // addresses whose labels were compared one by one. The rule gives the same labels on every owner of the
+  // largest registered cut, so a live camera checks its port labels with it everywhere.
+  function frameOf(key) {
     let state = spec.root_frame;
     for (let shift = 2 * (spec.chart_depth - 1); shift >= 0; shift -= 2) {
       state = children[state][(key >>> shift) & 3];
     }
     return frames[state];
-  };
+  }
+  chartFor.rule = key => Number.isSafeInteger(key) && key >= 0 && key < 4 ** spec.chart_depth ? frameOf(key) : null;
+  return chartFor;
 }
 
 // Headless tools read the chart from the checkout. A browser fetches it.

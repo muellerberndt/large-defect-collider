@@ -13,7 +13,8 @@ const primary=[
 ];
 const neighbours=[[1,2,outside],[0,2,outside],[0,1,outside]];
 const reverse=[[0,0,255],[0,1,255],[1,1,255]];
-function server({electric=primary,links=neighbours,back=reverse,shape=summary,allowRange=true,range=true,shift=0}={}){
+// `named` moves the range that the Content-Range header names by that many rows.
+function server({electric=primary,links=neighbours,back=reverse,shape=summary,allowRange=true,range=true,shift=0,named=0}={}){
   return async(url,options)=>{
     const name=url.pathname.split('/').at(-1);
     if(name==='electric-summary.json')return Response.json(shape);
@@ -29,7 +30,7 @@ function server({electric=primary,links=neighbours,back=reverse,shape=summary,al
     }else if(name==='reverse.u8')bytes=Uint8Array.from(back[i]);
     else if(name==='core-mask.u8')bytes=Uint8Array.of(i===0?1:0);
     else throw new Error('Unexpected archive object');
-    return new Response(bytes,{status:allowRange?206:200,headers:range?{'Content-Range':'bytes '+start+'-'+end+'/'+3*width}:{}});
+    return new Response(bytes,{status:allowRange?206:200,headers:range?{'Content-Range':'bytes '+(start+named*width)+'-'+(end+named*width)+'/'+3*width}:{}});
   };
 }
 const params={base:new URL('https://fixture.invalid/'),load:server()};
@@ -59,9 +60,25 @@ const oversized=structuredClone(primary);oversized[2][0]=77;oversized[0][1]=-77;
 await assert.rejects(observe('level13',2,{...params,load:server({electric:oversized})}),/calibrated values/);
 await assert.rejects(observe('level13',0,{...params,load:server({range:false})}),/Wrong archive range/);
 await assert.rejects(observe('level13',0,{...params,load:server({range:false,shift:1})}),/Wrong archive range/);
+// A header that is present and names another row is refused as well.
+await assert.rejects(observe('level13',0,{...params,load:server({named:1})}),/Wrong archive range/);
+await assert.rejects(observe('level13',1,{...params,load:server({named:-1,shift:-1})}),/Wrong archive range/);
 await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,release:'19990101-other'}})}),/Unrecognized/);
 await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,charge_thirds:[0,1,1,1,0,-3,3]}})}),/Unrecognized/);
-console.log('Validated reciprocal archive rows, booked transfer and inverse, charge balance, absent receipts and fifteen corruption controls.');
+await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,charge_thirds:[0,1,1,1,0,-3]}})}),/Unrecognized/);
+await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,missing_i8:-1}})}),/Unrecognized/);
+await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,owners:'3'}})}),/Unrecognized/);
+await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,owners:0}})}),/Unrecognized/);
+await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,record_bytes:16}})}),/Unrecognized/);
+await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,unit:'e'}})}),/Unrecognized/);
+await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,electric_sha256:'0'.repeat(63)}})}),/Unrecognized/);
+// A primary reading of one third lies outside the calibration even when both charges are calibrated and balanced.
+const fine=structuredClone(primary);fine[2]=[1,none,none,none,none,0,1,none];fine[0][1]=-1;
+await assert.rejects(observe('level13',2,{...params,load:server({electric:fine})}),/calibrated values/);
+await assert.rejects(observe('level13',3,params),/outside this run/);
+await assert.rejects(observe('level13',-1,params),/outside this run/);
+await assert.rejects(observe('level77',0,params),/Unknown settled run/);
+console.log('Validated reciprocal archive rows, booked transfer and inverse, charge balance, absent receipts and the corruption controls.');
 
 const extra='level202-r9876';
 const runManifest=JSON.stringify({schema:'oph.reciprocal-seam.observations.run.v1',release,run:extra,

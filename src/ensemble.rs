@@ -332,6 +332,67 @@ mod tests {
         assert!(plasma.set_inverse_temperature(2.0).is_err());
     }
 
+    /// Every proposal is replayed from a copy of the random stream. The energy change of the hop is computed
+    /// from the charges before and after it, without the engine's own increment. A downhill hop is taken, and
+    /// an uphill hop is taken exactly when the draw lies below exp(-beta * change).
+    #[test]
+    fn an_uphill_hop_is_taken_with_the_boltzmann_weight_of_its_energy_change() {
+        let mut patch = Engine::new(9).unwrap();
+        for i in 0..9 {
+            patch.add_edge(i, (i + 1) % 9).unwrap();
+        }
+        let energy = |run: &Ensemble, cells: &[i32]| -> f64 {
+            let n = cells.len();
+            let mut sum = 0.0;
+            for i in 0..n {
+                for j in 0..n {
+                    sum += 0.5 * f64::from(cells[i]) * run.green[i * n + j] * f64::from(cells[j]);
+                }
+            }
+            sum
+        };
+        for beta in [0.5, 1.0, 2.0] {
+            let mut run = Ensemble::new(&patch, 1, 32, 3).unwrap();
+            run.set_inverse_temperature(beta).unwrap();
+            let (mut uphill, mut refused, mut between) = (0, 0, 0);
+            for _ in 0..6000 {
+                let before = run.cells.clone();
+                let mut draws = run.rng.clone();
+                let pick = draws.index(2 * run.edges.len());
+                let chance = (f64::from(draws.next()) + 0.5) / 4294967296.0;
+                let (u, v) = run.edges[pick / 2];
+                let (a, b) = if pick % 2 == 0 { (u, v) } else { (v, u) };
+                run.proposal();
+                assert_eq!((run.last_from, run.last_to), (Some(a), Some(b)));
+                if before[a] == 0 || before[b] != 0 {
+                    assert_eq!(run.cells, before);
+                    continue;
+                }
+                let mut moved = before.clone();
+                moved[b] = before[a];
+                moved[a] = 0;
+                let change = energy(&run, &moved) - energy(&run, &before);
+                let weight = (-beta * change).exp();
+                // A draw within rounding of the weight decides nothing about the rule.
+                if change.abs() < 1e-9 || (chance - weight).abs() < 1e-9 {
+                    continue;
+                }
+                let taken = change < 0.0 || chance < weight;
+                assert_eq!(run.cells == moved, taken, "beta {beta} change {change} draw {chance}");
+                assert_eq!(run.last_status, if taken { 3 } else { 2 });
+                if change > 0.0 {
+                    uphill += 1;
+                    refused += usize::from(!taken);
+                    // Draws between the weights of twice and of half the inverse temperature tell the rule
+                    // from one with another exponent.
+                    between += usize::from(chance >= (-2.0 * beta * change).exp() && chance < weight);
+                    between += usize::from(chance >= weight && chance < (-0.5 * beta * change).exp());
+                }
+            }
+            assert!(uphill > 200 && refused > 20 && refused < uphill && between > 20, "{uphill} {refused} {between}");
+        }
+    }
+
     #[test]
     fn passive_marks_follow_neutral_gas_without_a_field() {
         let mut graph = Engine::new(6).unwrap();

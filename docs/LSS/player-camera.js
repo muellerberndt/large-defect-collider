@@ -11,10 +11,16 @@ const transpose=w=>(w&240)|((w&3)<<2)|((w>>2)&3);
 const pins=new Map();
 const missing=-128,calibrated=new Set([0,1,-3]);
 // A camera packet restates release rows of one cut. The decoder accepts what the producer of the release
-// writes and nothing else. Both ends of a gateway hold transposed receipts, one rank and opposite readings.
-// An abstained gateway has rank zero and no reading. A quiet service has a positive rank and moves no charge.
-// A strict write joins a double and a vacancy, happens at most once per owner and moves three thirds of e
-// from the double or none. Both charges of every owner are read and take calibrated values.
+// writes and nothing else. Each relation below has its own refusal, and tools/verify-player-cameras.mjs disables
+// each refusal in turn to show that an altered packet then passes.
+//  - Both ends of a gateway hold transposed receipts, one rank and opposite readings.
+//  - An abstained gateway has rank zero and no reading. A served gateway has a reading and a rank of its own.
+//  - A quiet service moves no charge and never joins a double and a vacancy.
+//  - A strict write joins a double and a vacancy, happens at most once per owner and moves three thirds of e
+//    from the double or none.
+//  - A load word holds 0, 1 or 2. An owner with a double word starts at charge −e, one with a vacancy word at 0.
+//  - Both charges of every owner are read and take calibrated values, and their difference is the sum of the readings.
+//  - With a port chart, the three port labels of every owner are the chart's.
 export function decodeCamera(packet,{ports}={}) {
   if(packet.release!==release || (packet.run!=='level2'&&!/^level202-r[1-9][0-9]*$/.test(packet.run)))throw Error('Unexpected camera source.');
   const data=new Map(packet.nodes.map(row=>[row[0],row]));
@@ -24,16 +30,19 @@ export function decodeCamera(packet,{ports}={}) {
   const cells=[],gateways=[];
   for(const row of data.values()){
     const [offset,ring,index,mouths,peers,reverse,words,ranks,electric,arrival]=row;
-    const chart=ports?.(offset);
-    if(new Set(mouths).size!==3 || mouths.some(p=>!Number.isInteger(p)||p<0||p>=12) || (chart&&mouths.some((p,s)=>p!==chart[s])))
-      throw Error('Invalid material ports at '+offset);
+    if(new Set(mouths).size!==3 || mouths.some(p=>!Number.isInteger(p)||p<0||p>=12))throw Error('Invalid material ports at '+offset);
+    if(ports){
+      const chart=ports(offset);
+      if(!chart||mouths.some((p,s)=>p!==chart[s]))throw Error('Material ports differ from the port chart at '+offset);
+    }
     const [initial,settled,booked]=electric.slice(5),home=arrival?.[2];
-    if(electric.length!==8 || !calibrated.has(initial) || !calibrated.has(settled) || (home!=null&&(![0,1,2].includes(home)||home!==1&&initial!==(home?-3:0))))
-      throw Error('Invalid charge reading at '+offset);
+    if(electric.length!==8 || !calibrated.has(initial) || !calibrated.has(settled))throw Error('Invalid charge reading at '+offset);
+    if(home!=null&&(![0,1,2].includes(home)||home!==1&&initial!==(home?-3:0)))throw Error('Home load and charge disagree at '+offset);
     if(booked===missing ? electric[3]!==missing||electric[4]!==missing
       : ![0,1,2].includes(booked)||electric[booked]===missing||electric[3]===missing||electric[4]!==electric[booked])
       throw Error('Invalid booked transfer at '+offset);
     let strict=0;
+    const served=new Set();
     const geometric=wholeSpherePorts(board,addressBase+BigInt(offset));
     const neighbors=peers.map((other,s)=>{
       const back=reverse[s],peer=data.get(other);
@@ -42,12 +51,20 @@ export function decodeCamera(packet,{ports}={}) {
         throw Error('Native geometry disagrees at '+offset+'/'+s);
       if(other==null ? board==='l2' : !peer)throw Error('Missing peer row at '+offset+'/'+s);
       const status=words[s]>>4,own=words[s]&3,far=(words[s]>>2)&3,flux=electric[s],engaged=status!==3;
+      if(status===2||status>3)throw Error('Unknown service status at '+offset+'/'+s);
+      if(own>2||far>2 || own===2&&initial!==-3 || own===0&&initial!==0)throw Error('Invalid load word at '+offset+'/'+s);
       if(engaged ? flux===missing||!Number.isInteger(ranks[s])||ranks[s]<1 : flux!==missing||ranks[s]!==0)
         throw Error('Invalid service receipt at '+offset+'/'+s);
-      if(status===1 ? ++strict>1 || (home!=null&&home!==own) ||
-          !(own===2&&far===0&&initial===-3&&(flux===3||flux===0) || own===0&&far===2&&initial===0&&(flux===0||flux===-3))
-        : status===0 ? flux!==0 : status!==3)
-        throw Error('Invalid strict or quiet service at '+offset+'/'+s);
+      if(engaged){
+        if(served.has(ranks[s]))throw Error('Two services of one owner share a rank at '+offset+'/'+s);
+        served.add(ranks[s]);
+      }
+      const extremes=own===2&&far===0||own===0&&far===2;
+      if(status===0&&(flux!==0||extremes))throw Error('Invalid quiet service at '+offset+'/'+s);
+      if(status===1){
+        if(++strict>1)throw Error('Two strict services at '+offset);
+        if(!extremes || (home!=null&&home!==own) || !(own===2?flux===3||flux===0:flux===0||flux===-3))throw Error('Invalid strict service at '+offset+'/'+s);
+      }
       if(peer){
         if(peer[4][back]!==offset || peer[5][back]!==s || peer[6][back]!==transpose(words[s]) || peer[7][back]!==ranks[s])
           throw Error('Disagreeing service receipts at '+offset+'/'+s);
@@ -136,7 +153,7 @@ export function arrivals(camera){
     const loads=[0,0,0];for(const cell of batch)loads[cell.arrival[2]]++;
     total+=batch.length;
     if(batch.length)shells.push({version,radius:version/Math.max(1,last),count:batch.length,loads});
-    const reading='+'+batch.length+' reports · '+total+' / '+complete.length+' received';
+    const reading='+'+batch.length+(batch.length===1?' report':' reports')+' · '+total+' / '+complete.length+' received';
     const label='Journal '+version;
     native.push({version,label,reading,activeOffsets:batch.map(c=>c.offset),events:[]});
     central.push({label,reading,shells:[...shells],count:total,centralPulse:batch.length,loads});
@@ -159,7 +176,11 @@ export function repairs(camera){
   for(const rank of ranks) {
     const events=batches.get(rank)??[];
     const strict=events.filter(e=>e.strict).length;
-    native.push({rank,label:'Service '+rank,reading:strict+' strict · '+(events.length-strict)+' quiet',events});
+    // The replay opens on the home loads: the doubles and vacancies that a strict service can join.
+    const known=rank?[]:camera.cells.filter(c=>c.initial_load!=null),open=known.filter(c=>c.initial_load!==1);
+    native.push(rank?{rank,label:'Service '+rank,reading:strict+' strict · '+(events.length-strict)+' quiet',events}
+      :{rank,label:'Home loads',events,activeOffsets:open.map(c=>c.offset),
+        reading:open.filter(c=>c.initial_load===2).length+' doubles · '+open.filter(c=>c.initial_load===0).length+' vacancies among '+known.length+' home loads, before the first service'});
     const gate=events.find(g=>g.a===camera.center||g.b===camera.center);
     let localReceipt,reading='No new central gateway comparison';
     if(gate){
@@ -167,7 +188,7 @@ export function repairs(camera){
       localReceipt={slot,rank,localWord:gate.receipts[i],peerWord:gate.receipts[1-i],peer:i?gate.a:gate.b};
       seen.add(slot);reading='Slot '+slot+' · outward change '+(gate.outward==null?'unread':(i?-1:1)*gate.outward+' thirds of e');
     }
-    central.push({label:'Service '+rank,reading,localReceipt,central:!!gate,centralPulse:gate?1:0,
+    central.push({label:rank?'Service '+rank:'Home loads',reading:rank?reading:'Before the first service',localReceipt,central:!!gate,centralPulse:gate?1:0,
       slotRegister:[0,1,2].map(slot=>({slot,acquired:seen.has(slot),fresh:localReceipt?.slot===slot}))});
   }
   return {native,central,label:'Central gateway receipts',description:'Both ends authenticate each load comparison and signed electric reading. Local service ranks order the agreements.',tracks};

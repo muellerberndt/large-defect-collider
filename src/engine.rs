@@ -356,6 +356,46 @@ mod tests {
         }
     }
 
+    /// The event of every step, its gateway and the running count of flips, in each protocol on the square.
+    /// A move that returns to the first station is a close. A hold flips nothing.
+    #[test]
+    fn events_gateways_and_flip_counts_in_each_protocol() {
+        for (mode, expected) in [
+            vec![(CREATE, Some(0), 1), (MOVE, Some(1), 2), (MOVE, Some(2), 3), (CLOSE, Some(3), 4)],
+            vec![(CREATE, Some(0), 1), (HOLD, None, 1), (HOLD, None, 1), (HOLD, None, 1)],
+            vec![(CREATE, Some(0), 1), (MOVE, Some(1), 2), (HOLD, None, 2), (HOLD, None, 2)],
+            vec![(CREATE, Some(0), 1), (SPLIT, Some(2), 2), (HOLD, None, 2), (HOLD, None, 2)],
+            vec![(CREATE, Some(0), 1), (CREATE, Some(2), 2), (FUSE, Some(1), 3)],
+            vec![(CREATE, Some(0), 1), (HOLD, None, 1), (HOLD, None, 1), (DECAY, Some(0), 2)],
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let mut e = square();
+            assert_eq!(e.select_protocol(mode, 2).unwrap(), expected.len());
+            assert_eq!((e.event_kind(), e.event_edge(), e.flip_count()), (INITIAL, None, 0));
+            for (step, (kind, edge, flips)) in expected.into_iter().enumerate() {
+                assert_eq!(e.step(), Some(kind), "protocol {mode} step {step}");
+                assert_eq!((e.event_kind(), e.event_edge(), e.flip_count()), (kind, edge, flips));
+                assert_eq!(e.step_no(), step + 1);
+                // The odd stations are the ends of the gateways that have flipped an odd number of times.
+                for node in 0..4 {
+                    let around = (0..4).filter(|&i| e.active(i) == Some(true) && {
+                        let (a, b) = e.edge_nodes(i).unwrap();
+                        a == node || b == node
+                    });
+                    assert_eq!(e.q(node), Some(around.count() % 2 == 1));
+                }
+            }
+        }
+        // A flip by hand counts as well, and a hold counts nothing.
+        let mut e = square();
+        e.flip_edge(1).unwrap();
+        e.hold();
+        e.flip_edge(1).unwrap();
+        assert_eq!((e.flip_count(), e.odd_count()), (2, 0));
+    }
+
     #[test]
     fn all_cut_subsets_against_all_edge_subsets() {
         for active in 0..16 {

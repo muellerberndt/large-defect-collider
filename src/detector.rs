@@ -40,6 +40,25 @@ pub fn acquire(prep: i32, reader: i32, open: i32, seed: u32, trial: u32) -> Opti
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A reading with click probability one half draws afresh on every trial and for every seed. The counts
+    /// of seed 19 are pinned, so a change of the draw shows.
+    #[test]
+    fn an_even_reading_draws_from_seed_and_trial() {
+        let clicks = |seed: u32| -> Vec<u32> { (0..4096).map(|trial| acquire(2, 0, 1, seed, trial).unwrap()).collect() };
+        let first = clicks(19);
+        let total: u32 = first.iter().sum();
+        assert!((1900..2200).contains(&total), "{total} clicks in 4096 trials");
+        assert_eq!(first[..16], [0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1]);
+        assert_eq!(total, 1977);
+        assert_ne!(first, clicks(20));
+        // Two settings with one click probability return the same record under one seed.
+        assert_eq!(first, (0..4096).map(|trial| acquire(4, 1, 1, 19, trial).unwrap()).collect::<Vec<_>>());
+        assert_eq!(acquire(5, 0, 1, 19, 0), None);
+        assert_eq!(acquire(0, 2, 1, 19, 0), None);
+        assert_eq!(acquire(0, 0, 2, 19, 0), None);
+    }
+
     #[test]
     fn local_click_and_recombination_have_different_information() {
         for (prep, direct, recombined) in [(0, 2, 1), (1, 0, 1), (2, 1, 2), (3, 1, 0), (4, 1, 1)] {

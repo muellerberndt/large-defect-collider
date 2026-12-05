@@ -54,6 +54,35 @@ assert.deepEqual([0,1,2].map(i=>field.enclosed([i])),budgets);
 field.step(rational(1,3),true);assert.equal(showFraction(field.read(0,1)),'1');
 assert.equal(showFraction(field.read(1,2)),'0');
 assert.deepEqual(field.enclosed([0,1,2]),third(0));
-assert.throws(()=>new ElectricField([[0,1]],[[0,1,2]]));
-assert.throws(()=>field.compare(wasm,'repair',stocks,0,1,9));
+// What the field and the term reader refuse.
+assert.throws(()=>new ElectricField([[0,1]],[[0,1,2]]),/Unwired face/);
+assert.throws(()=>new ElectricField([[0,1],[1,0]]),/Duplicate native seam/);
+assert.throws(()=>new ElectricField([[0,1],[1,2],[2,0]],[[0,1,0]]),/simple cycle/);
+assert.throws(()=>new ElectricField([[0,1]],[[0,1]]),/simple cycle/);
+assert.throws(()=>new ElectricField([[1,1]]),/two distinct endpoints/);
+assert.throws(()=>new ElectricField([[2**60,1]]),/Lossy native address/);
+assert.throws(()=>new ElectricField([['x',1]]),/Invalid native address/);
+assert.throws(()=>field.read(0,5),/Missing registered seam/);
+assert.throws(()=>field.write(0,5,third(1)),/Missing registered seam/);
+assert.throws(()=>field.compare(wasm,'repair',stocks,0,1,9),/Missing native branch/);
+assert.throws(()=>field.compare(wasm,'repair',stocks,0,7,0),/Missing local stock/);
+assert.throws(()=>materialTerms(wasm,'repair',7,0),/Unknown native comparison or material stock/);
+assert.throws(()=>materialTerms(wasm,'melt',0,0),/Unknown native comparison or material stock/);
+assert.throws(()=>rational(1,0),/Zero denominator/);
+assert.deepEqual([rational(6,-4),rational(0,5)],[{n:-3n,d:2n},{n:0n,d:1n}]);
+// A page compares the compiled engine with its receipt before it runs it.
+{
+  const {moduleBytes}=await import('../docs/LSS/engine/verified.js'),real=globalThis.fetch,engine=new URL('docs/LSS/engine/',root);
+  const serve=change=>async resource=>{
+    const bytes=await readFile(new URL(resource));
+    return new Response(String(resource).endsWith('lss.wasm')?change(Uint8Array.from(bytes)):bytes);
+  };
+  globalThis.fetch=serve(bytes=>{bytes[bytes.length-1]^=1;return bytes;});
+  await assert.rejects(moduleBytes(),/differs from its receipt/);
+  globalThis.fetch=async()=>new Response(null,{status:404});
+  await assert.rejects(moduleBytes(),/engine is unavailable/);
+  globalThis.fetch=serve(bytes=>bytes);
+  assert.equal((await moduleBytes()).byteLength,(await readFile(new URL('lss.wasm',engine))).byteLength);
+  globalThis.fetch=real;
+}
 console.log('All 147 material comparisons, both endpoint receipts, a reversible face and enclosing budgets verified.');

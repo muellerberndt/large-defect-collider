@@ -87,7 +87,7 @@ export async function archiveCamera(run,station,{base=archiveRoot,load=fetch,sig
     v.links.map(i=>ids.get(i)??null),v.reverse,v.words,v.ranks,v.electric,null]);
   // Range reads carry no digest. The decoder checks every relation of the release rows, and the pinned
   // port chart checks the port labels.
-  const camera=decodeCamera({release,run,center,key_offset_base:index.key_offset_base,nodes},{ports:ports??await loadMaterialPortChart('l202',{signal})});
+  const camera=decodeCamera({release,run,center,key_offset_base:index.key_offset_base,nodes},{ports:ports??(await loadMaterialPortChart('l202',{signal})).rule});
   camera.run=run;camera.clippedOwners=distances.size-records.size;camera.target=partner==null?null:offsetOf(partner);
   return camera;
 }
