@@ -8,6 +8,8 @@ The excitation catalogue searches each registered Level 202 reporting cut by for
 
 In the 3D slice builder, select a formation or enter an exact sphere address, grow a connected patch and inspect its material ports. The moving-defect, gas and plasma controls run their own finite comparison protocols. [Slice builder](docs/slices.html) · [Substrate inspection](docs/native-inspection.html) · [Moving defect](docs/propagation.html) · [Ensembles](docs/ensembles.html) · [Observer volume](docs/observer-volume.html)
 
+The player also draws the causal set of an observer’s recorded history. Every record of every observer is one event, and a line joins a record to each record it read. Five replays step through observer 0’s versions on Level 202 and on the complete Level 2 sphere, compare two readings of the same journal, join the histories of two observers and place a 19-record interval in two saved flat charts. Select a record to see what lies below and above it. Search the player for “causal set” to open them. [Player](docs/index.html) · [Causal set engine](ENGINE.md#causal-set-of-an-observers-records)
+
 The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md)
 
 [Collider research journal](science/JOURNAL.md)
@@ -32,6 +34,17 @@ The CLI takes the operation, the two stock labels and an optional initial flux i
 ~~~sh
 ./target/release/lss repair 6 0 0
 python3 -B tools/check-rer.py ../reverse-engineering-reality
+~~~
+
+The causal set reader runs headless and prints one JSON document. It rebuilds the enrolled gateways of a complete sphere of level 1 to 13, or of any slice of the Level 202 chart, from the registered seed, so it needs no archive. `--help` lists the commands and options.
+
+~~~sh
+node tools/causal-set.mjs --help
+node tools/causal-set.mjs growth --level 202 --tip 48
+node tools/causal-set.mjs check --level 1 --observers 0,16,3,4 --tip 11
+node tools/causal-set.mjs canonical --level 2
+node tools/verify-causal-set.mjs
+node tools/verify-causal-tools.mjs
 ~~~
 
 The full Level 202 catalogue wiring test checks every stored gateway against the native triangle subdivision and the facing observer’s copy. Run it with NumPy installed.

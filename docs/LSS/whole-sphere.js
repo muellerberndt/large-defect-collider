@@ -15,7 +15,8 @@ export function fullNativeKey(board,address) {
   return key;
 }
 
-function portAt(level,face,slot) {
+// The peer across gateway `slot` of face `face` on the complete sphere of this level, with the peer's slot.
+export function portAt(level,face,slot) {
   if(!level) return rootPorts[Number(face)][slot];
   const prefix=face>>2n, child=Number(face&3n), base=prefix<<2n;
   if(child===3) return [base+BigInt((slot+1)%3),1];

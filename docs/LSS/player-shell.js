@@ -32,7 +32,7 @@ export function mountHeader(current) {
   mountHelp();
 }
 export function level(board) {
-  return {L202:'Level 202', L13:'Level 13', l202:'Level 202', l13:'Level 13'}[board] || board;
+  return {L202:'Level 202', L13:'Level 13', L2:'Level 2', l202:'Level 202', l13:'Level 13', l2:'Level 2'}[board] || board;
 }
 export function replayLink(id) { return localLink('./', {experiment:id}); }
 export function scientificLink(experiment) {

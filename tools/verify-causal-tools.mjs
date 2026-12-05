@@ -1,0 +1,180 @@
+// End-to-end checks of the headless causal set reader and of the player's causal replays.
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {gzipSync} from 'node:zlib';
+import {decodeCamera} from '../docs/LSS/player-camera.js';
+import {setups} from '../docs/LSS/player-experiments.js';
+import {causalReplay,causalLimits} from '../docs/LSS/player-causal.js';
+import {enrolledBall} from '../docs/LSS/native-preparation.js';
+
+const tool=fileURLToPath(new URL('causal-set.mjs',import.meta.url)),folder=mkdtempSync(join(tmpdir(),'ldc-causal-'));
+const run=(...args)=>spawnSync(process.execPath,[tool,...args],{encoding:'utf8',maxBuffer:1<<28});
+const json=(...args)=>{const r=run(...args);assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);};
+const refused=(pattern,status,...args)=>{const r=run(...args);assert.equal(r.status,status,r.stdout.slice(0,200));assert.match(r.stderr,pattern);};
+
+// Help names every command and every source of records.
+{
+  const help=run('--help');
+  assert.equal(help.status,0);
+  for(const word of ['summary','growth','events','check','canonical','interval','--level','--camera','--wiring','--order','--observer','--tip','--rule','--scope','--output'])assert.ok(help.stdout.includes(word),word);
+  assert.equal(run().stdout,help.stdout);
+  refused(/Unknown command/,2,'measure','--level','1');
+  refused(/one of --level/,2,'summary','--level','1','--camera','journal');
+  refused(/one of --level/,2,'summary');
+  refused(/credited or consultations/,2,'summary','--level','1','--rule','fastest');
+  refused(/interval or past/,2,'summary','--level','1','--scope','future');
+}
+
+// The same history from the seed, from the shipped camera and from plain ports.
+{
+  const seeded=json('summary','--level','202','--tip','16'),shipped=json('summary','--camera','journal','--tip','16');
+  assert.deepEqual([seeded.interval.events,seeded.interval.ordered_pairs,seeded.interval.links,seeded.interior.events,seeded.past_events],[455,29682,1333,453,1951]);
+  assert.deepEqual(shipped.interval,seeded.interval);
+  assert.deepEqual([seeded.tip,shipped.tip],[{requested:16,used:16,last_certified:16,journal_sealed:false},{requested:16,used:16,last_certified:82,journal_sealed:false}]);
+  assert.equal(seeded.observer.offset,1597151118);assert.match(seeded.observer.native_address,/^5660194798\d+3758$/);
+  assert.equal(seeded.source.seed,'2026120202');assert.match(seeded.source.preparation,/registered seed/);
+  const manifest=JSON.parse(readFileSync(new URL('../docs/LSS/data/player-electric/manifest.json',import.meta.url)));
+  assert.equal(shipped.source.camera_sha256,manifest.cameras.journal.sha256);
+  assert.ok(Math.abs(seeded.interior.myrheim_meyer_reading-2.7434)<1e-3);
+  assert.deepEqual(Object.keys(seeded.flat_references).slice(0,3),['1+1','2+1','3+1']);
+  assert.match(seeded.reading,/journal order/);
+  const ball=enrolledBall({level:202,radius:8}),{wiring}=ball,file=join(folder,'ports.json');
+  writeFileSync(file,JSON.stringify({owners:wiring.offsets,key_offset_base:ball.addressBase,
+    ports:wiring.offsets.map((_,i)=>[0,1,2].filter(s=>wiring.peers[3*i+s]>=0).map(s=>[s,wiring.offsets[wiring.peers[3*i+s]]])),
+    open:wiring.offsets.filter((_,i)=>wiring.open[i])}));
+  const plain=json('summary','--wiring',file,'--observer','1597151118','--tip','8');
+  assert.deepEqual([plain.interval.events,plain.interval.ordered_pairs,plain.tip.last_certified],[78,1248,8]);
+  assert.match(plain.source.wiring_sha256,/^[0-9a-f]{64}$/);
+  assert.match(json('summary','--level','3','--seed','7','--tip','4').source.preparation,/Fresh preparation/);
+  const both=json('summary','--level','202','--tip','6','--rule','consultations');
+  assert.deepEqual([both.rule,both.interval.events,both.interval.ordered_pairs],['consultations',43,384]);
+  assert.equal(json('summary','--level','202','--tip','8','--scope','past').past.events,271);
+}
+
+// A version that the cut does not certify is refused with a nonzero exit.
+refused(/certifies observer 1597151118 through version 82/,1,'summary','--camera','journal','--tip','90');
+refused(/outside the registered Level 202 chart/,1,'summary','--level','202','--observer','1'+'0'.repeat(120));
+refused(/level 1 to 13/,1,'summary','--level','14');
+
+// Growth on a complete sphere ends where the journal seals.
+{
+  const grown=json('growth','--level','1','--tip','30');
+  assert.deepEqual(grown.tip,{requested:30,used:11,last_certified:11,journal_sealed:true});
+  assert.deepEqual(grown.rows.map(r=>r.events),[1,2,6,9,15,21,32,43,62,81,109,120]);
+  assert.deepEqual(grown.rows.map(r=>r.ordered_pairs),[0,1,9,23,60,121,247,440,799,1333,2232,2785]);
+  assert.ok(Math.abs(grown.rows[11].interior_ordering_fraction-196/531)<1e-12);
+  assert.equal(grown.rows[11].doubling_exponent,null);assert.ok(grown.rows[10].doubling_exponent>2);
+  const below=json('growth','--level','1','--scope','past','--tip','11');
+  assert.deepEqual(below.rows.map(r=>r.events),[1,5,13,24,43,71,108,157,217,286,360,396]);
+  assert.ok(!('interior_events' in below.rows[5]));
+}
+
+// Rules of a causal set and agreement between named observers.
+{
+  const checked=json('check','--level','1','--observers','0,16,3,4','--tip','11');
+  assert.deepEqual(checked.histories.map(h=>h.causal_set_rules.events),[396,370,387,419]);
+  for(const h of checked.histories)assert.deepEqual([h.causal_set_rules.no_cycle,h.causal_set_rules.irreflexive,h.causal_set_rules.antisymmetric,h.causal_set_rules.transitive,h.causal_set_rules.every_interval_finite],[true,true,true,true,true]);
+  assert.equal(checked.comparisons.length,6);
+  for(const c of checked.comparisons){assert.equal(c.same_sources_on_every_shared_event,true);assert.match(c.finding,/same order on every shared event/);}
+  const apart=json('check','--level','8','--observers','0,700000','--tip','2');
+  assert.deepEqual([apart.comparisons[0].shared_events,apart.comparisons[0].same_sources_on_every_shared_event],[0,null]);
+  assert.match(apart.comparisons[0].finding,/Nothing to compare/);
+}
+
+// The order of a whole settlement, an interval between two named events, and exports.
+{
+  const whole=json('canonical','--level','1');
+  assert.deepEqual([whole.events,whole.owners,whole.causal_set_rules.no_cycle,whole.causal_set_rules.transitive],[978,80,true,true]);
+  refused(/--through/,2,'canonical','--level','8');
+  const relay=json('interval','--level','1','--from','8/2','--to','1/6');
+  assert.deepEqual([relay.ordered,relay.interval.events,relay.interval.chains_of_1_2_3_4_events],[true,5,[5,10,10,5]]);
+  const reverse=json('interval','--level','1','--from','1/6','--to','8/2');
+  assert.deepEqual([reverse.ordered,reverse.interval],[false,null]);
+  refused(/outside the certified order/,2,'interval','--level','1','--from','8/2','--to','1/99');
+  const file=join(folder,'order.json'),written=json('events','--level','202','--tip','16','--output',file),bytes=readFileSync(file);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),written.sha256);
+  const record=JSON.parse(bytes);
+  assert.deepEqual([record.schema,record.rule,record.scope,record.tip_version,record.requested_tip_version,record.last_certified_version,record.journal_sealed,record.cut_open_owners>0],
+    ['ldc.observer-causal-set.v2','credited','interval',16,16,16,false,true]);
+  assert.deepEqual([record.events_owner_offset_and_version.length,record.covers_earlier_later_indices.length],[455,1333]);
+  // An exported order reads back as the same order, also when gzipped and when its events are shuffled.
+  const again=json('summary','--order',file);
+  assert.deepEqual([again.order.events,again.order.ordered_pairs,again.order.links,again.causal_set_rules.no_cycle,again.source.stated_rule],[455,29682,1333,true,'credited']);
+  const order=Array.from(record.events_owner_offset_and_version.keys()).reverse(),place=new Map(order.map((x,i)=>[x,i])),mixed=join(folder,'mixed.json.gz');
+  writeFileSync(mixed,gzipSync(JSON.stringify({events:order.map(x=>record.events_owner_offset_and_version[x]),links:record.covers_earlier_later_indices.map(([a,b])=>[place.get(a),place.get(b)])})));
+  const span=json('interval','--order',mixed,'--from','1597151118/0','--to','1597151118/16');
+  assert.deepEqual([span.interval.events,span.interval.ordered_pairs,span.interior.events,span.interior.ordered_pairs],[455,29682,453,28775]);
+  const loop=join(folder,'loop.json');
+  writeFileSync(loop,JSON.stringify({events:[[1,0],[2,0],[3,0]],links:[[0,1],[1,2],[2,0]]}));
+  refused(/cycle/,1,'summary','--order',loop);
+  refused(/no observer or tip/,2,'growth','--order',file);
+}
+
+// Every causal replay of the player builds from its camera and states the engine's counts.
+{
+  const real=globalThis.fetch;
+  globalThis.fetch=async(resource,options)=>{
+    const address=new URL(resource);
+    return address.protocol==='file:'?new Response(await readFile(fileURLToPath(address))):real(resource,options);
+  };
+  const base=new URL('../docs/LSS/data/',import.meta.url),cameras=new Map();
+  const camera=async name=>{
+    if(!cameras.has(name))cameras.set(name,decodeCamera(JSON.parse(await readFile(new URL('player-electric/'+name+'.json',base)))));
+    return cameras.get(name);
+  };
+  const build=async(id,query='')=>{
+    const spec=setups.find(s=>s.id===id);
+    return causalReplay(spec,await camera(spec.cut),new URLSearchParams(query),{base});
+  };
+  const sound=replay=>{
+    const cells=new Set(replay.screen.cells.map(c=>c.offset));
+    assert.ok(replay.frames.length>1&&replay.meta&&replay.description);
+    for(const frame of replay.frames){
+      assert.ok(frame.label&&frame.screen&&frame.reading&&!/undefined|NaN/.test(frame.label+frame.screen+frame.reading));
+      assert.ok(replay.scenes[frame.scene]);
+      for(const offset of frame.activeOffsets)assert.ok(cells.has(offset));
+    }
+    for(const scene of replay.scenes){
+      assert.ok(scene.members.length&&scene.radius>0&&scene.height>=0);
+      for(const x of scene.members)for(let k=0;k<3;k++)assert.ok(Number.isFinite(scene.place[3*x+k]));
+      for(let i=0;i<scene.links.length;i+=2)assert.ok(scene.inside[scene.links[i]]&&scene.inside[scene.links[i+1]]&&scene.links[i]<scene.links[i+1]);
+      for(const [a,b] of scene.marks?.links??[])assert.ok(scene.inside[a]&&scene.inside[b]);
+      assert.ok(scene.describe(scene.members[0]).length>10);
+    }
+    return replay;
+  };
+  const causal=setups.filter(s=>s.causal);
+  assert.deepEqual(causal.map(s=>s.id),['causal-growth','causal-readings','causal-agreement','causal-sphere','causal-charts']);
+  assert.equal(new Set(setups.map(s=>s.id)).size,setups.length);
+  const growth=sound(await build('causal-growth'));
+  assert.equal(growth.frames.length,17);assert.equal(growth.scope,'interval');
+  assert.match(growth.frames[16].reading,/455 records lie between .* 1,333 links\. 29,682 pairs are ordered and 73,603 are unordered/);
+  assert.equal(growth.scenes[0].links.length,2*1333);
+  const past=sound(await build('causal-growth','scope=past'));
+  assert.match(past.frames[16].reading,/1,951 records lie below it, joined by 5,878 links/);
+  assert.equal(sound(await build('causal-growth','tip=999')).frames.length,causalLimits.interval+1);
+  assert.equal(sound(await build('causal-growth','tip=999&scope=past')).frames.length,causalLimits.past+1);
+  const readings=sound(await build('causal-readings'));
+  assert.equal(readings.frames.length,9);assert.equal(readings.scenes[1].marks.links.length,1);
+  assert.match(readings.frames[7].reading,/384 pairs are ordered where the recorded reports order 381/);
+  assert.match(readings.frames[8].reading,/Observer …1114 at version 3 read version 2 of observer …1117/);
+  const agreed=sound(await build('causal-agreement'));
+  assert.match(agreed.frames.at(-1).reading,/holds 271 records and that of observer …1106 holds 289\. 231 records are in both histories\. Every shared record has the same sources in both, across 561 links/);
+  assert.ok(agreed.scenes[0].appearSecond);
+  const sphere=sound(await build('causal-sphere'));
+  assert.equal(sphere.frames.length,25);
+  assert.match(sphere.frames[24].reading,/874 records lie between .* The journal seals here/);
+  const charts=sound(await build('causal-charts'));
+  assert.equal(charts.frames.length,8);
+  for(const i of [5,7])assert.match(charts.frames[i].reading,/171 of 171 pairs keep their order in this chart: 81 ordered pairs lie inside the cone and 90 unordered pairs outside it\. No pair lies on the cone/);
+  assert.ok(charts.scenes[3].plane&&charts.scenes[3].height>0&&charts.scenes[2].height<=1);
+  globalThis.fetch=real;
+}
+rmSync(folder,{recursive:true});
+console.log('Verified the headless causal set reader, its exports and refusals, and the five causal replays of the player.');

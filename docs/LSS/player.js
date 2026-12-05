@@ -6,6 +6,7 @@ import {createScreenView} from './player-screen.js';
 import {createVolumeView} from './player-volume.js';
 import {loadObserverState,createObserverStateView,prepareObserverScreen,observerScreenFrames,pointerId} from './player-observer-state.js';
 import {createMeasurementReplay} from './player-measurement-replay.js';
+import {createCausalView} from './causal-view.js';
 import {archiveRoot} from './electric-archive.js';
 
 mountHeader('Player');
@@ -13,7 +14,7 @@ const by=id=>document.getElementById(id);
 const choices=[...experiments,...setups];
 const number=new Intl.NumberFormat('en-US');
 const recordsURL=new URL('level202-r3000/manifest.json',archiveRoot).href;
-let screen,volume,current,job,study,pointer,wide,track,drawnScreen,progress=0,playing=false,last=0,loop,visible,view='volume';
+let screen,volume,current,job,study,pointer,causal,wide,track,drawnScreen,progress=0,playing=false,last=0,loop,visible,view='volume';
 let matches=[],selected=-1,duration=16000;
 let framedStage,framedCenter;
 const screenView=createScreenView(by('screen'),{onZoom:cameraChanged,onViewport:v=>{visible=v.cells;cameraMeta();},onTrack:selectTrack});
@@ -21,6 +22,31 @@ const volumeView=createVolumeView(by('volume'));
 const stateView=createObserverStateView(by('observer-state'),{onSettings:resetPointer,onFresh:resetPointer,onPerspective:paint,
   onRead:()=>stepTo(2),onShare:()=>stepTo(3)});
 const studyView=createMeasurementReplay(by('observer-study'),stepTo);
+const causalView=createCausalView(by('causal'),{onSelect:describeSelection});
+const causalRecord='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/observer_tests/causality/ORDER.md';
+const legends={one:[['first','This observer’s own records'],['fresh','Records added at this version'],['event','Earlier records']],
+  two:[['event','In both histories'],['first','Only in the first observer’s'],['second','Only in the second observer’s']],
+  chosen:[['mark','Selected record'],['below','Records below it'],['above','Records above it']]};
+function causalLegend(){
+  const scene=causal?.scenes[causal.frames[frameIndex()].scene];
+  const rows=causalView.selected>=0?legends.chosen:scene?.legend??(scene?.appearSecond?legends.two:legends.one);
+  by('causal-legend').replaceChildren(...rows.map(([tone,text])=>{const item=element('li',text);item.dataset.tone=tone;return item;}));
+}
+function describeSelection(x,cones){
+  const note=by('causal-selection');
+  by('causal-clear').hidden=note.hidden=x==null;
+  if(x!=null){
+    const frame=causal.frames[frameIndex()],scene=causal.scenes[frame.scene];
+    let below=0,above=0;
+    for(const y of scene.members)if(scene.enter[y]<=frame.step){below+=cones.below[y];above+=cones.above[y];}
+    note.textContent=scene.describe(x)+' In this view '+number.format(below)+(below===1?' record lies':' records lie')+' below it and '+number.format(above)+' above it.';
+  }
+  causalLegend();
+}
+by('causal-clear').onclick=()=>causalView.select(-1);
+for(const button of by('causal-scope').children)button.onclick=()=>{
+  const url=new URL(location.href);url.searchParams.set('scope',button.dataset.scope);history.replaceState(null,'',url);open(current);
+};
 
 function uri(item){
   if(item.href)return localLink(item.href);
@@ -42,12 +68,20 @@ by('zoom-out').onclick=()=>screenView.setZoom(screenView.getZoom()/1.4);
 by('zoom-reset').onclick=()=>screenView.resetCamera();
 function changeView(mode,remember){
   view=mode;by('observer-viewport').dataset.view=mode;
-  by('volume-layer').hidden=mode!=='volume';by('observer-state').hidden=mode!=='state';
-  by('right-volume').setAttribute('aria-pressed',String(mode==='volume'));by('right-state').setAttribute('aria-pressed',String(mode==='state'));
+  by('volume-layer').hidden=mode!=='volume';by('observer-state').hidden=mode!=='state';by('causal-layer').hidden=mode!=='causal';
+  by('right-volume').setAttribute('aria-pressed',String(mode==='volume'));by('right-state').setAttribute('aria-pressed',String(mode==='state'));by('right-causal').setAttribute('aria-pressed',String(mode==='causal'));
+  paneMeta();
   if(remember){const url=new URL(location.href);url.searchParams.set('view',mode);history.replaceState(null,'',url);}
   paint();
 }
-by('right-volume').onclick=()=>changeView('volume',true);by('right-state').onclick=()=>changeView('state',true);
+by('right-volume').onclick=()=>changeView('volume',true);by('right-state').onclick=()=>changeView('state',true);by('right-causal').onclick=()=>changeView('causal',true);
+function paneMeta(){
+  if(!volume)return;
+  const shown=view==='causal'&&causal;
+  by('volume-meta').textContent=shown?causal.meta:volume.label==='No volume reading'?'Range and bearing unmeasured':volume.label;
+  by('volume-meta').dataset.help=shown?causal.description:volume.description;
+}
+const frameIndex=()=>screen?Math.floor(progress*(screen.frames.length-1)+1e-8):0;
 function resetPointer(reader){if(pointer&&screen){screen.frames=observerScreenFrames(pointer,reader);stepTo(0);}}
 function stepTo(i){
   if(!screen||i<0||i>=screen.frames.length)return;
@@ -71,6 +105,11 @@ function paint(){
   }
   if(view==='volume')volumeView.draw(volume,progress);
   if(study)studyView.draw(index);
+  if(causal&&view==='causal'){
+    const step=causal.frames[index],exact=progress*(screen.frames.length-1);
+    causalView.draw(causal.scenes[step.scene],step.step,playing?Math.min(1,exact-index):1);
+    by('causal-reading').textContent=step.reading;causalLegend();
+  }
   if(pointer)stateView.draw(index);
   by('stage').textContent=f.label;
   by('stage').dataset.help=study?.frames[index]?.caption??f.reading??f.label;
@@ -157,7 +196,8 @@ function studyFrames(e,stages){
 }
 async function open(e){
   job?.abort();const own=job=new AbortController();const signal=own.signal;
-  stop();screen=volume=pointer=study=track=wide=drawnScreen=null;progress=0;visible=null;screenView.setContext(null);
+  stop();screen=volume=pointer=study=causal=track=wide=drawnScreen=null;progress=0;visible=null;screenView.setContext(null);
+  by('right-causal').hidden=true;by('causal-scope').hidden=true;by('causal-clear').hidden=true;by('causal-selection').hidden=true;by('causal-reading').textContent='';
   framedStage=framedCenter=null;
   by('track-tools').hidden=true;by('track-reading').hidden=true;by('track-record').hidden=true;by('track-example').hidden=true;by('related-replays').replaceChildren();
   by('field-tag').hidden=true;by('volume-empty').hidden=true;by('opening-replay').hidden=true;by('spatial-replay').hidden=true;
@@ -172,8 +212,8 @@ async function open(e){
   const wantedZoom=Number(query.get('zoom')??1);
   by('now').textContent=e.title;by('now').dataset.help=e.summary;by('level').textContent=[level(e.board),e.category].filter(Boolean).join(' / ');
   by('notes').href=e.id==='custom-record'?localLink('catalogue.html',Object.fromEntries(query)):
-    experiments.includes(e)?localLink('journal.html')+'#'+e.id:e.id===pointerId?localLink('observer-volume.html'):recordsURL;
-  by('status').textContent='Reading records…';changeView(e.evidence?'state':query.get('view')??(e.id===pointerId||experiments.includes(e)?'state':'volume'));
+    experiments.includes(e)?localLink('journal.html')+'#'+e.id:e.id===pointerId?localLink('observer-volume.html'):e.causal?causalRecord:recordsURL;
+  by('status').textContent='Reading records…';changeView(e.evidence?'state':e.causal?'causal':query.get('view')??(e.id===pointerId||experiments.includes(e)?'state':'volume'));
   try{
     const opts={base:assetBase,signal};
     const registeredRecord=e.id==='custom-record'&&query.has('run')&&(query.has('station')||query.has('source'));
@@ -190,6 +230,12 @@ async function open(e){
       const toggle=by('opening-replay');const target=new URL(location.href);target.searchParams.set('wide',wideOpening?'0':'1');target.searchParams.delete('zoom');
       toggle.href=target;toggle.hidden=false;toggle.textContent=wideOpening?'View central close-up':'Open wide cut';
       addRelated(e.id==='central-journal'?setups[1]:setups[0]);
+    }else if(e.causal){
+      const built=await (await import('./player-causal.js')).causalReplay(e,all,query,opts);if(signal.aborted)return;
+      Object.assign(s,built.screen);s.frames=built.frames.map(f=>({label:f.label,reading:f.screen,activeOffsets:f.activeOffsets,events:[]}));s.kind='instrument';
+      causal=built;by('right-causal').hidden=false;by('causal-scope').hidden=!built.controls;
+      for(const button of by('causal-scope').children)button.setAttribute('aria-pressed',String(button.dataset.scope===built.scope));
+      for(const other of setups.filter(other=>other.causal&&other!==e))addRelated(other);
     }else if(e.id===pointerId){
       const pd=await loadObserverState(s);if(signal.aborted)return;
       prepareObserverScreen(s,pd);pointer=pd;s.frames=observerScreenFrames(pd,'local');stateView.start(pd);
@@ -214,8 +260,7 @@ async function open(e){
       for(const related of experiments.filter(other=>other!==e&&!other.evidence&&!e.evidence))addRelated(related);
     }
     screen=s;volume=v;wide=all;by('screen').style.visibility='visible';by('volume').style.visibility='visible';
-    by('volume-meta').textContent=v.label==='No volume reading'?'Range and bearing unmeasured':v.label;
-    by('volume-meta').dataset.help=v.description;by('volume-empty').hidden=v.label!=='No volume reading';
+    paneMeta();by('volume-empty').hidden=v.label!=='No volume reading';
     by('track-tools').hidden=by('track-example').hidden&&!by('related-replays').children.length;
     by('status').textContent='';by('play').disabled=by('timeline').disabled=s.frames.length<2;
     for(const id of ['zoom-reset','zoom-in','zoom-out'])by(id).disabled=!!e.evidence;
