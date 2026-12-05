@@ -1,5 +1,11 @@
 # Collider research journal
 
+## 5 December 2026 · Leave energy in a loop and listen outside
+
+On the complete Level 2 sphere, a charged stock returns home after a nine-seam tour. The electric meter gains 40½ units in either direction. Every stock returns to its initial owner. When every enrolled face is active, 402 exterior electric seams and all 68 magnetic faces give the same readings as the parked-stock reference. The sender and the outside receiver can still distinguish a change of the reflector.
+
+Both Level 202 cuts reproduce the outside pulse comparison with a prepared stationary field. An earlier ten-seam camera loop loses stationarity on the full local wiring. Five enrolled faces meet that ring and four register a magnetic kick. The source-independent pulse result concerns native electrical records. It supplies no measurement of gravitational time delay. [Complete face check and exterior proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/stationary_source/README.md)
+
 ## 5 December 2026 · Use three clocks and two radar echoes to read a mass
 
 At two receivers, compare the gaps between a pair of marked pulses. At the sender, measure the round trip from each receiver. On a static spherical Einstein exterior, these five clock records determine the mass and all three radii. The separate dust control recovered mass lengths of 0.08333 and 0.14394 and predicted a fourth station’s clock and radar readings. Mixing an echo from the lighter source with clock readings from the heavier source rejected the model for that mixed record.
