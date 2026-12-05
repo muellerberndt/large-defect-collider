@@ -24,6 +24,8 @@ State the observable consequence of a finite theorem. An experiment closes its o
 
 For particle identification, rank the competing explanations and keep tied candidates visible. A result from one or two experiments changes the standing of the tested prediction. Keep the species on the register. Declare the scoring questions and controls before interpreting a new panel, count each experimental design once, and report how the ordering changes when a design is omitted. Distinguish an apparatus-specific mismatch from a theorem whose complete hypotheses have been measured. [Level 202 scoring rules](science/electric_catalogue/RANKING.md)
 
+When LDC particle experiments change what a receiver can distinguish, update the live Standard Model table and the relevant family page. Link the reproducible evidence, identify the preparation and cut, and use the published rubric for any score change.
+
 ## Causal sets
 
 An observer’s recorded history is a causal set with one event per home record or productive journal version and one link per record read. Read it headless with `node tools/causal-set.mjs --help`. The reader rebuilds the enrolled gateways of any complete sphere of level 1 to 13, and of any slice of the Level 202 chart, from the registered seed, and it refuses a version that the cut does not certify. Name the observer, the reading rule and the tip with every count. The Myrheim–Meyer number is a reading of the journal order, whose records are stored on the two-dimensional screen. The holographic description with three directions of space rests on what observers measure with clocks, ranges and signals. [Causal set engine](ENGINE.md#causal-set-of-an-observers-records) · [Player replay](https://ldc.floatingpragma.ai/?setup=causal-growth)
