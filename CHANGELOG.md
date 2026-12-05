@@ -35,4 +35,4 @@ Independent reviews compared the engine with the law, the release archive and th
 
 ### Requirements
 
-Node.js 22 or newer and Python 3. A build needs Cargo with the `wasm32-unknown-unknown` target. The browser tier of the tests needs Playwright for Python. The wiring check needs NumPy. The largest-margin method needs NumPy, SciPy and scs. The source comparison needs the pinned revision of the research repository beside the checkout, which one blobless fetch supplies: see [Test](README.md#test).
+Node.js 22 or newer and Python 3. A build needs Cargo with the `wasm32-unknown-unknown` target. The browser tier of the tests needs Playwright for Python. The wiring check needs NumPy. The largest-margin method needs NumPy, SciPy and scs. The source comparison needs NumPy, SymPy and the pinned revision of the research repository beside the checkout, which one blobless fetch supplies: see [Test](README.md#test).

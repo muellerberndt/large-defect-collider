@@ -17,9 +17,9 @@ jobs:
           python-version: '3.12'
       - name: Rust with the browser target
         run: rustup target add wasm32-unknown-unknown
-      - name: Python packages for the wiring check, the chart method and the browser run
+      - name: Python packages for the wiring check, the source comparison, the chart method and the browser run
         run: |
-          python3 -m pip install numpy scipy scs playwright
+          python3 -m pip install numpy sympy scipy scs playwright
           python3 -m playwright install --with-deps chromium
       - name: The pinned revision of the research law, without its files
         run: |

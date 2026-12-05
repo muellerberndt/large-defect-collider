@@ -11,6 +11,14 @@ import subprocess
 import sys
 import tempfile
 
+# The pinned law imports these packages. Say so in one line when one is missing.
+for package in ("numpy","sympy"):
+    try:
+        __import__(package)
+    except ImportError:
+        print(f"The pinned research law needs {package}. Install it with: python3 -m pip install numpy sympy",file=sys.stderr)
+        sys.exit(77)
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("rer", type=Path, help="path to the Reciprocal Seam research checkout")
 args=parser.parse_args()

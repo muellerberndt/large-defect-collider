@@ -73,7 +73,7 @@ node tools/test.mjs --browser   # adds a headless browser run over every page, e
 node tools/test.mjs --all
 ~~~
 
-The deep tier takes several minutes and about 8 GB of memory, and the mutation run about six minutes. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy. The largest-margin example needs NumPy, SciPy and scs.
+The deep tier takes several minutes and about 8 GB of memory, and the mutation run about six minutes. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy, the source comparison NumPy and SymPy, and the largest-margin example NumPy, SciPy and scs. A check whose package is missing is reported as skipped.
 
 The source comparison reads the law from the revision of the research repository that the engine names, and from nothing else. It looks for that repository beside this checkout, in a folder named `reverse-engineering-reality`. One revision without its files is enough, and the comparison then fetches the files it reads:
 

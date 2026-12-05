@@ -33,7 +33,7 @@ for(const name of groups)assert.ok(entries.some(e=>e.group===name),'empty group 
     assert.ok(local||own||record,e.id+' has no record link');
     if(local)assert.ok(journal.includes('class="entry" id="'+local[1]+'"'),e.id+' names no journal entry: '+local[1]);
     if(own)assert.ok(readFileSync(new URL(own[1],root),'utf8').split('\n').some(line=>/^#+ /.test(line)&&slug(line.replace(/^#+ /,''))===own[2]),e.id+' names no section: '+e.notes);
-    if(record&&existsSync(fileURLToPath(research)))assert.ok(existsSync(fileURLToPath(new URL(record[1],research))),e.id+' names no research record: '+record[1]);
+    if(record&&existsSync(fileURLToPath(new URL('model/',research))))assert.ok(existsSync(fileURLToPath(new URL(record[1],research))),e.id+' names no research record: '+record[1]);
   }
 }
 for(const [id,target] of Object.entries(pages)){
