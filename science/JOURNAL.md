@@ -1,5 +1,11 @@
 # Collider research journal
 
+## 5 December 2026 · Compare two signed marks at three named clocks
+
+On the complete Level 1 sphere, two listeners recover the same marks at different lags. On both Level 202 cuts, three owners from the 98-event spacetime reconstruction identify the pair. The two receiving seams match archived hand bookings. Their archived exposures belong to separate material comparisons. A deliberate wait at emission moves the second mark one update later at both receivers.
+
+Programmed 25-part-per-million clock changes are distinguishable in simulated two-phase counts when the third listener is held out. All 64 matched eight-unit native source switches preserve the pulse records. An exact chart check shows that every recorded endpoint pair can have its earliest flight and its longest proper time agree on two effective metrics with different central curvature. A clock inside the region would distinguish them. [Receipts and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_26/paired_clock_chart/README.md)
+
 ## 5 December 2026 · Carry a hand through the four relay stations
 
 The held report from (8,2) to (1,6) traverses four authenticated Level 1 gates. An added orbital hand moves intact along those gates. A held service leaves the measured clock near zero when parked and takes it to about 2.5 exposure units when enabled, with identical carrier custody. The passive electric pulse does not reach the arrival observer on the original wiring. Neither test measures proper travel. The two frozen charts put ideal clocks along the recorded relay at 1.504 and 0.820 Planck times, so a second-tick read there cannot distinguish them. A properly qualified first tick on those same milestones would be a separate test. [Relay, clock and field checks](https://github.com/FloatingPragma/observer-patch-holography/blob/e010a4ae51176927a7ae33c13aa2997ba7f27675/model/candidate_laws/reciprocal_seam/openwave/row_28/emitting_beacon/geometry/clock_simplex/two_tick/README.md)
