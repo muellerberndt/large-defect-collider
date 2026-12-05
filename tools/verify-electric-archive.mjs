@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {observe,release,supplementaryRuns} from '../docs/LSS/electric-archive.js';
 const none=-128, outside=0xffffffff;
 const summary={schema:'oph.reciprocal-seam.electric.v1',record_bytes:8,unit:'e/3',owners:3,
-  seed:19,shot:0,electric_sha256:'0'.repeat(64)};
+  seed:19,shot:0,electric_sha256:'0'.repeat(64),release,missing_i8:none,charge_thirds:[0,1,1,1,0,-3,-3]};
 const primary=[
   [3,0,none,0,3,-3,0,0],
   [-3,none,none,0,-3,0,-3,0],
@@ -13,13 +13,13 @@ const primary=[
 ];
 const neighbours=[[1,2,outside],[0,2,outside],[0,1,outside]];
 const reverse=[[0,0,255],[0,1,255],[1,1,255]];
-function server({electric=primary,links=neighbours,back=reverse,shape=summary,allowRange=true}={}){
+function server({electric=primary,links=neighbours,back=reverse,shape=summary,allowRange=true,range=true,shift=0}={}){
   return async(url,options)=>{
     const name=url.pathname.split('/').at(-1);
     if(name==='electric-summary.json')return Response.json(shape);
     const match=/^bytes=(\d+)-(\d+)$/.exec(options.headers.Range);
     assert.ok(match);
-    const [start,end]=match.slice(1).map(Number),width=end-start+1,i=start/width;
+    const [start,end]=match.slice(1).map(Number),width=end-start+1,i=start/width+shift;
     assert.ok(Number.isInteger(i)&&i>=0&&i<3);
     let bytes;
     if(name==='electric.i8')bytes=Int8Array.from(electric[i]);
@@ -29,7 +29,7 @@ function server({electric=primary,links=neighbours,back=reverse,shape=summary,al
     }else if(name==='reverse.u8')bytes=Uint8Array.from(back[i]);
     else if(name==='core-mask.u8')bytes=Uint8Array.of(i===0?1:0);
     else throw new Error('Unexpected archive object');
-    return new Response(bytes,{status:allowRange?206:200,headers:{'Content-Range':'bytes '+start+'-'+end+'/'+3*width}});
+    return new Response(bytes,{status:allowRange?206:200,headers:range?{'Content-Range':'bytes '+start+'-'+end+'/'+3*width}:{}});
   };
 }
 const params={base:new URL('https://fixture.invalid/'),load:server()};
@@ -53,7 +53,15 @@ const falseCharge=structuredClone(primary);falseCharge[2][6]=1;
 await assert.rejects(observe('level13',2,{...params,load:server({electric:falseCharge})}),/Primary charge change/);
 await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,schema:'unrecognized'}})}),/Unrecognized/);
 await assert.rejects(observe('level13',0,{...params,load:server({allowRange:false})}),/byte range/);
-console.log('Validated reciprocal archive rows, booked transfer and inverse, charge balance, absent receipts and nine corruption controls.');
+const uncalibrated=structuredClone(primary);uncalibrated[2][5]=uncalibrated[2][6]=50;
+await assert.rejects(observe('level13',2,{...params,load:server({electric:uncalibrated})}),/calibrated values/);
+const oversized=structuredClone(primary);oversized[2][0]=77;oversized[0][1]=-77;oversized[2][6]=77;
+await assert.rejects(observe('level13',2,{...params,load:server({electric:oversized})}),/calibrated values/);
+await assert.rejects(observe('level13',0,{...params,load:server({range:false})}),/Wrong archive range/);
+await assert.rejects(observe('level13',0,{...params,load:server({range:false,shift:1})}),/Wrong archive range/);
+await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,release:'19990101-other'}})}),/Unrecognized/);
+await assert.rejects(observe('level13',0,{...params,load:server({shape:{...summary,charge_thirds:[0,1,1,1,0,-3,3]}})}),/Unrecognized/);
+console.log('Validated reciprocal archive rows, booked transfer and inverse, charge balance, absent receipts and fifteen corruption controls.');
 
 const extra='level202-r9876';
 const runManifest=JSON.stringify({schema:'oph.reciprocal-seam.observations.run.v1',release,run:extra,

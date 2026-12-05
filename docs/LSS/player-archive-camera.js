@@ -2,6 +2,7 @@ import {archiveRoot,release,runs,supplementaryRuns} from './electric-archive.js'
 import {wholeSpherePorts} from './whole-sphere.js';
 import {sphereFrame} from './sphere-frame.js';
 import {decodeCamera} from './player-camera.js';
+import {loadMaterialPortChart} from './material-ports.js';
 
 const layouts={'keys.u64':8,'neighbors.u32':12,'reverse.u8':3,'ports.u8':3,'rows.u8':48,'electric.i8':8,'core-mask.u8':1};
 const upperBound=(sorted,n)=>{
@@ -28,8 +29,7 @@ async function readPage(run,page,index,{base,signal,load}){
     const first=lo*width,last=hi*width-1;
     const response=await load(new URL(run+'/material/'+name,base),{signal,headers:{Range:'bytes='+first+'-'+last}});
     if(response.status!==206)throw Error('Archive did not return the requested camera range for '+name+'.');
-    const range=response.headers.get('Content-Range');
-    if(range&&!range.startsWith('bytes '+first+'-'+last+'/'))throw Error('Archive returned the wrong page for '+name+'.');
+    if(!response.headers.get('Content-Range')?.startsWith('bytes '+first+'-'+last+'/'))throw Error('Archive returned the wrong page for '+name+'.');
     const bytes=await response.arrayBuffer();
     if(bytes.byteLength!==(hi-lo)*width)throw Error('Truncated camera page for '+name+'.');
     return [name,new DataView(bytes)];
@@ -39,7 +39,7 @@ async function readPage(run,page,index,{base,signal,load}){
 
 // Resolve full native identities first, then recover only their actual archive
 // pages. A missing suffix denotes a clipped backing cut. Its material is unread.
-export async function archiveCamera(run,station,{base=archiveRoot,load=fetch,signal,radius=6,row,partner}={}){
+export async function archiveCamera(run,station,{base=archiveRoot,load=fetch,signal,radius=6,row,partner,ports}={}){
   if(!/^level202-r[1-9][0-9]*$/.test(run))throw Error('Choose a registered Level 202 cut.');
   if(!runs.includes(run)&&!(await supplementaryRuns({base,load,signal})).some(x=>x.run===run))
     throw Error('This Level 202 cut has not been published.');
@@ -85,7 +85,9 @@ export async function archiveCamera(run,station,{base=archiveRoot,load=fetch,sig
   const nodes=[];
   for(const [suffix,v] of records)nodes.push([suffix,distances.get(suffix),v.id,v.mouths,
     v.links.map(i=>ids.get(i)??null),v.reverse,v.words,v.ranks,v.electric,null]);
-  const camera=decodeCamera({release,run,center,key_offset_base:index.key_offset_base,nodes});
+  // Range reads carry no digest. The decoder checks every relation of the release rows, and the pinned
+  // port chart checks the port labels.
+  const camera=decodeCamera({release,run,center,key_offset_base:index.key_offset_base,nodes},{ports:ports??await loadMaterialPortChart('l202',{signal})});
   camera.run=run;camera.clippedOwners=distances.size-records.size;camera.target=partner==null?null:offsetOf(partner);
   return camera;
 }
@@ -100,7 +102,6 @@ export async function nativeCameraAddress(run,row,{base=archiveRoot,load=fetch,s
   if(!indexResponse.ok||keyResponse.status!==206)throw Error('Native address unavailable.');
   const [index,bytes]=await Promise.all([indexResponse.json(),keyResponse.arrayBuffer()]);
   if(row>=index.owners||bytes.byteLength!==8||BigInt(index.key_offset_base)!==BigInt(sphereFrame.boards.l202.address_base))throw Error('Wrong native address index.');
-  const range=keyResponse.headers.get('Content-Range');
-  if(range&&!range.startsWith('bytes '+first+'-'+(first+7)+'/'))throw Error('Wrong native address range.');
+  if(!keyResponse.headers.get('Content-Range')?.startsWith('bytes '+first+'-'+(first+7)+'/'))throw Error('Wrong native address range.');
   return (BigInt(index.key_offset_base)+new DataView(bytes).getBigUint64(0,true)).toString();
 }

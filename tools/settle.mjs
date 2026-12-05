@@ -23,7 +23,7 @@ try{
   const region=nativeRegion({level,seed:v.seed,radius:v.radius==null?undefined:whole(v.radius,'--radius'),center:v.center==null?undefined:whole(v.center,'--center')});
   const rows=settle(region),tally=values=>{const t=[0,0,0];for(const x of values)t[x]++;return t;};
   console.log(JSON.stringify({schema:'ldc.primary-settlement.census.v1',release:'20261203-electric-seams-v1',level,seed:region.seed.toString(),
-    radius:region.radius,owners:region.owners,gateways_served:rows.served,strict:rows.strict,quiet:rows.quiet,abstained:rows.abstained,highest_rank:rows.maxDepth,
+    radius:region.radius,owners:region.owners,gateways:rows.gateways,gateways_served:rows.served,strict:rows.strict,quiet:rows.quiet,abstained:rows.abstained,highest_rank:rows.maxDepth,
     home_loads_0_1_2:tally(rows.home),settled_loads_0_1_2:tally(rows.load),owners_with_a_formed_partner:rows.formed.reduce((n,x)=>n+(x===2),0),
     seconds:Number(((performance.now()-started)/1000).toFixed(1)),
     reading:'Counts of the primary repair records of every owner in the region. Loads and services are records of the observers at their gateways. A particle name needs the readings listed in the Standard Model table.'},null,1));

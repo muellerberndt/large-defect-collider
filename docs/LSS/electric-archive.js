@@ -5,6 +5,9 @@ export const archiveRoot = new URL('https://dovybzrnzxfo1.cloudfront.net/local-r
 export const runs = ['level1','level2','level3','level4','level8','level10','level13','level15-patch','level202-r2582','level202-r3000'];
 const missing = -128;
 const sha256 = /^[0-9a-f]{64}$/;
+// Calibrated charges of the seven stocks, in thirds of e. A sharp reading is one of these, and a primary
+// comparison moves three thirds or none.
+const chargeThirds = [0,1,1,1,0,-3,-3];
 export async function supplementaryRuns({base=archiveRoot,load=fetch,signal}={}) {
   const response=await load(new URL('supplementary.json',base),{signal});
   if(response.status===404)return [];
@@ -38,8 +41,7 @@ async function readRange(folder,name,index,width,load,signal){
   const start=index*width,end=start+width-1;
   const response=await load(new URL(name,folder),{headers:{Range:'bytes='+start+'-'+end},signal});
   if(response.status!==206)throw new Error('The archive did not supply the requested byte range for '+name+'.');
-  const contentRange=response.headers.get('Content-Range');
-  if(contentRange&&!contentRange.startsWith('bytes '+start+'-'+end+'/'))throw new Error('Wrong archive range for '+name+'.');
+  if(!response.headers.get('Content-Range')?.startsWith('bytes '+start+'-'+end+'/'))throw new Error('Wrong archive range for '+name+'.');
   const bytes=await response.arrayBuffer();
   if(bytes.byteLength!==width)throw new Error('Incomplete archive row for '+name+'.');
   return bytes;
@@ -57,8 +59,10 @@ export async function observe(run,index,{base=archiveRoot,load=fetch,signal}={})
   const response=await load(new URL('electric-summary.json',folder),{signal});
   if(!response.ok)throw new Error('The verified electric release is unavailable for this run.');
   const summary=await response.json();
-  if(summary.schema!=='oph.reciprocal-seam.electric.v1'||summary.record_bytes!==8||
-    summary.unit!=='e/3'||!Number.isSafeInteger(summary.owners)||summary.owners<1||
+  if(summary.schema!=='oph.reciprocal-seam.electric.v1'||summary.release!==release||summary.record_bytes!==8||
+    summary.unit!=='e/3'||summary.missing_i8!==missing||!Array.isArray(summary.charge_thirds)||
+    summary.charge_thirds.length!==chargeThirds.length||summary.charge_thirds.some((q,i)=>q!==chargeThirds[i])||
+    !Number.isSafeInteger(summary.owners)||summary.owners<1||
     !sha256.test(summary.electric_sha256))throw new Error('Unrecognized signed electric archive.');
   if(supplemental&&(summary.electric_sha256!==supplemental.electricSHA256||summary.owners!==supplemental.owners))
     throw new Error('Supplementary electric record does not match its manifest.');
@@ -66,7 +70,10 @@ export async function observe(run,index,{base=archiveRoot,load=fetch,signal}={})
   const get=(name,i,width)=>readRange(folder,name,i,width,load,signal);
   const row=async i=>{
     const [electric,adjacency,reverse]=await Promise.all([get('electric.i8',i,8),get('neighbors.u32',i,12),get('reverse.u8',i,3)]);
-    return {electric:signed(electric),neighbors:readLinks(adjacency),reverse:Array.from(new Uint8Array(reverse))};
+    const reading=signed(electric);
+    if(reading.slice(0,3).some(v=>v!==missing&&v!==0&&Math.abs(v)!==3)||reading.slice(5,7).some(q=>!chargeThirds.includes(q)))
+      throw new Error('An electric reading lies outside the calibrated values.');
+    return {electric:reading,neighbors:readLinks(adjacency),reverse:Array.from(new Uint8Array(reverse))};
   };
   const home=await row(index);
   const sparse=run.endsWith('-patch') || run.startsWith('level202-');

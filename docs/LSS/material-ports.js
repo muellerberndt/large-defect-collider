@@ -36,7 +36,13 @@ function reader(certificate, board) {
   };
 }
 
-export async function loadMaterialPortChart(board, {base = dataFolder, signal, load = fetch} = {}) {
+// Headless tools read the chart from the checkout. A browser fetches it.
+const read = async (url, options) => new URL(url).protocol !== 'file:' ? fetch(url, options) : {ok: true, arrayBuffer: async () => {
+  const bytes = await (await import('node:fs/promises')).readFile(new URL(url));
+  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+}};
+
+export async function loadMaterialPortChart(board, {base = dataFolder, signal, load = read} = {}) {
   if (board !== 'l13' && board !== 'l202') throw new Error('Unknown material port board.');
   const folder = new URL(base ?? dataFolder, globalThis.location?.href ?? import.meta.url);
   if (!folder.pathname.endsWith('/')) folder.pathname += '/';

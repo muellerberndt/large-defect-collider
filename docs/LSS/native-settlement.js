@@ -45,6 +45,8 @@ export function nativeRegion({level,seed,center,radius}={}){
   }
   if(!Number.isInteger(radius)||radius<0)throw Error('Choose the radius of the region in native gateways.');
   const start=center??level202Centre,limit=1+1.5*radius*(radius+1),table=keyTable(limit);
+  if(!Number.isSafeInteger(start))throw Error('Name the centre by its whole-number key in the Level 202 chart.');
+  frame.keyOf(frame.base+BigInt(start));
   const keys=new Float64Array(limit),ring=new Uint16Array(limit);
   let n=0;
   keys[n]=start;table.set(start,n++);
@@ -54,7 +56,8 @@ export function nativeRegion({level,seed,center,radius}={}){
     if(table.get(peer[0])===NONE){keys[n]=peer[0];ring[n]=ring[head]+1;table.set(peer[0],n++);}
   }
   const peers=new Int32Array(3*n),back=new Uint8Array(3*n);
-  for(let i=0;i<n;i++)for(let s=0;s<3;s++){const [peer,slot]=port(depth,keys[i],s);peers[3*i+s]=table.get(peer);back[3*i+s]=slot;}
+  // A rim owner may face the border of the chart. That gateway has no peer in the region.
+  for(let i=0;i<n;i++)for(let s=0;s<3;s++){const there=port(depth,keys[i],s);peers[3*i+s]=there?table.get(there[0]):NONE;back[3*i+s]=there?there[1]:255;}
   return {level,seed:frame.seed,owners:n,keys:keys.subarray(0,n),peers,back,ring:ring.subarray(0,n),radius,find:key=>table.get(key)};
 }
 
@@ -86,6 +89,7 @@ export function settle(region){
         let depth=Math.max(last[a],last[b]);
         for(let k=0;k<3;k++){const p=peers[3*a+k],q=peers[3*b+k];if(p!==NONE&&last[p]>depth)depth=last[p];if(q!==NONE&&last[q]>depth)depth=last[q];}
         depth++;
+        if(depth>=65535)throw Error('A service rank exceeds the width of the native record.');
         last[a]=last[b]=depth;
         for(let k=0;k<3;k++){const p=peers[3*a+k],q=peers[3*b+k];if(p!==NONE)last[p]=depth;if(q!==NONE)last[q]=depth;}
         ranks[3*a+s]=ranks[3*b+t]=depth;if(depth>count.maxDepth)count.maxDepth=depth;
@@ -96,5 +100,5 @@ export function settle(region){
       words[3*a+s]=before|other<<2|status<<4;words[3*b+t]=other|before<<2|status<<4;
     }
   }
-  return {home,load,formed,partner,words,ranks,offered,...count,served:count.strict+count.quiet+count.abstained};
+  return {home,load,formed,partner,words,ranks,offered,...count,served:count.strict+count.quiet,gateways:count.strict+count.quiet+count.abstained};
 }

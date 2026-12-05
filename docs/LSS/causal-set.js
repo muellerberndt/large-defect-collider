@@ -21,6 +21,8 @@ function makeWiring(offsets,peers,open){
     const j=peers[3*i+s];
     if(j===NONE)continue;
     if(j===i||j<0||j>=n||peers[3*j]!==i&&peers[3*j+1]!==i&&peers[3*j+2]!==i)throw Error('One-ended enrollment at '+offsets[i]+'/'+s+'.');
+    // Three gateways of one owner lead to three different owners.
+    if(peers[3*i+(s+1)%3]===j||peers[3*i+(s+2)%3]===j)throw Error('Two gateways of '+offsets[i]+' lead to one owner.');
   }
   const keys=offsets.map(addressKey),sorted=Array.from(offsets.keys()).sort((a,b)=>keys[a]<keys[b]?-1:1),rank=new Int32Array(n);
   sorted.forEach((i,position)=>{rank[i]=position;});
@@ -349,7 +351,7 @@ export function joinHistories(a,b){
   const children=new Int32Array(parents.length),fill=childStart.slice(0,size);
   for(let x=0;x<size;x++)for(let q=parentStart[x];q<parentStart[x+1];q++)children[fill[parents[q]]++]=x;
   return {rule:a.rule,wiring,size,owner,version,parentStart,parents,childStart,children,appear,appearSecond,shared:check.shared,sharedLinks:check.sharedLinks,
-    id:(offset,k)=>{const i=wiring.index.get(offset);return i==null?NONE:index.get(i*span+k)??NONE;},offsetOf:x=>wiring.offsets[owner[x]]};
+    id:(offset,k)=>{const i=wiring.index.get(offset);return i==null||!Number.isInteger(k)||k<0||k>=span?NONE:index.get(i*span+k)??NONE;},offsetOf:x=>wiring.offsets[owner[x]]};
 }
 
 // The rules of a causal set, checked apart from the counting in orderStatistics. A sort
@@ -428,7 +430,7 @@ function total(values,from=0,to=values.length){
 export function orderStatistics(set,members,{pairs=true,keep=members.length<=relationLimit,spectrum=keep&&members.length<=spectrumLimit}={}){
   const n=members.length,{parentStart,parents}=set,local=new Int32Array(set.size).fill(NONE);
   members.forEach((x,i)=>{local[x]=i;});
-  const height=new Int32Array(n),readers=new Int32Array(n),sources=new Uint8Array(n),owners=new Set(),layers=[];
+  const height=new Int32Array(n),readers=new Int32Array(n),sources=new Uint32Array(n),owners=new Set(),layers=[];
   let directLinks=0,longest=0;
   for(let i=0;i<n;i++){
     const x=members[i];
@@ -448,7 +450,7 @@ export function orderStatistics(set,members,{pairs=true,keep=members.length<=rel
   // events below it, so its row ends at its own word.
   // below[i] counts the events under event i. ending3[i] and ending4[i] count the
   // chains of three and four events whose latest event is i.
-  const rows=new Array(n),below=new Float64Array(n),ending3=new Float64Array(n),ending4=new Float64Array(n),linksInto=new Uint8Array(n),mine=[];
+  const rows=new Array(n),below=new Float64Array(n),ending3=new Float64Array(n),ending4=new Float64Array(n),linksInto=new Uint32Array(n),mine=[];
   for(let i=0;i<n;i++){
     const x=members[i],row=new Uint32Array((i>>>5)+1);
     mine.length=0;
@@ -572,12 +574,15 @@ const exact=v=>{
 };
 export function chartAgreement(members,statistics,point){
   if(!statistics.related)throw Error('This scope is counted without the retained order. Choose a smaller scope for a chart comparison.');
-  const at=Array.from(members,x=>{const p=Array.from(point(x),exact);if(p.length!==4)throw Error('A chart point has four coordinates.');return p;});
-  // Below 2^24 every difference, square and sum stays an exact double.
-  const small=at.every(p=>p.every(v=>v>-(2n**24n)&&v<2n**24n)),zero=small?0:0n,rows=small?at.map(p=>p.map(Number)):at;
+  const at=Array.from(members,x=>Array.from(point(x),exact)),width=at[0]?.length??2;
+  if(width<2||at.some(p=>p.length!==width))throw Error('Every chart point has a time and the same number of chart coordinates.');
+  // Below 2^22 every difference, square and sum over up to eight directions stays an exact double.
+  const small=at.every(p=>p.every(v=>v>-(2n**22n)&&v<2n**22n)),zero=small?0:0n,rows=small?at.map(p=>p.map(Number)):at;
   const result={pairs:0,agree:0,timelikeOrdered:0,spacelikeUnordered:0,lightlikeOrdered:0,lightlikeUnordered:0,misses:0};
   for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
-    const a=rows[i],b=rows[j],t=b[0]-a[0],x=b[1]-a[1],y=b[2]-a[2],z=b[3]-a[3],interval=t*t-x*x-y*y-z*z;
+    const a=rows[i],b=rows[j],t=b[0]-a[0];
+    let interval=t*t;
+    for(let k=1;k<width;k++){const x=b[k]-a[k];interval-=x*x;}
     // Events are listed by version, so a recorded order always runs from i to j.
     const ordered=statistics.related(i,j);
     result.pairs++;

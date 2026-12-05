@@ -9,41 +9,64 @@ import {discoveryAssets,selectCut} from './discovery-source.js';
 
 const transpose=w=>(w&240)|((w&3)<<2)|((w>>2)&3);
 const pins=new Map();
-export function decodeCamera(packet) {
+const missing=-128,calibrated=new Set([0,1,-3]);
+// A camera packet restates release rows of one cut. The decoder accepts what the producer of the release
+// writes and nothing else. Both ends of a gateway hold transposed receipts, one rank and opposite readings.
+// An abstained gateway has rank zero and no reading. A quiet service has a positive rank and moves no charge.
+// A strict write joins a double and a vacancy, happens at most once per owner and moves three thirds of e
+// from the double or none. Both charges of every owner are read and take calibrated values.
+export function decodeCamera(packet,{ports}={}) {
   if(packet.release!==release || (packet.run!=='level2'&&!/^level202-r[1-9][0-9]*$/.test(packet.run)))throw Error('Unexpected camera source.');
   const data=new Map(packet.nodes.map(row=>[row[0],row]));
+  if(data.size!==packet.nodes.length)throw Error('A camera owner has two rows.');
+  if(!data.has(packet.center))throw Error('The camera centre has no row.');
   const addressBase=BigInt(packet.key_offset_base),board=packet.run==='level2'?'l2':'l202';
   const cells=[],gateways=[];
   for(const row of data.values()){
     const [offset,ring,index,mouths,peers,reverse,words,ranks,electric,arrival]=row;
-    if(new Set(mouths).size!==3 || mouths.some(p=>!Number.isInteger(p)||p<0||p>=12))
+    const chart=ports?.(offset);
+    if(new Set(mouths).size!==3 || mouths.some(p=>!Number.isInteger(p)||p<0||p>=12) || (chart&&mouths.some((p,s)=>p!==chart[s])))
       throw Error('Invalid material ports at '+offset);
+    const [initial,settled,booked]=electric.slice(5),home=arrival?.[2];
+    if(electric.length!==8 || !calibrated.has(initial) || !calibrated.has(settled) || (home!=null&&(![0,1,2].includes(home)||home!==1&&initial!==(home?-3:0))))
+      throw Error('Invalid charge reading at '+offset);
+    if(booked===missing ? electric[3]!==missing||electric[4]!==missing
+      : ![0,1,2].includes(booked)||electric[booked]===missing||electric[3]===missing||electric[4]!==electric[booked])
+      throw Error('Invalid booked transfer at '+offset);
+    let strict=0;
     const geometric=wholeSpherePorts(board,addressBase+BigInt(offset));
     const neighbors=peers.map((other,s)=>{
       const back=reverse[s],peer=data.get(other);
       const actual=BigInt(geometric[s].offset)-addressBase;
       if((back!==255&&geometric[s].reverse_slot!==back) || (other==null?data.has(Number(actual)):actual!==BigInt(other)))
         throw Error('Native geometry disagrees at '+offset+'/'+s);
-      const engaged=words[s]>>4!==3;
+      if(other==null ? board==='l2' : !peer)throw Error('Missing peer row at '+offset+'/'+s);
+      const status=words[s]>>4,own=words[s]&3,far=(words[s]>>2)&3,flux=electric[s],engaged=status!==3;
+      if(engaged ? flux===missing||!Number.isInteger(ranks[s])||ranks[s]<1 : flux!==missing||ranks[s]!==0)
+        throw Error('Invalid service receipt at '+offset+'/'+s);
+      if(status===1 ? ++strict>1 || (home!=null&&home!==own) ||
+          !(own===2&&far===0&&initial===-3&&(flux===3||flux===0) || own===0&&far===2&&initial===0&&(flux===0||flux===-3))
+        : status===0 ? flux!==0 : status!==3)
+        throw Error('Invalid strict or quiet service at '+offset+'/'+s);
       if(peer){
         if(peer[4][back]!==offset || peer[5][back]!==s || peer[6][back]!==transpose(words[s]) || peer[7][back]!==ranks[s])
           throw Error('Disagreeing service receipts at '+offset+'/'+s);
-        const flux=electric[s],opposite=peer[8][back];
-        if((flux===-128)!==(opposite===-128) || (flux!==-128&&flux!==-opposite))
+        const opposite=peer[8][back];
+        if((flux===missing)!==(opposite===missing) || (flux!==missing&&flux!==-opposite))
           throw Error('Disagreeing electric comparison at '+offset+'/'+s);
-        if((electric[7]===s)!==(peer[8][7]===back) || electric[7]===s && (electric[3]===-128 || electric[4]===-128 || electric[3]!==-peer[8][3] || electric[4]!==-peer[8][4] || electric[3]!==flux+peer[8][6]-electric[6] || electric[4]!==flux))
+        if((booked===s)!==(peer[8][7]===back) || booked===s && (electric[3]!==-peer[8][3] || electric[4]!==-peer[8][4] || electric[3]!==flux+peer[8][6]-settled))
           throw Error('Disagreeing booked transfer at '+offset+'/'+s);
         if(offset<other)gateways.push({a:offset,b:other,slot_a:s,slot_b:back,port_a:mouths[s],port_b:peer[3][back],
-          rank:engaged?ranks[s]:null,receipts:[words[s],peer[6][back]],strict:words[s]>>4===1,
-          outward:flux===-128?null:flux,archiveRows:[index,peer[2]]});
+          rank:engaged?ranks[s]:null,receipts:[words[s],peer[6][back]],strict:status===1,
+          outward:flux===missing?null:flux,archiveRows:[index,peer[2]]});
       }
       return {slot:s,offset:Number(actual),reverse_slot:back,verified:!!peer,enrolled:engaged,
         service_rank:engaged?ranks[s]:null,service_receipt:words[s]};
     });
-    if(electric[5]!==-128 && electric[6]!==-128 && electric[6]-electric[5]!==electric.slice(0,3).reduce((sum,f)=>sum+(f===-128?0:f),0))
+    if(settled-initial!==electric.slice(0,3).reduce((sum,f)=>sum+(f===missing?0:f),0))
       throw Error('Invalid primary charge budget at '+offset);
     cells.push({...board==='l2'?{}:screenPoint(board,offset),offset,ring,mouths,neighbors,archiveRow:index,electric,arrival,
-      address:(addressBase+BigInt(offset)).toString(),initial_load:arrival?.[2]??null});
+      address:(addressBase+BigInt(offset)).toString(),initial_load:home??null});
   }
   const center=packet.center,geometry=board==='l2'?placeWholeSphere(board,center,cells):placeSlice(board,center,cells);
   return {board,addressBase:packet.key_offset_base,center,cells,gateways,geometry};

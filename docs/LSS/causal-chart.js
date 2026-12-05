@@ -1,10 +1,15 @@
-// Search for a flat chart of a causal set. A chart gives every event a place in one, two or
-// three directions of space. Its time is the event's version, counted in chart units. The
-// chart fits when every direct link stays inside the cone and every unordered pair lies
-// outside it. An ordered pair then lies inside the cone as well, because it is joined by a
-// chain of links that each advance one version. A found chart is rounded to integers and
-// scored pair by pair in exact arithmetic. A search that finds no chart proves nothing.
+// Search for a flat chart of a causal set. A chart gives every event a place along one to
+// eight chart directions. Its time is the event's version, counted in chart units. The chart
+// therefore supplies one common time to all owners. It is an auxiliary description of the
+// order and measures no range and no clock. The chart fits when every direct link stays
+// inside the cone and every unordered pair lies outside it. An ordered pair then lies inside
+// the cone as well, because it is joined by a chain of links that each advance one version.
+// A found chart is rounded to integers and scored pair by pair in exact arithmetic. A search
+// that finds no chart proves nothing. The number of directions that fit grows with the set,
+// so it is no reading of the dimension of space.
 import {chartAgreement} from './causal-set.js';
+
+export const maxDirections=8;
 
 function random(seed){
   let s=seed>>>0||1;
@@ -13,10 +18,12 @@ function random(seed){
 
 // `statistics` is orderStatistics(set, members) with the retained order. `start(x)` may give
 // an initial place for an event. Returns {found, points, agreement, steps, restart}, where
-// points[i] is the integer [t,x,y,z] of members[i].
+// points[i] is the integer chart point of members[i]: its time, then one coordinate per chart
+// direction, padded with zeros to at least [t,x,y,z].
 export function searchChart(set,members,statistics,{space=3,unit=1000,margin=.04,apart=.25,steps=8000,restarts=4,seed=1,start}={}){
-  if(![1,2,3].includes(space))throw Error('A flat chart has one, two or three directions of space.');
+  if(!Number.isInteger(space)||space<1||space>maxDirections)throw Error('A flat chart has one to '+maxDirections+' chart directions.');
   if(!statistics.related)throw Error('The scope is too large for a chart search.');
+  if(!Number.isInteger(steps)||steps<1||!Number.isInteger(restarts)||restarts<1)throw Error('A chart search takes at least one step and one start.');
   const n=members.length,local=new Map(Array.from(members,(x,i)=>[x,i])),version=Array.from(members,x=>set.version[x]);
   const linked=[],held=[],need=[];
   for(let i=0;i<n;i++)for(let q=set.parentStart[members[i]];q<set.parentStart[members[i]+1];q++){
@@ -28,7 +35,7 @@ export function searchChart(set,members,statistics,{space=3,unit=1000,margin=.04
     held.push(i,j);need.push(gap?gap+margin:apart);
   }
   const inside=1-margin,next=random(seed),at=new Float64Array(n*space),slope=new Float64Array(n*space),mean=new Float64Array(n*space),spread=new Float64Array(n*space);
-  const points=()=>Array.from({length:n},(_,i)=>[unit*version[i],0,1,2].map((v,k)=>k?k<=space?Math.round(unit*at[i*space+k-1]):0:v));
+  const points=()=>Array.from({length:n},(_,i)=>Array.from({length:1+Math.max(3,space)},(_,k)=>k?k<=space?Math.round(unit*at[i*space+k-1]):0:unit*version[i]));
   let best=null;
   for(let restart=0;restart<restarts;restart++){
     // Without a guess every record starts near one point, where all links hold, and the

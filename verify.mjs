@@ -4,10 +4,16 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 const [wasmPath, patchesPath, collisionPath, binPath = 'target/release/lss'] = process.argv.slice(2);
 if (!collisionPath) throw Error('Usage: node verify.mjs module.wasm propagation-patches.json collision-laws.json [native-runner]');
 const bytes = readFileSync(wasmPath);
+// The shipped module has a receipt. A rebuilt module that differs from it is a different module.
+const moduleSha = createHash('sha256').update(bytes).digest('hex');
+const shipped = new URL('docs/LSS/engine/', import.meta.url);
+if (resolve(wasmPath) === fileURLToPath(new URL('lss.wasm', shipped)))
+  assert.equal(moduleSha, JSON.parse(readFileSync(new URL('module.json', shipped))).sha256, 'The shipped module differs from its receipt.');
 const mod = new WebAssembly.Module(bytes);
 assert.deepEqual(WebAssembly.Module.imports(mod), []);
 const w = new WebAssembly.Instance(mod).exports;
@@ -106,6 +112,11 @@ for(let a=0;a<=2;a++)for(let b=0;b<=2;b++)for(let enrolled=0;enrolled<=1;enrolle
   assert.equal(w.native_service_after(a,b,enrolled,0),strict?1:a);
   assert.equal(w.native_service_after(a,b,enrolled,1),strict?1:b);
 }
+// An input with no board or no corrected setting compares nothing. For the shipped inputs the totals are fixed.
+assert.deepEqual(Object.keys(boards).sort(),['l13','l202']);
+assert.ok(paritySnapshots>0&&checkedCuts>0&&ensembleSnapshots>0&&Object.keys(collision).length>0);
+if(digest==='d77591c20f1d29a9536b8cb9283026955587f187fda808a155320f19326de1f3')
+  assert.deepEqual([paritySnapshots,checkedCuts,ensembleSnapshots,Object.keys(collision).length],[116,22620,1512,24]);
 console.log(JSON.stringify({parity_snapshots:paritySnapshots, finite_enclosures:checkedCuts,ensemble_snapshots:ensembleSnapshots,
     maximum_poisson_residual:maxResidual, corrected_settings:Object.keys(collision).length,
-    module_imports:WebAssembly.Module.imports(mod).length, patch_sha256:digest}, null,2));
+    module_imports:WebAssembly.Module.imports(mod).length, module_sha256:moduleSha, patch_sha256:digest}, null,2));

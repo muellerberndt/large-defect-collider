@@ -38,11 +38,18 @@ const field=new ElectricField([[0,1],[1,2],[2,0]],[[0,1,2]],[[0,1,third(1)]]);
 let stocks=new Map([[0n,1],[1n,4],[2n,0]]);
 const exchange=field.compare(wasm,'exchange',stocks,0,1,0);
 assert.deepEqual(exchange.outward,third(0));assert.deepEqual(exchange.peer,third(0));
-field.compare(wasm,'exchange',stocks,0,1,0);
+const back=field.compare(wasm,'exchange',stocks,0,1,0);
+// The far end reads the opposite of a nonzero value, after a comparison and after a face step.
+assert.deepEqual([back.outward,back.peer],[third(1),third(-1)]);
 assert.deepEqual(stocks,new Map([[0n,1],[1n,4],[2n,0]]));
 const budgets=[0,1,2].map(i=>field.enclosed([i]));
 field.step();
 assert.equal(showFraction(field.read(0,1)),'8/9');assert.equal(showFraction(field.read(1,2)),'-1/9');
+assert.equal(showFraction(field.read(1,0)),'-8/9');assert.equal(showFraction(field.read(2,1)),'1/9');
+// The same preparation written from the far end of its seam gives the same field.
+const mirrored=new ElectricField([[0,1],[1,2],[2,0]],[[0,1,2]],[[1,0,third(-1)]]);
+assert.deepEqual(mirrored.read(0,1),third(1));mirrored.step();
+assert.deepEqual([[0,1],[1,2],[2,0]].map(([a,b])=>showFraction(mirrored.read(a,b))),['8/9','-1/9','-1/9']);
 assert.deepEqual([0,1,2].map(i=>field.enclosed([i])),budgets);
 field.step(rational(1,3),true);assert.equal(showFraction(field.read(0,1)),'1');
 assert.equal(showFraction(field.read(1,2)),'0');

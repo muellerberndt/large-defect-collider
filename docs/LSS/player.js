@@ -180,7 +180,9 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/'){e.preventDefault();by('find').focus();}if(e.code==='Space'&&!by('play').disabled){e.preventDefault();by('play').click();}
 });
 function fromURL(){
-  const p=new URLSearchParams(location.search),id=p.get('experiment')??p.get('setup');
+  // Two saved chart replays were renamed. Their earlier links open the same replays.
+  const renamed={'causal-three-directions':'causal-flat-chart-58','causal-three-directions-78':'causal-flat-chart-78'};
+  const p=new URLSearchParams(location.search),named=p.get('experiment')??p.get('setup'),id=renamed[named]??named;
   if(id)return choices.find(e=>e.id===id);
   if(p.has('id')||p.has('station')||p.has('source'))return {id:'custom-record',board:p.get('board'),title:p.has('id')?'Footprint '+p.get('id'):'Station '+(p.get('station')??p.get('source')),category:'Catalogue wiring',summary:'Registered catalogue origin and reciprocal native wiring.'};
   return setups[0];

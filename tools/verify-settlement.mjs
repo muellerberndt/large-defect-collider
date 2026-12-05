@@ -46,8 +46,14 @@ for(const [name,expected] of Object.entries(census)){
 // The headless census prints the same counts.
 {
   const tool=fileURLToPath(new URL('settle.mjs',import.meta.url)),run=spawnSync(process.execPath,[tool,'--level','4'],{encoding:'utf8'}),out=JSON.parse(run.stdout);
-  assert.deepEqual([out.owners,out.strict,out.quiet,out.abstained,out.highest_rank,out.gateways_served],[5120,218,6571,891,55,7680]);
+  assert.deepEqual([out.owners,out.strict,out.quiet,out.abstained,out.highest_rank,out.gateways,out.gateways_served],[5120,218,6571,891,55,7680,6789]);
   assert.equal(spawnSync(process.execPath,[tool,'--help'],{encoding:'utf8'}).status,0);
   assert.equal(spawnSync(process.execPath,[tool,'--level','14'],{encoding:'utf8'}).status,1);
+  // A centre outside the chart is refused. A rim owner beside the border of the chart has a gateway with no peer.
+  const outside=spawnSync(process.execPath,[tool,'--level','202','--radius','2','--center','99999999999'],{encoding:'utf8'});
+  assert.equal(outside.status,1);assert.match(outside.stderr,/outside the registered Level 202 chart/);
+  const border=nativeRegion({level:202,radius:1,center:101849475}),settled=settle(border);
+  assert.equal(border.owners,4);assert.ok(Array.from(border.peers).includes(-1));
+  assert.equal(settled.gateways,3);assert.equal(settled.served+settled.abstained,3);
 }
 console.log('Verified the primary settlement from the seed against the archived gateway records and run summaries.');

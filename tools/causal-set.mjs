@@ -8,7 +8,7 @@ import {decodeCamera} from '../docs/LSS/player-camera.js';
 import {enrolledWiring,wiringFromPorts,orderFromLinks,causalSet,canonicalSet,scopeEvents,orderStatistics,orderAxioms,agreement,growth,between,
   certifiedReach,orderRecord,myrheimMeyer,flatOrderingFraction,relationLimit,rules} from '../docs/LSS/causal-set.js';
 import {enrolledBall,enrolledSphere,registeredSeeds} from '../docs/LSS/native-preparation.js';
-import {searchChart} from '../docs/LSS/causal-chart.js';
+import {searchChart,maxDirections} from '../docs/LSS/causal-chart.js';
 import {screenPoint} from '../docs/LSS/replay-data.js';
 import {placeSlice} from '../docs/LSS/sphere-geometry.js';
 
@@ -21,9 +21,10 @@ Commands
   check      The rules of a causal set on each history, and agreement between the named observers
   canonical  The order of a whole settlement or cut, with no observer singled out
   interval   The closed interval between two named events of the canonical order
-  chart      Search for a flat chart of the observer's interval with one, two and three
-             directions of space, score each found chart on every pair in exact arithmetic
-             and save the result as an experiment file that the player can replay
+  chart      Search for a flat chart of the observer's interval with one to four chart
+             directions, score each found chart on every pair in exact arithmetic and save
+             the result as an experiment file that the player can replay. The chart gives
+             every owner one common chart time and measures no range or clock
 
 Records (choose one)
   --level N         Replay the registered preparation from its seed: a complete sphere of
@@ -46,7 +47,7 @@ Options
   --from O/V --to O/V   Owner and version of the two ends for interval.
   --through N       Last version listed by canonical (required on Level 202 and on levels above 4).
   --pair-limit N    Largest scope that retains the whole order for the interval census (default ${relationLimit}).
-  --space N         Directions of space for chart: 1, 2 or 3 (default: all three).
+  --space N[,N…]    Chart directions for chart: 1 to ${maxDirections} (default: 1, 2, 3 and 4 in turn).
   --searches N      Chart searches per number of directions (default 8). --steps N per search (default 20000).
   --title TEXT      Title of the saved experiment.
   --output FILE     Write the JSON there. Standard output otherwise.
@@ -152,7 +153,7 @@ async function run(){
     let wiring,source,addressBase;
     if(v.level!=null){
       const level=whole(v.level,'--level');
-      if(level===202||level>4&&through===Infinity)fail('Give --through N: this sphere is too large to list every version.');
+      if((level===202||level>4)&&through===Infinity)fail('Give --through N: this sphere is too large to list every version.');
       if(level===202){({wiring,source,addressBase}=await records(v.observer,through));source.note='Owners within '+through+' enrolled gateways of the named observer.';}
       else{
         const sphere=enrolledSphere({level,seed:v.seed});
@@ -172,8 +173,8 @@ async function run(){
   }
   if(command==='check'){
     const names=(v.observers??v.observer??'').split(',').filter(Boolean);
-    const first=await records(names[0],tip),sets=[history(first.wiring,first.observer,v.rule,tip)],views=[first];
-    for(const name of names.slice(1)){const next=await records(name,tip);views.push(next);sets.push(history(next.wiring,next.observer,v.rule,tip));}
+    const first=await records(names[0],tip??16),sets=[history(first.wiring,first.observer,v.rule,tip)],views=[first];
+    for(const name of names.slice(1)){const next=await records(name,tip??16);views.push(next);sets.push(history(next.wiring,next.observer,v.rule,tip));}
     const histories=sets.map((set,i)=>({observer:{offset:set.observer,native_address:address(views[i].addressBase,set.observer)},tip:tipOf(set),
       causal_set_rules:axioms(orderAxioms(set))}));
     const comparisons=[];
@@ -206,23 +207,23 @@ async function run(){
       const home=nodes.find(n=>n.offset===set.observer).tangent,spacing=1.7;
       for(const n of nodes)guess.set(n.offset,[(n.tangent[0]-home[0])/spacing,(n.tangent[1]-home[1])/spacing,0]);
     }
-    const spaces=v.space==null?[1,2,3]:[whole(v.space,'--space')],searches=v.searches==null?8:whole(v.searches,'--searches'),steps=v.steps==null?20000:whole(v.steps,'--steps');
+    const spaces=v.space==null?[1,2,3,4]:v.space.split(',').map(n=>whole(n,'--space')),searches=v.searches==null?8:whole(v.searches,'--searches'),steps=v.steps==null?20000:whole(v.steps,'--steps');
     const charts=spaces.map(space=>{
       let fewest=null,tried=0;
       for(const margin of [.01,.03])for(let seed=1;seed<=Math.ceil(searches/2);seed++){
         tried++;
         const found=searchChart(set,members,closed,{space,margin,apart:.05,seed,steps,restarts:4,
           start:guess.size?x=>guess.get(set.offsetOf(x)).map(c=>c*(.8+.05*(seed%5))):undefined});
-        if(found.found)return {space,found:true,unit:found.unit,time:'version times unit',points_t_x_y_z:found.points,agreement:found.agreement,search:{margin,seed,steps:found.steps,searches:tried*4}};
+        if(found.found)return {space,found:true,unit:found.unit,time:'version times unit',points:found.points,agreement:found.agreement,search:{margin,seed,steps:found.steps,searches:tried*4}};
         fewest=fewest==null?found.brokenConstraints:Math.min(fewest,found.brokenConstraints);
       }
       return {space,found:false,searches:tried*4,steps,fewest_open_constraints:fewest};
     });
     const record=orderRecord(set,members,{addressBase:view.addressBase,scope:'interval',source:view.source});
-    return {schema:'ldc.causal-experiment.v1',title:v.title??'Flat charts of '+members.length+' records',...head,scope:'interval',
+    return {schema:'ldc.causal-experiment.v2',title:v.title??'Flat charts of '+members.length+' records',...head,scope:'interval',
       events:members.length,ordered_pairs:closed.ordered,unordered_pairs:closed.unordered,
       events_owner_offset_and_version:record.events_owner_offset_and_version,covers_earlier_later_indices:record.covers_earlier_later_indices,charts,
-      chart_reading:'A chart gives each record a place in the stated number of directions of space and a time equal to its version times the unit. It fits when every ordered pair lies inside the cone and every unordered pair outside it. A search that finds no chart proves nothing.',reading};
+      chart_reading:'A chart gives each record a place along the stated number of chart directions and a time equal to its version times the unit. Each row of points holds that time and then one coordinate per chart direction, padded with zeros to four entries. The chart fits when every ordered pair lies inside the cone and every unordered pair outside it. It supplies one common time to all owners and measures no range or clock. The number of directions that fit grows with the set and is no reading of the dimension of space. A search that finds no chart proves nothing.',reading};
   }
   const members=scopeEvents(set,{scope:v.scope});
   if(command==='events')return {...orderRecord(set,members,{addressBase:view.addressBase,scope:v.scope,source:view.source}),reading};

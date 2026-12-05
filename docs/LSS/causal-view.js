@@ -1,5 +1,5 @@
 // Rotatable diagram of a causal set. Every dot is one record of one owner. Every line joins
-// a record to a record it read. Which records are joined, and which lie below or above a
+// a record to an earlier record it built on. Which records are joined, and which lie below or above a
 // selected one, is taken from the recorded order. The positions are a display placement
 // supplied with the scene. They carry no measured distance or duration.
 import {canvasHelp} from './player-help.js';

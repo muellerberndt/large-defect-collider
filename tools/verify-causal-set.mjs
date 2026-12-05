@@ -8,7 +8,7 @@ import {decodeCamera} from '../docs/LSS/player-camera.js';
 import {enrolledBall,enrolledSphere,offers,homeLoad,registeredSeeds} from '../docs/LSS/native-preparation.js';
 import {wholeSpherePorts} from '../docs/LSS/whole-sphere.js';
 import {enrolledWiring,wiringFromPorts,causalSet,canonicalSet,scopeEvents,orderStatistics,orderAxioms,agreement,growth,certifiedReach,firstReceipts,
-  between,downSet,pastOf,chartAgreement,orderRecord,myrheimMeyer,flatOrderingFraction,rules} from '../docs/LSS/causal-set.js';
+  between,downSet,pastOf,chartAgreement,orderRecord,myrheimMeyer,flatOrderingFraction,rules,joinHistories,orderFromLinks} from '../docs/LSS/causal-set.js';
 
 const data=new URL('../docs/LSS/data/',import.meta.url);
 const camera=async name=>decodeCamera(JSON.parse(await readFile(new URL('player-electric/'+name+'.json',data))));
@@ -272,6 +272,18 @@ for(let start=0;start<=32;start++){
   assert.ok(reach>=12);
   assert.deepEqual([a.size,Array.from(a.parents)],[b.size,Array.from(b.parents)]);
   assert.throws(()=>wiringFromPorts({ports:[[[0,1]],[]]}),/One-ended/);
+  // Three gateways of one owner lead to three different owners, as in the research engine.
+  assert.throws(()=>wiringFromPorts({ports:[[[0,1],[1,1]],[[0,0],[1,0]]]}),/lead to one owner/);
+  // A joined history names no event beyond the versions it holds.
+  const first=causalSet(wiring,centre,{tip:4}),other=causalSet(wiring,first.offsetOf(first.parents[first.parentStart[first.apex]+1]??first.apex),{tip:3}),joined=joinHistories(first,other);
+  assert.equal(joined.offsetOf(joined.id(centre,4)),centre);
+  for(const k of [5,6,-1,2.5])assert.equal(joined.id(centre,k),-1);
+}
+// An event with 300 direct sources keeps its exact counts.
+{
+  const events=Array.from({length:301},(_,i)=>[i,i===300?1:0]),links=Array.from({length:300},(_,i)=>[i,300]);
+  const fan=orderFromLinks(events,links),counts=orderStatistics(fan,Int32Array.from({length:301},(_,i)=>i));
+  assert.deepEqual([counts.directLinks,counts.links,counts.ordered,Math.max(...counts.perEvent.sources),Math.max(...counts.perEvent.linksInto)],[300,300,300,300,300]);
 }
 
 // Flat reference fractions and their inverse.
