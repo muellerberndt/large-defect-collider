@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Headless reader for the causal set of an observer's recorded history. Prints one JSON document. */
-import {parseArgs} from 'node:util';
+import {readOptions} from './options.mjs';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
@@ -56,7 +56,7 @@ Events are home records and productive journal versions. A version counts one ow
 records. The counts describe the recorded order. A duration, a distance or a volume needs a
 calibrated clock, ruler or event density on the same events.`;
 
-const {values:v,positionals}=parseArgs({allowPositionals:true,options:{help:{type:'boolean'},level:{type:'string'},seed:{type:'string'},
+const {values:v,positionals}=readOptions({allowPositionals:true,options:{help:{type:'boolean'},level:{type:'string'},seed:{type:'string'},
   camera:{type:'string'},wiring:{type:'string'},order:{type:'string'},observer:{type:'string'},observers:{type:'string'},tip:{type:'string'},rule:{type:'string',default:'credited'},
   scope:{type:'string',default:'interval'},space:{type:'string'},searches:{type:'string'},steps:{type:'string'},title:{type:'string'},from:{type:'string'},to:{type:'string'},through:{type:'string'},'pair-limit':{type:'string'},output:{type:'string'}}});
 if(v.help||process.argv.length<3){console.log(usage);process.exit(0);}
@@ -223,7 +223,7 @@ async function run(){
     return {schema:'ldc.causal-experiment.v2',title:v.title??'Flat charts of '+members.length+' records',...head,scope:'interval',
       events:members.length,ordered_pairs:closed.ordered,unordered_pairs:closed.unordered,
       events_owner_offset_and_version:record.events_owner_offset_and_version,covers_earlier_later_indices:record.covers_earlier_later_indices,charts,
-      chart_reading:'A chart gives each record a place along the stated number of chart directions and a time equal to its version times the unit. Each row of points holds that time and then one coordinate per chart direction, padded with zeros to four entries. The chart fits when every ordered pair lies inside the cone and every unordered pair outside it. It supplies one common time to all owners and measures no range or clock. A chart with fewer directions is also a chart with more. The smallest number of directions that fits grows with the set and is no reading of the dimension of space. A search that finds no chart proves nothing.',reading};
+      chart_reading:'A chart gives each record a place along the stated number of chart directions and a time equal to its version times the unit. Each row of points holds that time and then one coordinate per chart direction, padded with zeros to four entries. The chart fits when every ordered pair lies inside the cone and every unordered pair outside it. It supplies one common time to all owners and measures no range or clock. A chart with fewer directions is also a chart with more, and a search that finds no chart proves nothing. The number of directions belongs to the chart and is no reading of the dimension of space.',reading};
   }
   const members=scopeEvents(set,{scope:v.scope});
   if(command==='events')return {...orderRecord(set,members,{addressBase:view.addressBase,scope:v.scope,source:view.source}),reading};
@@ -235,6 +235,6 @@ async function run(){
 try{
   const result=await run(),text=JSON.stringify(result,null,command==='events'||result.events_owner_offset_and_version?0:1)+'\n';
   const brief=command==='chart'?{charts:result.charts.map(c=>c.found?{space:c.space,found:true,pairs:c.agreement.pairs,agree:c.agreement.agree}:c)}:{};
-  if(v.output){await writeFile(v.output,text);console.log(JSON.stringify({written:v.output,bytes:text.length,sha256:createHash('sha256').update(text).digest('hex'),...brief}));}
+  if(v.output){await writeFile(v.output,text);console.log(JSON.stringify({written:v.output,bytes:Buffer.byteLength(text),sha256:createHash('sha256').update(text).digest('hex'),...brief}));}
   else process.stdout.write(text);
 }catch(error){console.error(error.message);process.exitCode=1;}

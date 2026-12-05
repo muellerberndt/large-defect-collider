@@ -1,5 +1,5 @@
 {
- "schema": "ldc.causal-chart-margins.v1",
+ "schema": "ldc.causal-chart-margins.v2",
  "release": "20261203-electric-seams-v1",
  "level": 202,
  "seed": "2026120202",
@@ -7,53 +7,52 @@
  "tool": "science/causal_charts/largest_margin.py",
  "solver": "scs 3.3.2",
  "tolerance": 1e-09,
- "reading": "For the records between observer 0’s home record and its version, the largest margin t of a flat chart with the version as chart time, over every number of chart directions: squared separation at most gap² − t on ordered pairs and at least gap² + t on unordered pairs, gap in versions. The dual bound certifies the value from above. A chart is an auxiliary description with one common chart time and measures no range or clock. At version 10 the solver returns a margin of zero to within 10⁻⁸ under both readings. No chart separates those 127 records from the cone by more than that, in any number of chart directions.",
+ "reading": "For the records between observer 0’s home record and its version: the margin t of a flat chart with the version as chart time, over every number of chart directions, with squared separation at most gap² − t on ordered pairs and at least gap² + t on unordered pairs, gap in versions. largest_margin is the value a conic solver returns in floating point. dual_bound is an upper bound on the margin of every chart, proved by the saved weights in margin-certificates.json and recomputed by the verification. A chart is an auxiliary description with one common chart time and measures no range or clock. At version 10 the solver returns zero to within its tolerance under both readings, and no chart separates those 127 records from the cone by more than the dual bound, in any number of chart directions.",
  "credited": {
   "6": {
    "records": 43,
    "largest_margin": 0.282203131,
-   "dual_bound": 0.28220313
+   "dual_bound": 0.282203203
   },
   "7": {
    "records": 58,
    "largest_margin": 0.109609649,
-   "dual_bound": 0.10960965
+   "dual_bound": 0.1096105556
   },
   "8": {
    "records": 78,
    "largest_margin": 0.059430113,
-   "dual_bound": 0.059430114
+   "dual_bound": 0.05943170873
   },
   "9": {
    "records": 98,
    "largest_margin": 0.001234027,
-   "dual_bound": 0.001234027
+   "dual_bound": 0.00123410989
   },
   "10": {
    "records": 127,
    "largest_margin": 0.0,
-   "dual_bound": 0.0,
-   "solver_value": -1.99e-10,
-   "solver_dual_bound": -2.76e-10
+   "dual_bound": 3.047534629e-07,
+   "solver_value": -1.99e-10
   }
  },
  "consultations": {
   "8": {
    "records": 78,
    "largest_margin": 0.09732101,
-   "dual_bound": 0.097321009
+   "dual_bound": 0.09732529978
   },
   "9": {
    "records": 98,
    "largest_margin": 0.01700811,
-   "dual_bound": 0.017008111
+   "dual_bound": 0.01700912523
   },
   "10": {
    "records": 127,
    "largest_margin": 0.0,
-   "dual_bound": 0.0,
-   "solver_value": 9.88e-09,
-   "solver_dual_bound": 9.09e-09
+   "dual_bound": 1.805379921e-06,
+   "solver_value": 9.88e-09
   }
- }
+ },
+ "certificates": "margin-certificates.json"
 }

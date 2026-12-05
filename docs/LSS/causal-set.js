@@ -576,7 +576,8 @@ export function chartAgreement(members,statistics,point){
   if(!statistics.related)throw Error('This scope is counted without the retained order. Choose a smaller scope for a chart comparison.');
   const at=Array.from(members,x=>Array.from(point(x),exact)),width=at[0]?.length??2;
   if(width<2||at.some(p=>p.length!==width))throw Error('Every chart point has a time and the same number of chart coordinates.');
-  // Below 2^22 every difference, square and sum over up to eight directions stays an exact double.
+  // Below 2^22 every difference, square and sum over up to sixteen directions stays an exact double. Larger
+  // coordinates are scored in whole-number arithmetic of any size.
   const small=at.every(p=>p.every(v=>v>-(2n**22n)&&v<2n**22n)),zero=small?0:0n,rows=small?at.map(p=>p.map(Number)):at;
   const result={pairs:0,agree:0,timelikeOrdered:0,spacelikeUnordered:0,lightlikeOrdered:0,lightlikeUnordered:0,misses:0};
   for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){

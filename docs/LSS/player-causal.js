@@ -2,6 +2,8 @@
 // cut, computes the order with the shared engine and steps through the observer's versions.
 import {enrolledWiring,causalSet,scopeEvents,growth,orderStatistics,agreement,joinHistories,chartAgreement,certifiedReach,NEVER} from './causal-set.js';
 import {prepareScene} from './causal-view.js';
+import {maxDirections} from './causal-chart.js';
+import {checkedJSON} from './receipts.js';
 
 const number=new Intl.NumberFormat('en-US'),count=(n,word,many=word+'s')=>number.format(n)+' '+(n===1?word:many);
 const list=items=>items.length<2?items.join(''):items.slice(0,-1).join(', ')+' and '+items.at(-1);
@@ -138,7 +140,7 @@ function agreementReplay(camera,wiring,{observer,second,tip}){
   for(let k=0;k<=tip;k++){
     let mine=0,theirs=0,both=0;
     for(let x=0;x<joined.size;x++){const p=joined.appear[x]<=k,q=joined.appearSecond[x]<=k;mine+=p;theirs+=q;both+=p&&q;}
-    frames.push({scene:0,step:k,label:'Version '+k,screen:number.format(both)+' shared · '+number.format(mine-both)+' + '+number.format(theirs-both)+' apart',
+    frames.push({scene:0,step:k,label:'Each observer at its own version '+k,screen:number.format(both)+' shared · '+number.format(mine-both)+' + '+number.format(theirs-both)+' apart',
       reading:'Both observers at their version '+k+'. The history of '+name(observer)+' holds '+count(mine,'record')+' and that of '+name(second)+' holds '+number.format(theirs)+'. '+
         (both?count(both,'record is','records are')+' in both histories.':'They share no record at this version.')+
         (k===tip?' Every shared record has the same sources in both, across '+count(check.sharedLinks,'link')+'. The two histories carry one order on what they share.':''),
@@ -150,9 +152,7 @@ function agreementReplay(camera,wiring,{observer,second,tip}){
 
 // The 19-event interval of observer 0 in its screen placement and in two saved flat charts.
 async function chartReplay(camera,wiring,{observer,base,signal}){
-  const response=await fetch(new URL('observer-volume.json',base),{signal});
-  if(!response.ok)throw Error('The saved charts are unavailable.');
-  const witness=(await response.json()).metric_witness,name=nameOf(camera),tip=witness.tip_version;
+  const witness=(await checkedJSON('observer-volume.json',{base,signal})).metric_witness,name=nameOf(camera),tip=witness.tip_version;
   if(witness.observer_offset!==observer)throw Error('The saved charts belong to another observer.');
   const grown=growthReplay(camera,wiring,{observer,tip,scope:'interval',rule:'credited'}),set=grown.scenes[0].set,members=grown.scenes[0].members;
   const closed=orderStatistics(set,members),saved=new Map(witness.events.map(e=>[e.owner_offset+'/'+e.version,e])),point=(x,chart)=>saved.get(set.offsetOf(x)+'/'+set.version[x])[chart];
@@ -185,9 +185,7 @@ async function chartReplay(camera,wiring,{observer,base,signal}){
 // again from its own camera, requires the saved events and links to equal it, and scores
 // every saved chart again on every pair in exact arithmetic before it draws anything.
 async function savedReplay(camera,wiring,spec,{base,signal}){
-  const response=await fetch(new URL(spec.causal.file,base),{signal});
-  if(!response.ok)throw Error('The saved experiment is unavailable.');
-  const saved=await response.json();
+  const saved=await checkedJSON(spec.causal.file,{base,signal});
   if(!['ldc.causal-experiment.v1','ldc.causal-experiment.v2'].includes(saved.schema))throw Error('Unknown saved experiment.');
   const name=nameOf(camera),observer=saved.observer.offset,tip=saved.tip.used,who=name(observer);
   const grown=growthReplay(camera,wiring,{observer,tip,scope:'interval',rule:saved.rule}),set=grown.scenes[0].set,members=grown.scenes[0].members;
@@ -197,14 +195,21 @@ async function savedReplay(camera,wiring,spec,{base,signal}){
     links.join()!==saved.covers_earlier_later_indices.map(pair=>pair.join('>')).join())throw Error('The saved order differs from the order computed here.');
   const closed=orderStatistics(set,members,{spectrum:false}),found=saved.charts.filter(c=>c.found),none=saved.charts.filter(c=>!c.found);
   const words=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen'],frames=[...grown.frames],scenes=[grown.scenes[0]];
-  const caveat=' The chart gives every observer one common chart time, its version. It is an auxiliary description of the order and measures no range and no clock. A chart with fewer directions is also a chart with more. The smallest number of chart directions that fits grows with the interval, so it is no reading of the dimension of space.';
-  if(none.length)frames.push({scene:0,step:tip,label:'Search for a flat chart',screen:'No chart found with '+list(none.map(c=>words[c.space]))+' '+(none.at(-1).space===1?'direction':'directions'),activeOffsets:[],
+  const caveat=' The chart gives every observer one common chart time, its version. It is an auxiliary description of the order and measures no range and no clock. A chart with fewer directions is also a chart with more, and a search that finds none with fewer proves nothing. The number of chart directions belongs to the chart and is no reading of the dimension of space.';
+  if(none.length)frames.push({scene:0,step:tip,label:'Search for a flat chart',screen:'No chart found with '+list(none.map(c=>words[c.space]))+' '+(none.at(-1).space===1?'direction':'directions'),activeOffsets:[...new Set(Array.from(members,x=>set.offsetOf(x)))],
     reading:'A flat chart gives each record a place and a chart time equal to its version. It fits when every ordered pair lies inside the cone and every unordered pair outside it. '+
       none.map(c=>count(c.searches,'search','searches')+' with '+words[c.space]+' chart '+(c.space===1?'direction':'directions')+' found no such chart').join(', and ')+'. A failed search is no proof.'});
   for(const chart of found){
-    const points=chart.points??chart.points_t_x_y_z,agreement=chartAgreement(members,closed,x=>points[local.get(x)]);
+    const points=chart.points??chart.points_t_x_y_z,unit=chart.unit;
+    if(!Number.isSafeInteger(unit)||unit<1||!Array.isArray(points)||points.length!==members.length||!Array.isArray(points[0]))throw Error('A saved chart is incomplete.');
+    // The file is trusted for nothing that is drawn or stated. The number of chart directions is counted from
+    // the coordinates in use, the chart time of every record must be its version, and every pair is scored.
+    const used=Array.from({length:points[0].length-1},(_,k)=>k+1).filter(k=>points.some(p=>p[k]!==0)).length;
+    if(used!==chart.space||used>maxDirections)throw Error('A saved chart names '+chart.space+' chart directions and uses '+used+'.');
+    if(members.some(x=>points[local.get(x)][0]!==unit*set.version[x]))throw Error('A saved chart gives a record another chart time than its version.');
+    const agreement=chartAgreement(members,closed,x=>points[local.get(x)]);
     if(agreement.agree!==agreement.pairs)throw Error('A saved chart does not fit the order computed here.');
-    const unit=chart.unit,legend=[['first','Records of '+who],['fresh','Records at this chart time'],['event','Earlier records']];
+    const legend=[['first','Records of '+who],['fresh','Records at this chart time'],['event','Earlier records']];
     // The view has three directions. A chart with more shows its three widest.
     const extent=k=>{let low=Infinity,high=-Infinity;for(const p of points){low=Math.min(low,p[k]);high=Math.max(high,p[k]);}return high-low;};
     const shown=Array.from({length:points[0].length-1},(_,k)=>k+1).sort((a,b)=>extent(b)-extent(a)).slice(0,3).sort((a,b)=>a-b);
@@ -217,7 +222,7 @@ async function savedReplay(camera,wiring,spec,{base,signal}){
     for(let k=0;k<=tip;k++)frames.push({scene:scenes.length-1,step:k,label:'Chart time '+k,screen:'Flat chart with '+words[chart.space]+' chart directions',
       activeOffsets:entering(set,members,set.version,k),
       reading:'A flat chart with '+words[chart.space]+' chart directions, seen at chart time '+k+'.'+view+' Each record sits at its saved place, and a line joins it to the records '+(saved.rule==='credited'?'whose reports it credited':'it read')+' one step earlier. '+
-        (k===tip?score+' The score was computed again here in exact arithmetic.'+(chart.search?.largest_margin?' Over every number of chart directions, no chart of these records separates its pairs from the cone by more than '+chart.search.largest_margin+' squared version units.':'')+caveat:'The newest records are bright.')});
+        (k===tip?score+' The score was computed again here in exact arithmetic.'+(chart.search?.dual_bound?' Over every number of chart directions, no chart of these records separates its pairs from the cone by more than '+chart.search.dual_bound+' squared version units. Saved weights prove that bound.':'')+caveat:'The newest records are bright.')});
   }
   return {scenes,frames,screen:grown.screen,meta:(found.length?'Flat chart with '+words[found[0].space]+' chart directions':'Chart search')+' · '+(saved.rule==='credited'?'credited reports':'all consultations'),
     description:saved.title+'. '+count(members.length,'record')+' between '+who+'’s home record and its version '+tip+', with the charts found by the headless reader.'};

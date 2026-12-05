@@ -16,6 +16,9 @@ import {causalSet,scopeEvents,orderStatistics,chartAgreement} from '../docs/LSS/
 import {searchChart} from '../docs/LSS/causal-chart.js';
 
 const tool=fileURLToPath(new URL('causal-set.mjs',import.meta.url)),folder=mkdtempSync(join(tmpdir(),'ldc-causal-'));
+let freshReading;
+// The scratch folder goes away on every exit, also after a failed assertion.
+process.on('exit',()=>rmSync(folder,{recursive:true,force:true}));
 const run=(...args)=>spawnSync(process.execPath,[tool,...args],{encoding:'utf8',maxBuffer:1<<28});
 const json=(...args)=>{const r=run(...args);assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);};
 const refused=(pattern,status,...args)=>{const r=run(...args);assert.equal(r.status,status,r.stdout.slice(0,200));assert.match(r.stderr,pattern);};
@@ -194,12 +197,72 @@ refused(/level 1 to 13/,1,'summary','--level','14');
   assert.equal(four.frames.length,9+1+9);
   assert.match(four.frames[9].reading,/32 searches with three chart directions found no such chart/);
   assert.match(four.frames.at(-1).reading,/four chart directions.*three widest of its four chart directions.*3,003 of 3,003 pairs keep their order/);
+  {
+    const file=JSON.parse(await readFile(new URL('causal/chart-credited-8.json',base))),chart=file.charts.find(c=>c.found),scene=four.scenes.at(-1);
+    const extent=k=>Math.max(...chart.points.map(p=>p[k]))-Math.min(...chart.points.map(p=>p[k]));
+    const widest=[1,2,3,4].sort((a,b)=>extent(b)-extent(a)).slice(0,3).sort((a,b)=>a-b),floor=Math.min(...chart.points.map(p=>p[widest[2]]/chart.unit));
+    assert.ok(extent(widest[2])>extent([1,2,3,4].find(k=>!widest.includes(k))));
+    scene.members.forEach((x,i)=>{
+      const shown=[scene.place[3*x],scene.place[3*x+1],scene.place[3*x+2]+floor],saved=widest.map(k=>chart.points[i][k]/chart.unit);
+      for(let k=0;k<3;k++)assert.ok(Math.abs(shown[k]-saved[k])<1e-3,'record '+i+' direction '+k);
+    });
+  }
   assert.match(sound(await build('causal-flat-chart-78')).frames.at(-1).reading,/3,003 of 3,003 pairs keep their order/);
   // The largest-margin chart of the 98 records at version 9 has five chart directions. The view shows three.
   const widest=sound(await build('causal-flat-chart-98'));
   assert.equal(widest.frames.length,10+10);
-  assert.match(widest.frames.at(-1).reading,/five chart directions.*three widest of its five chart directions.*4,753 of 4,753 pairs keep their order.*by more than 0\.01700811 squared version units/);
+  assert.match(widest.frames.at(-1).reading,/five chart directions.*three widest of its five chart directions.*4,753 of 4,753 pairs keep their order.*by more than 0\.01700912523 squared version units\. Saved weights prove that bound/);
+  // The replay trusts a saved file for nothing it draws or states. Each altered file below is refused.
+  const file=new URL('causal/chart-credited-7.json',base).href,original=JSON.parse(await readFile(new URL(file))),stub=globalThis.fetch;
+  let serial=0;
+  const receiptsURL=new URL('receipts.json',base).href,receipts=JSON.parse(await readFile(new URL(receiptsURL)));
+  const altered=async(change,{receipt=true}={})=>{
+    const copy=structuredClone(original);change(copy,copy.charts.find(c=>c.found));
+    const text=JSON.stringify(copy),files={...receipts.files,...(receipt?{'causal/chart-credited-7.json':createHash('sha256').update(text).digest('hex')}:{})};
+    // The receipts are read once per folder, so each altered file is served from a folder of its own.
+    const folder=new URL('altered-'+(serial++)+'/',base);
+    globalThis.fetch=async(resource,options)=>{
+      const address=new URL(resource).href;
+      if(address===new URL('receipts.json',folder).href)return new Response(JSON.stringify({...receipts,files}));
+      if(address===new URL('causal/chart-credited-7.json',folder).href)return new Response(text);
+      return stub(address.startsWith(folder.href)?new URL(address.slice(folder.href.length),base):resource,options);
+    };
+    const spec=setups.find(s=>s.id==='causal-flat-chart-58');
+    try{return await causalReplay(spec,await camera(spec.cut),new URLSearchParams(''),{base:folder});}finally{globalThis.fetch=stub;}
+  };
+  // A saved file that differs from its receipt is refused before anything is read from it.
+  await assert.rejects(altered((f,c)=>{c.points[5][1]+=1;},{receipt:false}),/chart-credited-7\.json differs from its receipt/);
+  assert.equal((await altered(()=>{})).frames.length,saved.frames.length);
+  await assert.rejects(altered((f,c)=>{c.points[5][1]+=50*c.unit;}),/does not fit the order computed here/);
+  await assert.rejects(altered((f,c)=>{c.space=5;}),/names 5 chart directions and uses 3/);
+  await assert.rejects(altered((f,c)=>{for(const p of c.points)p[3]=0;}),/names 3 chart directions and uses 2/);
+  await assert.rejects(altered((f,c)=>{c.points[5][0]+=c.unit;}),/another chart time than its version/);
+  await assert.rejects(altered((f,c)=>{for(const p of c.points)p[0]*=2;}),/another chart time than its version/);
+  await assert.rejects(altered((f,c)=>{c.unit=0;}),/incomplete/);
+  await assert.rejects(altered((f,c)=>{c.points.pop();}),/incomplete/);
+  await assert.rejects(altered(f=>{f.covers_earlier_later_indices[4][0]=0;}),/saved order differs/);
+  await assert.rejects(altered(f=>{f.events_owner_offset_and_version[4][1]+=1;}),/saved order differs/);
+  await assert.rejects(altered(f=>{f.rule='consultations';}),/saved order differs/);
+  await assert.rejects(altered(f=>{f.schema='ldc.causal-experiment.v9';}),/Unknown saved experiment/);
+  // Coordinates that stay zero add no chart direction: the same chart padded to nine coordinates replays as before.
+  const padded=await altered((f,c)=>{for(const p of c.points)p.push(0,0,0,0,0,0);});
+  assert.match(padded.frames.at(-1).reading,/three chart directions.*1,653 of 1,653 pairs keep their order/);
   globalThis.fetch=real;
+}
+
+// The exact score. An ordered pair counts only inside the forward cone, and large coordinates are scored in
+// whole-number arithmetic: the interval of the second pair is one, where rounded arithmetic gives zero.
+{
+  const chain={related:(i,j)=>i<j},loose={related:()=>false},score=(statistics,...points)=>chartAgreement(points.map((_,i)=>i),statistics,x=>points[x]);
+  assert.deepEqual(score(chain,[0,0,0],[5,3,0]),{pairs:1,agree:1,timelikeOrdered:1,spacelikeUnordered:0,lightlikeOrdered:0,lightlikeUnordered:0,misses:0});
+  assert.deepEqual([score(chain,[5,0,0],[0,3,0]).misses,score(chain,[5,0,0],[0,5,0]).misses,score(chain,[0,0,0],[3,5,0]).misses,score(loose,[0,0,0],[5,3,0]).misses],[1,1,1,1]);
+  assert.deepEqual([score(chain,[0,0,0],[5,5,0]).lightlikeOrdered,score(loose,[0,0,0],[5,5,0]).lightlikeUnordered,score(loose,[0,0,0],[3,5,0]).spacelikeUnordered],[1,1,1]);
+  const n=2**13,far=score(chain,[0,0,0],[2*n*n+1,2*n*n,2*n]);
+  assert.deepEqual([far.timelikeOrdered,far.lightlikeOrdered,far.agree],[1,0,1]);
+  assert.equal((2*n*n+1)**2-(2*n*n)**2-(2*n)**2,0);
+  const wide=Array.from({length:17},(_,k)=>k?2**22-1:0),tick=[...wide];tick[0]=1;
+  assert.equal(score(chain,wide,tick).timelikeOrdered,1);
+  assert.throws(()=>score(chain,[0,.5,0],[1,0,0]),/whole|integer/i);
 }
 
 // The chart search on the 19-record interval: no chart found with one chart direction, an exact chart with three.
@@ -218,6 +281,10 @@ refused(/level 1 to 13/,1,'summary','--level','14');
   assert.equal(nine[0].length,10);assert.equal(chartAgreement(members,closed,x=>nine[index.get(x)]).agree,171);
   assert.ok(searchChart(set,members,closed,{space:9,steps:12000,margin:.01,apart:.05}).found);
   assert.throws(()=>searchChart(set,members,closed,{steps:0}),/at least one step/);
+  // A chart is reported only after its rounded points pass the exact score. The same search with one chart unit
+  // per version satisfies its constraints at the same step, and its rounding moves records onto the cone. It
+  // reports no chart.
+  assert.equal(searchChart(set,members,closed,{space:3,unit:1,steps:12000,margin:.01,apart:.05}).found,false);
   // A chart with five directions carries five coordinates after its time, and the exact score takes them all.
   const wide=searchChart(set,members,closed,{space:5,steps:12000,margin:.01,apart:.05});
   assert.ok(wide.found&&wide.points.every(p=>p.length===6));assert.equal(wide.agreement.agree,171);
@@ -227,26 +294,34 @@ refused(/level 1 to 13/,1,'summary','--level','14');
   // The headless command starts from the screen placement and writes an experiment file with the order and its charts.
   const file=join(folder,'chart.json'),written=json('chart','--level','202','--tip','5','--searches','2','--steps','5000','--output',file),record=JSON.parse(readFileSync(file));
   assert.deepEqual(written.charts.map(c=>[c.space,c.found]),[[1,false],[2,true],[3,true],[4,true]]);
+  // Two searches of four starts each found no chart with one chart direction.
+  assert.deepEqual([written.charts[0].searches,written.charts[0].steps],[8,5000]);
   assert.deepEqual([record.schema,record.events,record.ordered_pairs+record.unordered_pairs,record.tip.used,record.rule],['ldc.causal-experiment.v2',28,378,5,'credited']);
   assert.equal(record.charts[2].points.length,28);
   assert.ok(record.charts[1].points.every(p=>p.length===4&&p[3]===0)&&record.charts[3].points.every(p=>p.length===5));
-  assert.match(record.chart_reading,/one common time.*no reading of the dimension of space/);
+  assert.match(record.chart_reading,/one common time.*a search that finds no chart proves nothing.*no reading of the dimension of space/);
+  freshReading=record.chart_reading;
   // One chart direction fits the six records at version 2. A list of direction counts is searched in turn.
   assert.deepEqual(json('chart','--level','202','--tip','2','--space','1,2','--searches','2','--steps','5000').charts.map(c=>[c.space,c.found]),[[1,true],[2,true]]);
 }
 
 // Every experiment file shipped with the player holds the engine's order and charts that fit it on every pair.
-// The smallest number of chart directions that the saved searches fit grows with the interval, from one to four.
+// The saved searches fit one chart direction at version 2 and four at version 8.
 // At version 9 the charts come from the largest-margin method and carry the largest margin of any chart.
 const outcomes={'chart-credited-2.json':[[1,true]],'chart-credited-3.json':[[1,false],[2,true]],'chart-credited-6.json':[[1,false],[2,true]],'chart-credited-7.json':[[1,false],[2,false],[3,true]],
   'chart-credited-8.json':[[3,false],[4,true]],'chart-credited-9.json':[[6,true]],'chart-consultations-8.json':[[2,false],[3,true]],'chart-consultations-9.json':[[5,true]]};
 assert.deepEqual(readdirSync(new URL('../docs/LSS/data/causal/',import.meta.url)).filter(name=>name.startsWith('chart-')).sort(),Object.keys(outcomes).sort());
+const chartMargins=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/largest-margins.json',import.meta.url)));
+let tested=0,reading;
 for(const [name,expected] of Object.entries(outcomes)){
   const saved=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/'+name,import.meta.url)));
   const ball=enrolledBall({level:202,radius:saved.tip.used}),set=causalSet(ball.wiring,saved.observer.offset,{tip:saved.tip.used,rule:saved.rule}),members=scopeEvents(set),closed=orderStatistics(set,members);
   assert.deepEqual(saved.events_owner_offset_and_version,Array.from(members,x=>[set.offsetOf(x),set.version[x]]));
   assert.equal(saved.covers_earlier_later_indices.length,closed.directLinks);
   assert.equal(saved.schema,'ldc.causal-experiment.v2');
+  // Every saved file states the same reading of a chart, the one the headless reader writes.
+  reading??=freshReading;assert.equal(saved.chart_reading,reading);
+  assert.match(reading,/proves nothing\. The number of directions belongs to the chart and is no reading of the dimension of space\.$/);
   assert.deepEqual(saved.charts.map(c=>[c.space,c.found]),expected);
   const index=new Map(Array.from(members,(x,i)=>[x,i]));
   for(const chart of saved.charts){
@@ -254,24 +329,75 @@ for(const [name,expected] of Object.entries(outcomes)){
     assert.ok(chart.points.every(p=>p.length===1+Math.max(3,chart.space)));
     const score=chartAgreement(members,closed,x=>chart.points[index.get(x)]);
     assert.deepEqual(score,chart.agreement);assert.equal(score.agree,score.pairs);assert.equal(score.pairs,members.length*(members.length-1)/2);
-    if(saved.tip.used===9)assert.ok(chart.search.largest_margin>0&&chart.search.largest_margin<.02&&Math.abs(chart.search.largest_margin-chart.search.dual_bound)<1e-6);
+    if(saved.tip.used===9)assert.ok(chart.search.largest_margin>0&&chart.search.largest_margin<.02&&chart.search.dual_bound>=chart.search.largest_margin&&chart.search.dual_bound-chart.search.largest_margin<2e-6);
+    // The margin of the exact chart, in whole chart units: the least distance of a pair from the cone. It is
+    // positive, and it lies below the bound that the saved weights prove for every chart of these records.
+    let least=Infinity;
+    for(let i=0;i<chart.points.length;i++)for(let j=i+1;j<chart.points.length;j++){
+      const a=chart.points[i],b=chart.points[j];let interval=(b[0]-a[0])**2;
+      for(let k=1;k<a.length;k++)interval-=(b[k]-a[k])**2;
+      assert.ok(Number.isSafeInteger(interval));
+      least=Math.min(least,closed.related(i,j)?interval:-interval);
+    }
+    const bound=chartMargins[saved.rule][saved.tip.used]?.dual_bound;
+    assert.ok(least>0);
+    if(bound!=null){assert.ok(least/chart.unit**2<=bound,name+' '+least/chart.unit**2+' '+bound);tested++;}
+    if(saved.tip.used===9)assert.ok(least/chart.unit**2>.9*chart.search.largest_margin,name+' '+least/chart.unit**2);
   }
 }
-// The saved largest margins shrink as the interval grows, each dual bound certifies its value, and the two
-// version-9 entries are those of the saved charts.
+// The saved margin bounds. Every bound is recomputed here from its saved weights. The order is rebuilt from the
+// seed. The weighted matrix plus its shift is factorised, which shows that it is positive definite, and the
+// bound on the margin of every chart follows as the weighted squared gaps plus the shift times the trace bound.
 {
   const margins=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/largest-margins.json',import.meta.url)));
-  assert.equal(margins.schema,'ldc.causal-chart-margins.v1');
+  const proofs=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/'+margins.certificates,import.meta.url)));
+  assert.deepEqual([margins.schema,proofs.schema,proofs.seed,proofs.observer_offset],['ldc.causal-chart-margins.v2','ldc.causal-chart-margin-certificates.v1',margins.seed,margins.observer_offset]);
+  // Cholesky factorisation in place. True when every pivot is positive.
+  const positiveDefinite=(a,n)=>{
+    for(let j=0;j<n;j++){
+      let d=a[j*n+j];for(let k=0;k<j;k++)d-=a[j*n+k]*a[j*n+k];
+      if(!(d>0))return false;
+      const root=Math.sqrt(d);a[j*n+j]=root;
+      for(let i=j+1;i<n;i++){let x=a[i*n+j];for(let k=0;k<j;k++)x-=a[i*n+k]*a[j*n+k];a[i*n+j]=x/root;}
+    }
+    return true;
+  };
+  const boundOf=(rule,tip,proof,{flip=-1,shift=proof.shift}={})=>{
+    const ball=enrolledBall({level:202,radius:tip}),set=causalSet(ball.wiring,margins.observer_offset,{tip,rule}),members=scopeEvents(set),closed=orderStatistics(set,members),n=members.length;
+    const version=i=>set.version[members[i]],y=new Float64Array(n*n),seen=new Set();
+    // The first record lies below every other, so a record sits within its squared version of the origin.
+    let trace=0,total=0,weighted=0;
+    for(let j=1;j<n;j++){assert.ok(closed.related(0,j)&&version(j)>version(0));trace+=(version(j)-version(0))**2;}
+    proof.weights_first_second_weight.forEach(([i,j,w],k)=>{
+      assert.ok(Number.isInteger(i)&&Number.isInteger(j)&&0<=i&&i<j&&j<n&&w>0&&!seen.has(i*n+j));seen.add(i*n+j);
+      const s=(closed.related(i,j)!==(k===flip))?w:-w;total+=w;
+      y[i*n+i]+=s;y[j*n+j]+=s;y[i*n+j]-=s;y[j*n+i]-=s;weighted+=s*(version(j)-version(i))**2;
+    });
+    for(let i=0;i<n;i++)y[i*n+i]+=shift;
+    return {records:n,total,valid:shift>0&&positiveDefinite(y,n),bound:weighted+shift*trace};
+  };
   for(const rule of ['credited','consultations']){
-    const rows=Object.entries(margins[rule]).sort((a,b)=>a[0]-b[0]).map(([,row])=>row);
-    for(const row of rows)assert.ok(row.largest_margin>=0&&Math.abs(row.largest_margin-row.dual_bound)<1e-6);
-    for(let i=1;i<rows.length;i++)assert.ok(rows[i].largest_margin<rows[i-1].largest_margin&&rows[i].records>=rows[i-1].records);
-    // At version 10 the margin is zero to within the solver's tolerance.
+    const rows=Object.entries(margins[rule]).sort((a,b)=>a[0]-b[0]);
+    assert.deepEqual(Object.keys(proofs[rule]).sort((a,b)=>a-b),rows.map(r=>r[0]));
+    for(const [version,row] of rows){
+      const proof=proofs[rule][version],checked=boundOf(rule,Number(version),proof);
+      assert.deepEqual([row.records,proof.records,checked.valid],[checked.records,checked.records,true],rule+' '+version);
+      assert.ok(Math.abs(checked.total-1)<1e-9);
+      // The saved bound is the recomputed one, rounded upward, and it lies above the solver's value.
+      assert.ok(row.dual_bound>=checked.bound&&row.dual_bound-checked.bound<=2e-9*checked.bound,rule+' '+version+' '+checked.bound);
+      assert.ok(row.dual_bound>=row.largest_margin&&row.dual_bound-row.largest_margin<1e-5);
+    }
+    for(let i=1;i<rows.length;i++)assert.ok(rows[i][1].dual_bound<rows[i-1][1].dual_bound&&rows[i][1].records>=rows[i-1][1].records);
+    // At version 10 the solver returns zero within its tolerance, and no chart of the 127 records has a margin above 2e-6.
     assert.deepEqual([margins[rule][10].largest_margin,margins[rule][10].records],[0,127]);
-    assert.ok(Math.abs(margins[rule][10].solver_value)<1e-7&&Math.abs(margins[rule][10].solver_dual_bound)<1e-7);
+    assert.ok(Math.abs(margins[rule][10].solver_value)<1e-7&&margins[rule][10].dual_bound<2e-6);
     const chart=JSON.parse(readFileSync(new URL('../docs/LSS/data/causal/chart-'+rule+'-9.json',import.meta.url))).charts[0];
-    assert.equal(chart.search.largest_margin,margins[rule][9].largest_margin);
+    assert.deepEqual([chart.search.largest_margin,chart.search.dual_bound],[margins[rule][9].largest_margin,margins[rule][9].dual_bound]);
+    // The factorisation carries the proof: without the shift the matrix is not positive definite, and weights
+    // with one sign reversed prove nothing.
+    const proof=proofs[rule][10],heaviest=proof.weights_first_second_weight.reduce((best,w,k,all)=>w[2]>all[best][2]?k:best,0);
+    assert.equal(boundOf(rule,10,proof,{shift:0}).valid,false);
+    assert.equal(boundOf(rule,10,proof,{flip:heaviest}).valid,false);
   }
 }
-rmSync(folder,{recursive:true});
 console.log('Verified the headless causal set reader, its exports and refusals, the chart search, the saved experiments and the causal replays of the player.');

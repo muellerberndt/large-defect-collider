@@ -8,10 +8,10 @@
 // that finds no chart proves nothing. A chart with fewer directions is also a chart with more:
 // the extra coordinates stay zero. Where an order has a flat chart at all, descriptions with
 // two, three or nine directions of space are charts of the same records, and the count of
-// directions belongs to the description. The smallest count that fits grows with the set, so
-// it is no reading of the dimension of space. This search asks for a fixed margin. The
-// largest margin of any chart, over every number of directions, comes from the convex
-// method in science/causal_charts/largest_margin.py.
+// directions belongs to the description. A search that finds no chart with fewer directions
+// proves nothing, so the count is no reading of the dimension of space. This search asks for a
+// fixed margin. A bound on the margin of every chart, over every number of directions, comes
+// from the convex method in science/causal_charts/largest_margin.py.
 import {chartAgreement} from './causal-set.js';
 
 export const maxDirections=16;
