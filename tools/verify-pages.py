@@ -3,8 +3,13 @@
 
 Serves docs/ on a free local port and checks, with Playwright's Chromium:
   - every page loads without a script error, a failed request or an error response,
-  - every entry of the player opens under its title, shows observers on the screen substrate,
-    plays to its last stage and reports no error,
+  - every page fits a phone 390 pixels wide without sideways scrolling,
+  - with every other host blocked, no page shows a bare browser error or raises a script error,
+  - every entry of the player opens under its title and shows observers on the screen substrate,
+  - every stage of every entry, reached with the keyboard, has a label and lights at least one observer
+    on the substrate or states that it reads another cut, and the last stage reports no error,
+  - the long stage labels of the experiments fit a phone, and the transport bar fits a laptop screen,
+  - a cut that has not been released shows a notice while the page works with the default cut,
   - earlier links resolve, and a row without a replay shows its notice.
 Requests to other hosts are allowed. With --offline their failures are ignored.
 Needs Python 3 with the playwright package and its Chromium (python3 -m pip install playwright,
@@ -28,7 +33,12 @@ docs = root / "docs"
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
-server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(docs)))
+class Server(http.server.ThreadingHTTPServer):
+    # A page requests dozens of modules at once. The default queue of five connections resets some of them.
+    request_queue_size = 128
+    daemon_threads = True
+
+server = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(docs)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_address[1]}/"
 register = json.loads(subprocess.check_output(["node", "--input-type=module", "-e",
@@ -37,23 +47,27 @@ register = json.loads(subprocess.check_output(["node", "--input-type=module", "-
     cwd=root, text=True))
 failures, checked = [], 0
 
-def watch(page, problems):
+def watch(page, problems, offline=args.offline):
     local = lambda url: url.startswith(base)
     page.on("pageerror", lambda e: problems.append("script error: " + str(e)[:200]))
-    page.on("console", lambda m: problems.append("console error: " + m.text[:200]) if m.type == "error" and not (args.offline and "Failed to load resource" in m.text) else None)
-    page.on("requestfailed", lambda r: problems.append("failed request: " + r.url[:160]) if local(r.url) or not args.offline else None)
-    page.on("response", lambda r: problems.append(f"HTTP {r.status}: {r.url[:160]}") if r.status >= 400 and (local(r.url) or not args.offline) else None)
+    page.on("console", lambda m: problems.append("console error: " + m.text[:200]) if m.type == "error" and not (offline and "Failed to load resource" in m.text) else None)
+    page.on("requestfailed", lambda r: problems.append("failed request: " + r.url[:160]) if local(r.url) or not offline else None)
+    page.on("response", lambda r: problems.append(f"HTTP {r.status}: {r.url[:160]}") if r.status >= 400 and (local(r.url) or not offline) else None)
+
+READY = "document.getElementById('timeline') && !document.getElementById('timeline').disabled"
+text = lambda page, ident: page.evaluate(f"document.getElementById('{ident}')?.textContent ?? ''")
 
 def wanted(name):
     return not args.only or args.only in name
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    def fresh():
-        page = browser.new_page(viewport={"width": 1400, "height": 900})
+    def fresh(width=1400, height=900, blocked=False):
+        page = browser.new_page(viewport={"width": width, "height": height})
         page.emulate_media(reduced_motion="reduce")
         problems = []
-        watch(page, problems)
+        watch(page, problems, args.offline or blocked)
+        if blocked: page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
         return page, problems
 
     for path in sorted(docs.glob("*.html")):
@@ -62,8 +76,25 @@ with sync_playwright() as p:
         page.goto(base + path.name, wait_until="load", timeout=60000)
         page.wait_for_timeout(2500)
         if not page.title(): problems.append("no title")
+        if not page.evaluate("!!document.querySelector('h1')"): problems.append("no heading")
         checked += 1
         failures += [f"{path.name}: {x}" for x in problems]
+        page.close()
+        # A phone 390 pixels wide: nothing scrolls sideways.
+        page, problems = fresh(390, 844)
+        page.goto(base + path.name, wait_until="load", timeout=60000)
+        page.wait_for_timeout(1500)
+        width = page.evaluate("document.documentElement.scrollWidth")
+        if width > 391: problems.append(f"scrolls sideways at 390 pixels ({width})")
+        failures += [f"{path.name} on a phone: {x}" for x in problems]
+        page.close()
+        # Every other host blocked: the page names the archive it needs and shows no bare browser error.
+        page, problems = fresh(blocked=True)
+        page.goto(base + path.name, wait_until="load", timeout=60000)
+        page.wait_for_timeout(2500)
+        body = page.evaluate("document.body.innerText")
+        if "Failed to fetch" in body or "NetworkError" in body: problems.append("shows a bare browser error")
+        failures += [f"{path.name} with other hosts blocked: {x}" for x in [p for p in problems if p.startswith("script error") or p.startswith("shows")]]
         page.close()
 
     entries = [("experiment", i, t, False) for i, t in register["experiments"]] + [("setup", i, t, c) for i, t, c in register["setups"]]
@@ -72,25 +103,73 @@ with sync_playwright() as p:
         page, problems = fresh()
         page.goto(f"{base}?{kind}={ident}", wait_until="load", timeout=60000)
         try:
-            page.wait_for_function("document.getElementById('timeline') && !document.getElementById('timeline').disabled", timeout=90000)
+            page.wait_for_function(READY, timeout=90000)
         except Exception:
-            problems.append("the replay did not become ready: " + (page.evaluate("document.getElementById('status').textContent") or "no status")[:160])
+            problems.append("the replay did not become ready: " + (text(page, "status") or "no status")[:160])
         else:
-            if page.evaluate("document.getElementById('now').textContent") != title: problems.append("wrong title")
-            meta = page.evaluate("document.getElementById('screen-meta').textContent")
+            if text(page, "now") != title: problems.append("wrong title")
+            meta = text(page, "screen-meta")
             if not any(ch.isdigit() and ch != "0" for ch in meta.split(" observers")[0]): problems.append("no observers on the screen substrate: " + meta)
-            first = page.evaluate("document.getElementById('stage').textContent")
-            page.evaluate("(()=>{const s=document.getElementById('timeline');s.value=s.max;s.dispatchEvent(new Event('input'));})()")
-            page.wait_for_timeout(700)
-            reading = page.evaluate("document.getElementById('screen-reading').textContent + document.getElementById('volume-reading').textContent + (document.getElementById('causal-reading')?.textContent||'')")
-            if causal and not page.evaluate("document.getElementById('causal-reading').textContent"): problems.append("no causal reading at the last stage")
-            if not (first or reading): problems.append("no stage label and no reading")
-            status = page.evaluate("document.getElementById('status').textContent")
+            # The transport bar with the title and the stage label lies inside a laptop screen.
+            bottom = page.evaluate("document.querySelector('.transport').getBoundingClientRect().bottom")
+            if bottom > 900: problems.append(f"the transport bar ends below the screen ({round(bottom)})")
+            # Walk every stage with the keyboard: one key press, one stage.
+            page.focus("#timeline"); page.keyboard.press("Home")
+            if page.evaluate("!document.getElementById('previous-stage').disabled"): problems.append("Home does not reach the first stage")
+            stages, labels, visited = 0, [], []
+            while stages < 5000:
+                stages += 1
+                label, lit = text(page, "stage"), page.evaluate("document.getElementById('screen-meta').dataset.lit")
+                labels.append(label); visited.append(page.evaluate("Number(document.getElementById('timeline').dataset.stage)"))
+                if not label: problems.append(f"stage {stages} has no label")
+                if lit == "0" and not text(page, "screen-reading").startswith("Read in another cut"): problems.append(f"stage {stages} lights nothing on the substrate: {label[:60]}")
+                if page.evaluate("document.getElementById('next-stage').disabled"): break
+                page.keyboard.press("ArrowRight")
+            if stages < 2: problems.append("the replay has a single stage")
+            # One key press moves one stage, so the walk visits every stage once, in order.
+            total = page.evaluate("Number(document.getElementById('timeline').dataset.stages)")
+            if visited != list(range(total)): problems.append(f"the arrow key does not move one stage at a time ({len(visited)} presses for {total} stages)")
+            page.wait_for_timeout(500)
+            reading = text(page, "screen-reading") + text(page, "volume-reading") + text(page, "causal-reading")
+            if causal and not text(page, "causal-reading"): problems.append("no causal reading at the last stage")
+            if not reading: problems.append("no reading at the last stage")
+            status = text(page, "status")
             if status.strip(): problems.append("status: " + status[:160])
+            page.keyboard.press("PageDown")
+            if stages > 2 and page.evaluate("document.getElementById('next-stage').disabled"): problems.append("Page Down does not leave the last stage")
             if not page.evaluate(f"!!document.querySelector('#experiment-index a[data-id=\"{ident}\"][aria-current]')"): problems.append("the index does not mark this entry")
         checked += 1
         failures += [f"{kind} {ident}: {x}" for x in problems]
         page.close()
+        # The experiments carry the longest stage labels. On a phone none of them widens the page.
+        if kind == "experiment":
+            page, problems = fresh(390, 844)
+            page.goto(f"{base}?{kind}={ident}", wait_until="load", timeout=60000)
+            try: page.wait_for_function(READY, timeout=90000)
+            except Exception: problems.append("the replay did not become ready on a phone")
+            else:
+                page.focus("#timeline"); page.keyboard.press("Home"); widest = 0
+                for _ in range(200):
+                    widest = max(widest, page.evaluate("document.documentElement.scrollWidth"))
+                    if page.evaluate("document.getElementById('next-stage').disabled"): break
+                    page.keyboard.press("ArrowRight")
+                if widest > 391: problems.append(f"a stage label widens the page to {widest} pixels")
+            failures += [f"{kind} {ident} on a phone: {x}" for x in problems]
+            page.close()
+
+    if wanted("cut"):
+        # A cut that has not been released: the page says so and works with the default cut.
+        for address in ["?setup=central-journal&run=level202-r5000", "catalogue.html?run=level202-r5000", "standard-model.html?run=level202-r5000"]:
+            page, problems = fresh(blocked=args.offline)
+            page.goto(base + address, wait_until="load", timeout=60000)
+            page.wait_for_timeout(2500)
+            if "has not been released" not in text(page, "cut-notice"): problems.append("no notice of the unreleased cut")
+            if address.startswith("?"):
+                try: page.wait_for_function(READY, timeout=60000)
+                except Exception: problems.append("the player did not load: " + text(page, "status")[:120])
+            checked += 1
+            failures += [f"unreleased cut {address}: {x}" for x in problems if not x.startswith("failed request") and not x.startswith("HTTP")]
+            page.close()
 
     if wanted("links"):
         for ident, target in register["pages"].items():

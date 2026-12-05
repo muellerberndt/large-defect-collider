@@ -1,0 +1,54 @@
+// The caveats that readers of a result need, each on the surfaces that must carry it. A caveat that is
+// removed or reworded away from its meaning fails this check.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+const root=new URL('../',import.meta.url);
+const text=path=>readFileSync(new URL(path,root),'utf8').replace(/\s+/g,' ');
+const help=tool=>spawnSync(process.execPath,[fileURLToPath(new URL('tools/'+tool,root)),'--help'],{encoding:'utf8'}).stdout.replace(/\s+/g,' ');
+// [what the caveat says, where it must appear, the words that carry it]
+const caveats=[
+  ['records order events and are no elapsed time','README.md',/Journal versions, service ranks and replay steps order records\. A duration needs a named calibrated clock\./],
+  ['records order events and are no elapsed time','docs/index.html',/Versions, ranks and replay steps order records\. They are no elapsed time\./],
+  ['two observers have no common version','README.md',/two observers have no common version/],
+  ['two observers have no common version','tools/sphere-study.mjs --help',/Two observers have no common version/],
+  ['a cut certifies an observer through one version','README.md',/The readers refuse a later version\./],
+  ['a journal supplies neither range nor bearing','docs/LSS/player-camera.js',/The journal supplies neither physical range nor bearing\./],
+  ['a journal supplies neither range nor bearing','docs/LSS/player-far-journal.js',/The journal supplies neither physical range nor bearing\./],
+  ['a census belongs to no single observer','README.md',/is a census of the replay\. No single observer holds it\./],
+  ['a census belongs to no single observer','docs/index.html',/a census of the replay, which no single observer holds/],
+  ['a census belongs to no single observer','docs/ensembles.html',/tallies of the whole patch, and no single observer holds them/],
+  ['a census belongs to no single observer','docs/LSS/sphere-study.js',/No single observer holds that census/],
+  ['a chart measures no range and no clock','README.md',/It is an auxiliary description and measures no range and no clock\./],
+  ['a chart measures no range and no clock','docs/LSS/player-causal.js',/It is an auxiliary description of the order and measures no range and no clock\./],
+  ['a chart measures no range and no clock','tools/causal-set.mjs',/supplies one common time to all owners and measures no range or clock/],
+  ['the number of chart directions is no dimension of space','README.md',/The number of directions belongs to the chart and is no reading of the dimension of space\./],
+  ['the number of chart directions is no dimension of space','AGENTS.md',/the number of chart directions is no reading of the dimension of space/],
+  ['the number of chart directions is no dimension of space','docs/LSS/player-causal.js',/The number of chart directions belongs to the chart and is no reading of the dimension of space\./],
+  ['a search that finds no chart proves nothing','README.md',/a search that finds no chart with fewer proves nothing/],
+  ['a search that finds no chart proves nothing','docs/LSS/player-causal.js',/A failed search is no proof\./],
+  ['a search that finds no chart proves nothing','docs/LSS/sphere-study.js',/A failed search is no proof\./],
+  ['a search that finds no chart proves nothing','ENGINE.md',/A search that finds no chart proves nothing\./],
+  ['a bound on the margin excludes no smaller margin','README.md',/a chart with a smaller margin is not excluded/],
+  ['a bound on the margin excludes no smaller margin','ENGINE.md',/A chart with a smaller positive margin is not excluded\./],
+  ['a particle name is a lead','README.md',/The points order the next measurements and estimate no probability\./],
+  ['a particle name is a lead','docs/standard-model.html',/The points order the next measurements and estimate no probability\./],
+  ['the detector draws from seed and trial','README.md',/Two settings with the same click probability return identical records under one seed\./],
+  ['the detector draws from seed and trial','tools/observe.mjs --help',/Two settings with the same click probability therefore return identical records under one seed\./],
+  ['the detector measures no range','tools/observe.mjs --help',/It measures no range, bearing or elapsed time\./],
+  ['a supplied part is named with the result','README.md',/that the experimenter supplies is named with the result, and the result is about that apparatus/],
+  ['the settlement rim is the rim of the registered runs','tools/settle.mjs --help',/The registered runs settle with a rim of 96 gateways/],
+  ['the settlement rim is the rim of the registered runs','ENGINE.md',/The registered runs settle a region with a rim of 96 gateways beyond the reported radius/],
+  ['the release leaves these out','CHANGELOG.md',/### What the version leaves out/],
+  ['records of named observers, never the state','AGENTS.md',/IT.S NEVER ABOUT THE STATE, IT.S ALWAYS ABOUT WHAT OBSERVERS MEASURE, COMPARE AND RECORD/],
+  ['records of named observers, never the state','README.md',/The state of the simulator serves derivation and audit and is no reading\./],
+];
+const missing=[];
+for(const [meaning,where,words] of caveats){
+  const body=where.endsWith(' --help')?help(where.split(' ')[0].replace('tools/','')):text(where);
+  if(!words.test(body))missing.push(where+': '+meaning);
+}
+assert.deepEqual(missing,[],'A caveat is missing.');
+console.log('Verified '+caveats.length+' caveats on the pages, tools and documents that carry them.');

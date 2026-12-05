@@ -38,8 +38,9 @@ assert.deepEqual(at(1).causal_interval.rows.map(r=>r.records),[1,2,6,9,15,21,32,
 assert.deepEqual(at(2).causal_interval.rows.map(r=>r.records),[1,2,6,10,16,22,33,44,60,76,99,122,153,184,224,264,318,372,439,506,578,653,744,836,874]);
 assert.deepEqual([at(1).causal_interval.records_in_the_whole_past_at_the_last_productive_version,at(2).causal_interval.records_in_the_whole_past_at_the_last_productive_version],[396,3109]);
 assert.deepEqual(at(1).charts.map(c=>[c.space,c.found,c.records]),[[2,false,120],[3,false,120]]);
-// Recompute Levels 2 to 4 and Level 8 and require the saved entries.
-for(const range of ['2-4','8-8']){
+// Recompute Levels 2 to 8 and require the saved entries. The deep tier adds Level 1 with its chart searches and
+// Levels 9 and 10, so every saved level is recomputed there.
+for(const range of process.argv.includes('--deep')?['1-10']:['2-8']){
   const run=spawnSync(process.execPath,[tool,'--levels',range],{encoding:'utf8',maxBuffer:1<<28});
   assert.equal(run.status,0,run.stderr);
   for(const fresh of JSON.parse(run.stdout).levels){

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-import {parseArgs} from 'node:util';
+import {readOptions} from './options.mjs';
 import {readFileSync} from 'node:fs';
-import {createDetector} from '../docs/LSS/observer-detector.js';
-const {values:v}=parseArgs({options:{help:{type:'boolean'},board:{type:'string',default:'l202'},prep:{type:'string',default:'plus'},reader:{type:'string',default:'local'},
+import {createDetector,preparations,readers} from '../docs/LSS/observer-detector.js';
+const {values:v}=readOptions({options:{help:{type:'boolean'},board:{type:'string',default:'l202'},prep:{type:'string',default:'plus'},reader:{type:'string',default:'local'},
   seed:{type:'string',default:'87'},trials:{type:'string',default:'1'},closed:{type:'boolean'},relay:{type:'boolean'}}});
 if(v.help){console.log(`node tools/observe.mjs --board l13|l202 --prep central|peer|plus|minus|mixed --reader local|recombined --seed N --trials N [--closed] [--relay]
 
@@ -17,9 +17,14 @@ The outcome of a trial is a fixed function of the seed and the trial number. Two
 probability therefore return identical records under one seed. Use another seed for an independent sample.
 The detector is an ideal commissioned model with one excitation. Its click compares occupations. It measures
 no range, bearing or elapsed time.`);process.exit(0);}
-const root=new URL('../docs/LSS/',import.meta.url),data=JSON.parse(readFileSync(new URL('data/observer-volume.json',root))).boards[v.board];
-const shots=Number(v.trials),seed=Number(v.seed);
-if(!data||!Number.isSafeInteger(shots)||shots<1||shots>1000000||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff){console.error('Invalid board, seed or number of trials. See --help.');process.exit(2);}
+const fail=message=>{console.error(message+' Use --help.');process.exit(2);};
+const root=new URL('../docs/LSS/',import.meta.url),boards=JSON.parse(readFileSync(new URL('data/observer-volume.json',root))).boards;
+if(!['l13','l202'].includes(v.board)||!Object.hasOwn(boards,v.board))fail('--board is l13 or l202.');
+if(!preparations.includes(v.prep))fail('--prep is one of '+preparations.join(', ')+'.');
+if(!readers.includes(v.reader))fail('--reader is local or recombined.');
+if(!/^\d+$/.test(v.seed)||Number(v.seed)>0xffffffff)fail('--seed is a whole number from 0 to 4,294,967,295.');
+if(!/^\d+$/.test(v.trials)||Number(v.trials)<1||Number(v.trials)>1000000)fail('--trials is a whole number from 1 to 1,000,000.');
+const data=boards[v.board],shots=Number(v.trials),seed=Number(v.seed);
 const detector=await createDetector(await WebAssembly.compile(readFileSync(new URL('engine/lss.wasm',root))));
 const peer=(BigInt(data.address_base)+BigInt(data.suppliers[0])).toString();
 for(let i=0;i<shots;i++){

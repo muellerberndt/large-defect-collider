@@ -1,13 +1,19 @@
 #!/usr/bin/env node
 /** Complete-sphere study: settle whole spheres from the seed and read observer 0's records through closure. */
-import {parseArgs} from 'node:util';
-import {writeFileSync} from 'node:fs';
+import {readOptions} from './options.mjs';
+import {writeFileSync,accessSync,constants} from 'node:fs';
+import {totalmem} from 'node:os';
+import {dirname,resolve} from 'node:path';
 import {nativeRegion,settle} from '../docs/LSS/native-settlement.js';
 import {wiringFromPorts,causalSet,scopeEvents,orderStatistics,growth,myrheimMeyer} from '../docs/LSS/causal-set.js';
 import {searchChart} from '../docs/LSS/causal-chart.js';
 import {refinedFace} from '../docs/LSS/sphere-geometry.js';
 
 const usage=`node tools/sphere-study.mjs [--levels 1-10] [--output FILE]
+
+  --levels A-B   Complete spheres of level A to B, each from 1 to 13 (default 1-10). One level: --levels 4.
+                 A level takes about 70 bytes per owner: 1.6 GB on Level 10 and 6 GB on Level 11.
+  --output FILE  Write the study there. Without it the study is printed.
 
 Settles each complete sphere from the registered seed and reads, for observer 0 (owner 0):
 the census of the primary repair, its last productive version and the seal one version
@@ -16,9 +22,19 @@ catalogue overlaps those of four other observers, and a search for flat charts o
 interval between its home record and its last productive version.
 Every number is a count of records. A version counts one observer's own records. Two
 observers have no common version: a comparison names the version of each.`;
-const {values:v}=parseArgs({options:{help:{type:'boolean'},levels:{type:'string',default:'1-10'},output:{type:'string'}}});
+const {values:v}=readOptions({options:{help:{type:'boolean'},levels:{type:'string',default:'1-10'},output:{type:'string'}}});
 if(v.help){console.log(usage);process.exit(0);}
-const [low,high]=v.levels.split('-').map(Number),levels=Array.from({length:(high??low)-low+1},(_,i)=>low+i);
+const fail=message=>{console.error(message+' Use --help.');process.exit(2);};
+if(!/^\d+(-\d+)?$/.test(v.levels))fail('--levels is one level or a range such as 1-6.');
+const [low,high=low]=v.levels.split('-').map(Number),levels=Array.from({length:high-low+1},(_,i)=>low+i);
+if(low<1||high>13||high<low)fail('--levels names complete spheres of level 1 to 13, lowest first.');
+// A level takes about 70 bytes per owner above a floor of 0.2 GB. Refuse a sphere that exceeds the memory of
+// this machine.
+const needed=1.7e8+70*20*4**high;
+// LDC_MEMORY_BYTES states the memory of the machine for a test of this refusal.
+const memory=Number(process.env.LDC_MEMORY_BYTES)||totalmem();
+if(needed>.8*memory)fail('Level '+high+' needs about '+(needed/1e9).toFixed(1)+' GB and this machine has '+(memory/1e9).toFixed(0)+' GB. Choose lower levels.');
+if(v.output)try{accessSync(dirname(resolve(v.output)),constants.W_OK);}catch{fail('Cannot write '+v.output+'.');}
 const NONE=-1,bins=120;
 
 // Enrolled distances from one owner: the version at which each origin first reaches it.

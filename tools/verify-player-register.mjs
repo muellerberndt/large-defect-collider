@@ -21,6 +21,21 @@ for(const e of entries){
   assert.equal(e.href,undefined,e.id+' leaves the player');
 }
 for(const name of groups)assert.ok(entries.some(e=>e.group===name),'empty group '+name);
+// The record link of every entry leads somewhere that exists: an entry of the journal page, a section of a
+// document of this repository, or a record of the research checkout where one lies beside this one.
+{
+  const journal=readFileSync(new URL('journal.html',docs),'utf8'),root=new URL('../',import.meta.url);
+  const slug=heading=>heading.trim().toLowerCase().replace(/[^\p{L}\p{N} -]/gu,'').replace(/ /g,'-');
+  const research=new URL('../../reverse-engineering-reality/',import.meta.url);
+  for(const e of entries){
+    const local=/^journal\.html#([a-z0-9-]+)$/.exec(e.notes??''),own=/^https:\/\/github\.com\/muellerberndt\/large-defect-collider\/blob\/main\/([A-Z]+\.md)#([a-z0-9-]+)$/.exec(e.notes??'');
+    const record=/^https:\/\/github\.com\/FloatingPragma\/observer-patch-holography\/blob\/main\/(model\/[\w\/.-]+\.md)$/.exec(e.notes??'');
+    assert.ok(local||own||record,e.id+' has no record link');
+    if(local)assert.ok(journal.includes('class="entry" id="'+local[1]+'"'),e.id+' names no journal entry: '+local[1]);
+    if(own)assert.ok(readFileSync(new URL(own[1],root),'utf8').split('\n').some(line=>/^#+ /.test(line)&&slug(line.replace(/^#+ /,''))===own[2]),e.id+' names no section: '+e.notes);
+    if(record&&existsSync(fileURLToPath(research)))assert.ok(existsSync(fileURLToPath(new URL(record[1],research))),e.id+' names no research record: '+record[1]);
+  }
+}
 for(const [id,target] of Object.entries(pages)){
   assert.ok(!entries.some(e=>e.id===id),id+' is both an entry and an earlier page');
   const replay=/^\.\/\?setup=([a-z0-9-]+)$/.exec(target)?.[1];
@@ -47,10 +62,20 @@ assert.match(page,/id="experiment-index"/);
   assert.deepEqual(far.native.slice(0,2).map(f=>f.activeOffsets.length),[sum(0,31),sum(32,63)]);
   assert.deepEqual(far.native.slice(0,2).map(f=>f.activeOffsets.length),[1319,4272]);
   assert.match(far.native[0].reading,/^\+1,319 reports · 1,319 \/ 13,113,716 received\./);
-  // The third bin crosses the edge of the cut, and later bins come from beyond it.
-  assert.equal(far.native[2].activeOffsets.length,sum(64,82));
-  assert.match(far.native[2].reading,/most of them from beyond this cut/);
-  assert.ok(far.native.slice(3).every(f=>f.activeOffsets.length===0&&/from beyond this cut/.test(f.reading)));
+  // The third bin crosses the edge of the cut. Its reading counts the origins that the cut holds and those beyond
+  // it, and the substrate lights the ones it holds: every origin through version 82 and some of the later ones.
+  const inCut=(first,last)=>camera.cells.filter(c=>c.arrival&&c.arrival[0]>=first&&c.arrival[0]<=last).length;
+  assert.deepEqual([far.native[2].activeOffsets.length,sum(64,82)],[inCut(64,95),3919]);
+  assert.equal(far.native[2].reading.split(' · ')[0],'+7,265 reports: '+inCut(64,95).toLocaleString('en-US')+' from origins in this cut and '+(7265-inCut(64,95)).toLocaleString('en-US')+' from beyond it');
+  // Every later stage lights something: the origins of the bin that the cut holds, or observer 0, which records
+  // the reports of origins beyond the cut.
+  far.native.slice(3).forEach((f,k)=>{
+    const held=inCut(32*(k+3),32*(k+3)+31);
+    if(held){assert.equal(f.activeOffsets.length,held);assert.match(f.reading,/ from origins in this cut and [\d,]+ from beyond it · /);}
+    else{assert.deepEqual(f.activeOffsets,[camera.center]);assert.match(f.reading,/reports, all from origins beyond this cut\. Observer 0, lit on the screen, records them · /);}
+  });
+  assert.ok(far.native.slice(8).every(f=>f.activeOffsets.length===1));
+  assert.ok(!far.native.some(f=>/_|undefined|NaN/.test(f.reading)));
   assert.match(far.native.at(-1).reading,/13,113,716 \/ 13,113,716 received\.$/);
   assert.equal(far.central.at(-1).count,13113716);assert.equal(far.central.at(-1).shells.length,94);
   // Nine tagged stations report inside the certified journal.

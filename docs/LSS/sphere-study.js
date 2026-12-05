@@ -1,6 +1,7 @@
 // Charts of the complete-sphere study. The numbers come from the saved study file, which
 // tools/sphere-study.mjs writes and tools/verify-sphere-study.mjs recomputes.
 import {mountHeader,assetBase} from './player-shell.js';
+import {checkedJSON} from './receipts.js';
 
 mountHeader('');
 const by=id=>document.getElementById(id),number=new Intl.NumberFormat('en-US'),tones=['#78f799','#5cdcca','#ffc857','#79caff','#efa4ec','#b7faca'];
@@ -26,9 +27,7 @@ function chart(canvas,{series,x,y,ticksX,ticksY,low}){
   });
 }
 async function main(){
-  const response=await fetch(new URL('causal/sphere-study.json',assetBase));
-  if(!response.ok)throw Error('The saved study is unavailable.');
-  const study=await response.json(),levels=study.levels,last=levels.at(-1),n=study.bins,fraction=i=>(i+.5)/n;
+  const study=await checkedJSON('causal/sphere-study.json',{base:assetBase}),levels=study.levels,last=levels.at(-1),n=study.bins,fraction=i=>(i+.5)/n;
   if(study.schema!=='ldc.sphere-study.v2')throw Error('Unknown study file.');
   // The radius-3,000 run of the Level 202 slice: its reporting observers and the strict births between two of them.
   const slice={observers:13504501,births:577724};

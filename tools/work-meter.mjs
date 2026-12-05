@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import {readFile} from 'node:fs/promises';
-import {parseArgs} from 'node:util';
+import {readOptions} from './options.mjs';
 import {loadCamera} from '../docs/LSS/player-camera.js';
 import {runWorkMeter,workMeterDefaults} from '../docs/LSS/work-meter.js';
 
@@ -9,7 +9,7 @@ const flags = {
   'initial-rung':'initialRung', circulation:'circulation', coin:'coin',
 };
 try {
-  const {values} = parseArgs({options:{
+  const {values} = readOptions({options:{
     ...Object.fromEntries(Object.keys(flags).map(flag => [flag,{type:'string'}])),
     disconnected:{type:'boolean'},help:{type:'boolean'},
   }});

@@ -1,25 +1,28 @@
 #!/usr/bin/env node
 /** Run the collider's checks in order and print one line per check. */
-import {parseArgs} from 'node:util';
+import {readOptions} from './options.mjs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {existsSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
-const usage=`node tools/test.mjs [--deep] [--online] [--browser] [--all]
+const usage=`node tools/test.mjs [--deep] [--mutants] [--online] [--browser] [--all]
 
 Runs the checks of the collider and prints one line per check.
   (default)   Offline: the build with the engine's own tests, cross-runtime parity, the module receipt,
               every reader, replay and register verification, the local links and the documented commands.
-  --deep      Adds the complete Level 8 and Level 10 spheres, the Level 202 region of 14 million owners
-              and the largest published causal interval. Several minutes and about 8 GB of memory.
+  --deep      Adds the complete Level 8 and Level 10 spheres, the Level 202 region of 14 million owners,
+              the largest published causal interval and every level of the complete-sphere study.
+              Several minutes and about 8 GB of memory.
+  --mutants   Adds the mutation run: one rule of a reader or tool is weakened at a time and its check
+              must fail. About six minutes.
   --online    Adds the checks that read the published release archive.
   --browser   Adds the headless browser run over every page and every replay. Needs Playwright for Python.
               Set LDC_PYTHON to the interpreter that has it.
   --all       Every tier.
 
 A check whose tool is missing is reported as skipped with the reason. The exit status is 1 when a check fails.`;
-const {values:v}=parseArgs({options:{help:{type:'boolean'},deep:{type:'boolean'},online:{type:'boolean'},browser:{type:'boolean'},all:{type:'boolean'}}});
+const {values:v}=readOptions({options:{help:{type:'boolean'},deep:{type:'boolean'},mutants:{type:'boolean'},online:{type:'boolean'},browser:{type:'boolean'},all:{type:'boolean'}}});
 if(v.help){console.log(usage);process.exit(0);}
 const root=fileURLToPath(new URL('..',import.meta.url)),python=process.env.LDC_PYTHON||'python3';
 const has=(command,...args)=>spawnSync(command,args.length?args:['--version'],{stdio:'ignore'}).status===0;
@@ -56,13 +59,17 @@ run('cross-runtime parity on the shipped module and its receipt',process.execPat
 run('electric kernel in the native runner and the browser module',process.execPath,['tools/verify-electric.mjs'],{skip:native()});
 for(const [label,script] of [
   ['archive reader and its corruption controls','verify-electric-archive'],
-  ['shipped cameras and altered packets','verify-player-cameras'],
+  ['shipped cameras, altered packets and the decoder with each refusal removed','verify-player-cameras'],
+  ['live archive camera against a local stand-in for the archive','verify-archive-camera'],
   ['generated slices against the archive geometry','verify-slices'],
   ['causal set engine against the research receipts','verify-causal-set'],
   ['headless causal reader, chart search, saved charts and replays','verify-causal-tools'],
   ['primary settlement from the seed','verify-settlement'],
   ['complete-sphere study','verify-sphere-study'],
   ['player register and the journal replay','verify-player-register'],
+  ['particle table against its ranking data','verify-particle-table'],
+  ['shipped data files against their receipts','data-receipts'],
+  ['caveats on the pages, tools and documents that carry them','verify-caveats'],
   ['work meter and its controls','verify-work-meter'],
   ['row records and their live controls','verify-openwave-evidence'],
   ['row 4 and row 12 controls','verify-openwave-controls'],
@@ -86,7 +93,9 @@ run('documented example: largest chart margin',python,['science/causal_charts/la
 if(v.deep||v.all){
   run('deep: complete Level 8 sphere and the interval at version 128',process.execPath,['--max-old-space-size=8000','tools/verify-causal-set.mjs','--deep']);
   run('deep: Level 10 sphere and the Level 202 region of radius 3,096',process.execPath,['--max-old-space-size=8000','tools/verify-settlement.mjs','--deep']);
+  run('deep: every level of the complete-sphere study',process.execPath,['--max-old-space-size=8000','tools/verify-sphere-study.mjs','--deep']);
 }
+if(v.mutants||v.all)run('mutants: every weakened rule of the readers and tools is caught',process.execPath,['tools/verify-mutants.mjs',...(v.deep||v.all?['--deep']:[])]);
 if(v.online||v.all){
   const archive='https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/';
   for(const cut of ['level202-r2582','level202-r3000','level202-r7904'])node('online: signed catalogue and native charts of '+cut,'tools/verify-discovery-register.mjs',cut);

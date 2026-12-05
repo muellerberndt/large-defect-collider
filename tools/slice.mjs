@@ -13,8 +13,10 @@ const usage=`node tools/slice.mjs --board l13|l202 --station OFFSET | --footprin
   --output FILE              Write complete node/edge/path/geometry JSON
   --fixture FILE             Emit exact-address native Rust CLI fixture
   --assets DIRECTORY         Read local static data (defaults to docs/LSS/data).
-The default center is the tagged formation 1719147 on Level 13 or 4293383343 on Level 202.
-Whole-sphere fresh geometry requires a full address and has no archived load or enrollment readings.`;
+Name the centre. --station takes a chart offset and reads the wiring shipped with the checkout.
+--address takes a full face address and builds fresh geometry anywhere on the sphere, with no archived
+load or enrollment readings. --footprint takes a formation of the catalogue and needs the screen-replay
+products of its cut, which the checkout does not ship: download them and pass their folder with --assets.`;
 if(process.argv.includes('--help')){console.log(usage);process.exit(0);}
 const keyMap={board:'board',station:'station_offset',footprint:'component_id',address:'address',mode:'mode',
               radius:'radius',budget:'budget',output:'output',fixture:'fixture',assets:'assets'};
@@ -30,6 +32,15 @@ async function main(argv) {
   if(config.mode==='geometry'&&(config.station_offset!=null||config.component_id!=null))throw new Error('Use --address in geometry mode.');
   if(config.mode==='archive'&&config.address!=null)throw new Error('Use --station or --footprint in archive mode.');
   const base=config.assets?pathToFileURL(resolve(config.assets)+'/'):new URL('../docs/LSS/data/',import.meta.url);
+  // A centre is named by a station, an address or a formation. A formation is read from the screen-replay
+  // products of its cut, which are downloaded separately.
+  if(config.mode==='geometry'&&config.address==null)throw new Error('Geometry mode needs --address FULL_FACE.');
+  if(config.station_offset==null&&config.address==null){
+    if(config.component_id==null)throw new Error('Name the centre with --station OFFSET, --address FULL_FACE or --footprint ID. Use --help.');
+    const product=new URL('screen-replay/manifest.json',base);
+    if(!await readFile(product).then(()=>true,()=>false))
+      throw new Error('A formation centre needs the screen-replay products of its cut, and '+fileURLToPath(product)+' is missing. Download the products and pass their folder with --assets, or name the centre with --station or --address.');
+  }
   // The native browser provider uses static files only. Supply the equivalent
   // filesystem read in this Node process so the CLI works without a web server.
   const originalFetch=globalThis.fetch;

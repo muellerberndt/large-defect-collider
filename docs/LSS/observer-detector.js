@@ -1,11 +1,7 @@
 export const preparations = ['central','peer','plus','minus','mixed'];
 export const readers = ['local','recombined'];
 export async function createDetector(module) {
-  if (!module) {
-    const response=await fetch(new URL('engine/lss.wasm',import.meta.url));
-    if(!response.ok)throw Error('Failed to load the detector engine.');
-    module=await WebAssembly.compile(await response.arrayBuffer());
-  }
+  if (!module) module=await WebAssembly.compile(await (await import('./engine/verified.js')).moduleBytes());
   const {exports:w}=await WebAssembly.instantiate(module);
   function settings({preparation,reader,open}) {
     const prep=preparations.indexOf(preparation),axis=readers.indexOf(reader);

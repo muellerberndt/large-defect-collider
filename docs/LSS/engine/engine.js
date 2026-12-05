@@ -3,11 +3,8 @@ const protocols=['travel','park','sustain','split','fuse','decay'];
 const kinds=['initial','create','move','hold','split','fuse','decay','close'];
 let compiled;
 async function loadModule() {
-  if (!compiled) compiled=(async()=>{
-    const r=await fetch(new URL('lss.wasm',import.meta.url));
-    if(!r.ok)throw new Error('Could not load the Rust simulation engine.');
-    return WebAssembly.compile(await r.arrayBuffer());
-  })().catch(err=>{compiled=undefined;throw err;});
+  if (!compiled) compiled=(async()=>WebAssembly.compile(await (await import('./verified.js')).moduleBytes()))()
+    .catch(err=>{compiled=undefined;throw err;});
   return compiled;
 }
 function checked(n, operation) {
