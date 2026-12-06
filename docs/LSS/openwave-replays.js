@@ -16,6 +16,7 @@
 // is the curl-free field with that rim, found by solving the patch's Poisson equation.
 import {ElectricField,materialTerms,rational,showFraction} from './electric-field.js';
 import {profileStage,mixedPairStage,collarStage} from './tagged-profile-replays.js';
+import {modularGuards,shellScaling,galaxyPopulation} from './modular-shells.js';
 import {fieldEnergyStage,clockMassStage,transverseClockStage} from './gravity-records.js';
 import {birthSigns} from './row-04-12-controls.js';
 
@@ -954,7 +955,7 @@ function row18(kernel){
   ];
 }
 
-function row19(kernel){
+function row19(kernel,{camera}){
   const joint=birthSigns(kernel,DOUBLE,VAC,'joint'),flipped=birthSigns(kernel,DOUBLE,VAC,'reversed');
   // An unread random sign on one member mixes the formed pair with its reversed copy in equal weight.
   const mixed={X:(joint.X+flipped.X)/2,Y:(joint.Y+flipped.Y)/2,Z:(joint.Z+flipped.Z)/2};
@@ -984,6 +985,8 @@ function row19(kernel){
       description:'The scramble writes no seam, so each sharp outcome has the same field budget in both arms. The field budget does not separate the arms. It is no reading of the overlap records of OPH’s particle-free account.',
       rows:[['Field budget, charged / neutral outcome',budgets.map(b=>fixed(b,4)).join(' / ')]]},
     fieldEnergyStage(settled),
+    modularGuards(kernel,camera),
+    galaxyPopulation(),
     {title:'Two separate tests',activeOffsets:[DONOR,TARGET],
       description:'OpenWave asks for a stable neutral massive particle. OPH’s alternative predicts the extra gravity that observers infer from motion and light, from overlap records at the ordinary coupling. Neither test is passed by this replay.',
       rows:[['Literal particle test','Open'],['Particle-free account of extra gravity','Open']]},
@@ -1220,6 +1223,7 @@ function row26(kernel,{camera}){
       description:'The comparison marks the strict births as candidate source sites. Only the gateway offers enter the journal rule, and the outcome of the primary repair plays no part, so these ranges are the same with or without the sources.',
       rows:[['Strict births',String(births.length)],['Inputs of the range reading','Enrolled gateways only']]},
     clockMassStage(),
+    shellScaling(),
     transverseClockStage(),
     {title:'What a 1/r² pull needs',activeOffsets:[0,far[0]],
       description:'OPH’s gravity theorem predicts inward motion of released probes from the entropy, area and stress of regions. Its source premise is unmeasured on Reciprocal Seam, and G must come from the model.',

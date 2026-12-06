@@ -40,6 +40,14 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [19,'Read the modular charge of two guards','Accepted openings','132'],
+  [19,'Read the modular charge of two guards','Joint modular change','0.01050223 nats'],
+  [19,'Read the modular charge of two guards','Joined contact energy change','0.25757576 exchange units'],
+  [19,'Read the modular charge of two guards','Separated / returned contact contrast','0 / 0'],
+  [19,'Compare the population needed at two galaxy radii','Required outer / inner excess mass','2.076'],
+  [26,'Test the inverse-square shell theorem','Spherical prediction','2/7'],
+  [26,'Test the inverse-square shell theorem','Secant ratio, radii 4 to 7 over 2 to 4','0.285714 / 0.285714'],
+  [26,'Test the inverse-square shell theorem','Held source at radius 12, forecast / read','1.140118 / 1.140118'],
   [26,'Compare three transverse clock predictions','Comparable / incomparable pairs','81 / 90'],
   [26,'Compare three transverse clock predictions','Predicted received / emitted frequency','1.03226 / 1.00000 / 0.96970'],
   [19,'Weigh two neutral correlations','Held difference','0.026437'],
