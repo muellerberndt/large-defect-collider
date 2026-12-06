@@ -10,16 +10,46 @@ assert.deepEqual([ranking.schema,ranking.run,ranking.release,roster.default_run]
 // The roster pins the ranking by digest, and the page reads the ranking through that pin.
 assert.equal(roster.runs[run].lead_ranking_sha256,createHash('sha256').update(bytes).digest('hex'));
 
+for(const [file,digest] of Object.entries(ranking.input_sha256)){
+  const input=readFileSync(new URL('LSS/data/excitations/'+file,docs));
+  assert.equal(createHash('sha256').update(input).digest('hex'),digest,file);
+}
 const leads=ranking.leads,questions=Object.keys(ranking.questions),designs=Object.keys(ranking.designs);
 // A score counts the questions credited to a lead, each on a registered design. A rank counts the distinct higher scores.
 const rankOf=(scores,id)=>1+new Set(Object.values(scores).filter(s=>s>scores[id])).size;
 const scores=Object.fromEntries(Object.entries(leads).map(([id,lead])=>[id,lead.score]));
+// Independently match questions to designs, allowing a displaced question
+// to use another eligible design when one comparison is withdrawn.
+function coverage(measured,omitted){
+  const assigned=new Map();
+  function match(question,seen){
+    for(const {design} of measured[question]??[]){
+      assert.ok(designs.includes(design));
+      if(design===omitted||seen.has(design))continue;
+      seen.add(design);
+      if(!assigned.has(design)||match(assigned.get(design),seen)){
+        assigned.set(design,question);
+        return true;
+      }
+    }
+    return false;
+  }
+  for(const question of questions)match(question,new Set());
+  return assigned.size;
+}
+const replacement={source:[{design:'primary'},{design:'rim'}],control:[{design:'field'}]};
+assert.equal(coverage(replacement,'primary'),2);
+assert.equal(coverage({source:[{design:'rim'}],control:[{design:'rim'}]}),1);
 for(const [id,lead] of Object.entries(leads)){
   const credited=Object.keys(lead.credited);
   assert.ok(credited.every(q=>questions.includes(q)),id);
   assert.equal(lead.score,credited.length,id+' score');
   assert.equal(lead.rank,rankOf(scores,id),id+' rank');
-  for(const [question,proof] of Object.entries(lead.credited))assert.ok(designs.includes(proof.design??proof[0]?.design),id+' '+question+' names no design');
+  assert.equal(lead.score,coverage(lead.measured),id+' maximum matching');
+  assert.equal(new Set(Object.values(lead.credited).map(p=>p.design)).size,lead.score,id+' reused a design');
+  for(const [question,proof] of Object.entries(lead.credited)){
+    assert.ok(lead.measured[question].some(candidate=>Object.keys(proof).every(k=>candidate[k]===proof[k])),id+' '+question+' lacks that measurement');
+  }
   // With one design removed, the score and the rank stay inside the stated ranges.
   const without=designs.map(design=>ranking.leave_one_design_out[design][id]);
   assert.deepEqual(lead.score_range,[Math.min(...without.map(w=>w.score)),Math.max(...without.map(w=>w.score))],id+' score range');
@@ -31,9 +61,7 @@ for(const design of designs){
   assert.deepEqual(Object.keys(reduced).sort(),Object.keys(leads).sort());
   for(const [id,w] of Object.entries(ranking.leave_one_design_out[design])){
     assert.equal(w.rank,rankOf(reduced,id),design+' '+id);
-    // Removing a design removes the questions credited on it and nothing else.
-    const kept=Object.values(leads[id].credited).filter(proof=>(proof.design??proof[0]?.design)!==design).length;
-    assert.equal(w.score,kept,design+' '+id+' score');
+    assert.equal(w.score,coverage(leads[id].measured,design),design+' '+id+' score');
   }
 }
 

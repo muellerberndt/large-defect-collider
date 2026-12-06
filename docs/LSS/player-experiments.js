@@ -1,5 +1,6 @@
 import {row9Followup,row30Followup} from './row-wave-followup.js';
-import {openWaveReplays} from './openwave-replays.js';
+import {release} from './electric-archive.js';
+import {openWaveReplays,FACE} from './openwave-replays.js';
 const records='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/';
 // The OpenWave rows in row order, then the other experiments.
 export const experiments=[
@@ -31,6 +32,13 @@ export async function runExperiment(spec,kernel,options) {
   const run=await spec.load();
   if(!spec.archive&&!spec.camera)return run(kernel);
   const camera=options.camera??await (await import('./player-camera.js')).loadCamera(spec.cut,options);
+  if(spec.openwave){
+    const wholeSphere=spec.cut==='birth-level2';
+    const correct=wholeSphere
+      ? camera.run==='level2' && camera.cells.length===320
+      : camera.run==='level202-r3000' && camera.center===FACE[4];
+    if(camera.release!==release||!correct)throw Error('This row requires its registered '+spec.cut+' camera and release.');
+  }
   const stages=run(kernel,{camera});
   return spec.followup?[...stages,...await spec.followup(options)]:stages;
 }

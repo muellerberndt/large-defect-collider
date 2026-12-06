@@ -73,10 +73,33 @@ with sync_playwright() as p:
     for path in sorted(docs.glob("*.html")):
         if not wanted(path.name): continue
         page, problems = fresh()
+        camera_reads = []
+        if path.name == "journal.html":
+            page.on("request", lambda request: camera_reads.append(request.url.split("/")[-1])
+                    if "/player-electric/" in request.url else None)
         page.goto(base + path.name, wait_until="load", timeout=60000)
         page.wait_for_timeout(2500)
         if not page.title(): problems.append("no title")
         if not page.evaluate("!!document.querySelector('h1')"): problems.append("no heading")
+        if path.name == "journal.html":
+            def export_journal():
+                button = page.locator("#journal-download")
+                with page.expect_download() as download:
+                    button.click()
+                return json.loads(pathlib.Path(download.value.path()).read_text())["experiments"]
+
+            records = export_journal()
+            assert {e["id"] for e in records} == {i for i, _ in register["experiments"]}
+            assert all(e["frames"] and len(e["source"]["camera_sha256"]) == 64 for e in records)
+            for cut in {e["source"]["cut"] for e in records}:
+                assert camera_reads.count(cut + ".json") == 1, cut
+            page.route("**/openwave-wave/ordinary-spectrum.json",
+                       lambda route: route.fulfill(status=200, body="{}", content_type="application/json"))
+            page.reload()
+            partial = export_journal()
+            assert [e["id"] for e in partial if e.get("error")] == ["row-30"]
+            assert all(bool(e["frames"]) != bool(e.get("error")) for e in partial)
+            assert "1 replay unavailable" in page.locator("#count").inner_text()
         checked += 1
         failures += [f"{path.name}: {x}" for x in problems]
         page.close()

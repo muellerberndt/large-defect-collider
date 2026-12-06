@@ -1,5 +1,6 @@
 import {assetBase,element,level,mountHeader,replayLink,searchMatches} from './player-shell.js';
 import {experiments,runExperiment} from './player-experiments.js';
+import {loadCamera} from './player-camera.js';
 import {loadKernel} from './electric-kernel.js';
 import {archiveRoot,release} from './electric-archive.js';
 
@@ -36,14 +37,17 @@ function render(anchor){
       const block=element('section');block.append(element('h3',f.title),element('p',f.description));
       for(const [label,value] of f.rows)block.append(element('p',label+' · '+value,'scope'));rows.append(block);
     }
-    sources.append(play,receipt);column.append(sources,rows);node.append(heading,column);box.append(node);
+    sources.append(play,receipt);column.append(sources);
+    if(e.error)column.append(element('p','Replay unavailable · '+e.error,'scope'));
+    else column.append(rows);node.append(heading,column);box.append(node);
   }
   notes.hidden=!!filter.value&&!notes.textContent.toLowerCase().includes(filter.value.toLowerCase());
-  by('count').textContent=selected.length+' experiment'+(selected.length===1?'':'s')+' · '+release;
+  const unavailable=selected.filter(e=>e.error).length;
+  by('count').textContent=selected.length+' experiment'+(selected.length===1?'':'s')+' · '+release+(unavailable?' · '+unavailable+' replay unavailable':'');
 }
 by('journal-download').onclick=()=>{
-  const experiments=records.map(({id,title,board,category,summary,scope,receiptURL,frames})=>
-    ({id,title,board,category,summary,scope,receiptURL,replayURL:replayLink(id),frames}));
+  const experiments=records.map(({id,title,board,category,summary,scope,receiptURL,source,error,frames})=>
+    ({id,title,board,category,summary,scope,receiptURL,source,error,replayURL:replayLink(id),frames}));
   const researchNotes=Array.from(notes.querySelectorAll('article'),article=>({
     id:article.id,heading:article.querySelector('h3').textContent,
     dateAndPreparation:article.querySelector('.technical').textContent,
@@ -61,6 +65,18 @@ function showLinkedEntry(){
 window.addEventListener('hashchange',showLinkedEntry);
 try{
   const law=await loadKernel();
-  records=await Promise.all(experiments.map(async e=>({...e,frames:await runExperiment(e,law,{base:assetBase})})));
+  const cameras=new Map();
+  records=await Promise.all(experiments.map(async e=>{
+    const source={cut:e.cut};
+    try{
+      if(!cameras.has(e.cut))cameras.set(e.cut,loadCamera(e.cut,{base:assetBase}));
+      const camera=await cameras.get(e.cut);
+      Object.assign(source,{run:camera.run,release:camera.release,camera_sha256:camera.cameraSha256});
+      const frames=await runExperiment(e,law,{base:assetBase,camera});
+      return {...e,source,frames};
+    }catch(error){
+      return {...e,source,frames:[],error:error.message};
+    }
+  }));
   showLinkedEntry();by('journal-download').disabled=false;
 }catch(error){by('count').textContent=error.message;}

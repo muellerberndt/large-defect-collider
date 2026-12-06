@@ -1,10 +1,10 @@
 // Verify the OpenWave row replays of the player: every replay runs on its shipped camera, every stage names owners
 // that the camera holds and states its readings without a gap, and the readings that carry each row are pinned.
-// Five altered kernels must change the readings that depend on them, which shows that the replays read the kernel.
+// Altered kernels, a different aperture and a different observer test the report against discriminating controls.
 import assert from 'node:assert/strict';
 const GREEN=2;
 import {readFileSync} from 'node:fs';
-import {openWaveReplays} from '../docs/LSS/openwave-replays.js';
+import {openWaveReplays,FACE,patchChart,PatchField} from '../docs/LSS/openwave-replays.js';
 import {experiments,runExperiment} from '../docs/LSS/player-experiments.js';
 import {decodeCamera} from '../docs/LSS/player-camera.js';
 
@@ -47,6 +47,11 @@ const pins=[
   [2,'Read the later contacts at each home','Quiet, one load, zero flux','408 of 408'],
   [2,'Weigh the field of the same single','Field budget, rim at 6 gateways','0.405'],
   [2,'Weigh the field of the same single','Field budget, rim at 12 gateways','0.586'],
+  [2,'Compare the same homes on a material meter','First · second · both, exchange units','25.5 · 25.5 · 51.0'],
+  [2,'Compare the same homes on a material meter','Two adjacent tags, exchange units','34.0'],
+  [2,'Weigh two recorded charge sites together','Recorded homes','1597173462 · 1597173426'],
+  [2,'Weigh two recorded charge sites together','Together · sum of separate budgets','1.704717 · 1.408423'],
+  [2,'Test the single-charge anchor','Joint electrical reading on the first calibration','1259.0 keV'],
   [3,'Read the receiver at each face step','Neutral birth, steps 0 to 13','0 at every step'],
   [3,'Measure the beat from the readings','cos θ','2/3'],
   [3,'Change the declared face step','cos θ','11/12'],
@@ -60,12 +65,21 @@ const pins=[
   [7,'Compare the swapped and the held arm','Bright probability','1'],
   [7,'Control: plant a sign','Bright probability','0'],
   [7,'Swap around the face','Bright probability','1/2'],
+  [7,'Compare opposite seams after an ordinary birth','Opposite sites have different enrolled surroundings','Yes'],
+  [7,'Compare opposite seams after an ordinary birth','Nonuniform half-turn returns at resolution 10⁻⁹','0 of 7'],
+  [7,'Compare opposite seams after an ordinary birth','Largest opposite mismatch, steps 0 through 6','3.000 · 2.667 · 2.222 · 1.947 · 1.984 · 2.264 · 2.569 thirds of e'],
+  [7,'Check the directional reader','Smallest opposite mismatch, second charge distant','1.000 thirds of e'],
+  [7,'Check the directional reader','Largest opposite mismatch, second charge opposite','0.000 thirds of e'],
+  [7,'Check the directional reader','Smallest one-place mismatch, second charge opposite','2.000 thirds of e'],
   [8,'Let the two defects meet','Both cuts clear','probability 1/2'],
   [8,'Read a receiver six gateways away','Clearing outcome, first nonzero reading','Face step 2'],
-  [8,'Read a receiver six gateways away','Clearing outcome, largest reading','0.1335 thirds of e'],
+  [8,'Read a receiver six gateways away','Clearing outcome, peak on this finite patch','0.1335 thirds of e'],
   [8,'Read a receiver six gateways away','Persisting outcome','0 at every step'],
   [8,'Weigh what leaves','Field budget that face steps move','0.1556'],
-  [8,'Weigh what leaves','Field budget of the rim charge','0.0076'],
+  [8,'Weigh what leaves','Field budget outside the moving component','0.0076'],
+  [8,'Reverse the incoming circulation','Material contact loss, clearing · persisting','32.0 · 32.0 exchange units'],
+  [8,'Reverse the incoming circulation','Clearing outcome, field change for the three inputs','−2/3 · 1/3 · 4/3 field units'],
+  [8,'Reverse the incoming circulation','Persisting outcome, same inputs','0 · 0 · 0 field units'],
   [10,'Carry the neutral away','Seam changes along the route','0 at every step'],
   [10,'Carry the neutral away','Probability of the starting label','1 at every distance'],
   [10,'Count the neutral labels','Occupied neutral levels in the alphabet','1 (upper weak single)'],
@@ -77,6 +91,7 @@ const pins=[
   [12,'Let the field spread','Seams changed from the preparation, after the carry / six face steps later','2 / 6'],
   [13,'Weigh the group electrically','Together minus apart','0.0885'],
   [13,'Compare an all-red group','Seams that differ between the two groups','0'],
+  [13,'Weigh the group electrically','Interaction budget, together · spread','0.2374 · 0.1425'],
   [14,'Read the charge profile of the neutral group','Centre cut, −e single at the centre','−1.000000 e'],
   [15,'Add a common energy per stock','Charged minus neutral, ε = 1','−0.8971'],
   [16,'Cancel the common offset','Pair minus parts, ε = 5','−0.0969'],
@@ -88,6 +103,7 @@ const pins=[
   [20,'Two paths, one voltage','Route 1 · route 2, thirds of e','−2.564531 · −2.564531'],
   [20,'Test two distance laws','Largest miss on shells 1, 3 and 4, log r · 1/r','1.2% · 23.4%'],
   [20,'Two paths, one voltage','Control: circulating field, route 1 · route 2','−2.897864 · 0.102136'],
+  [20,'Test two distance laws','Largest miss on shells 6 to 13, log r · 1/r','718.9% · 1135.5%'],
   [21,'Time the sharp front','Shell 12','face step 3'],
   [21,'Time the sharp front','Widest face','28 seams · 11 hexagons'],
   [21,'Launch a pulse','Face step at which the rim first reads the pulse','5'],
@@ -102,12 +118,16 @@ const pins=[
   [24,'Count the products of each birth','Settled charges of the two homes, −e and 0','419 of 419'],
   [25,'Compare the readings','Collar values, left · right','2 · −2'],
   [25,'Count the archived births','−e on the double’s side','223 of 419'],
+  [25,'Compare the readings','Reflected joint sharp probabilities','Agree'],
   [26,'Read ranges from first receipts','Owners reached','317 of 320'],
   [27,'Control: insert a delay','Station 69, before · after','3 · 5'],
   [28,'Reach the edge of the catalogue','Last version with a new origin','24'],
-  [28,'Read the Level 202 capacity','Λ on the horizon identification','1.07 × 10⁻⁵² m⁻²'],
-  [29,'Check that it is transverse','Largest cut reading over 18 steps','0.000000000 thirds of e'],
+  [28,'Apply the conditional Level 202 area theorem','Λ on the horizon identification','1.07 × 10⁻⁵² m⁻²'],
+  [29,'Check that it is transverse','Same pulse with a −e source, cuts 2 · 5 · 8','−1.000000 · −1.000000 · −1.000000 e'],
   [29,'Receive it at three distances','Shell 9','first reading at step 3 · 3.3 × 10⁻² at step 4'],
+  [31,'Place a charge beside its balance','Every paired pulse reading agrees within 10⁻¹² thirds of e','Yes'],
+  [31,'Read the lines of a small patch','Distinct frequencies at the displayed precision','2'],
+  [31,'Place a charge beside its balance','Largest pulse on bare seams','0.444444 thirds of e'],
   [31,'Read the lines of a small patch','cos θ','0.7778 · 0.6111 · 0.6111'],
 ];
 for(const [row,stage,label,value] of pins)assert.equal(readings.get(row+' · '+stage+' · '+label),value,'row '+row+' · '+label);
@@ -116,20 +136,88 @@ for(const [row,stage,label,value] of pins)assert.equal(readings.get(row+' · '+s
 const signless={...kernel,electric_term_value:(...a)=>{const x=kernel.electric_term_value(...a);return a[4]===2?Math.abs(x):x;}};
 const joint=async row=>(await run(openWaveReplays.find(e=>e.row===row),signless)).flatMap(s=>s.rows).find(([l])=>/joint reader|, formed$/.test(l))[1];
 for(const row of [4,6,19])assert.notEqual(await joint(row),'100% / 100% / 100%','row '+row+' misses a lost sign');
-const reading=async(row,k,label)=>(await run(openWaveReplays.find(e=>e.row===row),k)).flatMap(s=>s.rows).find(([l])=>l===label)?.[1];
+const reading=async(row,k,label)=>{
+  const result=(await run(openWaveReplays.find(e=>e.row===row),k)).flatMap(s=>s.rows).find(([l])=>l===label);
+  assert.ok(result,'row '+row+' did not report '+label);
+  return result[1];
+};
 // A kernel whose exchange moves no flux: the booked swap around the face of row 7 leaves no circulation.
 const alter=(change)=>({...kernel,electric_term_value:(...a)=>change(a,kernel.electric_term_value(...a))});
 const fluxless=alter((a,x)=>a[0]===1&&a[4]===5?0:x);
-assert.notEqual(await reading(7,fluxless,'Circulation left on the face'),'6 e');
+assert.equal(await reading(7,fluxless,'Circulation left on the face'),'0 e');
 // A kernel whose exchange carries the amplitude −1: the swapped arm of row 7 goes dark.
 const negated=alter((a,x)=>a[0]===1&&a[4]===2?-x:x);
 assert.equal(await reading(7,negated,'Overlap of the two arms'),'−1');
 // A kernel whose exchange carries the amplitude 1/2: the neutral of row 10 no longer arrives with certainty.
 const halved=alter((a,x)=>a[0]===1&&a[4]===2?x/2:x);
-assert.notEqual(await reading(10,halved,'Probability of the starting label'),'1 at every distance');
+assert.equal(await reading(10,halved,'Probability of the starting label'),'1/4 · 1/16 · 1/64 · 1/256 · 1/1024 · 1/4096');
+const relabelled=alter((a,x)=>a[0]===1&&a[4]===1&&x===4?5:x);
+assert.equal(await reading(10,relabelled,'Probability of the starting label'),'0 · 0 · 0 · 0 · 0 · 0');
+const halvedStages=await run(openWaveReplays.find(e=>e.row===7),halved);
+assert.equal(halvedStages[1].rows[1][1],'9/16');
+assert.equal(halvedStages[2].rows[1][1],'1/16');
+await assert.rejects(run(openWaveReplays.find(e=>e.row===22),fluxless),/trail disagrees/);
 // A kernel whose exchange of a green single writes twice the flux: rows 12, 13 and 22 tell the colours apart.
 const coloured=alter((a,x)=>a[0]===1&&a[4]===5&&(a[1]===GREEN||a[2]===GREEN)?2*x:x);
 assert.notEqual(await reading(12,coloured,'Seam readings of the red and the green arm'),'Identical on all 7 seams');
 assert.notEqual(await reading(13,coloured,'Seams that differ between the two groups'),'0');
 assert.notEqual(await reading(22,coloured,'Seam write of one hop, red · green · blue'),'−1 · −1 · −1 thirds of e');
-console.log('Verified '+openWaveReplays.length+' OpenWave replays on their cameras, '+readings.size+' readings without a gap, '+pins.length+' pinned readings and five altered kernels.');
+// Check the named observer against a separately seeded complete-sphere replay.
+const sphereStudy=JSON.parse(readFileSync(new URL('data/causal/sphere-study.json',docs)));
+const archive=sphereStudy.levels.find(s=>s.level===2).observer_0;
+const counts=archive.new_reports_per_version;
+let accumulated=0;
+const even=counts.map(n=>accumulated+=n).filter((_,v)=>v%2===0);
+assert.notEqual(camera('birth-level2').center,sphereStudy.observer);
+assert.equal(readings.get('28 · Fill observer 0’s catalogue · Held at versions 0, 2, 4, …'),even.join(' · '));
+assert.equal(readings.get('26 · What a 1/r² pull needs · Range shells, sizes 0 to 6'),counts.slice(0,7).join(' · '));
+assert.equal(readings.get('28 · Reach the edge of the catalogue · Origins held'),archive.origins_in_its_component+' of 320 owners');
+
+// Uniform faces miss the antisymmetric highest mode on this two-triangle chart.
+// Its eigenvalues are 2 and 4, with the marginal step h=1 giving secular growth.
+const triangles=new PatchField({seams:[[0,1],[1,2],[0,2],[0,3],[1,3]],faces:[
+  {loop:[[0,1],[1,1],[2,-1]]},{loop:[[0,-1],[3,1],[4,-1]]}]});
+triangles.step(0.9);
+assert.throws(()=>triangles.step(1),/stability/);
+assert.throws(()=>triangles.step(1.1),/stability/);
+
+// Expand the aperture and repeat the same oriented launch. Inside shell 12
+// every signed seam agrees through the reported front window. Step 5 is a
+// positive control for contamination by the choice of aperture.
+function launch(radius){
+  const field=new PatchField(patchChart(camera('face'),FACE[4],radius));
+  const f=field.chart.faces.findIndex(face=>face.hexagons.some(h=>FACE.every(u=>h.includes(u))));
+  const reference=field.index.get([FACE[0],FACE[1]].sort((a,b)=>a-b).join('_'));
+  field.B[f]=field.loops[f].find(([edge])=>edge===reference)[1];
+  return field;
+}
+const inner=launch(20),outer=launch(24);
+const shared=inner.chart.seams.filter(([a,b])=>Math.min(inner.chart.dist.get(a),inner.chart.dist.get(b))<=12);
+for(let step=1;step<=5;step++){
+  inner.step();outer.step();
+  const difference=Math.max(...shared.map(([a,b])=>Math.abs(inner.read(a,b)-outer.read(a,b))));
+  if(step<5)assert.ok(difference<1e-13);
+  else assert.ok(difference>0.0006);
+}
+
+await assert.rejects(runExperiment(rows[27],kernel,{camera:camera('face')}),/registered birth-level2 camera/);
+await assert.rejects(runExperiment(rows[2],kernel,{camera:camera('row9')}),/registered face camera/);
+
+// Rows 9 and 30 include authenticated follow-up records from other cuts.
+const base=new URL('data/',docs),fetchOriginal=globalThis.fetch;
+try{
+  globalThis.fetch=async url=>{
+    assert.ok(url.href.startsWith(new URL('openwave-wave/',base).href));
+    return new Response(readFileSync(url));
+  };
+  for(const row of [9,30]){
+    const e=rows.find(x=>x.row===row),c=camera(e.cut),held=new Set(c.cells.map(x=>x.offset));
+    const stages=await runExperiment(e,kernel,{camera:c,base});
+    assert.ok(stages.some(s=>s.offCut));
+    for(const s of stages){
+      assert.ok(s.title&&s.description&&s.rows?.length);
+      assert.ok(s.offCut||s.activeOffsets?.length&&s.activeOffsets.every(u=>held.has(u)));
+    }
+  }
+}finally{globalThis.fetch=fetchOriginal;}
+console.log('Verified all 31 row replays, '+pins.length+' pinned readings, altered kernels, the named journal, the stability bound and the pulse aperture control.');
