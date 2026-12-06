@@ -40,6 +40,11 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [26,'Compare three transverse clock predictions','Comparable / incomparable pairs','81 / 90'],
+  [26,'Compare three transverse clock predictions','Predicted received / emitted frequency','1.03226 / 1.00000 / 0.96970'],
+  [19,'Weigh two neutral correlations','Held difference','0.026437'],
+  [19,'Weigh two neutral correlations','Predicted by ordinary voltage','0.026437'],
+  [26,'Weigh a source with two clocks','Blank / ordinary / held, mass length','0.00000 / 0.08333 / 0.14393'],
   [14,'Survey the bound neutral candidate','Load-preserving charge placements, negative · positive moment','14 · 14'],
   [23,'Read three colour sectors on the complete sphere','Recovered planted adjacent-gap ratio','0.5'],
   [14,'Survey the bound neutral candidate','Home shells, load centre (thirds of e)','1 · −1 · 0 · 0'],

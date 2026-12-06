@@ -1,0 +1,95 @@
+// Separate source constructions, outside the selected camera.
+import {levelOneEdges, beaconMarks, clockTick, nonplanarPlacement, covers} from './data/gravity-record-inputs.js';
+
+export function fieldEnergyStage(settled) {
+  const owners = Array.from({length:80}, (_,i)=>i);
+  const neighbours = new Map(owners.map(i=>[i,[]]));
+  for (const [a,b] of levelOneEdges) {
+    neighbours.get(a).push(b);
+    neighbours.get(b).push(a);
+  }
+  // The gauge pin fixes potential zero. It has zero charge and its Gauss law is checked.
+  const chart = {owners, neighbours, seams:levelOneEdges, faces:[], rim:new Set([79])};
+  function read(a,b) {
+    const stocks = new Map([[a,1],[b,1],[47,1],[40,-3]]);
+    const field = settled(chart,[...stocks]);
+    if (owners.some(i=>Math.abs(field.enclosed([i])-(stocks.get(i)??0))>1e-9)) throw Error('Level 1 Gauss mismatch');
+    return {energy:field.E.reduce((s,e)=>s+e*e/18,0), voltage:field.phi(1)-field.phi(64)};
+  }
+  const same=(read(0,1).energy+read(66,64).energy)/2;
+  const opposite=(read(0,64).energy+read(66,1).energy)/2;
+  const ordinary=(read(0,56).voltage-read(66,56).voltage)/18;
+  if (Math.abs(same-opposite-ordinary)>1e-10) throw Error('Ordinary voltage missed the held energy');
+  return {title:'Weigh two neutral correlations',offCut:true,activeOffsets:[],
+    description:'On a separate complete Level 1 sphere, two positive stocks move between four sites. Change which placements occur together. Each stock distribution, each neighbouring stock-pair distribution and every mean seam flux stay fixed. Parking the second stock at observer 56 calibrates how much ordinary electric energy the new pairing costs.',
+    rows:[['Same / opposite pairing, field energy',same.toFixed(6)+' / '+opposite.toFixed(6)],
+          ['Held difference', (same-opposite).toFixed(6)],['Predicted by ordinary voltage',ordinary.toFixed(6)],
+          ['Residual after electric subtraction','0 field units (exact rational check)']]};
+}
+
+export function clockMassStage() {
+  function read({forward,reverse}) {
+    function rate(r) { return (r.emitted_bins[1]-r.emitted_bins[0])/(r.received_bins[1]-r.received_bins[0]); }
+    const z=(rate(forward)+1/rate(reverse))/2;
+    const sineA=Math.sin(reverse.receiver_bearing_radians);
+    const q=z*Math.sin(forward.receiver_bearing_radians)/sineA;
+    const u=(1-z*z)/(2*(1-q*z*z));
+    const impact=sineA/Math.sqrt(1-2*u);
+    // Outer radial turn. The substitution x=rho+t² regularizes both time integrals.
+    let low=impact/Math.sqrt(3), high=1;
+    for(let i=0;i<55;i++) {
+      const r=(low+high)/2;
+      if(r**3-impact**2*(r-2*u)>0) high=r; else low=r;
+    }
+    const rho=(low+high)/2;
+    function leg(end) {
+      const n=512, step=Math.sqrt(end-rho)/n;
+      let sum=0;
+      for(let i=0;i<n;i++) {
+        const x=rho+((i+0.5)*step)**2;
+        sum+=2*x**1.5/((1-2*u/x)*Math.sqrt(x*x+rho*x+rho*rho-impact**2));
+      }
+      return step*sum;
+    }
+    const echo=clockTick*(reverse.received_bins[0]-forward.emitted_bins[0]+z*(forward.received_bins[0]-reverse.emitted_bins[0]));
+    return u*echo/(2*Math.sqrt(1-2*u)*(leg(1)+leg(1/q)));
+  }
+  const {blank,ordinary,held}=Object.fromEntries(Object.entries(beaconMarks).map(([name,b])=>[name,read(b)]));
+  return {title:'Weigh a source with two clocks',offCut:true,activeOffsets:[],
+    description:'Two stationary observers in the separate spherical-dust comparison exchange light in both directions. Their clock stamps and the angle at each receiver give the mass length on its static spherical exterior. The replay receives no radius or source mass.',
+    rows:[['Blank / ordinary / held, mass length',[blank,ordinary,held].map(x=>x.toFixed(5)).join(' / ')],
+          ['Held / ordinary', (held/ordinary).toFixed(4)],['Prediction from the counted source','19/11'],
+          ['Reciprocal Seam exterior calibration','Open']]};
+}
+
+export function transverseClockStage() {
+  const points=nonplanarPlacement;
+  const reach=points.map(()=>points.map(()=>false));
+  for(const [i,j] of covers) reach[i][j]=true;
+  for(let k=0;k<points.length;k++) for(let i=0;i<points.length;i++) for(let j=0;j<points.length;j++) {
+    reach[i][j] ||= reach[i][k] && reach[k][j];
+  }
+  let total=0, timelike=0;
+  for(let i=0;i<points.length;i++) for(let j=i+1;j<points.length;j++) {
+    const [dt,dx,dy,dz]=points[j].map((x,n)=>x-points[i][n]);
+    const interval=dt*dt-dx*dx-dy*dy-dz*dz;
+    if(interval===0 || reach[i][j] !== (interval>0&&dt>0) || reach[j][i] !== (interval>0&&dt<0)) {
+      throw Error('The tested continuum placement disagrees with a journal comparison');
+    }
+    total++;
+    if(interval>0)timelike++;
+  }
+  const depth=Math.max(...points.map(p=>p[3]));
+  function factor(z,k) {
+    const w=z*(1-z*(z-1)/(depth*(depth-1)));
+    return 1+k*w*w/(1+w*w);
+  }
+  const rates=[-1/16,0,1/16].map(k=>{
+    if(points.some(p=>factor(p[3],k)!==1)) throw Error('An existing clock changed');
+    return (1/factor(1,k)).toFixed(5);
+  });
+  return {title:'Compare three transverse clock predictions',offCut:true,activeOffsets:[],
+    description:'This Level 202 interval admits a continuum placement with stations at two different depths. Three positive conformal factors preserve its causal order and the existing stationary clock rates. A new supported receiver one radar unit from the central plane would distinguish the three predictions.',
+    rows:[['Comparable / incomparable pairs',timelike+' / '+(total-timelike)],
+          ['Predicted received / emitted frequency',rates.join(' / ')],['New clock reading','Prospective']]};
+}

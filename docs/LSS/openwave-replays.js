@@ -16,6 +16,7 @@
 // is the curl-free field with that rim, found by solving the patch's Poisson equation.
 import {ElectricField,materialTerms,rational,showFraction} from './electric-field.js';
 import {profileStage,mixedPairStage,collarStage} from './tagged-profile-replays.js';
+import {fieldEnergyStage,clockMassStage,transverseClockStage} from './gravity-records.js';
 import {birthSigns} from './row-04-12-controls.js';
 
 const VAC=0,RED=1,GREEN=2,BLUE=3,UPPER=4,LOWER=5,DOUBLE=6;
@@ -982,6 +983,7 @@ function row19(kernel){
     {title:'Weigh both arms',activeOffsets:FACE,
       description:'The scramble writes no seam, so each sharp outcome has the same field budget in both arms. The field budget does not separate the arms. It is no reading of the overlap records of OPH’s particle-free account.',
       rows:[['Field budget, charged / neutral outcome',budgets.map(b=>fixed(b,4)).join(' / ')]]},
+    fieldEnergyStage(settled),
     {title:'Two separate tests',activeOffsets:[DONOR,TARGET],
       description:'OpenWave asks for a stable neutral massive particle. OPH’s alternative predicts the extra gravity that observers infer from motion and light, from overlap records at the ordinary coupling. Neither test is passed by this replay.',
       rows:[['Literal particle test','Open'],['Particle-free account of extra gravity','Open']]},
@@ -1217,6 +1219,8 @@ function row26(kernel,{camera}){
     {title:'Place the sources',activeOffsets:sources,
       description:'The comparison marks the strict births as candidate source sites. Only the gateway offers enter the journal rule, and the outcome of the primary repair plays no part, so these ranges are the same with or without the sources.',
       rows:[['Strict births',String(births.length)],['Inputs of the range reading','Enrolled gateways only']]},
+    clockMassStage(),
+    transverseClockStage(),
     {title:'What a 1/r² pull needs',activeOffsets:[0,far[0]],
       description:'OPH’s gravity theorem predicts inward motion of released probes from the entropy, area and stress of regions. Its source premise is unmeasured on Reciprocal Seam, and G must come from the model.',
       rows:[['Source–area link on this law','Open'],['G from the model','Open'],['Range shells, sizes 0 to 6',[0,1,2,3,4,5,6].map(d=>shells.get(d)??0).join(' · ')]]},
@@ -1360,14 +1364,14 @@ export const openWaveReplays=[
   entry(16,'face','Row 16 · Weigh two groups against their parts','Deuteron','Two groups together and in separate preparations, with the common offset cancelled.',row16),
   entry(17,'face','Row 17 · Look for binding and lines in a group','Nuclear structure','Electric energy of one to four like tags, and the lines of a small patch.',row17),
   entry(18,'face','Row 18 · Look for a change of flavour','Mesons and strange decay','Run every native comparison on every pair of stocks and list which ones change the levels present.',row18),
-  entry(19,'face','Row 19 · Compare a formed and a scrambled pair','Dark matter','Single readings, joint readings and field budgets of a formed pair and a copy with one member scrambled.',row19),
+  entry(19,'face','Row 19 · Compare a formed and a scrambled pair','Dark matter','Compare a formed and scrambled pair, then weigh a neutral correlation against an independent voltage calibration on the complete Level 1 sphere.',row19),
   entry(20,'face','Row 20 · Read the voltage around a charge','Coulomb force','The settled potential of one charge shell by shell, two routes to one voltage and two distance laws on held shells.',row20),
   entry(21,'face','Row 21 · Time and weigh a sharp front','Lorentz covariance','A pulse on a patch of 20 gateways: when each shell first reads it, and how much it reads before the front reaches the rim.',row21),
   entry(22,'face','Row 22 · Pull one colour tag away','Confinement','The field budget of a booked trail against the settled field of the same separated tags, and a colour swap.',row22),
   entry(23,'face','Row 23 · Enclose a charge at every size','Running coupling','Closed cuts of radius 0 to 12 around one charge, after face steps and with a second charge at 7 gateways.',row23),
   entry(24,'face','Row 24 · Count the products of a birth','Muon decay','One −e and one neutral product at every archived birth and on every kernel branch.',row24),
   entry(25,'face','Row 25 · Mirror a birth','Beta decay','A birth and its mirror copy give mirror-image readings with equal probabilities.',row25),
-  entry(26,'birth-level2','Row 26 · Measure ranges around sources','Newton limit','First-receipt ranges of observer 0 on the complete Level 2 sphere, with the strict births as sources.',row26),
+  entry(26,'birth-level2','Row 26 · Measure ranges around sources','Newton limit','Read observer 0’s receipt ranges, weigh a spherical-dust source by reciprocal light, and compare transverse clock predictions on the Level 202 causal records.',row26),
   entry(27,'birth-level2','Row 27 · Count versions between two signals','Local metric','Two stations count their versions between two receipts, with sources present and with one gateway closed.',row27),
   entry(28,'birth-level2','Row 28 · Fill an observer’s catalogue','Cosmological constant','Observer 0’s catalogue on the complete Level 2 sphere receives the last new origin in its enrolled component.',row28),
   entry(29,'face','Row 29 · Follow a transverse pulse','Maxwell waves','A magnetic pulse reaches receivers at 3, 6 and 9 gateways with charge conserved at the tested cuts.',row29),
