@@ -666,22 +666,32 @@ function row8(kernel,{camera}){
   // The magnetic word is zero at the instant of service, so the full field
   // energy there is exactly sum(E²)/18 in the chosen field units.
   const fieldEnergy=f=>div([...f.seams.values()].reduce((total,x)=>add(total,mul(x,x)),ZERO),R(18));
-  const work=[-1,0,1].map(k=>{
+  const circulationTrial=k=>{
     const prep=facePrep();
     for(let i=0;i<FACE.length;i++)addFlux(prep.field,FACE[i],FACE[(i+1)%6],R(-3*k));
     need(gaussHolds(prep),'Circulation changed an enclosing source charge.');
     const incoming=prep.field.read(DONOR,TARGET);
     const results=branches(kernel,prep,DONOR,TARGET);
+    const matter=results.map(({term:t,p})=>[t.left,t.right,t.coin,t.collar,frac(p)].join(',')).sort().join('|');
     const compare=upper=>{
-      const branch=results.find(b=>b.term.left===upper);
-      const delta=sub(fieldEnergy(branch.arm.field),fieldEnergy(prep.field));
-      const j=R(branch.term.changeThirds);
-      const local=div(mul(j,add(incoming,div(j,R(2)))),R(9));
-      need(same(local,delta),'The seam work differs from the independently summed field budgets.');
-      return delta;
+      const group=results.filter(b=>b.term.left===upper);
+      const deltas=group.map(branch=>{
+        const delta=sub(fieldEnergy(branch.arm.field),fieldEnergy(prep.field));
+        const j=R(branch.term.changeThirds);
+        const local=div(mul(j,add(incoming,div(j,R(2)))),R(9));
+        need(same(local,delta),'The seam work differs from the independently summed field budgets.');
+        return delta;
+      });
+      need(deltas.length>0&&deltas.every(d=>same(d,deltas[0])),'The field change differs across the collar readings.');
+      return {delta:deltas[0],p:group.reduce((p,b)=>add(p,b.p),ZERO)};
     };
-    return {clear:compare(UPPER),stay:compare(LOWER)};
-  });
+    const clear=compare(UPPER),stay=compare(LOWER);
+    const mean=add(mul(clear.delta,clear.p),mul(stay.delta,stay.p));
+    return {clear:clear.delta,stay:stay.delta,mean,opening:fieldEnergy(prep.field),matter};
+  };
+  const work=[-1,0,1].map(circulationTrial),wide=[-5,5].map(circulationTrial);
+  need(same(wide[0].opening,wide[1].opening),'The two held circulations have unequal opening energy.');
+  need([...work,...wide].every(x=>x.matter===work[0].matter),'The sharp material or collar distributions differ.');
   return [
     {title:'Prepare a conjugate pair',activeOffsets:[DONOR,TARGET],
       description:'The reference holds an upper single at the donor and a lower single at the target. Replacing them by a double and a vacancy makes the donor read −e and the target +e relative to that reference. Their settled field on a patch of 12 gateways with a grounded rim is prepared.',
@@ -703,6 +713,11 @@ function row8(kernel,{camera}){
         ['Clearing outcome, field change for the three inputs',work.map(x=>frac(x.clear)).join(' · ')+' field units'],
         ['Persisting outcome, same inputs',work.map(x=>frac(x.stay)).join(' · ')+' field units'],
         ['Held changes minus zero-circulation prediction',[work[0],work[2]].map(x=>frac(sub(x.clear,work[1].clear))).join(' · ')+' field units']]},
+    {title:'Can a finite work store pay the difference?',activeOffsets:FACE,
+      description:'Repeat with opposite five-unit circulations of equal opening energy. Include all four strict branches on each copy, with their kernel probabilities. The material readings agree across the two ensembles. A separate store starting at the same reading and confined to a four-field-unit span can change their mean final readings by at most four. The example tests an isolated store on that stated scale.',
+      rows:[['Mean field change, negative · positive input',wide.map(x=>frac(x.mean)).join(' · ')+' field units'],
+        ['Minimum required span of a single compensating store',frac(sub(wide[1].mean,wide[0].mean))+' field units'],
+        ['Available span in the comparison','4 field units']]},
     {title:'What the row still needs',activeOffsets:[DONOR,TARGET],
       description:'One energy ledger that weighs the pair’s rest energy and the outgoing field on a common calibration, identified species, and photon counts with the positronium channels.',
       rows:[['Common matter–field energy calibration','Open'],['Photon count','Unmeasured']]},

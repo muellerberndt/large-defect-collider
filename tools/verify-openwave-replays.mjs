@@ -80,6 +80,8 @@ const pins=[
   [8,'Reverse the incoming circulation','Material contact loss, clearing · persisting','32.0 · 32.0 exchange units'],
   [8,'Reverse the incoming circulation','Clearing outcome, field change for the three inputs','−2/3 · 1/3 · 4/3 field units'],
   [8,'Reverse the incoming circulation','Persisting outcome, same inputs','0 · 0 · 0 field units'],
+  [8,'Can a finite work store pay the difference?','Mean field change, negative · positive input','−7/3 · 8/3 field units'],
+  [8,'Can a finite work store pay the difference?','Minimum required span of a single compensating store','5 field units'],
   [10,'Carry the neutral away','Seam changes along the route','0 at every step'],
   [10,'Carry the neutral away','Probability of the starting label','1 at every distance'],
   [10,'Count the neutral labels','Occupied neutral levels in the alphabet','1 (upper weak single)'],
