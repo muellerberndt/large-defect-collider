@@ -182,11 +182,11 @@ with sync_playwright() as p:
             failures += [f"earlier link {ident}: {x}" for x in problems]
             page.close()
         page, problems = fresh()
-        page.goto(base + "?experiment=row-14", wait_until="load", timeout=60000)
+        page.goto(base + "?experiment=row-99", wait_until="load", timeout=60000)
         page.wait_for_timeout(1500)
-        if "Row 14 has no replay" not in page.evaluate("document.getElementById('now').textContent"): problems.append("no notice for a row without a replay")
+        if "Unknown experiment" not in page.evaluate("document.getElementById('now').textContent"): problems.append("no notice for an unknown experiment")
         checked += 1
-        failures += [f"row notice: {x}" for x in problems]
+        failures += [f"unknown experiment: {x}" for x in problems]
         page.close()
     browser.close()
 server.shutdown()

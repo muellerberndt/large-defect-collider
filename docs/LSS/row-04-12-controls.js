@@ -9,7 +9,7 @@ const charge = [0,1,1,1,0,-3,-3];
 const upper = 4, lower = 5, double = 6;
 const percent = value => (100*value)+'%';
 
-function birthSigns(kernel, left, right, mode) {
+export function birthSigns(kernel, left, right, mode) {
   // The detector compares |upper,lower,flux_U> with |lower,upper,flux_D>.
   // Sharing the collar record is required for interference in every arm.
   const groups = new Map();

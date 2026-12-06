@@ -609,12 +609,14 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
     if(selectedTrack===track)return;
     selectedTrack=track;lastFrame=null;draw(scene,progress);onTrack?.(track);
   }
-  function focusOffsets(offsets){
-    const cells=rawContext?.cells??scene.cells;
-    const selected=cells.filter(c=>offsets.includes(c.offset));
+  // Centre the view on some owners. With fit, zoom out until all of them are in view.
+  function focusOffsets(offsets,{fit=false}={}){
+    const cells=rawContext?.cells??scene.cells,wanted=new Set(offsets);
+    const selected=cells.filter(c=>wanted.has(c.offset));
     if(!selected.length)return false;
     const midpoint=[0,1].map(axis=>selected.reduce((sum,c)=>sum+c.tangent[axis],0)/selected.length);
-    const previous=zoom;zoom=1;render=null;
+    const spread=fit&&mesh?Math.max(...selected.map(c=>Math.hypot(c.tangent[0]-midpoint[0],c.tangent[1]-midpoint[1])))+2*mesh.radius:0;
+    const previous=zoom;zoom=spread?clamp(mesh.extent/spread,.022,1):1;render=null;
     keepAnchor(midpoint,{x:canvas.clientWidth*.5,y:canvas.clientHeight*.5});
     repaint();
     if(previous!==zoom)onZoom?.(zoom);

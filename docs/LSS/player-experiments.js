@@ -1,14 +1,16 @@
 import {row9Followup,row30Followup} from './row-wave-followup.js';
+import {openWaveReplays} from './openwave-replays.js';
 const records='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/';
+// The OpenWave rows in row order, then the other experiments.
 export const experiments=[
-  {id:'row-9',label:'Row 9 · Follow the daughter in the Level 202 archive',title:'Follow the daughter in the Level 202 archive',
-   group:'Experiments',category:'Decay records',board:'L202',cut:'row9',archive:true,record:'row_09/README.md',followup:row9Followup,
+  {id:'row-9',row:9,title:'Row 9 · Follow the daughter in the Level 202 archive',
+   group:'OpenWave rows',category:'Decay records',board:'L202',cut:'row9',archive:true,record:'row_09/README.md',followup:row9Followup,
    notes:'journal.html#row-9-daughter-chamber',
    summary:'Read the original birth, the receiver load and the order of contacts, and compare the named event with the other complete births in the cut. The later stages test a matched receiver with a probe, weigh the formation, check the energy detector on known preparations and read the larger run.',
    scope:'The archived signed charge and load identify the products. Assigning an energy to the neutral product requires an independent energy reading.',
    load:async()=>(await import('./row-09-shard.js')).runRow9Shard},
-  {id:'row-30',label:'Row 30 · Test the matter-wave preparation at birth',title:'Test the matter-wave preparation at birth',
-   group:'Experiments',category:'Matter-wave preparation',board:'L202',cut:'face',archive:true,record:'row_30/README.md',followup:row30Followup,
+  {id:'row-30',row:30,title:'Row 30 · Test the matter-wave preparation at birth',
+   group:'OpenWave rows',category:'Matter-wave preparation',board:'L202',cut:'face',archive:true,record:'row_30/README.md',followup:row30Followup,
    notes:'journal.html#row-30-collective-response',
    summary:'Follow the two births on the archived face and test whether their material records preserve the dimer orientation used in the dispersion proof. The later stages test an active face, booked exchanges, a driven guide, ordinary repairs and a distant probe.',
    scope:'The sharp archive records establish which loads survived repair. Fresh comparisons test the same detector on known preparations.',
@@ -20,12 +22,14 @@ export const experiments=[
    scope:'The engine compares material and flux on a registered native face. No distance or flight time is assigned to a step.',
    load:async()=>(await import('./field-tag-experiment.js')).runFieldTag},
 ].map(e=>({...e,receiptURL:records+e.record}));
+experiments.push(...openWaveReplays.map(e=>({...e,receiptURL:e.notes,journal:'openwave-row-replays'})));
+experiments.sort((a,b)=>(a.row??99)-(b.row??99));
 // The player lists experiments that were replayed on the substrate. A table of readings copied from a research
 // receipt is no replay and has no substrate view, so the row records of ./openwave-row-evidence.js are not listed.
 
 export async function runExperiment(spec,kernel,options) {
   const run=await spec.load();
-  if(!spec.archive)return run(kernel);
+  if(!spec.archive&&!spec.camera)return run(kernel);
   const camera=options.camera??await (await import('./player-camera.js')).loadCamera(spec.cut,options);
   const stages=run(kernel,{camera});
   return spec.followup?[...stages,...await spec.followup(options)]:stages;
@@ -73,7 +77,7 @@ export const setups=[
 ];
 
 // The order of the groups in the finder and in the index under the player.
-export const groups=['Settled records','Experiments','Detector','Causal set'];
+export const groups=['Settled records','OpenWave rows','Experiments','Detector','Causal set'];
 // Every entry above plays in the player. These earlier entries opened separate pages. Their links still resolve.
 export const pages={'observer-volume':'./?setup=observer-journal','complete-spheres':'spheres.html','electric-instruments':'instruments.html',
   'work-meter':'instruments.html#work-meter','native-slices':'slices.html','ensembles':'ensembles.html','propagation':'propagation.html'};

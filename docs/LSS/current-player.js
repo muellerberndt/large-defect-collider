@@ -78,7 +78,7 @@ terms();
 
 const experiments=new Map(playerExperiments.map(e=>[e.id,e]));
 const experimentSelect=byId('experiment');
-for(const [id,experiment] of experiments)experimentSelect.append(option(id,experiment.label));
+for(const [id,experiment] of experiments)experimentSelect.append(option(id,experiment.label??experiment.title));
 const play=byId('stage-play');
 let stages=[],step=0,timer=null,loadNumber=0;
 

@@ -11,7 +11,8 @@ The player puts a rotatable cut of the native repair network next to the selecte
 | Group | Replays |
 | --- | --- |
 | Settled records | The first records that reach observer 0 on Level 202, its certified journal through version 3,000, and the reciprocal repairs of the gateways in the cut. |
-| Experiments | The daughter of a birth in the Level 202 archive, the matter-wave preparation at a birth, and the electric field tag for a vacant, a neutral and a charged target on fresh preparations. |
+| OpenWave rows | One replay for each of the 31 OpenWave rows. Row 9 follows the daughter of a birth in the Level 202 archive and row 30 tests the matter-wave preparation at a birth. The other rows prepare named owners of the face cut or of the complete Level 2 sphere, run the native terms of the kernel and the face step of a field chart, and list what the observers read, with a control and what the row still needs. |
+| Experiments | The electric field tag for a vacant, a neutral and a charged target on fresh preparations. |
 | Detector | The two-path position readout: prepare two modes, read a fresh local pointer and share its bit. |
 | Causal set | The order of an observer’s records: growth by version, two readings of one journal, the joined histories of two observers, a whole settled Level 2 sphere, and saved exact flat charts of 19, 58, 78 and 98 records. |
 

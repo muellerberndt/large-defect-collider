@@ -100,7 +100,14 @@ function paint(){
     if(wide&&wide.cells.length>screen.cells.length)screenView.setContext(wide);
     drawnScreen=screen;
   }else if(!current?.evidence)screenView.draw(screen,progress);
-  if(current?.archive&&f!==framedStage){
+  if(current?.camera&&f!==framedStage){
+    // A row replay frames every lit owner when some of them lie outside the close-up of the cut.
+    framedStage=f;
+    const offsets=f.activeOffsets??[],inside=new Set(screen.cells.map(c=>c.offset));
+    const outside=offsets.some(o=>!inside.has(o)),target=outside?offsets.join(','):screen.center;
+    if(framedCenter!==target&&(outside||framedCenter!=null))screenView.focusOffsets(outside?offsets:[screen.center],{fit:outside});
+    framedCenter=target;
+  }else if(current?.archive&&f!==framedStage){
     framedStage=f;
     const offsets=f.activeOffsets??[];
     const first=offsets[0];
@@ -218,7 +225,7 @@ function studyFrames(e,stages){
   const birth=[1597173463,1597173462],receiver=[1597173419,1597173417];
   return stages.map((s,index)=>{
     // A stage that reads another cut says so on the screen pane, which keeps the cut of the entry.
-    if(e.archive||e.evidence)return {label:s.title,reading:(s.offCut?'Read in another cut, outside this view · ':'')+s.rows[0].join(' · '),activeOffsets:s.activeOffsets??[],events:s.events??[],...(s.observerTags?{observerTags:s.observerTags}:{})};
+    if(e.archive||e.evidence||e.camera)return {label:s.title,reading:(s.offCut?'Read in another cut, outside this view · ':'')+s.rows[0].join(' · '),activeOffsets:s.activeOffsets??[],events:s.events??[],...(s.observerTags?{observerTags:s.observerTags}:{})};
     const holders=index===0?[...birth,...receiver]:receiver;
     return {label:s.title,reading:s.rows[0].join(' · '),
       activeOffsets:holders,events:[],observerTags:holders.length===2?holders.map((offset,i)=>({offset,key:i?'B':'A',label:i?'R₂':'R₁',role:'receiver'})):[]};
@@ -238,11 +245,8 @@ async function open(e){
   for(const card of by('experiment-index').querySelectorAll('a[data-id]'))card.toggleAttribute('aria-current',card.dataset.id===e?.id);
   document.querySelector('.views').toggleAttribute('data-record-only',!!e?.evidence);
   if(!e){
-    // An OpenWave row without a replay: say so and point to its research page.
-    const row=/^row-(\d{1,2})$/.exec(new URLSearchParams(location.search).get('experiment')??'')?.[1];
-    by('now').textContent=row?'Row '+row+' has no replay in the collider':'Unknown experiment';
-    by('status').textContent=row?'The player lists experiments that were replayed on the substrate. The research record of this row is on the experiment atlas.':'Use the finder to open an experiment or setup.';
-    if(row){by('notes').href='https://floatingpragma.ai/experiments/reciprocal-seam-row-'+row+'.html';by('notes').hidden=false;}
+    by('now').textContent='Unknown experiment';
+    by('status').textContent='Use the finder to open an experiment or setup.';
     return;
   }
   if(e.href){location.replace(uri(e));return;}
@@ -305,11 +309,14 @@ async function open(e){
       const dest=element('a','Inspect native record');dest.href=localLink('native-inspection.html',Object.fromEntries(query));by('related-replays').append(dest);
     }else{
       const stages=await runExperiment(e,await loadKernel(),{...opts,camera:all});if(signal.aborted)return;
-      const sd={journal:e.id,status:e.evidence?'Observer measurement record':e.archive?'Level 202 archive and detector controls':'Electric seam replay',scope:e.scope,receiptURL:e.receiptURL,
+      const sd={journal:e.journal??/^journal\.html#(.+)$/.exec(e.notes??'')?.[1]??e.id,status:e.evidence?'Observer measurement record':e.archive?'Level 202 archive and detector controls':e.openwave?'Native terms and field chart on a registered cut':'Electric seam replay',scope:e.scope,receiptURL:e.receiptURL,
         frames:stages.map(s=>({title:s.title,caption:s.description,phase:e.category,rows:s.rows.map(([label,value])=>({label,value}))}))};
       study=sd;studyView.start(sd);by('state-unavailable').hidden=true;
       s.frames=studyFrames(e,stages);s.kind='instrument';
-      for(const related of experiments.filter(other=>other!==e&&!other.evidence&&!e.evidence))addRelated(related);
+      // An OpenWave row links the rows before and after it. Any other experiment links the experiments outside the rows.
+      const rows=experiments.filter(other=>other.row!=null);
+      const near=e.row!=null?[rows.findLast(other=>other.row<e.row),rows.find(other=>other.row>e.row)].filter(Boolean):experiments.filter(other=>other!==e&&other.row==null);
+      for(const related of near)addRelated(related);
     }
     screen=s;volume=v;wide=all;by('screen').style.visibility='visible';by('volume').style.visibility='visible';
     paneMeta();by('volume-empty').hidden=v.label!=='No volume reading';
@@ -318,7 +325,10 @@ async function open(e){
     for(const id of ['zoom-reset','zoom-in','zoom-out'])by(id).disabled=!!e.evidence;
     duration=Math.min(60000,Math.max(9500,s.frames.length*900));
     paint();
-    if(!e.evidence){screenView.resetCamera();if(Number.isFinite(wantedZoom)&&wantedZoom>0)screenView.setZoom(wantedZoom);cameraChanged(screenView.getZoom());}paint();
+    if(!e.evidence){screenView.resetCamera();if(Number.isFinite(wantedZoom)&&wantedZoom>0)screenView.setZoom(wantedZoom);cameraChanged(screenView.getZoom());}
+    // The reset above undoes the framing of the first stage of a row replay, so it is framed again.
+    if(e.camera&&!query.has('zoom'))framedStage=framedCenter=null;
+    paint();
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&s.frames.length>1&&e.id!==pointerId)start();
   }catch(error){
     if(signal.aborted)return;by('status').textContent=error.message+' ';
