@@ -15,6 +15,7 @@
 // potential: the grounded rim supplies the compensating charge of a patch. The settled field of a set of charges
 // is the curl-free field with that rim, found by solving the patch's Poisson equation.
 import {ElectricField,materialTerms,rational,showFraction} from './electric-field.js';
+import {profileStage,mixedPairStage,collarStage} from './tagged-profile-replays.js';
 import {birthSigns} from './row-04-12-controls.js';
 
 const VAC=0,RED=1,GREEN=2,BLUE=3,UPPER=4,LOWER=5,DOUBLE=6;
@@ -867,8 +868,9 @@ function row14(kernel,{camera}){
     {title:'Read the charge profile of the neutral group',activeOffsets:[DONOR],
       description:'The cut around the central owner reads a positive third when a colour sits there and −e when the −e single does. The sign of the core is set by where the preparation puts the stocks.',
       rows:[['Centre cut, colour at the centre',fixed(outer.enclosed([DONOR])/3,6)+' e'],['Centre cut, −e single at the centre',fixed(inner.enclosed([DONOR])/3,6)+' e']]},
+    profileStage(kernel),
     {title:'What the ordering needs',activeOffsets:TRIO,
-      description:'Identified proton and neutron, a rest energy relative to vacancy for unequal inventories, and a ruler with a centre fixed beforehand for the core and shell.',
+      description:'The tagged neutral candidate has a reproducible signed profile in surveyed port ranges. Identified physical nucleons, the rest-energy ordering and a physical length calibration remain open.',
       rows:[['Mass ordering','Unmeasured'],['Charge profile of an identified neutron','Unmeasured']]},
   ];
 }
@@ -901,6 +903,7 @@ function row16(kernel,{camera}){
     {title:'Cancel the common offset',activeOffsets:[...TRIO,...neutralNear.map(([a])=>a)],
       description:'The pair and its separated parts hold the same seven stocks, so an energy per stock cancels from the difference. The difference is the same for every offset.',
       rows:[['Pair minus parts, ε = 0',fixed(bind(0),4)],['Pair minus parts, ε = 5',fixed(bind(5),4)]]},
+    mixedPairStage(kernel,contactMean),
     {title:'What a deuteron needs',activeOffsets:TRIO,
       description:'An identified proton and neutron, a bound compound below its separated threshold on a calibrated meter, and a quadrupole reading with independently oriented probes. None of these is read here.',
       rows:[['Identified proton–neutron pair','Open'],['Quadrupole moment','Unmeasured']]},
@@ -1139,6 +1142,7 @@ function row23(kernel,{camera}){
     {title:'Control: add a charge at 7 gateways',activeOffsets:[DONOR,ring],
       description:'A +e charge at 7 gateways. Cuts that enclose it read zero, smaller cuts still read −e. The reading changes only with the enclosed charge.',
       rows:[4,6,8,10].map(r=>['Cut of radius '+r,fixed(screened.enclosed(ball(chart,r))/3,6)+' e'])},
+    collarStage(),
     {title:'What a running coupling needs',activeOffsets:[DONOR],
       description:'The strength of one interaction read with calibrated probes at two scales. A cut reading of charge is scale-independent and is no such probe.',
       rows:[['Calibrated probes at two scales','Open']]},

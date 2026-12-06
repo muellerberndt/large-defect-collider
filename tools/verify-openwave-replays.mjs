@@ -26,7 +26,7 @@ for(const e of openWaveReplays){
   assert.ok(stages.length>=3,e.id+' has too few stages');
   for(const s of stages){
     assert.ok(s.title&&s.description&&s.rows.length,e.id+' has an incomplete stage');
-    assert.ok(s.activeOffsets.length&&s.activeOffsets.every(a=>held.has(a)),e.id+' lights an owner outside its camera: '+s.title);
+    assert.ok(s.offCut?s.activeOffsets.length===0:s.activeOffsets.length&&s.activeOffsets.every(a=>held.has(a)),e.id+' lights an owner outside its camera: '+s.title);
     for(const [label,value] of s.rows){
       assert.equal(typeof value,'string',e.id+' '+label);
       // No gap, and a negative number carries the typographic minus.
@@ -40,6 +40,17 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [14,'Survey the bound neutral candidate','Load-preserving charge placements, negative · positive moment','14 · 14'],
+  [23,'Read three colour sectors on the complete sphere','Recovered planted adjacent-gap ratio','0.5'],
+  [14,'Survey the bound neutral candidate','Home shells, load centre (thirds of e)','1 · −1 · 0 · 0'],
+  [14,'Survey the bound neutral candidate','Home shells, contact-energy centre (thirds of e)','0 · 2 · −3 · 1'],
+  [14,'Survey the bound neutral candidate','Signed second moment at receiver, load · contact','−1/3 · −1/3 e × range²'],
+  [16,'Compare mixed and like tagged pairs','Charged pair · mixed pair · neutral pair','815/144 · 931/144 · 133/18'],
+  [16,'Compare mixed and like tagged pairs','Twice mixed minus both like pairs','−17/144'],
+  [16,'Compare mixed and like tagged pairs','All-red mixed control','943/144'],
+  [23,'Read three colour sectors on the complete sphere','Accepted collars, 7 · 12 · 19 owners','82 · 55 · 12'],
+  [23,'Read three colour sectors on the complete sphere','Common-parameter test, one octet weight','Fail · Fail · Fail'],
+  [23,'Read three colour sectors on the complete sphere','Same three colours, 7–12 · 7–19 owners','4 · 0'],
   [1,'Read both cuts after the birth','Donor / target cuts 0 e / −1 e','probability 1/2'],
   [1,'Read both cuts after the birth','Donor / target cuts −1 e / 0 e','probability 1/2'],
   [1,'Read both cuts after the birth','Branches with a fractional cut reading','0 of 4'],
