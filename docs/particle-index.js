@@ -2,7 +2,7 @@ import {mountHeader} from './LSS/player-shell.js';
 import {discoveryRun, defaultCut} from './LSS/discovery-source.js';
 
 mountHeader('Particles');
-for (const link of document.querySelectorAll('tbody a')) {
+for (const link of document.querySelectorAll('tbody a[href^="particles-"]')) {
   const target = new URL(link.href);
   target.search = location.search;
   link.href = target.href;
