@@ -96,7 +96,7 @@ export function fourCausalPasts(camera) {
   }
   const controls=[0n,1n,2n].map(vacuumClocks);
   return [{title:'Fit one smooth geometry to four complete pasts',activeOffsets:tips,
-    description:'Observer 0 and three neighbours compare the parents of every shared record through their own eighth version. A smooth model with three spatial directions can place rooms at the records and join them with short passages. The shortest-route bounds reproduce which records could have influenced each other. The same construction also works with two spatial directions. Its chart clock is an assigned coordinate.',
+    description:'Observer 0 and three neighbours compare the parents of every shared record through their own eighth version. A smooth model with three spatial directions can place rooms at the records and join them with short passages. The shortest-route bounds reproduce which recorded updates have a chain of credited reports between them. The same construction also works with two spatial directions. Its chart clock is an assigned coordinate.',
     rows:[
       ['Events in the four pasts',views.map(v=>v.size).join(' / ')],
       ['Events in the union / in all four',events.length+' / '+common],
