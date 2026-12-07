@@ -4,6 +4,8 @@ Use [AGENTS.md](AGENTS.md) for research rules, [README.md](README.md#run-locally
 
 [Experiments 26–28](docs/journal.html#source-optics-two-clocks) compare two charged launches with a withheld neutral release, near and far return directions, and the clock carried by a reflector. The four-observer replay also offers a matched pulse-spacing test in three vacuum geometries. Run `node tools/verify-openwave-replays.mjs` for the recorded comparisons.
 
+[Experiments 26–28](docs/journal.html#source-energy-private-signals) now let you assign a shared contact’s energy, distinguish two incoming signals by their local port readings, and decode two writers without a launch clock. Row 28 also replays a directional acceleration test with published galaxy data. Run `node tools/verify-openwave-replays.mjs` to check the readings.
+
 ## Read a result by its source
 
 | Source | What it establishes |

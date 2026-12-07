@@ -29,8 +29,12 @@ import {sourceShellClocks} from './source-shell-clocks.js';
 import {dimerRanging,dimerSharedRecord} from './dimer-ranging.js';
 import {sevenEchoes,calibratedExpansion,freeRadarForecast,twoClockRadar,deSitterClockControls} from './consensus-ranges.js';
 import {guardedPassage} from './guarded-passage.js';
+import {baoAcceleration,baoClockScale} from './bao-acceleration.js';
+import {materialBalance} from './material-balance.js';
+import {centralCapacity} from './central-capacity.js';
 import {centralRelease} from './central-release.js';
 import {chargedGuide} from './charged-guide.js';
+import {localizedPaths} from './localized-paths.js';
 import {sourceOpticalTriangle} from './source-optical-triangle.js';
 import {sourceFront,firstNullAlternative} from './source-front.js';
 import {birthSigns} from './row-04-12-controls.js';
@@ -1248,6 +1252,7 @@ function row26(kernel,{camera}){
     dimerOrder(kernel,camera),
     freeDimerProbe(kernel,camera),
     chargedGuide(kernel,camera),
+    materialBalance(kernel),
     centralRelease(kernel),
     remoteReservoirClock(kernel,camera),
     fourSourceClocks(),
@@ -1287,6 +1292,7 @@ function row27(kernel,{camera}){
     guardedPassage(kernel),
     sourceFront(kernel),
     firstNullAlternative(),
+    localizedPaths(kernel),
     sourceOpticalTriangle(kernel),
     dropEchoStage(),
     {title:'What gravitational time dilation needs',activeOffsets:stations,
@@ -1315,6 +1321,9 @@ function row28(kernel,{camera}){
     freeRadarForecast(),
     twoClockRadar(),
     deSitterClockControls(),
+    centralCapacity(),
+    baoAcceleration(),
+    baoClockScale(),
     {title:'Apply the conditional Level 202 area theorem',activeOffsets:[0],
       description:'Level 202 has 20 · 4^202 owners. If the full screen at the declared cell area of '+cellArea+' Planck areas is the horizon of the same late observers on the 3+1-dimensional de Sitter branch, the de Sitter relation Λ = 12π/A gives the value below. That identification is the open premise.',
       rows:[['Owners at Level 202',sci(cells,2)],['Λ on the horizon identification',sci(lambda,2)+' m⁻²'],['Horizon identification','Open'],['Held test on the vacuum branch','Compare a separately surveyed round area with the clock ratio at that shell. A resolved mismatch falsifies this attachment.']]},

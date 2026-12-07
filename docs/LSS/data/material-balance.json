@@ -1,0 +1,276 @@
+{
+  "receiptSha256": "45fa6a00eea663829c3847b9794d822e0b82808bd8ec8774e421d174b46fca60",
+  "shots": 4294967296,
+  "panels": {
+    "level2": {
+      "generators": {
+        "intact": [
+          [
+            -48,
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            -16,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -1,
+            0
+          ]
+        ],
+        "left": [
+          [
+            -48,
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            -16,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            -32,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "counts": {
+        "intact": {
+          "upper": {
+            "source_left": 2142354323,
+            "source_even": 9880530,
+            "guide_inner": 22343333,
+            "guide_even": 1956452300,
+            "different_contact_stocks": 2164451090
+          },
+          "lower": {
+            "source_left": 2151388763,
+            "source_even": 4280372870,
+            "guide_inner": 32543398,
+            "guide_even": 1894207349,
+            "different_contact_stocks": 2182996461
+          }
+        },
+        "contact_off": {
+          "upper": {
+            "source_left": 1716734412,
+            "source_even": 3446041785,
+            "guide_inner": 9705954,
+            "guide_even": 1992298058,
+            "different_contact_stocks": 1718715213
+          },
+          "lower": {
+            "source_left": 2578253364,
+            "source_even": 848954560,
+            "guide_inner": 9697146,
+            "guide_even": 1992340455,
+            "different_contact_stocks": 2576250854
+          }
+        }
+      }
+    },
+    "level202-r3000": {
+      "generators": {
+        "intact": [
+          [
+            -32,
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -1,
+            0
+          ]
+        ],
+        "left": [
+          [
+            -32,
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            -16,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            -16,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "counts": {
+        "intact": {
+          "upper": {
+            "source_left": 2146234092,
+            "source_even": 51589082,
+            "guide_inner": 144095029,
+            "guide_even": 1993758058,
+            "different_contact_stocks": 2277525982
+          },
+          "lower": {
+            "source_left": 2144937401,
+            "source_even": 4241746916,
+            "guide_inner": 126989870,
+            "guide_even": 2144412171,
+            "different_contact_stocks": 2264965178
+          }
+        },
+        "contact_off": {
+          "upper": {
+            "source_left": 1716713450,
+            "source_even": 3446074446,
+            "guide_inner": 53838682,
+            "guide_even": 1716772799,
+            "different_contact_stocks": 1727514406
+          },
+          "lower": {
+            "source_left": 2578243143,
+            "source_even": 848905611,
+            "guide_inner": 53851156,
+            "guide_even": 1716780847,
+            "different_contact_stocks": 2567448369
+          }
+        }
+      }
+    },
+    "level202-r7904": {
+      "generators": {
+        "intact": [
+          [
+            -32,
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -1,
+            0
+          ]
+        ],
+        "left": [
+          [
+            -32,
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            -16,
+            0,
+            -1
+          ],
+          [
+            -1,
+            0,
+            -16,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "counts": {
+        "intact": {
+          "upper": {
+            "source_left": 2146187678,
+            "source_even": 51573044,
+            "guide_inner": 144059344,
+            "guide_even": 1993819935,
+            "different_contact_stocks": 2277477571
+          },
+          "lower": {
+            "source_left": 2144914525,
+            "source_even": 4241746706,
+            "guide_inner": 126988814,
+            "guide_even": 2144420425,
+            "different_contact_stocks": 2264955192
+          }
+        },
+        "contact_off": {
+          "upper": {
+            "source_left": 1716748626,
+            "source_even": 3446056489,
+            "guide_inner": 53849413,
+            "guide_even": 1716767502,
+            "different_contact_stocks": 1727572284
+          },
+          "lower": {
+            "source_left": 2578238576,
+            "source_even": 848870327,
+            "guide_inner": 53836941,
+            "guide_even": 1716740908,
+            "different_contact_stocks": 2567429741
+          }
+        }
+      }
+    }
+  }
+}
