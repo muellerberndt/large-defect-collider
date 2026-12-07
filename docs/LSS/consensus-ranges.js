@@ -70,7 +70,7 @@ function measuredEchoes(name) {
   if (!(lower<=upper && minScale>maxScale && Math.abs(maxScale-panel.maximum_scale_ratio_on_expanding_vacuum_clock_arm)<1e-10)) {
     throw Error('The registered constant-density comparison changed');
   }
-  return {first,last,minScale,maxScale,firstExact,lastExact,exactScale};
+  return {first,last,minScale,maxScale,firstExact,lastExact,exactScale,intervals};
 }
 
 export function sevenEchoes() {
@@ -100,4 +100,46 @@ export function calibratedExpansion() {
     rows:[['Third echo, freely comoving / held',[free[2],fixed].map(x=>x.toFixed(6)).join(' / ')],
           ['Flat receding reflector, third echo forecast',affine.toFixed(6)],
           ['Curvature of three log delays, exponentiated',(free[2]*free[0]/free[1]**2).toFixed(6)]]};
+}
+
+export function freeRadarForecast() {
+  const panels = ['level13','level202-r3000'].map(name => {
+    // These are central hand measurements on the double-duty arm. Express
+    // both panels in units of the single-duty phase before comparing rates.
+    const echoes = measuredEchoes(name).intervals.map(([s,r]) => [s/2,r/2]);
+    const [first,middle,last] = [echoes[0],echoes[3],echoes[6]];
+    const h = 0.01;
+    const [[z1,w1],[z2,w2]] = [first,middle].map(([s,r]) => [Math.exp(h*s),Math.exp(h*r)]);
+    const slope = ((w2-z2)-(w1-z1))/(z2*w2-z1*w1);
+    const intercept = w1-z1-slope*z1*w1;
+    const z3 = Math.exp(h*last[0]);
+    const forecast = Math.log((z3+intercept)/(z3*(1-slope*z3)))/h;
+    const duration = last[1]-last[0];
+    const error = 0.008273/2;
+    const midpoints = [first,middle,last].map(([s,r]) => (s+r)/2);
+    const gap = Math.min(midpoints[1]-midpoints[0],midpoints[2]-midpoints[1])-2*error;
+    const middleLow = (middle[1]-middle[0])/2-error;
+    const endHigh = Math.max(first[1]-first[0],last[1]-last[0])/2+error;
+    const excess = endHigh-middleLow;
+    function excludesTail(rate) {
+      return Math.cosh(rate*gap)*Math.exp(-rate*excess)>endHigh/middleLow &&
+        gap*Math.tanh(rate*gap)>excess;
+    }
+    let lo=0, hi=10000;
+    if (!(gap>0 && excess>0 && middleLow>0 && excludesTail(hi/100000))) throw Error('Unresolved free-target clock windows');
+    while (hi-lo>1) {
+      const mid=Math.floor((lo+hi)/2);
+      if (excludesTail(mid/100000)) hi=mid;
+      else lo=mid;
+    }
+    return {forecast,duration,threshold:hi/100000};
+  });
+  return {title:'Forecast the seventh return without a comoving assumption',offCut:true,activeOffsets:[],
+    description:'Use the first and fourth tagged round trips to fix the radial trajectory for an independently supplied curvature rate. Forecast the seventh return from its launch for a target on the same side. The exclusion thresholds also allow a target to cross the observer. Its initial radial velocity is unrestricted. The late comparison assumes prompt signals and a calibrated proper clock. The actual beacon acknowledges a productive contact. All seven readings also allow a constant round trip.',
+    rows:[
+      ['Trial rate per single-duty phase radian','0.01000'],
+      ['Seventh forecast from central readings, Level 13 / Level 202',panels.map(x=>x.forecast.toFixed(6)).join(' / ')],
+      ['Seventh duration recorded, Level 13 / Level 202',panels.map(x=>x.duration.toFixed(6)).join(' / ')],
+      ['Rates excluded from these thresholds upwards at 99%',panels.map(x=>x.threshold.toFixed(5)).join(' / ')],
+    ]};
 }

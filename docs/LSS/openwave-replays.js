@@ -27,8 +27,10 @@ import {causalBoost} from './causal-boost.js';
 import {fourCausalPasts} from './four-causal-pasts.js';
 import {sourceShellClocks} from './source-shell-clocks.js';
 import {dimerRanging,dimerSharedRecord} from './dimer-ranging.js';
-import {sevenEchoes,calibratedExpansion} from './consensus-ranges.js';
+import {sevenEchoes,calibratedExpansion,freeRadarForecast} from './consensus-ranges.js';
 import {guardedPassage} from './guarded-passage.js';
+import {chargedGuide} from './charged-guide.js';
+import {sourceFront,firstNullAlternative} from './source-front.js';
 import {birthSigns} from './row-04-12-controls.js';
 
 const VAC=0,RED=1,GREEN=2,BLUE=3,UPPER=4,LOWER=5,DOUBLE=6;
@@ -1243,6 +1245,7 @@ function row26(kernel,{camera}){
     dimerRanging(kernel,camera),
     dimerOrder(kernel,camera),
     freeDimerProbe(kernel,camera),
+    chargedGuide(kernel,camera),
     remoteReservoirClock(kernel,camera),
     fourSourceClocks(),
     balancedClockWeights(),
@@ -1279,6 +1282,8 @@ function row27(kernel,{camera}){
       description:'Closing one enrolled gateway on the route from the second origin delays its record. The first station’s count changes, so the counts register a change of the route.',
       rows:stations.map((s,i)=>['Station '+s+', before · after',before[i]+' · '+after[i]])},
     guardedPassage(kernel),
+    sourceFront(kernel),
+    firstNullAlternative(),
     dropEchoStage(),
     {title:'What gravitational time dilation needs',activeOffsets:stations,
       description:'Clock ratios, a Shapiro delay or a bent bearing that change with a source, read on calibrated clocks of named observers. These version counts do not respond to a source.',
@@ -1303,6 +1308,7 @@ function row28(kernel,{camera}){
     dimerSharedRecord(kernel,camera),
     sevenEchoes(),
     calibratedExpansion(),
+    freeRadarForecast(),
     {title:'Apply the conditional Level 202 area theorem',activeOffsets:[0],
       description:'Level 202 has 20 · 4^202 owners. If the full screen at the declared cell area of '+cellArea+' Planck areas is the horizon of the same late observers on the 3+1-dimensional de Sitter branch, the de Sitter relation Λ = 12π/A gives the value below. That identification is the open premise.',
       rows:[['Owners at Level 202',sci(cells,2)],['Λ on the horizon identification',sci(lambda,2)+' m⁻²'],['Horizon identification','Open'],['Held test on the vacuum branch','Compare a separately surveyed round area with the clock ratio at that shell. A resolved mismatch falsifies this attachment.']]},

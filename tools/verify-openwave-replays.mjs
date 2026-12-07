@@ -29,8 +29,8 @@ for(const e of openWaveReplays){
     assert.ok(s.offCut?s.activeOffsets.length===0:s.activeOffsets.length&&s.activeOffsets.every(a=>held.has(a)),e.id+' lights an owner outside its camera: '+s.title);
     for(const [label,value] of s.rows){
       assert.equal(typeof value,'string',e.id+' '+label);
-      // No gap, and a negative number carries the typographic minus.
-      assert.ok(!/undefined|NaN|Infinity|null|(^|[\s(·/,])-\d/.test(label+' '+value),e.id+' '+label+': '+value);
+      // Reject missing values. A label may name a null ray. Use a typographic minus.
+      assert.ok(!/undefined|NaN|Infinity|(^|[\s(·/,])-\d/.test(label+' '+value)&&!/\bnull\b/.test(value),e.id+' '+label+': '+value);
       readings.set(e.row+' · '+s.title+' · '+label,value);
     }
     assert.ok(!/(^|[\s(])-\d/.test(s.description),e.id+' writes a hyphen for a minus: '+s.title);
@@ -40,6 +40,22 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [26,'Read a moving charge beside the weighed source','Private electric step for inner charge / no charge','1/9 / 0'],
+  [26,'Read a moving charge beside the weighed source','Clock forecast at reversed windings','13.265% / 12.053%'],
+  [26,'Read a moving charge beside the weighed source','Recorded electric hits, lower source level','13.255% / 12.057%'],
+  [26,'Read a moving charge beside the weighed source','Recorded electric hits, higher source level','13.260% / 12.041%'],
+  [26,'Read a moving charge beside the weighed source','Inward current at identical endpoint records','−0.06614 / 0.06636'],
+  [27,'Follow two marked fronts to one receiver','Private first responses, both source settings','1/9 / −1/9'],
+  [27,'Follow two marked fronts to one receiver','First read of each mark','local appointments 1 / 8'],
+  [27,'Follow two marked fronts to one receiver','First mark, lower / higher threshold','1 / 2'],
+  [27,'Follow two marked fronts to one receiver','With the common face withheld','no marked response through appointment 9'],
+  [27,'Follow two marked fronts to one receiver','Received / sent interval from the local phase counts','0.994619 to 1.004342'],
+  [27,'Assign both marked receptions to first light','First null / timelike / spacelike pairs','2 / 10129 / 61500'],
+  [27,'Assign both marked receptions to first light','Predicted outer clock gain, mass length ½','515.06 to 515.98 parts per million'],
+  [27,'Assign both marked receptions to first light','Predicted outer clock gain, mass length 1','1000.04 to 1003.59 parts per million'],
+  [28,'Forecast the seventh return without a comoving assumption','Seventh forecast from central readings, Level 13 / Level 202','1.499838 / 1.495719'],
+  [28,'Forecast the seventh return without a comoving assumption','Seventh duration recorded, Level 13 / Level 202','1.447754 / 1.448378'],
+  [28,'Forecast the seventh return without a comoving assumption','Rates excluded from these thresholds upwards at 99%','0.00805 / 0.00865'],
   [21,'Test three vacuum metrics on the same histories','Ordered / incomparable pairs preserved inside all three domains','10131 / 61500'],
   [21,'Test three vacuum metrics on the same histories','Extra timelike pairs guaranteed when exterior routes open','at least 29465'],
   [21,'Test three vacuum metrics on the same histories','Inner / outer pulse spacing, mass lengths 0, ½ and 1','1 · 16891/16899 · 4221/4225'],
