@@ -4,8 +4,8 @@ import {ElectricField,materialTerms,rational,showFraction} from './electric-fiel
 const seam=(a,b)=>a<b?[a,b]:[b,a];
 const assert=(pass,message)=>{if(!pass)throw Error(message);};
 
-function apparatus(data,except) {
-  const faces=data.faces.filter(f=>f!==except);
+function apparatus(data) {
+  const faces=data.faces;
   const edges=new Map();
   for(const f of data.faces) for(let i=0;i<f.length;i++){
     const pair=seam(f[i],f[(i+1)%f.length]);
@@ -92,6 +92,16 @@ export function localizedPaths(kernel,data=archive) {
   assert(earlyWeight===2 && bright.angular==='101' && direct.angular==='110' &&
     direct.far===4 && bright.far===3 && late.far===4 && late.angular===direct.angular,
     'Material-conversion control failed.');
+  // The first three absolute F readings identify a blank reference locally.
+  // No microscopic birth label or remote source reading enters this test.
+  const blankByPrefix=new Map(data.absoluteFar.blank.map(word=>[word.slice(0,3).join(),word]));
+  assert(blankByPrefix.size===4,'Far receiver lost its local reference templates.');
+  for(const [name,hit] of [['direct',direct.far],['converted',bright.far]]){
+    for(const word of data.absoluteFar[name]){
+      const blank=blankByPrefix.get(word.slice(0,3).join());
+      assert(blank && word.findIndex((x,i)=>x!==blank[i])===hit,'Absolute local records cannot identify the arriving mark.');
+    }
+  }
   const phases=elapsed(data.clock,data.shots);
   return {title:'Time a signal that scatters at the source',offCut:true,activeOffsets:[],
     description:'Three separate Level 202 contacts compare marked signals. Injecting a compensated double opens a local conversion only beside the vacancy. The far clock and two different direction records identify the resulting advance. The source and probe interact at the booked contact. The proper metric interpretation remains open.',

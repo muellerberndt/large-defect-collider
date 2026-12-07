@@ -40,6 +40,7 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [26,'Track one material energy unit through a shared contact','Cost of switching the contact, forecast / independent reading','0.02340 / 0.02345'],
   [28,'Calibrate the vacuum rate with three galaxy clocks','Forecast using the Level 202 rate','77.70 / 91.17 / 106.12'],
   [28,'Calibrate the vacuum rate with three galaxy clocks','Vacuum rate inferred from the clock mean','63.55 km/s/Mpc'],
   [27,'Time a signal that scatters at the source','Far first mark, ordinary / converted','4 / 3 updates'],

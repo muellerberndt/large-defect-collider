@@ -40,6 +40,32 @@ function readPanel(panel, shots, error) {
   return decode(panel.counts.intact,contact);
 }
 
+// A second clock times phase changes with the facing source clamped. A fresh
+// randomized energy detector reads the switch work on four matched copies.
+function contactWork(sample) {
+  const work=sample.contact_work, n=work.shots;
+  const handAngle=counts=>Math.atan2(counts[1]/n-1/6,counts[0]/n-1/6);
+  const time=(handAngle(work.clock_counts[1])-handAngle(work.clock_counts[0]))/((5+Math.sqrt(5))/2);
+  const gain=counts=>(Math.asin(2*counts[1]/n-1)-Math.asin(2*counts[0]/n-1))/(2*time);
+  const price=gain(work.phase_counts.on)-gain(work.phase_counts.off);
+  const panel=sample.panels['level202-r3000'];
+  const faces=panel.counts.intact;
+  const predicted=price*(faces.upper.different_contact_stocks-faces.lower.different_contact_stocks)/sample.shots;
+  const m=panel.generators.left;
+  const maxEnergy=2+8+(Math.abs(m[1][1]-m[3][3])+Math.abs(m[2][2]-m[3][3]))/2;
+  const sum=values=>values.reduce((a,b)=>a+b,0);
+  function released(arm) {
+    for(const setting of [arm.on,arm.off]) {
+      need(sum(setting.analyzer_bookings)===n,'Work analyzer lost bookings.');
+    }
+    return maxEnergy*(sum(arm.on.yes)-sum(arm.off.yes))/n;
+  }
+  const measured=released(work.energy_counts.upper)-released(work.energy_counts.lower);
+  const error=4*maxEnergy*Math.sqrt(Math.log(72/.005)/(2*n));
+  need(measured>error && Math.abs(measured-predicted)<.001,'Independent clamped work did not match the forecast.');
+  return [predicted,measured].map(v=>v.toFixed(5)).join(' / ');
+}
+
 export function materialBalance(kernel, sample=packet) {
   const [exchange] = materialTerms(kernel, 'exchange', 0, 4);
   need(exchange.left===4 && exchange.right===0 && exchange.changeThirds===0, 'Wrong neutral guide exchange.');
@@ -51,6 +77,7 @@ export function materialBalance(kernel, sample=packet) {
   return {title:'Track one material energy unit through a shared contact',offCut:true,activeOffsets:[],
     description:'Release a neutral vacancy beside a pair of material sites prepared one energy unit above its reference. Two guide readings and one stock comparison across the shared contact predict how much energy the source observer still measures. Both Level 202 cuts give the guide a positive share. The small sphere shows why the choice of who counts the contact can matter.',
     rows:[
+      ['Cost of switching the contact, forecast / independent reading',contactWork(sample)],
       ['Guide energy, shared contact excluded', display(inner.guide)],
       ['Guide energy, shared contact included', display(inner.whole)],
       ['Predicted remaining source energy difference', display(inner.predicted)],
