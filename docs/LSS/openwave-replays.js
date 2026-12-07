@@ -17,7 +17,10 @@
 import {ElectricField,materialTerms,rational,showFraction} from './electric-field.js';
 import {profileStage,mixedPairStage,collarStage} from './tagged-profile-replays.js';
 import {modularGuards,shellScaling,galaxyPopulation,reservoirWork} from './modular-shells.js';
-import {fieldEnergyStage,clockMassStage,transverseClockStage,fourSourceClocks,dropEchoStage} from './gravity-records.js';
+import {fieldEnergyStage,clockMassStage,transverseClockStage,fourSourceClocks,balancedClockWeights,dropEchoStage} from './gravity-records.js';
+import {remoteReservoirClock} from './remote-reservoir-clock.js';
+import {parkedDimer} from './parked-dimer.js';
+import {guardedPassage} from './guarded-passage.js';
 import {birthSigns} from './row-04-12-controls.js';
 
 const VAC=0,RED=1,GREEN=2,BLUE=3,UPPER=4,LOWER=5,DOUBLE=6;
@@ -1225,7 +1228,10 @@ function row26(kernel,{camera}){
     clockMassStage(),
     shellScaling(),
     reservoirWork(kernel,camera),
+    parkedDimer(kernel,camera),
+    remoteReservoirClock(kernel,camera),
     fourSourceClocks(),
+    balancedClockWeights(),
     transverseClockStage(),
     {title:'What a 1/r² pull needs',activeOffsets:[0,far[0]],
       description:'OPH’s gravity theorem predicts inward motion of released probes from the entropy, area and stress of regions. Its source premise is unmeasured on Reciprocal Seam, and G must come from the model.',
@@ -1257,6 +1263,7 @@ function row27(kernel,{camera}){
     {title:'Control: insert a delay',activeOffsets:closed??[],
       description:'Closing one enrolled gateway on the route from the second origin delays its record. The first station’s count changes, so the counts register a change of the route.',
       rows:stations.map((s,i)=>['Station '+s+', before · after',before[i]+' · '+after[i]])},
+    guardedPassage(kernel),
     dropEchoStage(),
     {title:'What gravitational time dilation needs',activeOffsets:stations,
       description:'Clock ratios, a Shapiro delay or a bent bearing that change with a source, read on calibrated clocks of named observers. These version counts do not respond to a source.',

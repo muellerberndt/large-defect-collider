@@ -113,6 +113,28 @@ export function fourSourceClocks() {
           ['Fourth squared period, reversed source',wrong.toFixed(6)]]};
 }
 
+// Each row stores the four radial reception intervals and, at the common
+// finish, an oblique ray's bearing at B and its reciprocal bearing at A.
+// Source: row_26/mass_gravity/two-nulls.json. Emissions span 10^8 ticks.
+export function balancedClockWeights() {
+  const records = [
+    {gaps:[104880885,101081112,102923371,105011415], atB:0.4523787277, atA:0.9854645925},
+    {gaps:[104880884,101081112,102923372,105011415], atB:0.7492085886, atA:1.0467861833},
+  ];
+  const rows = records.map(({gaps,atB,atA},i)=>{
+    const periods = gaps.map(g=>(g/1e8)**2);
+    const q = Math.sin(atB)/(Math.sqrt(periods[0])*Math.sin(atA));
+    const [finish,one,two,three] = periods.map(x=>(x-1)/(2*(x-q)));
+    const meanA = ((finish-two)+16*(finish-three))/17;
+    const meanB = ((finish-one)+33*(finish-three))/34;
+    const show = x=>Number(x.toFixed(6)).toFixed(6).replace('-', '−');
+    return ['Arrangement '+(i+1), [q,meanA,meanB].map(show).join(' / ')];
+  });
+  return {title:'Weigh two balanced mixtures with a ray', offCut:true, activeOffsets:[],
+    description:'Two spherical controls have identical theoretical period ratios and radial fall speeds. The direction of one oblique ray distinguishes their station placements. Each line shows the radius ratio from the two bearings and the two mean mass changes divided by the inner radius. Both material mixtures have zero mean work. The second arrangement resolves a positive mass change in both.',
+    rows};
+}
+
 export function dropEchoStage() {
   // Stationary received gap, then emitted and received gaps for the moving
   // reflection. The last pair in each arm belongs to the altered-potential run.
