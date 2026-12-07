@@ -19,8 +19,44 @@ const write=(name,value)=>{const filename=names[name]??name,data=Buffer.from(JSO
 const hash=data=>createHash('sha256').update(data).digest('hex');
 const digest=url=>{const data=readFileSync(url);return {bytes:data.length,sha256:hash(data)};};
 const fileDigest=name=>digest(new URL(names[name]??name,HERE));
-// Compare retained JSON values: signed numerical zero has one JSON representation.
-const same=(left,right)=>assert.deepEqual(JSON.parse(JSON.stringify(left)),JSON.parse(JSON.stringify(right)));
+// Portable replay equality: V8/libm versions can differ in the last bit of
+// calculated readouts. Everything else, including controls, source hashes,
+// outcomes, counts, shape and record order, remains exact.
+const REPLAY_TOLERANCE=1e-12;
+const NUMERIC_READOUT=/\.(?:probability|conditionalProbability|probabilities|density|modularU|angleErrors|separations|margins|gap|eigenResidual|estimate|gainEstimate|gainInterval|phaseRadius|observedNorm|complexErrorRadius|parameterProbabilityBound|compilerProbabilityBound|nominal|interval|freeReturn|coupledReturn|exactCoupledReturn|recordErrorBound|initialEnergy|finalEnergy|netWork|absoluteWork|energyBefore|energyAfter|work)(?:\[\d+\])*$/;
+function same(left,right){
+  function finite(value){
+    if(typeof value==='number')assert.ok(Number.isFinite(value),'Nonfinite replay value');
+    else if(value&&typeof value==='object')for(const item of Object.values(value))finite(item);
+  }
+  finite(left);finite(right);
+  function compare(a,b,path){
+    if(typeof a==='number'&&typeof b==='number'){
+      if(NUMERIC_READOUT.test(path)||path.endsWith('.fit.phase'))
+        assert.ok(Math.abs(a-b)<=REPLAY_TOLERANCE,`${path}: ${a} differs from ${b}`);
+      else assert.equal(a,b,path);
+    }else if(Array.isArray(a)){
+      assert.ok(Array.isArray(b),path);assert.equal(a.length,b.length,path);
+      a.forEach((item,index)=>compare(item,b[index],`${path}[${index}]`));
+    }else if(a!==null&&typeof a==='object'){
+      assert.ok(b!==null&&typeof b==='object'&&!Array.isArray(b),path);
+      assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort(),path);
+      for(const key of Object.keys(a))compare(a[key],b[key],`${path}.${key}`);
+    }else assert.equal(a,b,path);
+  }
+  compare(JSON.parse(JSON.stringify(left)),JSON.parse(JSON.stringify(right)),'record');
+}
+function checkReplayComparator(){
+  same({compilerProbabilityBound:0.000015721053156067927},{compilerProbabilityBound:0.000015721053156067924});
+  assert.throws(()=>same({probability:.3},{probability:.300001}));
+  assert.throws(()=>same({count:12},{count:13}));
+  assert.throws(()=>same({count:12},{count:12+64*Number.EPSILON}));
+  assert.throws(()=>same({outcomes:[0,1]},{outcomes:[0,1+Number.EPSILON]}));
+  assert.throws(()=>same({theta:0.3},{theta:0.3+Number.EPSILON}));
+  assert.throws(()=>same({sha256:'original'},{sha256:'changed'}));
+  assert.throws(()=>same([0,1,'refused'],[0,1]));
+  assert.throws(()=>same({probability:Infinity},{probability:null}));
+}
 const near=(left,right,tolerance=2e-10)=>assert.ok(Math.abs(left-right)<=tolerance,`${left} differs from ${right}`);
 const rounded=(value,quantum)=>Math.max(0,Math.min(1,Math.round(value/quantum)*quantum));
 const interval=(center,radius)=>[Math.max(0,center-radius),Math.min(1,center+radius)];
@@ -267,7 +303,8 @@ async function main(){
   console.log(`ok  6 rounded calibration cohorts; frozen signed gains predict ${actual.summary.readouts}/${actual.summary.readouts} held-out readouts`);
   console.log(`ok  ${actual.summary.wrongSignSignedPhaseRejected} wrong-sign phase and ${actual.summary.removedCouplingRejected} removed-coupling controls rejected; opposite gains remain tied on flux return`);
   console.log(`ok  ${actual.summary.retainedOutcomeBranches+actual.summary.retainedCommonOffsetBranches} complete main/control outcomes and ${actual.summary.retainedControllerPulses} controller pulses retained`);
-  console.log('ok  shared-clock exposure decoding, source-byte custody, frozen prediction hash, exact replay and nonidentifiable common offset controls');
+  checkReplayComparator();
+  console.log('ok  shared-clock exposure decoding, exact source/hash/discrete custody, portable numeric replay (atol 1e-12) and common offset controls');
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===fileURLToPath(new URL(process.argv[1],'file://'+process.cwd()+'/'))){
   main().catch(error=>{console.error(error.stack);process.exitCode=1;});

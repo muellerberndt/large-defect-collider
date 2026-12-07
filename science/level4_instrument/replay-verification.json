@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "mode": "verify",
+  "source": {
+    "owners": 5120,
+    "gateways": 7680,
+    "served": 6789,
+    "strict": 218,
+    "quiet": 6571,
+    "abstained": 891,
+    "highestRank": 55,
+    "homeLoads": [
+      702,
+      3689,
+      729
+    ],
+    "settledLoads": [
+      484,
+      4125,
+      511
+    ],
+    "reciprocalEndpoints": 15360,
+    "strictEndpoints": 436
+  },
+  "cohorts": {
+    "completeReceiptComparisons": 436,
+    "completeAdaptiveLeaves": 11772,
+    "simulatedShotJournals": 6976,
+    "controllerPulses": 83712,
+    "receiptBytes": 21606051,
+    "logicalReceiptSha256": "cb052183e18a272868e1eeb10cdca7f3356b76ba0dcd07b637eda79ffbdd6ecd",
+    "statistics": {
+      "executions": 436,
+      "refusals": 0,
+      "compilations": 6,
+      "cacheHits": 430,
+      "cachedApparatuses": 6,
+      "cacheLimit": 8
+    }
+  },
+  "stress": {
+    "passed": true,
+    "preparations": 24,
+    "fullDensityOracleComparisons": 1248,
+    "adaptiveLeaves": 1080,
+    "explicitRefusalBranches": 48,
+    "maximumErrors": {
+      "oracle": 1.3877787807814457e-16,
+      "reference": 1.1102230246251565e-16,
+      "inverse": 5.551115123125783e-17,
+      "backend": 5.551115123125783e-17
+    },
+    "collectiveNegativeAtMaximumReferenceRejected": true,
+    "positiveTinyCoherentBlockAtMaximumReferenceAccepted": true,
+    "referenceLimitEnforced": true,
+    "completeProtocolBudget": {
+      "branches": 6561,
+      "journalLength": 8,
+      "totalWeight": 1,
+      "overBudgetRefused": true
+    }
+  },
+  "focused": {
+    "passed": true,
+    "completeReceiptComparisons": 18,
+    "backends": [
+      "js",
+      "wasm",
+      "auto"
+    ],
+    "boundedEviction": true,
+    "immutableSourceAndOutputs": true,
+    "freshCohorts": true,
+    "invalidCallsPublishNoReceipt": true
+  },
+  "portableMaximumDifference": 0
+}

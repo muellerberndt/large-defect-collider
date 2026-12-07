@@ -23,8 +23,8 @@
       "sha256": "290d84c11a72190aad6bb80e50afdcc182e6bad82bf3468ad827a7b936c65345"
     },
     "science/unified_instrument/openwave_followon/calibration_experiment.mjs": {
-      "bytes": 20258,
-      "sha256": "20d1ac9f38c7d70ef8f1eb9358de6f057b3c98c864d6af108bd92b5d9e119cbf"
+      "bytes": 22562,
+      "sha256": "34087f3beb9000ccaa4977a7e6cced4b6f31543d1c7e9dc43e8a2eb7c820cf25"
     },
     "science/unified_instrument/openwave_followon/calibration_protocol.json": {
       "bytes": 2465,

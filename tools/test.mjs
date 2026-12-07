@@ -81,6 +81,7 @@ for(const [label,script] of [
   ['work bay: both pair readers from one write, its tree, shots and controls','verify-work-bay'],
   ['unified instrument: complex references, complete records, clock, response and protocol','verify-unified-instrument'],
   ['unified instrument player, complete export and reciprocal source controls','verify-work-bay-player'],
+  ['Level 4 sessions: complete receipt parity, fresh cohorts and bounded reuse','verify-work-bay-session'],
   ['row records and their live controls','verify-openwave-evidence'],
   ['row 4 and row 12 controls','verify-openwave-controls'],
   ['All OpenWave replays, observer receipts, kernel and aperture controls','verify-openwave-replays'],

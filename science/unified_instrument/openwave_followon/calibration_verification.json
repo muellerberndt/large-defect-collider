@@ -8,7 +8,7 @@
     "--verify"
   ],
   "exitCode": 0,
-  "stdout": "ok  6 rounded calibration cohorts; frozen signed gains predict 54/54 held-out readouts\nok  12 wrong-sign phase and 36 removed-coupling controls rejected; opposite gains remain tied on flux return\nok  324 complete main/control outcomes and 27648 controller pulses retained\nok  shared-clock exposure decoding, source-byte custody, frozen prediction hash, exact replay and nonidentifiable common offset controls\n",
+  "stdout": "ok  6 rounded calibration cohorts; frozen signed gains predict 54/54 held-out readouts\nok  12 wrong-sign phase and 36 removed-coupling controls rejected; opposite gains remain tied on flux return\nok  324 complete main/control outcomes and 27648 controller pulses retained\nok  shared-clock exposure decoding, exact source/hash/discrete custody, portable numeric replay (atol 1e-12) and common offset controls\n",
   "stderr": "",
   "summary": {
     "responses": 18,
@@ -33,11 +33,11 @@
   "predictionCustody": {
     "frozenPredictionReceipt": {
       "bytes": 61996,
-      "sha256": "5a6b290dba39c4f4f9fafdf9b3dd7c54943ecf361af0f9d7992acb10e145fefa"
+      "sha256": "f40739b879a9e6384b9b33f7822938e041263ffd5fa7a32b3da4abaa634aaf36"
     },
     "currentPredictionReceipt": {
       "bytes": 61996,
-      "sha256": "5a6b290dba39c4f4f9fafdf9b3dd7c54943ecf361af0f9d7992acb10e145fefa"
+      "sha256": "f40739b879a9e6384b9b33f7822938e041263ffd5fa7a32b3da4abaa634aaf36"
     },
     "unchanged": true,
     "heldoutResponsesUsedInFit": false,
@@ -54,23 +54,23 @@
     "algorithm": "gzip level 9, zero timestamp",
     "compressed": {
       "bytes": 692593,
-      "sha256": "43c569ed86c11097671c53d5d640623a4c353d9dbc1d62acb079be0ebd39b092"
+      "sha256": "84bcb9f298fc560b739f20692d6095ab036fda118232e86dfa6d7a00ef6a1644"
     },
     "logicalJson": {
       "bytes": 8077509,
-      "sha256": "65445a170b0dd98255e4e31bd90e9e30999552e545cf08676dd6e44e87622fe0"
+      "sha256": "a9535e98f7e93b52fd8013c0ab93f2509377899ed6d889d6c11765caa8f459cb"
     },
     "allRecordsRetained": true
   },
   "pathBase": "repository-root",
   "files": {
     "science/unified_instrument/openwave_followon/calibration_experiment.mjs": {
-      "bytes": 20258,
-      "sha256": "20d1ac9f38c7d70ef8f1eb9358de6f057b3c98c864d6af108bd92b5d9e119cbf"
+      "bytes": 22562,
+      "sha256": "34087f3beb9000ccaa4977a7e6cced4b6f31543d1c7e9dc43e8a2eb7c820cf25"
     },
     "science/unified_instrument/openwave_followon/calibration_holdout.json.gz": {
       "bytes": 692593,
-      "sha256": "43c569ed86c11097671c53d5d640623a4c353d9dbc1d62acb079be0ebd39b092"
+      "sha256": "84bcb9f298fc560b739f20692d6095ab036fda118232e86dfa6d7a00ef6a1644"
     },
     "science/unified_instrument/openwave_followon/calibration_plot.py": {
       "bytes": 4818,
@@ -78,15 +78,15 @@
     },
     "science/unified_instrument/openwave_followon/calibration_predictions.json": {
       "bytes": 61996,
-      "sha256": "5a6b290dba39c4f4f9fafdf9b3dd7c54943ecf361af0f9d7992acb10e145fefa"
+      "sha256": "f40739b879a9e6384b9b33f7822938e041263ffd5fa7a32b3da4abaa634aaf36"
     },
     "science/unified_instrument/openwave_followon/calibration_protocol.json": {
       "bytes": 2465,
       "sha256": "d217905bf68602a3dc727f5bab09e402e6daa4381e8e68af9c16aef50d039f81"
     },
     "science/unified_instrument/openwave_followon/calibration_report.md": {
-      "bytes": 21382,
-      "sha256": "6900d81ab79d7129a73468c37ca7bfdb209da6a41caa961ba874a18a4bf79de4"
+      "bytes": 22152,
+      "sha256": "031cd119271bec71d0c6d5c8ef1d3e1879ea29b139a479753a60fcd1b1500f7c"
     },
     "science/unified_instrument/openwave_followon/calibration_results.png": {
       "bytes": 211062,
@@ -127,8 +127,8 @@
       "sha256": "290d84c11a72190aad6bb80e50afdcc182e6bad82bf3468ad827a7b936c65345"
     },
     "science/unified_instrument/openwave_followon/calibration_experiment.mjs": {
-      "bytes": 20258,
-      "sha256": "20d1ac9f38c7d70ef8f1eb9358de6f057b3c98c864d6af108bd92b5d9e119cbf"
+      "bytes": 22562,
+      "sha256": "34087f3beb9000ccaa4977a7e6cced4b6f31543d1c7e9dc43e8a2eb7c820cf25"
     },
     "science/unified_instrument/openwave_followon/calibration_protocol.json": {
       "bytes": 2465,
@@ -138,5 +138,26 @@
       "bytes": 11784,
       "sha256": "10d61771c1bd56d52a789d7d232d03cdd80f265f5b01deae76a8fe3fececc6a4"
     }
+  },
+  "portableReplayChecks": [
+    {
+      "nodeVersion": "v24.22.3",
+      "exitCode": 0,
+      "stdout": "ok  6 rounded calibration cohorts; frozen signed gains predict 54/54 held-out readouts\nok  12 wrong-sign phase and 36 removed-coupling controls rejected; opposite gains remain tied on flux return\nok  324 complete main/control outcomes and 27648 controller pulses retained\nok  shared-clock exposure decoding, exact source/hash/discrete custody, portable numeric replay (atol 1e-12) and common offset controls\n",
+      "stderr": ""
+    },
+    {
+      "nodeVersion": "v22.20.0",
+      "exitCode": 0,
+      "stdout": "ok  6 rounded calibration cohorts; frozen signed gains predict 54/54 held-out readouts\nok  12 wrong-sign phase and 36 removed-coupling controls rejected; opposite gains remain tied on flux return\nok  324 complete main/control outcomes and 27648 controller pulses retained\nok  shared-clock exposure decoding, exact source/hash/discrete custody, portable numeric replay (atol 1e-12) and common offset controls\n",
+      "stderr": ""
+    }
+  ],
+  "replayComparison": {
+    "absoluteTolerance": 1e-12,
+    "discreteFieldsAndCustody": "exact",
+    "nonfiniteValues": "rejected",
+    "predictionBoundsChanged": false,
+    "calculatedReadouts": "Explicit numerical-path allowlist; everything else exact, including declared angles and near-integer outcomes."
   }
 }

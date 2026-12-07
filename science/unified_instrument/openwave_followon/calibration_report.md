@@ -169,6 +169,18 @@ The first command replaces the training and frozen prediction artifacts for the 
 
 The separate [verification receipt](calibration_verification.json) contains the actual successful verification stdout and an artifact manifest. The held-out receipt uses deterministic gzip compression; the verification binds both the compressed bytes and the complete logical JSON. No controller pulse, outcome or journal is discarded. Source, runtime, module, protocol, experiment, training and prediction hashes make the scope reviewable. Exact source compilation, finite response prediction and physical calibration remain separately identified.
 
+Replay comparisons use an absolute allowance of `1e-12` for finite computed
+readouts on an explicit numerical-path allowlist, because JavaScript engine
+versions can differ in the last bit of transcendental calculations. Source
+hashes, declared controls, outcome labels, counts, object shape, array lengths
+and record order remain exact. This
+replay allowance does not change any frozen prediction interval, declared
+report precision or analytic error bound. Controls require the comparator
+to reject changed probabilities, counts, hashes, missing refusals and
+nonfinite numbers. The portable-verifier revision reran the separate
+calibration and holdout processes and retained all original scientific
+results; the preceding byte-bound checkpoint remains in Git history.
+
 [row02]: https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/solutions/row_02.md
 [row03]: https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/solutions/row_03.md
 [clockcomparison]: https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/Lean/Time/ClockComparison.lean

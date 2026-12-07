@@ -1,0 +1,75 @@
+{
+  "schema": "ldc.level4-instrument.manifest.v1",
+  "pathBase": "repository-root",
+  "baselineCommit": "733bc8a2fab3cddbc7bf3f1b710d5a7d8d5beace",
+  "files": {
+    "docs/LSS/work-bay-session.js": {
+      "bytes": 8647,
+      "sha256": "23eb55da2aff33e020738a229f83a64df03773dc5b5bd9f929846a372691d3e1"
+    },
+    "examples/level4-work-bay-batch.json": {
+      "bytes": 484,
+      "sha256": "765a743051341702742db3c36978c8baaf3aabec004c500a5b537e75ce3ef900"
+    },
+    "science/level4_instrument/REPORT.md": {
+      "bytes": 11300,
+      "sha256": "9bc9786bc60ec7f5f588f1825a495e2b6402f489232d6a5b2673d5b5c97cabb7"
+    },
+    "science/level4_instrument/benchmark.json": {
+      "bytes": 7311,
+      "sha256": "86c6eb978c0a871b70b72d2cab62d1e3d789d76e4ede6d5bdbbe8327929cf434"
+    },
+    "science/level4_instrument/cohorts.jsonl.gz": {
+      "bytes": 3968455,
+      "sha256": "72ba7117cd55b51b2d5277b9b8ad3cf95d704fda0c61dcda3a99748ccbb44250"
+    },
+    "science/level4_instrument/performance.png": {
+      "bytes": 137379,
+      "sha256": "46ced3295c77a04b7267df3d5626ae9dd7970cfccc843f64815abab5b06f97c3"
+    },
+    "science/level4_instrument/performance.svg": {
+      "bytes": 13966,
+      "sha256": "bedf5bebfb215ed2fbe52e78b5e6cfe585122e22dd63448a365ee202b3ae0b49"
+    },
+    "science/level4_instrument/plot_performance.py": {
+      "bytes": 4071,
+      "sha256": "849eb38fe3fe2bbd145e5540e3c4ed332f6631c3d11bf746bbefe4f33db076be"
+    },
+    "science/level4_instrument/protocol.json": {
+      "bytes": 1786,
+      "sha256": "9521e06b3e6a2c39b513596ed2c0db75bfacbce65d4a7b4f64875047f7843574"
+    },
+    "science/level4_instrument/reference-stress.json.gz": {
+      "bytes": 39173,
+      "sha256": "41036d9aa511e83680fe8014d3bf7e47f90bd7e206c1cb44926ff928a8144a77"
+    },
+    "science/level4_instrument/replay-verification.json": {
+      "bytes": 1822,
+      "sha256": "8f2fd85c3ae4c5cc567393d236e659881a344220a2855d81813616b319f78449"
+    },
+    "science/level4_instrument/settlement.json.gz": {
+      "bytes": 66257,
+      "sha256": "8470e294cf7b87e898ee11ad7fbed1acd9615dd47165ecb51c4712f101d85172"
+    },
+    "science/level4_instrument/stress.mjs": {
+      "bytes": 11587,
+      "sha256": "864937e25399c279168b798e7484d6052cfc45c8d027f4bcb01c4d90838aded1"
+    },
+    "science/level4_instrument/study.mjs": {
+      "bytes": 16053,
+      "sha256": "a44bdc39c4707343cb8251ede32cb13a5af439358fcbb17d4689141c35429333"
+    },
+    "science/level4_instrument/validation.json": {
+      "bytes": 4187,
+      "sha256": "38458c414c21d16d4471ad030e3a51ef623527d59264ead6e0be164c19bde85f"
+    },
+    "tools/verify-work-bay-session.mjs": {
+      "bytes": 2829,
+      "sha256": "2c21f568628356a05b0f6fffe2a7423daa53159e2db72051f377ec14dd2d0ca5"
+    },
+    "tools/work-bay-batch.mjs": {
+      "bytes": 2617,
+      "sha256": "80715de698e9624c239683bdc7aa7c8df5cfb15b00cb01b751971eeadcff55c8"
+    }
+  }
+}
