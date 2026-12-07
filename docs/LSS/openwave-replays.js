@@ -20,6 +20,9 @@ import {modularGuards,shellScaling,galaxyPopulation,reservoirWork} from './modul
 import {fieldEnergyStage,clockMassStage,transverseClockStage,fourSourceClocks,balancedClockWeights,dropEchoStage} from './gravity-records.js';
 import {remoteReservoirClock} from './remote-reservoir-clock.js';
 import {parkedDimer} from './parked-dimer.js';
+import {dimerSpectroscopy} from './dimer-spectroscopy.js';
+import {dimerRanging,dimerSharedRecord} from './dimer-ranging.js';
+import {sevenEchoes,calibratedExpansion} from './consensus-ranges.js';
 import {guardedPassage} from './guarded-passage.js';
 import {birthSigns} from './row-04-12-controls.js';
 
@@ -1229,6 +1232,8 @@ function row26(kernel,{camera}){
     shellScaling(),
     reservoirWork(kernel,camera),
     parkedDimer(kernel,camera),
+    dimerSpectroscopy(kernel,camera),
+    dimerRanging(kernel,camera),
     remoteReservoirClock(kernel,camera),
     fourSourceClocks(),
     balancedClockWeights(),
@@ -1285,6 +1290,9 @@ function row28(kernel,{camera}){
     {title:'Reach the edge of the catalogue',activeOffsets:[...ranges.keys()],
       description:'At its version '+last+', observer 0 receives the last new home report in its connected component. The whole sphere has '+camera.cells.length+' owners. Each count refers to distinct origins.',
       rows:[['Origins held',held+' of '+camera.cells.length+' owners'],['Last version with a new origin',String(last)]]},
+    dimerSharedRecord(kernel,camera),
+    sevenEchoes(),
+    calibratedExpansion(),
     {title:'Apply the conditional Level 202 area theorem',activeOffsets:[0],
       description:'Level 202 has 20 · 4^202 owners. If the full screen at the declared cell area of '+cellArea+' Planck areas is the horizon of the same late observers on the 3+1-dimensional de Sitter branch, the de Sitter relation Λ = 12π/A gives the value below. That identification is the open premise.',
       rows:[['Owners at Level 202',sci(cells,2)],['Λ on the horizon identification',sci(lambda,2)+' m⁻²'],['Horizon identification','Open'],['Held test on the vacuum branch','Compare a separately surveyed round area with the clock ratio at that shell. A resolved mismatch falsifies this attachment.']]},
@@ -1387,7 +1395,7 @@ export const openWaveReplays=[
   entry(25,'face','Row 25 · Mirror a birth','Beta decay','A birth and its mirror copy give mirror-image readings with equal probabilities.',row25),
   entry(26,'birth-level2','Row 26 · Measure ranges around sources','Newton limit','Read observer 0’s receipt ranges, weigh a spherical-dust source by reciprocal light, and compare transverse clock predictions on the Level 202 causal records.',row26),
   entry(27,'birth-level2','Row 27 · Count versions between two signals','Local metric','Two stations count their versions between two receipts, with sources present and with one gateway closed.',row27),
-  entry(28,'birth-level2','Row 28 · Fill an observer’s catalogue','Cosmological constant','Observer 0’s catalogue on the complete Level 2 sphere receives the last new origin in its enrolled component.',row28),
+  entry(28,'birth-level2','Row 28 · Fill an observer’s catalogue','Cosmological constant','Read observer 0’s catalogue, exchange signed records at a held pair, and compare the growth of shared origin reports with seven clocked echoes on Levels 13 and 202.',row28),
   entry(29,'face','Row 29 · Follow a transverse pulse','Maxwell waves','A magnetic pulse reaches receivers at 3, 6 and 9 gateways with charge conserved at the tested cuts.',row29),
   entry(31,'face','Row 31 · Look for the lines of a bound charge','Atomic orbitals','The lines of a small patch, and a balanced charge whose stocks stay put under face steps and ordinary repairs.',row31),
 ];
