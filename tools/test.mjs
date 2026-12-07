@@ -49,6 +49,9 @@ const cargo=has('cargo'),native=()=>existsSync(root+'/target/release/lss')?null:
 // Build: the engine's own tests, the native runner and a fresh browser module.
 const built=run('build the native runner and the browser module, with the engine tests','sh',['build.sh'],{skip:cargo?null:'cargo is not installed'});
 node('cross-runtime parity on the fresh module','verify.mjs','target/lss.wasm',...patches) || 0;
+run('complex coherent operator and reference parity on the fresh module',process.execPath,
+  ['tools/verify-coherent-wasm.mjs','target/lss.wasm'],{skip:built?null:'no fresh build'});
+node('complex coherent operator and reference parity on the shipped module','tools/verify-coherent-wasm.mjs');
 run('cross-runtime parity on the shipped module and its receipt',process.execPath,['verify.mjs','docs/LSS/engine/lss.wasm',...patches],{skip:native()});
 {
   const receipt=JSON.parse(readFileSync(root+'/docs/LSS/engine/module.json')),label='a fresh build reproduces the shipped module';
@@ -76,6 +79,8 @@ for(const [label,script] of [
   ['caveats on the pages, tools and documents that carry them','verify-caveats'],
   ['work meter and its controls','verify-work-meter'],
   ['work bay: both pair readers from one write, its tree, shots and controls','verify-work-bay'],
+  ['unified instrument: complex references, complete records, clock, response and protocol','verify-unified-instrument'],
+  ['unified instrument player, complete export and reciprocal source controls','verify-work-bay-player'],
   ['row records and their live controls','verify-openwave-evidence'],
   ['row 4 and row 12 controls','verify-openwave-controls'],
   ['All OpenWave replays, observer receipts, kernel and aperture controls','verify-openwave-replays'],
@@ -101,6 +106,7 @@ node('documented example: four observers of the Level 1 sphere agree','tools/cau
 node('documented example: settlement census of Level 4','tools/settle.mjs','--level','4');
 node('documented example: work meter','tools/work-meter.mjs');
 node('documented example: work bay on a Level 4 birth','tools/work-bay.mjs','--level','4','--birth','0','--shots','64');
+node('documented example: complete unified JSON protocol','tools/work-bay.mjs','--protocol','examples/unified-instrument.json');
 run('documented example: native repair terms',root+'/target/release/lss',['repair','6','0','0'],{skip:native()});
 run('documented example: largest chart margin',python,['science/causal_charts/largest_margin.py','docs/LSS/data/causal/chart-credited-3.json'],
   {skip:has(python,'-c','import numpy, scipy, scs')?null:'numpy, scipy and scs are not installed for '+python});

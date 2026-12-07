@@ -1,0 +1,235 @@
+{
+  "schema": "ldc.coherent-benchmark.v1",
+  "engine": {
+    "abi": 1,
+    "moduleSha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916"
+  },
+  "sources": {
+    "adapterSha256": "c9155b8d08f04e12f94aed70554b66ece2add516bc779e19444f8a28ba5c248a",
+    "benchmarkScriptSha256": "1bdee39cadcc553d4df7013000b018cb8a86fadae536e1bf4b569436957cd93a"
+  },
+  "host": {
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "method": "Five alternating-order rounds after warmup. Same f64 operators and correlated reference density. Timed public PairBackend adapters include input transfer, output copy, and sequence transfer/composition. Exact symbolic compiler and preparation validation are excluded from both timings.",
+  "singleOperations": [
+    {
+      "referenceDimension": 1,
+      "logicalDimension": 2,
+      "repetitionsPerRound": 20000,
+      "rounds": 5,
+      "jsMedianMs": 9.602516000000008,
+      "wasmMedianMs": 13.581965999999994,
+      "speedupJSOverWasm": 0.7070048621826923,
+      "maximumAbsoluteDifference": 5.551115123125783e-17,
+      "roundMilliseconds": {
+        "js": [
+          17.361826000000008,
+          9.891401000000002,
+          9.602516000000008,
+          5.348626999999993,
+          5.328516999999977
+        ],
+        "wasm": [
+          17.93223499999999,
+          14.857833,
+          13.581965999999994,
+          7.765647999999999,
+          8.040202999999991
+        ]
+      }
+    },
+    {
+      "referenceDimension": 2,
+      "logicalDimension": 4,
+      "repetitionsPerRound": 10000,
+      "rounds": 5,
+      "jsMedianMs": 12.969127000000015,
+      "wasmMedianMs": 9.555205,
+      "speedupJSOverWasm": 1.3572840143147127,
+      "maximumAbsoluteDifference": 5.551115123125783e-17,
+      "roundMilliseconds": {
+        "js": [
+          12.35356999999999,
+          13.869734999999991,
+          12.969127000000015,
+          13.669061999999997,
+          12.630837999999983
+        ],
+        "wasm": [
+          9.555205,
+          9.547302000000002,
+          9.60588100000001,
+          9.759571999999991,
+          9.379230000000007
+        ]
+      }
+    },
+    {
+      "referenceDimension": 8,
+      "logicalDimension": 16,
+      "repetitionsPerRound": 1500,
+      "rounds": 5,
+      "jsMedianMs": 18.85074800000001,
+      "wasmMedianMs": 5.681899999999985,
+      "speedupJSOverWasm": 3.3176838733522347,
+      "maximumAbsoluteDifference": 2.7755575615628914e-17,
+      "roundMilliseconds": {
+        "js": [
+          20.25679599999995,
+          23.215873999999985,
+          18.470073999999954,
+          18.639409999999998,
+          18.85074800000001
+        ],
+        "wasm": [
+          18.530965999999978,
+          22.542007999999953,
+          4.886821999999995,
+          5.681899999999985,
+          5.505704000000037
+        ]
+      }
+    },
+    {
+      "referenceDimension": 32,
+      "logicalDimension": 64,
+      "repetitionsPerRound": 150,
+      "rounds": 5,
+      "jsMedianMs": 29.592279000000076,
+      "wasmMedianMs": 8.084278999999924,
+      "speedupJSOverWasm": 3.6604722573281245,
+      "maximumAbsoluteDifference": 6.938893903907228e-18,
+      "roundMilliseconds": {
+        "js": [
+          29.592279000000076,
+          29.81137000000001,
+          28.116175999999996,
+          29.23431000000005,
+          42.95818499999996
+        ],
+        "wasm": [
+          5.7606179999999085,
+          24.40673800000002,
+          5.999236999999994,
+          13.10615400000006,
+          8.084278999999924
+        ]
+      }
+    },
+    {
+      "referenceDimension": 64,
+      "logicalDimension": 128,
+      "repetitionsPerRound": 60,
+      "rounds": 5,
+      "jsMedianMs": 46.65524400000004,
+      "wasmMedianMs": 20.898402999999917,
+      "speedupJSOverWasm": 2.23247891238389,
+      "maximumAbsoluteDifference": 5.204170427930421e-18,
+      "roundMilliseconds": {
+        "js": [
+          46.172638000000006,
+          47.768831999999975,
+          46.65524400000004,
+          52.97099899999989,
+          45.70299
+        ],
+        "wasm": [
+          19.347646000000054,
+          47.557482999999934,
+          20.898402999999917,
+          14.151548999999932,
+          23.656386999999995
+        ]
+      }
+    }
+  ],
+  "coherentSegments": [
+    {
+      "referenceDimension": 2,
+      "logicalDimension": 4,
+      "coherentOperators": 32,
+      "repetitionsPerRound": 2000,
+      "rounds": 5,
+      "jsMedianMs": 14.887748000000101,
+      "wasmMedianMs": 8.611613000000034,
+      "speedupJSOverWasm": 1.728799006643708,
+      "maximumAbsoluteDifference": 5.551115123125783e-17,
+      "roundMilliseconds": {
+        "js": [
+          14.887748000000101,
+          14.43725900000004,
+          14.07080800000017,
+          15.746240999999827,
+          15.195682000000033
+        ],
+        "wasm": [
+          8.611613000000034,
+          8.227354000000105,
+          8.54099599999995,
+          8.98396300000013,
+          8.691823999999997
+        ]
+      }
+    },
+    {
+      "referenceDimension": 2,
+      "logicalDimension": 4,
+      "coherentOperators": 512,
+      "repetitionsPerRound": 200,
+      "rounds": 5,
+      "jsMedianMs": 21.298125000000027,
+      "wasmMedianMs": 10.512767000000167,
+      "speedupJSOverWasm": 2.0259295197924283,
+      "maximumAbsoluteDifference": 5.551115123125783e-17,
+      "roundMilliseconds": {
+        "js": [
+          20.314372999999932,
+          26.591128000000026,
+          24.801562999999987,
+          21.298125000000027,
+          20.61836100000005
+        ],
+        "wasm": [
+          10.724756999999954,
+          10.359426999999869,
+          11.172420999999986,
+          10.512767000000167,
+          10.052302999999938
+        ]
+      }
+    },
+    {
+      "referenceDimension": 2,
+      "logicalDimension": 4,
+      "coherentOperators": 1536,
+      "repetitionsPerRound": 75,
+      "rounds": 5,
+      "jsMedianMs": 20.47185000000013,
+      "wasmMedianMs": 11.071157999999969,
+      "speedupJSOverWasm": 1.8491155125778342,
+      "maximumAbsoluteDifference": 1.1102230246251565e-16,
+      "roundMilliseconds": {
+        "js": [
+          24.67839200000003,
+          20.945013000000017,
+          20.448025000000143,
+          19.72032799999988,
+          20.47185000000013
+        ],
+        "wasm": [
+          11.002675000000181,
+          15.062501999999995,
+          10.454889000000094,
+          11.071157999999969,
+          13.024891000000025
+        ]
+      }
+    }
+  ],
+  "scope": "Performance of an already certified code operation on this host. Batching returns only the final density and cannot replace intermediate measurement or per-pulse work records."
+}

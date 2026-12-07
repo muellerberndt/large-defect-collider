@@ -3,12 +3,21 @@ import {element,localLink} from './player-shell.js';
 export function createMeasurementReplay(panel,adjacent) {
   const by=id=>panel.querySelector('[id="'+id+'"]');
   const next=by('study-next'),previous=by('study-previous');
+  const download=by('study-export');
   let study=null,index=-1;
   next.onclick=()=>adjacent(index+1);
   previous.onclick=()=>adjacent(index-1);
+  download.onclick=()=>{
+    if(!study?.receipt)return;
+    const blob=new Blob([JSON.stringify(study.receipt,null,2)+'\n'],{type:'application/json'});
+    const url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download='ldc-unified-instrument.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
   function start(data) {
     study=data;index=-1;
     panel.hidden=!data;
+    download.hidden=!data?.receipt;
     if(!data)return;
     by('study-status').textContent=data.status;
     by('study-scope').textContent=data.scope;

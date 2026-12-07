@@ -1,0 +1,10 @@
+{
+  "preparation": "strict",
+  "orientation": "double_to_vacancy",
+  "incomingFlux": 0,
+  "operations": [
+    {"op": "read", "setting": "flux"},
+    {"op": "read", "setting": {"record": 0, "cases": {"0": "flux", "1": "phase", "refused": "flux"}}},
+    {"op": "read", "setting": "flux"}
+  ]
+}

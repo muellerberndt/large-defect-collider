@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rust with the browser target
-        run: rustup target add wasm32-unknown-unknown
+      - name: Pinned Rust with the browser target
+        run: rustup show active-toolchain
       - name: Python packages for the wiring check, the source comparison, the chart method and the browser run
         run: |
           python3 -m pip install numpy sympy scipy scs playwright

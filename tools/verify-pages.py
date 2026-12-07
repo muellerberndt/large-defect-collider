@@ -15,7 +15,7 @@ Requests to other hosts are allowed. With --offline their failures are ignored.
 Needs Python 3 with the playwright package and its Chromium (python3 -m pip install playwright,
 then python3 -m playwright install chromium). Exits with status 77 when Playwright is missing.
 """
-import argparse, functools, http.server, json, pathlib, subprocess, sys, threading
+import argparse, functools, http.server, json, os, pathlib, subprocess, sys, threading
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("--offline", action="store_true", help="ignore failed requests to other hosts")
@@ -61,7 +61,7 @@ def wanted(name):
     return not args.only or args.only in name
 
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(executable_path=os.environ.get("LDC_CHROMIUM"))
     def fresh(width=1400, height=900, blocked=False):
         page = browser.new_page(viewport={"width": width, "height": height})
         page.emulate_media(reduced_motion="reduce")
@@ -158,6 +158,22 @@ with sync_playwright() as p:
             if not reading: problems.append("no reading at the last stage")
             status = text(page, "status")
             if status.strip(): problems.append("status: " + status[:160])
+            if ident == "work-bay":
+                try:
+                    with page.expect_download() as download:
+                        page.locator("#study-export").click()
+                    receipt = json.loads(pathlib.Path(download.value.path()).read_text())
+                    assert len(receipt["player"]["source"]["camera_sha256"]) == 64
+                    assert len(receipt["player"]["endpointRecords"]) == 2
+                    leaves = receipt["unified"]["allBranches"]
+                    assert len(leaves) == 27 and all(len(row["journal"]) == 3 for row in leaves)
+                    assert abs(sum(row["probability"] for row in leaves) - 1) < 1e-9
+                    assert len(receipt["shots"]["journal"]) == receipt["shots"]["shots"]
+                    response = receipt["unified"]["response"]
+                    assert len(response["controllerBudget"]["ledger"]) == 3 * response["steps"]
+                    assert receipt["refusalControl"]["admission"]["granted"] is False
+                except Exception as error:
+                    problems.append("unified instrument export: " + str(error)[:200])
             page.keyboard.press("PageDown")
             if stages > 2 and page.evaluate("document.getElementById('next-stage').disabled"): problems.append("Page Down does not leave the last stage")
             if not page.evaluate(f"!!document.querySelector('#experiment-index a[data-id=\"{ident}\"][aria-current]')"): problems.append("the index does not mark this entry")
