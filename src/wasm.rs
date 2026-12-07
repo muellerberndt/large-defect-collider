@@ -1,4 +1,5 @@
 //! Browser ABI for the same sharp-material operation used by the native CLI.
+mod coherent;
 mod electric;
 use electric::{term, term_count, Operation};
 
@@ -64,7 +65,119 @@ use std::cell::RefCell;
 
 thread_local! { static MODEL: RefCell<Engine> = RefCell::new(Engine::default()); }
 thread_local! { static MANY: RefCell<Option<Ensemble>> = RefCell::new(None); }
+thread_local! { static COHERENT: RefCell<Option<coherent::Workspace>> = RefCell::new(None); }
 const INVALID: i32 = -2;
+
+// Optional coherent work-code acceleration. All operator and density buffers
+// use row-major interleaved f64 real/imaginary values. No observable or law is
+// hardcoded here: the exact work-bay compiler supplies the 2x2 code operator.
+#[no_mangle]
+pub extern "C" fn coherent_abi_version() -> u32 {
+    1
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_max_reference_dim() -> u32 {
+    coherent::MAX_REFERENCE_DIM as u32
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_max_sequence() -> u32 {
+    coherent::MAX_SEQUENCE as u32
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_reserve(reference: u32) -> i32 {
+    COHERENT.with(|slot| {
+        let mut slot = slot.borrow_mut();
+        if slot
+            .as_ref()
+            .is_some_and(|w| w.reference == reference as usize)
+        {
+            return 0;
+        }
+        match coherent::Workspace::new(reference as usize) {
+            Ok(workspace) => {
+                *slot = Some(workspace);
+                0
+            }
+            Err(code) => code,
+        }
+    })
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_buffer_f64_len() -> u32 {
+    COHERENT.with(|slot| slot.borrow().as_ref().map_or(0, |w| w.input.len() as u32))
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_operator_ptr() -> *mut f64 {
+    COHERENT.with(|slot| {
+        slot.borrow_mut()
+            .as_mut()
+            .map_or(std::ptr::null_mut(), |w| w.operator.as_mut_ptr())
+    })
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_input_ptr() -> *mut f64 {
+    COHERENT.with(|slot| {
+        slot.borrow_mut()
+            .as_mut()
+            .map_or(std::ptr::null_mut(), |w| w.input.as_mut_ptr())
+    })
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_output_ptr() -> *const f64 {
+    COHERENT.with(|slot| {
+        slot.borrow()
+            .as_ref()
+            .map_or(std::ptr::null(), |w| w.output.as_ptr())
+    })
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_apply() -> i32 {
+    COHERENT.with(|slot| {
+        slot.borrow_mut()
+            .as_mut()
+            .ok_or(coherent::NOT_READY)
+            .and_then(|w| w.apply())
+            .map_or_else(|code| code, |_| 0)
+    })
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_trace() -> f64 {
+    COHERENT.with(|slot| slot.borrow().as_ref().map_or(f64::NAN, |w| w.trace()))
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_sequence_reserve(count: u32) -> i32 {
+    COHERENT.with(|slot| {
+        slot.borrow_mut()
+            .as_mut()
+            .ok_or(coherent::NOT_READY)
+            .and_then(|w| w.reserve_sequence(count as usize))
+            .map_or_else(|code| code, |_| 0)
+    })
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_sequence_ptr() -> *mut f64 {
+    COHERENT.with(|slot| {
+        slot.borrow_mut()
+            .as_mut()
+            .map_or(std::ptr::null_mut(), |w| {
+                if w.sequence.is_empty() {
+                    std::ptr::null_mut()
+                } else {
+                    w.sequence.as_mut_ptr()
+                }
+            })
+    })
+}
+#[no_mangle]
+pub extern "C" fn coherent_pair_sequence_apply() -> i32 {
+    COHERENT.with(|slot| {
+        slot.borrow_mut()
+            .as_mut()
+            .ok_or(coherent::NOT_READY)
+            .and_then(|w| w.apply_sequence())
+            .map_or_else(|code| code, |_| 0)
+    })
+}
 
 fn size<T: TryInto<i32>>(v: T) -> i32 {
     v.try_into().unwrap_or(INVALID)

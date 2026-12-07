@@ -1,0 +1,115 @@
+{
+  "schema": "ldc.unified-instrument.verification.v1",
+  "passed": true,
+  "scope": "Reproducible exact-compiler and floating-point runtime acceptance, with a seeded simulation receipt. These are new executable calculations, not archived or acquired detector shots; specified controls do not select autonomous reciprocal dynamics, physical time, energy units, stress or geometry.",
+  "pathBase": "repository-root",
+  "sourceLawPin": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "coherentAbi": 1,
+  "nodeVersion": "v24.22.3",
+  "verification": {
+    "command": [
+      "node",
+      "tools/verify-unified-instrument.mjs"
+    ],
+    "exitCode": 0,
+    "stdout": "ok  36 correlated-reference branches, 60 phases, 12 complete refusals; six complete trees and immutable inputs/history\nok  native neutral hand and pair controls agree over 0\u2013100 pulses; 1,616 enclosed corners decode; alias/invalid contrast controls reject\nok  18 controlled response comparisons retain 1,536 work pulses each; phase-publication and journal-preserving inverse controls pass\nok  large exact flux labels use stable source coupling and a common-offset-independent controller ledger\nok  public backend shape/nonfinite/overflow and borrowed-memory controls; malformed preparations, journals and admissions reject\nok  positivity validation controls the residual operator norm, including collective negative and small positive coherent blocks\nok  versioned JSON protocol retains every refusal branch and batches coherent commands without losing their tape or reference\n",
+    "stderr": "",
+    "reportedCounts": {
+      "provenance": "Parsed from the actual successful verifier stdout retained above; this is not a substitute for the complete assertions in the hashed verifier.",
+      "passedOutputGroups": 7,
+      "correlatedReferenceBranches": 36,
+      "phaseComparisons": 60,
+      "completeRefusalChecks": 12,
+      "clockEnclosureCorners": 1616,
+      "controlledResponseComparisons": 18,
+      "workPulsesPerControlledResponse": 1536
+    }
+  },
+  "instrumentRecord": {
+    "path": "science/unified_instrument/instrument-record.json",
+    "command": [
+      "node",
+      "tools/work-bay.mjs",
+      "--level",
+      "2",
+      "--birth",
+      "0",
+      "--shots",
+      "256"
+    ],
+    "api": "Public runWorkBay, called by the hashed CLI with the shipped module",
+    "schema": "ldc.work-bay.v2",
+    "unifiedSchema": "ldc.unified-instrument.v2",
+    "parameters": {
+      "level": 2,
+      "birth": 0,
+      "end": 0,
+      "incomingFluxThirds": 0,
+      "seed": 1,
+      "simulatedDraws": 256,
+      "pulses": 43,
+      "exposure": 4,
+      "coupling": 1,
+      "steps": 512,
+      "backend": "auto"
+    },
+    "actualBackend": "hybrid",
+    "counts": {
+      "provenance": "Computed from the complete retained instrument-record.json; no branch, journal or controller ledger was removed.",
+      "blankSourceColumns": 49,
+      "selectiveMatrixUnits": 16,
+      "spectatorMatrixUnits": 64,
+      "sourceEigeninputs": 4,
+      "completeAdaptiveBranches": 27,
+      "nonRefusalAdaptiveBranches": 8,
+      "refusalContainingAdaptiveBranches": 19,
+      "branchJournalEntries": 81,
+      "simulatedDraws": 256,
+      "simulatedDrawJournals": 256,
+      "simulatedJournalEntries": 768,
+      "compiledDecisionPrefixes": 7,
+      "controllerPulses": 1536
+    },
+    "totalBranchWeight": 1,
+    "decodedClockPulses": 43,
+    "controllerLedgerComplete": true,
+    "allBranchJournalsComplete": true,
+    "allSimulatedJournalsComplete": true,
+    "numericalTolerance": 2e-10,
+    "probabilityConvention": "Absolute subnormalized weights; negative traces within numerical tolerance display as zero, with the density unchanged."
+  },
+  "files": {
+    "docs/LSS/work-bay.js": {
+      "bytes": 28766,
+      "sha256": "abfa5923c5220871ef23eeda3f6d88d944118a27357dccba313391328d6d8f9f"
+    },
+    "docs/LSS/work-bay-runtime.js": {
+      "bytes": 29941,
+      "sha256": "c9155b8d08f04e12f94aed70554b66ece2add516bc779e19444f8a28ba5c248a"
+    },
+    "tools/verify-unified-instrument.mjs": {
+      "bytes": 11301,
+      "sha256": "dc05f0228f8d7d1806caa2a3fff1485bbc2fa430d746f7ed4e19d5cec2ee91fc"
+    },
+    "tools/verify-work-bay.mjs": {
+      "bytes": 10180,
+      "sha256": "a9bafa3d2f9275e6a1d276bf208546cf0ea134989a407afd7a92d84d006eb32e"
+    },
+    "tools/work-bay.mjs": {
+      "bytes": 3714,
+      "sha256": "6d2e9ac27c2c08b49a1ebb6629b11183f87b54cc045b2ee8a2d8cbacb4429096"
+    },
+    "docs/LSS/engine/lss.wasm": {
+      "bytes": 53854,
+      "sha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916"
+    },
+    "docs/LSS/engine/module.json": {
+      "bytes": 541,
+      "sha256": "290d84c11a72190aad6bb80e50afdcc182e6bad82bf3468ad827a7b936c65345"
+    },
+    "science/unified_instrument/instrument-record.json": {
+      "bytes": 524263,
+      "sha256": "87c3d97e83777485d3e396ec4fed2196769710089208056355633459526d4997"
+    }
+  }
+}

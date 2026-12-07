@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "abi": 1,
+  "moduleSha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916",
+  "verificationScriptSha256": "d188c7f0259923690f708edd1307ecb9e3528e2386473fdbb3f43cd972b4b351",
+  "complexMatrixUnits": 160,
+  "correlatedReferenceCases": 35,
+  "batchedCoherentOperators": 1024,
+  "completeBellReadBranches": 2,
+  "invalidCallsPreservePublishedOutput": true,
+  "inputUnchanged": true,
+  "maximumAbsoluteDifference": 9.936496070395151e-15,
+  "comparisons": 201,
+  "scope": "Floating-point source-independent operator acceleration; exact compiler and physical interpretation are checked separately."
+}

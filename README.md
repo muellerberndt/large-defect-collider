@@ -10,6 +10,7 @@ The player puts a rotatable cut of the native repair network next to the selecte
 
 | Group | Replays |
 | --- | --- |
+| Unified instrument | One coherent apparatus for flux and phase reads, complete adaptive records, a shared clock, controlled exchange response and interference controls. Export the entire instrument record from the player. |
 | Settled records | The first records that reach observer 0 on Level 202, its certified journal through version 3,000, and the reciprocal repairs of the gateways in the cut. |
 | OpenWave rows | One replay for each of the 31 OpenWave rows. Row 9 follows the daughter of a birth in the Level 202 archive and row 30 tests the matter-wave preparation at a birth. The other rows prepare named owners of the face cut or of the complete Level 2 sphere, run the native terms of the kernel and the face step of a field chart, and list what the observers read, with a control and what the row still needs. |
 | Experiments | The electric field tag for a vacant, a neutral and a charged target on fresh preparations. |
@@ -49,7 +50,7 @@ git clone https://github.com/muellerberndt/large-defect-collider.git
 cd large-defect-collider
 ~~~
 
-With Cargo, Rust’s wasm32-unknown-unknown target, Node.js 22 or newer and Python 3 installed, run from the checkout root.
+With rustup, Node.js 22 or newer and Python 3 installed, run from the checkout root. `rust-toolchain.toml` selects Rust 1.95.0 and its `wasm32-unknown-unknown` target so a fresh build can reproduce the shipped module.
 
 ~~~sh
 ./build.sh
@@ -60,6 +61,21 @@ python3 -m http.server 8080 --directory docs
 Open `http://localhost:8080/` in a browser. The local player uses the checked-in browser module. The build writes the native runner and a separate WASM module under `target/`. The seam simulator accepts two material stocks, a comparison operation and an initial outward flux. The settled observer reader requests the named release over HTTPS. On a Level 202 slice choose a stored row index. Each row reports its core membership, signed gateway flux changes, reciprocal peer slots, booked exchange and return where available. The Atlas API supports a lookup by full native address. [User interface](docs/index.html) · [Simulation data and API](https://floatingpragma.ai/experiments/lss202-data.html)
 
 Once the toolchain and checkout are in place, generated preparations and the experiments that use bundled fixtures run offline. For an experiment that needs a signed archive product, download that product beforehand and point the corresponding reader at the local assets. [Offline readers and data requirements](FEATURES.md)
+
+## Unified instrument
+
+Open [the unified instrument](https://ldc.floatingpragma.ai/?experiment=work-bay), or run the same apparatus headless:
+
+```sh
+node tools/work-bay.mjs --level 4 --birth 0 --shots 256
+node tools/work-bay.mjs --protocol examples/unified-instrument.json
+node tools/verify-unified-instrument.mjs
+node tools/benchmark-work-bay.mjs
+```
+
+The exact source-derived compiler supplies both readers and the exchange to one complex runtime. It preserves correlated references, every measurement outcome and refusal, and immutable journals. The default hybrid backend uses Rust/WASM for larger references and long coherent segments; explicit `--backend js` and `--backend wasm` support parity checks. A shared phase clock and controlled field response use this same runtime. Their exposures and couplings are specified controls whose physical calibration remains separate.
+
+The [migration and evidence report](science/unified_instrument/REPORT.md) records the implementation changes, versioned receipt contracts, retained measurements and the actions needed in the OPH paper, theorem and OpenWave repositories. The [engine reference](ENGINE.md#coherent-work-bay) and [native ABI](docs/LSS/engine/COHERENT_ABI.md) give the executable interfaces.
 
 ## Test
 
@@ -75,6 +91,8 @@ node tools/test.mjs --all
 ~~~
 
 The deep tier takes several minutes and about 8 GB of memory, and the mutation run about six minutes. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy, the source comparison NumPy and SymPy, and the largest-margin example NumPy, SciPy and scs. A check whose package is missing is reported as skipped.
+
+`LDC_CHROMIUM` can name an already installed compatible Chromium executable. The browser check visits every replay and verifies that the unified instrument downloads all branches, journals and controller records. CI runs the offline/mutation checks and the browser sweep in parallel jobs, with the browser's complete output retained in its job log.
 
 The source comparison reads the law from the revision of the research repository that the engine names, and from nothing else. It looks for that repository beside this checkout, in a folder named `reverse-engineering-reality`. One revision without its files is enough, and the comparison then fetches the files it reads:
 

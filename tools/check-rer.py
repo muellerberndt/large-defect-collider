@@ -109,7 +109,7 @@ for op in ("repair","exchange","withhold"):
                 comparisons+=1
 # The work bay's joined write against the research charged_write on all 49 ordered stock pairs: the same
 # coin, contrast, output stocks and exact amplitude for every term.
-from model.experiments.joined_seam.replay import charged_write
+from model.experiments.joined_seam.replay import charged_write, LOADS
 import sympy
 bay=json.loads(subprocess.check_output(["node","--input-type=module","-e",
     "import {jointWrite} from './docs/LSS/work-bay.js';"
@@ -123,6 +123,78 @@ for left,right,terms in bay:
     if set(got)!=set(expected) or any(sympy.simplify(got[k]-expected[k])!=0 for k in expected):
         raise ValueError(("joined write",left,right,expected,got))
     joined+=1
+# Independent full-bay bridge. Construct the matrices from the pinned Python
+# write, charge rule and load predicate; compare every exact entry with the JS
+# compiler. Checking only the strict input column would not certify its echo
+# on the written complement, its coarse query, or its retained private collar.
+bay_matrices=json.loads(subprocess.check_output(["node","--input-type=module","-e",r"""
+import {readFileSync} from 'node:fs';
+import {workBay} from './docs/LSS/work-bay.js';
+const kernel=(await WebAssembly.instantiate(readFileSync('docs/LSS/engine/lss.wasm'))).instance.exports;
+const encode=m=>({rows:m.rows,cols:m.cols,entries:[...m.entries()].map(([r,c,v])=>[r,c,String(v.a),String(v.b),String(v.d)])});
+const out=[];
+for(const orientation of ['double_to_vacancy','vacancy_to_double']) for(const incomingFlux of [-3,0,3]) {
+  const b=workBay({kernel,orientation,incomingFlux});
+  out.push({orientation,incomingFlux,inputs:b.inputs,outputs:b.outputs,labels:b.labels,
+    matrices:Object.fromEntries(['W','J','G','F','V','Q','blank','blankQ','S'].map(k=>[k,encode(b[k])]))});
+}
+console.log(JSON.stringify(out));
+"""],cwd=root,text=True))
+
+def decoded_matrix(value):
+    result=sympy.zeros(value["rows"],value["cols"])
+    for i,j,a,b,d in value["entries"]:
+        result[i,j]=(sympy.Integer(a)+sympy.Integer(b)*sympy.sqrt(2))/sympy.Integer(d)
+    return result
+
+matrix_checks=0
+for case in bay_matrices:
+    left,right=(6,0) if case["orientation"]=="double_to_vacancy" else (0,6)
+    incoming=case["incomingFlux"]
+    residual=(CHARGE_THIRDS[left]-incoming,CHARGE_THIRDS[right]+incoming)
+    inputs=[(a,b,CHARGE_THIRDS[a]-residual[0]) for a in range(7) for b in range(7)
+            if CHARGE_THIRDS[a]+CHARGE_THIRDS[b]==sum(residual)]
+    columns=[]
+    for a,b,f in inputs:
+        columns.append({(coin,d,c,e,flux_after(a,b,c,e,f)):amp
+                        for (coin,d,c,e),amp in charged_write(a,b).items()})
+    outputs=sorted(set().union(*(set(column) for column in columns)))
+    n,m=len(inputs),len(outputs)
+    row={word:i for i,word in enumerate(outputs)}
+    W=sympy.zeros(m,n)
+    for j,column in enumerate(columns):
+        for word,amp in column.items():W[row[word],j]=amp
+    J=sympy.zeros(n).row_join(W.T).col_join(W.row_join(sympy.eye(m)-W*W.T))
+    blank=sympy.diag(*([1]*n+[0]*m))
+    G=sympy.diag(*[int(abs(LOADS[a]-LOADS[b])==2) for a,b,_ in inputs],
+                *[int(abs(LOADS[word[2]]-LOADS[word[3]])==2) for word in outputs])
+    F=sympy.diag(*[int(f==incoming) for _,_,f in inputs],
+                *[int(word[4]==incoming) for word in outputs])
+    strict={(c,e,flux_after(left,right,c,e,incoming)) for coin,d,c,e in charged_write(left,right)}
+    labels=sorted(strict,key=lambda word:(word[2]!=incoming,word[0]))
+    V=sympy.zeros(n+m,2)
+    for coin in (0,1):
+        for j,label in enumerate(labels):
+            V[n+row[(coin,LOADS[left]-LOADS[right],*label)],j]=1/sympy.sqrt(2)
+    S=sympy.zeros(2)
+    for j,(a,b,f) in enumerate(labels):
+        term=swap_term(a,b,f)
+        S[labels.index((term.left,term.right,term.flux)),j]=term.amplitude
+    expected={"W":W,"J":J,"G":G,"F":F,"V":V,"Q":J*G*J,
+              "blank":blank,"blankQ":J*blank*J,"S":S}
+    if case["inputs"]!=[list(w) for w in inputs] or case["outputs"]!=[list(w) for w in outputs] or case["labels"]!=[list(w) for w in labels]:
+        raise ValueError(("work-bay basis differs",case["orientation"],incoming))
+    for name,matrix in expected.items():
+        got=decoded_matrix(case["matrices"][name])
+        if got.shape!=matrix.shape or (got-matrix).applyfunc(sympy.simplify).is_zero_matrix is not True:
+            raise ValueError(("full work-bay source matrix",name,case["orientation"],incoming))
+        matrix_checks+=1
+    P=sympy.diag(1,0)
+    E=sympy.Matrix([[1,-1],[-1,1]])/2
+    for actual,target in [(J*J,sympy.eye(n+m)),(W.T*W,sympy.eye(n)),
+                          (expected["Q"]*V,V*E),(F*V,V*P),(S,sympy.eye(2)-2*E)]:
+        if (actual-target).applyfunc(sympy.simplify).is_zero_matrix is not True:
+            raise ValueError(("pinned work-bay identity",case["orientation"],incoming))
 # Every module of the research package came from the tree of the pinned revision. A folder without an
 # __init__.py has no file of its own and is judged by its search path.
 for module in list(sys.modules.values()):
@@ -133,4 +205,5 @@ for module in list(sys.modules.values()):
         raise SystemExit(f"{module.__name__} was not imported from the pinned revision.")
 print(f"Matched all terms of {comparisons} native comparisons to Reciprocal Seam at revision {pin}.")
 print(f"Matched the work bay's joined write on all {joined} ordered stock pairs to the research charged_write.")
+print(f"Matched {matrix_checks} full exact work-bay matrices in six sectors to an independent pinned-source construction.")
 print(f"The law was read from {len(read)} files of that revision: "+", ".join(sorted(read))+".")

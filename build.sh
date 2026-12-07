@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 # path to place the browser module alongside a static site or a CLI distribution.
 output=${1:-target/lss.wasm}
 mkdir -p "$(dirname "$output")"
-cargo test --offline --quiet --bin lss
+cargo test --offline --quiet --all-targets
 cargo build --offline --release --bin lss
 rustc --edition=2021 --target wasm32-unknown-unknown --crate-name lss --crate-type cdylib \
   -C opt-level=s -C panic=abort -C strip=symbols -A dead_code src/wasm.rs -o "$output"

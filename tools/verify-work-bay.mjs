@@ -54,6 +54,9 @@ ok('flux 1/2, phase 1, the eight leaves and the faithful reference (3/4, 1/4); a
 
 // 5. Seeded shots: reproducible, seed-dependent, and pinned.
 const shots=treeShots(bay,{seed:1,shots:256});
+assert.equal(shots.journal.length,256,'Every simulated draw retains its complete journal.');
+assert.equal(shots.compiledPrefixes,7,'Compile each exact decision prefix once, not once per simulated shot.');
+assert.match(shots.evidence,/simulation/);
 assert.deepEqual(shots.counts.map(c=>c.shots),[126,0,0,0,27,30,34,39]);
 assert.deepEqual(treeShots(bay,{seed:1,shots:256}),shots);
 assert.notDeepEqual(treeShots(bay,{seed:2,shots:256}).counts,shots.counts);
@@ -95,6 +98,7 @@ const refused=runWorkBay({kernel,level:1,booking:{prepared_source:true,booked_op
 assert.deepEqual([refused.admission.granted,refused.reads.length,'bay' in refused,refused.journal],
   [false,0,false,[{admission:'refused',missing:['private_collar_custody']}]]);
 assert.deepEqual(runWorkBay({kernel,level:1,shots:1}).journal,[{admission:'granted'}]);
+assert.equal(runWorkBay({kernel,level:1,shots:1}).schema,'ldc.work-bay.v2');
 assert.throws(()=>runWorkBay({kernel,level:9}),/level 1 to 8/);
 ok('a refused booking leaves its input and records the refusal');
 
