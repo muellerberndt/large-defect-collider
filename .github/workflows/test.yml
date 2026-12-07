@@ -17,14 +17,30 @@ jobs:
           python-version: '3.12'
       - name: Pinned Rust with the browser target
         run: rustup show active-toolchain
-      - name: Python packages for the wiring check, the source comparison, the chart method and the browser run
+      - name: Python packages for the wiring check, source comparison and chart method
         run: |
-          python3 -m pip install numpy sympy scipy scs playwright
-          python3 -m playwright install --with-deps chromium
+          python3 -m pip install numpy sympy scipy scs
       - name: The pinned revision of the research law, without its files
         run: |
           git init -q ../reverse-engineering-reality
           git -C ../reverse-engineering-reality remote add origin https://github.com/FloatingPragma/observer-patch-holography
           git -C ../reverse-engineering-reality fetch -q --depth 1 --filter=blob:none origin "$(sed -n 's/.*pub const PIN: &str = "\([0-9a-f]*\)".*/\1/p' src/electric.rs)"
-      - name: Every offline check, the mutation run and the headless browser run
-        run: node tools/test.mjs --mutants --browser
+      - name: Every offline check and the mutation run
+        run: node tools/test.mjs --mutants
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser test dependencies
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Every page, replay, stage and complete instrument export
+        run: python3 tools/verify-pages.py
