@@ -4,7 +4,7 @@
 // share one neutral pointer, which is copied into the reading owner's bay journal and reset from that
 // record. Arithmetic is exact in Q(sqrt 2); no floating point enters a reading.
 //
-// Sources, Reciprocal Seam research law at the collider's electric pin (the four files are unchanged
+// Sources, Reciprocal Seam research law at the collider's electric pin (the three files are byte-identical
 // through 621e1fb8039d70c733aa10775974cbe92b5c1225):
 //   joined write   model/experiments/joined_seam/replay.py (charged_write)
 //   load rule      model/candidate_laws/contrast_memory_spherical_v1/law.py (native_event)
@@ -13,7 +13,9 @@
 // columns belong to the bay's private booked write, which the release does not run on those inputs.
 import {materialTerms} from './electric-field.js';
 import {nativeRegion,settle} from './native-settlement.js';
-import {registeredSeeds,sphereLevels} from './native-preparation.js';
+import {registeredSeeds} from './native-preparation.js';
+// Settling a complete sphere takes seconds up to Level 8. The bay mounts on those spheres.
+export const BAY_LEVELS={min:1,max:8};
 
 export const PIN='161baf823dbdb809627b254cf5c2020964460dc2';
 export const CHARGE_THIRDS=[0,1,1,1,0,-3,-3];
@@ -150,6 +152,7 @@ export function sectorWrite(residual,kernel){
 // Basis: the blank inputs first, then the written outputs. The code is the two strict output words,
 // the unchanged incoming link first, each with the coherent private work collar (coin 0 + coin 1)/√2.
 export function workBay({kernel,orientation='double_to_vacancy',incomingFlux=0}={}){
+  if(!kernel)throw Error('The work bay compiles against the shipped kernel. Supply it.');
   const pair=ORIENTATIONS[orientation];
   if(!pair)throw Error('Choose the orientation double_to_vacancy or vacancy_to_double.');
   if(!Number.isSafeInteger(incomingFlux))throw Error('The incoming link value is a whole number of charge thirds.');
@@ -163,6 +166,7 @@ export function workBay({kernel,orientation='double_to_vacancy',incomingFlux=0}=
   const blank=Mat.diag([...Array(n).fill(1),...Array(m).fill(0)]);
   const strict=jointWrite(a,b).map(t=>[t.left,t.right,fluxAfter(a,b,t.left,t.right,f)]);
   const labels=[...new Map(strict.map(w=>[key(w),w])).values()].sort((x,y)=>(x[2]!==f)-(y[2]!==f)||x[0]-y[0]);
+  if(labels.length!==2||labels[0][2]!==f||labels[1][2]===f)throw Error('The strict code needs one unchanged and one moved link value.');
   const contrast=LOADS[a]-LOADS[b];
   const V=new Mat(N,2);
   for(const coin of [0,1])labels.forEach((label,j)=>V.set(n+outputIndex.get(key([coin,contrast,...label])),j,ROOT_HALF));
@@ -173,8 +177,10 @@ export function workBay({kernel,orientation='double_to_vacancy',incomingFlux=0}=
   // The booked exchange on the code, from the shipped kernel when it is supplied.
   const S=new Mat(2,2);
   labels.forEach(([l,r,fl],j)=>{
-    let next=[r,l];
-    if(kernel){const t=materialTerms(kernel,'exchange',l,r);if(t.length!==1||t[0].amplitudeHalves!==2)throw Error('The shipped exchange is not one unit term.');next=[t[0].left,t[0].right];}
+    const t=materialTerms(kernel,'exchange',l,r);
+    if(t.length!==1||t[0].amplitudeHalves!==2)throw Error('The shipped exchange is not one unit term.');
+    const next=[t[0].left,t[0].right];
+    if(t[0].changeThirds!==CHARGE_THIRDS[next[0]]-CHARGE_THIRDS[l])throw Error('The shipped exchange moves the wrong charge.');
     const target=[...next,fluxAfter(l,r,next[0],next[1],fl)],i=labels.findIndex(w=>key(w)===key(target));
     if(i<0)throw Error('The booked exchange leaves the strict code.');
     S.set(i,j,ONE);
@@ -194,24 +200,30 @@ export const COPY_AND_RESET=(()=>{
 
 // The complete operation of one read on system ⊗ pointer ⊗ journal, as compiled:
 // flux: C_F, then copy and reset. Phase: J, C_blank, J, then copy and reset.
-export function compiledRead(bay,setting){
-  const Jp=kron(bay.J,I2);
-  const coupling=setting==='flux'?flag(bay.F):setting==='phase'?Jp.mul(flag(bay.blank)).mul(Jp):null;
-  if(!coupling)throw Error('Choose the reader flux or phase.');
-  return kron(Mat.eye(bay.dims.echo),COPY_AND_RESET).mul(kron(coupling,I2));
+const COPY_ONLY=kron(CODE.P,I2).add(kron(I2.sub(CODE.P),X2));
+const compiled=new WeakMap();
+export function compiledRead(bay,setting,{reset=true}={}){
+  if(setting!=='flux'&&setting!=='phase')throw Error('Choose the reader flux or phase.');
+  const cache=compiled.get(bay)??new Map(),name=setting+(reset?'':' without reset');
+  if(!cache.has(name)){
+    const Jp=kron(bay.J,I2),coupling=setting==='flux'?flag(bay.F):Jp.mul(flag(bay.blank)).mul(Jp);
+    cache.set(name,kron(Mat.eye(bay.dims.echo),reset?COPY_AND_RESET:COPY_ONLY).mul(kron(coupling,I2)));
+    compiled.set(bay,cache);
+  }
+  return cache.get(name);
 }
 
 // One recorded read of a system density matrix: run the compiled operation on rho ⊗ |ready><ready|,
 // commit the journal bit and return both branches. Refuses if the pointer is not back at ready.
-export function recordRead(bay,setting,rho){
-  const N=bay.dims.echo,U=compiledRead(bay,setting),ready=column(4,0);
+export function recordRead(bay,setting,rho,options){
+  const N=bay.dims.echo,U=compiledRead(bay,setting,options),ready=column(4,0);
   const out=U.mul(kron(rho,ready.mul(ready.t()))).mul(U.t());
   return [1,0].map(bit=>{
     const state=new Mat(N,N);let stray=ZERO;
     for(const [r,c,v] of out.entries()){
       const rs=r%4,cs=c%4;
       if(rs===bit&&cs===bit)state.set(Math.floor(r/4),Math.floor(c/4),v);
-      else if(rs===cs&&rs>1)stray=stray.add(v);
+      else if(r===c&&rs>1)stray=stray.add(v); // weight left with the pointer set
     }
     if(!stray.zero)throw Error('The pointer did not return to ready.');
     return {bit,hit:bit===1,probability:state.trace(),state};
@@ -220,8 +232,8 @@ export function recordRead(bay,setting,rho){
 
 // Classical admission from the booking record. A refusal runs nothing and leaves the input in place.
 export function admit(booking){
-  const missing=['prepared_source','private_collar_custody','booked_operation'].filter(k=>!booking?.[k]);
-  return missing.length?{granted:false,refusal:'missing '+missing.join(', ')}:{granted:true};
+  const missing=['prepared_source','private_collar_custody','booked_operation'].filter(k=>booking?.[k]!==true);
+  return missing.length?{granted:false,refusal:'missing '+missing.join(', '),record:{admission:'refused',missing}}:{granted:true,record:{admission:'granted'}};
 }
 
 export const fraction=num=>{const [a,d]=num.rational();return d===1n?String(a):a+'/'+d;};
@@ -235,6 +247,7 @@ export function certify(bay){
   need(F.mul(V).equals(V.mul(P)),'the link predicate does not read the unchanged flux');
   need(birth.equals(V.mul(E).mul(V.t())),'the strict birth does not factor its private collar');
   need(S.equals(X),'the booked exchange is not X on the code');
+  for(const A of [F,Q,blank])need(flag(A).t().mul(flag(A)).equals(Mat.eye(2*N)),'a flag coupling is not unitary');
   const Jp=kron(J,I2);
   need(Jp.mul(flag(blank)).mul(Jp).equals(flag(Q)),'echo, blank flag and echo do not compile the phase flag');
   need(COPY_AND_RESET.t().mul(COPY_AND_RESET).equals(Mat.eye(4)),'copy and reset is not reversible');
@@ -279,13 +292,21 @@ export function allColumns(kernel){
 // then read flux. Every leaf is run through the compiled reads. Label 0 is a hit (journal bit 1).
 export function reservedTree(bay){
   const leaves=[];let total=new Mat(bay.dims.echo,bay.dims.echo);
-  const walk=(rho,outcomes,settings)=>{
-    if(outcomes.length===3){leaves.push({outcomes:outcomes.join(''),readers:settings.join(' · '),probability:rho.trace(),state:rho});total=total.add(rho);return;}
+  const {V}=bay,ideal={flux:CODE.P,phase:CODE.E};
+  // Each leaf of the compiled reads must equal the ideal code law V·B·ρ·B·V* on the same branch.
+  const walk=(rho,code,outcomes,settings)=>{
+    if(outcomes.length===3){
+      if(!rho.equals(V.mul(code).mul(V.t())))throw Error('A leaf of the reserved tree differs from the code law.');
+      leaves.push({outcomes:outcomes.join(''),readers:settings.join(' · '),probability:rho.trace(),state:rho});total=total.add(rho);return;
+    }
     const setting=outcomes.length===1&&outcomes[0]===1?'phase':'flux';
-    for(const br of recordRead(bay,setting,rho))walk(br.state,[...outcomes,br.hit?0:1],[...settings,setting]);
+    for(const br of recordRead(bay,setting,rho)){
+      const B=br.hit?ideal[setting]:I2.sub(ideal[setting]);
+      walk(br.state,B.mul(code).mul(B),[...outcomes,br.hit?0:1],[...settings,setting]);
+    }
   };
-  walk(bay.birth,[],[]);
-  const {V}=bay,reference=new Mat(2,2).set(0,0,new Num(3n,0n,4n)).set(1,1,new Num(1n,0n,4n));
+  walk(bay.birth,CODE.E,[],[]);
+  const reference=new Mat(2,2).set(0,0,new Num(3n,0n,4n)).set(1,1,new Num(1n,0n,4n));
   if(!total.equals(V.mul(reference).mul(V.t())))throw Error('The reserved tree did not leave the faithful reference.');
   return {leaves,reference:['3/4','1/4']};
 }
@@ -305,7 +326,7 @@ export const hitProbability=(bay,setting,rho)=>recordRead(bay,setting,rho).find(
 // Each birth names both owners and their gateway slots and its service rank. The reading owner is the
 // end named by `end` (0 the smaller address, 1 the other); its load before the birth fixes the orientation.
 export function strictBirths(level,seed=registeredSeeds.sphere){
-  if(!Number.isInteger(level)||level<sphereLevels.min||level>sphereLevels.max)throw Error('Choose a complete sphere of level 1 to 13.');
+  if(!Number.isInteger(level)||level<BAY_LEVELS.min||level>BAY_LEVELS.max)throw Error('Choose a complete sphere of level 1 to 8.');
   const r=nativeRegion({level,seed}),s=settle(r),births=[];
   for(let i=0;i<r.owners;i++)for(let k=0;k<3;k++){
     const w=s.words[3*i+k],j=r.peers[3*i+k];
@@ -345,7 +366,7 @@ export function treeShots(bay,{seed,shots}){
       const [hit,miss]=recordRead(bay,setting,rho),[ha,hd]=hit.probability.rational(),[ta,td]=rho.trace().rational();
       const isHit=draw(seed,shot,read,new Num(ha*td,0n,hd*ta));
       rho=isHit?hit.state:miss.state;outcomes.push(isHit?0:1);
-      records.push({version:read+1,reader:setting,bit:isHit?1:0,pointer:0});
+      records.push({record:read+1,reader:setting,bit:isHit?1:0});
     }
     const leaf=outcomes.join('');counts.set(leaf,(counts.get(leaf)??0)+1);
     if(shot<8)journal.push({shot,records});
@@ -363,10 +384,16 @@ export function runWorkBay({kernel,level=4,birth:index=0,end=0,incomingFlux=0,se
   const bay=workBay({kernel,orientation:mount.orientation,incomingFlux});
   const base={schema:'ldc.work-bay.v1',law:{pin:PIN,
     sources:['model/experiments/joined_seam/replay.py','model/candidate_laws/contrast_memory_spherical_v1/law.py','model/candidate_laws/reciprocal_seam/electric.py']},
-    evidence:'Native replay of the strict write on a fresh private copy at a recorded birth, read by a commissioned work bay. No archived detector acquisition.',
+    evidence:{
+      birth:'A strict birth of the primary settlement replayed from the registered seed'+(level===2?'; the archived Level 2 camera holds the same service word.':'.'),
+      write:'The strict column and the booked exchange are the shipped kernel’s terms. The bay reads a fresh private copy of the birth.',
+      declared:'The incoming link value is a declared input. The readings do not depend on it.',
+      commissioned:'The echo on the other inputs, the private work collar, the flag and the pointer reset are commissioned apparatus. No archived detector acquisition.'},
+    labels:'Outcome label 0 is a hit: journal bit 1. Label 1 is the complement: journal bit 0.',
     sphere:{level,seed:registeredSeeds.sphere,births:births.length},
     mount:{...mount,birthIndex:index,readingOwner:mount.owner,incomingFluxThirds:incomingFlux},
-    admission};
+    admission:{granted:admission.granted,...(admission.refusal?{refusal:admission.refusal}:{})},
+    journal:[admission.record]};
   if(!admission.granted)return {...base,reads:[],note:'The refusal ran no quantum operation and left the input in place.'};
   const certificate=certify(bay),tree=reservedTree(bay);
   const flux=recordRead(bay,'flux',bay.birth),phase=recordRead(bay,'phase',bay.birth);

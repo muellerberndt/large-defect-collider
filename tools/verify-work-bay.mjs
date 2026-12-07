@@ -57,7 +57,18 @@ const shots=treeShots(bay,{seed:1,shots:256});
 assert.deepEqual(shots.counts.map(c=>c.shots),[126,0,0,0,27,30,34,39]);
 assert.deepEqual(treeShots(bay,{seed:1,shots:256}),shots);
 assert.notDeepEqual(treeShots(bay,{seed:2,shots:256}).counts,shots.counts);
-assert.ok(shots.journal.every(s=>s.records.every((r,i)=>r.version===i+1&&r.pointer===0)));
+// Each shot has three records in order, and the second read is the phase read exactly after a complement.
+assert.ok(shots.journal.every(s=>s.records.length===3&&s.records.every((r,i)=>r.record===i+1&&r.bit>=0&&r.bit<=1)
+  &&s.records[1].reader===(s.records[0].bit===0?'phase':'flux')&&s.records[0].reader==='flux'&&s.records[2].reader==='flux'));
+// The pointer guard: without the reset every read that hits leaves weight with the pointer set and is refused,
+// for the flux read and for the phase read, whose hit vector has entries that sum to zero.
+assert.throws(()=>recordRead(bay,'phase',bay.birth,{reset:false}),/did not return to ready/);
+assert.throws(()=>recordRead(bay,'flux',bay.birth,{reset:false}),/did not return to ready/);
+{
+  const one=new Mat(2,1).set(1,0,new Num(1n)),code1=bay.V.mul(one).mul(one.t()).mul(bay.V.t());
+  assert.throws(()=>recordRead(bay,'phase',code1,{reset:false}),/did not return to ready/);
+  assert.deepEqual(recordRead(bay,'phase',code1).map(b=>fraction(b.probability)),['1/2','1/2']);
+}
 assert.throws(()=>treeShots(bay,{seed:1,shots:0}),/1 to 4,096 shots/);
 ok('256 seeded shots of the tree, every pointer back at ready, every read one journal record');
 
@@ -77,16 +88,24 @@ assert.throws(()=>runWorkBay({kernel,level:1,birth:3}),/from 0 to 2/);
 ok('3, 20, 61 and 218 strict births on Levels 1 to 4; all 20 Level 2 births match the archived service words');
 
 // 7. Admission: a refused booking runs nothing.
-assert.deepEqual(admit({prepared_source:true,booked_operation:true}),{granted:false,refusal:'missing private_collar_custody'});
+assert.deepEqual(admit({prepared_source:true,booked_operation:true}),{granted:false,refusal:'missing private_collar_custody',
+  record:{admission:'refused',missing:['private_collar_custody']}});
+assert.equal(admit({prepared_source:'false',private_collar_custody:true,booked_operation:true}).granted,false);
 const refused=runWorkBay({kernel,level:1,booking:{prepared_source:true,booked_operation:true}});
-assert.deepEqual([refused.admission.granted,refused.reads.length,'bay' in refused],[false,0,false]);
+assert.deepEqual([refused.admission.granted,refused.reads.length,'bay' in refused,refused.journal],
+  [false,0,false,[{admission:'refused',missing:['private_collar_custody']}]]);
+assert.deepEqual(runWorkBay({kernel,level:1,shots:1}).journal,[{admission:'granted'}]);
+assert.throws(()=>runWorkBay({kernel,level:9}),/level 1 to 8/);
 ok('a refused booking leaves its input and records the refusal');
 
 // 8. Discriminating controls: an altered kernel or echo must be refused.
 const altered=(field,change)=>({...kernel,electric_term_value:(op,l,r,b,f)=>{const v=kernel.electric_term_value(op,l,r,b,f);return f===field?change(v,op,b):v;}});
 assert.throws(()=>workBay({kernel:altered(2,(v,op)=>op===0?Math.abs(v):v)}),/differs from the joined write/);
 assert.throws(()=>workBay({kernel:altered(3,(v,op)=>op===0&&v>=0?0:v)}),/differs from the joined write/);
-const fixedExchange={...kernel,electric_term_value:(op,l,r,b,f)=>op===1&&f===0?l:op===1&&f===1?r:kernel.electric_term_value(op,l,r,b,f)};
+assert.throws(()=>workBay({}),/shipped kernel/);
+assert.throws(()=>workBay({kernel:altered(5,(v,op)=>op===1?v+1:v)}),/wrong charge/);
+// An exchange that leaves both stocks and moves no charge: consistent, but the identity on the code.
+const fixedExchange={...kernel,electric_term_value:(op,l,r,b,f)=>op===1&&f===0?l:op===1&&f===1?r:op===1&&f===5?0:kernel.electric_term_value(op,l,r,b,f)};
 assert.throws(()=>certify(workBay({kernel:fixedExchange})),/exchange is not X/);
 {
   const broken=workBay({kernel}),n=broken.dims.blank;

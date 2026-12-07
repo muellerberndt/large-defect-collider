@@ -107,6 +107,22 @@ for op in ("repair","exchange","withhold"):
                             pin,op,[left,right],incoming,int(t.flux)-incoming):
                         raise ValueError((op,left,right,incoming,r))
                 comparisons+=1
+# The work bay's joined write against the research charged_write on all 49 ordered stock pairs: the same
+# coin, contrast, output stocks and exact amplitude for every term.
+from model.experiments.joined_seam.replay import charged_write
+import sympy
+bay=json.loads(subprocess.check_output(["node","--input-type=module","-e",
+    "import {jointWrite} from './docs/LSS/work-bay.js';"
+    "const out=[];for(let a=0;a<7;a++)for(let b=0;b<7;b++)out.push([a,b,jointWrite(a,b).map(t=>"
+    "[t.coin,t.contrast,t.left,t.right,String(t.amplitude.a),String(t.amplitude.b),String(t.amplitude.d)])]);"
+    "console.log(JSON.stringify(out));"],cwd=root,text=True))
+joined=0
+for left,right,terms in bay:
+    expected=charged_write(left,right)
+    got={(c,d,x,y):(sympy.Integer(int(a))+sympy.Integer(int(b))*sympy.sqrt(2))/int(q) for c,d,x,y,a,b,q in terms}
+    if set(got)!=set(expected) or any(sympy.simplify(got[k]-expected[k])!=0 for k in expected):
+        raise ValueError(("joined write",left,right,expected,got))
+    joined+=1
 # Every module of the research package came from the tree of the pinned revision. A folder without an
 # __init__.py has no file of its own and is judged by its search path.
 for module in list(sys.modules.values()):
@@ -116,4 +132,5 @@ for module in list(sys.modules.values()):
     if not places or any(tree not in Path(place).resolve().parents for place in places):
         raise SystemExit(f"{module.__name__} was not imported from the pinned revision.")
 print(f"Matched all terms of {comparisons} native comparisons to Reciprocal Seam at revision {pin}.")
+print(f"Matched the work bay's joined write on all {joined} ordered stock pairs to the research charged_write.")
 print(f"The law was read from {len(read)} files of that revision: "+", ".join(sorted(read))+".")

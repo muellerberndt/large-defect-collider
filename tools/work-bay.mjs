@@ -14,7 +14,7 @@ try{
     seed:{type:'string'},shots:{type:'string'},list:{type:'boolean'},refuse:{type:'boolean'},help:{type:'boolean'},
   }});
   if(values.help){
-    console.log(`Usage: node tools/work-bay.mjs [--level 1-13] [--birth K] [--end 0|1]
+    console.log(`Usage: node tools/work-bay.mjs [--level 1-8] [--birth K] [--end 0|1]
        [--incoming-flux N] [--seed S] [--shots 1-4096] [--refuse]
        node tools/work-bay.mjs --level L --list
 

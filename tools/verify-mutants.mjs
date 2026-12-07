@@ -121,6 +121,9 @@ const mutants=[
   ['workBay','docs/LSS/work-bay.js','the phase follows a complement of the first read',"const setting=outcomes.length===1&&outcomes[0]===1?'phase':'flux';","const setting='flux';"],
   ['workBay','docs/LSS/work-bay.js','a shot draws each read from the seed, the shot and the read','mix(mix(mix(BigInt(seed))^BigInt(shot))^BigInt(read))','mix(mix(BigInt(seed))^BigInt(shot))'],
   ['workBay','docs/LSS/work-bay.js','the lift fixes the link from the moved charge','return flux+dl;','return flux;'],
+  ['workBay','docs/LSS/work-bay.js','a read that leaves the pointer set is refused','else if(r===c&&rs>1)stray=stray.add(v);','else if(false)stray=stray.add(v);'],
+  ['workBay','docs/LSS/work-bay.js','the shipped exchange moves the charge it names',"if(t[0].changeThirds!==CHARGE_THIRDS[next[0]]-CHARGE_THIRDS[l])throw","if(false)throw"],
+  ['workBay','docs/LSS/work-bay.js','admission needs every booking entry to be true',"filter(k=>booking?.[k]!==true)","filter(k=>!booking?.[k])"],
   ['settlement',census,'a region beyond the memory of the machine is refused',"if(needed>.8*memory)throw Error(","if(false)throw Error("],
   // Consensus on a complete sphere.
   ['consensus',consensus,'an observer’s last version is its greatest separation',"last[a]=far;","last[a]=far+1;"],
