@@ -174,6 +174,7 @@ with sync_playwright() as p:
                     assert receipt["refusalControl"]["admission"]["granted"] is False
                 except Exception as error:
                     problems.append("unified instrument export: " + str(error)[:200])
+            page.focus("#timeline")
             page.keyboard.press("PageDown")
             if stages > 2 and page.evaluate("document.getElementById('next-stage').disabled"): problems.append("Page Down does not leave the last stage")
             if not page.evaluate(f"!!document.querySelector('#experiment-index a[data-id=\"{ident}\"][aria-current]')"): problems.append("the index does not mark this entry")
