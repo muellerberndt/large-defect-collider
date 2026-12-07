@@ -1,0 +1,2303 @@
+{
+  "schema": "ldc.unified.calibration-predictions.v1",
+  "evidence": "Programmed coherent-control calculations with a declared probability-report precision; no detector acquisition and no native autonomous phase law.",
+  "inputFiles": {
+    "docs/LSS/work-bay.js": {
+      "bytes": 28766,
+      "sha256": "abfa5923c5220871ef23eeda3f6d88d944118a27357dccba313391328d6d8f9f"
+    },
+    "docs/LSS/work-bay-runtime.js": {
+      "bytes": 29941,
+      "sha256": "c9155b8d08f04e12f94aed70554b66ece2add516bc779e19444f8a28ba5c248a"
+    },
+    "docs/LSS/sphere-geometry.js": {
+      "bytes": 4532,
+      "sha256": "6f9fee813ea1e3665991391be7ca8934a71d87e36f6ccf8a54224ab68dc45bdf"
+    },
+    "docs/LSS/engine/lss.wasm": {
+      "bytes": 53854,
+      "sha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916"
+    },
+    "docs/LSS/engine/module.json": {
+      "bytes": 541,
+      "sha256": "290d84c11a72190aad6bb80e50afdcc182e6bad82bf3468ad827a7b936c65345"
+    },
+    "science/unified_instrument/openwave_followon/calibration_experiment.mjs": {
+      "bytes": 20258,
+      "sha256": "20d1ac9f38c7d70ef8f1eb9358de6f057b3c98c864d6af108bd92b5d9e119cbf"
+    },
+    "science/unified_instrument/openwave_followon/calibration_protocol.json": {
+      "bytes": 2465,
+      "sha256": "d217905bf68602a3dc727f5bab09e402e6daa4381e8e68af9c16aef50d039f81"
+    },
+    "science/unified_instrument/openwave_followon/calibration_sources.json": {
+      "bytes": 11784,
+      "sha256": "10d61771c1bd56d52a789d7d232d03cdd80f265f5b01deae76a8fe3fececc6a4"
+    }
+  },
+  "trainingReceipt": {
+    "bytes": 93186,
+    "sha256": "1e4136b482d701a4f3f22c2ae7c350bbadca41dd3097adc050a4e03bfeb24f70"
+  },
+  "fits": [
+    {
+      "fixtureId": "negative",
+      "inputs": {
+        "cosine": 0.83447265625,
+        "sine": 0.87158203125,
+        "absoluteProbabilityError": 0.0001220705125,
+        "sourceDelta": -0.5,
+        "exposure": 2.0943951023931953,
+        "gainDomain": [
+          -1.5,
+          1.5
+        ]
+      },
+      "fit": {
+        "estimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "phase": 0.8379086297272108,
+        "phaseRadius": 0.0003453054281505393,
+        "observedNorm": 0.9998903214389199,
+        "complexErrorRadius": 0.00034526754868666887,
+        "inference": "atan2 of rounded sine/cosine records; a Euclidean error disk encloses the phase and the no-wrap gain domain selects its branch."
+      }
+    },
+    {
+      "fixtureId": "zero",
+      "inputs": {
+        "cosine": 1,
+        "sine": 0.5,
+        "absoluteProbabilityError": 0.0001220705125,
+        "sourceDelta": -0.5,
+        "exposure": 2.0943951023931953,
+        "gainDomain": [
+          -1.5,
+          1.5
+        ]
+      },
+      "fit": {
+        "estimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "phase": 0,
+        "phaseRadius": 0.00034526755554654156,
+        "observedNorm": 1,
+        "complexErrorRadius": 0.00034526754868666887,
+        "inference": "atan2 of rounded sine/cosine records; a Euclidean error disk encloses the phase and the no-wrap gain domain selects its branch."
+      }
+    },
+    {
+      "fixtureId": "positive",
+      "inputs": {
+        "cosine": 0.83447265625,
+        "sine": 0.12841796875,
+        "absoluteProbabilityError": 0.0001220705125,
+        "sourceDelta": -0.5,
+        "exposure": 2.0943951023931953,
+        "gainDomain": [
+          -1.5,
+          1.5
+        ]
+      },
+      "fit": {
+        "estimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "phase": -0.8379086297272108,
+        "phaseRadius": 0.0003453054281505393,
+        "observedNorm": 0.9998903214389199,
+        "complexErrorRadius": 0.00034526754868666887,
+        "inference": "atan2 of rounded sine/cosine records; a Euclidean error disk encloses the phase and the no-wrap gain domain selects its branch."
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "fixtureId": "negative",
+      "designId": "forward_positive_field",
+      "calibrated": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 1.5707963267948966,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0003884686066694618,
+        "compilerProbabilityBound": 0.000013176292063482928,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.6368133294778693,
+            "interval": [
+              0.6362896138666363,
+              0.6373370450891023
+            ]
+          },
+          "phase": {
+            "nominal": 0.9359023449080646,
+            "interval": [
+              0.9353786292968316,
+              0.9364260605192976
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.2968467116169894,
+            "interval": [
+              0.29632299600575646,
+              0.2973704272282223
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 1.5707963267948966,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0003884686066694618,
+        "compilerProbabilityBound": 0.000013176292063482928,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.6368133294778693,
+            "interval": [
+              0.6362896138666363,
+              0.6373370450891023
+            ]
+          },
+          "phase": {
+            "nominal": 0.06409765509193543,
+            "interval": [
+              0.06357393948070249,
+              0.06462137070316838
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.2968467116169894,
+            "interval": [
+              0.29632299600575646,
+              0.2973704272282223
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 1.5707963267948966,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.0000012339701736800286,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998766953173263,
+              0.5001233046826736
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998766953173263,
+              0.5001233046826736
+            ]
+          },
+          "phase_y": {
+            "nominal": 0,
+            "interval": [
+              0,
+              0.00012330468267368
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "negative",
+      "designId": "forward_negative_field",
+      "calibrated": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 2.617993877991494,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0002158158925941454,
+        "compilerProbabilityBound": 0.000015716067155097028,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.16010647073189088,
+            "interval": [
+              0.15975286805964165,
+              0.16046007340414012
+            ]
+          },
+          "phase": {
+            "nominal": 0.16398219924137708,
+            "interval": [
+              0.16362859656912784,
+              0.16433580191362632
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.35315168936958274,
+            "interval": [
+              0.3527980866973335,
+              0.353505292041832
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 2.617993877991494,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0002158158925941454,
+        "compilerProbabilityBound": 0.000015716067155097028,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.16010647073189088,
+            "interval": [
+              0.15975286805964165,
+              0.16046007340414012
+            ]
+          },
+          "phase": {
+            "nominal": 0.836017800758623,
+            "interval": [
+              0.8356641980863737,
+              0.8363714034308722
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.35315168936958274,
+            "interval": [
+              0.3527980866973335,
+              0.353505292041832
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 2.617993877991494,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.000005718670108867822,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778081,
+            "interval": [
+              0.06685950872517195,
+              0.06711508749038968
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998722106173911,
+              0.5001277893826088
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.24999999999999983,
+            "interval": [
+              0.24987221061739096,
+              0.2501277893826087
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "negative",
+      "designId": "forward_fractional_field",
+      "calibrated": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 3.665191429188092,
+        "delta": {
+          "numerator": "-15",
+          "denominator": "18",
+          "value": -0.8333333333333334
+        },
+        "parameterProbabilityBound": 0.000503570416053006,
+        "compilerProbabilityBound": 0.00007294825482306332,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.5492441998708367,
+            "interval": [
+              0.5485456104874606,
+              0.5499427892542128
+            ]
+          },
+          "phase": {
+            "nominal": 0.8005578829548792,
+            "interval": [
+              0.7998592935715031,
+              0.8012564723382553
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.8965349515146959,
+            "interval": [
+              0.8958363621313198,
+              0.897233540898072
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 3.665191429188092,
+        "delta": {
+          "numerator": "-15",
+          "denominator": "18",
+          "value": -0.8333333333333334
+        },
+        "parameterProbabilityBound": 0.000503570416053006,
+        "compilerProbabilityBound": 0.00007294825482306332,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.5492441998708367,
+            "interval": [
+              0.5485456104874606,
+              0.5499427892542128
+            ]
+          },
+          "phase": {
+            "nominal": 0.19944211704512083,
+            "interval": [
+              0.19874352766174475,
+              0.2001407064284969
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.8965349515146959,
+            "interval": [
+              0.8958363621313198,
+              0.897233540898072
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 3.665191429188092,
+        "delta": {
+          "numerator": "-15",
+          "denominator": "18",
+          "value": -0.8333333333333334
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.00001570808650288314,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778059,
+            "interval": [
+              0.06684951930877771,
+              0.06712507690678347
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998622212009971,
+              0.5001377787990029
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.7499999999999999,
+            "interval": [
+              0.749862221200997,
+              0.7501377787990028
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "negative",
+      "designId": "reverse_positive_field",
+      "calibrated": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 4.71238898038469,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0003884686066694618,
+        "compilerProbabilityBound": 0.00009191897518675543,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7220856141973209,
+            "interval": [
+              0.7214831559029646,
+              0.7226880724916771
+            ]
+          },
+          "phase": {
+            "nominal": 0.3888142634007723,
+            "interval": [
+              0.38821180510641606,
+              0.38941672169512853
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.9339535827061299,
+            "interval": [
+              0.9333511244117737,
+              0.9345560410004862
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 4.71238898038469,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0003884686066694618,
+        "compilerProbabilityBound": 0.00009191897518675543,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7220856141973209,
+            "interval": [
+              0.7214831559029646,
+              0.7226880724916771
+            ]
+          },
+          "phase": {
+            "nominal": 0.6111857365992277,
+            "interval": [
+              0.6105832783048715,
+              0.6117881948935839
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.9339535827061299,
+            "interval": [
+              0.9333511244117737,
+              0.9345560410004862
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 4.71238898038469,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.000033419567520138116,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.4999999999999999,
+            "interval": [
+              0.49984450971997973,
+              0.50015549028002
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49984450971997985,
+              0.5001554902800202
+            ]
+          },
+          "phase_y": {
+            "nominal": 1,
+            "interval": [
+              0.9998445097199798,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "negative",
+      "designId": "reverse_negative_field",
+      "calibrated": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 1.0471975511965976,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0002589790711129745,
+        "compilerProbabilityBound": 0.000003899695808140095,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7817868771186565,
+            "interval": [
+              0.7814019276392353,
+              0.7821718265980776
+            ]
+          },
+          "phase": {
+            "nominal": 0.7619028165789834,
+            "interval": [
+              0.7615178670995623,
+              0.7622877660584045
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.18062080444758055,
+            "interval": [
+              0.18023585496815944,
+              0.18100575392700166
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 1.0471975511965976,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0002589790711129745,
+        "compilerProbabilityBound": 0.000003899695808140095,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7817868771186565,
+            "interval": [
+              0.7814019276392353,
+              0.7821718265980776
+            ]
+          },
+          "phase": {
+            "nominal": 0.23809718342101654,
+            "interval": [
+              0.23771223394159544,
+              0.23848213290043765
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.18062080444758055,
+            "interval": [
+              0.18023585496815944,
+              0.18100575392700166
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 1.0471975511965976,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 3.654338882331154e-7,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.75,
+            "interval": [
+              0.7498775638536118,
+              0.7501224361463882
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49987756385361176,
+              0.5001224361463882
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.0669872981077807,
+            "interval": [
+              0.06686486196139246,
+              0.06710973425416894
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "negative",
+      "designId": "reverse_clock_alias",
+      "calibrated": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 6.8067840827778845,
+        "delta": {
+          "numerator": "-9",
+          "denominator": "18",
+          "value": -0.5
+        },
+        "parameterProbabilityBound": 0.0005611213207447781,
+        "compilerProbabilityBound": 0.0002778123094908813,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7841463111216944,
+            "interval": [
+              0.7831853067789588,
+              0.78510731546443
+            ]
+          },
+          "phase": {
+            "nominal": 0.586356995613156,
+            "interval": [
+              0.5853959912704204,
+              0.5873179999558916
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.09775213712860753,
+            "interval": [
+              0.09679113278587187,
+              0.09871314147134319
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 6.8067840827778845,
+        "delta": {
+          "numerator": "-9",
+          "denominator": "18",
+          "value": -0.5
+        },
+        "parameterProbabilityBound": 0.0005611213207447781,
+        "compilerProbabilityBound": 0.0002778123094908813,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7841463111216944,
+            "interval": [
+              0.7831853067789588,
+              0.78510731546443
+            ]
+          },
+          "phase": {
+            "nominal": 0.413643004386844,
+            "interval": [
+              0.4126820000441083,
+              0.41460400872957964
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.09775213712860753,
+            "interval": [
+              0.09679113278587187,
+              0.09871314147134319
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 6.8067840827778845,
+        "delta": {
+          "numerator": "-9",
+          "denominator": "18",
+          "value": -0.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.00010092334117881733,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.9330127018922195,
+            "interval": [
+              0.9327897078385406,
+              0.9332356959458984
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4997770059463212,
+              0.5002229940536789
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.25000000000000033,
+            "interval": [
+              0.24977700594632152,
+              0.25022299405367915
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "zero",
+      "designId": "forward_positive_field",
+      "calibrated": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 1.5707963267948966,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0003884259999898593,
+        "compilerProbabilityBound": 0.0000012358028312469597,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.5,
+            "interval": [
+              0.4994882674846789,
+              0.5005117325153211
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4994882674846789,
+              0.5005117325153211
+            ]
+          },
+          "phase_y": {
+            "nominal": 0,
+            "interval": [
+              0,
+              0.0005117325153211062
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 1.5707963267948966,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0003884259999898593,
+        "compilerProbabilityBound": 0.0000012358028312469597,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.5,
+            "interval": [
+              0.4994882674846789,
+              0.5005117325153211
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4994882674846789,
+              0.5005117325153211
+            ]
+          },
+          "phase_y": {
+            "nominal": 0,
+            "interval": [
+              0,
+              0.0005117325153211062
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 1.5707963267948966,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.0000012339701736800286,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998766953173263,
+              0.5001233046826736
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998766953173263,
+              0.5001233046826736
+            ]
+          },
+          "phase_y": {
+            "nominal": 0,
+            "interval": [
+              0,
+              0.00012330468267368
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "zero",
+      "designId": "forward_negative_field",
+      "calibrated": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 2.617993877991494,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.00021579222221658847,
+        "compilerProbabilityBound": 0.000005721501208304651,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778081,
+            "interval": [
+              0.06664371367185593,
+              0.0673308825437057
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4996564155640751,
+              0.5003435844359249
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.24999999999999983,
+            "interval": [
+              0.24965641556407495,
+              0.25034358443592475
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 2.617993877991494,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.00021579222221658847,
+        "compilerProbabilityBound": 0.000005721501208304651,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778081,
+            "interval": [
+              0.06664371367185593,
+              0.0673308825437057
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4996564155640751,
+              0.5003435844359249
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.24999999999999983,
+            "interval": [
+              0.24965641556407495,
+              0.25034358443592475
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 2.617993877991494,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.000005718670108867822,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778081,
+            "interval": [
+              0.06685950872517195,
+              0.06711508749038968
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998722106173911,
+              0.5001277893826088
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.24999999999999983,
+            "interval": [
+              0.24987221061739096,
+              0.2501277893826087
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "zero",
+      "designId": "forward_fractional_field",
+      "calibrated": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 3.665191429188092,
+        "delta": {
+          "numerator": "-15",
+          "denominator": "18",
+          "value": -0.8333333333333334
+        },
+        "parameterProbabilityBound": 0.0005035151851720399,
+        "compilerProbabilityBound": 0.000015721053156067927,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778059,
+            "interval": [
+              0.06634599115695249,
+              0.0676286050586087
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4993586930491719,
+              0.5006413069508281
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.7499999999999999,
+            "interval": [
+              0.7493586930491718,
+              0.750641306950828
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 3.665191429188092,
+        "delta": {
+          "numerator": "-15",
+          "denominator": "18",
+          "value": -0.8333333333333334
+        },
+        "parameterProbabilityBound": 0.0005035151851720399,
+        "compilerProbabilityBound": 0.000015721053156067927,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778059,
+            "interval": [
+              0.06634599115695249,
+              0.0676286050586087
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4993586930491719,
+              0.5006413069508281
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.7499999999999999,
+            "interval": [
+              0.7493586930491718,
+              0.750641306950828
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 3.665191429188092,
+        "delta": {
+          "numerator": "-15",
+          "denominator": "18",
+          "value": -0.8333333333333334
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.00001570808650288314,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778059,
+            "interval": [
+              0.06684951930877771,
+              0.06712507690678347
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998622212009971,
+              0.5001377787990029
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.7499999999999999,
+            "interval": [
+              0.749862221200997,
+              0.7501377787990028
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "zero",
+      "designId": "reverse_positive_field",
+      "calibrated": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 4.71238898038469,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0003884259999898593,
+        "compilerProbabilityBound": 0.00003343612357046525,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.4999999999999999,
+            "interval": [
+              0.4994560671639396,
+              0.5005439328360602
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4994560671639397,
+              0.5005439328360604
+            ]
+          },
+          "phase_y": {
+            "nominal": 1,
+            "interval": [
+              0.9994560671639396,
+              1
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 4.71238898038469,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0003884259999898593,
+        "compilerProbabilityBound": 0.00003343612357046525,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.4999999999999999,
+            "interval": [
+              0.4994560671639396,
+              0.5005439328360602
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4994560671639397,
+              0.5005439328360604
+            ]
+          },
+          "phase_y": {
+            "nominal": 1,
+            "interval": [
+              0.9994560671639396,
+              1
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 4.71238898038469,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.000033419567520138116,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.4999999999999999,
+            "interval": [
+              0.49984450971997973,
+              0.50015549028002
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49984450971997985,
+              0.5001554902800202
+            ]
+          },
+          "phase_y": {
+            "nominal": 1,
+            "interval": [
+              0.9998445097199798,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "zero",
+      "designId": "reverse_negative_field",
+      "calibrated": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 1.0471975511965976,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0002589506666599062,
+        "compilerProbabilityBound": 3.659765277493852e-7,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.75,
+            "interval": [
+              0.7496186126443124,
+              0.7503813873556876
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49961861264431234,
+              0.5003813873556876
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.0669872981077807,
+            "interval": [
+              0.06660591075209304,
+              0.06736868546346836
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 1.0471975511965976,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0002589506666599062,
+        "compilerProbabilityBound": 3.659765277493852e-7,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.75,
+            "interval": [
+              0.7496186126443124,
+              0.7503813873556876
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49961861264431234,
+              0.5003813873556876
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.0669872981077807,
+            "interval": [
+              0.06660591075209304,
+              0.06736868546346836
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 1.0471975511965976,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 3.654338882331154e-7,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.75,
+            "interval": [
+              0.7498775638536118,
+              0.7501224361463882
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49987756385361176,
+              0.5001224361463882
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.0669872981077807,
+            "interval": [
+              0.06686486196139246,
+              0.06710973425416894
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "zero",
+      "designId": "reverse_clock_alias",
+      "calibrated": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 6.8067840827778845,
+        "delta": {
+          "numerator": "-9",
+          "denominator": "18",
+          "value": -0.5
+        },
+        "parameterProbabilityBound": 0.00056105977776313,
+        "compilerProbabilityBound": 0.00010097337263742847,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.9330127018922195,
+            "interval": [
+              0.932228598029319,
+              0.93379680575512
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49921589613709944,
+              0.5007841038629005
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.25000000000000033,
+            "interval": [
+              0.24921589613709977,
+              0.2507841038629009
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          -0.00032970622892692584,
+          0.00032970622892692584
+        ],
+        "exposure": 6.8067840827778845,
+        "delta": {
+          "numerator": "-9",
+          "denominator": "18",
+          "value": -0.5
+        },
+        "parameterProbabilityBound": 0.00056105977776313,
+        "compilerProbabilityBound": 0.00010097337263742847,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.9330127018922195,
+            "interval": [
+              0.932228598029319,
+              0.93379680575512
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49921589613709944,
+              0.5007841038629005
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.25000000000000033,
+            "interval": [
+              0.24921589613709977,
+              0.2507841038629009
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 6.8067840827778845,
+        "delta": {
+          "numerator": "-9",
+          "denominator": "18",
+          "value": -0.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.00010092334117881733,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.9330127018922195,
+            "interval": [
+              0.9327897078385406,
+              0.9332356959458984
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4997770059463212,
+              0.5002229940536789
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.25000000000000033,
+            "interval": [
+              0.24977700594632152,
+              0.25022299405367915
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "positive",
+      "designId": "forward_positive_field",
+      "calibrated": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 1.5707963267948966,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0003884686066694618,
+        "compilerProbabilityBound": 0.000013176292063482928,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.6368133294778693,
+            "interval": [
+              0.6362896138666363,
+              0.6373370450891023
+            ]
+          },
+          "phase": {
+            "nominal": 0.06409765509193543,
+            "interval": [
+              0.06357393948070249,
+              0.06462137070316838
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.2968467116169894,
+            "interval": [
+              0.29632299600575646,
+              0.2973704272282223
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 1.5707963267948966,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0003884686066694618,
+        "compilerProbabilityBound": 0.000013176292063482928,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.6368133294778693,
+            "interval": [
+              0.6362896138666363,
+              0.6373370450891023
+            ]
+          },
+          "phase": {
+            "nominal": 0.9359023449080646,
+            "interval": [
+              0.9353786292968316,
+              0.9364260605192976
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.2968467116169894,
+            "interval": [
+              0.29632299600575646,
+              0.2973704272282223
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 1.5707963267948966,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.0000012339701736800286,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998766953173263,
+              0.5001233046826736
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998766953173263,
+              0.5001233046826736
+            ]
+          },
+          "phase_y": {
+            "nominal": 0,
+            "interval": [
+              0,
+              0.00012330468267368
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "positive",
+      "designId": "forward_negative_field",
+      "calibrated": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 2.617993877991494,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0002158158925941454,
+        "compilerProbabilityBound": 0.000015716067155097028,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.16010647073189088,
+            "interval": [
+              0.15975286805964165,
+              0.16046007340414012
+            ]
+          },
+          "phase": {
+            "nominal": 0.836017800758623,
+            "interval": [
+              0.8356641980863737,
+              0.8363714034308722
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.35315168936958274,
+            "interval": [
+              0.3527980866973335,
+              0.353505292041832
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 2.617993877991494,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0002158158925941454,
+        "compilerProbabilityBound": 0.000015716067155097028,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.16010647073189088,
+            "interval": [
+              0.15975286805964165,
+              0.16046007340414012
+            ]
+          },
+          "phase": {
+            "nominal": 0.16398219924137708,
+            "interval": [
+              0.16362859656912784,
+              0.16433580191362632
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.35315168936958274,
+            "interval": [
+              0.3527980866973335,
+              0.353505292041832
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 2.617993877991494,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.000005718670108867822,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778081,
+            "interval": [
+              0.06685950872517195,
+              0.06711508749038968
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998722106173911,
+              0.5001277893826088
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.24999999999999983,
+            "interval": [
+              0.24987221061739096,
+              0.2501277893826087
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "positive",
+      "designId": "forward_fractional_field",
+      "calibrated": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 3.665191429188092,
+        "delta": {
+          "numerator": "-15",
+          "denominator": "18",
+          "value": -0.8333333333333334
+        },
+        "parameterProbabilityBound": 0.000503570416053006,
+        "compilerProbabilityBound": 0.00007294825482306332,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.5492441998708367,
+            "interval": [
+              0.5485456104874606,
+              0.5499427892542128
+            ]
+          },
+          "phase": {
+            "nominal": 0.19944211704512083,
+            "interval": [
+              0.19874352766174475,
+              0.2001407064284969
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.8965349515146959,
+            "interval": [
+              0.8958363621313198,
+              0.897233540898072
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 3.665191429188092,
+        "delta": {
+          "numerator": "-15",
+          "denominator": "18",
+          "value": -0.8333333333333334
+        },
+        "parameterProbabilityBound": 0.000503570416053006,
+        "compilerProbabilityBound": 0.00007294825482306332,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.5492441998708367,
+            "interval": [
+              0.5485456104874606,
+              0.5499427892542128
+            ]
+          },
+          "phase": {
+            "nominal": 0.8005578829548792,
+            "interval": [
+              0.7998592935715031,
+              0.8012564723382553
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.8965349515146959,
+            "interval": [
+              0.8958363621313198,
+              0.897233540898072
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 3.665191429188092,
+        "delta": {
+          "numerator": "-15",
+          "denominator": "18",
+          "value": -0.8333333333333334
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.00001570808650288314,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.06698729810778059,
+            "interval": [
+              0.06684951930877771,
+              0.06712507690678347
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4998622212009971,
+              0.5001377787990029
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.7499999999999999,
+            "interval": [
+              0.749862221200997,
+              0.7501377787990028
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "positive",
+      "designId": "reverse_positive_field",
+      "calibrated": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 4.71238898038469,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0003884686066694618,
+        "compilerProbabilityBound": 0.00009191897518675543,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7220856141973209,
+            "interval": [
+              0.7214831559029646,
+              0.7226880724916771
+            ]
+          },
+          "phase": {
+            "nominal": 0.6111857365992277,
+            "interval": [
+              0.6105832783048715,
+              0.6117881948935839
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.9339535827061299,
+            "interval": [
+              0.9333511244117737,
+              0.9345560410004862
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 4.71238898038469,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0.0003884686066694618,
+        "compilerProbabilityBound": 0.00009191897518675543,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7220856141973209,
+            "interval": [
+              0.7214831559029646,
+              0.7226880724916771
+            ]
+          },
+          "phase": {
+            "nominal": 0.3888142634007723,
+            "interval": [
+              0.38821180510641606,
+              0.38941672169512853
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.9339535827061299,
+            "interval": [
+              0.9333511244117737,
+              0.9345560410004862
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 4.71238898038469,
+        "delta": {
+          "numerator": "9",
+          "denominator": "18",
+          "value": 0.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.000033419567520138116,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.4999999999999999,
+            "interval": [
+              0.49984450971997973,
+              0.50015549028002
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49984450971997985,
+              0.5001554902800202
+            ]
+          },
+          "phase_y": {
+            "nominal": 1,
+            "interval": [
+              0.9998445097199798,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "positive",
+      "designId": "reverse_negative_field",
+      "calibrated": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 1.0471975511965976,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0002589790711129745,
+        "compilerProbabilityBound": 0.000003899695808140095,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7817868771186565,
+            "interval": [
+              0.7814019276392353,
+              0.7821718265980776
+            ]
+          },
+          "phase": {
+            "nominal": 0.23809718342101654,
+            "interval": [
+              0.23771223394159544,
+              0.23848213290043765
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.18062080444758055,
+            "interval": [
+              0.18023585496815944,
+              0.18100575392700166
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 1.0471975511965976,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0.0002589790711129745,
+        "compilerProbabilityBound": 0.000003899695808140095,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7817868771186565,
+            "interval": [
+              0.7814019276392353,
+              0.7821718265980776
+            ]
+          },
+          "phase": {
+            "nominal": 0.7619028165789834,
+            "interval": [
+              0.7615178670995623,
+              0.7622877660584045
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.18062080444758055,
+            "interval": [
+              0.18023585496815944,
+              0.18100575392700166
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 1.0471975511965976,
+        "delta": {
+          "numerator": "-27",
+          "denominator": "18",
+          "value": -1.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 3.654338882331154e-7,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.75,
+            "interval": [
+              0.7498775638536118,
+              0.7501224361463882
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.49987756385361176,
+              0.5001224361463882
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.0669872981077807,
+            "interval": [
+              0.06686486196139246,
+              0.06710973425416894
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "positive",
+      "designId": "reverse_clock_alias",
+      "calibrated": {
+        "gainEstimate": 0.8001438016826535,
+        "gainInterval": [
+          0.7998140592880537,
+          0.8004735440772532
+        ],
+        "exposure": 6.8067840827778845,
+        "delta": {
+          "numerator": "-9",
+          "denominator": "18",
+          "value": -0.5
+        },
+        "parameterProbabilityBound": 0.0005611213207447781,
+        "compilerProbabilityBound": 0.0002778123094908813,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7841463111216944,
+            "interval": [
+              0.7831853067789588,
+              0.78510731546443
+            ]
+          },
+          "phase": {
+            "nominal": 0.413643004386844,
+            "interval": [
+              0.4126820000441083,
+              0.41460400872957964
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.09775213712860753,
+            "interval": [
+              0.09679113278587187,
+              0.09871314147134319
+            ]
+          }
+        }
+      },
+      "wrongSign": {
+        "gainEstimate": -0.8001438016826535,
+        "gainInterval": [
+          -0.8004735440772532,
+          -0.7998140592880537
+        ],
+        "exposure": 6.8067840827778845,
+        "delta": {
+          "numerator": "-9",
+          "denominator": "18",
+          "value": -0.5
+        },
+        "parameterProbabilityBound": 0.0005611213207447781,
+        "compilerProbabilityBound": 0.0002778123094908813,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.7841463111216944,
+            "interval": [
+              0.7831853067789588,
+              0.78510731546443
+            ]
+          },
+          "phase": {
+            "nominal": 0.586356995613156,
+            "interval": [
+              0.5853959912704204,
+              0.5873179999558916
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.09775213712860753,
+            "interval": [
+              0.09679113278587187,
+              0.09871314147134319
+            ]
+          }
+        }
+      },
+      "removedCoupling": {
+        "gainEstimate": 0,
+        "gainInterval": [
+          0,
+          0
+        ],
+        "exposure": 6.8067840827778845,
+        "delta": {
+          "numerator": "-9",
+          "denominator": "18",
+          "value": -0.5
+        },
+        "parameterProbabilityBound": 0,
+        "compilerProbabilityBound": 0.00010092334117881733,
+        "reportPrecisionBound": 0.0001220705125,
+        "records": {
+          "flux": {
+            "nominal": 0.9330127018922195,
+            "interval": [
+              0.9327897078385406,
+              0.9332356959458984
+            ]
+          },
+          "phase": {
+            "nominal": 0.5,
+            "interval": [
+              0.4997770059463212,
+              0.5002229940536789
+            ]
+          },
+          "phase_y": {
+            "nominal": 0.25000000000000033,
+            "interval": [
+              0.24977700594632152,
+              0.25022299405367915
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "custody": "This file is persisted before the held-out response stage. It contains calibration estimates, exposure inputs and predictions; no held-out matter response has been acquired."
+}

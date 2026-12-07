@@ -2,6 +2,8 @@
 
 Date: 2026-12-07. Review baseline: [`6ed86b6539e7e1d66f11226394709ea29a5dc049`](https://github.com/muellerberndt/large-defect-collider/commit/6ed86b6539e7e1d66f11226394709ea29a5dc049), following the initial work-bay implementation in [`176728b4ea43fe4cea30bf58b5c2685e9363028f`](https://github.com/muellerberndt/large-defect-collider/commit/176728b4ea43fe4cea30bf58b5c2685e9363028f).
 
+The instrument checkpoint merged to `main` as [`54d7f0c595e0fd2eb894d407ac59915dbd665d00`](https://github.com/muellerberndt/large-defect-collider/commit/54d7f0c595e0fd2eb894d407ac59915dbd665d00). The frozen OpenWave follow-ons below extend its evidence with the same public runtime.
+
 ## Outcome
 
 LDC now has one reusable coherent measurement and exchange instrument. The exact native-source compiler supplies the flux query, phase query and exchange. A complex runtime applies them to correlated references, preserves every read/refusal branch, and keeps immutable measurement journals. The same runtime supplies the shared clock, controlled field response and interference controls. The browser replay and its complete JSON export use one execution of this instrument.
@@ -99,6 +101,30 @@ The ledger records expectation-work balance. It does not assert a simultaneous s
 
 These results are exact finite algebra certificates and executable numerical comparisons. This change does not add a Lean proof or establish an unbounded continuum theorem.
 
+## Completed OpenWave follow-ons
+
+Two frozen experiments now reuse the unified instrument. Both are **programmed software comparisons** with explicit source provenance, complete outcome records and supplied phase/exposure controls. They close implementation and conditional-identification gaps while preserving the distinction between a programmed response and native autonomous dynamics. The inspected OPH source remains `621e1fb8039d70c733aa10775974cbe92b5c1225`; all 31 row grades and the older evidence packet retain their existing scope.
+
+### Native endpoint and continuous continuation
+
+The [continuation proof and source audit](openwave_followon/continuation_proof.md) bind the family $H_k=\pi(2k+1)E$ to the exact native exchange $S=I-2E$. Every integer exposure gives $e^{-inH_k}=S^n$. Consequently, every common adaptive instrument using completed bookings has the same complete record law for all these lifts, including retained references and refusals. A finite rational exposure menu also leaves infinitely many exact aliases. These statements concern interpolation between fixed completed events; they preserve the existing positive accepted-event count theorems in the [pinned `RateBridgeObstruction.lean`](https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/Lean/ObserverPatchHolography/RateBridgeObstruction.lean).
+
+The [frozen runtime receipt](openwave_followon/continuation_results.json) contains **41 panels and 357 complete branches**, plus 432 correlated-reference integer comparisons. At a reserved half-booking, a supplied quadrature analyzer distinguishes $\pi E$ from $3\pi E$ with joint total-variation distance **1**. Flux alone gives **0**, and pooling the launch outcomes also gives **0**. A quiet-endpoint comparison gives distance **1**. The lifts $\pi E$ and $13\pi E$ agree on the frozen rational menu but differ by **0.965925826289** at the reserved exposure $1/12$. An [independent SymPy check](openwave_followon/continuation_exact_verification.json) proves 11 algebraic identities and reconstructs all 357 branches; its maximum runtime probability discrepancy is $9.99\times10^{-16}$.
+
+![Complete-record sensitivity and finite-menu continuation aliases](openwave_followon/continuation_lifts.svg)
+
+The remaining attachment is a law-selected coherent continuation, a qualified event/exposure relation and a rate or spectral bound that excludes the other logarithm branches. A new fractional control by itself does not uniquely identify the native generator.
+
+### Signed coupling from rounded records and held predictions
+
+The [calibration report](openwave_followon/calibration_report.md) fits one signed relative gain from two rounded quadrature reports, using the shared clock's decoded exposure and a declared no-wrap gain domain. A separate process reads the persisted [predictions](openwave_followon/calibration_predictions.json) before acquiring held matter responses. The inference and prediction functions receive neither the fixture gain nor held response outcomes.
+
+Three programmed gains, $-0.8,0,+0.8$, are tested at six held orientation/flux/exposure designs. All **54 of 54** held reports lie within their precomputed intervals. The phase reader rejects the opposite sign in **12 of 12** nonzero-gain cases; flux and the other quadrature retain their exact sign symmetry. The zero-coupling control is rejected by **36 of 36** nonzero-gain reports, while all **18** zero-gain reports remain compatible. The [retained holdout receipt](openwave_followon/calibration_holdout.json.gz) keeps **324** main/common-offset outcome branches and **27,648** controller pulses, in addition to the training and clock records. [Replay verification](openwave_followon/calibration_verification.json)
+
+![Rounded signed-gain calibration and held response predictions](openwave_followon/calibration_results.svg)
+
+The intervals are deterministic enclosures conditional on the declared report precision, analytical compiler bound and numerical tolerance; they are not sampling confidence intervals or a formal floating-point error certificate. This closes the shared software procedure for conditional relative-gain inference and held prediction. The source-selected phase coupling, physical time/energy reference, and identification with the same freely continuing excitation remain to be established independently. Common scalar energy offsets remain invisible to the fixed-sector channel.
+
 ## Rust/WASM performance and limits
 
 Coherent ABI **1** accepts a supplied complex 2×2 operator and an untouched reference of dimension **1–256**. Its action costs \(O(r^2)\). A coherent segment may contain up to **65,536** operators and returns its final density. It introduces no separate projector, clock, energy law or normalization.
@@ -144,7 +170,7 @@ The old work-bay description was stale and has been replaced. Historical OpenWav
 4. **Experiment pages and evidence importers:** accept the new schemas, keep all branches and journals, preserve the camera digest and both reciprocal endpoint records, and display supplied exposures/couplings as supplied controls.
 5. **Native clients:** retain the electric ABI. Adopt coherent ABI 1 only where general reference action or batching is useful; use its explicit error handling and memory-lifetime rules.
 
-The shared unresolved work is physical commissioning of the full coherent interface, common clock custody/exposure calibration, an independently fixed energy/time scale, and the identification of the controlled response with autonomous reciprocal stress/geometry. These dependencies should be addressed once and reused across rows. A row closes only after its own specified source/receiver comparison and falsifying controls have been run; successful software reuse alone does not close it.
+The shared unresolved work is physical commissioning of the coherent interface; a law-selected continuation with qualified event/exposure custody and an independently justified branch/rate bound; a native source-dependent phase and energy/time reference; and the identification of that response with reciprocal stress/geometry. The continuation discriminator and signed-gain inference/holdout procedure are now implemented and can be reused when these source attachments are available. A row closes only after its own specified source/receiver comparison and falsifying controls have been run; successful software reuse alone does not close it.
 
 ## Reproduction and acceptance
 
@@ -162,8 +188,20 @@ node tools/benchmark-work-bay.mjs --output science/unified_instrument/benchmark.
 node tools/test.mjs --mutants --browser
 ```
 
+The three new offline gates can be run independently without rebuilding or rerunning the core/mutation suite:
+
+```sh
+node science/unified_instrument/openwave_followon/continuation_discriminator.mjs --verify
+python3 science/unified_instrument/openwave_followon/continuation_verify.py
+node science/unified_instrument/openwave_followon/calibration_experiment.mjs --verify
+```
+
+All three are included in `node tools/test.mjs`; its exact continuation gate reports a skip if SymPy is absent from the selected `LDC_PYTHON` interpreter. Verification reads the frozen receipts and does not regenerate them.
+
 The [complete retained instrument record](instrument-record.json) contains the Level 2 birth-0 run with all 256 simulated journals, every adaptive branch, shared-clock output and the full controller ledger. The [runtime verification receipt](instrument-verification.json) binds its actual check output and source hashes.
 
 The dedicated runtime suite covers 36 correlated-reference branches, 60 phase comparisons, 12 complete-refusal checks, six complete adaptive trees, the 101 clock counts and 1,616 error-box corners, and 18 controlled responses with every controller pulse. It also tests large fluxes, collectively negative reference states, immutable histories, imported-history validation, nonfinite arithmetic and borrowed WASM memory. The native oracle checks 160 complex matrix units, 35 correlated cases and an order-sensitive 1,024-operator segment.
 
 The player verifier checks source identity and altered reciprocal camera controls. The browser tier visits every page, replay and stage, and checks the unified JSON download for its complete branches, simulated journals, controller ledger and refusal control. The pinned compiler must reproduce the shipped WASM bytes. These gates are part of the repository CI workflow.
+
+For the merged instrument checkpoint, [CI run 47813646223](https://github.com/muellerberndt/large-defect-collider/actions/runs/47813646223) passed **58 checks, 0 failed, 0 skipped**, with **74 browser checks and 0 failures** in its separate browser job. [Pages run 47817018413](https://github.com/muellerberndt/large-defect-collider/actions/runs/47817018413) deployed merge `54d7f0c595e0fd2eb894d407ac59915dbd665d00`; the [live deployment check](deployment/README.md) retains the player inspection and downloaded receipt. Those counts describe the instrument checkpoint; the three follow-on gates are additional focused checks.

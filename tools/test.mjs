@@ -94,6 +94,13 @@ for(const [label,script] of [
   ['Source-dependent fronts and two assigned first light rays','verify-source-front'],
   ['local links of the pages and the documentation','verify-links'],
 ])node(label,'tools/'+script+'.mjs');
+node('OpenWave continuation: native endpoints and complete held-out record laws',
+  'science/unified_instrument/openwave_followon/continuation_discriminator.mjs','--verify');
+run('OpenWave continuation: independent exact algebra and every retained branch',python,
+  ['science/unified_instrument/openwave_followon/continuation_verify.py'],
+  {skip:has(python,'-c','import sympy')?null:'SymPy is not installed for '+python});
+node('OpenWave calibration: frozen signed-gain predictions and complete held-out controls',
+  'science/unified_instrument/openwave_followon/calibration_experiment.mjs','--verify');
 run('Level 202 catalogue wiring against the native subdivision',python,['tools/verify-level202-wiring.py'],{skip:has(python,'-c','import numpy')?null:'NumPy is not installed for '+python});
 {
   const research=root+'/../reverse-engineering-reality';

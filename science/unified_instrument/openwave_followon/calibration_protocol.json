@@ -1,0 +1,38 @@
+{
+  "schema": "ldc.unified.calibration-protocol.v1",
+  "evidence": "Programmed coherent-control calculations with a declared probability-report precision; no detector acquisition and no native autonomous phase law.",
+  "sourceLawPin": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "ophAuditCommit": "621e1fb8039d70c733aa10775974cbe92b5c1225",
+  "observerMount": { "level": 2, "birth": 0 },
+  "backend": "auto",
+  "probabilityQuantum": 0.000244140625,
+  "gainDomain": [-1.5, 1.5],
+  "compilerSteps": 512,
+  "calibration": {
+    "orientation": "double_to_vacancy",
+    "incomingFluxThirds": 0,
+    "clockPulses": 4,
+    "preparation": "The exact source-derived phase projector Q.",
+    "cohorts": ["cosine", "sine"]
+  },
+  "fixtures": [
+    { "id": "negative", "programmedCoupling": -0.8 },
+    { "id": "zero", "programmedCoupling": 0 },
+    { "id": "positive", "programmedCoupling": 0.8 }
+  ],
+  "heldOutDesigns": [
+    { "id": "forward_positive_field", "orientation": "double_to_vacancy", "incomingFluxThirds": 3, "clockPulses": 3 },
+    { "id": "forward_negative_field", "orientation": "double_to_vacancy", "incomingFluxThirds": -3, "clockPulses": 5 },
+    { "id": "forward_fractional_field", "orientation": "double_to_vacancy", "incomingFluxThirds": 1, "clockPulses": 7 },
+    { "id": "reverse_positive_field", "orientation": "vacancy_to_double", "incomingFluxThirds": 3, "clockPulses": 9 },
+    { "id": "reverse_negative_field", "orientation": "vacancy_to_double", "incomingFluxThirds": -3, "clockPulses": 2 },
+    { "id": "reverse_clock_alias", "orientation": "vacancy_to_double", "incomingFluxThirds": 0, "clockPulses": 13 }
+  ],
+  "readers": ["flux", "phase", "phase_y"],
+  "custody": {
+    "fitInputs": "Only the two rounded calibration probabilities, their precision bounds, the source-derived flux difference and the independently decoded clock input are supplied to fitSignedGain.",
+    "freeze": "Write and hash calibration_predictions.json before running any held-out response. The holdout stage reads that file and refuses changed bound inputs.",
+    "timingInputs": "All exposures are decoded by the existing two-hand sharedClock/decodeClock API. The common exposure controller, pi/6 pulse, phase reference and chosen coherent continuation are supplied apparatus.",
+    "scope": "Fixture gains are predeclared software controls, not blinded unknown physical constants. Held-out response records are not used by the fit or prediction functions."
+  }
+}

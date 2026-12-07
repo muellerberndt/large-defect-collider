@@ -1,0 +1,44 @@
+{
+  "schema": "ldc.unified-live-deployment.v1",
+  "observed_utc": "2026-12-07T12:13:10Z",
+  "url": "https://ldc.floatingpragma.ai/?experiment=work-bay",
+  "source_commit": "54d7f0c595e0fd2eb894d407ac59915dbd665d00",
+  "premerge_test_head": "9b9ea648126c0ec42031e9d9d0f43612c84000c2",
+  "ci_run": 47813646223,
+  "ci": {
+    "core_passed": 58,
+    "core_failed": 0,
+    "core_skipped": 0,
+    "browser_pages_replays_links": 74,
+    "browser_problems": 0
+  },
+  "pages_run": 47817018413,
+  "pages_artifact_id": 16058547382,
+  "pages_artifact_bytes": 63849202,
+  "pages_artifact_sha256": "c54a4dc69c8c5cce348b57ade74de1477c63c86cf67b622971fcdeaa43ca6b0c",
+  "observed_stages": 14,
+  "download": {
+    "schema": "ldc.work-bay.v2",
+    "logical_bytes": 526979,
+    "logical_sha256": "31c37daf44fa8c0b2807290419c75177b7fb9c56145a93e391430fb574560bd5",
+    "endpoints": 2,
+    "complete_read_branches": 27,
+    "draw_histories": 256,
+    "records_per_draw": 3,
+    "controller_pulses": 1536,
+    "refusal_retained": true,
+    "canonical_record_maximum_difference": 3.552713678800501e-15,
+    "canonical_record_difference_field": "unified.clock.modularU"
+  },
+  "files": {
+    "player.jpg": {
+      "bytes": 143423,
+      "sha256": "dcfe6c54ed2146697f24a516a06336735a2b6321526b8fb1147419b4e7b457e6"
+    },
+    "live-export.json.gz": {
+      "bytes": 49590,
+      "sha256": "a647b70ca20427131aef7d521528598080b6a1cc5ce282bdd88efca1644d1931"
+    }
+  },
+  "scope": "Observed public player and browser-generated complete record after deployment. Calculated controls and simulated draws retain their stated scope; this is not a new native acquisition."
+}
