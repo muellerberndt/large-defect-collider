@@ -89,3 +89,39 @@ export function galaxyPopulation() {
           ['Varying the two speeds within quoted errors',(outer[0]/inner[2]).toFixed(3)+' to '+(outer[2]/inner[0]).toFixed(3)],
           ['Constant enclosed source / linear growth','1 / 2']]};
 }
+
+// Level 2 signed meter strokes in quarters of a material work unit. Each outward
+// book moves a vacancy to 304. Each arm has a different original reservoir.
+// Source: reciprocal_seam/openwave/row_26/guard_reconstruction/joint-exterior.json
+const workBooks=[
+  {route:[304,307,305,316,310,229,237], quarters:[6,11,0,0,0,68,0,0,-1,-12,-6]},
+  {route:[304,307,305,316,319], quarters:[6,11,0,34,-1,-12,-6]},
+  {route:[304,88,91,89,94], quarters:[0,-2,0,0,-2,2,0]},
+];
+
+export function reservoirWork(kernel,camera) {
+  const cells=new Map(camera.cells.map(c=>[c.offset,c]));
+  const exchange=materialTerms(kernel,'exchange',0,4);
+  const diagonal=exchange.filter(t=>t.left===0 && t.right===4 && t.changeThirds===0)
+    .reduce((sum,t)=>sum+t.amplitudeHalves/2,0);
+  const unlikeOdd=(1-diagonal)/2;
+  const closed=workBooks.map(({route,quarters})=>{
+    for(let i=1;i<route.length;i++) {
+      if(!cells.get(route[i-1]).neighbors.some(p=>p.offset===route[i] && p.enrolled && p.verified))
+        throw Error('Different reservoir path');
+    }
+    const degree=cells.get(route.at(-1)).neighbors.filter(p=>p.enrolled).length;
+    const work=quarters.reduce((sum,v)=>sum+v,0)/4;
+    if(work!==25-degree*(8+unlikeOdd))throw Error('The reservoir ledger missed a changed contact');
+    return work;
+  });
+  const show=x=>String(x).replace('-','−');
+  const [positive,negative]=closed.slice(1);
+  const weight=-negative/(positive-negative);
+  return {title:'Weigh the same guard with three reservoirs',activeOffsets:[304,237,319,94],
+    description:'Three matched preparations put the vacancy at the same guard. The guard gains 25 material units every time. Sum the signed work strokes against each preparation’s own starting reading, then compare with the guard gain minus the energy lost at its reservoir. The last two books can be mixed to give zero mean material work.',
+    rows:[['Reservoir 237 / 319 / 94, total work',closed.map(show).join(' / ')],
+          ['Second book in a zero-mean mixture',(100*weight).toFixed(3)+'%'],
+          ['Mean work of that mixture',show(weight*positive+(1-weight)*negative)],
+          ['Exterior gravitational mass from these strokes','Open']]};
+}

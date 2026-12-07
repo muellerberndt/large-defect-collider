@@ -93,3 +93,38 @@ export function transverseClockStage() {
     rows:[['Comparable / incomparable pairs',timelike+' / '+(total-timelike)],
           ['Predicted received / emitted frequency',rates.join(' / ')],['New clock reading','Prospective']]};
 }
+
+// Proper timestamp gaps and moving-reflector echo intervals from the two
+// spherical controls in reciprocal_seam/openwave/row_26/mass_gravity.
+// All numbers are recorded bins. Each arm has its own zero on each clock.
+export function fourSourceClocks() {
+  const samples = [[290114939,394995824], [238282259,339363371],
+                   [266903144,369826515], [291525679,396537094]];
+  const squaredPeriod = ([first,last]) => ((last-first)/100000000)**2;
+  const [finish,one,two,three] = samples.map(squaredPeriod);
+  const cross = (finish-two)*(one-three)/((finish-three)*(one-two));
+  const d = one-finish, e = two-finish;
+  const forecast = finish+d*e/(e-32*(d-e));
+  const wrong = squaredPeriod([288701578,393452953]);
+  return {title:'Predict a fourth clock reading', offCut:true, activeOffsets:[],
+    description:'Two clocks on a separate static spherical control read each starting preparation and their common finish. The three source-work differences predict a cross ratio of −32 if they couple equally to gravity. Use three recorded ratios to predict the fourth. Reversing the last energy change gives a distinguishable signal.',
+    rows:[['Cross ratio of four squared periods',cross.toFixed(3).replace('-', '−')],
+          ['Fourth squared period, forecast / measured',[forecast,three].map(x=>x.toFixed(6)).join(' / ')],
+          ['Fourth squared period, reversed source',wrong.toFixed(6)]]};
+}
+
+export function dropEchoStage() {
+  // Stationary received gap, then emitted and received gaps for the moving
+  // reflection. The last pair in each arm belongs to the altered-potential run.
+  const gaps = [[102247472,18786187,12303545,18231027,12609983],
+                [104118720,20181798,11389777,19380638,11750229]];
+  function echoSpeed(emit,receive) { return (emit-receive)/(emit+receive); }
+  const rows = gaps.map(([stationary,emit,receive,alteredEmit,alteredReceive],i)=>{
+    const forecast = Math.sqrt(1-(100000000/stationary)**2);
+    return [i===0?'Ordinary source':'Held source',
+      [forecast,echoSpeed(emit,receive),echoSpeed(alteredEmit,alteredReceive)].map(x=>x.toFixed(4)).join(' / ')];
+  });
+  return {title:'Predict a fall from two clocks', offCut:true, activeOffsets:[],
+    description:'On the spherical-dust control, compare the clock forecast with a moving echo from a falling reflector. Each line shows predicted speed, measured speed, and the measured speed with an altered probe potential, all in units of light speed. Masses 1 and 3 give the same echo on the common metric. The finite reflection window contributes at most 0.000062 to the crossing-speed error here.',
+    rows};
+}
