@@ -25,7 +25,7 @@ const camera='docs/LSS/player-camera.js',live='docs/LSS/player-archive-camera.js
   reader='tools/causal-set.mjs',study='tools/sphere-study.mjs',census='tools/settle.mjs',consensus='docs/LSS/consensus-sphere.js',consensusTool='tools/consensus.mjs',rulers='docs/LSS/record-rulers.js',rulersTool='tools/rulers.mjs';
 const checks={cameras:['tools/verify-player-cameras.mjs'],liveCamera:['tools/verify-archive-camera.mjs'],archive:['tools/verify-electric-archive.mjs'],
   electric:['tools/verify-electric.mjs'],settlement:['tools/verify-settlement.mjs'],causalSet:['tools/verify-causal-set.mjs'],
-  causalTools:['tools/verify-causal-tools.mjs'],consensus:['tools/verify-consensus.mjs'],consensusDeep:['tools/verify-consensus.mjs','--deep'],rulers:['tools/verify-rulers.mjs'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep']};
+  causalTools:['tools/verify-causal-tools.mjs'],consensus:['tools/verify-consensus.mjs'],consensusDeep:['tools/verify-consensus.mjs','--deep'],rulers:['tools/verify-rulers.mjs'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep'],workBay:['tools/verify-work-bay.mjs']};
 // [check, file, the rule that the change removes, source text, replacement]
 const mutants=[
   // The camera decoder. Its own check also disables every refusal as a whole; these entries weaken parts of them.
@@ -110,6 +110,17 @@ const mutants=[
   // Receipts that the pages check.
   ['causalTools','docs/LSS/receipts.js','a page compares a data file with its receipt',"if (!Object.hasOwn(files, name) || files[name] !== sum) throw Error('The data file ' + name + ' differs from its receipt.');",""],
   ['electric','docs/LSS/engine/verified.js','a page compares the compiled engine with its receipt',"if (sum !== (await receipt.json()).sha256) throw Error('The compiled engine differs from its receipt.');",""],
+  // The coherent work bay.
+  ['workBay','docs/LSS/work-bay.js','the echo keeps its written complement','J.set(n+r,n+c,(r===c?ONE:ZERO).sub(WWt.get(r,c)))','void 0'],
+  ['workBay','docs/LSS/work-bay.js','the phase reader runs the echo around the blank flag','Jp.mul(flag(bay.blank)).mul(Jp)','flag(bay.blank)'],
+  ['workBay','docs/LSS/work-bay.js','the pointer is reset from its recorded bit','return reset.mul(copy);','return copy;'],
+  ['workBay','docs/LSS/work-bay.js','the strict column equals the shipped kernel',"if(joined.join(';')!==shipped.join(';'))throw","if(false)throw"],
+  ['workBay','docs/LSS/work-bay.js','the code carries the coherent private collar','for(const coin of [0,1])labels.forEach((label,j)=>V.set(','for(const coin of [0])labels.forEach((label,j)=>V.set('],
+  ['workBay','docs/LSS/work-bay.js','a copied coin loses its coherence','copied=copied.add(sel.mul(bay.birth).mul(sel));','copied=bay.birth;'],
+  ['workBay','docs/LSS/work-bay.js','a refused booking runs nothing','if(!admission.granted)return','if(false)return'],
+  ['workBay','docs/LSS/work-bay.js','the phase follows a complement of the first read',"const setting=outcomes.length===1&&outcomes[0]===1?'phase':'flux';","const setting='flux';"],
+  ['workBay','docs/LSS/work-bay.js','a shot draws each read from the seed, the shot and the read','mix(mix(mix(BigInt(seed))^BigInt(shot))^BigInt(read))','mix(mix(BigInt(seed))^BigInt(shot))'],
+  ['workBay','docs/LSS/work-bay.js','the lift fixes the link from the moved charge','return flux+dl;','return flux;'],
   ['settlement',census,'a region beyond the memory of the machine is refused',"if(needed>.8*memory)throw Error(","if(false)throw Error("],
   // Consensus on a complete sphere.
   ['consensus',consensus,'an observer’s last version is its greatest separation',"last[a]=far;","last[a]=far+1;"],

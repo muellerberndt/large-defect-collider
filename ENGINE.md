@@ -84,6 +84,27 @@ node tools/work-meter.mjs --donor-excess 2.5 --circulation=0
 node tools/verify-work-meter.mjs
 ```
 
+## Coherent work bay
+
+The work bay reads the strict pair code with two readers that share one write, one echo, one pointer and one journal. A strict birth of a double and a vacancy leaves the code |0⟩ = |lower weak, upper weak, f⟩ and |1⟩ = |upper weak, lower weak, f + 3⟩ for a double on the left and an incoming link value f in thirds of charge. The vacancy-left orientation uses |upper weak, lower weak, f⟩ and |lower weak, upper weak, f − 3⟩. The flux reader asks whether the link kept its prepared value: the projector P = |0⟩⟨0| on the code. The phase reader asks for the singlet: E = |−⟩⟨−| with |−⟩ = (|0⟩ − |1⟩)/√2. [Kernel](docs/LSS/work-bay.js) · [Headless tool](tools/work-bay.mjs) · [Verification](tools/verify-work-bay.mjs) · [Player replay](https://ldc.floatingpragma.ai/?experiment=work-bay)
+
+**One write.** The joined write W of the research law acts on all 49 ordered pairs of the seven stocks and records a collar coin and the signed load contrast with every output. In a fixed Gauss sector each material word fixes its link value, and every output takes the link value f′ = f + q(a′) − q(a) of the charge it moved. The lifted write stays an isometry on every sector without a flux cutoff. The strict column is read from the shipped kernel’s strict repair, and the bay refuses to compile when the two differ. The other columns belong to the bay’s private booked write. The release runs the quiet repair on those inputs. In the strict sector the bay has 8 blank inputs and 20 written outputs. [Joined write](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/experiments/joined_seam/replay.py) · [Electric lift](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/electric.py)
+
+**One echo and two readers.** The canonical echo J = [[0, W*], [W, I − WW*]] is self-adjoint and squares to the identity on all 28 states, so its action on written inputs outside the image of W is part of the definition. The code carries a private work collar (coin 0 + coin 1)/√2. A neutral pointer starts at zero and couples by C_A = (I − A) ⊗ I + A ⊗ X. The flux reader uses the link predicate F, with F V = V P on the code. The phase reader runs J, the blank flag and J again, which equals the flag of Q = J B J with Q V = V E. The pointer bit is copied into a fresh record of the reading owner’s bay journal, and the recorded bit resets the pointer. Both branches of either reader restore the same work collar. The verification checks the logged copy and reset as an operator identity, the 16 selective matrix units, the 64 units with an entangled spectator and the four eigeninputs, on both orientations at link values −2, 0 and 4.
+
+**What the bay reads at a birth.** The strict birth factors as V E V*: the flux reader hits with probability 1/2 and the phase reader with probability 1. The reserved tree reads the link, then the link again after a hit or the phase after the complement, then the link. Its eight leaves have probabilities 1/2, 0, 0, 0 and four times 1/8, and the unconditioned code is diag(3/4, 1/4). Seeded shots draw each read from the seed, the shot and the read, with the exact rational probability compared in 64-bit integers. Copying the collar coin before the phase read lowers its hit to 1/2 on the same incoming singlet. A booking without collar custody is refused and runs nothing. The booked exchange of the shipped kernel is X on the code, so E = (I − X)/2.
+
+**Where it is mounted.** The settlement from the registered seed has 3, 20, 61 and 218 strict births on the complete spheres of Levels 1 to 4. Each names two owners, their gateway slots and a service rank. On the Level 2 sphere the archived camera holds the same service word at every birth. The reading owner is one end of the birth, and its load before the birth fixes the orientation. Every read adds one record to that owner’s bay journal. The record count orders the reads and assigns them no duration.
+
+**What it leaves open.** The release does not run the echo on written inputs outside the strict column, keep a private collar or commission the nondemolition flag. These three interface conditions are stated with the receipt. The bay’s readings belong to the replay and the commissioned bay, and none of them is an archived detector acquisition.
+
+```sh
+node tools/work-bay.mjs --level 4 --list
+node tools/work-bay.mjs --level 4 --birth 0 --shots 256
+node tools/work-bay.mjs --level 1 --birth 2 --end 1 --incoming-flux -2
+node tools/verify-work-bay.mjs
+```
+
 ## Causal set of an observer’s records
 
 An event is one owner’s home record or one of its productive journal versions. The journal rule of the Reciprocal Seam law gives each event its sources: the owner’s previous version and each neighbour version that supplied a report the owner did not hold. The order is the transitive closure of those links. A second reading counts every enrolled neighbour version that was read, also when it supplied nothing new. Versions count one owner’s own records. The engine assigns no shared clock, distance or duration. [Journal rule](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/SPEC.md#renewal-of-an-observer-record) · [Causal set engine](docs/LSS/causal-set.js)

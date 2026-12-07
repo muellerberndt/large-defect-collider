@@ -75,6 +75,7 @@ for(const [label,script] of [
   ['shipped data files against their receipts','data-receipts'],
   ['caveats on the pages, tools and documents that carry them','verify-caveats'],
   ['work meter and its controls','verify-work-meter'],
+  ['work bay: both pair readers from one write, its tree, shots and controls','verify-work-bay'],
   ['row records and their live controls','verify-openwave-evidence'],
   ['row 4 and row 12 controls','verify-openwave-controls'],
   ['All OpenWave replays, observer receipts, kernel and aperture controls','verify-openwave-replays'],
@@ -94,11 +95,12 @@ run('Level 202 catalogue wiring against the native subdivision',python,['tools/v
   run('native terms against the pinned research law',python,['-B','tools/check-rer.py',research],{skip:native()??(existsSync(research)?null:'no research checkout beside this one')});
 }
 // The documented commands answer.
-for(const tool of ['causal-set','settle','sphere-study','consensus','rulers','work-meter','slice','observe'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
+for(const tool of ['causal-set','settle','sphere-study','consensus','rulers','work-meter','work-bay','slice','observe'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
 node('documented example: causal growth on Level 202','tools/causal-set.mjs','growth','--level','202','--tip','16');
 node('documented example: four observers of the Level 1 sphere agree','tools/causal-set.mjs','check','--level','1','--observers','0,16,3,4','--tip','11');
 node('documented example: settlement census of Level 4','tools/settle.mjs','--level','4');
 node('documented example: work meter','tools/work-meter.mjs');
+node('documented example: work bay on a Level 4 birth','tools/work-bay.mjs','--level','4','--birth','0','--shots','64');
 run('documented example: native repair terms',root+'/target/release/lss',['repair','6','0','0'],{skip:native()});
 run('documented example: largest chart margin',python,['science/causal_charts/largest_margin.py','docs/LSS/data/causal/chart-credited-3.json'],
   {skip:has(python,'-c','import numpy, scipy, scs')?null:'numpy, scipy and scs are not installed for '+python});
