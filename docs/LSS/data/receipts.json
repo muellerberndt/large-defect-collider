@@ -76,6 +76,7 @@
   "player-electric/row9.json": "c0860409023144b2658b6594d4cee3328e08152ef3b2e1e2a25bf0213066e9be",
   "propagation-patches.json": "d77591c20f1d29a9536b8cb9283026955587f187fda808a155320f19326de1f3",
   "scalar-drive-control.json": "67e2addc628e8bff5e643fbe2c2e549772f679351242108f510ea93baa363943",
+  "source-shell-clocks.json": "7a5477d2c250d371d6ff3abbababb868c3c604e96913e1f6ab54c06fd2177922",
   "tagged-profile-inputs.js": "0b9fd78647f88ea95fa020ab9c1ea48da8d72c787ab903a90f83398b7dcf7002",
   "transported-tag-exchange-panel.json": "4fffce8c94132e617c4346e6723845bc9ce8386229dd4fa18f7b4e86c5f36a18",
   "native-wiring/*": "ec90958ae4daa8a6c979ec61074c7469c19e35b722481005a5e7028da59ab507"

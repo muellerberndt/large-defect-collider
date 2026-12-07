@@ -40,6 +40,15 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [21,'Fit one smooth geometry to four complete pasts','Events in the four pasts','271 / 289 / 239 / 307'],
+  [21,'Fit one smooth geometry to four complete pasts','Events in the union / in all four','379 / 185'],
+  [21,'Fit one smooth geometry to four complete pasts','Ordered / incomparable pairs','10131 / 61500'],
+  [21,'Fit one smooth geometry to four complete pasts','Direct report links / pairs spanning separate views','976 / 5125'],
+  [21,'Fit one smooth geometry to four complete pasts','Extra causal pairs if every consultation counts, on the same events','33'],
+  [26,'Predict the held source clock from two others','Held clock offset per unit first-receiver offset','−0.91879519'],
+  [26,'Predict the held source clock from two others','Predicted held offsets for the two fluids','−80.224 / −120.336 parts per billion'],
+  [26,'Predict the held source clock from two others','Separation of the predictions','40.112 parts per billion'],
+  [26,'Predict the held source clock from two others','Reference compatibility / four altered gain settings rejected','1 of 1 / 4 of 4'],
   [21,'Compare two frames on the same causal interval','Events / distinct pairs','19 / 171'],
   [21,'Compare two frames on the same causal interval','Causally ordered / incomparable','81 / 90'],
   [21,'Compare two frames on the same causal interval','Chart velocities in units of light speed','+32/257 / −32/257'],

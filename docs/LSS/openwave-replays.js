@@ -24,6 +24,8 @@ import {dimerSpectroscopy} from './dimer-spectroscopy.js';
 import {dimerOrder} from './dimer-order.js';
 import {freeDimerProbe} from './free-dimer-probe.js';
 import {causalBoost} from './causal-boost.js';
+import {fourCausalPasts} from './four-causal-pasts.js';
+import {sourceShellClocks} from './source-shell-clocks.js';
 import {dimerRanging,dimerSharedRecord} from './dimer-ranging.js';
 import {sevenEchoes,calibratedExpansion} from './consensus-ranges.js';
 import {guardedPassage} from './guarded-passage.js';
@@ -1089,6 +1091,7 @@ function row21(kernel,{camera}){
       description:'A shell groups owners by the shortest enrolled route from the donor. A front that is round in a chart with three directions of space needs a ruler measured independently of the gateway count.',
       rows:[['Owners at 8 gateways',String(sameShell.length)],['Calibrated ruler and clock','Not supplied']]},
     causalBoost(camera),
+    fourCausalPasts(camera),
     {title:'What Lorentz covariance needs',activeOffsets:[DONOR],
       description:'Named moving observers with calibrated clocks and ranges, a common limiting speed and the contraction of freely moving matter. The face step reads no speed.',
       rows:[['Common limiting speed','Open'],['Contraction of moving matter','Open']]},
@@ -1244,6 +1247,7 @@ function row26(kernel,{camera}){
     fourSourceClocks(),
     balancedClockWeights(),
     transverseClockStage(),
+    sourceShellClocks(),
     {title:'What a 1/r² pull needs',activeOffsets:[0,far[0]],
       description:'OPH’s gravity theorem predicts inward motion of released probes from the entropy, area and stress of regions. Its source premise is unmeasured on Reciprocal Seam, and G must come from the model.',
       rows:[['Source–area link on this law','Open'],['G from the model','Open'],['Range shells, sizes 0 to 6',[0,1,2,3,4,5,6].map(d=>shells.get(d)??0).join(' · ')]]},
