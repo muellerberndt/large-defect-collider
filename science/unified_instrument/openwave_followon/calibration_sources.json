@@ -1,0 +1,168 @@
+{
+  "schema": "ldc.unified.calibration-sources.v1",
+  "ophCommit": "621e1fb8039d70c733aa10775974cbe92b5c1225",
+  "lawPin": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "inspection": "Focused audit of source-linked row 02/03, field-response premises and their existing theorem dependencies. Existing Lean files were inspected, not recompiled in this follow-on. New calculations are verified by calibration_experiment.mjs.",
+  "sources": [
+    {
+      "role": "material law",
+      "path": "model/candidate_laws/reciprocal_seam/electric.py",
+      "bytes": 8078,
+      "sha256": "990a421bad592d30eed5459e770b384b2e7720faafda13c3e87ad98f4c3de76d",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/electric.py",
+      "finding": "Native charge shifts and booked exchange; no value-dependent coherent field phase selected."
+    },
+    {
+      "role": "joined write",
+      "path": "model/experiments/joined_seam/replay.py",
+      "bytes": 17989,
+      "sha256": "d777cf61d5647650e452575ffcd6a68ab5aa636987ebf69145db801bc0566806",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/experiments/joined_seam/replay.py",
+      "finding": "Pinned exact material write used by the LDC compiler."
+    },
+    {
+      "role": "row 02 status",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/solutions/row_02.md",
+      "bytes": 15857,
+      "sha256": "7bb86240e67e012af8b6be5096df7ebff9effb20d1bb3638b2f7600d62cdf766",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/solutions/row_02.md",
+      "finding": "Native localization, mass-identifiability obstruction and missing same-excitation energy/recoil premise."
+    },
+    {
+      "role": "row 03 status",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/solutions/row_03.md",
+      "bytes": 18890,
+      "sha256": "917c9fe656ca175daa6f9081c79c4070f0fc0014320eddf41f3344a28453d99b",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/solutions/row_03.md",
+      "finding": "Existing frequency transfer and held-out clock fits; independent gap-energy calibration remains open."
+    },
+    {
+      "role": "clock criterion audit",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/row_03/CLAUSE_AUDIT.md",
+      "bytes": 7608,
+      "sha256": "91a1bff06c753830d4783903bc76c543b17056bdd95732f10764290e31b68120",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/row_03/CLAUSE_AUDIT.md",
+      "finding": "Declared exchange and source clocks are distinguished from a measured rest-energy relation."
+    },
+    {
+      "role": "signed source feedback",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/row_03/exchange_clock/FIELD_FEEDBACK.md",
+      "bytes": 5652,
+      "sha256": "93cdb266d18a1630eef02c68590caa23d8f116470995538d04d313c17c4f2213",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/row_03/exchange_clock/FIELD_FEEDBACK.md",
+      "finding": "Signed supplied-action phase rates, held self-field response, and distinguishable evolving-field records already tested."
+    },
+    {
+      "role": "native mass obstruction",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/row_02/native_mass_identifiability/NativeMassIdentifiability.lean",
+      "bytes": 2601,
+      "sha256": "086285220589cff2e17a8c8b2e3316be07ac552c275d55a2bdff121cf35aab82",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/row_02/native_mass_identifiability/NativeMassIdentifiability.lean",
+      "finding": "outcome_phase_invisible, history_phase_invisible, work_difference_invariant, two_copy_anchor_preserves_additivity."
+    },
+    {
+      "role": "native mass experiment",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/row_02/native_mass_identifiability/README.md",
+      "bytes": 6799,
+      "sha256": "412c2d2a8b5c23513f8a8902b007eba24840cb8a69bc488c7657fb9852cdbfc2",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/row_02/native_mass_identifiability/README.md",
+      "finding": "904,320 held-reference probabilities and 339,120 sign correlations; common conserved-load offsets remain invisible."
+    },
+    {
+      "role": "finite work reference",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/row_02/finite_work_reference/README.md",
+      "bytes": 8108,
+      "sha256": "1c66614d0aaa892f4330aa3cac813600f402b4beab42b297df0aa3c1d64b0006",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/row_02/finite_work_reference/README.md",
+      "finding": "Finite-ladder fidelity bound and supplied-energy isolation conditions; not an independent rest-energy calibration."
+    },
+    {
+      "role": "field action premise",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/premises/seam_field_on_matter/README.md",
+      "bytes": 39557,
+      "sha256": "87e428416e093fa1712e15a157b1506b3476a8f3e947204f250d39c65df51a28",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/premises/seam_field_on_matter/README.md",
+      "finding": "Field-translation and affine-phase nulls; quadratic phase coefficient requires its own construction and evidence."
+    },
+    {
+      "role": "affine field phases",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/premises/seam_field_on_matter/AffinePhase.lean",
+      "bytes": 6166,
+      "sha256": "1ac3d05f0eb6c5394da113d11f6e6a74fe0b8691048241a7fcda296688611de7",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/premises/seam_field_on_matter/AffinePhase.lean",
+      "finding": "run_move, run_translate, matter_eq and reading_eq conditional on an affine word phase."
+    },
+    {
+      "role": "complete field/reference law",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/field_matter_response/FieldMatterResponse.lean",
+      "bytes": 2695,
+      "sha256": "25e7420f3eeb6bd21af995322b656a0cbf407f79468c07dc8a47198b4059dc02",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/field_matter_response/FieldMatterResponse.lean",
+      "finding": "run_translate and reduced_under_common_schedule preserve complete reduced matrix elements."
+    },
+    {
+      "role": "field/reference executable result",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/field_matter_response/README.md",
+      "bytes": 15348,
+      "sha256": "1836031bc8e1680b0c6578af3678495e532d479382751a4a6de08146c85ddc2c",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/field_matter_response/README.md",
+      "finding": "Phase-trivial translated-field null with sensitive supplied phase controls and complete reference outcomes."
+    },
+    {
+      "role": "forced field gain",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/premises/choice_ledgers/README.md",
+      "bytes": 20962,
+      "sha256": "305244d387be45c5a67a999bf6d512d0c58f88c34214c4264101d1fa65666ac4",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/model/candidate_laws/reciprocal_seam/openwave/premises/choice_ledgers/README.md",
+      "finding": "Gauss conservation fixes matter-to-field charge gain; this does not identify a reverse field-to-matter phase gain."
+    },
+    {
+      "role": "clock comparison",
+      "path": "Lean/Time/ClockComparison.lean",
+      "bytes": 12799,
+      "sha256": "f8d747b5e8e1d5c325d35e53beada923bcdf1a79ff8c3c0b94b1851dedb20c8d",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/Lean/Time/ClockComparison.lean",
+      "finding": "calibration_unique and affineConsistent_iff_crossMultiplication; held-out custody is an additional requirement."
+    },
+    {
+      "role": "physical unit import",
+      "path": "Lean/Thermodynamics/PhysicalCalibrationImport.lean",
+      "bytes": 30446,
+      "sha256": "2c58e3f301129bf077c15f24d23c077970a095ff2742c71ff1e9786356b01d96",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/Lean/Thermodynamics/PhysicalCalibrationImport.lean",
+      "finding": "tick_declaration_not_forced and laboratory energy/clock conversions require a declared or measured time dictionary."
+    },
+    {
+      "role": "Gibbs energy identification",
+      "path": "Lean/Thermodynamics/GibbsReferenceEnergyIdentification.lean",
+      "bytes": 32631,
+      "sha256": "646f2b7865b6d14a21a05b08013c35848fd3380d89cfffa2fff6b390786c9a22",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/Lean/Thermodynamics/GibbsReferenceEnergyIdentification.lean",
+      "finding": "A common slope between log population ratios and gaps identifies beta on the assumed Gibbs reference; reference selection remains a separate premise."
+    },
+    {
+      "role": "rest frequency",
+      "path": "Lean/Geometry/InternalClockRestFrequency.lean",
+      "bytes": 20732,
+      "sha256": "360bc5881d10d6a8974a068ba75248a889069dbed3a3b3900178b42397909ef6",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/Lean/Geometry/InternalClockRestFrequency.lean",
+      "finding": "Rest-phase frequency and period rigidity are conditional on the declared effective Lorentz module."
+    },
+    {
+      "role": "abstract rate theorem, excluded from native argument",
+      "path": "Lean/ObserverPatchHolography/RateNonidentifiability.lean",
+      "bytes": 29720,
+      "sha256": "9c8c02ba139155db2ed675f098adcd3902654f672430630733a038caad11228e",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/Lean/ObserverPatchHolography/RateNonidentifiability.lean",
+      "finding": "Abstract stuttering nonidentifiability does not apply to the OPH accepted-repair layer; its own header requires the companion bridge audit."
+    },
+    {
+      "role": "repair-rate bridge audit",
+      "path": "Lean/ObserverPatchHolography/RateBridgeObstruction.lean",
+      "bytes": 17847,
+      "sha256": "c0f1011c434cc12ab61458efb1eb1b3f27392ddf0e403ba57b335f1f974f37fe",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/621e1fb8039d70c733aa10775974cbe92b5c1225/Lean/ObserverPatchHolography/RateBridgeObstruction.lean",
+      "finding": "acceptedStep_changes_obs and firstLock_obs_determined rule out importing the abstract stuttering no-go to the declared OPH scheduler. Determined step counts are not physical durations."
+    }
+  ]
+}

@@ -81,6 +81,7 @@ for(const [label,script] of [
   ['work bay: both pair readers from one write, its tree, shots and controls','verify-work-bay'],
   ['unified instrument: complex references, complete records, clock, response and protocol','verify-unified-instrument'],
   ['unified instrument player, complete export and reciprocal source controls','verify-work-bay-player'],
+  ['Level 4 sessions: complete receipt parity, fresh cohorts and bounded reuse','verify-work-bay-session'],
   ['row records and their live controls','verify-openwave-evidence'],
   ['row 4 and row 12 controls','verify-openwave-controls'],
   ['All OpenWave replays, observer receipts, kernel and aperture controls','verify-openwave-replays'],
@@ -94,6 +95,13 @@ for(const [label,script] of [
   ['Source-dependent fronts and two assigned first light rays','verify-source-front'],
   ['local links of the pages and the documentation','verify-links'],
 ])node(label,'tools/'+script+'.mjs');
+node('OpenWave continuation: native endpoints and complete held-out record laws',
+  'science/unified_instrument/openwave_followon/continuation_discriminator.mjs','--verify');
+run('OpenWave continuation: independent exact algebra and every retained branch',python,
+  ['science/unified_instrument/openwave_followon/continuation_verify.py'],
+  {skip:has(python,'-c','import sympy')?null:'SymPy is not installed for '+python});
+node('OpenWave calibration: frozen signed-gain predictions and complete held-out controls',
+  'science/unified_instrument/openwave_followon/calibration_experiment.mjs','--verify');
 run('Level 202 catalogue wiring against the native subdivision',python,['tools/verify-level202-wiring.py'],{skip:has(python,'-c','import numpy')?null:'NumPy is not installed for '+python});
 {
   const research=root+'/../reverse-engineering-reality';

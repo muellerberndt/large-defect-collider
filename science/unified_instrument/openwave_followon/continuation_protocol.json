@@ -1,0 +1,43 @@
+{
+  "schema": "ldc.continuation-discriminator.protocol.v1",
+  "date": "2026-12-07",
+  "question": "Do the literal completed native operations select a unique continuous generator on the certified strict pair code?",
+  "ophRevision": "621e1fb8039d70c733aa10775974cbe92b5c1225",
+  "electricLawPin": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "release": "20261203-electric-seams-v1",
+  "runtimeVersion": "ldc.unified-instrument.v2",
+  "source": {"level": 2, "birthIndex": 0, "end": 0, "incomingFluxThirds": 0},
+  "continuation": {
+    "coordinate": "s is a supplied dimensionless interpolation coordinate; one completed booking is s=1, with no proper-time or physical-energy identification",
+    "phaseProjector": "E=(I-S)/2 is the native strict-code exchange-odd projector",
+    "exactOperatorLift": "H(q,k)=pi*(q+2*k)*E, q=0 for the identity quiet operation and q=1 for the booked full exchange",
+    "nativeEndpoint": "exp(-i H(q,k))=S^q for every integer k",
+    "suppliedControls": ["coherent interpolation between completed operations", "private coherent collar", "flux launch read", "flux phase +pi/2 for the Y analyzer", "fresh matched cohorts"],
+    "selection": "No lift is selected as native autonomous dynamics by this protocol."
+  },
+  "domainChecks": {
+    "orientations": ["double_to_vacancy", "vacancy_to_double"],
+    "incomingFluxThirds": [-3, 0, 3],
+    "referenceDimension": 2,
+    "aliasIndices": [-2, -1, 0, 1, 2, 6],
+    "integerBookings": [0, 1, 2, 3, 4, 8]
+  },
+  "calibration": {"endpoint": "exchange", "bookings": [0, 1, 2], "aliasIndices": [0, 1]},
+  "heldComparisons": [
+    {"id": "half-booking-quadrature", "endpoint": "exchange", "s": [1, 2], "aliasIndices": [0, 1], "readout": "Y", "predictedJointTotalVariation": 1},
+    {"id": "half-booking-flux-blind-control", "endpoint": "exchange", "s": [1, 2], "aliasIndices": [0, 1], "readout": "Z", "predictedJointTotalVariation": 0},
+    {"id": "quiet-midpoint", "endpoint": "quiet", "s": [1, 2], "aliasIndices": [0, 1], "readout": "Z", "predictedJointTotalVariation": 1}
+  ],
+  "rationalMenu": {
+    "s": [[0, 1], [1, 3], [1, 2], [1, 1], [2, 1]],
+    "readouts": ["Z", "Y"],
+    "denominatorLCM": 6,
+    "indistinguishableAliasIndices": [0, 6],
+    "heldExposure": [1, 12],
+    "heldReadout": "Z",
+    "predictedHeldJointTotalVariation": "cos(pi/12)=(sqrt(6)+sqrt(2))/4"
+  },
+  "recordPolicy": "Retain every hit, complement and refusal, with absolute weights and full read journals. Keep both launch outcomes; no postselection or shot simulation.",
+  "numericalTolerance": 2e-11,
+  "scope": "Source-attached exact/numerical apparatus discriminator; no new archived detector acquisition, mass calibration, free-flow selection or OpenWave grade change."
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "ldc.level4-instrument.validation.v1",
+  "passed": true,
+  "baselineCommit": "733bc8a2fab3cddbc7bf3f1b710d5a7d8d5beace",
+  "moduleSha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916",
+  "inputs": {
+    "docs/LSS/work-bay.js": {
+      "bytes": 28766,
+      "sha256": "abfa5923c5220871ef23eeda3f6d88d944118a27357dccba313391328d6d8f9f"
+    },
+    "docs/LSS/work-bay-runtime.js": {
+      "bytes": 29941,
+      "sha256": "c9155b8d08f04e12f94aed70554b66ece2add516bc779e19444f8a28ba5c248a"
+    },
+    "docs/LSS/native-settlement.js": {
+      "bytes": 6575,
+      "sha256": "7bd692b9b90cf0adfe6db1a13e312921e8e8742a1aa9a33de92792a05780b56c"
+    },
+    "docs/LSS/native-preparation.js": {
+      "bytes": 6588,
+      "sha256": "f9237f597def927d38e59119106f3dc833ffd17a07743161613564a35e65fed6"
+    },
+    "docs/LSS/sphere-geometry.js": {
+      "bytes": 4532,
+      "sha256": "6f9fee813ea1e3665991391be7ca8934a71d87e36f6ccf8a54224ab68dc45bdf"
+    },
+    "docs/LSS/engine/lss.wasm": {
+      "bytes": 53854,
+      "sha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916"
+    },
+    "docs/LSS/engine/module.json": {
+      "bytes": 541,
+      "sha256": "290d84c11a72190aad6bb80e50afdcc182e6bad82bf3468ad827a7b936c65345"
+    },
+    "docs/LSS/work-bay-session.js": {
+      "bytes": 8647,
+      "sha256": "23eb55da2aff33e020738a229f83a64df03773dc5b5bd9f929846a372691d3e1"
+    },
+    "tools/work-bay-batch.mjs": {
+      "bytes": 2617,
+      "sha256": "80715de698e9624c239683bdc7aa7c8df5cfb15b00cb01b751971eeadcff55c8"
+    },
+    "tools/verify-work-bay-session.mjs": {
+      "bytes": 2829,
+      "sha256": "2c21f568628356a05b0f6fffe2a7423daa53159e2db72051f377ec14dd2d0ca5"
+    },
+    "science/level4_instrument/protocol.json": {
+      "bytes": 1786,
+      "sha256": "9521e06b3e6a2c39b513596ed2c0db75bfacbce65d4a7b4f64875047f7843574"
+    },
+    "science/level4_instrument/study.mjs": {
+      "bytes": 16053,
+      "sha256": "a44bdc39c4707343cb8251ede32cb13a5af439358fcbb17d4689141c35429333"
+    },
+    "science/level4_instrument/stress.mjs": {
+      "bytes": 11587,
+      "sha256": "864937e25399c279168b798e7484d6052cfc45c8d027f4bcb01c4d90838aded1"
+    }
+  },
+  "source": {
+    "owners": 5120,
+    "gateways": 7680,
+    "served": 6789,
+    "strict": 218,
+    "quiet": 6571,
+    "abstained": 891,
+    "highestRank": 55,
+    "homeLoads": [
+      702,
+      3689,
+      729
+    ],
+    "settledLoads": [
+      484,
+      4125,
+      511
+    ],
+    "reciprocalEndpoints": 15360,
+    "strictEndpoints": 436
+  },
+  "cohorts": {
+    "completeReceiptComparisons": 436,
+    "completeAdaptiveLeaves": 11772,
+    "simulatedShotJournals": 6976,
+    "controllerPulses": 83712,
+    "receiptBytes": 21606051,
+    "logicalReceiptSha256": "cb052183e18a272868e1eeb10cdca7f3356b76ba0dcd07b637eda79ffbdd6ecd",
+    "statistics": {
+      "executions": 436,
+      "refusals": 0,
+      "compilations": 6,
+      "cacheHits": 430,
+      "cachedApparatuses": 6,
+      "cacheLimit": 8
+    }
+  },
+  "stress": {
+    "passed": true,
+    "preparations": 24,
+    "fullDensityOracleComparisons": 1248,
+    "adaptiveLeaves": 1080,
+    "explicitRefusalBranches": 48,
+    "maximumErrors": {
+      "oracle": 1.3877787807814457e-16,
+      "reference": 1.1102230246251565e-16,
+      "inverse": 5.551115123125783e-17,
+      "backend": 5.551115123125783e-17
+    },
+    "collectiveNegativeAtMaximumReferenceRejected": true,
+    "positiveTinyCoherentBlockAtMaximumReferenceAccepted": true,
+    "referenceLimitEnforced": true,
+    "completeProtocolBudget": {
+      "branches": 6561,
+      "journalLength": 8,
+      "totalWeight": 1,
+      "overBudgetRefused": true
+    }
+  },
+  "focused": {
+    "passed": true,
+    "completeReceiptComparisons": 18,
+    "backends": [
+      "js",
+      "wasm",
+      "auto"
+    ],
+    "boundedEviction": true,
+    "immutableSourceAndOutputs": true,
+    "freshCohorts": true,
+    "invalidCallsPublishNoReceipt": true
+  },
+  "scope": "Performance and stress of the existing specified coherent instrument at source-replayed Level 4 births. No new native continuation, physical clock, autonomous coupling, detector acquisition or gravity identification is inferred."
+}

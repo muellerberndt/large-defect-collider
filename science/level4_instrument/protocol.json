@@ -1,0 +1,42 @@
+{
+  "schema": "ldc.level4-instrument.protocol.v1",
+  "date": "2026-12-07",
+  "baselineCommit": "733bc8a2fab3cddbc7bf3f1b710d5a7d8d5beace",
+  "release": "20261203-electric-seams-v1",
+  "level": 4,
+  "nativeSeed": "2026120113",
+  "cohorts": {
+    "selection": "Every strict birth at both reciprocal endpoints",
+    "incomingFluxCycle": [-3, 0, 3],
+    "shots": 16,
+    "steps": 64,
+    "exposure": 4,
+    "couplingsByEndpoint": [1, -0.8],
+    "pulseCount": "birthIndex modulo 101",
+    "simulationSeed": "1 + 2*birthIndex + endpoint"
+  },
+  "benchmark": {
+    "rounds": 5,
+    "batchSelection": "Every strict birth, endpoint zero, independently declared simulation seed 1+birthIndex",
+    "shots": 256,
+    "steps": 512,
+    "pulses": 43,
+    "exposure": 4,
+    "coupling": 1,
+    "incomingFlux": 0,
+    "method": "Alternate standalone/session order each round; include session setup in its batch time; serialize and hash every full receipt in both paths; no platform speed gate."
+  },
+  "referenceStress": {
+    "dimensions": [1, 2, 8, 32, 64, 256],
+    "completeTreeMaximumDimension": 64,
+    "preparations": ["complex rank-one", "complex rank-one plus 1/8 maximally mixed"],
+    "absoluteWeight": 1,
+    "subnormalizedControlWeight": 0.375,
+    "backends": ["js", "wasm"],
+    "phaseControls": [{"setting":"flux","theta":0.731},{"op":"swap"},{"setting":"phase","theta":-0.37}],
+    "trees": ["all bookings admitted", "middle booking refused following first outcome 0"],
+    "longSegmentCommands": 65536,
+    "numericalTolerance": 2e-10
+  },
+  "scope": "Performance and stress of the existing specified coherent instrument at source-replayed Level 4 births. No new native continuation, physical clock, autonomous coupling, detector acquisition or gravity identification is inferred."
+}

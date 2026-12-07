@@ -1,0 +1,94 @@
+{
+  "schema": "ldc.continuation-discriminator.manifest.v1",
+  "pathBase": "repository-root",
+  "ophRevision": "621e1fb8039d70c733aa10775974cbe92b5c1225",
+  "ophSourceFiles": {
+    "Lean/ObserverPatchHolography/RateBridgeObstruction.lean": {
+      "bytes": 17847,
+      "sha256": "c0f1011c434cc12ab61458efb1eb1b3f27392ddf0e403ba57b335f1f974f37fe"
+    },
+    "Lean/QFT/SourcePhaseLiftBridge.lean": {
+      "bytes": 16501,
+      "sha256": "930375b7d6138be8266bf9245fb9d91be3ed4fcf588de0044d603410b82967c6"
+    },
+    "model/candidate_laws/reciprocal_seam/electric.py": {
+      "bytes": 8078,
+      "sha256": "990a421bad592d30eed5459e770b384b2e7720faafda13c3e87ad98f4c3de76d"
+    },
+    "model/candidate_laws/reciprocal_seam/openwave/field_matter_response/FieldMatterResponse.lean": {
+      "bytes": 2695,
+      "sha256": "25e7420f3eeb6bd21af995322b656a0cbf407f79468c07dc8a47198b4059dc02"
+    },
+    "model/candidate_laws/reciprocal_seam/openwave/field_matter_response/README.md": {
+      "bytes": 15348,
+      "sha256": "1836031bc8e1680b0c6578af3678495e532d479382751a4a6de08146c85ddc2c"
+    },
+    "model/candidate_laws/reciprocal_seam/openwave/premises/free_body/FreeBodyCensus.lean": {
+      "bytes": 5761,
+      "sha256": "3f7db68b1b55f1d052d0c637f9dd6452470573e1de7c6a56d719d2f0598f33b6"
+    },
+    "model/candidate_laws/reciprocal_seam/openwave/premises/free_body/README.md": {
+      "bytes": 25965,
+      "sha256": "391bb77a3c419f9af3f25c8bc076c310313a42dbf470512141d65c99a20bc7de"
+    },
+    "model/candidate_laws/reciprocal_seam/openwave/row_02/collider_dispersion/README.md": {
+      "bytes": 9542,
+      "sha256": "beca38f8e5cec2f85be3a49f9c66bcf32b2ff78178a4fbfdfa04b1e96b7a9c9c"
+    },
+    "model/candidate_laws/reciprocal_seam/openwave/row_03/exchange_clock/README.md": {
+      "bytes": 9944,
+      "sha256": "74e573aa55b847a106a3253c0fb7f5112aa60e7b099af4c52e364f39ea5a3d06"
+    },
+    "model/candidate_laws/reciprocal_seam/openwave/row_04/QUIET_SELECTOR.md": {
+      "bytes": 13235,
+      "sha256": "44b7f7c1a45a392f9bf97ddd07fc2d823fba4fa346a865624d7cb91cc45c4f32"
+    },
+    "model/candidate_laws/reciprocal_seam/openwave/row_04/QuietSelector.lean": {
+      "bytes": 3529,
+      "sha256": "e6c648512b64dab2db17e8c49565b2ad8fe49b8ed8f5017dc1a086fde0234bc0"
+    },
+    "model/candidate_laws/reciprocal_seam/openwave/row_30/OrdinaryHistory.lean": {
+      "bytes": 2304,
+      "sha256": "b0cc06ffc77426f7ca653e48c75429bfe2892b9bd0cf7af5d65be955053fb574"
+    }
+  },
+  "files": {
+    "science/unified_instrument/openwave_followon/continuation_discriminator.mjs": {
+      "bytes": 12265,
+      "sha256": "66cc1bafcb7d107b86e140f7f65abc248fb4f3e6a6bd5752cfad5c70a19dcb9e"
+    },
+    "science/unified_instrument/openwave_followon/continuation_exact_verification.json": {
+      "bytes": 1061,
+      "sha256": "8b6587626a2b76c7501344fd72574eb6a0f1e568a4b08e11169a005f5e7a1614"
+    },
+    "science/unified_instrument/openwave_followon/continuation_lifts.png": {
+      "bytes": 277470,
+      "sha256": "81f94cd15a334684c2b0f084b951a49fbfa37bc13e37ef1b0a2782dfa4eb00e3"
+    },
+    "science/unified_instrument/openwave_followon/continuation_lifts.svg": {
+      "bytes": 118915,
+      "sha256": "3908c3d65a3fceebc962a2a40b2326323437d3a26de564ef92782884453bdd7a"
+    },
+    "science/unified_instrument/openwave_followon/continuation_plot.py": {
+      "bytes": 3335,
+      "sha256": "be18ca63a57ef6919aaac758095363aad926261dea62a5905aea83c5c688e15e"
+    },
+    "science/unified_instrument/openwave_followon/continuation_proof.md": {
+      "bytes": 14008,
+      "sha256": "309df0c94eb02931c0e7dff33ac3e6b767f5aa2404af94288b6304c1daf4b25b"
+    },
+    "science/unified_instrument/openwave_followon/continuation_protocol.json": {
+      "bytes": 2731,
+      "sha256": "248fb76c57527c5f96fc63ebaefe57bdb077e239aeeab3211369ad9cd0c6d9f8"
+    },
+    "science/unified_instrument/openwave_followon/continuation_results.json": {
+      "bytes": 304990,
+      "sha256": "b1d763bd9c550f2ec155da65dec822d7495cec30f05e7d8b40d8e57bb6a9e2c8"
+    },
+    "science/unified_instrument/openwave_followon/continuation_verify.py": {
+      "bytes": 8923,
+      "sha256": "955344a1f8da776d3a7de9703d03b6bf41eb975db0ed15b2b0de1e18cbd35b5f"
+    }
+  },
+  "scope": "Source files were checked byte-for-byte against the inspected OPH commit. The new algebra and record predictions were checked symbolically and independently; referenced Lean modules were not rebuilt by this follow-on."
+}

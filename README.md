@@ -69,11 +69,14 @@ Open [the unified instrument](https://ldc.floatingpragma.ai/?experiment=work-bay
 ```sh
 node tools/work-bay.mjs --level 4 --birth 0 --shots 256
 node tools/work-bay.mjs --protocol examples/unified-instrument.json
+node tools/work-bay-batch.mjs --input examples/level4-work-bay-batch.json
 node tools/verify-unified-instrument.mjs
 node tools/benchmark-work-bay.mjs
 ```
 
 The exact source-derived compiler supplies both readers and the exchange to one complex runtime. It preserves correlated references, every measurement outcome and refusal, and immutable journals. The default hybrid backend uses Rust/WASM for larger references and long coherent segments; explicit `--backend js` and `--backend wasm` support parity checks. A shared phase clock and controlled field response use this same runtime. Their exposures and couplings are specified controls whose physical calibration remains separate.
+
+For repeated complete Level 4 runs, the [session and batch interface](science/level4_instrument/REPORT.md) reuses the census and certified apparatus while retaining a fresh complete receipt for every cohort. The full 436-endpoint audit and reference stress suite pass. The measured 218-birth batch is 2.91× faster on the recorded host, including export; this is a headless measurement, separate from the player’s archived Level 2 camera.
 
 The [migration and evidence report](science/unified_instrument/REPORT.md) records the implementation changes, versioned receipt contracts, retained measurements and the actions needed in the OPH paper, theorem and OpenWave repositories. The [engine reference](ENGINE.md#coherent-work-bay) and [native ABI](docs/LSS/engine/COHERENT_ABI.md) give the executable interfaces.
 

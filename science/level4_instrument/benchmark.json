@@ -1,0 +1,252 @@
+{
+  "schema": "ldc.level4-instrument.benchmark.v1",
+  "inputs": {
+    "docs/LSS/work-bay.js": {
+      "bytes": 28766,
+      "sha256": "abfa5923c5220871ef23eeda3f6d88d944118a27357dccba313391328d6d8f9f"
+    },
+    "docs/LSS/work-bay-runtime.js": {
+      "bytes": 29941,
+      "sha256": "c9155b8d08f04e12f94aed70554b66ece2add516bc779e19444f8a28ba5c248a"
+    },
+    "docs/LSS/native-settlement.js": {
+      "bytes": 6575,
+      "sha256": "7bd692b9b90cf0adfe6db1a13e312921e8e8742a1aa9a33de92792a05780b56c"
+    },
+    "docs/LSS/native-preparation.js": {
+      "bytes": 6588,
+      "sha256": "f9237f597def927d38e59119106f3dc833ffd17a07743161613564a35e65fed6"
+    },
+    "docs/LSS/sphere-geometry.js": {
+      "bytes": 4532,
+      "sha256": "6f9fee813ea1e3665991391be7ca8934a71d87e36f6ccf8a54224ab68dc45bdf"
+    },
+    "docs/LSS/engine/lss.wasm": {
+      "bytes": 53854,
+      "sha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916"
+    },
+    "docs/LSS/engine/module.json": {
+      "bytes": 541,
+      "sha256": "290d84c11a72190aad6bb80e50afdcc182e6bad82bf3468ad827a7b936c65345"
+    },
+    "docs/LSS/work-bay-session.js": {
+      "bytes": 8647,
+      "sha256": "23eb55da2aff33e020738a229f83a64df03773dc5b5bd9f929846a372691d3e1"
+    },
+    "tools/work-bay-batch.mjs": {
+      "bytes": 2617,
+      "sha256": "80715de698e9624c239683bdc7aa7c8df5cfb15b00cb01b751971eeadcff55c8"
+    },
+    "tools/verify-work-bay-session.mjs": {
+      "bytes": 2829,
+      "sha256": "2c21f568628356a05b0f6fffe2a7423daa53159e2db72051f377ec14dd2d0ca5"
+    },
+    "science/level4_instrument/protocol.json": {
+      "bytes": 1786,
+      "sha256": "9521e06b3e6a2c39b513596ed2c0db75bfacbce65d4a7b4f64875047f7843574"
+    },
+    "science/level4_instrument/study.mjs": {
+      "bytes": 16053,
+      "sha256": "a44bdc39c4707343cb8251ede32cb13a5af439358fcbb17d4689141c35429333"
+    },
+    "science/level4_instrument/stress.mjs": {
+      "bytes": 11587,
+      "sha256": "864937e25399c279168b798e7484d6052cfc45c8d027f4bcb01c4d90838aded1"
+    }
+  },
+  "host": {
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "method": "Alternate standalone/session order each round; include session setup in its batch time; serialize and hash every full receipt in both paths; no platform speed gate.",
+  "batch": {
+    "births": 218,
+    "rounds": 5,
+    "options": {
+      "rounds": 5,
+      "batchSelection": "Every strict birth, endpoint zero, independently declared simulation seed 1+birthIndex",
+      "shots": 256,
+      "steps": 512,
+      "pulses": 43,
+      "exposure": 4,
+      "coupling": 1,
+      "incomingFlux": 0,
+      "method": "Alternate standalone/session order each round; include session setup in its batch time; serialize and hash every full receipt in both paths; no platform speed gate."
+    },
+    "standaloneMedianMs": 8066.229411,
+    "sessionMedianMs": 2775.869725999997,
+    "speedup": 2.905838604545525,
+    "roundMilliseconds": {
+      "standalone": [
+        8690.28974,
+        8883.390986000006,
+        8066.229411,
+        7980.725622000005,
+        7959.801533999998
+      ],
+      "session": [
+        3009.0872860000018,
+        2766.619810000004,
+        2836.1277009999976,
+        2775.869725999997,
+        2701.2570540000015
+      ]
+    },
+    "outputSha256": "2defaa071a81b8757542c2bb281877d779a9690efcfafdcc315ef349ab5cabc5",
+    "statistics": {
+      "executions": 218,
+      "refusals": 0,
+      "compilations": 2,
+      "cacheHits": 216,
+      "cachedApparatuses": 2,
+      "cacheLimit": 8
+    }
+  },
+  "componentProfile": {
+    "nativeGeometry": {
+      "medianMs": 0.8878379999950994,
+      "roundMilliseconds": [
+        2.773317999992287,
+        0.8878379999950994,
+        0.9004760000098031,
+        0.6261629999935394,
+        0.7147360000089975
+      ]
+    },
+    "primarySettlement": {
+      "medianMs": 11.393513999995776,
+      "roundMilliseconds": [
+        11.664071999999578,
+        11.393513999995776,
+        10.569733000011183,
+        11.540896000005887,
+        10.62915300000168
+      ]
+    },
+    "sourceBirthLookup": {
+      "medianMs": 10.799720000009984,
+      "roundMilliseconds": [
+        11.128093999999692,
+        10.796644999994896,
+        10.799720000009984,
+        11.66165799999726,
+        10.466958000004524
+      ]
+    },
+    "exactBayConstruction": {
+      "medianMs": 0.1879530000005616,
+      "roundMilliseconds": [
+        0.23707799999101553,
+        0.19801799999549985,
+        0.1879530000005616,
+        0.1822950000059791,
+        0.18728199999895878
+      ]
+    },
+    "exactCertification": {
+      "medianMs": 4.342281000004732,
+      "roundMilliseconds": [
+        4.244094000008772,
+        4.755353999993531,
+        4.764918999993824,
+        4.342281000004732,
+        4.085394000008819
+      ]
+    },
+    "allSourceColumns": {
+      "medianMs": 0.23922099999617785,
+      "roundMilliseconds": [
+        0.2604620000056457,
+        0.22014199999102857,
+        0.21160799999779556,
+        0.5618370000011055,
+        0.23922099999617785
+      ]
+    },
+    "exactAdaptiveTree": {
+      "medianMs": 0.38997799999197014,
+      "roundMilliseconds": [
+        0.3925509999971837,
+        0.3721710000099847,
+        0.38997799999197014,
+        0.3633070000068983,
+        0.4889160000020638
+      ]
+    },
+    "simulatedShots256": {
+      "medianMs": 0.8332749999972293,
+      "roundMilliseconds": [
+        0.8788040000072215,
+        0.8240420000074664,
+        0.8351279999915278,
+        0.8332749999972293,
+        0.8281480000005104
+      ]
+    },
+    "numericalCompleteTree": {
+      "medianMs": 0.2494860000006156,
+      "roundMilliseconds": [
+        0.3254109999979846,
+        0.24744300000020303,
+        0.2494860000006156,
+        0.23712700000032783,
+        0.2701269999961369
+      ]
+    },
+    "sharedClock": {
+      "medianMs": 0.11126800000783987,
+      "roundMilliseconds": [
+        0.1429750000097556,
+        0.11126800000783987,
+        0.10906499999691732,
+        0.106750999999349,
+        0.14620000000286382
+      ]
+    },
+    "response512": {
+      "medianMs": 5.011891000001924,
+      "roundMilliseconds": [
+        5.011891000001924,
+        6.44269599999825,
+        4.956547000008868,
+        6.99534800001129,
+        4.248921000005794
+      ]
+    },
+    "standaloneReceipt": {
+      "medianMs": 31.867608000000473,
+      "roundMilliseconds": [
+        32.65515399999276,
+        30.83534299999883,
+        31.867608000000473,
+        30.374416999999085,
+        32.74077400000533
+      ]
+    },
+    "reusedSessionReceipt": {
+      "medianMs": 7.95449400000507,
+      "roundMilliseconds": [
+        7.95449400000507,
+        8.340284999998403,
+        7.901534000004176,
+        10.751686000003247,
+        7.933841999998549
+      ]
+    },
+    "jsonExport": {
+      "medianMs": 1.433619000003091,
+      "roundMilliseconds": [
+        1.3954119999980321,
+        1.5446169999922859,
+        1.433619000003091,
+        1.3482110000040848,
+        1.5354829999996582
+      ]
+    }
+  },
+  "peakResidentKiB": 529572,
+  "scope": "Measured headless execution on this host. Session setup, every fresh cohort, full JSON serialization and hashing are included. No render-frame or universal speed claim is made."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "ldc.continuation-discriminator.exact-verification.v1",
+  "passed": true,
+  "checkerSha256": "955344a1f8da776d3a7de9703d03b6bf41eb975db0ed15b2b0de1e18cbd35b5f",
+  "resultsSha256": "b1d763bd9c550f2ec155da65dec822d7495cec30f05e7d8b40d8e57bb6a9e2c8",
+  "sympyVersion": "1.14.0",
+  "symbolicIdentities": {
+    "source_exchange_projector": true,
+    "projector": true,
+    "group_composition": true,
+    "inverse": true,
+    "exact_exchange_endpoint": true,
+    "exact_quiet_endpoint": true,
+    "strict_birth_invariant": true,
+    "uncontrolled_common_scalar_cancels": true,
+    "flux_quadrature": true,
+    "supplied_y_quadrature": true,
+    "integer_phase_period": true
+  },
+  "panels": 41,
+  "completeBranchesChecked": 357,
+  "maximumRuntimeProbabilityError": 9.992007221626409e-16,
+  "halfBookingQuadratureTV": "1",
+  "halfBookingFluxTV": "0",
+  "quietMidpointTV": "1",
+  "rationalHeldTV": "(sqrt(6)+sqrt(2))/4",
+  "scope": "Exact symbolic algebra and independent complete-record reconstruction; not a Lean proof or a new detector acquisition."
+}
