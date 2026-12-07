@@ -1,0 +1,1988 @@
+{
+  "source_commit": "72270344937f6e72fa19167626f52f4e65c154ca",
+  "source_blobs": {
+    "sphere-frame.js": "320bbbe77baa39e671a127fc469ce0106897ce49",
+    "sphere-geometry.js": "f7ea8ee4adbb954ec0b0cfb3cff84b35270c1efb",
+    "whole-sphere.js": "dc9e5970cf152f1fcd8170fa8c6ccf48a21c01d0",
+    "causal-set.js": "168ccb85bd5d4a1e5e01c8a0a13f88fe099a6590",
+    "native-preparation.js": "27d07c1b47c8bab5552f8d26c4cf00764963939b",
+    "native-settlement.js": "77ee98ebf8e003a99a7e8b4919d323e45558943b"
+  },
+  "execution": "Pinned JS modules and experiment function executed in V8 after import/export adaptation; Node CLI not executed here.",
+  "results": [
+    {
+      "schema": "ldc.compact-consensus-atlas.v1",
+      "release": "20261203-electric-seams-v1",
+      "level": 1,
+      "seed": "2026120113",
+      "owners": 80,
+      "events": 978,
+      "settlement": {
+        "reciprocal_gateway_receipts": 120,
+        "strict": 3,
+        "quiet": 102,
+        "abstained": 15,
+        "sharp_birth_pairs_retained": 3,
+        "load_in": 80,
+        "load_out": 80,
+        "squared_load_drop": 6
+      },
+      "components": [
+        {
+          "root": 0,
+          "owners": 80,
+          "events": 978
+        }
+      ],
+      "all_owner_origin_occurrences": 6400,
+      "direct_dependencies": {
+        "credited": 3036,
+        "consultations": 3249
+      },
+      "first_receipt_crosschecks": [
+        {
+          "owner": 0,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 1,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 2,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 3,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 4,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 5,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 6,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 7,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 8,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 9,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 10,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 11,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 12,
+          "origins": 80,
+          "last_productive_version": 13,
+          "seal_version": 14
+        },
+        {
+          "owner": 13,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 14,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 15,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 16,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 17,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 18,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 19,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 20,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 21,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 22,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 23,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 24,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 25,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 26,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 27,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 28,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 29,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 30,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 31,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 32,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 33,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 34,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 35,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 36,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 37,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 38,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 39,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 40,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 41,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 42,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 43,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 44,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 45,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 46,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 47,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 48,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 49,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 50,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 51,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 52,
+          "origins": 80,
+          "last_productive_version": 13,
+          "seal_version": 14
+        },
+        {
+          "owner": 53,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 54,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 55,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 56,
+          "origins": 80,
+          "last_productive_version": 13,
+          "seal_version": 14
+        },
+        {
+          "owner": 57,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 58,
+          "origins": 80,
+          "last_productive_version": 12,
+          "seal_version": 13
+        },
+        {
+          "owner": 59,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 60,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 61,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 62,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 63,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 64,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 65,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 66,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 67,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 68,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 69,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 70,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 71,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 72,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 73,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 74,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 75,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 76,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 77,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 78,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        },
+        {
+          "owner": 79,
+          "origins": 80,
+          "last_productive_version": 11,
+          "seal_version": 12
+        }
+      ],
+      "local_history_crosschecks": [
+        {
+          "owner": 0,
+          "tip": 11,
+          "rule": "credited",
+          "events": 396,
+          "links": 1154
+        },
+        {
+          "owner": 1,
+          "tip": 11,
+          "rule": "credited",
+          "events": 407,
+          "links": 1180
+        },
+        {
+          "owner": 2,
+          "tip": 11,
+          "rule": "credited",
+          "events": 401,
+          "links": 1172
+        },
+        {
+          "owner": 3,
+          "tip": 11,
+          "rule": "credited",
+          "events": 387,
+          "links": 1114
+        },
+        {
+          "owner": 4,
+          "tip": 11,
+          "rule": "credited",
+          "events": 419,
+          "links": 1243
+        },
+        {
+          "owner": 5,
+          "tip": 11,
+          "rule": "credited",
+          "events": 366,
+          "links": 1050
+        },
+        {
+          "owner": 6,
+          "tip": 11,
+          "rule": "credited",
+          "events": 427,
+          "links": 1283
+        },
+        {
+          "owner": 7,
+          "tip": 11,
+          "rule": "credited",
+          "events": 384,
+          "links": 1119
+        },
+        {
+          "owner": 8,
+          "tip": 11,
+          "rule": "credited",
+          "events": 412,
+          "links": 1221
+        },
+        {
+          "owner": 9,
+          "tip": 11,
+          "rule": "credited",
+          "events": 432,
+          "links": 1304
+        },
+        {
+          "owner": 10,
+          "tip": 11,
+          "rule": "credited",
+          "events": 428,
+          "links": 1290
+        },
+        {
+          "owner": 11,
+          "tip": 11,
+          "rule": "credited",
+          "events": 432,
+          "links": 1303
+        },
+        {
+          "owner": 12,
+          "tip": 13,
+          "rule": "credited",
+          "events": 420,
+          "links": 1202
+        },
+        {
+          "owner": 13,
+          "tip": 11,
+          "rule": "credited",
+          "events": 445,
+          "links": 1352
+        },
+        {
+          "owner": 14,
+          "tip": 11,
+          "rule": "credited",
+          "events": 434,
+          "links": 1306
+        },
+        {
+          "owner": 15,
+          "tip": 11,
+          "rule": "credited",
+          "events": 439,
+          "links": 1328
+        },
+        {
+          "owner": 16,
+          "tip": 12,
+          "rule": "credited",
+          "events": 407,
+          "links": 1176
+        },
+        {
+          "owner": 17,
+          "tip": 11,
+          "rule": "credited",
+          "events": 437,
+          "links": 1310
+        },
+        {
+          "owner": 18,
+          "tip": 11,
+          "rule": "credited",
+          "events": 445,
+          "links": 1322
+        },
+        {
+          "owner": 19,
+          "tip": 12,
+          "rule": "credited",
+          "events": 449,
+          "links": 1334
+        },
+        {
+          "owner": 20,
+          "tip": 11,
+          "rule": "credited",
+          "events": 430,
+          "links": 1293
+        },
+        {
+          "owner": 21,
+          "tip": 11,
+          "rule": "credited",
+          "events": 364,
+          "links": 1041
+        },
+        {
+          "owner": 22,
+          "tip": 12,
+          "rule": "credited",
+          "events": 456,
+          "links": 1386
+        },
+        {
+          "owner": 23,
+          "tip": 11,
+          "rule": "credited",
+          "events": 383,
+          "links": 1117
+        },
+        {
+          "owner": 24,
+          "tip": 11,
+          "rule": "credited",
+          "events": 364,
+          "links": 1033
+        },
+        {
+          "owner": 25,
+          "tip": 11,
+          "rule": "credited",
+          "events": 423,
+          "links": 1238
+        },
+        {
+          "owner": 26,
+          "tip": 11,
+          "rule": "credited",
+          "events": 388,
+          "links": 1116
+        },
+        {
+          "owner": 27,
+          "tip": 11,
+          "rule": "credited",
+          "events": 423,
+          "links": 1243
+        },
+        {
+          "owner": 28,
+          "tip": 11,
+          "rule": "credited",
+          "events": 419,
+          "links": 1227
+        },
+        {
+          "owner": 29,
+          "tip": 11,
+          "rule": "credited",
+          "events": 407,
+          "links": 1196
+        },
+        {
+          "owner": 30,
+          "tip": 11,
+          "rule": "credited",
+          "events": 432,
+          "links": 1279
+        },
+        {
+          "owner": 31,
+          "tip": 11,
+          "rule": "credited",
+          "events": 421,
+          "links": 1239
+        },
+        {
+          "owner": 32,
+          "tip": 11,
+          "rule": "credited",
+          "events": 435,
+          "links": 1314
+        },
+        {
+          "owner": 33,
+          "tip": 11,
+          "rule": "credited",
+          "events": 440,
+          "links": 1337
+        },
+        {
+          "owner": 34,
+          "tip": 11,
+          "rule": "credited",
+          "events": 427,
+          "links": 1284
+        },
+        {
+          "owner": 35,
+          "tip": 11,
+          "rule": "credited",
+          "events": 421,
+          "links": 1266
+        },
+        {
+          "owner": 36,
+          "tip": 12,
+          "rule": "credited",
+          "events": 456,
+          "links": 1389
+        },
+        {
+          "owner": 37,
+          "tip": 11,
+          "rule": "credited",
+          "events": 447,
+          "links": 1360
+        },
+        {
+          "owner": 38,
+          "tip": 11,
+          "rule": "credited",
+          "events": 437,
+          "links": 1326
+        },
+        {
+          "owner": 39,
+          "tip": 11,
+          "rule": "credited",
+          "events": 431,
+          "links": 1304
+        },
+        {
+          "owner": 40,
+          "tip": 12,
+          "rule": "credited",
+          "events": 439,
+          "links": 1309
+        },
+        {
+          "owner": 41,
+          "tip": 12,
+          "rule": "credited",
+          "events": 471,
+          "links": 1439
+        },
+        {
+          "owner": 42,
+          "tip": 11,
+          "rule": "credited",
+          "events": 423,
+          "links": 1256
+        },
+        {
+          "owner": 43,
+          "tip": 12,
+          "rule": "credited",
+          "events": 470,
+          "links": 1436
+        },
+        {
+          "owner": 44,
+          "tip": 11,
+          "rule": "credited",
+          "events": 437,
+          "links": 1305
+        },
+        {
+          "owner": 45,
+          "tip": 12,
+          "rule": "credited",
+          "events": 410,
+          "links": 1170
+        },
+        {
+          "owner": 46,
+          "tip": 11,
+          "rule": "credited",
+          "events": 436,
+          "links": 1296
+        },
+        {
+          "owner": 47,
+          "tip": 11,
+          "rule": "credited",
+          "events": 427,
+          "links": 1262
+        },
+        {
+          "owner": 48,
+          "tip": 12,
+          "rule": "credited",
+          "events": 464,
+          "links": 1401
+        },
+        {
+          "owner": 49,
+          "tip": 11,
+          "rule": "credited",
+          "events": 427,
+          "links": 1264
+        },
+        {
+          "owner": 50,
+          "tip": 12,
+          "rule": "credited",
+          "events": 461,
+          "links": 1404
+        },
+        {
+          "owner": 51,
+          "tip": 11,
+          "rule": "credited",
+          "events": 425,
+          "links": 1261
+        },
+        {
+          "owner": 52,
+          "tip": 13,
+          "rule": "credited",
+          "events": 489,
+          "links": 1489
+        },
+        {
+          "owner": 53,
+          "tip": 11,
+          "rule": "credited",
+          "events": 439,
+          "links": 1329
+        },
+        {
+          "owner": 54,
+          "tip": 11,
+          "rule": "credited",
+          "events": 431,
+          "links": 1301
+        },
+        {
+          "owner": 55,
+          "tip": 12,
+          "rule": "credited",
+          "events": 462,
+          "links": 1408
+        },
+        {
+          "owner": 56,
+          "tip": 13,
+          "rule": "credited",
+          "events": 487,
+          "links": 1483
+        },
+        {
+          "owner": 57,
+          "tip": 11,
+          "rule": "credited",
+          "events": 440,
+          "links": 1334
+        },
+        {
+          "owner": 58,
+          "tip": 12,
+          "rule": "credited",
+          "events": 467,
+          "links": 1429
+        },
+        {
+          "owner": 59,
+          "tip": 11,
+          "rule": "credited",
+          "events": 444,
+          "links": 1348
+        },
+        {
+          "owner": 60,
+          "tip": 11,
+          "rule": "credited",
+          "events": 398,
+          "links": 1162
+        },
+        {
+          "owner": 61,
+          "tip": 11,
+          "rule": "credited",
+          "events": 414,
+          "links": 1230
+        },
+        {
+          "owner": 62,
+          "tip": 11,
+          "rule": "credited",
+          "events": 368,
+          "links": 1047
+        },
+        {
+          "owner": 63,
+          "tip": 11,
+          "rule": "credited",
+          "events": 414,
+          "links": 1224
+        },
+        {
+          "owner": 64,
+          "tip": 11,
+          "rule": "credited",
+          "events": 429,
+          "links": 1266
+        },
+        {
+          "owner": 65,
+          "tip": 11,
+          "rule": "credited",
+          "events": 398,
+          "links": 1146
+        },
+        {
+          "owner": 66,
+          "tip": 11,
+          "rule": "credited",
+          "events": 426,
+          "links": 1249
+        },
+        {
+          "owner": 67,
+          "tip": 11,
+          "rule": "credited",
+          "events": 407,
+          "links": 1177
+        },
+        {
+          "owner": 68,
+          "tip": 11,
+          "rule": "credited",
+          "events": 412,
+          "links": 1223
+        },
+        {
+          "owner": 69,
+          "tip": 11,
+          "rule": "credited",
+          "events": 401,
+          "links": 1167
+        },
+        {
+          "owner": 70,
+          "tip": 11,
+          "rule": "credited",
+          "events": 411,
+          "links": 1218
+        },
+        {
+          "owner": 71,
+          "tip": 11,
+          "rule": "credited",
+          "events": 398,
+          "links": 1164
+        },
+        {
+          "owner": 72,
+          "tip": 11,
+          "rule": "credited",
+          "events": 431,
+          "links": 1300
+        },
+        {
+          "owner": 73,
+          "tip": 11,
+          "rule": "credited",
+          "events": 418,
+          "links": 1254
+        },
+        {
+          "owner": 74,
+          "tip": 11,
+          "rule": "credited",
+          "events": 469,
+          "links": 1441
+        },
+        {
+          "owner": 75,
+          "tip": 11,
+          "rule": "credited",
+          "events": 416,
+          "links": 1248
+        },
+        {
+          "owner": 76,
+          "tip": 11,
+          "rule": "credited",
+          "events": 443,
+          "links": 1343
+        },
+        {
+          "owner": 77,
+          "tip": 11,
+          "rule": "credited",
+          "events": 421,
+          "links": 1268
+        },
+        {
+          "owner": 78,
+          "tip": 11,
+          "rule": "credited",
+          "events": 433,
+          "links": 1305
+        },
+        {
+          "owner": 79,
+          "tip": 11,
+          "rule": "credited",
+          "events": 420,
+          "links": 1262
+        },
+        {
+          "owner": 0,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 461,
+          "links": 1381
+        },
+        {
+          "owner": 1,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 473,
+          "links": 1411
+        },
+        {
+          "owner": 2,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 417,
+          "links": 1224
+        },
+        {
+          "owner": 3,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 458,
+          "links": 1362
+        },
+        {
+          "owner": 4,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 478,
+          "links": 1453
+        },
+        {
+          "owner": 5,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 431,
+          "links": 1284
+        },
+        {
+          "owner": 6,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 489,
+          "links": 1505
+        },
+        {
+          "owner": 7,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 466,
+          "links": 1415
+        },
+        {
+          "owner": 8,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 477,
+          "links": 1453
+        },
+        {
+          "owner": 9,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 494,
+          "links": 1527
+        },
+        {
+          "owner": 10,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 505,
+          "links": 1568
+        },
+        {
+          "owner": 11,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 505,
+          "links": 1564
+        },
+        {
+          "owner": 12,
+          "tip": 13,
+          "rule": "consultations",
+          "events": 467,
+          "links": 1395
+        },
+        {
+          "owner": 13,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 492,
+          "links": 1518
+        },
+        {
+          "owner": 14,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 464,
+          "links": 1406
+        },
+        {
+          "owner": 15,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 458,
+          "links": 1388
+        },
+        {
+          "owner": 16,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 465,
+          "links": 1391
+        },
+        {
+          "owner": 17,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 455,
+          "links": 1365
+        },
+        {
+          "owner": 18,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 469,
+          "links": 1396
+        },
+        {
+          "owner": 19,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 457,
+          "links": 1369
+        },
+        {
+          "owner": 20,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 489,
+          "links": 1508
+        },
+        {
+          "owner": 21,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 436,
+          "links": 1303
+        },
+        {
+          "owner": 22,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 523,
+          "links": 1630
+        },
+        {
+          "owner": 23,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 449,
+          "links": 1361
+        },
+        {
+          "owner": 24,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 435,
+          "links": 1284
+        },
+        {
+          "owner": 25,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 488,
+          "links": 1464
+        },
+        {
+          "owner": 26,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 443,
+          "links": 1304
+        },
+        {
+          "owner": 27,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 450,
+          "links": 1330
+        },
+        {
+          "owner": 28,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 503,
+          "links": 1519
+        },
+        {
+          "owner": 29,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 479,
+          "links": 1445
+        },
+        {
+          "owner": 30,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 479,
+          "links": 1442
+        },
+        {
+          "owner": 31,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 501,
+          "links": 1517
+        },
+        {
+          "owner": 32,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 471,
+          "links": 1435
+        },
+        {
+          "owner": 33,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 500,
+          "links": 1551
+        },
+        {
+          "owner": 34,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 491,
+          "links": 1517
+        },
+        {
+          "owner": 35,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 501,
+          "links": 1553
+        },
+        {
+          "owner": 36,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 591,
+          "links": 1885
+        },
+        {
+          "owner": 37,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 502,
+          "links": 1560
+        },
+        {
+          "owner": 38,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 480,
+          "links": 1482
+        },
+        {
+          "owner": 39,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 501,
+          "links": 1559
+        },
+        {
+          "owner": 40,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 542,
+          "links": 1697
+        },
+        {
+          "owner": 41,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 536,
+          "links": 1678
+        },
+        {
+          "owner": 42,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 431,
+          "links": 1281
+        },
+        {
+          "owner": 43,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 539,
+          "links": 1686
+        },
+        {
+          "owner": 44,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 469,
+          "links": 1426
+        },
+        {
+          "owner": 45,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 468,
+          "links": 1386
+        },
+        {
+          "owner": 46,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 492,
+          "links": 1492
+        },
+        {
+          "owner": 47,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 466,
+          "links": 1403
+        },
+        {
+          "owner": 48,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 554,
+          "links": 1740
+        },
+        {
+          "owner": 49,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 493,
+          "links": 1503
+        },
+        {
+          "owner": 50,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 564,
+          "links": 1783
+        },
+        {
+          "owner": 51,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 493,
+          "links": 1515
+        },
+        {
+          "owner": 52,
+          "tip": 13,
+          "rule": "consultations",
+          "events": 640,
+          "links": 2063
+        },
+        {
+          "owner": 53,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 506,
+          "links": 1577
+        },
+        {
+          "owner": 54,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 497,
+          "links": 1548
+        },
+        {
+          "owner": 55,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 576,
+          "links": 1833
+        },
+        {
+          "owner": 56,
+          "tip": 13,
+          "rule": "consultations",
+          "events": 603,
+          "links": 1923
+        },
+        {
+          "owner": 57,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 496,
+          "links": 1541
+        },
+        {
+          "owner": 58,
+          "tip": 12,
+          "rule": "consultations",
+          "events": 551,
+          "links": 1735
+        },
+        {
+          "owner": 59,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 455,
+          "links": 1390
+        },
+        {
+          "owner": 60,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 440,
+          "links": 1304
+        },
+        {
+          "owner": 61,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 445,
+          "links": 1342
+        },
+        {
+          "owner": 62,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 420,
+          "links": 1237
+        },
+        {
+          "owner": 63,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 422,
+          "links": 1248
+        },
+        {
+          "owner": 64,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 483,
+          "links": 1450
+        },
+        {
+          "owner": 65,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 466,
+          "links": 1382
+        },
+        {
+          "owner": 66,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 510,
+          "links": 1543
+        },
+        {
+          "owner": 67,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 504,
+          "links": 1521
+        },
+        {
+          "owner": 68,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 461,
+          "links": 1401
+        },
+        {
+          "owner": 69,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 489,
+          "links": 1486
+        },
+        {
+          "owner": 70,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 459,
+          "links": 1381
+        },
+        {
+          "owner": 71,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 462,
+          "links": 1396
+        },
+        {
+          "owner": 72,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 479,
+          "links": 1480
+        },
+        {
+          "owner": 73,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 504,
+          "links": 1568
+        },
+        {
+          "owner": 74,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 511,
+          "links": 1597
+        },
+        {
+          "owner": 75,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 505,
+          "links": 1574
+        },
+        {
+          "owner": 76,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 477,
+          "links": 1465
+        },
+        {
+          "owner": 77,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 502,
+          "links": 1560
+        },
+        {
+          "owner": 78,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 511,
+          "links": 1592
+        },
+        {
+          "owner": 79,
+          "tip": 11,
+          "rule": "consultations",
+          "events": 506,
+          "links": 1572
+        }
+      ],
+      "certificate": {
+        "all_owner_first_arrival_replay": true,
+        "all_canonical_parent_matches": true,
+        "strict_predecessor_version_descent": true,
+        "full_large_local_exports": false,
+        "all_pair_closure_materialized": false,
+        "archive_bytes_compared": false
+      },
+      "reading": "Deterministic replay, not independent archive acquisition. Local downsets inherit the least witnessed order; no relations between disconnected components are inferred. No physical clock, geometry, quantum field or gravity is established."
+    },
+    {
+      "schema": "ldc.compact-consensus-atlas.v1",
+      "release": "20261203-electric-seams-v1",
+      "level": 3,
+      "seed": "2026120113",
+      "owners": 1280,
+      "events": 59798,
+      "settlement": {
+        "reciprocal_gateway_receipts": 1920,
+        "strict": 61,
+        "quiet": 1610,
+        "abstained": 249,
+        "sharp_birth_pairs_retained": 61,
+        "load_in": 1281,
+        "load_out": 1281,
+        "squared_load_drop": 122
+      },
+      "components": [
+        {
+          "root": 0,
+          "owners": 1278,
+          "events": 59796
+        },
+        {
+          "root": 161,
+          "owners": 1,
+          "events": 1
+        },
+        {
+          "root": 619,
+          "owners": 1,
+          "events": 1
+        }
+      ],
+      "all_owner_origin_occurrences": 1633286,
+      "direct_dependencies": {
+        "credited": 199167,
+        "consultations": 211265
+      },
+      "first_receipt_crosschecks": [
+        {
+          "owner": 0,
+          "origins": 1278,
+          "last_productive_version": 48,
+          "seal_version": 49
+        },
+        {
+          "owner": 3,
+          "origins": 1278,
+          "last_productive_version": 49,
+          "seal_version": 50
+        },
+        {
+          "owner": 320,
+          "origins": 1278,
+          "last_productive_version": 47,
+          "seal_version": 48
+        },
+        {
+          "owner": 640,
+          "origins": 1278,
+          "last_productive_version": 48,
+          "seal_version": 49
+        },
+        {
+          "owner": 1279,
+          "origins": 1278,
+          "last_productive_version": 45,
+          "seal_version": 46
+        }
+      ],
+      "local_history_crosschecks": [
+        {
+          "owner": 0,
+          "tip": 16,
+          "rule": "credited",
+          "events": 1563,
+          "links": 4738
+        },
+        {
+          "owner": 3,
+          "tip": 16,
+          "rule": "credited",
+          "events": 1467,
+          "links": 4420
+        },
+        {
+          "owner": 320,
+          "tip": 16,
+          "rule": "credited",
+          "events": 1761,
+          "links": 5235
+        },
+        {
+          "owner": 640,
+          "tip": 16,
+          "rule": "credited",
+          "events": 1837,
+          "links": 5757
+        },
+        {
+          "owner": 1279,
+          "tip": 16,
+          "rule": "credited",
+          "events": 1796,
+          "links": 5368
+        },
+        {
+          "owner": 0,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 1675,
+          "links": 5127
+        },
+        {
+          "owner": 3,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 1520,
+          "links": 4629
+        },
+        {
+          "owner": 320,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 1910,
+          "links": 5746
+        },
+        {
+          "owner": 640,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 1887,
+          "links": 5935
+        },
+        {
+          "owner": 1279,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 1913,
+          "links": 5800
+        }
+      ],
+      "certificate": {
+        "all_owner_first_arrival_replay": true,
+        "all_canonical_parent_matches": true,
+        "strict_predecessor_version_descent": true,
+        "full_large_local_exports": false,
+        "all_pair_closure_materialized": false,
+        "archive_bytes_compared": false
+      },
+      "reading": "Deterministic replay, not independent archive acquisition. Local downsets inherit the least witnessed order; no relations between disconnected components are inferred. No physical clock, geometry, quantum field or gravity is established."
+    },
+    {
+      "schema": "ldc.compact-consensus-atlas.v1",
+      "release": "20261203-electric-seams-v1",
+      "level": 4,
+      "seed": "2026120113",
+      "owners": 5120,
+      "events": 463154,
+      "settlement": {
+        "reciprocal_gateway_receipts": 7680,
+        "strict": 218,
+        "quiet": 6571,
+        "abstained": 891,
+        "sharp_birth_pairs_retained": 218,
+        "load_in": 5147,
+        "load_out": 5147,
+        "squared_load_drop": 436
+      },
+      "components": [
+        {
+          "root": 0,
+          "owners": 5113,
+          "events": 463147
+        },
+        {
+          "root": 619,
+          "owners": 1,
+          "events": 1
+        },
+        {
+          "root": 1737,
+          "owners": 1,
+          "events": 1
+        },
+        {
+          "root": 2212,
+          "owners": 1,
+          "events": 1
+        },
+        {
+          "root": 2793,
+          "owners": 1,
+          "events": 1
+        },
+        {
+          "root": 3356,
+          "owners": 1,
+          "events": 1
+        },
+        {
+          "root": 3414,
+          "owners": 1,
+          "events": 1
+        },
+        {
+          "root": 4497,
+          "owners": 1,
+          "events": 1
+        }
+      ],
+      "all_owner_origin_occurrences": 26142776,
+      "direct_dependencies": {
+        "credited": 1592958,
+        "consultations": 1673355
+      },
+      "first_receipt_crosschecks": [
+        {
+          "owner": 0,
+          "origins": 5113,
+          "last_productive_version": 95,
+          "seal_version": 96
+        },
+        {
+          "owner": 3,
+          "origins": 5113,
+          "last_productive_version": 95,
+          "seal_version": 96
+        },
+        {
+          "owner": 1280,
+          "origins": 5113,
+          "last_productive_version": 96,
+          "seal_version": 97
+        },
+        {
+          "owner": 2560,
+          "origins": 5113,
+          "last_productive_version": 95,
+          "seal_version": 96
+        },
+        {
+          "owner": 5119,
+          "origins": 5113,
+          "last_productive_version": 87,
+          "seal_version": 88
+        }
+      ],
+      "local_history_crosschecks": [
+        {
+          "owner": 0,
+          "tip": 16,
+          "rule": "credited",
+          "events": 1458,
+          "links": 4327
+        },
+        {
+          "owner": 3,
+          "tip": 16,
+          "rule": "credited",
+          "events": 1443,
+          "links": 4279
+        },
+        {
+          "owner": 1280,
+          "tip": 16,
+          "rule": "credited",
+          "events": 1585,
+          "links": 4831
+        },
+        {
+          "owner": 2560,
+          "tip": 16,
+          "rule": "credited",
+          "events": 1654,
+          "links": 5135
+        },
+        {
+          "owner": 5119,
+          "tip": 16,
+          "rule": "credited",
+          "events": 2109,
+          "links": 6569
+        },
+        {
+          "owner": 0,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 1552,
+          "links": 4675
+        },
+        {
+          "owner": 3,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 1502,
+          "links": 4513
+        },
+        {
+          "owner": 1280,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 1638,
+          "links": 5010
+        },
+        {
+          "owner": 2560,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 1715,
+          "links": 5357
+        },
+        {
+          "owner": 5119,
+          "tip": 16,
+          "rule": "consultations",
+          "events": 2154,
+          "links": 6749
+        }
+      ],
+      "certificate": {
+        "all_owner_first_arrival_replay": true,
+        "all_canonical_parent_matches": true,
+        "strict_predecessor_version_descent": true,
+        "full_large_local_exports": false,
+        "all_pair_closure_materialized": false,
+        "archive_bytes_compared": false
+      },
+      "reading": "Deterministic replay, not independent archive acquisition. Local downsets inherit the least witnessed order; no relations between disconnected components are inferred. No physical clock, geometry, quantum field or gravity is established."
+    }
+  ]
+}

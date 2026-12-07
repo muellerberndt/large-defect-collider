@@ -1,5 +1,9 @@
 # Collider research journal
 
+## 7 December 2026 · Compact consensus atlas on Levels 1, 3 and 4
+
+Level 4 has 463,154 journal events, 1,592,958 credited and 1,673,355 consultation dependencies. Every canonical parent list matches the all-owner first-arrival replay. The largest enrolled component has 5,113 owners and seven other owners are isolated. All 218 sharp birth pairs survive primary settlement. This is a replay consistency check, not a physical geometry or quantum-field observation. [Method](causal_charts/CONSENSUS_ATLAS.md) · [Results](causal_charts/consensus_atlas_result.json)
+
 ## 5 December 2026 · Follow the tagged charge through a reversible work stroke
 
 On the radius-3,000 face camera, a fresh tagged birth moves its lower stock from port 10 of donor 1597149965 to port 2 of bank 1597149962. The balanced field reads 37/36 before and after. In the commissioned unit-contrast control, the weight reads one unit of gain. A second work receiver takes and returns that unit, then the inverse restores the charge, field and all work readings. Shifting both supplied addition energies together leaves the weight trace unchanged. The bench supplies a control for OW‑02 and leaves the independent donor removal energy to measure. [Workbench](https://ldc.floatingpragma.ai/instruments.html#work-meter) · [Energy model and replay](../ENGINE.md#reversible-work-meter)

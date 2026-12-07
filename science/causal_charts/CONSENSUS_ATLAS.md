@@ -1,0 +1,5 @@
+# Complete sphere compact consensus atlas
+
+Run `node tools/consensus-atlas.mjs --level 4 --output /tmp/atlas.json` with Node 22+. Repeat at levels 1 and 3. This checks reciprocal primary receipts, conservation, strict descent, and sharp birth-pair retention; traverses every local first-arrival journal; compares every canonical direct predecessor under both journal rules; and checks all Level 1 local histories and five bounded tips per larger sphere against the existing reader. The saved receipt identifies the source. Default seed is unchanged; other seeds are separate preparations.
+
+The main Level 4 component contains 5,113 of 5,120 owners. Seven isolated owners are retained separately. The least witnessed order follows from the verified parent lists and strict version descent; downward-closed pasts inherit that order without storing a dense closure. No cross-component relations, physical time, quantum-field or spacetime interpretation is inferred. This is replay consistency, not independent native archive acquisition. The browser remains unchanged.
