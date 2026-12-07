@@ -6,6 +6,8 @@ Use [AGENTS.md](AGENTS.md) for research rules, [README.md](README.md#run-locally
 
 [Experiments 26–28](docs/journal.html#source-energy-private-signals) now let you assign a shared contact’s energy, distinguish two incoming signals by their local port readings, and decode two writers without a launch clock. Row 28 also replays a directional acceleration test with published galaxy data. Run `node tools/verify-openwave-replays.mjs` to check the readings.
 
+[Circulating sources and fixed-level tests](docs/journal.html#source-circuits-and-fixed-level) add current calorimetry, a one-clock circuit, two-way frequencies, a continuing stream of signed repairs, and a comparison to measured astronomical distances.
+
 ## Read a result by its source
 
 | Source | What it establishes |

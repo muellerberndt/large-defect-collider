@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {decodeCamera} from '../docs/LSS/player-camera.js';
+import {carrierRuler} from '../docs/LSS/carrier-ruler.js';
+import chart from '../docs/LSS/data/carrier-ruler.json' with {type:'json'};
+
+const source = new URL('../docs/LSS/data/player-electric/birth-level2.json',import.meta.url);
+const camera = decodeCamera(JSON.parse(readFileSync(source)));
+const result = carrierRuler(camera), rows = new Map(result.rows);
+assert.equal(rows.get('Minimum primitive distance on the two complete surveys'),'2 / 4 edges');
+assert.equal(rows.get('Matched nearest corner pairs on each sphere'),'30 / 30');
+assert.equal(rows.get('Rows indistinguishable in the two local surveys'),'64 of 64');
+assert.ok(result.activeOffsets.length>=5 && result.activeOffsets.length<camera.cells.length);
+assert.throws(()=>carrierRuler({...camera,cells:camera.cells.slice(1)}),/Incomplete owner survey/);
+const corrupted = structuredClone(chart);
+const start = corrupted.large.find(row=>row[0]===1597151118)[1];
+const neighbor = corrupted.large.find(row=>row[0]===start);
+[neighbor[2],neighbor[3]] = [neighbor[3],neighbor[2]];
+assert.throws(()=>carrierRuler(camera,corrupted),/surveys differ/);
+console.log('Confirmed two blind carrier lengths, scrambled ports, highlighted path and 64-row local twin.');

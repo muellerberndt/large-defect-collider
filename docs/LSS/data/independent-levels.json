@@ -1,0 +1,26 @@
+{
+  "lens": {
+    "dataset": "TDCOSMO",
+    "sha256": "96f96ca0c1eb2ad8b7fd1bba0f7ea7c945179c3e553d03322eeee0a8ec632af3",
+    "draws": 500000,
+    "h0_16_50_84": [
+      69.30625965684794,
+      73.73600566934958,
+      78.44622625286468
+    ],
+    "H_vacuum_quantiles": [
+      48.642750454217634,
+      64.4910158034632,
+      78.72708809290543
+    ]
+  },
+  "rate": 55.26744968982199,
+  "lambda_per_m2": 1.070822794922836e-52,
+  "omega": 0.334,
+  "omega_sigma": 0.018,
+  "local_H0": 73.5,
+  "local_sigma": 0.81,
+  "quantile": 2.241402727604945,
+  "data_source": "d7f38db341f68be1df0d9ac1fc528c45113f94cf",
+  "source_sha256": "3af971c90ed1329ad0d4a8d4466b940a77e790bb9e4758749e0b3601d58ed186"
+}

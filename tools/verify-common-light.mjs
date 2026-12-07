@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import data from '../docs/LSS/data/common-light.json' with {type:'json'};
+import {commonLight} from '../docs/LSS/common-light.js';
+const home=new URL('../docs/LSS/',import.meta.url);
+const kernel=(await WebAssembly.instantiate(readFileSync(new URL('engine/lss.wasm',home)))).instance.exports;
+const rows=commonLight(kernel).rows;
+assert.deepEqual(rows.map(x=>x[1]),['13 / 13 clock landmarks','8 / 12 clock landmarks','10.5 / 12.5 clock landmarks','9 / 13 clock landmarks','6','1.00000 / 0.73997','13 / 13 clock landmarks']);
+const silent=Object.create(kernel);
+Object.defineProperty(silent,'electric_term_value',{value:(op,a,b,k,j)=>op===0&&j===5?0:kernel.electric_term_value(op,a,b,k,j)});
+assert.throws(()=>commonLight(silent),/conversion/);
+const incomplete={...data,faces:data.faces.filter(f=>f.join()!==data.receiver_face.join())};
+assert.throws(()=>commonLight(kernel,incomplete));
+console.log('Verified same-current tags, native circulation, two directed loops and the held relay clock.');

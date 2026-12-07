@@ -40,6 +40,23 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [28,'Count the edges between fivefold corners','Minimum primitive distance on the two complete surveys','2 / 4 edges'],
+  [28,'Count the edges between fivefold corners','Matched nearest corner pairs on each sphere','30 / 30'],
+  [28,'Count the edges between fivefold corners','Rows indistinguishable in the two local surveys','64 of 64'],
+  [27,'Reverse a clocked signal circuit','Independent recovered pilot on the converting source','13 / 13 clock landmarks'],
+  [27,'Reverse a clocked signal circuit','Ordinary return in the two directions','13 / 13 clock landmarks'],
+  [27,'Reverse a clocked signal circuit','Converted return in the two directions','8 / 12 clock landmarks'],
+  [27,'Reverse a clocked signal circuit','Vacancy average, keeping every launch','10.5 / 12.5 clock landmarks'],
+  [27,'Reverse a clocked signal circuit','Extra stop at the same station','9 / 13 clock landmarks'],
+  [26,'Weigh a circulating source before reading its energy flow','Held energy flow, first / second wave','2.379 to 2.384 / 2.524 to 2.528'],
+  [26,'Weigh a circulating source before reading its energy flow','Enrolled crossings around the six-owner source','5 / 8 / 11'],
+  [26,'Weigh a circulating source before reading its energy flow','Charged control stopped at first boundary','−1 / 0 / 0'],
+  [28,'Switch the mouths and compare two-way frequencies','First round trips, short / long (appointments)','2 / 6'],
+  [28,'Switch the mouths and compare two-way frequencies','Long/short reciprocal spectral quotient','0.98822 to 1.01125'],
+  [28,'Recover new repair records while old signals keep ringing','Writer pairs recovered, centre / beacon','8 / 8'],
+  [28,'Recover new repair records while old signals keep ringing','Agreed bits in this growing record','16'],
+  [28,'Check the fixed screen level against other distance measurements','Admitted levels, lens / local network','202 / none'],
+  [28,'Check the fixed screen level against other distance measurements','Local network and supernova interval','56.70 to 63.30'],
   [26,'Track one material energy unit through a shared contact','Cost of switching the contact, forecast / independent reading','0.02340 / 0.02345'],
   [28,'Calibrate the vacuum rate with three galaxy clocks','Forecast using the Level 202 rate','77.70 / 91.17 / 106.12'],
   [28,'Calibrate the vacuum rate with three galaxy clocks','Vacuum rate inferred from the clock mean','63.55 km/s/Mpc'],

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {massCurrent} from '../docs/LSS/mass-current.js';
+import packet from '../docs/LSS/data/mass-current.json' with {type:'json'};
+const file=new URL('../docs/LSS/engine/lss.wasm',import.meta.url);
+const kernel=(await WebAssembly.instantiate(readFileSync(file))).instance.exports;
+const rows=new Map(massCurrent(kernel).rows);
+assert.equal(rows.get('Held energy flow, first / second wave'),'2.379 to 2.384 / 2.524 to 2.528');
+assert.equal(rows.get('Enrolled crossings around the six-owner source'),'5 / 8 / 11');
+assert.equal(rows.get('Charged control stopped at first boundary'),'−1 / 0 / 0');
+const changed=structuredClone(packet);changed.banks['2'].held_02_after_swap=changed.banks['1'].held_02_after_swap;
+assert.throws(()=>massCurrent(kernel,changed),/Held energy flow/);
+const stopped=structuredClone(packet);stopped.chargedRoute[3]=stopped.chargedRoute[2];
+assert.throws(()=>massCurrent(kernel,stopped),/outer flux/);
+console.log('Verified neutral source, held energy currents, three enclosing cuts and changed-reader controls.');

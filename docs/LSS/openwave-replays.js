@@ -30,10 +30,15 @@ import {dimerRanging,dimerSharedRecord} from './dimer-ranging.js';
 import {sevenEchoes,calibratedExpansion,freeRadarForecast,twoClockRadar,deSitterClockControls} from './consensus-ranges.js';
 import {guardedPassage} from './guarded-passage.js';
 import {baoAcceleration,baoClockScale} from './bao-acceleration.js';
+import {massCurrent} from './mass-current.js';
+import {repairStream,independentLevels} from './repair-stream.js';
+import {reciprocalFrequency} from './reciprocal-frequency.js';
 import {materialBalance} from './material-balance.js';
+import {carrierRuler} from './carrier-ruler.js';
 import {centralCapacity} from './central-capacity.js';
 import {centralRelease} from './central-release.js';
 import {chargedGuide} from './charged-guide.js';
+import {commonLight} from './common-light.js';
 import {localizedPaths} from './localized-paths.js';
 import {sourceOpticalTriangle} from './source-optical-triangle.js';
 import {sourceFront,firstNullAlternative} from './source-front.js';
@@ -1252,6 +1257,7 @@ function row26(kernel,{camera}){
     dimerOrder(kernel,camera),
     freeDimerProbe(kernel,camera),
     chargedGuide(kernel,camera),
+    massCurrent(kernel),
     materialBalance(kernel),
     centralRelease(kernel),
     remoteReservoirClock(kernel,camera),
@@ -1292,6 +1298,7 @@ function row27(kernel,{camera}){
     guardedPassage(kernel),
     sourceFront(kernel),
     firstNullAlternative(),
+    commonLight(kernel),
     localizedPaths(kernel),
     sourceOpticalTriangle(kernel),
     dropEchoStage(),
@@ -1321,6 +1328,10 @@ function row28(kernel,{camera}){
     freeRadarForecast(),
     twoClockRadar(),
     deSitterClockControls(),
+    reciprocalFrequency(kernel),
+    repairStream(),
+    independentLevels(),
+    carrierRuler(camera),
     centralCapacity(),
     baoAcceleration(),
     baoClockScale(),
