@@ -21,6 +21,9 @@ import {fieldEnergyStage,clockMassStage,transverseClockStage,fourSourceClocks,ba
 import {remoteReservoirClock} from './remote-reservoir-clock.js';
 import {parkedDimer} from './parked-dimer.js';
 import {dimerSpectroscopy} from './dimer-spectroscopy.js';
+import {dimerOrder} from './dimer-order.js';
+import {freeDimerProbe} from './free-dimer-probe.js';
+import {causalBoost} from './causal-boost.js';
 import {dimerRanging,dimerSharedRecord} from './dimer-ranging.js';
 import {sevenEchoes,calibratedExpansion} from './consensus-ranges.js';
 import {guardedPassage} from './guarded-passage.js';
@@ -1085,6 +1088,7 @@ function row21(kernel,{camera}){
     {title:'Check the bearings',activeOffsets:sameShell,
       description:'A shell groups owners by the shortest enrolled route from the donor. A front that is round in a chart with three directions of space needs a ruler measured independently of the gateway count.',
       rows:[['Owners at 8 gateways',String(sameShell.length)],['Calibrated ruler and clock','Not supplied']]},
+    causalBoost(camera),
     {title:'What Lorentz covariance needs',activeOffsets:[DONOR],
       description:'Named moving observers with calibrated clocks and ranges, a common limiting speed and the contraction of freely moving matter. The face step reads no speed.',
       rows:[['Common limiting speed','Open'],['Contraction of moving matter','Open']]},
@@ -1234,6 +1238,8 @@ function row26(kernel,{camera}){
     parkedDimer(kernel,camera),
     dimerSpectroscopy(kernel,camera),
     dimerRanging(kernel,camera),
+    dimerOrder(kernel,camera),
+    freeDimerProbe(kernel,camera),
     remoteReservoirClock(kernel,camera),
     fourSourceClocks(),
     balancedClockWeights(),

@@ -40,6 +40,21 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [21,'Compare two frames on the same causal interval','Events / distinct pairs','19 / 171'],
+  [21,'Compare two frames on the same causal interval','Causally ordered / incomparable','81 / 90'],
+  [21,'Compare two frames on the same causal interval','Chart velocities in units of light speed','+32/257 / −32/257'],
+  [21,'Compare two frames on the same causal interval','Time difference for the held pair, positive / negative boost','−3616/255 / 3616/255 chart units'],
+  [21,'Compare two frames on the same causal interval','Causal reversals, positive / negative boost','0 / 0'],
+  [21,'Compare two frames on the same causal interval','Causal reversals when the future direction is flipped','81'],
+  [26,'Reverse two source contacts at equal clock readings','Predicted parity × location, left first / right first','0.47709 / −0.47709'],
+  [26,'Reverse two source contacts at equal clock readings','Recorded parity × location, left first / right first','0.48010 / −0.47714'],
+  [26,'Reverse two source contacts at equal clock readings','Terminal left-vacancy probability without the parity tag','1/2 in both orders'],
+  [26,'Reverse two source contacts at equal clock readings','Material-clock radar ratio, left first / right first','0.9794 to 1.0215'],
+  [26,'Reverse two source contacts at equal clock readings','Corrected electric range, both sending directions','1 / 1 landmark units'],
+  [26,'Release a separate matter probe','Later mark on observer 94’s reference clock','0.50008'],
+  [26,'Release a separate matter probe','Arrival forecast, lower / higher source','0.757% / 0.520%'],
+  [26,'Release a separate matter probe','Recorded arrivals, lower / higher','0.756% / 0.520%'],
+  [26,'Release a separate matter probe','Source contrast with the load contact withdrawn','0 at every mark'],
   [28,'Acknowledge more signs at the same radar range','Corrected range throughout the shared records','1 landmark unit'],
   [28,'Acknowledge more signs at the same radar range','Possible shared words after 0, 1, 2, 3, 4 marks','1 → 2 → 4 → 8 → 16'],
   [28,'Compare shared origins with seven clocked echoes','Possible first / confirmed last origins, Level 13 / Level 202','≤ 97 → ≥ 2181 / ≤ 110 → ≥ 3255'],

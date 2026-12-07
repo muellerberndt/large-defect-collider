@@ -169,6 +169,11 @@ function sharedRows(shared) {
   ];
 }
 
+export function dimerClockEcho(kernel,camera) {
+  const {links,clocks}=nativeChart(camera);
+  return [0,1].map(i=>trial(kernel,links,[common,reference],clocks,i,0));
+}
+
 export function dimerSharedRecord(kernel,camera) {
   const {links,clocks}=nativeChart(camera);
   return {title:'Acknowledge more signs at the same radar range',activeOffsets:[82,83,94,95],
