@@ -40,6 +40,10 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [21,'Test three vacuum metrics on the same histories','Ordered / incomparable pairs preserved inside all three domains','10131 / 61500'],
+  [21,'Test three vacuum metrics on the same histories','Extra timelike pairs guaranteed when exterior routes open','at least 29465'],
+  [21,'Test three vacuum metrics on the same histories','Inner / outer pulse spacing, mass lengths 0, ½ and 1','1 · 16891/16899 · 4221/4225'],
+  [21,'Test three vacuum metrics on the same histories','Released body, mass lengths 0, ½ and 1','stays at outer site · 0.0308 c at inner site · 0.0435 c at inner site'],
   [21,'Fit one smooth geometry to four complete pasts','Events in the four pasts','271 / 289 / 239 / 307'],
   [21,'Fit one smooth geometry to four complete pasts','Events in the union / in all four','379 / 185'],
   [21,'Fit one smooth geometry to four complete pasts','Ordered / incomparable pairs','10131 / 61500'],
