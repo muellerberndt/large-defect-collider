@@ -184,8 +184,10 @@ function twoClockBound(record, empiricalGain) {
       pairs.push({first:i+1,last:j+1,rate:hi/1e5});
     }
   }
-  return {firstLast:pairs.find(p=>p.first===1&&p.last===7).rate,
-    tightest:pairs.reduce((a,b)=>a.rate<=b.rate?a:b),gainLower,gainUpper};
+  const rawStamps=source.challenges.reduce((count,marks)=>count+marks.length,0);
+  return {firstLast:pairs.find(p=>p.first===1&&p.last===source.challenges.length).rate,
+    tightest:pairs.reduce((a,b)=>a.rate<=b.rate?a:b),gainLower,gainUpper,
+    rawStamps,elapsedComparisons:pairs.length};
 }
 
 export function twoClockRadar() {
@@ -194,7 +196,7 @@ export function twoClockRadar() {
   return {title:'Time two reflections on the beacon’s own hand',offCut:true,activeOffsets:[],
     description:'Read seven central sends, seven central returns and seven remote acceptance marks. Compare the elapsed remote clock with the maximum proper time any beacon could accumulate between two prompt reflections. The motion may be supported. The first rate comparison assumes matched proper gains. The last two use an earlier reciprocal midpoint calibration. The native beacon reports on productive contacts.',
     rows:[
-      ['Raw local stamps / pairwise elapsed comparisons','21 / 21'],
+      ['Raw local stamps / pairwise elapsed comparisons',early.rawStamps+' / '+early.elapsedComparisons],
       ['Excluded rates from first and last, Level 13 / Level 202',nominal.map(p=>p.firstLast.toFixed(5)).join(' / ')],
       ['Early bracket, remote gain in central units',early.gainLower.toFixed(5)+' to '+early.gainUpper.toFixed(5)],
       ['Tightest earlier-calibrated Level 202 test','echoes '+early.tightest.first+' and '+early.tightest.last+' · rates ≥ '+early.tightest.rate.toFixed(5)],
