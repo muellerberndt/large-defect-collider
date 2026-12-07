@@ -78,6 +78,8 @@ for(const [label,script] of [
   ['row records and their live controls','verify-openwave-evidence'],
   ['row 4 and row 12 controls','verify-openwave-controls'],
   ['All OpenWave replays, observer receipts, kernel and aperture controls','verify-openwave-replays'],
+  ['Three central releases and the withheld neutral reading','verify-central-release'],
+  ['Optical triangle and source-preserving return controls','verify-source-optical-triangle'],
   ['Source-dependent fronts and two assigned first light rays','verify-source-front'],
   ['local links of the pages and the documentation','verify-links'],
 ])node(label,'tools/'+script+'.mjs');

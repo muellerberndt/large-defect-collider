@@ -2,14 +2,11 @@
 import measured from './data/consensus-volume.json' with {type:'json'};
 import clocks from './data/comoving-echo.json' with {type:'json'};
 import overlaps from './data/consensus-overlap.json' with {type:'json'};
+import domains from './data/de-sitter-clocks.json' with {type:'json'};
 
-function measuredEchoes(name) {
-  const panel = measured.panels[name], clock = clocks.runs[name];
-  if (panel.manifest_sha256!==clock.manifest_sha256 || panel.receiver!==clock.receiver) throw Error('Different clock and journal sources');
-  const route = clock.routes.find(r=>r.slot===panel.slot);
-  if (panel.beacon!==route.beacon || panel.seven_launches.length!==7) throw Error('Unmatched beacon');
+function unwrappedPhases(clicks) {
   const phase = [];
-  for (const [x,y] of clock.hand_clicks[1]) {
+  for (const [x,y] of clicks) {
     let angle = Math.atan2(y/clocks.clock_trials_per_quadrature-1/6,x/clocks.clock_trials_per_quadrature-1/6);
     if (phase.length) {
       const last = phase.at(-1);
@@ -18,6 +15,15 @@ function measuredEchoes(name) {
     }
     phase.push(angle);
   }
+  return phase;
+}
+
+function measuredEchoes(name) {
+  const panel = measured.panels[name], clock = clocks.runs[name];
+  if (panel.manifest_sha256!==clock.manifest_sha256 || panel.receiver!==clock.receiver) throw Error('Different clock and journal sources');
+  const route = clock.routes.find(r=>r.slot===panel.slot);
+  if (panel.beacon!==route.beacon || panel.seven_launches.length!==7) throw Error('Unmatched beacon');
+  const phase = unwrappedPhases(clock.hand_clicks[1]);
   const intervals = panel.seven_launches.map((r,i) => {
     const [start,read,back]=route.challenges[i];
     if (start!==r.launch || read!==r.beacon_read || back!==r.central_return ||
@@ -141,5 +147,79 @@ export function freeRadarForecast() {
       ['Seventh forecast from central readings, Level 13 / Level 202',panels.map(x=>x.forecast.toFixed(6)).join(' / ')],
       ['Seventh duration recorded, Level 13 / Level 202',panels.map(x=>x.duration.toFixed(6)).join(' / ')],
       ['Rates excluded from these thresholds upwards at 99%',panels.map(x=>x.threshold.toFixed(5)).join(' / ')],
+    ]};
+}
+
+function twoClockBound(record, empiricalGain) {
+  const source=record.routes.find(r=>r.slot===0);
+  const central=unwrappedPhases(record.hand_clicks[1]).map(x=>x/2);
+  const beacon=unwrappedPhases(record.remote_hand_clicks);
+  const remoteError=0.008273, centralError=remoteError/2;
+  const mid=(a,b)=>(central[a]+central[b])/2;
+  const gainLower=empiricalGain ? (mid(6,8)-mid(0,2)-2*centralError)/(beacon[7]-beacon[1]+2*remoteError) : 1;
+  const gainUpper=empiricalGain ? (mid(6,8)-mid(0,2)+2*centralError)/(beacon[7]-beacon[1]-2*remoteError) : 1;
+  const pairs=[];
+  for (let i=0;i<source.challenges.length;i++) {
+    for (let j=i+1;j<source.challenges.length;j++) {
+      const [s1,h1,r1]=source.challenges[i], [s2,h2,r2]=source.challenges[j];
+      // Earliest first and latest last pulse endpoints enclose every allowed
+      // pair of reflection events in the named observer's radial chart.
+      const ds=central[s2]-central[s1]+2*centralError, dr=central[r2]-central[r1]+2*centralError;
+      const x1=(central[r1]-central[s1])/2, x2=(central[r2]-central[s2])/2;
+      const remoteLower=gainLower*(beacon[h2]-beacon[h1]-2*remoteError);
+      function excluded(h) {
+        const half=Math.sinh(h*ds/2)*Math.sinh(h*dr/2)/(Math.cosh(h*x1)*Math.cosh(h*x2));
+        return 2*Math.asinh(Math.sqrt(half))/h<remoteLower;
+      }
+      let lo=0,hi=1000;
+      while(!excluded(hi/1e5)) {
+        hi*=2;
+        if (hi>=1e6) throw Error('Unresolved two-clock window');
+      }
+      while(hi-lo>1) {
+        const trial=Math.floor((lo+hi)/2);
+        if (excluded(trial/1e5)) hi=trial;
+        else lo=trial;
+      }
+      pairs.push({first:i+1,last:j+1,rate:hi/1e5});
+    }
+  }
+  return {firstLast:pairs.find(p=>p.first===1&&p.last===7).rate,
+    tightest:pairs.reduce((a,b)=>a.rate<=b.rate?a:b),gainLower,gainUpper};
+}
+
+export function twoClockRadar() {
+  const nominal=['level13','level202-r3000'].map(name=>twoClockBound(clocks.runs[name],false));
+  const early=twoClockBound(clocks.runs['level202-r3000'],true);
+  return {title:'Time two reflections on the beacon’s own hand',offCut:true,activeOffsets:[],
+    description:'Read seven central sends, seven central returns and seven remote acceptance marks. Compare the elapsed remote clock with the maximum proper time any beacon could accumulate between two prompt reflections. The motion may be supported. The first rate comparison assumes matched proper gains. The last two use an earlier reciprocal midpoint calibration. The native beacon reports on productive contacts.',
+    rows:[
+      ['Raw local stamps / pairwise elapsed comparisons','21 / 21'],
+      ['Excluded rates from first and last, Level 13 / Level 202',nominal.map(p=>p.firstLast.toFixed(5)).join(' / ')],
+      ['Early bracket, remote gain in central units',early.gainLower.toFixed(5)+' to '+early.gainUpper.toFixed(5)],
+      ['Tightest earlier-calibrated Level 202 test','echoes '+early.tightest.first+' and '+early.tightest.last+' · rates ≥ '+early.tightest.rate.toFixed(5)],
+    ]};
+}
+
+export function deSitterClockControls() {
+  const control=domains.matched_free_clock_control;
+  const records=control.examples.map(({exp_H,received_interval_milliradian_bounds:bounds})=>{
+    const [n,d=1]=exp_H.split('/').map(Number);
+    const h=Math.log(n/d);
+    const round=control.first_central_round_trip, spacing=control.central_emission_spacing;
+    const arm=-Math.expm1(-h*round)/2;
+    const prediction=h===0?spacing:Math.log((1-arm)/(Math.exp(-h*spacing)-arm))/h;
+    const ms=1000*prediction;
+    if (!(bounds[0]<=ms && ms<=bounds[1])) throw Error('Independent free-clock forecast differs');
+    return bounds[0]===bounds[1]?String(bounds[0]):bounds.join('–');
+  });
+  const order=domains.causal_types, events=domains.observer_tips;
+  return {title:'Send two marks to a free comparison clock',offCut:true,activeOffsets:[],
+    description:'The four native histories allow flat and positive-curvature descriptions of the same elapsed readings and marked arrivals. Add a freely comoving emitter and receiver in each supplied description. Match the first central radar duration and emission spacing before predicting the receiver’s second mark. These extra free clocks are calculated controls.',
+    rows:[
+      ['Native clock intervals / earliest light pairs',domains.elapsed_intervals+' / '+order.first_null],
+      ['Named native reporters / all event pairs',events.length+' / '+(order.timelike+order.first_null+order.spacelike)],
+      ['First round trip / emission spacing in central radians',control.first_central_round_trip+' / '+control.central_emission_spacing],
+      ['Receiver intervals in milliradians, flat / H / 2H',records.join(' / ')],
     ]};
 }

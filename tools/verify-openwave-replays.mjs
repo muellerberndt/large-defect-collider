@@ -40,6 +40,20 @@ for(const e of openWaveReplays){
 }
 
 const pins=[
+  [27,'Test two radar arms on one weighed source','Sender clock, near / held local return','4 / 4 phase landmarks'],
+  [27,'Test two radar arms on one weighed source','Sender clock, near / held closed winding','3 / 3 phase landmarks'],
+  [27,'Test two radar arms on one weighed source','Held local reply after an extra wait','5 phase landmarks'],
+  [27,'Test two radar arms on one weighed source','Held / near proper range predicted on the stationary fluid family','0.863891 to 0.863898'],
+  [27,'Test two radar arms on one weighed source','Distinct first-vector dimensions, intact / added face','1 / 2'],
+  [26,'Separate electric and common forces on observer 0’s guide','Source work / field change on the central guide','−1/2 / −1/9'],
+  [26,'Separate electric and common forces on observer 0’s guide','Common contribution after cancelling charge','−0.00777 to 0.00740 guide units'],
+  [26,'Separate electric and common forces on observer 0’s guide','Forecast for the held neutral arrival','3.8907% to 3.9974%'],
+  [26,'Separate electric and common forces on observer 0’s guide','Measured held neutral arrival','3.9382% to 3.9569%'],
+  [28,'Time two reflections on the beacon’s own hand','Raw local stamps / pairwise elapsed comparisons','21 / 21'],
+  [28,'Time two reflections on the beacon’s own hand','Excluded rates from first and last, Level 13 / Level 202','0.05808 / 0.05847'],
+  [28,'Time two reflections on the beacon’s own hand','Tightest earlier-calibrated Level 202 test','echoes 2 and 3 · rates ≥ 0.19705'],
+  [28,'Send two marks to a free comparison clock','Native clock intervals / earliest light pairs','32 / 2'],
+  [28,'Send two marks to a free comparison clock','Receiver intervals in milliradians, flat / H / 2H','8000 / 8062–8063 / 8125–8126'],
   [26,'Read a moving charge beside the weighed source','Private electric step for inner charge / no charge','1/9 / 0'],
   [26,'Read a moving charge beside the weighed source','Clock forecast at reversed windings','13.265% / 12.053%'],
   [26,'Read a moving charge beside the weighed source','Recorded electric hits, lower source level','13.255% / 12.057%'],

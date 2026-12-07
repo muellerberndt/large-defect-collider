@@ -2,6 +2,8 @@
 
 Use [AGENTS.md](AGENTS.md) for research rules, [README.md](README.md#run-locally) to build and serve the Collider, and [ENGINE.md](ENGINE.md) for the implemented operations and units. The [live Collider](https://ldc.floatingpragma.ai/) serves the same browser entry points as `docs/`.
 
+[Experiments 26–28](docs/journal.html#source-optics-two-clocks) compare two charged launches with a withheld neutral release, near and far return directions, and the clock carried by a reflector. The four-observer replay also offers a matched pulse-spacing test in three vacuum geometries. Run `node tools/verify-openwave-replays.mjs` for the recorded comparisons.
+
 ## Read a result by its source
 
 | Source | What it establishes |
