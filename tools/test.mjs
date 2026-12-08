@@ -104,6 +104,10 @@ run('OpenWave continuation: independent exact algebra and every retained branch'
 run('row 1: independent charge classification and full source echo reconstruction',python,
   ['science/row1_charge_attachment/charge_audit.py','--verify'],
   {skip:has(python,'-c','import sympy')?null:'SymPy is not installed for '+python});
+run('row 1: native field-loop, complete journals and independent quantum/topology checks',process.execPath,
+  ['tools/verify-row1-field.mjs'],
+  {skip:has(python,'-c','import sympy, numpy, scipy')?null:'SymPy, NumPy and SciPy are required for '+python,
+    env:{LDC_PYTHON:python}});
 node('OpenWave calibration: frozen signed-gain predictions and complete held-out controls',
   'science/unified_instrument/openwave_followon/calibration_experiment.mjs','--verify');
 run('Level 202 catalogue wiring against the native subdivision',python,['tools/verify-level202-wiring.py'],{skip:has(python,'-c','import numpy')?null:'NumPy is not installed for '+python});

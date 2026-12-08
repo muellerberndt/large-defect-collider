@@ -1,0 +1,1847 @@
+{
+  "schema": "ldc.row1-field-weyl-exact.v1",
+  "passed": true,
+  "sourceHashes": {
+    "docs/LSS/data/excitations/level202-r7904-two-face-field.json": "7d96b7b1fbd2bf4fc10dc81f6263a531d320a092ddbc942401313b0b64ce6971",
+    "nativeSourceUncompressed": "d1d7f976618dd416c844ed9e3bc4b9ebb83777830c4a75e5f9770798b25bee27",
+    "science/row1_field_attachment/weyl_exact.py": "e677a3c1294f0ea48ecd842a9a25370f11f152682b5ad4c06217a8853d495124"
+  },
+  "method": "Independent exact affine symplectic/Weyl multiplication on the actual two-face Gram matrix; all phases rational symbolic expressions.",
+  "geometry": {
+    "owners": [
+      1365534032,
+      1365534112,
+      1365534113,
+      1365534115,
+      1365534160,
+      1365534480,
+      1365534482,
+      1365534483,
+      1365534560,
+      1365534656
+    ],
+    "faces": [
+      [
+        1365534112,
+        1365534480,
+        1365534656,
+        1365534560,
+        1365534032,
+        1365534160
+      ],
+      [
+        1365534112,
+        1365534115,
+        1365534113,
+        1365534482,
+        1365534483,
+        1365534480
+      ]
+    ],
+    "edges": [
+      [
+        1365534032,
+        1365534160
+      ],
+      [
+        1365534032,
+        1365534560
+      ],
+      [
+        1365534112,
+        1365534115
+      ],
+      [
+        1365534112,
+        1365534160
+      ],
+      [
+        1365534112,
+        1365534480
+      ],
+      [
+        1365534113,
+        1365534115
+      ],
+      [
+        1365534113,
+        1365534482
+      ],
+      [
+        1365534480,
+        1365534483
+      ],
+      [
+        1365534480,
+        1365534656
+      ],
+      [
+        1365534482,
+        1365534483
+      ],
+      [
+        1365534560,
+        1365534656
+      ]
+    ],
+    "gram": [
+      [
+        "6",
+        "-1"
+      ],
+      [
+        "-1",
+        "6"
+      ]
+    ],
+    "targetEdge": [
+      1365534112,
+      1365534480
+    ],
+    "divergenceOfEveryFaceZero": true,
+    "radiativeProjectorExact": true
+  },
+  "regularFieldScope": "Operator algebra in two canonical modes and the untouched Gauss sectors. No sharp electric point eigenstate or simultaneous sharp E/Phi acquisition is required. Arbitrary sector phases cancel by the separate theorem in quadratic.md.",
+  "orientations": [
+    {
+      "orientation": 1,
+      "symbolicPhase": "-current*h*pump/kappa",
+      "finalSymplecticIdentity": true,
+      "finalDisplacementZero": true,
+      "steps": [
+        {
+          "operation": "A",
+          "phaseRadians": "0",
+          "displacement": [
+            [
+              "current/7"
+            ],
+            [
+              "-current/7"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "U_inverse",
+          "phaseRadians": "0",
+          "displacement": [
+            [
+              "current/7"
+            ],
+            [
+              "-current/7"
+            ],
+            [
+              "current*h"
+            ],
+            [
+              "-current*h"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "-h",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "-h"
+            ],
+            [
+              "6*h",
+              "-h",
+              "1 - 6*h**2",
+              "h**2"
+            ],
+            [
+              "-h",
+              "6*h",
+              "h**2",
+              "1 - 6*h**2"
+            ]
+          ]
+        },
+        {
+          "operation": "A_inverse",
+          "phaseRadians": "current**2*h/(7*kappa)",
+          "displacement": [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "current*h"
+            ],
+            [
+              "-current*h"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "-h",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "-h"
+            ],
+            [
+              "6*h",
+              "-h",
+              "1 - 6*h**2",
+              "h**2"
+            ],
+            [
+              "-h",
+              "6*h",
+              "h**2",
+              "1 - 6*h**2"
+            ]
+          ]
+        },
+        {
+          "operation": "U",
+          "phaseRadians": "current**2*h/(7*kappa)",
+          "displacement": [
+            [
+              "current*h**2"
+            ],
+            [
+              "-current*h**2"
+            ],
+            [
+              "current*h"
+            ],
+            [
+              "-current*h"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "T",
+          "phaseRadians": "current*h*(2*current - 7*pump)/(14*kappa)",
+          "displacement": [
+            [
+              "current*h**2 + pump"
+            ],
+            [
+              "-current*h**2"
+            ],
+            [
+              "current*h"
+            ],
+            [
+              "-current*h"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "U_inverse",
+          "phaseRadians": "current*h*(2*current - 7*pump)/(14*kappa)",
+          "displacement": [
+            [
+              "pump"
+            ],
+            [
+              "0"
+            ],
+            [
+              "h*(current + 6*pump)"
+            ],
+            [
+              "-h*(current + pump)"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "-h",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "-h"
+            ],
+            [
+              "6*h",
+              "-h",
+              "1 - 6*h**2",
+              "h**2"
+            ],
+            [
+              "-h",
+              "6*h",
+              "h**2",
+              "1 - 6*h**2"
+            ]
+          ]
+        },
+        {
+          "operation": "A",
+          "phaseRadians": "-current*h*pump/kappa",
+          "displacement": [
+            [
+              "(current + 7*pump)/7"
+            ],
+            [
+              "-current/7"
+            ],
+            [
+              "h*(current + 6*pump)"
+            ],
+            [
+              "-h*(current + pump)"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "-h",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "-h"
+            ],
+            [
+              "6*h",
+              "-h",
+              "1 - 6*h**2",
+              "h**2"
+            ],
+            [
+              "-h",
+              "6*h",
+              "h**2",
+              "1 - 6*h**2"
+            ]
+          ]
+        },
+        {
+          "operation": "U",
+          "phaseRadians": "-current*h*pump/kappa",
+          "displacement": [
+            [
+              "(current + 7*pump)/7"
+            ],
+            [
+              "-current/7"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "A_inverse",
+          "phaseRadians": "-current*h*pump/kappa",
+          "displacement": [
+            [
+              "pump"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "T_inverse",
+          "phaseRadians": "-current*h*pump/kappa",
+          "displacement": [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "nativeExchangeChecks": [
+        {
+          "input": [
+            0,
+            0
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            0,
+            2
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            0,
+            3
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            0,
+            4
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            0,
+            5
+          ],
+          "nativeCurrent": -3,
+          "phaseRadians": "1/6"
+        },
+        {
+          "input": [
+            0,
+            6
+          ],
+          "nativeCurrent": -3,
+          "phaseRadians": "1/6"
+        },
+        {
+          "input": [
+            1,
+            0
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            1,
+            3
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            1,
+            4
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            1,
+            5
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            1,
+            6
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            2,
+            0
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            2,
+            1
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            2,
+            2
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            2,
+            3
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            2,
+            4
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            2,
+            5
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            2,
+            6
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            3,
+            0
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            3,
+            1
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            3,
+            2
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            3,
+            3
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            3,
+            4
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            3,
+            5
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            3,
+            6
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            4,
+            0
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            4,
+            1
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            4,
+            2
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            4,
+            3
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            4,
+            4
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            4,
+            5
+          ],
+          "nativeCurrent": -3,
+          "phaseRadians": "1/6"
+        },
+        {
+          "input": [
+            4,
+            6
+          ],
+          "nativeCurrent": -3,
+          "phaseRadians": "1/6"
+        },
+        {
+          "input": [
+            5,
+            0
+          ],
+          "nativeCurrent": 3,
+          "phaseRadians": "-1/6"
+        },
+        {
+          "input": [
+            5,
+            1
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            5,
+            2
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            5,
+            3
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            5,
+            4
+          ],
+          "nativeCurrent": 3,
+          "phaseRadians": "-1/6"
+        },
+        {
+          "input": [
+            5,
+            5
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            5,
+            6
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            6,
+            0
+          ],
+          "nativeCurrent": 3,
+          "phaseRadians": "-1/6"
+        },
+        {
+          "input": [
+            6,
+            1
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            6,
+            2
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            6,
+            3
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            6,
+            4
+          ],
+          "nativeCurrent": 3,
+          "phaseRadians": "-1/6"
+        },
+        {
+          "input": [
+            6,
+            5
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            6,
+            6
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        }
+      ]
+    },
+    {
+      "orientation": -1,
+      "symbolicPhase": "current*h*pump/kappa",
+      "finalSymplecticIdentity": true,
+      "finalDisplacementZero": true,
+      "steps": [
+        {
+          "operation": "A",
+          "phaseRadians": "0",
+          "displacement": [
+            [
+              "-current/7"
+            ],
+            [
+              "current/7"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "U_inverse",
+          "phaseRadians": "0",
+          "displacement": [
+            [
+              "-current/7"
+            ],
+            [
+              "current/7"
+            ],
+            [
+              "-current*h"
+            ],
+            [
+              "current*h"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "-h",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "-h"
+            ],
+            [
+              "6*h",
+              "-h",
+              "1 - 6*h**2",
+              "h**2"
+            ],
+            [
+              "-h",
+              "6*h",
+              "h**2",
+              "1 - 6*h**2"
+            ]
+          ]
+        },
+        {
+          "operation": "A_inverse",
+          "phaseRadians": "current**2*h/(7*kappa)",
+          "displacement": [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "-current*h"
+            ],
+            [
+              "current*h"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "-h",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "-h"
+            ],
+            [
+              "6*h",
+              "-h",
+              "1 - 6*h**2",
+              "h**2"
+            ],
+            [
+              "-h",
+              "6*h",
+              "h**2",
+              "1 - 6*h**2"
+            ]
+          ]
+        },
+        {
+          "operation": "U",
+          "phaseRadians": "current**2*h/(7*kappa)",
+          "displacement": [
+            [
+              "-current*h**2"
+            ],
+            [
+              "current*h**2"
+            ],
+            [
+              "-current*h"
+            ],
+            [
+              "current*h"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "T",
+          "phaseRadians": "current*h*(2*current + 7*pump)/(14*kappa)",
+          "displacement": [
+            [
+              "-current*h**2 + pump"
+            ],
+            [
+              "current*h**2"
+            ],
+            [
+              "-current*h"
+            ],
+            [
+              "current*h"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "U_inverse",
+          "phaseRadians": "current*h*(2*current + 7*pump)/(14*kappa)",
+          "displacement": [
+            [
+              "pump"
+            ],
+            [
+              "0"
+            ],
+            [
+              "-h*(current - 6*pump)"
+            ],
+            [
+              "h*(current - pump)"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "-h",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "-h"
+            ],
+            [
+              "6*h",
+              "-h",
+              "1 - 6*h**2",
+              "h**2"
+            ],
+            [
+              "-h",
+              "6*h",
+              "h**2",
+              "1 - 6*h**2"
+            ]
+          ]
+        },
+        {
+          "operation": "A",
+          "phaseRadians": "current*h*pump/kappa",
+          "displacement": [
+            [
+              "-(current - 7*pump)/7"
+            ],
+            [
+              "current/7"
+            ],
+            [
+              "-h*(current - 6*pump)"
+            ],
+            [
+              "h*(current - pump)"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "-h",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "-h"
+            ],
+            [
+              "6*h",
+              "-h",
+              "1 - 6*h**2",
+              "h**2"
+            ],
+            [
+              "-h",
+              "6*h",
+              "h**2",
+              "1 - 6*h**2"
+            ]
+          ]
+        },
+        {
+          "operation": "U",
+          "phaseRadians": "current*h*pump/kappa",
+          "displacement": [
+            [
+              "-(current - 7*pump)/7"
+            ],
+            [
+              "current/7"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "A_inverse",
+          "phaseRadians": "current*h*pump/kappa",
+          "displacement": [
+            [
+              "pump"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "operation": "T_inverse",
+          "phaseRadians": "current*h*pump/kappa",
+          "displacement": [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "symplectic": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "nativeExchangeChecks": [
+        {
+          "input": [
+            0,
+            0
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            0,
+            1
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            0,
+            2
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            0,
+            3
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            0,
+            4
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            0,
+            5
+          ],
+          "nativeCurrent": -3,
+          "phaseRadians": "-1/6"
+        },
+        {
+          "input": [
+            0,
+            6
+          ],
+          "nativeCurrent": -3,
+          "phaseRadians": "-1/6"
+        },
+        {
+          "input": [
+            1,
+            0
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            1,
+            1
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            1,
+            2
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            1,
+            3
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            1,
+            4
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            1,
+            5
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            1,
+            6
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            2,
+            0
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            2,
+            1
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            2,
+            2
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            2,
+            3
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            2,
+            4
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            2,
+            5
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            2,
+            6
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            3,
+            0
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            3,
+            1
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            3,
+            2
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            3,
+            3
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            3,
+            4
+          ],
+          "nativeCurrent": -1,
+          "phaseRadians": "-1/18"
+        },
+        {
+          "input": [
+            3,
+            5
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            3,
+            6
+          ],
+          "nativeCurrent": -4,
+          "phaseRadians": "-2/9"
+        },
+        {
+          "input": [
+            4,
+            0
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            4,
+            1
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            4,
+            2
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            4,
+            3
+          ],
+          "nativeCurrent": 1,
+          "phaseRadians": "1/18"
+        },
+        {
+          "input": [
+            4,
+            4
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            4,
+            5
+          ],
+          "nativeCurrent": -3,
+          "phaseRadians": "-1/6"
+        },
+        {
+          "input": [
+            4,
+            6
+          ],
+          "nativeCurrent": -3,
+          "phaseRadians": "-1/6"
+        },
+        {
+          "input": [
+            5,
+            0
+          ],
+          "nativeCurrent": 3,
+          "phaseRadians": "1/6"
+        },
+        {
+          "input": [
+            5,
+            1
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            5,
+            2
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            5,
+            3
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            5,
+            4
+          ],
+          "nativeCurrent": 3,
+          "phaseRadians": "1/6"
+        },
+        {
+          "input": [
+            5,
+            5
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            5,
+            6
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            6,
+            0
+          ],
+          "nativeCurrent": 3,
+          "phaseRadians": "1/6"
+        },
+        {
+          "input": [
+            6,
+            1
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            6,
+            2
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            6,
+            3
+          ],
+          "nativeCurrent": 4,
+          "phaseRadians": "2/9"
+        },
+        {
+          "input": [
+            6,
+            4
+          ],
+          "nativeCurrent": 3,
+          "phaseRadians": "1/6"
+        },
+        {
+          "input": [
+            6,
+            5
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        },
+        {
+          "input": [
+            6,
+            6
+          ],
+          "nativeCurrent": 0,
+          "phaseRadians": "0"
+        }
+      ]
+    }
+  ],
+  "exactNativeExchangeChecks": 98,
+  "finiteWords": {
+    "piInterval": [
+      "13755196522865364771819678102867924328244153703227060880483903448534510518254787180466697071655133394828/4378415039628947459937727997546211954686766813220456686890896640107495585425567696802318096160888671875",
+      "367232273548601762522102363524335788949289977451330122672448174137786598524824164032910185521738664688/116893663196270108653648136346667131718585448261781069090327854487210146317011094652116298675537109375"
+    ],
+    "piProof": "Machin identity and alternating-series enclosures; no floating-point pi enters the bounds.",
+    "words": [
+      {
+        "repetitions": 377,
+        "wholeCircleTurns": 3,
+        "angleErrorInterval": [
+          "69213277441297318204251984880932266127780035456555090654683009588889235618866659908155871256698121/140272395835524130384377763616000558062302537914137282908393425384652175580413313582539558410644531250",
+          "2592479751294651877472182051399168507509613124324353319974633092304900990970669231351576935934794501/5254098047554736951925273597055454345624120175864548024269075968128994702510681236162781715393066406250"
+        ],
+        "absoluteAngleErrorUpper": "0.000493420512489521360155222581091883129982171025",
+        "nativeSevenStockOperatorErrorUpper": "0.00148026153746856408046566774327564938994651308",
+        "halfCurrentIdealXPlus": 1,
+        "halfCurrentXProbabilityErrorUpper": "1.36948388706799821317859644767981569807173983E-7",
+        "nativeExchangeBookings": 9048,
+        "fieldStepOrInverseBookings": 1508
+      },
+      {
+        "repetitions": 3883,
+        "wholeCircleTurns": 34,
+        "angleErrorInterval": [
+          "-331971651648858400935960656854226018372176449380115134294753489079209242862070169800515919464617081/701361979177620651921888818080002790311512689570686414541967126923260877902066567912697792053222656250",
+          "-12434460795957010308106890937816553686147151204644360251002950416547451812529457812137724338054372261/26270490237773684759626367985277271728120600879322740121345379840644973512553406180813908576965332031250"
+        ],
+        "absoluteAngleErrorUpper": "0.000473324276913485545956762970309159317339822688",
+        "nativeSevenStockOperatorErrorUpper": "0.00141997283074045663787028891092747795201946807",
+        "halfCurrentIdealXPlus": 0,
+        "halfCurrentXProbabilityErrorUpper": "1.26020177502566594730387166756299359671767819E-7",
+        "nativeExchangeBookings": 93192,
+        "fieldStepOrInverseBookings": 15532
+      },
+      {
+        "repetitions": 8520,
+        "wholeCircleTurns": 75,
+        "angleErrorInterval": [
+          "14094735557628190085299267550435312266723727902660318978661558865236935232263129740263436818873524/350680989588810325960944409040001395155756344785343207270983563461630438951033283956348896026611328125",
+          "527937960516249079254019319179288851400914416977406348870215044977053142323888344620160341619600244/13135245118886842379813183992638635864060300439661370060672689920322486756276703090406954288482666015625"
+        ],
+        "absoluteAngleErrorUpper": "0.0000401924711520716283969192215654476264859540510",
+        "nativeSevenStockOperatorErrorUpper": "0.000120577413456214885190757664696342879457862153",
+        "halfCurrentIdealXPlus": 1,
+        "halfCurrentXProbabilityErrorUpper": "9.08682039736936904057447681726819193313091362E-10",
+        "nativeExchangeBookings": 204480,
+        "fieldStepOrInverseBookings": 34080
+      }
+    ],
+    "pairedNativeOutcomeTVUpper": "0.00290023436820902071833595665420312734196598114",
+    "pairedHalfCurrentXOutcomeTVLower": "0.999999737031433790633583951753188475719070521",
+    "comparisonScope": "Outcome and refusal laws conditioned on each declared booking, under a common subsequent complete instrument. Different word lengths and control metadata are retained, not treated as random outcomes or erased.",
+    "asymptoticScope": "The colour-centre is in the operator closure. No finite source word is asserted to equal a 2*pi turn exactly. The seven-stock bound extends to N tensor/dual factors with at most N times the operator error; it is not uniform over unbounded particle number."
+  }
+}

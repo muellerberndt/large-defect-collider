@@ -1,0 +1,80 @@
+{
+  "schema": "ldc.row1-field-quadratic-fock-oracle.v1",
+  "scope": "Independent one-mode regular-field convergence control, not the registered two-face source replay.",
+  "proof_role": "Numerical validation of the exact operator proof; finite oscillator truncation is not itself an exact CCR representation.",
+  "parameters": {
+    "h": "1/3",
+    "kappa": "18",
+    "lambda": "3",
+    "incoming_current": "1",
+    "face_norm_squared": "3",
+    "central_sector_energies": [
+      "7/10",
+      "-2/5"
+    ]
+  },
+  "generators": {
+    "canonical_pair": "q=sqrt(kappa/2)(a+a\u2020), p=-i sqrt(kappa/2)(a-a\u2020)",
+    "field_step": "U_b=exp[-i h p\u00b2/(2kappa)] exp[-i h (3q\u00b2/2+c_b)/kappa]",
+    "source_exchange": "A=[[0,D\u2020],[D,0]], D=exp[-i (1/3) p/kappa]",
+    "circulation": "T=diag(D_3,D_3), D_3=exp[-i 3p/kappa]",
+    "primary_loop": "K=A\u2020UAU\u2020; L=T\u2020KTK\u2020",
+    "expected_material_phase": "diag(exp[-i/18],exp[+i/18]) tensor I_field"
+  },
+  "input_domain": {
+    "material_branches": 2,
+    "field_fock_levels": [
+      0,
+      1,
+      2
+    ],
+    "complex_preparation_coefficients": [
+      "1",
+      "i",
+      "0",
+      "1/2",
+      "-i/3",
+      "1/4"
+    ],
+    "normalization": "The six listed coefficients are normalized together."
+  },
+  "output_domain": "Every output component is retained; no successful return projection or postselection.",
+  "reference_statement": "The restricted-input operator norm bounds every preparation on that subspace, including an arbitrary untouched reference.",
+  "results": [
+    {
+      "cutoff": 32,
+      "eight_word_complete_output_operator_error": 6.487414723080282e-05,
+      "ten_word_complete_output_operator_error": 2.8142735537822757e-05,
+      "ten_word_complex_entangled_preparation_error": 4.344729593853056e-06,
+      "eight_word_vacuum_phase": 0.05555555555507661,
+      "ten_word_vacuum_phase": -0.0555555555548425,
+      "expected_eight_word_phase": 0.05555555555555555,
+      "expected_ten_word_phase": -0.05555555555555555,
+      "max_complete_output_norm_error": 3.774758283725532e-15
+    },
+    {
+      "cutoff": 48,
+      "eight_word_complete_output_operator_error": 2.1666021304218665e-07,
+      "ten_word_complete_output_operator_error": 3.0873095444904765e-08,
+      "ten_word_complex_entangled_preparation_error": 3.814119283084273e-09,
+      "eight_word_vacuum_phase": 0.055555555555555254,
+      "ten_word_vacuum_phase": -0.05555555555555568,
+      "expected_eight_word_phase": 0.05555555555555555,
+      "expected_ten_word_phase": -0.05555555555555555,
+      "max_complete_output_norm_error": 7.771561172376096e-15
+    },
+    {
+      "cutoff": 80,
+      "eight_word_complete_output_operator_error": 1.7929476690001523e-12,
+      "ten_word_complete_output_operator_error": 1.6588810527382023e-14,
+      "ten_word_complex_entangled_preparation_error": 3.440970427773975e-15,
+      "eight_word_vacuum_phase": 0.055555555555555414,
+      "ten_word_vacuum_phase": -0.05555555555555569,
+      "expected_eight_word_phase": 0.05555555555555555,
+      "expected_ten_word_phase": -0.05555555555555555,
+      "max_complete_output_norm_error": 9.769962616701378e-15
+    }
+  ],
+  "script_sha256": "e8fbc4531f8d5617f4c2c9d4bc3c85302b2c45224b53931ab7dca0fd36c1bde8",
+  "passed": true
+}

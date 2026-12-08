@@ -1,0 +1,23 @@
+{
+  "schema": "ldc.row1-field-native-summary.v1",
+  "sourceHashes": {
+    "docs/LSS/engine/lss.wasm": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916",
+    "docs/LSS/electric-field.js": "6ce1b645705dfc526f1aaf113cae019658b14aa7c821b0f57c1e810334f434c6",
+    "docs/LSS/data/excitations/level202-r7904-two-face-field.json": "7d96b7b1fbd2bf4fc10dc81f6263a531d320a092ddbc942401313b0b64ce6971",
+    "science/electric_catalogue/two_face_field.mjs": "cf3655bc6993665f7e39979bb508c0ec1b8df3037fe63e8c0dd8623e6b67398d",
+    "science/row1_field_attachment/native_source.mjs": "dc355b7390684ca82ec8eec1059d1df3ca95d5718c319bb92ebc73029beaf09e"
+  },
+  "completeReceipt": "native_source.json.gz",
+  "uncompressedSha256": "d1d7f976618dd416c844ed9e3bc4b9ebb83777830c4a75e5f9770798b25bee27",
+  "compressedSha256": "a1638a033dc0c8496c995ef838ebc5f5a18d24b0b72978591bd0dba1ad9bb2b3",
+  "columns": 147,
+  "terms": 153,
+  "rationalBackgrounds": 5,
+  "faceSteps": 12,
+  "nativePumpCases": 490,
+  "nativeExchangesAudited": 9800,
+  "referencePathCases": 35,
+  "owners": 10,
+  "seams": 11,
+  "faces": 2
+}

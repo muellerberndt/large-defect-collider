@@ -12,6 +12,8 @@ Use [AGENTS.md](AGENTS.md) for research rules, [README.md](README.md#run-locally
 
 ## Read a result by its source
 
+[Row 1 returned field loop](science/row1_field_attachment/REPORT.md) constructs the electric phase from native exchanges, a ten-exchange circulation, and the declared quantum field step. Its independent geometric colour-centre comparison proves charge winding and excludes sharp half-unit daughters on the generated finite-stock domain. The complete journals, exact two-face Weyl calculation and independent regular-field check are replayed by `node tools/verify-row1-field.mjs` (Python with SymPy, NumPy and SciPy). This is a headless commissioned quantum instrument; its controls and scope remain attached to the result, with no browser or official grade change.
+
 [Row 1 charge attachment](science/row1_charge_attachment/REPORT.md) uses the unified instrument's strict-column echo to compare different local loads. The exact source bridge and complete recorded controls distinguish a supplied half-offset electric phase, while the independent charge audit identifies the declared electric lift and its remaining topological premise. Run `node tools/verify-row1-charge.mjs` and `python3 science/row1_charge_attachment/charge_audit.py --verify`. Complete records and proofs are linked in the report. This adds headless research checks, with no new browser control or change of row grade.
 
 | Source | What it establishes |

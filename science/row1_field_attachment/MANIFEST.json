@@ -1,0 +1,101 @@
+{
+  "schema": "ldc.row1-field-attachment.manifest.v1",
+  "date": "2026-12-08",
+  "files": [
+    {
+      "path": "science/row1_field_attachment/REPORT.md",
+      "bytes": 16329,
+      "sha256": "fc303623a17e064eea6af8551c2eb8319ecaa37de501303d1c85f734cb54b050"
+    },
+    {
+      "path": "science/row1_field_attachment/REVIEW.md",
+      "bytes": 14865,
+      "sha256": "ed7662910300d2862d7524abd60276600448e479526649977be6785b9b6190d3"
+    },
+    {
+      "path": "science/row1_field_attachment/audit.json.gz",
+      "bytes": 106328,
+      "sha256": "ef6956725cf97d16371b4fe06c1ee78bb28c17ac350f22e7bf42b69d70a3ad89"
+    },
+    {
+      "path": "science/row1_field_attachment/centre_exact.json",
+      "bytes": 13424,
+      "sha256": "45f2215279fdf06a0819d46532d5d643fc4d0f1b185b569f988d7a1b25b2d4a2"
+    },
+    {
+      "path": "science/row1_field_attachment/centre_exact.py",
+      "bytes": 14819,
+      "sha256": "4c75e92edcc83bb2df2c33f2b1f4453600bd8af569208cdd4961ab502a7ba856"
+    },
+    {
+      "path": "science/row1_field_attachment/native_source.json.gz",
+      "bytes": 43288,
+      "sha256": "a1638a033dc0c8496c995ef838ebc5f5a18d24b0b72978591bd0dba1ad9bb2b3"
+    },
+    {
+      "path": "science/row1_field_attachment/native_source.mjs",
+      "bytes": 11479,
+      "sha256": "dc355b7390684ca82ec8eec1059d1df3ca95d5718c319bb92ebc73029beaf09e"
+    },
+    {
+      "path": "science/row1_field_attachment/native_source.summary.json",
+      "bytes": 1099,
+      "sha256": "7299468a689f7995fea7ed6c361b9197ae1e809b32f96a7e957da841a8554bd3"
+    },
+    {
+      "path": "science/row1_field_attachment/proof.md",
+      "bytes": 12505,
+      "sha256": "1b1cd7d4c4fe32300ea7b3a534579b6845fda4565c0d70d084c234d15eea91ec"
+    },
+    {
+      "path": "science/row1_field_attachment/quadratic.md",
+      "bytes": 20031,
+      "sha256": "e8599a6112bd6287ec0bac4da403c25d839bb3d3efe7d94d959fb6ab74749e6c"
+    },
+    {
+      "path": "science/row1_field_attachment/quadratic_oracle.json",
+      "bytes": 3282,
+      "sha256": "8ad5f34dd314b410cd69436aed0e048cbaf74afb803e84ec0718466f30148d6f"
+    },
+    {
+      "path": "science/row1_field_attachment/quadratic_oracle.py",
+      "bytes": 6792,
+      "sha256": "e8fbc4531f8d5617f4c2c9d4bc3c85302b2c45224b53931ab7dca0fd36c1bde8"
+    },
+    {
+      "path": "science/row1_field_attachment/quantization.md",
+      "bytes": 21266,
+      "sha256": "b54cbabe03a6accde41645a7a614704ada235a1ae184ca17f045452d9f491226"
+    },
+    {
+      "path": "science/row1_field_attachment/records.json.gz",
+      "bytes": 189103,
+      "sha256": "04c0431b7f21d173f3fea0adaf63898544d58a0d88a055fa252818c860ebc5c8"
+    },
+    {
+      "path": "science/row1_field_attachment/result.json",
+      "bytes": 24968,
+      "sha256": "aa6039dd567fe76e5114f905f7a2971ce224b823131b6661d1dc647beb607cb4"
+    },
+    {
+      "path": "science/row1_field_attachment/study.py",
+      "bytes": 24823,
+      "sha256": "30dd8a53af467386ff6ac1b1140d6f8439eb317c560bee78723c6fbd302c86e8"
+    },
+    {
+      "path": "science/row1_field_attachment/weyl_exact.json",
+      "bytes": 37816,
+      "sha256": "82bde5c3dffa2518a85376d4f0010a26c12789a1b298692606aedcba0190bff3"
+    },
+    {
+      "path": "science/row1_field_attachment/weyl_exact.py",
+      "bytes": 11454,
+      "sha256": "e677a3c1294f0ea48ecd842a9a25370f11f152682b5ad4c06217a8853d495124"
+    },
+    {
+      "path": "tools/verify-row1-field.mjs",
+      "bytes": 2638,
+      "sha256": "34e838b1b393f5dae71cd74e589512522ce17b4b2455cf176f1f9f5fc8612281"
+    }
+  ]
+}
