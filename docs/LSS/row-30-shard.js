@@ -4,7 +4,7 @@ import {measureRow30Collar} from './row-30-collar.js';
 const load = stock => stock === 6 ? 2 : Number(stock !== 0);
 const railSign = (left,right) => left === 2 && right === 0 ? 1 : left === 0 && right === 2 ? -1 : 0;
 
-// This is the entry test for the orientation meter in the Interval Echo prism.
+// The entry test of the orientation meter: which rail holds the double after each material term of the service.
 // A zero is an explicit third outcome: the two rails have left its binary code.
 function compareService(kernel,operation,stocks) {
   const outcomes = {leftDouble:0,rightDouble:0,outside:0};
