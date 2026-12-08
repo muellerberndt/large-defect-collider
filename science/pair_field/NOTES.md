@@ -724,11 +724,12 @@ closest pairs of pairs needs a handful.
 validation. `run.py` tables and `results.json`. `verify.py` verifier. `export_pairs.mjs` export. Without `--data`
 the verifier fills a temporary folder with `export_pairs.mjs` (needs node) and removes it at the end.
 
-SHA-256 of `results.json`: `da0bf9f6bff9ff719015e42e0c07d8192170c85ac64bbee6a630c871d2dabb5d`.
+SHA-256 of `results.json`: `c8df7290f9d42ff51248c2cfb3de5651ea85740ce2345914fb37378e2ffcc1b4`.
 
 Run times on the reference Mac (Python 3.13.7, NumPy and SciPy, one thread: `OMP_NUM_THREADS=1`,
 `OPENBLAS_NUM_THREADS=1`, `VECLIB_MAXIMUM_THREADS=1`, `MKL_NUM_THREADS=1`): `run.py` 61 s (validation 31 s,
-Level 1 0.4 s, Level 3 1.1 s, Level 4 26 s). `verify.py` 66 s in the default mode: 2,608 checks, of which 2,597
+Level 1 0.4 s, Level 3 1.1 s, Level 4 26 s). `verify.py` 66 to 178 s in the default mode, by the load of the
+machine: 2,608 checks, of which 2,597
 identities, six negative controls and five checks of the file form, schema, kernel, validation shape and
 recomputation. `--quick` 41 s, for development; release checks use the default mode. Negative controls of the
 verifier, each rejected as required: closed form without the π̄ shift (deviation 0.0141), two-pair closed form
