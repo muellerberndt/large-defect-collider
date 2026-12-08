@@ -7510,7 +7510,7 @@
  "schema": "ldc.pair-field.v1",
  "source": {
   "kernel": "docs/LSS/engine/lss.wasm",
-  "kernel_sha256": "a97684394bbe65fb823c06918fdea557d027bb166f1c154e94cc59d5195fd1a0",
+  "kernel_sha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916",
   "preparation": "Native replay of the registered seed: settlement, enrolled gateways and strict births. The strict column is read from the shipped kernel. The quantized field, its vacuum, the action unit and the readers are a declared construction on that replay. No archived detector acquisition.",
   "seed": "2026120113"
  },
