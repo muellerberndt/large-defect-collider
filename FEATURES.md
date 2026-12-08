@@ -25,17 +25,24 @@ When a construction calibrates one committed record write as one Planck time, co
 
 ## Browser entry points
 
-[Executable evidence catalogue](docs/evidence.html): stable entries E01–E13 link each replay,
+[Executable evidence catalogue](docs/evidence.html): stable entries E01–E16 link each replay,
 source revision, result and export command. E12's **Run current algebra check** reconstructs the
 twelve currents and tests all brackets and chart actions; **Run same-frame control** exhibits
 the derivative-rank failure, and **Export this calculation** downloads the fresh JSON.
 E13's **Run all-pairs history check** verifies the compact graph hash and computes every pair of
 the 978-event history; **Export this history calculation** retains that result. Its Python
 checker separately reconstructs the local union from all eighty original observer exports.
+E14 packages the retained same-protocol JS/WASM replay with conditional-state and
+declared causal-dependency checks. E15's **Run pointer and sector check** verifies
+the finite exterior-sector apparatus, lets readers inspect any five-bit occupation,
+and exports the selective-reader calculation. E16 packages the exact null-depth
+counterexample and the separate conditional ten-direction metric decoder.
 The browser calculations are independent finite checks, with their scope shown beside the controls.
 Use `node tools/verify-evidence-catalogue.mjs`, `python3 tools/verify-causal-evidence.py`, and
 `python3 tools/verify-pages.py --only evidence.html` for the focused headless and browser checks.
-Regenerate the catalogue and download hashes with `python3 tools/build-evidence-catalogue.py`.
+Verify the portable E14–E16 bundles with `python3 tools/verify-evidence-extensions.py`.
+Regenerate them with `python3 tools/build-evidence-bundles.py`, then update the catalogue
+and download hashes with `python3 tools/build-evidence-catalogue.py`.
 
 | Entry | Controls and output |
 | --- | --- |

@@ -1,0 +1,29 @@
+{
+  "schema": "ldc.standalone-evidence-bundle.v1",
+  "evidence_id": "E16",
+  "title": "A null-depth counterexample and conditional metric decoder",
+  "dependencies": [
+    "numpy",
+    "scipy",
+    "sympy"
+  ],
+  "command": "python3 bulk_dictionary_check.py --output replay.json",
+  "scope": "Exact finite declared-field diagnostic and conditional metric algebra. The ten-direction decoder assumes a calibrated four-dimensional Hadamard correlation limit; this bundle does not establish that limit for the native screen.",
+  "source_urls": [
+    "https://ldc.floatingpragma.ai/evidence.html#E10"
+  ],
+  "files": {
+    "bulk_dictionary_check.py": {
+      "bytes": 6838,
+      "sha256": "52274925cca0fcf76d13a99f939a455ea31db1440bfaa45a28f8b8f3e1ce1458"
+    },
+    "bulk_dictionary_checks.json": {
+      "bytes": 5780,
+      "sha256": "31ec1801cb79dcff98573f4842237f259895ed29508af8ff74962d566784ee43"
+    },
+    "field_refinement_check.py": {
+      "bytes": 8213,
+      "sha256": "20956e15247544d5df2b43b7f6bd5fc9719cfe625a3eacd170455b1cf570889f"
+    }
+  }
+}

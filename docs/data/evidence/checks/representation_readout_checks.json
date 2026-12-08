@@ -1,0 +1,300 @@
+{
+  "schema": "ldc.exterior-representation-readout.v1",
+  "passed": true,
+  "script_sha256": "30349fc821ed2eba0d31555a1dbf4fb4bc81320e2da5719ccc3e0d4dbc78dc95",
+  "ambient_dimension": 32,
+  "charge_spectrum": [
+    -6,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "sector_checks": [
+    {
+      "six_Y": -6,
+      "rank": 1,
+      "colour_quadratic_casimir": "0",
+      "weak_quadratic_casimir": "0",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "1/43545600",
+        "-1/7257600",
+        "-1/1451520",
+        "1/241920",
+        "13/2073600",
+        "-13/345600",
+        "-41/2177280",
+        "41/362880",
+        "1/75600",
+        "-1/12600",
+        "0"
+      ]
+    },
+    {
+      "six_Y": -4,
+      "rank": 3,
+      "colour_quadratic_casimir": "4/3",
+      "weak_quadratic_casimir": "0",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "-1/806400",
+        "1/201600",
+        "1/16128",
+        "-1/4032",
+        "-79/115200",
+        "79/28800",
+        "1/448",
+        "-1/112",
+        "-9/5600",
+        "9/1400",
+        "0"
+      ]
+    },
+    {
+      "six_Y": -3,
+      "rank": 2,
+      "colour_quadratic_casimir": "0",
+      "weak_quadratic_casimir": "3/4",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "1/136080",
+        "-1/45360",
+        "-19/45360",
+        "19/15120",
+        "1/162",
+        "-1/54",
+        "-193/8505",
+        "193/2835",
+        "16/945",
+        "-16/315",
+        "0"
+      ]
+    },
+    {
+      "six_Y": -2,
+      "rank": 3,
+      "colour_quadratic_casimir": "4/3",
+      "weak_quadratic_casimir": "0",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "-1/46080",
+        "1/23040",
+        "31/23040",
+        "-31/11520",
+        "-221/9216",
+        "221/4608",
+        "173/1280",
+        "-173/640",
+        "-9/80",
+        "9/40",
+        "0"
+      ]
+    },
+    {
+      "six_Y": -1,
+      "rank": 6,
+      "colour_quadratic_casimir": "4/3",
+      "weak_quadratic_casimir": "3/4",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "1/25200",
+        "-1/25200",
+        "-13/5040",
+        "13/5040",
+        "23/450",
+        "-23/450",
+        "-13/35",
+        "13/35",
+        "144/175",
+        "-144/175",
+        "0"
+      ]
+    },
+    {
+      "six_Y": 0,
+      "rank": 2,
+      "colour_quadratic_casimir": "0",
+      "weak_quadratic_casimir": "0",
+      "commutant_dimension": 4,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "-1/20736",
+        "0",
+        "11/3456",
+        "0",
+        "-451/6912",
+        "0",
+        "1331/2592",
+        "0",
+        "-209/144",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "six_Y": 1,
+      "rank": 6,
+      "colour_quadratic_casimir": "4/3",
+      "weak_quadratic_casimir": "3/4",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "1/25200",
+        "1/25200",
+        "-13/5040",
+        "-13/5040",
+        "23/450",
+        "23/450",
+        "-13/35",
+        "-13/35",
+        "144/175",
+        "144/175",
+        "0"
+      ]
+    },
+    {
+      "six_Y": 2,
+      "rank": 3,
+      "colour_quadratic_casimir": "4/3",
+      "weak_quadratic_casimir": "0",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "-1/46080",
+        "-1/23040",
+        "31/23040",
+        "31/11520",
+        "-221/9216",
+        "-221/4608",
+        "173/1280",
+        "173/640",
+        "-9/80",
+        "-9/40",
+        "0"
+      ]
+    },
+    {
+      "six_Y": 3,
+      "rank": 2,
+      "colour_quadratic_casimir": "0",
+      "weak_quadratic_casimir": "3/4",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "1/136080",
+        "1/45360",
+        "-19/45360",
+        "-19/15120",
+        "1/162",
+        "1/54",
+        "-193/8505",
+        "-193/2835",
+        "16/945",
+        "16/315",
+        "0"
+      ]
+    },
+    {
+      "six_Y": 4,
+      "rank": 3,
+      "colour_quadratic_casimir": "4/3",
+      "weak_quadratic_casimir": "0",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "-1/806400",
+        "-1/201600",
+        "1/16128",
+        "1/4032",
+        "-79/115200",
+        "-79/28800",
+        "1/448",
+        "1/112",
+        "-9/5600",
+        "-9/1400",
+        "0"
+      ]
+    },
+    {
+      "six_Y": 6,
+      "rank": 1,
+      "colour_quadratic_casimir": "0",
+      "weak_quadratic_casimir": "0",
+      "commutant_dimension": 1,
+      "projector_degree": 10,
+      "projector_coefficients_descending": [
+        "1/43545600",
+        "1/7257600",
+        "-1/1451520",
+        "-1/241920",
+        "13/2073600",
+        "13/345600",
+        "-41/2177280",
+        "-41/362880",
+        "1/75600",
+        "1/12600",
+        "0"
+      ]
+    }
+  ],
+  "selected_packet": {
+    "dimension": 15,
+    "six_Y_spectrum": [
+      -4,
+      -3,
+      1,
+      2,
+      6
+    ],
+    "maximum_projector_degree": 4
+  },
+  "native_stock": {
+    "dimension": 5,
+    "six_Y_spectrum": [
+      -2,
+      3
+    ],
+    "maximum_projector_degree": 1
+  },
+  "all_projectors_orthogonal_and_complete": true,
+  "every_nonzero_charge_sector_irreducible": true,
+  "zero_charge_sector": "Two equivalent neutral singlets; Q does not distinguish their multiplicity.",
+  "signed_pi_over_six_word_identity": "H=(U_plus-U_minus)/i, including the exterior lift",
+  "first_two_moment_control": {
+    "shared_moments": [
+      "1",
+      "0",
+      "1"
+    ],
+    "different_zero_sector_weights": [
+      "0",
+      "3/4"
+    ]
+  },
+  "constructed_selective_instrument": {
+    "controlled_occupation_additions": 5,
+    "pointer_bits": 4,
+    "joint_basis_states_checked": 512,
+    "matrix_units_per_outcome_checked": 1024,
+    "pointer_outcomes": 16,
+    "nonzero_outcomes": 11,
+    "exact_lueders_kraus_projectors": true,
+    "gauge_frame_invariant": true,
+    "electric_charge_preserving": "All Kraus projectors and occupation controls are diagonal in the calibrated charge basis.",
+    "additional_control_premise": "Coherent controlled additions from the five exterior occupation bits; no intermediate occupation measurement.",
+    "native_pulse_only_synthesis_claimed": false
+  },
+  "scope": "Exact finite representation with declared controlled-word and selective-pointer apparatus. No acquisition of the exterior menu, field dynamics, spacetime spin or particle species is claimed."
+}

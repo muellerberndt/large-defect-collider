@@ -41,10 +41,12 @@ class Server(http.server.ThreadingHTTPServer):
 server = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(docs)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_address[1]}/"
-register = json.loads(subprocess.check_output(["node", "--input-type=module", "-e",
-    "import {experiments,setups,pages} from './docs/LSS/player-experiments.js';"
-    "console.log(JSON.stringify({experiments:experiments.map(e=>[e.id,e.title]),setups:setups.map(e=>[e.id,e.title,!!e.causal]),pages}))"],
-    cwd=root, text=True))
+register = {"experiments": [], "setups": [], "pages": {}}
+if args.only != "evidence.html":
+    register = json.loads(subprocess.check_output(["node", "--input-type=module", "-e",
+        "import {experiments,setups,pages} from './docs/LSS/player-experiments.js';"
+        "console.log(JSON.stringify({experiments:experiments.map(e=>[e.id,e.title]),setups:setups.map(e=>[e.id,e.title,!!e.causal]),pages}))"],
+        cwd=root, text=True))
 failures, checked = [], 0
 
 def watch(page, problems, offline=args.offline):
@@ -127,6 +129,19 @@ with sync_playwright() as p:
             assert causal["level_1"]["ultrastatic_ancestor_margin_lower_bound"] == "1/26"
             assert causal["level_1"]["incomparable_margin_strict_lower_bound"] == "67/52"
             assert len(causal["graph_sha256"]) == 64
+            page.locator("#representation-run").click()
+            reader = export_evidence("#representation-export")
+            assert reader["status"] == "PASS"
+            assert reader["joint_basis_states_checked"] == 512
+            assert reader["matrix_unit_maps_checked"] == 16384
+            assert reader["zero_charge_multiplicity"] == 2
+            assert reader["zero_charge_multiplicity_resolved"] is False
+            assert reader["selected_occupation"]["Y"] == "1/6"
+            page.locator("#representation-occupation").select_option("31")
+            neutral = export_evidence("#representation-export")
+            assert neutral["selected_occupation"]["six_Y"] == 0
+            assert neutral["selected_occupation"]["charge_sector_dimension"] == 2
+            assert "unresolved" in page.locator("#representation-choice").inner_text()
         checked += 1
         failures += [f"{path.name}: {x}" for x in problems]
         page.close()

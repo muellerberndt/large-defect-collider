@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve, dirname, sep} from 'node:path';
 import {runGaugeChecks} from '../docs/LSS/evidence-gauge.js';
 import {runCausalChecks} from '../docs/LSS/evidence-causal.js';
+import {classifyOccupation,runRepresentationChecks} from '../docs/LSS/evidence-representation.js';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read=path=>readFileSync(resolve(root,path));
@@ -15,7 +16,7 @@ assert.equal(manifest.schema,'ldc.evidence-catalogue.v1');
 const page=read('docs/evidence.html').toString();
 const ids=manifest.evidence.map(entry=>entry.id);
 assert.equal(new Set(ids).size,ids.length);
-assert.deepEqual(ids,Array.from({length:13},(_,i)=>'E'+String(i+1).padStart(2,'0')));
+assert.deepEqual(ids,Array.from({length:16},(_,i)=>'E'+String(i+1).padStart(2,'0')));
 for(const entry of manifest.evidence){
   assert.ok(page.includes('id="'+entry.id+'"'),entry.id);
   assert.ok(entry.scope&&entry.what&&entry.instructions,entry.id);
@@ -68,6 +69,38 @@ assert.deepEqual(causal.rejected_controls,causalExact.rejected_controls);
 assert.equal(causal.source_archive_sha256,causalExact.source_archive_sha256);
 assert.match(page,/id="causal-run"/);
 assert.match(page,/id="causal-export"/);
+const representationExact=JSON.parse(read('docs/data/evidence/checks/representation_readout_checks.json'));
+const representation=runRepresentationChecks();
+assert.equal(representation.status,'PASS');
+assert.equal(representationExact.script_sha256,digest(read('docs/data/evidence/checks/representation_readout_check.py')));
+assert.deepEqual(representation.charge_spectrum,representationExact.charge_spectrum);
+assert.deepEqual(representation.selected_packet.six_Y_spectrum,representationExact.selected_packet.six_Y_spectrum);
+assert.equal(representation.selected_packet.dimension,representationExact.selected_packet.dimension);
+assert.equal(representation.joint_basis_states_checked,representationExact.constructed_selective_instrument.joint_basis_states_checked);
+assert.equal(representation.matrix_unit_maps_checked,16*representationExact.constructed_selective_instrument.matrix_units_per_outcome_checked);
+for(const sector of representation.sectors){
+  const exactSector=representationExact.sector_checks.find(s=>s.six_Y===sector.six_Y);
+  assert.ok(exactSector,'Missing exact charge sector '+sector.six_Y);
+  assert.equal(sector.dimension,exactSector.rank);
+}
+assert.equal(classifyOccupation(9).Y,'1/6');
+assert.equal(classifyOccupation(9).representation,'(3,2)');
+assert.equal(classifyOccupation(0).neutral_multiplicity_unresolved,true);
+assert.equal(classifyOccupation(31).six_Y,0);
+assert.throws(()=>runRepresentationChecks({pointerBits:3}),/collide/);
+assert.throws(()=>runRepresentationChecks({controlWeights:[-1,-2,-2,3,3]}),/encode/);
+assert.throws(()=>classifyOccupation(32),/five-bit/);
+assert.throws(()=>classifyOccupation(1.5),/five-bit/);
+assert.match(page,/id="representation-run"/);
+assert.match(page,/id="representation-export"/);
+assert.match(page,/id="representation-occupation"/);
+const protocol=JSON.parse(read('docs/data/evidence/checks/observer_protocol_checks.json'));
+assert.equal(protocol.checker_sha256,digest(read('docs/data/evidence/checks/observer_protocol_check.py')));
+assert.equal(protocol.input_sha256,digest(read('docs/data/evidence/checks/observer_protocol_inputs.json')));
+assert.equal(protocol.retained_public_bank_gzip_sha256,digest(read('docs/data/evidence/checks/observer_protocol_public_records.json.gz')));
+const bulk=JSON.parse(read('docs/data/evidence/checks/bulk_dictionary_checks.json'));
+assert.equal(bulk.source_sha256,digest(read('docs/data/evidence/checks/bulk_dictionary_check.py')));
+assert.equal(bulk.mesh_helper_sha256,digest(read('docs/data/evidence/checks/field_refinement_check.py')));
 const navigation=read('docs/LSS/player-shell.js').toString();
 const added="    ['Evidence','evidence.html','Open executable evidence, export instructions, immutable sources and independent finite checks.'],\n";
 assert.ok(navigation.includes(added));
@@ -77,4 +110,4 @@ if(process.argv.includes('--baseline')){
   const originalBlob=createHash('sha1').update(Buffer.from('blob '+original.length+'\0')).update(original).digest('hex');
   assert.equal(originalBlob,'0298efe59c4a958988d9712951d7bfb66ea84ba0','Baseline audit: navigation has only the intended addition.');
 }
-console.log('Verified 13 evidence entries, '+Object.keys(manifest.local_downloads).length+' SHA-bound downloads, numerical/exact gauge agreement, same-frame negative control and all 477,753 causal pairs with exact margins.');
+console.log('Verified 16 evidence entries, '+Object.keys(manifest.local_downloads).length+' SHA-bound downloads, gauge and pointer agreement with exact Python, all 477,753 causal pairs and retained protocol/bulk source identities.');

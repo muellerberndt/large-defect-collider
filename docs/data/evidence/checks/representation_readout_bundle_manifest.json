@@ -1,0 +1,23 @@
+{
+  "schema": "ldc.standalone-evidence-bundle.v1",
+  "evidence_id": "E15",
+  "title": "Finite exterior charge sectors and a selective pointer",
+  "dependencies": [
+    "sympy"
+  ],
+  "command": "python3 representation_readout_check.py --output replay.json",
+  "scope": "Exact finite representation and apparatus construction on the declared 32-state exterior register. Coherent occupation controls and the four-bit pointer are added apparatus. No new native acquisition or particle identification is claimed.",
+  "source_urls": [
+    "https://ldc.floatingpragma.ai/evidence.html#E12"
+  ],
+  "files": {
+    "representation_readout_check.py": {
+      "bytes": 9515,
+      "sha256": "30349fc821ed2eba0d31555a1dbf4fb4bc81320e2da5719ccc3e0d4dbc78dc95"
+    },
+    "representation_readout_checks.json": {
+      "bytes": 6847,
+      "sha256": "19c84b916f9c5597dc421603669d01042eaa3de4334d863ff6cd976e31443fd8"
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schema": "ldc.observer-operational-assembly.v1",
+  "status": "passed",
+  "scope": "independent logical replay against retained public JS/WASM matrices; finite declared-operation DAG and observer conditioning",
+  "exclusions": [
+    "fresh public execution",
+    "smooth metric computation",
+    "universal instrument access",
+    "continuum QFT",
+    "sourced gravity"
+  ],
+  "retained_ldc_commit": "9b9ea648126c0ec42031e9d9d0f43612c84000c2",
+  "retained_electric_law_pin": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "input_sha256": "6d4273fbe56264e6993b48fe5e83cdd70ffe3e810334f2641c907d5858578e4d",
+  "retained_public_bank_gzip_sha256": "37aa886ef045f5e4d13226e84f2d7e7f3b9cee9e036ca4c1b2779853dc0f9903",
+  "logical_oracle": "P=diag(1,0), E=[[1,-1],[-1,1]]/2, X=[[0,1],[1,0]]",
+  "retained_source_hashes": {
+    "docs/LSS/work-bay-runtime.js": "c9155b8d08f04e12f94aed70554b66ece2add516bc779e19444f8a28ba5c248a",
+    "package.json": "5b4129f1efae8442fe690a768fe4e2f1684cb1b0d87b661d26e2cc319437691c",
+    "docs/LSS/work-bay.js": "abfa5923c5220871ef23eeda3f6d88d944118a27357dccba313391328d6d8f9f",
+    "docs/LSS/electric-field.js": "6ce1b645705dfc526f1aaf113cae019658b14aa7c821b0f57c1e810334f434c6",
+    "docs/LSS/native-settlement.js": "7bd692b9b90cf0adfe6db1a13e312921e8e8742a1aa9a33de92792a05780b56c",
+    "docs/LSS/whole-sphere.js": "6dc15e5caa1d1525ed6de7e2e799b5001f9644f5be9f472c3cc607380afe34c3",
+    "docs/LSS/sphere-geometry.js": "6f9fee813ea1e3665991391be7ca8934a71d87e36f6ccf8a54224ab68dc45bdf",
+    "docs/LSS/sphere-frame.js": "4a71efb45a73dc566d33c6e50009900f95ee7dc16f7dbeee9fe1f661f537efb0",
+    "docs/LSS/native-preparation.js": "f9237f597def927d38e59119106f3dc833ffd17a07743161613564a35e65fed6",
+    "docs/LSS/causal-set.js": "0634517d1292858762860dd4e4392dddc95a2f5d69a20031c44846055a949532",
+    "docs/LSS/engine/lss.wasm": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916",
+    "docs/LSS/engine/module.json": "290d84c11a72190aad6bb80e50afdcc182e6bad82bf3468ad827a7b936c65345",
+    "science/unified_instrument/source-equivalence.json": "f4f12913556aa5778c67e0dcbc4d303022612fe5134d34be1601bdccee220f7c"
+  },
+  "retained_node_version": "v24.22.3",
+  "retained_coherent_abi": 1,
+  "retained_source_custody": "Every actually loaded local module and its package boundary, the WASM and its module receipt match the recorded Git commit before use and after execution.",
+  "source_custody_scope": "Source hashes are retained provenance; no source checkout or WASM binary is executed by this replay.",
+  "checker_sha256": "f8468ef34fb62a368413037a23e92830e0aa065966ecc1fce36e42568d835c83",
+  "protocols": 24,
+  "reference_dimensions": [
+    1,
+    2,
+    3
+  ],
+  "branch_matrices_checked": 1296,
+  "positive_coarse_history_cases": 192,
+  "original_vertex_reachability_pairs": 2904,
+  "tolerance": 5e-10,
+  "maximum_residuals": {
+    "branch_matrix": 6.905123441738007e-17,
+    "branch_probability": 5.551115123125783e-17,
+    "prefix_probability": 5.551115123125783e-17,
+    "coarse_history_tower": 5.551115123125783e-17
+  },
+  "graphs": [
+    {
+      "id": "double_to_vacancy/-2/strict",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/-2/complex",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/-2/bell",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/-2/correlated",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/0/strict",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/0/complex",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/0/bell",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/0/correlated",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/4/strict",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/4/complex",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/4/bell",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "double_to_vacancy/4/correlated",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/-2/strict",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/-2/complex",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/-2/bell",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/-2/correlated",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/0/strict",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/0/complex",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/0/bell",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/0/correlated",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/4/strict",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/4/complex",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/4/bell",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    },
+    {
+      "id": "vacancy_to_double/4/correlated",
+      "operation_vertices": 11,
+      "identity_subdivisions": 4,
+      "omitted_carrier_edge_rejected": true
+    }
+  ]
+}

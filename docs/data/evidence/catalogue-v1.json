@@ -1,6 +1,6 @@
 {
   "schema": "ldc.evidence-catalogue.v1",
-  "version": "2026-12-08.1",
+  "version": "2026-12-08.2",
   "title": "Finite experiments and reproducible evidence",
   "audit_date": "2026-12-08",
   "source_baselines": {
@@ -460,17 +460,42 @@
     },
     {
       "id": "E08",
-      "title": "Whole-sphere release availability",
-      "kind": "Not available at the pinned release",
-      "summary": "Five separately described instruments are not included in the public LDC source snapshot pinned by this catalogue.",
-      "what": "The bay census, sphere field, sphere light, sphere vacuum and pair-field producer/verifier/result packages have no released files at the specified paths in the complete 2,446-entry tree of base revision 99e95f0.",
-      "scope": "This is a source-availability finding. It does not refute reported numerical values. Existing player replays and independent finite checks must not be presented as reproduction of those missing packages.",
-      "instructions": "A reproducible release needs each producer, its fixed inputs, verifier, full result record and a source commit. Until then, use the live evidence and independent checks on their stated domains.",
+      "title": "Whole-sphere source releases and replay status",
+      "kind": "Source releases with replay discrepancies under review",
+      "summary": "Four whole-sphere producer/verifier/result packages are now public at a newer revision. Focused reruns have exposed discrepancies, so complete independent reproduction is not recorded here.",
+      "what": "The original five-package absence finding concerns revision 99e95f0 only. At revision 1a06d089ea593c5766fc8b0a6a825542faca4f7b, science/sphere_field, science/sphere_light, science/sphere_vacuum and science/pair_field contain source, results and verifiers. The science/bay_census path is still absent from that tree.",
+      "scope": "Source recovery does not by itself validate the retained numerical results. Focused local replay at 1a06 found light angular, vacuum/refinement and pair-field numerical discrepancies, plus a pair kernel-identity mismatch. Revision 9cb15fd495c96c3f9ffa3bf48b2fb844c3a694c9 corrects that stored kernel hash; the numerical comparisons require separately scoped replay. Existing player replays and E09–E16 retain their own inputs and scope.",
+      "instructions": "Use the pinned package directories below for the producers, verifiers, inputs and retained results. Preserve each rerun’s full output and kernel identity, including failing controls. The historical source tree remains linked for the earlier availability finding.",
       "links": [
         {
-          "label": "Pinned complete source tree",
+          "label": "Historical audited source tree",
           "kind": "source-tree",
           "url": "https://github.com/muellerberndt/large-defect-collider/tree/99e95f015a4f9751683e4ab60bfeb6d01fac87b4"
+        },
+        {
+          "label": "Released sphere field package",
+          "kind": "source-tree",
+          "url": "https://github.com/muellerberndt/large-defect-collider/tree/1a06d089ea593c5766fc8b0a6a825542faca4f7b/science/sphere_field"
+        },
+        {
+          "label": "Released sphere light package",
+          "kind": "source-tree",
+          "url": "https://github.com/muellerberndt/large-defect-collider/tree/1a06d089ea593c5766fc8b0a6a825542faca4f7b/science/sphere_light"
+        },
+        {
+          "label": "Released sphere vacuum package",
+          "kind": "source-tree",
+          "url": "https://github.com/muellerberndt/large-defect-collider/tree/1a06d089ea593c5766fc8b0a6a825542faca4f7b/science/sphere_vacuum"
+        },
+        {
+          "label": "Released pair field package",
+          "kind": "source-tree",
+          "url": "https://github.com/muellerberndt/large-defect-collider/tree/1a06d089ea593c5766fc8b0a6a825542faca4f7b/science/pair_field"
+        },
+        {
+          "label": "Pair result kernel-identity correction",
+          "kind": "source-commit",
+          "url": "https://github.com/muellerberndt/large-defect-collider/commit/9cb15fd495c96c3f9ffa3bf48b2fb844c3a694c9"
         }
       ]
     },
@@ -480,7 +505,7 @@
       "kind": "Independent executable check",
       "summary": "A standalone two-mode Fock calculation tests the phase and quadrature reader, vacuum-normalized overlap and conditional pair phases.",
       "what": "The checker evolves the kick and drift as direct finite matrices at 32 and 48 Fock levels per mode. It compares single-, two- and three-pair results and an intervening exchange with the closed formulas. A deliberately wrong vacuum metric produces a nonzero discrepancy.",
-      "scope": "This is an independent finite control of the declared quantum apparatus. It is not a native acquisition or a rerun of the unreleased whole-sphere pair-field package.",
+      "scope": "This is an independent finite control of the declared quantum apparatus. It is not a native acquisition or a rerun of the separately released whole-sphere pair-field package.",
       "instructions": "Download the checker and result. Install NumPy and SciPy, then run the command. The checker prints its calculation; --write also refreshes the neighbouring result file.",
       "command": "python3 quantum_reader_check.py",
       "links": [
@@ -683,6 +708,211 @@
           "git_blob_sha": "25e21020fab004d52b60fbcf0df7a1224813913d"
         }
       ]
+    },
+    {
+      "id": "E14",
+      "title": "Replay observer conditioning and protocol causality",
+      "kind": "Retained public outputs and independent finite replay",
+      "summary": "Use one retained protocol tape to reconstruct conditional quantum states and its complete declared causal dependencies.",
+      "what": "An independent two-level oracle replays 24 adaptive protocols against all 1,296 JS/WASM branch matrices with reference dimensions 1, 2 and 3. It checks 192 positive coarse-history cases. Quantum carrier, control and receipt edges are included in each protocol graph; identity subdivision preserves all 2,904 original-vertex reachability comparisons. An omitted quantum carrier edge is rejected.",
+      "scope": "The data are retained outputs of declared coherent apparatus at the historical source revision, not a new native acquisition. The graph compiles the protocol dependencies; it is not a measured spacetime embedding. Conditioning is at one terminal cut and does not remove disturbing operations. This finite agreement supplies neither a continuum field limit nor a sourced gravitational law.",
+      "instructions": "Download and unpack the complete bundle, install NumPy and run the command. The checker enforces the input and retained-bank hashes and writes a fresh receipt only when --output is provided. Its 2×2 projector and swap matrices are stated directly in the standalone code. The bank preserves the original source hashes and complete recorded JS/WASM outputs.",
+      "verification": "The retained execution records LDC commit 9b9ea648126c0ec42031e9d9d0f43612c84000c2, Node v24.22.3 and coherent ABI 1. This Python replay executes neither the historical JavaScript source nor its WASM binary; their hashes are retained provenance.",
+      "command": "python3 observer_protocol_check.py --output replay.json",
+      "links": [
+        {
+          "label": "Download the complete standalone bundle",
+          "kind": "reproducible-bundle",
+          "url": "data/evidence/checks/observer_protocol_bundle.zip",
+          "path": "docs/data/evidence/checks/observer_protocol_bundle.zip",
+          "revision": "this-release",
+          "sha256": "8d85d0baf626dc47953f1c1b14c63a5d7d4c8d83b9dd7e89942a94ea2860da77",
+          "bytes": 732967
+        },
+        {
+          "label": "Download source and input byte hashes",
+          "kind": "receipt",
+          "url": "data/evidence/checks/observer_protocol_bundle_manifest.json",
+          "path": "docs/data/evidence/checks/observer_protocol_bundle_manifest.json",
+          "revision": "this-release",
+          "sha256": "4425e447a7768345b8aca1c968a6b66cbd5a63e52e3e7e4c053ff36e2af25eaa",
+          "bytes": 1416
+        },
+        {
+          "label": "Download the standalone replay",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/observer_protocol_check.py",
+          "path": "docs/data/evidence/checks/observer_protocol_check.py",
+          "revision": "this-release",
+          "sha256": "f8468ef34fb62a368413037a23e92830e0aa065966ecc1fce36e42568d835c83",
+          "bytes": 11893
+        },
+        {
+          "label": "Download the retained replay receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/observer_protocol_checks.json",
+          "path": "docs/data/evidence/checks/observer_protocol_checks.json",
+          "revision": "this-release",
+          "sha256": "f568ffeb144c239a3ee73e57390e31922de3b07f78d5452bd2e4737958dff6c8",
+          "bytes": 7069
+        },
+        {
+          "label": "Download the original protocol inputs",
+          "kind": "retained-input",
+          "url": "data/evidence/checks/observer_protocol_inputs.json",
+          "path": "docs/data/evidence/checks/observer_protocol_inputs.json",
+          "revision": "this-release",
+          "sha256": "6d4273fbe56264e6993b48fe5e83cdd70ffe3e810334f2641c907d5858578e4d",
+          "bytes": 23689
+        },
+        {
+          "label": "Download the original public JS/WASM output bank",
+          "kind": "retained-public-output",
+          "url": "data/evidence/checks/observer_protocol_public_records.json.gz",
+          "path": "docs/data/evidence/checks/observer_protocol_public_records.json.gz",
+          "revision": "this-release",
+          "sha256": "37aa886ef045f5e4d13226e84f2d7e7f3b9cee9e036ca4c1b2779853dc0f9903",
+          "bytes": 738143
+        },
+        {
+          "label": "Historical public coherent apparatus source",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/9b9ea648126c0ec42031e9d9d0f43612c84000c2/docs/LSS/work-bay.js",
+          "commit": "9b9ea648126c0ec42031e9d9d0f43612c84000c2",
+          "repository": "muellerberndt/large-defect-collider",
+          "path": "docs/LSS/work-bay.js"
+        },
+        {
+          "label": "Open the current unified-instrument player",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=work-bay",
+          "browser_checked": false
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "title": "Read exterior charge sectors with a finite pointer",
+      "kind": "Declared apparatus, exact browser and Python checks",
+      "summary": "Five coherent controlled additions into a four-bit pointer measure the charge sector of the declared 32-state exterior register.",
+      "what": "The browser checks every one of the 512 stock/pointer basis states, all 16,384 selective density matrix-unit maps and every charge-projector polynomial. Eleven charges identify ten charged multiplets and one two-dimensional neutral multiplicity. The selected fifteen-state packet has the familiar (3,2)₁⁄₆, (3̄,1)₋₂⁄₃, (3̄,1)₁⁄₃, (1,2)₋₁⁄₂ and (1,1)₁ representation labels. The exact Python check independently constructs the fermionic matrices, Casimirs and irreducible sectors.",
+      "scope": "The exterior occupation register, coherent occupation controls and neutral four-bit pointer are explicit finite apparatus additions. They are not an acquired extension of the seven-stock repair menu or a demonstrated synthesis using only its native pulses. Only the final pointer is read, preserving within-sector coherences. Charge 6Y is distinct from seam electric charge; its zero outcome does not distinguish the two neutral singlets. These matter representations differ from the adjoint 8+3+1 current directions. No spacetime chirality, particle species or field dynamics is established.",
+      "instructions": "Run the pointer check, choose an occupation below and export the calculation. A three-bit pointer and an altered colour control are rejected. For exact matrix and irreducibility checks, unpack the bundle, install SymPy and run the Python command.",
+      "command": "python3 representation_readout_check.py --output replay.json",
+      "links": [
+        {
+          "label": "Download the complete standalone bundle",
+          "kind": "reproducible-bundle",
+          "url": "data/evidence/checks/representation_readout_bundle.zip",
+          "path": "docs/data/evidence/checks/representation_readout_bundle.zip",
+          "revision": "this-release",
+          "sha256": "4d24c72715755e697ec9e06b6667d32d36336c14a4431888ed106755b52ce789",
+          "bytes": 6736
+        },
+        {
+          "label": "Download source and input byte hashes",
+          "kind": "receipt",
+          "url": "data/evidence/checks/representation_readout_bundle_manifest.json",
+          "path": "docs/data/evidence/checks/representation_readout_bundle_manifest.json",
+          "revision": "this-release",
+          "sha256": "842b8feba6355857ec0cd0f60f6f6e4612a4b3b64e64b82dbe05ac2d1aa18bd7",
+          "bytes": 914
+        },
+        {
+          "label": "Download the exact Python checker",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/representation_readout_check.py",
+          "path": "docs/data/evidence/checks/representation_readout_check.py",
+          "revision": "this-release",
+          "sha256": "30349fc821ed2eba0d31555a1dbf4fb4bc81320e2da5719ccc3e0d4dbc78dc95",
+          "bytes": 9515
+        },
+        {
+          "label": "Download the exact retained receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/representation_readout_checks.json",
+          "path": "docs/data/evidence/checks/representation_readout_checks.json",
+          "revision": "this-release",
+          "sha256": "19c84b916f9c5597dc421603669d01042eaa3de4334d863ff6cd976e31443fd8",
+          "bytes": 6847
+        },
+        {
+          "label": "Read the independent browser calculator",
+          "kind": "independent-check",
+          "url": "LSS/evidence-representation.js",
+          "path": "docs/LSS/evidence-representation.js",
+          "revision": "this-release",
+          "sha256": "102947a34b7768bbcda762c3080c97850af143fa4bae396140d929e4f7289571",
+          "bytes": 9427
+        },
+        {
+          "label": "Common-current algebra and exterior-menu assumptions",
+          "kind": "catalogue",
+          "url": "#E12"
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "title": "Test a bulk dictionary and a conditional metric reader",
+      "kind": "Independent exact diagnostic and conditional algebra",
+      "summary": "Check a concrete failure of a direct screen-time/null-depth map, and an exact metric decoder under a separate correlation-limit hypothesis.",
+      "what": "On an independently constructed 42-face regular chart, two disjoint angular edge readings have commutator 0 after one tick and 2/45 in units of iκ after two ticks. Their proposed pointwise null-cone image has zero pairing, so that direct dictionary fails. Separately, ten spacelike directions determine all ten metric components by an exact inverse. All 1,024 error-box vertices are checked and every component bound is attained; the largest inverse row sum is 5. A symbolic check recovers the leading state-independent quadratic reading from the declared Hadamard form.",
+      "scope": "The first result rejects one pointwise dictionary and permits other, nonlocal observable maps. The metric algebra assumes a calibrated four-dimensional Hadamard correlation limit and does not prove that the native screen has this limit. It supplies neither native volume data, finite-separation remainder bounds, a physical dimension measurement nor gravitational dynamics.",
+      "instructions": "Download and unpack the bundle, install NumPy, SciPy and SymPy, then run the command. The bundle includes the same public mesh helper used by E10, both exact calculations and their source hashes. The result keeps the counterexample and conditional positive result separate.",
+      "command": "python3 bulk_dictionary_check.py --output replay.json",
+      "links": [
+        {
+          "label": "Download the complete standalone bundle",
+          "kind": "reproducible-bundle",
+          "url": "data/evidence/checks/bulk_dictionary_bundle.zip",
+          "path": "docs/data/evidence/checks/bulk_dictionary_bundle.zip",
+          "revision": "this-release",
+          "sha256": "6954c40054993ab51fca7ace16e42cd41e25570809e961353886452e1c4d4022",
+          "bytes": 8801
+        },
+        {
+          "label": "Download source and input byte hashes",
+          "kind": "receipt",
+          "url": "data/evidence/checks/bulk_dictionary_bundle_manifest.json",
+          "path": "docs/data/evidence/checks/bulk_dictionary_bundle_manifest.json",
+          "revision": "this-release",
+          "sha256": "0203547252104b381a21c6dcf4377cfd9e0501695630d67a86094aeb2cc260cf",
+          "bytes": 1058
+        },
+        {
+          "label": "Download the exact diagnostic and decoder",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/bulk_dictionary_check.py",
+          "path": "docs/data/evidence/checks/bulk_dictionary_check.py",
+          "revision": "this-release",
+          "sha256": "52274925cca0fcf76d13a99f939a455ea31db1440bfaa45a28f8b8f3e1ce1458",
+          "bytes": 6838
+        },
+        {
+          "label": "Download the retained exact receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/bulk_dictionary_checks.json",
+          "path": "docs/data/evidence/checks/bulk_dictionary_checks.json",
+          "revision": "this-release",
+          "sha256": "31ec1801cb79dcff98573f4842237f259895ed29508af8ff74962d566784ee43",
+          "bytes": 5780
+        },
+        {
+          "label": "Download the independently constructed mesh helper",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/field_refinement_check.py",
+          "path": "docs/data/evidence/checks/field_refinement_check.py",
+          "revision": "this-release",
+          "sha256": "20956e15247544d5df2b43b7f6bd5fc9719cfe625a3eacd170455b1cf570889f",
+          "bytes": 8213
+        },
+        {
+          "label": "Regular-field refinement check",
+          "kind": "catalogue",
+          "url": "#E10"
+        }
+      ]
     }
   ],
   "local_downloads": {
@@ -745,6 +975,66 @@
     "docs/LSS/evidence-causal.js": {
       "sha256": "f613dbf27a601ab751dea93d7de68bb07ecc0a9278de0cecb4fa48c83b86ca09",
       "bytes": 8085
+    },
+    "docs/data/evidence/checks/observer_protocol_bundle.zip": {
+      "sha256": "8d85d0baf626dc47953f1c1b14c63a5d7d4c8d83b9dd7e89942a94ea2860da77",
+      "bytes": 732967
+    },
+    "docs/data/evidence/checks/observer_protocol_bundle_manifest.json": {
+      "sha256": "4425e447a7768345b8aca1c968a6b66cbd5a63e52e3e7e4c053ff36e2af25eaa",
+      "bytes": 1416
+    },
+    "docs/data/evidence/checks/observer_protocol_check.py": {
+      "sha256": "f8468ef34fb62a368413037a23e92830e0aa065966ecc1fce36e42568d835c83",
+      "bytes": 11893
+    },
+    "docs/data/evidence/checks/observer_protocol_checks.json": {
+      "sha256": "f568ffeb144c239a3ee73e57390e31922de3b07f78d5452bd2e4737958dff6c8",
+      "bytes": 7069
+    },
+    "docs/data/evidence/checks/observer_protocol_inputs.json": {
+      "sha256": "6d4273fbe56264e6993b48fe5e83cdd70ffe3e810334f2641c907d5858578e4d",
+      "bytes": 23689
+    },
+    "docs/data/evidence/checks/observer_protocol_public_records.json.gz": {
+      "sha256": "37aa886ef045f5e4d13226e84f2d7e7f3b9cee9e036ca4c1b2779853dc0f9903",
+      "bytes": 738143
+    },
+    "docs/data/evidence/checks/representation_readout_bundle.zip": {
+      "sha256": "4d24c72715755e697ec9e06b6667d32d36336c14a4431888ed106755b52ce789",
+      "bytes": 6736
+    },
+    "docs/data/evidence/checks/representation_readout_bundle_manifest.json": {
+      "sha256": "842b8feba6355857ec0cd0f60f6f6e4612a4b3b64e64b82dbe05ac2d1aa18bd7",
+      "bytes": 914
+    },
+    "docs/data/evidence/checks/representation_readout_check.py": {
+      "sha256": "30349fc821ed2eba0d31555a1dbf4fb4bc81320e2da5719ccc3e0d4dbc78dc95",
+      "bytes": 9515
+    },
+    "docs/data/evidence/checks/representation_readout_checks.json": {
+      "sha256": "19c84b916f9c5597dc421603669d01042eaa3de4334d863ff6cd976e31443fd8",
+      "bytes": 6847
+    },
+    "docs/LSS/evidence-representation.js": {
+      "sha256": "102947a34b7768bbcda762c3080c97850af143fa4bae396140d929e4f7289571",
+      "bytes": 9427
+    },
+    "docs/data/evidence/checks/bulk_dictionary_bundle.zip": {
+      "sha256": "6954c40054993ab51fca7ace16e42cd41e25570809e961353886452e1c4d4022",
+      "bytes": 8801
+    },
+    "docs/data/evidence/checks/bulk_dictionary_bundle_manifest.json": {
+      "sha256": "0203547252104b381a21c6dcf4377cfd9e0501695630d67a86094aeb2cc260cf",
+      "bytes": 1058
+    },
+    "docs/data/evidence/checks/bulk_dictionary_check.py": {
+      "sha256": "52274925cca0fcf76d13a99f939a455ea31db1440bfaa45a28f8b8f3e1ce1458",
+      "bytes": 6838
+    },
+    "docs/data/evidence/checks/bulk_dictionary_checks.json": {
+      "sha256": "31ec1801cb79dcff98573f4842237f259895ed29508af8ff74962d566784ee43",
+      "bytes": 5780
     }
   },
   "baseline_deployment_observed": {
@@ -754,5 +1044,11 @@
     "source_commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
     "status": "success",
     "role": "Successful baseline deployment observed before this catalogue; not the publication revision of the catalogue or its new checks."
+  },
+  "extension_base": {
+    "repository": "muellerberndt/large-defect-collider",
+    "commit": "9cb15fd495c96c3f9ffa3bf48b2fb844c3a694c9",
+    "tree": "32b000056dac33e46a715a0ea1143eb9e5e1854c",
+    "scope": "E14–E16 addition; original evidence source pins remain unchanged."
   }
 }

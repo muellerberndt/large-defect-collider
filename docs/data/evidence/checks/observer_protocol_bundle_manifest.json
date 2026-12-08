@@ -1,0 +1,32 @@
+{
+  "schema": "ldc.standalone-evidence-bundle.v1",
+  "evidence_id": "E14",
+  "title": "Observer conditioning and a declared causal protocol",
+  "dependencies": [
+    "numpy"
+  ],
+  "command": "python3 observer_protocol_check.py --output replay.json",
+  "scope": "Independent replay against retained public JS/WASM outputs. The added DAG records declared quantum carrier, control and receipt dependencies. This is not a fresh acquisition, a metric calculation or a continuum certificate.",
+  "source_urls": [
+    "https://github.com/muellerberndt/large-defect-collider/blob/9b9ea648126c0ec42031e9d9d0f43612c84000c2/docs/LSS/work-bay.js",
+    "https://github.com/muellerberndt/large-defect-collider/blob/9b9ea648126c0ec42031e9d9d0f43612c84000c2/science/unified_instrument/REPORT.md"
+  ],
+  "files": {
+    "observer_protocol_check.py": {
+      "bytes": 11893,
+      "sha256": "f8468ef34fb62a368413037a23e92830e0aa065966ecc1fce36e42568d835c83"
+    },
+    "observer_protocol_checks.json": {
+      "bytes": 7069,
+      "sha256": "f568ffeb144c239a3ee73e57390e31922de3b07f78d5452bd2e4737958dff6c8"
+    },
+    "observer_protocol_inputs.json": {
+      "bytes": 23689,
+      "sha256": "6d4273fbe56264e6993b48fe5e83cdd70ffe3e810334f2641c907d5858578e4d"
+    },
+    "observer_protocol_public_records.json.gz": {
+      "bytes": 738143,
+      "sha256": "37aa886ef045f5e4d13226e84f2d7e7f3b9cee9e036ca4c1b2779853dc0f9903"
+    }
+  }
+}
