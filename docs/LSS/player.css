@@ -231,3 +231,7 @@ dialog{width:min(37rem,calc(100vw - 2rem));max-height:90svh;overflow:auto;backgr
 .experiment-index .cards small{margin:.15rem 0 .4rem;font:.72rem var(--mono);color:#95b39d}
 .experiment-index .cards span{font-size:.82rem;line-height:1.5;color:var(--soft)}
 .experiment-index .index-note:last-child{margin-top:1.6rem}
+.weighing-controls{margin:.85rem 0}
+.weighing-pickers{display:flex;flex-wrap:wrap;gap:.65rem;margin:.75rem 0;color:#bdd2c3;font-size:.78rem}
+.weighing-pickers label{display:grid;gap:.25rem}
+.weighing-pickers select{max-width:100%;font:inherit;padding:.35rem;background:#0b190f;color:#d6eada;border:1px solid #41664b;border-radius:3px}

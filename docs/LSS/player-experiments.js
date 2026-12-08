@@ -32,13 +32,32 @@ experiments.push({id:'work-bay',label:'Unified instrument · Measurements, clock
   summary:'Use one electric write and echo for link and phase measurements, a shared pulse clock and controlled response. Follow all outcome branches and refusal records on a fresh copy of a named birth.',
   scope:'Native repair and exchange supply the source. The private work interface, common exposure and interaction controls are specified apparatus. Exact probabilities and simulated draws are identified; physical clock and stress calibration remain separate.',
   load:async()=>(await import('./work-bay-experiment.js')).runWorkBayReplay});
+const research='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/';
+experiments.push(
+  {id:'lepton-recoil',title:'Weigh three lepton roles against the electron',group:'Experiments',
+   category:'Charged-lepton recoil',board:'Mamenas–Visser',evidence:true,
+   status:'Independent simulated station readings · detector-count replay',
+   summary:'Replay two laboratories’ daughter, ruler and recoil readings with one electron anchor. Compare both kicks and the fixed and independently oriented charts.',
+   scope:'A supplied guide, charged spinor and neutral-pair bath define the experiment. The independent light-role reading is a consistency test. Physical species identification and free-sphere mass require additional evidence.',
+   notes:research+'experiments/mamenas_visser_family_measurements/electron_prediction/cyclic_service/README.md',
+   receiptURL:'LSS/data/weighing/lepton-recoil.json',program:'particles-leptons.html#charged-lepton-weighing',
+   load:async()=>(await import('./weighing-experiments.js')).runLeptonReplay},
+  {id:'quark-weighing',title:'Weigh quark-candidate assemblies on a twelve-port ring',group:'Experiments',
+   category:'Common spectator and guided dispersion',board:'L202',evidence:true,
+   status:'Archived Reciprocal Seam chamber · simulated detector counts',
+   summary:'Compare whole colour singlets with one common spectator, read opposite guided momentum gaps, and check the zero-phase and single-spectator controls.',
+   scope:'The historical Level 202 fixture fixes the geometry. The commissioned chamber uses fresh simulation copies, ideal mode preparation and held links. Whole-assembly energy and inverse dispersion are chamber readings. Repeating the measurement on the later electric release requires new flux-carrying detector records.',
+   notes:research+'candidate_laws/reciprocal_seam/particles/standard_model/QUARK_SPECTROSCOPY.md',
+   receiptURL:'LSS/data/weighing/quark-weighing.json',program:'particles-quarks.html#quark-spectroscopy',
+   load:async()=>(await import('./weighing-experiments.js')).runQuarkReplay}
+);
 experiments.sort((a,b)=>(a.row??99)-(b.row??99));
-// The player lists experiments that were replayed on the substrate. A table of readings copied from a research
-// receipt is no replay and has no substrate view, so the row records of ./openwave-row-evidence.js are not listed.
+// A native replay displays its registered substrate. Detector-count replays run the published reading
+// rules on original outcome banks and use the record view. Summary-only row tables have no player entry.
 
 export async function runExperiment(spec,kernel,options) {
   const run=await spec.load();
-  if(!spec.archive&&!spec.camera)return run(kernel);
+  if(!spec.archive&&!spec.camera)return run(kernel,options);
   const camera=options.camera??await (await import('./player-camera.js')).loadCamera(spec.cut,options);
   if(spec.openwave){
     const wholeSphere=spec.cut==='birth-level2';

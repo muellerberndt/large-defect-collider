@@ -69,6 +69,11 @@ try{
   records=await Promise.all(experiments.map(async e=>{
     const source={cut:e.cut};
     try{
+      if(e.evidence){
+        const frames=await runExperiment(e,law,{base:assetBase});
+        const records=frames[0].receipt.sourceRecords;
+        return {...e,source:{kind:'Detector counts',files:records.sources??[records.source]},frames};
+      }
       if(!cameras.has(e.cut))cameras.set(e.cut,loadCamera(e.cut,{base:assetBase}));
       const camera=await cameras.get(e.cut);
       Object.assign(source,{run:camera.run,release:camera.release,camera_sha256:camera.cameraSha256});

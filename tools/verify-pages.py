@@ -92,8 +92,14 @@ with sync_playwright() as p:
 
             records = export_journal()
             assert {e["id"] for e in records} == {i for i, _ in register["experiments"]}
-            assert all(e["frames"] and len(e["source"]["camera_sha256"]) == 64 for e in records)
-            for cut in {e["source"]["cut"] for e in records}:
+            assert all(e["frames"] for e in records)
+            for e in records:
+                source = e["source"]
+                if source.get("kind") == "Detector counts":
+                    assert all(len(f["sha256"]) == 64 for f in source["files"])
+                else:
+                    assert len(source["camera_sha256"]) == 64
+            for cut in {e["source"]["cut"] for e in records if "cut" in e["source"]}:
                 assert camera_reads.count(cut + ".json") == 1, cut
             page.route("**/openwave-wave/ordinary-spectrum.json",
                        lambda route: route.fulfill(status=200, body="{}", content_type="application/json"))
@@ -174,7 +180,8 @@ with sync_playwright() as p:
         else:
             if text(page, "now") != title: problems.append("wrong title")
             meta = text(page, "screen-meta")
-            if not any(ch.isdigit() and ch != "0" for ch in meta.split(" observers")[0]): problems.append("no observers on the screen substrate: " + meta)
+            count_replay = page.locator(".views").get_attribute("data-record-only") is not None
+            if not count_replay and not any(ch.isdigit() and ch != "0" for ch in meta.split(" observers")[0]): problems.append("no observers on the screen substrate: " + meta)
             # The transport bar with the title and the stage label lies inside a laptop screen.
             bottom = page.evaluate("document.querySelector('.transport').getBoundingClientRect().bottom")
             if bottom > 900: problems.append(f"the transport bar ends below the screen ({round(bottom)})")
@@ -187,7 +194,7 @@ with sync_playwright() as p:
                 label, lit = text(page, "stage"), page.evaluate("document.getElementById('screen-meta').dataset.lit")
                 labels.append(label); visited.append(page.evaluate("Number(document.getElementById('timeline').dataset.stage)"))
                 if not label: problems.append(f"stage {stages} has no label")
-                if lit == "0" and not text(page, "screen-reading").startswith("Read in another cut"): problems.append(f"stage {stages} lights nothing on the substrate: {label[:60]}")
+                if not count_replay and lit == "0" and not text(page, "screen-reading").startswith("Read in another cut"): problems.append(f"stage {stages} lights nothing on the substrate: {label[:60]}")
                 if page.evaluate("document.getElementById('next-stage').disabled"): break
                 page.keyboard.press("ArrowRight")
             if stages < 2: problems.append("the replay has a single stage")
@@ -200,6 +207,25 @@ with sync_playwright() as p:
             if not reading: problems.append("no reading at the last stage")
             status = text(page, "status")
             if status.strip(): problems.append("status: " + status[:160])
+            if count_replay:
+                page.get_by_text("Inspect detector records", exact=True).click()
+                controls = page.locator(".weighing-controls")
+                if ident == "lepton-recoil":
+                    controls.get_by_label("Laboratory").select_option("B")
+                    controls.get_by_label("Daughter role").select_option("upper")
+                    assert "1776.915" in controls.inner_text()
+                    controls.get_by_label("Kick winding").select_option("2")
+                    assert "Exposure 64 · Y" in controls.inner_text()
+                if ident == "quark-weighing":
+                    controls.get_by_label("Assembly").select_option("down_singlet")
+                    controls.get_by_label("Detector").select_option("-1")
+                    controls.get_by_label("Ramsey exposure").select_option("0.015625")
+                    assert "Positive X / Y counts" in controls.inner_text()
+                with page.expect_download() as dl:
+                    page.locator("#study-export").click()
+                assert dl.value.suggested_filename == "ldc-" + ident + ".json"
+                data = json.loads(pathlib.Path(dl.value.path()).read_text())
+                assert data["experiment"] == ident and data["sourceRecords"]
             if ident == "work-bay":
                 try:
                     with page.expect_download() as download:

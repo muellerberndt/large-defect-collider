@@ -1,4 +1,5 @@
 import {element,localLink} from './player-shell.js';
+import {weighingControls} from './weighing-controls.js';
 
 export function createMeasurementReplay(panel,adjacent) {
   const by=id=>panel.querySelector('[id="'+id+'"]');
@@ -11,18 +12,22 @@ export function createMeasurementReplay(panel,adjacent) {
     if(!study?.receipt)return;
     const blob=new Blob([JSON.stringify(study.receipt,null,2)+'\n'],{type:'application/json'});
     const url=URL.createObjectURL(blob),link=document.createElement('a');
-    link.href=url;link.download='ldc-unified-instrument.json';link.click();
+    link.href=url;link.download=study.receipt.experiment?'ldc-'+study.receipt.experiment+'.json':'ldc-unified-instrument.json';link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   function start(data) {
     study=data;index=-1;
     panel.hidden=!data;
     download.hidden=!data?.receipt;
+    panel.querySelector('.weighing-controls')?.remove();
     if(!data)return;
+    if(data.receipt?.experiment==='lepton-recoil'||data.receipt?.experiment==='quark-weighing')
+      by('study-records').after(weighingControls(data.receipt));
     by('study-status').textContent=data.status;
     by('study-scope').textContent=data.scope;
     by('study-receipt').href=data.receiptURL;
-    by('study-program').href=localLink('journal.html')+'#'+data.journal;
+    by('study-program').href=data.program?localLink(data.program):localLink('journal.html')+'#'+data.journal;
+    by('study-program').textContent=data.program?'Particle family and evidence':'Research decisions and next tests';
   }
   function draw(i) {
     if(!study || i===index)return;

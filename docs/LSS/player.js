@@ -317,7 +317,7 @@ async function open(e){
       const dest=element('a','Inspect native record');dest.href=localLink('native-inspection.html',Object.fromEntries(query));by('related-replays').append(dest);
     }else{
       const stages=await runExperiment(e,await loadKernel(),{...opts,camera:all});if(signal.aborted)return;
-      const sd={journal:e.journal??/^journal\.html#(.+)$/.exec(e.notes??'')?.[1]??e.id,status:e.status??(e.evidence?'Observer measurement record':e.archive?'Level 202 archive and detector controls':e.openwave?(e.board==='L2'?'Journal reconstruction on the complete Level 2 wiring':'Reciprocal Seam comparison on a registered camera'):'Electric seam replay'),scope:e.scope,receiptURL:e.receiptURL,
+      const sd={program:e.program,journal:e.journal??/^journal\.html#(.+)$/.exec(e.notes??'')?.[1]??e.id,status:e.status??(e.evidence?'Observer measurement record':e.archive?'Level 202 archive and detector controls':e.openwave?(e.board==='L2'?'Journal reconstruction on the complete Level 2 wiring':'Reciprocal Seam comparison on a registered camera'):'Electric seam replay'),scope:e.scope,receiptURL:e.receiptURL,
         receipt:stages.find(s=>s.receipt)?.receipt??null,
         frames:stages.map(s=>({title:s.title,caption:s.description,phase:e.category,rows:s.rows.map(([label,value])=>({label,value}))}))};
       study=sd;studyView.start(sd);by('state-unavailable').hidden=true;

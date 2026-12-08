@@ -16,7 +16,10 @@ assert.equal(new Set(entries.map(e=>e.id)).size,entries.length);
 for(const e of entries){
   assert.ok(e.id&&e.title&&e.summary&&e.category&&e.board,'incomplete entry '+e.id);
   assert.ok(groups.includes(e.group),e.id+' has no group');
-  assert.ok(cameras.includes(e.cut),e.id+' has no shipped camera');
+  if(e.evidence){
+    assert.ok(existsSync(new URL(e.receiptURL,docs)),e.id+' has no shipped detector records');
+    assert.equal(e.cut,undefined,e.id+' has an unrelated camera');
+  }else assert.ok(cameras.includes(e.cut),e.id+' has no shipped camera');
   // An entry of the player never opens another page.
   assert.equal(e.href,undefined,e.id+' leaves the player');
 }
