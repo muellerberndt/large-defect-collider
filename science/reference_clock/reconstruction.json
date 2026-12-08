@@ -1,0 +1,524 @@
+{
+  "schema": "ldc.reference-clock.reconstruction.v1",
+  "passed": true,
+  "results": {
+    "bytes": 156847,
+    "sha256": "307a577472c0e18de5e23de912d9d2f442d096e68a112c22494699a1e8ed54a2"
+  },
+  "checkerSha256": "47dc744421d07c2d64ac3befb0ac897a05dfd4dd0813efd5ccf22ef84dad2d0d",
+  "mpmath": "1.3.0",
+  "precisionDigits": 50,
+  "comparisons": 3127,
+  "largestAbsoluteDiscrepancy": 9.331492354777692e-07,
+  "largestAbsoluteDiscrepancyOf": "A stored cohort probability against the exact value of the continuous evolution.",
+  "largestDiscrepancyOfAnyCheck": {
+    "check": "compiler bound in operator norm",
+    "value": 2.1252682413309803e-06
+  },
+  "checks": [
+    {
+      "check": "design",
+      "comparisons": 65
+    },
+    {
+      "check": "inputs",
+      "comparisons": 27
+    },
+    {
+      "check": "mount",
+      "comparisons": 32
+    },
+    {
+      "check": "law",
+      "comparisons": 180
+    },
+    {
+      "check": "controller",
+      "comparisons": 20
+    },
+    {
+      "check": "allowance",
+      "comparisons": 80
+    },
+    {
+      "check": "compiler bound in operator norm",
+      "comparisons": 20,
+      "largestDiscrepancy": 2.1252682413309803e-06
+    },
+    {
+      "check": "identity in the exact evolution",
+      "comparisons": 20,
+      "largestDiscrepancy": 1.3363823550460978e-51
+    },
+    {
+      "check": "structure",
+      "comparisons": 1040
+    },
+    {
+      "check": "outcome weights sum to one",
+      "comparisons": 100,
+      "largestDiscrepancy": 8.815170815523743e-14
+    },
+    {
+      "check": "probability against the exact evolution",
+      "comparisons": 300,
+      "largestDiscrepancy": 9.331492354777692e-07
+    },
+    {
+      "check": "probability within one compiler bound",
+      "comparisons": 300,
+      "largestDiscrepancy": 9.331492354777692e-07
+    },
+    {
+      "check": "probability against the declared circuit",
+      "comparisons": 300,
+      "largestDiscrepancy": 7.022866461247042e-14
+    },
+    {
+      "check": "declared circuit against the exact evolution",
+      "comparisons": 180,
+      "largestDiscrepancy": 9.331492163178586e-07
+    },
+    {
+      "check": "unit Bloch vector of the terminal readings",
+      "comparisons": 20,
+      "largestDiscrepancy": 3.490541189421492e-13
+    },
+    {
+      "check": "witness arithmetic",
+      "comparisons": 60,
+      "largestDiscrepancy": 0.0
+    },
+    {
+      "check": "verdict",
+      "comparisons": 40
+    },
+    {
+      "check": "witness against the closed form",
+      "comparisons": 20,
+      "largestDiscrepancy": 9.092527214760171e-07
+    },
+    {
+      "check": "conservation",
+      "comparisons": 12,
+      "largestDiscrepancy": 9.092527214760171e-07
+    },
+    {
+      "check": "identity on the cohorts",
+      "comparisons": 40,
+      "largestDiscrepancy": 1.336704919863152e-06
+    },
+    {
+      "check": "quoted numbers",
+      "comparisons": 4
+    },
+    {
+      "check": "runtime response",
+      "comparisons": 60,
+      "largestDiscrepancy": 1.4427848836144821e-16
+    },
+    {
+      "check": "net work of the controller ledger",
+      "comparisons": 40,
+      "largestDiscrepancy": 4.873879078104437e-14
+    },
+    {
+      "check": "kernel sequence path",
+      "comparisons": 20,
+      "largestDiscrepancy": 1.099120794378905e-14
+    },
+    {
+      "check": "violation",
+      "comparisons": 8
+    },
+    {
+      "check": "rate controls",
+      "comparisons": 55
+    },
+    {
+      "check": "equal gap",
+      "comparisons": 35
+    },
+    {
+      "check": "equal gap, equal readings",
+      "comparisons": 12,
+      "largestDiscrepancy": 7.904787935331115e-14
+    },
+    {
+      "check": "other end",
+      "comparisons": 21,
+      "largestDiscrepancy": 0.0
+    },
+    {
+      "check": "counts",
+      "comparisons": 16
+    }
+  ],
+  "compiler": {
+    "largestOperatorNormError": 2.1252682413309803e-06,
+    "largestOperatorNormErrorOverBound": 0.10929540927251521,
+    "largestProbabilityErrorOverBound": 0.0965733090625298
+  },
+  "numerical": {
+    "largestDifferenceFromTheDeclaredCircuit": 7.022866461247042e-14,
+    "largestDefectOfTheOutcomeWeightSum": 8.815170815523743e-14,
+    "largestDifferenceOfTheNetWork": 4.873879078104437e-14,
+    "declaredTolerance": 2e-10
+  },
+  "witness": {
+    "largestConservedChange": 9.092527214760171e-07,
+    "largestConservedChangeOverAllowance": 0.022287696673320787,
+    "smallestViolatedChange": 0.2019777422499449,
+    "smallestViolatedChangeOverAllowance": 2535.340679507298
+  },
+  "rateControls": {
+    "smallestDetectedChange": 0.0954054642762199,
+    "smallestDetectedChangeOverAllowance": 1215.3719174859646
+  },
+  "counts": {
+    "panels": 20,
+    "initialCohorts": 40,
+    "initialBranches": 120,
+    "terminalCohorts": 60,
+    "terminalBranches": 180,
+    "controllerPulses": 30720,
+    "analyzerPulses": 20,
+    "conserved": 12,
+    "violated": 8,
+    "rateControlComparisons": 18,
+    "rateControlDetections": 18,
+    "equalGapPairs": 4,
+    "otherEndPairs": 10,
+    "expectations": 6,
+    "expectationsMet": 6
+  },
+  "panels": [
+    {
+      "id": "double_to_vacancy:reference",
+      "exactChange": 0.0,
+      "storedChange": -1.3934417758543205e-07,
+      "exactProbabilities": {
+        "flux": 0.5262612307199138,
+        "phase": 0.2631306153599569,
+        "phase_y": 0.060451092162291026
+      },
+      "compilerBound": 2.0839224037481674e-06,
+      "operatorNormError": 1.9373398943382052e-07,
+      "largestProbabilityError": 1.656312902164664e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 5.5392756295391945e-14
+    },
+    {
+      "id": "double_to_vacancy:rate:t=pi/4",
+      "exactChange": 0.0,
+      "storedChange": -1.0629731039824009e-08,
+      "exactProbabilities": {
+        "flux": 0.8554451920549353,
+        "phase": 0.42772259602746765,
+        "phase_y": 0.15585658175693443
+      },
+      "compilerBound": 2.601907824598728e-07,
+      "operatorNormError": 2.6446965065534397e-08,
+      "largestProbabilityError": 1.5040174130181152e-08,
+      "largestDifferenceFromTheDeclaredCircuit": 1.497480314981018e-14
+    },
+    {
+      "id": "double_to_vacancy:rate:t=pi",
+      "exactChange": 0.0,
+      "storedChange": -9.092527214760171e-07,
+      "exactProbabilities": {
+        "flux": 0.22718703047470892,
+        "phase": 0.11359351523735446,
+        "phase_y": 0.6620589775117934
+      },
+      "compilerBound": 1.6709783760069058e-05,
+      "operatorNormError": 1.076768029738569e-06,
+      "largestProbabilityError": 6.254189600277748e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 2.525031263037433e-14
+    },
+    {
+      "id": "double_to_vacancy:rate:t=3pi/2",
+      "exactChange": 0.0,
+      "storedChange": -4.99821412980328e-07,
+      "exactProbabilities": {
+        "flux": 0.8111926170023325,
+        "phase": 0.40559630850116624,
+        "phase_y": 0.8797987600751649
+      },
+      "compilerBound": 5.6525434063695765e-05,
+      "operatorNormError": 2.1252682413309803e-06,
+      "largestProbabilityError": 9.316160897143851e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 7.022866461247042e-14
+    },
+    {
+      "id": "double_to_vacancy:source:F=-6",
+      "exactChange": 0.6007368537887291,
+      "storedChange": 0.6007359593338997,
+      "exactProbabilities": {
+        "flux": 0.6996315731056355,
+        "phase": 0.9505526403415469,
+        "phase_y": 0.415444968803565
+      },
+      "compilerBound": 9.662599785967456e-06,
+      "operatorNormError": 1.056077798243831e-06,
+      "largestProbabilityError": 9.331492211558922e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 1.4737306291713995e-14
+    },
+    {
+      "id": "double_to_vacancy:source:F=-3",
+      "exactChange": 0.47373876928008624,
+      "storedChange": 0.473738742992953,
+      "exactProbabilities": {
+        "flux": 0.5262612307199138,
+        "phase": 0.7368693846400431,
+        "phase_y": 0.060451092162291054
+      },
+      "compilerBound": 2.0839224037481674e-06,
+      "operatorNormError": 1.9373398943382052e-07,
+      "largestProbabilityError": 1.6563129104913366e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 5.523419655786367e-14
+    },
+    {
+      "id": "double_to_vacancy:source:F=+3",
+      "exactChange": -0.30036842689436455,
+      "storedChange": -0.3003684655887583,
+      "exactProbabilities": {
+        "flux": 0.6996315731056355,
+        "phase": 0.0494473596584532,
+        "phase_y": 0.41544496880356496
+      },
+      "compilerBound": 9.662599785967456e-06,
+      "operatorNormError": 1.056077798243831e-06,
+      "largestProbabilityError": 9.331492354777692e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 1.9159910716207596e-14
+    },
+    {
+      "id": "double_to_vacancy:source:F=+6",
+      "exactChange": -0.20197807459922157,
+      "storedChange": -0.2019777422499449,
+      "exactProbabilities": {
+        "flux": 0.8990109627003892,
+        "phase": 0.24752740675097304,
+        "phase_y": 0.6644622792710231
+      },
+      "compilerBound": 2.6554877257099293e-05,
+      "operatorNormError": 1.718020454823781e-06,
+      "largestProbabilityError": 8.739376491860967e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 8.407988683696485e-15
+    },
+    {
+      "id": "double_to_vacancy:null:F=-3",
+      "exactChange": 0.0,
+      "storedChange": -3.0531133177191805e-14,
+      "exactProbabilities": {
+        "flux": 0.5,
+        "phase": 0.5,
+        "phase_y": 1.874699728327322e-33
+      },
+      "compilerBound": 6.169850868400144e-07,
+      "operatorNormError": 1.077124385422463e-48,
+      "largestProbabilityError": 3.0531133177191805e-14,
+      "largestDifferenceFromTheDeclaredCircuit": 3.0531133177191805e-14
+    },
+    {
+      "id": "double_to_vacancy:null:F=+3",
+      "exactChange": 0.0,
+      "storedChange": -3.0531133177191805e-14,
+      "exactProbabilities": {
+        "flux": 0.5,
+        "phase": 0.5,
+        "phase_y": 1.874699728327322e-33
+      },
+      "compilerBound": 6.169850868400144e-07,
+      "operatorNormError": 1.077124385422463e-48,
+      "largestProbabilityError": 3.0531133177191805e-14,
+      "largestDifferenceFromTheDeclaredCircuit": 3.0531133177191805e-14
+    },
+    {
+      "id": "vacancy_to_double:reference",
+      "exactChange": 0.0,
+      "storedChange": -1.3934417758543205e-07,
+      "exactProbabilities": {
+        "flux": 0.5262612307199138,
+        "phase": 0.2631306153599569,
+        "phase_y": 0.060451092162291026
+      },
+      "compilerBound": 2.0839224037481674e-06,
+      "operatorNormError": 1.9373398943382052e-07,
+      "largestProbabilityError": 1.656312902164664e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 5.5392756295391945e-14
+    },
+    {
+      "id": "vacancy_to_double:rate:t=pi/4",
+      "exactChange": 0.0,
+      "storedChange": -1.0629731039824009e-08,
+      "exactProbabilities": {
+        "flux": 0.8554451920549353,
+        "phase": 0.42772259602746765,
+        "phase_y": 0.15585658175693443
+      },
+      "compilerBound": 2.601907824598728e-07,
+      "operatorNormError": 2.6446965065534397e-08,
+      "largestProbabilityError": 1.5040174130181152e-08,
+      "largestDifferenceFromTheDeclaredCircuit": 1.497480314981018e-14
+    },
+    {
+      "id": "vacancy_to_double:rate:t=pi",
+      "exactChange": 0.0,
+      "storedChange": -9.092527214760171e-07,
+      "exactProbabilities": {
+        "flux": 0.22718703047470892,
+        "phase": 0.11359351523735446,
+        "phase_y": 0.6620589775117934
+      },
+      "compilerBound": 1.6709783760069058e-05,
+      "operatorNormError": 1.076768029738569e-06,
+      "largestProbabilityError": 6.254189600277748e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 2.525031263037433e-14
+    },
+    {
+      "id": "vacancy_to_double:rate:t=3pi/2",
+      "exactChange": 0.0,
+      "storedChange": -4.99821412980328e-07,
+      "exactProbabilities": {
+        "flux": 0.8111926170023325,
+        "phase": 0.40559630850116624,
+        "phase_y": 0.8797987600751649
+      },
+      "compilerBound": 5.6525434063695765e-05,
+      "operatorNormError": 2.1252682413309803e-06,
+      "largestProbabilityError": 9.316160897143851e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 7.022866461247042e-14
+    },
+    {
+      "id": "vacancy_to_double:source:F=-6",
+      "exactChange": -0.20197807459922157,
+      "storedChange": -0.2019777422499449,
+      "exactProbabilities": {
+        "flux": 0.8990109627003892,
+        "phase": 0.24752740675097304,
+        "phase_y": 0.6644622792710231
+      },
+      "compilerBound": 2.6554877257099293e-05,
+      "operatorNormError": 1.718020454823781e-06,
+      "largestProbabilityError": 8.739376491860967e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 8.407988683696485e-15
+    },
+    {
+      "id": "vacancy_to_double:source:F=-3",
+      "exactChange": -0.30036842689436455,
+      "storedChange": -0.3003684655887583,
+      "exactProbabilities": {
+        "flux": 0.6996315731056355,
+        "phase": 0.0494473596584532,
+        "phase_y": 0.41544496880356496
+      },
+      "compilerBound": 9.662599785967456e-06,
+      "operatorNormError": 1.056077798243831e-06,
+      "largestProbabilityError": 9.331492354777692e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 1.9159910716207596e-14
+    },
+    {
+      "id": "vacancy_to_double:source:F=+3",
+      "exactChange": 0.47373876928008624,
+      "storedChange": 0.473738742992953,
+      "exactProbabilities": {
+        "flux": 0.5262612307199138,
+        "phase": 0.7368693846400431,
+        "phase_y": 0.060451092162291054
+      },
+      "compilerBound": 2.0839224037481674e-06,
+      "operatorNormError": 1.9373398943382052e-07,
+      "largestProbabilityError": 1.6563129104913366e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 5.523419655786367e-14
+    },
+    {
+      "id": "vacancy_to_double:source:F=+6",
+      "exactChange": 0.6007368537887291,
+      "storedChange": 0.6007359593338997,
+      "exactProbabilities": {
+        "flux": 0.6996315731056355,
+        "phase": 0.9505526403415469,
+        "phase_y": 0.415444968803565
+      },
+      "compilerBound": 9.662599785967456e-06,
+      "operatorNormError": 1.056077798243831e-06,
+      "largestProbabilityError": 9.331492211558922e-07,
+      "largestDifferenceFromTheDeclaredCircuit": 1.4737306291713995e-14
+    },
+    {
+      "id": "vacancy_to_double:null:F=-3",
+      "exactChange": 0.0,
+      "storedChange": -3.0531133177191805e-14,
+      "exactProbabilities": {
+        "flux": 0.5,
+        "phase": 0.5,
+        "phase_y": 1.874699728327322e-33
+      },
+      "compilerBound": 6.169850868400144e-07,
+      "operatorNormError": 1.077124385422463e-48,
+      "largestProbabilityError": 3.0531133177191805e-14,
+      "largestDifferenceFromTheDeclaredCircuit": 3.0531133177191805e-14
+    },
+    {
+      "id": "vacancy_to_double:null:F=+3",
+      "exactChange": 0.0,
+      "storedChange": -3.0531133177191805e-14,
+      "exactProbabilities": {
+        "flux": 0.5,
+        "phase": 0.5,
+        "phase_y": 1.874699728327322e-33
+      },
+      "compilerBound": 6.169850868400144e-07,
+      "operatorNormError": 1.077124385422463e-48,
+      "largestProbabilityError": 3.0531133177191805e-14,
+      "largestDifferenceFromTheDeclaredCircuit": 3.0531133177191805e-14
+    }
+  ],
+  "negativeControls": {
+    "specified": 8,
+    "rejected": 8,
+    "controls": [
+      {
+        "control": "the refusal branch of one terminal cohort dropped",
+        "rejected": true,
+        "check": "structure"
+      },
+      {
+        "control": "one terminal probability moved by 1e-6 with its complement and read records",
+        "rejected": true,
+        "check": "probability against the declared circuit"
+      },
+      {
+        "control": "the flux cohort of one panel labelled phase",
+        "rejected": true,
+        "check": "structure"
+      },
+      {
+        "control": "the reference detuning lambdaR of one panel changed",
+        "rejected": true,
+        "check": "law"
+      },
+      {
+        "control": "the booked exposure of one supplied-rate control changed",
+        "rejected": true,
+        "check": "design"
+      },
+      {
+        "control": "one source panel relabelled as conserved",
+        "rejected": true,
+        "check": "verdict"
+      },
+      {
+        "control": "the reading owner of one panel changed",
+        "rejected": true,
+        "check": "mount"
+      },
+      {
+        "control": "the witness allowance of one source panel enlarged and the panel relabelled",
+        "rejected": true,
+        "check": "allowance"
+      }
+    ]
+  },
+  "scope": "Closed forms and the declared circuit of the two-level problem at 50 digits. The mount, the admission of the link values and the compiled readers are taken from the record. The reconstruction runs no collider code."
+}

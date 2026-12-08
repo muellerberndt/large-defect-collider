@@ -1,0 +1,2708 @@
+{
+  "schema": "ldc.reference-clock.two-query-invariant.v1",
+  "evidence": {
+    "birth": "A strict birth of the complete sphere, replayed from the registered seed. It names the two reading owners.",
+    "instrument": "The bay of each orientation and link value is compiled against the shipped kernel and passes its exact certificate.",
+    "cohorts": "Calculated outcome weights of fresh specified preparations of the pair code. No detector shot is acquired and no archived state is continued.",
+    "declared": "The circuit, its phase dial, the booked exposure, the field coupling and the incoming link value are declared controls."
+  },
+  "protocol": {
+    "schema": "ldc.reference-clock.protocol.v1",
+    "observerMount": {"level": 2, "birth": 0},
+    "backend": "auto",
+    "steps": 512,
+    "preparation": "fluxPreparation(0)",
+    "orientations": ["double_to_vacancy", "vacancy_to_double"],
+    "requestedFluxThirds": [-6, -3, 0, 3, 6],
+    "reference": {"incomingFluxThirds": 0, "coupling": 1, "exposureOverPi": [1, 2]},
+    "rateControls": {"incomingFluxThirds": 0, "coupling": 1, "exposuresOverPi": [[1, 4], [1, 1], [3, 2]]},
+    "sources": {"incomingFluxThirds": [-6, -3, 3, 6], "coupling": 1, "exposureOverPi": [1, 2]},
+    "uncoupledNulls": {"incomingFluxThirds": [-3, 3], "coupling": 0, "exposureOverPi": [1, 2]},
+    "initialReaders": ["flux", "phase"],
+    "terminalReaders": ["flux", "phase", "phase_y"],
+    "analyzer": {"reader": "phase_y", "setting": "flux", "thetaOverPi": [-1, 2]},
+    "expectedVerdict": {"reference": "conserved", "rate_control": "conserved", "source": "violated", "uncoupled_null": "conserved"},
+    "replayTolerance": 1e-12
+  },
+  "law": {"electricPin": "161baf823dbdb809627b254cf5c2020964460dc2", "engineModuleSha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916"},
+  "runtime": {
+    "version": "ldc.unified-instrument.v2",
+    "backend": "hybrid",
+    "backendPolicy": "Auto uses JavaScript for small individual operations; WASM for reference dimension >=8 or coherent segments >=32.",
+    "numericalTolerance": 2e-10
+  },
+  "inputs": {
+    "docs/LSS/causal-set.js": {"bytes": 33790, "sha256": "0634517d1292858762860dd4e4392dddc95a2f5d69a20031c44846055a949532"},
+    "docs/LSS/electric-field.js": {"bytes": 4827, "sha256": "6ce1b645705dfc526f1aaf113cae019658b14aa7c821b0f57c1e810334f434c6"},
+    "docs/LSS/native-preparation.js": {"bytes": 6588, "sha256": "f9237f597def927d38e59119106f3dc833ffd17a07743161613564a35e65fed6"},
+    "docs/LSS/native-settlement.js": {"bytes": 6575, "sha256": "7bd692b9b90cf0adfe6db1a13e312921e8e8742a1aa9a33de92792a05780b56c"},
+    "docs/LSS/sphere-frame.js": {"bytes": 1889, "sha256": "4a71efb45a73dc566d33c6e50009900f95ee7dc16f7dbeee9fe1f661f537efb0"},
+    "docs/LSS/sphere-geometry.js": {"bytes": 4532, "sha256": "6f9fee813ea1e3665991391be7ca8934a71d87e36f6ccf8a54224ab68dc45bdf"},
+    "docs/LSS/whole-sphere.js": {"bytes": 5322, "sha256": "6dc15e5caa1d1525ed6de7e2e799b5001f9644f5be9f472c3cc607380afe34c3"},
+    "docs/LSS/work-bay-runtime.js": {"bytes": 29941, "sha256": "c9155b8d08f04e12f94aed70554b66ece2add516bc779e19444f8a28ba5c248a"},
+    "docs/LSS/work-bay.js": {"bytes": 28766, "sha256": "abfa5923c5220871ef23eeda3f6d88d944118a27357dccba313391328d6d8f9f"},
+    "docs/LSS/engine/lss.wasm": {"bytes": 53854, "sha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916"},
+    "docs/LSS/engine/module.json": {"bytes": 541, "sha256": "290d84c11a72190aad6bb80e50afdcc182e6bad82bf3468ad827a7b936c65345"},
+    "science/reference_clock/clock_invariant.mjs": {"bytes": 35494, "sha256": "2535f6073014b67ae9c9db21d0990a07e1d052c1a1c937dd1f7d8ce7c98d99ec"}
+  },
+  "sphere": {"level": 2, "seed": "2026120113", "strictBirths": 20},
+  "birth": {"index": 0, "owners": [1, 66], "slots": [2, 0], "loads": [2, 0], "rank": 12},
+  "mounts": {
+    "double_to_vacancy": {"birthIndex": 0, "end": 0, "readingOwner": 1, "peer": 66, "slot": 2, "peerSlot": 0, "rank": 12, "orientation": "double_to_vacancy"},
+    "vacancy_to_double": {"birthIndex": 0, "end": 1, "readingOwner": 66, "peer": 1, "slot": 0, "peerSlot": 2, "rank": 12, "orientation": "vacancy_to_double"}
+  },
+  "queries": {
+    "flux": "p_P = Tr[ρ P], P = diag(1, 0). The seam link kept its prepared value.",
+    "phase": "p_E = Tr[ρ E], E = (1/2) [[1, -1], [-1, 1]]. The pair is the singlet of its two code words.",
+    "phase_y": "A phase read after one flux pulse of -pi/2. It reads the second quadrature.",
+    "outcomes": "Outcome 0 is a hit of the projector. Outcome 1 is its complement. The refusal is kept as the third outcome."
+  },
+  "witness": {
+    "definition": "W = p_E + lambdaR p_P = Tr[ρ H_r], H_r = E + lambdaR P, lambdaR = g delta(0).",
+    "sourceIdentity": "H_F = H_r + d P, d = g (delta(F) - delta(0)). From the flux preparation the change of W is d (1 - p_P(t)).",
+    "compilerBound": "(M t)^3 exp(M t / n) / (3 n^2), M = (1 + |g delta(F)|)/2, t the booked exposure, n the steps.",
+    "probabilityAllowance": "2 compilerBound + numericalTolerance.",
+    "allowance": "(1 + |lambdaR|) probabilityAllowance. The untouched preparation reads the exact rationals 1 and 1/2.",
+    "verdict": "conserved when |change| <= allowance, violated otherwise."
+  },
+  "declared": {
+    "circuit": "Strang circuit of controlledResponse. One step is phase(dt/2), flux(g delta dt), phase(dt/2) with dt = exposure/steps.",
+    "phaseDial": "instrument.phase(state, setting, theta) applies exp(-i theta Q) for the projector Q of the setting.",
+    "exposure": "The booked exposure t is the total angle of the phase dial over the circuit. The flux dial turns by g delta t.",
+    "coupling": "The field coupling g weights the link energy diag(F^2, moved^2)/18.",
+    "incomingFlux": "The incoming link value F is a prepared setting of the bay in thirds of the charge unit.",
+    "preparation": "fluxPreparation(0) prepares code word 0, the word that keeps the incoming link value."
+  },
+  "admission": [
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFluxThirds": -6,
+      "admitted": true,
+      "codeLabels": [[5, 4, -6], [4, 5, -3]],
+      "codeWords": [{"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": -6}, {"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": -3}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFluxThirds": -3,
+      "admitted": true,
+      "codeLabels": [[5, 4, -3], [4, 5, 0]],
+      "codeWords": [{"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": -3}, {"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": 0}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFluxThirds": 0,
+      "admitted": true,
+      "codeLabels": [[5, 4, 0], [4, 5, 3]],
+      "codeWords": [{"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": 0}, {"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": 3}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFluxThirds": 3,
+      "admitted": true,
+      "codeLabels": [[5, 4, 3], [4, 5, 6]],
+      "codeWords": [{"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": 3}, {"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": 6}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFluxThirds": 6,
+      "admitted": true,
+      "codeLabels": [[5, 4, 6], [4, 5, 9]],
+      "codeWords": [{"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": 6}, {"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": 9}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFluxThirds": -6,
+      "admitted": true,
+      "codeLabels": [[4, 5, -6], [5, 4, -9]],
+      "codeWords": [{"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": -6}, {"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": -9}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFluxThirds": -3,
+      "admitted": true,
+      "codeLabels": [[4, 5, -3], [5, 4, -6]],
+      "codeWords": [{"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": -3}, {"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": -6}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFluxThirds": 0,
+      "admitted": true,
+      "codeLabels": [[4, 5, 0], [5, 4, -3]],
+      "codeWords": [{"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": 0}, {"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": -3}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFluxThirds": 3,
+      "admitted": true,
+      "codeLabels": [[4, 5, 3], [5, 4, 0]],
+      "codeWords": [{"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": 3}, {"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": 0}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFluxThirds": 6,
+      "admitted": true,
+      "codeLabels": [[4, 5, 6], [5, 4, 3]],
+      "codeWords": [{"readingOwner": "upper weak", "peer": "lower weak", "linkThirds": 6}, {"readingOwner": "lower weak", "peer": "upper weak", "linkThirds": 3}],
+      "certificate": {
+        "loggedReads": 2,
+        "grantOrRefusal": 2,
+        "selectiveUnits": 16,
+        "spectatorUnits": 64,
+        "eigeninputs": [
+          {"reader": "flux", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "flux", "outcome": "complement", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "hit", "survives": true, "collarRestored": true},
+          {"reader": "phase", "outcome": "complement", "survives": true, "collarRestored": true}
+        ],
+        "preferredPhaseQuery": "native absolute load contrast",
+        "stagingCollarReturnsBlank": true,
+        "blankAndContrastAgreeOnlyOnCode": true
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "double_to_vacancy:reference",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "reference",
+      "incomingFluxThirds": 0,
+      "movedFluxThirds": 3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -0.5,
+      "d": 0,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 0.0000020839224037481674,
+      "probabilityAllowance": 0.000004168044807496334,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": -0.0015339807878856412}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.5262613963511512,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.5262613963511512, "conditionalProbability": 0.5262613963511791, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.473738603648796,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.473738603648796, "conditionalProbability": 0.47373860364882103, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.263130558831398,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.263130558831398, "conditionalProbability": 0.26313055883141195, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.7368694411685491,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.7368694411685491, "conditionalProbability": 0.7368694411685881, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.060451132520888656,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.060451132520888656, "conditionalProbability": 0.06045113252089185, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.9395488674790585,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.9395488674790585, "conditionalProbability": 0.9395488674791082, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -1.3934417758543205e-7, "change": -1.3934417758543205e-7, "allowance": 0.0000062520672112445016, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -1.3934417758543205e-7, "allowance": 0.0000062520672112445016, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.5262613963511512, "exactCoupledReturn": 0.5262612307199139, "freeReturn": 0.5, "recordErrorBound": 0.0000020839224037481674, "pulses": 1536, "netWork": -1.3934416437377806e-7},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 5.440092820663267e-15}
+    },
+    {
+      "id": "double_to_vacancy:rate:t=pi/4",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "rate_control",
+      "incomingFluxThirds": 0,
+      "movedFluxThirds": 3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 4, "value": 0.7853981633974483},
+      "steps": 512,
+      "delta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -0.5,
+      "d": 0,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 2.6019078245987275e-7,
+      "probabilityAllowance": 5.205815649197455e-7,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0007669903939428206}, {"setting": "flux", "theta": -0.0007669903939428206}, {"setting": "phase", "theta": 0.0007669903939428206}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.8554452058588858,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.8554452058588858, "conditionalProbability": 0.8554452058588712, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.14455479414113134,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.14455479414113134, "conditionalProbability": 0.14455479414112887, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4277225922997119,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.4277225922997119, "conditionalProbability": 0.42772259229970455, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5722774077003053,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5722774077003053, "conditionalProbability": 0.5722774077002956, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.15585659679710856,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.15585659679710856, "conditionalProbability": 0.1558565967971059, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.8441434032029087,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.8441434032029087, "conditionalProbability": 0.8441434032028943, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -1.0629731039824009e-8, "change": -1.0629731039824009e-8, "allowance": 7.808723473796183e-7, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -1.0629731039824009e-8, "allowance": 7.808723473796183e-7, "holds": true},
+      "runtimeResponse": {
+        "coupledReturn": 0.8554452058588858,
+        "exactCoupledReturn": 0.8554451920549353,
+        "freeReturn": 0.8535533905932737,
+        "recordErrorBound": 2.6019078245987275e-7,
+        "pulses": 1536,
+        "netWork": -1.0629735369693805e-8
+      },
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 4.218847493575595e-15}
+    },
+    {
+      "id": "double_to_vacancy:rate:t=pi",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "rate_control",
+      "incomingFluxThirds": 0,
+      "movedFluxThirds": 3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 1, "value": 3.141592653589793},
+      "steps": 512,
+      "delta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -0.5,
+      "d": 0,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 0.000016709783760069058,
+      "probabilityAllowance": 0.000033419767520138116,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0030679615757712823}, {"setting": "flux", "theta": -0.0030679615757712823}, {"setting": "phase", "theta": 0.0030679615757712823}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.2271875981422828,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.2271875981422828, "conditionalProbability": 0.227187598142277, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.7728124018577427,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.7728124018577427, "conditionalProbability": 0.7728124018577229, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.11359288981841992,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.11359288981841992, "conditionalProbability": 0.11359288981841702, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.8864071101816056,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.8864071101816056, "conditionalProbability": 0.8864071101815829, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.6620584419083037,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.6620584419083037, "conditionalProbability": 0.6620584419082868, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.3379415580917218,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.3379415580917218, "conditionalProbability": 0.3379415580917132, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -9.092527214760171e-7, "change": -9.092527214760171e-7, "allowance": 0.000050129651280207174, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -9.092527214760171e-7, "allowance": 0.000050129651280207174, "holds": true},
+      "runtimeResponse": {
+        "coupledReturn": 0.2271875981422828,
+        "exactCoupledReturn": 0.227187030474709,
+        "freeReturn": 3.749399456654644e-33,
+        "recordErrorBound": 0.000016709783760069058,
+        "pulses": 1536,
+        "netWork": -9.092527278320439e-7
+      },
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 4.9960036108132044e-15}
+    },
+    {
+      "id": "double_to_vacancy:rate:t=3pi/2",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "rate_control",
+      "incomingFluxThirds": 0,
+      "movedFluxThirds": 3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 3, "piDenominator": 2, "value": 4.71238898038469},
+      "steps": 512,
+      "delta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -0.5,
+      "d": 0,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 0.00005652543406369577,
+      "probabilityAllowance": 0.00011305106812739154,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0046019423636569235}, {"setting": "flux", "theta": -0.0046019423636569235}, {"setting": "phase", "theta": 0.0046019423636569235}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.811191753412979,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.811191753412979, "conditionalProbability": 0.8111917534130505, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.1888082465869329,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.1888082465869329, "conditionalProbability": 0.18880824658694956, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4055953768850765,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.4055953768850765, "conditionalProbability": 0.40559537688511227, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5944046231148354,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5944046231148354, "conditionalProbability": 0.5944046231148878, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.8797992361000713,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.8797992361000713, "conditionalProbability": 0.8797992361001489, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.12020076389984061,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.12020076389984061, "conditionalProbability": 0.12020076389985121, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -4.99821412980328e-7, "change": -4.99821412980328e-7, "allowance": 0.0001695766021910873, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -4.99821412980328e-7, "allowance": 0.0001695766021910873, "holds": true},
+      "runtimeResponse": {
+        "coupledReturn": 0.811191753412979,
+        "exactCoupledReturn": 0.8111926170023326,
+        "freeReturn": 0.4999999999999999,
+        "recordErrorBound": 0.00005652543406369577,
+        "pulses": 1536,
+        "netWork": -4.998213908868898e-7
+      },
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 1.099120794378905e-14}
+    },
+    {
+      "id": "double_to_vacancy:source:F=-6",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "source",
+      "incomingFluxThirds": -6,
+      "movedFluxThirds": -3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "27", "denominator": "18", "value": 1.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": 1.5,
+      "d": 2,
+      "gapSquared": "13/4",
+      "gap": 1.8027756377319946,
+      "compilerBound": 0.000009662599785967456,
+      "probabilityAllowance": 0.00001932539957193491,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": 0.0046019423636569235}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.6996325062548444,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.6996325062548444, "conditionalProbability": 0.699632506254853, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.3003674937451434,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.3003674937451434, "conditionalProbability": 0.30036749374514704, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.9505522124613219,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.9505522124613219, "conditionalProbability": 0.9505522124613336, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.049447787538665855,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.049447787538665855, "conditionalProbability": 0.04944778753866646, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.41544489197802537,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.41544489197802537, "conditionalProbability": 0.4154448919780304, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5845551080219624,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5845551080219624, "conditionalProbability": 0.5845551080219695, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": 0.6007359593338997, "change": 0.6007359593338997, "allowance": 0.000028988099357902366, "verdict": "violated", "expected": "violated"},
+      "identity": {"predictedChange": 0.6007349874903112, "residual": 9.718435884931154e-7, "allowance": 0.00004831349892983728, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.6996325062548444, "exactCoupledReturn": 0.6996315731056355, "freeReturn": 0.5, "recordErrorBound": 0.000009662599785967456, "pulses": 1536, "netWork": 9.71843603814193e-7},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 7.216449660063518e-15}
+    },
+    {
+      "id": "double_to_vacancy:source:F=-3",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "source",
+      "incomingFluxThirds": -3,
+      "movedFluxThirds": 0,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "9", "denominator": "18", "value": 0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": 0.5,
+      "d": 1,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 0.0000020839224037481674,
+      "probabilityAllowance": 0.000004168044807496334,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": 0.0015339807878856412}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.5262613963511399,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.5262613963511399, "conditionalProbability": 0.5262613963511741, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.47373860364879516,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.47373860364879516, "conditionalProbability": 0.4737386036488259, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.7368694411685229,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.7368694411685229, "conditionalProbability": 0.7368694411685708, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.2631305588314121,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.2631305588314121, "conditionalProbability": 0.2631305588314292, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.060451132520874584,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.060451132520874584, "conditionalProbability": 0.06045113252087851, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.9395488674790605,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.9395488674790605, "conditionalProbability": 0.9395488674791216, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": 0.473738742992953, "change": 0.473738742992953, "allowance": 0.0000062520672112445016, "verdict": "violated", "expected": "violated"},
+      "identity": {"predictedChange": 0.4737386036488601, "residual": 1.3934409287541527e-7, "allowance": 0.0000062520672112445016, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.5262613963511399, "exactCoupledReturn": 0.5262612307199139, "freeReturn": 0.5, "recordErrorBound": 0.0000020839224037481674, "pulses": 1536, "netWork": 1.3934414161420605e-7},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 6.106226635438361e-15}
+    },
+    {
+      "id": "double_to_vacancy:source:F=+3",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "source",
+      "incomingFluxThirds": 3,
+      "movedFluxThirds": 6,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "-27", "denominator": "18", "value": -1.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -1.5,
+      "d": -1,
+      "gapSquared": "13/4",
+      "gap": 1.8027756377319946,
+      "compilerBound": 0.000009662599785967456,
+      "probabilityAllowance": 0.00001932539957193491,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": -0.0046019423636569235}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.699632506254871,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.699632506254871, "conditionalProbability": 0.6996325062548596, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.3003674937451452,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.3003674937451452, "conditionalProbability": 0.3003674937451403, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.04944778753867718,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.04944778753867718, "conditionalProbability": 0.049447787538676374, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.950552212461339,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.950552212461339, "conditionalProbability": 0.9505522124613236, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4154448919780509,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.4154448919780509, "conditionalProbability": 0.4154448919780442, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5845551080219653,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5845551080219653, "conditionalProbability": 0.5845551080219559, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -0.3003684655887583, "change": -0.3003684655887583, "allowance": 0.000028988099357902366, "verdict": "violated", "expected": "violated"},
+      "identity": {"predictedChange": -0.30036749374512905, "residual": -9.718436292383004e-7, "allowance": 0.00004831349892983728, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.699632506254871, "exactCoupledReturn": 0.6996315731056355, "freeReturn": 0.5, "recordErrorBound": 0.000009662599785967456, "pulses": 1536, "netWork": -9.718436251304752e-7},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 6.356026815979021e-15}
+    },
+    {
+      "id": "double_to_vacancy:source:F=+6",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "source",
+      "incomingFluxThirds": 6,
+      "movedFluxThirds": 9,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "-45", "denominator": "18", "value": -2.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -2.5,
+      "d": -2,
+      "gapSquared": "29/4",
+      "gap": 2.692582403567252,
+      "compilerBound": 0.000026554877257099293,
+      "probabilityAllowance": 0.000053109954514198587,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": -0.007669903939428206}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.8990117972274875,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.8990117972274875, "conditionalProbability": 0.899011797227482, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.1009882027725186,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.1009882027725186, "conditionalProbability": 0.100988202772518, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.24752815636379882,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.24752815636379882, "conditionalProbability": 0.24752815636379735, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.7524718436362073,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.7524718436362073, "conditionalProbability": 0.7524718436362028, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.6644614053333799,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.6644614053333799, "conditionalProbability": 0.6644614053333759, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.3355385946666261,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.3355385946666261, "conditionalProbability": 0.3355385946666241, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -0.2019777422499449, "change": -0.2019777422499449, "allowance": 0.00007966493177129788, "verdict": "violated", "expected": "violated"},
+      "identity": {"predictedChange": -0.20197640554502505, "residual": -0.000001336704919863152, "allowance": 0.00018588484079969504, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.8990117972274875, "exactCoupledReturn": 0.8990109627003892, "freeReturn": 0.5, "recordErrorBound": 0.000026554877257099293, "pulses": 1536, "netWork": -0.0000013367049152002153},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 8.659739592076221e-15}
+    },
+    {
+      "id": "double_to_vacancy:null:F=-3",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "uncoupled_null",
+      "incomingFluxThirds": -3,
+      "movedFluxThirds": 0,
+      "coupling": 0,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "9", "denominator": "18", "value": 0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": 0,
+      "gDelta": 0,
+      "d": 0,
+      "gapSquared": "1",
+      "gap": 1,
+      "compilerBound": 6.169850868400143e-7,
+      "probabilityAllowance": 0.0000012341701736800286,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": 0}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4999999999999864,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.4999999999999864, "conditionalProbability": 0.5000000000000012, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.49999999999998396,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.49999999999998396, "conditionalProbability": 0.4999999999999988, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.49999999999996947,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.49999999999996947, "conditionalProbability": 0.4999999999999843, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5000000000000009,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5000000000000009, "conditionalProbability": 0.5000000000000158, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 5.551115123125783e-17,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 5.551115123125783e-17, "conditionalProbability": 5.551115123125948e-17, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.9999999999999704,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.9999999999999704, "conditionalProbability": 1, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0.5, "after": 0.49999999999996947, "change": -3.0531133177191805e-14, "allowance": 0.0000012341701736800286, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -3.0531133177191805e-14, "allowance": 0.0000012341701736800286, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.4999999999999864, "exactCoupledReturn": 0.5000000000000001, "freeReturn": 0.5, "recordErrorBound": 6.169850868400143e-7, "pulses": 1536, "netWork": -1.5703943875955695e-14},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 2.0539125955565396e-15}
+    },
+    {
+      "id": "double_to_vacancy:null:F=+3",
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "role": "uncoupled_null",
+      "incomingFluxThirds": 3,
+      "movedFluxThirds": 6,
+      "coupling": 0,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "-27", "denominator": "18", "value": -1.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": 0,
+      "gDelta": 0,
+      "d": 0,
+      "gapSquared": "1",
+      "gap": 1,
+      "compilerBound": 6.169850868400143e-7,
+      "probabilityAllowance": 0.0000012341701736800286,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": 0}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4999999999999864,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.4999999999999864, "conditionalProbability": 0.5000000000000012, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.49999999999998396,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.49999999999998396, "conditionalProbability": 0.4999999999999988, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.49999999999996947,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.49999999999996947, "conditionalProbability": 0.4999999999999843, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5000000000000009,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5000000000000009, "conditionalProbability": 0.5000000000000158, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 5.551115123125783e-17,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 5.551115123125783e-17, "conditionalProbability": 5.551115123125948e-17, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.9999999999999704,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.9999999999999704, "conditionalProbability": 1, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0.5, "after": 0.49999999999996947, "change": -3.0531133177191805e-14, "allowance": 0.0000012341701736800286, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -3.0531133177191805e-14, "allowance": 0.0000012341701736800286, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.4999999999999864, "exactCoupledReturn": 0.5000000000000001, "freeReturn": 0.5, "recordErrorBound": 6.169850868400143e-7, "pulses": 1536, "netWork": -1.5703943875955695e-14},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 2.0539125955565396e-15}
+    },
+    {
+      "id": "vacancy_to_double:reference",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "reference",
+      "incomingFluxThirds": 0,
+      "movedFluxThirds": -3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -0.5,
+      "d": 0,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 0.0000020839224037481674,
+      "probabilityAllowance": 0.000004168044807496334,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": -0.0015339807878856412}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.5262613963511512,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.5262613963511512, "conditionalProbability": 0.5262613963511791, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.473738603648796,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.473738603648796, "conditionalProbability": 0.47373860364882103, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.263130558831398,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.263130558831398, "conditionalProbability": 0.26313055883141195, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.7368694411685491,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.7368694411685491, "conditionalProbability": 0.7368694411685881, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.060451132520888656,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.060451132520888656, "conditionalProbability": 0.06045113252089185, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.9395488674790585,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.9395488674790585, "conditionalProbability": 0.9395488674791082, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -1.3934417758543205e-7, "change": -1.3934417758543205e-7, "allowance": 0.0000062520672112445016, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -1.3934417758543205e-7, "allowance": 0.0000062520672112445016, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.5262613963511512, "exactCoupledReturn": 0.5262612307199139, "freeReturn": 0.5, "recordErrorBound": 0.0000020839224037481674, "pulses": 1536, "netWork": -1.3934416437377806e-7},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 5.440092820663267e-15}
+    },
+    {
+      "id": "vacancy_to_double:rate:t=pi/4",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "rate_control",
+      "incomingFluxThirds": 0,
+      "movedFluxThirds": -3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 4, "value": 0.7853981633974483},
+      "steps": 512,
+      "delta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -0.5,
+      "d": 0,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 2.6019078245987275e-7,
+      "probabilityAllowance": 5.205815649197455e-7,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0007669903939428206}, {"setting": "flux", "theta": -0.0007669903939428206}, {"setting": "phase", "theta": 0.0007669903939428206}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.8554452058588858,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.8554452058588858, "conditionalProbability": 0.8554452058588712, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.14455479414113134,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.14455479414113134, "conditionalProbability": 0.14455479414112887, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4277225922997119,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.4277225922997119, "conditionalProbability": 0.42772259229970455, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5722774077003053,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5722774077003053, "conditionalProbability": 0.5722774077002956, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.15585659679710856,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.15585659679710856, "conditionalProbability": 0.1558565967971059, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.8441434032029087,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.8441434032029087, "conditionalProbability": 0.8441434032028943, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -1.0629731039824009e-8, "change": -1.0629731039824009e-8, "allowance": 7.808723473796183e-7, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -1.0629731039824009e-8, "allowance": 7.808723473796183e-7, "holds": true},
+      "runtimeResponse": {
+        "coupledReturn": 0.8554452058588858,
+        "exactCoupledReturn": 0.8554451920549353,
+        "freeReturn": 0.8535533905932737,
+        "recordErrorBound": 2.6019078245987275e-7,
+        "pulses": 1536,
+        "netWork": -1.0629735369693805e-8
+      },
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 4.218847493575595e-15}
+    },
+    {
+      "id": "vacancy_to_double:rate:t=pi",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "rate_control",
+      "incomingFluxThirds": 0,
+      "movedFluxThirds": -3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 1, "value": 3.141592653589793},
+      "steps": 512,
+      "delta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -0.5,
+      "d": 0,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 0.000016709783760069058,
+      "probabilityAllowance": 0.000033419767520138116,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0030679615757712823}, {"setting": "flux", "theta": -0.0030679615757712823}, {"setting": "phase", "theta": 0.0030679615757712823}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.2271875981422828,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.2271875981422828, "conditionalProbability": 0.227187598142277, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.7728124018577427,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.7728124018577427, "conditionalProbability": 0.7728124018577229, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.11359288981841992,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.11359288981841992, "conditionalProbability": 0.11359288981841702, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.8864071101816056,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.8864071101816056, "conditionalProbability": 0.8864071101815829, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.6620584419083037,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.6620584419083037, "conditionalProbability": 0.6620584419082868, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.3379415580917218,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.3379415580917218, "conditionalProbability": 0.3379415580917132, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -9.092527214760171e-7, "change": -9.092527214760171e-7, "allowance": 0.000050129651280207174, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -9.092527214760171e-7, "allowance": 0.000050129651280207174, "holds": true},
+      "runtimeResponse": {
+        "coupledReturn": 0.2271875981422828,
+        "exactCoupledReturn": 0.227187030474709,
+        "freeReturn": 3.749399456654644e-33,
+        "recordErrorBound": 0.000016709783760069058,
+        "pulses": 1536,
+        "netWork": -9.092527278320439e-7
+      },
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 4.9960036108132044e-15}
+    },
+    {
+      "id": "vacancy_to_double:rate:t=3pi/2",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "rate_control",
+      "incomingFluxThirds": 0,
+      "movedFluxThirds": -3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 3, "piDenominator": 2, "value": 4.71238898038469},
+      "steps": 512,
+      "delta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -0.5,
+      "d": 0,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 0.00005652543406369577,
+      "probabilityAllowance": 0.00011305106812739154,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0046019423636569235}, {"setting": "flux", "theta": -0.0046019423636569235}, {"setting": "phase", "theta": 0.0046019423636569235}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.811191753412979,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.811191753412979, "conditionalProbability": 0.8111917534130505, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.1888082465869329,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.1888082465869329, "conditionalProbability": 0.18880824658694956, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4055953768850765,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.4055953768850765, "conditionalProbability": 0.40559537688511227, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5944046231148354,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5944046231148354, "conditionalProbability": 0.5944046231148878, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.8797992361000713,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.8797992361000713, "conditionalProbability": 0.8797992361001489, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.12020076389984061,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.12020076389984061, "conditionalProbability": 0.12020076389985121, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -4.99821412980328e-7, "change": -4.99821412980328e-7, "allowance": 0.0001695766021910873, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -4.99821412980328e-7, "allowance": 0.0001695766021910873, "holds": true},
+      "runtimeResponse": {
+        "coupledReturn": 0.811191753412979,
+        "exactCoupledReturn": 0.8111926170023326,
+        "freeReturn": 0.4999999999999999,
+        "recordErrorBound": 0.00005652543406369577,
+        "pulses": 1536,
+        "netWork": -4.998213908868898e-7
+      },
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 1.099120794378905e-14}
+    },
+    {
+      "id": "vacancy_to_double:source:F=-6",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "source",
+      "incomingFluxThirds": -6,
+      "movedFluxThirds": -9,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "-45", "denominator": "18", "value": -2.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -2.5,
+      "d": -2,
+      "gapSquared": "29/4",
+      "gap": 2.692582403567252,
+      "compilerBound": 0.000026554877257099293,
+      "probabilityAllowance": 0.000053109954514198587,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": -0.007669903939428206}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.8990117972274875,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.8990117972274875, "conditionalProbability": 0.899011797227482, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.1009882027725186,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.1009882027725186, "conditionalProbability": 0.100988202772518, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.24752815636379882,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.24752815636379882, "conditionalProbability": 0.24752815636379735, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.7524718436362073,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.7524718436362073, "conditionalProbability": 0.7524718436362028, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.6644614053333799,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.6644614053333799, "conditionalProbability": 0.6644614053333759, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.3355385946666261,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.3355385946666261, "conditionalProbability": 0.3355385946666241, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -0.2019777422499449, "change": -0.2019777422499449, "allowance": 0.00007966493177129788, "verdict": "violated", "expected": "violated"},
+      "identity": {"predictedChange": -0.20197640554502505, "residual": -0.000001336704919863152, "allowance": 0.00018588484079969504, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.8990117972274875, "exactCoupledReturn": 0.8990109627003892, "freeReturn": 0.5, "recordErrorBound": 0.000026554877257099293, "pulses": 1536, "netWork": -0.0000013367049152002153},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 8.659739592076221e-15}
+    },
+    {
+      "id": "vacancy_to_double:source:F=-3",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "source",
+      "incomingFluxThirds": -3,
+      "movedFluxThirds": -6,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "-27", "denominator": "18", "value": -1.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": -1.5,
+      "d": -1,
+      "gapSquared": "13/4",
+      "gap": 1.8027756377319946,
+      "compilerBound": 0.000009662599785967456,
+      "probabilityAllowance": 0.00001932539957193491,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": -0.0046019423636569235}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.699632506254871,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.699632506254871, "conditionalProbability": 0.6996325062548596, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.3003674937451452,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.3003674937451452, "conditionalProbability": 0.3003674937451403, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.04944778753867718,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.04944778753867718, "conditionalProbability": 0.049447787538676374, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.950552212461339,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.950552212461339, "conditionalProbability": 0.9505522124613236, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4154448919780509,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.4154448919780509, "conditionalProbability": 0.4154448919780442, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5845551080219653,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5845551080219653, "conditionalProbability": 0.5845551080219559, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": -0.3003684655887583, "change": -0.3003684655887583, "allowance": 0.000028988099357902366, "verdict": "violated", "expected": "violated"},
+      "identity": {"predictedChange": -0.30036749374512905, "residual": -9.718436292383004e-7, "allowance": 0.00004831349892983728, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.699632506254871, "exactCoupledReturn": 0.6996315731056355, "freeReturn": 0.5, "recordErrorBound": 0.000009662599785967456, "pulses": 1536, "netWork": -9.718436251304752e-7},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 6.356026815979021e-15}
+    },
+    {
+      "id": "vacancy_to_double:source:F=+3",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "source",
+      "incomingFluxThirds": 3,
+      "movedFluxThirds": 0,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "9", "denominator": "18", "value": 0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": 0.5,
+      "d": 1,
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "compilerBound": 0.0000020839224037481674,
+      "probabilityAllowance": 0.000004168044807496334,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": 0.0015339807878856412}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.5262613963511399,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.5262613963511399, "conditionalProbability": 0.5262613963511741, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.47373860364879516,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.47373860364879516, "conditionalProbability": 0.4737386036488259, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.7368694411685229,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.7368694411685229, "conditionalProbability": 0.7368694411685708, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.2631305588314121,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.2631305588314121, "conditionalProbability": 0.2631305588314292, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.060451132520874584,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.060451132520874584, "conditionalProbability": 0.06045113252087851, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.9395488674790605,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.9395488674790605, "conditionalProbability": 0.9395488674791216, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": 0.473738742992953, "change": 0.473738742992953, "allowance": 0.0000062520672112445016, "verdict": "violated", "expected": "violated"},
+      "identity": {"predictedChange": 0.4737386036488601, "residual": 1.3934409287541527e-7, "allowance": 0.0000062520672112445016, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.5262613963511399, "exactCoupledReturn": 0.5262612307199139, "freeReturn": 0.5, "recordErrorBound": 0.0000020839224037481674, "pulses": 1536, "netWork": 1.3934414161420605e-7},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 6.106226635438361e-15}
+    },
+    {
+      "id": "vacancy_to_double:source:F=+6",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "source",
+      "incomingFluxThirds": 6,
+      "movedFluxThirds": 3,
+      "coupling": 1,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "27", "denominator": "18", "value": 1.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": -0.5,
+      "gDelta": 1.5,
+      "d": 2,
+      "gapSquared": "13/4",
+      "gap": 1.8027756377319946,
+      "compilerBound": 0.000009662599785967456,
+      "probabilityAllowance": 0.00001932539957193491,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": 0.0046019423636569235}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.6996325062548444,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.6996325062548444, "conditionalProbability": 0.699632506254853, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.3003674937451434,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.3003674937451434, "conditionalProbability": 0.30036749374514704, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.9505522124613219,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.9505522124613219, "conditionalProbability": 0.9505522124613336, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.049447787538665855,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.049447787538665855, "conditionalProbability": 0.04944778753866646, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.41544489197802537,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.41544489197802537, "conditionalProbability": 0.4154448919780304, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5845551080219624,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5845551080219624, "conditionalProbability": 0.5845551080219695, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0, "after": 0.6007359593338997, "change": 0.6007359593338997, "allowance": 0.000028988099357902366, "verdict": "violated", "expected": "violated"},
+      "identity": {"predictedChange": 0.6007349874903112, "residual": 9.718435884931154e-7, "allowance": 0.00004831349892983728, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.6996325062548444, "exactCoupledReturn": 0.6996315731056355, "freeReturn": 0.5, "recordErrorBound": 0.000009662599785967456, "pulses": 1536, "netWork": 9.71843603814193e-7},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 7.216449660063518e-15}
+    },
+    {
+      "id": "vacancy_to_double:null:F=-3",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "uncoupled_null",
+      "incomingFluxThirds": -3,
+      "movedFluxThirds": -6,
+      "coupling": 0,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "-27", "denominator": "18", "value": -1.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": 0,
+      "gDelta": 0,
+      "d": 0,
+      "gapSquared": "1",
+      "gap": 1,
+      "compilerBound": 6.169850868400143e-7,
+      "probabilityAllowance": 0.0000012341701736800286,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": 0}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4999999999999864,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.4999999999999864, "conditionalProbability": 0.5000000000000012, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.49999999999998396,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.49999999999998396, "conditionalProbability": 0.4999999999999988, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.49999999999996947,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.49999999999996947, "conditionalProbability": 0.4999999999999843, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5000000000000009,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5000000000000009, "conditionalProbability": 0.5000000000000158, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 5.551115123125783e-17,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 5.551115123125783e-17, "conditionalProbability": 5.551115123125948e-17, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.9999999999999704,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.9999999999999704, "conditionalProbability": 1, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0.5, "after": 0.49999999999996947, "change": -3.0531133177191805e-14, "allowance": 0.0000012341701736800286, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -3.0531133177191805e-14, "allowance": 0.0000012341701736800286, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.4999999999999864, "exactCoupledReturn": 0.5000000000000001, "freeReturn": 0.5, "recordErrorBound": 6.169850868400143e-7, "pulses": 1536, "netWork": -1.5703943875955695e-14},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 2.0539125955565396e-15}
+    },
+    {
+      "id": "vacancy_to_double:null:F=+3",
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "role": "uncoupled_null",
+      "incomingFluxThirds": 3,
+      "movedFluxThirds": 0,
+      "coupling": 0,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "steps": 512,
+      "delta": {"numerator": "9", "denominator": "18", "value": 0.5},
+      "referenceDelta": {"numerator": "-9", "denominator": "18", "value": -0.5},
+      "lambdaR": 0,
+      "gDelta": 0,
+      "d": 0,
+      "gapSquared": "1",
+      "gap": 1,
+      "compilerBound": 6.169850868400143e-7,
+      "probabilityAllowance": 0.0000012341701736800286,
+      "controller": {"pulses": 1536, "step": [{"setting": "phase", "theta": 0.0015339807878856412}, {"setting": "flux", "theta": 0}, {"setting": "phase", "theta": 0.0015339807878856412}]},
+      "initial": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 1, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 1, "conditionalProbability": 1, "reason": null}]},
+              {"outcome": 1, "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0, "conditionalProbability": 0, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {"outcome": 0, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": 1, "probability": 0.5, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5, "conditionalProbability": 0.5, "reason": null}]},
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "cohorts": [
+          {
+            "reader": "flux",
+            "setting": "flux",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.4999999999999864,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 0, "probability": 0.4999999999999864, "conditionalProbability": 0.5000000000000012, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.49999999999998396,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": 1, "probability": 0.49999999999998396, "conditionalProbability": 0.4999999999999988, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "flux", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase",
+            "setting": "phase",
+            "analysisCommands": [],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 0.49999999999996947,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 0.49999999999996947, "conditionalProbability": 0.4999999999999843, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.5000000000000009,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.5000000000000009, "conditionalProbability": 0.5000000000000158, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          },
+          {
+            "reader": "phase_y",
+            "setting": "phase",
+            "analysisCommands": [{"setting": "flux", "theta": -1.5707963267948966}],
+            "branches": [
+              {
+                "outcome": 0,
+                "probability": 5.551115123125783e-17,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 0, "probability": 5.551115123125783e-17, "conditionalProbability": 5.551115123125948e-17, "reason": null}]
+              },
+              {
+                "outcome": 1,
+                "probability": 0.9999999999999704,
+                "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": 1, "probability": 0.9999999999999704, "conditionalProbability": 1, "reason": null}]
+              },
+              {"outcome": "refused", "probability": 0, "journal": [{"sequence": 0, "operation": "read", "setting": "phase", "outcome": "refused", "probability": 0, "conditionalProbability": 0, "reason": null}]}
+            ]
+          }
+        ]
+      },
+      "witness": {"before": 0.5, "after": 0.49999999999996947, "change": -3.0531133177191805e-14, "allowance": 0.0000012341701736800286, "verdict": "conserved", "expected": "conserved"},
+      "identity": {"predictedChange": 0, "residual": -3.0531133177191805e-14, "allowance": 0.0000012341701736800286, "holds": true},
+      "runtimeResponse": {"coupledReturn": 0.4999999999999864, "exactCoupledReturn": 0.5000000000000001, "freeReturn": 0.5, "recordErrorBound": 6.169850868400143e-7, "pulses": 1536, "netWork": -1.5703943875955695e-14},
+      "kernelSequence": {"commands": 1536, "maximumProbabilityDifference": 2.0539125955565396e-15}
+    }
+  ],
+  "rateControls": [
+    {
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "panel": "double_to_vacancy:rate:t=pi/4",
+      "reference": "double_to_vacancy:reference",
+      "rateFactor": "1/2",
+      "witness": {"change": -1.0629731039824009e-8, "allowance": 7.808723473796183e-7, "verdict": "conserved"},
+      "detections": [
+        {"reader": "flux", "referenceProbability": 0.5262613963511512, "controlProbability": 0.8554452058588858, "change": 0.3291838095077346, "allowance": 0.00000468862637241608, "detected": true},
+        {"reader": "phase", "referenceProbability": 0.263130558831398, "controlProbability": 0.4277225922997119, "change": 0.16459203346831386, "allowance": 0.00000468862637241608, "detected": true},
+        {"reader": "phase_y", "referenceProbability": 0.060451132520888656, "controlProbability": 0.15585659679710856, "change": 0.0954054642762199, "allowance": 0.00000468862637241608, "detected": true}
+      ]
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "panel": "double_to_vacancy:rate:t=pi",
+      "reference": "double_to_vacancy:reference",
+      "rateFactor": "2",
+      "witness": {"change": -9.092527214760171e-7, "allowance": 0.000050129651280207174, "verdict": "conserved"},
+      "detections": [
+        {"reader": "flux", "referenceProbability": 0.5262613963511512, "controlProbability": 0.2271875981422828, "change": -0.2990737982088684, "allowance": 0.00003758781232763445, "detected": true},
+        {"reader": "phase", "referenceProbability": 0.263130558831398, "controlProbability": 0.11359288981841992, "change": -0.1495376690129781, "allowance": 0.00003758781232763445, "detected": true},
+        {"reader": "phase_y", "referenceProbability": 0.060451132520888656, "controlProbability": 0.6620584419083037, "change": 0.601607309387415, "allowance": 0.00003758781232763445, "detected": true}
+      ]
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "panel": "double_to_vacancy:rate:t=3pi/2",
+      "reference": "double_to_vacancy:reference",
+      "rateFactor": "3",
+      "witness": {"change": -4.99821412980328e-7, "allowance": 0.0001695766021910873, "verdict": "conserved"},
+      "detections": [
+        {"reader": "flux", "referenceProbability": 0.5262613963511512, "controlProbability": 0.811191753412979, "change": 0.2849303570618278, "allowance": 0.00011721911293488787, "detected": true},
+        {"reader": "phase", "referenceProbability": 0.263130558831398, "controlProbability": 0.4055953768850765, "change": 0.1424648180536785, "allowance": 0.00011721911293488787, "detected": true},
+        {"reader": "phase_y", "referenceProbability": 0.060451132520888656, "controlProbability": 0.8797992361000713, "change": 0.8193481035791826, "allowance": 0.00011721911293488787, "detected": true}
+      ]
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "panel": "vacancy_to_double:rate:t=pi/4",
+      "reference": "vacancy_to_double:reference",
+      "rateFactor": "1/2",
+      "witness": {"change": -1.0629731039824009e-8, "allowance": 7.808723473796183e-7, "verdict": "conserved"},
+      "detections": [
+        {"reader": "flux", "referenceProbability": 0.5262613963511512, "controlProbability": 0.8554452058588858, "change": 0.3291838095077346, "allowance": 0.00000468862637241608, "detected": true},
+        {"reader": "phase", "referenceProbability": 0.263130558831398, "controlProbability": 0.4277225922997119, "change": 0.16459203346831386, "allowance": 0.00000468862637241608, "detected": true},
+        {"reader": "phase_y", "referenceProbability": 0.060451132520888656, "controlProbability": 0.15585659679710856, "change": 0.0954054642762199, "allowance": 0.00000468862637241608, "detected": true}
+      ]
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "panel": "vacancy_to_double:rate:t=pi",
+      "reference": "vacancy_to_double:reference",
+      "rateFactor": "2",
+      "witness": {"change": -9.092527214760171e-7, "allowance": 0.000050129651280207174, "verdict": "conserved"},
+      "detections": [
+        {"reader": "flux", "referenceProbability": 0.5262613963511512, "controlProbability": 0.2271875981422828, "change": -0.2990737982088684, "allowance": 0.00003758781232763445, "detected": true},
+        {"reader": "phase", "referenceProbability": 0.263130558831398, "controlProbability": 0.11359288981841992, "change": -0.1495376690129781, "allowance": 0.00003758781232763445, "detected": true},
+        {"reader": "phase_y", "referenceProbability": 0.060451132520888656, "controlProbability": 0.6620584419083037, "change": 0.601607309387415, "allowance": 0.00003758781232763445, "detected": true}
+      ]
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "panel": "vacancy_to_double:rate:t=3pi/2",
+      "reference": "vacancy_to_double:reference",
+      "rateFactor": "3",
+      "witness": {"change": -4.99821412980328e-7, "allowance": 0.0001695766021910873, "verdict": "conserved"},
+      "detections": [
+        {"reader": "flux", "referenceProbability": 0.5262613963511512, "controlProbability": 0.811191753412979, "change": 0.2849303570618278, "allowance": 0.00011721911293488787, "detected": true},
+        {"reader": "phase", "referenceProbability": 0.263130558831398, "controlProbability": 0.4055953768850765, "change": 0.1424648180536785, "allowance": 0.00011721911293488787, "detected": true},
+        {"reader": "phase_y", "referenceProbability": 0.060451132520888656, "controlProbability": 0.8797992361000713, "change": 0.8193481035791826, "allowance": 0.00011721911293488787, "detected": true}
+      ]
+    }
+  ],
+  "equalGap": [
+    {
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "panels": ["double_to_vacancy:reference", "double_to_vacancy:source:F=-3"],
+      "roles": ["reference", "source"],
+      "incomingFluxThirds": [0, -3],
+      "gDelta": [-0.5, 0.5],
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "readers": [
+        {"reader": "flux", "probabilities": [0.5262613963511512, 0.5262613963511399], "difference": -1.1324274851176597e-14, "allowance": 0.000008336089614992669, "distinguishes": false},
+        {"reader": "phase", "probabilities": [0.263130558831398, 0.7368694411685229], "difference": 0.4737388823371249, "allowance": 0.000008336089614992669, "distinguishes": true},
+        {"reader": "phase_y", "probabilities": [0.060451132520888656, 0.060451132520874584], "difference": -1.4072076837123859e-14, "allowance": 0.000008336089614992669, "distinguishes": false}
+      ],
+      "witness": {
+        "changes": [-1.3934417758543205e-7, 0.473738742992953],
+        "allowances": [0.0000062520672112445016, 0.0000062520672112445016],
+        "verdicts": ["conserved", "violated"],
+        "difference": 0.4737388823371306,
+        "allowance": 0.000012504134422489003,
+        "distinguishes": true
+      }
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "readingOwner": 1,
+      "panels": ["double_to_vacancy:source:F=-6", "double_to_vacancy:source:F=+3"],
+      "roles": ["source", "source"],
+      "incomingFluxThirds": [-6, 3],
+      "gDelta": [1.5, -1.5],
+      "gapSquared": "13/4",
+      "gap": 1.8027756377319946,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "readers": [
+        {"reader": "flux", "probabilities": [0.6996325062548444, 0.699632506254871], "difference": 2.653433028854124e-14, "allowance": 0.00003865079914386982, "distinguishes": false},
+        {"reader": "phase", "probabilities": [0.9505522124613219, 0.04944778753867718], "difference": -0.9011044249226448, "allowance": 0.00003865079914386982, "distinguishes": true},
+        {"reader": "phase_y", "probabilities": [0.41544489197802537, 0.4154448919780509], "difference": 2.55351295663786e-14, "allowance": 0.00003865079914386982, "distinguishes": false}
+      ],
+      "witness": {
+        "changes": [0.6007359593338997, -0.3003684655887583],
+        "allowances": [0.000028988099357902366, 0.000028988099357902366],
+        "verdicts": ["violated", "violated"],
+        "difference": -0.901104424922658,
+        "allowance": 0.00005797619871580473,
+        "distinguishes": true
+      }
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "panels": ["vacancy_to_double:reference", "vacancy_to_double:source:F=+3"],
+      "roles": ["reference", "source"],
+      "incomingFluxThirds": [0, 3],
+      "gDelta": [-0.5, 0.5],
+      "gapSquared": "5/4",
+      "gap": 1.118033988749895,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "readers": [
+        {"reader": "flux", "probabilities": [0.5262613963511512, 0.5262613963511399], "difference": -1.1324274851176597e-14, "allowance": 0.000008336089614992669, "distinguishes": false},
+        {"reader": "phase", "probabilities": [0.263130558831398, 0.7368694411685229], "difference": 0.4737388823371249, "allowance": 0.000008336089614992669, "distinguishes": true},
+        {"reader": "phase_y", "probabilities": [0.060451132520888656, 0.060451132520874584], "difference": -1.4072076837123859e-14, "allowance": 0.000008336089614992669, "distinguishes": false}
+      ],
+      "witness": {
+        "changes": [-1.3934417758543205e-7, 0.473738742992953],
+        "allowances": [0.0000062520672112445016, 0.0000062520672112445016],
+        "verdicts": ["conserved", "violated"],
+        "difference": 0.4737388823371306,
+        "allowance": 0.000012504134422489003,
+        "distinguishes": true
+      }
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "readingOwner": 66,
+      "panels": ["vacancy_to_double:source:F=-3", "vacancy_to_double:source:F=+6"],
+      "roles": ["source", "source"],
+      "incomingFluxThirds": [-3, 6],
+      "gDelta": [-1.5, 1.5],
+      "gapSquared": "13/4",
+      "gap": 1.8027756377319946,
+      "exposure": {"piNumerator": 1, "piDenominator": 2, "value": 1.5707963267948966},
+      "readers": [
+        {"reader": "flux", "probabilities": [0.699632506254871, 0.6996325062548444], "difference": -2.653433028854124e-14, "allowance": 0.00003865079914386982, "distinguishes": false},
+        {"reader": "phase", "probabilities": [0.04944778753867718, 0.9505522124613219], "difference": 0.9011044249226448, "allowance": 0.00003865079914386982, "distinguishes": true},
+        {"reader": "phase_y", "probabilities": [0.4154448919780509, 0.41544489197802537], "difference": -2.55351295663786e-14, "allowance": 0.00003865079914386982, "distinguishes": false}
+      ],
+      "witness": {
+        "changes": [-0.3003684655887583, 0.6007359593338997],
+        "allowances": [0.000028988099357902366, 0.000028988099357902366],
+        "verdicts": ["violated", "violated"],
+        "difference": 0.901104424922658,
+        "allowance": 0.00005797619871580473,
+        "distinguishes": true
+      }
+    }
+  ],
+  "otherEnd": [
+    {"panels": ["double_to_vacancy:reference", "vacancy_to_double:reference"], "readingOwners": [1, 66], "incomingFluxThirds": [0, 0], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0},
+    {"panels": ["double_to_vacancy:rate:t=pi/4", "vacancy_to_double:rate:t=pi/4"], "readingOwners": [1, 66], "incomingFluxThirds": [0, 0], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0},
+    {"panels": ["double_to_vacancy:rate:t=pi", "vacancy_to_double:rate:t=pi"], "readingOwners": [1, 66], "incomingFluxThirds": [0, 0], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0},
+    {"panels": ["double_to_vacancy:rate:t=3pi/2", "vacancy_to_double:rate:t=3pi/2"], "readingOwners": [1, 66], "incomingFluxThirds": [0, 0], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0},
+    {"panels": ["double_to_vacancy:source:F=-6", "vacancy_to_double:source:F=+6"], "readingOwners": [1, 66], "incomingFluxThirds": [-6, 6], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0},
+    {"panels": ["double_to_vacancy:source:F=-3", "vacancy_to_double:source:F=+3"], "readingOwners": [1, 66], "incomingFluxThirds": [-3, 3], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0},
+    {"panels": ["double_to_vacancy:source:F=+3", "vacancy_to_double:source:F=-3"], "readingOwners": [1, 66], "incomingFluxThirds": [3, -3], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0},
+    {"panels": ["double_to_vacancy:source:F=+6", "vacancy_to_double:source:F=-6"], "readingOwners": [1, 66], "incomingFluxThirds": [6, -6], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0},
+    {"panels": ["double_to_vacancy:null:F=-3", "vacancy_to_double:null:F=+3"], "readingOwners": [1, 66], "incomingFluxThirds": [-3, 3], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0},
+    {"panels": ["double_to_vacancy:null:F=+3", "vacancy_to_double:null:F=-3"], "readingOwners": [1, 66], "incomingFluxThirds": [3, -3], "probabilitiesCompared": 15, "maximumProbabilityDifference": 0}
+  ],
+  "expectations": [
+    {"name": "The witness is conserved on the reference, supplied-rate and uncoupled panels.", "cases": 12, "met": 12},
+    {"name": "The witness is violated on the source panels.", "cases": 8, "met": 8},
+    {"name": "The witness change equals d (p_P(0) − p_P(t)) within the compiler drift of Tr[ρ H_F].", "cases": 20, "met": 20},
+    {"name": "Every supplied-rate control moves the flux and phase probabilities beyond their allowances.", "cases": 12, "met": 12},
+    {"name": "Each orientation has an equal-gap pair of the reference and a source, separated by the witness.", "cases": 2, "met": 2},
+    {"name": "The two ends of the birth record equal probabilities at negated link values.", "cases": 10, "met": 10}
+  ],
+  "summary": {
+    "panels": 20,
+    "initialCohorts": 40,
+    "initialBranches": 120,
+    "terminalCohorts": 60,
+    "terminalBranches": 180,
+    "controllerPulses": 30720,
+    "analyzerPulses": 20,
+    "conserved": 12,
+    "violated": 8,
+    "rateControlComparisons": 18,
+    "rateControlDetections": 18,
+    "equalGapPairs": 4,
+    "otherEndPairs": 10,
+    "otherEndMaximumProbabilityDifference": 0,
+    "kernelSequenceMaximumProbabilityDifference": 1.099120794378905e-14,
+    "controllerNetWorkMaximumDifference": 4.873879078104437e-14,
+    "expectations": 6,
+    "expectationsMet": 6
+  },
+  "scope": [
+    "The Strang circuit, its phase dial, the common booked exposure and the field coupling g are declared controls of the instrument.",
+    "The allowances bound the compiler approximation and the numerical tolerance of the runtime. They are no sampling errors.",
+    "The numerical tolerance is the declared tolerance of the runtime. It is no proved rounding bound.",
+    "The booked exposure is not calibrated as proper time.",
+    "The result separates a source-dependent change of the generator, a detuning, from a rate change of this reference clock. It identifies no gravitational time dilation.",
+    "A zero witness change is necessary for a pure rate change. It is not sufficient."
+  ]
+}

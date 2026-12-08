@@ -112,6 +112,15 @@ run('OpenWave continuation: independent exact algebra and every retained branch'
   {skip:has(python,'-c','import sympy')?null:'SymPy is not installed for '+python});
 node('OpenWave calibration: frozen signed-gain predictions and complete held-out controls',
   'science/unified_instrument/openwave_followon/calibration_experiment.mjs','--verify');
+node('Reference clock: the two-query witness on one strict pair and every altered record',
+  'science/reference_clock/clock_invariant.mjs','--verify');
+run('Reference clock: independent exact reconstruction',python,['science/reference_clock/reconstruct.py'],
+  {skip:has(python,'-c','import mpmath')?null:'mpmath is not installed for '+python});
+node('Agreement energy: complete record laws at three agreement energies and every altered record',
+  'science/agreement_energy/agreement_energy.mjs','--verify');
+run('Agreement energy: exact reconstruction of every terminal branch',python,
+  ['science/agreement_energy/reconstruct.py','--check'],
+  {skip:has(python,'-c','import mpmath, sympy')?null:'mpmath and SymPy are not installed for '+python});
 run('Level 202 catalogue wiring against the native subdivision',python,['tools/verify-level202-wiring.py'],{skip:has(python,'-c','import numpy')?null:'NumPy is not installed for '+python});
 {
   const research=root+'/../reverse-engineering-reality';

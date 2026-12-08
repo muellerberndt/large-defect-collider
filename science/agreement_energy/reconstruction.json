@@ -1,0 +1,892 @@
+{
+ "schema": "ldc.agreement-energy.reconstruction.v1",
+ "passed": true,
+ "checkerSha256": "af57d1e0d1a5adb4001e84bf992942a4941e5c2c8212eeeb5687706e5cc85f44",
+ "resultsSha256": "fe1d92def78ce078a184dfc020d5e6edd6083be2273b0e33896b387905ac92fe",
+ "sympyVersion": "1.14.0",
+ "inputsChecked": 23,
+ "protocolRestated": true,
+ "symbolic": {
+  "symbols": "chi and the three booked exposures are real symbols. Each of the six phase angles a_k of the tapes enters through the unit complex number z_k = exp(-i a_k). z_k is a symbol and its conjugate is 1/z_k, so the statements hold for all real angles.",
+  "identities": {
+   "P and E are projectors": true,
+   "the exchange is X = I - 2E": true,
+   "phases about one projector compose": true,
+   "a phase is unitary": true,
+   "a phase with a unit z and conjugate 1/z is unitary": true,
+   "a phase is exp(-i theta q)": true,
+   "a read is complete": true,
+   "an exposure is unitary and diagonal": true,
+   "exposures add": true,
+   "the mixing is its own inverse and leaves the sectors": true
+  },
+  "inductionStep": {
+   "sectorPreservingOperatorCommutesWithExposure": true,
+   "blockDiagonalFormIsKept": true,
+   "blockBetween00And01KeepsTheFactor": true,
+   "blockBetween00And11KeepsNoFactor": true,
+   "scope": "arbitrary 2 x 2 blocks rho_w and K_w in each of the four word sectors, symbolic chi and exposure"
+  },
+  "sectorMultipliers": {
+   "tapes": 5,
+   "branches": 99,
+   "multipliersInsideASector": 396,
+   "multipliersBetweenTwoWordsOfEqualAgreement": 396,
+   "allOfThemEqualOne": true,
+   "multipliersBetweenWordsOfDifferentAgreement": 792,
+   "allOfThemEqualExpOfMinusOrPlusIChiT": true,
+   "codeOperatorsFreeOfChiAndExposures": true
+  },
+  "statement": "For every terminal branch of the five tapes the block of the density between the words w and v is W[w] conj(W[v]) K rho_wv K*. For two words of equal agreement, and so inside the sector of one word, the multiplier is exactly 1, and K holds neither chi nor an exposure. Every branch probability and every branch density of a recorded word is therefore the same for all real chi, for every density that is block diagonal in the word and every finite reference.",
+  "completeMatrices": [
+   {
+    "tape": "tree",
+    "preparation": "strict",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "phases",
+    "preparation": "strict",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "swap",
+    "preparation": "strict",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "refusal",
+    "preparation": "strict",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "adaptive_exposure",
+    "preparation": "strict",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "tree",
+    "preparation": "flux0",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "phases",
+    "preparation": "flux0",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "swap",
+    "preparation": "flux0",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "refusal",
+    "preparation": "flux0",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "adaptive_exposure",
+    "preparation": "flux0",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "tree",
+    "preparation": "bell",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 16,
+    "branches": 27,
+    "entriesCompared": 6912,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "phases",
+    "preparation": "bell",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 16,
+    "branches": 27,
+    "entriesCompared": 6912,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "swap",
+    "preparation": "bell",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 16,
+    "branches": 9,
+    "entriesCompared": 2304,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "refusal",
+    "preparation": "bell",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 16,
+    "branches": 27,
+    "entriesCompared": 6912,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "adaptive_exposure",
+    "preparation": "bell",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded",
+    "dimension": 16,
+    "branches": 9,
+    "entriesCompared": 2304,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "tree",
+    "preparation": "strict",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "phases",
+    "preparation": "strict",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "swap",
+    "preparation": "strict",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "refusal",
+    "preparation": "strict",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "adaptive_exposure",
+    "preparation": "strict",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "tree",
+    "preparation": "bell",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 16,
+    "branches": 27,
+    "entriesCompared": 6912,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "phases",
+    "preparation": "bell",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 16,
+    "branches": 27,
+    "entriesCompared": 6912,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "swap",
+    "preparation": "bell",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 16,
+    "branches": 9,
+    "entriesCompared": 2304,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "refusal",
+    "preparation": "bell",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 16,
+    "branches": 27,
+    "entriesCompared": 6912,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "adaptive_exposure",
+    "preparation": "bell",
+    "word": "(|00> + |01>)/sqrt(2)",
+    "kind": "coherent, different agreement",
+    "dimension": 16,
+    "branches": 9,
+    "entriesCompared": 2304,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": false
+   },
+   {
+    "tape": "tree",
+    "preparation": "strict",
+    "word": "(|00> + |11>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "phases",
+    "preparation": "strict",
+    "word": "(|00> + |11>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "swap",
+    "preparation": "strict",
+    "word": "(|00> + |11>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "refusal",
+    "preparation": "strict",
+    "word": "(|00> + |11>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "adaptive_exposure",
+    "preparation": "strict",
+    "word": "(|00> + |11>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "tree",
+    "preparation": "strict",
+    "word": "(|01> + |10>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "phases",
+    "preparation": "strict",
+    "word": "(|01> + |10>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "swap",
+    "preparation": "strict",
+    "word": "(|01> + |10>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "refusal",
+    "preparation": "strict",
+    "word": "(|01> + |10>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "adaptive_exposure",
+    "preparation": "strict",
+    "word": "(|01> + |10>)/sqrt(2)",
+    "kind": "coherent, equal agreement",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "tree",
+    "preparation": "matched",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded, pair preparation matched to the signs",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "phases",
+    "preparation": "matched",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded, pair preparation matched to the signs",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "swap",
+    "preparation": "matched",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded, pair preparation matched to the signs",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "refusal",
+    "preparation": "matched",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded, pair preparation matched to the signs",
+    "dimension": 8,
+    "branches": 27,
+    "entriesCompared": 1728,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   },
+   {
+    "tape": "adaptive_exposure",
+    "preparation": "matched",
+    "word": "recorded word with symbolic weights",
+    "kind": "recorded, pair preparation matched to the signs",
+    "dimension": 8,
+    "branches": 9,
+    "entriesCompared": 576,
+    "equalsFactoredForm": true,
+    "freeOfChiAndExposures": true
+   }
+  ],
+  "completeMatricesCoverage": {
+   "recorded": {
+    "classes": 15,
+    "branchDensities": 297,
+    "complexEntries": 38016,
+    "freeOfChiAndExposures": true
+   },
+   "coherentDifferentAgreement": {
+    "classes": 10,
+    "branchDensities": 198,
+    "complexEntries": 31680,
+    "freeOfChiAndExposures": false
+   },
+   "coherentEqualAgreement": {
+    "classes": 10,
+    "branchDensities": 198,
+    "complexEntries": 12672,
+    "freeOfChiAndExposures": true
+   },
+   "recordedMatchedPreparation": {
+    "classes": 5,
+    "branchDensities": 99,
+    "complexEntries": 6336,
+    "freeOfChiAndExposures": true
+   }
+  },
+  "completeMatricesStatement": "Every tape is also run on the complete density with explicit Kronecker products, with chi, the exposures and the units of the phase angles as symbols. For a recorded word with symbolic weights, on each of the three pair preparations, every entry of every terminal branch density is free of chi and of the exposures. The six ensembles of the panels are special cases of the symbolic weights, so this covers every panel. The same holds for the pair preparation of the matched control, which is the flux preparation in the words 00 and 11 and the strict preparation in the words 01 and 10. The same calculation keeps chi for the word (|00> + |01>)/sqrt(2) and is free of chi for the words (|00> + |11>)/sqrt(2) and (|01> + |10>)/sqrt(2). Each complete density equals the factored form."
+ },
+ "panels": {
+  "panels": 270,
+  "branches": 5346,
+  "branchesWithoutWeight": 4248,
+  "refusalBranches": 3618,
+  "probability": {
+   "comparisons": 5346,
+   "maximumDiscrepancy": 1.1102230246251565e-16
+  },
+  "uninterrupted": {
+   "comparisons": 5346,
+   "maximumDiscrepancy": 1.1102230246251565e-16
+  },
+  "words": {
+   "comparisons": 21384,
+   "maximumDiscrepancy": 1.1102230246251565e-16
+  },
+  "density": {
+   "comparisons": 171072,
+   "maximumDiscrepancy": 1.1102230246251565e-16
+  },
+  "journal": {
+   "comparisons": 24570,
+   "maximumDiscrepancy": 3.3306690738754696e-16
+  },
+  "carried": {
+   "comparisons": 10638,
+   "maximumDiscrepancy": 2.220446049250313e-16
+  }
+ },
+ "comparisonsAcrossChi": {
+  "families": 90,
+  "pairsOfPanels": 270,
+  "producerCounts": {
+   "probability": 5346,
+   "words": 21384,
+   "density": 1368576,
+   "journal": 35208
+  },
+  "producerTotal": 1430514,
+  "storedNumbersComparedHere": {
+   "probability": 5346,
+   "words": 21384,
+   "density": 171072,
+   "journal": 35208
+  },
+  "largestDifferenceAcrossChi": {
+   "probability": 0.0,
+   "words": 0.0,
+   "density": 0.0,
+   "journal": 0.0
+  }
+ },
+ "controls": {
+  "coherent": {
+   "formulas": {
+    "word density between 00 and 01 is exp(-i chi t)/2": true,
+    "its shift from chi = 0 has size |1 - exp(-i chi t)|/2": true,
+    "interferometric reader gives (1 +- cos(chi t))/2": true,
+    "quadrature reader gives (1 +- sin(chi t))/2": true,
+    "word populations do not move": true,
+    "word density between 00 and 11 stays 1/2": true
+   },
+   "comparisons": 888,
+   "maximumDiscrepancy": 7.771561172376096e-16,
+   "equalAgreementRows": 10,
+   "strictPreparation": [
+    {
+     "exposure": 0.37,
+     "chi": -1,
+     "coherence": [
+      0.46616367280301724,
+      0.180807715982481
+     ],
+     "shiftFromChiZero": 0.18394653352804122,
+     "interferometric": [
+      0.9661636728030172,
+      0.03383632719698276
+     ],
+     "quadrature": [
+      0.319192284017519,
+      0.680807715982481
+     ]
+    },
+    {
+     "exposure": 0.37,
+     "chi": 0,
+     "coherence": [
+      0.5,
+      -0.0
+     ],
+     "shiftFromChiZero": 0.0,
+     "interferometric": [
+      1.0,
+      0.0
+     ],
+     "quadrature": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "exposure": 0.37,
+     "chi": 1,
+     "coherence": [
+      0.46616367280301724,
+      -0.180807715982481
+     ],
+     "shiftFromChiZero": 0.18394653352804122,
+     "interferometric": [
+      0.9661636728030172,
+      0.03383632719698276
+     ],
+     "quadrature": [
+      0.680807715982481,
+      0.319192284017519
+     ]
+    },
+    {
+     "exposure": 1.1,
+     "chi": -1,
+     "coherence": [
+      0.22679806071278866,
+      0.4456036800307177
+     ],
+     "shiftFromChiZero": 0.5226872289306592,
+     "interferometric": [
+      0.7267980607127886,
+      0.27320193928721137
+     ],
+     "quadrature": [
+      0.05439631996928229,
+      0.9456036800307177
+     ]
+    },
+    {
+     "exposure": 1.1,
+     "chi": 0,
+     "coherence": [
+      0.5,
+      -0.0
+     ],
+     "shiftFromChiZero": 0.0,
+     "interferometric": [
+      1.0,
+      0.0
+     ],
+     "quadrature": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "exposure": 1.1,
+     "chi": 1,
+     "coherence": [
+      0.22679806071278866,
+      -0.4456036800307177
+     ],
+     "shiftFromChiZero": 0.5226872289306592,
+     "interferometric": [
+      0.7267980607127886,
+      0.27320193928721137
+     ],
+     "quadrature": [
+      0.9456036800307177,
+      0.05439631996928229
+     ]
+    },
+    {
+     "exposure": 3.141592653589793,
+     "chi": -1,
+     "coherence": [
+      -0.5,
+      6.123233995736766e-17
+     ],
+     "shiftFromChiZero": 1.0,
+     "interferometric": [
+      0.0,
+      1.0
+     ],
+     "quadrature": [
+      0.49999999999999994,
+      0.5000000000000001
+     ]
+    },
+    {
+     "exposure": 3.141592653589793,
+     "chi": 0,
+     "coherence": [
+      0.5,
+      -0.0
+     ],
+     "shiftFromChiZero": 0.0,
+     "interferometric": [
+      1.0,
+      0.0
+     ],
+     "quadrature": [
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "exposure": 3.141592653589793,
+     "chi": 1,
+     "coherence": [
+      -0.5,
+      -6.123233995736766e-17
+     ],
+     "shiftFromChiZero": 1.0,
+     "interferometric": [
+      0.0,
+      1.0
+     ],
+     "quadrature": [
+      0.5000000000000001,
+      0.49999999999999994
+     ]
+    }
+   ]
+  },
+  "energy": {
+   "rows": 12,
+   "cancellations": 8,
+   "symbolicIdentities": {
+    "an additive one-collar part cancels in W1 + W2": true,
+    "chi = (W1 + W2 - D0)/2 for every table": true,
+    "the additional ensemble contrast is chi/4 for every table": true,
+    "the ensemble contrast is (W1 + W2)/8 for every table": true
+   },
+   "additionalContrast": {
+    "-1": "-1/4",
+    "0": "0",
+    "1": "1/4"
+   },
+   "propagatedAllowance": "11/1600"
+  },
+  "mixing": {
+   "arms": 36,
+   "armsThatDependOnChi": [
+    {
+     "ensemble": "w00",
+     "mixing": "before",
+     "wordReader": "interferometric",
+     "law": [
+      "cos(chi*s2/2)**2",
+      "1/2 - cos(chi*s2)/2",
+      "0"
+     ],
+     "largestDifferenceAcrossChi": 0.27320193928721137
+    },
+    {
+     "ensemble": "w00",
+     "mixing": "before",
+     "wordReader": "quadrature",
+     "law": [
+      "sin(chi*s2)/2 + 1/2",
+      "1/2 - sin(chi*s2)/2",
+      "0"
+     ],
+     "largestDifferenceAcrossChi": 0.8912073600614354
+    },
+    {
+     "ensemble": "w00",
+     "mixing": "both",
+     "wordReader": "signs",
+     "law": [
+      "cos(chi*s2/2)**2",
+      "sin(chi*s2/2)**2",
+      "0",
+      "0"
+     ],
+     "largestDifferenceAcrossChi": 0.27320193928721137
+    },
+    {
+     "ensemble": "w00",
+     "mixing": "both",
+     "wordReader": "quadrature",
+     "law": [
+      "1/2 - sin(chi*s2)/2",
+      "sin(chi*s2)/2 + 1/2",
+      "0"
+     ],
+     "largestDifferenceAcrossChi": 0.8912073600614354
+    },
+    {
+     "ensemble": "p1",
+     "mixing": "before",
+     "wordReader": "interferometric",
+     "law": [
+      "cos(chi*s2)/8 + 1/4",
+      "1/4 - cos(chi*s2)/8",
+      "1/2"
+     ],
+     "largestDifferenceAcrossChi": 0.06830048482180284
+    },
+    {
+     "ensemble": "p1",
+     "mixing": "before",
+     "wordReader": "quadrature",
+     "law": [
+      "sin(chi*s2)/8 + 1/4",
+      "1/4 - sin(chi*s2)/8",
+      "1/2"
+     ],
+     "largestDifferenceAcrossChi": 0.22280184001535885
+    },
+    {
+     "ensemble": "p1",
+     "mixing": "both",
+     "wordReader": "signs",
+     "law": [
+      "cos(chi*s2)/8 + 1/4",
+      "1/4 - cos(chi*s2)/8",
+      "1/8",
+      "3/8"
+     ],
+     "largestDifferenceAcrossChi": 0.06830048482180284
+    },
+    {
+     "ensemble": "p1",
+     "mixing": "both",
+     "wordReader": "quadrature",
+     "law": [
+      "1/4 - sin(chi*s2)/8",
+      "sin(chi*s2)/8 + 1/4",
+      "1/2"
+     ],
+     "largestDifferenceAcrossChi": 0.22280184001535885
+    }
+   ],
+   "comparisons": 333,
+   "maximumDiscrepancy": 9.992007221626409e-16,
+   "exposureBeforeTheMixingLeavesNoTrace": true
+  },
+  "sensitivity": {
+   "rows": 20,
+   "rowsThatRespond": 10,
+   "firstTwoHitsAre(1 + cos(chi c t2))/4": true,
+   "comparisons": 64,
+   "maximumDiscrepancy": 2.220446049250313e-16
+  },
+  "matched": {
+   "rows": 10,
+   "outcomeLawDistanceBetweenEqualAndDifferentSigns": 0.5,
+   "comparisons": 2980,
+   "maximumDiscrepancy": 1.1102230246251565e-16
+  }
+ },
+ "alteredRecords": {
+  "specified": 17,
+  "rejected": 17,
+  "names": [
+   "a branch probability is moved by 1e-9",
+   "a density entry is moved by 1e-9",
+   "a conditional probability is changed",
+   "the reason of a refusal is dropped",
+   "a terminal branch is dropped",
+   "a branch without weight is given the weight 1e-9",
+   "a carried weight is changed",
+   "a stored difference across chi is changed",
+   "a comparison count is changed",
+   "a phase angle of a tape is changed",
+   "an ensemble weight is changed",
+   "an input digest is changed",
+   "the coherence of the coherent control changes its sign",
+   "a stroke estimate of the energy tables is changed",
+   "a reading of the mixing control is changed",
+   "a row of the sensitivity control is changed",
+   "a joint probability of the matched control is moved by 1e-9"
+  ]
+ },
+ "scope": "Exact symbolic algebra and an independent reconstruction of the stored record. It is no Lean proof and no measurement. The rounding control, the layout check, the backend check and the route comparison of the record are numerical checks of the runtime. They are not reconstructed here.",
+ "numeric": {
+  "tolerance": 1e-12,
+  "branchProbabilityComparisons": 5346,
+  "largestBranchProbabilityDiscrepancy": 1.1102230246251565e-16,
+  "comparisons": 242621,
+  "maximumDiscrepancy": 9.992007221626409e-16
+ }
+}
