@@ -14,7 +14,8 @@ export function screenSummary(scene,frame) {
   if(tags.some(t=>t.label==='A'))return layout+' A marks the prepared emitter. The active stations collect or forward the observations used to estimate its position.';
   if(frame?.events?.some(e=>e.service==='probe'))return layout+' The dashed lanes are the two available probe arms. An arrival at the detector supplies the recorded output.';
   if(frame?.events?.some(e=>e.service==='journal'))return layout+' A solid arrow shows a named report being copied across one gateway. Its direction points from the sending station to the receiving station.';
-  if(scene?.repairSurvey||scene?.kind==='services')return layout+' A bright seam means a double and a vacancy repaired into two singles. Dim end caps mean the observers compared their loads and retained them.';
+  if(scene?.serviceSequence)return layout+' Each stage shows one seam comparison. Two dots mark a double and a ring a vacancy. The seam colour gives the difference of the two recorded loads: green equal, amber one apart, red a double facing a vacancy, which a strict repair turns into two singles. A lime mark stays on a repaired seam and an amber bar on a seam whose mismatch remains. The services of one rank are unordered; the stages list them outward from the centre.';
+  if(scene?.repairSurvey||scene?.kind==='services')return layout+' A bright seam means a double and a vacancy repaired into two singles. Dim end caps mean the observers compared equal loads and amber ones loads one apart; both keep their loads.';
   if(scene?.kind==='origins'||scene?.wideJournal)return layout+' An origin lights when its initial-load report first reaches Observer 0.';
   return layout+' The four strokes around a cell identify the central observer in this cut.';
 }

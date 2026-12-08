@@ -192,7 +192,7 @@ function tagsAt(frame,track){
     {key:'A',label:'A',offset:frame.taggedExcitation.holder},
     {key:'C',label:'P',offset:frame.taggedExcitation.partner}
   ];
-  if(track && track.birth.rank<=frame.rank)return [
+  if(track && reached(track,frame))return [
     {key:'A',label:'A₁',offset:track.birth.a},
     {key:'A',label:'A₂',offset:track.birth.b}
   ];
@@ -204,7 +204,7 @@ function screenReading(frame,track) {
   if(frame.taggedExcitation){
     const {holder,partner}=frame.taggedExcitation;
     parts.push('A marks station '+holder+'. P marks its original comparing partner at '+partner+'.');
-  } else if(track && track.birth.rank<=frame.rank){
+  } else if(track && reached(track,frame)){
     parts.push('Selected repair homes A₁ at '+track.birth.a+' and A₂ at '+track.birth.b+'.');
     if(track.contacts.some(edge=>edge.rank===frame.rank))parts.push('A later quiet comparison is highlighted.');
   } else if(frame.observerTags?.length){
@@ -361,19 +361,112 @@ function baseFrame(canvas,mesh,scene,context,yaw,tilt,zoom,focus) {
 }
 
 
-function drawRepairTracks(ctx,nodes,survey,frame,selected){
+// A formation is on the screen once its strict service has been shown: at its own stage when every
+// comparison has one, otherwise from the stage of its rank.
+const reached=(track,frame)=>track.step&&frame.step!=null?track.step<=frame.step:track.birth.rank<=frame.rank;
+
+// Seam comparisons. Each colour states the difference of the two recorded loads: equal, one apart, or a
+// double facing a vacancy, which a strict service repairs into two singles.
+export const seamTones=['#7fe0a4','#ffc857','#ff7b5c'],repairedTone='#c8ff7c';
+const loadTone='#f0ffd3';
+const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+function loadGlyph(ctx,p,load,r,color){
+  if(load===0){ctx.strokeStyle=color;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(p.x,p.y,r*1.15,0,TAU);ctx.stroke();return;}
+  if(load===1){dot(ctx,p,r,color);return;}
+  dot(ctx,{x:p.x-r*1.3,y:p.y},r,color);dot(ctx,{x:p.x+r*1.3,y:p.y},r,color);
+}
+function loadLabel(ctx,p,text,color){
+  ctx.font='600 11px ui-monospace,SFMono-Regular,Menlo,monospace';
+  const w=ctx.measureText(text).width+10,x=p.x-w/2,y=p.y-8;
+  ctx.fillStyle='rgba(5,14,9,.86)';ctx.fillRect(x,y,w,16);
+  ctx.strokeStyle=color;ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,15);
+  ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,p.x,p.y);
+}
+function seamMark(ctx,ends,kind,size){
+  const [a,b]=ends,dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+  if(kind==='repaired'){halo(ctx,{x,y},size*3.2,'rgba(200,255,124,.42)');dot(ctx,{x,y},size,repairedTone);return;}
+  // A kept mismatch: a short amber bar across the seam.
+  const nx=-dy/len,ny=dx/len,h=size*1.9;
+  ctx.strokeStyle=seamTones[1];ctx.lineWidth=Math.max(1.4,size*.75);ctx.beginPath();
+  ctx.moveTo(x-h*nx,y-h*ny);ctx.lineTo(x+h*nx,y+h*ny);ctx.stroke();
+}
+function drawComparisons(ctx,nodes,scene,frame,phase){
+  const steps=scene.serviceStep,current=frame.step??0,c=frame.comparison;
+  // The current comparison completes in the last quarter of its stage. Earlier ones keep their result.
+  const done=c&&phase<.75?current-1:current,now=c?frame.events[0]:null;
+  const busy=new Set(now?[now.a,now.b]:[]);
+  // An owner reads one after its own strict service. A service inside the cut has its own stage; one across the
+  // edge of the cut counts from the next rank, since the services of one rank are unordered.
+  const repaired=offset=>{
+    const step=scene.repairStep.get(offset);
+    if(step!=null)return step<=done;
+    const rank=scene.repairRank.get(offset);
+    return rank!=null&&rank<(frame.rank??0);
+  };
+  // Loads of the doubles and vacancies of the cut.
+  for(const cell of scene.cells){
+    const home=cell.initial_load,node=nodes.get(cell.offset);
+    if(!node||home==null||home===1||busy.has(cell.offset))continue;
+    const r=clamp(node.projectedRadius*.12,.9,3.1);
+    if(repaired(cell.offset))dot(ctx,node.position,r,repairedTone);
+    else loadGlyph(ctx,node.position,home,r,loadTone);
+  }
+  // A repaired seam keeps its mark. A mismatch remains while both ends hold the loads they compared; a later
+  // repair of either end clears it.
+  for(const gate of scene.serviceSequence){
+    const step=steps.get(gate);
+    if(step>done||gate===now)continue;
+    const kept=!gate.strict&&Math.abs((gate.receipts[0]&3)-((gate.receipts[0]>>2)&3))===1;
+    if(!gate.strict&&!(kept&&!repaired(gate.a)&&!repaired(gate.b)))continue;
+    const ends=gatewayEnds(nodes,gate);
+    if(ends)seamMark(ctx,ends,gate.strict?'repaired':'kept',clamp(nodes.get(gate.a).projectedRadius*.14,1.2,3.4));
+  }
+  if(!now)return;
+  const ends=gatewayEnds(nodes,now),na=nodes.get(now.a),nb=nodes.get(now.b);
+  if(!ends||!na||!nb)return;
+  const t=clamp(phase,0,1),after=t>=.75,r=na.projectedRadius;
+  const tone=after&&c.strict?repairedTone:seamTones[c.difference];
+  const mid=mix(ends[0],ends[1],.5),swell=.88+.12*Math.sin(Math.PI*Math.min(1,t/.75)),ring=clamp(r*1.05,7,26)*swell;
+  halo(ctx,mid,clamp(r*1.7,12,40)*swell,tone+'8c');
+  for(const node of [na,nb])strokeCell(ctx,node,tone,1.25);
+  ctx.strokeStyle=tone;ctx.lineWidth=clamp(r*.2,2.2,4.6);ctx.beginPath();line(ctx,ends[0],ends[1]);ctx.stroke();
+  // The ring keeps the colour of the difference the two ends recorded, also after a repair.
+  ctx.strokeStyle=seamTones[c.difference];ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(mid.x,mid.y,ring,0,TAU);ctx.stroke();
+  const sorted=l=>[...l].sort((x,y)=>y-x).join(' | ');
+  loadLabel(ctx,{x:mid.x,y:mid.y-ring-9},after&&c.strict?sorted(c.loads)+' → 1 | 1':sorted(c.loads),tone);
+  const loads=after?c.after:c.loads,g=clamp(r*.14,2.1,3.6);
+  loadGlyph(ctx,na.position,loads[0],g,after&&c.strict?repairedTone:loadTone);
+  loadGlyph(ctx,nb.position,loads[1],g,after&&c.strict?repairedTone:loadTone);
+  const from=c.strict?nodes.get(c.from).position:null,to=c.strict?nodes.get(c.to).position:null;
+  if(t>.25&&t<.75){
+    const u=(t-.25)/.5;
+    if(c.strict){
+      // One load crosses from the double to the vacancy.
+      const p=mix(from,to,u);halo(ctx,p,g*5.5,'rgba(240,255,211,.6)');dot(ctx,p,Math.max(3.2,g*1.2),loadTone);
+    }else{
+      // Both ends read each other's load; nothing crosses.
+      const s=Math.sin(Math.PI*u)*.8;
+      for(const p of [na.position,nb.position])dot(ctx,mix(p,mid,s),g*.85,tone);
+    }
+  }
+  if(after&&c.strict)arrowTip(ctx,from,to,.62,repairedTone);
+  if(after&&!c.strict&&c.difference)seamMark(ctx,ends,'kept',clamp(r*.14,1.2,3.4));
+}
+
+function drawRepairTracks(ctx,nodes,survey,frame,selected,individual){
   // Retained midpoint marks describe already recorded formations. The
   // witnesses at a selected formation stay at their two native addresses.
+  // With one stage per comparison the repaired seams carry their own marks.
   ctx.fillStyle='rgba(182,228,130,.58)';ctx.beginPath();
-  for(const track of survey.tracks){
-    if(track.birth.rank>frame.rank)continue;
+  for(const track of individual?[]:survey.tracks){
+    if(!reached(track,frame))continue;
     const ends=gatewayEnds(nodes,track.birth);
     if(!ends)continue;
     const [a,b]=ends,r=clamp(nodes.get(track.birth.a).projectedRadius*.15,.75,2.4);
     ctx.rect((a.x+b.x)/2-r,(a.y+b.y)/2-r,2*r,2*r);
   }
   ctx.fill();
-  if(!selected || selected.birth.rank>frame.rank)return;
+  if(!selected || !reached(selected,frame))return;
   for(const offset of [selected.birth.a,selected.birth.b]){
     const node=nodes.get(offset);
     if(!node)continue;
@@ -393,11 +486,11 @@ function drawRepairTracks(ctx,nodes,survey,frame,selected){
   };
   highlight(selected.birth,tagStyles.A,2.05);
   for(const contact of selected.contacts){
-    if(contact.rank===frame.rank)highlight(contact,'#a3ffe0',3.2);
+    if(frame.comparison?contact===frame.events[0]:contact.rank===frame.rank)highlight(contact,'#a3ffe0',3.2);
   }
 }
 
-function overlays(ctx,render,scene,frame,selectedTrack) {
+function overlays(ctx,render,scene,frame,selectedTrack,phase=1) {
   if(!frame)return;
   const nodes=render.byOffset;
   if(scene.wideJournal && Number.isInteger(frame.version)) {
@@ -449,8 +542,13 @@ function overlays(ctx,render,scene,frame,selectedTrack) {
   render.activeEdges=events;
   // Thousands of simultaneous service records have subpixel mouths in the
   // wide view. Batch quiet and strict wires and keep the strict midpoint bright.
-  const batch=events.length>96 ? {quiet:new Path2D(),strict:new Path2D(),spots:new Path2D()} : null;
+  const batch=events.length>96 ? {quiet:new Path2D(),kept:new Path2D(),strict:new Path2D(),spots:new Path2D()} : null;
+  // On a modified preparation the archived words only attest the baseline, so only native receipts are read.
+  const differs=e=>!e.strict&&e.originalStrict==null&&e.receipts!=null&&Math.abs((e.receipts[0]&3)-((e.receipts[0]>>2)&3))===1;
+  const individual=!!scene.serviceSequence;
+  if(individual)drawComparisons(ctx,nodes,scene,frame,phase);
   for(const event of events) {
+    if(individual&&frame.comparison)continue;
     const ends=gatewayEnds(nodes,event);
     if(!ends)continue;
     const [a,b]=ends,small=nodes.get(event.a).projectedRadius<3.5;
@@ -467,12 +565,12 @@ function overlays(ctx,render,scene,frame,selectedTrack) {
     }
     const withheld=event.service==='withheld';
     if(batch && small && !withheld){
-      line(event.strict?batch.strict:batch.quiet,a,b);
+      line(event.strict?batch.strict:differs(event)?batch.kept:batch.quiet,a,b);
       if(event.strict)batch.spots.rect((a.x+b.x)/2-1,(a.y+b.y)/2-1,2,2);
       continue;
     }
     if(!event.strict||withheld){
-      ctx.strokeStyle=withheld?'#9cafab':'#64b895';ctx.lineWidth=small?.8:1.35;
+      ctx.strokeStyle=withheld?'#9cafab':differs(event)?seamTones[1]:'#64b895';ctx.lineWidth=small?.8:1.35;
       ctx.setLineDash(withheld?[2,3]:[]);ctx.beginPath();line(ctx,a,b);ctx.stroke();ctx.setLineDash([]);
       if(!withheld && !small){
         const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
@@ -501,12 +599,13 @@ function overlays(ctx,render,scene,frame,selectedTrack) {
   }
   if(batch){
     ctx.strokeStyle='#68af93';ctx.lineWidth=.85;ctx.stroke(batch.quiet);
+    ctx.strokeStyle=seamTones[1];ctx.lineWidth=.95;ctx.stroke(batch.kept);
     ctx.strokeStyle='#bfff7e';ctx.lineWidth=1.65;ctx.stroke(batch.strict);
     ctx.fillStyle='#eaffc8';ctx.fill(batch.spots);
   }
   if(frame.protectedEndpoints)drawProtectedEndpoints(ctx,nodes,frame.protectedEndpoints);
   if(frame.taggedExcitation)drawTaggedExcitation(ctx,nodes,frame.taggedExcitation);
-  if(scene.repairSurvey)drawRepairTracks(ctx,nodes,scene.repairSurvey,frame,selectedTrack);
+  if(scene.repairSurvey)drawRepairTracks(ctx,nodes,scene.repairSurvey,frame,selectedTrack,individual);
   drawObserverTags(ctx,render,tagsAt(frame,selectedTrack));
 }
 
@@ -515,10 +614,11 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
   const help=canvasHelp(canvas);
   let hover=null;
   const baseLabel=canvas.getAttribute('aria-label')||'Native screen substrate';
-  let scene,mesh,render,rawContext,context,progress=0,lastFrame=null,redraw=0;
+  let scene,mesh,render,rawContext,context,progress=0,lastFrame=null,lastPhase=1,phase=1,redraw=0;
   let yaw=-.36,tilt=.60,zoom=1,focus=[0,0],selectedTrack=null;
   const on=(event,callback,opts={})=>canvas.addEventListener(event,callback,{signal:handlers.signal,...opts});
-  function draw(next,at=0) {
+  function draw(next,at=0,within) {
+    if(within!==undefined)phase=clamp(Number(within)||0,0,1);
     if(!next?.cells?.length)return;
     const clearTrack=next!==scene && selectedTrack!=null;
     if(next!==scene){
@@ -536,10 +636,12 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
     const elapsed=progress*Math.max(0,scene.frames.length-1);
     const index=clamp(Math.floor(elapsed+1e-8),0,Math.max(0,scene.frames.length-1));
     const frame=scene.frames[index];
-    if(lastFrame===frame)return;
+    // Only a stage with one comparison animates; a quarter step of the phase is enough for its marks.
+    const shownPhase=frame?.comparison?Math.round(phase*48)/48:1;
+    if(lastFrame===frame&&lastPhase===shownPhase)return;
     ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(render.buffer,0,0);
     ctx.setTransform(render.dpr,0,0,render.dpr,0,0);
-    overlays(ctx,render,scene,frame,selectedTrack);lastFrame=frame;
+    overlays(ctx,render,scene,frame,selectedTrack,shownPhase);lastFrame=frame;lastPhase=shownPhase;
     const accessible=frame?baseLabel+' '+screenReading(frame,selectedTrack):baseLabel;
     if(canvas.getAttribute('aria-label')!==accessible)canvas.setAttribute('aria-label',accessible);
     help.setSummary(screenSummary(scene,frame));
@@ -595,7 +697,7 @@ export function createScreenView(canvas,{onZoom,onViewport,onTrack}={}) {
     if(!render || !scene?.repairSurvey || !lastFrame)return null;
     let result=null,best=Infinity;
     for(const track of scene.repairSurvey.tracks){
-      if(track.birth.rank>lastFrame.rank)continue;
+      if(!reached(track,lastFrame))continue;
       const ends=gatewayEnds(render.byOffset,track.birth);
       if(!ends)continue;
       const [a,b]=ends,len=Math.hypot(b.x-a.x,b.y-a.y);

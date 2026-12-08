@@ -161,7 +161,25 @@ export function arrivals(camera){
   return {native,central,last,label:'Receipt shells',description:'Shell radius represents first receipt version. Shell texture counts reported origins. The replay ends at version '+last+', the last one for which this cut holds every origin. The journal supplies neither physical range nor bearing.'};
 }
 
-export function repairs(camera){
+// The loads that both ends of a served gateway recorded when they compared them, and what the service did.
+// The first receipt is the word of owner a: its own load in the low two bits, the load of b above them.
+// A strict service joins a double and a vacancy, which then read one each. A quiet one keeps both loads.
+export function comparison(gate){
+  const word=gate.receipts[0],loads=[word&3,(word>>2)&3],difference=Math.abs(loads[0]-loads[1]);
+  return {loads,difference,strict:gate.strict,after:gate.strict?[1,1]:loads,kept:gate.strict?0:difference,
+    from:gate.strict?(loads[0]===2?gate.a:gate.b):null,to:gate.strict?(loads[0]===2?gate.b:gate.a):null};
+}
+const shown=loads=>[...loads].sort((x,y)=>y-x).join(' | ');
+export function comparisonReading(c){
+  if(c.strict)return 'Loads '+shown(c.loads)+' → 1 | 1: a double meets a vacancy and is repaired.';
+  if(c.difference)return 'Loads '+shown(c.loads)+': one apart. Nothing moves and the mismatch remains.';
+  return 'Loads '+shown(c.loads)+': they match.';
+}
+
+// A close-up cut shows each served gateway on its own stage, so a viewer can follow every comparison. The
+// services of one rank are unordered among themselves; the stages list them outward from the centre, which is a
+// display order. A wide cut holds thousands of services per rank and keeps one stage per rank.
+export function repairs(camera,{individual}={}){
   const served=camera.gateways.filter(g=>g.rank!=null);
   const batches=new Map();
   for(const gate of served){if(!batches.has(gate.rank))batches.set(gate.rank,[]);batches.get(gate.rank).push(gate);}
@@ -173,23 +191,68 @@ export function repairs(camera){
     const later=[...new Set([...contacts.get(birth.a),...contacts.get(birth.b)])].filter(g=>g.rank>birth.rank);
     tracks.push({birth,contacts:later});
   }
-  for(const rank of ranks) {
-    const events=batches.get(rank)??[];
-    const strict=events.filter(e=>e.strict).length;
-    // The replay opens on the home loads: the doubles and vacancies that a strict service can join.
-    const known=rank?[]:camera.cells.filter(c=>c.initial_load!=null),open=known.filter(c=>c.initial_load!==1);
-    native.push(rank?{rank,label:'Service '+rank,reading:strict+' strict · '+(events.length-strict)+' quiet',events}
-      :{rank,label:'Home loads',events,activeOffsets:open.map(c=>c.offset),
-        reading:open.filter(c=>c.initial_load===2).length+' doubles · '+open.filter(c=>c.initial_load===0).length+' vacancies among '+known.length+' home loads, before the first service'});
-    const gate=events.find(g=>g.a===camera.center||g.b===camera.center);
+  const split=individual??served.length<=600;
+  const byOffset=new Map(camera.cells.map(c=>[c.offset,c])),home=byOffset.get(camera.center)?.tangent;
+  const away=gate=>{
+    const a=byOffset.get(gate.a)?.tangent,b=byOffset.get(gate.b)?.tangent;
+    return a&&b&&home?Math.hypot((a[0]+b[0])/2-home[0],(a[1]+b[1])/2-home[1]):0;
+  };
+  const sequence=[];
+  // Each owner names its own strict service, also one whose peer lies outside the cut. One inside the cut has
+  // its own stage; one across the edge of the cut counts from the next rank.
+  const repairRank=new Map(),repairStep=new Map(),serviceStep=new Map();
+  for(const cell of camera.cells){
+    const own=cell.neighbors?.find(n=>n.enrolled&&n.service_receipt>>4===1);
+    if(own)repairRank.set(cell.offset,own.service_rank);
+  }
+  if(split)for(const rank of ranks)for(const gate of [...(batches.get(rank)??[])].map(g=>[away(g),g]).sort((x,y)=>x[0]-y[0]||x[1].a-y[1].a||x[1].b-y[1].b).map(x=>x[1]))sequence.push(gate);
+  for(const [i,gate] of sequence.entries()){
+    serviceStep.set(gate,i+1);
+    if(gate.strict)for(const end of [gate.a,gate.b])repairStep.set(end,i+1);
+  }
+  const repairedBy=(offset,step,rank)=>repairStep.has(offset)?repairStep.get(offset)<=step:(repairRank.get(offset)??Infinity)<rank;
+  // A mismatch remains while both ends hold the loads they compared.
+  const remaining=(step,rank)=>sequence.slice(0,step).filter(g=>!g.strict&&comparison(g).difference===1&&
+    !repairedBy(g.a,step,rank)&&!repairedBy(g.b,step,rank)).length;
+  let repaired=0;
+  const centralFrame=(label,gate,rank)=>{
     let localReceipt,reading='No new central gateway comparison';
     if(gate){
       const i=gate.a===camera.center?0:1,slot=i?gate.slot_b:gate.slot_a;
       localReceipt={slot,rank,localWord:gate.receipts[i],peerWord:gate.receipts[1-i],peer:i?gate.a:gate.b};
       seen.add(slot);reading='Slot '+slot+' · outward change '+(gate.outward==null?'unread':(i?-1:1)*gate.outward+' thirds of e');
     }
-    central.push({label:rank?'Service '+rank:'Home loads',reading:rank?reading:'Before the first service',localReceipt,central:!!gate,centralPulse:gate?1:0,
-      slotRegister:[0,1,2].map(slot=>({slot,acquired:seen.has(slot),fresh:localReceipt?.slot===slot}))});
+    return {label,reading:rank?reading:'Before the first service',localReceipt,central:!!gate,centralPulse:gate?1:0,
+      slotRegister:[0,1,2].map(slot=>({slot,acquired:seen.has(slot),fresh:localReceipt?.slot===slot}))};
+  };
+  for(const rank of ranks) {
+    const events=batches.get(rank)??[];
+    const strict=events.filter(e=>e.strict).length;
+    if(!rank){
+      // The replay opens on the home loads: the doubles and vacancies that a strict service can join.
+      const known=camera.cells.filter(c=>c.initial_load!=null),open=known.filter(c=>c.initial_load!==1);
+      native.push({rank,label:'Home loads',events,activeOffsets:open.map(c=>c.offset),
+        reading:open.filter(c=>c.initial_load===2).length+' doubles · '+open.filter(c=>c.initial_load===0).length+' vacancies among '+known.length+' home loads, before the first service'});
+      central.push(centralFrame('Home loads',null,rank));
+      continue;
+    }
+    const centralGate=events.find(g=>g.a===camera.center||g.b===camera.center);
+    if(!split){
+      native.push({rank,label:'Service '+rank,reading:strict+' strict · '+(events.length-strict)+' quiet',events});
+      central.push(centralFrame('Service '+rank,centralGate,rank));
+      continue;
+    }
+    const order=sequence.filter(g=>g.rank===rank);
+    for(const [j,gate] of order.entries()){
+      const c=comparison(gate),step=serviceStep.get(gate),kept=remaining(step,rank);
+      if(c.strict)repaired++;
+      const label='Service '+rank+' · '+(j+1)+' of '+order.length;
+      native.push({rank,step,label,events:[gate],comparison:c,
+        reading:comparisonReading(c)+' '+repaired+(repaired===1?' repair':' repairs')+' so far, '+kept+(kept===1?' seam keeps':' seams keep')+' a mismatch.'});
+      central.push(centralFrame(label,gate===centralGate?gate:null,rank));
+    }
   }
-  return {native,central,label:'Central gateway receipts',description:'Both ends authenticate each load comparison and signed electric reading. Local service ranks order the agreements.',tracks};
+  for(const track of tracks)track.step=serviceStep.get(track.birth);
+  return {native,central,sequence:split?sequence:null,serviceStep,repairStep,repairRank,
+    label:'Central gateway receipts',description:'Both ends authenticate each load comparison and signed electric reading. Local service ranks order the agreements.',tracks};
 }

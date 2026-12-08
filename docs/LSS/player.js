@@ -95,11 +95,12 @@ function stepTo(i){
 function paint(){
   if(!screen||!volume)return;
   const index=Math.floor(progress*(screen.frames.length-1)+1e-8),f=screen.frames[index];
+  const within=playing?progress*(screen.frames.length-1)-index:1;
   if(!current?.evidence&&drawnScreen!==screen){
-    screenView.setContext(null);screenView.draw(screen,progress);
+    screenView.setContext(null);screenView.draw(screen,progress,within);
     if(wide&&wide.cells.length>screen.cells.length)screenView.setContext(wide);
     drawnScreen=screen;
-  }else if(!current?.evidence)screenView.draw(screen,progress);
+  }else if(!current?.evidence)screenView.draw(screen,progress,within);
   if(current?.camera&&f!==framedStage){
     // A row replay frames every lit owner when some of them lie outside the close-up of the cut.
     framedStage=f;
@@ -132,7 +133,7 @@ function paint(){
   by('screen-reading').textContent=f.reading;by('screen-reading').dataset.help=f.reading;
   const vf=volume.frames[Math.floor(progress*(volume.frames.length-1)+1e-8)];
   by('volume-reading').textContent=vf.reading??'';by('volume-reading').dataset.help=volume.description;
-  if(track)by('track-reading').textContent='Homes '+track.birth.a+' / '+track.birth.b+' · '+track.contacts.filter(g=>g.rank<=f.rank).length+' later comparisons';
+  if(track)by('track-reading').textContent='Homes '+track.birth.a+' / '+track.birth.b+' · '+track.contacts.filter(g=>screen.serviceStep?(screen.serviceStep.get(g)??Infinity)<=(f.step??0):g.rank<=f.rank).length+' later comparisons';
 }
 function stop(){cancelAnimationFrame(loop);playing=false;last=0;by('play').dataset.playing='false';by('play').setAttribute('aria-label',progress===1?'Replay from beginning':'Play replay');}
 function tick(now){
@@ -171,7 +172,8 @@ function selectTrack(t){
 by('track-example').onclick=()=>{
   if(track){screenView.setTrack(null);return;}
   const next=screen?.repairSurvey?.tracks[0];if(!next)return;
-  stepTo(screen.frames.findIndex(f=>f.rank===next.birth.rank));screenView.focusTrack(next);screenView.setTrack(next);
+  const own=screen.frames.findIndex(f=>f.comparison&&f.events[0]===next.birth);
+  stepTo(own>=0?own:screen.frames.findIndex(f=>f.rank===next.birth.rank));screenView.focusTrack(next);screenView.setTrack(next);
 };
 function addRelated(item,label=item.title){
   const a=element('a',label);a.href=uri(item);a.dataset.help=item.summary;
@@ -221,6 +223,10 @@ function fromURL(){
   if(p.has('id')||p.has('station')||p.has('source'))return {id:'custom-record',board:p.get('board'),title:p.has('id')?'Footprint '+p.get('id'):'Station '+(p.get('station')??p.get('source')),category:'Catalogue wiring',summary:'Registered catalogue origin and reciprocal native wiring.'};
   return setups[0];
 }
+// The screen needs the stage of each comparison and of each owner's strict service.
+function sequenceComparisons(s,source){
+  Object.assign(s,{serviceSequence:source.sequence,serviceStep:source.serviceStep,repairStep:source.repairStep,repairRank:source.repairRank});
+}
 function studyFrames(e,stages){
   const birth=[1597173463,1597173462],receiver=[1597173419,1597173417];
   return stages.map((s,index)=>{
@@ -237,7 +243,7 @@ async function open(e){
   by('right-causal').hidden=true;by('causal-scope').hidden=true;by('causal-clear').hidden=true;by('causal-selection').hidden=true;by('causal-reading').textContent='';
   framedStage=framedCenter=metaStage=null;
   by('track-tools').hidden=true;by('track-reading').hidden=true;by('track-record').hidden=true;by('track-example').hidden=true;by('related-replays').replaceChildren();
-  by('volume-empty').hidden=true;by('opening-replay').hidden=true;
+  by('volume-empty').hidden=true;by('opening-replay').hidden=true;by('seam-legend').hidden=true;
   for(const name of ['play','timeline','previous-stage','next-stage','zoom-in','zoom-out','zoom-reset'])by(name).disabled=true;
   for(const name of ['screen','volume'])by(name).style.visibility='hidden';
   for(const name of ['screen-reading','volume-reading','screen-meta','volume-meta','stage'])by(name).textContent='';
@@ -277,6 +283,7 @@ async function open(e){
     if(e.id==='central-journal'||e.id==='native-repairs'){
       const source=e.id==='central-journal'?arrivals(s):repairs(s);
       s.frames=source.native;s.kind=e.id==='central-journal'?'origins':'services';v={label:source.label,description:source.description,frames:source.central};
+      if(source.sequence)sequenceComparisons(s,source);
       if(source.tracks?.length){s.repairSurvey={tracks:source.tracks};by('track-example').hidden=false;}
       const toggle=by('opening-replay');const target=new URL(location.href);target.searchParams.set('wide',wideOpening?'0':'1');target.searchParams.delete('zoom');
       toggle.href=target;toggle.hidden=false;toggle.textContent=wideOpening?'View central close-up':'Open wide cut';
@@ -299,9 +306,10 @@ async function open(e){
     }else if(e.id==='custom-record'){
       if(registeredRecord){
         const measured=repairs(s);s.frames=measured.native;s.kind='services';s.repairSurvey={tracks:measured.tracks};
+        if(measured.sequence)sequenceComparisons(s,measured);
         v={label:measured.label,description:measured.description,frames:measured.central};
         const anchor=s.gateways.find(g=>g.strict&&[g.a,g.b].includes(s.center)&&(!all.target||[g.a,g.b].includes(all.target)));
-        if(anchor)progress=s.frames.findIndex(f=>f.rank===anchor.rank)/Math.max(1,s.frames.length-1);
+        if(anchor){const own=s.frames.findIndex(f=>f.comparison&&f.events[0]===anchor);progress=(own>=0?own:s.frames.findIndex(f=>f.rank===anchor.rank))/Math.max(1,s.frames.length-1);}
         by('track-example').hidden=!measured.tracks.length;
         const link=by('opening-replay'),dest=new URL(location.href);dest.searchParams.set('wide',wideOpening?'0':'1');
         link.href=dest;link.hidden=false;link.textContent=wideOpening?'View central close-up':'Open wide cut';
@@ -324,7 +332,8 @@ async function open(e){
     by('track-tools').hidden=by('track-example').hidden&&!by('related-replays').children.length;
     by('status').textContent='';by('play').disabled=by('timeline').disabled=s.frames.length<2;
     for(const id of ['zoom-reset','zoom-in','zoom-out'])by(id).disabled=!!e.evidence;
-    duration=Math.min(60000,Math.max(9500,s.frames.length*900));
+    duration=s.serviceSequence?s.frames.length*1100:Math.min(60000,Math.max(9500,s.frames.length*900));
+    by('seam-legend').hidden=!s.serviceSequence;
     paint();
     if(!e.evidence){screenView.resetCamera();if(Number.isFinite(wantedZoom)&&wantedZoom>0)screenView.setZoom(wantedZoom);cameraChanged(screenView.getZoom());}
     // The reset above undoes the framing of the first stage of a row replay, so it is framed again.

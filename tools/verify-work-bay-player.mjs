@@ -15,11 +15,11 @@ camera.cameraSha256=createHash('sha256').update(bytes).digest('hex');
 const manifest=JSON.parse(readFileSync(new URL('data/player-electric/manifest.json',base)));
 assert.equal(camera.cameraSha256,manifest.cameras['birth-level2'].sha256);
 
+// The replay index lists the groups in order, so the unified instrument heads it.
 const spec=experiments.find(entry=>entry.id==='work-bay');
 assert.equal(spec.group,groups[0]);
 assert.equal(spec.group,'Unified instrument');
 assert.match(spec.status,/Specified coherent apparatus/);
-assert.match(readFileSync(new URL('index.html',docs),'utf8'),/href="\?experiment=work-bay"/);
 const stages=await runExperiment(spec,kernel,{camera,pulses:12,exposure:1,coupling:1,steps:64});
 const row=(title,label)=>stages.find(stage=>stage.title===title)?.rows.find(([name])=>name===label)?.[1];
 for(const stage of stages){

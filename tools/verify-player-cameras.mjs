@@ -5,7 +5,7 @@ import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {decodeCamera,fitCamera,arrivals,repairs} from '../docs/LSS/player-camera.js';
+import {decodeCamera,fitCamera,arrivals,repairs,comparison} from '../docs/LSS/player-camera.js';
 import {catalogueCameraParams} from '../docs/LSS/catalogue-camera-link.js';
 import {loadMaterialPortChart} from '../docs/LSS/material-ports.js';
 
@@ -203,6 +203,36 @@ for(const [name,receipt] of Object.entries(manifest.cameras)){
     assert.deepEqual(wide.native.slice(0,13).map(f=>f.activeOffsets.length),[1,3,5,6,5,9,15,19,23,24,24,28,32]);
     assert.deepEqual(journal.native.map(f=>f.activeOffsets.length),wide.native.slice(0,9).map(f=>f.activeOffsets.length));
     assert.ok(repairs(close).tracks.length);
+    // The repair replay of the close cut gives every served gateway its own stage, rank by rank and outward
+    // from the centre within a rank, and reads the loads that both ends recorded.
+    const served=close.gateways.filter(g=>g.rank!=null),fixed=repairs(close);
+    assert.equal(served.length,153);
+    assert.equal(fixed.native.length,1+served.length);assert.equal(fixed.central.length,fixed.native.length);
+    assert.deepEqual(new Set(fixed.sequence),new Set(served));
+    fixed.native.slice(1).forEach((f,i)=>{
+      assert.equal(f.step,i+1);assert.deepEqual(f.events,[fixed.sequence[i]]);assert.equal(f.rank,f.events[0].rank);
+      if(i)assert.ok(fixed.sequence[i-1].rank<=f.rank);
+    });
+    const tally=[0,0,0],strictTally=[0,0,0];
+    for(const g of served){
+      const c=comparison(g),word=g.receipts[0];
+      // The peer holds the transposed word, so both ends report the same two loads.
+      assert.deepEqual(c.loads,[word&3,(word>>2)&3]);assert.deepEqual([g.receipts[1]&3,(g.receipts[1]>>2)&3],[c.loads[1],c.loads[0]]);
+      (g.strict?strictTally:tally)[c.difference]++;
+      if(g.strict){assert.deepEqual(c.after,[1,1]);assert.equal(close.cells.find(x=>x.offset===c.from).initial_load,2);}
+      else assert.deepEqual(c.after,c.loads);
+    }
+    // A strict service always joins a double and a vacancy; a quiet one compares loads at most one apart.
+    assert.deepEqual([tally,strictTally],[[95,52,0],[0,0,6]]);
+    assert.equal(fixed.native.filter(f=>f.comparison?.strict).length,fixed.tracks.length);
+    for(const track of fixed.tracks)assert.equal(fixed.native[track.step].events[0],track.birth);
+    // Each owner repairs at most once. A kept mismatch counts until either end is repaired.
+    assert.equal(fixed.repairStep.size,12);
+    assert.match(fixed.native.at(-1).reading,/^Loads .*: they match\. 6 repairs so far, 42 seams keep a mismatch\.$/);
+    // A wide cut keeps one stage per rank.
+    const wideRepairs=repairs(fitCamera(camera,82));
+    assert.equal(wideRepairs.sequence,null);assert.equal(wideRepairs.native.length,58);
+    assert.ok(wideRepairs.native.slice(1).every(f=>f.label==='Service '+f.rank));
   }
   if(name==='birth-level2'){
     const born=camera.gateways.find(g=>g.a===122&&g.b===125);

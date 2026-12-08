@@ -53,6 +53,8 @@ const mutants=[
   ['cameras',camera,'both ends hold transposed receipts'," || peer[6][back]!==transpose(words[s])",""],
   ['cameras',camera,'a booked transfer is named at both ends',"if((booked===s)!==(peer[8][7]===back) || booked===s && ","if(booked===s && "],
   ['cameras',camera,'a booked transfer equals the change of the two settled charges'," || electric[3]!==flux+peer[8][6]-settled))","))"],
+  ['cameras',camera,'a quiet comparison keeps both loads',"after:gate.strict?[1,1]:loads","after:[1,1]"],
+  ['cameras',camera,'a kept mismatch ends when either end is repaired',"!repairedBy(g.a,step,rank)&&!repairedBy(g.b,step,rank)","!repairedBy(g.a,step,rank)"],
   ['cameras',camera,'the replay of first records ends at the certified version',",...open.map(c=>c.arrival[0]));",");"],
   // The live archive camera.
   ['liveCamera',live,'a live camera compares its port labels with the pinned chart',"{ports:ports??(await loadMaterialPortChart('l202',{signal})).rule}","{ports}"],
