@@ -1,0 +1,84 @@
+{
+  "schema": "ldc.standalone-evidence-bundle.v1",
+  "evidence_id": "E21",
+  "title": "Source-dependent phase protocol",
+  "dependencies": [
+    "Python 3.10+",
+    "NumPy",
+    "Node.js 22+"
+  ],
+  "command": "python3 source_phase_check.py --native-dir . --output replay.json",
+  "repository_command": "python3 docs/data/evidence/checks/source_phase_check.py --output replay.json",
+  "scope": "Declared extension on native carriers. The source mass word, the radial addresses, the coupling G, Omega h and the phase law are declared design inputs. The outcome streams are seeded simulator trials under the declared instrument law.",
+  "source_urls": [
+    "https://github.com/muellerberndt/large-defect-collider/tree/1b9758b644a0da8408e3016a0f63827647534f6b"
+  ],
+  "files": {
+    "source_phase_check.py": {
+      "bytes": 23712,
+      "sha256": "117a8b595d1dc859c1657f3dd4766897cad1b6dadb47a32b0680f56188943c17"
+    },
+    "source_phase_checks.json": {
+      "bytes": 279331,
+      "sha256": "bacb65c7b7089accab5005fa6247d97017d8d8b39ff74728031273a3a194c5c8"
+    },
+    "pinned_modules.py": {
+      "bytes": 6997,
+      "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd"
+    },
+    "native_cohort_export.mjs": {
+      "bytes": 3178,
+      "sha256": "8b8e6f40f282ed38a9c7e634f4a30fd952bc260338f53a4629ac73be42cfbf66"
+    }
+  },
+  "pinned_files": {
+    "native-preparation.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/native-preparation.js",
+      "bytes": 6588,
+      "sha256": "f9237f597def927d38e59119106f3dc833ffd17a07743161613564a35e65fed6",
+      "git_blob_sha1": "27d07c1b47c8bab5552f8d26c4cf00764963939b"
+    },
+    "native-settlement.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/native-settlement.js",
+      "bytes": 6575,
+      "sha256": "7bd692b9b90cf0adfe6db1a13e312921e8e8742a1aa9a33de92792a05780b56c",
+      "git_blob_sha1": "77ee98ebf8e003a99a7e8b4919d323e45558943b"
+    },
+    "causal-set.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/causal-set.js",
+      "bytes": 33790,
+      "sha256": "0634517d1292858762860dd4e4392dddc95a2f5d69a20031c44846055a949532",
+      "git_blob_sha1": "168ccb85bd5d4a1e5e01c8a0a13f88fe099a6590"
+    },
+    "whole-sphere.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/whole-sphere.js",
+      "bytes": 5322,
+      "sha256": "6dc15e5caa1d1525ed6de7e2e799b5001f9644f5be9f472c3cc607380afe34c3",
+      "git_blob_sha1": "dc9e5970cf152f1fcd8170fa8c6ccf48a21c01d0"
+    },
+    "sphere-geometry.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/sphere-geometry.js",
+      "bytes": 4532,
+      "sha256": "6f9fee813ea1e3665991391be7ca8934a71d87e36f6ccf8a54224ab68dc45bdf",
+      "git_blob_sha1": "f7ea8ee4adbb954ec0b0cfb3cff84b35270c1efb"
+    },
+    "sphere-frame.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/sphere-frame.js",
+      "bytes": 1889,
+      "sha256": "4a71efb45a73dc566d33c6e50009900f95ee7dc16f7dbeee9fe1f661f537efb0",
+      "git_blob_sha1": "320bbbe77baa39e671a127fc469ce0106897ce49"
+    }
+  }
+}

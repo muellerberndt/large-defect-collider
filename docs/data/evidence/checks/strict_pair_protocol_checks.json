@@ -1,0 +1,668 @@
+{
+  "passed": true,
+  "source": {
+    "repository": "muellerberndt/large-defect-collider",
+    "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+    "files": [
+      {
+        "path": "docs/LSS/native-preparation.js",
+        "sha256": "f9237f597def927d38e59119106f3dc833ffd17a07743161613564a35e65fed6"
+      },
+      {
+        "path": "docs/LSS/native-settlement.js",
+        "sha256": "7bd692b9b90cf0adfe6db1a13e312921e8e8742a1aa9a33de92792a05780b56c"
+      },
+      {
+        "path": "docs/LSS/causal-set.js",
+        "sha256": "0634517d1292858762860dd4e4392dddc95a2f5d69a20031c44846055a949532"
+      },
+      {
+        "path": "docs/LSS/whole-sphere.js",
+        "sha256": "6dc15e5caa1d1525ed6de7e2e799b5001f9644f5be9f472c3cc607380afe34c3"
+      },
+      {
+        "path": "docs/LSS/sphere-geometry.js",
+        "sha256": "6f9fee813ea1e3665991391be7ca8934a71d87e36f6ccf8a54224ab68dc45bdf"
+      },
+      {
+        "path": "docs/LSS/sphere-frame.js",
+        "sha256": "4a71efb45a73dc566d33c6e50009900f95ee7dc16f7dbeee9fe1f661f537efb0"
+      }
+    ]
+  },
+  "export_sha256": "2714435c76e6a3ee613ca2809b8bf6f04f3378d8460b41190328f7037e4436ea",
+  "branch_records_sha256": "eb33272e7f7c0b417801d53f26626abad7d6ad7b50b32f5ae50569a48b81fc82",
+  "charge_records_sha256": "3301629f12f824325fb7e7ad2c2d376c909d701b811f2b4b729b8d2f9aed8883",
+  "script_sha256": "73aff93e8e72a1a28f3b4535d3d333341e3da02fa76bd6edcd0c950e9ca4ff22",
+  "export_script_sha256": "8b8e6f40f282ed38a9c7e634f4a30fd952bc260338f53a4629ac73be42cfbf66",
+  "exact_joint_checks": {
+    "joint_gauss_cases": [
+      {
+        "incoming_flux": -7,
+        "orientation": 1,
+        "joint_gauss_values": [
+          4,
+          -7
+        ]
+      },
+      {
+        "incoming_flux": -7,
+        "orientation": -1,
+        "joint_gauss_values": [
+          -7,
+          4
+        ]
+      },
+      {
+        "incoming_flux": 0,
+        "orientation": 1,
+        "joint_gauss_values": [
+          -3,
+          0
+        ]
+      },
+      {
+        "incoming_flux": 0,
+        "orientation": -1,
+        "joint_gauss_values": [
+          0,
+          -3
+        ]
+      },
+      {
+        "incoming_flux": 11,
+        "orientation": 1,
+        "joint_gauss_values": [
+          -14,
+          11
+        ]
+      },
+      {
+        "incoming_flux": 11,
+        "orientation": -1,
+        "joint_gauss_values": [
+          11,
+          -14
+        ]
+      }
+    ],
+    "pointer_dilations_verified": 2,
+    "wrong_relative_sign_phase_hit": "0",
+    "discarded_link_phase_hit": "1/2",
+    "ideal_phase_hit": "1",
+    "ideal_link_hit": "1/2",
+    "adaptive_tree": [
+      {
+        "outcomes": [
+          0,
+          0,
+          0
+        ],
+        "second_action": "X",
+        "weight": "1/8"
+      },
+      {
+        "outcomes": [
+          0,
+          0,
+          1
+        ],
+        "second_action": "X",
+        "weight": "1/8"
+      },
+      {
+        "outcomes": [
+          0,
+          1,
+          0
+        ],
+        "second_action": "X",
+        "weight": "1/8"
+      },
+      {
+        "outcomes": [
+          0,
+          1,
+          1
+        ],
+        "second_action": "X",
+        "weight": "1/8"
+      },
+      {
+        "outcomes": [
+          1,
+          0,
+          0
+        ],
+        "second_action": "Z",
+        "weight": "0"
+      },
+      {
+        "outcomes": [
+          1,
+          0,
+          1
+        ],
+        "second_action": "Z",
+        "weight": "0"
+      },
+      {
+        "outcomes": [
+          1,
+          1,
+          0
+        ],
+        "second_action": "Z",
+        "weight": "0"
+      },
+      {
+        "outcomes": [
+          1,
+          1,
+          1
+        ],
+        "second_action": "Z",
+        "weight": "1/2"
+      }
+    ],
+    "scope": "Joint stock/link Gauss invariance, declared pointer maps and rational adaptive branch replay"
+  },
+  "local_charge_reader": {
+    "native_charge_menu_thirds": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      -3,
+      -3
+    ],
+    "pointer_dimension": 8,
+    "distinct_charge_residues": [
+      0,
+      1,
+      5
+    ],
+    "bounded_relative_flux_residues": [
+      0,
+      3,
+      5
+    ],
+    "repeatable_selective_projectors": true,
+    "within_charge_color_coherence_preserved": true,
+    "coherent_copy_uncompute_then_phase_return_hit": "1",
+    "phase_hit_after_one_pi_modular_gate": "0",
+    "durable_charge_record_then_phase_return_hit": "1/2",
+    "electric_charge_not_exterior_hypercharge": true,
+    "modular_increment_per_post_birth_record": "pi/log(3)",
+    "absolute_unbounded_flux_reader_claimed": false
+  },
+  "address_slots_checked": 19440,
+  "ensemble_rows": [
+    {
+      "level": 1,
+      "seed": "2026120113",
+      "pairs_executed": 3,
+      "branch_records": 24,
+      "charge_branch_histories": 6,
+      "local_charge_records": 36,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120800",
+      "pairs_executed": 1,
+      "branch_records": 8,
+      "charge_branch_histories": 2,
+      "local_charge_records": 12,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120801",
+      "pairs_executed": 7,
+      "branch_records": 56,
+      "charge_branch_histories": 14,
+      "local_charge_records": 84,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120802",
+      "pairs_executed": 8,
+      "branch_records": 64,
+      "charge_branch_histories": 16,
+      "local_charge_records": 96,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120803",
+      "pairs_executed": 4,
+      "branch_records": 32,
+      "charge_branch_histories": 8,
+      "local_charge_records": 48,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120804",
+      "pairs_executed": 5,
+      "branch_records": 40,
+      "charge_branch_histories": 10,
+      "local_charge_records": 60,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120805",
+      "pairs_executed": 2,
+      "branch_records": 16,
+      "charge_branch_histories": 4,
+      "local_charge_records": 24,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120806",
+      "pairs_executed": 5,
+      "branch_records": 40,
+      "charge_branch_histories": 10,
+      "local_charge_records": 60,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120807",
+      "pairs_executed": 5,
+      "branch_records": 40,
+      "charge_branch_histories": 10,
+      "local_charge_records": 60,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120808",
+      "pairs_executed": 1,
+      "branch_records": 8,
+      "charge_branch_histories": 2,
+      "local_charge_records": 12,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120809",
+      "pairs_executed": 2,
+      "branch_records": 16,
+      "charge_branch_histories": 4,
+      "local_charge_records": 24,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120810",
+      "pairs_executed": 4,
+      "branch_records": 32,
+      "charge_branch_histories": 8,
+      "local_charge_records": 48,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120811",
+      "pairs_executed": 2,
+      "branch_records": 16,
+      "charge_branch_histories": 4,
+      "local_charge_records": 24,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120812",
+      "pairs_executed": 5,
+      "branch_records": 40,
+      "charge_branch_histories": 10,
+      "local_charge_records": 60,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120813",
+      "pairs_executed": 3,
+      "branch_records": 24,
+      "charge_branch_histories": 6,
+      "local_charge_records": 36,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120814",
+      "pairs_executed": 4,
+      "branch_records": 32,
+      "charge_branch_histories": 8,
+      "local_charge_records": 48,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 1,
+      "seed": "2026120815",
+      "pairs_executed": 7,
+      "branch_records": 56,
+      "charge_branch_histories": 14,
+      "local_charge_records": 84,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120113",
+      "pairs_executed": 61,
+      "branch_records": 488,
+      "charge_branch_histories": 122,
+      "local_charge_records": 732,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120800",
+      "pairs_executed": 42,
+      "branch_records": 336,
+      "charge_branch_histories": 84,
+      "local_charge_records": 504,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120801",
+      "pairs_executed": 59,
+      "branch_records": 472,
+      "charge_branch_histories": 118,
+      "local_charge_records": 708,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120802",
+      "pairs_executed": 52,
+      "branch_records": 416,
+      "charge_branch_histories": 104,
+      "local_charge_records": 624,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120803",
+      "pairs_executed": 49,
+      "branch_records": 392,
+      "charge_branch_histories": 98,
+      "local_charge_records": 588,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120804",
+      "pairs_executed": 65,
+      "branch_records": 520,
+      "charge_branch_histories": 130,
+      "local_charge_records": 780,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120805",
+      "pairs_executed": 55,
+      "branch_records": 440,
+      "charge_branch_histories": 110,
+      "local_charge_records": 660,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120806",
+      "pairs_executed": 54,
+      "branch_records": 432,
+      "charge_branch_histories": 108,
+      "local_charge_records": 648,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120807",
+      "pairs_executed": 59,
+      "branch_records": 472,
+      "charge_branch_histories": 118,
+      "local_charge_records": 708,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120808",
+      "pairs_executed": 64,
+      "branch_records": 512,
+      "charge_branch_histories": 128,
+      "local_charge_records": 768,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120809",
+      "pairs_executed": 51,
+      "branch_records": 408,
+      "charge_branch_histories": 102,
+      "local_charge_records": 612,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120810",
+      "pairs_executed": 58,
+      "branch_records": 464,
+      "charge_branch_histories": 116,
+      "local_charge_records": 696,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120811",
+      "pairs_executed": 52,
+      "branch_records": 416,
+      "charge_branch_histories": 104,
+      "local_charge_records": 624,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120812",
+      "pairs_executed": 62,
+      "branch_records": 496,
+      "charge_branch_histories": 124,
+      "local_charge_records": 744,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120813",
+      "pairs_executed": 51,
+      "branch_records": 408,
+      "charge_branch_histories": 102,
+      "local_charge_records": 612,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120814",
+      "pairs_executed": 45,
+      "branch_records": 360,
+      "charge_branch_histories": 90,
+      "local_charge_records": 540,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 3,
+      "seed": "2026120815",
+      "pairs_executed": 51,
+      "branch_records": 408,
+      "charge_branch_histories": 102,
+      "local_charge_records": 612,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120113",
+      "pairs_executed": 218,
+      "branch_records": 1744,
+      "charge_branch_histories": 436,
+      "local_charge_records": 2616,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120800",
+      "pairs_executed": 204,
+      "branch_records": 1632,
+      "charge_branch_histories": 408,
+      "local_charge_records": 2448,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120801",
+      "pairs_executed": 217,
+      "branch_records": 1736,
+      "charge_branch_histories": 434,
+      "local_charge_records": 2604,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120802",
+      "pairs_executed": 236,
+      "branch_records": 1888,
+      "charge_branch_histories": 472,
+      "local_charge_records": 2832,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120803",
+      "pairs_executed": 230,
+      "branch_records": 1840,
+      "charge_branch_histories": 460,
+      "local_charge_records": 2760,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120804",
+      "pairs_executed": 214,
+      "branch_records": 1712,
+      "charge_branch_histories": 428,
+      "local_charge_records": 2568,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120805",
+      "pairs_executed": 224,
+      "branch_records": 1792,
+      "charge_branch_histories": 448,
+      "local_charge_records": 2688,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120806",
+      "pairs_executed": 220,
+      "branch_records": 1760,
+      "charge_branch_histories": 440,
+      "local_charge_records": 2640,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120807",
+      "pairs_executed": 235,
+      "branch_records": 1880,
+      "charge_branch_histories": 470,
+      "local_charge_records": 2820,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120808",
+      "pairs_executed": 234,
+      "branch_records": 1872,
+      "charge_branch_histories": 468,
+      "local_charge_records": 2808,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120809",
+      "pairs_executed": 216,
+      "branch_records": 1728,
+      "charge_branch_histories": 432,
+      "local_charge_records": 2592,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120810",
+      "pairs_executed": 217,
+      "branch_records": 1736,
+      "charge_branch_histories": 434,
+      "local_charge_records": 2604,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120811",
+      "pairs_executed": 206,
+      "branch_records": 1648,
+      "charge_branch_histories": 412,
+      "local_charge_records": 2472,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120812",
+      "pairs_executed": 206,
+      "branch_records": 1648,
+      "charge_branch_histories": 412,
+      "local_charge_records": 2472,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120813",
+      "pairs_executed": 207,
+      "branch_records": 1656,
+      "charge_branch_histories": 414,
+      "local_charge_records": 2484,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120814",
+      "pairs_executed": 199,
+      "branch_records": 1592,
+      "charge_branch_histories": 398,
+      "local_charge_records": 2388,
+      "final_hit_probability_per_pair": "3/4"
+    },
+    {
+      "level": 4,
+      "seed": "2026120815",
+      "pairs_executed": 202,
+      "branch_records": 1616,
+      "charge_branch_histories": 404,
+      "local_charge_records": 2424,
+      "final_hit_probability_per_pair": "3/4"
+    }
+  ],
+  "total_pairs_executed": 4683,
+  "total_branch_records": 37464,
+  "total_charge_branch_histories": 9366,
+  "total_local_charge_records": 56196,
+  "statistical_shots": 0,
+  "scope": "Exact executions of declared quantum apparatus on source-reconstructed native birth supports; no Born-rule derivation or physical laboratory acquisition"
+}

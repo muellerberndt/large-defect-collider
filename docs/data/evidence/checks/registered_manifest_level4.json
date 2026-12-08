@@ -1,0 +1,73 @@
+{
+  "schema": "oph.reciprocal-seam.observations.run.v1",
+  "run": "level4",
+  "release": "20261203-electric-seams-v1",
+  "owners": 5120,
+  "reporting_owners": 5120,
+  "seed": 2026120113,
+  "native_kernel_sha256": "18e3153e4cdb4ee1e436a6807e6e43aa17cc34e5f7e7bee6fe30abab2518ebc1",
+  "electric_kernel_sha256": "de9c49ec42ac42407e5ae7b99769b1100e94c415451c8d6a29e5190f2e3c27e5",
+  "electric_sha256": "2d55906f1594dd4fc08ac02e08fb1a8194c0259b51f8a9398fc57689a4868e07",
+  "closure_certified": true,
+  "journal_scope": "all native observers through closure",
+  "largest_last_exact_version": 99,
+  "receipt": "level4/settlement.json",
+  "journal": "level4/level4-seed2026120113.npz",
+  "files": {
+    "level4/level4-seed2026120113.npz": {
+      "bytes": 24446012,
+      "sha256": "bcb6e3a640ca2d4214c754f6d02720a0b0754006203deb0b2831d1982c1e9593",
+      "s3_checksum_sha256": "vLbjpkDKLUIUx1T20CcgoLB1QAYgPesLKDHRmCwelZM="
+    },
+    "level4/material/electric-summary.json": {
+      "bytes": 1587,
+      "sha256": "36c27f54c47731ad3561834d27daa14c71047e7f2a88e82a296b8cb7a2008bac",
+      "s3_checksum_sha256": "NsJ/VMR3Ma01YYNNJ9qhTHEEfn8qiOgqKWuMt6IAi6w="
+    },
+    "level4/material/electric.i8": {
+      "bytes": 40960,
+      "sha256": "2d55906f1594dd4fc08ac02e08fb1a8194c0259b51f8a9398fc57689a4868e07",
+      "s3_checksum_sha256": "LVWQbxWU3U/AisAuCPsagZTAJZtR+Kk5j8V2iaSGjgc="
+    },
+    "level4/material/geometry.json": {
+      "bytes": 344,
+      "sha256": "f85723be3f0f6c30432bee9b993e6353c66647fd28b00fe4babd714e0f861187",
+      "s3_checksum_sha256": "+Fcjvj8PbDBDK+6bmT5jU8ZmR/0osA/kur1xTg+GEYc="
+    },
+    "level4/material/neighbors.u32": {
+      "bytes": 61440,
+      "sha256": "428d90cf411196275e3779abcb897f48e7e324dac6b000f9d0b390faee46233d",
+      "s3_checksum_sha256": "Qo2Qz0ERlideN3mry4l/SOfjJNrGsAD50LOQ+u5GIz0="
+    },
+    "level4/material/ports.u8": {
+      "bytes": 15360,
+      "sha256": "d024444afd7f21e183e914da0f32b1597474ae7a08c82ef4820ab8c4ae5778fd",
+      "s3_checksum_sha256": "0CRESv1/IeGD6RTaDzKxWXR0rnoIyC70ggq4xK5XeP0="
+    },
+    "level4/material/reverse.u8": {
+      "bytes": 15360,
+      "sha256": "d02b168ab57ca536c18347082b3afa9e0e1f5ac411436c54ff612b355576c531",
+      "s3_checksum_sha256": "0CsWirV8pTbBg0cIKzr6ng4fWsQRQ2xU/2ErNVV2xTE="
+    },
+    "level4/material/rows.u8": {
+      "bytes": 245760,
+      "sha256": "8ab09f68a93efa33976d20e604bccc14947415e349408b4b4fc37ed8512d84c2",
+      "s3_checksum_sha256": "irCfaKk++jOXbSDmBLzMFJR0FeNJQItLT8N+2FEthMI="
+    },
+    "level4/material/summary.json": {
+      "bytes": 2787,
+      "sha256": "b30349ee41fea2bead725259caec7765d42891a1ed5d5d02c78b5791bce491e2",
+      "s3_checksum_sha256": "swNJ7kH+or6tclJZyux3ZdQokaHtXV0Cx4tXkbzkkeI="
+    },
+    "level4/settlement.json": {
+      "bytes": 7647,
+      "sha256": "d0a713287585ab5211e83128f3dc2f2b99fc2f064fdb551f49f0f2f9008d16cb",
+      "s3_checksum_sha256": "0KcTKHWFq1IR6DEo89wvK5n8LwZP21UfSfDy+QCNFss="
+    },
+    "api/level4/first-receipts.u16": {
+      "bytes": 52428800,
+      "sha256": "e719ddc1dc87f6dbf1b4ba59a331a0486251e4957b9729edf4b8f16ca7b756c4",
+      "s3_checksum_sha256": "5xndwdyH9tvxtLpZozGgSGJR5JV7lynt9LjxbKe3VsQ="
+    }
+  }
+}

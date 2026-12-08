@@ -1,0 +1,73 @@
+{
+  "schema": "oph.reciprocal-seam.observations.run.v1",
+  "run": "level3",
+  "release": "20261203-electric-seams-v1",
+  "owners": 1280,
+  "reporting_owners": 1280,
+  "seed": 2026120113,
+  "native_kernel_sha256": "18e3153e4cdb4ee1e436a6807e6e43aa17cc34e5f7e7bee6fe30abab2518ebc1",
+  "electric_kernel_sha256": "de9c49ec42ac42407e5ae7b99769b1100e94c415451c8d6a29e5190f2e3c27e5",
+  "electric_sha256": "232b8adbd9b1aac8d497e4462799ffc944527d787fea9af06c4c81ad02ed8dcb",
+  "closure_certified": true,
+  "journal_scope": "all native observers through closure",
+  "largest_last_exact_version": 50,
+  "receipt": "level3/settlement.json",
+  "journal": "level3/level3-seed2026120113.npz",
+  "files": {
+    "level3/level3-seed2026120113.npz": {
+      "bytes": 1419142,
+      "sha256": "61bfc1810eefd91ab2fdd49aaba7e90a5ba15c5ad3598ba4e42c86052848d130",
+      "s3_checksum_sha256": "Yb/BgQ7v2Rqy/dSaq6fpCluhXFrTWYuk5CyGBShI0TA="
+    },
+    "level3/material/electric-summary.json": {
+      "bytes": 1585,
+      "sha256": "4d3ba45ce9dba77482337a704e540809625c463f2ca2ab13bd1390d9d984574b",
+      "s3_checksum_sha256": "TTukXOnbp3SCM3pwTlQICWJcRj8soqsTvROQ2dmEV0s="
+    },
+    "level3/material/electric.i8": {
+      "bytes": 10240,
+      "sha256": "232b8adbd9b1aac8d497e4462799ffc944527d787fea9af06c4c81ad02ed8dcb",
+      "s3_checksum_sha256": "IyuK29mxqsjUl+RGJ5n/yURSfXh/6prwbEyBrQLtjcs="
+    },
+    "level3/material/geometry.json": {
+      "bytes": 344,
+      "sha256": "3cc942e4a015a9380ed60113d413c0e60e0fee3fd4e6cbab3c5c7300a72e9ae5",
+      "s3_checksum_sha256": "PMlC5KAVqTgO1gET1BPA5g4P7j/U5surPFxzAKcumuU="
+    },
+    "level3/material/neighbors.u32": {
+      "bytes": 15360,
+      "sha256": "f5dc4e3286f8537b4b0b2b5dfb6c5b8cdb7659e88c8e12ad1ecb85daf98feeb7",
+      "s3_checksum_sha256": "9dxOMob4U3tLCytd+2xbjNt2WeiMjhKtHsuF2vmP7rc="
+    },
+    "level3/material/ports.u8": {
+      "bytes": 3840,
+      "sha256": "480e6dd5fca0b21e397332b09ffad30b71f9f5116c59ec38eae259cfdf051e43",
+      "s3_checksum_sha256": "SA5t1fygsh45czKwn/rTC3H59RFsWew46uJZz98FHkM="
+    },
+    "level3/material/reverse.u8": {
+      "bytes": 3840,
+      "sha256": "9ffc0ec6bcde24ac6a88f9bc56522c39e5272c38782182ef1ae0f59313110f44",
+      "s3_checksum_sha256": "n/wOxrzeJKxqiPm8VlIsOeUnLDh4IYLvGuD1kxMRD0Q="
+    },
+    "level3/material/rows.u8": {
+      "bytes": 61440,
+      "sha256": "9fd15dcc40db767dcf6995fd6b8265733afe902e6d2e4df84401ba7b8adc5e01",
+      "s3_checksum_sha256": "n9FdzEDbdn3PaZX9a4Jlczr+kC5tLk34RAG6e4rcXgE="
+    },
+    "level3/material/summary.json": {
+      "bytes": 2759,
+      "sha256": "72a3d98e17ce9ecbfd7ca1c5bc4890c93a4dbb507f212a9f15feb911cfe09af4",
+      "s3_checksum_sha256": "cqPZjhfOnsv9fKHFvEiQyTpNu1B/ISqfFf65Ec/gmvQ="
+    },
+    "level3/settlement.json": {
+      "bytes": 7573,
+      "sha256": "eef9b235e4c6fd7388aad951028483310f0596f6c9dbef2af8e75c247754309f",
+      "s3_checksum_sha256": "7vmyNeTG/XOIqtlRAoSDMQ8FlvbJ2+8q+OdcJHdUMJ8="
+    },
+    "api/level3/first-receipts.u16": {
+      "bytes": 3276800,
+      "sha256": "7478a49be8954a1f52c1fc534f672ceddcb06602708ee8f7965e5aafc7e5d9f7",
+      "s3_checksum_sha256": "dHikm+iVSh9SwfxTT2cs7dywZgJwjuj3ll5ar8fl2fc="
+    }
+  }
+}

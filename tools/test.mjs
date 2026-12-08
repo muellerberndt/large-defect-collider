@@ -102,6 +102,9 @@ run('Local-history export hashes, independent union and exact graph margins',pyt
 run('Portable protocol, representation and conditional bulk evidence bundles',python,
   ['tools/verify-evidence-extensions.py'],
   {skip:has(python,'-c','import numpy, scipy, sympy')?null:'NumPy, SciPy and SymPy are not installed for '+python});
+run('E17–E22 replays from the repository and from their bundles against the retained receipts',python,
+  ['tools/verify-evidence-replays.py'],
+  {skip:has(python,'-c','import numpy, scipy, sympy')?null:'NumPy, SciPy and SymPy are not installed for '+python});
 node('OpenWave continuation: native endpoints and complete held-out record laws',
   'science/unified_instrument/openwave_followon/continuation_discriminator.mjs','--verify');
 run('OpenWave continuation: independent exact algebra and every retained branch',python,

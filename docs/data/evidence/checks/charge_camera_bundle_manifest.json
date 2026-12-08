@@ -1,0 +1,68 @@
+{
+  "schema": "ldc.standalone-evidence-bundle.v1",
+  "evidence_id": "E22",
+  "title": "Sharp charge camera and finite control menus",
+  "dependencies": [
+    "Python 3.10+",
+    "SymPy"
+  ],
+  "command": "python3 charge_camera_check.py --packet-dir . --output replay.json",
+  "repository_command": "python3 docs/data/evidence/checks/charge_camera_check.py --output replay.json",
+  "scope": "Archived native records at their pinned commits and exact finite algebra. The closure of the control menus to G_12 and G_60 follows from a Lie-ideal argument. The check tests its finite matrix and number-theoretic inputs exactly and infers no density from a finite list of group elements.",
+  "source_urls": [
+    "https://github.com/muellerberndt/large-defect-collider/tree/99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+    "https://github.com/muellerberndt/large-defect-collider/tree/a8956f09caa3c7cb2e6d4749a9d2a7e202171e27"
+  ],
+  "files": {
+    "charge_camera_check.py": {
+      "bytes": 11439,
+      "sha256": "575406666e2c4a82c8b39a1458c3f85fbfeb09026f0582d6646216a3b2ff7817"
+    },
+    "charge_camera_checks.json": {
+      "bytes": 2544,
+      "sha256": "5517e31430f110e778765777677b0eec514f10a14143de718e9b2ded23096bb3"
+    },
+    "pinned_modules.py": {
+      "bytes": 6997,
+      "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd"
+    },
+    "gauge_route_check.py": {
+      "bytes": 12595,
+      "sha256": "496a5b3c28d1f349a6371fe114460ac233a0e7872c38ab51ff60960c24340f70"
+    }
+  },
+  "pinned_files": {
+    "level202-r7904-quark-rims.json": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+      "path": "docs/LSS/data/excitations/level202-r7904-quark-rims.json",
+      "bytes": 7413,
+      "sha256": "117c48aaac7bbd20854e5a93f128ac964b126b829e46bb2798e496226f366311",
+      "git_blob_sha1": "fec181d7a3226ed7e517ae9ea8ab7e36fe43450b"
+    },
+    "level202-r7904-rim-transfer.json": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+      "path": "docs/LSS/data/excitations/level202-r7904-rim-transfer.json",
+      "bytes": 37492,
+      "sha256": "0abde1f0105b666ac84129a22cdb63b3670795d8cbe5b63c1dca825b03175889",
+      "git_blob_sha1": "abec2df4010d0a2b57b466138146aff7f5c9f7f5"
+    },
+    "birth-level2.json": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "a8956f09caa3c7cb2e6d4749a9d2a7e202171e27",
+      "path": "docs/LSS/data/player-electric/birth-level2.json",
+      "bytes": 29270,
+      "sha256": "6e8168ffcfda15e036368a0765b8906f05d1feae728cd26b96fcffc0b3f5524d",
+      "git_blob_sha1": "828a80b0e6a7d08d8764011706a47828e31c8789"
+    },
+    "results.json": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "a8956f09caa3c7cb2e6d4749a9d2a7e202171e27",
+      "path": "science/bay_census/results.json",
+      "bytes": 579288,
+      "sha256": "b7d86911727ed966e286da62ead6d7465941b894989c09fc7e9a1d75c4c7418a",
+      "git_blob_sha1": "22ce0dec136dbd32edf8561e9aabfe2f4874b512"
+    }
+  }
+}

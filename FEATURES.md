@@ -15,7 +15,7 @@ Use [AGENTS.md](AGENTS.md) for research rules, [README.md](README.md#run-locally
 | Benches | player/site | [Instruments](https://ldc.floatingpragma.ai/instruments.html) with the work meter, the [slice builder](https://ldc.floatingpragma.ai/slices.html), [substrate inspection](https://ldc.floatingpragma.ai/native-inspection.html), the [face replay](https://ldc.floatingpragma.ai/face-defect.html), the [moving defect](https://ldc.floatingpragma.ai/propagation.html) and the [ensembles](https://ldc.floatingpragma.ai/ensembles.html) | `docs/LSS/`, the Rust engine in `src/` | `node tools/work-meter.mjs` · `node tools/slice.mjs --help` · `./target/release/lss --board l202 --protocol travel` |
 | Journals | player/site | The [experimental journal](https://ldc.floatingpragma.ai/journal.html) | `docs/journal.html`, the [research journal](science/JOURNAL.md) | None |
 | Evidence catalogue | player/site | The [evidence page](https://ldc.floatingpragma.ai/evidence.html) | `docs/evidence.html`, `docs/data/evidence/catalogue-v1.json`, `tools/build-evidence-catalogue.py` | `node tools/verify-evidence-catalogue.mjs` |
-| Finite evidence | player/site | The calculations of [E12](https://ldc.floatingpragma.ai/evidence.html#E12), [E13](https://ldc.floatingpragma.ai/evidence.html#E13) and [E15](https://ldc.floatingpragma.ai/evidence.html#E15) on the evidence page, and the portable bundles of E14–E16 | [`science/finite_evidence`](science/finite_evidence/README.md), `docs/data/evidence/checks` | `python3 tools/verify-causal-evidence.py` · `python3 tools/verify-evidence-extensions.py` |
+| Finite evidence | player/site | The calculations of [E12](https://ldc.floatingpragma.ai/evidence.html#E12), [E13](https://ldc.floatingpragma.ai/evidence.html#E13) and [E15](https://ldc.floatingpragma.ai/evidence.html#E15) on the evidence page, and the portable bundles of E14–E22 | [`science/finite_evidence`](science/finite_evidence/README.md), `docs/data/evidence/checks` | `python3 tools/verify-causal-evidence.py` · `python3 tools/verify-evidence-extensions.py` · `python3 tools/verify-evidence-replays.py` |
 | Field on a complete sphere | repository only | None | [`science/sphere_field`](science/sphere_field/NOTES.md), `tools/sphere-field.mjs`, `tools/verify-sphere-field.mjs`, `docs/LSS/sphere-field.js` | `node tools/sphere-field.mjs --level 2` |
 | Light, vacuum and strict pairs on complete spheres | repository only | None | [`science/sphere_light`](science/sphere_light/NOTES.md), [`science/sphere_vacuum`](science/sphere_vacuum/NOTES.md), [`science/pair_field`](science/pair_field/NOTES.md) | `python3 science/sphere_light/verify.py`, and `verify.py` in the other two folders. They need NumPy, SciPy and Node. |
 | Bay census | repository only | None | [`science/bay_census`](science/bay_census/NOTES.md), `tools/bay-census.mjs`, `tools/verify-bay-census.mjs`, `docs/LSS/bay-census.js` | `node tools/bay-census.mjs --level 1-4` · `node tools/verify-bay-census.mjs` |
@@ -38,7 +38,7 @@ When a construction calibrates one committed record write as one Planck time, co
 
 ## Browser entry points
 
-[Executable evidence catalogue](docs/evidence.html): stable entries E01–E16 link each replay,
+[Executable evidence catalogue](docs/evidence.html): stable entries E01–E22 link each replay,
 source revision, result and export command. E12's **Run current algebra check** reconstructs the
 twelve currents and tests all brackets and chart actions; **Run same-frame control** exhibits
 the derivative-rank failure, and **Export this calculation** downloads the fresh JSON.
@@ -50,12 +50,20 @@ declared causal-dependency checks. E15's **Run pointer and sector check** verifi
 the finite exterior-sector apparatus, lets readers inspect any five-bit occupation,
 and exports the selective-reader calculation. E16 packages the exact null-depth
 counterexample and the separate conditional ten-direction metric decoder.
+E17 to E22 are replays from pinned Collider sources: the declared observer protocol on every
+strict pair of 51 native preparations, the field charts of the same cohort, exact order intervals
+of the agreed journals, signed field pulses, the declared source-dependent phase protocol, and the
+archived Level 2 charge camera with the exact inputs of the finite control menus. Each check reads
+its pinned modules or packets by SHA-256, from Git objects or from the byte copies in its bundle.
 The browser calculations are independent finite checks, with their scope shown beside the controls.
 Use `node tools/verify-evidence-catalogue.mjs`, `python3 tools/verify-causal-evidence.py`, and
 `python3 tools/verify-pages.py --only evidence.html` for the focused headless and browser checks.
-Verify the portable E14–E16 bundles with `python3 tools/verify-evidence-extensions.py`.
-Regenerate them with `python3 tools/build-evidence-bundles.py`, then update the catalogue
-and download hashes with `python3 tools/build-evidence-catalogue.py`.
+Verify the portable E14–E16 bundles with `python3 tools/verify-evidence-extensions.py`, and
+rerun the E17–E22 replays from the repository and from their bundles with
+`python3 tools/verify-evidence-replays.py`. Regenerate the bundles with
+`python3 tools/build-evidence-bundles.py`, where `--refresh-replays` first reruns the E17–E22 checks
+and rewrites their receipts, figure and record downloads, then update the catalogue and download
+hashes with `python3 tools/build-evidence-catalogue.py`.
 
 | Entry | Controls and output |
 | --- | --- |
@@ -174,7 +182,7 @@ Every JSON output names its format in `schema`. A reader refuses a format it doe
 | Check replay and commissioned detector results | [Work-meter controls](tools/verify-work-meter.mjs), [work bay](tools/verify-work-bay.mjs), [bay census](tools/verify-bay-census.mjs), [field on a complete sphere](tools/verify-sphere-field.mjs), [OW evidence](tools/verify-openwave-evidence.mjs), [OW controls](tools/verify-openwave-controls.mjs), [OpenWave row replays](tools/verify-openwave-replays.mjs), [native settlement](tools/verify-settlement.mjs), [causal set](tools/verify-causal-set.mjs), [causal CLI, saved charts and margin bounds](tools/verify-causal-tools.mjs), [sphere study](tools/verify-sphere-study.mjs), [consensus on complete spheres](tools/verify-consensus.mjs), [rulers from records](tools/verify-rulers.mjs), the [player register](tools/verify-player-register.mjs), the [particle table against its ranking](tools/verify-particle-table.mjs) and the [pages, replays and stages in a headless browser](tools/verify-pages.py). |
 | Check the unified instrument | The [runtime](tools/verify-unified-instrument.mjs), the [player receipt and export](tools/verify-work-bay-player.mjs), the [Level 4 sessions](tools/verify-work-bay-session.mjs), the [complex coherent operators of the WASM module](tools/verify-coherent-wasm.mjs) and the frozen [OpenWave follow-ons](science/unified_instrument/openwave_followon). The exact follow-on check needs SymPy. |
 | Check the source replays of rows 26–28 | [Three central releases](tools/verify-central-release.mjs), [mass flow on the six-owner ring](tools/verify-mass-current.mjs), [energy transfer and the shared contact](tools/verify-material-balance.mjs), [source-dependent fronts](tools/verify-source-front.mjs), [opposite trips on the same clock](tools/verify-common-light.mjs), [localized signal contacts](tools/verify-localized-paths.mjs), [the optical triangle](tools/verify-source-optical-triangle.mjs) and [the carrier level from corner distances](tools/verify-carrier-ruler.mjs). |
-| Check the evidence catalogue | [Catalogue custody and the browser calculations](tools/verify-evidence-catalogue.mjs), [the local-history certificate](tools/verify-causal-evidence.py) and [the portable E14–E16 bundles](tools/verify-evidence-extensions.py). The browser tier runs the calculators of the evidence page. |
+| Check the evidence catalogue | [Catalogue custody and the browser calculations](tools/verify-evidence-catalogue.mjs), [the local-history certificate](tools/verify-causal-evidence.py), [the portable E14–E16 bundles](tools/verify-evidence-extensions.py) and [the E17–E22 replays from the repository and from their bundles](tools/verify-evidence-replays.py). The browser tier runs the calculators of the evidence page. |
 | Check the checks and the wording | The [mutation run](tools/verify-mutants.mjs) weakens one rule of a reader or tool at a time and requires its check to fail. The [rounding check](tools/verify-rounding.mjs) repeats the checks of the readers with every sine, tangent and logarithm moved by one unit in the last place and requires every pinned reading unchanged. The [caveat check](tools/verify-caveats.mjs) requires each caveat on the pages, tools and documents that carry it, and the [link check](tools/verify-links.mjs) follows every local link. |
 | Check the Python instruments on complete spheres | [Light](science/sphere_light/verify.py), [vacuum](science/sphere_vacuum/verify.py) and [strict pairs](science/pair_field/verify.py) each recompute their saved readings and require their controls to fail, with 169, 175 and 2,608 checks in their default runs. They need NumPy, SciPy and Node and stay out of `node tools/test.mjs`. |
 | Build digest-bound data products | [Fixture converter](fixture_export.py), [range-readable electric wiring](tools/export-electric-wiring.py), [OpenWave evidence exporter](tools/export-openwave-evidence.py) and [catalogue builders and independent verifiers](science/electric_catalogue/README.md). Run the OpenWave exporter with `--check` in the research Python environment to reconstruct its pinned inputs and compare the three shipped outputs. |

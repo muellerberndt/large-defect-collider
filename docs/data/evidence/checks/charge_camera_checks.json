@@ -1,0 +1,70 @@
+{
+  "controls": {
+    "block_determinant_image_order": 12,
+    "nonantipodal_pairs": 60,
+    "projective_rotation_eigenvalue_sum_field_norm_weak": "-4/5",
+    "projective_rotation_eigenvalue_sum_field_trace_colour": "-8/5",
+    "single_stock_electric_thirds": [
+      1,
+      1,
+      1,
+      0,
+      -3
+    ],
+    "with_individual_fifth_turns": 60
+  },
+  "current_algebra_helper_sha256": "496a5b3c28d1f349a6371fe114460ac233a0e7872c38ab51ff60960c24340f70",
+  "finite_angle_group": {
+    "both_block_words_infinite_order": true,
+    "continuous_central_U1_generated_by_native_angles": false,
+    "identity_component": "SU(3) x SU(2)",
+    "independent_fifth_turn_closure": "{diag(A,B) in S(U(3)xU(2)): det(A)^60=1}",
+    "independent_fifth_turn_determinant_image_order": 60,
+    "lower_trace_minimal_polynomial": "25*x**4 - 100*x**3 + 95*x**2 + 40*x - 59",
+    "registered_chart_word_closure": "{diag(A,B) in S(U(3)xU(2)): det(A)^12=1}",
+    "registered_chart_word_determinant_image_order": 12,
+    "upper_trace_minus_one_minimal_polynomial": "625*x**4 - 1500*x**3 - 925*x**2 + 3240*x - 659"
+  },
+  "records": {
+    "certified_orientations_and_fluxes": 10,
+    "level2_final_stock_counts_by_charge_thirds": {
+      "-3": 102,
+      "0": 93,
+      "1": 125
+    },
+    "level2_gateways": {
+      "abstained": 69,
+      "quiet_zero": 391,
+      "strict_unit": 12,
+      "strict_zero": 8
+    },
+    "packet_sha256": {
+      "99e95f015a4f9751683e4ab60bfeb6d01fac87b4:docs/LSS/data/excitations/level202-r7904-quark-rims.json": "117c48aaac7bbd20854e5a93f128ac964b126b829e46bb2798e496226f366311",
+      "99e95f015a4f9751683e4ab60bfeb6d01fac87b4:docs/LSS/data/excitations/level202-r7904-rim-transfer.json": "0abde1f0105b666ac84129a22cdb63b3670795d8cbe5b63c1dca825b03175889",
+      "a8956f09caa3c7cb2e6d4749a9d2a7e202171e27:docs/LSS/data/player-electric/birth-level2.json": "6e8168ffcfda15e036368a0765b8906f05d1feae728cd26b96fcffc0b3f5524d",
+      "a8956f09caa3c7cb2e6d4749a9d2a7e202171e27:science/bay_census/results.json": "b7d86911727ed966e286da62ead6d7465941b894989c09fc7e9a1d75c4c7418a"
+    },
+    "receiver_control_thirds": [
+      0,
+      0,
+      1
+    ],
+    "separate_footprint": 79044077650042,
+    "sharp_stock_thirds": [
+      [
+        -3,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "two_stock_lower_sum_thirds": -2
+  },
+  "schema": "ldc.evidence.charge-camera-and-control-menus.v1",
+  "script_sha256": "575406666e2c4a82c8b39a1458c3f85fbfeb09026f0582d6646216a3b2ff7817",
+  "status": "PASS"
+}

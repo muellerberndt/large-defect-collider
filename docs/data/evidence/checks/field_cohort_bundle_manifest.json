@@ -1,0 +1,85 @@
+{
+  "schema": "ldc.standalone-evidence-bundle.v1",
+  "evidence_id": "E18",
+  "title": "Native field cohort",
+  "dependencies": [
+    "Python 3.10+",
+    "NumPy",
+    "SciPy",
+    "Node.js 22+"
+  ],
+  "command": "python3 field_cohort_check.py --native-dir . --output replay.json",
+  "repository_command": "python3 docs/data/evidence/checks/field_cohort_check.py --output replay.json",
+  "scope": "Fresh native preparation and settlement replay with independently reconstructed field charts. The step h = 1/3 and the 250-step trajectories are declared. The summary statistics describe the 16 fresh seeds of each level and carry no confidence intervals.",
+  "source_urls": [
+    "https://github.com/muellerberndt/large-defect-collider/tree/1b9758b644a0da8408e3016a0f63827647534f6b"
+  ],
+  "files": {
+    "field_cohort_check.py": {
+      "bytes": 11226,
+      "sha256": "9a1ff5b3e3ac9e0ffcdd534b68a588bb314dccd88b87096b5d83875f6b643a4c"
+    },
+    "field_cohort_checks.json": {
+      "bytes": 61895,
+      "sha256": "a6dfa7117a6561285d8a343a03c260572f8082d4ad82bc5f5e8a497e94e1da41"
+    },
+    "pinned_modules.py": {
+      "bytes": 6997,
+      "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd"
+    },
+    "native_cohort_export.mjs": {
+      "bytes": 3178,
+      "sha256": "8b8e6f40f282ed38a9c7e634f4a30fd952bc260338f53a4629ac73be42cfbf66"
+    }
+  },
+  "pinned_files": {
+    "native-preparation.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/native-preparation.js",
+      "bytes": 6588,
+      "sha256": "f9237f597def927d38e59119106f3dc833ffd17a07743161613564a35e65fed6",
+      "git_blob_sha1": "27d07c1b47c8bab5552f8d26c4cf00764963939b"
+    },
+    "native-settlement.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/native-settlement.js",
+      "bytes": 6575,
+      "sha256": "7bd692b9b90cf0adfe6db1a13e312921e8e8742a1aa9a33de92792a05780b56c",
+      "git_blob_sha1": "77ee98ebf8e003a99a7e8b4919d323e45558943b"
+    },
+    "causal-set.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/causal-set.js",
+      "bytes": 33790,
+      "sha256": "0634517d1292858762860dd4e4392dddc95a2f5d69a20031c44846055a949532",
+      "git_blob_sha1": "168ccb85bd5d4a1e5e01c8a0a13f88fe099a6590"
+    },
+    "whole-sphere.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/whole-sphere.js",
+      "bytes": 5322,
+      "sha256": "6dc15e5caa1d1525ed6de7e2e799b5001f9644f5be9f472c3cc607380afe34c3",
+      "git_blob_sha1": "dc9e5970cf152f1fcd8170fa8c6ccf48a21c01d0"
+    },
+    "sphere-geometry.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/sphere-geometry.js",
+      "bytes": 4532,
+      "sha256": "6f9fee813ea1e3665991391be7ca8934a71d87e36f6ccf8a54224ab68dc45bdf",
+      "git_blob_sha1": "f7ea8ee4adbb954ec0b0cfb3cff84b35270c1efb"
+    },
+    "sphere-frame.js": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+      "path": "docs/LSS/sphere-frame.js",
+      "bytes": 1889,
+      "sha256": "4a71efb45a73dc566d33c6e50009900f95ee7dc16f7dbeee9fe1f661f537efb0",
+      "git_blob_sha1": "320bbbe77baa39e671a127fc469ce0106897ce49"
+    }
+  }
+}

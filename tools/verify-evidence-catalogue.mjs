@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import {resolve, dirname, sep} from 'node:path';
 import {runGaugeChecks} from '../docs/LSS/evidence-gauge.js';
@@ -16,7 +17,7 @@ assert.equal(manifest.schema,'ldc.evidence-catalogue.v1');
 const page=read('docs/evidence.html').toString();
 const ids=manifest.evidence.map(entry=>entry.id);
 assert.equal(new Set(ids).size,ids.length);
-assert.deepEqual(ids,Array.from({length:16},(_,i)=>'E'+String(i+1).padStart(2,'0')));
+assert.deepEqual(ids,Array.from({length:22},(_,i)=>'E'+String(i+1).padStart(2,'0')));
 for(const entry of manifest.evidence){
   assert.ok(page.includes('id="'+entry.id+'"'),entry.id);
   assert.ok(entry.scope&&entry.what&&entry.instructions,entry.id);
@@ -101,6 +102,32 @@ assert.equal(protocol.retained_public_bank_gzip_sha256,digest(read('docs/data/ev
 const bulk=JSON.parse(read('docs/data/evidence/checks/bulk_dictionary_checks.json'));
 assert.equal(bulk.source_sha256,digest(read('docs/data/evidence/checks/bulk_dictionary_check.py')));
 assert.equal(bulk.mesh_helper_sha256,digest(read('docs/data/evidence/checks/field_refinement_check.py')));
+// E17-E22: each retained receipt names the SHA-256 of the sources that wrote it, and of its record payloads.
+const checks=name=>read('docs/data/evidence/checks/'+name);
+const replayReceipts={
+  'strict_pair_protocol_checks.json':{script_sha256:'strict_pair_protocol_check.py',export_script_sha256:'native_cohort_export.mjs'},
+  'field_cohort_checks.json':{script_sha256:'field_cohort_check.py',export_script_sha256:'native_cohort_export.mjs'},
+  'order_intervals_checks.json':{script_sha256:'order_intervals_check.py',export_script_sha256:'order_intervals_export.mjs',matched_script_sha256:'order_intervals_matched.mjs'},
+  'signed_pulses_checks.json':{script_sha256:'signed_pulses_check.py',probe_script_sha256:'signed_pulses_probe.mjs'},
+  'source_phase_checks.json':{script_sha256:'source_phase_check.py',export_script_sha256:'native_cohort_export.mjs'},
+  'charge_camera_checks.json':{script_sha256:'charge_camera_check.py',current_algebra_helper_sha256:'gauge_route_check.py'},
+};
+for(const [receipt,bindings] of Object.entries(replayReceipts)){
+  const result=JSON.parse(checks(receipt));
+  for(const [field,source] of Object.entries(bindings))assert.equal(result[field],digest(checks(source)),receipt+' '+field);
+  const bundle=JSON.parse(checks(receipt.replace(/_checks\.json$/,'_bundle_manifest.json')));
+  assert.equal(bundle.files[receipt].sha256,digest(checks(receipt)),receipt+' in its bundle manifest');
+  for(const [name,identity] of Object.entries(bundle.files))assert.equal(identity.sha256,digest(checks(name)),name);
+}
+const pairs=JSON.parse(checks('strict_pair_protocol_checks.json'));
+assert.equal(digest(gunzipSync(checks('strict_pair_branch_records.json.gz'))),pairs.branch_records_sha256);
+assert.equal(digest(gunzipSync(checks('strict_pair_charge_records.json.gz'))),pairs.charge_records_sha256);
+assert.equal(pairs.total_branch_records,37464);
+assert.equal(pairs.total_local_charge_records,56196);
+const intervals=JSON.parse(checks('order_intervals_checks.json'));
+assert.equal(digest(gunzipSync(checks('order_intervals_matched.json.gz'))),intervals.matched_endpoint_comparison.matched_output_sha256);
+const camera=JSON.parse(checks('charge_camera_checks.json'));
+assert.deepEqual(camera.records.level2_gateways,{abstained:69,quiet_zero:391,strict_unit:12,strict_zero:8});
 const navigation=read('docs/LSS/player-shell.js').toString();
 const added="    ['Evidence','evidence.html','Open executable evidence, export instructions, immutable sources and independent finite checks.'],\n";
 assert.ok(navigation.includes(added));
@@ -110,4 +137,4 @@ if(process.argv.includes('--baseline')){
   const originalBlob=createHash('sha1').update(Buffer.from('blob '+original.length+'\0')).update(original).digest('hex');
   assert.equal(originalBlob,'0298efe59c4a958988d9712951d7bfb66ea84ba0','Baseline audit: navigation has only the intended addition.');
 }
-console.log('Verified 16 evidence entries, '+Object.keys(manifest.local_downloads).length+' SHA-bound downloads, gauge and pointer agreement with exact Python, all 477,753 causal pairs and retained protocol/bulk source identities.');
+console.log('Verified 22 evidence entries, '+Object.keys(manifest.local_downloads).length+' SHA-bound downloads, gauge and pointer agreement with exact Python, all 477,753 causal pairs, retained protocol/bulk source identities and the E17–E22 receipt, record and comparison digests.');

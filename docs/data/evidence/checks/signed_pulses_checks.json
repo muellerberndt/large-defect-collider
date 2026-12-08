@@ -1,0 +1,1880 @@
+{
+  "simulator": "a8956f09caa3c7cb2e6d4749a9d2a7e202171e27",
+  "seed_series": [
+    2026120113,
+    2026120128
+  ],
+  "levels": [
+    1,
+    3,
+    4
+  ],
+  "records": [
+    {
+      "level": 1,
+      "seed": 2026120113,
+      "component": 80,
+      "seams": 105,
+      "faces": 27,
+      "top_area": 8.40744425,
+      "top_unit": 20.46411047,
+      "probe": {
+        "sourceSeam": 1,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          3
+        ],
+        "receiverOwners": [
+          1,
+          25
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/18",
+          "1/18"
+        ],
+        "loaded": [
+          "73/90",
+          "-73/90"
+        ],
+        "loadedKicked": [
+          "34/45",
+          "-34/45"
+        ],
+        "predictedDifference": "-1/18"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120114,
+      "component": 80,
+      "seams": 107,
+      "faces": 29,
+      "top_area": 8.57314174,
+      "top_unit": 22.86910512,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/18",
+          "1/18"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "7/9",
+          "-7/9"
+        ],
+        "predictedDifference": "-1/18"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120115,
+      "component": 78,
+      "seams": 101,
+      "faces": 25,
+      "top_area": 8.45995633,
+      "top_unit": 26.08142833,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "82/99",
+          "-82/99"
+        ],
+        "loadedKicked": [
+          "71/99",
+          "-71/99"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120116,
+      "component": 80,
+      "seams": 99,
+      "faces": 21,
+      "top_area": 8.25771487,
+      "top_unit": 24.0755477,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 2,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          25
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/36",
+          "1/36"
+        ],
+        "loaded": [
+          "151/180",
+          "-151/180"
+        ],
+        "loadedKicked": [
+          "73/90",
+          "-73/90"
+        ],
+        "predictedDifference": "-1/36"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120117,
+      "component": 80,
+      "seams": 107,
+      "faces": 29,
+      "top_area": 8.55535509,
+      "top_unit": 20.81860993,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "7/9",
+          "-7/9"
+        ],
+        "loadedKicked": [
+          "2/3",
+          "-2/3"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120118,
+      "component": 79,
+      "seams": 102,
+      "faces": 25,
+      "top_area": 8.57962834,
+      "top_unit": 25.73338678,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "7/9",
+          "-7/9"
+        ],
+        "loadedKicked": [
+          "2/3",
+          "-2/3"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120119,
+      "component": 80,
+      "seams": 107,
+      "faces": 29,
+      "top_area": 8.51504134,
+      "top_unit": 19.29750601,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120120,
+      "component": 80,
+      "seams": 107,
+      "faces": 29,
+      "top_area": 8.5120764,
+      "top_unit": 19.85544765,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/18",
+          "1/18"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "7/9",
+          "-7/9"
+        ],
+        "predictedDifference": "-1/18"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120121,
+      "component": 80,
+      "seams": 108,
+      "faces": 30,
+      "top_area": 8.53260326,
+      "top_unit": 20.7025484,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          25
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "2/33",
+          "-2/33"
+        ],
+        "loaded": [
+          "268/297",
+          "-268/297"
+        ],
+        "loadedKicked": [
+          "26/27",
+          "-26/27"
+        ],
+        "predictedDifference": "2/33"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120122,
+      "component": 80,
+      "seams": 100,
+      "faces": 22,
+      "top_area": 8.29805002,
+      "top_unit": 22.5607037,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "7/9",
+          "-7/9"
+        ],
+        "loadedKicked": [
+          "2/3",
+          "-2/3"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120123,
+      "component": 80,
+      "seams": 104,
+      "faces": 26,
+      "top_area": 8.47494268,
+      "top_unit": 19.74819278,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "31/36",
+          "-31/36"
+        ],
+        "loadedKicked": [
+          "3/4",
+          "-3/4"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120124,
+      "component": 80,
+      "seams": 108,
+      "faces": 30,
+      "top_area": 8.58117772,
+      "top_unit": 15.91185406,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120125,
+      "component": 80,
+      "seams": 101,
+      "faces": 23,
+      "top_area": 8.29598318,
+      "top_unit": 18.90491919,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          3
+        ],
+        "receiverOwners": [
+          1,
+          18
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-2/33",
+          "2/33"
+        ],
+        "loaded": [
+          "29/33",
+          "-29/33"
+        ],
+        "loadedKicked": [
+          "9/11",
+          "-9/11"
+        ],
+        "predictedDifference": "-2/33"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120126,
+      "component": 80,
+      "seams": 108,
+      "faces": 30,
+      "top_area": 8.57015292,
+      "top_unit": 18.41203679,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120127,
+      "component": 79,
+      "seams": 104,
+      "faces": 27,
+      "top_area": 8.44119426,
+      "top_unit": 17.04419924,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/27",
+          "1/27"
+        ],
+        "loaded": [
+          "23/27",
+          "-23/27"
+        ],
+        "loadedKicked": [
+          "22/27",
+          "-22/27"
+        ],
+        "predictedDifference": "-1/27"
+      }
+    },
+    {
+      "level": 1,
+      "seed": 2026120128,
+      "component": 79,
+      "seams": 98,
+      "faces": 21,
+      "top_area": 8.31852959,
+      "top_unit": 27.32910646,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          16
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/18",
+          "1/18"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "7/9",
+          "-7/9"
+        ],
+        "predictedDifference": "-1/18"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120113,
+      "component": 1278,
+      "seams": 1671,
+      "faces": 395,
+      "top_area": 8.65813837,
+      "top_unit": 40.24235406,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/18",
+          "1/18"
+        ],
+        "loaded": [
+          "83/90",
+          "-83/90"
+        ],
+        "loadedKicked": [
+          "13/15",
+          "-13/15"
+        ],
+        "predictedDifference": "-1/18"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120114,
+      "component": 1277,
+      "seams": 1662,
+      "faces": 387,
+      "top_area": 8.72707479,
+      "top_unit": 32.42256324,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          3
+        ],
+        "receiverOwners": [
+          1,
+          258
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-2/33",
+          "2/33"
+        ],
+        "loaded": [
+          "361/396",
+          "-361/396"
+        ],
+        "loadedKicked": [
+          "337/396",
+          "-337/396"
+        ],
+        "predictedDifference": "-2/33"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120115,
+      "component": 1277,
+      "seams": 1689,
+      "faces": 414,
+      "top_area": 8.64222096,
+      "top_unit": 35.93560448,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120116,
+      "component": 1276,
+      "seams": 1688,
+      "faces": 414,
+      "top_area": 8.73339853,
+      "top_unit": 35.28851699,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 2,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          12
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/36",
+          "1/36"
+        ],
+        "loaded": [
+          "11/12",
+          "-11/12"
+        ],
+        "loadedKicked": [
+          "8/9",
+          "-8/9"
+        ],
+        "predictedDifference": "-1/36"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120117,
+      "component": 1272,
+      "seams": 1690,
+      "faces": 420,
+      "top_area": 8.67291976,
+      "top_unit": 36.02289017,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "7/9",
+          "-7/9"
+        ],
+        "loadedKicked": [
+          "2/3",
+          "-2/3"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120118,
+      "component": 1278,
+      "seams": 1702,
+      "faces": 426,
+      "top_area": 8.74763299,
+      "top_unit": 44.89770451,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/27",
+          "1/27"
+        ],
+        "loaded": [
+          "23/27",
+          "-23/27"
+        ],
+        "loadedKicked": [
+          "22/27",
+          "-22/27"
+        ],
+        "predictedDifference": "-1/27"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120119,
+      "component": 1277,
+      "seams": 1686,
+      "faces": 411,
+      "top_area": 8.66844375,
+      "top_unit": 36.34419267,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/54",
+          "1/54"
+        ],
+        "loaded": [
+          "25/27",
+          "-25/27"
+        ],
+        "loadedKicked": [
+          "49/54",
+          "-49/54"
+        ],
+        "predictedDifference": "-1/54"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120120,
+      "component": 1274,
+      "seams": 1667,
+      "faces": 395,
+      "top_area": 8.6287767,
+      "top_unit": 46.85061552,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/18",
+          "1/18"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "7/9",
+          "-7/9"
+        ],
+        "predictedDifference": "-1/18"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120121,
+      "component": 1275,
+      "seams": 1704,
+      "faces": 431,
+      "top_area": 8.69316644,
+      "top_unit": 27.32592732,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          12
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "1/18",
+          "-1/18"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "8/9",
+          "-8/9"
+        ],
+        "predictedDifference": "1/18"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120122,
+      "component": 1273,
+      "seams": 1675,
+      "faces": 404,
+      "top_area": 8.6558305,
+      "top_unit": 32.24997447,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120123,
+      "component": 1279,
+      "seams": 1694,
+      "faces": 417,
+      "top_area": 8.70943964,
+      "top_unit": 38.08573275,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "23/27",
+          "-23/27"
+        ],
+        "loadedKicked": [
+          "20/27",
+          "-20/27"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120124,
+      "component": 1269,
+      "seams": 1687,
+      "faces": 420,
+      "top_area": 8.70768092,
+      "top_unit": 31.84632225,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120125,
+      "component": 1280,
+      "seams": 1677,
+      "faces": 399,
+      "top_area": 8.69157339,
+      "top_unit": 45.06657834,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          3
+        ],
+        "receiverOwners": [
+          1,
+          258
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-2/69",
+          "2/69"
+        ],
+        "loaded": [
+          "2188/2277",
+          "-2188/2277"
+        ],
+        "loadedKicked": [
+          "2122/2277",
+          "-2122/2277"
+        ],
+        "predictedDifference": "-2/69"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120126,
+      "component": 1276,
+      "seams": 1692,
+      "faces": 418,
+      "top_area": 8.67250364,
+      "top_unit": 33.18109118,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "31/36",
+          "-31/36"
+        ],
+        "loadedKicked": [
+          "3/4",
+          "-3/4"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120127,
+      "component": 1280,
+      "seams": 1677,
+      "faces": 399,
+      "top_area": 8.69434557,
+      "top_unit": 53.42426997,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 3,
+      "seed": 2026120128,
+      "component": 1277,
+      "seams": 1665,
+      "faces": 390,
+      "top_area": 8.65296277,
+      "top_unit": 40.16725615,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          256
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "7/9",
+          "-7/9"
+        ],
+        "loadedKicked": [
+          "2/3",
+          "-2/3"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120113,
+      "component": 5113,
+      "seams": 6789,
+      "faces": 1678,
+      "top_area": 8.74786754,
+      "top_unit": 42.5332073,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "13/15",
+          "-13/15"
+        ],
+        "loadedKicked": [
+          "34/45",
+          "-34/45"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120114,
+      "component": 5107,
+      "seams": 6692,
+      "faces": 1587,
+      "top_area": 8.69307678,
+      "top_unit": 46.86532317,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          12
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "1/45",
+          "-1/45"
+        ],
+        "loaded": [
+          "13/15",
+          "-13/15"
+        ],
+        "loadedKicked": [
+          "8/9",
+          "-8/9"
+        ],
+        "predictedDifference": "1/45"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120115,
+      "component": 5106,
+      "seams": 6761,
+      "faces": 1657,
+      "top_area": 8.72393322,
+      "top_unit": 47.08744397,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120116,
+      "component": 5104,
+      "seams": 6699,
+      "faces": 1597,
+      "top_area": 8.71917019,
+      "top_unit": 50.22759593,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          2,
+          257
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/54",
+          "1/54"
+        ],
+        "loaded": [
+          "47/54",
+          "-47/54"
+        ],
+        "loadedKicked": [
+          "23/27",
+          "-23/27"
+        ],
+        "predictedDifference": "-1/54"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120117,
+      "component": 5094,
+      "seams": 6708,
+      "faces": 1616,
+      "top_area": 8.69616942,
+      "top_unit": 49.52502871,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "7/9",
+          "-7/9"
+        ],
+        "loadedKicked": [
+          "2/3",
+          "-2/3"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120118,
+      "component": 5111,
+      "seams": 6786,
+      "faces": 1677,
+      "top_area": 8.78277736,
+      "top_unit": 72.99197543,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/27",
+          "1/27"
+        ],
+        "loaded": [
+          "23/27",
+          "-23/27"
+        ],
+        "loadedKicked": [
+          "22/27",
+          "-22/27"
+        ],
+        "predictedDifference": "-1/27"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120119,
+      "component": 5109,
+      "seams": 6734,
+      "faces": 1627,
+      "top_area": 8.71207683,
+      "top_unit": 44.79784156,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/18",
+          "1/18"
+        ],
+        "loaded": [
+          "49/54",
+          "-49/54"
+        ],
+        "loadedKicked": [
+          "23/27",
+          "-23/27"
+        ],
+        "predictedDifference": "-1/18"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120120,
+      "component": 5108,
+      "seams": 6746,
+      "faces": 1640,
+      "top_area": 8.76598792,
+      "top_unit": 44.73755002,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "7/9",
+          "-7/9"
+        ],
+        "loadedKicked": [
+          "2/3",
+          "-2/3"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120121,
+      "component": 5108,
+      "seams": 6753,
+      "faces": 1647,
+      "top_area": 8.73574788,
+      "top_unit": 49.05799205,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          12
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "1/27",
+          "-1/27"
+        ],
+        "loaded": [
+          "23/27",
+          "-23/27"
+        ],
+        "loadedKicked": [
+          "8/9",
+          "-8/9"
+        ],
+        "predictedDifference": "1/27"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120122,
+      "component": 5104,
+      "seams": 6753,
+      "faces": 1651,
+      "top_area": 8.73629268,
+      "top_unit": 36.76942753,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120123,
+      "component": 5113,
+      "seams": 6779,
+      "faces": 1668,
+      "top_area": 8.71727917,
+      "top_unit": 47.36652853,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "23/27",
+          "-23/27"
+        ],
+        "loadedKicked": [
+          "20/27",
+          "-20/27"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120124,
+      "component": 5103,
+      "seams": 6784,
+      "faces": 1683,
+      "top_area": 8.74331402,
+      "top_unit": 40.33903357,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "23/27",
+          "-23/27"
+        ],
+        "loadedKicked": [
+          "20/27",
+          "-20/27"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120125,
+      "component": 5114,
+      "seams": 6770,
+      "faces": 1658,
+      "top_area": 8.70767863,
+      "top_unit": 42.737091,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          3
+        ],
+        "receiverOwners": [
+          1,
+          1026
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-41/495",
+          "41/495"
+        ],
+        "loaded": [
+          "454/495",
+          "-454/495"
+        ],
+        "loadedKicked": [
+          "413/495",
+          "-413/495"
+        ],
+        "predictedDifference": "-41/495"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120126,
+      "component": 5114,
+      "seams": 6748,
+      "faces": 1636,
+      "top_area": 8.71494617,
+      "top_unit": 39.5668786,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 4,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/18",
+          "1/18"
+        ],
+        "loaded": [
+          "11/12",
+          "-11/12"
+        ],
+        "loadedKicked": [
+          "31/36",
+          "-31/36"
+        ],
+        "predictedDifference": "-1/18"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120127,
+      "component": 5110,
+      "seams": 6787,
+      "faces": 1679,
+      "top_area": 8.78702159,
+      "top_unit": 35.70966306,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "5/6",
+          "-5/6"
+        ],
+        "loadedKicked": [
+          "13/18",
+          "-13/18"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    },
+    {
+      "level": 4,
+      "seed": 2026120128,
+      "component": 5106,
+      "seams": 6701,
+      "faces": 1597,
+      "top_area": 8.71975278,
+      "top_unit": 45.76846,
+      "probe": {
+        "sourceSeam": 0,
+        "receiver": 3,
+        "sourceOwners": [
+          0,
+          1024
+        ],
+        "receiverOwners": [
+          1,
+          3
+        ],
+        "quiet": [
+          "0/1",
+          "0/1"
+        ],
+        "kicked": [
+          "-1/9",
+          "1/9"
+        ],
+        "loaded": [
+          "7/9",
+          "-7/9"
+        ],
+        "loadedKicked": [
+          "2/3",
+          "-2/3"
+        ],
+        "predictedDifference": "-1/9"
+      }
+    }
+  ],
+  "schema": "ldc.evidence.signed-field-pulses.v1",
+  "source": {
+    "repository": "muellerberndt/large-defect-collider",
+    "commit": "a8956f09caa3c7cb2e6d4749a9d2a7e202171e27",
+    "files": [
+      {
+        "path": "docs/LSS/native-preparation.js",
+        "sha256": "f9237f597def927d38e59119106f3dc833ffd17a07743161613564a35e65fed6"
+      },
+      {
+        "path": "docs/LSS/native-settlement.js",
+        "sha256": "7bd692b9b90cf0adfe6db1a13e312921e8e8742a1aa9a33de92792a05780b56c"
+      },
+      {
+        "path": "docs/LSS/causal-set.js",
+        "sha256": "0634517d1292858762860dd4e4392dddc95a2f5d69a20031c44846055a949532"
+      },
+      {
+        "path": "docs/LSS/whole-sphere.js",
+        "sha256": "6dc15e5caa1d1525ed6de7e2e799b5001f9644f5be9f472c3cc607380afe34c3"
+      },
+      {
+        "path": "docs/LSS/sphere-geometry.js",
+        "sha256": "6f9fee813ea1e3665991391be7ca8934a71d87e36f6ccf8a54224ab68dc45bdf"
+      },
+      {
+        "path": "docs/LSS/sphere-frame.js",
+        "sha256": "4a71efb45a73dc566d33c6e50009900f95ee7dc16f7dbeee9fe1f661f537efb0"
+      },
+      {
+        "path": "docs/LSS/electric-field.js",
+        "sha256": "6ce1b645705dfc526f1aaf113cae019658b14aa7c821b0f57c1e810334f434c6"
+      },
+      {
+        "path": "docs/LSS/sphere-field.js",
+        "sha256": "f03c0a550c047cdd0fa3a1f424bd6e8b16a0f52a26886147bb3692eb9a023f6e"
+      }
+    ]
+  },
+  "paired_tests": 48,
+  "script_sha256": "467341fbb5c7a71759d7b84ac68749d9d7e5c9d8415b9d8598f57e18c3116e04",
+  "probe_script_sha256": "c8d665c2d307af39679a57fa609f082be6529f96d25dec0d7012be3c8e7cb7a2"
+}

@@ -1,6 +1,6 @@
 {
   "schema": "ldc.evidence-catalogue.v1",
-  "version": "2026-12-08.2",
+  "version": "2026-12-08.3",
   "title": "Finite experiments and reproducible evidence",
   "audit_date": "2026-12-08",
   "source_baselines": {
@@ -913,6 +913,600 @@
           "url": "#E10"
         }
       ]
+    },
+    {
+      "id": "E17",
+      "title": "Observer protocol on every strict pair",
+      "kind": "Native replay with declared apparatus, exact enumeration",
+      "summary": "Run the declared stock and link readers on every strict pair that 51 native preparations produce, and keep every branch and every local charge record.",
+      "what": "The pinned Collider modules settle Levels 1, 3 and 4 at the registered seed 2026120113 and at the sixteen seeds 2026120800 to 2026120815, 51 preparations in all, which produce 4,683 strict pairs. On each pair the two endpoint observers run the declared three-read protocol, and the check stores all 37,464 adaptive branch records. Every pair reads phase hit 1 at birth, link hit 1/2 and third-read hit 3/4, and the first reading selects the second setting. A charge replay keeps both possible histories of each pair, 9,366 in all, with 56,196 local charge records. Each record names its owner, its local tick, the peer record received before the read and the comparison of charge and outward flux, and the read order depends on the previous reading. In every record the charge change equals the outward flux change, and the two endpoint charges sum to -e. A wrong relative sign gives phase hit 0 and a discarded link record gives 1/2. A coherent charge copy that is undone returns phase hit 1, while a durable charge record leaves 1/2. All 19,440 peer address slots are reconstructed independently from the icosahedral face table.",
+      "scope": "Every number is an exact enumeration in rational arithmetic, and no outcome is sampled. The stock and link readers, the pointer and the modular phase gate are declared apparatus executed on native birth supports. The probabilities belong to these declared instruments; the check derives no Born rule from integer loads. The flux reference is the prepared outward seam value, and the reader resolves the relative shifts 0, +e and -e. No laboratory acquisition is involved.",
+      "instructions": "From the root of a clone of the Collider, install SymPy and Node.js 22 and run the command. The check reads the six pinned modules of commit 1b9758b from Git objects, or from the working tree when its bytes equal the pins, and stops on any other bytes. Add --records DIR to write both record payloads; their SHA-256 digests equal those in the receipt and those of the decompressed downloads below. Outside a clone, unpack the bundle, which carries byte copies of the six modules, and run python3 strict_pair_protocol_check.py --native-dir . --output replay.json in its directory.",
+      "verification": "Receipt digests: native export 2714435c76e6a3ee613ca2809b8bf6f04f3378d8460b41190328f7037e4436ea; branch records eb33272e7f7c0b417801d53f26626abad7d6ad7b50b32f5ae50569a48b81fc82 (3,205,223 bytes); charge records 3301629f12f824325fb7e7ad2c2d376c909d701b811f2b4b729b8d2f9aed8883 (32,301,326 bytes). tools/verify-evidence-replays.py reruns the check from the repository and from the bundle and requires these digests.",
+      "command": "python3 docs/data/evidence/checks/strict_pair_protocol_check.py --output replay.json",
+      "links": [
+        {
+          "label": "Download the complete standalone bundle",
+          "kind": "reproducible-bundle",
+          "url": "data/evidence/checks/strict_pair_protocol_bundle.zip",
+          "path": "docs/data/evidence/checks/strict_pair_protocol_bundle.zip",
+          "revision": "this-release",
+          "sha256": "7c067c7e4f9a5747169a15802b3fb4b3a06f2f7fdcef5c3df1d86d22b62f7b28",
+          "bytes": 38049
+        },
+        {
+          "label": "Download source and pinned-file hashes",
+          "kind": "receipt",
+          "url": "data/evidence/checks/strict_pair_protocol_bundle_manifest.json",
+          "path": "docs/data/evidence/checks/strict_pair_protocol_bundle_manifest.json",
+          "revision": "this-release",
+          "sha256": "ac11aeda5742251aab9cd291bd01c452ba7bc24190518be9ccf8d87224d2309a",
+          "bytes": 3659
+        },
+        {
+          "label": "Download the strict-pair protocol check",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/strict_pair_protocol_check.py",
+          "path": "docs/data/evidence/checks/strict_pair_protocol_check.py",
+          "revision": "this-release",
+          "sha256": "73aff93e8e72a1a28f3b4535d3d333341e3da02fa76bd6edcd0c950e9ca4ff22",
+          "bytes": 20681
+        },
+        {
+          "label": "Download the retained receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/strict_pair_protocol_checks.json",
+          "path": "docs/data/evidence/checks/strict_pair_protocol_checks.json",
+          "revision": "this-release",
+          "sha256": "e72e6026c9369aff4aa88ea238ff5144764416797b52ff31cad27ba85ce405d7",
+          "bytes": 16956
+        },
+        {
+          "label": "Download the 37,464 branch records (gzip)",
+          "kind": "retained-output",
+          "url": "data/evidence/checks/strict_pair_branch_records.json.gz",
+          "path": "docs/data/evidence/checks/strict_pair_branch_records.json.gz",
+          "revision": "this-release",
+          "sha256": "4ace7091d0e590467ed7872231f8fc72ca1e39d392b0269e55d01df2578bfe30",
+          "bytes": 60810
+        },
+        {
+          "label": "Download the 56,196 local charge records (gzip)",
+          "kind": "retained-output",
+          "url": "data/evidence/checks/strict_pair_charge_records.json.gz",
+          "path": "docs/data/evidence/checks/strict_pair_charge_records.json.gz",
+          "revision": "this-release",
+          "sha256": "2a182d987e1e27d68f79fd1f76167814823ef797bb07de5f9f5f9203d74819e2",
+          "bytes": 846315
+        },
+        {
+          "label": "Download the pinned-file reader",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/pinned_modules.py",
+          "path": "docs/data/evidence/checks/pinned_modules.py",
+          "revision": "this-release",
+          "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd",
+          "bytes": 6997
+        },
+        {
+          "label": "Download the native cohort export",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/native_cohort_export.mjs",
+          "path": "docs/data/evidence/checks/native_cohort_export.mjs",
+          "revision": "this-release",
+          "sha256": "8b8e6f40f282ed38a9c7e634f4a30fd952bc260338f53a4629ac73be42cfbf66",
+          "bytes": 3178
+        },
+        {
+          "label": "Pinned native settlement module",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/1b9758b644a0da8408e3016a0f63827647534f6b/docs/LSS/native-settlement.js",
+          "path": "docs/LSS/native-settlement.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+          "git_blob_sha": "77ee98ebf8e003a99a7e8b4919d323e45558943b"
+        },
+        {
+          "label": "Observer conditioning and protocol causality",
+          "kind": "catalogue",
+          "url": "#E14"
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "title": "Native field cohort",
+      "kind": "Native replay and independently rebuilt field charts",
+      "summary": "Rebuild the field chart of every native preparation in the cohort and test the area-weighted field step against its stability bound.",
+      "what": "The 51 preparations of E17 and the fully enrolled charts of the three registered preparations give 54 charts. Each chart is rebuilt from the exported topology and offer masks without a simulator field matrix. On every chart the identity 18A - 2C^T C = T^T T and DC = 0 hold exactly, and 250 forward and 250 inverse steps at h = 1/3 keep the relative drift of the conserved form Q below 1.3e-15. The largest eigenvalue of the area-weighted operator A^-1/2 C^T C A^-1/2 stays below the bound 9 on every chart: 8.23219 to 8.62674 on the sixteen fresh Level 1 charts, 8.61436 to 8.79023 at Level 3 and 8.64100 to 8.79129 at Level 4, and 8.64266, 8.97038 and 8.99316 on the three fully enrolled charts. With unit weights the largest eigenvalue of C^T C exceeds the stability threshold 36 on 0 of 16 Level 1, 10 of 16 Level 3 and 16 of 16 Level 4 fresh charts, and the registered charts give 40.2424 at Level 3 and 42.5332 at Level 4. The registered Level 4 component has 5,113 owners, 6,789 seams, 1,678 faces and 263 bridge seams. Strict repairs per preparation range from 42 to 65 at Level 3 and from 199 to 236 at Level 4.",
+      "scope": "Fresh native preparation and settlement replay with independently rebuilt charts. The step h = 1/3 and the 250-step trajectories are declared. The ranges describe the 16 fresh seeds of each level as descriptive statistics without confidence intervals. The cohort supplies no optical, vacuum or pair-field acquisition.",
+      "instructions": "From the root of a clone, install NumPy, SciPy and Node.js 22 and run the command; add --figure-dir DIR with Matplotlib installed to redraw the figure. The check reads the six pinned modules of commit 1b9758b like E17. Eigenvalues can differ in their last bits between SciPy builds, so the verifier compares floating-point readings within a relative tolerance of 5e-9 and every count exactly. Outside a clone, unpack the bundle and run python3 field_cohort_check.py --native-dir . --output replay.json in its directory.",
+      "verification": "Receipt digest of the native export: 2714435c76e6a3ee613ca2809b8bf6f04f3378d8460b41190328f7037e4436ea, the same export as E17 and E21. The figure plots the largest eigenvalues of the 48 fresh charts against both thresholds.",
+      "command": "python3 docs/data/evidence/checks/field_cohort_check.py --output replay.json",
+      "links": [
+        {
+          "label": "Download the complete standalone bundle",
+          "kind": "reproducible-bundle",
+          "url": "data/evidence/checks/field_cohort_bundle.zip",
+          "path": "docs/data/evidence/checks/field_cohort_bundle.zip",
+          "revision": "this-release",
+          "sha256": "a40b0729426768d7a71a1f8638903d8d1fc5362fee0d1d476aa6ccc4e64941de",
+          "bytes": 42840
+        },
+        {
+          "label": "Download source and pinned-file hashes",
+          "kind": "receipt",
+          "url": "data/evidence/checks/field_cohort_bundle_manifest.json",
+          "path": "docs/data/evidence/checks/field_cohort_bundle_manifest.json",
+          "revision": "this-release",
+          "sha256": "9ffe9ea6fd5c31ab9f014031f37834ccddc7702fa7f6aff37baa4b8535e8fcc3",
+          "bytes": 3607
+        },
+        {
+          "label": "Download the field cohort check",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/field_cohort_check.py",
+          "path": "docs/data/evidence/checks/field_cohort_check.py",
+          "revision": "this-release",
+          "sha256": "9a1ff5b3e3ac9e0ffcdd534b68a588bb314dccd88b87096b5d83875f6b643a4c",
+          "bytes": 11226
+        },
+        {
+          "label": "Download the retained receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/field_cohort_checks.json",
+          "path": "docs/data/evidence/checks/field_cohort_checks.json",
+          "revision": "this-release",
+          "sha256": "a6dfa7117a6561285d8a343a03c260572f8082d4ad82bc5f5e8a497e94e1da41",
+          "bytes": 61895
+        },
+        {
+          "label": "Open the cohort figure (PNG)",
+          "kind": "figure",
+          "url": "data/evidence/checks/field_cohort.png",
+          "path": "docs/data/evidence/checks/field_cohort.png",
+          "revision": "this-release",
+          "sha256": "6e0a8c35ea554003d85289ed113bc0d2ab8c86d32fe7a398fd4160ec9dff9d26",
+          "bytes": 91415
+        },
+        {
+          "label": "Download the cohort figure (PDF)",
+          "kind": "figure",
+          "url": "data/evidence/checks/field_cohort.pdf",
+          "path": "docs/data/evidence/checks/field_cohort.pdf",
+          "revision": "this-release",
+          "sha256": "ebda43a6b6d3cb8923d53ccf81e4bbb69bab309adce4868d0543e14255952d4a",
+          "bytes": 21068
+        },
+        {
+          "label": "Download the pinned-file reader",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/pinned_modules.py",
+          "path": "docs/data/evidence/checks/pinned_modules.py",
+          "revision": "this-release",
+          "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd",
+          "bytes": 6997
+        },
+        {
+          "label": "Download the native cohort export",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/native_cohort_export.mjs",
+          "path": "docs/data/evidence/checks/native_cohort_export.mjs",
+          "revision": "this-release",
+          "sha256": "8b8e6f40f282ed38a9c7e634f4a30fd952bc260338f53a4629ac73be42cfbf66",
+          "bytes": 3178
+        },
+        {
+          "label": "Pinned native settlement module",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/1b9758b644a0da8408e3016a0f63827647534f6b/docs/LSS/native-settlement.js",
+          "path": "docs/LSS/native-settlement.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+          "git_blob_sha": "77ee98ebf8e003a99a7e8b4919d323e45558943b"
+        },
+        {
+          "label": "Regular field refinement",
+          "kind": "catalogue",
+          "url": "#E10"
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "title": "Journal order intervals",
+      "kind": "Native replay and exact interval counts",
+      "summary": "Count order intervals in the agreed record order of complete Level 3 and Level 4 spheres under two dependency rules.",
+      "what": "For the registered preparation at seed 2026120113 the agreed orders hold 59,798 events at Level 3 and 463,154 at Level 4. Counting only credited suppliers gives 199,167 and 1,592,958 direct dependencies; counting every consultation gives 211,265 and 1,673,355. Thirty fixed intervals run from the home record of owners 0, 3, N/4, N/2 and N-1 to their journal versions 8, 16 and 24, and the check counts their interiors exactly with its own code. Their ordering fractions give Myrheim-Meyer reference values of 2.120 to 2.458 at Level 3 and version 8, 2.582 to 2.713 at version 16 and 2.725 to 2.834 at version 24, and 2.157 to 2.566, 2.480 to 2.709 and 2.572 to 2.849 at Level 4. A second comparison applies both rules to 240 matched endpoint pairs at versions 8, 12 and 16 over the eight seeds 2026120113 to 2026120120, and its 20 intervals shared with the registered set agree with the Python counts.",
+      "scope": "Deterministic journals are no Poisson sprinklings. The Myrheim-Meyer value is the flat-sprinkling reference statistic and estimates no dimension here; the counts describe how the agreed history is stored. Every count is exact on the stated finite orders, and the ranges describe fixed observers without sampling errors. The registered release manifests of Levels 1, 3 and 4 are inputs bound by SHA-256.",
+      "instructions": "From the root of a clone, install SciPy and Node.js 22 and run the command; add --matched-output FILE to keep the complete matched comparison, which equals the decompressed download below. The check reads the six pinned modules of commit 1b9758b like E17. Outside a clone, unpack the bundle and run python3 order_intervals_check.py --native-dir . --output replay.json in its directory.",
+      "verification": "Receipt digests: order export fe476135a650cfa59d187e83655cf661eb966370e1c055ebe037f642d485f6af; matched comparison 1b02d0bf39d81365800814e75c16533093413bb82f1a6000af0a12d23c1493b9 (944,272 bytes). E13 holds the Level 1 consultation order with 159,908 comparable pairs.",
+      "command": "python3 docs/data/evidence/checks/order_intervals_check.py --output replay.json",
+      "links": [
+        {
+          "label": "Download the complete standalone bundle",
+          "kind": "reproducible-bundle",
+          "url": "data/evidence/checks/order_intervals_bundle.zip",
+          "path": "docs/data/evidence/checks/order_intervals_bundle.zip",
+          "revision": "this-release",
+          "sha256": "d7504c66a03df72dfdf76bca555ff925fc3f1505d5215ea888ca308a71d7c7e5",
+          "bytes": 65658
+        },
+        {
+          "label": "Download source and pinned-file hashes",
+          "kind": "receipt",
+          "url": "data/evidence/checks/order_intervals_bundle_manifest.json",
+          "path": "docs/data/evidence/checks/order_intervals_bundle_manifest.json",
+          "revision": "this-release",
+          "sha256": "2a73a27b284043f7be94a0f080063721a39af2c8ffba1d16315071ebb32abd53",
+          "bytes": 4212
+        },
+        {
+          "label": "Download the interval check",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/order_intervals_check.py",
+          "path": "docs/data/evidence/checks/order_intervals_check.py",
+          "revision": "this-release",
+          "sha256": "8d87a2251989e89f21fcd3fef2ab9135179f536325ab7282f0b580d5efd37e71",
+          "bytes": 8937
+        },
+        {
+          "label": "Download the retained receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/order_intervals_checks.json",
+          "path": "docs/data/evidence/checks/order_intervals_checks.json",
+          "revision": "this-release",
+          "sha256": "a893fe3efb2b65ddd6c0a7e128e90dee75bc9b8a7cb5b630ec833fe871ffc046",
+          "bytes": 204343
+        },
+        {
+          "label": "Download the matched comparison (gzip)",
+          "kind": "retained-output",
+          "url": "data/evidence/checks/order_intervals_matched.json.gz",
+          "path": "docs/data/evidence/checks/order_intervals_matched.json.gz",
+          "revision": "this-release",
+          "sha256": "557f23b3eb98df72c0db87f420874fbce1c4d5d3fa3136dbbe1338308ebc92ad",
+          "bytes": 107731
+        },
+        {
+          "label": "Download the registered interval export",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/order_intervals_export.mjs",
+          "path": "docs/data/evidence/checks/order_intervals_export.mjs",
+          "revision": "this-release",
+          "sha256": "4f9051464e4e04972f16135e0110cba7a2fa25651b4e32bf923905ad19812bfb",
+          "bytes": 3080
+        },
+        {
+          "label": "Download the matched comparison script",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/order_intervals_matched.mjs",
+          "path": "docs/data/evidence/checks/order_intervals_matched.mjs",
+          "revision": "this-release",
+          "sha256": "d07be9c8416313cbaa178ad515d3114f8c5f5dc8004f53c51c403f0d496088b7",
+          "bytes": 8702
+        },
+        {
+          "label": "Level 1 registered release manifest",
+          "kind": "retained-input",
+          "url": "data/evidence/checks/registered_manifest_level1.json",
+          "path": "docs/data/evidence/checks/registered_manifest_level1.json",
+          "revision": "this-release",
+          "sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+          "bytes": 3161
+        },
+        {
+          "label": "Level 3 registered release manifest",
+          "kind": "retained-input",
+          "url": "data/evidence/checks/registered_manifest_level3.json",
+          "path": "docs/data/evidence/checks/registered_manifest_level3.json",
+          "revision": "this-release",
+          "sha256": "3d219cfc680b34b9ac5a66d3b6e870b5d0a23f1e7370322791dee0dac3801135",
+          "bytes": 3177
+        },
+        {
+          "label": "Level 4 registered release manifest",
+          "kind": "retained-input",
+          "url": "data/evidence/checks/registered_manifest_level4.json",
+          "path": "docs/data/evidence/checks/registered_manifest_level4.json",
+          "revision": "this-release",
+          "sha256": "c2a013ac6c3938ee4dbab0f85574ebc0a70fc56f27e40c41aec6dae0c574fae6",
+          "bytes": 3182
+        },
+        {
+          "label": "Download the pinned-file reader",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/pinned_modules.py",
+          "path": "docs/data/evidence/checks/pinned_modules.py",
+          "revision": "this-release",
+          "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd",
+          "bytes": 6997
+        },
+        {
+          "label": "Pinned causal set module",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/1b9758b644a0da8408e3016a0f63827647534f6b/docs/LSS/causal-set.js",
+          "path": "docs/LSS/causal-set.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+          "git_blob_sha": "168ccb85bd5d4a1e5e01c8a0a13f88fe099a6590"
+        },
+        {
+          "label": "The 978-event local-history certificate",
+          "kind": "catalogue",
+          "url": "#E13"
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "title": "Signed field pulses",
+      "kind": "Native replay with exact rational comparison",
+      "summary": "One observer kicks a seam of a native field chart, and both owners of a neighbouring seam read the change after one step.",
+      "what": "For each of the sixteen seeds 2026120113 to 2026120128 at Levels 1, 3 and 4, observer 0 adds one unit to its first nonbridge seam s. The receiver seam j is the first nonbridge seam whose endpoints avoid those of s and that shares a face with s. After one field step both owners of j read their seam with the kick and without it, on the zero background and with j loaded by one unit: 48 paired tests. In every test the kick changes the reading by exactly -h^2 (C A^-1 C^T)_js with h = 1/3 on both backgrounds, and the two owners record opposite values. At registered Level 4 a kick on seam (0,1024) changes the reading of owner 1 towards owner 3 by -1/9 and the reading of owner 3 towards owner 1 by +1/9, in units of e/3.",
+      "scope": "Fresh native replay of the field step of commit a8956f0 with exact rational readings. The kick, its location rule and the receiver choice are declared. The tests show the one-step response of the linear field step on native charts and supply no optical or vacuum acquisition.",
+      "instructions": "From the root of a clone, install NumPy, SciPy and Node.js 22 and run the command. The check reads eight pinned modules of commit a8956f0: the six of E17 and the two field modules. Spectra are rounded to eight decimals for storage, and the verifier compares them within a relative tolerance of 5e-9. Outside a clone, unpack the bundle and run python3 signed_pulses_check.py --native-dir . --output replay.json in its directory.",
+      "verification": "Each of the 48 records keeps the four readings of both receiver owners as exact fractions next to the predicted difference.",
+      "command": "python3 docs/data/evidence/checks/signed_pulses_check.py --output replay.json",
+      "links": [
+        {
+          "label": "Download the complete standalone bundle",
+          "kind": "reproducible-bundle",
+          "url": "data/evidence/checks/signed_pulses_bundle.zip",
+          "path": "docs/data/evidence/checks/signed_pulses_bundle.zip",
+          "revision": "this-release",
+          "sha256": "b99f5312f9888c381fba001146e30d50cae8c5c44e3a83f906247793703eba54",
+          "bytes": 46479
+        },
+        {
+          "label": "Download source and pinned-file hashes",
+          "kind": "receipt",
+          "url": "data/evidence/checks/signed_pulses_bundle_manifest.json",
+          "path": "docs/data/evidence/checks/signed_pulses_bundle_manifest.json",
+          "revision": "this-release",
+          "sha256": "d8dde2c1911e8691c5265ce6c26d2e58a546913f5f38b92159be6d4536e05bfd",
+          "bytes": 4233
+        },
+        {
+          "label": "Download the signed pulse check",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/signed_pulses_check.py",
+          "path": "docs/data/evidence/checks/signed_pulses_check.py",
+          "revision": "this-release",
+          "sha256": "467341fbb5c7a71759d7b84ac68749d9d7e5c9d8415b9d8598f57e18c3116e04",
+          "bytes": 6870
+        },
+        {
+          "label": "Download the retained receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/signed_pulses_checks.json",
+          "path": "docs/data/evidence/checks/signed_pulses_checks.json",
+          "revision": "this-release",
+          "sha256": "c48a5e85469cb99a32a115a6cf1109ff1c7c92a9d5887889446402371da24129",
+          "bytes": 35014
+        },
+        {
+          "label": "Download the native pulse probe",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/signed_pulses_probe.mjs",
+          "path": "docs/data/evidence/checks/signed_pulses_probe.mjs",
+          "revision": "this-release",
+          "sha256": "c8d665c2d307af39679a57fa609f082be6529f96d25dec0d7012be3c8e7cb7a2",
+          "bytes": 1693
+        },
+        {
+          "label": "Download the pinned-file reader",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/pinned_modules.py",
+          "path": "docs/data/evidence/checks/pinned_modules.py",
+          "revision": "this-release",
+          "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd",
+          "bytes": 6997
+        },
+        {
+          "label": "Pinned field module",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/a8956f09caa3c7cb2e6d4749a9d2a7e202171e27/docs/LSS/sphere-field.js",
+          "path": "docs/LSS/sphere-field.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "a8956f09caa3c7cb2e6d4749a9d2a7e202171e27",
+          "git_blob_sha": "49e2569877cef18f086f70b259a0e0bf0ff8caba"
+        },
+        {
+          "label": "Native field cohort",
+          "kind": "catalogue",
+          "url": "#E18"
+        }
+      ]
+    },
+    {
+      "id": "E21",
+      "title": "Source-dependent phase protocol",
+      "kind": "Declared extension with seeded simulator trials",
+      "summary": "Two readers at different radial addresses count equal record ticks and compare the phase per recorded tick that a declared source mass word produces.",
+      "what": "On the registered preparations of Levels 1, 3 and 4, reader A is the strict pair of owners (1,3) and reader B the pair of owners (10,11), (193,204) and (770,1025). Source owner 0 sends its epoch and mass word one enrolled edge per round, and the word reaches 80, 1,278 and 5,113 owners. Each reader applies the declared phase exp[-i Omega h sqrt(f) Z/2] per recorded ADVANCE write and reads its X and Y quadratures in 25,000 seeded trials each, which adds 150,002 records per reader. The summaries return through the enrolled graph to the comparison. Both readers count equal record ticks. The received ratio of phase per tick, theta_B/theta_A, is 1.6040, 1.6186 and 1.5930 at Levels 1, 3 and 4, against the exact value 8/5. The joint 99% Hoeffding intervals, [1.4990, 1.7181] at Level 1, exclude 1, and the comparison records REPHASE B. The source-off controls read 0.9879, 0.9949 and 1.0119 with intervals that include 1 and record HOLD. In the exact witness G = 1, M = 3/8, r_A = 1, r_B = 25/12 and Omega h = pi/2 the phase factors are 1/2 and 4/5. M = 0 gives the ratio 1, swapped radii give 5/8, and a withheld receipt or a conflicting word keeps the source-off phase.",
+      "scope": "The source mass word, the radial addresses, the coupling G, Omega h and the phase law r(1 - f) = 2GM are declared design inputs. Native wiring, enrollment and receiver locations come from the replay. The outcome streams are seeded simulator trials under the declared instrument law and no detector acquisition. One committed local record write is one observer tick, and a phase period is no tick.",
+      "instructions": "From the root of a clone, install NumPy and Node.js 22 and run the command. The check reads the six pinned modules of commit 1b9758b like E17. Its trials are seeded, so a rerun repeats every outcome; floating-point readings can differ in their last bits between math libraries. Outside a clone, unpack the bundle and run python3 source_phase_check.py --native-dir . --output replay.json in its directory.",
+      "verification": "Receipt digest of the native export: 2714435c76e6a3ee613ca2809b8bf6f04f3378d8460b41190328f7037e4436ea, the same export as E17 and E18.",
+      "command": "python3 docs/data/evidence/checks/source_phase_check.py --output replay.json",
+      "links": [
+        {
+          "label": "Download the complete standalone bundle",
+          "kind": "reproducible-bundle",
+          "url": "data/evidence/checks/source_phase_bundle.zip",
+          "path": "docs/data/evidence/checks/source_phase_bundle.zip",
+          "revision": "this-release",
+          "sha256": "9cc586f53549b66a88f18df4bedc8942508cd395fae4651632962254839c2a4d",
+          "bytes": 99352
+        },
+        {
+          "label": "Download source and pinned-file hashes",
+          "kind": "receipt",
+          "url": "data/evidence/checks/source_phase_bundle_manifest.json",
+          "path": "docs/data/evidence/checks/source_phase_bundle_manifest.json",
+          "revision": "this-release",
+          "sha256": "162bcc8b326a4d921a140564c0f62e6b7bd52bc49b3446e95ff5dd915d2c3d87",
+          "bytes": 3588
+        },
+        {
+          "label": "Download the source-phase protocol",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/source_phase_check.py",
+          "path": "docs/data/evidence/checks/source_phase_check.py",
+          "revision": "this-release",
+          "sha256": "117a8b595d1dc859c1657f3dd4766897cad1b6dadb47a32b0680f56188943c17",
+          "bytes": 23712
+        },
+        {
+          "label": "Download the retained receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/source_phase_checks.json",
+          "path": "docs/data/evidence/checks/source_phase_checks.json",
+          "revision": "this-release",
+          "sha256": "bacb65c7b7089accab5005fa6247d97017d8d8b39ff74728031273a3a194c5c8",
+          "bytes": 279331
+        },
+        {
+          "label": "Download the pinned-file reader",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/pinned_modules.py",
+          "path": "docs/data/evidence/checks/pinned_modules.py",
+          "revision": "this-release",
+          "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd",
+          "bytes": 6997
+        },
+        {
+          "label": "Download the native cohort export",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/native_cohort_export.mjs",
+          "path": "docs/data/evidence/checks/native_cohort_export.mjs",
+          "revision": "this-release",
+          "sha256": "8b8e6f40f282ed38a9c7e634f4a30fd952bc260338f53a4629ac73be42cfbf66",
+          "bytes": 3178
+        },
+        {
+          "label": "Pinned native settlement module",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/1b9758b644a0da8408e3016a0f63827647534f6b/docs/LSS/native-settlement.js",
+          "path": "docs/LSS/native-settlement.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+          "git_blob_sha": "77ee98ebf8e003a99a7e8b4919d323e45558943b"
+        },
+        {
+          "label": "Quantum readers and conditional phases",
+          "kind": "catalogue",
+          "url": "#E09"
+        }
+      ]
+    },
+    {
+      "id": "E22",
+      "title": "Sharp charge camera and finite control menus",
+      "kind": "Archived native records and exact finite checks",
+      "summary": "Read the archived Level 2 charge camera cell by cell, and check exactly the finite inputs that close the signed pulse menus to G_12 and G_60.",
+      "what": "The archived Level 2 camera of commit a8956f0 holds 320 cells with final stocks at -e (102 cells), 0 (93) and +e/3 (125). At every cell the charge change equals the sum of its outward link changes. Of 20 repaired gateways, 12 recorded +e at the former double and -e at its peer, and 8 recorded zero at both ends; 391 quiet gateways recorded zero and 69 abstained. The ten certified orientations of the bay census conserve charge link by link. At Level 202, radius 7,904, footprint 79044077650042 carries the sharp stocks (-e, +e/3, +e/3) and (0, +e/3, +e/3), which sum to -e/3 and +2e/3. A single outer stock transfer to a neutral receiver reads 0 under withholding or ordinary repair and +e/3 under the full exchange. For the control menus the check verifies in exact arithmetic that the paired-frame traces fail integrality on all 60 non-antipodal port pairs, so both block words have infinite order; their traces have the non-monic minimal polynomials 625x^4 - 1500x^3 - 925x^2 + 3240x - 659 and 25x^4 - 100x^3 + 95x^2 + 40x - 59. The upper-block determinant image has order 12, and order 60 when fifth-turns can be selected individually. With these inputs a Lie-ideal argument closes signed pi/6 pulses with paired frame rotations to G_12 = {diag(A,B) in S(U(3)xU(2)): det(A)^12 = 1} and adds G_60 for individual fifth-turns; both have identity component SU(3) x SU(2). The single-stock electric charges (1/3, 1/3, 1/3, 0, -1) are an exact combination of the twelve currents.",
+      "scope": "The camera, the census and the rim packets are archived native records read at their pinned commits by SHA-256 and Git blob SHA-1. The check tests the finite matrix and number-theoretic inputs of the closure exactly and infers no density from a finite list of group elements. Neither menu is a dynamical nonabelian gauge field, which would need link transport, local redundancy and dynamics. The twelve current matrices come from the exact E12 helper.",
+      "instructions": "From the root of a clone, install SymPy and run the command. The check reads the four packets from the Git objects of commits a8956f0 and 99e95f0, or from the working tree when its bytes equal the pins. Outside a clone, unpack the bundle, which carries byte copies of the four packets, and run python3 charge_camera_check.py --packet-dir . --output replay.json in its directory.",
+      "verification": "Packet SHA-256: camera 6e8168ffcfda15e036368a0765b8906f05d1feae728cd26b96fcffc0b3f5524d; bay census b7d86911727ed966e286da62ead6d7465941b894989c09fc7e9a1d75c4c7418a; rims 117c48aaac7bbd20854e5a93f128ac964b126b829e46bb2798e496226f366311; rim transfer 0abde1f0105b666ac84129a22cdb63b3670795d8cbe5b63c1dca825b03175889.",
+      "command": "python3 docs/data/evidence/checks/charge_camera_check.py --output replay.json",
+      "links": [
+        {
+          "label": "Download the complete standalone bundle",
+          "kind": "reproducible-bundle",
+          "url": "data/evidence/checks/charge_camera_bundle.zip",
+          "path": "docs/data/evidence/checks/charge_camera_bundle.zip",
+          "revision": "this-release",
+          "sha256": "e37f324b108d52d973b42508458467a9f27a89967be54a3b99f741dc174e1843",
+          "bytes": 94367
+        },
+        {
+          "label": "Download source and pinned-file hashes",
+          "kind": "receipt",
+          "url": "data/evidence/checks/charge_camera_bundle_manifest.json",
+          "path": "docs/data/evidence/checks/charge_camera_bundle_manifest.json",
+          "revision": "this-release",
+          "sha256": "7516cf5455976877052fac7b3aa7e043e92a1216a1689aff4bf1633e1b3b9bee",
+          "bytes": 3120
+        },
+        {
+          "label": "Download the camera and control-menu check",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/charge_camera_check.py",
+          "path": "docs/data/evidence/checks/charge_camera_check.py",
+          "revision": "this-release",
+          "sha256": "575406666e2c4a82c8b39a1458c3f85fbfeb09026f0582d6646216a3b2ff7817",
+          "bytes": 11439
+        },
+        {
+          "label": "Download the retained receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/charge_camera_checks.json",
+          "path": "docs/data/evidence/checks/charge_camera_checks.json",
+          "revision": "this-release",
+          "sha256": "5517e31430f110e778765777677b0eec514f10a14143de718e9b2ded23096bb3",
+          "bytes": 2544
+        },
+        {
+          "label": "Download the pinned-file reader",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/pinned_modules.py",
+          "path": "docs/data/evidence/checks/pinned_modules.py",
+          "revision": "this-release",
+          "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd",
+          "bytes": 6997
+        },
+        {
+          "label": "Download the exact current-algebra helper",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/gauge_route_check.py",
+          "path": "docs/data/evidence/checks/gauge_route_check.py",
+          "revision": "this-release",
+          "sha256": "496a5b3c28d1f349a6371fe114460ac233a0e7872c38ab51ff60960c24340f70",
+          "bytes": 12595
+        },
+        {
+          "label": "Archived Level 2 charge camera",
+          "kind": "retained-input",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/a8956f09caa3c7cb2e6d4749a9d2a7e202171e27/docs/LSS/data/player-electric/birth-level2.json",
+          "path": "docs/LSS/data/player-electric/birth-level2.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "a8956f09caa3c7cb2e6d4749a9d2a7e202171e27",
+          "git_blob_sha": "828a80b0e6a7d08d8764011706a47828e31c8789"
+        },
+        {
+          "label": "Bay census certificates",
+          "kind": "retained-input",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/a8956f09caa3c7cb2e6d4749a9d2a7e202171e27/science/bay_census/results.json",
+          "path": "science/bay_census/results.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "a8956f09caa3c7cb2e6d4749a9d2a7e202171e27",
+          "git_blob_sha": "22ce0dec136dbd32edf8561e9aabfe2f4874b512"
+        },
+        {
+          "label": "Level 202 radius 7,904 rim stations",
+          "kind": "retained-input",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/data/excitations/level202-r7904-quark-rims.json",
+          "path": "docs/LSS/data/excitations/level202-r7904-quark-rims.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "fec181d7a3226ed7e517ae9ea8ab7e36fe43450b"
+        },
+        {
+          "label": "Level 202 radius 7,904 rim transfer controls",
+          "kind": "retained-input",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/data/excitations/level202-r7904-rim-transfer.json",
+          "path": "docs/LSS/data/excitations/level202-r7904-rim-transfer.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "abec2df4010d0a2b57b466138146aff7f5c9f7f5"
+        },
+        {
+          "label": "Calculate the common-current algebra here",
+          "kind": "catalogue",
+          "url": "#E12"
+        }
+      ]
     }
   ],
   "local_downloads": {
@@ -1035,6 +1629,154 @@
     "docs/data/evidence/checks/bulk_dictionary_checks.json": {
       "sha256": "31ec1801cb79dcff98573f4842237f259895ed29508af8ff74962d566784ee43",
       "bytes": 5780
+    },
+    "docs/data/evidence/checks/strict_pair_protocol_bundle.zip": {
+      "sha256": "7c067c7e4f9a5747169a15802b3fb4b3a06f2f7fdcef5c3df1d86d22b62f7b28",
+      "bytes": 38049
+    },
+    "docs/data/evidence/checks/strict_pair_protocol_bundle_manifest.json": {
+      "sha256": "ac11aeda5742251aab9cd291bd01c452ba7bc24190518be9ccf8d87224d2309a",
+      "bytes": 3659
+    },
+    "docs/data/evidence/checks/strict_pair_protocol_check.py": {
+      "sha256": "73aff93e8e72a1a28f3b4535d3d333341e3da02fa76bd6edcd0c950e9ca4ff22",
+      "bytes": 20681
+    },
+    "docs/data/evidence/checks/strict_pair_protocol_checks.json": {
+      "sha256": "e72e6026c9369aff4aa88ea238ff5144764416797b52ff31cad27ba85ce405d7",
+      "bytes": 16956
+    },
+    "docs/data/evidence/checks/strict_pair_branch_records.json.gz": {
+      "sha256": "4ace7091d0e590467ed7872231f8fc72ca1e39d392b0269e55d01df2578bfe30",
+      "bytes": 60810
+    },
+    "docs/data/evidence/checks/strict_pair_charge_records.json.gz": {
+      "sha256": "2a182d987e1e27d68f79fd1f76167814823ef797bb07de5f9f5f9203d74819e2",
+      "bytes": 846315
+    },
+    "docs/data/evidence/checks/pinned_modules.py": {
+      "sha256": "00febfef552821e33ab23b95301f4f4a23c78f4252b51073fcaaa764117bc4cd",
+      "bytes": 6997
+    },
+    "docs/data/evidence/checks/native_cohort_export.mjs": {
+      "sha256": "8b8e6f40f282ed38a9c7e634f4a30fd952bc260338f53a4629ac73be42cfbf66",
+      "bytes": 3178
+    },
+    "docs/data/evidence/checks/field_cohort_bundle.zip": {
+      "sha256": "a40b0729426768d7a71a1f8638903d8d1fc5362fee0d1d476aa6ccc4e64941de",
+      "bytes": 42840
+    },
+    "docs/data/evidence/checks/field_cohort_bundle_manifest.json": {
+      "sha256": "9ffe9ea6fd5c31ab9f014031f37834ccddc7702fa7f6aff37baa4b8535e8fcc3",
+      "bytes": 3607
+    },
+    "docs/data/evidence/checks/field_cohort_check.py": {
+      "sha256": "9a1ff5b3e3ac9e0ffcdd534b68a588bb314dccd88b87096b5d83875f6b643a4c",
+      "bytes": 11226
+    },
+    "docs/data/evidence/checks/field_cohort_checks.json": {
+      "sha256": "a6dfa7117a6561285d8a343a03c260572f8082d4ad82bc5f5e8a497e94e1da41",
+      "bytes": 61895
+    },
+    "docs/data/evidence/checks/field_cohort.png": {
+      "sha256": "6e0a8c35ea554003d85289ed113bc0d2ab8c86d32fe7a398fd4160ec9dff9d26",
+      "bytes": 91415
+    },
+    "docs/data/evidence/checks/field_cohort.pdf": {
+      "sha256": "ebda43a6b6d3cb8923d53ccf81e4bbb69bab309adce4868d0543e14255952d4a",
+      "bytes": 21068
+    },
+    "docs/data/evidence/checks/order_intervals_bundle.zip": {
+      "sha256": "d7504c66a03df72dfdf76bca555ff925fc3f1505d5215ea888ca308a71d7c7e5",
+      "bytes": 65658
+    },
+    "docs/data/evidence/checks/order_intervals_bundle_manifest.json": {
+      "sha256": "2a73a27b284043f7be94a0f080063721a39af2c8ffba1d16315071ebb32abd53",
+      "bytes": 4212
+    },
+    "docs/data/evidence/checks/order_intervals_check.py": {
+      "sha256": "8d87a2251989e89f21fcd3fef2ab9135179f536325ab7282f0b580d5efd37e71",
+      "bytes": 8937
+    },
+    "docs/data/evidence/checks/order_intervals_checks.json": {
+      "sha256": "a893fe3efb2b65ddd6c0a7e128e90dee75bc9b8a7cb5b630ec833fe871ffc046",
+      "bytes": 204343
+    },
+    "docs/data/evidence/checks/order_intervals_matched.json.gz": {
+      "sha256": "557f23b3eb98df72c0db87f420874fbce1c4d5d3fa3136dbbe1338308ebc92ad",
+      "bytes": 107731
+    },
+    "docs/data/evidence/checks/order_intervals_export.mjs": {
+      "sha256": "4f9051464e4e04972f16135e0110cba7a2fa25651b4e32bf923905ad19812bfb",
+      "bytes": 3080
+    },
+    "docs/data/evidence/checks/order_intervals_matched.mjs": {
+      "sha256": "d07be9c8416313cbaa178ad515d3114f8c5f5dc8004f53c51c403f0d496088b7",
+      "bytes": 8702
+    },
+    "docs/data/evidence/checks/registered_manifest_level1.json": {
+      "sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+      "bytes": 3161
+    },
+    "docs/data/evidence/checks/registered_manifest_level3.json": {
+      "sha256": "3d219cfc680b34b9ac5a66d3b6e870b5d0a23f1e7370322791dee0dac3801135",
+      "bytes": 3177
+    },
+    "docs/data/evidence/checks/registered_manifest_level4.json": {
+      "sha256": "c2a013ac6c3938ee4dbab0f85574ebc0a70fc56f27e40c41aec6dae0c574fae6",
+      "bytes": 3182
+    },
+    "docs/data/evidence/checks/signed_pulses_bundle.zip": {
+      "sha256": "b99f5312f9888c381fba001146e30d50cae8c5c44e3a83f906247793703eba54",
+      "bytes": 46479
+    },
+    "docs/data/evidence/checks/signed_pulses_bundle_manifest.json": {
+      "sha256": "d8dde2c1911e8691c5265ce6c26d2e58a546913f5f38b92159be6d4536e05bfd",
+      "bytes": 4233
+    },
+    "docs/data/evidence/checks/signed_pulses_check.py": {
+      "sha256": "467341fbb5c7a71759d7b84ac68749d9d7e5c9d8415b9d8598f57e18c3116e04",
+      "bytes": 6870
+    },
+    "docs/data/evidence/checks/signed_pulses_checks.json": {
+      "sha256": "c48a5e85469cb99a32a115a6cf1109ff1c7c92a9d5887889446402371da24129",
+      "bytes": 35014
+    },
+    "docs/data/evidence/checks/signed_pulses_probe.mjs": {
+      "sha256": "c8d665c2d307af39679a57fa609f082be6529f96d25dec0d7012be3c8e7cb7a2",
+      "bytes": 1693
+    },
+    "docs/data/evidence/checks/source_phase_bundle.zip": {
+      "sha256": "9cc586f53549b66a88f18df4bedc8942508cd395fae4651632962254839c2a4d",
+      "bytes": 99352
+    },
+    "docs/data/evidence/checks/source_phase_bundle_manifest.json": {
+      "sha256": "162bcc8b326a4d921a140564c0f62e6b7bd52bc49b3446e95ff5dd915d2c3d87",
+      "bytes": 3588
+    },
+    "docs/data/evidence/checks/source_phase_check.py": {
+      "sha256": "117a8b595d1dc859c1657f3dd4766897cad1b6dadb47a32b0680f56188943c17",
+      "bytes": 23712
+    },
+    "docs/data/evidence/checks/source_phase_checks.json": {
+      "sha256": "bacb65c7b7089accab5005fa6247d97017d8d8b39ff74728031273a3a194c5c8",
+      "bytes": 279331
+    },
+    "docs/data/evidence/checks/charge_camera_bundle.zip": {
+      "sha256": "e37f324b108d52d973b42508458467a9f27a89967be54a3b99f741dc174e1843",
+      "bytes": 94367
+    },
+    "docs/data/evidence/checks/charge_camera_bundle_manifest.json": {
+      "sha256": "7516cf5455976877052fac7b3aa7e043e92a1216a1689aff4bf1633e1b3b9bee",
+      "bytes": 3120
+    },
+    "docs/data/evidence/checks/charge_camera_check.py": {
+      "sha256": "575406666e2c4a82c8b39a1458c3f85fbfeb09026f0582d6646216a3b2ff7817",
+      "bytes": 11439
+    },
+    "docs/data/evidence/checks/charge_camera_checks.json": {
+      "sha256": "5517e31430f110e778765777677b0eec514f10a14143de718e9b2ded23096bb3",
+      "bytes": 2544
     }
   },
   "baseline_deployment_observed": {
@@ -1050,5 +1792,11 @@
     "commit": "9cb15fd495c96c3f9ffa3bf48b2fb844c3a694c9",
     "tree": "32b000056dac33e46a715a0ea1143eb9e5e1854c",
     "scope": "E14–E16 addition; original evidence source pins remain unchanged."
+  },
+  "replay_extension_base": {
+    "repository": "muellerberndt/large-defect-collider",
+    "commit": "f83aeb4904beaea38672b5a3d8ba7ace2b48e734",
+    "tree": "27e49ed4d231fbfed74f60b87103b8f18b8950d5",
+    "scope": "E17–E22 addition; each replay names the Collider commit of the files it reads."
   }
 }
