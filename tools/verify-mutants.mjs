@@ -25,7 +25,8 @@ const camera='docs/LSS/player-camera.js',live='docs/LSS/player-archive-camera.js
   reader='tools/causal-set.mjs',study='tools/sphere-study.mjs',census='tools/settle.mjs',consensus='docs/LSS/consensus-sphere.js',consensusTool='tools/consensus.mjs',rulers='docs/LSS/record-rulers.js',rulersTool='tools/rulers.mjs';
 const checks={cameras:['tools/verify-player-cameras.mjs'],liveCamera:['tools/verify-archive-camera.mjs'],archive:['tools/verify-electric-archive.mjs'],
   electric:['tools/verify-electric.mjs'],settlement:['tools/verify-settlement.mjs'],causalSet:['tools/verify-causal-set.mjs'],
-  causalTools:['tools/verify-causal-tools.mjs'],consensus:['tools/verify-consensus.mjs'],consensusDeep:['tools/verify-consensus.mjs','--deep'],rulers:['tools/verify-rulers.mjs'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep'],workBay:['tools/verify-work-bay.mjs']};
+  causalTools:['tools/verify-causal-tools.mjs'],consensus:['tools/verify-consensus.mjs'],consensusDeep:['tools/verify-consensus.mjs','--deep'],rulers:['tools/verify-rulers.mjs'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep'],workBay:['tools/verify-work-bay.mjs'],
+  sphereField:['tools/verify-sphere-field.mjs']};
 // [check, file, the rule that the change removes, source text, replacement]
 const mutants=[
   // The camera decoder. Its own check also disables every refusal as a whole; these entries weaken parts of them.
@@ -124,6 +125,17 @@ const mutants=[
   ['workBay','docs/LSS/work-bay.js','a read that leaves the pointer set is refused','else if(r===c&&rs>1)stray=stray.add(v);','else if(false)stray=stray.add(v);'],
   ['workBay','docs/LSS/work-bay.js','the shipped exchange moves the charge it names',"if(t[0].changeThirds!==CHARGE_THIRDS[next[0]]-CHARGE_THIRDS[l])throw","if(false)throw"],
   ['workBay','docs/LSS/work-bay.js','admission needs every booking entry to be true',"filter(k=>booking?.[k]!==true)","filter(k=>!booking?.[k])"],
+  // The field on a complete sphere.
+  ['sphereField','docs/LSS/sphere-field.js','native faces join across enrolled gateways outside the component',"if(merge)for(const pass of merge===true?[0,1]:[0]){","if(merge)for(const pass of [0]){"],
+  ['sphereField','docs/LSS/sphere-field.js','the inverse step undoes the drift before the kick',"if(inverse){this.#drift(-h.n,h.d);this.#kick(-h.n,h.d,t);}","if(inverse){this.#kick(-h.n,h.d,t);this.#drift(-h.n,h.d);}"],
+  ['sphereField','docs/LSS/sphere-field.js','the far end of a seam reads the opposite',"return rational(a<b?this.E[seamOfDart[d]]:-this.E[seamOfDart[d]],this.den);","return rational(this.E[seamOfDart[d]],this.den);"],
+  ['sphereField','docs/LSS/sphere-field.js','the guard uses the Gershgorin bound of the chart',"admits:h=>gershgorin.n*h.n*h.n<4n*gershgorin.d*h.d*h.d};","admits:h=>9n*h.n*h.n<4n*h.d*h.d};"],
+  ['sphereField','tools/sphere-field.mjs','--steps is refused above Level 4',"if(level>4&&steps!==undefined)throw Error(","if(level>5&&steps!==undefined)throw Error("],
+  ['sphereField','science/sphere_field/study.mjs','the search for a seam with two faces stops at the last seam',"while(seam<S&&left[seam]===right[seam])seam++;","while(left[seam]===right[seam])seam++;"],
+  ['sphereField','science/sphere_field/study.mjs','a chart with no seam between two faces has no seam kick',"if(seam<S)cases.push({kick:'E on the first seam with two faces'","cases.push({kick:'E on the first seam with two faces'"],
+  ['sphereField','science/sphere_field/study.mjs','the corner identity counts the entries that differ',"if(want[g]!==have[g])differ++;","if(false)differ++;"],
+  ['sphereField','science/sphere_field/study.mjs','the hexagon kick sits between two elementary hexagons',"corners[left[hexagonal]]===6&&corners[right[hexagonal]]===6&&","corners[left[hexagonal]]===6&&"],
+  ['sphereField','science/sphere_field/study.mjs','P2 tests the bound floor(d / 2)',"const half=dist[k]>>1;","const half=dist[k];"],
   ['settlement',census,'a region beyond the memory of the machine is refused',"if(needed>.8*memory)throw Error(","if(false)throw Error("],
   // Consensus on a complete sphere.
   ['consensus',consensus,'an observer’s last version is its greatest separation',"last[a]=far;","last[a]=far+1;"],

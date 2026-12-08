@@ -93,7 +93,7 @@ node tools/test.mjs --browser   # adds a headless browser run over every page, e
 node tools/test.mjs --all
 ~~~
 
-The deep tier takes several minutes and about 8 GB of memory, and the mutation run about six minutes. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy, the source comparison NumPy and SymPy, and the largest-margin example NumPy, SciPy and scs. A check whose package is missing is reported as skipped.
+The deep tier takes several minutes and about 8 GB of memory, and the mutation run about twelve minutes. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy, the source comparison NumPy and SymPy, and the largest-margin example NumPy, SciPy and scs. A check whose package is missing is reported as skipped.
 
 `LDC_CHROMIUM` can name an already installed compatible Chromium executable. The browser check visits every replay and verifies that the unified instrument downloads all branches, journals and controller records. CI runs the offline/mutation checks and the browser sweep in parallel jobs, with the browser's complete output retained in its job log.
 
@@ -130,8 +130,17 @@ node tools/sphere-study.mjs --levels 1-6 --output target/study.json
 node tools/consensus.mjs --levels 1-3
 node tools/rulers.mjs --level 7
 node tools/work-meter.mjs
+node tools/sphere-field.mjs --level 2
 node tools/observe.mjs --prep plus --reader local --trials 8
 node tools/slice.mjs --help
+~~~
+
+Three instruments in `science/` read light, the vacuum and strict pairs in the field of a complete sphere. Each verifier recomputes its saved readings and runs its controls. They need NumPy, SciPy and Node and stay out of the test command. Their notes give the commands that write the readings.
+
+~~~sh
+python3 science/sphere_light/verify.py
+python3 science/sphere_vacuum/verify.py
+python3 science/pair_field/verify.py
 ~~~
 
 The examples write into `target/`, the build folder, which git ignores. A tool answers a mistyped option, a missing value or a value outside its range with one line and exit status 2, and a refused reading with one line and exit status 1.
@@ -149,7 +158,7 @@ python3 tools/verify-level202-wiring.py
 | `src/` | The Rust engine: parity and ensemble comparison protocols, the electric kernel, the detector, the native CLI and the WebAssembly interface. |
 | `docs/` | The site as served: pages, the browser modules in `docs/LSS/`, the compiled module with its receipt in `docs/LSS/engine/`, and the shipped data in `docs/LSS/data/`. |
 | `tools/` | Headless readers, the test command and the verification scripts. |
-| `science/` | The research journal, the electric catalogue with its ranking, and the chart method. |
+| `science/` | The research journal, the electric catalogue with its ranking, the chart method and the instruments that read the field, light, the vacuum and strict pairs on complete spheres. |
 | `fixtures/` | Bundled preparations for offline runs. |
 
 ## Version
