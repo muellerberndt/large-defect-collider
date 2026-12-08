@@ -34,6 +34,14 @@ experiments.push({id:'work-bay',label:'Unified instrument · Measurements, clock
   load:async()=>(await import('./work-bay-experiment.js')).runWorkBayReplay});
 const research='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/';
 experiments.push(
+  {id:'candidate-mass-balance',title:'Weigh a charged formation and compare its clock signals',group:'Experiments',
+   category:'Candidate energy and gravitational weighing',board:'Level 202 and Interval Echo dust',evidence:true,
+   status:'Registered formations, commissioned detector replays and a separate dust construction',
+   summary:'Read four issuing charges, move one across two gates, compare a shared quark rim and recover the transfer of exchange energy. Time a source change and read a separate gravitational balance.',
+   scope:'Energy units belong to each named instrument. The spherical dust source has an independently calibrated gravitational balance. A physical rest mass and gravitational mass for the catalogue entries remain open.',
+   notes:research+'candidate_laws/reciprocal_seam/particles/defect_weighing/README.md',
+   receiptURL:'LSS/data/weighing/candidate-mass-balance.json',program:'particles-leptons.html#candidate-mass-balance',
+   load:async()=>(await import('./candidate-mass-balance.js')).runCandidateMassReplay},
   {id:'lepton-recoil',title:'Weigh three lepton roles against the electron',group:'Experiments',
    category:'Charged-lepton recoil',board:'Mamenas–Visser',evidence:true,
    status:'Independent simulated station readings · detector-count replay',

@@ -1,3 +1,4 @@
+import {strictLinkEnergy} from '../../LSS/strict-link-energy.js';
 import {mountDiscoverySelector} from '../../LSS/discovery-select.js';
 import {discoveryRun,cutRoot} from '../../LSS/discovery-source.js';
 import {mountExcitationClasses,mountExcitationReadings} from '../../LSS/excitation-catalogue.js';
@@ -365,9 +366,13 @@ function showEvidence(evidence, row) {
   byId('evidence-body').replaceChildren(block);
 }
 
-function showMeasurements(row) {
+function showMeasurements(row,seams) {
   const meters = byId('meter-list');
   meters.replaceChildren();
+  const primary = strictLinkEnergy(seams,row.edges);
+  addField(meters,'Primary strict-link energy (field units)',primary === null ? 'Unread' : fixed(primary));
+  addField(meters,'Whole-excitation rest mass','Unmeasured');
+  addField(meters,'Active gravitational mass','Unmeasured');
   const fields = ['edges','faces','nonzero_faces','curl_sum','absolute_curl_half','squared_curl_half','positive_marked_seams',
     'lower_z','upper_z','third_receipts','site_work_gaps','bond_work_half_gaps','endpoint_load_entropy_change_nats',
     'ordered_seam_load_entropy_change_nats','empirical_signed_entropy_nats','information_bits','anchor_offset','anchor_address','x','y','z'];
@@ -424,7 +429,7 @@ function showDetailContents(data) {
   byId('record-identity').textContent = identity.join(' · ');
   byId('inspection-board').textContent = boards.get(row.board);
   showEvidence(data.evidence, row);
-  showMeasurements(row);
+  showMeasurements(row,data.seams);
   const weighing = byId('weighing-body');
   if (window.defectWeighing) window.defectWeighing.mount(weighing, data);
   else weighing.textContent = 'Weighing data could not be loaded.';

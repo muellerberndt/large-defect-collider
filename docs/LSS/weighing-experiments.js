@@ -6,6 +6,7 @@ const TAU=2*Math.PI;
 const electron=0.51099895069;
 const roles=['light','middle','upper'];
 const hashes={
+  'candidate-mass-balance':'65c8f56e78cb1696f78fb2bb9f6bba2b73402ce4eb25fa949375bb51af67a82a',
   'lepton-recoil':'7581029d0c85109e1030243e75e954092b580f862087288b459e388d526608ee',
   'quark-weighing':'0e685fc45b3ca64112523fc3f31d882f55775d08e04a5e1c48812563afd0fd86'
 };
@@ -14,7 +15,7 @@ const band=values=>'['+values.map(x=>fmt(x,8)).join(', ')+']';
 const named=s=>s.replaceAll('_',' ');
 const stage=(title,description,rows)=>({title,description,rows});
 
-async function readCounts(id,{base=dataDirectory(),signal}={}){
+export async function readCounts(id,{base=dataDirectory(),signal}={}){
   const response=await fetch(new URL('weighing/'+id+'.json',base),{signal});
   if(!response.ok)throw Error('The weighing detector records could not be loaded.');
   const bytes=await response.arrayBuffer();

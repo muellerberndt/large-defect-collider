@@ -39,6 +39,18 @@ export function weighingControls(receipt){
         ['Propagated interval',t.propagated_bounds_MeV_c2.map(x=>x.toPrecision(9)).join(' – ')+' MeV/c²']]);
     };
     form.onchange=draw;draw();
+  }else if(receipt.experiment==='candidate-mass-balance'){
+    const run=picker('Collision cut',inputs.collision.cuts.map(cut=>[cut.run,cut.run]),'level202-r3000');
+    const phase=picker('Source preparation',[['odd','Odd source'],['held_positive','Held positive phase'],['held_negative','Held negative phase']],'odd');
+    const draw=()=>{
+      const cut=inputs.collision.cuts.find(c=>c.run===run.value);
+      const arm=cut.arms.find(a=>a.phase===phase.value);
+      show([['Named face',cut.face],['Connecting seam',cut.enrolled?'enrolled':'absent'],
+        ['Shots per detector',inputs.collision.shots],['Receiver counts before / after',arm.before[0]+' / '+arm.after[0]],
+        ['Source counts before / after',arm.before[1]+' / '+arm.after[1]],
+        ['Contact energy gained by receiver',(arm.after[0]-arm.before[0])/inputs.collision.shots]]);
+    };
+    form.onchange=draw;draw();
   }else{
     const arm=picker('Assembly',choices(Object.keys(inputs.static)),'up_singlet');
     const meter=picker('Detector',[['energy','Bond energy'],['1','Ramsey +1'],['-1','Ramsey −1'],['zero','Equal-arm control']],'energy');

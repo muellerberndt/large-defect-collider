@@ -216,6 +216,12 @@ with sync_playwright() as p:
                     assert "1776.915" in controls.inner_text()
                     controls.get_by_label("Kick winding").select_option("2")
                     assert "Exposure 64 · Y" in controls.inner_text()
+                if ident == "candidate-mass-balance":
+                    controls.get_by_label("Collision cut").select_option("level202-r2582")
+                    assert "absent" in controls.inner_text()
+                    controls.get_by_label("Collision cut").select_option("level202-r3000")
+                    controls.get_by_label("Source preparation").select_option("held_positive")
+                    assert "0.25102" in controls.inner_text()
                 if ident == "quark-weighing":
                     controls.get_by_label("Assembly").select_option("down_singlet")
                     controls.get_by_label("Detector").select_option("-1")

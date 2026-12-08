@@ -1,3 +1,4 @@
+import {strictLinkEnergy} from './LSS/strict-link-energy.js';
 import {mountDiscoverySelector} from './LSS/discovery-select.js';
 import {discoveryRun} from './LSS/discovery-source.js';
 mountDiscoverySelector();
@@ -162,6 +163,9 @@ async function inspect(row){
       ['Shape',human(item.shape),valueHelp('shape',item.shape)],
       ['Connected faces',number(item.faces),measurements.faces],
       ['Tagged deliveries',number(item.third_receipts),measurements.third_receipts],
+      ['Primary strict-link energy (field units)',number(strictLinkEnergy(detail.seams,item.edges)),'Sum squared primary flux on the reciprocal birth links and divide by 18. Each link is counted once.'],
+      ['Whole-excitation rest mass','Unmeasured','The complete excitation needs a calibrated rest-frame measurement.'],
+      ['Active gravitational mass','Unmeasured','This formation has no same-source gravitational weighing.'],
       ['Site work (gaps)',number(item.site_work_gaps),measurements.site_work_gaps],
       ['Bond work (half-gaps)',number(item.bond_work_half_gaps),measurements.bond_work_half_gaps],
       ['Endpoint ΔH (nats)',number(item.endpoint_load_entropy_change_nats),measurements.endpoint_load_entropy_change_nats],
