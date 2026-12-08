@@ -9,7 +9,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 // that a check starts. A check that calls none of those functions has nothing to test and does not belong in
 // the list: the run fails on it.
 const root=fileURLToPath(new URL('..',import.meta.url)),preload=pathToFileURL(root+'tools/rounding-jitter.mjs').href;
-const named=process.argv.slice(2),checks=named.length?named:['verify-consensus','verify-rulers','verify-causal-set','verify-causal-tools','verify-player-cameras','verify-slices','verify-openwave-evidence','verify-openwave-controls','verify-openwave-replays','verify-sphere-field'];
+const named=process.argv.slice(2),checks=named.length?named:['verify-consensus','verify-rulers','verify-causal-set','verify-causal-tools','verify-player-cameras','verify-slices','verify-openwave-evidence','verify-openwave-controls','verify-openwave-replays','verify-bay-census','verify-sphere-field'];
 const seeds=[1,2];
 let failed=0,moved=0;
 for(const check of checks)for(const seed of seeds){

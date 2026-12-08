@@ -18,10 +18,10 @@ Large Defect Collider is a Pragma Research simulator for finite experiments on O
 | Finite evidence | The calculations of [E12](https://ldc.floatingpragma.ai/evidence.html#E12), [E13](https://ldc.floatingpragma.ai/evidence.html#E13) and [E15](https://ldc.floatingpragma.ai/evidence.html#E15) on the evidence page, and the portable bundles of E14–E16 | [`science/finite_evidence`](science/finite_evidence/README.md), `docs/data/evidence/checks` | `python3 tools/verify-causal-evidence.py` · `python3 tools/verify-evidence-extensions.py` |
 | Field on a complete sphere | Repository only | [`science/sphere_field`](science/sphere_field/NOTES.md), `tools/sphere-field.mjs`, `tools/verify-sphere-field.mjs`, `docs/LSS/sphere-field.js` | `node tools/sphere-field.mjs --level 2` |
 | Light, vacuum and strict pairs on complete spheres | Repository only | [`science/sphere_light`](science/sphere_light/NOTES.md), [`science/sphere_vacuum`](science/sphere_vacuum/NOTES.md), [`science/pair_field`](science/pair_field/NOTES.md) | `python3 science/sphere_light/verify.py`, and `verify.py` in the other two folders. They need NumPy, SciPy and Node. |
-| Bay census | Neither the site nor `main` | The branch [`hold/bay-census-v1`](https://github.com/muellerberndt/large-defect-collider/tree/hold/bay-census-v1) at commit `467c4ac`: `tools/bay-census.mjs`, `tools/verify-bay-census.mjs`, `science/bay_census`, `docs/LSS/bay-census.js` | `git switch hold/bay-census-v1`, then `node tools/bay-census.mjs --level 1-4` · `node tools/verify-bay-census.mjs` |
+| Bay census | Repository only | [`science/bay_census`](science/bay_census/NOTES.md), `tools/bay-census.mjs`, `tools/verify-bay-census.mjs`, `docs/LSS/bay-census.js` | `node tools/bay-census.mjs --level 1-4` · `node tools/verify-bay-census.mjs` |
 | Data and archives | The site serves the shipped data under `LSS/data/`. Pages read the electric release `20261203-electric-seams-v1` over HTTPS. [Public data and API](https://floatingpragma.ai/experiments/lss202-data.html) | `docs/LSS/data` with its [receipts](docs/LSS/data/receipts.json), `docs/data`, `fixtures`, the saved readings of the studies in `science/` | `node tools/data-receipts.mjs` · `node tools/test.mjs --online` |
 
-The site at [ldc.floatingpragma.ai](https://ldc.floatingpragma.ai/) serves every file of the `docs/` folder of `main`. A family marked repository only runs from a checkout with the command in its row. The modules `docs/LSS/sphere-field.js`, `docs/LSS/record-rulers.js` and `docs/LSS/work-bay-session.js` belong to headless tools, and no page imports them. The verifiers of light, the vacuum and strict pairs are not part of `node tools/test.mjs`.
+The site at [ldc.floatingpragma.ai](https://ldc.floatingpragma.ai/) serves every file of the `docs/` folder of `main`. A family marked repository only runs from a checkout with the command in its row. The modules `docs/LSS/sphere-field.js`, `docs/LSS/record-rulers.js`, `docs/LSS/work-bay-session.js` and `docs/LSS/bay-census.js` belong to headless tools, and no page imports them. The verifiers of light, the vacuum and strict pairs are not part of `node tools/test.mjs`.
 
 The [feature and evidence guide](FEATURES.md) repeats this table in its [map](FEATURES.md#map) and ties the browser pages, headless instruments, data exports and verification commands to the records they use. The [engine reference](ENGINE.md) states the implemented operations, units and checks. The [research rules](AGENTS.md) state how a result is worded.
 
@@ -153,6 +153,7 @@ node tools/sphere-study.mjs --levels 1-6 --output target/study.json
 node tools/consensus.mjs --levels 1-3
 node tools/rulers.mjs --level 7
 node tools/work-meter.mjs
+node tools/bay-census.mjs --level 1
 node tools/sphere-field.mjs --level 2
 node tools/observe.mjs --prep plus --reader local --trials 8
 node tools/slice.mjs --help
@@ -181,7 +182,7 @@ python3 tools/verify-level202-wiring.py
 | `src/` | The Rust engine: parity and ensemble comparison protocols, the electric kernel, the detector, the native CLI and the WebAssembly interface. |
 | `docs/` | The site as served: pages, the browser modules in `docs/LSS/`, the compiled module with its receipt in `docs/LSS/engine/`, the shipped data in `docs/LSS/data/`, and the evidence catalogue, candidate mappings and catalogue scripts in `docs/data/`. |
 | `tools/` | Headless readers, the test command and the verification scripts. |
-| `science/` | The research journal and one folder per study, [listed with what each reads](science/README.md): the electric catalogue with its ranking, the chart method and the consensus atlas in `causal_charts/`, the unified and Level 4 instruments, the finite evidence notes, and the instruments that read the field, light, the vacuum and strict pairs on complete spheres. |
+| `science/` | The research journal and one folder per study, [listed with what each reads](science/README.md): the electric catalogue with its ranking, the chart method and the consensus atlas in `causal_charts/`, the unified and Level 4 instruments, the bay census, the finite evidence notes, and the instruments that read the field, light, the vacuum and strict pairs on complete spheres. |
 | `examples/` | The JSON command tape and the batch request that the unified instrument commands read. |
 | `fixtures/` | Bundled preparations for offline runs. |
 
