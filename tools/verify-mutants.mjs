@@ -26,7 +26,7 @@ const camera='docs/LSS/player-camera.js',live='docs/LSS/player-archive-camera.js
 const checks={cameras:['tools/verify-player-cameras.mjs'],liveCamera:['tools/verify-archive-camera.mjs'],archive:['tools/verify-electric-archive.mjs'],
   electric:['tools/verify-electric.mjs'],settlement:['tools/verify-settlement.mjs'],causalSet:['tools/verify-causal-set.mjs'],
   causalTools:['tools/verify-causal-tools.mjs'],consensus:['tools/verify-consensus.mjs'],consensusDeep:['tools/verify-consensus.mjs','--deep'],rulers:['tools/verify-rulers.mjs'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep'],workBay:['tools/verify-work-bay.mjs'],
-  bayCensus:['tools/verify-bay-census.mjs'],sphereField:['tools/verify-sphere-field.mjs']};
+  bayCensus:['tools/verify-bay-census.mjs'],sphereField:['tools/verify-sphere-field.mjs','--quick']};
 // [check, file, the rule that the change removes, source text, replacement]
 const mutants=[
   // The camera decoder. Its own check also disables every refusal as a whole; these entries weaken parts of them.

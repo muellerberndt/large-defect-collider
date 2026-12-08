@@ -14,6 +14,17 @@ import {registeredSeeds} from '../docs/LSS/native-preparation.js';
 import {openWaveReplays} from '../docs/LSS/openwave-replays.js';
 import {decodeCamera} from '../docs/LSS/player-camera.js';
 import * as study from '../science/sphere_field/study.mjs';
+import {readOptions} from './options.mjs';
+
+const usage=`node tools/verify-sphere-field.mjs [--quick]
+
+Recomputes the registered study, checks it byte for byte against science/sphere_field/results.json and
+verifies the charts, the exact statements and the controls that must fail.
+  --quick  Recomputes Levels 1 to 3 and the parts that join several charts, and takes Levels 4 to 8 from the
+           saved study. Every other check runs. The mutation run uses it.`;
+const {values:options}=readOptions({options:{help:{type:'boolean'},quick:{type:'boolean'}}});
+if(options.help){console.log(usage);process.exit(0);}
+const quick=Boolean(options.quick);
 
 const root=fileURLToPath(new URL('..',import.meta.url)),ok=label=>console.log('ok  '+label);
 const THIRD=rational(1,3),ZERO=rational(0),KINDS=['seeded','full'];
@@ -199,8 +210,10 @@ const UNIT=[[1,'seeded','67648645/42336','241/6'],[1,'full','38364799/16800','24
   [3,'seeded','1399026631/50400','3841/6'],[3,'full','5081169757/176400','3841/6']];
 
 // ---------- The saved results are the registered study, recomputed ----------
-const fresh=JSON.parse(JSON.stringify(study.wholeStudy())),head=study.documentHead({whole:true});
 const savedText=readFileSync(root+'science/sphere_field/results.json','utf8'),saved=JSON.parse(savedText);
+const fresh=JSON.parse(JSON.stringify(study.wholeStudy({through:quick?3:8}))),head=study.documentHead({whole:true});
+// --quick takes Levels 4 to 8 and the long run of Level 4 from the saved study. Every recomputed part is still compared below.
+if(quick){for(const part of ['levels','registered_step'])fresh[part]={...saved[part],...fresh[part]};fresh.long_run=saved.long_run;}
 assert.equal(registeredSeeds.sphere,'2026120113');
 assert.deepEqual(head,{schema:'ldc.sphere-field.v1',
   source:{release:'20261203-electric-seams-v1',seed:'2026120113',
@@ -212,7 +225,8 @@ for(const key of Object.keys(head))assert.deepEqual(saved[key],head[key],'The sa
 for(const key of Object.keys(fresh))assert.deepEqual(saved[key],fresh[key],'The saved '+key+' differs from the study.');
 assert.equal(savedText,study.documentText({...head,...fresh}));
 assert.deepEqual(Object.keys(fresh.levels),['1','2','3','4','5','6','7','8']);
-ok('science/sphere_field/results.json is the registered study, recomputed and equal byte for byte');
+ok(quick?'science/sphere_field/results.json: Levels 1 to 3, the registered step of Levels 2 and 3, the local forms, the current response, the ring seeds and the controls recomputed and equal; Levels 4 to 8 read from the file'
+  :'science/sphere_field/results.json is the registered study, recomputed and equal byte for byte');
 const at=(level,kind)=>fresh.levels[level][kind];
 
 // ---------- The charts ----------

@@ -1071,9 +1071,10 @@ export function controlsReport(){
   return out;
 }
 // The whole registered study: Levels 1 to 8, both enrollments, and the checks that join several charts.
-export function wholeStudy({steps=12,progress=()=>{}}={}){
+// `through` ends the levels earlier, for a partial recomputation; the checks that join several charts always run.
+export function wholeStudy({steps=12,progress=()=>{},through=8}={}){
   const out={levels:{},registered_step:{},local_forms:{}};
-  for(let level=1;level<=8;level++){
+  for(let level=1;level<=through;level++){
     const fine=sphereChart({level,full:true}),seeded=sphereChart({level});
     out.levels[level]={seeded:levelReport(seeded,{steps,fine:level<=4?fine:null}),full:levelReport(fine,{steps})};
     if(level>=2&&level<=4)out.registered_step[level]=registeredStepRun(fine,{tag:'L'+level+' registered step'});
