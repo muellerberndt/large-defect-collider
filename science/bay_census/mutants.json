@@ -1,0 +1,1049 @@
+{
+ "check": "tools/verify-bay-census.mjs",
+ "entries": [
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the echo reflects along b − β",
+   "search": "const d=b.sub(beta),J=Mat.eye(N).sub(d.mul(d.t()));",
+   "replace": "const d=b.add(beta),J=Mat.eye(N).sub(d.mul(d.t()));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the phase test is the echoed blank flag",
+   "search": "return {column:at,b,beta,J,Q:J.mul(bay.blank).mul(J)};",
+   "replace": "return {column:at,b,beta,J,Q:bay.blank};"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict input is found by its two stocks",
+   "search": "const at=bay.inputs.findIndex(w=>w[0]===left&&w[1]===right&&w[2]===f);",
+   "replace": "const at=bay.inputs.findIndex(w=>w[2]===f);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a bay without the strict input is refused",
+   "search": "if(at<0)throw Error('The bay holds no blank strict input.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the written image is read from the strict column",
+   "search": "beta.set(n+r,0,bay.W.get(r,at));",
+   "replace": "beta.set(n+r,0,bay.W.get(r,0));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict-only bay needs the kernel",
+   "search": "if(!kernel)throw Error('The strict-only bay compiles against the shipped kernel. Supply it.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the link value is a whole number of thirds",
+   "search": "if(!Number.isSafeInteger(incomingFlux))throw Error('The incoming link value is a whole number of charge thirds.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict column sums the amplitudes of a word",
+   "search": "W.set(i,0,W.get(i,0).add(t.amplitude));",
+   "replace": "W.set(i,0,t.amplitude.neg());"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict-only echo exchanges the input and its image",
+   "search": "for(const [r,c,v] of W.entries()){J.set(n+r,c,v);J.set(c,n+r,v);}",
+   "replace": "for(const [r,c,v] of W.entries()){J.set(n+r,c,v);}"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict-only echo holds the complement I − W Wᵀ",
+   "search": "J.set(n+r,n+c,(r===c?ONE:ZERO).sub(WWt.get(r,c)));",
+   "replace": "J.set(n+r,n+c,r===c?ONE:ZERO);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict-only blank flag marks the blank input alone",
+   "search": "const blank=Mat.diag([1,0,0,0,0]);",
+   "replace": "const blank=Mat.diag([1,1,0,0,0]);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict-only code spans both collar coins",
+   "search": "for(const coin of [0,1])labels.forEach((label,j)=>{",
+   "replace": "for(const coin of [0])labels.forEach((label,j)=>{"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a code word has amplitude 1/√2 on each coin",
+   "search": "V.set(n+i,j,ROOT_HALF);",
+   "replace": "V.set(n+i,j,HALF);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict-only link predicate reads the unchanged link",
+   "search": "const F=Mat.diag([1,...outputs.map(w=>w[4]===f?1:0)]),birthVector",
+   "replace": "const F=Mat.diag([1,...outputs.map(w=>w[4]!==f?1:0)]),birthVector"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict-only link predicate holds the blank input",
+   "search": "const F=Mat.diag([1,...outputs.map(",
+   "replace": "const F=Mat.diag([0,...outputs.map("
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict-only birth is the written image of the strict input",
+   "search": "birthVector.set(n+r,0,W.get(r,0));",
+   "replace": "birthVector.set(n+r,0,HALF);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the strict-only phase test is the echoed blank flag",
+   "search": "Q:J.mul(blank).mul(J),F,V,S,labels,",
+   "replace": "Q:blank,F,V,S,labels,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the booked exchange is read from the kernel",
+   "search": "S.set(i,j,ONE);",
+   "replace": "S.set(j,j,ONE);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the booked exchange is one unit term",
+   "search": "if(t.length!==1||t[0].amplitudeHalves!==2)throw Error('The shipped exchange is not one unit term.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the booked exchange moves its own charge",
+   "search": "if(t[0].changeThirds!==CHARGE_THIRDS[next[0]]-CHARGE_THIRDS[l])throw Error('The shipped exchange moves the wrong charge.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the booked exchange stays in the code",
+   "search": "if(i<0)throw Error('The booked exchange leaves the strict code.');",
+   "replace": "if(i<0)return;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a complex product subtracts the imaginary parts",
+   "search": "mul(o){return new CMat(this.re.mul(o.re).sub(this.im.mul(o.im)),",
+   "replace": "mul(o){return new CMat(this.re.mul(o.re).add(this.im.mul(o.im)),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the adjoint conjugates",
+   "search": "dagger(){return new CMat(this.re.t(),this.im.t().scale(new Num(-1n)));}",
+   "replace": "dagger(){return new CMat(this.re.t(),this.im.t());}"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a complex Kronecker product subtracts the imaginary parts",
+   "search": "kron(o){return new CMat(this.re.kron(o.re).sub(this.im.kron(o.im)),",
+   "replace": "kron(o){return new CMat(this.re.kron(o.re).add(this.im.kron(o.im)),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "two complex matrices are equal in both parts",
+   "search": "equals(o){return this.re.equals(o.re)&&this.im.equals(o.im);}",
+   "replace": "equals(o){return this.re.equals(o.re);}"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "complex matrices of one sum share a shape",
+   "search": "if(im.rows!==re.rows||im.cols!==re.cols)throw Error('Matrix shapes differ.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "e^{−iπ/2} is −i",
+   "search": "[ZERO,ONE.neg()],[R2.neg(),R2.neg()]",
+   "replace": "[ZERO,ONE],[R2.neg(),R2.neg()]"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the sine table has the sign of the sine",
+   "search": "export const sin8=m=>unit8(m)[1].neg();",
+   "replace": "export const sin8=m=>unit8(m)[1];"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the gate turns the set pointer by e^{−iθ}",
+   "search": "turn=CMat.real(Mat.eye(N)).kron(CMat.diag([UNIT8[0],UNIT8[eighths]]));",
+   "replace": "turn=CMat.real(Mat.eye(N)).kron(CMat.diag([UNIT8[0],UNIT8[8-eighths]]));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the gate uncomputes its pointer",
+   "search": "return {theta,eighths,R:C.mul(turn).mul(C),",
+   "replace": "return {theta,eighths,R:turn.mul(C),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the gate names its factors on the code",
+   "search": "code:CMat.diag([UNIT8[eighths],UNIT8[0]])};",
+   "replace": "code:CMat.diag([UNIT8[0],UNIT8[eighths]])};"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "pi/2 is two eighth turns",
+   "search": "const ANGLES={'pi/4':1,'pi/2':2};",
+   "replace": "const ANGLES={'pi/4':1,'pi/2':6};"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "an unknown angle is refused",
+   "search": "if(!eighths)throw Error('Choose the angle pi/4 or pi/2.');",
+   "replace": "if(!eighths)return phaseGate(bay,'pi/4');"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the published gate copies the pointer",
+   "search": "published:C3.mul(CMat.real(kron(Mat.eye(N),COPY))).mul(turn.kron(CMat.real(I2))).mul(C3),",
+   "replace": "published:C3.mul(turn.kron(CMat.real(I2))).mul(C3),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the pointer is copied before the uncompute",
+   "search": "published:C3.mul(CMat.real(kron(Mat.eye(N),COPY))).mul(turn.kron(CMat.real(I2))).mul(C3),",
+   "replace": "published:CMat.real(kron(Mat.eye(N),COPY)).mul(C3).mul(turn.kron(CMat.real(I2))).mul(C3),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a gate that leaves the pointer set is refused",
+   "search": "if((published?rs>>1:rs)||(published?cs>>1:cs))throw Error('The pointer did not return to ready.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the outside record is summed over both of its values",
+   "search": "if(rs===cs){const i=Math.floor(r/width)",
+   "replace": "if(rs===0&&cs===0){const i=Math.floor(r/width)"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the outside record is read by nobody: no coherence between its values",
+   "search": "if(rs===cs){const i=Math.floor(r/width)",
+   "replace": "if(true){const i=Math.floor(r/width)"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a state is a Hermitian matrix",
+   "search": "if(!rho.dagger().equals(rho))throw Error('A state is a Hermitian matrix.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the hit of a read is the hit branch",
+   "search": "recordReadComplex(bay,setting,rho).find(branch=>branch.hit).probability;",
+   "replace": "recordReadComplex(bay,setting,rho).find(branch=>!branch.hit).probability;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the phase hit reads the phase reader",
+   "search": "export const phaseHit=(bay,rho)=>readHit(bay,'phase',rho);",
+   "replace": "export const phaseHit=(bay,rho)=>readHit(bay,'flux',rho);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a recorded read of a complex state reads its real part",
+   "search": "return recordRead(bay,setting,rho.re).map(",
+   "replace": "return recordRead(bay,setting,rho.im).map("
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a recorded read of a complex state returns the two probabilities alone",
+   "search": "return recordRead(bay,setting,rho.re).map(({bit,hit,probability})=>({bit,hit,probability}));",
+   "replace": "return recordRead(bay,setting,rho.re);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "claim 1 compares J_b J_b with the identity",
+   "search": "same(sep,'claim 1: J_b J_b = I',J.mul(J),eye);",
+   "replace": "same(sep,'claim 1: J_b J_b = I',eye,eye);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "claim 2 compares Q_b V with V E",
+   "search": "same(sep,'claim 2: Q_b V = V E',Q.mul(V),V.mul(E));",
+   "replace": "same(sep,'claim 2: Q_b V = V E',Q.mul(V),Q.mul(V));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "claim 2 compares Q_b Q_b with Q_b",
+   "search": "same(sep,'claim 2: Q_b Q_b = Q_b',Q.mul(Q),Q);",
+   "replace": "same(sep,'claim 2: Q_b Q_b = Q_b',Q,Q);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "claim 3 compares both echoes on the code",
+   "search": "same(sep,'claim 3: J_b V = J V',J.mul(V),bay.J.mul(V),",
+   "replace": "same(sep,'claim 3: J_b V = J V',J.mul(V),J.mul(V),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "claim 3 compares both echoes on the strict input",
+   "search": "same(sep,'claim 3: J_b b = J b',J.mul(b),bay.J.mul(b));",
+   "replace": "same(sep,'claim 3: J_b b = J b',J.mul(b),J.mul(b));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the premise compares s sᵀ with the singlet",
+   "search": "same(sep,'premise: s sᵀ = E, the singlet',s.mul(s.t()),E);",
+   "replace": "same(sep,'premise: s sᵀ = E, the singlet',E,E);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "claim 5 compares the canonical echo with J_b",
+   "search": "if(n===1)same(sep,'claim 5: the canonical echo of the one-column isometry is J_b',bay.J,J);",
+   "replace": "if(n===1)same(sep,'claim 5: the canonical echo of the one-column isometry is J_b',J,J);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the unit check reads β·β",
+   "search": "dot(b,b).eq(ONE)&&dot(beta,beta).eq(ONE)&&dot(b,beta).zero,",
+   "replace": "dot(b,b).eq(ONE)&&dot(b,beta).zero,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the single reads are compared with the law",
+   "search": "flux[0].probability.eq(HALF)&&flux[1].probability.eq(HALF)&&phase[0].probability.eq(ONE)&&phase[1].probability.zero,",
+   "replace": "true,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the coin control is compared with 1 and 1/2",
+   "search": "intact.eq(ONE)&&copied.eq(HALF),{intactPhaseHit",
+   "replace": "true,{intactPhaseHit"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the code factor of the gate is compared",
+   "search": "R.mul(codeReady),codeReady.mul(gate.code),{codeFactors",
+   "replace": "R.mul(codeReady),R.mul(codeReady),{codeFactors"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the order on the code is compared with 8",
+   "search": "note(sep,'R(pi/4) has order 8 on the code',order===8,",
+   "replace": "note(sep,'R(pi/4) has order 8 on the code',order>0,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the phase hits are compared with the cosine law",
+   "search": "hits.every((x,k)=>x.eq(half(ONE.add(cos8(k))))),hits.map(String));",
+   "replace": "true,hits.map(String));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the flux hits are compared with 1/2",
+   "search": "fluxHits.every(x=>x.eq(HALF)),fluxHits.map(String));",
+   "replace": "true,fluxHits.map(String));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the quadrature is compared with the minus sine law",
+   "search": "plain.every((x,k)=>x.eq(half(ONE.sub(sin8(k))))),plain.map(String));",
+   "replace": "true,plain.map(String));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the adjoint quadrature is compared with the plus sine law",
+   "search": "adjoint.every((x,k)=>x.eq(half(ONE.add(sin8(k))))),adjoint.map(String));",
+   "replace": "true,adjoint.map(String));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the adjoint quadrature applies three quarter gates",
+   "search": "adjoint.push(phaseHit(mounted,applyGate(right,applyGate(right,one))));",
+   "replace": "adjoint.push(phaseHit(mounted,applyGate(right,one)));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the published control is compared with 1/2",
+   "search": "published[0].eq(ONE)&&published.slice(1).every(x=>x.eq(HALF)),published.map(String));",
+   "replace": "true,published.map(String));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the published control runs the published gate",
+   "search": "if(k)sigma=applyGate(quarter,sigma,{published:true});",
+   "replace": "if(k)sigma=applyGate(quarter,sigma);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the electric weight is (1/2)(ℓ/3)²",
+   "search": "export const electricWeight=l=>new Num(BigInt(l*l),0n,18n);",
+   "replace": "export const electricWeight=l=>new Num(BigInt(l*l),0n,9n);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the electric factor at π/2 turns a word by 2·w(ℓ) eighth turns",
+   "search": "const [turns,parts]=electricWeight(l).add(electricWeight(l)).rational();",
+   "replace": "const [turns,parts]=electricWeight(l).rational();"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the eighth-root form refuses a link value off the charge units",
+   "search": "if(parts!==1n)throw Error('The electric factor at g = π/2 takes a link value in whole charge units.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the relative eighth turns are those of the moved word against the unchanged one",
+   "search": "turn=eighthTurns(f1)-eighthTurns(f0),right",
+   "replace": "turn=eighthTurns(f1)+eighthTurns(f0),right"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the electric identity compares H V with V diag(w(f), w(f′))",
+   "search": "Mat.diag(links.map(w)).mul(V),V.mul(Mat.diag([w(f0),w(f1)])),",
+   "replace": "Mat.diag(links.map(w)).mul(V),Mat.diag(links.map(w)).mul(V),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the electric identity at π/2 compares D V with V diag",
+   "search": "D.mul(CMat.real(V)),CMat.real(V).mul(CMat.diag([unit(f0),unit(f1)])),",
+   "replace": "D.mul(CMat.real(V)),D.mul(CMat.real(V)),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the hits after the electric factor are compared with the cosine law",
+   "search": "hits.every((x,k)=>x.eq(half(ONE.add(cos8(k*turn))))),hits.map(String));",
+   "replace": "true,hits.map(String));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the quadrature after the electric factor is compared with the plus sine law",
+   "search": "plain.every((x,k)=>x.eq(half(ONE.add(sin8(k*turn))))),plain.map(String));",
+   "replace": "true,plain.map(String));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the second premise compares Wᵀ V with e_b sᵀ",
+   "search": "W.t().mul(written),column(n,echo.column).mul(s.t()),{otherInputs",
+   "replace": "W.t().mul(written),W.t().mul(written),{otherInputs"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the form of Q_b is compared",
+   "search": "same(sep,'Q_b = β βᵀ + blank − b bᵀ',Q,beta.mul(beta.t()).add(blank).sub(b.mul(b.t())),",
+   "replace": "same(sep,'Q_b = β βᵀ + blank − b bᵀ',Q,Q,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the link predicate is compared with P on the code",
+   "search": "F.mul(V),V.mul(P));",
+   "replace": "F.mul(V),F.mul(V));"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a refusal fails the check that it stops",
+   "search": "note(sep,name,false,'refused: '+error.message);",
+   "replace": "note(sep,name,true,'refused: '+error.message);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a refused tree fails the leaves",
+   "search": "note(sep,'claim 4: reserved tree leaves',false,'refused: '+error.message);",
+   "replace": "note(sep,'claim 4: reserved tree leaves',true,'refused: '+error.message);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a refused tree under the own echo fails its check",
+   "search": "note(sep,ownEcho,false,'refused: '+error.message);",
+   "replace": "note(sep,ownEcho,true,'refused: '+error.message);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the leaves under the own echo need the leaves under J_b",
+   "search": "if(own)note(sep,ownEcho,tree!==null&&own.leaves",
+   "replace": "if(own)note(sep,ownEcho,tree===null||own.leaves"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the reserved tree runs with J_b and Q_b",
+   "search": "try{tree=reservedTree(mounted);}",
+   "replace": "try{tree=reservedTree(bay);}"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the kind of a check is part of its record",
+   "search": "same(sep,'claim 1: J_b J_b = I',J.mul(J),eye);",
+   "replace": "same(con,'claim 1: J_b J_b = I',J.mul(J),eye);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the second premise is a construction with one input alone",
+   "search": "same(n===1?con:sep,'premise: Wᵀ V",
+   "replace": "same(sep,'premise: Wᵀ V"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a construction check is tagged as one",
+   "search": "same(con,'claim 1: J_b is symmetric',J.t(),J);",
+   "replace": "same(sep,'claim 1: J_b is symmetric',J.t(),J);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a strict word outside the sector is refused",
+   "search": "if(i<0)throw Error('A strict word is missing from the full sector.');",
+   "replace": "if(i<0)return 0;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the embedding compares the restricted echo",
+   "search": "cut(echo.J),only.J,{basisWords",
+   "replace": "only.J,only.J,{basisWords"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the embedding compares the echo off the five words",
+   "search": "echo.J,lift(only.J).add(others),{otherWords",
+   "replace": "echo.J,echo.J,{otherWords"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the embedding compares the link predicates",
+   "search": "same(sep,'the link predicate agrees on those words',cut(full.F),only.F);",
+   "replace": "same(sep,'the link predicate agrees on those words',only.F,only.F);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the embedding compares the phase tests",
+   "search": "echo.Q,lift(only.Q).add(full.blank).sub(echo.b.mul(echo.b.t())));",
+   "replace": "echo.Q,echo.Q);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the embedding compares the codes",
+   "search": "same(sep,'the code of the full sector is the strict-only code',full.V,rows);",
+   "replace": "same(sep,'the code of the full sector is the strict-only code',full.V,full.V);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the embedding compares the births",
+   "search": "same(sep,'the birth of the full sector is the strict-only birth',full.birth,lift(only.birth));",
+   "replace": "same(sep,'the birth of the full sector is the strict-only birth',full.birth,full.birth);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the embedding compares the booked exchanges",
+   "search": "full.S.equals(only.S)&&JSON.stringify(full.labels)===JSON.stringify(only.labels),{labels",
+   "replace": "JSON.stringify(full.labels)===JSON.stringify(only.labels),{labels"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the embedding compares the code labels",
+   "search": "full.S.equals(only.S)&&JSON.stringify(full.labels)===JSON.stringify(only.labels),{labels",
+   "replace": "full.S.equals(only.S),{labels"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "canonical JSON sorts its keys",
+   "search": "'{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';",
+   "replace": "'{'+Object.keys(value).map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the digest is SHA-256",
+   "search": "0x428a2f98,",
+   "replace": "0x428a2f99,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the digest pads its last block",
+   "search": "padded[bytes.length]=0x80;",
+   "replace": "padded[bytes.length]=0x81;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the digest covers the whole certificate",
+   "search": "return {...body,sha256:sha256Hex(canonical(body))};",
+   "replace": "return {...body,sha256:sha256Hex(canonical(body.checks))};"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a certificate passes only when every check passes",
+   "search": "pass:Object.values(checks).every(list=>list.every(c=>c.pass))};",
+   "replace": "pass:true};"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the two bays of a certificate share orientation and link value",
+   "search": "if(full.orientation!==orientation||full.incomingFlux!==incomingFlux)throw Error(",
+   "replace": "if(false)throw Error("
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a certificate names the link of each code word",
+   "search": "linkThirds:link,link:j?'moved':'unchanged'}",
+   "replace": "linkThirds:link,link:j?'unchanged':'moved'}"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a certificate takes a link value in whole charge units",
+   "search": "if(incomingFlux%3)throw Error('A certificate takes a link value in whole charge units, a multiple of 3 thirds.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the first remaining condition is worded for the strict column",
+   "search": "'Admit the echo of the strict column, the exchange of the blank strict input and its written image on five words, as a private booked operation.',",
+   "replace": "SHIPPED_REMAINING[0],"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the second and third remaining conditions are the shipped ones",
+   "search": "SHIPPED_REMAINING[1],SHIPPED_REMAINING[2]];",
+   "replace": "SHIPPED_REMAINING[2],SHIPPED_REMAINING[1]];"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a certificate carries the remaining conditions",
+   "search": "remaining:STRICT_REMAINING,\n    pass:",
+   "replace": "pass:"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the report carries the remaining conditions",
+   "search": "apparatus:APPARATUS,remaining:STRICT_REMAINING,",
+   "replace": "apparatus:APPARATUS,remaining:[],"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the report lists the apparatus by source",
+   "search": "apparatus:APPARATUS,remaining:STRICT_REMAINING,",
+   "replace": "apparatus:{},remaining:STRICT_REMAINING,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a certificate names the other end of its bay at the opposite link value",
+   "search": "otherEnd:certificateId(opposite,-incomingFlux),",
+   "replace": "otherEnd:certificateId(opposite,incomingFlux),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the other end of a bay has the opposite orientation",
+   "search": "const opposite=Object.keys(ORIENTATIONS).find(name=>name!==orientation);",
+   "replace": "const opposite=orientation;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a certificate counts its checks by kind",
+   "search": "separating:list.filter(c=>c.kind===sep).length,",
+   "replace": "separating:list.length,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a withheld comparison leaves its input",
+   "search": "if(held.length!==1||held[0].left!==l||held[0].right!==r||held[0].changeThirds!==0)throw Error('A withheld comparison changed its input.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a quiet repair leaves its input",
+   "search": "if(terms[0].left!==l||terms[0].right!==r||terms[0].changeThirds!==0)throw Error('A quiet repair changed its input.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a quiet repair moves no charge",
+   "search": "if(terms[0].left!==l||terms[0].right!==r||terms[0].changeThirds!==0)throw",
+   "replace": "if(terms[0].left!==l||terms[0].right!==r)throw"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a repair of several terms is a strict repair",
+   "search": "if(!name)throw Error('A repair with several terms is not a strict repair.');",
+   "replace": "if(!name)continue;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the two words of a gateway are transposes",
+   "search": "if(words[3*j+t]!==transposed(w)||ranks[3*j+t]!==ranks[3*i+k])throw",
+   "replace": "if(ranks[3*j+t]!==ranks[3*i+k])throw"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the two ranks of a gateway agree",
+   "search": "if(words[3*j+t]!==transposed(w)||ranks[3*j+t]!==ranks[3*i+k])throw",
+   "replace": "if(words[3*j+t]!==transposed(w))throw"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "no owner takes part in two strict births",
+   "search": "if(++births[i]>1)throw Error('An owner took part in two strict births.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the gateway count equals the settlement",
+   "search": "if(gateways!==settled.gateways)throw Error('The gateway count differs from the settlement.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the link reference is 0 thirds",
+   "search": "export const LINK_REFERENCE=0;",
+   "replace": "export const LINK_REFERENCE=3;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a mount takes the reference of the link reader",
+   "search": "return {referenceThirds:LINK_REFERENCE,source:'declared reference',gateways,",
+   "replace": "return {referenceThirds:3,source:'declared reference',gateways,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the link reference of a level is declared, no reading",
+   "search": "source:'declared reference',gateways,",
+   "replace": "source:'reading',gateways,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the link reference of the report is declared, no reading",
+   "search": "linkBeforeBirth:{referenceThirds:LINK_REFERENCE,source:'declared reference',",
+   "replace": "linkBeforeBirth:{referenceThirds:LINK_REFERENCE,source:'reading',"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a gateway has a peer",
+   "search": "if(j<0||w===255)throw",
+   "replace": "if(w===255)throw"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a gateway has a service record",
+   "search": "if(j<0||w===255)throw",
+   "replace": "if(j<0)throw"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the far end of a gateway names this owner",
+   "search": "if(peers[3*j+t]!==i||back[3*j+t]!==k)throw",
+   "replace": "if(back[3*j+t]!==k)throw"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the far end of a gateway names this slot",
+   "search": "if(peers[3*j+t]!==i||back[3*j+t]!==k)throw",
+   "replace": "if(peers[3*j+t]!==i)throw"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a strict service joins loads 2 and 0",
+   "search": "if(!(own===2&&far===0||own===0&&far===2))throw Error('A strict service joined other loads than 2 and 0.');",
+   "replace": ""
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a strict service joins a load 2 with a load 0, no other pair",
+   "search": "if(!(own===2&&far===0||own===0&&far===2))throw",
+   "replace": "if(!(own===2||far===2))throw"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a strict service is counted once per gateway",
+   "search": "if(i<j)strict++;",
+   "replace": "strict++;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a later service has a higher rank",
+   "search": "settled.ranks[3*owner+q]>rank).length;",
+   "replace": "settled.ranks[3*owner+q]<rank).length;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a service of the rank of the birth is no later service",
+   "search": "settled.ranks[3*owner+q]>rank).length;",
+   "replace": "settled.ranks[3*owner+q]>=rank).length;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a later service that counts is quiet",
+   "search": "settled.words[3*owner+q]>>4===0&&settled.ranks",
+   "replace": "settled.ranks"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the later services are those of the reading owner",
+   "search": "after=laterQuietServices(settled,mount.owner,mount.rank);",
+   "replace": "after=laterQuietServices(settled,mount.peer,mount.rank);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a birth with a later service is counted once",
+   "search": "if(later)servedAgain++;",
+   "replace": "servedAgain+=later;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the later services of a level are summed over both ends",
+   "search": "used.set(certificate.id,certificate);later+=after;",
+   "replace": "used.set(certificate.id,certificate);later=after;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the kernel returns one term on a weak stock",
+   "search": "if(terms.length!==1||t.left!==l||",
+   "replace": "if(t.left!==l||"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the kernel returns the left stock of a weak pair",
+   "search": "if(terms.length!==1||t.left!==l||t.right!==r||",
+   "replace": "if(terms.length!==1||t.right!==r||"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the kernel returns the right stock of a weak pair",
+   "search": "t.left!==l||t.right!==r||t.amplitudeHalves!==2||",
+   "replace": "t.left!==l||t.amplitudeHalves!==2||"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the kernel returns a weak pair at amplitude 1",
+   "search": "t.right!==r||t.amplitudeHalves!==2||t.coin!==null||",
+   "replace": "t.right!==r||t.coin!==null||"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the kernel draws no coin on a weak pair",
+   "search": "t.amplitudeHalves!==2||t.coin!==null||t.changeThirds!==0)",
+   "replace": "t.amplitudeHalves!==2||t.changeThirds!==0)"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the kernel moves no charge on a weak pair",
+   "search": "t.coin!==null||t.changeThirds!==0)",
+   "replace": "t.coin!==null)"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the weak stocks are placed at both sides",
+   "search": "for(const [l,r] of [[stock,other],[other,stock]]){",
+   "replace": "for(const [l,r] of [[stock,other]]){"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the withheld comparison on a weak stock is read",
+   "search": "const operations=['repair','withhold'],seen",
+   "replace": "const operations=['repair'],seen"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the report lists the kernel on the weak stocks",
+   "search": "kernel:weakStockLaw(kernel)},",
+   "replace": "kernel:{}},"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a shell counts the first receipts of one version",
+   "search": "for(const receipt of first.receipts)if(receipt.version)shells[receipt.version-1]++;",
+   "replace": "for(const receipt of first.receipts)if(receipt.version>1)shells[receipt.version-1]++;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the records of a journal include the home record",
+   "search": "records:first.last+1,",
+   "replace": "records:first.last,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the origins held exclude the home record",
+   "search": "originsHeld:first.receipts.length-1,shells};",
+   "replace": "originsHeld:first.receipts.length,shells};"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the journal is read at the reading owner",
+   "search": "journal=ownerJournal(wiring,mount.owner);",
+   "replace": "journal=ownerJournal(wiring,mount.peer);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the certificate of a mount follows its orientation",
+   "search": "const certificate=certificateOf(mount.orientation,link),",
+   "replace": "const certificate=certificateOf('double_to_vacancy',link),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a mount reads the loads of its own end",
+   "search": "loadsBefore:{readingOwner:birth.loads[end],peer:birth.loads[1-end]}",
+   "replace": "loadsBefore:{readingOwner:birth.loads[0],peer:birth.loads[1]}"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a mount names its own gateway slot",
+   "search": "slot:mount.slot,peerSlot:mount.peerSlot,",
+   "replace": "slot:mount.peerSlot,peerSlot:mount.slot,"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the orientations are counted per mount",
+   "search": "split[mount.orientation]++;if(!end)atEnd0[mount.orientation]++;",
+   "replace": "split[mount.orientation]++;atEnd0[mount.orientation]++;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the least last version is the least",
+   "search": "least=Math.min(least,journal.lastProductiveVersion);",
+   "replace": "least=Math.max(least===Infinity?0:least,journal.lastProductiveVersion);"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the summary reports a failing certificate",
+   "search": "certificates:{ids,allPass:ids.every(id=>used.get(id).pass)}",
+   "replace": "certificates:{ids,allPass:true}"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the births are those of the seed",
+   "search": "const births=strictBirths(level,seed),",
+   "replace": "const births=strictBirths(level),"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the region is settled from the seed",
+   "search": "region=nativeRegion({level,seed}),settled",
+   "replace": "region=nativeRegion({level}),settled"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the journal runs on the wiring of the seed",
+   "search": "{wiring}=enrolledSphere({level,seed});",
+   "replace": "{wiring}=enrolledSphere({level});"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the report passes its seed to every level",
+   "search": "bayCensus({kernel,level,seed,certificates:book})",
+   "replace": "bayCensus({kernel,level,certificates:book})"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the report covers Levels 1 to 4",
+   "search": "export const CENSUS_LEVELS=[1,2,3,4];",
+   "replace": "export const CENSUS_LEVELS=[1,3,4];"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the certificates cover five link values",
+   "search": "export const LINK_VALUES=[-6,-3,0,3,6];",
+   "replace": "export const LINK_VALUES=[-3,0,3];"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "a certificate id names its link value",
+   "search": "'strict-column/'+orientation+'/link='+incomingFlux;",
+   "replace": "'strict-column/'+orientation;"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the census needs the kernel",
+   "search": "if(!kernel)throw Error('The bay census compiles its certificates against the shipped kernel. Supply it.');\n  const births",
+   "replace": "const births"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the report needs the kernel",
+   "search": "if(!kernel)throw Error('The bay census compiles its certificates against the shipped kernel. Supply it.');\n  const certificates",
+   "replace": "const certificates"
+  },
+  {
+   "file": "docs/LSS/bay-census.js",
+   "rule": "the report lists the link law of the kernel",
+   "search": "kernel:linkLaw(kernel)},",
+   "replace": "kernel:{}},"
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "a written file ends with a line break",
+   "search": "if(out)writeFileSync(out,text+'\\n');else console.log(text);",
+   "replace": "if(out)writeFileSync(out,text);else console.log(text);"
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "--output is the same option as --out",
+   "search": "const out=v.out??v.output;",
+   "replace": "const out=v.out;"
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "two output files are refused",
+   "search": "if(v.out!=null&&v.output!=null)fail('--out and --output name the same file. Give one.');",
+   "replace": ""
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "an absent folder is refused as an option error",
+   "search": "if(out)try{accessSync(dirname(resolve(out)),constants.W_OK);}catch{fail('Cannot write '+out+'.');}",
+   "replace": ""
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "level 0 is refused as an option error",
+   "search": "if(low<1||high>6||high<low)fail(",
+   "replace": "if(high>6||high<low)fail("
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "a seed that is no number is refused as an option error",
+   "search": "if(v.seed!=null&&(!/^\\d{1,20}$/.test(v.seed)||BigInt(v.seed)>=1n<<64n))fail('--seed is an unsigned 64-bit integer.');",
+   "replace": ""
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "the seed reaches the census",
+   "search": "const report=bayCensusReport({kernel,levels,seed});",
+   "replace": "const report=bayCensusReport({kernel,levels});"
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "the source names the seed of the run",
+   "search": "source:{release,seed,native_kernel_sha256",
+   "replace": "source:{release,seed:'2026120113',native_kernel_sha256"
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "the engine digest is computed from the module bytes",
+   "search": "engine_module_sha256:createHash('sha256').update(bytes).digest('hex')",
+   "replace": "engine_module_sha256:nativeKernel"
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "the printed document has sorted keys",
+   "search": "Object.keys(value).sort().map(k=>inner+JSON.stringify(k)",
+   "replace": "Object.keys(value).map(k=>inner+JSON.stringify(k)"
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "the help text states that a version is no elapsed time",
+   "search": "is no elapsed time",
+   "replace": "is elapsed time"
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "the help text states that no owner reads the link reference",
+   "search": "No owner reads it.",
+   "replace": "Each owner reads it."
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "the help text states that a service rank is no time",
+   "search": "owners and their neighbours. It is no time.",
+   "replace": "owners and their neighbours."
+  },
+  {
+   "file": "tools/bay-census.mjs",
+   "rule": "the help text states that the census runs no reader",
+   "search": "The census runs no reader on a sphere.",
+   "replace": "The census runs both readers on a sphere."
+  }
+ ]
+}

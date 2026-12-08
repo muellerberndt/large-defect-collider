@@ -25,7 +25,8 @@ const camera='docs/LSS/player-camera.js',live='docs/LSS/player-archive-camera.js
   reader='tools/causal-set.mjs',study='tools/sphere-study.mjs',census='tools/settle.mjs',consensus='docs/LSS/consensus-sphere.js',consensusTool='tools/consensus.mjs',rulers='docs/LSS/record-rulers.js',rulersTool='tools/rulers.mjs';
 const checks={cameras:['tools/verify-player-cameras.mjs'],liveCamera:['tools/verify-archive-camera.mjs'],archive:['tools/verify-electric-archive.mjs'],
   electric:['tools/verify-electric.mjs'],settlement:['tools/verify-settlement.mjs'],causalSet:['tools/verify-causal-set.mjs'],
-  causalTools:['tools/verify-causal-tools.mjs'],consensus:['tools/verify-consensus.mjs'],consensusDeep:['tools/verify-consensus.mjs','--deep'],rulers:['tools/verify-rulers.mjs'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep'],workBay:['tools/verify-work-bay.mjs']};
+  causalTools:['tools/verify-causal-tools.mjs'],consensus:['tools/verify-consensus.mjs'],consensusDeep:['tools/verify-consensus.mjs','--deep'],rulers:['tools/verify-rulers.mjs'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep'],workBay:['tools/verify-work-bay.mjs'],
+  bayCensus:['tools/verify-bay-census.mjs'],sphereField:['tools/verify-sphere-field.mjs']};
 // [check, file, the rule that the change removes, source text, replacement]
 const mutants=[
   // The camera decoder. Its own check also disables every refusal as a whole; these entries weaken parts of them.
@@ -124,6 +125,32 @@ const mutants=[
   ['workBay','docs/LSS/work-bay.js','a read that leaves the pointer set is refused','else if(r===c&&rs>1)stray=stray.add(v);','else if(false)stray=stray.add(v);'],
   ['workBay','docs/LSS/work-bay.js','the shipped exchange moves the charge it names',"if(t[0].changeThirds!==CHARGE_THIRDS[next[0]]-CHARGE_THIRDS[l])throw","if(false)throw"],
   ['workBay','docs/LSS/work-bay.js','admission needs every booking entry to be true',"filter(k=>booking?.[k]!==true)","filter(k=>!booking?.[k])"],
+  // The census of the bays.
+  ['bayCensus','docs/LSS/bay-census.js','the echo reflects along b − β',"const d=b.sub(beta),J=Mat.eye(N).sub(d.mul(d.t()));","const d=b.add(beta),J=Mat.eye(N).sub(d.mul(d.t()));"],
+  ['bayCensus','docs/LSS/bay-census.js','the phase test is the echoed blank flag',"return {column:at,b,beta,J,Q:J.mul(bay.blank).mul(J)};","return {column:at,b,beta,J,Q:bay.blank};"],
+  ['bayCensus','docs/LSS/bay-census.js','the gate turns the set pointer by e^{−iθ}',"turn=CMat.real(Mat.eye(N)).kron(CMat.diag([UNIT8[0],UNIT8[eighths]]));","turn=CMat.real(Mat.eye(N)).kron(CMat.diag([UNIT8[0],UNIT8[8-eighths]]));"],
+  ['bayCensus','docs/LSS/bay-census.js','the pointer is copied before the uncompute',"published:C3.mul(CMat.real(kron(Mat.eye(N),COPY))).mul(turn.kron(CMat.real(I2))).mul(C3),","published:CMat.real(kron(Mat.eye(N),COPY)).mul(C3).mul(turn.kron(CMat.real(I2))).mul(C3),"],
+  ['bayCensus','docs/LSS/bay-census.js','the electric weight is (1/2)(ℓ/3)²',"export const electricWeight=l=>new Num(BigInt(l*l),0n,18n);","export const electricWeight=l=>new Num(BigInt(l*l),0n,9n);"],
+  ['bayCensus','docs/LSS/bay-census.js','the link predicate is compared with P on the code',"F.mul(V),V.mul(P));","F.mul(V),F.mul(V));"],
+  ['bayCensus','docs/LSS/bay-census.js','the digest covers the whole certificate',"return {...body,sha256:sha256Hex(canonical(body))};","return {...body,sha256:sha256Hex(canonical(body.checks))};"],
+  ['bayCensus','docs/LSS/bay-census.js','the first remaining condition is worded for the strict column',"'Admit the echo of the strict column, the exchange of the blank strict input and its written image on five words, as a private booked operation.',","SHIPPED_REMAINING[0],"],
+  ['bayCensus','docs/LSS/bay-census.js','the link reference is 0 thirds',"export const LINK_REFERENCE=0;","export const LINK_REFERENCE=3;"],
+  ['bayCensus','docs/LSS/bay-census.js','a strict service joins loads 2 and 0',"if(!(own===2&&far===0||own===0&&far===2))throw Error('A strict service joined other loads than 2 and 0.');",""],
+  ['bayCensus','docs/LSS/bay-census.js','a later service that counts is quiet',"settled.words[3*owner+q]>>4===0&&settled.ranks","settled.ranks"],
+  ['bayCensus','docs/LSS/bay-census.js','a shell counts the first receipts of one version',"for(const receipt of first.receipts)if(receipt.version)shells[receipt.version-1]++;","for(const receipt of first.receipts)if(receipt.version>1)shells[receipt.version-1]++;"],
+  ['bayCensus','tools/bay-census.mjs','the seed reaches the census',"const report=bayCensusReport({kernel,levels,seed});","const report=bayCensusReport({kernel,levels});"],
+  ['bayCensus','tools/bay-census.mjs','the help text states that the census runs no reader',"The census runs no reader on a sphere.","The census runs both readers on a sphere."],
+  // The field on a complete sphere.
+  ['sphereField','docs/LSS/sphere-field.js','native faces join across enrolled gateways outside the component',"if(merge)for(const pass of merge===true?[0,1]:[0]){","if(merge)for(const pass of [0]){"],
+  ['sphereField','docs/LSS/sphere-field.js','the inverse step undoes the drift before the kick',"if(inverse){this.#drift(-h.n,h.d);this.#kick(-h.n,h.d,t);}","if(inverse){this.#kick(-h.n,h.d,t);this.#drift(-h.n,h.d);}"],
+  ['sphereField','docs/LSS/sphere-field.js','the far end of a seam reads the opposite',"return rational(a<b?this.E[seamOfDart[d]]:-this.E[seamOfDart[d]],this.den);","return rational(this.E[seamOfDart[d]],this.den);"],
+  ['sphereField','docs/LSS/sphere-field.js','the guard uses the Gershgorin bound of the chart',"admits:h=>gershgorin.n*h.n*h.n<4n*gershgorin.d*h.d*h.d};","admits:h=>9n*h.n*h.n<4n*h.d*h.d};"],
+  ['sphereField','tools/sphere-field.mjs','--steps is refused above Level 4',"if(level>4&&steps!==undefined)throw Error(","if(level>5&&steps!==undefined)throw Error("],
+  ['sphereField','science/sphere_field/study.mjs','the search for a seam with two faces stops at the last seam',"while(seam<S&&left[seam]===right[seam])seam++;","while(left[seam]===right[seam])seam++;"],
+  ['sphereField','science/sphere_field/study.mjs','a chart with no seam between two faces has no seam kick',"if(seam<S)cases.push({kick:'E on the first seam with two faces'","cases.push({kick:'E on the first seam with two faces'"],
+  ['sphereField','science/sphere_field/study.mjs','the corner identity counts the entries that differ',"if(want[g]!==have[g])differ++;","if(false)differ++;"],
+  ['sphereField','science/sphere_field/study.mjs','the hexagon kick sits between two elementary hexagons',"corners[left[hexagonal]]===6&&corners[right[hexagonal]]===6&&","corners[left[hexagonal]]===6&&"],
+  ['sphereField','science/sphere_field/study.mjs','P2 tests the bound floor(d / 2)',"const half=dist[k]>>1;","const half=dist[k];"],
   ['settlement',census,'a region beyond the memory of the machine is refused',"if(needed>.8*memory)throw Error(","if(false)throw Error("],
   // Consensus on a complete sphere.
   ['consensus',consensus,'an observer’s last version is its greatest separation',"last[a]=far;","last[a]=far+1;"],

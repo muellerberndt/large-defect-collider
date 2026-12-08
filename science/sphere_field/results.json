@@ -1,0 +1,3373 @@
+{
+ "controls": {
+  "abstained_rule_level_6": {
+   "E": 108014,
+   "F": 26314,
+   "V": 81703,
+   "area_sum": "40960",
+   "corner_identity": {"entries_that_differ":4,"nonzero_entries_of_T_T":184004},
+   "euler": 3,
+   "face_classes_joined_by_seams": 2,
+   "half_the_owners": "40960",
+   "rank_C": 26312
+  },
+  "no_merge_step": {
+   "1": {
+    "E": 105,
+    "F": 42,
+    "V": 80,
+    "area_sum": "40",
+    "corner_identity": {"entries_that_differ":54,"nonzero_entries_of_T_T":282},
+    "euler": 17,
+    "face_classes_joined_by_seams": 1,
+    "half_the_owners": "40",
+    "rank_C": 41
+   },
+   "2": {
+    "E": 409,
+    "F": 162,
+    "V": 317,
+    "area_sum": "160",
+    "corner_identity": {"entries_that_differ":236,"nonzero_entries_of_T_T":1122},
+    "euler": 70,
+    "face_classes_joined_by_seams": 1,
+    "half_the_owners": "160",
+    "rank_C": 161
+   },
+   "3": {
+    "E": 1671,
+    "F": 642,
+    "V": 1278,
+    "area_sum": "640",
+    "corner_identity": {"entries_that_differ":859,"nonzero_entries_of_T_T":4482},
+    "euler": 249,
+    "face_classes_joined_by_seams": 1,
+    "half_the_owners": "640",
+    "rank_C": 641
+   },
+   "4": {
+    "E": 6789,
+    "F": 2562,
+    "V": 5113,
+    "area_sum": "2560",
+    "corner_identity": {"entries_that_differ":3098,"nonzero_entries_of_T_T":17922},
+    "euler": 886,
+    "face_classes_joined_by_seams": 1,
+    "half_the_owners": "2560",
+    "rank_C": 2561
+   }
+  },
+  "unit_area_on_a_pentagon": {
+   "1": {
+    "full": {
+     "altered_area_sum": "241/6",
+     "face": 0,
+     "form_with_altered_areas": "38373871/16800",
+     "form_with_chart_areas": "38364799/16800",
+     "form_with_chart_areas_after": "288913060381195409/126557359740000",
+     "half_the_owners": "40",
+     "steps": 4,
+     "steps_with_that_form_kept": 0,
+     "steps_with_the_altered_form_kept": 4
+    },
+    "seeded": {
+     "altered_area_sum": "241/6",
+     "face": 2,
+     "form_with_altered_areas": "67655701/42336",
+     "form_with_chart_areas": "67648645/42336",
+     "form_with_chart_areas_after": "5062764572651618427385123025701924511/3168287950508768482133022824601600",
+     "half_the_owners": "40",
+     "steps": 4,
+     "steps_with_that_form_kept": 0,
+     "steps_with_the_altered_form_kept": 4
+    }
+   },
+   "2": {
+    "full": {
+     "altered_area_sum": "961/6",
+     "face": 0,
+     "form_with_altered_areas": "497245237/66150",
+     "form_with_chart_areas": "496848337/66150",
+     "form_with_chart_areas_after": "1057002905695859/140619288600",
+     "half_the_owners": "160",
+     "steps": 4,
+     "steps_with_that_form_kept": 0,
+     "steps_with_the_altered_form_kept": 4
+    },
+    "seeded": {
+     "altered_area_sum": "961/6",
+     "face": 0,
+     "form_with_altered_areas": "234299129/35280",
+     "form_with_chart_areas": "234293249/35280",
+     "form_with_chart_areas_after": "6701615957782077101655240097579/1009195891106934282152849280",
+     "half_the_owners": "160",
+     "steps": 4,
+     "steps_with_that_form_kept": 0,
+     "steps_with_the_altered_form_kept": 4
+    }
+   },
+   "3": {
+    "full": {
+     "altered_area_sum": "3841/6",
+     "face": 0,
+     "form_with_altered_areas": "5081174461/176400",
+     "form_with_chart_areas": "5081169757/176400",
+     "form_with_chart_areas_after": "29163709759870729/1012458877920",
+     "half_the_owners": "640",
+     "steps": 4,
+     "steps_with_that_form_kept": 0,
+     "steps_with_the_altered_form_kept": 4
+    },
+    "seeded": {
+     "altered_area_sum": "3841/6",
+     "face": 0,
+     "form_with_altered_areas": "4197082693/151200",
+     "form_with_chart_areas": "1399026631/50400",
+     "form_with_chart_areas_after": "7113774034537861351751/256278653473500000",
+     "half_the_owners": "640",
+     "steps": 4,
+     "steps_with_that_form_kept": 0,
+     "steps_with_the_altered_form_kept": 4
+    }
+   }
+  }
+ },
+ "current_response": {
+  "levels": {
+   "1": {
+    "first_strict_birth": {"double_at":1,"owners":[1,3],"slot":1},
+    "fully_enrolled_at_the_birth": {
+     "magnetic_of_the_plus_face_by_step": ["-1","-11/9","-8/15","563/1215"],
+     "minus": {
+      "b": "-563/1215",
+      "change_of_the_written_seam": "1114/729",
+      "corners": 6,
+      "distinct_seam_changes": 5,
+      "face": 1,
+      "flux": "-563/1215",
+      "seam_changes_along_the_walk": [["8167/18225",1],["557/729",2],["1114/729",1],["5201/10935",1],["5476/10935",1]],
+      "seams": 6
+     },
+     "owners": [1,3],
+     "plus": {
+      "b": "563/1215",
+      "change_of_the_written_seam": "-1114/729",
+      "corners": 6,
+      "distinct_seam_changes": 5,
+      "face": 4,
+      "flux": "563/1215",
+      "seam_changes_along_the_walk": [["-557/729",2],["-1114/729",1],["-8167/18225",1],["-5201/10935",1],["-5476/10935",1]],
+      "seams": 6
+     },
+     "seam": 4,
+     "writer": 1
+    },
+    "fully_enrolled_at_the_face_farthest_from_pentagons": {
+     "magnetic_of_the_plus_face_by_step": ["-1","-6/5","-191/405","10016/18225"],
+     "minus": {
+      "b": "-3452/6075",
+      "change_of_the_written_seam": "88528/54675",
+      "corners": 5,
+      "distinct_seam_changes": 3,
+      "face": 0,
+      "flux": "-1726/3645",
+      "seam_changes_along_the_walk": [["88528/54675",1],["46753/54675",2],["10786/18225",2]],
+      "seams": 5
+     },
+     "owners": [0,16],
+     "plus": {
+      "b": "10016/18225",
+      "change_of_the_written_seam": "-88528/54675",
+      "corners": 6,
+      "distinct_seam_changes": 4,
+      "face": 1,
+      "flux": "10016/18225",
+      "seam_changes_along_the_walk": [["-88528/54675",1],["-557/729",2],["-8167/18225",2],["-20344/54675",1]],
+      "seams": 6
+     },
+     "rings_to_the_nearest_pentagon": 1,
+     "seam": 0,
+     "writer": 16
+    },
+    "one_hexagon_alone": {
+     "magnetic_of_the_plus_face_by_step": ["-1","-4/3","-7/9","8/27"],
+     "owners": [0,16],
+     "plus": {
+      "b": "8/27",
+      "change_of_the_written_seam": "-76/81",
+      "corners": 6,
+      "distinct_seam_changes": 1,
+      "face": 1,
+      "flux": "8/27",
+      "seam_changes_along_the_walk": [["-76/81",6]],
+      "seams": 6
+     },
+     "seam": 0,
+     "writer": 16
+    },
+    "one_pentagon_alone": {
+     "magnetic_of_the_plus_face_by_step": ["-6/5","-8/5","-14/15","16/45"],
+     "owners": [0,16],
+     "plus": {
+      "b": "16/45",
+      "change_of_the_written_seam": "-152/135",
+      "corners": 5,
+      "distinct_seam_changes": 1,
+      "face": 0,
+      "flux": "8/27",
+      "seam_changes_along_the_walk": [["-152/135",5]],
+      "seams": 5
+     },
+     "seam": 0,
+     "writer": 0
+    },
+    "seeded_at_the_birth": {
+     "magnetic_of_the_plus_face_by_step": ["-1/2","-359/522","-632479/1362420","-3129113/869223960"],
+     "minus": {
+      "b": "22613490947/207961832430",
+      "change_of_the_written_seam": "2112876623243/2495541989160",
+      "corners": 29,
+      "distinct_seam_changes": 9,
+      "face": 0,
+      "flux": "22613490947/43026586020",
+      "seams": 15
+     },
+     "owners": [1,3],
+     "plus": {
+      "b": "-3129113/869223960",
+      "change_of_the_written_seam": "-2112876623243/2495541989160",
+      "corners": 12,
+      "distinct_seam_changes": 6,
+      "face": 1,
+      "flux": "-3129113/434611980",
+      "seams": 10
+     },
+     "seam": 4,
+     "writer": 1
+    },
+    "seeded_plus_face_alone": {
+     "magnetic_of_the_plus_face_by_step": ["-1/2","-13/18","-44/81","-91/1458"],
+     "owners": [1,3],
+     "plus": {"b":"-91/1458","change_of_the_written_seam":"-2665/4374","corners":12,"distinct_seam_changes":1,"face":1,"flux":"-91/729","seams":10},
+     "seam": 4,
+     "writer": 1
+    }
+   },
+   "3": {
+    "first_strict_birth": {"double_at":256,"owners":[0,256],"slot":0},
+    "fully_enrolled_at_the_birth": {
+     "magnetic_of_the_plus_face_by_step": ["-1","-6/5","-38/81","2042/3645"],
+     "minus": {
+      "b": "-46/81",
+      "change_of_the_written_seam": "17659/10935",
+      "corners": 5,
+      "distinct_seam_changes": 3,
+      "face": 0,
+      "flux": "-115/243",
+      "seam_changes_along_the_walk": [["17659/10935",1],["9349/10935",2],["2158/3645",2]],
+      "seams": 5
+     },
+     "owners": [0,256],
+     "plus": {
+      "b": "2042/3645",
+      "change_of_the_written_seam": "-17659/10935",
+      "corners": 6,
+      "distinct_seam_changes": 4,
+      "face": 1,
+      "flux": "2042/3645",
+      "seam_changes_along_the_walk": [["-17659/10935",1],["-554/729",2],["-4901/10935",2],["-1544/3645",1]],
+      "seams": 6
+     },
+     "seam": 0,
+     "writer": 256
+    },
+    "fully_enrolled_at_the_face_farthest_from_pentagons": {
+     "magnetic_of_the_plus_face_by_step": ["-1","-11/9","-43/81","115/243"],
+     "minus": {
+      "b": "-115/243",
+      "change_of_the_written_seam": "1108/729",
+      "corners": 6,
+      "distinct_seam_changes": 4,
+      "face": 24,
+      "flux": "-115/243",
+      "seam_changes_along_the_walk": [["347/729",1],["362/729",2],["554/729",2],["1108/729",1]],
+      "seams": 6
+     },
+     "owners": [49,60],
+     "plus": {
+      "b": "115/243",
+      "change_of_the_written_seam": "-1108/729",
+      "corners": 6,
+      "distinct_seam_changes": 4,
+      "face": 42,
+      "flux": "115/243",
+      "seam_changes_along_the_walk": [["-1108/729",1],["-554/729",2],["-362/729",2],["-347/729",1]],
+      "seams": 6
+     },
+     "rings_to_the_nearest_pentagon": 5,
+     "seam": 91,
+     "writer": 60
+    },
+    "one_hexagon_alone": {
+     "magnetic_of_the_plus_face_by_step": ["-1","-4/3","-7/9","8/27"],
+     "owners": [0,256],
+     "plus": {
+      "b": "8/27",
+      "change_of_the_written_seam": "-76/81",
+      "corners": 6,
+      "distinct_seam_changes": 1,
+      "face": 1,
+      "flux": "8/27",
+      "seam_changes_along_the_walk": [["-76/81",6]],
+      "seams": 6
+     },
+     "seam": 0,
+     "writer": 256
+    },
+    "one_pentagon_alone": {
+     "magnetic_of_the_plus_face_by_step": ["-6/5","-8/5","-14/15","16/45"],
+     "owners": [0,256],
+     "plus": {
+      "b": "16/45",
+      "change_of_the_written_seam": "-152/135",
+      "corners": 5,
+      "distinct_seam_changes": 1,
+      "face": 0,
+      "flux": "8/27",
+      "seam_changes_along_the_walk": [["-152/135",5]],
+      "seams": 5
+     },
+     "seam": 0,
+     "writer": 0
+    },
+    "seeded_at_the_birth": {
+     "magnetic_of_the_plus_face_by_step": ["-1/2","-53/90","-238/1215","64187/182250"],
+     "minus": {
+      "b": "-7211/10935",
+      "change_of_the_written_seam": "1942733/1640250",
+      "corners": 5,
+      "distinct_seam_changes": 3,
+      "face": 0,
+      "flux": "-7211/13122",
+      "seam_changes_along_the_walk": [["1942733/1640250",2],["11592436/12301875",1],["2054141/2952450",2]],
+      "seams": 5
+     },
+     "owners": [0,256],
+     "plus": {"b":"64187/182250","change_of_the_written_seam":"-1942733/1640250","corners":12,"distinct_seam_changes":5,"face":1,"flux":"64187/91125","seams":10},
+     "seam": 0,
+     "writer": 256
+    },
+    "seeded_plus_face_alone": {
+     "magnetic_of_the_plus_face_by_step": ["-1/2","-13/18","-44/81","-91/1458"],
+     "owners": [0,256],
+     "plus": {"b":"-91/1458","change_of_the_written_seam":"-2665/4374","corners":12,"distinct_seam_changes":1,"face":1,"flux":"-91/729","seams":10},
+     "seam": 0,
+     "writer": 256
+    }
+   },
+   "4": {
+    "first_strict_birth": {"double_at":256,"owners":[0,256],"slot":2},
+    "fully_enrolled_at_the_birth": {
+     "magnetic_of_the_plus_face_by_step": ["-6/5","-22/15","-86/135","46/81"],
+     "minus": {
+      "b": "-2042/3645",
+      "change_of_the_written_seam": "17659/10935",
+      "corners": 6,
+      "distinct_seam_changes": 4,
+      "face": 2,
+      "flux": "-2042/3645",
+      "seam_changes_along_the_walk": [["554/729",2],["17659/10935",1],["1544/3645",1],["4901/10935",2]],
+      "seams": 6
+     },
+     "owners": [0,256],
+     "plus": {
+      "b": "46/81",
+      "change_of_the_written_seam": "-17659/10935",
+      "corners": 5,
+      "distinct_seam_changes": 3,
+      "face": 0,
+      "flux": "115/243",
+      "seam_changes_along_the_walk": [["-9349/10935",2],["-17659/10935",1],["-2158/3645",2]],
+      "seams": 5
+     },
+     "seam": 2,
+     "writer": 256
+    },
+    "fully_enrolled_at_the_face_farthest_from_pentagons": {
+     "magnetic_of_the_plus_face_by_step": ["-1","-11/9","-43/81","115/243"],
+     "minus": {
+      "b": "-115/243",
+      "change_of_the_written_seam": "1108/729",
+      "corners": 6,
+      "distinct_seam_changes": 4,
+      "face": 135,
+      "flux": "-115/243",
+      "seam_changes_along_the_walk": [["1108/729",1],["554/729",2],["362/729",2],["347/729",1]],
+      "seams": 6
+     },
+     "owners": [197,205],
+     "plus": {
+      "b": "115/243",
+      "change_of_the_written_seam": "-1108/729",
+      "corners": 6,
+      "distinct_seam_changes": 4,
+      "face": 134,
+      "flux": "115/243",
+      "seam_changes_along_the_walk": [["-1108/729",1],["-554/729",2],["-362/729",2],["-347/729",1]],
+      "seams": 6
+     },
+     "rings_to_the_nearest_pentagon": 10,
+     "seam": 331,
+     "writer": 197
+    },
+    "one_hexagon_alone": {
+     "magnetic_of_the_plus_face_by_step": ["-1","-4/3","-7/9","8/27"],
+     "owners": [0,1024],
+     "plus": {
+      "b": "8/27",
+      "change_of_the_written_seam": "-76/81",
+      "corners": 6,
+      "distinct_seam_changes": 1,
+      "face": 1,
+      "flux": "8/27",
+      "seam_changes_along_the_walk": [["-76/81",6]],
+      "seams": 6
+     },
+     "seam": 0,
+     "writer": 1024
+    },
+    "one_pentagon_alone": {
+     "magnetic_of_the_plus_face_by_step": ["-6/5","-8/5","-14/15","16/45"],
+     "owners": [0,1024],
+     "plus": {
+      "b": "16/45",
+      "change_of_the_written_seam": "-152/135",
+      "corners": 5,
+      "distinct_seam_changes": 1,
+      "face": 0,
+      "flux": "8/27",
+      "seam_changes_along_the_walk": [["-152/135",5]],
+      "seams": 5
+     },
+     "seam": 0,
+     "writer": 0
+    },
+    "seeded_at_the_birth": {
+     "magnetic_of_the_plus_face_by_step": ["-6/5","-116/75","-8354/10125","539579/1366875"],
+     "minus": {
+      "b": "-285727/4100625",
+      "change_of_the_written_seam": "30359977/24603750",
+      "corners": 30,
+      "distinct_seam_changes": 11,
+      "face": 2,
+      "flux": "-285727/820125",
+      "seams": 20
+     },
+     "owners": [0,256],
+     "plus": {
+      "b": "539579/1366875",
+      "change_of_the_written_seam": "-30359977/24603750",
+      "corners": 5,
+      "distinct_seam_changes": 4,
+      "face": 0,
+      "flux": "539579/1640250",
+      "seam_changes_along_the_walk": [["-14500249/16402500",1],["-30359977/24603750",2],["-1299287/1366875",1],["-9002353/12301875",1]],
+      "seams": 5
+     },
+     "seam": 2,
+     "writer": 256
+    },
+    "seeded_plus_face_alone": {
+     "magnetic_of_the_plus_face_by_step": ["-6/5","-8/5","-14/15","16/45"],
+     "owners": [0,256],
+     "plus": {
+      "b": "16/45",
+      "change_of_the_written_seam": "-152/135",
+      "corners": 5,
+      "distinct_seam_changes": 1,
+      "face": 0,
+      "flux": "8/27",
+      "seam_changes_along_the_walk": [["-152/135",5]],
+      "seams": 5
+     },
+     "seam": 2,
+     "writer": 256
+    }
+   }
+  },
+  "registered_electric_field_on_one_hexagon": {"magnetic_by_step":["-1","-4/3","-7/9","8/27"],"seam_changes_along_the_walk":["-76/81","-76/81","-76/81","-76/81","-76/81","-76/81"]},
+  "step": "1/3",
+  "steps": 4,
+  "write_thirds": "3"
+ },
+ "levels": {
+  "1": {
+   "full": {
+    "brackets": {
+     "brackets_other_than_C": 0,
+     "generator_checks_wrong": 0,
+     "nonzero_brackets": 480,
+     "nonzero_brackets_between_faces_two_or_more_rings_apart": 0,
+     "of_these_with_a_nonzero_bracket": 240,
+     "ordered_pairs_of_faces_one_ring_apart": 240,
+     "readings": 162
+    },
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 0,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 240,
+      "walks": 42
+     },
+     "bridges_by_lowpoint": {"bridges":0,"owners_reached":80,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 0,
+      "components": [],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 0,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_elimination": 41,
+     "rank_by_tree": {"classes":1,"rank":41,"tree_rows_out_of_order":0,"tree_seams":41},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":282},
+      "corners": 5,
+      "faces_at_the_maximum": 42,
+      "gershgorin_bound": "12",
+      "leading_minors": {"faces":42,"positive_at_12":42,"positive_at_8":7,"positive_at_9":42},
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "conservation": {
+     "denominator_digits": [3,5,6,7,8,10,11,13,14,15,16,18,19],
+     "digits_listed_every": 1,
+     "field_sha256": "f36a1014003294cda12573b9b5aa384495d515da8006d1addef285e42128cedc",
+     "form": "1170263117/529200",
+     "form_with_plus_h": "381642397/176400",
+     "form_with_plus_h_after_one_step": "196935169619/71442000",
+     "one_step_restored_by_its_inverse": true,
+     "owners_with_a_gauss_sum": 80,
+     "restored_by_inverse_steps": true,
+     "step": "1/3",
+     "steps": 12,
+     "steps_with_flux_kept": 12,
+     "steps_with_gauss_kept": 12,
+     "steps_with_the_form_kept": 12,
+     "steps_with_the_plus_form_kept": 0,
+     "stream": "L1 full conservation",
+     "total_flux": "-409/45"
+    },
+    "digest": {
+     "E": 120,
+     "F": 42,
+     "V": 80,
+     "area_sum": "40",
+     "bridges": 0,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "full",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",12],["1",30]],
+     "groups_after_abstained_gateways": 42,
+     "half_the_owners": "40",
+     "largest_face": {"area":"1","corners":6},
+     "level": 1,
+     "native_faces": 42,
+     "native_hexagons": 30,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 0,
+     "rank_C": 41,
+     "seed": null,
+     "sha256": "d31069c070d60abb671b035b5de5d02fbc9dae2d2887c922b7520fe6238f447a",
+     "sphere_owners": 80
+    },
+    "potential": {
+     "form_in_dual_variables": "2117785661/529200",
+     "form_of_the_instrument": "2117785661/529200",
+     "rooted": {
+      "after_one_step": "-130863161/2646000",
+      "change": "-27315539/661500",
+      "predicted_change": "-27315539/661500",
+      "sigma": "-1440067/176400",
+      "zero_total_sigma": "351350933/3528000",
+      "zero_total_sigma_tracked": "351350933/3528000",
+      "zero_total_steps_kept": 12
+     },
+     "second_difference_steps": 11,
+     "sigma": "-17652487/176400",
+     "steps": 12,
+     "steps_with_sigma_kept": 12,
+     "steps_with_the_dual_step_equal_to_the_instrument": 12,
+     "steps_with_the_second_difference_law": 11,
+     "stream": "L1 full potential"
+    },
+    "records_inside_the_cone": {
+     "P1": {"owner_steps_read":19380,"pairs":9360,"readings_before_the_step":0,"steps":480},
+     "P2": {"pairs":18960,"pairs_at_the_bound":9720,"pairs_at_two_gateways_at_the_bound":480,"pairs_beyond_the_bound":0},
+     "bridge_kick": null,
+     "coulomb_kick": {"kicked_seams":3,"owner":0,"steps":8,"steps_with_a_reading_moved":0},
+     "kicks": 120
+    },
+    "step_keeps": {"bracket_entries_that_differ":0,"two_form_entries_that_differ":0},
+    "update_support": {
+     "inverse_step": {"entries_beyond_the_first_ring":0,"entries_read":1242,"readings_of_single_faces":282,"readings_that_use_the_first_ring":282},
+     "step": {"entries_beyond_the_first_ring":0,"entries_read":3282,"readings_of_single_faces":282,"readings_that_use_the_first_ring":240}
+    }
+   },
+   "seeded": {
+    "brackets": {
+     "brackets_other_than_C": 0,
+     "generator_checks_wrong": 0,
+     "nonzero_brackets": 404,
+     "nonzero_brackets_between_faces_two_or_more_rings_apart": 0,
+     "of_these_with_a_nonzero_bracket": 150,
+     "ordered_pairs_of_faces_one_ring_apart": 150,
+     "readings": 132
+    },
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 0,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 210,
+      "walks": 27
+     },
+     "bridges_by_lowpoint": {"bridges":4,"owners_reached":80,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 15,
+      "components": [],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 0,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_elimination": 26,
+     "rank_by_tree": {"classes":1,"rank":26,"tree_rows_out_of_order":0,"tree_seams":26},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 2,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":177},
+      "corners": 5,
+      "faces_at_the_maximum": 18,
+      "gershgorin_bound": "12",
+      "leading_minors": {"faces":27,"positive_at_12":27,"positive_at_8":8,"positive_at_9":27},
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "conservation": {
+     "denominator_digits": [3,9,14,20,25,30,35,41,46,52,57,63,67],
+     "digits_listed_every": 1,
+     "field_sha256": "89045e18718aa6d1b0c008612156b2ebd4663d21728705c1838b595b2b03afdf",
+     "form": "174734569/117600",
+     "form_with_plus_h": "1806117881/1058400",
+     "form_with_plus_h_after_one_step": "17017199706006816749/8404130822472000",
+     "one_step_restored_by_its_inverse": true,
+     "owners_with_a_gauss_sum": 80,
+     "restored_by_inverse_steps": true,
+     "step": "1/3",
+     "steps": 12,
+     "steps_with_flux_kept": 12,
+     "steps_with_gauss_kept": 12,
+     "steps_with_the_form_kept": 12,
+     "steps_with_the_plus_form_kept": 0,
+     "stream": "L1 seeded conservation",
+     "total_flux": "-14977/504"
+    },
+    "digest": {
+     "E": 105,
+     "F": 27,
+     "V": 80,
+     "area_sum": "40",
+     "bridges": 4,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "seeded",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",7],["1",11],["11/6",3],["2",3],["17/6",1],["4",1],["29/6",1]],
+     "groups_after_abstained_gateways": 27,
+     "half_the_owners": "40",
+     "largest_face": {"area":"29/6","corners":29},
+     "level": 1,
+     "native_faces": 42,
+     "native_hexagons": 30,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 0,
+     "rank_C": 26,
+     "seed": "2026120113",
+     "sha256": "bad8956d45dda20ebf9005ec998c5ff2dfd33075d8453b03b04b9dc2b6f4be41",
+     "sphere_owners": 80
+    },
+    "merged_step": {
+     "areas_that_differ": 0,
+     "faces": 27,
+     "fine_faces": 42,
+     "gateways_off_the_chart": 15,
+     "gateways_off_the_chart_between_two_faces": 0,
+     "kicks_equal_after_projection": 6,
+     "kicks_with_momentum_equal_to_the_flux_sum": 6,
+     "kinetic_term": "2473346/11025",
+     "kinetic_term_on_the_fine_chart": "2473346/11025",
+     "laplace_entries_that_differ": 0,
+     "plain_fine_step": {"faces_that_differ_after_projection":0,"gateways_off_the_chart_left_nonzero":15,"seams_that_differ_after_projection":84},
+     "potential_term": "19913251/10080",
+     "potential_term_on_the_fine_chart": "19913251/10080",
+     "seams": 105,
+     "seams_with_other_faces": 0,
+     "steps": 6,
+     "steps_equal": 6,
+     "steps_equal_as_embedded_fields": 6,
+     "stray_readings_dropped": 0,
+     "stream": "L1 seeded merged step"
+    },
+    "potential": {
+     "form_in_dual_variables": "273110416717/112543200",
+     "form_of_the_instrument": "273110416717/112543200",
+     "rooted": {
+      "after_one_step": "1898737609/15346800",
+      "change": "-60517669/7673400",
+      "predicted_change": "-60517669/7673400",
+      "sigma": "23215781/176400",
+      "zero_total_sigma": "341851141/2822400",
+      "zero_total_sigma_tracked": "341851141/2822400",
+      "zero_total_steps_kept": 12
+     },
+     "second_difference_steps": 11,
+     "sigma": "19475/1008",
+     "steps": 12,
+     "steps_with_sigma_kept": 12,
+     "steps_with_the_dual_step_equal_to_the_instrument": 12,
+     "steps_with_the_second_difference_law": 11,
+     "stream": "L1 seeded potential"
+    },
+    "records_inside_the_cone": {
+     "P1": {"owner_steps_read":10337,"pairs":7878,"readings_before_the_step":0,"steps":275},
+     "P2": {"pairs":15958,"pairs_at_the_bound":2243,"pairs_at_two_gateways_at_the_bound":212,"pairs_beyond_the_bound":0},
+     "bridge_kick": {"kicked_seams":1,"seam":0,"steps":8,"steps_with_a_reading_moved":0},
+     "coulomb_kick": {"kicked_seams":3,"owner":0,"steps":8,"steps_with_a_reading_moved":0},
+     "kicks": 101
+    },
+    "step_keeps": {"bracket_entries_that_differ":0,"two_form_entries_that_differ":0},
+    "update_support": {
+     "inverse_step": {"entries_beyond_the_first_ring":0,"entries_read":989,"readings_of_single_faces":233,"readings_that_use_the_first_ring":229},
+     "step": {"entries_beyond_the_first_ring":0,"entries_read":3887,"readings_of_single_faces":233,"readings_that_use_the_first_ring":202}
+    }
+   }
+  },
+  "2": {
+   "full": {
+    "brackets": {
+     "brackets_other_than_C": 0,
+     "generator_checks_wrong": 0,
+     "nonzero_brackets": 1920,
+     "nonzero_brackets_between_faces_two_or_more_rings_apart": 0,
+     "of_these_with_a_nonzero_bracket": 960,
+     "ordered_pairs_of_faces_one_ring_apart": 960,
+     "readings": 642
+    },
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 0,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 960,
+      "walks": 162
+     },
+     "bridges_by_lowpoint": {"bridges":0,"owners_reached":320,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 0,
+      "components": [],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 0,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_elimination": 161,
+     "rank_by_tree": {"classes":1,"rank":161,"tree_rows_out_of_order":0,"tree_seams":161},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":1122},
+      "corners": 5,
+      "faces_at_the_maximum": 162,
+      "gershgorin_bound": "12",
+      "leading_minors": {"faces":162,"positive_at_12":162,"positive_at_8":10,"positive_at_9":162},
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "conservation": {
+     "denominator_digits": [3,5,6,7,8,9,10,11,12,14,15,16,17],
+     "digits_listed_every": 1,
+     "field_sha256": "01da9e1e8b572f8dc9eabdf6e044b04088e6f177afe3b0bbbc530ffeb5ffa15b",
+     "form": "1840285043/264600",
+     "form_with_plus_h": "972875509/132300",
+     "form_with_plus_h_after_one_step": "143961538207/17860500",
+     "one_step_restored_by_its_inverse": true,
+     "owners_with_a_gauss_sum": 317,
+     "restored_by_inverse_steps": true,
+     "step": "1/3",
+     "steps": 12,
+     "steps_with_flux_kept": 12,
+     "steps_with_gauss_kept": 12,
+     "steps_with_the_form_kept": 12,
+     "steps_with_the_plus_form_kept": 0,
+     "stream": "L2 full conservation",
+     "total_flux": "15067/420"
+    },
+    "digest": {
+     "E": 480,
+     "F": 162,
+     "V": 320,
+     "area_sum": "160",
+     "bridges": 0,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "full",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",12],["1",150]],
+     "groups_after_abstained_gateways": 162,
+     "half_the_owners": "160",
+     "largest_face": {"area":"1","corners":6},
+     "level": 2,
+     "native_faces": 162,
+     "native_hexagons": 150,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 0,
+     "rank_C": 161,
+     "seed": null,
+     "sha256": "96319460c9cffe4dc18d14d9cb0a140d3c91b65d34fb9bbc01fd5cf2660b1b72",
+     "sphere_owners": 320
+    },
+    "potential": {
+     "form_in_dual_variables": "7019991067/529200",
+     "form_of_the_instrument": "7019991067/529200",
+     "rooted": {
+      "after_one_step": "15879377/132300",
+      "change": "-777899/9450",
+      "predicted_change": "-777899/9450",
+      "sigma": "8923321/44100",
+      "zero_total_sigma": "2528697049/42336000",
+      "zero_total_sigma_tracked": "2528697049/42336000",
+      "zero_total_steps_kept": 12
+     },
+     "second_difference_steps": 11,
+     "sigma": "792017/88200",
+     "steps": 12,
+     "steps_with_sigma_kept": 12,
+     "steps_with_the_dual_step_equal_to_the_instrument": 12,
+     "steps_with_the_second_difference_law": 11,
+     "stream": "L2 full potential"
+    },
+    "records_inside_the_cone": {
+     "P1": {"owner_steps_read":736860,"pairs":152640,"readings_before_the_step":0,"steps":4620},
+     "P2": {"pairs":306240,"pairs_at_the_bound":141900,"pairs_at_two_gateways_at_the_bound":1920,"pairs_beyond_the_bound":0},
+     "bridge_kick": null,
+     "coulomb_kick": {"kicked_seams":3,"owner":0,"steps":8,"steps_with_a_reading_moved":0},
+     "kicks": 480
+    },
+    "signal_cone": [
+     {
+      "corners": [5],
+      "face": 0,
+      "kick": "b on face 0",
+      "rings": 12,
+      "rows": [
+       [1,1,1,0,5,5,1,0],
+       [2,6,6,1,20,25,2,0],
+       [3,16,16,2,55,60,3,0],
+       [4,31,31,3,100,110,4,0],
+       [5,51,51,4,160,170,5,0],
+       [6,71,71,5,210,230,6,0],
+       [7,91,91,6,270,290,7,0],
+       [8,111,111,7,320,350,8,0]
+      ]
+     },
+     {
+      "corners": [6],
+      "face": 1,
+      "kick": "b on the largest face",
+      "rings": 11,
+      "rows": [
+       [1,1,1,0,6,6,1,0],
+       [2,7,7,1,25,29,2,0],
+       [3,18,18,2,64,67,3,0],
+       [4,34,34,3,114,119,4,0],
+       [5,54,54,4,178,181,5,0],
+       [6,76,76,5,244,247,6,0],
+       [7,98,98,6,308,313,7,0],
+       [8,120,120,7,372,377,8,0]
+      ]
+     },
+     {
+      "corners": [5],
+      "face": 101,
+      "kick": "b on the face farthest from face 0",
+      "rings": 12,
+      "rows": [
+       [1,1,1,0,5,5,1,0],
+       [2,6,6,1,20,25,2,0],
+       [3,16,16,2,55,60,3,0],
+       [4,31,31,3,100,110,4,0],
+       [5,51,51,4,160,170,5,0],
+       [6,71,71,5,210,230,6,0],
+       [7,91,91,6,270,290,7,0],
+       [8,111,111,7,320,350,8,0]
+      ]
+     },
+     {
+      "corners": [5,6],
+      "kick": "E on the first seam with two faces",
+      "rings": 11,
+      "rows": [
+       [1,2,2,0,10,10,1,0],
+       [2,9,9,1,33,36,2,0],
+       [3,21,21,2,76,77,3,0],
+       [4,38,38,3,128,132,4,0],
+       [5,59,59,4,192,195,5,0],
+       [6,80,80,5,254,258,6,0],
+       [7,101,101,6,316,321,7,0],
+       [8,122,122,7,376,382,8,0]
+      ],
+      "seam": 0
+     },
+     {
+      "corners": [6,6],
+      "kick": "E on the first seam between two hexagons",
+      "rings": 11,
+      "rows": [
+       [1,2,2,0,11,11,1,0],
+       [2,8,10,1,33,40,2,0],
+       [3,20,23,2,80,84,3,0],
+       [4,36,41,3,132,141,4,0],
+       [5,56,62,4,201,205,5,0],
+       [6,76,84,5,264,270,6,0],
+       [7,96,105,6,327,333,7,0],
+       [8,116,126,7,388,393,8,0]
+      ],
+      "seam": 1
+     }
+    ],
+    "step_keeps": {"bracket_entries_that_differ":0,"two_form_entries_that_differ":0},
+    "update_support": {
+     "inverse_step": {"entries_beyond_the_first_ring":0,"entries_read":4962,"readings_of_single_faces":1122,"readings_that_use_the_first_ring":1122},
+     "step": {"entries_beyond_the_first_ring":0,"entries_read":13482,"readings_of_single_faces":1122,"readings_that_use_the_first_ring":960}
+    }
+   },
+   "seeded": {
+    "brackets": {
+     "brackets_other_than_C": 0,
+     "generator_checks_wrong": 0,
+     "nonzero_brackets": 1532,
+     "nonzero_brackets_between_faces_two_or_more_rings_apart": 0,
+     "of_these_with_a_nonzero_bracket": 552,
+     "ordered_pairs_of_faces_one_ring_apart": 552,
+     "readings": 503
+    },
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 3,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 818,
+      "walks": 94
+     },
+     "bridges_by_lowpoint": {"bridges":26,"owners_reached":317,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 69,
+      "components": [[3,2,1]],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 2,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 3,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_elimination": 93,
+     "rank_by_tree": {"classes":1,"rank":93,"tree_rows_out_of_order":0,"tree_seams":93},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":646},
+      "corners": 5,
+      "faces_at_the_maximum": 68,
+      "gershgorin_bound": "12",
+      "leading_minors": {"faces":94,"positive_at_12":94,"positive_at_8":22,"positive_at_9":94},
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "conservation": {
+     "denominator_digits": [3,12,21,30,39,48,58,66,76,85,94,103,112],
+     "digits_listed_every": 1,
+     "field_sha256": "1f02949974c6e3bea72c4b88f7fe60d9fa1ea62c84f51f46243c6f11a196fd89",
+     "form": "2778409961/529200",
+     "form_with_plus_h": "117351139/21168",
+     "form_with_plus_h_after_one_step": "351267152212643557314799597/59038219981136822580000",
+     "one_step_restored_by_its_inverse": true,
+     "owners_with_a_gauss_sum": 313,
+     "restored_by_inverse_steps": true,
+     "step": "1/3",
+     "steps": 12,
+     "steps_with_flux_kept": 12,
+     "steps_with_gauss_kept": 12,
+     "steps_with_the_form_kept": 12,
+     "steps_with_the_plus_form_kept": 0,
+     "stream": "L2 seeded conservation",
+     "total_flux": "-1/63"
+    },
+    "digest": {
+     "E": 409,
+     "F": 94,
+     "V": 317,
+     "area_sum": "160",
+     "bridges": 26,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 2,
+     "enrollment": "seeded",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",6],["1",62],["11/6",2],["2",8],["3",5],["23/6",2],["4",2],["29/6",1],["5",3],["6",1],["7",1],["59/6",1]],
+     "groups_after_abstained_gateways": 94,
+     "half_the_owners": "160",
+     "largest_face": {"area":"59/6","corners":59},
+     "level": 2,
+     "native_faces": 162,
+     "native_hexagons": 150,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 3,
+     "rank_C": 93,
+     "seed": "2026120113",
+     "sha256": "e1a3aec9526e43c8d27f73b2ef6754c7a91e74071b6f4a40d75156dbe305d0fa",
+     "sphere_owners": 320
+    },
+    "merged_step": {
+     "areas_that_differ": 0,
+     "faces": 94,
+     "fine_faces": 162,
+     "gateways_off_the_chart": 71,
+     "gateways_off_the_chart_between_two_faces": 0,
+     "kicks_equal_after_projection": 6,
+     "kicks_with_momentum_equal_to_the_flux_sum": 6,
+     "kinetic_term": "2033147981/1058400",
+     "kinetic_term_on_the_fine_chart": "2033147981/1058400",
+     "laplace_entries_that_differ": 0,
+     "plain_fine_step": {"faces_that_differ_after_projection":0,"gateways_off_the_chart_left_nonzero":71,"seams_that_differ_after_projection":313},
+     "potential_term": "516121943/88200",
+     "potential_term_on_the_fine_chart": "516121943/88200",
+     "seams": 409,
+     "seams_with_other_faces": 0,
+     "steps": 6,
+     "steps_equal": 6,
+     "steps_equal_as_embedded_fields": 6,
+     "stray_readings_dropped": 0,
+     "stream": "L2 seeded merged step"
+    },
+    "potential": {
+     "form_in_dual_variables": "20914569101649731/2290816836000",
+     "form_of_the_instrument": "20914569101649731/2290816836000",
+     "rooted": {
+      "after_one_step": "42202649/378000",
+      "change": "61815587/661500",
+      "predicted_change": "61815587/661500",
+      "sigma": "3210413/176400",
+      "zero_total_sigma": "-23660357047/169344000",
+      "zero_total_sigma_tracked": "-23660357047/169344000",
+      "zero_total_steps_kept": 12
+     },
+     "second_difference_steps": 11,
+     "sigma": "9354761/176400",
+     "steps": 12,
+     "steps_with_sigma_kept": 12,
+     "steps_with_the_dual_step_equal_to_the_instrument": 12,
+     "steps_with_the_second_difference_law": 11,
+     "stream": "L2 seeded potential"
+    },
+    "records_inside_the_cone": {
+     "P1": {"owner_steps_read":314607,"pairs":120645,"readings_before_the_step":0,"steps":1988},
+     "P2": {"pairs":242056,"pairs_at_the_bound":9932,"pairs_at_two_gateways_at_the_bound":795,"pairs_beyond_the_bound":0},
+     "bridge_kick": {"kicked_seams":1,"seam":3,"steps":8,"steps_with_a_reading_moved":0},
+     "coulomb_kick": {"kicked_seams":3,"owner":0,"steps":8,"steps_with_a_reading_moved":0},
+     "kicks": 383
+    },
+    "signal_cone": [
+     {
+      "corners": [5],
+      "face": 0,
+      "kick": "b on face 0",
+      "rings": 7,
+      "rows": [
+       [1,1,1,0,5,5,1,0],
+       [2,5,5,1,34,36,2,0],
+       [3,20,20,2,102,105,3,0],
+       [4,37,37,3,187,187,4,0],
+       [5,62,62,4,289,290,5,0],
+       [6,78,78,5,350,350,6,0],
+       [7,92,92,6,382,382,7,0],
+       [8,94,94,7,383,383,7,0]
+      ]
+     },
+     {
+      "corners": [59],
+      "face": 25,
+      "kick": "b on the largest face",
+      "rings": 5,
+      "rows": [
+       [1,1,1,0,29,29,1,0],
+       [2,15,15,1,94,98,2,0],
+       [3,35,35,2,200,202,3,0],
+       [4,64,64,3,310,311,4,0],
+       [5,87,87,4,371,374,5,0],
+       [6,94,94,5,383,383,5,0],
+       [7,94,94,5,383,383,5,0],
+       [8,94,94,5,383,383,5,0]
+      ]
+     },
+     {
+      "corners": [6],
+      "face": 70,
+      "kick": "b on the face farthest from face 0",
+      "rings": 7,
+      "rows": [
+       [1,1,1,0,6,6,1,0],
+       [2,7,7,1,33,37,2,0],
+       [3,22,22,2,103,105,3,0],
+       [4,39,39,3,188,190,4,0],
+       [5,62,62,4,293,295,5,0],
+       [6,84,84,5,355,356,6,0],
+       [7,92,92,6,383,383,7,0],
+       [8,94,94,7,383,383,7,0]
+      ]
+     },
+     {
+      "corners": [5,6],
+      "kick": "E on the first seam with two faces",
+      "rings": 6,
+      "rows": [
+       [1,2,2,0,10,10,1,0],
+       [2,6,6,1,39,39,2,0],
+       [3,21,21,2,119,119,3,0],
+       [4,43,43,3,207,208,4,0],
+       [5,67,67,4,314,314,5,0],
+       [6,86,86,5,373,374,6,0],
+       [7,94,94,6,383,383,6,0],
+       [8,94,94,6,383,383,6,0]
+      ],
+      "seam": 0
+     },
+     {
+      "corners": [6,6],
+      "kick": "E on the first seam between two hexagons",
+      "rings": 6,
+      "rows": [
+       [1,2,2,0,11,11,1,0],
+       [2,7,7,1,57,57,2,0],
+       [3,29,29,2,157,159,3,0],
+       [4,55,55,3,260,261,4,0],
+       [5,79,79,4,349,350,5,0],
+       [6,93,93,5,382,383,6,0],
+       [7,94,94,6,383,383,6,0],
+       [8,94,94,6,383,383,6,0]
+      ],
+      "seam": 9
+     }
+    ],
+    "step_keeps": {"bracket_entries_that_differ":0,"two_form_entries_that_differ":0},
+    "update_support": {
+     "inverse_step": {"entries_beyond_the_first_ring":0,"entries_read":3736,"readings_of_single_faces":886,"readings_that_use_the_first_ring":860},
+     "step": {"entries_beyond_the_first_ring":0,"entries_read":17296,"readings_of_single_faces":886,"readings_that_use_the_first_ring":766}
+    }
+   }
+  },
+  "3": {
+   "full": {
+    "brackets": {
+     "brackets_other_than_C": 0,
+     "generator_checks_wrong": 0,
+     "nonzero_brackets": 7680,
+     "nonzero_brackets_between_faces_two_or_more_rings_apart": 0,
+     "of_these_with_a_nonzero_bracket": 3840,
+     "ordered_pairs_of_faces_one_ring_apart": 3840,
+     "readings": 2562
+    },
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 0,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 3840,
+      "walks": 642
+     },
+     "bridges_by_lowpoint": {"bridges":0,"owners_reached":1280,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 0,
+      "components": [],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 0,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_elimination": 641,
+     "rank_by_tree": {"classes":1,"rank":641,"tree_rows_out_of_order":0,"tree_seams":641},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":4482},
+      "corners": 5,
+      "faces_at_the_maximum": 642,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "conservation": {
+     "denominator_digits": [3,5,6,7,8,9,10,11,11,13,14,15,16],
+     "digits_listed_every": 1,
+     "field_sha256": "6951f225c5fc861b32eccd50b6e0b4cea28cc8f377799f388559938ebb03e04c",
+     "form": "5957961691/211680",
+     "form_with_plus_h": "30194300707/1058400",
+     "form_with_plus_h_after_one_step": "1017410098913/28576800",
+     "one_step_restored_by_its_inverse": true,
+     "owners_with_a_gauss_sum": 1271,
+     "restored_by_inverse_steps": true,
+     "step": "1/3",
+     "steps": 12,
+     "steps_with_flux_kept": 12,
+     "steps_with_gauss_kept": 12,
+     "steps_with_the_form_kept": 12,
+     "steps_with_the_plus_form_kept": 0,
+     "stream": "L3 full conservation",
+     "total_flux": "-11593/120"
+    },
+    "digest": {
+     "E": 1920,
+     "F": 642,
+     "V": 1280,
+     "area_sum": "640",
+     "bridges": 0,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "full",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",12],["1",630]],
+     "groups_after_abstained_gateways": 642,
+     "half_the_owners": "640",
+     "largest_face": {"area":"1","corners":6},
+     "level": 3,
+     "native_faces": 642,
+     "native_hexagons": 630,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 0,
+     "rank_C": 641,
+     "seed": null,
+     "sha256": "e22fe65ee1e29a82097da396686036cff2291bb6350afe9c19040e19406c39a0",
+     "sphere_owners": 1280
+    },
+    "potential": {
+     "form_in_dual_variables": "70290344849/1323000",
+     "form_of_the_instrument": "70290344849/1323000",
+     "rooted": {
+      "after_one_step": "-2488133/9800",
+      "change": "-10646/2205",
+      "predicted_change": "-10646/2205",
+      "sigma": "-21967357/88200",
+      "zero_total_sigma": "-589840322903/677376000",
+      "zero_total_sigma_tracked": "-589840322903/677376000",
+      "zero_total_steps_kept": 12
+     },
+     "second_difference_steps": 11,
+     "sigma": "-3326189/11025",
+     "steps": 12,
+     "steps_with_sigma_kept": 12,
+     "steps_with_the_dual_step_equal_to_the_instrument": 12,
+     "steps_with_the_second_difference_law": 11,
+     "stream": "L3 full potential"
+    },
+    "records_inside_the_cone": {"P2":{"pairs":4911360,"pairs_at_the_bound":2160420,"pairs_at_two_gateways_at_the_bound":7680,"pairs_beyond_the_bound":0},"kicks":1920},
+    "signal_cone": [
+     {
+      "corners": [5],
+      "face": 0,
+      "kick": "b on face 0",
+      "rings": 24,
+      "rows": [
+       [1,1,1,0,5,5,1,0],
+       [2,6,6,1,20,25,2,0],
+       [3,16,16,2,55,60,3,0],
+       [4,31,31,3,100,110,4,0],
+       [5,51,51,4,165,175,5,0],
+       [6,76,76,5,240,255,6,0],
+       [7,106,106,6,335,350,7,0],
+       [8,141,141,7,440,460,8,0]
+      ]
+     },
+     {
+      "corners": [6],
+      "face": 1,
+      "kick": "b on the largest face",
+      "rings": 23,
+      "rows": [
+       [1,1,1,0,6,6,1,0],
+       [2,7,7,1,25,29,2,0],
+       [3,18,18,2,64,67,3,0],
+       [4,34,34,3,115,120,4,0],
+       [5,55,55,4,184,188,5,0],
+       [6,81,81,5,265,271,6,0],
+       [7,112,112,6,364,369,7,0],
+       [8,148,148,7,474,481,8,0]
+      ]
+     },
+     {
+      "corners": [5],
+      "face": 361,
+      "kick": "b on the face farthest from face 0",
+      "rings": 24,
+      "rows": [
+       [1,1,1,0,5,5,1,0],
+       [2,6,6,1,20,25,2,0],
+       [3,16,16,2,55,60,3,0],
+       [4,31,31,3,100,110,4,0],
+       [5,51,51,4,165,175,5,0],
+       [6,76,76,5,240,255,6,0],
+       [7,106,106,6,335,350,7,0],
+       [8,141,141,7,440,460,8,0]
+      ]
+     },
+     {
+      "corners": [5,6],
+      "kick": "E on the first seam with two faces",
+      "rings": 23,
+      "rows": [
+       [1,2,2,0,10,10,1,0],
+       [2,9,9,1,33,36,2,0],
+       [3,21,21,2,76,77,3,0],
+       [4,38,38,3,129,133,4,0],
+       [5,60,60,4,202,204,5,0],
+       [6,87,87,5,285,290,6,0],
+       [7,119,119,6,388,391,7,0],
+       [8,156,156,7,500,506,8,0]
+      ],
+      "seam": 0
+     },
+     {
+      "corners": [6,6],
+      "kick": "E on the first seam between two hexagons",
+      "rings": 23,
+      "rows": [
+       [1,2,2,0,11,11,1,0],
+       [2,8,10,1,33,40,2,0],
+       [3,20,23,2,80,84,3,0],
+       [4,36,41,3,134,143,4,0],
+       [5,58,64,4,213,217,5,0],
+       [6,84,92,5,295,306,6,0],
+       [7,116,125,6,404,410,7,0],
+       [8,152,163,7,512,527,8,0]
+      ],
+      "seam": 1
+     }
+    ],
+    "step_keeps": {"bracket_entries_that_differ":0,"two_form_entries_that_differ":0},
+    "update_support": {
+     "inverse_step": {"entries_beyond_the_first_ring":0,"entries_read":19842,"readings_of_single_faces":4482,"readings_that_use_the_first_ring":4482},
+     "step": {"entries_beyond_the_first_ring":0,"entries_read":54282,"readings_of_single_faces":4482,"readings_that_use_the_first_ring":3840}
+    }
+   },
+   "seeded": {
+    "brackets": {
+     "brackets_other_than_C": 0,
+     "generator_checks_wrong": 0,
+     "nonzero_brackets": 6380,
+     "nonzero_brackets_between_faces_two_or_more_rings_apart": 0,
+     "of_these_with_a_nonzero_bracket": 2358,
+     "ordered_pairs_of_faces_one_ring_apart": 2358,
+     "readings": 2066
+    },
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 2,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 3342,
+      "walks": 395
+     },
+     "bridges_by_lowpoint": {"bridges":76,"owners_reached":1278,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 249,
+      "components": [[1,0,2]],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 2,
+      "owners_with_no_enrolled_gateway": 2
+     },
+     "rank_by_elimination": 394,
+     "rank_by_tree": {"classes":1,"rank":394,"tree_rows_out_of_order":0,"tree_seams":394},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":2753},
+      "corners": 5,
+      "faces_at_the_maximum": 281,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "conservation": {
+     "denominator_digits": [3,14,26,39,50,63,75,87,99,111,123,135,147],
+     "digits_listed_every": 1,
+     "field_sha256": "f6beeb2a68ee70a5df563346c745ec5e56bec305f6034c31099f09e2c6a044ae",
+     "form": "2288584031/88200",
+     "form_with_plus_h": "15336307/600",
+     "form_with_plus_h_after_one_step": "6138006492778457562470786939731/194699459826108776232540000",
+     "one_step_restored_by_its_inverse": true,
+     "owners_with_a_gauss_sum": 1263,
+     "restored_by_inverse_steps": true,
+     "step": "1/3",
+     "steps": 12,
+     "steps_with_flux_kept": 12,
+     "steps_with_gauss_kept": 12,
+     "steps_with_the_form_kept": 12,
+     "steps_with_the_plus_form_kept": 0,
+     "stream": "L3 seeded conservation",
+     "total_flux": "-100571/1260"
+    },
+    "digest": {
+     "E": 1671,
+     "F": 395,
+     "V": 1278,
+     "area_sum": "640",
+     "bridges": 76,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "seeded",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [
+      ["5/6",5],
+      ["1",276],
+      ["11/6",2],
+      ["2",61],
+      ["17/6",1],
+      ["3",19],
+      ["23/6",1],
+      ["4",10],
+      ["5",9],
+      ["6",4],
+      ["7",2],
+      ["47/6",1],
+      ["8",1],
+      ["9",1],
+      ["65/6",1],
+      ["71/6",1]
+     ],
+     "groups_after_abstained_gateways": 395,
+     "half_the_owners": "640",
+     "largest_face": {"area":"71/6","corners":71},
+     "level": 3,
+     "native_faces": 642,
+     "native_hexagons": 630,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 2,
+     "rank_C": 394,
+     "seed": "2026120113",
+     "sha256": "7bcfaee6553f56d2f82a9cd5c5217619d68a567fb0be9c6684ed8359c7823ca7",
+     "sphere_owners": 1280
+    },
+    "merged_step": {
+     "areas_that_differ": 0,
+     "faces": 395,
+     "fine_faces": 642,
+     "gateways_off_the_chart": 249,
+     "gateways_off_the_chart_between_two_faces": 0,
+     "kicks_equal_after_projection": 6,
+     "kicks_with_momentum_equal_to_the_flux_sum": 6,
+     "kinetic_term": "1453740571/423360",
+     "kinetic_term_on_the_fine_chart": "1453740571/423360",
+     "laplace_entries_that_differ": 0,
+     "plain_fine_step": {"faces_that_differ_after_projection":0,"gateways_off_the_chart_left_nonzero":249,"seams_that_differ_after_projection":1245},
+     "potential_term": "6928920847/352800",
+     "potential_term_on_the_fine_chart": "6928920847/352800",
+     "seams": 1671,
+     "seams_with_other_faces": 0,
+     "steps": 6,
+     "steps_equal": 6,
+     "steps_equal_as_embedded_fields": 6,
+     "stray_readings_dropped": 0,
+     "stream": "L3 seeded merged step"
+    },
+    "potential": {
+     "form_in_dual_variables": "14302199956445640623/370271345944500",
+     "form_of_the_instrument": "14302199956445640623/370271345944500",
+     "rooted": {
+      "after_one_step": "182713729/294000",
+      "change": "4029163/36750",
+      "predicted_change": "4029163/36750",
+      "sigma": "6019217/11760",
+      "zero_total_sigma": "-202022211991/677376000",
+      "zero_total_sigma_tracked": "-202022211991/677376000",
+      "zero_total_steps_kept": 12
+     },
+     "second_difference_steps": 11,
+     "sigma": "33414433/58800",
+     "steps": 12,
+     "steps_with_sigma_kept": 12,
+     "steps_with_the_dual_step_equal_to_the_instrument": 12,
+     "steps_with_the_second_difference_law": 11,
+     "stream": "L3 seeded potential"
+    },
+    "records_inside_the_cone": {"P2":{"pairs":4073630,"pairs_at_the_bound":52748,"pairs_at_two_gateways_at_the_bound":3587,"pairs_beyond_the_bound":0},"kicks":1595},
+    "signal_cone": [
+     {
+      "corners": [5],
+      "face": 0,
+      "kick": "b on face 0",
+      "rings": 14,
+      "rows": [
+       [1,1,1,0,5,5,1,0],
+       [2,4,4,1,35,35,2,0],
+       [3,18,18,2,85,90,3,0],
+       [4,36,36,3,153,164,4,0],
+       [5,60,60,4,294,297,5,0],
+       [6,99,99,5,478,483,6,0],
+       [7,146,146,6,672,680,7,0],
+       [8,202,202,7,905,907,8,0]
+      ]
+     },
+     {
+      "corners": [71],
+      "face": 11,
+      "kick": "b on the largest face",
+      "rings": 11,
+      "rows": [
+       [1,1,1,0,37,37,1,0],
+       [2,20,20,1,128,133,2,0],
+       [3,50,50,2,254,260,3,0],
+       [4,88,88,3,443,444,4,0],
+       [5,136,136,4,642,646,5,0],
+       [6,190,190,5,854,858,6,0],
+       [7,241,241,6,1069,1075,7,0],
+       [8,293,293,7,1253,1257,8,0]
+      ]
+     },
+     {
+      "corners": [6],
+      "face": 231,
+      "kick": "b on the face farthest from face 0",
+      "rings": 14,
+      "rows": [
+       [1,1,1,0,6,6,1,0],
+       [2,7,7,1,30,34,2,0],
+       [3,19,19,2,84,88,3,0],
+       [4,38,38,3,165,166,4,0],
+       [5,65,65,4,278,280,5,0],
+       [6,96,96,5,413,418,6,0],
+       [7,135,135,6,593,599,7,0],
+       [8,184,184,7,828,832,8,0]
+      ]
+     },
+     {
+      "corners": [5,12],
+      "kick": "E on the first seam with two faces",
+      "rings": 14,
+      "rows": [
+       [1,2,2,0,13,13,1,0],
+       [2,6,6,1,48,48,2,0],
+       [3,23,23,2,101,107,3,0],
+       [4,42,42,3,176,186,4,0],
+       [5,65,65,4,323,323,5,0],
+       [6,104,104,5,502,507,6,0],
+       [7,153,153,6,697,706,7,0],
+       [8,206,206,7,913,915,8,0]
+      ],
+      "seam": 0
+     },
+     {
+      "corners": [6,6],
+      "kick": "E on the first seam between two hexagons",
+      "rings": 12,
+      "rows": [
+       [1,2,2,0,11,11,1,0],
+       [2,7,8,1,42,58,2,0],
+       [3,21,28,2,152,186,3,0],
+       [4,58,68,3,295,340,4,0],
+       [5,102,112,4,477,511,5,0],
+       [6,154,162,5,695,719,6,0],
+       [7,200,206,6,919,962,7,0],
+       [8,259,267,7,1144,1167,8,0]
+      ],
+      "seam": 12
+     }
+    ],
+    "step_keeps": {"bracket_entries_that_differ":0,"two_form_entries_that_differ":0},
+    "update_support": {
+     "inverse_step": {"entries_beyond_the_first_ring":0,"entries_read":15589,"readings_of_single_faces":3661,"readings_that_use_the_first_ring":3585},
+     "step": {"entries_beyond_the_first_ring":0,"entries_read":71303,"readings_of_single_faces":3661,"readings_that_use_the_first_ring":3190}
+    }
+   }
+  },
+  "4": {
+   "full": {
+    "brackets": {
+     "brackets_other_than_C": 0,
+     "generator_checks_wrong": 0,
+     "nonzero_brackets": 30720,
+     "nonzero_brackets_between_faces_two_or_more_rings_apart": 0,
+     "of_these_with_a_nonzero_bracket": 15360,
+     "ordered_pairs_of_faces_one_ring_apart": 15360,
+     "readings": 10242
+    },
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 0,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 15360,
+      "walks": 2562
+     },
+     "bridges_by_lowpoint": {"bridges":0,"owners_reached":5120,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 0,
+      "components": [],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 0,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_elimination": 2561,
+     "rank_by_tree": {"classes":1,"rank":2561,"tree_rows_out_of_order":0,"tree_seams":2561},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":17922},
+      "corners": 5,
+      "faces_at_the_maximum": 2562,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "conservation": {
+     "denominator_digits": [3,5,6,7,8,9,10,11,11,12,13,14,15],
+     "digits_listed_every": 1,
+     "field_sha256": "60de842668ab6dadd950bd6291be5e1c6c4f46655c41feb53696bfee9138ddb8",
+     "form": "12931204577/117600",
+     "form_with_plus_h": "118847126149/1058400",
+     "form_with_plus_h_after_one_step": "6522258737329/47628000",
+     "one_step_restored_by_its_inverse": true,
+     "owners_with_a_gauss_sum": 5085,
+     "restored_by_inverse_steps": true,
+     "step": "1/3",
+     "steps": 12,
+     "steps_with_flux_kept": 12,
+     "steps_with_gauss_kept": 12,
+     "steps_with_the_form_kept": 12,
+     "steps_with_the_plus_form_kept": 0,
+     "stream": "L4 full conservation",
+     "total_flux": "-382877/2520"
+    },
+    "digest": {
+     "E": 7680,
+     "F": 2562,
+     "V": 5120,
+     "area_sum": "2560",
+     "bridges": 0,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "full",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",12],["1",2550]],
+     "groups_after_abstained_gateways": 2562,
+     "half_the_owners": "2560",
+     "largest_face": {"area":"1","corners":6},
+     "level": 4,
+     "native_faces": 2562,
+     "native_hexagons": 2550,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 0,
+     "rank_C": 2561,
+     "seed": null,
+     "sha256": "9b102c5a64c68f7c3ab1a02eba4c081f2441a8fcf903e6ba31bee82d3b364b81",
+     "sphere_owners": 5120
+    },
+    "potential": {
+     "form_in_dual_variables": "543663487943/2646000",
+     "form_of_the_instrument": "543663487943/2646000",
+     "rooted": {
+      "after_one_step": "-214043353/264600",
+      "change": "605087243/264600",
+      "predicted_change": "605087243/264600",
+      "sigma": "-68260883/22050",
+      "zero_total_sigma": "511875894241/387072000",
+      "zero_total_sigma_tracked": "511875894241/387072000",
+      "zero_total_steps_kept": 12
+     },
+     "second_difference_steps": 11,
+     "sigma": "20858707/22050",
+     "steps": 12,
+     "steps_with_sigma_kept": 12,
+     "steps_with_the_dual_step_equal_to_the_instrument": 12,
+     "steps_with_the_second_difference_law": 11,
+     "stream": "L4 full potential"
+    },
+    "records_inside_the_cone": {"P2":{"pairs":78627840,"pairs_at_the_bound":33674820,"pairs_at_two_gateways_at_the_bound":30720,"pairs_beyond_the_bound":0},"kicks":7680},
+    "signal_cone": [
+     {
+      "corners": [5],
+      "face": 0,
+      "kick": "b on face 0",
+      "rings": 48,
+      "rows": [
+       [1,1,1,0,5,5,1,0],
+       [2,6,6,1,20,25,2,0],
+       [3,16,16,2,55,60,3,0],
+       [4,31,31,3,100,110,4,0],
+       [5,51,51,4,165,175,5,0],
+       [6,76,76,5,240,255,6,0],
+       [7,106,106,6,335,350,7,0],
+       [8,141,141,7,440,460,8,0]
+      ]
+     },
+     {
+      "corners": [6],
+      "face": 1,
+      "kick": "b on the largest face",
+      "rings": 47,
+      "rows": [
+       [1,1,1,0,6,6,1,0],
+       [2,7,7,1,25,29,2,0],
+       [3,18,18,2,64,67,3,0],
+       [4,34,34,3,115,120,4,0],
+       [5,55,55,4,184,188,5,0],
+       [6,81,81,5,265,271,6,0],
+       [7,112,112,6,364,369,7,0],
+       [8,148,148,7,475,482,8,0]
+      ]
+     },
+     {
+      "corners": [5],
+      "face": 1361,
+      "kick": "b on the face farthest from face 0",
+      "rings": 48,
+      "rows": [
+       [1,1,1,0,5,5,1,0],
+       [2,6,6,1,20,25,2,0],
+       [3,16,16,2,55,60,3,0],
+       [4,31,31,3,100,110,4,0],
+       [5,51,51,4,165,175,5,0],
+       [6,76,76,5,240,255,6,0],
+       [7,106,106,6,335,350,7,0],
+       [8,141,141,7,440,460,8,0]
+      ]
+     },
+     {
+      "corners": [5,6],
+      "kick": "E on the first seam with two faces",
+      "rings": 47,
+      "rows": [
+       [1,2,2,0,10,10,1,0],
+       [2,9,9,1,33,36,2,0],
+       [3,21,21,2,76,77,3,0],
+       [4,38,38,3,129,133,4,0],
+       [5,60,60,4,202,204,5,0],
+       [6,87,87,5,285,290,6,0],
+       [7,119,119,6,388,391,7,0],
+       [8,156,156,7,501,507,8,0]
+      ],
+      "seam": 0
+     },
+     {
+      "corners": [6,6],
+      "kick": "E on the first seam between two hexagons",
+      "rings": 47,
+      "rows": [
+       [1,2,2,0,11,11,1,0],
+       [2,8,10,1,33,40,2,0],
+       [3,20,23,2,80,84,3,0],
+       [4,36,41,3,134,143,4,0],
+       [5,58,64,4,213,217,5,0],
+       [6,84,92,5,295,306,6,0],
+       [7,116,125,6,404,410,7,0],
+       [8,152,163,7,514,529,8,0]
+      ],
+      "seam": 1
+     }
+    ],
+    "update_support_regions": [
+     {
+      "centre": 0,
+      "faces": 1,
+      "faces_with_the_first_ring": 6,
+      "kicks_off_the_enlargement": {"kicks":9797,"readings_of_the_region_moved":0},
+      "kicks_off_the_enlargement_inverse": {"kicks":9797,"readings_of_the_region_moved":0},
+      "kicks_off_the_region": {"kicks":9819,"readings_of_the_region_moved":5},
+      "kicks_off_the_region_inverse": {"kicks":9819,"readings_of_the_region_moved":6},
+      "radius": 0
+     },
+     {
+      "centre": 0,
+      "faces": 16,
+      "faces_with_the_first_ring": 31,
+      "kicks_off_the_enlargement": {"kicks":9670,"readings_of_the_region_moved":0},
+      "kicks_off_the_enlargement_inverse": {"kicks":9670,"readings_of_the_region_moved":0},
+      "kicks_off_the_region": {"kicks":9794,"readings_of_the_region_moved":25},
+      "kicks_off_the_region_inverse": {"kicks":9794,"readings_of_the_region_moved":34},
+      "radius": 2
+     },
+     {
+      "centre": 1,
+      "faces": 7,
+      "faces_with_the_first_ring": 18,
+      "kicks_off_the_enlargement": {"kicks":9736,"readings_of_the_region_moved":0},
+      "kicks_off_the_enlargement_inverse": {"kicks":9736,"readings_of_the_region_moved":0},
+      "kicks_off_the_region": {"kicks":9777,"readings_of_the_region_moved":17},
+      "kicks_off_the_region_inverse": {"kicks":9777,"readings_of_the_region_moved":22},
+      "radius": 1
+     },
+     {
+      "centre": 1281,
+      "faces": 37,
+      "faces_with_the_first_ring": 61,
+      "kicks_off_the_enlargement": {"kicks":9566,"readings_of_the_region_moved":0},
+      "kicks_off_the_enlargement_inverse": {"kicks":9566,"readings_of_the_region_moved":0},
+      "kicks_off_the_region": {"kicks":9696,"readings_of_the_region_moved":42},
+      "kicks_off_the_region_inverse": {"kicks":9696,"readings_of_the_region_moved":60},
+      "radius": 3
+     }
+    ]
+   },
+   "seeded": {
+    "brackets": {
+     "brackets_other_than_C": 0,
+     "generator_checks_wrong": 0,
+     "nonzero_brackets": 26104,
+     "nonzero_brackets_between_faces_two_or_more_rings_apart": 0,
+     "of_these_with_a_nonzero_bracket": 10046,
+     "ordered_pairs_of_faces_one_ring_apart": 10046,
+     "readings": 8467
+    },
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 7,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 13578,
+      "walks": 1678
+     },
+     "bridges_by_lowpoint": {"bridges":263,"owners_reached":5113,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 891,
+      "components": [[1,0,7]],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 7,
+      "owners_with_no_enrolled_gateway": 7
+     },
+     "rank_by_elimination": 1677,
+     "rank_by_tree": {"classes":1,"rank":1677,"tree_rows_out_of_order":0,"tree_seams":1677},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":11724},
+      "corners": 5,
+      "faces_at_the_maximum": 1246,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "conservation": {
+     "denominator_digits": [3,12,22,31,40,49,58,68,77,86,95,105,114],
+     "digits_listed_every": 1,
+     "field_sha256": "aa8bdd00d78668daa47b7785f05c19729c43e4004674ec1c6b3d096ccb1e02ce",
+     "form": "2296557553/21168",
+     "form_with_plus_h": "11421059357/105840",
+     "form_with_plus_h_after_one_step": "1093162889684916119155756367/8048302471668939480000",
+     "one_step_restored_by_its_inverse": true,
+     "owners_with_a_gauss_sum": 5069,
+     "restored_by_inverse_steps": true,
+     "step": "1/3",
+     "steps": 12,
+     "steps_with_flux_kept": 12,
+     "steps_with_gauss_kept": 12,
+     "steps_with_the_form_kept": 12,
+     "steps_with_the_plus_form_kept": 0,
+     "stream": "L4 seeded conservation",
+     "total_flux": "241/420"
+    },
+    "digest": {
+     "E": 6789,
+     "F": 1678,
+     "V": 5113,
+     "area_sum": "2560",
+     "bridges": 263,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "seeded",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [
+      ["5/6",8],
+      ["1",1238],
+      ["11/6",1],
+      ["2",242],
+      ["17/6",1],
+      ["3",88],
+      ["4",34],
+      ["5",26],
+      ["35/6",1],
+      ["6",16],
+      ["41/6",1],
+      ["7",7],
+      ["8",6],
+      ["9",3],
+      ["10",4],
+      ["11",1],
+      ["13",1]
+     ],
+     "groups_after_abstained_gateways": 1678,
+     "half_the_owners": "2560",
+     "largest_face": {"area":"13","corners":78},
+     "level": 4,
+     "native_faces": 2562,
+     "native_hexagons": 2550,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 7,
+     "rank_C": 1677,
+     "seed": "2026120113",
+     "sha256": "c20e073db61f1caf306590c8e8577f24d079ea63cb417f48aa9b6b8f5ec9a5de",
+     "sphere_owners": 5120
+    },
+    "merged_step": {
+     "areas_that_differ": 0,
+     "faces": 1678,
+     "fine_faces": 2562,
+     "gateways_off_the_chart": 891,
+     "gateways_off_the_chart_between_two_faces": 0,
+     "kicks_equal_after_projection": 6,
+     "kicks_with_momentum_equal_to_the_flux_sum": 6,
+     "kinetic_term": "9189698257/705600",
+     "kinetic_term_on_the_fine_chart": "9189698257/705600",
+     "laplace_entries_that_differ": 0,
+     "plain_fine_step": {"faces_that_differ_after_projection":0,"gateways_off_the_chart_left_nonzero":890,"seams_that_differ_after_projection":4702},
+     "potential_term": "13126180757/176400",
+     "potential_term_on_the_fine_chart": "13126180757/176400",
+     "seams": 6789,
+     "seams_with_other_faces": 0,
+     "steps": 6,
+     "steps_equal": 6,
+     "steps_equal_as_embedded_fields": 6,
+     "stray_readings_dropped": 0,
+     "stream": "L4 seeded merged step"
+    },
+    "potential": {
+     "form_in_dual_variables": "1587065846399716883/9494260776000",
+     "form_of_the_instrument": "1587065846399716883/9494260776000",
+     "rooted": {
+      "after_one_step": "-37143067/378000",
+      "change": "-10311079/165375",
+      "predicted_change": "-10311079/165375",
+      "sigma": "-703883/19600",
+      "zero_total_sigma": "-244271441363/2709504000",
+      "zero_total_sigma_tracked": "-244271441363/2709504000",
+      "zero_total_steps_kept": 12
+     },
+     "second_difference_steps": 11,
+     "sigma": "-1540883/19600",
+     "steps": 12,
+     "steps_with_sigma_kept": 12,
+     "steps_with_the_dual_step_equal_to_the_instrument": 12,
+     "steps_with_the_second_difference_law": 11,
+     "stream": "L4 seeded potential"
+    },
+    "records_inside_the_cone": {"P2":{"pairs":66721824,"pairs_at_the_bound":268418,"pairs_at_two_gateways_at_the_bound":15830,"pairs_beyond_the_bound":0},"kicks":6526},
+    "signal_cone": [
+     {
+      "corners": [5],
+      "face": 0,
+      "kick": "b on face 0",
+      "rings": 24,
+      "rows": [
+       [1,1,1,0,5,5,1,0],
+       [2,5,5,1,38,39,2,0],
+       [3,17,17,2,107,109,3,0],
+       [4,44,44,3,212,219,4,0],
+       [5,82,82,4,406,411,5,0],
+       [6,136,136,5,661,662,6,0],
+       [7,201,201,6,935,944,7,0],
+       [8,271,271,7,1300,1303,8,0]
+      ]
+     },
+     {
+      "corners": [78],
+      "face": 105,
+      "kick": "b on the largest face",
+      "rings": 21,
+      "rows": [
+       [1,1,1,0,40,40,1,0],
+       [2,22,22,1,115,124,2,0],
+       [3,45,45,2,252,255,3,0],
+       [4,89,89,3,459,460,4,0],
+       [5,146,146,4,696,703,5,0],
+       [6,218,218,5,984,993,6,0],
+       [7,298,298,6,1400,1404,7,0],
+       [8,407,407,7,1786,1803,8,0]
+      ]
+     },
+     {
+      "corners": [17],
+      "face": 877,
+      "kick": "b on the face farthest from face 0",
+      "rings": 24,
+      "rows": [
+       [1,1,1,0,13,13,1,0],
+       [2,9,9,1,48,49,2,0],
+       [3,23,23,2,104,108,3,0],
+       [4,45,45,3,206,210,4,0],
+       [5,77,77,4,317,320,5,0],
+       [6,107,107,5,465,468,6,0],
+       [7,158,158,6,666,671,7,0],
+       [8,213,213,7,918,924,8,0]
+      ]
+     },
+     {
+      "corners": [5,6],
+      "kick": "E on the first seam with two faces",
+      "rings": 24,
+      "rows": [
+       [1,2,2,0,10,10,1,0],
+       [2,6,6,1,43,43,2,0],
+       [3,17,17,2,107,109,3,0],
+       [4,44,44,3,212,219,4,0],
+       [5,82,82,4,406,411,5,0],
+       [6,136,136,5,661,662,6,0],
+       [7,201,201,6,935,944,7,0],
+       [8,271,271,7,1300,1303,8,0]
+      ],
+      "seam": 0
+     },
+     {
+      "corners": [6,6],
+      "kick": "E on the first seam between two hexagons",
+      "rings": 23,
+      "rows": [
+       [1,2,2,0,11,11,1,0],
+       [2,7,9,1,52,61,2,0],
+       [3,25,27,2,150,171,3,0],
+       [4,58,62,3,290,313,4,0],
+       [5,103,109,4,467,496,5,0],
+       [6,154,159,5,723,773,6,0],
+       [7,218,232,6,1029,1100,7,0],
+       [8,295,314,7,1376,1460,8,0]
+      ],
+      "seam": 8
+     }
+    ],
+    "update_support_regions": [
+     {
+      "centre": 0,
+      "faces": 1,
+      "faces_with_the_first_ring": 5,
+      "kicks_off_the_enlargement": {"kicks":8074,"readings_of_the_region_moved":0},
+      "kicks_off_the_enlargement_inverse": {"kicks":8074,"readings_of_the_region_moved":0},
+      "kicks_off_the_region": {"kicks":8151,"readings_of_the_region_moved":5},
+      "kicks_off_the_region_inverse": {"kicks":8151,"readings_of_the_region_moved":5},
+      "radius": 0
+     },
+     {
+      "centre": 0,
+      "faces": 17,
+      "faces_with_the_first_ring": 44,
+      "kicks_off_the_enlargement": {"kicks":7865,"readings_of_the_region_moved":0},
+      "kicks_off_the_enlargement_inverse": {"kicks":7865,"readings_of_the_region_moved":0},
+      "kicks_off_the_region": {"kicks":8007,"readings_of_the_region_moved":53},
+      "kicks_off_the_region_inverse": {"kicks":8007,"readings_of_the_region_moved":60},
+      "radius": 2
+     },
+     {
+      "centre": 105,
+      "faces": 22,
+      "faces_with_the_first_ring": 45,
+      "kicks_off_the_enlargement": {"kicks":7838,"readings_of_the_region_moved":0},
+      "kicks_off_the_enlargement_inverse": {"kicks":7838,"readings_of_the_region_moved":0},
+      "kicks_off_the_region": {"kicks":7970,"readings_of_the_region_moved":58},
+      "kicks_off_the_region_inverse": {"kicks":7970,"readings_of_the_region_moved":63},
+      "radius": 1
+     },
+     {
+      "centre": 839,
+      "faces": 36,
+      "faces_with_the_first_ring": 64,
+      "kicks_off_the_enlargement": {"kicks":7758,"readings_of_the_region_moved":0},
+      "kicks_off_the_enlargement_inverse": {"kicks":7758,"readings_of_the_region_moved":0},
+      "kicks_off_the_region": {"kicks":7932,"readings_of_the_region_moved":59},
+      "kicks_off_the_region_inverse": {"kicks":7932,"readings_of_the_region_moved":70},
+      "radius": 3
+     }
+    ]
+   }
+  },
+  "5": {
+   "full": {
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 0,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 61440,
+      "walks": 10242
+     },
+     "bridges_by_lowpoint": {"bridges":0,"owners_reached":20480,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 0,
+      "components": [],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 0,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_tree": {"classes":1,"rank":10241,"tree_rows_out_of_order":0,"tree_seams":10241},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":71682},
+      "corners": 5,
+      "faces_at_the_maximum": 10242,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "digest": {
+     "E": 30720,
+     "F": 10242,
+     "V": 20480,
+     "area_sum": "10240",
+     "bridges": 0,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "full",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",12],["1",10230]],
+     "groups_after_abstained_gateways": 10242,
+     "half_the_owners": "10240",
+     "largest_face": {"area":"1","corners":6},
+     "level": 5,
+     "native_faces": 10242,
+     "native_hexagons": 10230,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 0,
+     "rank_C": 10241,
+     "seed": null,
+     "sha256": "4bb77d1c0f50c85b629e782965e2a7ec95a6659ebae05fec38162ee458415c46",
+     "sphere_owners": 20480
+    }
+   },
+   "seeded": {
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 50,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 54044,
+      "walks": 6594
+     },
+     "bridges_by_lowpoint": {"bridges":1014,"owners_reached":20430,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 3689,
+      "components": [[1,0,34],[2,1,6],[4,3,1]],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 9,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 50,
+      "owners_with_no_enrolled_gateway": 34
+     },
+     "rank_by_tree": {"classes":1,"rank":6593,"tree_rows_out_of_order":0,"tree_seams":6593},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":46096},
+      "corners": 5,
+      "faces_at_the_maximum": 4740,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "digest": {
+     "E": 27022,
+     "F": 6594,
+     "V": 20430,
+     "area_sum": "10240",
+     "bridges": 1014,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 9,
+     "enrollment": "seeded",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [
+      ["5/6",8],
+      ["1",4732],
+      ["11/6",1],
+      ["2",1039],
+      ["17/6",1],
+      ["3",396],
+      ["4",183],
+      ["29/6",1],
+      ["5",108],
+      ["6",51],
+      ["7",24],
+      ["8",15],
+      ["53/6",1],
+      ["9",12],
+      ["10",11],
+      ["11",4],
+      ["12",5],
+      ["13",1],
+      ["16",1]
+     ],
+     "groups_after_abstained_gateways": 6594,
+     "half_the_owners": "10240",
+     "largest_face": {"area":"16","corners":96},
+     "level": 5,
+     "native_faces": 10242,
+     "native_hexagons": 10230,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 50,
+     "rank_C": 6593,
+     "seed": "2026120113",
+     "sha256": "25588d6d12478da14ad076b19a37dbffe79f28eaa30dac05bcb8379ae05c6070",
+     "sphere_owners": 20480
+    }
+   }
+  },
+  "6": {
+   "full": {
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 0,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 245760,
+      "walks": 40962
+     },
+     "bridges_by_lowpoint": {"bridges":0,"owners_reached":81920,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 0,
+      "components": [],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 0,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_tree": {"classes":1,"rank":40961,"tree_rows_out_of_order":0,"tree_seams":40961},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":286722},
+      "corners": 5,
+      "faces_at_the_maximum": 40962,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "digest": {
+     "E": 122880,
+     "F": 40962,
+     "V": 81920,
+     "area_sum": "40960",
+     "bridges": 0,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "full",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",12],["1",40950]],
+     "groups_after_abstained_gateways": 40962,
+     "half_the_owners": "40960",
+     "largest_face": {"area":"1","corners":6},
+     "level": 6,
+     "native_faces": 40962,
+     "native_hexagons": 40950,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 0,
+     "rank_C": 40961,
+     "seed": null,
+     "sha256": "46f2778c27468fe1f1ad95c560f1e61b1cf17ab699dc856351cfe77fb3c329b0",
+     "sphere_owners": 81920
+    }
+   },
+   "seeded": {
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 217,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 216028,
+      "walks": 26313
+     },
+     "bridges_by_lowpoint": {"bridges":4032,"owners_reached":81703,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 14820,
+      "components": [[1,0,138],[2,1,28],[3,2,3],[4,3,2],[6,6,1]],
+      "components_with_a_ring": 1,
+      "enrolled_gateways_outside": 46,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 1,
+      "owners": 217,
+      "owners_with_no_enrolled_gateway": 138
+     },
+     "rank_by_tree": {"classes":1,"rank":26312,"tree_rows_out_of_order":0,"tree_seams":26312},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":184001},
+      "corners": 5,
+      "faces_at_the_maximum": 18935,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "digest": {
+     "E": 108014,
+     "F": 26313,
+     "V": 81703,
+     "area_sum": "40960",
+     "bridges": 4032,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 46,
+     "enrollment": "seeded",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [
+      ["5/6",8],
+      ["1",18927],
+      ["11/6",4],
+      ["2",4047],
+      ["3",1640],
+      ["4",757],
+      ["5",399],
+      ["6",228],
+      ["7",118],
+      ["8",68],
+      ["9",47],
+      ["10",21],
+      ["11",18],
+      ["12",14],
+      ["13",8],
+      ["14",5],
+      ["16",1],
+      ["17",1],
+      ["18",1],
+      ["20",1]
+     ],
+     "groups_after_abstained_gateways": 26314,
+     "half_the_owners": "40960",
+     "largest_face": {"area":"20","corners":120},
+     "level": 6,
+     "native_faces": 40962,
+     "native_hexagons": 40950,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 217,
+     "rank_C": 26312,
+     "seed": "2026120113",
+     "sha256": "d02eb7b4d2bfb2d232f308f0a794051d2cb2709b897a341ffe94eaebac47eae7",
+     "sphere_owners": 81920
+    }
+   }
+  },
+  "7": {
+   "full": {
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 0,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 983040,
+      "walks": 163842
+     },
+     "bridges_by_lowpoint": {"bridges":0,"owners_reached":327680,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 0,
+      "components": [],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 0,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_tree": {"classes":1,"rank":163841,"tree_rows_out_of_order":0,"tree_seams":163841},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":1146882},
+      "corners": 5,
+      "faces_at_the_maximum": 163842,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "digest": {
+     "E": 491520,
+     "F": 163842,
+     "V": 327680,
+     "area_sum": "163840",
+     "bridges": 0,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "full",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",12],["1",163830]],
+     "groups_after_abstained_gateways": 163842,
+     "half_the_owners": "163840",
+     "largest_face": {"area":"1","corners":6},
+     "level": 7,
+     "native_faces": 163842,
+     "native_hexagons": 163830,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 0,
+     "rank_C": 163841,
+     "seed": null,
+     "sha256": "28f177c4f52ef5aeed4deeea35453210fc2bcaeb9d790cc38a9f884ff996bb51",
+     "sphere_owners": 327680
+    }
+   },
+   "seeded": {
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 815,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 863980,
+      "walks": 105127
+     },
+     "bridges_by_lowpoint": {"bridges":16082,"owners_reached":326865,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 59394,
+      "components": [[1,0,576],[2,1,84],[3,2,11],[4,3,4],[5,4,3],[7,6,1]],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 136,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 815,
+      "owners_with_no_enrolled_gateway": 576
+     },
+     "rank_by_tree": {"classes":1,"rank":105126,"tree_rows_out_of_order":0,"tree_seams":105126},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":735125},
+      "corners": 5,
+      "faces_at_the_maximum": 75559,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "digest": {
+     "E": 431990,
+     "F": 105127,
+     "V": 326865,
+     "area_sum": "163840",
+     "bridges": 16082,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 136,
+     "enrollment": "seeded",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [
+      ["5/6",7],
+      ["1",75552],
+      ["11/6",2],
+      ["2",16434],
+      ["17/6",1],
+      ["3",6402],
+      ["4",3060],
+      ["29/6",1],
+      ["5",1528],
+      ["6",847],
+      ["41/6",1],
+      ["7",499],
+      ["8",301],
+      ["9",184],
+      ["10",89],
+      ["11",83],
+      ["12",51],
+      ["13",34],
+      ["14",19],
+      ["15",8],
+      ["16",5],
+      ["17",7],
+      ["18",3],
+      ["19",7],
+      ["21",2]
+     ],
+     "groups_after_abstained_gateways": 105127,
+     "half_the_owners": "163840",
+     "largest_face": {"area":"21","corners":126},
+     "level": 7,
+     "native_faces": 163842,
+     "native_hexagons": 163830,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 815,
+     "rank_C": 105126,
+     "seed": "2026120113",
+     "sha256": "0e238a92897d775bd3a124b02da9d30654a8d8e06bebc16a0abe5fcc9a012b1e",
+     "sphere_owners": 327680
+    }
+   }
+  },
+  "8": {
+   "full": {
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 0,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 3932160,
+      "walks": 655362
+     },
+     "bridges_by_lowpoint": {"bridges":0,"owners_reached":1310720,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 0,
+      "components": [],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 0,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 0,
+      "owners_with_no_enrolled_gateway": 0
+     },
+     "rank_by_tree": {"classes":1,"rank":655361,"tree_rows_out_of_order":0,"tree_seams":655361},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":4587522},
+      "corners": 5,
+      "faces_at_the_maximum": 655362,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "digest": {
+     "E": 1966080,
+     "F": 655362,
+     "V": 1310720,
+     "area_sum": "655360",
+     "bridges": 0,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 0,
+     "enrollment": "full",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [["5/6",12],["1",655350]],
+     "groups_after_abstained_gateways": 655362,
+     "half_the_owners": "655360",
+     "largest_face": {"area":"1","corners":6},
+     "level": 8,
+     "native_faces": 655362,
+     "native_hexagons": 655350,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 0,
+     "rank_C": 655361,
+     "seed": null,
+     "sha256": "a09900e6ee3c3b76dfb224c2067e7b1af22578adac7fb1312fda52000db98100",
+     "sphere_owners": 1310720
+    }
+   },
+   "seeded": {
+    "checks": {
+     "boundary_walks": {
+      "darts_in_another_face": 0,
+      "faces_with_other_corners": 0,
+      "faces_with_two_walks": 0,
+      "owners_outside": 3449,
+      "owners_outside_in_two_faces": 0,
+      "seam_sides": 3453814,
+      "walks": 419638
+     },
+     "bridges_by_lowpoint": {"bridges":65037,"owners_reached":1307271,"seams_classed_otherwise":0},
+     "entries_of_D_C_not_zero": 0,
+     "outside": {
+      "abstained_gateways": 238567,
+      "components": [[1,0,2375],[2,1,365],[3,2,81],[4,3,14],[5,4,5],[6,5,1],[7,6,2]],
+      "components_with_a_ring": 0,
+      "enrolled_gateways_outside": 606,
+      "gateways_off_the_chart_between_two_faces": 0,
+      "groups_enclosed_by_a_ring": 0,
+      "owners": 3449,
+      "owners_with_no_enrolled_gateway": 2375
+     },
+     "rank_by_tree": {"classes":1,"rank":419637,"tree_rows_out_of_order":0,"tree_seams":419637},
+     "stability": {
+      "admits_four_sevenths": true,
+      "admits_one_third": true,
+      "admits_three_fifths": false,
+      "at_face": 0,
+      "corner_identity": {"entries_that_differ":0,"nonzero_entries_of_T_T":2934548},
+      "corners": 5,
+      "faces_at_the_maximum": 301474,
+      "gershgorin_bound": "12",
+      "max_seams_per_corner": "1",
+      "max_sides_per_corner": "1",
+      "premise_holds": true,
+      "seams": 5,
+      "theorem_bound": "12"
+     }
+    },
+    "digest": {
+     "E": 1726907,
+     "F": 419638,
+     "V": 1307271,
+     "area_sum": "655360",
+     "bridges": 65037,
+     "darts_with_one_native_face": 0,
+     "enrolled_gateways_outside": 606,
+     "enrollment": "seeded",
+     "euler": 2,
+     "face_classes_joined_by_seams": 1,
+     "faces_by_area": [
+      ["5/6",9],
+      ["1",301465],
+      ["11/6",1],
+      ["2",65613],
+      ["3",25596],
+      ["23/6",1],
+      ["4",11961],
+      ["29/6",1],
+      ["5",6233],
+      ["6",3473],
+      ["7",2013],
+      ["8",1231],
+      ["9",725],
+      ["10",447],
+      ["11",328],
+      ["12",201],
+      ["13",136],
+      ["14",67],
+      ["15",40],
+      ["16",25],
+      ["17",24],
+      ["18",14],
+      ["19",15],
+      ["20",7],
+      ["21",6],
+      ["22",2],
+      ["23",1],
+      ["24",2],
+      ["30",1]
+     ],
+     "groups_after_abstained_gateways": 419638,
+     "half_the_owners": "655360",
+     "largest_face": {"area":"30","corners":180},
+     "level": 8,
+     "native_faces": 655362,
+     "native_hexagons": 655350,
+     "native_pentagons": 12,
+     "observer": 0,
+     "owners_outside": 3449,
+     "rank_C": 419637,
+     "seed": "2026120113",
+     "sha256": "41bd0d8947bc4d6cd05840e0f06492b2ab29d6a0f884fb38bca18284242dbb4d",
+     "sphere_owners": 1310720
+    }
+   }
+  }
+ },
+ "local_forms": {
+  "1": {
+   "full": {
+    "bracket_entries_that_differ": 0,
+    "gradients_moved_by_the_map": 0,
+    "narrow": {
+     "bracket": {
+      "canonical_bracket_solves_the_equations": true,
+      "descent_equations": 360,
+      "flux_pairs": 0,
+      "incidence": 240,
+      "invariance_equations": 3390,
+      "on_all_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "on_the_reduced_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "seam_pairs": 0,
+      "unknowns": 240,
+      "with_descent_and_no_invariance": {"modulo_the_prime":1,"verified_exactly":1}
+     },
+     "two_form": {
+      "at_least": 1,
+      "at_most": 1,
+      "dimension": 1,
+      "forms_kept_modulo_the_prime": 1,
+      "forms_that_vanish_on_the_reduced_space": {"modulo_the_prime":0,"verified_exactly":0},
+      "invariance_equations": 1881,
+      "unweighted_form_solves_the_equations": false,
+      "weighted_form_solves_the_equations": true
+     }
+    },
+    "prime": 67108859,
+    "readings": 162,
+    "two_form_entries_that_differ": 0,
+    "two_form_pair_with_canonical_zero": {"canonical":"0","faces":[1,2],"root":0,"weighted":"1/5"},
+    "wide": {
+     "bracket": {
+      "canonical_bracket_solves_the_equations": true,
+      "descent_equations": 1542,
+      "flux_pairs": 120,
+      "incidence": 240,
+      "invariance_equations": 6930,
+      "on_all_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "on_the_reduced_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "seam_pairings_that_commute_with_every_circulation": {"modulo_the_prime":0,"verified_exactly":0},
+      "seam_pairs": 570,
+      "unknowns": 930,
+      "with_descent_and_no_invariance": {"modulo_the_prime":80,"verified_exactly":80}
+     },
+     "two_form": {
+      "at_least": 1,
+      "at_most": 1,
+      "dimension": 1,
+      "forms_kept_modulo_the_prime": 282,
+      "forms_that_vanish_on_the_reduced_space": {"modulo_the_prime":281,"verified_exactly":281},
+      "invariance_equations": 2871,
+      "unweighted_form_solves_the_equations": false,
+      "weighted_form_solves_the_equations": true
+     }
+    }
+   },
+   "seeded": {
+    "bracket_entries_that_differ": 0,
+    "gradients_moved_by_the_map": 0,
+    "narrow": {
+     "bracket": {
+      "canonical_bracket_solves_the_equations": true,
+      "descent_equations": 311,
+      "flux_pairs": 0,
+      "incidence": 206,
+      "invariance_equations": 3873,
+      "on_all_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "on_the_reduced_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "seam_pairs": 0,
+      "unknowns": 206,
+      "with_descent_and_no_invariance": {"modulo_the_prime":1,"verified_exactly":1}
+     },
+     "two_form": {
+      "at_least": 1,
+      "at_most": 1,
+      "dimension": 1,
+      "forms_kept_modulo_the_prime": 57,
+      "forms_that_vanish_on_the_reduced_space": {"modulo_the_prime":56,"verified_exactly":56},
+      "invariance_equations": 1064,
+      "unweighted_form_solves_the_equations": false,
+      "weighted_form_solves_the_equations": true
+     }
+    },
+    "prime": 67108859,
+    "readings": 132,
+    "two_form_entries_that_differ": 0,
+    "two_form_pair_with_canonical_zero": {"canonical":"0","faces":[0,1],"root":2,"weighted":"9/10"},
+    "wide": {
+     "bracket": {
+      "canonical_bracket_solves_the_equations": true,
+      "descent_equations": 1981,
+      "flux_pairs": 75,
+      "incidence": 206,
+      "invariance_equations": 7217,
+      "on_all_readings": {"at_least":146,"at_most":146,"dimension":146},
+      "on_the_reduced_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "seam_pairings_that_commute_with_every_circulation": {"modulo_the_prime":145,"verified_exactly":145},
+      "seam_pairs": 821,
+      "unknowns": 1102,
+      "with_descent_and_no_invariance": {"modulo_the_prime":50,"verified_exactly":50}
+     },
+     "two_form": {
+      "at_least": 1,
+      "at_most": 1,
+      "dimension": 1,
+      "forms_kept_modulo_the_prime": 680,
+      "forms_that_vanish_on_the_reduced_space": {"modulo_the_prime":679,"verified_exactly":679},
+      "invariance_equations": 1325,
+      "unweighted_form_solves_the_equations": false,
+      "weighted_form_solves_the_equations": true
+     }
+    }
+   }
+  },
+  "2": {
+   "full": {
+    "bracket_entries_that_differ": 0,
+    "gradients_moved_by_the_map": 0,
+    "narrow": {
+     "bracket": {
+      "canonical_bracket_solves_the_equations": true,
+      "descent_equations": 1440,
+      "flux_pairs": 0,
+      "incidence": 960,
+      "invariance_equations": 14550,
+      "on_all_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "on_the_reduced_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "seam_pairs": 0,
+      "unknowns": 960,
+      "with_descent_and_no_invariance": {"modulo_the_prime":1,"verified_exactly":1}
+     },
+     "two_form": {
+      "at_least": 1,
+      "at_most": 1,
+      "dimension": 1,
+      "forms_kept_modulo_the_prime": 1,
+      "forms_that_vanish_on_the_reduced_space": {"modulo_the_prime":0,"verified_exactly":0},
+      "invariance_equations": 9046,
+      "unweighted_form_solves_the_equations": false,
+      "weighted_form_solves_the_equations": true
+     }
+    },
+    "prime": 67108859,
+    "readings": 642,
+    "two_form_entries_that_differ": 0,
+    "two_form_pair_with_canonical_zero": {"canonical":"0","faces":[1,2],"root":0,"weighted":"1/5"},
+    "wide": {
+     "bracket": {
+      "canonical_bracket_solves_the_equations": true,
+      "descent_equations": 6342,
+      "flux_pairs": 480,
+      "incidence": 960,
+      "invariance_equations": 32460,
+      "on_all_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "on_the_reduced_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "seam_pairings_that_commute_with_every_circulation": {"modulo_the_prime":0,"verified_exactly":0},
+      "seam_pairs": 2370,
+      "unknowns": 3810,
+      "with_descent_and_no_invariance": {"modulo_the_prime":320,"verified_exactly":320}
+     },
+     "two_form": {
+      "at_least": 1,
+      "at_most": 1,
+      "dimension": 1,
+      "forms_kept_modulo_the_prime": 1122,
+      "forms_that_vanish_on_the_reduced_space": {"modulo_the_prime":1121,"verified_exactly":1121},
+      "invariance_equations": 17171,
+      "unweighted_form_solves_the_equations": false,
+      "weighted_form_solves_the_equations": true
+     }
+    }
+   },
+   "seeded": {
+    "bracket_entries_that_differ": 0,
+    "gradients_moved_by_the_map": 0,
+    "narrow": {
+     "bracket": {
+      "canonical_bracket_solves_the_equations": true,
+      "descent_equations": 1201,
+      "flux_pairs": 0,
+      "incidence": 792,
+      "invariance_equations": 19685,
+      "on_all_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "on_the_reduced_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "seam_pairs": 0,
+      "unknowns": 792,
+      "with_descent_and_no_invariance": {"modulo_the_prime":1,"verified_exactly":1}
+     },
+     "two_form": {
+      "at_least": 1,
+      "at_most": 1,
+      "dimension": 1,
+      "forms_kept_modulo_the_prime": 241,
+      "forms_that_vanish_on_the_reduced_space": {"modulo_the_prime":240,"verified_exactly":240},
+      "invariance_equations": 6061,
+      "unweighted_form_solves_the_equations": false,
+      "weighted_form_solves_the_equations": true
+     }
+    },
+    "prime": 67108859,
+    "readings": 503,
+    "two_form_entries_that_differ": 0,
+    "two_form_pair_with_canonical_zero": {"canonical":"0","faces":[1,2],"root":0,"weighted":"27/35"},
+    "wide": {
+     "bracket": {
+      "canonical_bracket_solves_the_equations": true,
+      "descent_equations": 9444,
+      "flux_pairs": 276,
+      "incidence": 792,
+      "invariance_equations": 47044,
+      "on_all_readings": {"at_least":913,"at_most":913,"dimension":913},
+      "on_the_reduced_readings": {"at_least":1,"at_most":1,"dimension":1},
+      "seam_pairings_that_commute_with_every_circulation": {"modulo_the_prime":912,"verified_exactly":912},
+      "seam_pairs": 4072,
+      "unknowns": 5140,
+      "with_descent_and_no_invariance": {"modulo_the_prime":184,"verified_exactly":184}
+     },
+     "two_form": {
+      "at_least": 1,
+      "at_most": 1,
+      "dimension": 1,
+      "forms_kept_modulo_the_prime": 3389,
+      "forms_that_vanish_on_the_reduced_space": {"modulo_the_prime":3388,"verified_exactly":3388},
+      "invariance_equations": 11311,
+      "unweighted_form_solves_the_equations": false,
+      "weighted_form_solves_the_equations": true
+     }
+    }
+   }
+  }
+ },
+ "long_run": {
+  "full": {
+   "denominator_digits": [3,28,54,78,103,128,153,178,203],
+   "digits_listed_every": 25,
+   "field_sha256": "c1e5c93d6e1c543df66634db91a31f5654776d51294e70ff9e37158e1c3cb943",
+   "form": "62094180319/529200",
+   "one_step_restored_by_its_inverse": true,
+   "owners_with_a_gauss_sum": 5084,
+   "restored_by_inverse_steps": true,
+   "step": "1/3",
+   "steps": 200,
+   "steps_with_flux_kept": 200,
+   "steps_with_gauss_kept": 200,
+   "steps_with_the_form_kept": 200,
+   "stream": "L4 full long run",
+   "total_flux": "259421/1260"
+  },
+  "seeded": {
+   "denominator_digits": [3,232,462,692,922,1152,1382,1613,1843],
+   "digits_listed_every": 25,
+   "field_sha256": "2846287b886077cd6dc9c16a284e22016d81c9f5b8d3f02de60f175d3277c8f1",
+   "form": "113290700779/1058400",
+   "one_step_restored_by_its_inverse": true,
+   "owners_with_a_gauss_sum": 5057,
+   "restored_by_inverse_steps": true,
+   "step": "1/3",
+   "steps": 200,
+   "steps_with_flux_kept": 200,
+   "steps_with_gauss_kept": 200,
+   "steps_with_the_form_kept": 200,
+   "stream": "L4 seeded long run",
+   "total_flux": "-619691/2520"
+  }
+ },
+ "reading": "Counts and exact fractions of the field on the chart of the enrolled component of observer 0. The chart is built from the wiring and the settlement words of the whole sphere, and no single observer holds it. A face step is one update of that chart and no reading of a clock. The form Q is no calibrated energy. Every number is a diagnostic of the computation.",
+ "registered_step": {
+  "2": {
+   "centre": 3,
+   "comparisons": 13,
+   "comparisons_equal": 13,
+   "complete_chart_equal_through_step": 2,
+   "complete_chart_first_other_step": 3,
+   "faces": 7,
+   "radius": 1,
+   "rings_to_the_nearest_pentagon": 2,
+   "seams": 30,
+   "stream": "L2 registered step"
+  },
+  "3": {
+   "centre": 42,
+   "comparisons": 13,
+   "comparisons_equal": 13,
+   "complete_chart_equal_through_step": 4,
+   "complete_chart_first_other_step": 5,
+   "faces": 37,
+   "radius": 3,
+   "rings_to_the_nearest_pentagon": 5,
+   "seams": 132,
+   "stream": "L3 registered step"
+  },
+  "4": {
+   "centre": 134,
+   "comparisons": 13,
+   "comparisons_equal": 13,
+   "complete_chart_equal_through_step": 4,
+   "complete_chart_first_other_step": 5,
+   "faces": 37,
+   "radius": 3,
+   "rings_to_the_nearest_pentagon": 10,
+   "seams": 132,
+   "stream": "L4 registered step"
+  }
+ },
+ "ring_seeds": [
+  {
+   "abstained_rule": {
+    "chart": {
+     "E": 414,
+     "F": 105,
+     "V": 312,
+     "area_sum": "160",
+     "bridges": 14,
+     "euler": 3,
+     "face_classes_joined_by_seams": 2,
+     "faces_by_area": [["5/6",9],["1",71],["11/6",1],["2",9],["3",7],["4",4],["5",1],["35/6",2],["8",1]],
+     "half_the_owners": "160",
+     "rank_C": 103,
+     "sha256": "0cacfedcf04ff35dc0c632bd1e55086fbb24e9402abadcf80739749628660534"
+    },
+    "merged_step": {
+     "areas_that_differ": 0,
+     "faces": 105,
+     "fine_faces": 162,
+     "gateways_off_the_chart": 66,
+     "gateways_off_the_chart_between_two_faces": 5,
+     "kicks_equal_after_projection": 6,
+     "kicks_with_momentum_equal_to_the_flux_sum": 6,
+     "kinetic_term": "299430073/352800",
+     "kinetic_term_on_the_fine_chart": "299430073/352800",
+     "laplace_entries_that_differ": 4,
+     "plain_fine_step": {"faces_that_differ_after_projection":0,"gateways_off_the_chart_left_nonzero":66,"seams_that_differ_after_projection":286},
+     "potential_term": "7107313/1764",
+     "potential_term_on_the_fine_chart": "35646077/8820",
+     "seams": 414,
+     "seams_with_other_faces": 0,
+     "steps": 6,
+     "steps_equal": 6,
+     "steps_equal_as_embedded_fields": 0,
+     "stray_readings_dropped": 30,
+     "stream": "L2 seed 211 merged step"
+    }
+   },
+   "chart": {
+    "E": 414,
+    "F": 104,
+    "V": 312,
+    "area_sum": "160",
+    "bridges": 14,
+    "euler": 2,
+    "face_classes_joined_by_seams": 1,
+    "faces_by_area": [["5/6",8],["1",71],["11/6",1],["2",9],["3",7],["4",4],["5",1],["35/6",2],["53/6",1]],
+    "half_the_owners": "160",
+    "rank_C": 103,
+    "sha256": "4ed0021246e27fd255ea560b3f54b86edf1fb886c317cdfad5e7329a226a1208"
+   },
+   "conservation": {
+    "denominator_digits": [3,9,15,21,27,33,39,45,52,58,64,70,77],
+    "digits_listed_every": 1,
+    "field_sha256": "b68b7c81cf49b3801f31ff882a252cfc83b03a1a5d1eb87fb1e5470c08d142d7",
+    "form": "6508597211/1058400",
+    "form_with_plus_h": "241391837/39200",
+    "form_with_plus_h_after_one_step": "244019227719923006189/30595760921880000",
+    "one_step_restored_by_its_inverse": true,
+    "owners_with_a_gauss_sum": 311,
+    "restored_by_inverse_steps": true,
+    "step": "1/3",
+    "steps": 12,
+    "steps_with_flux_kept": 12,
+    "steps_with_gauss_kept": 12,
+    "steps_with_the_form_kept": 12,
+    "steps_with_the_plus_form_kept": 0,
+    "stream": "L2 seed 211 conservation",
+    "total_flux": "31121/2520"
+   },
+   "level": 2,
+   "merged_step": {
+    "areas_that_differ": 0,
+    "faces": 104,
+    "fine_faces": 162,
+    "gateways_off_the_chart": 66,
+    "gateways_off_the_chart_between_two_faces": 0,
+    "kicks_equal_after_projection": 6,
+    "kicks_with_momentum_equal_to_the_flux_sum": 6,
+    "kinetic_term": "18308429/33075",
+    "kinetic_term_on_the_fine_chart": "18308429/33075",
+    "laplace_entries_that_differ": 0,
+    "plain_fine_step": {"faces_that_differ_after_projection":0,"gateways_off_the_chart_left_nonzero":66,"seams_that_differ_after_projection":286},
+    "potential_term": "1237882309/352800",
+    "potential_term_on_the_fine_chart": "1237882309/352800",
+    "seams": 414,
+    "seams_with_other_faces": 0,
+    "steps": 6,
+    "steps_equal": 6,
+    "steps_equal_as_embedded_fields": 6,
+    "stray_readings_dropped": 0,
+    "stream": "L2 seed 211 merged step"
+   },
+   "outside": {
+    "abstained_gateways": 59,
+    "components": [[2,1,1],[6,6,1]],
+    "components_with_a_ring": 1,
+    "enrolled_gateways_outside": 7,
+    "gateways_off_the_chart_between_two_faces": 0,
+    "groups_enclosed_by_a_ring": 1,
+    "owners": 8,
+    "owners_with_no_enrolled_gateway": 0
+   },
+   "seed": "211"
+  },
+  {
+   "abstained_rule": {
+    "chart": {
+     "E": 1665,
+     "F": 397,
+     "V": 1271,
+     "area_sum": "640",
+     "bridges": 70,
+     "euler": 3,
+     "face_classes_joined_by_seams": 2,
+     "faces_by_area": [["5/6",8],["1",272],["11/6",2],["2",59],["17/6",1],["3",27],["23/6",1],["4",13],["5",3],["6",6],["7",2],["9",1],["11",1],["15",1]],
+     "half_the_owners": "640",
+     "rank_C": 395,
+     "sha256": "21875b58c784d25eadf37f2b4a315d01184ac83e1ac880df72732ca15c8479f7"
+    },
+    "merged_step": {
+     "areas_that_differ": 0,
+     "faces": 397,
+     "fine_faces": 642,
+     "gateways_off_the_chart": 255,
+     "gateways_off_the_chart_between_two_faces": 6,
+     "kicks_equal_after_projection": 6,
+     "kicks_with_momentum_equal_to_the_flux_sum": 6,
+     "kinetic_term": "151847662/33075",
+     "kinetic_term_on_the_fine_chart": "151847662/33075",
+     "laplace_entries_that_differ": 4,
+     "plain_fine_step": {"faces_that_differ_after_projection":0,"gateways_off_the_chart_left_nonzero":255,"seams_that_differ_after_projection":1271},
+     "potential_term": "3220315319/176400",
+     "potential_term_on_the_fine_chart": "3239366519/176400",
+     "seams": 1665,
+     "seams_with_other_faces": 0,
+     "steps": 6,
+     "steps_equal": 6,
+     "steps_equal_as_embedded_fields": 0,
+     "stray_readings_dropped": 36,
+     "stream": "L3 seed 131 merged step"
+    }
+   },
+   "chart": {
+    "E": 1665,
+    "F": 396,
+    "V": 1271,
+    "area_sum": "640",
+    "bridges": 70,
+    "euler": 2,
+    "face_classes_joined_by_seams": 1,
+    "faces_by_area": [["5/6",8],["1",271],["11/6",2],["2",59],["17/6",1],["3",27],["23/6",1],["4",13],["5",3],["6",6],["7",2],["9",1],["11",1],["16",1]],
+    "half_the_owners": "640",
+    "rank_C": 395,
+    "sha256": "3d01626f0a67835eb78b36dfc47d930dd4dbd9eedbcd06c80d897ac0238b5a5d"
+   },
+   "conservation": {
+    "denominator_digits": [3,11,18,27,34,43,50,59,66,75,82,91,98],
+    "digits_listed_every": 1,
+    "field_sha256": "a68edd26b0f5aa16a466d2655ecff14f4cb4719972bdc8bbfdf3c61b82491249",
+    "form": "278964509/10800",
+    "form_with_plus_h": "13260229777/529200",
+    "form_with_plus_h_after_one_step": "47896290946362552847/1457038700537805",
+    "one_step_restored_by_its_inverse": true,
+    "owners_with_a_gauss_sum": 1258,
+    "restored_by_inverse_steps": true,
+    "step": "1/3",
+    "steps": 12,
+    "steps_with_flux_kept": 12,
+    "steps_with_gauss_kept": 12,
+    "steps_with_the_form_kept": 12,
+    "steps_with_the_plus_form_kept": 0,
+    "stream": "L3 seed 131 conservation",
+    "total_flux": "-6961/105"
+   },
+   "level": 3,
+   "merged_step": {
+    "areas_that_differ": 0,
+    "faces": 396,
+    "fine_faces": 642,
+    "gateways_off_the_chart": 255,
+    "gateways_off_the_chart_between_two_faces": 0,
+    "kicks_equal_after_projection": 6,
+    "kicks_with_momentum_equal_to_the_flux_sum": 6,
+    "kinetic_term": "5812769243/1058400",
+    "kinetic_term_on_the_fine_chart": "5812769243/1058400",
+    "laplace_entries_that_differ": 0,
+    "plain_fine_step": {"faces_that_differ_after_projection":0,"gateways_off_the_chart_left_nonzero":254,"seams_that_differ_after_projection":1270},
+    "potential_term": "24940361/1400",
+    "potential_term_on_the_fine_chart": "24940361/1400",
+    "seams": 1665,
+    "seams_with_other_faces": 0,
+    "steps": 6,
+    "steps_equal": 6,
+    "steps_equal_as_embedded_fields": 6,
+    "stray_readings_dropped": 0,
+    "stream": "L3 seed 131 merged step"
+   },
+   "outside": {
+    "abstained_gateways": 248,
+    "components": [[1,0,2],[7,7,1]],
+    "components_with_a_ring": 1,
+    "enrolled_gateways_outside": 7,
+    "gateways_off_the_chart_between_two_faces": 0,
+    "groups_enclosed_by_a_ring": 1,
+    "owners": 9,
+    "owners_with_no_enrolled_gateway": 2
+   },
+   "seed": "131"
+  }
+ ],
+ "schema": "ldc.sphere-field.v1",
+ "source": {
+  "preparation": "Complete spheres of Levels 1 to 8. The seeded chart is settled from the seed by the primary repair. A gateway is enrolled unless the settlement abstains at it. The fully enrolled chart enrols every gateway.",
+  "release": "20261203-electric-seams-v1",
+  "seed": "2026120113"
+ },
+ "step": "1/3"
+}

@@ -2,7 +2,8 @@
 // The archived camera names the two owners, their gateway slots and material ports and the service word.
 // The bay reads a fresh private copy of that birth; its readings belong to the replay.
 import {workBay,certify,allColumns,recordRead,reservedTree,treeShots,coinCopied,hitProbability,fraction,strictBirths,
-  mountedBirth,runWorkBay,STOCK_NAMES,REMAINING} from './work-bay.js';
+  mountedBirth,runWorkBay,STOCK_NAMES} from './work-bay.js';
+import {STRICT_REMAINING} from './bay-census.js';
 
 const minus=x=>String(x).replace('-','−');
 const ket=([l,r,f])=>'|'+STOCK_NAMES[l]+', '+STOCK_NAMES[r]+', link '+minus(f)+'⟩';
@@ -60,7 +61,7 @@ export function runWorkBayReplay(kernel,{camera}){
      description:'Admission is a classical record of the booking. Without collar custody the bay runs nothing and leaves its input in place.',
      rows:[['Admission','refused: '+refused.admission.refusal.replace('missing ','no ').replaceAll('_',' ')],['Reads run',String(refused.reads.length)],['Bay journal',refused.journal.map(r=>r.admission+(r.missing?' ('+r.missing.join(', ').replaceAll('_',' ')+')':'')).join('; ')]]},
     {title:'What the bay leaves open',activeOffsets:owners,
-     description:'The release runs the strict repair and the booked exchange. It does not run the bay’s echo on the other inputs, keep a private collar or commission the flag. The bay journal orders the reads and assigns them no duration.',
-     rows:REMAINING.map((text,i)=>['Interface condition '+(i+1),text])},
+     description:'The release runs the strict repair and the booked exchange. The bay census certifies both readers on every strict birth from the strict column and its adjoint on five words. The release does not run the echo of the strict column, keep a private collar or commission the flags, so three conditions remain with the reader. The bay journal orders the reads and assigns them no duration.',
+     rows:STRICT_REMAINING.map((text,i)=>['Interface condition '+(i+1),text])},
   ];
 }

@@ -29,7 +29,7 @@ experiments.push({id:'work-bay',label:'Work bay · Both pair readers from one wr
   notes:'https://github.com/muellerberndt/large-defect-collider/blob/main/ENGINE.md#coherent-work-bay',
   receiptURL:'https://github.com/muellerberndt/large-defect-collider/blob/main/ENGINE.md#coherent-work-bay',
   summary:'Mount the work bay on strict birth 0 of the Level 2 sphere, which the archived camera also holds. The link reader and the phase reader share one echo of the joined write, one pointer and the owner’s bay journal. Run the reserved three-read tree and two controls.',
-  scope:'Each stage reads a fresh private copy of the archived birth. The release does not run the bay’s echo, private collar or flag, and no duration is assigned to a bay record.',
+  scope:'Each stage reads a fresh private copy of the archived birth. The release does not run the echo of the strict column, the private collar or the flags, and no duration is assigned to a bay record.',
   load:async()=>(await import('./work-bay-experiment.js')).runWorkBayReplay});
 experiments.sort((a,b)=>(a.row??99)-(b.row??99));
 // The player lists experiments that were replayed on the substrate. A table of readings copied from a research

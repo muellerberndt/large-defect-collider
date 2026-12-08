@@ -388,7 +388,7 @@ export function runWorkBay({kernel,level=4,birth:index=0,end=0,incomingFlux=0,se
       birth:'A strict birth of the primary settlement replayed from the registered seed'+(level===2?'; the archived Level 2 camera holds the same service word.':'.'),
       write:'The strict column and the booked exchange are the shipped kernel’s terms. The bay reads a fresh private copy of the birth.',
       declared:'The incoming link value is a declared input. The readings do not depend on it.',
-      commissioned:'The echo on the other inputs, the private work collar, the flag and the pointer reset are commissioned apparatus. No archived detector acquisition.'},
+      commissioned:'The echo, the private work collar, the flags and the pointer reset are commissioned apparatus. On the code the phase reader uses the echo of the strict column alone, and the bay census certifies both readers on every strict birth from the strict column and its adjoint on five words. No archived detector acquisition.'},
     labels:'Outcome label 0 is a hit: journal bit 1. Label 1 is the complement: journal bit 0.',
     sphere:{level,seed:registeredSeeds.sphere,births:births.length},
     mount:{...mount,birthIndex:index,readingOwner:mount.owner,incomingFluxThirds:incomingFlux},
