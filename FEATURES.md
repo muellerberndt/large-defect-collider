@@ -25,6 +25,18 @@ When a construction calibrates one committed record write as one Planck time, co
 
 ## Browser entry points
 
+[Executable evidence catalogue](docs/evidence.html): stable entries E01–E13 link each replay,
+source revision, result and export command. E12's **Run current algebra check** reconstructs the
+twelve currents and tests all brackets and chart actions; **Run same-frame control** exhibits
+the derivative-rank failure, and **Export this calculation** downloads the fresh JSON.
+E13's **Run all-pairs history check** verifies the compact graph hash and computes every pair of
+the 978-event history; **Export this history calculation** retains that result. Its Python
+checker separately reconstructs the local union from all eighty original observer exports.
+The browser calculations are independent finite checks, with their scope shown beside the controls.
+Use `node tools/verify-evidence-catalogue.mjs`, `python3 tools/verify-causal-evidence.py`, and
+`python3 tools/verify-pages.py --only evidence.html` for the focused headless and browser checks.
+Regenerate the catalogue and download hashes with `python3 tools/build-evidence-catalogue.py`.
+
 | Entry | Controls and output |
 | --- | --- |
 | [Player](docs/index.html) | Every entry of the player replays in its two panes, the screen substrate and the observer’s view. Choose one in the finder or in the grouped list under the player. The finder searches titles, groups, levels and summaries. Select a station, orbit, pan or zoom. Play or pause, drag the timeline, or move one stage with the step buttons or an arrow key. Page Up and Page Down move five stages, Home and End reach the ends. The screen pane states how many observers are in view and how many the current stage lights, and every stage lights the owners it is about or says that it reads another cut. The right pane shows the observer-volume reconstruction, the observer’s state or the readings of the stage, and the causal set where the replay supplies one. The record icon opens the record behind the replay: its journal entry, its section of the engine reference or its research record. A catalogue link can open a verified station or footprint at its signed run. |
@@ -130,3 +142,4 @@ Every JSON output names its format in `schema`. A reader refuses a format it doe
 | Reproduce particle benches | [Candidate criteria and experiments](science/electric_catalogue/IDENTIFICATION.md), [ranking and sensitivity](science/electric_catalogue/RANKING.md) and [journal](science/JOURNAL.md) link the registered preparations, experiment scripts, raw receipts and comparison scopes. |
 
 For a new instrument, identify which native observer acquires each material or field reading, retain the reciprocal copy when required, and connect the archive geometry to an actual operation in the replay. Describe supplied controls and independently calibrated inputs explicitly. Preserve stochastic counts or exact finite probabilities according to how they were obtained. A missing native coupling or readout stays marked unmeasured even if a commissioned model can calculate an output. Add the browser and headless entry points, units, source and verification command here when a feature ships.
+

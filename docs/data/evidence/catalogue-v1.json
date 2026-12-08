@@ -1,0 +1,758 @@
+{
+  "schema": "ldc.evidence-catalogue.v1",
+  "version": "2026-12-08.1",
+  "title": "Finite experiments and reproducible evidence",
+  "audit_date": "2026-12-08",
+  "source_baselines": {
+    "ldc": {
+      "repository": "muellerberndt/large-defect-collider",
+      "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+      "tree": "fe1164fcebc67b49ce1483cbf1c29870a0a3ef87"
+    },
+    "source_law": {
+      "repository": "FloatingPragma/observer-patch-holography",
+      "commit": "85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4"
+    }
+  },
+  "revision_binding": "Relative downloads belong to the same LDC revision as this manifest; each file is bound by SHA-256. Pin the manifest and downloads together when citing a release.",
+  "evidence": [
+    {
+      "id": "E01",
+      "title": "Unified coherent instrument",
+      "kind": "Executable player",
+      "summary": "One named birth supplies the source for link and phase readers, complete adaptive records, a shared pulse clock, controlled field response and interference controls.",
+      "what": "The live replay uses owners 1 and 66 on the complete Level 2 camera, gateway slots 2 and 0, service rank 12. The default export contains 27 branches including 19 explicit refusal branches, 256 simulated draw histories with three records each, and 1,536 controller pulses. The pair-only clock alias is tested against a second hand.",
+      "scope": "The common exposure, private collar, flags and controlled interaction are specified apparatus. The fresh simulated records preserve their source preparation. Physical clock and stress calibration are separate measurements.",
+      "instructions": "Open the replay, pause with the playback button, use Next stage or End to inspect all 14 stages, and select Export instrument record. That JSON is the same receipt used to construct the displayed stages.",
+      "verification": "Live browser replay and download checked on 2026-12-08. Default logical export SHA-256: 31c37daf44fa8c0b2807290419c75177b7fb9c56145a93e391430fb574560bd5; 526,979 bytes, matching the immutable archived deployment export.",
+      "command": "node tools/verify-work-bay-player.mjs\nnode tools/verify-unified-instrument.mjs",
+      "links": [
+        {
+          "label": "Open the unified instrument",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=work-bay",
+          "browser_checked": true
+        },
+        {
+          "label": "Player calculation",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/work-bay-experiment.js",
+          "path": "docs/LSS/work-bay-experiment.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "c8969b7254e5b01155c9c3f98725e142e82b9a5d"
+        },
+        {
+          "label": "Common runtime",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/work-bay-runtime.js",
+          "path": "docs/LSS/work-bay-runtime.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "70646ff03d42610beb64bcdc751bd0361c6e6b05"
+        },
+        {
+          "label": "Player verifier",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/tools/verify-work-bay-player.mjs",
+          "path": "tools/verify-work-bay-player.mjs",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "2ea77684e4f629a8c2c80581cefb43ae564b33a8"
+        },
+        {
+          "label": "Archived deployment receipt",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/science/unified_instrument/deployment/receipt.json",
+          "path": "science/unified_instrument/deployment/receipt.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "817795484fb4a5d55c3a4d528a8cc7bc26e2f7b7"
+        },
+        {
+          "label": "Complete archived export",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/science/unified_instrument/deployment/live-export.json.gz",
+          "path": "science/unified_instrument/deployment/live-export.json.gz",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "6cb1f7c187634680c013414f4a4b2ce9fac71e74"
+        },
+        {
+          "label": "Source and evidence manifest",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/science/unified_instrument/EVIDENCE_MANIFEST.json",
+          "path": "science/unified_instrument/EVIDENCE_MANIFEST.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "af37621b3aeb9492918f0c42a10f61c3bfd8f214"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "Complete Level 4 cohorts",
+      "kind": "Executable headless instrument",
+      "summary": "The same instrument has a batch and session interface for complete Level 4 birth cohorts.",
+      "what": "The retained study covers 218 births and 436 endpoints, with complete cohort receipts, settlement and parity checks. The player’s archived camera remains Level 2; the complete Level 4 batch is a separate headless run.",
+      "scope": "These are fresh coherent apparatus calculations on prepared births. The published cohort receipt identifies settings, reference handling and source checks.",
+      "instructions": "Read the manifest, run the batch command from the pinned checkout, and retain the complete output for each cohort. Use E01 for the interactive Level 2 instrument.",
+      "command": "node tools/work-bay-batch.mjs --input examples/level4-work-bay-batch.json",
+      "links": [
+        {
+          "label": "Interactive Level 2 version",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=work-bay",
+          "browser_checked": true
+        },
+        {
+          "label": "Study and commands",
+          "kind": "guide",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/science/level4_instrument/REPORT.md",
+          "path": "science/level4_instrument/REPORT.md",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "7183f3f676aa3b11c11b5854f7645ecda2ebc488"
+        },
+        {
+          "label": "Level 4 manifest",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/science/level4_instrument/MANIFEST.json",
+          "path": "science/level4_instrument/MANIFEST.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "1868d4a174983ac7695cb66ea6409d2a8f0f865c"
+        },
+        {
+          "label": "All cohort receipts",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/science/level4_instrument/cohorts.jsonl.gz",
+          "path": "science/level4_instrument/cohorts.jsonl.gz",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "8e821c222df51da7baa04525f4fb32341363570d"
+        },
+        {
+          "label": "Reproduction receipt",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/science/level4_instrument/replay-verification.json",
+          "path": "science/level4_instrument/replay-verification.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "34ff4bbdee9a42c8deb54a0e63703b548613fa06"
+        },
+        {
+          "label": "Batch runner",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/tools/work-bay-batch.mjs",
+          "path": "tools/work-bay-batch.mjs",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "9a51b438edac4457c559a545717b5bcdd9763609"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "Agreed causal records",
+      "kind": "Executable player",
+      "summary": "Grow local observer histories, compare two readers and join the histories of a complete sphere.",
+      "what": "The consensus replay displays each observer’s own record versions and the records held in common. Its Level 2 sphere chart agrees on 28,512,433 of 30,823,026 pairs (92.5%); its final panel reports the disagreements and the alternative chart.",
+      "scope": "This is an approximate chart reconstruction of this Level 2 dataset. A version counts one observer’s records. Chart time, chart distance and chart direction count are not physical clock, range or dimension measurements.",
+      "instructions": "Open a causal replay and use the timeline, arrow keys, Home or End. Select a record to inspect its causal past and future. The record icon opens the method.",
+      "verification": "The consensus replay was run to its final chart comparison in the live browser on 2026-12-08.",
+      "command": "node tools/causal-set.mjs canonical --level 2\nnode tools/consensus.mjs --levels 1-3",
+      "links": [
+        {
+          "label": "Open complete-sphere consensus",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?setup=causal-consensus",
+          "browser_checked": true
+        },
+        {
+          "label": "Grow observer 0’s records",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?setup=causal-growth",
+          "browser_checked": false
+        },
+        {
+          "label": "Compare credited reports and consultations",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?setup=causal-readings",
+          "browser_checked": false
+        },
+        {
+          "label": "Player causal reader",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/player-causal.js",
+          "path": "docs/LSS/player-causal.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "fb861d607ebbfc5ab586187175c224b57e075517"
+        },
+        {
+          "label": "Finite causal-order engine",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/causal-set.js",
+          "path": "docs/LSS/causal-set.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "168ccb85bd5d4a1e5e01c8a0a13f88fe099a6590"
+        },
+        {
+          "label": "Consensus and chart comparison",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/consensus-sphere.js",
+          "path": "docs/LSS/consensus-sphere.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "7be6c2980bb76762be5f551db73a241e4c43a126"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "Exact saved finite charts",
+      "kind": "Executable player with retained inputs",
+      "summary": "Saved flat-chart coordinates are checked against every causal pair before the player draws them.",
+      "what": "The available examples include 19, 58, 78 and 98 records. The 58-record example has three spatial chart coordinates; the 98-record consultation example uses five. Failed lower-dimensional searches are reported as search outcomes.",
+      "scope": "Exact agreement for a supplied finite chart does not determine physical spatial dimension, an event-volume law or a continuum limit.",
+      "instructions": "Open the 58-record replay or the two-chart comparison. The final stage states the freshly checked all-pairs agreement. Download the exact input to reproduce the check.",
+      "command": "node tools/verify-causal-tools.mjs",
+      "links": [
+        {
+          "label": "Open the 58-record chart",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?setup=causal-flat-chart-58",
+          "browser_checked": false
+        },
+        {
+          "label": "Compare two charts of one order",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?setup=causal-charts",
+          "browser_checked": false
+        },
+        {
+          "label": "Exact 58-record chart input",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/data/causal/chart-credited-7.json",
+          "path": "docs/LSS/data/causal/chart-credited-7.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "7a68b6311ebff7031f929c32086d31e5d80c0591"
+        },
+        {
+          "label": "Exact 98-record chart input",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/data/causal/chart-consultations-9.json",
+          "path": "docs/LSS/data/causal/chart-consultations-9.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "63d58749275c5575f44dfddc0f5ebeb7a7d266d7"
+        },
+        {
+          "label": "All-pairs validation in the player",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/player-causal.js",
+          "path": "docs/LSS/player-causal.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "fb861d607ebbfc5ab586187175c224b57e075517"
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "Field signals, ranges and clock controls",
+      "kind": "Executable player",
+      "summary": "Finite field pulses and commissioned observer comparisons are available as distinct, named replays.",
+      "what": "Row 29 follows a transverse pulse at several receivers. Row 21 compares front readings and finite causal descriptions. Rows 26–28 combine named source, clock, range and catalogue comparisons with their control arms.",
+      "scope": "Each stage states its preparation and supplied settings. A face step and a field budget require separate physical time and energy calibration. These camera replays do not reproduce the separate unreleased whole-sphere instruments listed in E08.",
+      "instructions": "Choose a row, move through its stages and open Instrument, assumptions and data or the record icon. Keep the named cut, preparation and clock with any comparison.",
+      "command": "node tools/verify-openwave-replays.mjs",
+      "links": [
+        {
+          "label": "Row 29 · transverse field pulse",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=row-29",
+          "browser_checked": false
+        },
+        {
+          "label": "Row 21 · front and causal comparisons",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=row-21",
+          "browser_checked": false
+        },
+        {
+          "label": "Row 26 · source and range",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=row-26",
+          "browser_checked": false
+        },
+        {
+          "label": "Row 27 · clocks and local metric",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=row-27",
+          "browser_checked": false
+        },
+        {
+          "label": "Row 28 · catalogues and echoes",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=row-28",
+          "browser_checked": false
+        },
+        {
+          "label": "Executable row calculations",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/openwave-replays.js",
+          "path": "docs/LSS/openwave-replays.js",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "d1e2395db408eac3e6081d11867ae7a64728c5a3"
+        },
+        {
+          "label": "Replay verifier",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/tools/verify-openwave-replays.mjs",
+          "path": "tools/verify-openwave-replays.mjs",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "5381fe526f83b9754edc359e29a3904f27aa9b0b"
+        },
+        {
+          "label": "Preparation, controls and exports",
+          "kind": "guide",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/FEATURES.md",
+          "path": "FEATURES.md",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "087df2d40f54fdd124abe131639dc20925a8294f"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "The designed twelve-current service",
+      "kind": "Exact finite construction and source receipts",
+      "summary": "The declared common port law Hₚ = Pₚ − Qₚ supplies the finite response algebra and the proper cell action on the same five-level code.",
+      "what": "The source receipt gives 12 independent generators, 66 closed brackets, derived rank 11 and common sum diag(4,4,4,−6,−6). Native two-pulse words generate 60 proper port maps and 120 signed lifts. The represented connected matrix group is S(U(3)×U(2)), with the order-six kernel of the standard product cover.",
+      "scope": "These properties are consequences of this specified service, not additional open cell-level forcing assumptions. Wider accepted overlap histories and a physical line/flux spectrum have their own tests. Exact algebraic rank and the statistical rank resolved by a finite detector sample are different measurements.",
+      "instructions": "Read the rule, the exact current receipt and the calibration reconstruction together. The current player has no dedicated complete twelve-current forcing panel at this base revision; these links provide the executable source and retained evidence. E12 supplies an independent interactive calculation and exact downloadable checker of this finite construction.",
+      "links": [
+        {
+          "label": "Specified common port rule",
+          "kind": "guide",
+          "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4/model/candidate_laws/reciprocal_seam/SPEC.md",
+          "path": "model/candidate_laws/reciprocal_seam/SPEC.md",
+          "repository": "FloatingPragma/observer-patch-holography",
+          "commit": "85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4",
+          "git_blob_sha": "e7a13361270bda1be257eb06afdef27605e03688"
+        },
+        {
+          "label": "Rank, brackets and all chart words",
+          "kind": "receipt",
+          "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4/model/candidate_laws/reciprocal_seam/coupled/gauge/atomic-rechart.json",
+          "path": "model/candidate_laws/reciprocal_seam/coupled/gauge/atomic-rechart.json",
+          "repository": "FloatingPragma/observer-patch-holography",
+          "commit": "85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4",
+          "git_blob_sha": "b16f6727088ea534e6020227209da4602d134a9b"
+        },
+        {
+          "label": "Service and detector table compiler",
+          "kind": "source",
+          "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4/model/candidate_laws/reciprocal_seam/coupled/make_tables.py",
+          "path": "model/candidate_laws/reciprocal_seam/coupled/make_tables.py",
+          "repository": "FloatingPragma/observer-patch-holography",
+          "commit": "85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4",
+          "git_blob_sha": "d15837769080790bddbadf0a5c9ba9bf84c1dd9a"
+        },
+        {
+          "label": "Independent exact response reconstruction",
+          "kind": "source",
+          "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4/model/candidate_laws/reciprocal_seam/coupled/joint_structure.py",
+          "path": "model/candidate_laws/reciprocal_seam/coupled/joint_structure.py",
+          "repository": "FloatingPragma/observer-patch-holography",
+          "commit": "85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4",
+          "git_blob_sha": "2203498a18e1b38e99deffcb73ab80824b89d224"
+        },
+        {
+          "label": "Electric detector calibration and sampling scope",
+          "kind": "guide",
+          "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4/model/candidate_laws/reciprocal_seam/coupled/ELECTRIC_READERS.md",
+          "path": "model/candidate_laws/reciprocal_seam/coupled/ELECTRIC_READERS.md",
+          "repository": "FloatingPragma/observer-patch-holography",
+          "commit": "85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4",
+          "git_blob_sha": "6c640990ac0a8a4f02518b61565f5983708a3e4a"
+        },
+        {
+          "label": "Sampled detector rank certificate",
+          "kind": "receipt",
+          "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4/model/candidate_laws/reciprocal_seam/coupled/joint-detector.json",
+          "path": "model/candidate_laws/reciprocal_seam/coupled/joint-detector.json",
+          "repository": "FloatingPragma/observer-patch-holography",
+          "commit": "85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4",
+          "git_blob_sha": "1cfcf604c51de37dbdd3b42ac90d5ae4d4735566"
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "Standard Model candidate register",
+      "kind": "Reported candidate evidence",
+      "summary": "The table records experimental leads and links their preparations, controls and reproducible comparisons.",
+      "what": "At radius 7,904 the negative charged-lepton, neutral weak, anti-down charge and photon-compatible field leads each score 2/5 under the published rubric. Up-, down- and anti-up-type regional charges score 1/5. The other named elementary leads score 0/5, with baryon comparisons unscored.",
+      "scope": "The points count five covered questions and have no probability interpretation. At this revision no candidate earns the spin/field-representation point or the species-discrimination point. Particle names remain candidate assignments.",
+      "instructions": "Open a family row, keep the selected run and read the closest alternatives and required next comparison. The table and family descriptions are reported evidence; their linked player experiments perform fresh replays.",
+      "verification": "The live Standard Model table and photon family entry were inspected on 2026-12-08.",
+      "links": [
+        {
+          "label": "Open the candidate register",
+          "kind": "reported-page",
+          "url": "https://ldc.floatingpragma.ai/standard-model.html",
+          "browser_checked": true
+        },
+        {
+          "label": "Photon and boson evidence",
+          "kind": "reported-page",
+          "url": "https://ldc.floatingpragma.ai/particles-bosons.html#photon",
+          "browser_checked": true
+        },
+        {
+          "label": "Five-question scoring protocol",
+          "kind": "guide",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/science/electric_catalogue/RANKING.md",
+          "path": "science/electric_catalogue/RANKING.md",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "01342f31bb4a331e16f721eed2f6b466791b45de"
+        },
+        {
+          "label": "Scores and sensitivity runs",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/LSS/data/excitations/level202-r7904-lead-ranking.json",
+          "path": "docs/LSS/data/excitations/level202-r7904-lead-ranking.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "faec40a96ecb9433cda793aebc9aa39eb3f23363"
+        },
+        {
+          "label": "Candidate mappings",
+          "kind": "receipt",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/99e95f015a4f9751683e4ab60bfeb6d01fac87b4/docs/data/top-candidates.json",
+          "path": "docs/data/top-candidates.json",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+          "git_blob_sha": "e7ac7088595292782e62d7b17eecca86829236e5"
+        },
+        {
+          "label": "Prepared fractional-charge comparison",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=row-12",
+          "browser_checked": false
+        },
+        {
+          "label": "Charged and neutral group comparison",
+          "kind": "player",
+          "url": "https://ldc.floatingpragma.ai/?experiment=row-14",
+          "browser_checked": false
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "Whole-sphere release availability",
+      "kind": "Not available at the pinned release",
+      "summary": "Five separately described instruments are not included in the public LDC source snapshot pinned by this catalogue.",
+      "what": "The bay census, sphere field, sphere light, sphere vacuum and pair-field producer/verifier/result packages have no released files at the specified paths in the complete 2,446-entry tree of base revision 99e95f0.",
+      "scope": "This is a source-availability finding. It does not refute reported numerical values. Existing player replays and independent finite checks must not be presented as reproduction of those missing packages.",
+      "instructions": "A reproducible release needs each producer, its fixed inputs, verifier, full result record and a source commit. Until then, use the live evidence and independent checks on their stated domains.",
+      "links": [
+        {
+          "label": "Pinned complete source tree",
+          "kind": "source-tree",
+          "url": "https://github.com/muellerberndt/large-defect-collider/tree/99e95f015a4f9751683e4ab60bfeb6d01fac87b4"
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "title": "Quantum readers and conditional phases",
+      "kind": "Independent executable check",
+      "summary": "A standalone two-mode Fock calculation tests the phase and quadrature reader, vacuum-normalized overlap and conditional pair phases.",
+      "what": "The checker evolves the kick and drift as direct finite matrices at 32 and 48 Fock levels per mode. It compares single-, two- and three-pair results and an intervening exchange with the closed formulas. A deliberately wrong vacuum metric produces a nonzero discrepancy.",
+      "scope": "This is an independent finite control of the declared quantum apparatus. It is not a native acquisition or a rerun of the unreleased whole-sphere pair-field package.",
+      "instructions": "Download the checker and result. Install NumPy and SciPy, then run the command. The checker prints its calculation; --write also refreshes the neighbouring result file.",
+      "command": "python3 quantum_reader_check.py",
+      "links": [
+        {
+          "label": "Download the standalone checker",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/quantum_reader_check.py",
+          "path": "docs/data/evidence/checks/quantum_reader_check.py",
+          "revision": "this-release",
+          "sha256": "2f0cd220b5852a14de3ee69eb65045bdacb5178ed0b21ec531351d9de19f0368",
+          "bytes": 9993
+        },
+        {
+          "label": "Download the retained calculation",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/quantum_reader_checks.json",
+          "path": "docs/data/evidence/checks/quantum_reader_checks.json",
+          "revision": "this-release",
+          "sha256": "f2f976857df42a6597f1f11dea1759a25a6f6561a71c03f9b10d482ee04ceb9a",
+          "bytes": 4733
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "title": "Regular field refinement",
+      "kind": "Independent executable check",
+      "summary": "A standalone regular icosahedral mesh construction checks the local finite-element identity, stable field step and finite low-mode comparisons.",
+      "what": "The mesh is constructed from coordinates and refined directly. No simulator import or archived eigenvalue enters the calculation. Exact local symbolic identities and numerical mode comparisons are reported separately.",
+      "scope": "This supports the regular polyhedral-screen field construction. Registered random-medium homogenization and a physical three-dimensional bulk limit require their own arguments and measurements.",
+      "instructions": "Download the checker and result. Install NumPy, SciPy and SymPy. Run the default four levels or specify --max-level 1 through 6; use --output to retain a new result.",
+      "command": "python3 field_refinement_check.py --max-level 4",
+      "links": [
+        {
+          "label": "Download the standalone checker",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/field_refinement_check.py",
+          "path": "docs/data/evidence/checks/field_refinement_check.py",
+          "revision": "this-release",
+          "sha256": "20956e15247544d5df2b43b7f6bd5fc9719cfe625a3eacd170455b1cf570889f",
+          "bytes": 8213
+        },
+        {
+          "label": "Download the retained calculation",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/field_refinement_checks.json",
+          "path": "docs/data/evidence/checks/field_refinement_checks.json",
+          "revision": "this-release",
+          "sha256": "22d3aadcdf1f8018d5bc2b2063b72d7124c1d19485e6d411262b4690fa4d52a8",
+          "bytes": 3547
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "title": "Finite causal grading and margins",
+      "kind": "Independent exact executable check",
+      "summary": "A standalone exhaustive check tests the combinatorial grading and strict causal margins used in finite Lorentzian realization constructions.",
+      "what": "All 1,024 directed graphs in one five-vertex topological order are checked, covering all five-element partial orders up to relabelling. The check includes auxiliary-bottom construction, subdivision of rank-skipping covers and a negative control showing why subdivision is needed.",
+      "scope": "This exact rational calculation verifies finite graph distances and margins. It is not a smooth geodesic solver, a count-volume calibration or a physical dimension measurement.",
+      "instructions": "Download the Python checker and run it using the standard library. It prints the result and writes the neighbouring JSON receipt.",
+      "command": "python3 curved_realization_check.py",
+      "links": [
+        {
+          "label": "Download the standalone checker",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/curved_realization_check.py",
+          "path": "docs/data/evidence/checks/curved_realization_check.py",
+          "revision": "this-release",
+          "sha256": "987bdd0c9fbca6684d785115a35254971414fb4f8476ab1c40a53793b92febb5",
+          "bytes": 5967
+        },
+        {
+          "label": "Download the retained calculation",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/curved_realization_check.json",
+          "path": "docs/data/evidence/checks/curved_realization_check.json",
+          "revision": "this-release",
+          "sha256": "876e1ab47442776412f2360caf2f90f03f37cad69133b809954721d280dc3505",
+          "bytes": 699
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "title": "Calculate the common-current algebra here",
+      "kind": "Independent browser and exact Python checks",
+      "summary": "Reconstruct the twelve port matrices from two Galois-conjugate icosahedral frames and test their algebra in this page.",
+      "what": "The browser computes the original response rank, all 66 brackets, 60 proper port maps and all 720 covariance comparisons using words in the same port pulses. It also counts the order-six product-cover kernel and the two complementary 15-state anomaly-free chiral packets within the declared exterior menu.",
+      "scope": "The browser uses double precision with a stated tolerance. The downloadable Python checker repeats the matrix construction exactly over Q(ζ₆₀). Both concern the specified finite operation menu. They do not identify particle species, spacetime chirality or a continuum gauge field.",
+      "instructions": "Run the current algebra check, inspect its residuals and export the new JSON. Run the same-frame control to see why two different port triplets matter: the original derivative rank drops to nine although adjoining commutators restores a twelve-dimensional algebra.",
+      "command": "python3 gauge_route_check.py --output gauge_route_checks.json",
+      "links": [
+        {
+          "label": "Download the exact Python checker",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/gauge_route_check.py",
+          "path": "docs/data/evidence/checks/gauge_route_check.py",
+          "revision": "this-release",
+          "sha256": "496a5b3c28d1f349a6371fe114460ac233a0e7872c38ab51ff60960c24340f70",
+          "bytes": 12595
+        },
+        {
+          "label": "Download the exact arithmetic receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/gauge_route_checks.json",
+          "path": "docs/data/evidence/checks/gauge_route_checks.json",
+          "revision": "this-release",
+          "sha256": "41fce57c835de63e515948044f9bf99ff785854fa55a2bb58eb01b3fe5632b57",
+          "bytes": 5391
+        },
+        {
+          "label": "Read the browser calculation source",
+          "kind": "independent-check",
+          "url": "LSS/evidence-gauge.js",
+          "path": "docs/LSS/evidence-gauge.js",
+          "revision": "this-release",
+          "sha256": "09d1b474dedbcc9f10ccdd8318aaa0114b88e5847f0d5a73a6621ed9f15616dc",
+          "bytes": 13815
+        },
+        {
+          "label": "Declared source service and chart evidence",
+          "kind": "catalogue",
+          "url": "#E06"
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "title": "Replay the 978-event local-history certificate",
+      "kind": "Archived observer exports and independent browser check",
+      "summary": "Reconstruct one agreed finite order from eighty local observer pasts, then test every event pair and the strict margins of the graph realization construction.",
+      "what": "The complete Level 1 consultation history has 978 events and 3,249 direct edges. The calculation checks all 477,753 unordered pairs: 159,908 comparable and 317,845 incomparable. The browser reads a SHA-256-bound graph derived from the local union. The Python checker independently rebuilds that union from all eighty original local exports before consulting the canonical comparison ledger.",
+      "scope": "This checks finite graph hypotheses. The smooth metric existence conclusion uses a separate analytic construction. Neither checker supplies smooth geodesics, physical event coordinates, spacelike detector exclusions, a count-volume law or a measured spatial dimension. An observer version counts that observer’s records; it is not a shared physical clock.",
+      "instructions": "Run the all-pairs check below and export its calculation. To verify the local union itself, download the Python checker, receipt and 81-file ZIP into one directory and run the command. The file manifest preserves every original export hash, the historical source commit and the outer hash of the original 87-file archive.",
+      "verification": "Original JavaScript exports: LDC commit 1b9758b644a0da8408e3016a0f63827647534f6b, Node v24.22.3, release 20261203-electric-seams-v1, seed 2026120113. No Rust/WASM binary was rebuilt during that export execution; its kernel digest is inherited metadata.",
+      "command": "python3 causal_embedding_check.py --archive observer_histories_l1.zip",
+      "links": [
+        {
+          "label": "Download all eighty local histories and comparison ledger",
+          "kind": "retained-native-export",
+          "url": "data/evidence/checks/observer_histories_l1.zip",
+          "path": "docs/data/evidence/checks/observer_histories_l1.zip",
+          "revision": "this-release",
+          "sha256": "bd82a02e119900fe975f37dd6a526b4ae007d0bde5979fca04a61d9366fa8dea",
+          "bytes": 486886
+        },
+        {
+          "label": "Download export byte hashes and provenance",
+          "kind": "receipt",
+          "url": "data/evidence/checks/observer_histories_l1_manifest.json",
+          "path": "docs/data/evidence/checks/observer_histories_l1_manifest.json",
+          "revision": "this-release",
+          "sha256": "a485e94a2acbe969a8be18e1b83724ac2d877b86d089c20944e8718ad4875ab4",
+          "bytes": 14780
+        },
+        {
+          "label": "Download the exact Python checker",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/causal_embedding_check.py",
+          "path": "docs/data/evidence/checks/causal_embedding_check.py",
+          "revision": "this-release",
+          "sha256": "3f0e4ae3cc78291a8f7c69a5bbf2ce89537fbfe70a5d511d5ad0525a48493a7c",
+          "bytes": 7576
+        },
+        {
+          "label": "Download the exact all-pairs receipt",
+          "kind": "independent-check",
+          "url": "data/evidence/checks/causal_embedding_checks.json",
+          "path": "docs/data/evidence/checks/causal_embedding_checks.json",
+          "revision": "this-release",
+          "sha256": "26ffab2734ebf8ca03b90330b86bf2f6849d20755691b77de9ae714e19d2a45d",
+          "bytes": 1683
+        },
+        {
+          "label": "Download the browser graph",
+          "kind": "retained-derived-input",
+          "url": "data/evidence/checks/observer_graph_l1.json",
+          "path": "docs/data/evidence/checks/observer_graph_l1.json",
+          "revision": "this-release",
+          "sha256": "6f1b7c9830328681febb7a0ab1ff192f1bd7f6062d4f8f3de600058a429c7f9f",
+          "bytes": 38925
+        },
+        {
+          "label": "Read the browser all-pairs calculation",
+          "kind": "independent-check",
+          "url": "LSS/evidence-causal.js",
+          "path": "docs/LSS/evidence-causal.js",
+          "revision": "this-release",
+          "sha256": "f613dbf27a601ab751dea93d7de68bb07ecc0a9278de0cecb4fa48c83b86ca09",
+          "bytes": 8085
+        },
+        {
+          "label": "Historical native export reader",
+          "kind": "source",
+          "url": "https://github.com/muellerberndt/large-defect-collider/blob/1b9758b644a0da8408e3016a0f63827647534f6b/tools/causal-set.mjs",
+          "path": "tools/causal-set.mjs",
+          "repository": "muellerberndt/large-defect-collider",
+          "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+          "git_blob_sha": "25e21020fab004d52b60fbcf0df7a1224813913d"
+        }
+      ]
+    }
+  ],
+  "local_downloads": {
+    "docs/data/evidence/checks/quantum_reader_check.py": {
+      "sha256": "2f0cd220b5852a14de3ee69eb65045bdacb5178ed0b21ec531351d9de19f0368",
+      "bytes": 9993
+    },
+    "docs/data/evidence/checks/quantum_reader_checks.json": {
+      "sha256": "f2f976857df42a6597f1f11dea1759a25a6f6561a71c03f9b10d482ee04ceb9a",
+      "bytes": 4733
+    },
+    "docs/data/evidence/checks/field_refinement_check.py": {
+      "sha256": "20956e15247544d5df2b43b7f6bd5fc9719cfe625a3eacd170455b1cf570889f",
+      "bytes": 8213
+    },
+    "docs/data/evidence/checks/field_refinement_checks.json": {
+      "sha256": "22d3aadcdf1f8018d5bc2b2063b72d7124c1d19485e6d411262b4690fa4d52a8",
+      "bytes": 3547
+    },
+    "docs/data/evidence/checks/curved_realization_check.py": {
+      "sha256": "987bdd0c9fbca6684d785115a35254971414fb4f8476ab1c40a53793b92febb5",
+      "bytes": 5967
+    },
+    "docs/data/evidence/checks/curved_realization_check.json": {
+      "sha256": "876e1ab47442776412f2360caf2f90f03f37cad69133b809954721d280dc3505",
+      "bytes": 699
+    },
+    "docs/data/evidence/checks/gauge_route_check.py": {
+      "sha256": "496a5b3c28d1f349a6371fe114460ac233a0e7872c38ab51ff60960c24340f70",
+      "bytes": 12595
+    },
+    "docs/data/evidence/checks/gauge_route_checks.json": {
+      "sha256": "41fce57c835de63e515948044f9bf99ff785854fa55a2bb58eb01b3fe5632b57",
+      "bytes": 5391
+    },
+    "docs/LSS/evidence-gauge.js": {
+      "sha256": "09d1b474dedbcc9f10ccdd8318aaa0114b88e5847f0d5a73a6621ed9f15616dc",
+      "bytes": 13815
+    },
+    "docs/data/evidence/checks/observer_histories_l1.zip": {
+      "sha256": "bd82a02e119900fe975f37dd6a526b4ae007d0bde5979fca04a61d9366fa8dea",
+      "bytes": 486886
+    },
+    "docs/data/evidence/checks/observer_histories_l1_manifest.json": {
+      "sha256": "a485e94a2acbe969a8be18e1b83724ac2d877b86d089c20944e8718ad4875ab4",
+      "bytes": 14780
+    },
+    "docs/data/evidence/checks/causal_embedding_check.py": {
+      "sha256": "3f0e4ae3cc78291a8f7c69a5bbf2ce89537fbfe70a5d511d5ad0525a48493a7c",
+      "bytes": 7576
+    },
+    "docs/data/evidence/checks/causal_embedding_checks.json": {
+      "sha256": "26ffab2734ebf8ca03b90330b86bf2f6849d20755691b77de9ae714e19d2a45d",
+      "bytes": 1683
+    },
+    "docs/data/evidence/checks/observer_graph_l1.json": {
+      "sha256": "6f1b7c9830328681febb7a0ab1ff192f1bd7f6062d4f8f3de600058a429c7f9f",
+      "bytes": 38925
+    },
+    "docs/LSS/evidence-causal.js": {
+      "sha256": "f613dbf27a601ab751dea93d7de68bb07ecc0a9278de0cecb4fa48c83b86ca09",
+      "bytes": 8085
+    }
+  },
+  "baseline_deployment_observed": {
+    "run": 47827739660,
+    "url": "https://github.com/muellerberndt/large-defect-collider/actions/runs/47827739660",
+    "source_directory": "docs",
+    "source_commit": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+    "status": "success",
+    "role": "Successful baseline deployment observed before this catalogue; not the publication revision of the catalogue or its new checks."
+  }
+}

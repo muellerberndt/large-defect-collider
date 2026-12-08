@@ -93,8 +93,10 @@ for(const [label,script] of [
   ['Source conversion with localized signal contacts','verify-localized-paths'],
   ['Optical triangle and source-preserving return controls','verify-source-optical-triangle'],
   ['Source-dependent fronts and two assigned first light rays','verify-source-front'],
+  ['Evidence catalogue, finite gauge calculator and all-pairs history certificate','verify-evidence-catalogue'],
   ['local links of the pages and the documentation','verify-links'],
 ])node(label,'tools/'+script+'.mjs');
+run('Local-history export hashes, independent union and exact graph margins',python,['tools/verify-causal-evidence.py']);
 node('OpenWave continuation: native endpoints and complete held-out record laws',
   'science/unified_instrument/openwave_followon/continuation_discriminator.mjs','--verify');
 run('OpenWave continuation: independent exact algebra and every retained branch',python,
@@ -137,3 +139,4 @@ if(v.browser||v.all)run('browser: every page, every replay and the earlier links
 const failed=results.filter(s=>s==='FAILED').length,skipped=results.filter(s=>s==='skipped').length;
 console.log('\n'+results.filter(s=>s==='ok').length+' passed, '+failed+' failed, '+skipped+' skipped.');
 process.exit(failed?1:0);
+

@@ -100,6 +100,33 @@ with sync_playwright() as p:
             assert [e["id"] for e in partial if e.get("error")] == ["row-30"]
             assert all(bool(e["frames"]) != bool(e.get("error")) for e in partial)
             assert "1 replay unavailable" in page.locator("#count").inner_text()
+        if path.name == "evidence.html":
+            def export_evidence(button):
+                with page.expect_download() as download:
+                    page.locator(button).click()
+                return json.loads(pathlib.Path(download.value.path()).read_text())
+
+            page.locator("#gauge-run").click()
+            gauge = export_evidence("#gauge-export")
+            assert gauge["status"] == "PASS"
+            assert gauge["current"]["linear_rank"] == 12
+            assert gauge["current"]["commutator_rank"] == 11
+            assert gauge["inner_action"]["covariance_identities"] == 720
+            assert max(gauge["residuals"].values()) < gauge["tolerance"]
+            page.locator("#gauge-control").click()
+            control = export_evidence("#gauge-export")
+            assert control["status"] == "CONTROL REJECTED AS EXPECTED"
+            assert control["current"]["linear_rank"] == 9
+            page.locator("#causal-run").click()
+            page.locator("#causal-export:not([disabled])").wait_for(timeout=30000)
+            causal = export_evidence("#causal-export")
+            assert causal["status"] == "PASS"
+            assert causal["level_1"]["unordered_pairs_checked"] == 477753
+            assert causal["level_1"]["ordered_pairs"] == 159908
+            assert causal["level_1"]["incomparable_pairs_of_witness_order"] == 317845
+            assert causal["level_1"]["ultrastatic_ancestor_margin_lower_bound"] == "1/26"
+            assert causal["level_1"]["incomparable_margin_strict_lower_bound"] == "67/52"
+            assert len(causal["graph_sha256"]) == 64
         checked += 1
         failures += [f"{path.name}: {x}" for x in problems]
         page.close()
@@ -233,3 +260,4 @@ server.shutdown()
 for line in failures: print("FAIL " + line)
 print(f"Checked {checked} pages, replays and links in a headless browser: {len(failures)} problems.")
 sys.exit(1 if failures else 0)
+

@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "scope": "Order-faithful realization in a full smooth globally hyperbolic curved 3+1 spacetime, and restricted flat/Schwarzschild domains; no native count-volume faithfulness",
+  "source_archive_sha256": "bd82a02e119900fe975f37dd6a526b4ae007d0bde5979fca04a61d9366fa8dea",
+  "local_exports_used": 80,
+  "canonical_consulted_after_local_union": true,
+  "level_1": {
+    "events": 978,
+    "direct_edges": 3249,
+    "rank_span": 13,
+    "unordered_pairs_checked": 477753,
+    "ordered_pairs": 159908,
+    "incomparable_pairs_of_witness_order": 317845,
+    "coordinate_rank_multiplier": "27/26",
+    "schwarzschild_optical_index_upper_bound": "53/52",
+    "ancestor_margin_lower_bound": "1/52",
+    "ultrastatic_ancestor_margin_lower_bound": "1/26",
+    "incomparable_margin_strict_lower_bound": "67/52",
+    "ordering_fraction_exact": "159908/477753"
+  },
+  "diamond_control": {
+    "events": 4,
+    "direct_edges": 4,
+    "rank_span": 2,
+    "unordered_pairs_checked": 6,
+    "ordered_pairs": 5,
+    "incomparable_pairs_of_witness_order": 1,
+    "coordinate_rank_multiplier": "5/4",
+    "schwarzschild_optical_index_upper_bound": "9/8",
+    "ancestor_margin_lower_bound": "1/8",
+    "ultrastatic_ancestor_margin_lower_bound": "1/4",
+    "incomparable_margin_strict_lower_bound": "7/4",
+    "ordering_fraction_exact": "5/6"
+  },
+  "rejected_controls": [
+    "rank_skip",
+    "cycle",
+    "disconnected"
+  ],
+  "native_physical_coordinates_constructed": false,
+  "event_count_to_proper_volume_established": false,
+  "physical_spacelike_certificates_supplied": 0,
+  "physical_dimension_selected": false,
+  "metric_response_to_native_matter_established": false
+}

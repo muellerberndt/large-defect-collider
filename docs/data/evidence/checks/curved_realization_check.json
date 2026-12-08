@@ -1,0 +1,17 @@
+{
+  "distinct_order_relations": 357,
+  "maximum_auxiliary_graph_vertices": 8,
+  "minimum_spacelike_margin_using_quarter_unit_lower_bound": "11/8",
+  "minimum_timelike_margin_using_graph_upper_bound": "1/10",
+  "original_pair_checks": 10240,
+  "scope": "exact combinatorial margin checks conditional on the analytically proved smooth distance approximation; no numerical geodesics or volume-density claim",
+  "smooth_metric_parameter_k": "existence proved analytically; not numerically evaluated here",
+  "status": "pass",
+  "subdivision_control": {
+    "incomparable": true,
+    "rank_gap": 3,
+    "subdivided_distance": 5,
+    "unsubdivided_distance": 2
+  },
+  "topologically_ordered_dags": 1024
+}

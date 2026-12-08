@@ -1,0 +1,114 @@
+{
+  "exact": {
+    "integrated_local_mass_identity": true,
+    "integrated_local_stiffness_identity": true,
+    "one_mode_bracket_invariance": true,
+    "one_mode_quadratic_invariance": true,
+    "one_mode_vacuum_invariance": true,
+    "projected_face_bracket_respects_constraints_and_incidence": true,
+    "vacuum_uncertainty_determinant": "kappa^2/4"
+  },
+  "pass": true,
+  "purpose": "Independent regular field refinement audit",
+  "regular_charts": [
+    {
+      "area_scale": 3.303174524568965,
+      "eigenvalue_transform_max_abs_error": 5.329070518200751e-15,
+      "exact_global_mass_identity": true,
+      "exact_global_stiffness_identity": true,
+      "field_faces": 12,
+      "level": 0,
+      "owners": 20,
+      "positive_continuum_scaled_eigenvalues": [
+        2.2111456180001663,
+        2.211145618000167,
+        2.2111456180001685,
+        4.799999999999997,
+        4.799999999999998,
+        4.799999999999999,
+        4.8
+      ],
+      "spectral_radius_ticks": 2.2928509621874076
+    },
+    {
+      "area_scale": 2.745056979021382,
+      "eigenvalue_transform_max_abs_error": 1.9984014443252818e-14,
+      "exact_global_mass_identity": true,
+      "exact_global_stiffness_identity": true,
+      "field_faces": 42,
+      "level": 1,
+      "matches_printed_R3_area_and_radius": true,
+      "owners": 80,
+      "positive_continuum_scaled_eigenvalues": [
+        2.7205948697118494,
+        2.7205948697118525,
+        2.720594869711853,
+        7.4433980043478165,
+        7.443398004347834,
+        7.443398004347838,
+        7.443398004347844
+      ],
+      "spectral_radius_ticks": 4.180379826188803
+    },
+    {
+      "area_scale": 2.6329269632288836,
+      "eigenvalue_transform_max_abs_error": 1.4921397450962104e-13,
+      "exact_global_mass_identity": true,
+      "exact_global_stiffness_identity": true,
+      "field_faces": 162,
+      "level": 2,
+      "matches_printed_R3_area_and_radius": true,
+      "owners": 320,
+      "positive_continuum_scaled_eigenvalues": [
+        2.8565541135626837,
+        2.856554113562788,
+        2.85655411356281,
+        8.3540470697837,
+        8.354047069783803,
+        8.354047069783837,
+        8.354047069783842
+      ],
+      "spectral_radius_ticks": 8.18821925449298
+    },
+    {
+      "area_scale": 2.608086538404172,
+      "exact_global_mass_identity": true,
+      "exact_global_stiffness_identity": true,
+      "field_faces": 642,
+      "level": 3,
+      "matches_printed_R3_area_and_radius": true,
+      "owners": 1280,
+      "positive_continuum_scaled_eigenvalues": [
+        2.8891270111752054,
+        2.8891270111752276,
+        2.889127011175242,
+        8.592588392427578,
+        8.592588392427645,
+        8.59258839242767,
+        8.592588392427697
+      ],
+      "spectral_radius_ticks": 16.29900344631569
+    },
+    {
+      "area_scale": 2.602373192173552,
+      "exact_global_mass_identity": true,
+      "exact_global_stiffness_identity": true,
+      "field_faces": 2562,
+      "level": 4,
+      "matches_printed_R3_area_and_radius": true,
+      "owners": 5120,
+      "positive_continuum_scaled_eigenvalues": [
+        2.8968317445992073,
+        2.8968317445996195,
+        2.896831744600368,
+        8.651858069982486,
+        8.651858069982518,
+        8.651858069982817,
+        8.651858069982895
+      ],
+      "spectral_radius_ticks": 32.56228227104013
+    }
+  ],
+  "scope": "Exact local identities and finite modal comparisons; analytic limit proof is separate",
+  "source_sha256": "20956e15247544d5df2b43b7f6bd5fc9719cfe625a3eacd170455b1cf570889f"
+}

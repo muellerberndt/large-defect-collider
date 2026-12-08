@@ -27,6 +27,7 @@ export function mountHeader(current) {
     ['Particles','standard-model.html','Compare current candidates for the Standard Model particles and inspect the evidence for each.'],
     ['Instruments','instruments.html','Run the work meter, inspect observer records or apply a local seam comparison.'],
     ['Journal','journal.html','Read what each experiment measured, which preparation was used, and where its records are stored.'],
+    ['Evidence','evidence.html','Open executable evidence, export instructions, immutable sources and independent finite checks.'],
   ]) {
     const a = element('a', label);
     a.href = localLink(path);

@@ -1,0 +1,232 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact Q(zeta_60), cyclotomic polynomial Phi_60",
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "script_sha256": "496a5b3c28d1f349a6371fe114460ac233a0e7872c38ab51ff60960c24340f70",
+  "reference_implementation": "https://github.com/FloatingPragma/observer-patch-holography/blob/85a10f0a209ce1f2fa19b0acdff6ceba47d7f1c4/model/candidate_laws/reciprocal_seam/coupled/joint_structure.py",
+  "implementation": "Independent explicit-coordinate reconstruction; no simulator imports or sampled counts",
+  "current": {
+    "ports": 12,
+    "linear_rank": 12,
+    "antipodal_even_rank": 6,
+    "antipodal_odd_rank": 6,
+    "sum_diagonal": [
+      4,
+      4,
+      4,
+      -6,
+      -6
+    ],
+    "unordered_brackets_checked": 66,
+    "commutator_span_rank": 11,
+    "all_brackets_in_original_twelve_dimensional_span": true
+  },
+  "inner_rotations": {
+    "generating_vertex_ports": [
+      0,
+      1
+    ],
+    "proper_maps": 60,
+    "exact_current_covariance_identities": 720,
+    "maximum_vertex_word_length": 8,
+    "all_implementers_are_words_in_the_same_port_pulses": true
+  },
+  "negative_control": {
+    "same_triplet_frame_linear_rank": 9,
+    "same_frame_rank_after_adding_first_commutators": 12,
+    "reason_for_failure": "The twelve original derivatives are not independent; Lie closure alone does not repair faithfulness of that derivative map."
+  },
+  "kernel_and_exterior": {
+    "cover_convention": "Psi(A,B,z)=diag(z^-2 A,z^3 B)",
+    "kernel_in_Z3_times_Z2_times_Z6": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        1,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        5
+      ]
+    ],
+    "kernel_order": 6,
+    "exterior_dimension": 32,
+    "nontrivial_exterior_components": [
+      {
+        "color_occupation": 0,
+        "weak_occupation": 1,
+        "dimension": 2,
+        "charge_6Y": 3
+      },
+      {
+        "color_occupation": 0,
+        "weak_occupation": 2,
+        "dimension": 1,
+        "charge_6Y": 6
+      },
+      {
+        "color_occupation": 1,
+        "weak_occupation": 0,
+        "dimension": 3,
+        "charge_6Y": -2
+      },
+      {
+        "color_occupation": 1,
+        "weak_occupation": 1,
+        "dimension": 6,
+        "charge_6Y": 1
+      },
+      {
+        "color_occupation": 1,
+        "weak_occupation": 2,
+        "dimension": 3,
+        "charge_6Y": 4
+      },
+      {
+        "color_occupation": 2,
+        "weak_occupation": 0,
+        "dimension": 3,
+        "charge_6Y": -4
+      },
+      {
+        "color_occupation": 2,
+        "weak_occupation": 1,
+        "dimension": 6,
+        "charge_6Y": -1
+      },
+      {
+        "color_occupation": 2,
+        "weak_occupation": 2,
+        "dimension": 3,
+        "charge_6Y": 2
+      },
+      {
+        "color_occupation": 3,
+        "weak_occupation": 0,
+        "dimension": 1,
+        "charge_6Y": -6
+      },
+      {
+        "color_occupation": 3,
+        "weak_occupation": 1,
+        "dimension": 2,
+        "charge_6Y": -3
+      }
+    ],
+    "chiral_anomaly_free_nonempty_subsets": [
+      {
+        "components": [
+          {
+            "color_occupation": 0,
+            "weak_occupation": 1,
+            "dimension": 2,
+            "charge_6Y": 3
+          },
+          {
+            "color_occupation": 1,
+            "weak_occupation": 0,
+            "dimension": 3,
+            "charge_6Y": -2
+          },
+          {
+            "color_occupation": 1,
+            "weak_occupation": 2,
+            "dimension": 3,
+            "charge_6Y": 4
+          },
+          {
+            "color_occupation": 2,
+            "weak_occupation": 1,
+            "dimension": 6,
+            "charge_6Y": -1
+          },
+          {
+            "color_occupation": 3,
+            "weak_occupation": 0,
+            "dimension": 1,
+            "charge_6Y": -6
+          }
+        ],
+        "dimension": 15,
+        "weak_doublets": 4,
+        "su3_cubic_anomaly": 0
+      },
+      {
+        "components": [
+          {
+            "color_occupation": 0,
+            "weak_occupation": 2,
+            "dimension": 1,
+            "charge_6Y": 6
+          },
+          {
+            "color_occupation": 1,
+            "weak_occupation": 1,
+            "dimension": 6,
+            "charge_6Y": 1
+          },
+          {
+            "color_occupation": 2,
+            "weak_occupation": 0,
+            "dimension": 3,
+            "charge_6Y": -4
+          },
+          {
+            "color_occupation": 2,
+            "weak_occupation": 2,
+            "dimension": 3,
+            "charge_6Y": 2
+          },
+          {
+            "color_occupation": 3,
+            "weak_occupation": 1,
+            "dimension": 2,
+            "charge_6Y": -3
+          }
+        ],
+        "dimension": 15,
+        "weak_doublets": 4,
+        "su3_cubic_anomaly": 0
+      }
+    ],
+    "compact_dimension_splits_3_8_10": {
+      "0": [
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "1": [
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "scope": "The specified common port service and declared exterior menu. No continuum dynamics, physical spin, particle identification, or line-operator global-form selection is inferred."
+}

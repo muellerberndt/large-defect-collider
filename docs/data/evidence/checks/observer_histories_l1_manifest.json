@@ -1,0 +1,364 @@
+{
+  "schema": "ldc.local-history-archive.v1",
+  "description": "Eighty local Level 1 observer pasts and a separately produced canonical comparison ledger. Export bytes are unchanged. The browser graph is constructed from the local union before consulting that ledger.",
+  "source": {
+    "repository": "muellerberndt/large-defect-collider",
+    "commit": "1b9758b644a0da8408e3016a0f63827647534f6b",
+    "runtime": "Node v24.22.3",
+    "release": "20261203-electric-seams-v1",
+    "seed": "2026120113",
+    "level": 1,
+    "rule": "consultations",
+    "source_url": "https://github.com/muellerberndt/large-defect-collider/blob/1b9758b644a0da8408e3016a0f63827647534f6b/tools/causal-set.mjs",
+    "causal_reader_git_blob_sha1": "25e21020fab004d52b60fbcf0df7a1224813913d",
+    "native_kernel_sha256_inherited": "18e3153e4cdb4ee1e436a6807e6e43aa17cc34e5f7e7bee6fe30abab2518ebc1",
+    "kernel_rebuilt_for_export": false
+  },
+  "original_87_file_archive_sha256": "73e538bcde503e7c50f1263c760a9e5832662f738d66b07b8211a34f54ddf50a",
+  "archive": {
+    "name": "observer_histories_l1.zip",
+    "bytes": 486886,
+    "sha256": "bd82a02e119900fe975f37dd6a526b4ae007d0bde5979fca04a61d9366fa8dea",
+    "files": 81,
+    "local_observer_exports": 80,
+    "comparison_ledgers": 1
+  },
+  "files": {
+    "canonical-l1-consultations.json": {
+      "bytes": 40077,
+      "sha256": "cb2808fafbfa839de5c05ffdaa9f7fbfc062f3ece3c5d97509d79e76d43a42e8"
+    },
+    "observer_histories/observer-000.json": {
+      "bytes": 17533,
+      "sha256": "95eae096bb27ed1835d56e1faed14348f608d2806a2cb8c8341e3f81e326496b"
+    },
+    "observer_histories/observer-001.json": {
+      "bytes": 17929,
+      "sha256": "a965f234eb042f6db015337f548415bdaf8692885159f07f860a09b8a166748f"
+    },
+    "observer_histories/observer-002.json": {
+      "bytes": 15666,
+      "sha256": "26d7d05cb921e681c45851066c2c35ef0cb9fc2631670497037f4ea8b43000c5"
+    },
+    "observer_histories/observer-003.json": {
+      "bytes": 17324,
+      "sha256": "e15cb657e92ac1eb8936d127e6e33e0072c4dd15e9239874e59fb5f6b92a9309"
+    },
+    "observer_histories/observer-004.json": {
+      "bytes": 18368,
+      "sha256": "162c65e6a3065daad0f2abeaf924d8b1520dc315741b649749a4b449e8081251"
+    },
+    "observer_histories/observer-005.json": {
+      "bytes": 16360,
+      "sha256": "6875a8913d0ff1ad90f4db4381e278030f95b1a86ab3ff6959427c0f0d171165"
+    },
+    "observer_histories/observer-006.json": {
+      "bytes": 18968,
+      "sha256": "a96af932388075d4baff67a5066b4fb07d42c705ed89b33f763618c4ad70faa7"
+    },
+    "observer_histories/observer-007.json": {
+      "bytes": 17901,
+      "sha256": "c7ee326019c985c886895d60a244e19c475847c52aa2f5d49e7660737e19c75c"
+    },
+    "observer_histories/observer-008.json": {
+      "bytes": 18363,
+      "sha256": "5f75032fcbbd00f750212afabe38b4303d2b7f0384bbd5a700dfacb02d181a06"
+    },
+    "observer_histories/observer-009.json": {
+      "bytes": 19231,
+      "sha256": "d0433341f4b1844abf8382de3717d2a42211340b91ba594e4746e2b576e72275"
+    },
+    "observer_histories/observer-010.json": {
+      "bytes": 19728,
+      "sha256": "5b4a58b9da3ddbdcc500115d2f5e88da6749af917975d5708701577b5e20c4e8"
+    },
+    "observer_histories/observer-011.json": {
+      "bytes": 19676,
+      "sha256": "f2fd2a16777c1a62f41c8a45504c170343b690012e993ba236f8b7bd1d48b691"
+    },
+    "observer_histories/observer-012.json": {
+      "bytes": 17722,
+      "sha256": "88f1c3b0c1f53bbce09290fb8b6e2575db73118c19393fc24640c9893962578a"
+    },
+    "observer_histories/observer-013.json": {
+      "bytes": 19149,
+      "sha256": "02e6a1f4abd59e86852585258bdfb335aa5f9f2d0473af70fc884a3f8792e262"
+    },
+    "observer_histories/observer-014.json": {
+      "bytes": 17850,
+      "sha256": "653df503aca4f24d2d126525ef228a36244bebf152216719ba755154e052b889"
+    },
+    "observer_histories/observer-015.json": {
+      "bytes": 17622,
+      "sha256": "6b765321d84a571405b4ae53ba454f6cafda3f03afec81b02a98f0a0e51ee4a6"
+    },
+    "observer_histories/observer-016.json": {
+      "bytes": 17666,
+      "sha256": "08bc8241f574f4a0ffbda1a40a7096f1c5915e3f392e09b8608515bd548b851f"
+    },
+    "observer_histories/observer-017.json": {
+      "bytes": 17383,
+      "sha256": "9a8a98dcc76373e1b1230c592c90173d4ccc1bfa7d0576e014bdf492febad70e"
+    },
+    "observer_histories/observer-018.json": {
+      "bytes": 17761,
+      "sha256": "ef5908b93e01abfd6376283fded9845cafb55fc72fff30b1773fc4e3e9168ebe"
+    },
+    "observer_histories/observer-019.json": {
+      "bytes": 17439,
+      "sha256": "67d1fed8545b1533096bdb6391f66af370b257cca1a0fdd3be7cacc478cb7827"
+    },
+    "observer_histories/observer-020.json": {
+      "bytes": 19009,
+      "sha256": "12008d1cdfe849a962d80627276f0fc4376599b07df3224fdd7a198d4e71fed9"
+    },
+    "observer_histories/observer-021.json": {
+      "bytes": 16589,
+      "sha256": "51de45f19efa3b3e701f42e31e9cf097718415217036482b44ae35f7fbc2f7e3"
+    },
+    "observer_histories/observer-022.json": {
+      "bytes": 20497,
+      "sha256": "106f73668d21cb794184cb771b7cd0dba06673fc47cef258d0aad2d4621c4e14"
+    },
+    "observer_histories/observer-023.json": {
+      "bytes": 17264,
+      "sha256": "71909a146ed73d5bf98041a2d6f58cc42f2faf654bd1bee3b9301c859ee13335"
+    },
+    "observer_histories/observer-024.json": {
+      "bytes": 16393,
+      "sha256": "6a5b84bb76e0175712262f47180101171d9c0d624a95d5238f8f9835a8b021a8"
+    },
+    "observer_histories/observer-025.json": {
+      "bytes": 18567,
+      "sha256": "b35a47a62b8b4b911808b77e0cea34e7a18ee1456d6033d1ace3272a52ed84d5"
+    },
+    "observer_histories/observer-026.json": {
+      "bytes": 16701,
+      "sha256": "17ce396442d83bf2aa6b3c06049e5e29c8ea6c1b8ce12b2ef97af3077d872149"
+    },
+    "observer_histories/observer-027.json": {
+      "bytes": 16964,
+      "sha256": "125ad9129061e9f2ab4df1221176e19417a329419060a182605e5b6fe964e7eb"
+    },
+    "observer_histories/observer-028.json": {
+      "bytes": 19235,
+      "sha256": "e53cc41fbea4bb62ce4d8e1037826bfa812b4bed24e0ae15425264eb352b6e86"
+    },
+    "observer_histories/observer-029.json": {
+      "bytes": 18346,
+      "sha256": "c4ceb98acd2ac31f050a28e674c025a4d9255e201f8ee78d90e5e036a1eb302a"
+    },
+    "observer_histories/observer-030.json": {
+      "bytes": 18317,
+      "sha256": "696eb7051bebb2c78887d12a2bcabe6793621908e4a478b690957dd6d2822d51"
+    },
+    "observer_histories/observer-031.json": {
+      "bytes": 19210,
+      "sha256": "ab83b344bb96b324e03c770562c6c4d314c2be0fe1affe2c3e24dca4b39de900"
+    },
+    "observer_histories/observer-032.json": {
+      "bytes": 18195,
+      "sha256": "ec13fceadd280b2d6b7d47819b1528993f5f32a5e46011047a83079ced414fc0"
+    },
+    "observer_histories/observer-033.json": {
+      "bytes": 19542,
+      "sha256": "7dd92c5cfa24bef75c1331ea7382edf0682732cd7dd11a2abc5552e5ee2417e5"
+    },
+    "observer_histories/observer-034.json": {
+      "bytes": 19162,
+      "sha256": "0e348571ae7b72474777af01bdda1cc40c46d9c7c2951ded526aaac3073a080d"
+    },
+    "observer_histories/observer-035.json": {
+      "bytes": 19576,
+      "sha256": "e9d82d958c7956986a0ff948811e06fc65cab7e00d07d734e66fcaabd1b34640"
+    },
+    "observer_histories/observer-036.json": {
+      "bytes": 23507,
+      "sha256": "f859e5f5302d19ab7831bee35b04ba0dc5fd1b1a6188111b19e0e81da64a7ee7"
+    },
+    "observer_histories/observer-037.json": {
+      "bytes": 19625,
+      "sha256": "9e0130f30c07ae672d887fc267f7aa0314d7999a587a84552ca497467c972ae3"
+    },
+    "observer_histories/observer-038.json": {
+      "bytes": 18715,
+      "sha256": "bfe721189963ab783503da78e468064f4b9f8237dd45a693263d581d64bfcb22"
+    },
+    "observer_histories/observer-039.json": {
+      "bytes": 19621,
+      "sha256": "721186cd5cd2bc52f5728e72ffed614399c0864b23bf3ccd21b81501e47b4d9f"
+    },
+    "observer_histories/observer-040.json": {
+      "bytes": 21324,
+      "sha256": "126791c6f0bdf2038c3db66ae302bed44a63e8bc4aa1f4c092aef7f51a930930"
+    },
+    "observer_histories/observer-041.json": {
+      "bytes": 21086,
+      "sha256": "ae75f7bfa809f53299eba69c52ffbc32fcd98eab771a1d70b46d6c3cd2f92df8"
+    },
+    "observer_histories/observer-042.json": {
+      "bytes": 16410,
+      "sha256": "625fd58911dcdc75ecdad3dc061276fafbfed1559046dcd91fc3f39df52598ab"
+    },
+    "observer_histories/observer-043.json": {
+      "bytes": 21192,
+      "sha256": "55ccbb7f9e3575a11f8d4f2e1070e481fd741d244038b344583ee65711d9c3a6"
+    },
+    "observer_histories/observer-044.json": {
+      "bytes": 18128,
+      "sha256": "940b2b10955a9fe60e46b202269e7fb2a4065187dbb21be95db7f84d1413e398"
+    },
+    "observer_histories/observer-045.json": {
+      "bytes": 17687,
+      "sha256": "bb78ad2b8bd1a5bcefa5847321204a8ee9118d8137cba9da14581f37082fe92f"
+    },
+    "observer_histories/observer-046.json": {
+      "bytes": 18928,
+      "sha256": "6ae28349015334755fc2451a2cd364038ce4d383bc09835319ab3daa6009a3dc"
+    },
+    "observer_histories/observer-047.json": {
+      "bytes": 17872,
+      "sha256": "0bfe615b9d941df0ebdaf3acde4a5bb502b24547d0e08b67610ee83db9810312"
+    },
+    "observer_histories/observer-048.json": {
+      "bytes": 21851,
+      "sha256": "4af5fa04f880b6a601d739c0eae13d308d2e2086ce91edba5f519cbccc75eec1"
+    },
+    "observer_histories/observer-049.json": {
+      "bytes": 19059,
+      "sha256": "ec41d31ee241e419b7b262808b2338427db678ee00d5616cddc16deb2855d267"
+    },
+    "observer_histories/observer-050.json": {
+      "bytes": 22338,
+      "sha256": "abdbce87ca650680a8eab366001adfaf521cc0d038ee29f11a35d3df69238ec5"
+    },
+    "observer_histories/observer-051.json": {
+      "bytes": 19186,
+      "sha256": "40eb53d275cfcc14c22fafb1689f6ea764321864ef92e74ec9d89c66ae5ab50b"
+    },
+    "observer_histories/observer-052.json": {
+      "bytes": 25679,
+      "sha256": "cf5ca1e7137c7e298a70e05be17ba9011ac7c2e7f54ae1521d8651d11ddf574e"
+    },
+    "observer_histories/observer-053.json": {
+      "bytes": 19880,
+      "sha256": "dc71a3a38cdf67625da515d7e2db94057d62518659bd1c27a314e8bea39ea833"
+    },
+    "observer_histories/observer-054.json": {
+      "bytes": 19520,
+      "sha256": "121f562624eddec3eebd2527b6bcf10f7f20b7752536ea645d20d4fe040ea513"
+    },
+    "observer_histories/observer-055.json": {
+      "bytes": 22923,
+      "sha256": "196a6ef64432f96da2243ab0ff4538e44b0abb5f76bfe4cf5fb2f4f6bcf67fca"
+    },
+    "observer_histories/observer-056.json": {
+      "bytes": 24020,
+      "sha256": "7153cd53d19c1f02af56a559f334b10fc4ae983ea9182e5b87f97057da0a6278"
+    },
+    "observer_histories/observer-057.json": {
+      "bytes": 19432,
+      "sha256": "fe31d2a6b55790d0c1088f4b8f49798d00873076bd363fc55d3ba3ff0963de9b"
+    },
+    "observer_histories/observer-058.json": {
+      "bytes": 21748,
+      "sha256": "68aefe77f7602e322c641cef7c5bd61a645ab1411313387205ddaa3fe3bb0e50"
+    },
+    "observer_histories/observer-059.json": {
+      "bytes": 17652,
+      "sha256": "c8e518b1e51c1377e62508a3c6665c47405d9e2e95f9c540f04d6e099c83653c"
+    },
+    "observer_histories/observer-060.json": {
+      "bytes": 16689,
+      "sha256": "1a082ad46c6f63d3151e9e591983f4bebb217e6cd08f96f924bd57508ff096fc"
+    },
+    "observer_histories/observer-061.json": {
+      "bytes": 17096,
+      "sha256": "959fe8598c3264a5e72685748e00538dd89486dfee3833fbc36d97df34f2c518"
+    },
+    "observer_histories/observer-062.json": {
+      "bytes": 15823,
+      "sha256": "d82b73f1385b727fdccc82bc455fd2759429d17487c3417cb66749c7c25739e3"
+    },
+    "observer_histories/observer-063.json": {
+      "bytes": 15999,
+      "sha256": "b6fa61dc5eccc27889623f09022a3476ca0079e44d29a524a14d98c4faee52cc"
+    },
+    "observer_histories/observer-064.json": {
+      "bytes": 18430,
+      "sha256": "6654a5b404eaf73a66ce93a435b1dd14fd0b2a794e782f635ad0e51f58da066a"
+    },
+    "observer_histories/observer-065.json": {
+      "bytes": 17631,
+      "sha256": "ea153a8a020c04e834e6ba7862edd882134e15a3eddd974bd2bc9fbe99aeb723"
+    },
+    "observer_histories/observer-066.json": {
+      "bytes": 19521,
+      "sha256": "4ef4c03c1ec9866e85df75e963a4e812aa62360d976f2da7c43dce7c8fc944dd"
+    },
+    "observer_histories/observer-067.json": {
+      "bytes": 19272,
+      "sha256": "75e988485134bb17d5ed33176622b82e59a150155611d00f86d05a20e33ac81c"
+    },
+    "observer_histories/observer-068.json": {
+      "bytes": 17800,
+      "sha256": "6c31f35142ae614625fe6a6ae07a2ba3a68aaa7ed40819072752417321c5e80b"
+    },
+    "observer_histories/observer-069.json": {
+      "bytes": 18840,
+      "sha256": "bdfe5a15a7cf717c48f64fca2aafaab76ab7c1aceee8e0ac480d4653cd8f3ce9"
+    },
+    "observer_histories/observer-070.json": {
+      "bytes": 17571,
+      "sha256": "2d97f83057976f9aab947361915e4a77b4e6cfb0dae6823a14446206c6a49cad"
+    },
+    "observer_histories/observer-071.json": {
+      "bytes": 17759,
+      "sha256": "d172cf96cca784428b08e6e110f5647359219fdd4dabf4d457bc5ae8b9415193"
+    },
+    "observer_histories/observer-072.json": {
+      "bytes": 18721,
+      "sha256": "5497cab23f057ca15618381afa13630ee5d348a7fd80cf14ce505b2c94cbad16"
+    },
+    "observer_histories/observer-073.json": {
+      "bytes": 19765,
+      "sha256": "b2c275636440d598f0455c4b4de61b8d2bcea0ecb336d6e44a15d74e73034c40"
+    },
+    "observer_histories/observer-074.json": {
+      "bytes": 20080,
+      "sha256": "49582afeb6bb1e7578f24c56bbd88169b8e16169fe564984ef6252baff39f6f0"
+    },
+    "observer_histories/observer-075.json": {
+      "bytes": 19818,
+      "sha256": "fe208abdd028adf0b4e3cf158ae877a272c83e89f0e7f7cb8314dd0f7152dc8d"
+    },
+    "observer_histories/observer-076.json": {
+      "bytes": 18527,
+      "sha256": "c0ae717118d322a3a6ccad51d22a1ee8bccc2d79efa77f612fdcbbc89a4fd0e2"
+    },
+    "observer_histories/observer-077.json": {
+      "bytes": 19651,
+      "sha256": "0d0b32d71e9de7a79bb7e5b3d79cace43feb2ebcfeef5ae58e7b9d7519284767"
+    },
+    "observer_histories/observer-078.json": {
+      "bytes": 20010,
+      "sha256": "21529bc5c49e345f8b132d4c6b15c978f3d199ca3cbac33de8c5feafec2c1242"
+    },
+    "observer_histories/observer-079.json": {
+      "bytes": 19790,
+      "sha256": "1fc75cef654fb7c39a746fe093846270036d42b047aa3ad59e52de805462f4f4"
+    }
+  },
+  "browser_graph": {
+    "name": "observer_graph_l1.json",
+    "bytes": 38925,
+    "sha256": "6f1b7c9830328681febb7a0ab1ff192f1bd7f6062d4f8f3de600058a429c7f9f",
+    "events": 978,
+    "edges": 3249
+  },
+  "commands": [
+    "node tools/causal-set.mjs canonical --level 1 --rule consultations --output canonical-l1-consultations.json",
+    "node tools/causal-set.mjs events --level 1 --observer OWNER --tip 13 --scope past --rule consultations --output observer_histories/observer-NNN.json"
+  ],
+  "command_scope": "Run the local command for each owner 0 through 79; NNN is its zero-padded three-digit index. The source reader clamps each requested tip to that observer\u2019s last productive version."
+}

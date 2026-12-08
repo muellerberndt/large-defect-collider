@@ -1,0 +1,204 @@
+{
+  "scope": "Two independent positive oscillator modes of the declared finite-chart reader instrument; direct kick-drift Fock exponentials, not a Level 3/4 replay.",
+  "h": 0.3333333333333333,
+  "mode_eigenvalues": [
+    0.8,
+    2.3
+  ],
+  "radiative_coordinate_shifts": [
+    [
+      0.65,
+      -0.3
+    ],
+    [
+      -0.4,
+      -0.45
+    ],
+    [
+      0.2,
+      0.25
+    ]
+  ],
+  "Gauss_vectors": [
+    [
+      0.7,
+      -0.2
+    ],
+    [
+      0.15,
+      0.55
+    ],
+    [
+      -0.3,
+      0.4
+    ]
+  ],
+  "quadrature_effect": "(I + sigma_y)/2; phase effect (I - sigma_x)/2",
+  "runs": [
+    {
+      "fock_levels_per_mode": 32,
+      "kappa": 1.0,
+      "steps_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exchange_n1": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "exchange_m": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "max_absolute_errors": {
+        "vacuum_eigenvector": 2.361151010530898e-11,
+        "single_overlap": 6.541135959793745e-15,
+        "phase_reader": 5.88418203051333e-15,
+        "quadrature_reader": 6.994405055138486e-15,
+        "vacuum_normalized_gram": 6.996070742043272e-15,
+        "gram_covariance_formula": 6.85801815017659e-16,
+        "two_pair_conditional": 2.697286838326818e-13,
+        "two_pair_marginal": 2.7267077484793845e-13,
+        "three_pair_marginal": 1.3700152123874432e-13,
+        "exchange_overlap": 5.512120354514498e-15,
+        "exchange_at_birth": 4.907951813174212e-15,
+        "exchange_at_read": 3.602669438238049e-15,
+        "local_single_phase": 1.1102230246251565e-16,
+        "local_cross_phase": 3.608224830031759e-16,
+        "density_trace": 8.43769498715119e-15,
+        "density_hermiticity": 0.0
+      },
+      "wrong_Q_in_Gram_max_discrepancy": 0.029517829628196043
+    },
+    {
+      "fock_levels_per_mode": 48,
+      "kappa": 1.0,
+      "steps_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exchange_n1": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "exchange_m": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "max_absolute_errors": {
+        "vacuum_eigenvector": 4.465953077749254e-16,
+        "single_overlap": 6.6018607235733855e-15,
+        "phase_reader": 5.551115123125783e-15,
+        "quadrature_reader": 7.216449660063518e-15,
+        "vacuum_normalized_gram": 6.915539919559704e-15,
+        "gram_covariance_formula": 4.577566798522237e-16,
+        "two_pair_conditional": 2.7755575615628914e-15,
+        "two_pair_marginal": 4.218847493575595e-15,
+        "three_pair_marginal": 5.329070518200751e-15,
+        "exchange_overlap": 5.220483642061806e-15,
+        "exchange_at_birth": 4.820209419629775e-15,
+        "exchange_at_read": 3.312113670034544e-15,
+        "local_single_phase": 1.1102230246251565e-16,
+        "local_cross_phase": 3.608224830031759e-16,
+        "density_trace": 8.326672684688674e-15,
+        "density_hermiticity": 0.0
+      },
+      "wrong_Q_in_Gram_max_discrepancy": 0.029517829628196005
+    },
+    {
+      "fock_levels_per_mode": 48,
+      "kappa": 4.0,
+      "steps_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "exchange_n1": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "exchange_m": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "max_absolute_errors": {
+        "vacuum_eigenvector": 4.465953077749254e-16,
+        "single_overlap": 1.0824674490095276e-15,
+        "phase_reader": 1.1102230246251565e-15,
+        "quadrature_reader": 7.771561172376096e-16,
+        "vacuum_normalized_gram": 1.1103097574110882e-15,
+        "gram_covariance_formula": 3.3486903561235222e-16,
+        "two_pair_conditional": 5.551115123125783e-16,
+        "two_pair_marginal": 3.3306690738754696e-16,
+        "three_pair_marginal": 2.4424906541753444e-15,
+        "exchange_overlap": 1.1105699151271772e-15,
+        "exchange_at_birth": 6.473657049138938e-16,
+        "exchange_at_read": 2.2729511820139823e-16,
+        "local_single_phase": 2.7755575615628914e-17,
+        "local_cross_phase": 9.020562075079397e-17,
+        "density_trace": 2.6645352591003757e-15,
+        "density_hermiticity": 0.0
+      },
+      "wrong_Q_in_Gram_max_discrepancy": 0.009545000624028918
+    }
+  ]
+}
