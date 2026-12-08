@@ -1,0 +1,58 @@
+{
+  "schema": "ldc.row1-charge-attachment.v1",
+  "date": "2026-12-08",
+  "sourceLawPin": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "inspectedLdcHead": "99e95f015a4f9751683e4ab60bfeb6d01fac87b4",
+  "sourceHashes": {
+    "docs/LSS/engine/lss.wasm": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916",
+    "docs/LSS/work-bay.js": "abfa5923c5220871ef23eeda3f6d88d944118a27357dccba313391328d6d8f9f",
+    "docs/LSS/work-bay-runtime.js": "c9155b8d08f04e12f94aed70554b66ece2add516bc779e19444f8a28ba5c248a",
+    "docs/LSS/electric-field.js": "6ce1b645705dfc526f1aaf113cae019658b14aa7c821b0f57c1e810334f434c6",
+    "src/electric.rs": "000560947db08f7aaa06d698092c4b775c3e9f0c7b138b739610e3193c139c28",
+    "science/row1_charge_attachment/protocol.json": "a54b930cd15cc9905f46f80702e008d2a13121215ee4d788f73ef3908aba72e8",
+    "science/row1_charge_attachment/study.mjs": "e8f4f6503e6de2fc0198d80e190857af99401ee84cfaf1ed495a5c2716a9dcc4"
+  },
+  "source": {
+    "level": 2,
+    "birth": 0,
+    "mounts": [
+      {
+        "owner": 1,
+        "peer": 66,
+        "slot": 2,
+        "peerSlot": 0,
+        "rank": 12,
+        "orientation": "double_to_vacancy"
+      },
+      {
+        "owner": 66,
+        "peer": 1,
+        "slot": 0,
+        "peerSlot": 2,
+        "rank": 12,
+        "orientation": "vacancy_to_double"
+      }
+    ],
+    "origin": "Fresh commissioned preparations mounted on regenerated native source receipts; no new archived acquisition."
+  },
+  "summary": {
+    "exactEchoIdentities": 12,
+    "fixedLoadPanels": 72,
+    "fixedLoadBranches": 1944,
+    "echoPanels": 168,
+    "echoBranches": 2016,
+    "chargeGapControls": 2,
+    "chargeGapControlBranches": 108,
+    "scalarChannelDiscrepancy": 5.551115123125783e-17,
+    "completeRecordDiscrepancy": 2.220446049250313e-16,
+    "echoProbabilityDiscrepancy": 1.1102230246251565e-16,
+    "halfVsZeroTotalVariation": 1,
+    "integerOffsetAliasTotalVariation": 7.498798913309288e-33,
+    "dephasedHalfVsZeroTotalVariation": 0,
+    "changedChargeGapTotalVariation": 1,
+    "integrityControls": 4,
+    "officialCriterionCompleted": false,
+    "localAssessment": "Partial",
+    "remaining": "Independently attach the electric phase and its compact period/unit to this source and to the same closed-cut readings; derive the topological selection."
+  }
+}

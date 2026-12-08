@@ -80,6 +80,7 @@ for(const [label,script] of [
   ['work meter and its controls','verify-work-meter'],
   ['work bay: both pair readers from one write, its tree, shots and controls','verify-work-bay'],
   ['unified instrument: complex references, complete records, clock, response and protocol','verify-unified-instrument'],
+  ['row 1: source echo, complete charge-attachment records and exact pointer controls','verify-row1-charge'],
   ['unified instrument player, complete export and reciprocal source controls','verify-work-bay-player'],
   ['Level 4 sessions: complete receipt parity, fresh cohorts and bounded reuse','verify-work-bay-session'],
   ['row records and their live controls','verify-openwave-evidence'],
@@ -99,6 +100,9 @@ node('OpenWave continuation: native endpoints and complete held-out record laws'
   'science/unified_instrument/openwave_followon/continuation_discriminator.mjs','--verify');
 run('OpenWave continuation: independent exact algebra and every retained branch',python,
   ['science/unified_instrument/openwave_followon/continuation_verify.py'],
+  {skip:has(python,'-c','import sympy')?null:'SymPy is not installed for '+python});
+run('row 1: independent charge classification and full source echo reconstruction',python,
+  ['science/row1_charge_attachment/charge_audit.py','--verify'],
   {skip:has(python,'-c','import sympy')?null:'SymPy is not installed for '+python});
 node('OpenWave calibration: frozen signed-gain predictions and complete held-out controls',
   'science/unified_instrument/openwave_followon/calibration_experiment.mjs','--verify');

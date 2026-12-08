@@ -12,6 +12,8 @@ Use [AGENTS.md](AGENTS.md) for research rules, [README.md](README.md#run-locally
 
 ## Read a result by its source
 
+[Row 1 charge attachment](science/row1_charge_attachment/REPORT.md) uses the unified instrument's strict-column echo to compare different local loads. The exact source bridge and complete recorded controls distinguish a supplied half-offset electric phase, while the independent charge audit identifies the declared electric lift and its remaining topological premise. Run `node tools/verify-row1-charge.mjs` and `python3 science/row1_charge_attachment/charge_audit.py --verify`. Complete records and proofs are linked in the report. This adds headless research checks, with no new browser control or change of row grade.
+
 | Source | What it establishes |
 | --- | --- |
 | **Archived native acquisition** | The selected observer's stored load, receipt, port, field reading or terminal comparison on the named release and cut. Enrolled gateways have a reciprocal copy. Missing and abstained readings remain distinct from measured zero. |

@@ -1,0 +1,3866 @@
+{
+  "schema": "ldc.row1-echo-exact.v2",
+  "sourceLawPin": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "sourceHashes": {
+    "docs/LSS/engine/lss.wasm": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916",
+    "docs/LSS/work-bay.js": "abfa5923c5220871ef23eeda3f6d88d944118a27357dccba313391328d6d8f9f",
+    "docs/LSS/electric-field.js": "6ce1b645705dfc526f1aaf113cae019658b14aa7c821b0f57c1e810334f434c6",
+    "science/row1_charge_attachment/echo_exact.mjs": "6d2219fe80341801d1dfd15ee88f254be5ff045f8eb137f0142fef31ee41b8ea"
+  },
+  "method": "Five-word strict-column echo, full-echo comparison, and compiled pointer/journal reads; Q(sqrt(2)); no numerical pair runtime.",
+  "scope": "Commissioned local phase sensitivity on the existing registered charge -1 work bay. No native electric phase acquisition or changed electric lift is asserted.",
+  "admission": "All checks are granted operations on the certified code. The companion unified runtime study checks explicit refusal branches.",
+  "convention": "The proposed electric phase is exp(-2pi i (Q+tN)); at t=1/2 its full-bay diagonal is (-1)^N.",
+  "exactIdentities": [
+    "J_b^2 = I",
+    "J_b V = J V",
+    "J_b G J_b V = V E",
+    "J_b N_a J_b V = V [I+(n_input-1)E]",
+    "J_b (-1)^N_a J_b V = -V X"
+  ],
+  "summary": {
+    "exactEchoCases": 12,
+    "strictEchoSupportWords": 5,
+    "strictWriteColumnsUsed": 1,
+    "fullEchoControlCases": 12,
+    "coherentExperiments": 48,
+    "coherentTerminalBranches": 96,
+    "dephasedTerminalBranches": 192,
+    "tripletNullCases": 12,
+    "halfOffsetDistinguishingProbability": "1",
+    "dephasedSameProbability": "1/2",
+    "codeLeakage": "0",
+    "arithmetic": "Q(sqrt(2))",
+    "nativeElectricPhaseAcquired": false
+  },
+  "panels": [
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFlux": -3,
+      "endpoint": 0,
+      "nInput": 2,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 6,
+      "activeWords": [
+        {
+          "index": 6,
+          "sector": "blank",
+          "word": [
+            6,
+            0,
+            -3
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 16,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            4,
+            5,
+            0
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 17,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            5,
+            4,
+            -3
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 26,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            4,
+            5,
+            0
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 27,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            5,
+            4,
+            -3
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFlux": -3,
+      "endpoint": 1,
+      "nInput": 0,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 6,
+      "activeWords": [
+        {
+          "index": 6,
+          "sector": "blank",
+          "word": [
+            6,
+            0,
+            -3
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 16,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            4,
+            5,
+            0
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 17,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            5,
+            4,
+            -3
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 26,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            4,
+            5,
+            0
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 27,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            5,
+            4,
+            -3
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFlux": 0,
+      "endpoint": 0,
+      "nInput": 2,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 6,
+      "activeWords": [
+        {
+          "index": 6,
+          "sector": "blank",
+          "word": [
+            6,
+            0,
+            0
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 16,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            4,
+            5,
+            3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 17,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            5,
+            4,
+            0
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 26,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            4,
+            5,
+            3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 27,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            5,
+            4,
+            0
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFlux": 0,
+      "endpoint": 1,
+      "nInput": 0,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 6,
+      "activeWords": [
+        {
+          "index": 6,
+          "sector": "blank",
+          "word": [
+            6,
+            0,
+            0
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 16,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            4,
+            5,
+            3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 17,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            5,
+            4,
+            0
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 26,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            4,
+            5,
+            3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 27,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            5,
+            4,
+            0
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFlux": 3,
+      "endpoint": 0,
+      "nInput": 2,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 6,
+      "activeWords": [
+        {
+          "index": 6,
+          "sector": "blank",
+          "word": [
+            6,
+            0,
+            3
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 16,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            4,
+            5,
+            6
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 17,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            5,
+            4,
+            3
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 26,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 27,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            5,
+            4,
+            3
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "double_to_vacancy",
+      "incomingFlux": 3,
+      "endpoint": 1,
+      "nInput": 0,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 6,
+      "activeWords": [
+        {
+          "index": 6,
+          "sector": "blank",
+          "word": [
+            6,
+            0,
+            3
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 16,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            4,
+            5,
+            6
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 17,
+          "sector": "written",
+          "word": [
+            0,
+            2,
+            5,
+            4,
+            3
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 26,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 27,
+          "sector": "written",
+          "word": [
+            1,
+            2,
+            5,
+            4,
+            3
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFlux": -3,
+      "endpoint": 0,
+      "nInput": 0,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 1,
+      "activeWords": [
+        {
+          "index": 1,
+          "sector": "blank",
+          "word": [
+            0,
+            6,
+            -3
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 8,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            4,
+            5,
+            -3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 9,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            5,
+            4,
+            -6
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 18,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            4,
+            5,
+            -3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 19,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            5,
+            4,
+            -6
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFlux": -3,
+      "endpoint": 1,
+      "nInput": 2,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 1,
+      "activeWords": [
+        {
+          "index": 1,
+          "sector": "blank",
+          "word": [
+            0,
+            6,
+            -3
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 8,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            4,
+            5,
+            -3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 9,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            5,
+            4,
+            -6
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 18,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            4,
+            5,
+            -3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 19,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            5,
+            4,
+            -6
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFlux": 0,
+      "endpoint": 0,
+      "nInput": 0,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 1,
+      "activeWords": [
+        {
+          "index": 1,
+          "sector": "blank",
+          "word": [
+            0,
+            6,
+            0
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 8,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            4,
+            5,
+            0
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 9,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            5,
+            4,
+            -3
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 18,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            4,
+            5,
+            0
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 19,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            5,
+            4,
+            -3
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFlux": 0,
+      "endpoint": 1,
+      "nInput": 2,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 1,
+      "activeWords": [
+        {
+          "index": 1,
+          "sector": "blank",
+          "word": [
+            0,
+            6,
+            0
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 8,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            4,
+            5,
+            0
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 9,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            5,
+            4,
+            -3
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 18,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            4,
+            5,
+            0
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 19,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            5,
+            4,
+            -3
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFlux": 3,
+      "endpoint": 0,
+      "nInput": 0,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 1,
+      "activeWords": [
+        {
+          "index": 1,
+          "sector": "blank",
+          "word": [
+            0,
+            6,
+            3
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 8,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            4,
+            5,
+            3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 9,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            5,
+            4,
+            0
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 18,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            4,
+            5,
+            3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 19,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            5,
+            4,
+            0
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orientation": "vacancy_to_double",
+      "incomingFlux": 3,
+      "endpoint": 1,
+      "nInput": 2,
+      "dimensions": {
+        "blank": 8,
+        "written": 20,
+        "echo": 28
+      },
+      "strictColumnIndex": 1,
+      "activeWords": [
+        {
+          "index": 1,
+          "sector": "blank",
+          "word": [
+            0,
+            6,
+            3
+          ],
+          "differenceCoefficient": "1"
+        },
+        {
+          "index": 8,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            4,
+            5,
+            3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 9,
+          "sector": "written",
+          "word": [
+            0,
+            -2,
+            5,
+            4,
+            0
+          ],
+          "differenceCoefficient": "1/2"
+        },
+        {
+          "index": 18,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            4,
+            5,
+            3
+          ],
+          "differenceCoefficient": "−1/2"
+        },
+        {
+          "index": 19,
+          "sector": "written",
+          "word": [
+            1,
+            -2,
+            5,
+            4,
+            0
+          ],
+          "differenceCoefficient": "1/2"
+        }
+      ],
+      "construction": "J_b = I - (b-beta)(b-beta)^T; beta is one strict write column.",
+      "supportWords": 5,
+      "strictWrittenTerms": 4,
+      "involution": true,
+      "sourceWriteInterchange": true,
+      "agreesWithFullEchoOnCode": true,
+      "minimalPhasePredicate": true,
+      "fullEchoControl": true,
+      "chargeSectorIntegral": true,
+      "loadIntertwiner": true,
+      "parityIntertwiner": true,
+      "noLeakage": true,
+      "tripletControl": true,
+      "experiments": [
+        {
+          "launch": 0,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 0,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "0",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "0"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "1"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "launch": 1,
+          "offset": "1/2",
+          "coherent": [
+            {
+              "outcome": 0,
+              "pointerBit": 1,
+              "hit": true,
+              "probability": "1"
+            },
+            {
+              "outcome": 1,
+              "pointerBit": 0,
+              "hit": false,
+              "probability": "0"
+            }
+          ],
+          "dephased": [
+            {
+              "phaseOutcome": 0,
+              "pointerBit": 1,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            },
+            {
+              "phaseOutcome": 1,
+              "pointerBit": 0,
+              "probability": "1/2",
+              "terminalFlux": [
+                {
+                  "outcome": 0,
+                  "pointerBit": 1,
+                  "hit": true,
+                  "probability": "1/4"
+                },
+                {
+                  "outcome": 1,
+                  "pointerBit": 0,
+                  "hit": false,
+                  "probability": "1/4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

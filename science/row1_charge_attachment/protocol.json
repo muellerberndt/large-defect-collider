@@ -1,0 +1,15 @@
+{
+  "schema": "ldc.row1-charge-attachment.design.v1",
+  "sourceLevel": 2,
+  "sourceBirth": 0,
+  "orientations": ["double_to_vacancy", "vacancy_to_double"],
+  "fixedLoadOffsets": [0, 0.5, 1],
+  "fixedLoadPhases": [1.0471975511965976, 6.283185307179586],
+  "referenceDimensions": [1, 2, 4],
+  "crossLoadOffsets": [-0.5, -0.25, 0, 0.25, 0.5, 1, 2],
+  "echoElectricTurns": 1,
+  "echoIncomingFluxThirds": [-3, 0, 3],
+  "echoAnalyzers": [0, 1.5707963267948966],
+  "absoluteTolerance": 2e-10,
+  "choiceProvenance": "Known algebraic discriminators; commissioned controls; no independent native electric phase acquired."
+}
