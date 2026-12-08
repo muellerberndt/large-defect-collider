@@ -2,20 +2,41 @@
 
 Large Defect Collider is a Pragma Research simulator for finite experiments on OPH holographic screens. It replays what named observers on the screen record, compare and agree on. The browser and the native runner execute the same Rust simulation rules. [Open the collider](https://ldc.floatingpragma.ai/) · [Release notes](CHANGELOG.md)
 
-The [feature and evidence guide](FEATURES.md) maps the browser pages, headless instruments, data exports and verification commands to the records they use. The [engine reference](ENGINE.md) states the implemented operations, units and checks. The [research rules](AGENTS.md) state how a result is worded.
+## Where to find what
+
+| Family | Web player or site | Repository | Command |
+| --- | --- | --- | --- |
+| Player replays | The [player](https://ldc.floatingpragma.ai/) in six groups. Each replay opens at `?experiment=` or `?setup=` and its id, [listed by group](#the-player). | `docs/index.html`, `docs/LSS/player.js`, the register `docs/LSS/player-experiments.js`, the row replays `docs/LSS/openwave-replays.js` | `node tools/verify-player-register.mjs` · `node tools/verify-openwave-replays.mjs` |
+| Unified instrument | [`?experiment=work-bay`](https://ldc.floatingpragma.ai/?experiment=work-bay) on the complete Level 2 sphere | `docs/LSS/work-bay.js`, `docs/LSS/work-bay-runtime.js`, `tools/work-bay.mjs`, [`science/unified_instrument`](science/unified_instrument/REPORT.md) | `node tools/work-bay.mjs --level 4 --birth 0 --shots 256` |
+| Level 4 instrument | Repository only | [`science/level4_instrument`](science/level4_instrument/REPORT.md), `tools/work-bay-batch.mjs`, `docs/LSS/work-bay-session.js` | `node tools/work-bay-batch.mjs --input examples/level4-work-bay-batch.json` |
+| Causal sets and charts | The causal set replays, such as [`?setup=causal-growth`](https://ldc.floatingpragma.ai/?setup=causal-growth) and [`?setup=causal-consensus`](https://ldc.floatingpragma.ai/?setup=causal-consensus), and the [complete spheres](https://ldc.floatingpragma.ai/spheres.html) | `tools/causal-set.mjs`, `tools/sphere-study.mjs`, `tools/consensus.mjs`, [`science/causal_charts`](science/causal_charts) | `node tools/causal-set.mjs --help` |
+| Consensus atlas and rulers from records | Repository only | `tools/consensus-atlas.mjs` with its [notes](science/causal_charts/CONSENSUS_ATLAS.md), `tools/rulers.mjs`, `docs/LSS/record-rulers.js` | `node tools/consensus-atlas.mjs --level 4` · `node tools/rulers.mjs --level 7` |
+| Electric catalogue and particle table | The [excitation catalogue](https://ldc.floatingpragma.ai/catalogue.html), the [detailed catalogue](https://ldc.floatingpragma.ai/reciprocal-seam-particle-catalogue.html) and the [Standard Model table](https://ldc.floatingpragma.ai/standard-model.html) | [`science/electric_catalogue`](science/electric_catalogue/README.md), `docs/LSS/data/excitations`, `docs/LSS/data/discovery` | `node tools/verify-particle-table.mjs`. The catalogue builders need the files of the release. |
+| Benches | [Instruments](https://ldc.floatingpragma.ai/instruments.html) with the work meter, the [slice builder](https://ldc.floatingpragma.ai/slices.html), [substrate inspection](https://ldc.floatingpragma.ai/native-inspection.html), the [face replay](https://ldc.floatingpragma.ai/face-defect.html), the [moving defect](https://ldc.floatingpragma.ai/propagation.html) and the [ensembles](https://ldc.floatingpragma.ai/ensembles.html) | `docs/LSS/`, the Rust engine in `src/` | `node tools/work-meter.mjs` · `node tools/slice.mjs --help` · `./target/release/lss --board l202 --protocol travel` |
+| Journals | The [experimental journal](https://ldc.floatingpragma.ai/journal.html) | `docs/journal.html`, the [research journal](science/JOURNAL.md) | None |
+| Evidence catalogue | The [evidence page](https://ldc.floatingpragma.ai/evidence.html) | `docs/evidence.html`, `docs/data/evidence/catalogue-v1.json`, `tools/build-evidence-catalogue.py` | `node tools/verify-evidence-catalogue.mjs` |
+| Finite evidence | The calculations of [E12](https://ldc.floatingpragma.ai/evidence.html#E12), [E13](https://ldc.floatingpragma.ai/evidence.html#E13) and [E15](https://ldc.floatingpragma.ai/evidence.html#E15) on the evidence page, and the portable bundles of E14–E16 | [`science/finite_evidence`](science/finite_evidence/README.md), `docs/data/evidence/checks` | `python3 tools/verify-causal-evidence.py` · `python3 tools/verify-evidence-extensions.py` |
+| Field on a complete sphere | Repository only | [`science/sphere_field`](science/sphere_field/NOTES.md), `tools/sphere-field.mjs`, `tools/verify-sphere-field.mjs`, `docs/LSS/sphere-field.js` | `node tools/sphere-field.mjs --level 2` |
+| Light, vacuum and strict pairs on complete spheres | Repository only | [`science/sphere_light`](science/sphere_light/NOTES.md), [`science/sphere_vacuum`](science/sphere_vacuum/NOTES.md), [`science/pair_field`](science/pair_field/NOTES.md) | `python3 science/sphere_light/verify.py`, and `verify.py` in the other two folders. They need NumPy, SciPy and Node. |
+| Bay census | Neither the site nor `main` | The branch [`hold/bay-census-v1`](https://github.com/muellerberndt/large-defect-collider/tree/hold/bay-census-v1) at commit `467c4ac`: `tools/bay-census.mjs`, `tools/verify-bay-census.mjs`, `science/bay_census`, `docs/LSS/bay-census.js` | `git switch hold/bay-census-v1`, then `node tools/bay-census.mjs --level 1-4` · `node tools/verify-bay-census.mjs` |
+| Data and archives | The site serves the shipped data under `LSS/data/`. Pages read the electric release `20261203-electric-seams-v1` over HTTPS. [Public data and API](https://floatingpragma.ai/experiments/lss202-data.html) | `docs/LSS/data` with its [receipts](docs/LSS/data/receipts.json), `docs/data`, `fixtures`, the saved readings of the studies in `science/` | `node tools/data-receipts.mjs` · `node tools/test.mjs --online` |
+
+The site at [ldc.floatingpragma.ai](https://ldc.floatingpragma.ai/) serves every file of the `docs/` folder of `main`. A family marked repository only runs from a checkout with the command in its row. The modules `docs/LSS/sphere-field.js`, `docs/LSS/record-rulers.js` and `docs/LSS/work-bay-session.js` belong to headless tools, and no page imports them. The verifiers of light, the vacuum and strict pairs are not part of `node tools/test.mjs`.
+
+The [feature and evidence guide](FEATURES.md) repeats this table in its [map](FEATURES.md#map) and ties the browser pages, headless instruments, data exports and verification commands to the records they use. The [engine reference](ENGINE.md) states the implemented operations, units and checks. The [research rules](AGENTS.md) state how a result is worded.
 
 ## The player
 
 The player puts a rotatable cut of the native repair network next to the selected observer’s readout. Every entry replays in these two panes: the screen substrate on the left and the observer’s view on the right. Choose a replay in the finder or in the grouped list under the player. Drag to orbit, scroll or pinch to zoom, and shift-drag to pan. Play a replay or move through its stages with the timeline, the step buttons or the arrow keys, and open the record behind it with the record icon. The screen pane states how many observers the current stage lights. [Player](docs/index.html) · [Experimental journal](docs/journal.html)
 
-| Group | Replays |
-| --- | --- |
-| Unified instrument | One coherent apparatus for flux and phase reads, complete adaptive records, a shared clock, controlled exchange response and interference controls. Export the entire instrument record from the player. |
-| Settled records | The first records that reach observer 0 on Level 202, its certified journal through version 3,000, and the reciprocal repairs of the gateways in the cut. |
-| OpenWave rows | One replay for each of the 31 OpenWave rows. Row 9 follows the daughter of a birth in the Level 202 archive and row 30 tests the matter-wave preparation at a birth. The other rows prepare named owners of the face cut or of the complete Level 2 sphere, run the native terms of the kernel and the face step of a field chart, and list what the observers read, with a control and what the row still needs. |
-| Experiments | The electric field tag for a vacant, a neutral and a charged target on fresh preparations. |
-| Detector | The two-path position readout: prepare two modes, read a fresh local pointer and share its bit. |
-| Causal set | The order of an observer’s records: growth by version, two readings of one journal, the joined histories of two observers, a whole settled Level 2 sphere, and saved exact flat charts of 19, 58, 78 and 98 records. |
+| Group | Address on ldc.floatingpragma.ai | Replays |
+| --- | --- | --- |
+| Unified instrument | [`?experiment=work-bay`](https://ldc.floatingpragma.ai/?experiment=work-bay) | One coherent apparatus for flux and phase reads, complete adaptive records, a shared clock, controlled exchange response and interference controls. Export the entire instrument record from the player. |
+| Settled records | [`?setup=central-journal`](https://ldc.floatingpragma.ai/?setup=central-journal), [`observer-journal`](https://ldc.floatingpragma.ai/?setup=observer-journal), [`native-repairs`](https://ldc.floatingpragma.ai/?setup=native-repairs) | The first records that reach observer 0 on Level 202, its certified journal through version 3,000, and the reciprocal repairs of the gateways in the cut. |
+| OpenWave rows | [`?experiment=row-1`](https://ldc.floatingpragma.ai/?experiment=row-1) to [`row-31`](https://ldc.floatingpragma.ai/?experiment=row-31) | One replay for each of the 31 OpenWave rows. Row 9 follows the daughter of a birth in the Level 202 archive and row 30 tests the matter-wave preparation at a birth. The other rows prepare named owners of the face cut or of the complete Level 2 sphere, run the native terms of the kernel and the face step of a field chart, and list what the observers read, with a control and what the row needs. |
+| Experiments | [`?experiment=field-tag`](https://ldc.floatingpragma.ai/?experiment=field-tag) | The electric field tag for a vacant, a neutral and a charged target on fresh preparations. |
+| Detector | [`?setup=observer-state-pointer`](https://ldc.floatingpragma.ai/?setup=observer-state-pointer) | The two-path position readout: prepare two modes, read a fresh local pointer and share its bit. |
+| Causal set | [`?setup=causal-growth`](https://ldc.floatingpragma.ai/?setup=causal-growth), [`causal-readings`](https://ldc.floatingpragma.ai/?setup=causal-readings), [`causal-agreement`](https://ldc.floatingpragma.ai/?setup=causal-agreement), [`causal-sphere`](https://ldc.floatingpragma.ai/?setup=causal-sphere), [`causal-consensus`](https://ldc.floatingpragma.ai/?setup=causal-consensus), [`causal-charts`](https://ldc.floatingpragma.ai/?setup=causal-charts), [`causal-flat-chart-58`](https://ldc.floatingpragma.ai/?setup=causal-flat-chart-58), [`causal-flat-chart-four`](https://ldc.floatingpragma.ai/?setup=causal-flat-chart-four), [`causal-flat-chart-78`](https://ldc.floatingpragma.ai/?setup=causal-flat-chart-78), [`causal-flat-chart-98`](https://ldc.floatingpragma.ai/?setup=causal-flat-chart-98) | The order of an observer’s records: growth by version, two readings of one journal, the joined histories of two observers, a whole settled Level 2 sphere, the one history that all observers of that sphere agree on, and saved exact flat charts of 19, 58, 78 and 98 records. |
 
 The causal replays draw every record of every observer as one event. A line joins a record to its owner’s previous record and to each neighbour record that gave it a new report. A second reading links every neighbour record that was read. Select a record to see what lies below and above it. [Causal set engine](ENGINE.md#causal-set-of-an-observers-records) · [Complete spheres](docs/spheres.html)
 
@@ -25,7 +46,9 @@ The excitation catalogue searches each registered Level 202 reporting cut by for
 
 The instruments page holds the interactive benches. The reversible work meter records the weight, separate work receiver, electric field and controller while a tagged charge crosses a registered Level 202 gateway and returns. The browser bench and `node tools/work-meter.mjs` export the same reading format. The page also looks up a stored observer row with its reciprocal receipts and runs a local seam comparison. [Instruments](docs/instruments.html) · [Bench calibration and controls](ENGINE.md#reversible-work-meter)
 
-In the 3D slice builder, select a formation or enter an exact sphere address, grow a connected patch and inspect its material ports. The moving-defect, gas and plasma controls run their own finite comparison protocols. [Slice builder](docs/slices.html) · [Substrate inspection](docs/native-inspection.html) · [Moving defect](docs/propagation.html) · [Ensembles](docs/ensembles.html)
+In the 3D slice builder, select a formation or enter an exact sphere address, grow a connected patch and inspect its material ports. The face replay steps around a registered face and reads its material ports and signed outward changes. The moving-defect, gas and plasma controls run their own finite comparison protocols. [Slice builder](docs/slices.html) · [Substrate inspection](docs/native-inspection.html) · [Face replay](docs/face-defect.html) · [Moving defect](docs/propagation.html) · [Ensembles](docs/ensembles.html)
+
+The evidence page lists finite results under stable IDs, each with its source revisions, links and export instructions. Entries E12, E13 and E15 run their finite calculations in the browser and export the result, and E14–E16 carry portable replay bundles. [Evidence catalogue](docs/evidence.html) · [Finite evidence](science/finite_evidence/README.md)
 
 The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md) · [Collider research journal](science/JOURNAL.md)
 
@@ -74,7 +97,7 @@ node tools/verify-unified-instrument.mjs
 node tools/benchmark-work-bay.mjs
 ```
 
-The exact source-derived compiler supplies both readers and the exchange to one complex runtime. It preserves correlated references, every measurement outcome and refusal, and immutable journals. The default hybrid backend uses Rust/WASM for larger references and long coherent segments; explicit `--backend js` and `--backend wasm` support parity checks. A shared phase clock and controlled field response use this same runtime. Their exposures and couplings are specified controls whose physical calibration remains separate.
+The exact source-derived compiler supplies both readers and the exchange to one complex runtime. It preserves correlated references, every measurement outcome and refusal, and immutable journals. The default hybrid backend uses Rust/WASM for larger references and long coherent segments; explicit `--backend js` and `--backend wasm` support parity checks. A shared phase clock and controlled field response use this same runtime. Their exposures and couplings are specified controls whose physical calibration is separate.
 
 For repeated complete Level 4 runs, the [session and batch interface](science/level4_instrument/REPORT.md) reuses the census and certified apparatus while retaining a fresh complete receipt for every cohort. The full 436-endpoint audit and reference stress suite pass. The measured 218-birth batch is 2.91× faster on the recorded host, including export; this is a headless measurement, separate from the player’s archived Level 2 camera.
 
@@ -82,7 +105,7 @@ The [migration and evidence report](science/unified_instrument/REPORT.md) record
 
 ## Test
 
-One command runs every check and prints one line per check. A check whose tool is missing is reported as skipped with the reason.
+One command runs the checks of the collider and prints one line per check. A check whose tool is missing is reported as skipped with the reason. The verifiers of light, the vacuum and strict pairs on complete spheres run on their own, as [Headless tools](#headless-tools) shows.
 
 ~~~sh
 node tools/test.mjs             # offline: build, engine tests, parity, receipts, readers, replays, links, documented commands
@@ -93,9 +116,9 @@ node tools/test.mjs --browser   # adds a headless browser run over every page, e
 node tools/test.mjs --all
 ~~~
 
-The deep tier takes several minutes and about 8 GB of memory, and the mutation run about twelve minutes. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy, the source comparison NumPy and SymPy, and the largest-margin example NumPy, SciPy and scs. A check whose package is missing is reported as skipped.
+The deep tier takes several minutes and about 8 GB of memory, and the mutation run about twelve minutes. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy, the source comparison NumPy and SymPy, the exact OpenWave continuation check SymPy, and the largest-margin example NumPy, SciPy and scs. A check whose package is missing is reported as skipped.
 
-`LDC_CHROMIUM` can name an already installed compatible Chromium executable. The browser check visits every replay and verifies that the unified instrument downloads all branches, journals and controller records. CI runs the offline/mutation checks and the browser sweep in parallel jobs, with the browser's complete output retained in its job log.
+`LDC_CHROMIUM` can name an installed compatible Chromium executable. The browser check visits every replay and verifies that the unified instrument downloads all branches, journals and controller records. CI runs the offline/mutation checks and the browser sweep in parallel jobs, with the browser's complete output retained in its job log.
 
 The source comparison reads the law from the revision of the research repository that the engine names, and from nothing else. It looks for that repository beside this checkout, in a folder named `reverse-engineering-reality`. One revision without its files is enough, and the comparison then fetches the files it reads:
 
@@ -156,9 +179,10 @@ python3 tools/verify-level202-wiring.py
 | Path | Contents |
 | --- | --- |
 | `src/` | The Rust engine: parity and ensemble comparison protocols, the electric kernel, the detector, the native CLI and the WebAssembly interface. |
-| `docs/` | The site as served: pages, the browser modules in `docs/LSS/`, the compiled module with its receipt in `docs/LSS/engine/`, and the shipped data in `docs/LSS/data/`. |
+| `docs/` | The site as served: pages, the browser modules in `docs/LSS/`, the compiled module with its receipt in `docs/LSS/engine/`, the shipped data in `docs/LSS/data/`, and the evidence catalogue, candidate mappings and catalogue scripts in `docs/data/`. |
 | `tools/` | Headless readers, the test command and the verification scripts. |
-| `science/` | The research journal, the electric catalogue with its ranking, the chart method and the instruments that read the field, light, the vacuum and strict pairs on complete spheres. |
+| `science/` | The research journal and one folder per study, [listed with what each reads](science/README.md): the electric catalogue with its ranking, the chart method and the consensus atlas in `causal_charts/`, the unified and Level 4 instruments, the finite evidence notes, and the instruments that read the field, light, the vacuum and strict pairs on complete spheres. |
+| `examples/` | The JSON command tape and the batch request that the unified instrument commands read. |
 | `fixtures/` | Bundled preparations for offline runs. |
 
 ## Version
