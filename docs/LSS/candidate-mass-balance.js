@@ -120,6 +120,11 @@ function gravityStages(input) {
     [name,clockRoundTrips(arm)]));
   const stress = stressReadings(input.sourceStress);
   const modular = Object.fromEntries(Object.entries(input.rimReference).map(([name,r])=>[name,modularWork(r)]));
+  const sourceReference = input.rimReference.source.references[0];
+  const parityRate = sourceReference.plus_counts_X_Y_Z[0] / input.rimReference.source.shots_per_setting;
+  // The unchanged sharp opening has P(+X)=1/2. Unconditioned counts mix the two branches equally.
+  const turnedParityRate = 2 * parityRate - 0.5;
+  const sharpSignMargin = -sourceReference.phase_resolved_tests[0].measured_modular_slope_99[1];
   const dust = Object.fromEntries(Object.entries(input.annulus.arms).map(([name,arm]) => {
     const target = fraction(input.annulus.target);
     if (!(arm.volumes[0][1]<target && target<arm.volumes[1][0])) throw Error('Dust survey failed to bracket the chosen proper volume.');
@@ -151,6 +156,12 @@ function gravityStages(input) {
         'With the measured entropy slopes on that ball, the exchange variation predicts twice the sharp area slope. The phase quadrature predicts zero.'],
        ['Entropy per work · source / echo outlet',modular.source.beta.toFixed(6)+' / '+modular.echo_outlet.beta.toFixed(6)+' per contact unit'],
        ['Regional gravity premise','The two local coefficients require an independent link to a common regional stress and geometry.']]),
+    stage('Which preparation bit can the observer read?',
+      'The source uses a fair bit to choose whether to turn the two stocks. The archived parity counts average both choices. Sort fresh parity readings by a bit the regional observer can recover. The two ways of extending the same seam records predict different conditional frequencies.',
+      [['Independent bit · predicted positive parity',parityRate.toFixed(3)+' / '+parityRate.toFixed(3)],
+       ['Preparation selector · predicted positive parity','0.500 / '+turnedParityRate.toFixed(3)],
+       ['Sharp area sign follows if the combined error is below',sharpSignMargin.toFixed(5)+' nats per unit variation'],
+       ['Errors to bound','How much the regional entropy slope differs from the seam slope, and how far generalized entropy departs from stationarity at fixed proper volume.']]),
     stage('Survey the rim with three clocks',
       'On the radius-7,904 charged rim, each sender records when its challenge went out and its identified reply came back. Delaying the launch lets two cells compare their own elapsed marks. Both source settings preserve all six two-way timings when the measured electric work changes by half a field unit.',
       [...Object.keys(clock.native).map(pair=>[pair.replace('->',' → ')+' · original / switched',

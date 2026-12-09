@@ -49,6 +49,10 @@ try{
     });
   }
   assert.ok(modular.source.beta>7*modular.echo_outlet.beta);
+  const selectorStage = candidateMassStages(routes).find(s => s.title === 'Which preparation bit can the observer read?');
+  assert.deepEqual(selectorStage.rows.slice(0,3).map(([, value])=>value),
+    ['0.700 / 0.700','0.500 / 0.900','0.40703 nats per unit variation']);
+
   const echos=routes.bystanders.geometry.by_conformal_parameter;
   assert.ok(echos['-1/16'].decimal_bounds[0]>.0038&&echos['1/16'].decimal_bounds[1]<-.0038);
   for(const [name,areas] of Object.entries(dust)){
