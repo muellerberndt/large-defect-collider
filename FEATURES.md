@@ -39,7 +39,7 @@ When a construction calibrates one committed record write as one Planck time, co
 ## Browser entry points
 
 
-The [source-clock replay](https://ldc.floatingpragma.ai/?experiment=source-clock) opens the 52–40 chamber. **Inspect detector records** lets you choose the contact action at 203 and read the resulting field contrast at 249. The stages also replay the boundary holders’ before-and-after stock readings, the nearly equal-entropy preparation, and the separate spherical dust comparison. **Export instrument record** saves the inputs and decoded readings. Run `node tools/verify-weighing-player.mjs` to check the count reductions. [Acquisition and controls](docs/journal.html#scattered-tag)
+The [source-clock replay](https://ldc.floatingpragma.ai/?experiment=source-clock) opens the 52–40 chamber. **Inspect detector records** lets you choose the contact action at 203 and read the resulting field contrast at 249. The stages also replay the boundary holders’ before-and-after stock readings, the nearly equal-entropy preparation, and the separate spherical dust comparison. **Export instrument record** saves the inputs and decoded readings. Run `node tools/verify-weighing-player.mjs` to check the count reductions. The **Echo timing** selector shows the four clock-count banks, elapsed time at 53 and turnaround at 249 for either source or either waiting-time control. The same replay compares the charged-stock and two-direction vacancy protocols. [Acquisition and controls](docs/journal.html#clocked-echo)
 
 [Executable evidence catalogue](docs/evidence.html): stable entries E01–E22 link each replay,
 source revision, result and export command. E12's **Run current algebra check** reconstructs the

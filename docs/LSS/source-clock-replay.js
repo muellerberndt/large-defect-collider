@@ -27,6 +27,24 @@ function readScatteredField(record,t) {
   return fraction(record.contact_to_next_far_gain)*countDifference/record.copies_per_bank;
 }
 
+function echoIntervals(record) {
+  const intervals={};
+  for(const [name,trial] of Object.entries(record.cases)) {
+    const phases=trial.counts.map(n=>2*Math.asin(Math.sqrt(n/record.shots_per_phase)));
+    intervals[name]={home:phases[1]-phases[0],turnaround:phases[3]-phases[2]};
+  }
+  return intervals;
+}
+
+function vacancyContrast(bank) {
+  const orderMean=arm=>arm.reduce((value,counts)=>{
+    const total=counts.reduce((sum,n)=>sum+n,0);
+    if(total!==bank.N_per_order_per_arm)throw Error('Incomplete vacancy detector counts.');
+    return value+(counts[0]-counts[1])/(arm.length*total);
+  },0);
+  return orderMean(bank.counts[0])-orderMean(bank.counts[1]);
+}
+
 export function sourceClockStages(record) {
   const clock = record.clock;
   const [high, low] = clock.two_arm_counts;
@@ -77,6 +95,25 @@ export function sourceClockStages(record) {
       ['First-arrival source comparison','0 on the two-port detector'],
       ...scatter.dwells.map(t=>['First post-contact comparison, action '+t,
         format(factor*fields[t])+' squared charge-thirds from the transferred count estimate'])]});
+  const echo=record.clocked_echo;
+  const elapsed=echoIntervals(echo);
+  const stock=record.exterior_stock;
+  const crossing=stock.long_dwell_at_sixth_advance;
+  const directions=record.vacancy_direction.appointments['6']['256'];
+  const vacancy=vacancyContrast(directions.weighed.simulated_counts);
+  stages.push({title:'Time the tagged reply with two material clocks',description:'After one exchange installs a neutral clock at 249, observer 53 launches a mark and 249 answers when its two local ports identify it. Select a preparation under Inspect detector records to compare the two independent waiting-time controls.',
+    rows:[['Higher source, elapsed at 53',format(elapsed.higher.home)+' exchange radians'],
+      ['Reference source, elapsed at 53',format(elapsed.reference.home)+' exchange radians'],
+      ['Wait before replying, turnaround at 249',band(echo.cases.turnaround_wait.receiver_turnaround)+' radians, simultaneous 99% interval'],
+      ['Hold return propagation, turnaround at 249',band(echo.cases.inbound_hold.receiver_turnaround)+' radians, simultaneous 99% interval']]});
+  stages.push({title:'Compare motion on the original charged contact',description:'On fresh copies, 249 retains its colour charge and 254 its vacancy. The neutral contact on a separate preparation supplies the reference crossing probability u. At the third field advance the leading change in charged crossing probability is proportional to the independently weighed energy. Reversing the dressed release gives the same crossing probability.',
+    rows:[['Coefficient of u² per source energy',stock.field_advances['3'].crossing_coefficient_of_reference_probability_squared_per_energy],
+      ['Sixth advance, 256 calibrated quarter-turns',format(Number(crossing.held_crossing_difference[0]))+' predicted change in crossing probability'],
+      ['Equal-energy control at the same setting',format(Number(crossing.equal_energy_crossing_difference[0]))+' predicted change']]});
+  stages.push({title:'Offer the vacancy two directions',description:'At 254, offer contacts with 249 and 242 in both orders on fresh copies. Keep the first crossing. Comparing the two orders removes the booking preference. The direction changes with the incident electric field and also changes on an equal-energy control.',
+    rows:[['Sixth advance, 256 quarter-turns',format(vacancy)+' measured change in preference for 249 over 242'],
+      ['Simulated joint 99% interval',band(directions.weighed.simulated_counts.simultaneous_99_interval)],
+      ['Equal-energy control',format(Number(directions.equal_energy.signed_direction_change[0]))+' predicted change in preference']]});
   const arms=record.dust.results;
   const fit=[];
   for(const key of ['ordinary','held']) {
@@ -95,7 +132,7 @@ export function sourceClockStages(record) {
     ['Exterior mass from release, proper time 1/32',band(changed.releases['1']['1/32'].mass_from_release)]]});
   stages[0].receipt={experiment:'source-clock',sourceRecords:record,
     chargedClockEstimate:estimate,outerHolderEstimate:energies[0]-energies[1],
-    holderHistoryEstimate:holderEstimate,equalEntropyEstimate:mixedEnergy,scatteredFields:fields};
+    holderHistoryEstimate:holderEstimate,equalEntropyEstimate:mixedEnergy,scatteredFields:fields,echoIntervals:elapsed,vacancyContrast:vacancy};
   return stages;
 }
 

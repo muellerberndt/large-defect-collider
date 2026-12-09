@@ -42,7 +42,10 @@ export function weighingControls(receipt){
   }else if(receipt.experiment==='source-clock'){
     const clock=inputs.clock;
     const duration=picker('Contact action',choices(clock.dwell_actions),clock.dwell_actions[0]);
+    const preparations={higher:"Higher source",reference:"Reference source",turnaround_wait:"Wait before replying",inbound_hold:"Hold return propagation"};
+    const timing=picker("Echo timing",Object.entries(preparations),"higher");
     const draw=()=>{
+      const echo=inputs.clocked_echo.cases[timing.value];
       const i=clock.dwell_actions.indexOf(Number(duration.value));
       const counts=clock.two_arm_counts.map(arm=>arm[i]);
       show([['Changed weak stock, high / reference',counts.join(' / ')],
@@ -51,7 +54,11 @@ export function weighingControls(receipt){
         ['Energy weight for this duration',clock.coefficients[i]],
         ['Both durations together',receipt.chargedClockEstimate.toFixed(8)+' contact units'],
         ['Transmitted field change measured at 249',receipt.scatteredFields[duration.value].toFixed(8)+' charge-thirds'],
-        ['Predicted field change at this action',inputs.scattering.held[duration.value].far_field_contrast.join(' to ')]]);
+        ['Predicted field change at this action',inputs.scattering.held[duration.value].far_field_contrast.join(' to ')],
+        ['Clock changes at emission, return, recognition and reply',echo.counts.join(' / ')],
+        ['Copies per stamp',inputs.clocked_echo.shots_per_phase],
+        ['Elapsed at 53 (99%, exchange radians)',echo.home_elapsed.join(' to ')],
+        ['Turnaround at 249 (99%, exchange radians)',echo.receiver_turnaround.join(' to ')]]);
     };
     form.onchange=draw;draw();
   }else if(receipt.experiment==='candidate-mass-balance'){

@@ -114,6 +114,17 @@ try{
     assert.ok(field>=bank.field_from_counts_99[0]&&field<=bank.field_from_counts_99[1]);
     assert.ok(Math.abs(field-bank.decoded_count_contrast*4/9)<1e-10);
   }
+  const echo=source.sourceRecords.clocked_echo;
+  for(const [name,trial] of Object.entries(echo.cases)){
+    for(const [value,limits] of [[source.echoIntervals[name].home,trial.home_elapsed],
+      [source.echoIntervals[name].turnaround,trial.receiver_turnaround]]) {
+      assert.ok(value>limits[0]&&value<limits[1]);
+    }
+  }
+  assert.ok(echo.cases.turnaround_wait.receiver_turnaround[0]>echo.cases.inbound_hold.receiver_turnaround[1]);
+  assert.equal(source.sourceRecords.exterior_stock.field_advances['3'].crossing_coefficient_of_reference_probability_squared_per_energy,'-7/14348907');
+  const mount=source.sourceRecords.vacancy_direction.appointments['6']['256'].weighed.simulated_counts;
+  assert.ok(Math.abs(source.vacancyContrast-mount.sample_contrast)<1e-14);
   const ports=source.sourceRecords.receiver_ports;
   const xy=pair=>pair.map(r=>{const [a,b=1]=r.split('/');return Number(a)/Number(b);});
   const determinant=(u,v)=>u[0]*v[1]-u[1]*v[0];
