@@ -6,6 +6,8 @@ const TAU=2*Math.PI;
 const electron=0.51099895069;
 const roles=['light','middle','upper'];
 const hashes={
+  'chamber-reference':'bf176b0769107ac6ef263d3ff120a9f9c3e899f00d12c72df6228405914b6178',
+  'neutral-gradient':'549e3ff7694404909901bb9debc037163dfdf950224ac9e3bcf3855de512438e',
   'source-clock':'03807c4b557ac7cb82092750b197f30dfdfd16991178f33369cfeead60cf17af',
   'candidate-mass-balance':'36c8de44a0e98f77837d72c7d3e56d9906f1a61df55e831edffc7cc81c02b393',
   'lepton-recoil':'7581029d0c85109e1030243e75e954092b580f862087288b459e388d526608ee',

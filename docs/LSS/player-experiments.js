@@ -39,7 +39,7 @@ experiments.push(
    status:'Simulated local stock counts and archived dust comparisons',
    summary:'Weigh the chamber, time a two-clock echo, compare where a vacancy moves and check twelve free-fall ranges on the separate dust construction.',
    scope:'The charged clock measures chamber energy in contact units. The dust comparison uses a specified Schwarzschild exterior. The supported source-to-geometry implication on Reciprocal Seam remains open.',
-   notes:'journal.html#clocked-echo',receiptURL:'LSS/data/weighing/source-clock.json',
+   notes:'journal.html#chamber-entropy-and-neutral-guide',receiptURL:'LSS/data/weighing/source-clock.json',
    load:async()=>(await import('./source-clock-replay.js')).runSourceClock},
   {id:'candidate-mass-balance',title:'Weigh a charged formation and compare its clock signals',group:'Experiments',
    category:'Candidate energy and gravitational weighing',board:'Level 202 and Interval Echo dust',evidence:true,

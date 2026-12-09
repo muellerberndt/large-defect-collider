@@ -45,7 +45,7 @@ function vacancyContrast(bank) {
   return orderMean(bank.counts[0])-orderMean(bank.counts[1]);
 }
 
-export function sourceClockStages(record) {
+export function sourceClockStages(record, reference, neutral) {
   const clock = record.clock;
   const [high, low] = clock.two_arm_counts;
   const changes = high.map((count,i) => (count-low[i])/clock.copies_per_binary_bank);
@@ -114,6 +114,37 @@ export function sourceClockStages(record) {
     rows:[['Sixth advance, 256 quarter-turns',format(vacancy)+' measured change in preference for 249 over 242'],
       ['Simulated joint 99% interval',band(directions.weighed.simulated_counts.simultaneous_99_interval)],
       ['Equal-energy control',format(Number(directions.equal_energy.signed_direction_change[0]))+' predicted change in preference']]});
+  if(reference && neutral) {
+    if(reference.manifest_sha256!==record.manifest_sha256 || neutral.manifest_sha256!==record.manifest_sha256)
+      throw Error('The chamber, clock and neutral guide refer to different releases.');
+    const detector=reference.receiver;
+    const scores=detector.scores.map(fraction);
+    const estimate=trial=>{
+      const averages=trial.counts.map(bank=>{
+        if(bank.length!==scores.length || bank.reduce((sum,n)=>sum+n,0)!==detector.virtual_copies_per_arm)
+          throw Error('Incomplete local flux counts at observer 203.');
+        return bank.reduce((sum,n,i)=>sum+n*scores[i],0)/detector.virtual_copies_per_arm;
+      });
+      return averages[0]-averages[1];
+    };
+    const weighed=detector.comparisons.weighed;
+    const energy=estimate(weighed);
+    const sameEnergy=estimate(detector.comparisons.equal_energy);
+    stages.push({title:'Compare two entropy references on the weighed source',
+      description:'Observer 203 reads its local electric flux at its fifth mark. Calibrated weights turn its two simulated count banks into a chamber energy contrast. For each prepared thermal reference, the finite first law multiplies that energy by the chosen inverse temperature. The corresponding slope describes this chamber.',
+      rows:[['Energy from 203’s counts',format(energy)+' contact units'],
+        ['Simultaneous 99% interval',band(weighed.simultaneous_99)+' contact units'],
+        ['Energy-matched control',format(sameEnergy)+' contact units'],
+        ...Object.keys(reference.references).map(beta=>['Ideal reference slope from the count estimate, β = '+beta,
+          format(fraction(beta)*energy)+' nats per unit change in mixture'])]});
+    const controls=neutral.normalized_parity_scores_by_half_endpoint_drop;
+    stages.push({title:'Offer a neutral probe the same source',
+      description:'Observers 249 and 242 compare which endpoint is empty after release from 254. The two signs of exchange parity reveal a deliberately imposed energy difference. The registered neutral guide predicts identical direction probabilities for the two source openings at every exposure.',
+      rows:[['Source words / distinct incident flux values',neutral.source_words+' / '+neutral.distinct_incident_flux_values],
+        ['Native source-induced directional difference',neutral.native_directional_contrast],
+        ['Imposed −1 / +1 half-drop at exposure '+neutral.control_exposure,
+          format(controls['-1'])+' / '+format(controls['1'])+' (predicted normalized score)']]});
+  }
   const arms=record.dust.results;
   const fit=[];
   for(const key of ['ordinary','held']) {
@@ -137,5 +168,6 @@ export function sourceClockStages(record) {
 }
 
 export async function runSourceClock(kernel,options) {
-  return sourceClockStages(await readCounts('source-clock',options));
+  const records=await Promise.all(['source-clock','chamber-reference','neutral-gradient'].map(id=>readCounts(id,options)));
+  return sourceClockStages(...records);
 }
