@@ -107,6 +107,10 @@ try{
   broken.exposures[2]=broken.exposures[1];
   assert.throws(()=>quarkStages(broken),/must double/);
   const source=await run('source-clock');
+  for(const name of ['chamber-reference','neutral-gradient','dust-rest-area','native-pair-release','tagged-scattering-delay']){
+    const fullRecord=JSON.parse(await readFile(new URL('weighing/'+name+'.json',base),'utf8'));
+    assert.deepEqual(source.followupRecords[name],fullRecord,'Missing source-clock export records for '+name);
+  }
   assert.ok(Math.abs(source.holderHistoryEstimate-.004275004069)<1e-11);
   assert.ok(Math.abs(source.equalEntropyEstimate-.003555557)<5e-9);
   for(const t of [120,540]){

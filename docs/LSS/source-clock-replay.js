@@ -189,6 +189,8 @@ export function sourceClockStages(record, reference, neutral, dustArea, pair, op
     ['Exterior mass from light and clocks',band(changed.mass_from_clock_transfer)],
     ['Exterior mass from release, proper time 1/32',band(changed.releases['1']['1/32'].mass_from_release)]]});
   stages[0].receipt={experiment:'source-clock',sourceRecords:record,
+    followupRecords:{'chamber-reference':reference,'neutral-gradient':neutral,'dust-rest-area':dustArea,
+      'native-pair-release':pair,'tagged-scattering-delay':optical},
     chargedClockEstimate:estimate,outerHolderEstimate:energies[0]-energies[1],
     holderHistoryEstimate:holderEstimate,equalEntropyEstimate:mixedEnergy,scatteredFields:fields,echoIntervals:elapsed,vacancyContrast:vacancy};
   return stages;
