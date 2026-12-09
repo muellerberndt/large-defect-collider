@@ -33,6 +33,47 @@ try{
   assert.deepEqual(balance.rimSignals.native_rim,balance.rimSignals.weak_exchange);
   assert.deepEqual(balance.rimSignals.native_rim.delay.map(hit=>hit.mark),[3,4,5]);
   assert.deepEqual(balance.rimSignals.native_rim.shutter,[{mark:1,reading:'1/9'},null,null]);
+  const {bystanders,clock,stress,dust,modular}=balance.gravityReadings;
+  const routes=balance.sourceRecords;
+  assert.ok(bystanders.weights.every((w,i)=>Math.abs(w-[.125,.125,.25,.5][i])<.001));
+  assert.ok(bystanders.energy>-8.36&&bystanders.energy<-8.15);
+  bystanders.observedMinus.forEach((p,i)=>assert.ok(Math.abs(p-bystanders.predictedMinus[i])<2e-10));
+  assert.deepEqual(clock.native,clock.weak_exchange);
+  assert.deepEqual(Object.values(clock.native).map(arm=>arm.roundTrip),[4,4,4,6,4,6]);
+  assert.deepEqual(stress.energy.map(e=>Math.round(e-stress.energy[0])),[0,-33,0,0]);
+  assert.ok(stress.phase.every((v,i)=>Math.abs(v-(i<3?-1:0))<.003));
+  for(const [name,value] of Object.entries(modular)){
+    value.slopes.forEach((s,i)=>{
+      const [lo,hi]=routes.rimReference[name].references[0].phase_resolved_tests[i].measured_modular_slope_99;
+      assert.ok(lo<s&&s<hi);
+    });
+  }
+  assert.ok(modular.source.beta>7*modular.echo_outlet.beta);
+  const echos=routes.bystanders.geometry.by_conformal_parameter;
+  assert.ok(echos['-1/16'].decimal_bounds[0]>.0038&&echos['1/16'].decimal_bounds[1]<-.0038);
+  for(const [name,areas] of Object.entries(dust)){
+    const band=routes.annulus.arms[name].areas;
+    assert.ok(band[0]<=areas[0]&&areas[0]<areas[1]&&areas[1]<=band[1]);
+  }
+  assert.ok(dust.held[1]<dust.ordinary[0]&&dust.ordinary[1]<dust.blank[0]);
+  const annulus=routes.annulus;
+  assert.equal(annulus.reducedStations.length,13);
+  assert.ok(annulus.clockOriginsChecked && annulus.unresolvedStripRejected);
+  assert.ok(annulus.arms.held.reducedAreas[1]<annulus.arms.ordinary.reducedAreas[0]);
+  assert.ok(annulus.arms.ordinary.reducedAreas[1]<annulus.arms.blank.reducedAreas[0]);
+  const badShell=structuredClone(routes);
+  badShell.annulus.arms.held.rimRecords[0].reverse.received_bins[1]+=10000;
+  assert.throws(()=>candidateMassStages(badShell),/annulus clocks disagree/);
+  const badSource=structuredClone(routes);
+  badSource.bystanders.held.fifth_order_detector_probabilities_by_arm.fill(
+    badSource.bystanders.held.fifth_order_detector_probabilities_by_arm[0]);
+  assert.throws(()=>candidateMassStages(badSource),/cannot distinguish/);
+  const badReference=structuredClone(routes);
+  badReference.rimReference.source.references[0].plus_counts_X_Y_Z.fill(0);
+  assert.throws(()=>candidateMassStages(badReference),/full support/);
+  const late=structuredClone(routes);
+  late.clockSurvey.arms.native.pairs['52->248'].delayed.return_mark+=1;
+  assert.throws(()=>candidateMassStages(late),/common round trip/);
   const held=19/33;
   for(const bi of Object.values(balance.opticalMass.held))assert.ok(bi[0]<held&&held<bi[1]);
   assert.ok(balance.opticalMass.held.bearings[1]-balance.opticalMass.held.bearings[0]<.00001);
@@ -66,4 +107,4 @@ try{
   await assert.rejects(run('lepton-recoil'),/release|registered acquisition/);
   await assert.rejects(run('quark-weighing'),/release|registered acquisition/);
 }finally{globalThis.fetch=actualFetch;}
-console.log('Verified primary energies, material arrival controls, withheld dust mass and clock ratios, 72 recoil readings, two local clocks, six chamber energies, four dispersion profiles, phase controls and corrupt-record refusals.');
+console.log('Verified four-source bystander inversion, coherent work, clock triangles, tidal and equal-volume controls, primary energies, material arrival controls, withheld dust mass and clock ratios, 72 recoil readings, two local clocks, six chamber energies, four dispersion profiles, phase controls and corrupt-record refusals.');

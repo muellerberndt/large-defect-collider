@@ -39,7 +39,7 @@ experiments.push(
    status:'Registered formations, commissioned detector replays and a separate dust construction',
    summary:'Read four issuing charges, move one across two gates, compare a shared quark rim and recover the transfer of exchange energy. Time a source change and read a separate gravitational balance.',
    scope:'Energy units belong to each named instrument. The spherical dust source has an independently calibrated gravitational balance. A physical rest mass and gravitational mass for the catalogue entries remain open.',
-   notes:research+'candidate_laws/reciprocal_seam/particles/defect_weighing/README.md',
+   notes:research+'candidate_laws/reciprocal_seam/openwave/row_26/tagged_mass_response/README.md',
    receiptURL:'LSS/data/weighing/candidate-mass-balance.json',program:'particles-leptons.html#candidate-mass-balance',
    load:async()=>(await import('./candidate-mass-balance.js')).runCandidateMassReplay},
   {id:'lepton-recoil',title:'Weigh three lepton roles against the electron',group:'Experiments',

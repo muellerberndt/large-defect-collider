@@ -33,6 +33,14 @@ def bundle(research, dust):
     static_field = row_record("openwave/row_02/recoil_aperture/static-field.json")
     arrivals = row_record("openwave/row_26/tagged_mass_response/readings.json")
     rim_optics = row_record("openwave/row_26/tagged_mass_response/rim-optics.json")
+    tagged_dir = "openwave/row_26/tagged_mass_response"
+    clock_survey = row_record(f"{tagged_dir}/proper_ball/clock-survey.json")
+    stress = row_record(f"{tagged_dir}/source_stress/readings.json")
+    rim_reference = row_record(f"{tagged_dir}/source_stress/rim-reference.json")
+    bystanders = row_record(f"{tagged_dir}/tidal_probe/readings.json")
+    annulus = row_record(f"{tagged_dir}/annular_survey/readings.json")
+    assert bystanders["manifest_sha256"] == stress["manifest_sha256"] == arrivals["manifest_sha256"]
+    assert clock_survey["manifest_sha256"] == rim_reference["manifest_sha256"] == rim_optics["manifest_sha256"]
     census = rer("catalogue/register.json")
     transfer = rer("gravity/transfer.json")
     candidates = rer("catalogue/candidate_replay.json")
@@ -81,6 +89,24 @@ def bundle(research, dust):
                         arms={k:dict(field=v["field_work_on_three_faces"],
                             traces={name:r["signed_trace_by_mark"] for name,r in v["comparisons"].items()})
                             for k,v in rim_optics["arms"].items()}),
+                clockSurvey=dict(arms=clock_survey["arms"], controls=clock_survey["geometric_calibration"]["quadratic_controls"],
+                                 shellGrid=[(row["shells"],row["three_disjoint"]) for row in
+                                            clock_survey["geometric_calibration"]["monotone_clock_grids"]]),
+                rimReference=rim_reference["bookings"],
+                sourceStress=dict(owners=stress["energy_order_neutral_owners"], bonds=stress["compared_bonds"],
+                                  exposure=stress["exposure"], copies=stress["copies_per_phase"],
+                                  controls=stress["coherent_controls"], reference=stress["phase_sensitive_reference"]["comparisons"]),
+                bystanders=dict(ports=bystanders["positive_charge_ports"], minus=bystanders["negative_charge_ports"],
+                                arms=bystanders["source_arms"], energy=bystanders["complete_material_energy"],
+                                held=bystanders["held"], geometry=bystanders["conformal_comparison"]),
+                annulus=dict(reducedStations=annulus["reduced_station_labels"],
+                             clockOriginsChecked=annulus["independent_clock_origins_tested"],
+                             unresolvedStripRejected=annulus["unresolved_radial_strip_rejected"], target=annulus["target_annular_proper_volume_over_4pi"], inner=annulus["inner_areal_radius_standard"],
+                             arms={name:dict(stations=record["bracketing_stations"], areas=record["fixed_volume_area_over_4pi"],
+                                             volumes=[record["lower_rim_volume_over_4pi"],record["upper_rim_volume_over_4pi"]],
+                                             reducedAreas=record["reduced_survey"]["fixed_volume_area_over_4pi"],
+                                             rimRecords=[point for point in record["records"] if point["station"] in record["bracketing_stations"]])
+                                   for name,record in annulus["arms"].items()}),
                 collision=dict(shots=collision["shots_per_bank"], banks=collision["banks"], cuts=routed),
                 probe=dict(run=pulse["run"],manifest=pulse["run_manifest_sha256"], chargedOwner=partner["fixed_lower_owner"],
                            partner=partner["neutral_partner_origin"], receiver=pulse["sender_receiver_local_taps"][1][0],
