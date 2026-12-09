@@ -147,6 +147,8 @@ function gravityStages(input) {
       'At rows 52 and 40, observers prepare the lower-field stock order and apply either zero or a calibrated half turn with equal probability. Three local counting bases determine the entropy response to a switch of stock order, a change of exchange parity or an opposite quadrature. The finite two-word identity covers every perturbation on this booked seam. Repeating the same protocol at the echo outlet tests how far its coefficient transfers.',
       [...['Swap stock order','Even minus odd','Opposite quadratures'].map((label,i)=>[label+' · measured slope',
         modular.source.slopes[i].toFixed(5)+' nats · 99% interval '+interval(input.rimReference.source.references[0].phase_resolved_tests[i].measured_modular_slope_99)]),
+       ['If the same proper ball preserves volume and generalised entropy is stationary',
+        'With the measured entropy slopes on that ball, the exchange variation predicts twice the sharp area slope. The phase quadrature predicts zero.'],
        ['Entropy per work · source / echo outlet',modular.source.beta.toFixed(6)+' / '+modular.echo_outlet.beta.toFixed(6)+' per contact unit'],
        ['Regional gravity premise','The two local coefficients require an independent link to a common regional stress and geometry.']]),
     stage('Survey the rim with three clocks',
