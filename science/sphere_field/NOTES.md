@@ -10,6 +10,8 @@ the chart and no reading of a clock, and "n steps" means n updates. A count of s
 form Q is no calibrated energy. Ring distance on the chart and the number of chart directions are no reading of the
 dimension of space.
 
+[Equal-energy light preparations on face 134](NULL_WAVE.md) compares the actual native share and the first response to a separate surface pulse.
+
 ## Method
 
 **Chart.** `sphereChart({level, seed, full})` builds the chart of observer 0 on the complete sphere of N = 20·4^L owners.

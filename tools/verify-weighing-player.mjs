@@ -5,6 +5,7 @@ import {experiments,runExperiment} from '../docs/LSS/player-experiments.js';
 import {leptonStages,quarkStages} from '../docs/LSS/weighing-experiments.js';
 
 import {candidateMassStages} from '../docs/LSS/candidate-mass-balance.js';
+import {readNullWaveMixture} from '../docs/LSS/null-wave-mixture.js';
 import {strictLinkEnergy} from '../docs/LSS/strict-link-energy.js';
 assert.equal(strictLinkEnergy([],1),null);
 assert.equal(strictLinkEnergy([{first_primary_flux_thirds:null,second_primary_flux_thirds:null}],1),null);
@@ -107,10 +108,24 @@ try{
   broken.exposures[2]=broken.exposures[1];
   assert.throws(()=>quarkStages(broken),/must double/);
   const source=await run('source-clock');
-  for(const name of ['chamber-reference','neutral-gradient','dust-rest-area','native-pair-release','tagged-scattering-delay']){
+  for(const name of ['chamber-reference','neutral-gradient','dust-rest-area','native-pair-release','tagged-scattering-delay','null-wave-mixture']){
     const fullRecord=JSON.parse(await readFile(new URL('weighing/'+name+'.json',base),'utf8'));
     assert.deepEqual(source.followupRecords[name],fullRecord,'Missing source-clock export records for '+name);
   }
+  const wave=source.followupRecords['null-wave-mixture'];
+  assert.deepEqual(readNullWaveMixture(wave),{ordinaryEnergy:1,lotteryEnergy:1,lotteryShots:[0,0,0,4],
+    ordinarySecondMoment:1,lotterySecondMoment:4,chartBoostForward:4,chartBoostReverse:0.25,
+    pilot:{seamGainThirds:1,offFaceGainThirds:0,promptRead:1,delayedRead:2},singleFieldMean:'46099201/46099202'});
+  assert.equal(wave.normalRange,null);
+  const badWave=structuredClone(wave);
+  badWave.lottery[3][1].twiceElectric[0][0]*=-1;
+  assert.throws(()=>readNullWaveMixture(badWave),/Reciprocal electric/);
+  const falseArrival=structuredClone(wave);
+  falseArrival.pilot.lateAtOrdinary.after[0][1]++;
+  assert.throws(()=>readNullWaveMixture(falseArrival),/delayed launch/);
+  const wrongMixture=structuredClone(wave);
+  wrongMixture.lottery[0]=wrongMixture.ordinary[0];
+  assert.throws(()=>readNullWaveMixture(wrongMixture),/source or direction control/);
   assert.ok(Math.abs(source.holderHistoryEstimate-.004275004069)<1e-11);
   assert.ok(Math.abs(source.equalEntropyEstimate-.003555557)<5e-9);
   for(const t of [120,540]){

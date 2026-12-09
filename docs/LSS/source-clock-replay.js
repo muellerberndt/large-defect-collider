@@ -1,3 +1,4 @@
+import {nullWaveStage} from './null-wave-mixture.js';
 import {readCounts} from './weighing-experiments.js';
 
 const format = value => Number(value.toFixed(8)).toString();
@@ -45,7 +46,7 @@ function vacancyContrast(bank) {
   return orderMean(bank.counts[0])-orderMean(bank.counts[1]);
 }
 
-export function sourceClockStages(record, reference, neutral, dustArea, pair, optical) {
+export function sourceClockStages(record, reference, neutral, dustArea, pair, optical, wave) {
   const clock = record.clock;
   const [high, low] = clock.two_arm_counts;
   const changes = high.map((count,i) => (count-low[i])/clock.copies_per_binary_bank);
@@ -172,6 +173,7 @@ export function sourceClockStages(record, reference, neutral, dustArea, pair, op
         ['Earliest marked change at 249','Read 3 on both openings'],
         ['Two-station recovery',optical.reconstruction_latency_local_readings+' reads after the event']])});
   }
+  if(wave) stages.push(nullWaveStage(wave));
   const arms=record.dust.results;
   const fit=[];
   for(const key of ['ordinary','held']) {
@@ -190,13 +192,13 @@ export function sourceClockStages(record, reference, neutral, dustArea, pair, op
     ['Exterior mass from release, proper time 1/32',band(changed.releases['1']['1/32'].mass_from_release)]]});
   stages[0].receipt={experiment:'source-clock',sourceRecords:record,
     followupRecords:{'chamber-reference':reference,'neutral-gradient':neutral,'dust-rest-area':dustArea,
-      'native-pair-release':pair,'tagged-scattering-delay':optical},
+      'native-pair-release':pair,'tagged-scattering-delay':optical,'null-wave-mixture':wave},
     chargedClockEstimate:estimate,outerHolderEstimate:energies[0]-energies[1],
     holderHistoryEstimate:holderEstimate,equalEntropyEstimate:mixedEnergy,scatteredFields:fields,echoIntervals:elapsed,vacancyContrast:vacancy};
   return stages;
 }
 
 export async function runSourceClock(kernel,options) {
-  const records=await Promise.all(['source-clock','chamber-reference','neutral-gradient','dust-rest-area','native-pair-release','tagged-scattering-delay'].map(id=>readCounts(id,options)));
+  const records=await Promise.all(['source-clock','chamber-reference','neutral-gradient','dust-rest-area','native-pair-release','tagged-scattering-delay','null-wave-mixture'].map(id=>readCounts(id,options)));
   return sourceClockStages(...records);
 }
