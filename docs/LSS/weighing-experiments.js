@@ -8,6 +8,9 @@ const roles=['light','middle','upper'];
 const hashes={
   'chamber-reference':'bf176b0769107ac6ef263d3ff120a9f9c3e899f00d12c72df6228405914b6178',
   'neutral-gradient':'549e3ff7694404909901bb9debc037163dfdf950224ac9e3bcf3855de512438e',
+  'dust-rest-area':'f56035476af888ea5e161dff77dc22579ea28308a29f710f4e8df0051a47197f',
+  'native-pair-release':'9f7cb59daab2c709e517acdb79ec88a3892caacba19c69d751c2f6bb34e4233e',
+  'tagged-scattering-delay':'d170f514b67fcbd29b0a115fb338b1605f1a79cd86cbee7fc36cd64f57ad53b8',
   'source-clock':'03807c4b557ac7cb82092750b197f30dfdfd16991178f33369cfeead60cf17af',
   'candidate-mass-balance':'36c8de44a0e98f77837d72c7d3e56d9906f1a61df55e831edffc7cc81c02b393',
   'lepton-recoil':'7581029d0c85109e1030243e75e954092b580f862087288b459e388d526608ee',

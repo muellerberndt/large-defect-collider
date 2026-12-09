@@ -45,7 +45,7 @@ function vacancyContrast(bank) {
   return orderMean(bank.counts[0])-orderMean(bank.counts[1]);
 }
 
-export function sourceClockStages(record, reference, neutral) {
+export function sourceClockStages(record, reference, neutral, dustArea, pair, optical) {
   const clock = record.clock;
   const [high, low] = clock.two_arm_counts;
   const changes = high.map((count,i) => (count-low[i])/clock.copies_per_binary_bank);
@@ -145,6 +145,33 @@ export function sourceClockStages(record, reference, neutral) {
         ['Imposed −1 / +1 half-drop at exposure '+neutral.control_exposure,
           format(controls['-1'])+' / '+format(controls['1'])+' (predicted normalized score)']]});
   }
+  if(dustArea && pair && optical) {
+    const compareArea=arm=>{
+      const forecast=arm.area_from_ordinary_clock_and_source_count_at_1_8;
+      const observed=arm.radii['8'].area_contrast_over_4pi_ell4;
+      return forecast[0]<=observed[1] && observed[0]<=forecast[1]?'overlap':'disjoint';
+    };
+    stages.push({title:'Predict boundary area around a held dust source',
+      description:'In the homogeneous spherical-dust construction a central falling observer fixes a ball’s proper volume. Its ordinary clock and a count of matter forecast the normalized boundary-area change. Compare the independent clock calculation at size 1/8, a retrospective target. Existing rod readings test three smaller sizes.',
+      rows:[['Ordinary source, area forecast',band(dustArea.arms.ordinary.area_from_ordinary_clock_and_source_count_at_1_8)],
+        ['Held source, area forecast',band(dustArea.arms.held.area_from_ordinary_clock_and_source_count_at_1_8)],
+        ['Held clock / halved collar response / collar omitted',
+          ['held','half_collar_force','blind_collar_work'].map(k=>compareArea(dustArea.arms[k])).join(' / ')]]});
+    stages.push({title:'Release two neutral vacancies on a nine-owner ring',
+      description:'Level 2 Reciprocal Seam observers compare the two vacant addresses after releasing both defects. Separating neighbours costs local disagreement energy. Remove that energy while preserving the allowed hops to test the cause of the binding.',
+      rows:[['Adjacency probability at first half-transfer',format(pair.first_half_transfer.native.adjacent)],
+        ['Same release with contact energy removed',format(pair.first_half_transfer.no_contact.adjacent)],
+        ['Minimum adjacency at every exposure',pair.all_exposure_adjacent_floor],
+        ['Energy increments for increasing hop separation',pair.signed_range_scores.native.exact.join(', ')+' contact units']]});
+    if(optical.manifest_sha256!==record.manifest_sha256)throw Error('Wrong source aperture for the optical control.');
+    stages.push({title:'Compare a pulse’s phase with its first arrival',
+      description:'On the weighed Level 202 chamber, 249 reads its two incoming ports on the same marked exchanges. Opposite signs of the calculated group delay at two frequencies come from a second current at observer 203. Adding a passive tap at 248 separates the launch and scattering times.',
+      rows:Object.entries(optical.spectra).map(([key,r])=>[
+        key==='weighed'?'Weighed source':'Equal-energy control',
+        Object.values(r.source_difference_group_delay_samples).map(interval=>format((interval[0]+interval[1])/2)).join(' / ')+' local sample intervals at π/2 and arccos(3/5)']).concat([
+        ['Earliest marked change at 249','Read 3 on both openings'],
+        ['Two-station recovery',optical.reconstruction_latency_local_readings+' reads after the event']])});
+  }
   const arms=record.dust.results;
   const fit=[];
   for(const key of ['ordinary','held']) {
@@ -168,6 +195,6 @@ export function sourceClockStages(record, reference, neutral) {
 }
 
 export async function runSourceClock(kernel,options) {
-  const records=await Promise.all(['source-clock','chamber-reference','neutral-gradient'].map(id=>readCounts(id,options)));
+  const records=await Promise.all(['source-clock','chamber-reference','neutral-gradient','dust-rest-area','native-pair-release','tagged-scattering-delay'].map(id=>readCounts(id,options)));
   return sourceClockStages(...records);
 }
