@@ -25,7 +25,11 @@ function checkPilot(pilot){
   if(pilot.traces.length!==3 || !pilot.traces.every(trace=>valid(difference(trace.before),0) && valid(difference(trace.after),1)) ||
      !valid(difference(late.before),0) || !valid(difference(late.after),0) || !valid(late.nextDifference,1))
     throw Error('The surface pulse, adjacent port or delayed launch control disagrees.');
-  return {seamGainThirds:1,offFaceGainThirds:0,promptRead:1,delayedRead:2};
+  const first=difference(pilot.traces[0].after);
+  const firstRead=samples=>samples.findIndex(signal=>signal!==0);
+  return {seamGainThirds:first[0],offFaceGainThirds:first[6],
+    promptRead:firstRead([difference(pilot.traces[0].before)[0],first[0]]),
+    delayedRead:firstRead([difference(late.before)[0],difference(late.after)[0],late.nextDifference[0]])};
 }
 
 // All inputs are small exact integers; use a common denominator for equality of the shares.
@@ -78,7 +82,7 @@ export function nullWaveStage(record){
       ['One rational instrument, exact mean on each arm',s.singleFieldMean+' field units'],
       ['Four individual intensities',s.lotteryShots.join(', ')],
       ['Mean squared intensity, steady / block',s.ordinarySecondMoment+' / '+s.lotterySecondMoment+' squared field units'],
-      ['Separate surface tag on every preparation','+1/3 at six seams and 0 at 197→199; delayed launch first appears on read 2'],
+      ['Separate surface tag on every preparation','+'+s.pilot.seamGainThirds+'/3 at six seams, '+s.pilot.offFaceGainThirds+' at 197→199. First read '+s.pilot.promptRead+' or '+s.pilot.delayedRead+' after a delayed launch.'],
       ['Calculated frame at −3c/5, forward / reversed wave',s.chartBoostForward+' / '+s.chartBoostReverse+' field units'],
       ['Normal range and moving-clock acquisition','Open on this patch']]};
 }
