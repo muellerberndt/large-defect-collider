@@ -34,6 +34,13 @@ experiments.push({id:'work-bay',label:'Unified instrument · Measurements, clock
   load:async()=>(await import('./work-bay-experiment.js')).runWorkBayReplay});
 const research='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/';
 experiments.push(
+  {id:'source-clock',title:'Weigh a chamber with one observer’s material clock',group:'Experiments',
+   category:'Source energy and gravitational controls',board:'Reciprocal Seam and Interval Echo dust',evidence:true,
+   status:'Simulated local stock counts and archived dust comparisons',
+   summary:'Read observer 203’s two dwell counts, compare a sharp read with the original energy and check a prediction for twelve released-body ranges.',
+   scope:'The charged clock measures chamber energy in contact units. The dust comparison uses a specified Schwarzschild exterior. The supported source-to-geometry implication on Reciprocal Seam remains open.',
+   notes:'journal.html#outside-clock-and-release',receiptURL:'LSS/data/weighing/source-clock.json',
+   load:async()=>(await import('./source-clock-replay.js')).runSourceClock},
   {id:'candidate-mass-balance',title:'Weigh a charged formation and compare its clock signals',group:'Experiments',
    category:'Candidate energy and gravitational weighing',board:'Level 202 and Interval Echo dust',evidence:true,
    status:'Registered formations, commissioned detector replays and a separate dust construction',

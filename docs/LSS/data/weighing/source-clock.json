@@ -1,0 +1,410 @@
+{
+  "source_revision": "https://github.com/FloatingPragma/observer-patch-holography/tree/dc58eda1bb8fc834ac94364fab150eb68acbe7ae/model/candidate_laws/reciprocal_seam/openwave/",
+  "source_files": {
+    "row_27/tagged_clock_survey/rate_identification/result.json": "3cae9939ca0080318c6071aa1bad78b450b14a6ad86ec89817332fa8c24bc022",
+    "row_26/tagged_mass_response/strain_identification/result.json": "f0887dc9533b51473ee6f4df99d5f1a1a1503a55bd31d77190bc7ee342873a00",
+    "row_26/tagged_mass_response/released_source/central-variance.json": "f2a71f69bd2296fdb76816e5bd6977b3a351291520ea0609557a7b2419e05af6",
+    "row_26/tagged_mass_response/clock_monopole/release-test.json": "82eb2f25a42717f1ffcdf007a98907d5228dbf91c7914614bde307e2aafd081a"
+  },
+  "manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+  "charged_owners": [
+    203,
+    200
+  ],
+  "neutral_owners": [
+    203,
+    202
+  ],
+  "clock": {
+    "dwell_actions": [
+      120,
+      540
+    ],
+    "coefficients": [
+      -0.1520966479,
+      0.5263204981
+    ],
+    "tested_single_dwells": 14,
+    "two_arm_counts": [
+      [
+        629779,
+        651727
+      ],
+      [
+        650050,
+        599764
+      ]
+    ],
+    "copies_per_binary_bank": 2097152,
+    "expected": 0.0144047586,
+    "estimated": 0.014511272,
+    "interval_99": [
+      0.0136396,
+      0.015383
+    ]
+  },
+  "neutral_frequency": "1",
+  "squared_frequency_moment_per_source_energy": "112/59049",
+  "holders": {
+    "owner": 203,
+    "holder_owners": [
+      55,
+      20,
+      228,
+      43
+    ],
+    "counts": [
+      [
+        1927195,
+        2061591,
+        1023060,
+        1955198,
+        2038478,
+        4596161,
+        2222327,
+        1748025,
+        4082564,
+        3237770,
+        3135007,
+        837948,
+        1967767,
+        2721341
+      ],
+      [
+        1878565,
+        2107468,
+        1022362,
+        1865723,
+        1901677,
+        4653484,
+        2340869,
+        1837622,
+        4375072,
+        3024908,
+        3016406,
+        839328,
+        2060697,
+        2630251
+      ]
+    ],
+    "squared_fluxes": [
+      16,
+      9,
+      9,
+      16,
+      16,
+      9,
+      9,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "copies": 33554432,
+    "original": 0.00463101591,
+    "after_sharp": -0.005788769887,
+    "interval": [
+      0.004335004,
+      0.005041644
+    ]
+  },
+  "dust": {
+    "release_tape_sha256": "3afd090552ff64aa0b8d2dffeb8786f70d6d8ac789208a094d28bb94798866b6",
+    "results": {
+      "ordinary": {
+        "mass_from_clock_transfer": [
+          0.0833331943,
+          0.0833334724
+        ],
+        "incompatible_with_common_mass": false,
+        "releases": {
+          "1": {
+            "1/2": {
+              "forecast_radius": [
+                1.997364211,
+                1.9974003722
+              ],
+              "measured_radius": [
+                1.9973947018,
+                1.9973947021
+              ],
+              "mass_from_release": [
+                0.0831524726,
+                0.0833695402
+              ]
+            },
+            "1/16": {
+              "forecast_radius": [
+                1.9999592377,
+                1.9999593809
+              ],
+              "measured_radius": [
+                1.9999593095,
+                1.9999593098
+              ],
+              "mass_from_release": [
+                0.0833303026,
+                0.0833341034
+              ]
+            },
+            "1/32": {
+              "forecast_radius": [
+                1.9999898106,
+                1.9999898453
+              ],
+              "measured_radius": [
+                1.9999898273,
+                1.9999898276
+              ],
+              "mass_from_release": [
+                0.0833318072,
+                0.0833342943
+              ]
+            }
+          },
+          "3": {
+            "1/2": {
+              "forecast_radius": [
+                1.997364211,
+                1.9974003722
+              ],
+              "measured_radius": [
+                1.9973947018,
+                1.9973947021
+              ],
+              "mass_from_release": [
+                0.0831524726,
+                0.0833695402
+              ]
+            },
+            "1/16": {
+              "forecast_radius": [
+                1.9999592377,
+                1.9999593809
+              ],
+              "measured_radius": [
+                1.9999593095,
+                1.9999593098
+              ],
+              "mass_from_release": [
+                0.0833303026,
+                0.0833341034
+              ]
+            },
+            "1/32": {
+              "forecast_radius": [
+                1.9999898106,
+                1.9999898453
+              ],
+              "measured_radius": [
+                1.9999898273,
+                1.9999898276
+              ],
+              "mass_from_release": [
+                0.0833318072,
+                0.0833342943
+              ]
+            }
+          }
+        }
+      },
+      "held": {
+        "mass_from_clock_transfer": [
+          0.1439392693,
+          0.1439395186
+        ],
+        "incompatible_with_common_mass": false,
+        "releases": {
+          "1": {
+            "1/2": {
+              "forecast_radius": [
+                1.995415509,
+                1.9955063713
+              ],
+              "measured_radius": [
+                1.9954985161,
+                1.9954985164
+              ],
+              "mass_from_release": [
+                0.1433997805,
+                0.1440474847
+              ]
+            },
+            "1/16": {
+              "forecast_radius": [
+                1.9999296317,
+                1.9999297871
+              ],
+              "measured_radius": [
+                1.9999297161,
+                1.9999297164
+              ],
+              "mass_from_release": [
+                0.1439307586,
+                0.143941285
+              ]
+            },
+            "1/32": {
+              "forecast_radius": [
+                1.9999824116,
+                1.9999824468
+              ],
+              "measured_radius": [
+                1.9999824291,
+                1.9999824294
+              ],
+              "mass_from_release": [
+                0.1439364666,
+                0.1439406352
+              ]
+            }
+          },
+          "3": {
+            "1/2": {
+              "forecast_radius": [
+                1.995415509,
+                1.9955063713
+              ],
+              "measured_radius": [
+                1.9954985161,
+                1.9954985164
+              ],
+              "mass_from_release": [
+                0.1433997805,
+                0.1440474847
+              ]
+            },
+            "1/16": {
+              "forecast_radius": [
+                1.9999296317,
+                1.9999297871
+              ],
+              "measured_radius": [
+                1.9999297161,
+                1.9999297164
+              ],
+              "mass_from_release": [
+                0.1439307586,
+                0.143941285
+              ]
+            },
+            "1/32": {
+              "forecast_radius": [
+                1.9999824116,
+                1.9999824468
+              ],
+              "measured_radius": [
+                1.9999824291,
+                1.9999824294
+              ],
+              "mass_from_release": [
+                0.1439364666,
+                0.1439406352
+              ]
+            }
+          }
+        }
+      },
+      "light_alone_collar_blind": {
+        "mass_from_clock_transfer": [
+          0.0833331943,
+          0.0833334724
+        ],
+        "incompatible_with_common_mass": true,
+        "releases": {
+          "1": {
+            "1/2": {
+              "forecast_radius": [
+                1.997364211,
+                1.9974003722
+              ],
+              "measured_radius": [
+                1.9954985161,
+                1.9954985164
+              ],
+              "mass_from_release": [
+                0.1433997805,
+                0.1440474847
+              ]
+            },
+            "1/16": {
+              "forecast_radius": [
+                1.9999592377,
+                1.9999593809
+              ],
+              "measured_radius": [
+                1.9999297161,
+                1.9999297164
+              ],
+              "mass_from_release": [
+                0.1439307586,
+                0.143941285
+              ]
+            },
+            "1/32": {
+              "forecast_radius": [
+                1.9999898106,
+                1.9999898453
+              ],
+              "measured_radius": [
+                1.9999824291,
+                1.9999824294
+              ],
+              "mass_from_release": [
+                0.1439364666,
+                0.1439406352
+              ]
+            }
+          },
+          "3": {
+            "1/2": {
+              "forecast_radius": [
+                1.997364211,
+                1.9974003722
+              ],
+              "measured_radius": [
+                1.9954985161,
+                1.9954985164
+              ],
+              "mass_from_release": [
+                0.1433997805,
+                0.1440474847
+              ]
+            },
+            "1/16": {
+              "forecast_radius": [
+                1.9999592377,
+                1.9999593809
+              ],
+              "measured_radius": [
+                1.9999297161,
+                1.9999297164
+              ],
+              "mass_from_release": [
+                0.1439307586,
+                0.143941285
+              ]
+            },
+            "1/32": {
+              "forecast_radius": [
+                1.9999898106,
+                1.9999898453
+              ],
+              "measured_radius": [
+                1.9999824291,
+                1.9999824294
+              ],
+              "mass_from_release": [
+                0.1439364666,
+                0.1439406352
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
