@@ -49,7 +49,9 @@ export function weighingControls(receipt){
         ['Fresh copies per arm',clock.copies_per_binary_bank],
         ['Difference in observed probability',(counts[0]-counts[1])/clock.copies_per_binary_bank],
         ['Energy weight for this duration',clock.coefficients[i]],
-        ['Both durations together',receipt.chargedClockEstimate.toFixed(8)+' contact units']]);
+        ['Both durations together',receipt.chargedClockEstimate.toFixed(8)+' contact units'],
+        ['Transmitted field change measured at 249',receipt.scatteredFields[duration.value].toFixed(8)+' charge-thirds'],
+        ['Predicted field change at this action',inputs.scattering.held[duration.value].far_field_contrast.join(' to ')]]);
     };
     form.onchange=draw;draw();
   }else if(receipt.experiment==='candidate-mass-balance'){

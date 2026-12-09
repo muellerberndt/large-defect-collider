@@ -106,9 +106,28 @@ try{
   const broken=structuredClone(q.sourceRecords);
   broken.exposures[2]=broken.exposures[1];
   assert.throws(()=>quarkStages(broken),/must double/);
+  const source=await run('source-clock');
+  assert.ok(Math.abs(source.holderHistoryEstimate-.004275004069)<1e-11);
+  assert.ok(Math.abs(source.equalEntropyEstimate-.003555557)<5e-9);
+  for(const t of [120,540]){
+    const field=source.scatteredFields[t],bank=source.sourceRecords.scattering.held[t];
+    assert.ok(field>=bank.field_from_counts_99[0]&&field<=bank.field_from_counts_99[1]);
+    assert.ok(Math.abs(field-bank.decoded_count_contrast*4/9)<1e-10);
+  }
+  const ports=source.sourceRecords.receiver_ports;
+  const xy=pair=>pair.map(r=>{const [a,b=1]=r.split('/');return Number(a)/Number(b);});
+  const determinant=(u,v)=>u[0]*v[1]-u[1]*v[0];
+  assert.ok(Math.abs(determinant(xy(ports.direct[0]),xy(ports.independent_pilot[0]))-1/81)<1e-13);
+  for(const t of [120,540]){
+    const value=source.scatteredFields[t]*11/243;
+    const [lo,hi]=ports.source_comparisons[t]['3'].transferred_interval_99;
+    assert.ok(lo<=value && value<=hi);
+  }
+  assert.ok(source.scatteredFields[120]>0&&source.scatteredFields[540]<0);
   globalThis.fetch=async()=>new Response('{}');
   await assert.rejects(run('candidate-mass-balance'),/registered acquisition/);
   await assert.rejects(run('lepton-recoil'),/release|registered acquisition/);
+  await assert.rejects(run('source-clock'),/registered acquisition/);
   await assert.rejects(run('quark-weighing'),/release|registered acquisition/);
 }finally{globalThis.fetch=actualFetch;}
-console.log('Verified four-source bystander inversion, coherent work, clock triangles, tidal and equal-volume controls, primary energies, material arrival controls, withheld dust mass and clock ratios, 72 recoil readings, two local clocks, six chamber energies, four dispersion profiles, phase controls and corrupt-record refusals.');
+console.log('Verified four-source bystander inversion, coherent work, clock triangles, tidal and equal-volume controls, primary energies, material arrival controls, withheld dust mass and clock ratios, 72 recoil readings, two local clocks, six chamber energies, the two-reading holder and remote scattering controls, four dispersion profiles, phase controls and corrupt-record refusals.');
