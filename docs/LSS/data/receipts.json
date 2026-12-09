@@ -97,6 +97,7 @@
   "weighing/candidate-mass-balance.json": "36c8de44a0e98f77837d72c7d3e56d9906f1a61df55e831edffc7cc81c02b393",
   "weighing/lepton-recoil.json": "7581029d0c85109e1030243e75e954092b580f862087288b459e388d526608ee",
   "weighing/quark-weighing.json": "0e685fc45b3ca64112523fc3f31d882f55775d08e04a5e1c48812563afd0fd86",
+  "weighing/source-clock.json": "9e706e1ada561d4f7c0dcc1f382ebffec9a8e9eca2bac2cee41b74b59c9eb59a",
   "native-wiring/*": "ec90958ae4daa8a6c979ec61074c7469c19e35b722481005a5e7028da59ab507"
  }
 }
