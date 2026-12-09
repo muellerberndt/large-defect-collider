@@ -1,11 +1,5 @@
 {
   "source_revision": "https://github.com/FloatingPragma/observer-patch-holography/tree/dc58eda1bb8fc834ac94364fab150eb68acbe7ae/model/candidate_laws/reciprocal_seam/openwave/",
-  "source_files": {
-    "row_27/tagged_clock_survey/rate_identification/result.json": "3cae9939ca0080318c6071aa1bad78b450b14a6ad86ec89817332fa8c24bc022",
-    "row_26/tagged_mass_response/strain_identification/result.json": "f0887dc9533b51473ee6f4df99d5f1a1a1503a55bd31d77190bc7ee342873a00",
-    "row_26/tagged_mass_response/released_source/central-variance.json": "f2a71f69bd2296fdb76816e5bd6977b3a351291520ea0609557a7b2419e05af6",
-    "row_26/tagged_mass_response/clock_monopole/release-test.json": "82eb2f25a42717f1ffcdf007a98907d5228dbf91c7914614bde307e2aafd081a"
-  },
   "manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
   "charged_owners": [
     203,
@@ -406,5 +400,27 @@
         }
       }
     }
-  }
+  },
+  "sources": [
+    {
+      "repo": "FloatingPragma/observer-patch-holography",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/row_27/tagged_clock_survey/rate_identification/result.json",
+      "sha256": "3cae9939ca0080318c6071aa1bad78b450b14a6ad86ec89817332fa8c24bc022"
+    },
+    {
+      "repo": "FloatingPragma/observer-patch-holography",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/row_26/tagged_mass_response/strain_identification/result.json",
+      "sha256": "f0887dc9533b51473ee6f4df99d5f1a1a1503a55bd31d77190bc7ee342873a00"
+    },
+    {
+      "repo": "FloatingPragma/observer-patch-holography",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/row_26/tagged_mass_response/released_source/central-variance.json",
+      "sha256": "f2a71f69bd2296fdb76816e5bd6977b3a351291520ea0609557a7b2419e05af6"
+    },
+    {
+      "repo": "FloatingPragma/observer-patch-holography",
+      "path": "model/candidate_laws/reciprocal_seam/openwave/row_26/tagged_mass_response/clock_monopole/release-test.json",
+      "sha256": "82eb2f25a42717f1ffcdf007a98907d5228dbf91c7914614bde307e2aafd081a"
+    }
+  ]
 }

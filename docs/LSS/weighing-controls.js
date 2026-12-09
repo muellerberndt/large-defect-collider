@@ -39,6 +39,19 @@ export function weighingControls(receipt){
         ['Propagated interval',t.propagated_bounds_MeV_c2.map(x=>x.toPrecision(9)).join(' – ')+' MeV/c²']]);
     };
     form.onchange=draw;draw();
+  }else if(receipt.experiment==='source-clock'){
+    const clock=inputs.clock;
+    const duration=picker('Contact action',choices(clock.dwell_actions),clock.dwell_actions[0]);
+    const draw=()=>{
+      const i=clock.dwell_actions.indexOf(Number(duration.value));
+      const counts=clock.two_arm_counts.map(arm=>arm[i]);
+      show([['Changed weak stock, high / reference',counts.join(' / ')],
+        ['Fresh copies per arm',clock.copies_per_binary_bank],
+        ['Difference in observed probability',(counts[0]-counts[1])/clock.copies_per_binary_bank],
+        ['Energy weight for this duration',clock.coefficients[i]],
+        ['Both durations together',receipt.chargedClockEstimate.toFixed(8)+' contact units']]);
+    };
+    form.onchange=draw;draw();
   }else if(receipt.experiment==='candidate-mass-balance'){
     const run=picker('Collision cut',inputs.collision.cuts.map(cut=>[cut.run,cut.run]),'level202-r3000');
     const phase=picker('Source preparation',[['odd','Odd source'],['held_positive','Held positive phase'],['held_negative','Held negative phase']],'odd');

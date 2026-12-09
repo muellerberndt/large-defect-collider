@@ -35,6 +35,8 @@ export function sourceClockStages(record) {
   stages.push({title:'Make the clocks and released masses respond differently',description:'Here the light reader misses an added source contribution that the released bodies respond to. The two allowed mass ranges separate. The common-geometry test detects the discrepancy.',rows:[
     ['Exterior mass from light and clocks',band(changed.mass_from_clock_transfer)],
     ['Exterior mass from release, proper time 1/32',band(changed.releases['1']['1/32'].mass_from_release)]]});
+  stages[0].receipt={experiment:'source-clock',sourceRecords:record,
+    chargedClockEstimate:estimate,outerHolderEstimate:energies[0]-energies[1]};
   return stages;
 }
 
