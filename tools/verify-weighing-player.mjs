@@ -160,4 +160,4 @@ try{
   await assert.rejects(run('source-clock'),/registered acquisition/);
   await assert.rejects(run('quark-weighing'),/release|registered acquisition/);
 }finally{globalThis.fetch=actualFetch;}
-console.log('Verified four-source bystander inversion, coherent work, clock triangles, tidal and equal-volume controls, primary energies, material arrival controls, withheld dust mass and clock ratios, 72 recoil readings, two local clocks, six chamber energies, the two-reading holder and remote scattering controls, four dispersion profiles, phase controls and corrupt-record refusals.');
+console.log('Verified four-source bystander inversion, coherent work, clock triangles, tidal and equal-volume controls, primary energies, material arrival controls, withheld dust mass and clock ratios, 72 recoil readings, two local clocks, six chamber energies, the two-reading holder and remote scattering controls, four dispersion profiles, phase controls, the face-134 equal-energy light comparison with its pulse and delayed-launch controls, and corrupt-record refusals.');
