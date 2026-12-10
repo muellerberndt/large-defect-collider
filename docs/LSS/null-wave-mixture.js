@@ -77,7 +77,7 @@ export function readNullWaveMixture(record){
 export function nullWaveStage(record){
   const s=readNullWaveMixture(record);
   return {title:'Compare two light preparations with equal mean energy',
-    description:'On Level 4 face 134, six owners read opposite ends of each seam and the shared magnetic face. They repeat the readings after one free field step. Their source check sets up a single normal range comparison that could decide whether mean energy suffices for every mixture of these three intensities.',
+    description:'On Level 4 face 134, six owners read opposite ends of each seam and the shared magnetic face. They repeat the readings after one free field step. Their source check sets up a single normal range comparison that could decide whether mean energy alone fixes the mean normal response for every mixture of these three intensities.',
     rows:[['Steady / four-shot block, mean native share',s.ordinaryEnergy+' / '+s.lotteryEnergy+' field units'],
       ['One rational instrument, exact mean on each arm',s.singleFieldMean+' field units'],
       ['Four individual intensities',s.lotteryShots.join(', ')],
