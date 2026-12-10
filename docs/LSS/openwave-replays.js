@@ -746,8 +746,8 @@ function row8(kernel,{camera}){
         ['Minimum required span of a single compensating store',frac(sub(wide[1].mean,wide[0].mean))+' field units'],
         ['Available span in the comparison','4 field units']]},
     {title:'What the row still needs',activeOffsets:[DONOR,TARGET],
-      description:'One energy ledger that weighs the pair’s rest energy and the outgoing field on a common calibration, identified species, and photon counts with the positronium channels.',
-      rows:[['Common matter–field energy calibration','Open'],['Photon count','Unmeasured']]},
+      description:'A reference that the law itself selects. The two opposite charges exist against one chosen reference. Against the other choice the same contact reads the creation of a pair, and on the charge table of the law one charge stays or crosses. Then one energy ledger that weighs the pair’s rest energy and the outgoing field on a common calibration, identified species, and photon counts with the positronium channels.',
+      rows:[['Reference selected by the law','Open'],['Common matter–field energy calibration','Open'],['Photon count','Unmeasured']]},
   ];
 }
 
@@ -1013,7 +1013,7 @@ function row19(kernel,{camera}){
     galaxyPopulation(),
     {title:'What the test asks',activeOffsets:[DONOR,TARGET],
       description:'OpenWave asks for a stable neutral massive state, or for the excess gravity of galaxies from the model’s own source with amount and profile never fitted. OPH answers the second half: the extra gravity that observers infer from motion and light comes from overlap records at the ordinary coupling. This replay shows the shared record and weighs nothing. The area premise of the account is open.',
-      rows:[['Excess gravity from shared records','Open'],['Neutral partner of a strict birth, not offered as dark matter','Partial on one statement']]},
+      rows:[['Excess gravity from shared records','Open'],['Neutral partner of a strict birth, not offered as dark matter','No part of the answer']]},
   ];
 }
 
