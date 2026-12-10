@@ -68,6 +68,7 @@
     color: var(--soft);
     font: .75rem/1.4 var(--mono);
   }
+  #candidate-energy-bounds td:last-child::before { content: "Conditional energy"; }
 }
 
 .candidate-table .lead-score { color: var(--bright); font-weight: 600; }
