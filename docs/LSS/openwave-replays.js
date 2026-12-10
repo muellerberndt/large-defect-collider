@@ -1011,9 +1011,9 @@ function row19(kernel,{camera}){
     fieldEnergyStage(settled),
     modularGuards(kernel,camera),
     galaxyPopulation(),
-    {title:'Two separate tests',activeOffsets:[DONOR,TARGET],
-      description:'OpenWave asks for a stable neutral massive particle. OPH’s alternative predicts the extra gravity that observers infer from motion and light, from overlap records at the ordinary coupling. Neither test is passed by this replay.',
-      rows:[['Literal particle test','Open'],['Particle-free account of extra gravity','Open']]},
+    {title:'What the test asks',activeOffsets:[DONOR,TARGET],
+      description:'OpenWave asks for a stable neutral massive state, or for the excess gravity of galaxies from the model’s own source with amount and profile never fitted. OPH answers the second half: the extra gravity that observers infer from motion and light comes from overlap records at the ordinary coupling. This replay shows the shared record and weighs nothing. The area premise of the account is open.',
+      rows:[['Excess gravity from shared records','Open'],['Neutral partner of a strict birth, not offered as dark matter','Partial on one statement']]},
   ];
 }
 
