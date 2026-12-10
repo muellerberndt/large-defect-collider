@@ -21,7 +21,7 @@ export function createMeasurementReplay(panel,adjacent) {
     download.hidden=!data?.receipt;
     panel.querySelector('.weighing-controls')?.remove();
     if(!data)return;
-    if(['lepton-recoil','quark-weighing','candidate-mass-balance','source-clock'].includes(data.receipt?.experiment))
+    if(['quark-weighing','candidate-mass-balance','source-clock'].includes(data.receipt?.experiment))
       by('study-records').after(weighingControls(data.receipt));
     by('study-status').textContent=data.status;
     by('study-scope').textContent=data.scope;

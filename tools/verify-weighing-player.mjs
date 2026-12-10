@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {experiments,runExperiment} from '../docs/LSS/player-experiments.js';
-import {leptonStages,quarkStages} from '../docs/LSS/weighing-experiments.js';
+import {quarkStages} from '../docs/LSS/weighing-experiments.js';
 
 import {candidateMassStages} from '../docs/LSS/candidate-mass-balance.js';
 import {readNullWaveMixture} from '../docs/LSS/null-wave-mixture.js';
@@ -89,16 +89,7 @@ try{
   const badClock=structuredClone(balance.sourceRecords);
   badClock.dust.exterior.held.forward.received_bins[1]+=99999;
   assert.throws(()=>candidateMassStages(badClock),/clock records disagree/);
-  const l=await run('lepton-recoil'),q=await run('quark-weighing');
-  assert.equal(l.measurements.length,72);
-  const anchor=l.measurements.filter(t=>t.mesh===64&&t.chart==='independent_charts'&&t.winding===1);
-  const expected=[.51099895069,105.65337470223233,1776.91554337717,.5110780483831889,105.65335335599275,1776.9155799135938];
-  anchor.forEach((t,i)=>assert.ok(Math.abs(t.MeV_c2-expected[i])<1e-7));
-  assert.notDeepEqual(l.sourceRecords.clock_words[0],l.sourceRecords.clock_words[1]);
-  assert.ok(l.measurements.every(t=>t.propagated_bounds_MeV_c2[0]<=t.MeV_c2&&t.MeV_c2<=t.propagated_bounds_MeV_c2[1]));
-  const copy=structuredClone(l.sourceRecords);
-  copy.charts.L12[32][0].spectra[0][0].beat[0][1][2]--;
-  assert.throws(()=>leptonStages(copy),/lost an outcome/);
+  const q=await run('quark-weighing');
   assert.equal(q.energy.vacuum,0);assert.ok(q.zero.interval[0]<0&&q.zero.interval[1]>0);
   assert.ok(Math.abs(q.ratios.singlet.value-.951168118)<1e-8);
   assert.ok(Math.abs(q.ratios.doublet.value-.999831297)<1e-8);
@@ -156,8 +147,7 @@ try{
   assert.ok(source.scatteredFields[120]>0&&source.scatteredFields[540]<0);
   globalThis.fetch=async()=>new Response('{}');
   await assert.rejects(run('candidate-mass-balance'),/registered acquisition/);
-  await assert.rejects(run('lepton-recoil'),/release|registered acquisition/);
   await assert.rejects(run('source-clock'),/registered acquisition/);
   await assert.rejects(run('quark-weighing'),/release|registered acquisition/);
 }finally{globalThis.fetch=actualFetch;}
-console.log('Verified four-source bystander inversion, coherent work, clock triangles, tidal and equal-volume controls, primary energies, material arrival controls, withheld dust mass and clock ratios, 72 recoil readings, two local clocks, six chamber energies, the two-reading holder and remote scattering controls, four dispersion profiles, phase controls, the face-134 equal-energy light comparison with its pulse and delayed-launch controls, and corrupt-record refusals.');
+console.log('Verified four-source bystander inversion, coherent work, clock triangles, tidal and equal-volume controls, primary energies, material arrival controls, withheld dust mass and clock ratios, six chamber energies, the two-reading holder and remote scattering controls, four dispersion profiles, phase controls, the face-134 equal-energy light comparison with its pulse and delayed-launch controls, and corrupt-record refusals.');

@@ -21,25 +21,7 @@ export function weighingControls(receipt){
     }));
   }
   const choices=list=>list.map(v=>[v,String(v).replaceAll('_',' ')]);
-  if(receipt.experiment==='lepton-recoil'){
-    const chart=picker('Chart',choices(Object.keys(inputs.charts)),'independent_charts');
-    const mesh=picker('Mesh',choices([32,64]),64);
-    const lab=picker('Laboratory',choices(['A','B']),'B');
-    const role=picker('Daughter role',choices(['light','middle','upper']),'light');
-    const kick=picker('Kick winding',choices([1,2]),1);
-    const draw=()=>{
-      const t=receipt.measurements.find(t=>t.chart===chart.value&&t.mesh===Number(mesh.value)&&
-        t.station===lab.value&&t.role===role.value&&t.winding===Number(kick.value));
-      const station=inputs.charts[t.chart][t.mesh][t.station==='A'?0:1];
-      const raw=station.spectra[t.sector][Number(kick.value)-1];
-      const phase=raw.beat.flatMap((bank,i)=>bank.map((triple,j)=>
-        ['Exposure '+[1,64][i]+' · '+'XY'[j]+' (+ / − / refused)',triple.join(' / ')]));
-      show([['Momentum ruler · positive X / Y',raw.ruler.join(' / ')],...phase,
-        ['Mass from this recoil',t.MeV_c2.toPrecision(10)+' MeV/c²'],
-        ['Propagated interval',t.propagated_bounds_MeV_c2.map(x=>x.toPrecision(9)).join(' – ')+' MeV/c²']]);
-    };
-    form.onchange=draw;draw();
-  }else if(receipt.experiment==='source-clock'){
+  if(receipt.experiment==='source-clock'){
     const clock=inputs.clock;
     const duration=picker('Contact action',choices(clock.dwell_actions),clock.dwell_actions[0]);
     const preparations={higher:"Higher source",reference:"Reference source",turnaround_wait:"Wait before replying",inbound_hold:"Hold return propagation"};

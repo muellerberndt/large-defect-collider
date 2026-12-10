@@ -210,12 +210,6 @@ with sync_playwright() as p:
             if count_replay:
                 page.get_by_text("Inspect detector records", exact=True).click()
                 controls = page.locator(".weighing-controls")
-                if ident == "lepton-recoil":
-                    controls.get_by_label("Laboratory").select_option("B")
-                    controls.get_by_label("Daughter role").select_option("upper")
-                    assert "1776.915" in controls.inner_text()
-                    controls.get_by_label("Kick winding").select_option("2")
-                    assert "Exposure 64 · Y" in controls.inner_text()
                 if ident == "candidate-mass-balance":
                     controls.get_by_label("Collision cut").select_option("level202-r2582")
                     assert "absent" in controls.inner_text()
