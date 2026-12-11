@@ -507,6 +507,11 @@
           "label": "Joint colour and fractional-charge tags on subthreshold cores",
           "href": "journal.html#quark-charge-and-breakup-thresholds",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Neutral-star binding and same-carrier rotation",
+          "href": "journal.html#bound-star-and-quark-identity",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -576,6 +581,11 @@
           "label": "Joint colour and fractional-charge tags on subthreshold cores",
           "href": "journal.html#quark-charge-and-breakup-thresholds",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Neutral-star binding and same-carrier rotation",
+          "href": "journal.html#bound-star-and-quark-identity",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -641,6 +651,11 @@
         {
           "label": "Joint colour and fractional-charge tags on subthreshold cores",
           "href": "journal.html#quark-charge-and-breakup-thresholds",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Neutral-star binding and same-carrier rotation",
+          "href": "journal.html#bound-star-and-quark-identity",
           "run": "level202-r7904"
         }
       ],
@@ -709,6 +724,11 @@
         {
           "label": "Joint colour and fractional-charge tags on subthreshold cores",
           "href": "journal.html#quark-charge-and-breakup-thresholds",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Neutral-star binding and same-carrier rotation",
+          "href": "journal.html#bound-star-and-quark-identity",
           "run": "level202-r7904"
         }
       ],
@@ -865,7 +885,7 @@
   },
   "scientific_mapping": {
     "schema": "oph.reciprocal-seam.standard-model-candidate-map.v1",
-    "sha256": "402128dd21b76a9ecb0df3b939dcdb8d948a96dc86c89eca011a677a6c688e1a",
+    "sha256": "413ce91828e5e39f9e545c69786c0c7cb78b66d755abe4649d04e140d08ee001",
     "href": "LSS/data/excitations/standard-model-map.json"
   }
 }
