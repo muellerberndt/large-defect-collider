@@ -798,7 +798,7 @@ function row11(kernel,{camera}){
       description:'A fresh −e single leaves the donor through each of its three gateway slots in one booked exchange. Each receiver reads the same whole charge and the crossed seam the same transfer. The three arrivals differ only in the slot and material port they use.',
       rows:deliveries.map(d=>['Through '+d.via,inE(d.cut)+' arrives · seam change '+frac(d.moved)+' thirds of e'])},
     {title:'What three charged leptons need',activeOffsets:[DONOR],
-      description:'OpenWave asks for exactly three charged minima with mass ratios 1 : 207 : 3477. The native alphabet gives one negatively charged single, and no native record fixes a rest energy. Three levels with distinct rest energies on one calibration are needed.',
+      description:'OpenWave asks for exactly three charged minima with mass ratios 1 : 207 : 3477. The native alphabet gives one negatively charged single, and no native record fixes a rest energy. A separate 32-owner Level 202 survey found eight overlapping six-site candidates with one weak centre. Two internal doublets are distinguishable on booked transport. Three family rest energies on one calibration are open.',
       rows:[['Negative single levels in the alphabet','1'],['Mass ratios','Unmeasured']]},
   ];
 }
@@ -1192,7 +1192,7 @@ function row24(kernel,{camera}){
       description:'The four signed branches of the native birth give one charged and one neutral single on each branch.',
       rows:[['Branches with one −e and one neutral',one+' of '+terms.length],['Occupied neutral products per branch',terms.map(t=>[t.left,t.right].filter(s=>s===UPPER).length).join(' · ')]]},
     {title:'What muon decay needs',activeOffsets:[DONOR],
-      description:'A tagged heavy charged parent that relaxes to an electron and two neutral products, with charge and energy on one standard. The native birth has a double as parent and one neutral product.',
+      description:'A tagged heavy charged parent that relaxes to an electron and two neutral products, with charge and energy on one standard. The native birth has a double as parent and one neutral product. A two-step free charged weak decay with a decreasing rank would distinguish three classes without entering the masses.',
       rows:[['Identified muon','Open'],['Two neutral products','Not produced']]},
   ];
 }

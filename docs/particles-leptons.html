@@ -31,7 +31,15 @@
     <div><strong id="receiver-total">—</strong><span>Linked third-receiver readings</span></div>
   </div>
   <p class="candidate-status" id="source-state" role="status">Verifying the selected cut…</p>
-  <section class="identity-audit" id="footprint-identity" aria-labelledby="identity-title">
+  <section class="identity-audit" id="family-identification"><h2>How would a receiver recognize the electron, muon and tau?</h2>
+<p>A unit of negative charge is shared by all three. On footprint 4293383343, receiver 1431127787 recorded a negative weak response with calibrated charge −0.99647<i>e</i>. In a different Level 202 aperture, eight connected groups with matching charge counts share the three neighbours of observer 1557806144. They give a second source for a targeted measurement.</p>
+<p>Two ways of preparing the six constituents can be distinguished after delivery. The third receiver finds a neutral occupied site with probability 0 or 2/3. Independent identical copies of either preparation give +1 under the tested whole-packet exchange. A control gives −1. The measurement distinguishes internal arrangements. The available readings leave their physical spin, family and rest energy open.</p>
+<fieldset id="lepton-pair-reader" hidden><legend>Compare the three weak receivers after delivery</legend>
+<label>Source preparation <select data-source><option value="native_pair_12">Birth on the first pair</option><option value="native_pair_23">Birth on the second pair</option><option value="orthogonal_pair_even_doublet">Second birth followed by an even first pair</option><option value="symmetric_quartet_control">Symmetric control</option></select></label>
+<p><output aria-live="polite"></output></p><p><a href="LSS/data/charged-lepton-identification.json">Download the exact simulated comparisons</a></p></fieldset>
+<script type="module" src="LSS/lepton-pair-reader.js"></script>
+<p>Observers can also tag the charged daughter of a freely decaying parent. If the daughter itself gives a second charged weak decay and each step lowers an independent rank, the three carriers are distinct. In a closed sector of at most three eligible carriers this orders the tau-like, muon-like and electron-like branches. The catalogue records no such chain. <a href="journal.html#charged-lepton-identification">Experiment and controls</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam/particles/standard_model/charged_lepton_comparison/composite_doublets">Catalogue, replay and identification proof</a></p></section>
+<section class="identity-audit" id="footprint-identity" aria-labelledby="identity-title">
     <h2 id="identity-title">What does a footprint identify?</h2>
     <p data-identity-status role="status">Checking the footprint and receiver comparisons for this cut…</p>
     <div data-identity-body></div>

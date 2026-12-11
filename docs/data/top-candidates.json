@@ -375,6 +375,10 @@
         {
           "label": "Free localization of the load-one, −e stock",
           "href": "journal.html#charged-single-release"
+        },
+        {
+          "label": "Overlapping sources, exchange control and decay-order theorem",
+          "href": "particles-leptons.html#family-identification"
         }
       ],
       "targets": [
@@ -385,9 +389,10 @@
       "alternative_readings": [
         "a different charged lepton generation",
         "a charged scalar weak preparation",
-        "a driven internal code stock"
+        "a driven internal code stock",
+        "two prepared weak doublets on the same six-constituent inventory"
       ],
-      "same_source_test": "On the named three-birth face, a fresh joint phase reader accepts 3/8 of the preparations. Within that selection its symmetric outcome changes from 1 to 1/9 under a one-site phase reversal. Reading just the three first ends gives 1/3 in both cases. Repeated ordinary repairs give the settled weak words one common eigenphase. To distinguish e, μ and τ, follow a physical spin doublet and its exchange sign with a flavour-selective reaction or shared-vacuum rest clock on the same tag. Six catalogue deliveries were also replayed on coherent copies. Their joint phase meter gives opposite-X probabilities of 1 intact, 0 after phase reversal and ½ after an unread location record. The sharp archive supplies the bookings. The comparison requires the coherent preparation and calibrated receiver. Six catalogue voltage comparisons recover the charge-sourced potential. All nine withheld shell means miss the inverse-hop prediction on the radius-7,904 camera. Testing Coulomb scaling requires a measured physical radius."
+      "same_source_test": "On the named three-birth face, a fresh joint phase reader accepts 3/8 of the preparations. Within that selection its symmetric outcome changes from 1 to 1/9 under a one-site phase reversal. Reading just the three first ends gives 1/3 in both cases. Repeated ordinary repairs give the settled weak words one common eigenphase. To distinguish e, μ and τ, follow a physical spin doublet and its exchange sign with a flavour-selective reaction or shared-vacuum rest clock on the same tag. Six catalogue deliveries were also replayed on coherent copies. Their joint phase meter gives opposite-X probabilities of 1 intact, 0 after phase reversal and ½ after an unread location record. The sharp archive supplies the bookings. The comparison requires the coherent preparation and calibrated receiver. Six catalogue voltage comparisons recover the charge-sourced potential. All nine withheld shell means miss the inverse-hop prediction on the radius-7,904 camera. Testing Coulomb scaling requires a measured physical radius. In the separate 32-owner aperture, the eight six-site matches share one weak centre. Two prepared doublets have different neutral arrival records and give the same positive whole-copy exchange on the tested tree."
     },
     "charged-antileptons": {
       "standing": "Identity open",
@@ -885,7 +890,7 @@
   },
   "scientific_mapping": {
     "schema": "oph.reciprocal-seam.standard-model-candidate-map.v1",
-    "sha256": "413ce91828e5e39f9e545c69786c0c7cb78b66d755abe4649d04e140d08ee001",
+    "sha256": "fb67926472c7e78077a0820dab3276e90dff76fcc75066be98e3c34134e24eb0",
     "href": "LSS/data/excitations/standard-model-map.json"
   }
 }
