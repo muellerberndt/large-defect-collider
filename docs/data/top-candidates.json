@@ -328,9 +328,13 @@
       "standing": "Measured weak-branch candidate",
       "choice": "Lower weak component at a booked third receiver",
       "reason": "The booked receiver and held partner record opposite weak signs on the terminal copy. Across five lower-stock preparations, the historical receiver sign agrees with the separately read sharp charge assignment in two. On separate, balanced radius-7,904 releases, enclosing observers read one negative unit at one endpoint and zero at the other. Halving the booked current gives two sharp half-unit readings on the same detectors. At 37 births on the radius-7,904 camera, both possible charged singles stayed localized under ordinary free service. A halfway exchange spread 39 of the 74 sharp preparations across several possible addresses when the balancing charges lay outside the exchange paths.",
-      "discriminator": "The six-receiver flight tests the same charged stock at two gains. An independent separated-pair weighing on this localized candidate would test the 511 keV anchor. On a radius-7,904 replica, exchanging two charged lower stocks through a junction that restores the electric field gives +1. All 8,192 simulated X readings use the bright port. An intrinsic fermionic exchange sign and a mass or flavour response on the same carrier would distinguish the charged-lepton assignments.",
+      "discriminator": "Three separated leaf pairs pass the predicted two-copy phase. Moving the same negative stock clears its old bridge energy. The common-cut control identifies the electrical contribution. The six-receiver flight tests the same charged stock at two gains. An independent separated-pair weighing on this localized candidate would test the 511 keV anchor. On a radius-7,904 replica, exchanging two charged lower stocks through a junction that restores the electric field gives +1. All 8,192 simulated X readings use the bright port. An intrinsic fermionic exchange sign and a mass or flavour response on the same carrier would distinguish the charged-lepton assignments.",
       "comparison": "lower",
       "receipts": [
+        {
+          "label": "Separated charges, transfer and common-cut energy",
+          "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/7ed3bc0fce0b446abf7b5ec6081ddc9a02a3296d/model/candidate_laws/reciprocal_seam/openwave/experiments/shared_source_closure/LOCAL_READERS.md"
+        },
         {
           "label": "Charged inertia and the independent rest-energy test",
           "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/c65fb0ff21dd70a97335710f7decb65a76c5b723/model/candidate_laws/reciprocal_seam/openwave/experiments/shared_source_closure/README.md"
@@ -841,7 +845,7 @@
   },
   "scientific_mapping": {
     "schema": "oph.reciprocal-seam.standard-model-candidate-map.v1",
-    "sha256": "1a722e1f1aca930cca02b93c3c611443f350a926e0ab1c10350a1d88b4a70e30",
+    "sha256": "056af15ef49b61081d6e02426d765449fd90f3019d883d70ea14b4b42e8cd1da",
     "href": "LSS/data/excitations/standard-model-map.json"
   }
 }
