@@ -182,7 +182,7 @@ export function recoveryFallStage() {
     const heldWrong = n00 + n11;
     const extra = (heldWrong - ordinaryWrong) / (2 * count);
     if (Math.abs(extra - n11 / count) > 1e-15) throw Error('Recovery and coincidence counts disagree');
-    const acceleration = [3, 6, 12].map(r => (-extra / (4 * r * r)).toFixed(7));
+    const acceleration = [3, 6, 12].map(r => (-extra / (4 * r * r)).toFixed(7).replace('-', '−'));
     return ['Journey ' + (index + 1) + ', error counts ' + ordinaryWrong + ' → ' + heldWrong,
             'Extra mass ' + n11 + '/' + count + ', extra fall ' + acceleration.join(' / ')];
   });
