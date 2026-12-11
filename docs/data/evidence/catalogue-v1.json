@@ -400,10 +400,10 @@
       "title": "Standard Model candidate register",
       "kind": "Reported candidate evidence",
       "summary": "The table records experimental leads and links their preparations, controls and reproducible comparisons.",
-      "what": "At radius 7,904 the negative charged-lepton, neutral weak, anti-down charge and photon-compatible field leads each score 2/5 under the published rubric. Up-, down- and anti-up-type regional charges score 1/5. The other named elementary leads score 0/5, with baryon comparisons unscored.",
+      "what": "At radius 7,904 the negative charged-lepton, neutral weak, anti-down charge and photon-compatible field leads each score 2/5 under the published rubric. Up-, down- and anti-up-type regional charges score 1/5. The other named elementary leads score 0/5, with baryon comparisons unscored. On fresh copies on the complete 80-owner sphere, signed exchanges identify three two-colour pairs and their charge cuts. Separated neutral singlets attain the minimum allowed electric work on both tested backgrounds.",
       "scope": "The points count five covered questions and have no probability interpretation. At this revision no candidate earns the spin/field-representation point or the species-discrimination point. Particle names remain candidate assignments.",
       "instructions": "Open a family row, keep the selected run and read the closest alternatives and required next comparison. The table and family descriptions are reported evidence; their linked player experiments perform fresh replays.",
-      "verification": "The live Standard Model table and photon family entry were inspected on 2026-12-08.",
+      "verification": "The headless page checks exercise candidate navigation. The regional charges and breakup comparisons have a separate independent reproduction in the linked experiment.",
       "links": [
         {
           "label": "Open the candidate register",
@@ -455,6 +455,21 @@
           "kind": "player",
           "url": "https://ldc.floatingpragma.ai/?experiment=row-14",
           "browser_checked": false
+        },
+        {
+          "label": "Three colour pairs and breakup controls",
+          "kind": "reported-page",
+          "url": "https://ldc.floatingpragma.ai/journal.html#three-colour-pairs-and-breakup"
+        },
+        {
+          "label": "Neighbouring charge calibration",
+          "kind": "guide",
+          "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_12/modular_recovery/README.md"
+        },
+        {
+          "label": "Independently tagged pairs and the electric floor",
+          "kind": "guide",
+          "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_13/recovered_constituents/README.md"
         }
       ]
     },
