@@ -484,6 +484,16 @@
         {
           "label": "Archived common-spectator formation-energy counts",
           "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/e001d5aa867d6a8c5fb39e68f5dd3a8e2e823def/model/candidate_laws/reciprocal_seam/particles/standard_model/quark-spectroscopy.json"
+        },
+        {
+          "label": "Blind fractional transfer and same-rim colour test",
+          "href": "journal.html#vacant-receiver-quark-charge",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Joint three-constituent test on charged and neutral energy lines",
+          "href": "journal.html#three-quark-tags-and-breakup",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -496,7 +506,7 @@
         "a symmetric pair with the same charge and centre phase unless odd exchange or the Casimir is also read",
         "independent same-sign stocks in the settlement"
       ],
-      "same_source_test": "Connect the same naturally formed stock to the colour and exchange readers, physical spin and flavour-selective reactions or gauge-invariant spectroscopy."
+      "same_source_test": "Connect the same naturally formed stock to the colour and exchange readers, physical spin and flavour-selective reactions or gauge-invariant spectroscopy. On this cut, independent neighbours pass the same-rim singlet test at the observed rate. A flavour-sensitive reaction or colour-neutral spectral line must follow the same candidate."
     },
     "down-type": {
       "standing": "Measured local charge sum",
@@ -538,6 +548,16 @@
         {
           "label": "Archived common-spectator moving-mode quadratures",
           "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/e001d5aa867d6a8c5fb39e68f5dd3a8e2e823def/model/candidate_laws/reciprocal_seam/particles/standard_model/quark-dispersion.json"
+        },
+        {
+          "label": "Blind fractional transfer and same-rim colour test",
+          "href": "journal.html#vacant-receiver-quark-charge",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Joint three-constituent test on charged and neutral energy lines",
+          "href": "journal.html#three-quark-tags-and-breakup",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -551,7 +571,7 @@
         "a composite with the same total charge",
         "two neighbouring retained colour stocks alongside a lower weak endpoint"
       ],
-      "same_source_test": "A same-preparation centre, colour representation, spin and flavour-selective production/decay or colour-neutral spectroscopy. The ten-face field comparison included six seams the archive refused. Its twelve electric-energy minima fall outside the bounds on the enrolled network at those endpoints."
+      "same_source_test": "A same-preparation centre, colour representation, spin and flavour-selective production/decay or colour-neutral spectroscopy. The ten-face field comparison included six seams the archive refused. Its twelve electric-energy minima fall outside the bounds on the enrolled network at those endpoints. On this cut, independent neighbours pass the same-rim singlet test at the observed rate. A flavour-sensitive reaction or colour-neutral spectral line must follow the same candidate."
     },
     "anti-up-type": {
       "standing": "Identity open",
@@ -589,6 +609,16 @@
         {
           "label": "Conjugate colour and electric response of prepared fillings",
           "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/e001d5aa867d6a8c5fb39e68f5dd3a8e2e823def/model/candidate_laws/reciprocal_seam/particles/standard_model/quark-channels.json"
+        },
+        {
+          "label": "Blind fractional transfer and same-rim colour test",
+          "href": "journal.html#vacant-receiver-quark-charge",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Joint three-constituent test on charged and neutral energy lines",
+          "href": "journal.html#three-quark-tags-and-breakup",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -642,6 +672,16 @@
         {
           "label": "Conjugate colour and electric response of prepared fillings",
           "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/e001d5aa867d6a8c5fb39e68f5dd3a8e2e823def/model/candidate_laws/reciprocal_seam/particles/standard_model/quark-channels.json"
+        },
+        {
+          "label": "Blind fractional transfer and same-rim colour test",
+          "href": "journal.html#vacant-receiver-quark-charge",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Joint three-constituent test on charged and neutral energy lines",
+          "href": "journal.html#three-quark-tags-and-breakup",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -797,7 +837,7 @@
   },
   "scientific_mapping": {
     "schema": "oph.reciprocal-seam.standard-model-candidate-map.v1",
-    "sha256": "b810400410cae7e6449caae4fcf6f0ee8d1f4c258897311c3e57a062d698bc70",
+    "sha256": "e3b49a81536e22c0f4da43e38ff720f82a23a0587840266378460497ddfbce69",
     "href": "LSS/data/excitations/standard-model-map.json"
   }
 }
