@@ -502,6 +502,11 @@
           "label": "Joint three-constituent test on charged and neutral energy lines",
           "href": "journal.html#three-quark-tags-and-breakup",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Joint colour and fractional-charge tags on subthreshold cores",
+          "href": "journal.html#quark-charge-and-breakup-thresholds",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -566,6 +571,11 @@
           "label": "Joint three-constituent test on charged and neutral energy lines",
           "href": "journal.html#three-quark-tags-and-breakup",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Joint colour and fractional-charge tags on subthreshold cores",
+          "href": "journal.html#quark-charge-and-breakup-thresholds",
+          "run": "level202-r7904"
         }
       ],
       "targets": [
@@ -626,6 +636,11 @@
         {
           "label": "Joint three-constituent test on charged and neutral energy lines",
           "href": "journal.html#three-quark-tags-and-breakup",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Joint colour and fractional-charge tags on subthreshold cores",
+          "href": "journal.html#quark-charge-and-breakup-thresholds",
           "run": "level202-r7904"
         }
       ],
@@ -689,6 +704,11 @@
         {
           "label": "Joint three-constituent test on charged and neutral energy lines",
           "href": "journal.html#three-quark-tags-and-breakup",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Joint colour and fractional-charge tags on subthreshold cores",
+          "href": "journal.html#quark-charge-and-breakup-thresholds",
           "run": "level202-r7904"
         }
       ],
@@ -845,7 +865,7 @@
   },
   "scientific_mapping": {
     "schema": "oph.reciprocal-seam.standard-model-candidate-map.v1",
-    "sha256": "056af15ef49b61081d6e02426d765449fd90f3019d883d70ea14b4b42e8cd1da",
+    "sha256": "7e13f7db86fad4b3b4901715bb135d8dc446243d65b746fa33ee42fc919f5a00",
     "href": "LSS/data/excitations/standard-model-map.json"
   }
 }
