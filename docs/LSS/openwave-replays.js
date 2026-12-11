@@ -17,7 +17,7 @@
 import {ElectricField,materialTerms,rational,showFraction} from './electric-field.js';
 import {profileStage,mixedPairStage,collarStage} from './tagged-profile-replays.js';
 import {modularGuards,shellScaling,galaxyPopulation,reservoirWork} from './modular-shells.js';
-import {fieldEnergyStage,clockMassStage,transverseClockStage,fourSourceClocks,balancedClockWeights,dropEchoStage} from './gravity-records.js';
+import {fieldEnergyStage,clockMassStage,transverseClockStage,fourSourceClocks,balancedClockWeights,dropEchoStage,reconstructionChargeStage,recoveryFallStage} from './gravity-records.js';
 import {remoteReservoirClock} from './remote-reservoir-clock.js';
 import {parkedDimer} from './parked-dimer.js';
 import {dimerSpectroscopy} from './dimer-spectroscopy.js';
@@ -1010,9 +1010,10 @@ function row19(kernel,{camera}){
       rows:[['Field budget, charged / neutral outcome',budgets.map(b=>fixed(b,4)).join(' / ')]]},
     fieldEnergyStage(settled),
     modularGuards(kernel,camera),
+    reconstructionChargeStage(),
     galaxyPopulation(),
     {title:'What the test asks',activeOffsets:[DONOR,TARGET],
-      description:'OpenWave asks for a stable neutral massive state, or for the excess gravity of galaxies from the model’s own source with amount and profile never fitted. OPH answers the second half: the extra gravity that observers infer from motion and light comes from overlap records at the ordinary coupling. This replay shows the shared record and weighs nothing. The area premise of the account is open.',
+      description:'OpenWave asks for a stable neutral massive state, or for the excess gravity of galaxies from the model’s own source with amount and profile never fitted. OPH answers the second half: the extra gravity that observers infer from motion and light comes from overlap records at the ordinary coupling. This replay measures the shared record and checks the signed source against the exterior receiver. The proper-area calibration and the unfitted source distribution remain open.',
       rows:[['Excess gravity from shared records','Open'],['Neutral partner of a strict birth, not offered as dark matter','No part of the answer']]},
   ];
 }
@@ -1249,6 +1250,7 @@ function row26(kernel,{camera}){
       description:'The comparison marks the strict births as candidate source sites. Only the gateway offers enter the journal rule, and the outcome of the primary repair plays no part, so these ranges are the same with or without the sources.',
       rows:[['Strict births',String(births.length)],['Inputs of the range reading','Enrolled gateways only']]},
     clockMassStage(),
+    recoveryFallStage(),
     shellScaling(),
     reservoirWork(kernel,camera),
     parkedDimer(kernel,camera),
