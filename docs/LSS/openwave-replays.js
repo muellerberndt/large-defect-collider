@@ -17,7 +17,7 @@
 import {ElectricField,materialTerms,rational,showFraction} from './electric-field.js';
 import {profileStage,mixedPairStage,collarStage} from './tagged-profile-replays.js';
 import {modularGuards,shellScaling,galaxyPopulation,reservoirWork} from './modular-shells.js';
-import {fieldEnergyStage,clockMassStage,transverseClockStage,fourSourceClocks,balancedClockWeights,dropEchoStage} from './gravity-records.js';
+import {fieldEnergyStage,clockMassStage,transverseClockStage,fourSourceClocks,balancedClockWeights,dropEchoStage,reconstructionChargeStage,recoveryFallStage} from './gravity-records.js';
 import {remoteReservoirClock} from './remote-reservoir-clock.js';
 import {parkedDimer} from './parked-dimer.js';
 import {dimerSpectroscopy} from './dimer-spectroscopy.js';
@@ -798,7 +798,7 @@ function row11(kernel,{camera}){
       description:'A fresh −e single leaves the donor through each of its three gateway slots in one booked exchange. Each receiver reads the same whole charge and the crossed seam the same transfer. The three arrivals differ only in the slot and material port they use.',
       rows:deliveries.map(d=>['Through '+d.via,inE(d.cut)+' arrives · seam change '+frac(d.moved)+' thirds of e'])},
     {title:'What three charged leptons need',activeOffsets:[DONOR],
-      description:'OpenWave asks for exactly three charged minima with mass ratios 1 : 207 : 3477. The native alphabet gives one negatively charged single, and no native record fixes a rest energy. Three levels with distinct rest energies on one calibration are needed.',
+      description:'OpenWave asks for exactly three charged minima with mass ratios 1 : 207 : 3477. The native alphabet gives one negatively charged single, and no native record fixes a rest energy. A separate 32-owner Level 202 survey found eight overlapping six-site candidates with one weak centre. Two internal doublets are distinguishable on booked transport. Three family rest energies on one calibration are open.',
       rows:[['Negative single levels in the alphabet','1'],['Mass ratios','Unmeasured']]},
   ];
 }
@@ -1010,9 +1010,10 @@ function row19(kernel,{camera}){
       rows:[['Field budget, charged / neutral outcome',budgets.map(b=>fixed(b,4)).join(' / ')]]},
     fieldEnergyStage(settled),
     modularGuards(kernel,camera),
+    reconstructionChargeStage(),
     galaxyPopulation(),
     {title:'What the test asks',activeOffsets:[DONOR,TARGET],
-      description:'OpenWave asks for a stable neutral massive state, or for the excess gravity of galaxies from the model’s own source with amount and profile never fitted. OPH answers the second half: the extra gravity that observers infer from motion and light comes from overlap records at the ordinary coupling. This replay shows the shared record and weighs nothing. The area premise of the account is open.',
+      description:'OpenWave asks for a stable neutral massive state, or for the excess gravity of galaxies from the model’s own source with amount and profile never fitted. OPH answers the second half: the extra gravity that observers infer from motion and light comes from overlap records at the ordinary coupling. This replay measures the shared record and checks the signed source against the exterior receiver. The proper-area calibration and the unfitted source distribution remain open.',
       rows:[['Excess gravity from shared records','Open'],['Neutral partner of a strict birth, not offered as dark matter','No part of the answer']]},
   ];
 }
@@ -1191,7 +1192,7 @@ function row24(kernel,{camera}){
       description:'The four signed branches of the native birth give one charged and one neutral single on each branch.',
       rows:[['Branches with one −e and one neutral',one+' of '+terms.length],['Occupied neutral products per branch',terms.map(t=>[t.left,t.right].filter(s=>s===UPPER).length).join(' · ')]]},
     {title:'What muon decay needs',activeOffsets:[DONOR],
-      description:'A tagged heavy charged parent that relaxes to an electron and two neutral products, with charge and energy on one standard. The native birth has a double as parent and one neutral product.',
+      description:'A tagged heavy charged parent that relaxes to an electron and two neutral products, with charge and energy on one standard. The native birth has a double as parent and one neutral product. A two-step free charged weak decay with a decreasing rank would distinguish three classes without entering the masses.',
       rows:[['Identified muon','Open'],['Two neutral products','Not produced']]},
   ];
 }
@@ -1249,6 +1250,7 @@ function row26(kernel,{camera}){
       description:'The comparison marks the strict births as candidate source sites. Only the gateway offers enter the journal rule, and the outcome of the primary repair plays no part, so these ranges are the same with or without the sources.',
       rows:[['Strict births',String(births.length)],['Inputs of the range reading','Enrolled gateways only']]},
     clockMassStage(),
+    recoveryFallStage(),
     shellScaling(),
     reservoirWork(kernel,camera),
     parkedDimer(kernel,camera),

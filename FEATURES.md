@@ -1,5 +1,7 @@
 # LDC feature and evidence guide
 
+The [charged-lepton receiver](docs/particles-leptons.html#family-identification) compares four prepared sources after booked delivery. The three neutral probabilities and the odd-exchange probability come from the [exact Wasm replay receipt](docs/LSS/data/charged-lepton-identification.json). The [source, simulation and Lean theorem](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam/particles/standard_model/charged_lepton_comparison/composite_doublets) give the archive and headless commands. Verify the displayed fractions against the downloaded receipt.
+
 Use [AGENTS.md](AGENTS.md) for research rules, [README.md](README.md#run-locally) to build and serve the Collider, and [ENGINE.md](ENGINE.md) for the implemented operations and units. The [live Collider](https://ldc.floatingpragma.ai/) serves the `docs/` folder of `main`, so every browser entry point below is a file in `docs/`. The [experimental journal](docs/journal.html) and the [research journal](science/JOURNAL.md) log each experiment by date.
 
 ## Map

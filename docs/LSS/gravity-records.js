@@ -150,3 +150,45 @@ export function dropEchoStage() {
     description:'On the spherical-dust control, compare the clock forecast with a moving echo from a falling reflector. Each line shows predicted speed, measured speed, and the measured speed with an altered probe potential, all in units of light speed. Masses 1 and 3 give the same echo on the common metric. The finite reflection window contributes at most 0.000062 to the crossing-speed error here.',
     rows};
 }
+
+
+// Reciprocal Seam's two frozen predictor-error panels from retained-records.json.
+// The endpoints reweight the same 132 allowed openings by opposite normalized tangents.
+export function reconstructionChargeStage() {
+  const unique = 256, ambiguous = 400;
+  const joint = unique + 2 * ambiguous;
+  const minusErrors = 51, plusErrors = 49, openings = 132;
+  const slope = (plusErrors - minusErrors) / (2 * openings);
+  return {
+    title: 'Predict the charge at a boundary', offCut: true, activeOffsets: [],
+    description: 'Observer 1597173349 checks the charge guessed from seven neighbours’ records. A unique completion identifies it. Two equally likely completions require a fair guess. The change in errors predicts the signed modular charge. Keeping the first exterior birth sign accounts for the whole charge.',
+    rows: [
+      ['Ordinary joint reports', String(joint)],
+      ['Ordinary best error', (ambiguous / joint).toFixed(6)],
+      ['Wrong guesses per 132, opposite reweightings', minusErrors + ' and ' + plusErrors],
+      ['Signed modular source in bits per variation', (-2 * slope).toFixed(8)],
+      ['Proper area at fixed proper volume', 'Open on Reciprocal Seam'],
+    ],
+  };
+}
+
+// Same-service traveller/home post counts in the two native clock journeys.
+// The spherical-dust control assigns one mass unit per coincident-post frequency.
+export function recoveryFallStage() {
+  const journeys = [[12, 10, 3, 8], [9, 11, 7, 6]];
+  const rows = journeys.map(([n00, n01, n10, n11], index) => {
+    const count = n00 + n01 + n10 + n11;
+    const ordinaryWrong = count - (n10 + n11) - (n01 + n11);
+    const heldWrong = n00 + n11;
+    const extra = (heldWrong - ordinaryWrong) / (2 * count);
+    if (Math.abs(extra - n11 / count) > 1e-15) throw Error('Recovery and coincidence counts disagree');
+    const acceleration = [3, 6, 12].map(r => (-extra / (4 * r * r)).toFixed(7));
+    return ['Journey ' + (index + 1) + ', error counts ' + ordinaryWrong + ' → ' + heldWrong,
+            'Extra mass ' + n11 + '/' + count + ', extra fall ' + acceleration.join(' / ')];
+  });
+  return {
+    title: 'Predict extra fall from two clocks', offCut: true, activeOffsets: [],
+    description: 'In the spherical-dust control the ordinary decoder predicts the opposite of the home bit. The two arms keep the individual clock rates equal. Their error difference predicts added fall at release radii 3, 6 and 12 in the supplied spherical geometry. Two probe masses and two proper-time intervals satisfy the release bounds.',
+    rows,
+  };
+}
