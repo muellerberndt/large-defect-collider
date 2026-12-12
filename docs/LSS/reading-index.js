@@ -3033,6 +3033,10 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('What can neighbours measure without moving the charges?',
+      '<p>On a simulated copy of 79044661257994, the singles at ' + owner(1553752664) + ' and ' + owner(1553752999) + ' stay in place. Four probes and two charge readings give 355/1008 of stationary field energy. A fifth probe measures the predicted phase of −41/378 radians.</p>' +
+      '<p>This weighs the field on the three loops. The price of a single stays unknown. <a href="journal.html#stationary-probes">Compare the two preparations</a> · <a download href="' +
+      file('stationary-probes') + '">Download the spectator readings ↓</a></p>') +
     more('How much of the added field energy stays?',
       '<p>For footprint 79044661257994, compare delivery from ' + owner(1553752664) + ' to ' + owner(1553752667) + ' with the reverse trial. Nine other pairs of simulated transfers predict a stationary increase of 1/28. The direct move gives 1/28 plus 1/14 in radiation.</p>' +
       '<p>A test cost at the receiver changes the signal. A price carried everywhere by the single cancels. <a href="journal.html#reverse-delivery">See the comparison</a> · <a download href="' +

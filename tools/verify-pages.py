@@ -590,6 +590,12 @@ with sync_playwright() as p:
             patterns = page.request.get(walls.evaluate('a => a.href')).json()
             assert patterns == json.loads((docs / 'LSS/data/observer-readings/charged-walls.json').read_text())
             assert '27/704' in walls.locator('xpath=ancestor::details[1]').inner_text()
+            page.get_by_text('What can neighbours measure without moving the charges?', exact=True).click()
+            probes = page.get_by_text('Download the spectator readings ↓', exact=True)
+            assert probes.is_visible() and probes.get_attribute('download') is not None
+            data = page.request.get(probes.evaluate('a => a.href')).json()
+            assert data == json.loads((docs / 'LSS/data/observer-readings/stationary-probes.json').read_text())
+            assert '−41/378' in probes.locator('xpath=ancestor::details[1]').inner_text()
             page.get_by_text('How much of the added field energy stays?', exact=True).click()
             lead = page.get_by_text('Download the lead readings ↓', exact=True)
             assert lead.is_visible() and lead.get_attribute('download') is not None

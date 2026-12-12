@@ -11,6 +11,35 @@ const large = 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac'
 const small = '4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47';
 const close = (a, b) => assert.ok(Math.abs(a - b) < 2e-11, a + ' vs ' + b);
 {
+  const r = json('stationary-probes');
+  assert.equal(r.lead, 79044661257994);
+  assert.equal(r.manifest_sha256, large);
+  assert.equal(r.reciprocal_sha256, createHash('sha256').update(bytes('reverse-delivery')).digest('hex'));
+  assert.equal(r.single_rest_energy, null);
+  assert.deepEqual(r.sites, [1553752664, 1553752999]);
+  assert.deepEqual(r.counts, [1,3,5,7,9]);
+  assert.deepEqual(r.weights, [6561,567,11728,567,6561]);
+  const number = word => {
+    const [a,b=1] = String(word).split('/').map(Number);
+    return a/b;
+  };
+  const mean = a => a.reduce((t,x,i) => t+r.weights[i]*x,0)/25984;
+  const size = v => v.reduce((s,x)=>s+x*x,0);
+  const radial = r.cuts.reduce((t,[q,n])=>t+q*q/(36*n),0);
+  close(radial,5/24);
+  assert.equal(r.trials.length,2);
+  for (const t of r.trials) {
+    const [a,b,c,d] = t.bank.map(p => (36*mean(p.electric.map(number))-size(p.write))/2);
+    close((-a+(b+c)/2+d)/36+radial,355/1008);
+    const predicted = -(2*(c-b+d)+size(t.held.write))/108;
+    close(predicted,-41/378);
+    const observed = mean(t.held.xy.map(([x,y])=>Math.atan2(1-2*y,2*x-1)));
+    close(observed,predicted);
+    close(observed,number(t.estimate.held_phase));
+  }
+  assert.ok(number(r.trials[1].bank[0].electric[0])<0);
+}
+{
   const r = json('selected-split');
   assert.equal(r.level1_manifest_sha256, 'af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3');
   assert.equal(r.archived, false);
