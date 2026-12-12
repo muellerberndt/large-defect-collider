@@ -112,6 +112,18 @@ Comparing three selected start times and an idle route rules out a device that m
 
 [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/experiments/same_load_signal/receiver/README.md)
 
+<a id="charged-circulation"></a>
+
+## Does the same push weigh the same charge after a closed exchange?
+
+12 December 2026 · Reciprocal Seam · OW-02 · Level 202
+
+On footprint 79044661257994 ten exchanges return the original stock to each of six owners and change the oriented field by −3 thirds on every edge. The smallest two opposite pulses each change the measured guide work from +0.043218 to −0.008644. With all launch lines retained, the weak response reverses from 10/31 to −2/31. Selecting the lowest line on matched copies removes that sign reversal. Treating the next line as an internal energy increment implies a speed limit of 0.255011 links per exposure. A separate quadrature reading gives 0.286813. This rejects the proposed energy calibration for these guide levels.
+
+Two timing probes separately resolve one versus two field updates. Running both together masks that difference at one detector. The field changes on five negative sources, whole-pair interference and two small-sphere controls distinguish transfers or phase settings while leaving the same-source energy balance open.
+
+[Exact work and speed comparison](https://github.com/FloatingPragma/observer-patch-holography/blob/c1be32ec72d34cd11c3d1880227a90e5ad109eac/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/CIRCULATION.md) · [Timing controls](https://github.com/FloatingPragma/observer-patch-holography/blob/c1be32ec72d34cd11c3d1880227a90e5ad109eac/model/candidate_laws/reciprocal_seam/openwave/row_02/stationary_time/README.md) · [Tests and receipts](https://github.com/FloatingPragma/observer-patch-holography/blob/c1be32ec72d34cd11c3d1880227a90e5ad109eac/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/CHECKS.md). Release `20261203-electric-seams-v1`, radius 7,904 manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`.
+
 <a id="charged-supplier"></a>
 
 ## Can the receiver cancel the electric cost of delivery?
