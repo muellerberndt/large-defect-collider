@@ -3030,8 +3030,12 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('How much of the added field energy stays?',
+      '<p>For footprint 79044661257994, compare delivery from ' + owner(1553752664) + ' to ' + owner(1553752667) + ' with the reverse trial. Nine other pairs of simulated transfers predict a stationary increase of 1/28. The direct move gives 1/28 plus 1/14 in radiation.</p>' +
+      '<p>A test cost at the receiver changes the signal. A price carried everywhere by the single cancels. <a href="journal.html#reverse-delivery">See the comparison</a> · <a download href="' +
+      file('reverse-delivery') + '">Download the lead readings ↓</a></p>') +
     more('What does an empty receiver gain?',
-      '<p>On a fresh Level 202 replica, ten exchanges and two waits take the single from 1553777120 to 1553777122. The direct path leaves 1/6 circulating. The detour leaves none. Changing the positive neighbours between trials gives stationary field differences of 0 and ±1/6.</p>' +
+      '<p>On a fresh Level 202 replica, ten exchanges and two waits take the single from 1553777120 to 1553777122. The direct path leaves 1/6 circulating. The detour clears it on one isolated face. An extra face spoils this cancellation. Changing the positive neighbours between trials gives stationary field differences of 0 and ±1/6.</p>' +
       '<p>The donor loses the single that arrives. <a href="journal.html#empty-arrival">Compare the two clocks</a> · <a download href="' +
       file('empty-arrival') + '">Download the arrival readings ↓</a></p>') +
     more('Can the charge return without leaving a pulse?',

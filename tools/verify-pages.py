@@ -590,6 +590,12 @@ with sync_playwright() as p:
             patterns = page.request.get(walls.evaluate('a => a.href')).json()
             assert patterns == json.loads((docs / 'LSS/data/observer-readings/charged-walls.json').read_text())
             assert '27/704' in walls.locator('xpath=ancestor::details[1]').inner_text()
+            page.get_by_text('How much of the added field energy stays?', exact=True).click()
+            lead = page.get_by_text('Download the lead readings ↓', exact=True)
+            assert lead.is_visible() and lead.get_attribute('download') is not None
+            trace = page.request.get(lead.evaluate('a => a.href')).json()
+            assert trace == json.loads((docs / 'LSS/data/observer-readings/reverse-delivery.json').read_text())
+            assert '1/14' in lead.locator('xpath=ancestor::details[1]').inner_text()
             page.get_by_text('What does an empty receiver gain?', exact=True).click()
             arrival = page.get_by_text('Download the arrival readings ↓', exact=True)
             assert arrival.is_visible() and arrival.get_attribute('download') is not None

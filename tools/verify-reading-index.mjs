@@ -550,6 +550,27 @@ const ranking = JSON.parse(rankingFile);
   assert.equal(trials['0010'].excess,trials['1010'].excess);
 }
 {
+  const d = json('reverse-delivery');
+  assert.equal(d.lead, 79044661257994);
+  assert.equal(d.single_rest_energy, null);
+  assert.equal(Object.keys(d.bank.pairs).length, 9);
+  assert.ok(!d.bank.pairs['02']);
+  const angle = ([x,y]) => Math.atan2(1-2*y, 2*x-1);
+  const phase = pair => -(angle(pair[0])+angle(pair[1]))/2;
+  const gain = phase(d.bank.loop)/54;
+  const key = (i,j) => [i,j].sort().join('');
+  const dist = (i,j) => {
+    const p = d.bank.pairs[key(i,j)];
+    return p.write_squared - phase(p.xy)/gain;
+  };
+  const gap = [1,5,6].reduce((s,j)=>s+dist(2,j)-dist(0,j),0)*9*gain/16;
+  assert.ok(Math.abs(gap-1/28)<1e-10);
+  assert.ok(Math.abs(gap-1.5*(angle(d.held[1])-angle(d.held[0])))<1e-10);
+  assert.ok(Math.abs(3*phase(d.held)-1/14)<1e-10);
+  assert.deepEqual(d.common,d.held);
+  assert.ok(Math.abs(1.5*(angle(d.receiver_only[1])-angle(d.receiver_only[0]))-5/42)<1e-10);
+}
+{
   const arrival = json('empty-arrival');
   assert.equal(arrival.rest_energy, null);
   const a = arrival.vacancy_delay_nine;
