@@ -19,6 +19,17 @@ These are fresh calculations on the stated preparations. The [download](../../do
 
 From this checkout run `python3 -B tools/build-release-comparisons.py --verify` with the adjacent research checkout. The builder replays the counts, prices and controls from the pinned revision. Run `node tools/verify-reading-index.mjs` to check the shipped comparisons alone. Each study supplies its full source replay through the link in its catalogue entry.
 
+## Moving charge and separation
+
+The [download](../../docs/LSS/data/observer-readings/charge-and-separation.json) links each input to its source and checksum. Separate the archived contact records from new comparisons on matched simulated copies. These studies do not change particle assignments.
+
+* **Phase memory** includes [two ends on Level 202](https://ldc.floatingpragma.ai/journal.html#two-ends). Use the charge sums and joint products in `panels` to reconstruct the changed links. Two different senders give identical terminal charge distributions. Check the first signed contact in `openings`. A zero electric change alone cannot identify the sender. Every sharp sum along the path stays integral in charge units, even where the average is half a unit. Both ends leave the sender on the shorter example. One end stays home on the eight-link example.
+* **Three groups** includes [a Level 1 separation test](https://ldc.floatingpragma.ai/journal.html#separation-limit). Require both local readings on at least 30% of copies at a specified placement. Hold the inventory fixed and conserve the full field energy distribution. At a single appointment the chance of a disconnected placement retaining the signature is below one in a million. A separation losing the signature can have the same energy. Only the ordinary wait is free evolution here. An already separated control also stays put.
+* **Three groups** also compares [outside returns](https://ldc.floatingpragma.ai/journal.html#outside-return) on Level 1. At each placement, average the fields of different returns before squaring. A lottery over actual receivers instead averages the squared readings. The comparison keeps these operations separate. Neither selects a rest energy.
+* **Frequency lines** shows [a charge on a nonbridge](https://ldc.floatingpragma.ai/journal.html#incident-response). Compare the same target across 26 spatial frequencies. The half point changes when the terminal returns are spaced differently. An independent test at the fourth line excludes added random coherent displacements matching the three calibrated powers, assuming that line is isolated. This is evidence about the incident signal.
+
+Run `python3 -B tools/build-charge-and-separation.py --verify` with the adjacent research checkout. The file represents large integers beyond JavaScript’s exact range as strings.
+
 ## Terminal comparisons
 
 These [simulated follow-ups](../../docs/LSS/data/observer-readings/terminal-comparisons.json) use released contacts and charts. Each input has a source link and SHA-256. The measurements require commissioned preparations. Keep the simultaneous, marked, shuffled, separated and retimed alternatives in the catalogue. None assigns a new particle label.

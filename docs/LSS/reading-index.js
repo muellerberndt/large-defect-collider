@@ -1000,6 +1000,81 @@ function freeClock(row) {
     remoteLinks(row, 'free-scale'));
 }
 
+function separationLinks(t, key, anchor) {
+  return '<div class="sources note"><a href="' + t.inputs[key].url +
+    '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
+    '">Journal</a> · <a download href="' + file('charge-and-separation') +
+    '">Download all four comparisons ↓</a></div>';
+}
+
+function movingEnds(t) {
+  const long=t.ends.records.long;
+  return more('Do both changes leave the sender?',
+    '<p>Level 202, radius 7,904. Compare a double to a vacancy at one address. No exchange is booked. The first sender and its current are archived. Other settings and repeated openings are simulated. Switch senders and compare the final charge averages with the first signed record.</p>' +
+    controls(select('ends-sender','Opening with the double',[
+      ['split', t.openings.split.source+' · archived'], ['rival',t.openings.rival.source+' · reversed']],'split')) +
+    '<div aria-live="polite" id="ends-report"></div>' +
+    '<p>Both senders give the same final charge distribution. For the archived sender, both extra load units have left home after three changed repairs. A relay of new pairs explains the readings. A wave added to fixed charges cannot do this.</p>' +
+    '<p><strong>Try a longer path.</strong> This separate comparison starts at ' + owner(t.openings.long.source) +
+    ' and reaches ' + owner(long.path[0]) + '. One end stays at home. Average successive cuts from the far end towards the sender. Each cut reads a difference of zero or −e. Can their average be exactly −e/2?</p>' +
+    controls(select('ends-width','Number of cuts',long.weighted.map(row=>[row.width,String(row.width)]),8)) +
+    '<div aria-live="polite" id="ends-ramp"></div>' +
+    '<p>These counts are exact model weights. Every sharp sum on the path stays integral. Half a charge in the average does not identify a separate half-charged particle.</p>' +
+    separationLinks(t,'ends','two-ends'));
+}
+
+function wireMovingEnds(t) {
+  function sender(key) {
+    const r=t.ends.records[key], a=t.openings[key].events[0];
+    const [x,y,current]=a[3][1];
+    el('ends-report').innerHTML=table(['Observer','Mean difference in e'],
+      r.path.map((k,i)=>[owner(k),(r.double_minus_vacant_q2[i]/2).toFixed(1)])) +
+      '<p>First changed contact, viewed from ' + owner(a[1]) + '. Signed load contrast <strong>' +
+      (x>y?'+':'') + (x-y) + '</strong>. Outward change on the matched draw <strong>' +
+      current + ' thirds</strong>. The contrast always identifies the sender. A zero electric change alone fits both.</p>';
+  }
+  function ramp(n) {
+    const row=t.ends.records.long.weighted[Number(n)-1], counts=row.counts;
+    el('ends-ramp').innerHTML='<p>Exactly −e/2 on <strong>' + (counts[n/2] || 0) + ' of ' +
+      counts.reduce((x,y)=>x+y,0) + '</strong> equally weighted assignments. Variance in e² is ' + row.variance + '.</p>' +
+      table(['Mean in e', 'Assignments'],counts.map((v,i)=>[(-i/n).toFixed(3),v]));
+  }
+  sender(el('ends-sender').value);
+  ramp(el('ends-width').value);
+  on('ends-sender',sender);
+  on('ends-width',ramp);
+}
+
+function separationLimit(t) {
+  const r=t.isolation, groups=[r.neutral,r.positive], shells=t.outside.results;
+  const mean=x=>(x/1e9).toFixed(6);
+  return more('Can all nine keep their readings after separation?',
+    '<p>On Level 1, choose one final observation. Among copies with the same nine occupied sites require both weak and colour reports at each site, each on at least 30% of those copies. Keep the full energy distribution and the original stocks. How often can a disconnected placement pass?</p>' +
+    table(['Launch','Upper probability','Companion located','Three separate groups possible without the test'],groups.map((x,i)=>[
+      i?'Positive':'Neutral',(x.pooled_at_30_percent_upper_in_1e10/1e10).toFixed(10),
+      (x.split_at_30_percent_upper_in_1e10/1e10).toFixed(10),x.sharp.words.three+' of '+x.prices+' patterns'])) +
+    '<p>The first two limits are below one in a million. Equal-energy splits losing the local signature are possible. The last column counts opportunities, not decay probabilities. Free waits also leave an already separated control still.</p>' +
+    separationLinks(t,'isolation','separation-limit')) +
+    more('Does a more distant receiver fix the ordering?',
+      '<p>Keep the nine together on the 80-owner sphere. A positive gap means the neutral group costs more. First blend the electric readings at each placement, then square. Use the most favourable fixed blend for each minimum distance. Compare actually routing to a receiver chosen at random with those weights.</p>' +
+      table(['Minimum contacts','Full blend','Half blend','Full random return'],shells[0].shells.map((x,i)=>[
+        x.radius,mean(x.gap_equalized),mean(shells[1].shells[i].gap_equalized),mean(x.gap_schedule)])) +
+      '<p>Full and half describe two launch settings. At four contacts or more every fixed blend gives the positive preparation a higher mean price. These comparisons include the return. The isolated rest ordering remains open.</p>' +
+      separationLinks(t,'outside','outside-return'));
+}
+
+function incidentResponse(t) {
+  const banks=t.gain.banks, sample=banks[1].example;
+  return more('Does the radius set the change in price?',
+    '<p>The 1–3 opening can feel an incoming wave. Hold its radius at half a bond. On fresh copies illuminate it at each of 26 spatial scales and measure the price of crossing. Change only the time between the two returns. The half point is relative to each timing’s own peak.</p>' +
+    table(['Records','Half point × radius','Last k below','First k above'],banks.map(x=>[
+      x.records_per_window,x.half_kR.toFixed(6),...x.bracketing_lines.map(j=>Math.sqrt(t.prices.modes[j][1]/t.prices.modes[j][0]).toFixed(6))])) +
+    '<p>One calibrated strength accounts for all 104 contrasts. Correcting for the power seen between visits leaves a spread below 10⁻¹¹. The half point moves with the timing.</p>' +
+    '<p>At spatial scale ' + sample.k.toFixed(6) + ', the single-quantum price ratio ' + sample.one_ratio.toFixed(8) +
+    ' falls below ' + sample.classical_lower.toFixed(8) + ', the limit for independent random coherent additions on this isolated line matching the three measured powers. This example was chosen after the scan. It distinguishes the incident signal.</p>' +
+    separationLinks(t,'gain','incident-response'));
+}
+
 function terminalLinks(t, key, anchor) {
   return '<div class="sources note"><a href="' + t.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
@@ -1191,7 +1266,7 @@ function electricCount(data) {
     '<div class="sources note"><a href="' + data.source + '">Derivation and readings ↗</a> · <a href="journal.html#electric-count">Journal</a> · <a download href="' + file('electric-count') + '">Bounds and listener addresses ↓</a></div>');
 }
 
-function memory(data, remote, count, followup, releasedTests, terminal, [pair = '1-3', wait = '594']) {
+function memory(data, remote, count, followup, releasedTests, terminal, separation, [pair = '1-3', wait = '594']) {
   const row = data.rows['04'];
   const calibration = row.ordinary_calibration;
   const arm = row.results.find((r) => r.owners.join('-') === pair);
@@ -1227,11 +1302,12 @@ function memory(data, remote, count, followup, releasedTests, terminal, [pair = 
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
     releaseLinks(row, 'released-memory') +
-    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal);
+    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation);
+  wireMovingEnds(separation);
   for (const key of ['memory-pair', 'memory-wait']) on(key, () => {
     const choice = [el('memory-pair').value, el('memory-wait').value];
     route('memory', ...choice);
-    memory(data, remote, count, followup, releasedTests, terminal, choice);
+    memory(data, remote, count, followup, releasedTests, terminal, separation, choice);
     focus(key);
   });
 }
@@ -1297,7 +1373,7 @@ function priceSpectrum(row) {
     '">All 26 lines and final prices ↓</a></div>');
 }
 
-function modes(data, changed, support, release, remote, prices, followup, releasedTests, terminal, [id]) {
+function modes(data, changed, support, release, remote, prices, followup, releasedTests, terminal, separation, [id]) {
   const m = id == null ? data.modes[0] : data.modes.find((x) => String(x.id) === id);
   if (!m) return noMatch('modes');
   const taps = Object.keys(data.listeners).filter((k) => m[k]);
@@ -1366,7 +1442,7 @@ function modes(data, changed, support, release, remote, prices, followup, releas
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     twoCut(release.rows['23']) +
     freeClock(remote.rows['23']) +
-    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) +
+    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -1393,7 +1469,7 @@ function modes(data, changed, support, release, remote, prices, followup, releas
     sources('free_modes', 'modes', 'changed', 'supports');
   const change = (v, what) => {
     route('modes', v);
-    modes(data, changed, support, release, remote, prices, followup, releasedTests, terminal, [v]);
+    modes(data, changed, support, release, remote, prices, followup, releasedTests, terminal, separation, [v]);
     focus(what);
   };
   on('mode-id', (v) => change(v, 'mode-id'));
@@ -1486,7 +1562,7 @@ function showGroupControls(extra) {
   }
 }
 
-function groups(d, selected, release, remote, extra, followup, releasedTests, terminal, [layout = 'I', tag = 'N', how = 'unsharp']) {
+function groups(d, selected, release, remote, extra, followup, releasedTests, terminal, separation, [layout = 'I', tag = 'N', how = 'unsharp']) {
   if (!['I','II'].includes(layout) || !['P','N'].includes(tag)) return noMatch('groups');
   const i = layout === 'II' ? 1 : 0;
   const row = d.layouts[i], record = row[tag], split = record.separation;
@@ -1529,7 +1605,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, te
     lateChoice(release.rows['13']) +
     deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
-    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) +
+    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +
@@ -1539,7 +1615,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, te
   for (const key of ['group-layout', 'group-probe', 'group-rule']) on(key, () => {
     const choice = ['group-layout', 'group-probe', 'group-rule'].map((id) => el(id).value);
     route('groups', ...choice);
-    groups(d, selected, release, remote, extra, followup, releasedTests, terminal, choice);
+    groups(d, selected, release, remote, extra, followup, releasedTests, terminal, separation, choice);
     focus(key);
   });
 }
@@ -2246,11 +2322,11 @@ async function show() {
     flight: [flight, 'rest', 'pairs', 'signal', 'quantum'],
     pulse: [pulses, 'observer-material'],
     pairs: [pairs, 'spectrum', 'pairs', 'pair-counts', 'dossiers', 'footprint-links'],
-    modes: [modes, 'modes', 'changed', 'supports', 'release-comparisons', 'remote-readings', 'price-spectrum', 'receiver-controls', 'released-tests', 'terminal-comparisons'],
+    modes: [modes, 'modes', 'changed', 'supports', 'release-comparisons', 'remote-readings', 'price-spectrum', 'receiver-controls', 'released-tests', 'terminal-comparisons', 'charge-and-separation'],
     pattern: [pattern, 'shapes'],
     motion: [motion, 'motion'],
-    memory: [memory, 'release-comparisons', 'remote-readings', 'electric-count', 'receiver-controls', 'released-tests', 'terminal-comparisons'],
-    groups: [groups, 'three-groups', 'selected-split', 'release-comparisons', 'remote-readings', 'group-controls', 'receiver-controls', 'released-tests', 'terminal-comparisons'],
+    memory: [memory, 'release-comparisons', 'remote-readings', 'electric-count', 'receiver-controls', 'released-tests', 'terminal-comparisons', 'charge-and-separation'],
+    groups: [groups, 'three-groups', 'selected-split', 'release-comparisons', 'remote-readings', 'group-controls', 'receiver-controls', 'released-tests', 'terminal-comparisons', 'charge-and-separation'],
     witness: [witness, 'quiet-witness', 'transfer-assumptions'],
   }[key] || [(d, a) => records(d, key, a), 'information'];
   try {

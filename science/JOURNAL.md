@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="two-ends"></a>
+
+## Do both changes leave the sender?
+
+12 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 202
+
+Replace a vacancy with a double at 1446750974. After three ordinary repairs both extra load units have left. The two receivers each see half a negative charge on average. Every sharp sum on that path still gives whole units.
+
+Comparing which charges go together recovers the path. Starting instead at 1446750969 gives identical final charge readings. The signed first contact tells the senders apart. A relay of local births explains the movement.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/d001c88cbb4efe04f7fb34cb604d4a4cc5db1c2e/model/candidate_laws/reciprocal_seam/openwave/row_04/two_fronts/README.md)
+
+<a id="separation-limit"></a>
+
+## Can all nine keep their readings after separation?
+
+12 December 2026 · Reciprocal Seam · OW-13 · Simulated Level 1
+
+At each of nine places, require the weak reading and the colour reading each on at least 30% of copies with that placement. If the isolated system keeps its full energy distribution, the chance of a disconnected placement passing this test is below one in a million for either launch.
+
+Drop the local test and three separated groups can have the same energy on 27 of 81 neutral patterns and 14 of 81 positive patterns. Persistence under every kind of breakup remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/d001c88cbb4efe04f7fb34cb604d4a4cc5db1c2e/model/candidate_laws/reciprocal_seam/openwave/row_13/free_threshold/README.md)
+
+<a id="outside-return"></a>
+
+## Does a more distant receiver fix the ordering?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Simulated Level 1
+
+Keep the nine together and move the return at least four contacts from the preparation. Even the most favourable fixed blend of the return fields then gives the positive preparation a higher mean price. Both launch settings agree.
+
+Blending electric readings before squaring differs from actually sending the return to a randomly chosen receiver. Neither operation gives the isolated rest masses.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/d001c88cbb4efe04f7fb34cb604d4a4cc5db1c2e/model/candidate_laws/reciprocal_seam/openwave/row_14/balanced_shell/README.md)
+
+<a id="incident-response"></a>
+
+## Does the radius set the change in price?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+A charged visitor crosses a pair that responds to incoming waves. The radius stays fixed. Spacing the returns four records apart instead of one moves the half point from 1.061 to 0.585 in units of inverse radius.
+
+One calibrated strength predicts all 104 contrasts. At one frequency a single quantum also gives a price ratio below the limit for a random classical wave with the same measured powers. The half point follows the clock setting.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/d001c88cbb4efe04f7fb34cb604d4a4cc5db1c2e/model/candidate_laws/reciprocal_seam/openwave/row_23/incident_response/README.md)
+
 <a id="staggered-reception"></a>
 
 ## Can two pairs catch a quantum signal?

@@ -201,6 +201,18 @@ with sync_playwright() as p:
             for value in ['0.000160641', '0.000323332', '14, 42, 43, 44']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="terminal-comparisons.json"]').count() >= 1
+            page.get_by_text('Do both changes leave the sender?', exact=True).click()
+            for value in ['1446750969', '70 of 256', '1/32']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="charge-and-separation.json"]').count() >= 1
+            stable = page.locator('#ends-report .scroll').inner_text()
+            assert 'contrast -2' in page.locator('#ends-report').inner_text()
+            page.locator('#ends-sender').select_option('rival')
+            assert 'contrast +2' in page.locator('#ends-report').inner_text()
+            assert page.locator('#ends-report .scroll').inner_text() == stable
+            for width, expected in [('1', '0 of 2'), ('4', '6 of 16'), ('8','70 of 256')]:
+                page.locator('#ends-width').select_option(width)
+                assert expected in page.locator('#ends-ramp').inner_text()
             choose_reading('groups')
             page.get_by_text('Can the work meter also power the split?', exact=True).click()
             for value in ['6.975078', '5.021078']:
@@ -224,6 +236,14 @@ with sync_playwright() as p:
             for value in ['382,480', '0.353848', '-0.191554']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="terminal-comparisons.json"]').count() >= 1
+            page.get_by_text('Can all nine keep their readings after separation?', exact=True).click()
+            for value in ['0.0000002628', '0.0000007285', '14 of 81']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="charge-and-separation.json"]').count() >= 1
+            page.get_by_text('Does a more distant receiver fix the ordering?', exact=True).click()
+            for value in ['0.160471', '-0.002537', '-0.230695']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="charge-and-separation.json"]').count() >= 1
             page.get_by_text('What if the controller keeps a work record?', exact=True).click()
             assert '7.000006150' in page.locator('#split-result').inner_text()
             page.select_option('#split-record', 'sigma_at_most_02158_upper')
@@ -457,6 +477,10 @@ with sync_playwright() as p:
             for value in ['0.131915', '0.069444', '-0.008787', '1,677']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="terminal-comparisons.json"]').count() >= 1
+            page.get_by_text('Does the radius set the change in price?', exact=True).click()
+            for value in ['0.585271', '1.060660', '0.94302951', '0.94356840', '2.101668']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="charge-and-separation.json"]').count() >= 1
             page.get_by_text('Does the free beat set the response scale?', exact=True).click()
             for value in ['0.0085829', '0.0431979', '256 start positions']:
                 assert value in page.locator('#reading-body').inner_text()

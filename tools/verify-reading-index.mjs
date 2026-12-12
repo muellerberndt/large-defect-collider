@@ -1487,3 +1487,104 @@ function verifyTerminalComparisons(t) {
   }
   console.log('Verified pointer signs, affordable splits, both neutral calibrations, wave controls and eight corruptions.');
 }
+
+function verifyChargeAndSeparation(t) {
+  assert.equal(t.schema,'oph.charge-and-separation.v1');
+  assert.equal(t.archived,false);
+  assert.equal(Object.keys(t.inputs).length,8);
+  for (const [key,input] of Object.entries(t.inputs)) {
+    assert.match(input.sha256,/^[0-9a-f]{64}$/);
+    assert.ok(t[key] && input.url.includes('/tree/'+t.revision+'/'));
+  }
+  const {ends,openings,panels,isolation,outside,gain,prices,powers}=t;
+  assert.equal(ends.manifest_sha256,large);
+  assert.equal(ends.inputs['openings.json'],t.inputs.openings.sha256);
+  assert.deepEqual(panels.split,panels.rival);
+  assert.deepEqual(openings.split.final,openings.rival.final);
+  assert.deepEqual(ends.opening_current_thirds,[-3,0]);
+  assert.deepEqual(['split','rival'].map(k=>{
+    const [x,y,f,g]=openings[k].events[0][3][1];
+    assert.equal(f+g,0);
+    return x-y;
+  }),[-2,2]);
+  for (const [name,r] of Object.entries(ends.records)) {
+    const {owners,contacts,arms}=panels[name];
+    const [x,y]=arms;
+    assert.deepEqual(r.double_minus_vacant_q2,r.path.map(i=>{
+      const j=owners.indexOf(i);
+      return 2*(y.sums[j]/y.n-x.sums[j]/x.n);
+    }));
+    assert.equal(r.double_minus_vacant_q2.reduce((v,z)=>v+z,0),-2);
+    // Identify links directly from the terminal products.
+    let found=0;
+    for (const [i,[left,right]] of contacts.entries()) {
+      const [a,b]=arms.map(z=>4*(z.products[i]/z.n-
+        z.sums[owners.indexOf(left)]*z.sums[owners.indexOf(right)]/z.n**2));
+      assert.ok([a,b].every(v=>v===0||v===-1));
+      if (a===b) continue;
+      found++;
+      const j=r.path.indexOf(left),k=r.path.indexOf(right);
+      assert.ok(Math.min(j,k)>=0 && Math.abs(j-k)===1);
+      assert.equal(r.strict_arms[Math.min(j,k)],a===-1?0:1);
+    }
+    assert.equal(found,r.path.length-1);
+    assert.equal(r.weighted?.length??0,found);
+    let counts=[1];
+    for (const [i,row] of (r.weighted||[]).entries()) {
+      counts=Array.from({length:i+2},(_,k)=>(counts[k-1]||0)+(counts[k]||0));
+      assert.equal(row.width,i+1);
+      assert.deepEqual(row.counts,counts);
+      assert.equal(row.variance,'1/'+(4*row.width));
+    }
+  }
+  assert.equal(isolation.manifest_sha256,json('released-tests').station.manifest_sha256);
+  assert.equal(outside.level1_manifest_sha256,isolation.manifest_sha256);
+  const cores=[isolation.neutral,isolation.positive];
+  assert.deepEqual(cores.map(c=>c.pooled_at_30_percent_upper_in_1e10),[2628,7285]);
+  assert.deepEqual(cores.map(c=>c.split_at_30_percent_upper_in_1e10),[2628,2429]);
+  assert.deepEqual(cores.map(c=>c.sharp.words.three),[27,14]);
+  assert.equal(isolation.positive.pooled_disconnected.length,7);
+  for(const c of cores) {
+    assert.equal(c.prices,81);
+    assert.ok(c.retain_both.every(p=>p.pieces===1));
+  }
+  assert.equal(outside.results.length,2);
+  for (const {shells} of outside.results) {
+    assert.equal(shells.length,8);
+    for(const [i,x] of shells.entries()) {
+      assert.equal(x.radius,i+2);
+      assert.equal(x.gap_equalized>0,i<2);
+      assert.ok(x.gap_schedule<=x.gap_equalized && x.gap_schedule<0);
+      if (i) assert.ok(x.gap_equalized<=shells[i-1].gap_equalized);
+    }
+  }
+  assert.equal(gain.prices_sha256,t.inputs.prices.sha256);
+  assert.equal(gain.moments_sha256,t.inputs.powers.sha256);
+  assert.equal(powers.first,gain.prices_sha256);
+  assert.equal(prices.manifest_sha256,isolation.manifest_sha256);
+  assert.deepEqual(prices.contact.owners,[1,3]);
+  assert.equal(prices.modes.length,26);
+  assert.equal(powers.powers.length,26);
+  assert.deepEqual(gain.banks.map(b=>b.records_per_window),[1,4]);
+  for (const b of gain.banks) {
+    const n=b.records_per_window;
+    assert.ok(Math.abs(b.half_kR-3*Math.sin(Math.acos(1-b.peak/4)/(2*n)))<1e-8);
+    const [below,above]=b.bracketing_lines.map(j=>Math.sqrt(prices.modes[j][1]/prices.modes[j][0]));
+    assert.ok(below<b.half_k && b.half_k<above);
+    assert.ok(b.price_loss_residual_below_1e_minus_10 && b.spread_below_1e_minus_11);
+    assert.ok(b.example.one_ratio<b.example.classical_lower);
+    assert.ok(b.example.matched_random_ratio>=b.example.classical_lower);
+  }
+}
+{
+  const loadComparisons=()=>json('charge-and-separation');
+  verifyChargeAndSeparation(loadComparisons());
+  for(const damage of [t=>t.panels.rival.arms[0].sums[0]++,t=>t.ends.records.long.weighted[7].counts[4]++,
+    t=>t.isolation.positive.sharp.words.three++,t=>t.outside.results[0].shells[2].gap_equalized=1,
+    t=>t.gain.banks[1].half_kR=1,t=>t.gain.banks[1].example.classical_lower=.9]) {
+    const t=loadComparisons();
+    damage(t);
+    assert.throws(()=>verifyChargeAndSeparation(t));
+  }
+  console.log('Verified the charge paths, all eight averages, both separation limits, return shells, timing and six corruptions.');
+}
