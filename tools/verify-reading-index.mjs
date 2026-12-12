@@ -369,6 +369,32 @@ for (const r of species.rows) {
   assert.equal(r.credited.includes('species'), false);
   const note = notes[r.id];
   assert(note.reading && note.limit && note.next);
+  assert.equal(note.identified, false);
+  const contexts = Object.values(note.preparations);
+  assert(contexts.length);
+  assert.deepEqual(contexts.flatMap(p => p.credited).sort(), [...r.credited].sort(), r.id);
+  for (const p of contexts) {
+    assert.equal(typeof p.archived, 'boolean');
+    assert.equal(p.ranked, p.credited.length > 0, r.id);
+    if (p.ranked) assert.equal(p.run, species.run);
+    for (const key of p.credited) assert.equal(p.design, r.designs[key], r.id);
+    if (p.run == null) {
+      assert.equal(p.release, null);
+      assert.equal(p.manifest_sha256, null);
+      assert(!p.ranked && p.level);
+    } else {
+      assert.equal(p.release, species.release);
+      assert.equal(p.manifest_sha256, {'level202-r3000': small, 'level202-r7904': large}[p.run]);
+    }
+    if (p.footprint) assert(lead.bookmarks.includes(p.footprint));
+    for (const prefix of ['', 'control_']) {
+      const link = p[prefix + 'href'];
+      if (link?.startsWith('LSS/data/')) {
+        const data = readFileSync(new URL('../docs/' + link, import.meta.url));
+        assert.equal(createHash('sha256').update(data).digest('hex'), p[prefix + 'sha256'], link);
+      }
+    }
+  }
   const [page, id] = note.href.split('#');
   assert(readFileSync(new URL('../docs/' + page, import.meta.url), 'utf8').includes('id="' + id + '"'));
   for (const entry of Object.values(lead.measured).flat())
@@ -377,6 +403,13 @@ for (const r of species.rows) {
 console.log(
   'Checked opening overlaps, receiver controls, rest terms, charge sums and all 13 candidate groups.',
 );
+for (const key of ['gluon', 'higgs']) {
+  const p = notes[key].preparations.other;
+  assert.equal(p.run, 'level202-r3000');
+  assert(!p.archived && !p.ranked);
+}
+assert(!notes.photon.preparations.other.ranked);
+assert(!notes['charged-leptons'].preparations.other.archived);
 const index = json('footprint-links');
 assert.equal(index.manifest_sha256, large);
 assert.equal(index.catalogue_sha256, species.catalogue_sha256);
@@ -487,6 +520,10 @@ console.log('Verified station links, strict contacts and signed class informatio
   assert.equal(checks.counts.joined, checks.counts.resolved + checks.counts.unresolved);
   assert.equal(checks.counts.resolved, checks.counts.occupied + checks.cases.length);
   assert.equal(checks.cases.length, 11);
+  const unrestricted = checks.cases.filter(r => r.simulation.unrestricted);
+  assert.equal(unrestricted.length, 6);
+  assert.equal(unrestricted.filter(r => r.read[1] === -3).length, 3);
+  assert.equal(sum(checks.cases.map(r => r.simulation.choices)), 792);
   assert.equal(new Set(checks.cases.map((r) => r.id)).size, 11);
   for (const c of checks.cases) {
     const wCase = w.panels.find((p) => p.key === c.key);

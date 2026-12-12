@@ -4,6 +4,8 @@
 
 Start with the [measurement guide](science/electric_catalogue/READINGS.md). For a charge transfer check the quiet receivers and the assumptions needed on that address. For a proposed bound group compare [both layouts and both replies](https://ldc.floatingpragma.ai/catalogue.html#groups). A joint signal can survive a split. Preserve the distinction between an average field price and the peak on each path.
 
+Before using an excitation, [audit its exact preparation](science/electric_catalogue/READINGS.md#checking-a-reading-before-using-it). Keep the face pair, local index, shot, receiver and run together. Check each candidate’s `research.preparations` in its download. The header identifies the ranking run only. Use the pinned quiet-meter check for calculated replies and the bounded archive check for the source. Never replace an unavailable reading with a nearby hit.
+
 ## Emergent universe and observer clocks
 
 In OPH the starting facts are each observer’s own records and the comparisons those observers can agree on. Spacetime and gravity are effective descriptions of those records. Write a gravity theorem’s conclusion as a prediction for named observers, such as how their ranges to a released probe change, which bearing they record or how many ticks separate two identified signals. A finite implication from a measured source to those comparisons establishes the conclusion on its proved domain.

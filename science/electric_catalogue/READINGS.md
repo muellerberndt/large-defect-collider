@@ -8,6 +8,27 @@ Start with two records that neighbours can check. Describe a further comparison 
 - [Switch pulse preparations](https://ldc.floatingpragma.ai/catalogue.html#flight/38077-38078/distributed). At radius 3,000 compare both the opening and the subsequent changes. At radius 7,904 compare the selected pair and disjoint receivers. The commissioned three-face occupation experiment is a third instrument.
 - [Choose a proposed particle](https://ldc.floatingpragma.ai/catalogue.html#species/photon). **Download candidate record** gives the scored evidence, ranked alternative, design omissions, footprint links when available, related results and a proposed next test. The selectors below it compare charge sums for one owner, a seam or three owners. [Scoring rules](RANKING.md) apply to a single preparation. A shared design earns credit once.
 
+## Checking a reading before using it
+
+1. Open the exact comparison. A face pair can have several strict repairs. For example, [contact 4](https://ldc.floatingpragma.ai/catalogue.html#witness/later/7431580-7431622/4) and [contact 7](https://ldc.floatingpragma.ai/catalogue.html#witness/all/7431580-7431622/7) give different neutral partners. Preserve the filter, pair, contact and shot. Shot 0 identifies the archived opening even when another shot sorts first. A stale address or an ambiguous witness link gives no result.
+2. Compare the release, cut, manifest, observer offsets, slots and port numbers. Each measurement table is checked against the [published digests](../../docs/LSS/data/receipts.json) before display. This detects mixed or altered files relative to that digest list. The independent archive and replay checks below test the readings themselves.
+3. In a candidate download the header identifies the ranking run. Read each entry under `research.preparations` separately. `archived` distinguishes recorded data from follow-ups. `ranked` and `credited` give its role in the score. Resolve its links against `researchBase`. A null run has no verified join to this release. The [colour comparison](https://ldc.floatingpragma.ai/catalogue.html#species/gluon) and [marked bond](https://ldc.floatingpragma.ai/catalogue.html#species/higgs) used radius 3,000. The photon counter used a separate preparation. None of the 13 groups establishes a species identity.
+4. Keep alternatives with the same readings. For the eleven separate empty receivers, the two-choice calculation matches four negative readings and seven zeros. On fresh copies with an intervening field step, six geometries recover both currents even with arbitrary real inputs, including three of the negative cases. A zero cannot separate holding a neutral stock from sending it.
+
+Run the following from the Collider repository.
+
+```sh
+node tools/data-receipts.mjs
+node tools/verify-reading-index.mjs
+python3 -B tools/verify-reading-archive.py
+python3 -B tools/verify-quiet-meters.py
+python3 -B tools/verify-pages.py --offline --only catalogue.html
+```
+
+The [archive check](../../tools/verify-reading-archive.py) uses the default My Passport mount or `--archive /path/to/20261203-electric-seams-v1/observations`. It checks three manifest pins, census totals and 141 class representatives. It reconstructs 1,189 panel openings from 11,913 offsets at radius 7,904 and both signed traces and 5,892 held predictions at radius 3,000. It reads bounded windows of the large arrays. A fresh whole-slice census and full array hashes are separate checks.
+
+The [quiet-meter check](../../tools/verify-quiet-meters.py) uses a sibling research checkout, `--research /path/to/reverse-engineering-reality` or `--online` for the pinned compressed patches. It independently computes 485 first-wait and four second-wait readings and the strict error limits. The 471 resolved mentions cover 463 distinct contacts. The other 18 contacts form nine ambiguous pairs after both waits. The browser test rejects stale selections and a valid JSON file with altered bytes. The online and browser checks also run in continuous integration.
+
 ## Charged delivery
 
 Open the [negative source and delivery](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons). Select one of six preparations. The URL retains the selection. **Download candidate record** includes the selected key and the [six calculations](../../docs/LSS/data/observer-readings/charged-route.json) under `calculatedDelivery`. The field comparison and the local probes use separate copies. The scored source and delivery records stay in `evidence`.

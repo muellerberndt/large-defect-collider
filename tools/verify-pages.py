@@ -229,6 +229,9 @@ with sync_playwright() as p:
             with page.expect_download() as event:
                 page.click('#save-lead')
             lead = json.loads(event.value.path().read_text())
+            assert lead['studies']['separateBookings'].endswith('catalogue_balance/CROSSCHECK.md')
+            assert lead['research']['preparations']['source']['archived']
+            assert not lead['research']['preparations']['other']['ranked']
             delivery = lead['calculatedDelivery']
             assert delivery.pop('selected') == 'double'
             assert delivery == json.loads((docs / 'LSS/data/observer-readings/charged-route.json').read_text())
@@ -247,12 +250,22 @@ with sync_playwright() as p:
             page.get_by_text('Where did the four readings come from?', exact=True).click()
             assert '1553752998' in page.locator('#reading-body').inner_text()
             page.get_by_text('All 11 checks').click()
+            assert 'Only six of the eleven' in page.locator('#reading-body').inner_text()
             assert page.locator('#reading-body a[href^="#witness/all/"]:visible').count() == len(checks['cases']) == 11
             with page.expect_download() as event:
                 page.get_by_text('Download all 11 cases').click()
             assert json.loads(event.value.path().read_text()) == checks
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.set_viewport_size(desktop)
+            for target in ('gluon', 'higgs'):
+                page.select_option('#signature', target)
+                assert 'Radius 3,000' in page.locator('#reading-body .handoff').inner_text()
+                with page.expect_download() as event:
+                    page.click('#save-lead')
+                example = json.loads(event.value.path().read_text())
+                other = example['research']['preparations']['other']
+                assert example['run'] == 'level202-r7904' and other['run'] == 'level202-r3000'
+                assert other['manifest_sha256'] != example['manifest_sha256'] and not other['ranked']
             page.select_option('#signature', 'photon')
             with page.expect_download() as event:
                 page.click('#save-lead')
@@ -346,21 +359,47 @@ with sync_playwright() as p:
             page.reload()
             page.wait_for_selector('#reading-body[data-ready="pairs"]')
             assert page.locator('#face-pair').input_value() == third
+            # An explicit record must never turn into another valid reading on a stale link.
+            for key, field, expected in [
+                ('witness/later/7431580-7431622/4', 'witness-case', '7431580-7431622/4'),
+                ('witness/all/7431580-7431622/7', 'witness-case', '7431580-7431622/7'),
+                ('pairs/live/38077-38078/0', 'selected-shot', '0'),
+            ]:
+                page.goto(base + path.name + '#' + key)
+                page.wait_for_function("([field, v])=>document.getElementById(field)?.value === v", arg=[field, expected])
+            for key in [
+                'witness/inner/7431580-7431622/4', 'witness/all/7431580-7431622/999',
+                'witness/all/7431580-7431622', 'witness/all/99999999-88888888/1',
+                'pairs/live/38077-38078/999', 'pairs/live/38077-38078/0/1', 'pairs/all/99-99',
+                'rest/all/99-99', 'flight/38077-38078/unknown', 'species/unknown',
+                'species/charged-leptons/3/-1/unknown', 'groups/II/N/unknown', 'modes/999', 'motion/missing',
+                'primary/guard_U/999', 'load/missing', 'pulse/8/999', 'pattern/unknown',
+            ]:
+                page.goto(base + path.name + '#' + key)
+                page.wait_for_selector('#missing-reading')
+                assert not page.locator('#reading-body select, #reading-body button').count(), key
+                page.locator('#missing-reading a').click()
+                page.wait_for_selector('#reading-body[data-ready="' + key.split('/')[0] + '"]:not(:has(#missing-reading))')
             # The supports list eigenvalues and lines by name, not as counts.
             page.goto(base + path.name + "#modes")
             page.wait_for_selector('#reading-body[data-ready="modes"]')
             lines = page.locator('#reading-body').text_content()
             assert 'λ = 6 + λ = 7 + 25 lines' in lines and '6 + 7 + 25 lines' not in lines
-            # A table that failed once is read again on the next visit.
+            # A syntactically valid, altered measurement must fail before display. Retry the real bytes.
+            original = (docs / 'LSS/data/observer-readings/shapes.json').read_text()
             failed = []
             def fail_once(route):
                 if failed: return route.continue_()
                 failed.append(route.request.url)
-                route.fulfill(status=200, body="{", content_type="application/json")
+                route.fulfill(status=200, body=original + ' ', content_type="application/json")
+            page.reload()
+            page.wait_for_selector('#reading-body[data-ready="modes"]')
             page.route("**/observer-readings/shapes.json", fail_once)
             before = len(problems)
             page.goto(base + path.name + "#pattern")
             page.wait_for_selector('#reading-body [role=alert]')
+            assert 'receipt' in page.locator('#reading-body [role=alert]').inner_text()
+            assert any('differs from its receipt' in p for p in problems[before:]), problems[before:]
             # The page logs the failed read. That console error is the expected one.
             assert all(p.startswith("console error:") for p in problems[before:]), problems[before:]
             del problems[before:]

@@ -158,6 +158,7 @@ if(v.deep||v.all){
 }
 if(v.mutants||v.all)run('mutants: every weakened rule of the readers and tools is caught',process.execPath,['tools/verify-mutants.mjs',...(v.deep||v.all?['--deep']:[])]);
 if(v.online||v.all){
+  run('online: exact quiet receiver values and margins from pinned patches',python,['tools/verify-quiet-meters.py','--online']);
   const archive='https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/';
   for(const cut of ['level202-r2582','level202-r3000','level202-r7904'])node('online: signed catalogue and native charts of '+cut,'tools/verify-discovery-register.mjs',cut);
   node('online: catalogue-to-camera identity on level202-r7904','tools/verify-discovery-view.mjs',archive+'level202-r7904-defect-catalogue/','level202-r7904');

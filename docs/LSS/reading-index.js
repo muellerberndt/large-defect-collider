@@ -8,6 +8,7 @@ import {
   fraction,
   chargedRoutePrediction,
 } from './reading-model.js';
+import { checkedJSON } from './receipts.js';
 import { catalogueView, hashParts } from './catalogue-view.js';
 
 const el = (id) => document.getElementById(id),
@@ -29,11 +30,7 @@ function get(name) {
   if (!cache.has(name))
     cache.set(
       name,
-      fetch(file(name))
-        .then((r) => {
-          if (!r.ok) throw Error('Missing receipt ' + name);
-          return r.json();
-        })
+      checkedJSON(file(name).slice('LSS/data/'.length), {base: new URL('data/', import.meta.url)})
         .catch((e) => {
           cache.delete(name);
           throw e;
@@ -113,6 +110,12 @@ const on = (id, fn) => (el(id).onchange = () => fn(el(id).value));
 const focus = (id) => el(id)?.focus({ preventScroll: true });
 const route = (...parts) =>
   history.replaceState(null, '', '#' + parts.map((part) => encodeURIComponent(part)).join('/'));
+// A missing preference can open the first example. An explicit link must identify
+// that exact record, including its preparation and shot, or show no answer.
+function noMatch(key) {
+  body.innerHTML = '<p role="alert" id="missing-reading">No matching record for this selection. ' +
+    '<a href="#' + key + '">Choose a recorded example</a>.</p>';
+}
 const methods = more(
   'What do the bits mean?',
   '<p>Give each eligible record one vote. A reading seen in a fraction p of those records has surprisal −log₂ p bits. Entropy averages this quantity. The remaining entropy uses the distribution of possible explanations <strong>within that reading</strong>. Zero means one recorded alternative in this sample. It can still hide distinctions the experiment never tested.</p><p>Information gain for a particular reading compares the proportions after selection with those before selection using KL divergence. Its average is mutual information. Both depend on the chosen population. These figures describe record frequencies. They supply no thermodynamic entropy or independent probability law for the universe.</p>',
@@ -171,10 +174,13 @@ const context = {
 };
 function records(data, key, [test, value]) {
   const [tag, title, intro, tests, scope, example] = context[key];
-  const [id, y, x] = tests.find((t) => t[0] === test) || tests[0];
+  const choice = test == null ? tests[0] : tests.find((t) => t[0] === test);
+  if (!choice) return noMatch(key);
+  const [id, y, x] = choice;
   const t = data.comparisons.find((c) => c.id === id),
     opts = t.y_labels;
-  if (!opts.includes(value)) value = opts.includes('0') ? '0' : opts[0];
+  if (value != null && !opts.includes(value)) return noMatch(key);
+  if (value == null) value = opts.includes('0') ? '0' : opts[0];
   const sel = posterior(t, value);
   const note =
     key === 'primary'
@@ -262,9 +268,9 @@ function records(data, key, [test, value]) {
   on('outcome', (v) => change(id, v, 'outcome'));
 }
 function pulses(d, [port = '8', blade = '2', result = 'plus']) {
-  const [p, k, positive, a, negative, b, delta, width, expected] =
-    d.panel.find((r) => String(r[0]) === port && String(r[1]) === blade) ||
-    d.panel.find((r) => r[0] === 8 && r[1] === 2);
+  const panel = d.panel.find((r) => String(r[0]) === port && String(r[1]) === blade);
+  if (!panel || !['plus', 'minus'].includes(result)) return noMatch('pulse');
+  const [p, k, positive, a, negative, b, delta, width, expected] = panel;
   const isPlus = result !== 'minus';
   const counts = isPlus ? [a, b] : [positive - a, negative - b];
   const options = (n) => Array.from({ length: n }, (_, i) => [i, String(i)]);
@@ -347,8 +353,7 @@ const receivers = {
 };
 function pattern(d, [u = '0', r = 'any']) {
   const us = ['any', ...new Set(d.cells.map((c) => String(c[0])).sort((a, b) => a - b))];
-  if (!us.includes(u)) u = '0';
-  if (!Object.hasOwn(receivers, r)) r = 'any';
+  if (!us.includes(u) || !Object.hasOwn(receivers, r)) return noMatch('pattern');
   const a = footprints(d, u, r),
     params = new URLSearchParams({ run: 'level202-r7904' });
   if (u !== 'any') params.set('energy', u);
@@ -547,6 +552,18 @@ function describePair(d, record, s) {
     )
   );
 }
+function preparationList(note) {
+  return '<h4>Which comparisons count?</h4><ul>' + Object.values(note.preparations).map((p) => {
+    const cut = p.run === 'level202-r7904' ? 'Radius 7,904' : p.run === 'level202-r3000' ?
+      'Radius 3,000' : 'Level ' + p.level + ' · separate guide, no current run attached';
+    const source = p.archived ? 'Archive' : 'Calculated comparison';
+    const role = p.ranked ? 'Counts toward ' + p.credited.join(', ') : 'Outside the score';
+    return '<li><strong>' + source + ' · ' + cut + '</strong> · ' + role + '<br>' + p.preparation +
+      ' <a href="' + p.href + '">Evidence ↗</a>' +
+      (p.control_href ? ' · <a href="' + p.control_href + '">Control ↗</a>' : '') +
+      (p.study ? ' · <a href="' + p.study + '">Study ↗</a>' : '') + '</li>';
+  }).join('') + '</ul>';
+}
 function leadEvidence(r, note, lead) {
   const citations = Object.entries(lead.measured).flatMap(([k, records]) =>
     records.map((x) => [
@@ -556,11 +573,11 @@ function leadEvidence(r, note, lead) {
     ]),
   );
   return (
-    '<div class="handoff"><strong>Recorded</strong><p>' +
+    '<div class="handoff"><strong>Observations and follow-up tests</strong><p>' +
     note.reading +
     '</p><p>' +
-    note.limit +
-    '</p><strong>Proposed next test</strong><p>' +
+    note.limit + '</p>' + preparationList(note) +
+    '<strong>Proposed next test</strong><p>' +
     note.next +
     '</p><a href="' +
     note.href +
@@ -681,7 +698,7 @@ function pairs(d, all, counts, dossiers, index, [filter = 'live', ref, shot], qu
     ['7', 'λ = 7'],
     ['unequal', 'Different face areas'],
   ];
-  if (!filters.some((a) => a[0] === filter)) filter = 'live';
+  if (!filters.some((a) => a[0] === filter)) return noMatch('pairs');
   const rows = all.filter(
     (p) =>
       ({
@@ -773,10 +790,14 @@ function pairs(d, all, counts, dossiers, index, [filter = 'live', ref, shot], qu
       'No supported pair matches these digits. Clear the search to see all pairs.';
     return;
   }
-  const row = rows.find((r) => label(r) === ref) || rows[0];
+  const row = ref == null ? rows[0] : rows.find((r) => label(r) === ref);
+  if (!row) return noMatch('pairs');
   const [a, b, l, m, ka, kb, x0, draws, edges] = row;
   const record = dossiers.pairs[label(row)];
-  const [x, s] = draws.find(([v, k]) => k === Number(shot)) || draws.find(([v]) => v === x0);
+  // Witnesses are ordered by opening sum. Shot zero identifies the archive.
+  const draw = draws.find(([, k]) => String(k) === String(shot ?? 0));
+  if (!draw) return noMatch('pairs');
+  const [x, s] = draw;
   const ua = kb / Math.min(ka, kb),
     ub = ka / Math.min(ka, kb);
   const signal = edges.map(([from, slot, port, to, t, pt, e, c, g]) => [
@@ -871,7 +892,8 @@ function pairs(d, all, counts, dossiers, index, [filter = 'live', ref, shot], qu
   on('selected-shot', (v) => change(filter, label(row), v, 'selected-shot', query));
 }
 function modes(data, changed, support, [id]) {
-  const m = data.modes.find((x) => String(x.id) === id) || data.modes[0];
+  const m = id == null ? data.modes[0] : data.modes.find((x) => String(x.id) === id);
+  if (!m) return noMatch('modes');
   const taps = Object.keys(data.listeners).filter((k) => m[k]);
   const sp = support.supports.map((row) => [
     row.factors.map((f) => (f === 'p' ? '25 lines' : 'λ = ' + f)).join(' + ') || 'Quiet',
@@ -972,13 +994,12 @@ function modes(data, changed, support, [id]) {
       body.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
     };
 }
-// The filters count mentions in face panels. Counts at the top deduplicate by the two owners.
-function groups(d, [layout, tag, how]) {
+function groups(d, [layout = 'I', tag = 'N', how = 'unsharp']) {
+  if (!['I','II'].includes(layout) || !['P','N'].includes(tag)) return noMatch('groups');
   const i = layout === 'II' ? 1 : 0;
-  tag = tag === 'P' ? 'P' : 'N';
   const row = d.layouts[i], record = row[tag], split = record.separation;
   const policies = split.binary.strategies;
-  if (!Object.hasOwn(policies, how)) how = 'unsharp';
+  if (!Object.hasOwn(policies, how)) return noMatch('groups');
   const policy = policies[how];
   const decimal = (f, lower = false) => {
     const [a, b = 1] = f.split('/').map(Number);
@@ -1024,7 +1045,8 @@ function groups(d, [layout, tag, how]) {
   });
 }
 
-function witness(d, comparison, [requested, pair, idx]) {
+// Filters count mentions in face panels. Counts at the top deduplicate by the two owners.
+function witness(d, comparison, [stage = 'all', pair, idx]) {
   const stages = [
     ['all', 'All comparisons'],
     ['inner', 'First wait · nearby'],
@@ -1032,10 +1054,12 @@ function witness(d, comparison, [requested, pair, idx]) {
     ['later', 'Second wait'],
     ['paired', 'Needs a local answer'],
   ];
-  const stage = stages.some(([k]) => k === requested) ? requested : 'all';
+  if (!stages.some(([k]) => k === stage)) return noMatch('witness');
   const entries = d.panels.filter((p) => stage === 'all' || p.stage === stage);
-  const p = entries.find((e) => e.key === pair + '/' + idx) ||
-    entries.find((e) => e.pair === pair) || entries[0];
+  const hits = pair == null ? entries.slice(0, 1) : entries.filter((e) =>
+    idx == null ? e.pair === pair : e.key === pair + '/' + idx);
+  if (hits.length !== 1) return noMatch('witness');
+  const [p] = hits;
   const added = d.additions[p.pair];
   const address = (t, i) => owner(t[i]) + ' · ' + t[i+1] + ' · ' + t[i+2];
   const [a,,,b] = p.contact;
@@ -1115,7 +1139,7 @@ function witness(d, comparison, [requested, pair, idx]) {
     '<div class="sources note"><a href="' + d.source + '">Method, code and independent check ↗</a> · ' +
     '<a download href="' + file('quiet-witness') + '">All witness records ↓</a></div>';
   const change = (k, id, focusId) => {
-    const parts = [k, ...id.split('/')];
+    const parts = id ? [k, ...id.split('/')] : [k];
     route('witness', ...parts);
     witness(d, comparison, parts);
     focus(focusId);
@@ -1134,7 +1158,7 @@ function witness(d, comparison, [requested, pair, idx]) {
 }
 
 function motion(d, [which = '1_to_2']) {
-  if (!Object.hasOwn(d.witnesses, which)) which = '1_to_2';
+  if (!Object.hasOwn(d.witnesses, which)) return noMatch('motion');
   const w = d.witnesses[which].longest_with_later_read;
   const rows = w.contacts.map((c) => [
     c.rank,
@@ -1252,24 +1276,29 @@ function chargedRoute(data, checks, key) {
     file('charged-route') + '">All six comparisons ↓</a></p>' +
     more('Did the neighbours predict a different receiver’s reading? All 11 checks',
       '<p>These are separate contacts on the same cut. In 60 bookings a member of a pair exchanged with someone else. Neighbours identified the negative end in 57 cases from simulated field changes. Eleven of those bookings had an empty receiver.</p>' +
-      '<p>Compare the predicted change with the two archived readings in thirds of e. Four receivers read −3 and seven read zero. All eleven matched. A zero leaves a neutral arrival and an empty place tied. Every inverse restored both opening readings.</p>' +
-      table(['Formation', 'Booked sender', 'Receiver', 'Predicted at receiver', 'Archived sender / receiver'],
+      '<p>Compare the predicted change with the two archived readings in thirds of e. Four receivers read −3 and seven read zero. All eleven matched using the two allowed formation charges. A zero leaves a neutral arrival and an empty place tied. Every inverse restored both opening readings.</p>' +
+      '<p>A separate simulation inserts one field update before undoing the exchange. Can neighbours recover both the formation and booking currents if every transfer could be any amount? Only six of the eleven cases pass, including three of the four negative arrivals. A neutral send and a neutral hold still look alike.</p>' +
+      table(['Formation', 'Booked sender', 'Receiver', 'Predicted at receiver', 'Archived sender / receiver', 'Both currents unrestricted in simulation'],
         checks.cases.map((r) => [
           '<a href="#witness/all/' + r.key + '">' + r.key + '</a>', owner(r.gate[0]), owner(r.gate[3]),
-          signed(-r.predict), r.read.map(signed).join(' / '),
+          signed(-r.predict), r.read.map(signed).join(' / '), r.simulation.unrestricted ? 'Yes' : 'No',
         ])) +
       '<p>Open a formation to check its witnesses. The download separates the archived readings from a further simulation that inserts a field update before the inverse swap. <a download href="' +
         file('charged-crosscheck') + '">Download all 11 cases ↓</a></p>')
   );
 }
 
-function species(d, g, notes, ranking, delivery, checks, [id, size = '3', q = '-1', arm]) {
+function species(d, g, notes, ranking, delivery, checks, [id, size = '3', q = size === '3' ? '-1' : null, arm]) {
   const rows = Object.keys(signatures).map((k) => d.rows.find((r) => r.id === k));
-  const r = rows.find((item) => item.id === id) || rows[0];
+  const r = id == null ? rows[0] : rows.find((item) => item.id === id);
+  if (!r) return noMatch('species');
   const showRoute = r.id === 'charged-leptons';
-  const chosen = Object.hasOwn(routeChoices, arm) ? arm : 'two';
-  const cases = g.groups.find((group) => String(group.owners) === size) || g.groups[2];
-  const current = cases.by_sum.find((b) => String(b.q) === q) || cases.by_sum[0];
+  if (arm != null && (!showRoute || !Object.hasOwn(routeChoices, arm))) return noMatch('species');
+  const chosen = arm ?? 'two';
+  const cases = g.groups.find((group) => String(group.owners) === size);
+  if (!cases) return noMatch('species');
+  const current = q == null ? cases.by_sum[0] : cases.by_sum.find((b) => String(b.q) === q);
+  if (!current) return noMatch('species');
   const charged = (v) => fraction(v, 3).replace('-', '−') + (v ? ' e' : '');
   const labels = {
     source: 'Source',
@@ -1394,14 +1423,25 @@ function species(d, g, notes, ranking, delivery, checks, [id, size = '3', q = '-
       method: root + 'species',
       ranking_sha256: d.ranking_sha256,
       sourceBase: new URL('LSS/data/excitations/', location.href).href,
+      scope: 'The top-level run and manifest apply to the scored evidence. Each research preparation has its own source. A null run has no verified join to this release.',
+      researchBase: new URL('./', location.href).href,
       criteria: r,
       evidence: ranking.leads[r.id],
       research: notes[r.id],
-      ...(showRoute ? { calculatedDelivery: { selected: chosen, ...delivery }, separateBookings: checks } : {}),
+      ...(showRoute ? {
+        calculatedDelivery: { selected: chosen, ...delivery }, separateBookings: checks,
+        studies: {
+          calculatedDelivery: notes[r.id].preparations.other.study,
+          separateBookings: notes[r.id].preparations.other.study.replace('README.md', 'CROSSCHECK.md'),
+        },
+      } : {}),
     });
   if (showRoute) on('charged-case', (v) => change(r.id, String(cases.owners), String(current.q), 'charged-case', v));
   on('signature', (v) => change(v, cases.owners + '', String(current.q), 'signature'));
-  on('group-size', (v) => change(r.id, v, String(current.q), 'group-size'));
+  on('group-size', (v) => {
+    const options = g.groups.find((item) => String(item.owners) === v).by_sum;
+    change(r.id, v, options.some((b) => b.q === current.q) ? String(current.q) : null, 'group-size');
+  });
   on('group-sum', (v) => change(r.id, String(cases.owners), v, 'group-sum'));
 }
 
@@ -1413,11 +1453,12 @@ function rest(d, all, flat, small, [filter = 'active', pair]) {
     ['1', 'Only one constraint'],
     ['0', 'No local constraint'],
   ].filter(([k]) => !/^\d$/.test(k) || d.rows.some((row) => String(row[2]) === k));
-  if (!filters.some(([k]) => k === filter)) filter = 'active';
+  if (!filters.some(([k]) => k === filter)) return noMatch('rest');
   const choices = d.rows.filter(
     (r, i) => filter === 'all' || (filter === 'active' ? all[i][6] !== 0 : String(r[2]) === filter),
   );
-  const item = choices.find((r) => label(r) === pair) || choices[0];
+  const item = pair == null ? choices[0] : choices.find((r) => label(r) === pair);
+  if (!item) return noMatch('rest');
   const [a, b, rank, n2, n3, far, sharp, samples] = item,
     row = all[d.rows.indexOf(item)];
   const comment =
@@ -1511,7 +1552,8 @@ function rest(d, all, flat, small, [filter = 'active', pair]) {
 }
 
 function flight(d, all, small, quantum, [ref, kind = 'seam']) {
-  const item = d.rows.find((row) => label(row) === ref) || d.rows.find((row) => row[6] !== null);
+  const item = d.rows.find((row) => ref == null ? row[6] !== null : label(row) === ref);
+  if (!item) return noMatch('flight');
   const [a, b, , n2, n3, far, sharp] = item;
   const edges = all[d.rows.indexOf(item)][8];
   const endpoint = (e) => owner(e[0]) + ' → ' + owner(e[3]);
@@ -1520,7 +1562,7 @@ function flight(d, all, small, quantum, [ref, kind = 'seam']) {
     ['loop', 'Supplied field loop'],
     ['distributed', 'Supplied distributed field'],
   ];
-  if (!offerings.some((r) => r[0] === kind)) kind = 'seam';
+  if (!offerings.some((r) => r[0] === kind)) return noMatch('flight');
   const trial = kind === 'loop' ? 'local_loop_series' : 'series';
   const who = small.listeners;
   const contrasts = Array.from({ length: small.common_steps }, (_, i) => [
@@ -1658,13 +1700,16 @@ async function show() {
   try {
     const data = await Promise.all(files.map(get));
     if (ticket === serial) {
-      draw(...data, args);
+      const count = {species: 4, pulse: 3, pairs: 3, witness: 3, groups: 3, modes: 1, motion: 1}[key] ?? 2;
+      while (args.at(-1) === '') args.pop();
+      if (args.length > count || args.includes('')) noMatch(key);
+      else draw(...data, args);
       body.dataset.ready = key;
     }
   } catch (e) {
     if (ticket === serial)
       body.innerHTML =
-        '<p role="alert">Could not read this measurement table. Reload to retry or <a href="#formations">inspect the footprint index</a>.</p>';
+        '<p role="alert">Could not verify this measurement table against its receipt. Reload to retry or <a href="#formations">inspect the footprint index</a>.</p>';
     console.error(e);
   }
 }
