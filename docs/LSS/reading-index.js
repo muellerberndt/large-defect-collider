@@ -2918,6 +2918,10 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('What if two charges share a neighbour?',
+      '<p>On a separate Level 202 replica around 1553777120 a negative centre and three positive neighbours cost 1/12 of a field unit. Two separate groups cost 1/6. Sharing a neighbour raises the result to 5/24. The extra 1/24 enters circulation on separation.</p>' +
+      '<p>The original double gives the same field readings. This measures the groups together. <a href="journal.html#screened-pair">Read the controls</a> · <a download href="' +
+      file('screened-pair') + '">Download the screened pair readings ↓</a></p>') +
     more('Can two phase readings fix the rest energy?',
       '<p>One detector compares the weak response with the colour response. A second compares the original double with its two products. Even with fully calibrated detectors and additive prices, both miss a common cost per unit of material. <a href="journal.html#charged-reference">Test an extra detector against an empty receiver</a></p>') +
     more('Where does a pattern carry charge?',

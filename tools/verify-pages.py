@@ -563,6 +563,12 @@ with sync_playwright() as p:
             patterns = page.request.get(walls.evaluate('a => a.href')).json()
             assert patterns == json.loads((docs / 'LSS/data/observer-readings/charged-walls.json').read_text())
             assert '27/704' in walls.locator('xpath=ancestor::details[1]').inner_text()
+            page.get_by_text('What if two charges share a neighbour?', exact=True).click()
+            screened = page.get_by_text('Download the screened pair readings ↓', exact=True)
+            assert screened.is_visible() and screened.get_attribute('download') is not None
+            trace = page.request.get(screened.evaluate('a => a.href')).json()
+            assert trace == json.loads((docs / 'LSS/data/observer-readings/screened-pair.json').read_text())
+            assert '5/24' in screened.locator('xpath=ancestor::details[1]').inner_text()
             page.get_by_text('What doubles when the charge moves twice?', exact=True).click()
             copies = page.get_by_text('Download the two-ring readings ↓', exact=True)
             assert copies.is_visible() and copies.get_attribute('download') is not None

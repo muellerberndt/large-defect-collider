@@ -550,6 +550,17 @@ const ranking = JSON.parse(rankingFile);
   assert.equal(trials['0010'].excess,trials['1010'].excess);
 }
 {
+  const pair = json('screened-pair');
+  assert.equal(pair.single_rest_energy, null);
+  assert.equal(pair.apparatus.sites[0], 1553777120);
+  assert.deepEqual(pair.census.map(c => c.placements), [840, 1260]);
+  assert.deepEqual(pair.records.map(r => r.B), ['0','0','0','-1','-1']);
+  assert.equal(pair.records[1].stationary, '5/24');
+  assert.equal(pair.records[4].stationary, '1/6');
+  assert.equal(pair.records[4].circulation, '1/24');
+  assert.equal(pair.records[1].stored, pair.records[4].stored);
+}
+{
   const copies = json('charged-copies');
   assert.equal(copies.lead, json('charged-spread').lead);
   assert.equal(copies.rest_energy, null);
