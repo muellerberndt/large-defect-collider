@@ -194,7 +194,7 @@ with sync_playwright() as p:
             for value in ['73.759%', '57.410%', '50.216%']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('What stays linked to the opening pair?', exact=True).click()
-            for value in ['0.002440', '0.005842', '11 of 21']:
+            for value in ['0.002440', '0.005842', '11 of 21', '0.00060']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="released-tests.json"]').count() >= 1
             choose_reading('groups')

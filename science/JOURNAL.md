@@ -8,9 +8,9 @@
 
 Owners 1 and 3 let a pair form once on each copy. They compare their final charge or interference reading with electric reports from outside. Shuffling the trials leaves each side’s readings unchanged and removes the joint signal.
 
-The distant station and its neighbours pass 11 of 21 tests. A wider array of 26 pairs passes all 21. Under the exact clock and field rules the wider signal stays positive at every finite wait after opening, though it can become arbitrarily weak. The charge stays at home.
+The distant station and its neighbours pass 11 of 21 tests. A wider array of 26 pairs passes all 21. Under the exact clock and field rules the wider signal stays positive at every finite wait after opening, though it can become arbitrarily weak. The charge stays at home. On fresh copies one record apart, at least one of the two joint tests must clear 0.00060 under the stated error bounds. This guarantee needs the full array.
 
-[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/86eb7d3cedc8447900b4659e037f7d1deba26f70/model/candidate_laws/reciprocal_seam/openwave/row_04/joint_birth/README.md)
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/36cdfaf8fbcf3c15ec2efeecdbbe7a8e08fb60e3/model/candidate_laws/reciprocal_seam/openwave/row_04/joint_birth/README.md)
 
 <a id="finite-delivery"></a>
 

@@ -1,32 +1,37 @@
 {
   "schema": "oph.released-tests.v1",
   "archived": false,
-  "revision": "86eb7d3cedc8447900b4659e037f7d1deba26f70",
+  "revision": "36cdfaf8fbcf3c15ec2efeecdbbe7a8e08fb60e3",
   "inputs": {
     "station": {
       "sha256": "6b2c75ef7fe24a69b986e52d636b51f6aa6c6b3ca88e848d8c8066aa56eca500",
       "file": "comparison.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/86eb7d3cedc8447900b4659e037f7d1deba26f70/model/candidate_laws/reciprocal_seam/openwave/row_04/joint_birth"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/36cdfaf8fbcf3c15ec2efeecdbbe7a8e08fb60e3/model/candidate_laws/reciprocal_seam/openwave/row_04/joint_birth"
+    },
+    "window": {
+      "sha256": "43bf4292ff4aadee8f9c39b1dd9378a2b1327b144ad9214777041c2ce3b06a81",
+      "file": "guarantee.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/36cdfaf8fbcf3c15ec2efeecdbbe7a8e08fb60e3/model/candidate_laws/reciprocal_seam/openwave/row_04/joint_birth/paired"
     },
     "array": {
       "sha256": "412c639a54d2a35697c544542eb2aa215c4ea5e09f1aa3cb1121b35f80ef542a",
       "file": "outside.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/86eb7d3cedc8447900b4659e037f7d1deba26f70/model/candidate_laws/reciprocal_seam/openwave/row_04/joint_birth"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/36cdfaf8fbcf3c15ec2efeecdbbe7a8e08fb60e3/model/candidate_laws/reciprocal_seam/openwave/row_04/joint_birth"
     },
     "delivery": {
       "sha256": "671af4e3abc1b924495c56344d8757ed0cd500a4ed8c4fb6ab8dfb9536b11685",
       "file": "receipt.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/86eb7d3cedc8447900b4659e037f7d1deba26f70/model/candidate_laws/reciprocal_seam/openwave/row_13/work_record/energy_reference/delivery"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/36cdfaf8fbcf3c15ec2efeecdbbe7a8e08fb60e3/model/candidate_laws/reciprocal_seam/openwave/row_13/work_record/energy_reference/delivery"
     },
     "ranks": {
       "sha256": "c7eb5a81879b53765273fd5aa41441d980faa4b42aa77d42e40f8d68a5147bcf",
       "file": "receipt.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/86eb7d3cedc8447900b4659e037f7d1deba26f70/model/candidate_laws/reciprocal_seam/openwave/row_14/released_ranks"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/36cdfaf8fbcf3c15ec2efeecdbbe7a8e08fb60e3/model/candidate_laws/reciprocal_seam/openwave/row_14/released_ranks"
     },
     "radius": {
       "sha256": "8ffdb03146e61ec3a98b94c02092e58f2d76672390747d6c028664cff07fb1f9",
       "file": "comparison.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/86eb7d3cedc8447900b4659e037f7d1deba26f70/model/candidate_laws/reciprocal_seam/openwave/row_23/released_radius"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/36cdfaf8fbcf3c15ec2efeecdbbe7a8e08fb60e3/model/candidate_laws/reciprocal_seam/openwave/row_23/released_radius"
     }
   },
   "station": {
@@ -306,6 +311,22 @@
         ]
       }
     }
+  },
+  "window": {
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "source_sha256": [
+      "5664ef21fbea3d835b7459a2a2992412e13b7b06f6a381f63c0aee3fa1d45f0e",
+      "4c47b600ee197256674eaec0e77bbce0b32dd612dabde54906d4ddfed27d9ad1",
+      "412c639a54d2a35697c544542eb2aa215c4ea5e09f1aa3cb1121b35f80ef542a"
+    ],
+    "trace_inverse": "67689/80",
+    "cosine_upper": "47/50",
+    "sine_lower": "17/50",
+    "first_lower": 0.002440841,
+    "pair_ideal_lower": 0.00061,
+    "loss_ceiling": 1e-05,
+    "pair_reported_lower": 0.0006,
+    "loss_upper_trillionths": 6051876
   },
   "array": {
     "certificate": {

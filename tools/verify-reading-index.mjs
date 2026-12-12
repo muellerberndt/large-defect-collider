@@ -1331,6 +1331,13 @@ function verifyReleasedTests(t) {
   assert.deepEqual(station.source,[1,3]);
   assert.deepEqual(station.receiver,[54,55]);
   assert.equal(array.certificate.rank,26);
+  assert.equal(t.window.source_sha256[2],t.inputs.array.sha256);
+  assert.equal(t.window.first_lower,array.lower[1]);
+  assert.equal(t.window.manifest_sha256,array.manifest_sha256);
+  assert.ok(t.window.first_lower/4 > t.window.pair_ideal_lower);
+  assert.ok(t.window.loss_upper_trillionths/1e12<t.window.loss_ceiling);
+  assert.ok(t.window.pair_ideal_lower-t.window.loss_ceiling>=t.window.pair_reported_lower);
+  assert.equal(t.window.pair_reported_lower,0.00060);
   const keys=Object.keys(array.lower);
   assert.equal(keys.length,21);
   assert.equal(keys.filter(k=>station.bounds.ordinary[k][0]>0).length,11);
@@ -1380,11 +1387,11 @@ function verifyReleasedTests(t) {
 }
 {
   verifyReleasedTests(json('released-tests'));
-  for(const damage of [r=>r.array.lower[150]=0,r=>r.delivery.split_given_herald[0]=10,
+  for(const damage of [r=>r.window.pair_reported_lower=.001,r=>r.array.lower[150]=0,r=>r.delivery.split_given_herald[0]=10,
     r=>r.ranks.readings[0].slide_counts[2]++,r=>r.radius.examples[0].rows[4][1]=1]){
     const r=json('released-tests');
     damage(r);
     assert.throws(()=>verifyReleasedTests(r));
   }
-  console.log('Verified joint reception, both delivery rates, released positions, spatial power and four corruptions.');
+  console.log('Verified joint reception, both delivery rates, released positions, spatial power, two-wait floor and five corruptions.');
 }

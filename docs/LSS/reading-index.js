@@ -1016,6 +1016,9 @@ function jointBirth(t) {
       [fmt(+k), lower(b.ordinary[k][0]), lower(b.shuffled[k][0]), lower(array.lower[k])])) +
     '<p>54–55 and its two adjoining faces pass ' + array.small_positive + ' of 21 tests. Shuffling one side preserves both sets of individual readings and loses the joint signal. Privately copying the charge also fails. Negative values are inconclusive.</p>' +
     '<p>The wider array includes closer receivers and passes all 21. Each column has its own scale. The assumed absolute error is 10⁻⁶ per station input and 10⁻⁹ for the array, plus calibration allowances. Under the exact field and clock rules the array signal stays positive at every finite wait after opening. It can get arbitrarily weak. The charge stays at the source.</p>' +
+    '<p><strong>Try two consecutive appointments.</strong> Use fresh copies one record apart. At least one full array reading must clear ' +
+    t.window.pair_reported_lower.toFixed(5) + ' under the stated error limits. This follows from the first measured change and the free rotation. ' +
+    '<a href="' + t.inputs.window.url + '">Check the bound ↗</a></p>' +
     releasedTestLinks(t,'array','joint-birth'));
 }
 

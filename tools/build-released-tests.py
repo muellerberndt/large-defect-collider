@@ -6,13 +6,14 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "86eb7d3cedc8447900b4659e037f7d1deba26f70"
+PIN = "36cdfaf8fbcf3c15ec2efeecdbbe7a8e08fb60e3"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/released-tests.json"
 TESTS = {
     "station": "row_04/joint_birth/comparison.json",
+    "window": "row_04/joint_birth/paired/guarantee.json",
     "array": "row_04/joint_birth/outside.json",
     "delivery": "row_13/work_record/energy_reference/delivery/receipt.json",
     "ranks": "row_14/released_ranks/receipt.json",
@@ -43,7 +44,7 @@ def build():
         == result["delivery"]["release"]
     )
     assert len({result[key]["manifest_sha256"] for key in TESTS}) == 3
-    # JSON numbers above the safe integer range are strings in the receipts.
+    assert result["window"]["source_sha256"][2] == result["inputs"]["array"]["sha256"]
     return result
 
 
