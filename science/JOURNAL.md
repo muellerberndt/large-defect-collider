@@ -276,6 +276,18 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="turning-receiver"></a>
+
+## Could turning the receiver hide the second polarization?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+Turning the axes can change which dial moves. It preserves the total signal on the two dials together. We allowed a different turn at every delay and asked whether this could explain the earlier count on the 188-loop camera.
+
+If two fixed polarizations return equally strongly at every delay, the calibrated detector predicts fewer than 137 coincidences per million selected trials. The simulated lower bound is 593 per million. A camera that admits more of one polarization could give a different result. The calculation reuses the original trials.
+
+[Receiver comparisons and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/c8137eb528456aeea7aad34e9ff5c53eefa56f19/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/ROTATING.md)
+
 <a id="delay-pair"></a>
 
 ## Can this camera carry a second polarization with exactly the same timing?
