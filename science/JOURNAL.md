@@ -1,5 +1,22 @@
 # Collider research journal
 
+## What two neighbours can establish together at Level 202
+
+12 December 2026. In the public Reciprocal Seam release `20261203-electric-seams-v1`, run `level202-r7904`, observer 0 received 91,149,110 home reports through version 7,904. Its own home record is its time zero. The first halo report would arrive at 7,905. The manifest SHA-256 is `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`. The [Collider lookup](https://github.com/FloatingPragma/observer-patch-holography/blob/6cbc7031ed695db121a0e11225bb8aaa29c82139/model/candidate_laws/reciprocal_seam/cosmology/public_pairs/ldc.mjs) joins each reported address to the separate primary electric record at shot 0. Booked swaps are excluded. A journal version orders first reports. It supplies no time for the electric event.
+
+| Earliest complete example | Double offset, version | Vacancy offset, version | Charge changes in thirds of e |
+| --- | --- | --- | --- |
+| [Transfer](https://ldc.floatingpragma.ai/catalogue.html?run=level202-r7904&id=79044791453344) | 1597151117, 2 | 1597151114, 3 | +3, −3 |
+| [No transfer](https://ldc.floatingpragma.ai/catalogue.html?run=level202-r7904&id=79044791452431) | 1597150810, 8 | 1597150811, 7 | 0, 0 |
+
+Select the first version by which both partners have reported, breaking ties by the double’s offset. Both loads go from (2, 0) to (1, 1). The two single-seam entries in the published catalogue agree with the native charges after orienting each pair from double to vacancy. Of 3,908,152 complete pairs, 1,951,846 transfer charge. Another 515 transfers have only one end in the journal and are omitted from the paired comparison. Joining by address gives the covariance −f(1−f) in e² for transfer fraction f. Taking the product of the separate histograms gives zero. The repair assigns one shared outcome. A shared classical bit gives these same sharp statistics.
+
+Every complete pair has opposite changes and a one-version gap. The [finite identity](https://github.com/FloatingPragma/observer-patch-holography/blob/6cbc7031ed695db121a0e11225bb8aaa29c82139/Lean/Screen/FiniteCmbBandpower.lean) therefore fixes the sum of the squared pair amplitudes, divided by the separate endpoint power, to 1−cos(ω) for weights exp(iωr) at version r. Direct sums give 0 at ω = 0 and 7,807,384 e² at ω = π, against 3,903,692 e² for the separate squares. This exact result omits interference between different pairs. The frequency measures radians per journal version. Relating it to a telescope angle would require a separate source, light path and detector calibration.
+
+For the public sky check, fix standard radiation transfer and set the gain from Planck temperature and E-mode polarization auto-powers. On the 155 signed cross-powers, χ² is 154.64 for the reference tilt and 154.62 for the conditional OPH tilt. Suppressing the latter cross-signal gives 41,078 at the same covariance. In a separate flat ΛCDM comparison, the fixed Level 202 vacuum density ΩΛh² = 0.30545 lies 0.35 posterior standard deviations below the microwave fit and 4.28 below that fit with DESI DR2 acoustic distances. These overlapping fits test the supplied cosmological interpretation. They give no conversion from electric charge to sky temperature and leave the photon score unchanged.
+
+[Public pairs, raw readback and replay](https://github.com/FloatingPragma/observer-patch-holography/tree/6cbc7031ed695db121a0e11225bb8aaa29c82139/model/candidate_laws/reciprocal_seam/cosmology/public_pairs) · [Public sky inputs and results](https://github.com/FloatingPragma/observer-patch-holography/tree/6cbc7031ed695db121a0e11225bb8aaa29c82139/code/cosmology/public_sky) · [CMB paper](https://github.com/FloatingPragma/observer-patch-holography/blob/7f257e3616425acaac0504a8a23515116b3722f5/cosmology/oph_cosmology_finite_source_cmb_program.pdf) · [Inflation paper](https://github.com/FloatingPragma/observer-patch-holography/blob/7f257e3616425acaac0504a8a23515116b3722f5/cosmology/oph_inflation_without_inflaton_observer_screen_synchronization.pdf)
+
 ## Can the clock test work without a reply?
 
 Observer 0 sent three messages at 9, 35 and 61. The neighbours accepted them at 10, 36 and 62. Equal intervals appeared on all six routes at Levels 13 and 202. One route returned no reply during the observation.
