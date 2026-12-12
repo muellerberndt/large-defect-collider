@@ -1,5 +1,15 @@
 # Collider research journal
 
+<a id="charge-work-zero"></a>
+
+## What does a split cost when moving the whole charge costs nothing?
+
+12 December 2026 · Reciprocal Seam · OW-01 · Level 1
+
+On the complete 80-owner chart of `20261203-electric-seams-v1`, Level 1 manifest SHA-256 `af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3`, calibrate an incident circulation on fresh comparisons by equal field work for withholding and exchanging the double. On 25–66, 10–11 and 1–3 the settings are ½, 3/2 and ½. [All twelve repair outcomes](https://github.com/FloatingPragma/observer-patch-holography/blob/0eb697f8ae3d8dd6bc230fb9c6203aeafb5bd570/model/candidate_laws/reciprocal_seam/openwave/row_01/centered_work/README.md) preserve the field work. The equal-half prediction is −⅛. After one free field comparison the disjoint listeners see the parent signal or zero. The unresponsive controls cannot detect even the parent.
+
+Three settings remove unknown fixed work contributions for a single complementary pair. In an arbitrary finite mixture of signed transfers with fixed probabilities, the [five-setting comparison](https://github.com/FloatingPragma/observer-patch-holography/blob/0eb697f8ae3d8dd6bc230fb9c6203aeafb5bd570/model/candidate_laws/reciprocal_seam/openwave/row_01/centered_work/WORK.md) detects every nonzero probability outside zero and the parent, assuming exact moments. Four lists can be identical. This identifies the electric response supplied by the write. The [fourteen signed frame records](https://github.com/FloatingPragma/observer-patch-holography/blob/0eb697f8ae3d8dd6bc230fb9c6203aeafb5bd570/model/candidate_laws/reciprocal_seam/openwave/row_01/determinant_loop/README.md) give no independent electric winding. [Research review](https://github.com/FloatingPragma/observer-patch-holography/blob/0eb697f8ae3d8dd6bc230fb9c6203aeafb5bd570/model/candidate_laws/reciprocal_seam/openwave/row_01/REVIEW_20261212.md).
+
 <a id="quantum-flight"></a>
 
 ## Does one quantum survive as the wave spreads?
