@@ -21,7 +21,7 @@
       "reading": "Receivers still detect the field after the charged source stops.",
       "scope": "Radius 7,904 · field replay",
       "evidence": "On a copy of the chart, a charge completes a circuit and stops. Distant contacts distinguish the pulse from a control where the charge stayed parked. This is the clearest match to radiation in the catalogue.",
-      "alternative": "A classical wave explains the same readings. The separate three-face quantum experiment used a different source and detector.",
+      "alternative": "A classical wave explains the fixed trip. Recombining opposite trips in a separate experiment gives a quantum signature under the supplied calibration. A quantized scalar could do that too.",
       "experiment": "particles-bosons.html#field-pulse",
       "related": "catalogue.html#flight",
       "title": "Photon",
