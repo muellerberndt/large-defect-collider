@@ -34,6 +34,13 @@ assert.equal(field.seams.filter(e=>e.first_change&&!e.routed_owners.length).leng
 assert.equal(material.panel.length,288);
 assert.equal(material.panel.filter(r=>Math.abs(r[6])>r[7]).length,49);
 console.log(rows,'row locations,',present,'first arrivals, 193 field seams and 288 signed contrasts.');
+// The address lookup must explain which data are unavailable offline.
+const offline=new TypeError('Failed to fetch');
+await assert.rejects(reader(async url=>{
+  if(url.protocol==='file:')return new Response(await readFile(url));
+  assert.ok(url.href.startsWith(archiveRoot.href));
+  throw offline;
+}),error=>error.cause===offline && error.message==='The Level 202 observation archive could not be reached.');
 if(!process.argv[2])process.exit(0);
 const site=process.argv[2]==='--online';
 async function load(url,opts){
@@ -54,6 +61,16 @@ const r=await reader(load), rec=await r.lookup('1597151118');
 assert.deepEqual(rec.observer0,{version:0,ingress:'Home',load:2});
 assert.deepEqual(await r.lookup(rec.address),rec);
 for(const offset of ['0','1.1','-1','9999999999'])await assert.rejects(r.lookup(offset));
+// OW-01, opening / outward / inverse at the two vacancy receivers.
+// Compare the unaltered observer records at both ends of each booking.
+for(const [sender,receiver,change] of [[1359216921,1359216923,0],[1359225362,1359225363,-3]]){
+  const a=await r.lookup(String(sender)), b=await r.lookup(String(receiver));
+  assert.equal(a.gateway[a.booking.slot].offset,receiver);
+  assert.equal(b.gateway[b.booking.slot].offset,sender);
+  assert.deepEqual([a.booking.primary,a.booking.outward,a.booking.returned],[0,0-change,0]);
+  assert.deepEqual([b.booking.primary,b.booking.outward,b.booking.returned],[0,change,0]);
+}
+console.log('Confirmed the two OW-01 vacancy receivers and their reciprocal records.');
 const pairs=await json('observer-census');
 for(const pair of Object.values(pairs.examples))for(const [a,b] of [[pair.a,pair.b],[pair.b,pair.a]]){
   const row=await r.lookup(String(a.offset));

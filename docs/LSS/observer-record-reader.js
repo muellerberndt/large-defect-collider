@@ -46,7 +46,14 @@ export function decodeOwner(index,offset,row,bytes,flux,links,arrival,base){
 
 export async function reader(load=fetch){
   async function bytes(url,hash,options){
-    const r=await load(url,options);
+    let r;
+    try{
+      r=await load(url,options);
+    }catch(cause){
+      if(!(cause instanceof TypeError))throw cause;
+      const source=url.href.startsWith(archiveRoot.href)?'Level 202 observation archive':'observer directory';
+      throw new Error('The '+source+' could not be reached.',{cause});
+    }
     check(r.ok,'Could not read '+url.pathname.split('/').pop()+' ('+r.status+').');
     if(options)check(r.status===206 && r.headers.get('Content-Range')===options.expected,'Archive range unavailable.');
     const data=await r.arrayBuffer();
