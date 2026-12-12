@@ -3123,6 +3123,14 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('Can the charge move while the wave stays behind?',
+      '<p>On a separate pair of Level 202 faces, compare three electric readings at the same contact. In the simulation the negative charge moves from ' + owner(1596276371) + ' to ' + owner(1596276374) + '. Each reading rises by 3/2. The oscillation stays unchanged.</p>' +
+      table(['Program', 'Charge ends at', 'Wave energy'], [
+        ['No transfer', owner(1596276371), '1/24'], ['Two waits during transfer', owner(1596276374), '1/24'],
+        ['Both waits before transfer', owner(1596276374), '971/5832'], ['No initial wave', owner(1596276374), '0'],
+      ]) +
+      '<p>The same charge arrives with three different wave energies. This wave cannot tell us the rest energy of the charge. <a href="journal.html#charge-trapped">Compare the timing</a> · <a download href="' +
+      file('charge-trapped') + '">Download the trapped wave readings ↓</a></p>') +
     more('Can a wave tell us what the charge weighs?',
       '<p>On simulated copies of the opening between ' + owner(1553752664) + ' and ' + owner(1553752688) + ', the same small change of phase produces less current when the loop holds more energy. The first two responses predict 0.941351 for the third if one conversion measures added inertia. The third gives 0.940865.</p>' +
       '<p>The wave could remain in the loop while the charge moves. This test gives no rest energy. <a href="journal.html#charge-inertia">Compare both exchange rates</a> · <a download href="' +

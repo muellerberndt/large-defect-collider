@@ -181,6 +181,7 @@
   "observer-readings/charge-probe.json": "00baf00e98dc6ab3837159d18318eeb5484b44452139957d4c5cd7a4ebecc8ed",
   "observer-readings/charge-return.json": "5eee05cad84857005b22bed7ba800ce0ed0dd86684755f7355b03b056045a99f",
   "observer-readings/charge-signs.json": "b48b02ea2522054f6c3fbc52cdc867e8ed7370c4ec45a204672cc3262330a375",
+  "observer-readings/charge-trapped.json": "4fcbfb6f84b3942d52b131381f35a250e5caa37b9de9b5b115a21b89f205fb04",
   "observer-readings/charge-voltage.json": "9cbd305d86196e41a1a55c291122fcbcd0b45b8c083a29b51be36aee7c32b695",
   "observer-readings/charge-wait.json": "b98fda8482f3f498b4c0bcb678c3426bea6f93a14fc947c989132052e965c75e",
   "observer-readings/charged-copies.json": "829cbb5b91385b94c9d6811f24cc0e82afdf76696f32d966c1b2b8f1b19d4fbd",

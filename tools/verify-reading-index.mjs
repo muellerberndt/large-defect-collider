@@ -11,6 +11,46 @@ const large = 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac'
 const small = '4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47';
 const close = (a, b) => assert.ok(Math.abs(a - b) < 2e-11, a + ' vs ' + b);
 {
+  const r = json('charge-trapped');
+  assert.equal(r.manifest_sha256, large);
+  assert.equal(r.register.length, 26);
+  assert.equal(r.register.filter(t => !t.from_double.length && !t.from_vacancy.length).length, 24);
+  const site = r.register.find(t => t.sharp_lower === 1596276371);
+  assert.deepEqual(site.from_double, [1596276374]);
+  assert.deepEqual(site.corners, [12, 6]);
+  const q = r.sharp_rows.map(row => row[3]);
+  assert.deepEqual(q, [1, 1, -3, -3, 0, 1, 0]);
+  const kicks = r.exchange_batches.map(batch => {
+    let total = 0;
+    for (const k of batch) {
+      const [a, b] = r.contacts[k];
+      total += [1, 1, 2, 3, 3, 1][k] * (q[b] - q[a]);
+      [q[a], q[b]] = [q[b], q[a]];
+    }
+    return total;
+  });
+  assert.deepEqual(kicks, [27, -33, 27]);
+  assert.deepEqual(q, [1, 1, -3, 0, 0, 1, -3]);
+  const number = text => {
+    const [n, d = 1] = text.split('/').map(Number);
+    return n/d;
+  };
+  const {idle, transfer, late, quiet} = r.trials;
+  assert.deepEqual(transfer.kicks, kicks);
+  assert.deepEqual(transfer.projected, idle.projected);
+  for (const t of [transfer, late, quiet]) assert.deepEqual(t.final_thirds, q);
+  const trials = [idle, transfer, late, quiet];
+  assert.deepEqual(trials.map(t => t.line_work), ['1/24','1/24','971/5832','0']);
+  for (const t of trials) {
+    const [a, b, c] = t.contact.map(number);
+    const steady = (9*a - 11*b + 9*c)/7;
+    close(steady, t === idle ? 0 : 1.5);
+    const x = 14*(a - steady), y = 6*(b - a) + x/3;
+    close(x, number(t.projected[0]));
+    close((x*x/7 + y*y - x*y/3)/216, number(t.line_work));
+  }
+}
+{
   const r = json('charge-inertia');
   assert.equal(r.opening.lead, 79044661257994);
   assert.equal(r.manifest_sha256, large);
