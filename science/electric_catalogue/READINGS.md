@@ -19,6 +19,16 @@ These are fresh calculations on the stated preparations. The [download](../../do
 
 From this checkout run `python3 -B tools/build-release-comparisons.py --verify` with the adjacent research checkout. The builder replays the counts, prices and controls from the pinned revision. Run `node tools/verify-reading-index.mjs` to check the shipped comparisons alone. Each study supplies its full source replay through the link in its catalogue entry.
 
+## Choosing the measurement and its control
+
+The [four follow-up comparisons](../../docs/LSS/data/observer-readings/receiver-controls.json) use fresh simulated copies. The download includes source links and digests. Keep the stated selection and measurement together.
+
+* Under [Phase memory](https://ldc.floatingpragma.ai/catalogue.html#memory), open **Can the listeners guess one hidden sign?** Pool each successful copy’s 26 electric readings before hearing the sign. X, Y and Z refer to three possible reference choices. The model predicts at least 73.16% correct for any direction at both later waits. The weaker 57.4% floor uses the measured count and a calibrated electric instrument. A guess alone cannot certify entanglement.
+* Under [Three groups](https://ldc.floatingpragma.ai/catalogue.html#groups), compare **Can the work meter also power the split?** with **What if the controller keeps a work record?** Balancing means on calibrated copies does not ensure energy conservation on all components. A two-level supply alone fails under the stated isolation premise. Then try **Does the group with the larger recoil stay ahead?** Comparing opposite kicks of the same nine ranks removes an additive cost per charge. Every position changes order when the wait doubles. The monitor remains active.
+* Under [Frequency lines](https://ldc.floatingpragma.ai/catalogue.html#modes), open **Can a visitor calibrate the travelling signal?** Compare the interference turn at 1–3 with the price reported by 52–56 in reverse. Age zero sets an offset. Age 918 supplies the scale, leaving 65 negative-visitor checks. The 12–16 phase is unused in this calibration.
+
+Use `python3 -B tools/build-receiver-controls.py --verify` to compare all four records with their pinned inputs. The reading-index verifier checks the inequalities, directions, controls and four corruptions. The browser verifier opens each panel and checks the displayed values.
+
 ## Counting the travelling signal
 
 On [Phase memory](https://ldc.floatingpragma.ai/catalogue.html#memory), open **How many quanta travelled?** These are fresh simulated Level 1 copies of the three-contact launch. Each of 26 disjoint pairs compares a signed electric reading with the others and a reference sign. Use the [array, bounds and controls](../../docs/LSS/data/observer-readings/electric-count.json) and [raw products and proof](https://github.com/FloatingPragma/observer-patch-holography/tree/9c5ee53f09551b5fa3a8e4ded6e51b1c8e49b1ec/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/electric_count). Count every launch passing both checks, about 0.07337% of preparations. The start at 150 uses waits 150 through 153. The start at 1,024 uses a new bank. The nearby pair 18–28 is necessary for full instantaneous rank in this design. A pair at least two links from all source addresses cannot replace it here.

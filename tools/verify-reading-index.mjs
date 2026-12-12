@@ -1256,3 +1256,59 @@ function checkElectricCount(r) {
   }
   console.log('Verified the electric count, action ambiguity, price transfer and five damaged controls.');
 }
+
+function verifyReceiverControls(d) {
+  assert.equal(d.archived,false);
+  assert.equal(d.schema,'oph.receiver-controls.v1');
+  assert.equal(d.sign.manifest_sha256,d.supply.manifest);
+  assert.equal(d.recoil.enrollment.manifest_sha256,large);
+  assert.equal(d.pulse.manifest_sha256,d.sign.manifest_sha256);
+  assert.equal(d.sign.source,d.pulse.source_sha256[2]);
+  assert.equal(d.pulse.fringe_wait,d.pulse.price_age+1);
+  assert.equal(d.pulse.appointments,67);
+  for (const [name,row] of Object.entries(d.pulse.banks)) {
+    assert.ok(Math.abs(row.phase/d.pulse.relative_price-row.scale)<row.error);
+    assert.ok(Math.abs(row.scale-1/(name==='changed'?81:54))<row.error);
+    assert.ok(row.packet_lower>.9723);
+  }
+  assert.deepEqual(d.sign.records.map(r=>r.start),[0,150,1024]);
+  for (const {start,bounds:b,results} of d.sign.records) {
+    const ideal=.5+b.contrast/4;
+    const test=(Math.sqrt(ideal*b.match)-Math.sqrt((1-ideal)*(1-b.match)))**2;
+    assert.ok(Math.abs(test-b.any_axis)<2e-6);
+    assert.ok(Math.abs(2*b.match-1-b.conditional)<1e-6);
+    if(start) assert.ok(b.any_axis>.574 && results.corrected.all.minimum>.7316);
+    for(const r of Object.values(results)) {
+      for(const axis of ['X','Y','Z']) {
+        const {joint:t,success}=r[axis];
+        assert.ok(Math.abs(t.flat().reduce((a,b)=>a+b,0)-1)<5e-9);
+        assert.ok(Math.abs(t[0][0]+t[1][1]-success)<1e-8);
+        assert.ok(success>r.all.minimum && success<r.all.maximum);
+      }
+    }
+  }
+  assert.ok(d.sign.records[1].results.marked.all.maximum<.5026);
+  assert.equal(d.supply.vacuum.exact_ladder_resonant.length,18);
+  assert.equal(d.supply.bounds[0].small_supply_upper_millionths,6975078);
+  assert.equal(d.supply.bounds[0].ladder_upper_millionths,5021078);
+  assert.deepEqual(d.recoil.rank_appointments,[2**32,2**33]);
+  for(const row of d.recoil.readings) {
+    const a=row.curvature_P_over_N_x1e6;
+    assert.ok(a[0][0]>1e6 && a[3][1]<1e6);
+    assert.ok(row.least_rank_margin_x1e6.flat().every(x=>x>0));
+  }
+}
+{
+  verifyReceiverControls(json('receiver-controls'));
+  for(const damage of [
+    d=>d.sign.records[1].bounds.match=1,
+    d=>d.supply.bounds[0].ladder_upper_millionths=7000001,
+    d=>d.recoil.readings[0].least_rank_margin_x1e6[0][1]=0,
+    d=>d.pulse.fringe_wait--,
+  ]){
+    const r=json('receiver-controls');
+    damage(r);
+    assert.throws(()=>verifyReceiverControls(r));
+  }
+  console.log('Verified sign guesses, supply, timed recoil, reciprocal phase and four corruptions.');
+}

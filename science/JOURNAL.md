@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="single-sign"></a>
+
+## Can the listeners guess one hidden sign?
+
+12 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+On each successful release, 26 pairs share one electric reading each. A reference owner names a direction and withholds the sign until they guess. The detector is the same for every direction.
+
+At waits 150 and 1,024 the specified source predicts over 73.16% correct for every direction. Even the earlier count alone gives over 57.4% with the calibrated detector. The reference bias alone gives at most 53.13%. Recording the launch position brings the predicted score below 50.26% at 150. Only 0.07337% of preparations pass both checks.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/28cf213697ed9db67f91db2e2f61148580919755/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/electric_count/single/README.md)
+
+<a id="energy-reference"></a>
+
+## Can the meter power the split by itself?
+
+12 December 2026 · Reciprocal Seam · OW-13 · Simulated Level 1
+
+A two-level meter can balance average work with an outside drive. Make it the only power supply and conserve the full energy distribution. At the same split rate, 4.5126% of signalled trials, the score can reach at most 5.021078.
+
+For the 63 selected routes even a supply with up to 1.762 available above its floor limits the score to 6.975078. Both ceilings lie below seven. A stronger supply might still reproduce the score. The calculation assumes a fixed inventory, the same detector and no other energy source.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/28cf213697ed9db67f91db2e2f61148580919755/model/candidate_laws/reciprocal_seam/openwave/row_13/work_record/energy_reference/README.md)
+
+<a id="invariant-recoil"></a>
+
+## Which group moves farther after a kick?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Simulated Level 202
+
+On the monitored Level 202 ring, compare the response to opposite kicks. At 2³² actions of a separate hand, all nine positions move farther for the positive preparation. At 2³³ they move farther for neutral.
+
+At full exposure the immediate work for a small kick has about 3.70% greater curvature for the positive group. This comparison cancels a fixed energy offset per charge. Selecting slower responses reverses the order. These guide readings do not establish a free mass ordering.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/28cf213697ed9db67f91db2e2f61148580919755/model/candidate_laws/reciprocal_seam/openwave/row_14/invariant_recoil/README.md)
+
+<a id="pulse-scale"></a>
+
+## Can one visit calibrate the phase?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+Observers 52 and 56 exchange two charges for one record and then exchange them back. At 919 records, 1 and 3 compare the turn of their interference pattern with and without that visit. They subtract the offset at the first record. The reverse comparison supplies a price at record 918.
+
+The ratio gives a step per action of 0.018518518519 within 3.6 billionths under the stated tolerances. The comparison needs a visible signal and matched inputs. It keeps the one-quantum bound above 97.23% at release without using a bridge phase or assuming a known ground. The strength still shows no intrinsic onset.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/28cf213697ed9db67f91db2e2f61148580919755/model/candidate_laws/reciprocal_seam/openwave/row_23/pulse_scale/README.md)
+
 <a id="electric-count"></a>
 
 ## Can electric listeners count one travelling quantum?

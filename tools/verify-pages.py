@@ -190,7 +190,16 @@ with sync_playwright() as p:
             for value in ['97.2343%', '70.0678%', '2.0652%', '3.7007%', '0.5430%', '81.0673%', '0.01234568']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="electric-count.json"]').count() == 1
+            page.get_by_text('Can the listeners guess one hidden sign?', exact=True).click()
+            for value in ['73.759%', '57.410%', '50.216%']:
+                assert value in page.locator('#reading-body').inner_text(), value
             choose_reading('groups')
+            page.get_by_text('Can the work meter also power the split?', exact=True).click()
+            for value in ['6.975078', '5.021078']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Does the group with the larger recoil stay ahead?', exact=True).click()
+            for value in ['1.036993', '1.017699']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('What if the controller keeps a work record?', exact=True).click()
             assert '7.000006150' in page.locator('#split-result').inner_text()
             page.select_option('#split-record', 'sigma_at_most_02158_upper')
@@ -413,6 +422,9 @@ with sync_playwright() as p:
             assert '0.85754' in page.locator('#reading-body').text_content()
             page.click('[data-line="13"]')
             assert 'Absent' in page.locator('#reading-body .stats').inner_text()
+            page.get_by_text('Can a visitor calibrate the travelling signal?', exact=True).click()
+            for value in ['0.018518519', '0.012345679', '919']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Does the free beat set the response scale?', exact=True).click()
             for value in ['0.0085829', '0.0431979', '256 start positions']:
                 assert value in page.locator('#reading-body').inner_text()
