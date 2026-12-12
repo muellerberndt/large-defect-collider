@@ -1312,3 +1312,79 @@ function verifyReceiverControls(d) {
   }
   console.log('Verified sign guesses, supply, timed recoil, reciprocal phase and four corruptions.');
 }
+
+function verifyReleasedTests(t) {
+  const {station, array, delivery, ranks, radius}=t;
+  assert.equal(t.schema,'oph.released-tests.v1');
+  assert.equal(t.archived,false);
+  for (const [key,input] of Object.entries(t.inputs)) {
+    assert.ok(input.url.includes('/tree/'+t.revision+'/'));
+    assert.match(input.sha256,/^[0-9a-f]{64}$/);
+    assert.ok(t[key]);
+  }
+  assert.equal(station.manifest_sha256,json('receiver-controls').sign.manifest_sha256);
+  assert.equal(array.manifest_sha256,station.manifest_sha256);
+  assert.equal(delivery.manifest_sha256,station.manifest_sha256);
+  assert.equal(ranks.manifest_sha256,large);
+  assert.equal(radius.manifest_sha256,'c2a013ac6c3938ee4dbab0f85574ebc0a70fc56f27e40c41aec6dae0c574fae6');
+  assert.equal(radius.prior_scale_sha256,json('receiver-controls').inputs.pulse.sha256);
+  assert.deepEqual(station.source,[1,3]);
+  assert.deepEqual(station.receiver,[54,55]);
+  assert.equal(array.certificate.rank,26);
+  const keys=Object.keys(array.lower);
+  assert.equal(keys.length,21);
+  assert.equal(keys.filter(k=>station.bounds.ordinary[k][0]>0).length,11);
+  assert.equal(array.small_positive,11);
+  for (const k of keys) {
+    assert.ok(array.lower[k]>.00244);
+    for (const [name,bank] of Object.entries(station.bounds)) {
+      const [lo,hi]=bank[k];
+      assert.ok(lo<=hi && (name==='ordinary'||hi<0));
+    }
+  }
+  const scale=delivery.probability_and_score_scale;
+  assert.ok(delivery.conditional_score[0]>7.00793078*scale);
+  assert.ok(delivery.route_copy_score===0);
+  assert.ok(Number(delivery.external_basis_size)>1.68e80);
+  assert.ok(delivery.split_including_herald[1]<delivery.split_given_herald[0]);
+  for (const [rate,total] of [['split_given_herald','contribution_per_herald'],['split_including_herald','contribution_per_prepared']]) {
+    for(const i of [0,1])
+      assert.ok(Math.abs(delivery[rate][i]*delivery.conditional_score[i]/scale-delivery[total][i])<10);
+  }
+  for(const entry of ranks.readings) {
+    assert.deepEqual(entry.slide_counts,[888,1008,888]);
+    assert.equal(sum(entry.rank_counts),144);
+    for (const r of entry.launches) {
+      assert.ok(r.slide_floor_x1e8[2]>25990000 && r.ranks_floor_x1e8[2]>1680000);
+      if (entry.group==='N') {
+        assert.ok(r.shells_x1e8.every(([lo,hi],i)=>i<2?lo>0:hi<0));
+      } else if (r.preparation_duty_x2===2) {
+        const [,first,next]=r.prices;
+        assert.ok(first.ring_difference_x1e8[0]>0 && next.ring_difference_x1e8[1]<0);
+        assert.ok(first.whole_difference_x1e8[0]>0 && next.whole_difference_x1e8[0]>0);
+      }
+    }
+  }
+  assert.equal(radius.comparisons,1980);
+  for(const e of radius.examples){
+    const k=radius.radians_per_cut_per_record[Number(e.kind==='changed')];
+    assert.ok(Math.abs(Math.PI/(4*e.radius)-e.first_half_power_wave_number)<1e-8);
+    for(const [i,[one,two,opposite,w]] of e.rows.entries()) {
+      const phase=k*radius.times[i]*e.radius;
+      assert.ok(Math.abs(Math.cos(phase)**2-one)<1e-8);
+      assert.ok(Math.abs(Math.cos(phase*2)**2-two)<1e-8);
+      assert.equal(opposite,1);
+      assert.ok(Math.abs((e.kind==='marked'?1:2)*Math.abs(Math.sin(phase))-w)<1e-8);
+    }
+  }
+}
+{
+  verifyReleasedTests(json('released-tests'));
+  for(const damage of [r=>r.array.lower[150]=0,r=>r.delivery.split_given_herald[0]=10,
+    r=>r.ranks.readings[0].slide_counts[2]++,r=>r.radius.examples[0].rows[4][1]=1]){
+    const r=json('released-tests');
+    damage(r);
+    assert.throws(()=>verifyReleasedTests(r));
+  }
+  console.log('Verified joint reception, both delivery rates, released positions, spatial power and four corruptions.');
+}

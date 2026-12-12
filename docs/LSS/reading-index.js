@@ -1000,6 +1000,62 @@ function freeClock(row) {
     remoteLinks(row, 'free-scale'));
 }
 
+function releasedTestLinks(t, key, anchor) {
+  return '<div class="sources note"><a href="' + t.inputs[key].url +
+    '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
+    '">Journal</a> · <a download href="' + file('released-tests') +
+    '">Four release comparisons ↓</a></div>';
+}
+
+function jointBirth(t) {
+  const b=t.station.bounds, array=t.array;
+  const lower = x => (Math.floor(x * 1e6) / 1e6).toFixed(6);
+  return more('What stays linked to the opening pair?',
+    '<p>On fresh Level 1 copies, 1 and 3 let a pair form once. They compare a charge or an interference reading with outside electric readings. Keep every opening. A positive lower bound rules out separate preparations on these calibrated instruments.</p>' +
+    table(['Wait', 'Station and neighbours', 'Trials shuffled', '26 pairs'], Object.keys(array.lower).map(k=>
+      [fmt(+k), lower(b.ordinary[k][0]), lower(b.shuffled[k][0]), lower(array.lower[k])])) +
+    '<p>54–55 and its two adjoining faces pass ' + array.small_positive + ' of 21 tests. Shuffling one side preserves both sets of individual readings and loses the joint signal. Privately copying the charge also fails. Negative values are inconclusive.</p>' +
+    '<p>The wider array includes closer receivers and passes all 21. Each column has its own scale. The assumed absolute error is 10⁻⁶ per station input and 10⁻⁹ for the array, plus calibration allowances. Under the exact field and clock rules the array signal stays positive at every finite wait after opening. It can get arbitrarily weak. The charge stays at the source.</p>' +
+    releasedTestLinks(t,'array','joint-birth'));
+}
+
+function releasedGroups(t) {
+  const d=t.delivery, scale=d.probability_and_score_scale;
+  const P=t.ranks.readings.find(r=>r.group==='P');
+  const prices=P.launches.find(r=>r.preparation_duty_x2===2).prices;
+  const diff=pair=>((pair[0]+pair[1])/2e8).toFixed(6);
+  return more('Can a finite supply power the separation?',
+    '<p>Yes, on a controlled Level 1 split. A precisely tuned supply can conserve the combined energy on each transfer. The calculation bounds a finite approximation to the two scheduled operations. The detector is supplied separately.</p>' +
+    table(['Comparison', 'Result'],[
+      ['Selected score, lower bound',(Math.floor(d.conditional_score[0]/1000)/1e9).toFixed(9)],
+      ['Score with path copied',d.route_copy_score],
+      ['Splits per signalled start',(100*d.split_given_herald[0]/scale).toFixed(4)+'%'],
+      ['Splits per preparation',(100*d.split_including_herald[0]/scale).toFixed(5)+'%'],
+      ['Supply labels, approximately',Number(d.external_basis_size).toExponential(2)]]) +
+    '<p>Seven limits the score when the interfering routes have equal field work. Here the supply can take up a different amount on each route. Free stability remains open.</p>' +
+    releasedTestLinks(t,'delivery','finite-delivery')) +
+    more('What survives when the drive stops?',
+    '<p>Switch off the drive and the checks on position. All nine stay in place on the Level 202 ring. A terminal comparison can still read the kick. In each group ' + fmt(P.slide_counts.reduce((s,v)=>s+v,0)) +
+    ' out of 3,888 pairs of reports rule out independent fragments on the measured inventory. The neutral core stays positive and the outer shells stay negative.</p>' +
+    table(['Return in thirds', 'Open path', 'Ring', 'Ring and companion'],prices.map(p=>
+      [p.return_thirds,diff(p.open_path_difference_x1e8),diff(p.ring_difference_x1e8),diff(p.whole_difference_x1e8)])) +
+    '<p>These are positive minus neutral field prices for the full preparation setting. The order on the ring changes between −1 and −2. The whole price keeps the same order. The free rest masses remain unknown.</p>' +
+    releasedTestLinks(t,'ranks','released-ranks'));
+}
+
+function releasedRadius(t) {
+  const d=t.radius, i=d.times.indexOf(4);
+  return more('Can a probe read the width of a charge?',
+    '<p>Let two probes accumulate phase on Level 4. After four records, compare the power left in their interference signal with that from one sharp location. Change the distance between the two possible charge locations. Keep both probes fixed.</p>' +
+    table(['Radius in bonds', 'Preparation', 'Same signs', 'Opposite signs', 'With source phase'],
+      d.examples.filter(e=>e.kind!=='changed').map(e=>{
+        const [,sum,difference,w]=e.rows[i];
+        return [e.radius,e.kind==='marked'?'Location copied':'Released',(sum*100).toFixed(2)+'%',(difference*100).toFixed(2)+'%',w.toFixed(6)];
+      })) +
+    '<p>The probes alone leave a lottery over positions tied. Include the source phase and separate preparations can score at most one. The wider unmarked charge exceeds that limit. Its width comes from the preparation. The price per shared bond stays fixed.</p>' +
+    releasedTestLinks(t,'radius','released-radius'));
+}
+
 function controlLinks(d, key, anchor) {
   return '<div class="sources note"><a href="' + d.inputs[key].url + '">Derivation and records ↗</a> · ' +
     '<a href="journal.html#' + anchor + '">Journal</a> · <a download href="' +
@@ -1075,7 +1131,7 @@ function electricCount(data) {
     '<div class="sources note"><a href="' + data.source + '">Derivation and readings ↗</a> · <a href="journal.html#electric-count">Journal</a> · <a download href="' + file('electric-count') + '">Bounds and listener addresses ↓</a></div>');
 }
 
-function memory(data, remote, count, followup, [pair = '1-3', wait = '594']) {
+function memory(data, remote, count, followup, releasedTests, [pair = '1-3', wait = '594']) {
   const row = data.rows['04'];
   const calibration = row.ordinary_calibration;
   const arm = row.results.find((r) => r.owners.join('-') === pair);
@@ -1111,11 +1167,11 @@ function memory(data, remote, count, followup, [pair = '1-3', wait = '594']) {
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
     releaseLinks(row, 'released-memory') +
-    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup);
+    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests);
   for (const key of ['memory-pair', 'memory-wait']) on(key, () => {
     const choice = [el('memory-pair').value, el('memory-wait').value];
     route('memory', ...choice);
-    memory(data, remote, count, followup, choice);
+    memory(data, remote, count, followup, releasedTests, choice);
     focus(key);
   });
 }
@@ -1181,7 +1237,7 @@ function priceSpectrum(row) {
     '">All 26 lines and final prices ↓</a></div>');
 }
 
-function modes(data, changed, support, release, remote, prices, followup, [id]) {
+function modes(data, changed, support, release, remote, prices, followup, releasedTests, [id]) {
   const m = id == null ? data.modes[0] : data.modes.find((x) => String(x.id) === id);
   if (!m) return noMatch('modes');
   const taps = Object.keys(data.listeners).filter((k) => m[k]);
@@ -1250,7 +1306,7 @@ function modes(data, changed, support, release, remote, prices, followup, [id]) 
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     twoCut(release.rows['23']) +
     freeClock(remote.rows['23']) +
-    priceSpectrum(prices) + visitorTurn(followup) +
+    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -1277,7 +1333,7 @@ function modes(data, changed, support, release, remote, prices, followup, [id]) 
     sources('free_modes', 'modes', 'changed', 'supports');
   const change = (v, what) => {
     route('modes', v);
-    modes(data, changed, support, release, remote, prices, followup, [v]);
+    modes(data, changed, support, release, remote, prices, followup, releasedTests, [v]);
     focus(what);
   };
   on('mode-id', (v) => change(v, 'mode-id'));
@@ -1370,7 +1426,7 @@ function showGroupControls(extra) {
   }
 }
 
-function groups(d, selected, release, remote, extra, followup, [layout = 'I', tag = 'N', how = 'unsharp']) {
+function groups(d, selected, release, remote, extra, followup, releasedTests, [layout = 'I', tag = 'N', how = 'unsharp']) {
   if (!['I','II'].includes(layout) || !['P','N'].includes(tag)) return noMatch('groups');
   const i = layout === 'II' ? 1 : 0;
   const row = d.layouts[i], record = row[tag], split = record.separation;
@@ -1413,7 +1469,7 @@ function groups(d, selected, release, remote, extra, followup, [layout = 'I', ta
     lateChoice(release.rows['13']) +
     deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
-    groupControls(extra) + supplyAndRecoil(followup) +
+    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +
@@ -1423,7 +1479,7 @@ function groups(d, selected, release, remote, extra, followup, [layout = 'I', ta
   for (const key of ['group-layout', 'group-probe', 'group-rule']) on(key, () => {
     const choice = ['group-layout', 'group-probe', 'group-rule'].map((id) => el(id).value);
     route('groups', ...choice);
-    groups(d, selected, release, remote, extra, followup, choice);
+    groups(d, selected, release, remote, extra, followup, releasedTests, choice);
     focus(key);
   });
 }
@@ -2130,11 +2186,11 @@ async function show() {
     flight: [flight, 'rest', 'pairs', 'signal', 'quantum'],
     pulse: [pulses, 'observer-material'],
     pairs: [pairs, 'spectrum', 'pairs', 'pair-counts', 'dossiers', 'footprint-links'],
-    modes: [modes, 'modes', 'changed', 'supports', 'release-comparisons', 'remote-readings', 'price-spectrum', 'receiver-controls'],
+    modes: [modes, 'modes', 'changed', 'supports', 'release-comparisons', 'remote-readings', 'price-spectrum', 'receiver-controls', 'released-tests'],
     pattern: [pattern, 'shapes'],
     motion: [motion, 'motion'],
-    memory: [memory, 'release-comparisons', 'remote-readings', 'electric-count', 'receiver-controls'],
-    groups: [groups, 'three-groups', 'selected-split', 'release-comparisons', 'remote-readings', 'group-controls', 'receiver-controls'],
+    memory: [memory, 'release-comparisons', 'remote-readings', 'electric-count', 'receiver-controls', 'released-tests'],
+    groups: [groups, 'three-groups', 'selected-split', 'release-comparisons', 'remote-readings', 'group-controls', 'receiver-controls', 'released-tests'],
     witness: [witness, 'quiet-witness', 'transfer-assumptions'],
   }[key] || [(d, a) => records(d, key, a), 'information'];
   try {

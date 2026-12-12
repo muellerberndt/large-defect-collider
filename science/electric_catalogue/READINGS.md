@@ -19,6 +19,16 @@ These are fresh calculations on the stated preparations. The [download](../../do
 
 From this checkout run `python3 -B tools/build-release-comparisons.py --verify` with the adjacent research checkout. The builder replays the counts, prices and controls from the pinned revision. Run `node tools/verify-reading-index.mjs` to check the shipped comparisons alone. Each study supplies its full source replay through the link in its catalogue entry.
 
+## After release
+
+These [four follow-ups](../../docs/LSS/data/observer-readings/released-tests.json) use fresh copies of the named preparations. The download identifies each input by repository, revision and SHA-256. The archived geometry and the calculated controls have different roles. None of these comparisons adds a candidate identification or a credited design to the ranking.
+
+* **Phase memory** shows [one ordinary opening](https://ldc.floatingpragma.ai/journal.html#joint-birth) with no extra filter. The inverse at 1–3 compares both alternatives coherently. The electric station at 54–55 and the two adjoining faces resolve 11 of 21 waits. The full array includes closer listeners and resolves all 21. Shuffle trials on one side. The separate readings stay the same and the joint test fails. A stationary charge emitting radiation can pass.
+* **Three groups** compares [a finite supply](https://ldc.floatingpragma.ai/journal.html#finite-delivery) with the smaller two-level meter. Use the rate per preparation when comparing different triggers. The controller is an existence construction, with truncated transfers and exact conservation. In a separate [ring comparison](https://ldc.floatingpragma.ai/journal.html#released-ranks), two terminal permutations can reveal a joint phase despite zero displacement. Count the companion connection before comparing whole prices.
+* **Frequency lines** includes a [spatial comparison](https://ldc.floatingpragma.ai/journal.html#released-radius). At four records, change the prepared charge radius on Level 4. The two probes alone cannot separate a lottery of positions from a coherent opening. Include the source phase. The cost per shared cut stays fixed.
+
+Run `python3 -B tools/build-released-tests.py --verify` to check the four studies against the research revision. The index test changes a reception bound, the selection rate, the retained support and the apparent power to test rejection. The browser check opens each comparison.
+
 ## Choosing the measurement and its control
 
 The [four follow-up comparisons](../../docs/LSS/data/observer-readings/receiver-controls.json) use fresh simulated copies. The download includes source links and digests. Keep the stated selection and measurement together.

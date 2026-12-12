@@ -1,5 +1,7 @@
 # LDC feature and evidence guide
 
+[After release](science/electric_catalogue/READINGS.md#after-release) gives the source and controls for four additional comparisons under Phase memory, Three groups and Frequency lines. The combined download contains simulated tests and a finite supply construction. Run `python3 -B tools/build-released-tests.py --verify`, `node tools/verify-reading-index.mjs` and `python3 -B tools/verify-pages.py --offline --only catalogue.html` to check the records and their display.
+
 [Counting the travelling signal](science/electric_catalogue/READINGS.md#counting-the-travelling-signal) connects the four-wait electric count, the work register, the moving ring and the timing control with their downloadable records, replay commands and tests.
 
 [Distant reception and references](science/electric_catalogue/READINGS.md#distant-reception-and-the-role-of-the-reference) compares the signal at 52–56, a delivered split, the work around the same nine and an undriven bridge clock. Each panel has a compact [record with controls](docs/LSS/data/observer-readings/remote-readings.json) and a replay link.

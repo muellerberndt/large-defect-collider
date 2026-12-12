@@ -193,6 +193,10 @@ with sync_playwright() as p:
             page.get_by_text('Can the listeners guess one hidden sign?', exact=True).click()
             for value in ['73.759%', '57.410%', '50.216%']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('What stays linked to the opening pair?', exact=True).click()
+            for value in ['0.002440', '0.005842', '11 of 21']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="released-tests.json"]').count() >= 1
             choose_reading('groups')
             page.get_by_text('Can the work meter also power the split?', exact=True).click()
             for value in ['6.975078', '5.021078']:
@@ -200,6 +204,14 @@ with sync_playwright() as p:
             page.get_by_text('Does the group with the larger recoil stay ahead?', exact=True).click()
             for value in ['1.036993', '1.017699']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can a finite supply power the separation?', exact=True).click()
+            for value in ['7.007930781', '0.04178%', '1.68e+80']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="released-tests.json"]').count() >= 1
+            page.get_by_text('What survives when the drive stops?', exact=True).click()
+            for value in ['2,784', '0.019048', '-0.147618']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="released-tests.json"]').count() >= 1
             page.get_by_text('What if the controller keeps a work record?', exact=True).click()
             assert '7.000006150' in page.locator('#split-result').inner_text()
             page.select_option('#split-record', 'sigma_at_most_02158_upper')
@@ -425,6 +437,10 @@ with sync_playwright() as p:
             page.get_by_text('Can a visitor calibrate the travelling signal?', exact=True).click()
             for value in ['0.018518519', '0.012345679', '919']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can a probe read the width of a charge?', exact=True).click()
+            for value in ['61.76%', '5.53%', '1.236740', '0.618370']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="released-tests.json"]').count() >= 1
             page.get_by_text('Does the free beat set the response scale?', exact=True).click()
             for value in ['0.0085829', '0.0431979', '256 start positions']:
                 assert value in page.locator('#reading-body').inner_text()
