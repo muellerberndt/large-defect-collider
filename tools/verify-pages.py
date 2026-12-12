@@ -247,6 +247,20 @@ with sync_playwright() as p:
                 page.get_by_text('Download the three readings and controls').click()
             assert json.loads(event.value.path().read_text()) == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-return.json').read_text())
+            page.get_by_text('Can splitting early or late cancel the electric cost?', exact=True).click()
+            comparison = page.locator('details').filter(has_text='Download both orders').last
+            with page.expect_download() as event:
+                page.get_by_text('Download both orders').click()
+            orders = json.loads(event.value.path().read_text())
+            assert orders == json.loads((docs / 'LSS/data/observer-readings/charged-supplier.json').read_text())
+            assert orders['lead'] == delivery['lead']
+            rows = comparison.get_by_role('row').all_inner_texts()[1:]
+            assert len(rows) == 4
+            for case, two in zip(orders['cases'][2:], (rows[:2], rows[2:]), strict=True):
+                for word, cells in zip(('early','late'), two, strict=True):
+                    taps = ', '.join(case[word]['taps']).replace('1/3', '⅓').replace('-', '−')
+                    assert taps in cells
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.get_by_text('Where did the four readings come from?', exact=True).click()
             assert '1553752998' in page.locator('#reading-body').inner_text()
             page.get_by_text('All 11 checks').click()

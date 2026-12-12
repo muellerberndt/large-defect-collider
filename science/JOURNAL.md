@@ -84,6 +84,18 @@ Comparing three selected start times and an idle route rules out a device that m
 
 [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/experiments/same_load_signal/receiver/README.md)
 
+<a id="charged-supplier"></a>
+
+## Can the receiver cancel the electric cost of delivery?
+
+12 December 2026 · Reciprocal Seam · OW-02 · Level 202
+
+On replicas of footprint 79044661257994, split the source double before delivery to 1553752667 or after the return to 1553752664. Keep both collar outcomes. Conditional on 1553752688 ending neutral, the receiver holds a negative single or a double. The four listener pairs agree, as do all 58 electric and eight magnetic changes. After one update the residual on the two touched links is (⅓, −⅔) in thirds of e. With the opposite partner sign the two orders give (7/3, ⅓) and (10/3, −⅔). With immediate return the field cannot distinguish the orders even on this control.
+
+A local probe on separate copies resolves the two deliveries. The order comparison cancels the shared electric cost. A total work measurement needs the receiver empty with the same neutral partner and the source accounted for. On the separate radius-3,000 weight the supplied donor and bank settings (2, 1) and (3, 2) give exactly the same five rungs. Changing just the donor to (3, 1) moves the first forward result from rung 4 to 6. No native source energy is acquired.
+
+[Readings](../docs/LSS/data/observer-readings/charged-supplier.json) · [Proof, calibration and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e979633e8e45693142c69d03e8e028678a0c3ac4/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/SUPPLIER.md). Release `20261203-electric-seams-v1`, radius 7,904 manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`, radius 3,000 control `4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47`.
+
 <a id="charged-three-pushes"></a>
 
 ## Does the same negative single recoil like a free charge?

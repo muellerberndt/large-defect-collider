@@ -174,6 +174,7 @@
   "observer-readings/charge-return.json": "5eee05cad84857005b22bed7ba800ce0ed0dd86684755f7355b03b056045a99f",
   "observer-readings/charged-crosscheck.json": "eff96028f1359a70238a3b8edc05012b4a000e5cbd46da405a983da1cee3015a",
   "observer-readings/charged-route.json": "afed3ccb4388221ee2297415a16efc51ed281226c7a4e32770984f75eb3f24eb",
+  "observer-readings/charged-supplier.json": "8eb608970003b10b545c3a53aa3fdf0a4059ac1a283bf253e68fb5349ff2a974",
   "observer-readings/dossiers.json": "e7ce36fa3bb2552e55bc8e930f3b1b76a2a3e3dfc852541b8354392b10ed8e6c",
   "observer-readings/flat.json": "32ba3c5aa3663f95bad99face1e27822cb0d98e15d1d017fd151c9a626d1d782",
   "observer-readings/footprint-links.json": "c354724a5ed20067e154d991b5177c7294b469d1671de2aa3f98c511d99198ac",

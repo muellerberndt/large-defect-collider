@@ -29,6 +29,10 @@ The [archive check](../../tools/verify-reading-archive.py) uses the default My P
 
 The [quiet-meter check](../../tools/verify-quiet-meters.py) uses a sibling research checkout, `--research /path/to/reverse-engineering-reality` or `--online` for the pinned compressed patches. It independently computes 485 first-wait and four second-wait readings and the strict error limits. The 471 resolved mentions cover 463 distinct contacts. The other 18 contacts form nine ambiguous pairs after both waits. The browser test rejects stale selections and a valid JSON file with altered bytes. The online and browser checks also run in continuous integration.
 
+## Split early or late
+
+On the [charged lepton page](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons), open **Can splitting early or late cancel the electric cost?** The [four cases](../../docs/LSS/data/observer-readings/charged-supplier.json) use stock codes 0, 4, 5 and 6 for empty, neutral single, negative single and double. The held sites are A, H, B and C in that order. A split ends the spare probe, so a null probe differs from a zero reading. The three equality flags compare field changes at launch, before return and after both operations finish. Unacquired clock words have no timing meaning. The work controls use a separate camera. [Independent check and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e979633e8e45693142c69d03e8e028678a0c3ac4/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/SUPPLIER.md)
+
 ## Charged delivery
 
 Open the [negative source and delivery](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons). Select one of six preparations. The URL retains the selection. **Download candidate record** includes the selected key and the [six calculations](../../docs/LSS/data/observer-readings/charged-route.json) under `calculatedDelivery`. The field comparison and the local probes use separate copies. The scored source and delivery records stay in `evidence`.

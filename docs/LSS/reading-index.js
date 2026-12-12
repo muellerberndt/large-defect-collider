@@ -1268,6 +1268,17 @@ function chargedRoute(data, checks, key) {
       '<p>The first signal keeps spreading after the charge returns. Averaging the two ways the whole charge can go gives exactly the half-charge result. Keep each trial separate to tell them apart. An intact double taking the same trip as the charged single gives the same three readings.</p>' +
       '<p><a href="journal.html#charge-return">See the calibration</a> · <a download href="' +
         file('charge-return') + '">Download the three readings and controls ↓</a></p>') +
+    more('Can splitting early or late cancel the electric cost?',
+      '<p>On fresh copies, send the charge from ' + owner(1553752664) + ' to ' + owner(1553752667) +
+      ' and back. Split the double before sending it or after its return. After one field update the four listener pairs read the following changes in thirds of e. Each row compares a separate replay.</p>' +
+      table(['Final partner', 'Split', 'At the receiver', 'Four changes'], [
+        ['Neutral', 'Early', 'Negative single', '0, ⅓, 0, −⅓'],
+        ['Neutral', 'Late', 'Double', '0, ⅓, 0, −⅓'],
+        ['Negative', 'Early', 'Neutral single', '⅓, −⅓, 0, 0'],
+        ['Negative', 'Late', 'Double', '0, ⅓, 0, −⅓'],
+      ]) +
+      '<p>The first two deliveries differ locally, yet all measured field changes agree. This cancels the electric cost. The scale needs the total work against an empty receiver with the same neutral partner. <a href="journal.html#charged-supplier">Test the scale</a> · <a download href="' +
+      file('charged-supplier') + '">Download both orders ↓</a></p>') +
     more('Where did the four readings come from?',
       table(['Pair', 'Observer · slot · port', 'Peer · slot · port', 'Face corners'],
         data.listeners.map((p, i) => [i + 1, endpoint(p.first), endpoint(p.peer), p.corners.join(' / ')])) +
