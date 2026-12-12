@@ -410,6 +410,18 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="same-frequencies"></a>
+
+## Do two waves with the same frequencies carry the same signal?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+A charge sent around a circuit before the first free update could only repeat or reverse the original pattern at the same strength and with the same frequency weights. Combining routes coherently across 103 loops produced a second, orthogonal one-quantum pattern with the same weight at every frequency.
+
+The simulated receivers counted 379,475 coincidences for the new preparation and zero for the original across 102 settings. The new source visits receiver sites before release. Two waves can share a frequency distribution and differ in where they travel. This test leaves polarization at a common momentum open.
+
+[Receiver comparisons and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/884e5eba49209bba0e9cd6b34a7cb80782ec4b1d/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/SOURCE.md)
+
 <a id="receiver-coverage"></a>
 
 ## Would the receivers notice a different wave?
