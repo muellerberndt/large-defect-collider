@@ -262,6 +262,18 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="delay-pair"></a>
+
+## Can this camera carry a second polarization with exactly the same timing?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+Six stations compared the electric signal returning to the sending loop at 31 delays. Their weighted score was 0.111327. If the camera carried two independent versions of that pulse with identical timing and no mixing, each could score at most 0.107231.
+
+A test with two copies of the camera passed. Within one camera, a different signal matched the score but mixed with the first. The test rules out an unmixed pair for this packet on the 188 open loops. A camera that selects one polarization or mixes the two could give these readings even for light.
+
+[Receiver comparisons and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/a3c3ade0b3ffe5c80a20465f22db23fe088707a6/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/DELAY_PAIR.md)
+
 <a id="matched-count"></a>
 
 ## Can the receivers count one quantum without assuming which wave arrived?
