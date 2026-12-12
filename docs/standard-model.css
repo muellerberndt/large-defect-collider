@@ -1,3 +1,33 @@
+#relay-reader {
+  max-width: 80ch;
+  min-width: 0;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: #0b130e;
+}
+#relay-reader legend { color: var(--green); padding: 0 .45rem; }
+#relay-reader select { max-width: 100%; }
+#relay-reader strong, #relay-reader output { color: var(--bright); font: .94rem/1.6 var(--mono); }
+.relay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; }
+.relay-scale {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  align-items: center;
+  gap: .5rem;
+  margin: .9rem .3rem .9rem 0;
+  color: var(--soft);
+  font: .8rem var(--mono);
+}
+.relay-scale[hidden] { display: none; }
+.relay-scale div {
+  position: relative;
+  height: 1rem;
+  border-inline: 2px solid currentColor;
+  background: linear-gradient(var(--line),var(--line)) center / 100% 2px no-repeat;
+}
+.relay-scale i { position: absolute; top: 0; height: 100%; border-left: 3px solid var(--green); transform: translateX(-50%); }
+@media (max-width: 36rem) { .relay-scale { grid-template-columns: 1fr; } }
 .candidate-intro {
   max-width: 73ch;
   color: #bfcfc3;

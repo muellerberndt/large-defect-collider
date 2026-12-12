@@ -400,10 +400,10 @@
       "title": "Standard Model candidate register",
       "kind": "Reported candidate evidence",
       "summary": "The table records experimental leads and links their preparations, controls and reproducible comparisons.",
-      "what": "At radius 7,904 the negative charged-lepton, neutral weak, anti-down charge and photon-compatible field leads each score 2/5 under the published rubric. Up-, down- and anti-up-type regional charges score 1/5. The other named elementary leads score 0/5, with baryon comparisons unscored. On fresh copies on the complete 80-owner sphere, signed exchanges identify three two-colour pairs and their charge cuts. Separated neutral singlets attain the minimum allowed electric work on both tested backgrounds. A prepared colour pair and its occupied weak centre give one six-dimensional internal response. The measured turns span 36 independent operations. Two unmixed triplets permit at most 18. Twelve longer sequences agree with the reconstruction. Identical copies give the same readings, leaving the three flavours in each charge class tied.",
+      "what": "At radius 7,904 the negative charged-lepton, neutral weak, anti-down charge and photon-compatible field leads each score 2/5 under the published rubric. Up-, down- and anti-up-type regional charges score 1/5. The other named elementary leads score 0/5, with baryon comparisons unscored. On fresh copies on the complete 80-owner sphere, signed exchanges identify three two-colour pairs and their charge cuts. Separated neutral singlets attain the minimum allowed electric work on both tested backgrounds. A prepared colour pair and its occupied weak centre give one six-dimensional internal response. The measured turns span 36 independent operations. Two unmixed triplets permit at most 18. Twelve longer sequences agree with the reconstruction. Identical copies give the same readings, leaving the three flavours in each charge class tied. Seven weak positions on a fresh Level 202 preparation give three energies with two directions each. The middle lies halfway between the others. The laboratory fraction is 5.92%. On a separate recoil track all three tags require equal work at each impulse.",
       "scope": "The points count five covered questions and have no probability interpretation. At this revision no candidate earns the spin/field-representation point or the species-discrimination point. Particle names remain candidate assignments.",
       "instructions": "Open a family row, keep the selected run and read the closest alternatives and required next comparison. The table and family descriptions are reported evidence; their linked player experiments perform fresh replays.",
-      "verification": "The headless page checks exercise candidate navigation. The regional charges and breakup comparisons have a separate independent reproduction in the linked experiment. The common detector has an independent six-input reconstruction, a check of the comparison matrix and twelve longer predictions.",
+      "verification": "The headless page checks exercise candidate navigation. The regional charges and breakup comparisons have a separate independent reproduction in the linked experiment. The common detector has an independent six-input reconstruction, a check of the comparison matrix and twelve longer predictions. The seven-position verifier reconstructs six directions, the three work settings and 60 return probabilities from the relay receipt.",
       "links": [
         {
           "label": "Open the candidate register",
@@ -475,6 +475,16 @@
           "label": "Joint colour and weak comparison",
           "kind": "reported-page",
           "url": "https://ldc.floatingpragma.ai/journal.html#one-colour-and-weak-response"
+        },
+        {
+          "label": "Three charged lines and their spacing",
+          "kind": "reported-page",
+          "url": "https://ldc.floatingpragma.ai/particles-leptons.html#charged-relay"
+        },
+        {
+          "label": "Source, charged cuts and energy proof",
+          "kind": "guide",
+          "url": "https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/particles/standard_model/charged_lepton_comparison/independent_energy/SEVEN.md"
         }
       ]
     },

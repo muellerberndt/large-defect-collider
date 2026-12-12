@@ -76,6 +76,7 @@ for(const [label,script] of [
   ['player register and the journal replay','verify-player-register'],
   ['weighing player, station counts and guided controls','verify-weighing-player'],
   ['particle table against its ranking data','verify-particle-table'],
+  ['three charged lines against the relay receipt and return controls','verify-lepton-relay'],
   ['shipped data files against their receipts','data-receipts'],
   ['caveats on the pages, tools and documents that carry them','verify-caveats'],
   ['work meter and its controls','verify-work-meter'],

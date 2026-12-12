@@ -328,7 +328,7 @@
       "standing": "Measured weak-branch candidate",
       "choice": "Lower weak component at a booked third receiver",
       "reason": "The booked receiver and held partner record opposite weak signs on the terminal copy. Across five lower-stock preparations, the historical receiver sign agrees with the separately read sharp charge assignment in two. On separate, balanced radius-7,904 releases, enclosing observers read one negative unit at one endpoint and zero at the other. Halving the booked current gives two sharp half-unit readings on the same detectors. At 37 births on the radius-7,904 camera, both possible charged singles stayed localized under ordinary free service. A halfway exchange spread 39 of the 74 sharp preparations across several possible addresses when the balancing charges lay outside the exchange paths.",
-      "discriminator": "Three separated leaf pairs pass the predicted two-copy phase. Moving the same negative stock clears its old bridge energy. The common-cut control identifies the electrical contribution. The six-receiver flight tests the same charged stock at two gains. An independent separated-pair weighing on this localized candidate would test the 511 keV anchor. On a radius-7,904 replica, exchanging two charged lower stocks through a junction that restores the electric field gives +1. All 8,192 simulated X readings use the bright port. An intrinsic fermionic exchange sign and a mass or flavour response on the same carrier would distinguish the charged-lepton assignments.",
+      "discriminator": "On a separate seven-position preparation the middle energy lies halfway between the others. The laboratory muon lies at 5.92%. Eleven apparent decay assignments permit a spectator explanation. Three separated leaf pairs pass the predicted two-copy phase. Moving the same negative stock clears its old bridge energy. The common-cut control identifies the electrical contribution. The six-receiver flight tests the same charged stock at two gains. An independent separated-pair weighing on this localized candidate would test the 511 keV anchor. On a radius-7,904 replica, exchanging two charged lower stocks through a junction that restores the electric field gives +1. All 8,192 simulated X readings use the bright port. An intrinsic fermionic exchange sign and a mass or flavour response on the same carrier would distinguish the charged-lepton assignments.",
       "comparison": "lower",
       "receipts": [
         {
@@ -384,6 +384,18 @@
           "label": "Small exchanges and the three stationary work readings",
           "href": "particles-leptons.html#charged-energy-minima",
           "run": "level202-r7904"
+        },
+        {
+          "label": "Work, spacing and return probabilities",
+          "href": "particles-leptons.html#charged-relay"
+        },
+        {
+          "label": "Recoil and clock controls",
+          "href": "journal.html#charged-recoil-and-clock"
+        },
+        {
+          "label": "Follow the charged tag through two conversions",
+          "href": "journal.html#charged-history-and-decay"
         }
       ],
       "targets": [
@@ -426,7 +438,7 @@
       "standing": "Measured weak-branch candidate",
       "choice": "Upper weak component at a booked third receiver",
       "reason": "A booked third observer records an upper weak outcome on the terminal copy. Across nine upper-stock preparations, the historical receiver sign agrees with the separately read sharp assignment in five. Across each selected cut, the calibrated idle Z comparison gives opposite signs at the receiver and held partner. The same electric records also occur on lower-Z bookings. On coherent replicas of the upper- and lower-Z catalogue deliveries from all three cuts, the joint phase readout survives the free wait when the receiver includes the distinguishing field registers.",
-      "discriminator": "Identify helicity and flavour on the delivered neutral stock. A neutral scalar and the neutrino or antineutrino flavours can share the observed upper weak and joint phase readings.",
+      "discriminator": "Identify helicity and flavour on the delivered neutral stock. A neutral scalar and the neutrino or antineutrino flavours can share the observed upper weak and joint phase readings. On the seven-position test the neutral partners keep the charged spacings. A common shift cannot generate transitions between these lines.",
       "comparison": "upper",
       "receipts": [
         {
@@ -441,6 +453,10 @@
         {
           "label": "Catalogue phase preparations, waits and unread-location controls",
           "href": "https://github.com/FloatingPragma/observer-patch-holography/blob/58938d213ebdfa533d3df4dcd6ec959c0272ae9f/model/candidate_laws/reciprocal_seam/openwave/row_04/PERSISTENCE.md"
+        },
+        {
+          "label": "Equal spacing on a fixed charged and neutral comparison",
+          "href": "particles-leptons.html#charged-relay"
         }
       ],
       "targets": [
@@ -945,7 +961,7 @@
   },
   "scientific_mapping": {
     "schema": "oph.reciprocal-seam.standard-model-candidate-map.v1",
-    "sha256": "f970c5257eeb1671dec6d8ae2f6faad863711b2426d060d0f3eec4afc2cdccb1",
+    "sha256": "60f5ce1955e27fc10b3023ff7d33f526bc4274aa8682cea3b4bb59ab2edcecb5",
     "href": "LSS/data/excitations/standard-model-map.json"
   }
 }

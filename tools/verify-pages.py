@@ -84,6 +84,26 @@ with sync_playwright() as p:
         page.wait_for_timeout(2500)
         if not page.title(): problems.append("no title")
         if not page.evaluate("!!document.querySelector('h1')"): problems.append("no heading")
+        if path.name == "particles-leptons.html":
+            panel = page.locator("#relay-reader")
+            panel.wait_for(state="visible")
+            lines = panel.locator("[data-lines]")
+            returns = panel.locator("[data-returns]")
+            assert "00 = 91/9" in lines.inner_text() and "11 = 73/9" in lines.inner_text()
+            assert "50.0%" in panel.locator("[data-gap]").inner_text()
+            assert "5.918764–5.919364%" in panel.locator("[data-laboratory]").inner_text()
+            assert returns.inner_text() == "00 and 11 give 25.0%. 01 and 11 give 62.5%."
+            panel.locator("[data-action]").select_option("2")
+            assert returns.inner_text() == "00 and 11 give 100.0%. 01 and 11 give 25.0%."
+            panel.locator("[data-copy]").check()
+            assert returns.inner_text().count("62.5%") == 2
+            panel.locator("[data-copy]").uncheck()
+            panel.locator("[data-setting]").select_option("all")
+            assert not panel.locator("[data-rule]").is_visible()
+            assert returns.inner_text().count("100.0%") == 2
+            panel.locator("[data-setting]").select_option("two")
+            assert panel.locator("[data-rule]").is_visible()
+            assert "00 = 37/9" in lines.inner_text() and "11 = 55/9" in lines.inner_text()
         if path.name == "journal.html":
             def export_journal():
                 button = page.locator("#journal-download")
