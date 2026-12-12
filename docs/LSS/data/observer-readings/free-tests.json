@@ -1,198 +1,5776 @@
 {
   "schema": "oph.free-tests.v1",
   "archived": false,
-  "revision": "7231917612802ebb9221a445acf41850f1708f50",
+  "revision": "a07abbb66aa328312ca15a5554ca4a7b1ef07eb2",
   "inputs": {
+    "localCopies": {
+      "sha256": "d8a690bf012f555dc2d793f616f591a601c22262406ed9573ccd6cb469d70e21",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/local_copies"
+    },
+    "sharpFloor": {
+      "sha256": "ded7c63e588cb45bec6a7ad61d02503535c4921bd0f00074f652256b7d86fb0a",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor"
+    },
+    "sharpSource": {
+      "sha256": "325a3a8b10e85ad1f6aa0f7d480f93ee118d9f5197ba03c2beaf498da896af6e",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor/source"
+    },
+    "sharpPositive": {
+      "sha256": "4ce386b0b4ad670f2262eb86972feb547cef823b1311eb5cb943943fa61e0021",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor/positive"
+    },
+    "opposite": {
+      "sha256": "b7a1c54d75398090076b322db7a3e40778475c5c03e3f9348bc1b8610a546578",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_14/opposite_work"
+    },
+    "chargeProbe": {
+      "sha256": "084eca34604f95ebe80101e40b8769ee8c66c386e85fbc267f4b039524315a50",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_probe"
+    },
     "selection": {
       "sha256": "e78f2562f817c8508e14e8044fe180ac137e310732cc6d4e73eab5d3e254f983",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_04/selection_free"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/selection_free"
     },
     "shared": {
       "sha256": "e610e73a6275b5afd0bbe1f8666a544c71580c89b50e7f0afc9e43fdb7faae43",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/shared_phase"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/shared_phase"
     },
     "paired": {
       "sha256": "e7309f1bf68ff5e0ef73fc770302fc0e6de39775e5886308932d4b01fba77613",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_14/paired_mass"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_14/paired_mass"
     },
     "responseFree": {
       "sha256": "7dbbb91c07527ae08b75f09b5f566adda8174cb1269a03d8f0058dceab55ca7a",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_23/free_response"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/free_response"
     },
     "passive": {
       "sha256": "9baea3ef88ebaa9c56268abc495785595e25b21905899dbcd8a2576122a25703",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_04/passive_origin"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/passive_origin"
     },
     "interaction": {
       "sha256": "ecd3c5a214002785b578aa8fcdf05b4761ac4f51af20f0253cb1dee715fa9347",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
     },
     "basis": {
       "sha256": "d9871adfc8716363346b199231a2a0d7db66652c6114a318ad975bbd6b5379fb",
       "file": "basis.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
     },
     "flavours": {
       "sha256": "7cc2f68f16eda0f06a3270535ff1b6b4e17e371cfd8d91d62e85be46bf63fdbc",
       "file": "flavours.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
     },
     "clockOrigin": {
       "sha256": "fb4336e81df7f4acc55b36e81d762a793c5305b9b9cb20cd553999c185794b59",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_14/common_origin"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_14/common_origin"
     },
     "chargeOrigin": {
       "sha256": "201a691772f91b1a7b78251d749eb766a660ce8bd594c5c44554972890d4a22a",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_origin"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_origin"
     },
     "blind": {
       "sha256": "696dedb304994a722ce1596a18656debea55285f2f6b89cf42b913ea4e0bfd68",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_04/blind_origin"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/blind_origin"
     },
     "drive": {
       "sha256": "6a1f9ad301ed7441802489a885012b197c5fb647d4bc480dfe17dafaf08e4cb8",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/bounded_drive"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/bounded_drive"
     },
     "standard": {
       "sha256": "9c7d85d321632bce2199bbe1597e6eeef30f00ecc60db1ad3cde0f283b897f32",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_14/release_standard"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_14/release_standard"
     },
     "charged": {
       "sha256": "90c1d0fb9e79cff32aa4418dd44e18f68c8c6cb6bb7e66a7080263651451d321",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_23/charged_standard"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/charged_standard"
     },
     "resolve": {
       "sha256": "11421821261d58b4b150ca1465ba2442f362485a7ba44c0dddaeac0f80e40a35",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_04/source_resolve"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/source_resolve"
     },
     "motion": {
       "sha256": "6d78379530a75bfe5a0147181ca7d3d83c4b7f93c14d90676e7099ce235d308d",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/common_motion"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/common_motion"
     },
     "mixed": {
       "sha256": "793b68d3f949c3423623419c4527ac83e8a2d638c302604d9d9ab4cd918ba374",
       "file": "mixed.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/common_motion"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/common_motion"
     },
     "joint": {
       "sha256": "61fc4836d36fe423245c1339fcd0165136af9b98f2f578aea1079cab2b5a9e91",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_14/common_response"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_14/common_response"
     },
     "scale": {
       "sha256": "cd9658c9f2f12287b0f012cb3555987b8320d0f5faf89b2d969a10b87790d15d",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_23/scale_response"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/scale_response"
     },
     "local": {
       "sha256": "c0649a0ffd9e4dc7492904460513e7a8867a8145fc42d7bc9db9def2304f724b",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_04/local_flight"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/local_flight"
     },
     "intact": {
       "sha256": "0fe4aaeeccd33e40bf777bfc35c95eadc39278a1992d01605dba8b7a79dc6617",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/intact_release"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/intact_release"
     },
     "recoil": {
       "sha256": "194246a0efa280ad76f0cda0c743318702cb4182e127fdf85d7d7516b3dbe1f4",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_14/recoil_reference"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_14/recoil_reference"
     },
     "edge": {
       "sha256": "765b5b8abfe675d44495725fd98f1a78fd2a0e8e1ac7825a819896052b6627a4",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_23/charged_edge"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/charged_edge"
     },
     "reference": {
       "sha256": "026d6e8d0ee9960b3058297a7fd14d8869617ce6677f539cfa1de7b610e9072d",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_04/paired_receiver"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/paired_receiver"
     },
     "spectrum": {
       "sha256": "fdccdd5c7cd85260b46de5d4e0f0151a1ebc5a41ac394c2d6b65f280fd899a6c",
       "file": "spectrum.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
     },
     "match": {
       "sha256": "714964cef0cd070d4b339907d90c98375974358889193ae7c214ea985baac866",
       "file": "match.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
     },
     "supply": {
       "sha256": "950e7baf86bee7b8495b2b4021cd206cf5f8bec543eda63dca54c690412cab33",
       "file": "supply.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
     },
     "mass": {
       "sha256": "69c393cf20cb6d6d84ce26a505da5ab37d3727431535dcdcbf2dd6fc659e0dd1",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_14/equal_return"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_14/equal_return"
     },
     "response": {
       "sha256": "0411b655270aaf4b979b00ee2976c30b3a85bad1d94c7d7cede67cbbc754e24d",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_23/three_openings"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/three_openings"
     },
     "binary": {
       "sha256": "de8abf8ac7de313d0cf9cb518bc315a27aa5ed80064f43ba308a2937f218c9d1",
       "file": "binary.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
     },
     "change": {
       "sha256": "54f96a045ca88f0db97955606f5ffe5488833a8545fd21d7d8547ec8016d1edb",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/first_change"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/first_change"
     },
     "delay": {
       "sha256": "392b17fdbdbaaa609d1c9d0690a0e951d343b8b3554b778c04598004d74c246f",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_23/port_delay"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/port_delay"
     },
     "lines": {
       "sha256": "68bd827ae9c52045d60dd84b97bb5fc9973898ae4d5e98007c1a41c0a5d0e466",
       "file": "lines.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
     },
     "work": {
       "sha256": "590efa8cba919edb12373e5dd04927f50dda951400982a86178a242a511579f2",
       "file": "work.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
     },
     "visit": {
       "sha256": "cd37781bab426daae8dbdc0b9a715392e603a33af7e9608836e86e5b7a5cd7ed",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
     },
     "barrier": {
       "sha256": "8c5824d284d5a87b79831cd7371532f5b74cb78c0fae436f0fd293344d816ed1",
       "file": "receipt.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_13/free_barrier"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/free_barrier"
     },
     "rest": {
       "sha256": "c6ae710801f0f510826a4985f7f086e084f5c38f637121f698cd97234c00fca9",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_14/common_rest"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_14/common_rest"
     },
     "crossing": {
       "sha256": "751fddb60921c5c68b75237cff59eb918297b3da3e524d4de79ce43f014afb72",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/7231917612802ebb9221a445acf41850f1708f50/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
     }
+  },
+  "localCopies": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "design_sha256": "6c6d705fa5a17c42271ff01a0d083fd5d3a1ff8f4596c2589bdcb0ca64373365",
+    "previous_sha256": "e78f2562f817c8508e14e8044fe180ac137e310732cc6d4e73eab5d3e254f983",
+    "receiver": [
+      52,
+      56
+    ],
+    "guards": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12
+    ],
+    "slots": [
+      0,
+      28,
+      43,
+      56,
+      58,
+      90,
+      99,
+      108,
+      123,
+      148,
+      179,
+      199,
+      201,
+      264,
+      285,
+      304,
+      323,
+      337,
+      381,
+      392,
+      426,
+      433,
+      459,
+      468,
+      493,
+      514,
+      554,
+      583,
+      593,
+      600,
+      607,
+      625,
+      634,
+      654,
+      693,
+      718,
+      751,
+      772,
+      794,
+      824,
+      826,
+      841,
+      878,
+      887,
+      930,
+      942,
+      952,
+      968,
+      981,
+      986,
+      1017,
+      1019
+    ],
+    "source": [
+      1.0,
+      0.9897999816273,
+      -0.042797961181,
+      0.0,
+      0.9907249160324,
+      0.9806180192511,
+      -0.0424451368251,
+      0.0,
+      0.0479858535706,
+      0.0475357971895,
+      -0.0011429521296,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9926625381541,
+      0.9825393027087,
+      -0.0424430855745,
+      0.0,
+      0.9834500135968,
+      0.9734192504515,
+      -0.0420930942941,
+      0.0,
+      0.047830983355,
+      0.0473822010268,
+      -0.0011427124567,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0693226592397,
+      0.0685902834386,
+      -0.0035518863769,
+      0.0,
+      0.0688166200014,
+      0.068089623585,
+      -0.0035252643921,
+      0.0,
+      0.0005051855162,
+      0.0005020877033,
+      1.34281869e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "calibration": {
+      "minimum_eigenvalue": 0.002387712,
+      "inverse_abs_sum": 18980.46784,
+      "moment_error": 1e-12,
+      "pointer_error": 1e-06
+    },
+    "direction": {
+      "word": [
+        1,
+        1,
+        1
+      ],
+      "slot": 554,
+      "electric": [
+        -0.2331118605021,
+        -0.1251558247886,
+        -0.0940706231236,
+        -0.1902764419378,
+        -0.1245657186972,
+        0.0281350716069,
+        0.199580882503,
+        0.070661905588,
+        0.0654950822347
+      ]
+    },
+    "first_pair": [
+      0.0,
+      0.046233490151,
+      7.574665787781,
+      8.380454757696,
+      -1.532561639339
+    ],
+    "limits": {
+      "displaced_number": 1e-08,
+      "one_error": 8e-05,
+      "score_error": 3.4e-06,
+      "matched_purity_lower": 0.98425712,
+      "matched_entanglement_lower": 0.0002081718,
+      "stop_gap_lower": 6.1226e-06
+    },
+    "excess_covariance": 0.0,
+    "hidden_excess": 1.0,
+    "records": [
+      {
+        "matched": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "crossed": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "marked": [
+          0.020538394669,
+          7.0441596e-05,
+          0.000206852829
+        ],
+        "n": 0
+      },
+      {
+        "matched": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "crossed": [
+          0.020538394669,
+          0.00040890209,
+          0.000200777031
+        ],
+        "marked": [
+          0.020538394669,
+          7.0441596e-05,
+          0.000206852829
+        ],
+        "n": 1
+      },
+      {
+        "matched": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "crossed": [
+          0.020538394669,
+          9.8184475e-05,
+          5.7118204e-05
+        ],
+        "marked": [
+          0.020538394669,
+          7.0441596e-05,
+          0.000206852829
+        ],
+        "n": 7
+      },
+      {
+        "matched": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "crossed": [
+          0.020538394669,
+          5.5710628e-05,
+          3.3572889e-05
+        ],
+        "marked": [
+          0.020538394669,
+          7.0441596e-05,
+          0.000206852829
+        ],
+        "n": 13
+      },
+      {
+        "matched": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "crossed": [
+          0.020538394669,
+          5.1631961e-05,
+          5.0469493e-05
+        ],
+        "marked": [
+          0.020538394669,
+          7.0441596e-05,
+          0.000206852829
+        ],
+        "n": 150
+      },
+      {
+        "matched": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "crossed": [
+          0.020538394669,
+          5.4816589e-05,
+          4.9822053e-05
+        ],
+        "marked": [
+          0.020538394669,
+          7.0441596e-05,
+          0.000206852829
+        ],
+        "n": 151
+      },
+      {
+        "matched": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "crossed": [
+          0.020538394669,
+          1.7197943e-05,
+          1.2014361e-05
+        ],
+        "marked": [
+          0.020538394669,
+          7.0441596e-05,
+          0.000206852829
+        ],
+        "n": 1024
+      },
+      {
+        "matched": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "crossed": [
+          0.020538394669,
+          8.27826e-06,
+          1.0227472e-05
+        ],
+        "marked": [
+          0.020538394669,
+          7.0441596e-05,
+          0.000206852829
+        ],
+        "n": 262144
+      },
+      {
+        "matched": [
+          0.020538394669,
+          0.000421825656,
+          0.000206852829
+        ],
+        "crossed": [
+          0.020538394669,
+          5.931064e-06,
+          7.574798e-06
+        ],
+        "marked": [
+          0.020538394669,
+          7.0441596e-05,
+          0.000206852829
+        ],
+        "n": 262145
+      }
+    ]
+  },
+  "sharpFloor": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "stationary": {
+      "cores_per_sign": [
+        987714,
+        14755446,
+        47941065
+      ],
+      "placements_per_sign": 4521579975,
+      "raw_sha256": "297329a297104a1b068956a8a4f07b2e922be44eb8f35c000732f0b1a6ce5cd2",
+      "witnesses_checked": 4312,
+      "work_denominator": "494876742554923642116",
+      "neutral": [
+        {
+          "min_steps": 1,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  0,
+                  3,
+                  16
+                ],
+                [
+                  5,
+                  21,
+                  2
+                ],
+                [
+                  6,
+                  7,
+                  4
+                ]
+              ],
+              "probe": 12,
+              "distance": 1,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  7,
+                  4,
+                  5
+                ],
+                [
+                  39,
+                  36,
+                  38
+                ],
+                [
+                  20,
+                  78,
+                  6
+                ]
+              ],
+              "probe": 12,
+              "distance": 3,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  32,
+                  70,
+                  14
+                ],
+                [
+                  39,
+                  37,
+                  38
+                ],
+                [
+                  13,
+                  33,
+                  10
+                ]
+              ],
+              "probe": 12,
+              "distance": 6,
+              "numerator": "201657455093504254052",
+              "work": 0.4074902652575624
+            }
+          ],
+          "same_probe": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "min_steps": 2,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  4,
+                  7,
+                  0
+                ],
+                [
+                  9,
+                  37,
+                  6
+                ],
+                [
+                  10,
+                  11,
+                  8
+                ]
+              ],
+              "probe": 12,
+              "distance": 2,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  7,
+                  4,
+                  5
+                ],
+                [
+                  39,
+                  36,
+                  38
+                ],
+                [
+                  20,
+                  78,
+                  6
+                ]
+              ],
+              "probe": 12,
+              "distance": 3,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  32,
+                  70,
+                  14
+                ],
+                [
+                  39,
+                  37,
+                  38
+                ],
+                [
+                  13,
+                  33,
+                  10
+                ]
+              ],
+              "probe": 12,
+              "distance": 6,
+              "numerator": "201657455093504254052",
+              "work": 0.4074902652575624
+            }
+          ],
+          "same_probe": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "min_steps": 3,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  1,
+                  3,
+                  18
+                ],
+                [
+                  24,
+                  62,
+                  2
+                ],
+                [
+                  66,
+                  25,
+                  27
+                ]
+              ],
+              "probe": 12,
+              "distance": 3,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  7,
+                  4,
+                  5
+                ],
+                [
+                  39,
+                  36,
+                  38
+                ],
+                [
+                  20,
+                  78,
+                  6
+                ]
+              ],
+              "probe": 12,
+              "distance": 3,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  32,
+                  70,
+                  14
+                ],
+                [
+                  39,
+                  37,
+                  38
+                ],
+                [
+                  13,
+                  33,
+                  10
+                ]
+              ],
+              "probe": 12,
+              "distance": 6,
+              "numerator": "201657455093504254052",
+              "work": 0.4074902652575624
+            }
+          ],
+          "same_probe": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "min_steps": 4,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  25,
+                  27,
+                  1
+                ],
+                [
+                  29,
+                  70,
+                  17
+                ],
+                [
+                  28,
+                  31,
+                  66
+                ]
+              ],
+              "probe": 12,
+              "distance": 4,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  6,
+                  7,
+                  9
+                ],
+                [
+                  39,
+                  36,
+                  38
+                ],
+                [
+                  23,
+                  78,
+                  20
+                ]
+              ],
+              "probe": 12,
+              "distance": 4,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  32,
+                  70,
+                  14
+                ],
+                [
+                  39,
+                  37,
+                  38
+                ],
+                [
+                  13,
+                  33,
+                  10
+                ]
+              ],
+              "probe": 12,
+              "distance": 6,
+              "numerator": "201657455093504254052",
+              "work": 0.4074902652575624
+            }
+          ],
+          "same_probe": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "min_steps": 5,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  24,
+                  27,
+                  2
+                ],
+                [
+                  20,
+                  78,
+                  6
+                ],
+                [
+                  21,
+                  23,
+                  62
+                ]
+              ],
+              "probe": 12,
+              "distance": 5,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  21,
+                  62,
+                  5
+                ],
+                [
+                  39,
+                  36,
+                  38
+                ],
+                [
+                  20,
+                  23,
+                  78
+                ]
+              ],
+              "probe": 12,
+              "distance": 5,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  32,
+                  70,
+                  14
+                ],
+                [
+                  39,
+                  37,
+                  38
+                ],
+                [
+                  13,
+                  33,
+                  10
+                ]
+              ],
+              "probe": 12,
+              "distance": 6,
+              "numerator": "201657455093504254052",
+              "work": 0.4074902652575624
+            }
+          ],
+          "same_probe": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "min_steps": 6,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  37,
+                  39,
+                  9
+                ],
+                [
+                  76,
+                  22,
+                  58
+                ],
+                [
+                  20,
+                  78,
+                  79
+                ]
+              ],
+              "probe": 12,
+              "distance": 6,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  36,
+                  74,
+                  10
+                ],
+                [
+                  79,
+                  76,
+                  77
+                ],
+                [
+                  9,
+                  37,
+                  39
+                ]
+              ],
+              "probe": 12,
+              "distance": 6,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  32,
+                  70,
+                  14
+                ],
+                [
+                  39,
+                  37,
+                  38
+                ],
+                [
+                  13,
+                  33,
+                  10
+                ]
+              ],
+              "probe": 12,
+              "distance": 6,
+              "numerator": "201657455093504254052",
+              "work": 0.4074902652575624
+            }
+          ],
+          "same_probe": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "min_steps": 7,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  33,
+                  35,
+                  13
+                ],
+                [
+                  73,
+                  34,
+                  53
+                ],
+                [
+                  36,
+                  74,
+                  75
+                ]
+              ],
+              "probe": 12,
+              "distance": 7,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  74,
+                  75,
+                  33
+                ],
+                [
+                  79,
+                  76,
+                  77
+                ],
+                [
+                  39,
+                  36,
+                  37
+                ]
+              ],
+              "probe": 12,
+              "distance": 7,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  32,
+                  70,
+                  14
+                ],
+                [
+                  39,
+                  37,
+                  38
+                ],
+                [
+                  13,
+                  33,
+                  10
+                ]
+              ],
+              "probe": 45,
+              "distance": 7,
+              "numerator": "201657455093504254052",
+              "work": 0.4074902652575624
+            }
+          ],
+          "same_probe": [
+            80,
+            0,
+            0
+          ]
+        },
+        {
+          "min_steps": 8,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  14,
+                  15,
+                  17
+                ],
+                [
+                  34,
+                  68,
+                  73
+                ],
+                [
+                  33,
+                  35,
+                  32
+                ]
+              ],
+              "probe": 12,
+              "distance": 8,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  7,
+                  4,
+                  5
+                ],
+                [
+                  39,
+                  36,
+                  38
+                ],
+                [
+                  20,
+                  78,
+                  6
+                ]
+              ],
+              "probe": 45,
+              "distance": 8,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  34,
+                  68,
+                  73
+                ],
+                [
+                  39,
+                  37,
+                  38
+                ],
+                [
+                  13,
+                  33,
+                  10
+                ]
+              ],
+              "probe": 45,
+              "distance": 8,
+              "numerator": "201657455093504254052",
+              "work": 0.4074902652575624
+            }
+          ],
+          "same_probe": [
+            79,
+            0,
+            1
+          ]
+        },
+        {
+          "min_steps": 9,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  32,
+                  70,
+                  14
+                ],
+                [
+                  53,
+                  55,
+                  50
+                ],
+                [
+                  34,
+                  35,
+                  73
+                ]
+              ],
+              "probe": 12,
+              "distance": 9,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  6,
+                  7,
+                  9
+                ],
+                [
+                  39,
+                  36,
+                  38
+                ],
+                [
+                  23,
+                  78,
+                  20
+                ]
+              ],
+              "probe": 45,
+              "distance": 9,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  20,
+                  23,
+                  6
+                ],
+                [
+                  13,
+                  15,
+                  33
+                ],
+                [
+                  39,
+                  36,
+                  37
+                ]
+              ],
+              "probe": 45,
+              "distance": 9,
+              "numerator": "201769495479129240248",
+              "work": 0.407716665845811
+            }
+          ],
+          "same_probe": [
+            58,
+            0,
+            2
+          ]
+        },
+        {
+          "min_steps": 10,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  61,
+                  63,
+                  22
+                ],
+                [
+                  40,
+                  44,
+                  56
+                ],
+                [
+                  42,
+                  43,
+                  41
+                ]
+              ],
+              "probe": 12,
+              "distance": 10,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  40,
+                  43,
+                  44
+                ],
+                [
+                  51,
+                  49,
+                  50
+                ],
+                [
+                  55,
+                  56,
+                  52
+                ]
+              ],
+              "probe": 12,
+              "distance": 10,
+              "numerator": "183150478920938503344",
+              "work": 0.3700931225326509
+            },
+            {
+              "groups_weak_first": [
+                [
+                  43,
+                  41,
+                  42
+                ],
+                [
+                  53,
+                  73,
+                  50
+                ],
+                [
+                  48,
+                  52,
+                  44
+                ]
+              ],
+              "probe": 12,
+              "distance": 10,
+              "numerator": "203460735214568890560",
+              "work": 0.4111341627496021
+            }
+          ],
+          "same_probe": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "min_steps": 11,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  40,
+                  43,
+                  44
+                ],
+                [
+                  55,
+                  53,
+                  54
+                ],
+                [
+                  48,
+                  52,
+                  56
+                ]
+              ],
+              "probe": 12,
+              "distance": 11,
+              "numerator": "164958914184974547372",
+              "work": 0.3333333333333333
+            },
+            {
+              "groups_weak_first": [
+                [
+                  40,
+                  43,
+                  56
+                ],
+                [
+                  55,
+                  53,
+                  54
+                ],
+                [
+                  51,
+                  44,
+                  48
+                ]
+              ],
+              "probe": 12,
+              "distance": 11,
+              "numerator": "183150478920938503344",
+              "work": 0.3700931225326509
+            },
+            {
+              "groups_weak_first": [
+                [
+                  43,
+                  41,
+                  42
+                ],
+                [
+                  55,
+                  53,
+                  54
+                ],
+                [
+                  51,
+                  44,
+                  48
+                ]
+              ],
+              "probe": 12,
+              "distance": 11,
+              "numerator": "211339827696777520424",
+              "work": 0.42705548578759905
+            }
+          ],
+          "same_probe": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "positive": [
+        {
+          "min_steps": 1,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  20,
+                  78,
+                  6
+                ],
+                [
+                  10,
+                  11,
+                  8
+                ],
+                [
+                  4,
+                  7,
+                  0
+                ]
+              ],
+              "probe": 9,
+              "distance": 1,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  8,
+                  11,
+                  4
+                ],
+                [
+                  20,
+                  78,
+                  6
+                ],
+                [
+                  0,
+                  3,
+                  16
+                ]
+              ],
+              "probe": 9,
+              "distance": 1,
+              "numerator": "182899206034878113336",
+              "work": 0.36958537410874415
+            },
+            {
+              "groups_weak_first": [
+                [
+                  20,
+                  78,
+                  6
+                ],
+                [
+                  10,
+                  11,
+                  36
+                ],
+                [
+                  75,
+                  72,
+                  73
+                ]
+              ],
+              "probe": 9,
+              "distance": 1,
+              "numerator": "199487438810510570090",
+              "work": 0.40310530210130163
+            }
+          ],
+          "same_probe": [
+            4,
+            40,
+            36
+          ]
+        },
+        {
+          "min_steps": 2,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  13,
+                  15,
+                  10
+                ],
+                [
+                  34,
+                  35,
+                  73
+                ],
+                [
+                  14,
+                  17,
+                  32
+                ]
+              ],
+              "probe": 74,
+              "distance": 2,
+              "numerator": "228268517055257404080",
+              "work": 0.4612633761626475
+            },
+            {
+              "groups_weak_first": [
+                [
+                  11,
+                  8,
+                  10
+                ],
+                [
+                  34,
+                  35,
+                  73
+                ],
+                [
+                  4,
+                  7,
+                  0
+                ]
+              ],
+              "probe": 74,
+              "distance": 2,
+              "numerator": "228268517055257404080",
+              "work": 0.4612633761626475
+            },
+            {
+              "groups_weak_first": [
+                [
+                  11,
+                  9,
+                  10
+                ],
+                [
+                  79,
+                  77,
+                  78
+                ],
+                [
+                  7,
+                  4,
+                  5
+                ]
+              ],
+              "probe": 39,
+              "distance": 2,
+              "numerator": "240373065843732705932",
+              "work": 0.4857231006709818
+            }
+          ],
+          "same_probe": [
+            1,
+            19,
+            60
+          ]
+        },
+        {
+          "min_steps": 3,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  34,
+                  35,
+                  73
+                ],
+                [
+                  57,
+                  77,
+                  54
+                ],
+                [
+                  55,
+                  52,
+                  53
+                ]
+              ],
+              "probe": 36,
+              "distance": 3,
+              "numerator": "282856670895106872018",
+              "work": 0.5715699417086956
+            },
+            {
+              "groups_weak_first": [
+                [
+                  6,
+                  7,
+                  9
+                ],
+                [
+                  34,
+                  35,
+                  73
+                ],
+                [
+                  4,
+                  8,
+                  0
+                ]
+              ],
+              "probe": 36,
+              "distance": 3,
+              "numerator": "268059089597124062004",
+              "work": 0.5416683924429397
+            },
+            {
+              "groups_weak_first": [
+                [
+                  34,
+                  35,
+                  73
+                ],
+                [
+                  79,
+                  77,
+                  78
+                ],
+                [
+                  54,
+                  55,
+                  72
+                ]
+              ],
+              "probe": 36,
+              "distance": 3,
+              "numerator": "286238591807099336802",
+              "work": 0.5784038068334385
+            }
+          ],
+          "same_probe": [
+            0,
+            4,
+            76
+          ]
+        },
+        {
+          "min_steps": 4,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  53,
+                  55,
+                  73
+                ],
+                [
+                  79,
+                  77,
+                  78
+                ],
+                [
+                  54,
+                  57,
+                  72
+                ]
+              ],
+              "probe": 10,
+              "distance": 4,
+              "numerator": "313415761265307798156",
+              "work": 0.6333208540923168
+            },
+            {
+              "groups_weak_first": [
+                [
+                  70,
+                  29,
+                  32
+                ],
+                [
+                  79,
+                  77,
+                  78
+                ],
+                [
+                  31,
+                  28,
+                  30
+                ]
+              ],
+              "probe": 10,
+              "distance": 4,
+              "numerator": "297276113435672611946",
+              "work": 0.6007073840263963
+            },
+            {
+              "groups_weak_first": [
+                [
+                  70,
+                  29,
+                  32
+                ],
+                [
+                  79,
+                  77,
+                  78
+                ],
+                [
+                  28,
+                  66,
+                  18
+                ]
+              ],
+              "probe": 10,
+              "distance": 4,
+              "numerator": "322147417278114677996",
+              "work": 0.650964956677796
+            }
+          ],
+          "same_probe": [
+            0,
+            1,
+            79
+          ]
+        },
+        {
+          "min_steps": 5,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  30,
+                  31,
+                  69
+                ],
+                [
+                  52,
+                  55,
+                  48
+                ],
+                [
+                  51,
+                  49,
+                  50
+                ]
+              ],
+              "probe": 33,
+              "distance": 5,
+              "numerator": "350462707760877262928",
+              "work": 0.7081818109930299
+            },
+            {
+              "groups_weak_first": [
+                [
+                  29,
+                  31,
+                  17
+                ],
+                [
+                  22,
+                  76,
+                  79
+                ],
+                [
+                  58,
+                  59,
+                  41
+                ]
+              ],
+              "probe": 74,
+              "distance": 5,
+              "numerator": "336797737252197624794",
+              "work": 0.6805689342226834
+            },
+            {
+              "groups_weak_first": [
+                [
+                  29,
+                  31,
+                  17
+                ],
+                [
+                  76,
+                  79,
+                  58
+                ],
+                [
+                  43,
+                  40,
+                  42
+                ]
+              ],
+              "probe": 74,
+              "distance": 5,
+              "numerator": "355972798859031977712",
+              "work": 0.7193160806491619
+            }
+          ],
+          "same_probe": [
+            1,
+            1,
+            78
+          ]
+        },
+        {
+          "min_steps": 6,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  30,
+                  31,
+                  69
+                ],
+                [
+                  44,
+                  47,
+                  40
+                ],
+                [
+                  46,
+                  49,
+                  64
+                ]
+              ],
+              "probe": 74,
+              "distance": 6,
+              "numerator": "373915124085435029600",
+              "work": 0.7555722302790099
+            },
+            {
+              "groups_weak_first": [
+                [
+                  22,
+                  58,
+                  76
+                ],
+                [
+                  30,
+                  31,
+                  69
+                ],
+                [
+                  41,
+                  43,
+                  61
+                ]
+              ],
+              "probe": 74,
+              "distance": 6,
+              "numerator": "353846024679941604044",
+              "work": 0.7150184970365023
+            },
+            {
+              "groups_weak_first": [
+                [
+                  22,
+                  58,
+                  76
+                ],
+                [
+                  30,
+                  31,
+                  69
+                ],
+                [
+                  43,
+                  40,
+                  42
+                ]
+              ],
+              "probe": 74,
+              "distance": 6,
+              "numerator": "372840280873019537546",
+              "work": 0.7534002890257872
+            }
+          ],
+          "same_probe": [
+            3,
+            1,
+            76
+          ]
+        },
+        {
+          "min_steps": 7,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  27,
+                  24,
+                  25
+                ],
+                [
+                  64,
+                  67,
+                  46
+                ],
+                [
+                  66,
+                  28,
+                  31
+                ]
+              ],
+              "probe": 36,
+              "distance": 7,
+              "numerator": "384604554289739463410",
+              "work": 0.777172417325824
+            },
+            {
+              "groups_weak_first": [
+                [
+                  30,
+                  31,
+                  69
+                ],
+                [
+                  43,
+                  40,
+                  41
+                ],
+                [
+                  44,
+                  47,
+                  48
+                ]
+              ],
+              "probe": 36,
+              "distance": 7,
+              "numerator": "380822672414364086172",
+              "work": 0.7695303490082658
+            },
+            {
+              "groups_weak_first": [
+                [
+                  28,
+                  31,
+                  66
+                ],
+                [
+                  43,
+                  40,
+                  41
+                ],
+                [
+                  65,
+                  26,
+                  45
+                ]
+              ],
+              "probe": 36,
+              "distance": 7,
+              "numerator": "401357563569834624578",
+              "work": 0.8110253100554431
+            }
+          ],
+          "same_probe": [
+            8,
+            2,
+            70
+          ]
+        },
+        {
+          "min_steps": 8,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  37,
+                  78,
+                  9
+                ],
+                [
+                  75,
+                  73,
+                  74
+                ],
+                [
+                  36,
+                  39,
+                  10
+                ]
+              ],
+              "probe": 66,
+              "distance": 8,
+              "numerator": "409694399189409814884",
+              "work": 0.8278715970248695
+            },
+            {
+              "groups_weak_first": [
+                [
+                  27,
+                  24,
+                  25
+                ],
+                [
+                  40,
+                  43,
+                  44
+                ],
+                [
+                  66,
+                  67,
+                  28
+                ]
+              ],
+              "probe": 36,
+              "distance": 8,
+              "numerator": "397947797773968472896",
+              "work": 0.8041351786294593
+            },
+            {
+              "groups_weak_first": [
+                [
+                  66,
+                  25,
+                  28
+                ],
+                [
+                  40,
+                  43,
+                  44
+                ],
+                [
+                  65,
+                  26,
+                  45
+                ]
+              ],
+              "probe": 36,
+              "distance": 8,
+              "numerator": "419263194849044580390",
+              "work": 0.8472073120359114
+            }
+          ],
+          "same_probe": [
+            32,
+            10,
+            38
+          ]
+        },
+        {
+          "min_steps": 9,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  39,
+                  36,
+                  37
+                ],
+                [
+                  59,
+                  54,
+                  57
+                ],
+                [
+                  77,
+                  79,
+                  38
+                ]
+              ],
+              "probe": 66,
+              "distance": 9,
+              "numerator": "427746007733869431458",
+              "work": 0.8643485760222329
+            },
+            {
+              "groups_weak_first": [
+                [
+                  39,
+                  36,
+                  37
+                ],
+                [
+                  72,
+                  75,
+                  54
+                ],
+                [
+                  57,
+                  59,
+                  77
+                ]
+              ],
+              "probe": 66,
+              "distance": 9,
+              "numerator": "434623482490041081950",
+              "work": 0.8782459249270632
+            },
+            {
+              "groups_weak_first": [
+                [
+                  66,
+                  25,
+                  28
+                ],
+                [
+                  46,
+                  47,
+                  64
+                ],
+                [
+                  65,
+                  26,
+                  45
+                ]
+              ],
+              "probe": 39,
+              "distance": 9,
+              "numerator": "459797714617774382526",
+              "work": 0.9291156263354687
+            }
+          ],
+          "same_probe": [
+            35,
+            5,
+            20
+          ]
+        },
+        {
+          "min_steps": 10,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  19,
+                  29,
+                  17
+                ],
+                [
+                  31,
+                  18,
+                  28
+                ],
+                [
+                  1,
+                  3,
+                  25
+                ]
+              ],
+              "probe": 59,
+              "distance": 10,
+              "numerator": "590719352261258627042",
+              "work": 1.1936696584517668
+            },
+            {
+              "groups_weak_first": [
+                [
+                  68,
+                  73,
+                  34
+                ],
+                [
+                  40,
+                  43,
+                  56
+                ],
+                [
+                  52,
+                  55,
+                  48
+                ]
+              ],
+              "probe": 2,
+              "distance": 10,
+              "numerator": "629708859458440382682",
+              "work": 1.27245595783591
+            },
+            {
+              "groups_weak_first": [
+                [
+                  6,
+                  9,
+                  20
+                ],
+                [
+                  72,
+                  75,
+                  54
+                ],
+                [
+                  39,
+                  36,
+                  38
+                ]
+              ],
+              "probe": 45,
+              "distance": 10,
+              "numerator": "797575005871789237634",
+              "work": 1.6116639504093704
+            }
+          ],
+          "same_probe": [
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "min_steps": 11,
+          "components": [
+            {
+              "groups_weak_first": [
+                [
+                  40,
+                  43,
+                  56
+                ],
+                [
+                  44,
+                  48,
+                  51
+                ],
+                [
+                  52,
+                  54,
+                  55
+                ]
+              ],
+              "probe": 12,
+              "distance": 11,
+              "numerator": "1089662772166973124914",
+              "work": 2.2018872144633823
+            },
+            {
+              "groups_weak_first": [
+                [
+                  41,
+                  43,
+                  61
+                ],
+                [
+                  55,
+                  53,
+                  54
+                ],
+                [
+                  40,
+                  44,
+                  56
+                ]
+              ],
+              "probe": 12,
+              "distance": 11,
+              "numerator": "1088295925047882268506",
+              "work": 2.199125219401674
+            },
+            {
+              "groups_weak_first": [
+                [
+                  61,
+                  63,
+                  41
+                ],
+                [
+                  55,
+                  53,
+                  54
+                ],
+                [
+                  40,
+                  44,
+                  56
+                ]
+              ],
+              "probe": 12,
+              "distance": 11,
+              "numerator": "1112674572224427195242",
+              "work": 2.248387278173489
+            }
+          ],
+          "same_probe": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "dipole": {
+      "pairs": 3160,
+      "sites": [
+        37,
+        78
+      ],
+      "raw_divergences": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "numerator": "17940291849903565964",
+      "denominator": "27493152364162424562",
+      "excess": 0.036252040775410804,
+      "positive_tip_distances": {
+        "3": 46,
+        "5": 196
+      }
+    },
+    "visitor": {
+      "colours": [
+        77,
+        19,
+        45
+      ],
+      "lower": 71,
+      "move": [
+        77,
+        79
+      ],
+      "numerators": [
+        "12420524854538325518",
+        "18692038426554576930",
+        "18692038426554576930",
+        "18692038426554576930"
+      ],
+      "bills": [
+        0.02509821898360851,
+        0.03777109898123784,
+        0.03777109898123784,
+        0.03777109898123784
+      ]
+    },
+    "neutral": {
+      "groupings": 460,
+      "pinned": 44,
+      "occupancies": 428,
+      "pinned_occupancies": 38,
+      "charge_maps": 278,
+      "both_behaviours": 19,
+      "probe": 38,
+      "pinned_launch": [
+        0,
+        3,
+        16,
+        9,
+        6,
+        37,
+        8,
+        4,
+        11
+      ],
+      "unlocked_launch": [
+        0,
+        3,
+        16,
+        9,
+        11,
+        37,
+        7,
+        4,
+        6
+      ],
+      "pinned_exit": {
+        "edges": [
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "work_times_18_and_parts": [
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "final_slots": [
+          0,
+          3,
+          16,
+          9,
+          6,
+          37,
+          5,
+          4,
+          11
+        ],
+        "final_flux": [
+          [
+            0,
+            3,
+            -1
+          ],
+          [
+            0,
+            4,
+            -1
+          ],
+          [
+            0,
+            16,
+            -1
+          ],
+          [
+            6,
+            9,
+            1
+          ],
+          [
+            9,
+            11,
+            -1
+          ],
+          [
+            9,
+            37,
+            -1
+          ]
+        ]
+      },
+      "unlocked_exit": {
+        "edges": [
+          [
+            7,
+            5
+          ]
+        ],
+        "work_times_18_and_parts": [
+          [
+            6,
+            3
+          ]
+        ],
+        "final_slots": [
+          0,
+          3,
+          16,
+          9,
+          11,
+          37,
+          5,
+          4,
+          6
+        ],
+        "final_flux": [
+          [
+            0,
+            3,
+            -1
+          ],
+          [
+            0,
+            4,
+            -1
+          ],
+          [
+            0,
+            16,
+            -1
+          ],
+          [
+            6,
+            9,
+            1
+          ],
+          [
+            9,
+            11,
+            -1
+          ],
+          [
+            9,
+            37,
+            -1
+          ]
+        ]
+      }
+    },
+    "transfer": {
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          25,
+          66
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          9,
+          37
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          37
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          28,
+          31
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          17,
+          29
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "work_times_18_and_parts": [
+        [
+          14,
+          1
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          32,
+          2
+        ],
+        [
+          27,
+          4
+        ],
+        [
+          22,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          26,
+          4
+        ],
+        [
+          35,
+          4
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          53,
+          4
+        ],
+        [
+          62,
+          4
+        ],
+        [
+          71,
+          4
+        ],
+        [
+          80,
+          4
+        ],
+        [
+          80,
+          4
+        ],
+        [
+          80,
+          4
+        ],
+        [
+          80,
+          4
+        ],
+        [
+          80,
+          4
+        ],
+        [
+          80,
+          4
+        ],
+        [
+          80,
+          4
+        ],
+        [
+          75,
+          5
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          74,
+          3
+        ],
+        [
+          69,
+          5
+        ],
+        [
+          64,
+          5
+        ],
+        [
+          59,
+          5
+        ],
+        [
+          54,
+          5
+        ],
+        [
+          49,
+          5
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          41,
+          4
+        ],
+        [
+          41,
+          4
+        ],
+        [
+          40,
+          3
+        ],
+        [
+          40,
+          3
+        ],
+        [
+          37,
+          5
+        ],
+        [
+          34,
+          5
+        ],
+        [
+          31,
+          5
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          25,
+          4
+        ],
+        [
+          25,
+          4
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          18,
+          5
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "final_slots": [
+        25,
+        27,
+        66,
+        31,
+        29,
+        30,
+        18,
+        1,
+        28
+      ],
+      "final_flux": [
+        [
+          1,
+          25,
+          1
+        ],
+        [
+          25,
+          27,
+          -1
+        ],
+        [
+          25,
+          66,
+          -1
+        ],
+        [
+          28,
+          31,
+          1
+        ],
+        [
+          29,
+          31,
+          1
+        ],
+        [
+          30,
+          31,
+          1
+        ]
+      ]
+    }
+  },
+  "sharpSource": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "wasm_sha256": "2942b3a5d670dceea255782c1ec41f2b06817da0b794d75f14c83c35918f5916",
+    "reader_sha256": "6ce1b645705dfc526f1aaf113cae019658b14aa7c821b0f57c1e810334f434c6",
+    "groups": [
+      [
+        0,
+        3,
+        16
+      ],
+      [
+        9,
+        6,
+        37
+      ],
+      [
+        8,
+        4,
+        11
+      ]
+    ],
+    "probe": 38,
+    "distance": 2,
+    "bookings_before": [
+      [
+        4,
+        8
+      ],
+      [
+        37,
+        39
+      ]
+    ],
+    "strict": [
+      [
+        0,
+        4
+      ],
+      [
+        9,
+        37
+      ]
+    ],
+    "bookings_after": [
+      [
+        4,
+        8
+      ],
+      [
+        37,
+        39
+      ],
+      [
+        39,
+        38
+      ]
+    ],
+    "colour_words": 48,
+    "accepted_collars": 4,
+    "outputs": {
+      "LL": {
+        "terms": 192,
+        "probability": "1/4",
+        "work": "1/3"
+      },
+      "LU": {
+        "terms": 192,
+        "probability": "1/4",
+        "work": "3/2"
+      },
+      "UL": {
+        "terms": 192,
+        "probability": "1/4",
+        "work": "1"
+      },
+      "UU": {
+        "terms": 192,
+        "probability": "1/4",
+        "work": "13/6"
+      }
+    },
+    "herald": "LL",
+    "raw_cut_sums": [
+      -1,
+      -1,
+      2
+    ],
+    "raw_residual": 0,
+    "peak_accepted_work": "4/9",
+    "odd_certain": [
+      [
+        3,
+        16
+      ],
+      [
+        6,
+        37
+      ],
+      [
+        4,
+        11
+      ]
+    ],
+    "other_odd": "1/2",
+    "block_tests": [
+      {
+        "pairs": [
+          0,
+          1
+        ],
+        "bookings": 18,
+        "odd": "1",
+        "marked": "1/2"
+      },
+      {
+        "pairs": [
+          1,
+          2
+        ],
+        "bookings": 6,
+        "odd": "1",
+        "marked": "1/2"
+      }
+    ],
+    "dephased_max": "1/2",
+    "split_overlap_bounds": {
+      "1/3": 15,
+      "1/6": 12,
+      "1/16": 4
+    },
+    "delayed": {
+      "raw_residual_squared": "31/87",
+      "work": "553/1566"
+    }
+  },
+  "sharpPositive": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "groups": [
+      [
+        30,
+        31,
+        69
+      ],
+      [
+        49,
+        46,
+        51
+      ],
+      [
+        71,
+        34,
+        68
+      ]
+    ],
+    "probe": 39,
+    "distance": 5,
+    "charge": [
+      2,
+      2,
+      -1
+    ],
+    "denominator": "494876742554923642116",
+    "numerator": "464685125963417153270",
+    "initial": 0.9389916437866229,
+    "moves": [
+      [
+        "4070241320067041910",
+        34,
+        35,
+        -1
+      ],
+      [
+        "4251993139357780768",
+        29,
+        31,
+        1
+      ],
+      [
+        "4454269409262002946",
+        50,
+        51,
+        1
+      ],
+      [
+        "5804818766361499976",
+        28,
+        31,
+        1
+      ],
+      [
+        "5987868308227262394",
+        46,
+        64,
+        -1
+      ],
+      [
+        "6052643620520069818",
+        48,
+        51,
+        1
+      ],
+      [
+        "9798183681953608746",
+        46,
+        49,
+        -1
+      ],
+      [
+        "11707100373981553422",
+        46,
+        47,
+        -1
+      ],
+      [
+        "12657369790547637890",
+        34,
+        73,
+        -1
+      ],
+      [
+        "16986239334380351798",
+        49,
+        51,
+        1
+      ],
+      [
+        "17436340458443143818",
+        30,
+        31,
+        1
+      ],
+      [
+        "35911365753145087800",
+        36,
+        39,
+        -3
+      ],
+      [
+        "37549964269881705306",
+        30,
+        69,
+        1
+      ],
+      [
+        "55695034076153313142",
+        49,
+        69,
+        1
+      ],
+      [
+        "66910444442458719200",
+        69,
+        71,
+        -4
+      ],
+      [
+        "90646814001070979400",
+        37,
+        39,
+        -3
+      ],
+      [
+        "120880191523245753858",
+        38,
+        39,
+        -3
+      ],
+      [
+        "153034774470840677296",
+        68,
+        71,
+        -4
+      ]
+    ],
+    "gap": 0.008224757742813723,
+    "pilot_count": 3083736,
+    "dissolved": [
+      [
+        35
+      ],
+      [
+        30,
+        31,
+        46,
+        49,
+        51,
+        68,
+        69,
+        71
+      ]
+    ],
+    "preparation": {
+      "before": [
+        [
+          69,
+          30
+        ],
+        [
+          31,
+          29
+        ],
+        [
+          29,
+          17
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          9,
+          37
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          29,
+          17
+        ],
+        [
+          31,
+          29
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          44
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          52,
+          55
+        ],
+        [
+          55,
+          54
+        ],
+        [
+          54,
+          57
+        ],
+        [
+          57,
+          77
+        ],
+        [
+          77,
+          38
+        ],
+        [
+          57,
+          77
+        ],
+        [
+          54,
+          57
+        ],
+        [
+          55,
+          54
+        ],
+        [
+          52,
+          55
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          47,
+          44
+        ],
+        [
+          46,
+          47
+        ]
+      ],
+      "after": [
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          44
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          52,
+          55
+        ],
+        [
+          55,
+          54
+        ],
+        [
+          54,
+          57
+        ],
+        [
+          57,
+          77
+        ],
+        [
+          77,
+          38
+        ],
+        [
+          57,
+          77
+        ],
+        [
+          54,
+          57
+        ],
+        [
+          55,
+          54
+        ],
+        [
+          52,
+          55
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          47,
+          44
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          31,
+          29
+        ],
+        [
+          29,
+          17
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          9,
+          37
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          29,
+          17
+        ],
+        [
+          31,
+          29
+        ],
+        [
+          69,
+          30
+        ],
+        [
+          36,
+          74
+        ],
+        [
+          74,
+          75
+        ],
+        [
+          75,
+          73
+        ],
+        [
+          73,
+          53
+        ],
+        [
+          53,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          49
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          53,
+          50
+        ],
+        [
+          73,
+          53
+        ],
+        [
+          75,
+          73
+        ],
+        [
+          74,
+          75
+        ],
+        [
+          36,
+          74
+        ]
+      ],
+      "birth": [
+        [
+          69,
+          71
+        ],
+        [
+          36,
+          39
+        ]
+      ],
+      "outputs": {
+        "LL": 192,
+        "LU": 192,
+        "UL": 192,
+        "UU": 192
+      },
+      "success": "LL",
+      "probability": "1/4",
+      "colour_words": 48,
+      "peak": {
+        "LL": 1.343636877085,
+        "LU": 3.956033744259,
+        "UL": 1.343636877085,
+        "UU": 4.329806233233
+      }
+    }
+  },
+  "opposite": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "input_sha256": "1c67c57f39b674a50b31d582c60963d7085cdfa6ceb5604110f71f4a735fc6a8",
+    "unit": 1000000000000,
+    "exposures": 80,
+    "pairs_per_layout": 13122,
+    "active": [
+      2,
+      12,
+      19,
+      22,
+      45,
+      56,
+      62,
+      63,
+      68,
+      71
+    ],
+    "peak_weights": [
+      12416494507,
+      319008858008,
+      253114673494,
+      39136881725,
+      237846791306,
+      30508026526,
+      56145837720,
+      31688581291,
+      5692425673,
+      14441429750
+    ],
+    "anchors": {
+      "mean": {
+        "average": 532072245208,
+        "maximum": 1586743934531,
+        "penalty": 0,
+        "layouts": {
+          "9": {
+            "neutral": {
+              "rectangle": 119706967684,
+              "body": 601603517173,
+              "opposite": 1148451477271,
+              "interaction": -54547981645,
+              "corrected": 1695507012798,
+              "raw": 2528840346132
+            },
+            "positive": {
+              "rectangle": -683189746468,
+              "body": 534711821906,
+              "opposite": 722360761321,
+              "interaction": 56809568799,
+              "corrected": 1313882152026,
+              "raw": 2480548818693
+            },
+            "fluctuation": 379552760458,
+            "exchange": [
+              {
+                "partner": 24,
+                "whole": -171011674844,
+                "from_body": 92018897878,
+                "from_partner": -263030572722
+              },
+              {
+                "partner": 31,
+                "whole": 256983530915,
+                "from_body": 92018897878,
+                "from_partner": 164964633037
+              }
+            ],
+            "inserted": {
+              "rectangle": -563189746468,
+              "exchange": [
+                -171011674844,
+                136983530915
+              ]
+            },
+            "gap": 66891695266,
+            "critical_penalty": 5978423985
+          },
+          "7": {
+            "neutral": {
+              "rectangle": 119706967684,
+              "body": 580543194411,
+              "opposite": 1148451477271,
+              "interaction": -52714966134,
+              "corrected": 1676279705548,
+              "raw": 2509613038882
+            },
+            "positive": {
+              "rectangle": -683189746468,
+              "body": 526924239770,
+              "opposite": 722360761321,
+              "interaction": 58995489877,
+              "corrected": 1308280490967,
+              "raw": 2474947157634
+            },
+            "fluctuation": 360701060558,
+            "exchange": [
+              {
+                "partner": 24,
+                "whole": -186939667225,
+                "from_body": 76090905497,
+                "from_partner": -263030572722
+              },
+              {
+                "partner": 31,
+                "whole": 241055538534,
+                "from_body": 76090905497,
+                "from_partner": 164964633037
+              }
+            ],
+            "inserted": {
+              "rectangle": -563189746468,
+              "exchange": [
+                -186939667225,
+                121055538534
+              ]
+            },
+            "gap": 53618954642,
+            "critical_penalty": 3741584197
+          }
+        }
+      },
+      "peak": {
+        "average": 776874233801,
+        "maximum": 931350703420,
+        "penalty": 244801988593,
+        "layouts": {
+          "9": {
+            "neutral": {
+              "rectangle": 119706967684,
+              "body": 601603517173,
+              "opposite": 1148451477271,
+              "interaction": -54547981645,
+              "corrected": 1695507012798,
+              "raw": 2528840346132
+            },
+            "positive": {
+              "rectangle": -683189746468,
+              "body": 836053173099,
+              "opposite": 1007568360533,
+              "interaction": -529739381606,
+              "corrected": 1313882152026,
+              "raw": 2480548818693
+            },
+            "fluctuation": 379552760458,
+            "exchange": [
+              {
+                "partner": 24,
+                "whole": -171011674844,
+                "from_body": 134821140367,
+                "from_partner": -305832815210
+              },
+              {
+                "partner": 31,
+                "whole": 256983530915,
+                "from_body": 134821140367,
+                "from_partner": 122162390549
+              }
+            ],
+            "inserted": {
+              "rectangle": -563189746468,
+              "exchange": [
+                -171011674844,
+                136983530915
+              ]
+            },
+            "gap": -234449655926
+          },
+          "7": {
+            "neutral": {
+              "rectangle": 119706967684,
+              "body": 580543194411,
+              "opposite": 1148451477271,
+              "interaction": -52714966134,
+              "corrected": 1676279705548,
+              "raw": 2509613038882
+            },
+            "positive": {
+              "rectangle": -683189746468,
+              "body": 837441708410,
+              "opposite": 1007568360533,
+              "interaction": -536729577975,
+              "corrected": 1308280490967,
+              "raw": 2474947157634
+            },
+            "fluctuation": 360701060558,
+            "exchange": [
+              {
+                "partner": 24,
+                "whole": -186939667225,
+                "from_body": 118893147985,
+                "from_partner": -305832815210
+              },
+              {
+                "partner": 31,
+                "whole": 241055538534,
+                "from_body": 118893147985,
+                "from_partner": 122162390549
+              }
+            ],
+            "inserted": {
+              "rectangle": -563189746468,
+              "exchange": [
+                -186939667225,
+                121055538534
+              ]
+            },
+            "gap": -256898513998
+          }
+        }
+      },
+      "template": {
+        "average": 574605214383,
+        "maximum": 1798781397816,
+        "penalty": 42532969175,
+        "layouts": {
+          "9": {
+            "neutral": {
+              "rectangle": 119706967684,
+              "body": 601603517173,
+              "opposite": 1148451477271,
+              "interaction": -54547981645,
+              "corrected": 1695507012798,
+              "raw": 2528840346132
+            },
+            "positive": {
+              "rectangle": -683189746468,
+              "body": 677421711538,
+              "opposite": 679827792146,
+              "interaction": -43367351658,
+              "corrected": 1313882152026,
+              "raw": 2480548818693
+            },
+            "fluctuation": 379552760458,
+            "exchange": [
+              {
+                "partner": 24,
+                "whole": -171011674844,
+                "from_body": 39058123047,
+                "from_partner": -210069797891
+              },
+              {
+                "partner": 31,
+                "whole": 256983530915,
+                "from_body": 39058123047,
+                "from_partner": 217925407868
+              }
+            ],
+            "inserted": {
+              "rectangle": -563189746468,
+              "exchange": [
+                -171011674844,
+                136983530915
+              ]
+            },
+            "gap": -75818194365
+          },
+          "7": {
+            "neutral": {
+              "rectangle": 119706967684,
+              "body": 580543194411,
+              "opposite": 1148451477271,
+              "interaction": -52714966134,
+              "corrected": 1676279705548,
+              "raw": 2509613038882
+            },
+            "positive": {
+              "rectangle": -683189746468,
+              "body": 666841298234,
+              "opposite": 679827792146,
+              "interaction": -38388599413,
+              "corrected": 1308280490967,
+              "raw": 2474947157634
+            },
+            "fluctuation": 360701060558,
+            "exchange": [
+              {
+                "partner": 24,
+                "whole": -186939667225,
+                "from_body": 23130130666,
+                "from_partner": -210069797891
+              },
+              {
+                "partner": 31,
+                "whole": 241055538534,
+                "from_body": 23130130666,
+                "from_partner": 217925407868
+              }
+            ],
+            "inserted": {
+              "rectangle": -563189746468,
+              "exchange": [
+                -186939667225,
+                121055538534
+              ]
+            },
+            "gap": -86298103823
+          }
+        }
+      }
+    }
+  },
+  "chargeProbe": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "source_sha256": "7dbbb91c07527ae08b75f09b5f566adda8174cb1269a03d8f0058dceab55ca7a",
+    "seed": 2026120113,
+    "unit": 100000000000000,
+    "guards": [
+      12,
+      19,
+      45
+    ],
+    "alternative": [
+      12,
+      19,
+      0
+    ],
+    "waits": [
+      1,
+      13
+    ],
+    "survey": [
+      {
+        "placements": 76076,
+        "positive": 74077,
+        "closest": [
+          0,
+          21,
+          22
+        ],
+        "min_abs": "5120499888378257/494876742554923642116",
+        "max_abs": "944380983593694097/17674169376961558647"
+      },
+      {
+        "placements": 76076,
+        "positive": 53800,
+        "closest": [
+          7,
+          60,
+          72
+        ],
+        "min_abs": "822767312125/7855186389760692732",
+        "max_abs": "308115525813772277/7855186389760692732"
+      },
+      {
+        "placements": 76076,
+        "positive": 13377,
+        "closest": [
+          5,
+          38,
+          57
+        ],
+        "min_abs": "7525102998856/13746576182081212281",
+        "max_abs": "365130825451355287/8682048114998660388"
+      }
+    ],
+    "contacts": [
+      {
+        "immediate": {
+          "ordinary": {
+            "raw": [
+              [
+                100000000000000,
+                50000000000000
+              ],
+              [
+                100000000000000,
+                50000000000000
+              ]
+            ],
+            "deficit_pp12": 0
+          },
+          "fixed": {
+            "raw": [
+              [
+                99904351962169,
+                50000000000000
+              ],
+              [
+                99593269072735,
+                50000000000000
+              ]
+            ],
+            "deficit_pp12": 158243556460
+          }
+        },
+        "owners": [
+          1,
+          3
+        ],
+        "stationary": 904723914066,
+        "relocated": -1747984526231,
+        "relocated_records": [
+          [
+            [
+              99753674085587,
+              50182426236893
+            ],
+            [
+              99734798415412,
+              50182357027583
+            ]
+          ],
+          [
+            [
+              97602701362703,
+              61378521432353
+            ],
+            [
+              97524516133003,
+              61359832738511
+            ]
+          ]
+        ],
+        "ordinary": {
+          "vacuum": [
+            99741008293647,
+            48862696927816
+          ],
+          "mixed": [
+            99722137428651,
+            48863128400628
+          ],
+          "lines": [
+            [
+              99730070605270,
+              48862947012545
+            ],
+            [
+              99689657943891,
+              48863871027669
+            ],
+            [
+              99740780764281,
+              48862702130160
+            ],
+            [
+              99659056927894,
+              48864570704469
+            ],
+            [
+              99726312204486,
+              48863032946484
+            ],
+            [
+              99731577931543,
+              48862912548290
+            ],
+            [
+              99713423091311,
+              48863327649557
+            ],
+            [
+              99740940605894,
+              48862698475462
+            ],
+            [
+              99690857701134,
+              48863843595824
+            ],
+            [
+              99739080486293,
+              48862741006159
+            ],
+            [
+              99737569987923,
+              48862775542942
+            ],
+            [
+              99673294933845,
+              48864245159642
+            ],
+            [
+              99721813775588,
+              48863135800792
+            ],
+            [
+              99723751182113,
+              48863091502969
+            ],
+            [
+              99676595044989,
+              48864169704265
+            ],
+            [
+              99728175947298,
+              48862990332944
+            ],
+            [
+              99740870276140,
+              48862700083516
+            ],
+            [
+              99736864087845,
+              48862791682992
+            ],
+            [
+              99727196624393,
+              48863012724668
+            ],
+            [
+              99711212280104,
+              48863378198640
+            ],
+            [
+              99738021918240,
+              48862765209783
+            ],
+            [
+              99740586698276,
+              48862706567381
+            ],
+            [
+              99740043733366,
+              48862718982000
+            ],
+            [
+              99736935577017,
+              48862790048428
+            ],
+            [
+              99740973956595,
+              48862697712915
+            ],
+            [
+              99739908859203,
+              48862722065830
+            ]
+          ],
+          "inferred": 904723914095,
+          "gain_pp8": [
+            99999999,
+            100000000
+          ],
+          "held": [
+            [
+              98646708686500,
+              44616166701693
+            ],
+            [
+              97618511837203,
+              44729959403891
+            ],
+            [
+              98257855891376,
+              44659201856240
+            ],
+            [
+              98566808723181,
+              44625009398243
+            ]
+          ],
+          "prediction": [
+            [
+              98646708686499,
+              44616166701498
+            ],
+            [
+              97618511837220,
+              44729959403697
+            ],
+            [
+              98257855891378,
+              44659201856046
+            ],
+            [
+              98566808723181,
+              44625009398047
+            ]
+          ]
+        },
+        "inserted": {
+          "vacuum": [
+            99652856047260,
+            48656566209825
+          ],
+          "mixed": [
+            99627643094315,
+            48657248384742
+          ],
+          "lines": [
+            [
+              99640660563539,
+              48656896177248
+            ],
+            [
+              99594757580339,
+              48658138152506
+            ],
+            [
+              99652589370393,
+              48656573425175
+            ],
+            [
+              99550104447897,
+              48659346311144
+            ],
+            [
+              99634145222095,
+              48657072459753
+            ],
+            [
+              99640797028385,
+              48656892484983
+            ],
+            [
+              99616614186394,
+              48657546788676
+            ],
+            [
+              99652766235497,
+              48656568639820
+            ],
+            [
+              99584744246203,
+              48658409078541
+            ],
+            [
+              99650206662265,
+              48656637892979
+            ],
+            [
+              99648114977875,
+              48656694486692
+            ],
+            [
+              99558488564596,
+              48659119466073
+            ],
+            [
+              99625829391728,
+              48657297457233
+            ],
+            [
+              99628414727274,
+              48657227507035
+            ],
+            [
+              99561116970300,
+              48659048350545
+            ],
+            [
+              99634458801410,
+              48657063975386
+            ],
+            [
+              99652657838681,
+              48656571572661
+            ],
+            [
+              99646890740549,
+              48656727610301
+            ],
+            [
+              99632852148994,
+              48657107445819
+            ],
+            [
+              99609445327754,
+              48657740753086
+            ],
+            [
+              99648493205550,
+              48656684253165
+            ],
+            [
+              99652239357696,
+              48656582895302
+            ],
+            [
+              99651439375838,
+              48656604540032
+            ],
+            [
+              99646859713239,
+              48656728449793
+            ],
+            [
+              99652805270029,
+              48656567583681
+            ],
+            [
+              99651228497673,
+              48656610245663
+            ]
+          ],
+          "inferred": 904723914058,
+          "gain_pp8": [
+            111697598,
+            148297982
+          ],
+          "held": [
+            [
+              98368904536477,
+              44732323670416
+            ],
+            [
+              97070316163656,
+              44873748068982
+            ],
+            [
+              97844575985502,
+              44789426330138
+            ],
+            [
+              98267439698598,
+              44743373826087
+            ]
+          ],
+          "prediction": [
+            [
+              98368904536477,
+              44732323670472
+            ],
+            [
+              97070316163648,
+              44873748069038
+            ],
+            [
+              97844575985498,
+              44789426330194
+            ],
+            [
+              98267439698598,
+              44743373826143
+            ]
+          ]
+        },
+        "checks": {
+          "ordinary": [
+            {
+              "raw": [
+                [
+                  99741008293647,
+                  48862696927816
+                ],
+                [
+                  99722137428651,
+                  48863128400628
+                ]
+              ],
+              "deficit_pp12": 0
+            },
+            {
+              "raw": [
+                [
+                  98646708686500,
+                  44616166701693
+                ],
+                [
+                  98566808723181,
+                  44625009398243
+                ]
+              ],
+              "deficit_pp12": 0
+            }
+          ],
+          "rotation": [
+            {
+              "raw": [
+                [
+                  99741008293647,
+                  48862696927816
+                ],
+                [
+                  99420410161874,
+                  48874219261459
+                ]
+              ],
+              "deficit_pp12": 157765191372
+            },
+            {
+              "raw": [
+                [
+                  98646708686500,
+                  44616166701693
+                ],
+                [
+                  92021323479856,
+                  45299418042257
+                ]
+              ],
+              "deficit_pp12": 3495416345909
+            }
+          ],
+          "wrapped": [
+            {
+              "raw": [
+                [
+                  99740469592806,
+                  48862531748373
+                ],
+                [
+                  99482103672564,
+                  47978954358676
+                ]
+              ],
+              "deficit_pp12": 114538980182
+            },
+            {
+              "raw": [
+                [
+                  98646708686500,
+                  44616166701693
+                ],
+                [
+                  98566808723181,
+                  44625009398243
+                ]
+              ],
+              "deficit_pp12": 0
+            }
+          ]
+        }
+      },
+      {
+        "immediate": {
+          "ordinary": {
+            "raw": [
+              [
+                100000000000000,
+                50000000000000
+              ],
+              [
+                100000000000000,
+                50000000000000
+              ]
+            ],
+            "deficit_pp12": 0
+          },
+          "fixed": {
+            "raw": [
+              [
+                99842855215443,
+                50000000000000
+              ],
+              [
+                99503723034786,
+                50000000000000
+              ]
+            ],
+            "deficit_pp12": 170609037125
+          }
+        },
+        "owners": [
+          10,
+          11
+        ],
+        "stationary": 230914822133,
+        "relocated": -762677186493,
+        "relocated_records": [
+          [
+            [
+              99589337947078,
+              49297279965811
+            ],
+            [
+              99558261605933,
+              49297720342078
+            ]
+          ],
+          [
+            [
+              98590522987331,
+              55104167187725
+            ],
+            [
+              98504153192785,
+              55095094515850
+            ]
+          ]
+        ],
+        "ordinary": {
+          "vacuum": [
+            99579908120090,
+            48804607060677
+          ],
+          "mixed": [
+            99548837688371,
+            48805356182168
+          ],
+          "lines": [
+            [
+              99556841227143,
+              48805163213401
+            ],
+            [
+              99576458474761,
+              48804690233112
+            ],
+            [
+              99467366867796,
+              48807320478742
+            ],
+            [
+              99536803222798,
+              48805646338316
+            ],
+            [
+              99558485067272,
+              48805123579707
+            ],
+            [
+              99498872553101,
+              48806560863100
+            ],
+            [
+              99566000803350,
+              48804942372073
+            ],
+            [
+              99569149815566,
+              48804866448033
+            ],
+            [
+              99579381725679,
+              48804619752273
+            ],
+            [
+              99545374233760,
+              48805439687550
+            ],
+            [
+              99579786248816,
+              48804609999046
+            ],
+            [
+              99522637010951,
+              48805987891785
+            ],
+            [
+              99465472122119,
+              48807366161877
+            ],
+            [
+              99568030251147,
+              48804893441213
+            ],
+            [
+              99579284189400,
+              48804622103915
+            ],
+            [
+              99561016531656,
+              48805062545011
+            ],
+            [
+              99525122489392,
+              48805927965830
+            ],
+            [
+              99571449941999,
+              48804810990994
+            ],
+            [
+              99561621031223,
+              48805047970266
+            ],
+            [
+              99553492316638,
+              48805243957076
+            ],
+            [
+              99579906726284,
+              48804607094282
+            ],
+            [
+              99578806241288,
+              48804633627449
+            ],
+            [
+              99579769460470,
+              48804610403820
+            ],
+            [
+              99475146842141,
+              48807132900210
+            ],
+            [
+              99576921963049,
+              48804679058209
+            ],
+            [
+              99536582539843,
+              48805651659077
+            ]
+          ],
+          "inferred": 230914822150,
+          "gain_pp8": [
+            99999994,
+            100000000
+          ],
+          "held": [
+            [
+              98843199592934,
+              48802794759700
+            ],
+            [
+              98093860082281,
+              48821161967344
+            ],
+            [
+              98402056979731,
+              48813607692772
+            ],
+            [
+              98756380664994,
+              48804922795462
+            ]
+          ],
+          "prediction": [
+            [
+              98843199592944,
+              48802794759585
+            ],
+            [
+              98093860082303,
+              48821161967230
+            ],
+            [
+              98402056979741,
+              48813607692659
+            ],
+            [
+              98756380665006,
+              48804922795348
+            ]
+          ]
+        },
+        "inserted": {
+          "vacuum": [
+            99426840337549,
+            48465364158958
+          ],
+          "mixed": [
+            99384836551341,
+            48466668319113
+          ],
+          "lines": [
+            [
+              99401154716774,
+              48466161662379
+            ],
+            [
+              99422942504858,
+              48465485181336
+            ],
+            [
+              99295109604103,
+              48469454218196
+            ],
+            [
+              99372866103152,
+              48467039985170
+            ],
+            [
+              99399600782929,
+              48466209909901
+            ],
+            [
+              99323353107596,
+              48468577296012
+            ],
+            [
+              99408592763192,
+              48465930721203
+            ],
+            [
+              99412584444267,
+              48465806784961
+            ],
+            [
+              99426126359193,
+              48465386327010
+            ],
+            [
+              99379442953155,
+              48466835782966
+            ],
+            [
+              99426672511005,
+              48465369369743
+            ],
+            [
+              99347130654534,
+              48467839035677
+            ],
+            [
+              99265922111322,
+              48470360449956
+            ],
+            [
+              99410039823846,
+              48465885791947
+            ],
+            [
+              99425952889391,
+              48465391713010
+            ],
+            [
+              99399791868057,
+              48466203976969
+            ],
+            [
+              99348265694975,
+              48467803794222
+            ],
+            [
+              99414681396016,
+              48465741677475
+            ],
+            [
+              99400389433264,
+              48466185423386
+            ],
+            [
+              99388405050679,
+              48466557522086
+            ],
+            [
+              99426838303999,
+              48465364222097
+            ],
+            [
+              99425230685249,
+              48465414136462
+            ],
+            [
+              99426636953334,
+              48465370473760
+            ],
+            [
+              99272801620889,
+              48470146850586
+            ],
+            [
+              99422430260992,
+              48465501085808
+            ],
+            [
+              99362787738095,
+              48467352904631
+            ]
+          ],
+          "inferred": 230914822152,
+          "gain_pp8": [
+            111697598,
+            148297982
+          ],
+          "held": [
+            [
+              98513836369382,
+              48880239188890
+            ],
+            [
+              97553530805112,
+              48902404258034
+            ],
+            [
+              97908121558359,
+              48894219854178
+            ],
+            [
+              98402225957313,
+              48882815298613
+            ]
+          ],
+          "prediction": [
+            [
+              98513836369390,
+              48880239188764
+            ],
+            [
+              97553530805130,
+              48902404257910
+            ],
+            [
+              97908121558366,
+              48894219854053
+            ],
+            [
+              98402225957321,
+              48882815298487
+            ]
+          ]
+        },
+        "checks": {
+          "ordinary": [
+            {
+              "raw": [
+                [
+                  99579908120090,
+                  48804607060677
+                ],
+                [
+                  99548837688371,
+                  48805356182168
+                ]
+              ],
+              "deficit_pp12": 0
+            },
+            {
+              "raw": [
+                [
+                  98843199592934,
+                  48802794759700
+                ],
+                [
+                  98756380664994,
+                  48804922795462
+                ]
+              ],
+              "deficit_pp12": 0
+            }
+          ],
+          "rotation": [
+            {
+              "raw": [
+                [
+                  99579908120090,
+                  48804607060677
+                ],
+                [
+                  99225302965654,
+                  48820274531456
+                ]
+              ],
+              "deficit_pp12": 169753483894
+            },
+            {
+              "raw": [
+                [
+                  98843199592934,
+                  48802794759700
+                ],
+                [
+                  92594559160813,
+                  48921168960289
+                ]
+              ],
+              "deficit_pp12": 3279580453842
+            }
+          ],
+          "wrapped": [
+            {
+              "raw": [
+                [
+                  99558674696184,
+                  48798126861150
+                ],
+                [
+                  99286596119030,
+                  47919921843899
+                ]
+              ],
+              "deficit_pp12": 114346529040
+            },
+            {
+              "raw": [
+                [
+                  98843199592934,
+                  48802794759700
+                ],
+                [
+                  98756380664994,
+                  48804922795462
+                ]
+              ],
+              "deficit_pp12": 0
+            }
+          ]
+        }
+      },
+      {
+        "immediate": {
+          "ordinary": {
+            "raw": [
+              [
+                100000000000000,
+                50000000000000
+              ],
+              [
+                100000000000000,
+                50000000000000
+              ]
+            ],
+            "deficit_pp12": 0
+          },
+          "fixed": {
+            "raw": [
+              [
+                99816847262906,
+                50000000000000
+              ],
+              [
+                99421741069018,
+                50000000000000
+              ]
+            ],
+            "deficit_pp12": 198871021159
+          }
+        },
+        "owners": [
+          25,
+          66
+        ],
+        "stationary": -1337247078433,
+        "relocated": 587670416117,
+        "relocated_records": [
+          [
+            [
+              99515527370757,
+              48567616681074
+            ],
+            [
+              99480034403637,
+              48568643420296
+            ]
+          ],
+          [
+            [
+              98410385376847,
+              47189874045629
+            ],
+            [
+              98296335394904,
+              47196494418755
+            ]
+          ]
+        ],
+        "ordinary": {
+          "vacuum": [
+            99533924636009,
+            49520956233024
+          ],
+          "mixed": [
+            99498418481641,
+            49521299613890
+          ],
+          "lines": [
+            [
+              99484570094016,
+              49521433541977
+            ],
+            [
+              99513710371244,
+              49521151725660
+            ],
+            [
+              99528322449832,
+              49521010411900
+            ],
+            [
+              99509000570071,
+              49521197274260
+            ],
+            [
+              99511767966350,
+              49521170510704
+            ],
+            [
+              99527559095844,
+              49521017794314
+            ],
+            [
+              99526808018293,
+              49521025058003
+            ],
+            [
+              99418664476597,
+              49522070916775
+            ],
+            [
+              99533646513592,
+              49520958922752
+            ],
+            [
+              99499686048018,
+              49521287355225
+            ],
+            [
+              99513263899115,
+              49521156043503
+            ],
+            [
+              99530620096612,
+              49520988191303
+            ],
+            [
+              99472915987054,
+              49521546249123
+            ],
+            [
+              99382064474368,
+              49522424876270
+            ],
+            [
+              99482384764285,
+              49521454676353
+            ],
+            [
+              99531982363954,
+              49520975016783
+            ],
+            [
+              99523429059019,
+              49521057735999
+            ],
+            [
+              99345092894633,
+              49522782429300
+            ],
+            [
+              99453682425840,
+              49521732257353
+            ],
+            [
+              99504373755048,
+              49521242020298
+            ],
+            [
+              99505196358137,
+              49521234064884
+            ],
+            [
+              99532408773599,
+              49520970892965
+            ],
+            [
+              99532620504784,
+              49520968845308
+            ],
+            [
+              99532234116264,
+              49520972582080
+            ],
+            [
+              99531439272660,
+              49520980269032
+            ],
+            [
+              99531436173436,
+              49520980299004
+            ]
+          ],
+          "inferred": -1337247078407,
+          "gain_pp8": [
+            100000000,
+            100000000
+          ],
+          "held": [
+            [
+              97598444374544,
+              59265544416689
+            ],
+            [
+              95945309767712,
+              58943744149314
+            ],
+            [
+              97414299015450,
+              59229698560249
+            ],
+            [
+              97486307243654,
+              59243715729204
+            ]
+          ],
+          "prediction": [
+            [
+              97598444374596,
+              59265544416532
+            ],
+            [
+              95945309767778,
+              58943744149165
+            ],
+            [
+              97414299015505,
+              59229698560093
+            ],
+            [
+              97486307243707,
+              59243715729047
+            ]
+          ]
+        },
+        "inserted": {
+          "vacuum": [
+            99352147234774,
+            49124067062722
+          ],
+          "mixed": [
+            99303234518837,
+            49124935196356
+          ],
+          "lines": [
+            [
+              99297221702398,
+              49125041915602
+            ],
+            [
+              99329320022342,
+              49124472214439
+            ],
+            [
+              99345593647505,
+              49124183379909
+            ],
+            [
+              99320956547058,
+              49124620654657
+            ],
+            [
+              99323991341561,
+              49124566791216
+            ],
+            [
+              99344022811664,
+              49124211260091
+            ],
+            [
+              99342815086800,
+              49124232695551
+            ],
+            [
+              99199504548230,
+              49126776261090
+            ],
+            [
+              99351770222095,
+              49124073754180
+            ],
+            [
+              99305182599974,
+              49124900620587
+            ],
+            [
+              99323712361824,
+              49124571742724
+            ],
+            [
+              99347550678251,
+              49124148645297
+            ],
+            [
+              99266407888901,
+              49125588818537
+            ],
+            [
+              99137475892036,
+              49127877184678
+            ],
+            [
+              99278882301173,
+              49125367414825
+            ],
+            [
+              99349367966531,
+              49124116390922
+            ],
+            [
+              99337103064160,
+              49124334076120
+            ],
+            [
+              99080853274098,
+              49128882158501
+            ],
+            [
+              99236150700483,
+              49126125842140
+            ],
+            [
+              99309175496927,
+              49124829752142
+            ],
+            [
+              99310257432267,
+              49124810549273
+            ],
+            [
+              99349934118595,
+              49124106342499
+            ],
+            [
+              99350235468850,
+              49124100993945
+            ],
+            [
+              99349662983423,
+              49124111154776
+            ],
+            [
+              99348478894974,
+              49124132170723
+            ],
+            [
+              99348470437646,
+              49124132320829
+            ]
+          ],
+          "inferred": -1337247078458,
+          "gain_pp8": [
+            111697598,
+            148297982
+          ],
+          "held": [
+            [
+              97136926925397,
+              59432249604172
+            ],
+            [
+              95039564597456,
+              59012560704664
+            ],
+            [
+              96882655512738,
+              59381369082512
+            ],
+            [
+              96994297494638,
+              59403708999606
+            ]
+          ],
+          "prediction": [
+            [
+              97136926925348,
+              59432249604333
+            ],
+            [
+              95039564597389,
+              59012560704814
+            ],
+            [
+              96882655512689,
+              59381369082673
+            ],
+            [
+              96994297494589,
+              59403708999767
+            ]
+          ]
+        },
+        "checks": {
+          "ordinary": [
+            {
+              "raw": [
+                [
+                  99533924636009,
+                  49520956233024
+                ],
+                [
+                  99498418481641,
+                  49521299613890
+                ]
+              ],
+              "deficit_pp12": 0
+            },
+            {
+              "raw": [
+                [
+                  97598444374544,
+                  59265544416689
+                ],
+                [
+                  97486307243654,
+                  59243715729204
+                ]
+              ],
+              "deficit_pp12": 0
+            }
+          ],
+          "rotation": [
+            {
+              "raw": [
+                [
+                  99533924636009,
+                  49520956233024
+                ],
+                [
+                  99121771963650,
+                  49533705737497
+                ]
+              ],
+              "deficit_pp12": 197743524317
+            },
+            {
+              "raw": [
+                [
+                  97598444374544,
+                  59265544416689
+                ],
+                [
+                  92385081535285,
+                  58149759655359
+                ]
+              ],
+              "deficit_pp12": 2796816856349
+            }
+          ],
+          "wrapped": [
+            {
+              "raw": [
+                [
+                  99532710644303,
+                  49520566405268
+                ],
+                [
+                  99270347156514,
+                  48637764563083
+                ]
+              ],
+              "deficit_pp12": 114532623285
+            },
+            {
+              "raw": [
+                [
+                  97598444374544,
+                  59265544416689
+                ],
+                [
+                  97486307243654,
+                  59243715729204
+                ]
+              ],
+              "deficit_pp12": 0
+            }
+          ]
+        }
+      }
+    ]
   },
   "selection": {
     "release": "20261203-electric-seams-v1",

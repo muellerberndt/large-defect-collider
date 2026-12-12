@@ -6,12 +6,18 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "7231917612802ebb9221a445acf41850f1708f50"
+PIN = "a07abbb66aa328312ca15a5554ca4a7b1ef07eb2"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "localCopies": "row_04/local_copies/result.json",
+    "sharpFloor": "row_13/sharp_floor/result.json",
+    "sharpSource": "row_13/sharp_floor/source/result.json",
+    "sharpPositive": "row_13/sharp_floor/positive/result.json",
+    "opposite": "row_14/opposite_work/result.json",
+    "chargeProbe": "row_23/charge_probe/result.json",
     "selection": "row_04/selection_free/result.json",
     "shared": "row_13/shared_phase/result.json",
     "paired": "row_14/paired_mass/result.json",
@@ -274,6 +280,30 @@ def build(local=False):
     )
     assert result["shared"]["phase_sha256"] == result["inputs"]["interaction"]["sha256"]
     assert result["paired"]["input_sha256"] == result["motion"]["parent_sha256"]
+    for name in (
+        "localCopies",
+        "sharpFloor",
+        "sharpSource",
+        "sharpPositive",
+        "opposite",
+        "chargeProbe",
+    ):
+        assert result[name]["manifest_sha256"] == binary["manifests"][0]
+        assert result[name]["release"] == result["visit"]["release"]
+        assert result[name]["archive_sha256"] == result["local"]["archive_sha256"]
+    assert (
+        result["localCopies"]["previous_sha256"]
+        == result["inputs"]["selection"]["sha256"]
+    )
+    assert (
+        result["localCopies"]["design_sha256"]
+        == sha256(read("row_04/local_copies/DESIGN.md")).hexdigest()
+    )
+    assert (
+        result["chargeProbe"]["source_sha256"]
+        == result["inputs"]["responseFree"]["sha256"]
+    )
+    assert result["opposite"]["input_sha256"] == result["paired"]["input_sha256"]
     check_crossing(result["crossing"])
     return result
 

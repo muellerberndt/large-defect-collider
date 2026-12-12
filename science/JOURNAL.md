@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="local-copies"></a>
+
+## Can one distant pair check the two-copy result?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+At 52–56 two ordinary meters compare repeated launches with the three source reports. The one-quantum signal occurs on about 2.054% of attempts. Comparing unequal ages exposes a stopped signal.
+
+An extra quantum leaves every mean unchanged but changes how readings vary together. The reconstruction needs calibrated moments to within one part in a trillion in absolute units.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_04/local_copies/README.md)
+
+<a id="sharp-floor"></a>
+
+## How much work does it take to separate three identified groups?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Two prepared groups of nine need a peak increase in field work of 1/18 and 0.008225 to come apart by individual exchanges. If the three charge tags survive, the least neutral split costs 0.036252 more than the connected minimum.
+
+An occupancy change invisible to electric readings lets a neutral control come apart for free. The positive minima tie. The peak cost depends on the preparation and leaves free binding open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor/README.md)
+
+<a id="opposite-work"></a>
+
+## Can the nine be weighed after subtracting their opposite partner?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Independent calibration predicts the work of a further exchange at 10–11. Two ways to share the measured price between opposite partners agree on all 26,244 complete bills.
+
+In layout 9, minimizing the average station price gives a neutral excess of 0.066892. Minimizing the highest gives a deficit of 0.234450. An independent rest reference is still needed.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_14/opposite_work/README.md)
+
+<a id="charge-probe"></a>
+
+## Can two charge records detect a change in the travelling modes?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+A return test compares empty inputs and random one-quantum inputs. With calibrated lossless propagation it can detect a charge-dependent rotation of any of 26 travelling modes. The calculation finds none.
+
+Moving one balancing colour reverses the signs of three stationary beats while the calibrated strength stays fixed. These beats do not locate an intrinsic change of strength.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/a07abbb66aa328312ca15a5554ca4a7b1ef07eb2/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_probe/README.md)
+
 <a id="selection-free"></a>
 
 ## Can two copies test persistence without selecting launches?
