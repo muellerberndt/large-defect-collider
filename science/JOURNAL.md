@@ -2122,6 +2122,34 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="port-skies"></a>
+
+## Which twelve readings give one sky?
+
+13 December 2026 · Reciprocal Seam · Level 202 · OW-28
+
+Observer 0 compares twelve colour directions with a neighbour. Joining the directions into twenty triangles covers a sphere once. The weak electrical comparison on the same pairs of ports counts each direction seven times when we join the corners by the shorter arcs. Both are simulated tests on Level 202 contacts.
+
+**How do two observers compare directions?** Start with one colour setting. Turn it using the cell’s own ports. A fixed sequence of exchanges gives two matching sets of signs. On one answer in four, observer 0 recovers the same three sign averages as a spare colour at the other end. Keeping every answer without the label erases the direction.
+
+**What do the numbers one and seven mean?** Pick a direction away from every edge. Count how many of the twenty triangles contain it. One test uses colour signs. Another counts how often a weak comparison returns to its starting reading. Four test directions and 128 further checks all give one triangle for the first reading and seven for the second.
+
+**Could we join the corners differently?** A turn of 72 degrees about a colour direction corresponds to 144 degrees around the weak one. Even curved edges cannot give one continuous cover in the weak reading while preserving that turn and the labelled poles.
+
+**Where does a screen address point?** Two possible drawings assign every address a patch. One makes every patch the same size. The Collider drawing halves each spherical edge. Its middle child gets 28.62 percent of the parent instead of 25 percent. The tiny patch at observer 0 has about 95.20 percent of the average area.
+
+**Which drawing do the reports select?** The instrument could tell which setting we supplied. The probability of an odd pair together with a specified probe result differs by 0.0002387766. We supplied both directions. Finding which reading the screen itself marks for an address is a separate test.
+
+**Can a third colour tell us how much survived?** Keep one colour untouched as a reference. On a specified probe answer observer 0 counts transitions in two directions. Divide 2/15 by 16/75 to recover 5/8. The same preparation gives 1/4 and 1 with two other choices of what to read.
+
+**Is that elapsed time?** Taking the negative logarithm of 5/8 gives a measurable modular difference when we compare just the mixture and the reference. On the full three-colour comparison the only nonzero gap size for that trial is the logarithm of four. A gap tells us the speed of a hand in the chosen units. We also need to see how far the hand turns.
+
+**Can one running hand do the job?** After another filter, one comparison needs three beats in the proportions one, two and three. Even granting all twelve cell modes, a single running cell misses at least one phase at each of the two recorded exposure counts. Combining three independent hands passes that example. It fails to give a common rate for the other tested preparations.
+
+**What would put Λ in physical units?** On the round vacuum horizon, match one independently marked patch to its angular size and measure its proper area. Their ratio gives the squared radius. Three divided by that squared radius gives Λ. Each local sign and clock ratio here would be the same if we doubled all lengths. The shared physical ruler is open.
+
+[Twelve settings](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/ports/README.md) · [Sign counts](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/ports/record.json) · [Coverage checks](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/ports/test_ports.py) · [Angle proof](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/ports/Ports.lean) · [Two drawings](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/screen/README.md) · [Parity test](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/screen/record.json) · [Third colour](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/reference/README.md) · [Transition counts](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/reference/record.json) · [Three beats](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/clock/README.md) · [Area premise](https://github.com/FloatingPragma/observer-patch-holography/blob/cda899b7c773b0c253076d617d3e94f36b6d77ce/model/candidate_laws/reciprocal_seam/openwave/row_28/simpler_route/CRITERION.md)
+
 <a id="balanced-return"></a>
 
 ## What grows when observers keep more detailed records?
