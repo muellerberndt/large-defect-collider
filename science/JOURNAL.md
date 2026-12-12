@@ -782,6 +782,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="weigh-pulse"></a>
+
+## Two circles weigh a pulse. Does the light triangle change?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+Hide the label of an electric circulation and ask two groups of neighbours to weigh the same pulse. In the radial wave limit the entropy changes inside two disks recover the energy independently measured from the pulse. The central magnetic history gives the same answer.
+
+The one-face control exposed a difference between local work and energy calibrated by the phase each wave advances per comparison. We tested the phase calibration against every electric pattern supported on 61 faces. Cuts at 6 and 12 pitches miss the 5% check. Cuts at 8 and 16 recover that energy within 3.41% on both periodic charts. This bound assumes the calibrated vacuum and ideal ensemble readings.
+
+Three stations then exchanged six signals. The angle sum stayed at 180° with the pulse and without it. Moving the transmitter by a known offset gave opposite turns of about 4.13°. The same source that changes the regional entropy leaves the signed free signal unchanged even where the waves overlap.
+
+This identifies a source of regional modular energy. The pulse spreads. Predicting the attraction of stationary bodies requires the relation between that energy, stress and proper area on the same regions. Both gravity rows retain local Partial standing.
+
+[Disk and clock](https://github.com/FloatingPragma/observer-patch-holography/blob/f17524526bc43fc508ae1c683648e1d69e59bcc7/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/NOTE.md) · [Every electric pattern](https://github.com/FloatingPragma/observer-patch-holography/blob/f17524526bc43fc508ae1c683648e1d69e59bcc7/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/SUPPORT.md) · [Interval energy](https://github.com/FloatingPragma/observer-patch-holography/blob/f17524526bc43fc508ae1c683648e1d69e59bcc7/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/source/diamond/line/NOTE.md) · [Boundary controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f17524526bc43fc508ae1c683648e1d69e59bcc7/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/rim/NOTE.md) · [Six transmissions](https://github.com/FloatingPragma/observer-patch-holography/blob/f17524526bc43fc508ae1c683648e1d69e59bcc7/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/direct/triangle/NOTE.md) · [Mobile source](https://github.com/FloatingPragma/observer-patch-holography/blob/f17524526bc43fc508ae1c683648e1d69e59bcc7/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/direct/NOTE.md)
+
 <a id="two-paths"></a>
 
 ## What changes when the probe changes?
