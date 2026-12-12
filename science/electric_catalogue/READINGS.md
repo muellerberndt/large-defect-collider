@@ -27,7 +27,12 @@ From this checkout run `python3 -B tools/build-release-comparisons.py --verify` 
 
 ## Equal visits and separation costs
 
-The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 70 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 74 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+
+* **[Eighteen delays](../../docs/journal.html#clocked-impulses).** Combine timed pulses only if the free comparison repeats and the blank reference is stationary. Track the preparation rate separately. A substitution of one quantum for two at the detector can evade the odd-pulse checks.
+* **[Let the companion move](../../docs/journal.html#mobile-partner).** Distinguish the two sharp prices from a continuous allowance. Retain all ten holders and check the same net charge. Compare the upper occupancy lists to detect a silent loss.
+* **[Who pays for a change?](../../docs/journal.html#partner-reference)** Keep the nine charge cuts unchanged and measure what the moved companion adds. The order in field work depends on the response rule. Stock prices require separate evidence.
+* **[A transfer on a bridge](../../docs/journal.html#closed-price).** On 0–16 a signed reading can change without radiation. For rare line changes compare the prices at release and at reception. The phase control can preserve every count.
 
 * **[Receiver before reset](../../docs/journal.html#receiver-first).** At 52–56 complete the pointer comparison before the source tries to undo its opening. Include the extra clock interval and the effect of every pulse on later samples. The retention bounds are conditional sample requirements.
 * **[Carrying three holders](../../docs/journal.html#carried-groups).** Keep the other six and companion fixed. On layout A a limited work account blocks every detached placement on UL and UU but permits an intact move. A booked split can stay below the initial mean. Compare both descriptions of the work store.

@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "a5355ebe882a66aa4fe7d139942cb708d736a4e2"
+PIN = "0ab1aef56d6680e57823a59435de5d41f01c71b3"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "clockedImpulses": "row_04/clocked_impulses/result.json",
+    "mobilePartner": "row_13/mobile_partner/result.json",
+    "partnerReference": "row_14/partner_reference/result.json",
+    "closedPrice": "row_23/closed_price/result.json",
     "receiverFirst": "row_04/receiver_first/result.json",
     "carriedGroups": "row_13/carried_groups/result.json",
     "boundaryRecoil": "row_14/boundary_recoil/result.json",
@@ -429,6 +433,17 @@ def build(local=False):
         assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
     assert result["receiverFirst"]["design_sha256"] == sha256(read("row_04/receiver_first/DESIGN.md")).hexdigest()
     assert result["localThreshold"]["echo_sha256"] == result["inputs"]["twoReturns"]["sha256"]
+    for name, earlier in [
+        ("clockedImpulses", "receiverFirst"),
+        ("mobilePartner", "carriedGroups"),
+        ("partnerReference", "boundaryRecoil"),
+        ("closedPrice", "localThreshold"),
+    ]:
+        for key in ("manifest_sha256", "release", "archive_sha256"):
+            assert result[name][key] == result[earlier][key]
+        assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
+    assert result["clockedImpulses"]["design_sha256"] == sha256(read("row_04/clocked_impulses/DESIGN.md")).hexdigest()
+    assert result["clockedImpulses"]["clock_sha256"] == result["inputs"]["localThreshold"]["sha256"]
     check_crossing(result["crossing"])
     return result
 

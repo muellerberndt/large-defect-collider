@@ -1,358 +1,3462 @@
 {
   "schema": "oph.free-tests.v1",
   "archived": false,
-  "revision": "a5355ebe882a66aa4fe7d139942cb708d736a4e2",
+  "revision": "0ab1aef56d6680e57823a59435de5d41f01c71b3",
   "inputs": {
+    "clockedImpulses": {
+      "sha256": "6309657558021336b5c9fd12d006fc7be7a319cff95ff14b7c0062baada8a495",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/clocked_impulses"
+    },
+    "mobilePartner": {
+      "sha256": "c0b8ce1e9e098c2ad6c64bf57f9076609f4598334185c6ede259bafc40642f3f",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/mobile_partner"
+    },
+    "partnerReference": {
+      "sha256": "b9b8d5d16a7b197cf54c7d9279164714daa8821f61cfdd1fe3c2f32e027aa572",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/partner_reference"
+    },
+    "closedPrice": {
+      "sha256": "1f509b860eb0df0722a0c806e9fc4becfc3e37b73b5ff1e05a7146964bf6b19b",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/closed_price"
+    },
     "receiverFirst": {
       "sha256": "491ee02c8e1f5f6bd0dc1e653d50c7a45ae0cbd84298640af8aaead62884353e",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/receiver_first"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/receiver_first"
     },
     "carriedGroups": {
       "sha256": "c59d73877f35552ac1ef4430c74ecfeeabbd0cc9f86e1a5048c1e70ea330d822",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/carried_groups"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/carried_groups"
     },
     "boundaryRecoil": {
       "sha256": "fc1db77b1fdb137bd1ceef1d891d4781792f40ebccaa5e32c7b416d146483bee",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/boundary_recoil"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/boundary_recoil"
     },
     "localThreshold": {
       "sha256": "38a6f7a4849c503b61cc0bdeb4b6ed898d7ef891af411c3b1cb60ab260d48f88",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/local_threshold"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/local_threshold"
     },
     "twoReturns": {
       "sha256": "48f2e04f8006aed79a967e5f22c1de0b2ca62ecaaa76c83e5de8b467f8540470",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/two_returns"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/two_returns"
     },
     "relocationWork": {
       "sha256": "32a708bf8e16fa69ee200ea57f66e6be2b75c00af1856e1e06be18fc9796228f",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/relocation_work"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/relocation_work"
     },
     "relativeMotion": {
       "sha256": "6246e0707165ac69217ca66cc8cfe463254600f8b7c31763cd6c4cdba8cd927e",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/relative_motion"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/relative_motion"
     },
     "delayedWork": {
       "sha256": "7a538a0746834efac0b5188abc959b27251e4072c46cdd890db4e757c8603e4d",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/delayed_work"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/delayed_work"
     },
     "publicSignal": {
       "sha256": "f4506263145b687a573a9eda194a618e948cccafe057dcbeb2e14287eb8aa70c",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/public_signal"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/public_signal"
     },
     "materialLoss": {
       "sha256": "2e4dad4b0c675d4232983fa707afa02fb67fea532a828018a995e4284f134574",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/material_loss"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/material_loss"
     },
     "independentOffset": {
       "sha256": "200df063aeec09bbfe34cf64dea301cd0fc5f32966e4561d5cf2d16219f02983",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/independent_offset"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/independent_offset"
     },
     "privateTransfer": {
       "sha256": "bb037c74f7a16129a98ff242350d2523452c909fff529c69284417f40ae6ce3b",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/private_transfer"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/private_transfer"
     },
     "privateSignal": {
       "sha256": "5f1487402a49745aa3b2346c120f7d57a5fda3ad0d30404ac4b0571c31b57a64",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/private_signal"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/private_signal"
     },
     "isolatedGroups": {
       "sha256": "5b7500911dff83f1a7aa7a82a1f4ed243b8c511f53e28d1fd797233e4f850349",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/isolated_groups"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/isolated_groups"
     },
     "splitClocks": {
       "sha256": "d0fcd860e0629ae94307bebc142af580fbcaab6c1af955deb73044cab2043b4e",
       "file": "clocks.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/isolated_groups"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/isolated_groups"
     },
     "isolatedResponse": {
       "sha256": "38f758e716bfada65cca9a100960236272e04a7272f495f1b69e404153803c6e",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/isolated_response"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/isolated_response"
     },
     "dressedScale": {
       "sha256": "d2df2115654e88d05c4da5f97c694dafe10e40b6017acef4b9a455b032cea93c",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/dressed_scale"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/dressed_scale"
     },
     "collisions": {
       "sha256": "b180243c46ca090b3f08a6ffba178198ffa76cdee4e2b1afcad9ff234ff4675b",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions"
     },
     "ordinarySignal": {
       "sha256": "0b5d6f29f6e2b6dbef12b2e0ea4f61e9087cb27d9d103c9bce730dbb2b3edc1f",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/ordinary_signal"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/ordinary_signal"
     },
     "colourSelection": {
       "sha256": "62f30d47a2a2663805be504a3665c1d245bafbc929be1c9cec0ea79d417dc3c5",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection"
     },
     "ordinaryMass": {
       "sha256": "1891ca491e8ea65f1b11ba84cea64ada2746dbaf39f3c536317b7c2fda12eedc",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/ordinary_mass"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/ordinary_mass"
     },
     "ordinaryScale": {
       "sha256": "0b795abf343c42dcc1c97f7a90791201bbd91f813567f2defd5e7c0785604213",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/ordinary_scale"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/ordinary_scale"
     },
     "localInput": {
       "sha256": "fa1632881d83586887c9470d909d95bdabb38e7bb91a036ec0cc797cd50ce269",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/local_input"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/local_input"
     },
     "fieldTags": {
       "sha256": "1a87a9c191eb9082efd3c53c7c7a874cbb2be4ec80b5e4b8b4e8b06a41879ea7",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/field_tags"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/field_tags"
     },
     "sharpReference": {
       "sha256": "ac9648167ce9c57da4a9ad7ccd57ebdd57ddb3d8c0dfd4ac8bee8b75858bdb14",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/sharp_reference"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/sharp_reference"
     },
     "dynamicScale": {
       "sha256": "f0101577c6f5451a18ead3f40ead3253180fd9e39c50c18d04d2b7046d9cd843",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/dynamic_scale"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/dynamic_scale"
     },
     "localCopies": {
       "sha256": "d8a690bf012f555dc2d793f616f591a601c22262406ed9573ccd6cb469d70e21",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/local_copies"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/local_copies"
     },
     "sharpFloor": {
       "sha256": "ded7c63e588cb45bec6a7ad61d02503535c4921bd0f00074f652256b7d86fb0a",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor"
     },
     "sharpSource": {
       "sha256": "325a3a8b10e85ad1f6aa0f7d480f93ee118d9f5197ba03c2beaf498da896af6e",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor/source"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor/source"
     },
     "sharpPositive": {
       "sha256": "4ce386b0b4ad670f2262eb86972feb547cef823b1311eb5cb943943fa61e0021",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor/positive"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/sharp_floor/positive"
     },
     "opposite": {
       "sha256": "b7a1c54d75398090076b322db7a3e40778475c5c03e3f9348bc1b8610a546578",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/opposite_work"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/opposite_work"
     },
     "chargeProbe": {
       "sha256": "084eca34604f95ebe80101e40b8769ee8c66c386e85fbc267f4b039524315a50",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_probe"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_probe"
     },
     "selection": {
       "sha256": "e78f2562f817c8508e14e8044fe180ac137e310732cc6d4e73eab5d3e254f983",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/selection_free"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/selection_free"
     },
     "shared": {
       "sha256": "e610e73a6275b5afd0bbe1f8666a544c71580c89b50e7f0afc9e43fdb7faae43",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/shared_phase"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/shared_phase"
     },
     "paired": {
       "sha256": "e7309f1bf68ff5e0ef73fc770302fc0e6de39775e5886308932d4b01fba77613",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/paired_mass"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/paired_mass"
     },
     "responseFree": {
       "sha256": "7dbbb91c07527ae08b75f09b5f566adda8174cb1269a03d8f0058dceab55ca7a",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/free_response"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/free_response"
     },
     "passive": {
       "sha256": "9baea3ef88ebaa9c56268abc495785595e25b21905899dbcd8a2576122a25703",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/passive_origin"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/passive_origin"
     },
     "interaction": {
       "sha256": "ecd3c5a214002785b578aa8fcdf05b4761ac4f51af20f0253cb1dee715fa9347",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
     },
     "basis": {
       "sha256": "d9871adfc8716363346b199231a2a0d7db66652c6114a318ad975bbd6b5379fb",
       "file": "basis.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
     },
     "flavours": {
       "sha256": "7cc2f68f16eda0f06a3270535ff1b6b4e17e371cfd8d91d62e85be46bf63fdbc",
       "file": "flavours.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction"
     },
     "clockOrigin": {
       "sha256": "fb4336e81df7f4acc55b36e81d762a793c5305b9b9cb20cd553999c185794b59",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/common_origin"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/common_origin"
     },
     "chargeOrigin": {
       "sha256": "201a691772f91b1a7b78251d749eb766a660ce8bd594c5c44554972890d4a22a",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_origin"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_origin"
     },
     "blind": {
       "sha256": "696dedb304994a722ce1596a18656debea55285f2f6b89cf42b913ea4e0bfd68",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/blind_origin"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/blind_origin"
     },
     "drive": {
       "sha256": "6a1f9ad301ed7441802489a885012b197c5fb647d4bc480dfe17dafaf08e4cb8",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/bounded_drive"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/bounded_drive"
     },
     "standard": {
       "sha256": "9c7d85d321632bce2199bbe1597e6eeef30f00ecc60db1ad3cde0f283b897f32",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/release_standard"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/release_standard"
     },
     "charged": {
       "sha256": "90c1d0fb9e79cff32aa4418dd44e18f68c8c6cb6bb7e66a7080263651451d321",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/charged_standard"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/charged_standard"
     },
     "resolve": {
       "sha256": "11421821261d58b4b150ca1465ba2442f362485a7ba44c0dddaeac0f80e40a35",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/source_resolve"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/source_resolve"
     },
     "motion": {
       "sha256": "6d78379530a75bfe5a0147181ca7d3d83c4b7f93c14d90676e7099ce235d308d",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/common_motion"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/common_motion"
     },
     "mixed": {
       "sha256": "793b68d3f949c3423623419c4527ac83e8a2d638c302604d9d9ab4cd918ba374",
       "file": "mixed.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/common_motion"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/common_motion"
     },
     "joint": {
       "sha256": "61fc4836d36fe423245c1339fcd0165136af9b98f2f578aea1079cab2b5a9e91",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/common_response"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/common_response"
     },
     "scale": {
       "sha256": "cd9658c9f2f12287b0f012cb3555987b8320d0f5faf89b2d969a10b87790d15d",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/scale_response"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/scale_response"
     },
     "local": {
       "sha256": "c0649a0ffd9e4dc7492904460513e7a8867a8145fc42d7bc9db9def2304f724b",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/local_flight"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/local_flight"
     },
     "intact": {
       "sha256": "0fe4aaeeccd33e40bf777bfc35c95eadc39278a1992d01605dba8b7a79dc6617",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/intact_release"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/intact_release"
     },
     "recoil": {
       "sha256": "194246a0efa280ad76f0cda0c743318702cb4182e127fdf85d7d7516b3dbe1f4",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/recoil_reference"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/recoil_reference"
     },
     "edge": {
       "sha256": "765b5b8abfe675d44495725fd98f1a78fd2a0e8e1ac7825a819896052b6627a4",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/charged_edge"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/charged_edge"
     },
     "reference": {
       "sha256": "026d6e8d0ee9960b3058297a7fd14d8869617ce6677f539cfa1de7b610e9072d",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/paired_receiver"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/paired_receiver"
     },
     "spectrum": {
       "sha256": "fdccdd5c7cd85260b46de5d4e0f0151a1ebc5a41ac394c2d6b65f280fd899a6c",
       "file": "spectrum.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
     },
     "match": {
       "sha256": "714964cef0cd070d4b339907d90c98375974358889193ae7c214ea985baac866",
       "file": "match.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
     },
     "supply": {
       "sha256": "950e7baf86bee7b8495b2b4021cd206cf5f8bec543eda63dca54c690412cab33",
       "file": "supply.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
     },
     "mass": {
       "sha256": "69c393cf20cb6d6d84ce26a505da5ab37d3727431535dcdcbf2dd6fc659e0dd1",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/equal_return"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/equal_return"
     },
     "response": {
       "sha256": "0411b655270aaf4b979b00ee2976c30b3a85bad1d94c7d7cede67cbbc754e24d",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/three_openings"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/three_openings"
     },
     "binary": {
       "sha256": "de8abf8ac7de313d0cf9cb518bc315a27aa5ed80064f43ba308a2937f218c9d1",
       "file": "binary.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
     },
     "change": {
       "sha256": "54f96a045ca88f0db97955606f5ffe5488833a8545fd21d7d8547ec8016d1edb",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/first_change"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/first_change"
     },
     "delay": {
       "sha256": "392b17fdbdbaaa609d1c9d0690a0e951d343b8b3554b778c04598004d74c246f",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/port_delay"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/port_delay"
     },
     "lines": {
       "sha256": "68bd827ae9c52045d60dd84b97bb5fc9973898ae4d5e98007c1a41c0a5d0e466",
       "file": "lines.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
     },
     "work": {
       "sha256": "590efa8cba919edb12373e5dd04927f50dda951400982a86178a242a511579f2",
       "file": "work.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
     },
     "visit": {
       "sha256": "cd37781bab426daae8dbdc0b9a715392e603a33af7e9608836e86e5b7a5cd7ed",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
     },
     "barrier": {
       "sha256": "8c5824d284d5a87b79831cd7371532f5b74cb78c0fae436f0fd293344d816ed1",
       "file": "receipt.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_13/free_barrier"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/free_barrier"
     },
     "rest": {
       "sha256": "c6ae710801f0f510826a4985f7f086e084f5c38f637121f698cd97234c00fca9",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_14/common_rest"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/common_rest"
     },
     "crossing": {
       "sha256": "751fddb60921c5c68b75237cff59eb918297b3da3e524d4de79ce43f014afb72",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/a5355ebe882a66aa4fe7d139942cb708d736a4e2/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
     }
+  },
+  "clockedImpulses": {
+    "release": "20261203-electric-seams-v1",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "prior_sha256": "491ee02c8e1f5f6bd0dc1e653d50c7a45ae0cbd84298640af8aaead62884353e",
+    "clock_sha256": "38a6f7a4849c503b61cc0bdeb4b6ed898d7ef891af411c3b1cb60ab260d48f88",
+    "design_sha256": "5b97ee33c166b46045bf10461f31afbeca5f3e3c51258f654c522c557093b51c",
+    "unit": 1000000000000,
+    "receiver": [
+      52,
+      56
+    ],
+    "contacts": [
+      [
+        5,
+        21
+      ],
+      [
+        14,
+        32
+      ]
+    ],
+    "gain": [
+      9993994877590,
+      10804306206290,
+      12738325066049,
+      16568247316656,
+      17499671733038,
+      17770317857602,
+      19520794518123,
+      20194411948564,
+      21874801555891,
+      22783766656537,
+      23048341653483,
+      23915564704785,
+      24794491226938,
+      25313720859751,
+      25822688809266,
+      26444057083834,
+      26608254367957,
+      26832789042681,
+      27445988686637,
+      28055103988072,
+      28343348022801,
+      28477525471262,
+      28919537140781,
+      29190213311935,
+      29686187277861,
+      29807791080715
+    ],
+    "launch": 6800893971,
+    "conditional": 999999992052,
+    "scale": 125000000000,
+    "attempts": 4294967296,
+    "seed": 2026121404,
+    "trials": [
+      {
+        "delay": 1,
+        "flashes": 29196649,
+        "dark": 0,
+        "upper": 256727,
+        "mean": 6958,
+        "worst": 7942,
+        "signs": [
+          -7907,
+          -7920,
+          -7676,
+          -5449,
+          -4673,
+          -4476,
+          -2881,
+          -2136,
+          -535,
+          432,
+          718,
+          1575,
+          2395,
+          2799,
+          3297,
+          3783,
+          3933,
+          4128,
+          4583,
+          5071,
+          5255,
+          5390,
+          5632,
+          5820,
+          6112,
+          6213
+        ]
+      },
+      {
+        "delay": 2,
+        "flashes": 29201639,
+        "dark": 0,
+        "upper": 256683,
+        "mean": 2853,
+        "worst": 7947,
+        "signs": [
+          -1692,
+          199,
+          4169,
+          7988,
+          7662,
+          7395,
+          5250,
+          4300,
+          911,
+          -805,
+          -1282,
+          -2916,
+          -4451,
+          -5382,
+          -5976,
+          -6775,
+          -6908,
+          -7088,
+          -7591,
+          -7804,
+          -7922,
+          -7862,
+          -7994,
+          -7939,
+          -7829,
+          -7721
+        ]
+      },
+      {
+        "delay": 4,
+        "flashes": 29216161,
+        "dark": 1,
+        "upper": 338262,
+        "mean": 4698,
+        "worst": 7947,
+        "signs": [
+          3274,
+          -176,
+          -7359,
+          908,
+          4660,
+          5407,
+          7771,
+          7332,
+          1807,
+          -1602,
+          -2525,
+          -5389,
+          -7308,
+          -8061,
+          -7849,
+          -7361,
+          -7017,
+          -6513,
+          -5025,
+          -2904,
+          -1961,
+          -1305,
+          109,
+          1161,
+          2880,
+          3411
+        ]
+      },
+      {
+        "delay": 8,
+        "flashes": 29213993,
+        "dark": 0,
+        "upper": 256574,
+        "mean": 3152,
+        "worst": 7861,
+        "signs": [
+          5960,
+          -351,
+          -6479,
+          -1399,
+          -7128,
+          -7928,
+          1381,
+          6678,
+          3491,
+          -3131,
+          -4740,
+          -7600,
+          -5030,
+          -2052,
+          2195,
+          5767,
+          6611,
+          7426,
+          7401,
+          5427,
+          3545,
+          2986,
+          -603,
+          -2408,
+          -5526,
+          -5879
+        ]
+      },
+      {
+        "delay": 16,
+        "flashes": 29202714,
+        "dark": 0,
+        "upper": 256673,
+        "mean": 3422,
+        "worst": 7944,
+        "signs": [
+          7805,
+          -700,
+          7108,
+          -2733,
+          -4684,
+          -1171,
+          -3763,
+          -6908,
+          6049,
+          -5699,
+          -7204,
+          363,
+          8380,
+          2736,
+          -4028,
+          -8447,
+          -7416,
+          -5060,
+          3208,
+          7950,
+          6256,
+          5625,
+          -1206,
+          -4607,
+          -8112,
+          -7522
+        ]
+      },
+      {
+        "delay": 32,
+        "flashes": 29216615,
+        "dark": 0,
+        "upper": 256551,
+        "mean": 4313,
+        "worst": 7916,
+        "signs": [
+          -2295,
+          -1376,
+          -4371,
+          -4953,
+          9087,
+          2294,
+          -6972,
+          5434,
+          5946,
+          -7462,
+          -1914,
+          2045,
+          2850,
+          4833,
+          -6857,
+          1407,
+          5780,
+          7337,
+          -7879,
+          1167,
+          6914,
+          8707,
+          -2403,
+          -7641,
+          -1372,
+          3116
+        ]
+      },
+      {
+        "delay": 64,
+        "flashes": 29202229,
+        "dark": 0,
+        "upper": 256678,
+        "mean": 3493,
+        "worst": 7854,
+        "signs": [
+          3882,
+          -2567,
+          2770,
+          -6291,
+          4230,
+          4391,
+          -10050,
+          -3618,
+          -8577,
+          2595,
+          8035,
+          4086,
+          -1675,
+          5240,
+          -6093,
+          -7422,
+          -8945,
+          3069,
+          -9625,
+          -2137,
+          -6258,
+          3920,
+          -4737,
+          -5811,
+          1287,
+          -3363
+        ]
+      },
+      {
+        "delay": 128,
+        "flashes": 29214810,
+        "dark": 0,
+        "upper": 256567,
+        "mean": 3381,
+        "worst": 7923,
+        "signs": [
+          6541,
+          -3746,
+          2414,
+          4176,
+          1199,
+          7295,
+          -2671,
+          -846,
+          2742,
+          -1598,
+          12637,
+          8135,
+          -2547,
+          -8033,
+          8288,
+          -12665,
+          2219,
+          -8127,
+          1212,
+          -4098,
+          5708,
+          -943,
+          -8941,
+          6995,
+          2445,
+          -4939
+        ]
+      },
+      {
+        "delay": 256,
+        "flashes": 29207224,
+        "dark": 0,
+        "upper": 256634,
+        "mean": 4701,
+        "worst": 7943,
+        "signs": [
+          5337,
+          1087,
+          -10595,
+          4819,
+          3165,
+          5524,
+          -11735,
+          18876,
+          -12542,
+          -2573,
+          8979,
+          15986,
+          325,
+          -4901,
+          -3421,
+          -13199,
+          -13890,
+          -10161,
+          -17440,
+          -6856,
+          -1951,
+          -519,
+          -14131,
+          -371,
+          3897,
+          599
+        ]
+      },
+      {
+        "delay": 512,
+        "flashes": 29206757,
+        "dark": 0,
+        "upper": 256638,
+        "mean": 3920,
+        "worst": 7899,
+        "signs": [
+          -9736,
+          21929,
+          -23057,
+          9724,
+          11529,
+          -8140,
+          -22950,
+          17434,
+          -16071,
+          -816,
+          19573,
+          29878,
+          20563,
+          -12647,
+          10989,
+          -13511,
+          -14157,
+          118,
+          -16957,
+          -5378,
+          -13083,
+          7444,
+          -11172,
+          -6551,
+          1309,
+          18040
+        ]
+      },
+      {
+        "delay": 1024,
+        "flashes": 29208551,
+        "dark": 0,
+        "upper": 256622,
+        "mean": 4478,
+        "worst": 7948,
+        "signs": [
+          295,
+          26272,
+          -46101,
+          20122,
+          42728,
+          -378,
+          -42224,
+          54308,
+          -33619,
+          16703,
+          39138,
+          47984,
+          23668,
+          -39835,
+          9540,
+          -31459,
+          -19968,
+          -19538,
+          -42473,
+          9234,
+          -24601,
+          34740,
+          -27286,
+          -12712,
+          -17977,
+          25750
+        ]
+      },
+      {
+        "delay": 2048,
+        "flashes": 29212480,
+        "dark": 0,
+        "upper": 256587,
+        "mean": 3626,
+        "worst": 7913,
+        "signs": [
+          -16221,
+          59629,
+          -92100,
+          44866,
+          69091,
+          -793,
+          -67536,
+          93273,
+          -76264,
+          23033,
+          78211,
+          82121,
+          58941,
+          -84839,
+          7068,
+          -81458,
+          -41106,
+          -21438,
+          -83685,
+          134,
+          -39754,
+          51591,
+          -54333,
+          -22600,
+          -15524,
+          34376
+        ]
+      },
+      {
+        "delay": 4096,
+        "flashes": 29213188,
+        "dark": 0,
+        "upper": 256581,
+        "mean": 3697,
+        "worst": 7888,
+        "signs": [
+          -22176,
+          118548,
+          -183413,
+          108585,
+          147594,
+          -1585,
+          -139251,
+          194206,
+          -171767,
+          48335,
+          155910,
+          169792,
+          132147,
+          -169405,
+          17704,
+          -151628,
+          -89680,
+          -50189,
+          -159424,
+          10647,
+          -60856,
+          111593,
+          -106884,
+          -30741,
+          -50880,
+          79654
+        ]
+      },
+      {
+        "delay": 8192,
+        "flashes": 29216351,
+        "dark": 0,
+        "upper": 256553,
+        "mean": 4187,
+        "worst": 7947,
+        "signs": [
+          -27104,
+          232238,
+          -361521,
+          204482,
+          313889,
+          -3170,
+          -278360,
+          408866,
+          -327488,
+          109154,
+          308218,
+          359630,
+          258201,
+          -336778,
+          52058,
+          -306198,
+          -199899,
+          -99596,
+          -298558,
+          19020,
+          -136162,
+          221990,
+          -203332,
+          -56014,
+          -84659,
+          175239
+        ]
+      },
+      {
+        "delay": 16384,
+        "flashes": 29218400,
+        "dark": 0,
+        "upper": 256535,
+        "mean": 4974,
+        "worst": 7925,
+        "signs": [
+          -65368,
+          445258,
+          -703250,
+          413188,
+          613200,
+          -6340,
+          -555620,
+          797813,
+          -655593,
+          230199,
+          599710,
+          701214,
+          495960,
+          -662042,
+          101037,
+          -627254,
+          -379567,
+          -193902,
+          -616457,
+          25536,
+          -277813,
+          436378,
+          -389742,
+          -112353,
+          -180169,
+          341838
+        ]
+      },
+      {
+        "delay": 32768,
+        "flashes": 29210983,
+        "dark": 0,
+        "upper": 256601,
+        "mean": 3080,
+        "worst": 7757,
+        "signs": [
+          -146084,
+          904846,
+          -1423410,
+          844514,
+          1221372,
+          -12680,
+          -1104170,
+          1613111,
+          -1311186,
+          456940,
+          1202820,
+          1415369,
+          1011697,
+          -1309579,
+          202130,
+          -1258521,
+          -778000,
+          -368028,
+          -1218015,
+          39237,
+          -555299,
+          852274,
+          -789973,
+          -227087,
+          -376381,
+          663990
+        ]
+      },
+      {
+        "delay": 65536,
+        "flashes": 29207513,
+        "dark": 1,
+        "upper": 338363,
+        "mean": 4404,
+        "worst": 7941,
+        "signs": [
+          -284492,
+          1803517,
+          -2836358,
+          1679525,
+          2442995,
+          -25360,
+          -2187704,
+          3214559,
+          -2622368,
+          897521,
+          2405564,
+          2841259,
+          2005745,
+          -2625578,
+          404709,
+          -2516916,
+          -1540988,
+          -752897,
+          -2443013,
+          81883,
+          -1108190,
+          1724572,
+          -1596753,
+          -467074,
+          -743925,
+          1345354
+        ]
+      },
+      {
+        "delay": 131072,
+        "flashes": 29202873,
+        "dark": 0,
+        "upper": 256672,
+        "mean": 3473,
+        "worst": 7944,
+        "signs": [
+          -548540,
+          3586552,
+          -5655854,
+          3360787,
+          4887869,
+          -50717,
+          -4396012,
+          6415000,
+          -5244706,
+          1796919,
+          4810525,
+          5680145,
+          4018848,
+          -5271735,
+          812621,
+          -5032850,
+          -3078556,
+          -1495469,
+          -4906670,
+          179993,
+          -2203382,
+          3431187,
+          -3183246,
+          -944806,
+          -1468385,
+          2684542
+        ]
+      }
+    ],
+    "allowance": 500000,
+    "max_age": 262145,
+    "marked": [
+      69197735983,
+      271514894112
+    ],
+    "stop": 159415677290,
+    "one_mark": 19230769231,
+    "histogram": [
+      1,
+      18,
+      274,
+      2287,
+      11494,
+      35776,
+      68552,
+      78144,
+      49344,
+      14848,
+      1408
+    ],
+    "first": 174763,
+    "exact": {
+      "error": 73006873886,
+      "one": 994669996364,
+      "prepared": 963879525359
+    },
+    "sample": {
+      "error": 93553760939,
+      "one": 991247693813,
+      "prepared": 955647319867
+    },
+    "single_launch": 15383382762,
+    "single": 999959311055,
+    "direct": [
+      {
+        "age": 0,
+        "sites": [
+          211899,
+          3959059,
+          1000000000000
+        ],
+        "largest": 1000000000000,
+        "edge": [
+          40,
+          56
+        ],
+        "changed": 0,
+        "terms": 0
+      },
+      {
+        "age": 1,
+        "sites": [
+          219860,
+          4350493,
+          981448846578
+        ],
+        "largest": 981448846578,
+        "edge": [
+          40,
+          56
+        ],
+        "changed": 71,
+        "terms": 1
+      },
+      {
+        "age": 4,
+        "sites": [
+          321654,
+          24506752,
+          754953469475
+        ],
+        "largest": 754953469475,
+        "edge": [
+          40,
+          56
+        ],
+        "changed": 100,
+        "terms": 1
+      },
+      {
+        "age": 5,
+        "sites": [
+          1168138,
+          66055139,
+          656376251209
+        ],
+        "largest": 656376251209,
+        "edge": [
+          40,
+          56
+        ],
+        "changed": 100,
+        "terms": 2
+      },
+      {
+        "age": 13,
+        "sites": [
+          2610698811,
+          4759026616,
+          303411537400
+        ],
+        "largest": 303411537400,
+        "edge": [
+          40,
+          56
+        ],
+        "changed": 101,
+        "terms": 3
+      },
+      {
+        "age": 37,
+        "sites": [
+          5220852555,
+          2251491402,
+          132504272115
+        ],
+        "largest": 132504272115,
+        "edge": [
+          40,
+          56
+        ],
+        "changed": 101,
+        "terms": 3
+      },
+      {
+        "age": 150,
+        "sites": [
+          8940253907,
+          52997610389,
+          268290473326
+        ],
+        "largest": 268290473326,
+        "edge": [
+          40,
+          56
+        ],
+        "changed": 101,
+        "terms": 4
+      },
+      {
+        "age": 1024,
+        "sites": [
+          791509776,
+          15577682995,
+          149774549596
+        ],
+        "largest": 277131185849,
+        "edge": [
+          73,
+          75
+        ],
+        "changed": 101,
+        "terms": 1
+      },
+      {
+        "age": 20857,
+        "sites": [
+          297250854,
+          49978805078,
+          168171233603
+        ],
+        "largest": 168171233603,
+        "edge": [
+          40,
+          56
+        ],
+        "changed": 101,
+        "terms": 6
+      },
+      {
+        "age": 20858,
+        "sites": [
+          1023970364,
+          46331168791,
+          168996855842
+        ],
+        "largest": 172327021162,
+        "edge": [
+          48,
+          52
+        ],
+        "changed": 101,
+        "terms": 6
+      },
+      {
+        "age": 41713,
+        "sites": [
+          6779930190,
+          73981338256,
+          37025186409
+        ],
+        "largest": 174696854965,
+        "edge": [
+          54,
+          72
+        ],
+        "changed": 101,
+        "terms": 6
+      },
+      {
+        "age": 41714,
+        "sites": [
+          6835854304,
+          73106394400,
+          49406181422
+        ],
+        "largest": 157946195001,
+        "edge": [
+          73,
+          75
+        ],
+        "changed": 101,
+        "terms": 6
+      },
+      {
+        "age": 262144,
+        "sites": [
+          8006763246,
+          15435095377,
+          188855876794
+        ],
+        "largest": 188855876794,
+        "edge": [
+          40,
+          56
+        ],
+        "changed": 101,
+        "terms": 2
+      },
+      {
+        "age": 262145,
+        "sites": [
+          9143558597,
+          17574464953,
+          152279460483
+        ],
+        "largest": 174958602595,
+        "edge": [
+          44,
+          48
+        ],
+        "changed": 101,
+        "terms": 3
+      }
+    ],
+    "threshold": [
+      {
+        "source": 21,
+        "out": 16,
+        "ordinary": [
+          2035497,
+          272831
+        ],
+        "reset": [
+          34533514761,
+          34487331830
+        ]
+      },
+      {
+        "source": 22,
+        "out": 16,
+        "ordinary": [
+          4300518,
+          517622
+        ],
+        "reset": [
+          35659626713,
+          35105532158
+        ]
+      }
+    ]
+  },
+  "mobilePartner": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "prior_sha256": "c59d73877f35552ac1ef4430c74ecfeeabbd0cc9f86e1a5048c1e70ea330d822",
+    "seed": 2026120113,
+    "unit": 1000000000000000,
+    "lines": [
+      2147336373871937,
+      2308541617880404,
+      2681521845131767,
+      3365052911583263,
+      3519226539291688,
+      3563098669542978,
+      3836590600439235,
+      3937036748784695,
+      4175826311679990,
+      4297947860128465,
+      4332563389211034,
+      4443087518904783,
+      4550521528888823,
+      4611831637319255,
+      4670383435388289,
+      4739801713004263,
+      4757768386927423,
+      4782083099151132,
+      4846997107101529,
+      4909335982108548,
+      4938097341443985,
+      4951324854805319,
+      4994180144357578,
+      5019881660616056,
+      5065915986841217,
+      5076994673483327
+    ],
+    "global_test": {
+      "tags": 16,
+      "candidates": 22,
+      "patterns": 8,
+      "rows": [
+        {
+          "price": "4271073144732813518/5891389792320519549",
+          "parts": [
+            3,
+            0,
+            0
+          ],
+          "changed": [
+            9,
+            0,
+            0
+          ],
+          "example": [],
+          "other": []
+        },
+        {
+          "price": "8518116116992843735/11782779584641039098",
+          "parts": [
+            6,
+            0,
+            0
+          ],
+          "changed": [
+            0,
+            0,
+            0
+          ],
+          "example": [],
+          "other": []
+        },
+        {
+          "price": "28034803681071626273/41239728546243636843",
+          "parts": [
+            3,
+            0,
+            0
+          ],
+          "changed": [
+            9,
+            0,
+            0
+          ],
+          "example": [],
+          "other": []
+        },
+        {
+          "price": "54523961891775195481/82479457092487273686",
+          "parts": [
+            6,
+            0,
+            0
+          ],
+          "changed": [
+            0,
+            0,
+            0
+          ],
+          "example": [],
+          "other": []
+        },
+        {
+          "price": "21623260760947880359/27493152364162424562",
+          "parts": [
+            2,
+            1,
+            0
+          ],
+          "changed": [
+            11,
+            3,
+            0
+          ],
+          "example": [
+            [
+              [
+                56,
+                48,
+                52
+              ],
+              [
+                57,
+                54,
+                55
+              ],
+              [
+                34,
+                73,
+                75
+              ]
+            ],
+            0
+          ],
+          "other": [
+            [
+              [
+                44,
+                48,
+                52
+              ],
+              [
+                57,
+                54,
+                55
+              ],
+              [
+                34,
+                73,
+                75
+              ]
+            ],
+            56
+          ]
+        },
+        {
+          "price": "3774436960363240245/4582192060693737427",
+          "parts": [
+            6,
+            3,
+            0
+          ],
+          "changed": [
+            0,
+            0,
+            0
+          ],
+          "example": [
+            [
+              [
+                44,
+                48,
+                52
+              ],
+              [
+                57,
+                54,
+                55
+              ],
+              [
+                34,
+                73,
+                75
+              ]
+            ],
+            40
+          ],
+          "other": []
+        },
+        {
+          "price": "18250791065052983029/27493152364162424562",
+          "parts": [
+            6,
+            0,
+            0
+          ],
+          "changed": [
+            15,
+            2,
+            0
+          ],
+          "example": [],
+          "other": [
+            [
+              [
+                56,
+                48,
+                52
+              ],
+              [
+                57,
+                54,
+                55
+              ],
+              [
+                34,
+                73,
+                75
+              ]
+            ],
+            53
+          ]
+        },
+        {
+          "price": "476544065972040875/723504009583221699",
+          "parts": [
+            18,
+            0,
+            0
+          ],
+          "changed": [
+            0,
+            0,
+            0
+          ],
+          "example": [],
+          "other": []
+        }
+      ]
+    },
+    "detached": 29181,
+    "rows": [
+      {
+        "word": "LL",
+        "shift": "5074758256584251825/82479457092487273686",
+        "closest": [
+          [
+            39,
+            36,
+            74,
+            0
+          ],
+          "7598201216315784023/123719185638730910529"
+        ],
+        "smallest": [
+          [
+            78,
+            9,
+            37,
+            0
+          ],
+          "115513811387291593/247438371277461821058"
+        ],
+        "wide": 15620
+      },
+      {
+        "word": "LU",
+        "shift": "8313052467588418265/82479457092487273686",
+        "closest": [
+          [
+            31,
+            28,
+            66,
+            51
+          ],
+          "12466956368134411757/123719185638730910529"
+        ],
+        "smallest": [
+          [
+            32,
+            14,
+            17,
+            51
+          ],
+          "-20466585036270202/123719185638730910529"
+        ],
+        "wide": 1404
+      },
+      {
+        "word": "UL",
+        "shift": "-1317234166984303459/82479457092487273686",
+        "closest": [
+          [
+            46,
+            47,
+            49,
+            0
+          ],
+          "126657772753811801/6511536086248995291"
+        ],
+        "smallest": [
+          [
+            46,
+            47,
+            49,
+            0
+          ],
+          "126657772753811801/6511536086248995291"
+        ],
+        "wide": 0,
+        "patterns": 2701,
+        "ties": [
+          {
+            "returned": 0,
+            "pair": [
+              49,
+              51
+            ],
+            "partner": null,
+            "near": [
+              46,
+              50,
+              69
+            ],
+            "retained": 210,
+            "lost": 2346
+          },
+          {
+            "returned": 1,
+            "pair": [
+              73,
+              75
+            ],
+            "partner": null,
+            "near": [
+              34,
+              72,
+              74
+            ],
+            "retained": 210,
+            "lost": 2346
+          }
+        ],
+        "all_windows": [
+          {
+            "floor": 29820984682,
+            "input": [],
+            "output": [],
+            "reference": 0,
+            "sites": [
+              1,
+              9,
+              73,
+              0
+            ],
+            "incident_rate": 970644280793415
+          },
+          {
+            "floor": 674100473,
+            "input": [
+              19
+            ],
+            "output": [
+              17
+            ],
+            "reference": 1,
+            "sites": [
+              1,
+              20,
+              75,
+              0
+            ],
+            "incident_rate": 328417539694
+          },
+          {
+            "floor": 1991160,
+            "input": [
+              18,
+              22
+            ],
+            "output": [
+              2,
+              3,
+              15
+            ],
+            "reference": 1,
+            "sites": [
+              1,
+              17,
+              41,
+              0
+            ],
+            "incident_rate": 1301996846
+          }
+        ],
+        "whole_windows": [
+          {
+            "floor": 19451289384884,
+            "input": [],
+            "output": [],
+            "reference": 0,
+            "sites": [
+              46,
+              47,
+              49,
+              79
+            ],
+            "incident_rate": 970644280793415
+          },
+          {
+            "floor": 9495738477,
+            "input": [
+              21
+            ],
+            "output": [
+              18
+            ],
+            "reference": 1,
+            "sites": [
+              10,
+              11,
+              13,
+              79
+            ],
+            "incident_rate": 997856950937
+          },
+          {
+            "floor": 15733824,
+            "input": [
+              4,
+              26
+            ],
+            "output": [
+              8,
+              11
+            ],
+            "reference": 1,
+            "sites": [
+              70,
+              29,
+              32,
+              79
+            ],
+            "incident_rate": 327317015
+          }
+        ],
+        "guard": [
+          {
+            "first": [
+              46,
+              50,
+              69
+            ],
+            "second": [],
+            "answers": [
+              2346,
+              207,
+              3
+            ],
+            "tests": [
+              [
+                46,
+                0,
+                1
+              ],
+              [
+                50,
+                0,
+                1
+              ],
+              [
+                69,
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "first": [
+              34,
+              72,
+              74
+            ],
+            "second": [],
+            "answers": [
+              2346,
+              207,
+              3
+            ],
+            "tests": [
+              [
+                34,
+                0,
+                1
+              ],
+              [
+                72,
+                0,
+                1
+              ],
+              [
+                74,
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "mean": 29795220969032
+      },
+      {
+        "word": "UU",
+        "shift": "-197938370962535731/82479457092487273686",
+        "closest": [
+          [
+            33,
+            13,
+            74,
+            36
+          ],
+          "-1434314260755125/11782779584641039098"
+        ],
+        "smallest": [
+          [
+            33,
+            13,
+            74,
+            36
+          ],
+          "-1434314260755125/11782779584641039098"
+        ],
+        "wide": 23,
+        "patterns": 194472,
+        "ties": [
+          {
+            "returned": 0,
+            "pair": [
+              49,
+              51
+            ],
+            "partner": 40,
+            "near": [
+              46,
+              50,
+              69
+            ],
+            "retained": 3,
+            "lost": 68
+          },
+          {
+            "returned": 1,
+            "pair": [
+              73,
+              75
+            ],
+            "partner": 40,
+            "near": [
+              34,
+              72,
+              74
+            ],
+            "retained": 3,
+            "lost": 68
+          }
+        ],
+        "all_windows": [
+          {
+            "floor": 333416017,
+            "input": [],
+            "output": [],
+            "reference": 1,
+            "sites": [
+              0,
+              57,
+              73,
+              44
+            ],
+            "incident_rate": 937245085208422
+          },
+          {
+            "floor": 6959298,
+            "input": [
+              24
+            ],
+            "output": [
+              16
+            ],
+            "reference": 1,
+            "sites": [
+              0,
+              10,
+              17,
+              66
+            ],
+            "incident_rate": 274887423168
+          },
+          {
+            "floor": 82654,
+            "input": [
+              4,
+              16
+            ],
+            "output": [
+              5,
+              8
+            ],
+            "reference": 0,
+            "sites": [
+              0,
+              12,
+              74,
+              50
+            ],
+            "incident_rate": 909115535
+          }
+        ],
+        "whole_windows": [
+          {
+            "floor": 121729703110,
+            "input": [],
+            "output": [],
+            "reference": 0,
+            "sites": [
+              33,
+              13,
+              74,
+              36
+            ],
+            "incident_rate": 937245085208422
+          },
+          {
+            "floor": 74459970,
+            "input": [
+              24
+            ],
+            "output": [
+              15
+            ],
+            "reference": 1,
+            "sites": [
+              13,
+              10,
+              15,
+              67
+            ],
+            "incident_rate": 274887423168
+          },
+          {
+            "floor": 177103,
+            "input": [
+              15,
+              18
+            ],
+            "output": [
+              3,
+              3,
+              6
+            ],
+            "reference": 0,
+            "sites": [
+              67,
+              64,
+              65,
+              33
+            ],
+            "incident_rate": 3478952336
+          }
+        ],
+        "guard": [
+          {
+            "first": [
+              46,
+              50,
+              69
+            ],
+            "second": [
+              44,
+              56
+            ],
+            "answers": [
+              2550,
+              6,
+              0
+            ],
+            "tests": [
+              [
+                46,
+                44,
+                1
+              ],
+              [
+                50,
+                44,
+                1
+              ],
+              [
+                69,
+                44,
+                1
+              ],
+              [
+                44,
+                46,
+                1
+              ],
+              [
+                56,
+                46,
+                1
+              ]
+            ]
+          },
+          {
+            "first": [
+              34,
+              72,
+              74
+            ],
+            "second": [
+              44,
+              51,
+              56
+            ],
+            "answers": [
+              2547,
+              9,
+              0
+            ],
+            "tests": [
+              [
+                34,
+                44,
+                1
+              ],
+              [
+                72,
+                44,
+                1
+              ],
+              [
+                74,
+                44,
+                1
+              ],
+              [
+                44,
+                34,
+                1
+              ],
+              [
+                51,
+                34,
+                1
+              ],
+              [
+                56,
+                34,
+                1
+              ]
+            ]
+          }
+        ],
+        "mean": 64810467222572,
+        "tight": {
+          "reject": {
+            "alias": 14,
+            "separate": 9
+          },
+          "signed_count": 10,
+          "signed": [
+            30,
+            49,
+            69,
+            46
+          ],
+          "signed_price": "4690949824381547/17674169376961558647",
+          "first": [
+            58,
+            22,
+            76,
+            41
+          ],
+          "price": "24601507946133121/4582192060693737427"
+        }
+      }
+    ]
+  },
+  "partnerReference": {
+    "slots": [
+      0,
+      28,
+      43,
+      56,
+      58,
+      90,
+      99,
+      108,
+      123,
+      148,
+      179,
+      199,
+      201,
+      264,
+      285,
+      304,
+      323,
+      337,
+      376,
+      381,
+      392,
+      426,
+      433,
+      459,
+      468,
+      493,
+      514,
+      554,
+      583,
+      593,
+      600,
+      607,
+      625,
+      634,
+      654,
+      693,
+      718,
+      751,
+      772,
+      794,
+      824,
+      826,
+      841,
+      878,
+      887,
+      930,
+      942,
+      952,
+      968,
+      981,
+      986,
+      1017,
+      1019
+    ],
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "prior_sha256": "fc1db77b1fdb137bd1ceef1d891d4781792f40ebccaa5e32c7b416d146483bee",
+    "seed": 2026120113,
+    "offset": 0.16,
+    "cases": [
+      {
+        "route": [
+          40,
+          44
+        ],
+        "qualifying": [
+          [
+            1,
+            44
+          ],
+          [
+            3,
+            46
+          ],
+          [
+            10,
+            69
+          ]
+        ],
+        "placements": 71,
+        "comparisons": [
+          {
+            "letter": "L",
+            "neutral": 0.6195602531,
+            "positive": 0.4610165068,
+            "neutral_full": 0.7249686908,
+            "first": 0.7229292592,
+            "second": 0.6744737075,
+            "lower": 0.0088807952,
+            "least": 0.6744737075,
+            "incompatible": [
+              [
+                73,
+                0.5661172969
+              ],
+              [
+                26,
+                0.4710963796
+              ]
+            ],
+            "support": [
+              [
+                40,
+                0.1685261304,
+                0.7229292592
+              ],
+              [
+                44,
+                0.2466236054,
+                0.6744737075
+              ],
+              [
+                46,
+                0.1342728518,
+                0.7940232472
+              ],
+              [
+                57,
+                0.1986690155,
+                0.8146036248
+              ],
+              [
+                69,
+                0.1342728518,
+                0.8968381054
+              ],
+              [
+                72,
+                0.1986690155,
+                0.8795381797
+              ],
+              [
+                73,
+                -0.0810334703,
+                0.9456909031
+              ]
+            ],
+            "distances": [
+              [
+                0.0,
+                0.3520881019,
+                0.6892229777,
+                0.8053413879,
+                0.8755682661,
+                0.9338189046,
+                0.8195623923
+              ],
+              [
+                0.3520881019,
+                0.0,
+                0.5326059786,
+                0.8500155215,
+                0.792057057,
+                0.9345840719,
+                0.7917102204
+              ],
+              [
+                0.6892229777,
+                0.5326059786,
+                0.0,
+                0.9244030913,
+                0.634256564,
+                0.9899169021,
+                0.8125445901
+              ],
+              [
+                0.8053413879,
+                0.8500155215,
+                0.9244030913,
+                0.0,
+                0.9511305815,
+                0.6514213955,
+                0.7266577444
+              ],
+              [
+                0.8755682661,
+                0.792057057,
+                0.634256564,
+                0.9511305815,
+                0.0,
+                0.9635691029,
+                0.7218584266
+              ],
+              [
+                0.9338189046,
+                0.9345840719,
+                0.9899169021,
+                0.6514213955,
+                0.9635691029,
+                0.0,
+                0.5790736247
+              ],
+              [
+                0.8195623923,
+                0.7917102204,
+                0.8125445901,
+                0.7266577444,
+                0.7218584266,
+                0.5790736247,
+                0.0
+              ]
+            ]
+          },
+          {
+            "letter": "U",
+            "neutral": 0.5444966399,
+            "positive": 0.3877144908,
+            "neutral_full": 0.6798008782,
+            "first": 0.6610611153,
+            "second": 0.5727042697,
+            "lower": 0.0156359729,
+            "least": 0.5727042697,
+            "incompatible": [
+              [
+                73,
+                0.6007657291
+              ],
+              [
+                26,
+                0.4079303833
+              ]
+            ],
+            "support": [
+              [
+                40,
+                0.1702877275,
+                0.6610611153
+              ],
+              [
+                44,
+                0.3223722842,
+                0.5727042697
+              ],
+              [
+                46,
+                0.2088471325,
+                0.675018298
+              ],
+              [
+                57,
+                0.1763554512,
+                0.8562278289
+              ],
+              [
+                69,
+                0.2088471325,
+                0.814313783
+              ],
+              [
+                72,
+                0.1763554512,
+                0.960472894
+              ],
+              [
+                73,
+                -0.2630651791,
+                1.0751587992
+              ]
+            ],
+            "distances": [
+              [
+                0.0,
+                0.3520881019,
+                0.6892229777,
+                0.8053413879,
+                0.8755682661,
+                0.9338189046,
+                0.8195623923
+              ],
+              [
+                0.3520881019,
+                0.0,
+                0.5326059786,
+                0.8500155215,
+                0.792057057,
+                0.9345840719,
+                0.7917102204
+              ],
+              [
+                0.6892229777,
+                0.5326059786,
+                0.0,
+                0.9244030913,
+                0.634256564,
+                0.9899169021,
+                0.8125445901
+              ],
+              [
+                0.8053413879,
+                0.8500155215,
+                0.9244030913,
+                0.0,
+                0.9511305815,
+                0.6514213955,
+                0.7266577444
+              ],
+              [
+                0.8755682661,
+                0.792057057,
+                0.634256564,
+                0.9511305815,
+                0.0,
+                0.9635691029,
+                0.7218584266
+              ],
+              [
+                0.9338189046,
+                0.9345840719,
+                0.9899169021,
+                0.6514213955,
+                0.9635691029,
+                0.0,
+                0.5790736247
+              ],
+              [
+                0.8195623923,
+                0.7917102204,
+                0.8125445901,
+                0.7266577444,
+                0.7218584266,
+                0.5790736247,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "runs": [
+          {
+            "key": "LL",
+            "work": [
+              0.0
+            ],
+            "response": 0.0,
+            "voltage": 0.0,
+            "stationary": 0.0,
+            "radiation": 0.0,
+            "free": [
+              0.0,
+              0.0
+            ],
+            "carried": [
+              -0.0325233863
+            ],
+            "track": [
+              [
+                0.5963217581,
+                0.0525653604
+              ],
+              [
+                0.5963217581,
+                0.0200419741
+              ],
+              [
+                0.5963217581,
+                0.0200419741
+              ]
+            ]
+          },
+          {
+            "key": "LU",
+            "work": [
+              0.2055470755
+            ],
+            "response": 0.3520881019,
+            "voltage": 2.1125286113,
+            "stationary": -0.0484555517,
+            "radiation": 0.2540026272,
+            "free": [
+              -0.0409702582,
+              0.0059974756
+            ],
+            "carried": [
+              -0.0670559143
+            ],
+            "track": [
+              [
+                0.6607130524,
+                0.1169566547
+              ],
+              [
+                0.6129196162,
+                0.1486778527
+              ],
+              [
+                0.6197427942,
+                0.1586717537
+              ]
+            ]
+          },
+          {
+            "key": "UL",
+            "work": [
+              0.0
+            ],
+            "response": 0.0,
+            "voltage": 0.0,
+            "stationary": 0.0,
+            "radiation": 0.0,
+            "free": [
+              -0.0730280992,
+              0.0014844053
+            ],
+            "carried": [
+              -0.0325233863
+            ],
+            "track": [
+              [
+                0.6751409196,
+                0.0525653604
+              ],
+              [
+                0.6510318814,
+                0.0200419741
+              ],
+              [
+                0.6021128204,
+                0.0215263793
+              ]
+            ]
+          },
+          {
+            "key": "UU",
+            "work": [
+              0.2055470755
+            ],
+            "response": 0.3520881019,
+            "voltage": 2.1125286113,
+            "stationary": -0.0883568456,
+            "radiation": 0.293903921,
+            "free": [
+              -0.1141211907,
+              0.0112878417
+            ],
+            "carried": [
+              -0.0670559143
+            ],
+            "track": [
+              [
+                0.7395322139,
+                0.1169566547
+              ],
+              [
+                0.6676297394,
+                0.1486778527
+              ],
+              [
+                0.6254110232,
+                0.1639621198
+              ]
+            ]
+          }
+        ],
+        "detector": {
+          "rates": [
+            2.4823529412,
+            2.3474636002,
+            1.8276775331,
+            1.9741303788,
+            1.9888410865,
+            2.1033117768,
+            2.3173090114,
+            2.5157836491,
+            2.2391056619,
+            2.406931392,
+            2.6300868334,
+            2.3875299467,
+            2.0292952318,
+            1.5141923093,
+            1.8961841209,
+            1.9401573958,
+            2.1789918307,
+            2.3323744852,
+            1.9797313205,
+            2.1329048397,
+            2.4499578337,
+            1.9352278392,
+            2.0262381227,
+            2.3769872371,
+            2.2049292713,
+            2.0028391603,
+            1.6950567982,
+            1.8742439857,
+            1.8878077797,
+            2.00474862,
+            2.2603685137,
+            1.9087579749,
+            1.8408045562,
+            2.0600748822,
+            2.0991661011,
+            2.133407667,
+            2.0260924123,
+            2.3438232903,
+            2.3479744788,
+            2.0096049616,
+            2.2098946297,
+            1.9049154939,
+            2.6628629663,
+            1.9697495578,
+            2.2038110569,
+            2.4109378708,
+            2.3861521654,
+            2.2376017286,
+            2.0318247286,
+            2.254955109,
+            2.1071915345,
+            1.7813490727,
+            2.3172571783
+          ],
+          "held": 2.4774528488,
+          "inferred": 0.3520881019,
+          "gain": 2.8683367585
+        }
+      },
+      {
+        "route": [
+          51,
+          49,
+          69,
+          71,
+          68,
+          34
+        ],
+        "qualifying": [
+          [
+            5,
+            34
+          ],
+          [
+            6,
+            35
+          ],
+          [
+            7,
+            33
+          ],
+          [
+            10,
+            36
+          ]
+        ],
+        "placements": 71,
+        "comparisons": [
+          {
+            "letter": "L",
+            "neutral": 0.6195602531,
+            "positive": 0.4610165068,
+            "neutral_full": 0.7205784763,
+            "first": 0.7255041696,
+            "second": 0.747743521,
+            "lower": 0.0707097694,
+            "least": 0.7065816503,
+            "incompatible": [
+              [
+                57,
+                0.6301865861
+              ],
+              [
+                69,
+                0.4715969354
+              ]
+            ],
+            "support": [
+              [
+                33,
+                0.1342728518,
+                0.8325625055
+              ],
+              [
+                34,
+                0.2466236054,
+                0.747743521
+              ],
+              [
+                36,
+                0.1342728518,
+                0.8878061954
+              ],
+              [
+                48,
+                0.1986690155,
+                0.7065816503
+              ],
+              [
+                51,
+                0.1685261304,
+                0.7255041696
+              ],
+              [
+                56,
+                0.1986690155,
+                0.8463136122
+              ],
+              [
+                57,
+                -0.0810334703,
+                1.0590251229
+              ]
+            ],
+            "distances": [
+              [
+                0.0,
+                0.5403094935,
+                0.4915120328,
+                0.9058069184,
+                0.8676823466,
+                1.0675239016,
+                0.8220680659
+              ],
+              [
+                0.5403094935,
+                0.0,
+                0.7117568739,
+                0.8135089198,
+                0.7510934463,
+                0.9971802034,
+                0.8433872397
+              ],
+              [
+                0.4915120328,
+                0.7117568739,
+                0.0,
+                0.915687932,
+                0.8955060155,
+                1.0592754211,
+                0.7239929153
+              ],
+              [
+                0.9058069184,
+                0.8135089198,
+                0.915687932,
+                0.0,
+                0.3443412717,
+                0.539728574,
+                0.8088621094
+              ],
+              [
+                0.8676823466,
+                0.7510934463,
+                0.8955060155,
+                0.3443412717,
+                0.0,
+                0.7096535787,
+                0.8334648556
+              ],
+              [
+                1.0675239016,
+                0.9971802034,
+                1.0592754211,
+                0.539728574,
+                0.7096535787,
+                0.0,
+                0.9091229508
+              ],
+              [
+                0.8220680659,
+                0.8433872397,
+                0.7239929153,
+                0.8088621094,
+                0.8334648556,
+                0.9091229508,
+                0.0
+              ]
+            ]
+          },
+          {
+            "letter": "U",
+            "neutral": 0.5444966399,
+            "positive": 0.3877144908,
+            "neutral_full": 0.7176655476,
+            "first": 0.7317335341,
+            "second": 0.6415943835,
+            "lower": 0.0456060427,
+            "least": 0.6415943835,
+            "incompatible": [
+              [
+                57,
+                0.6761056859
+              ],
+              [
+                69,
+                0.4119821332
+              ]
+            ],
+            "support": [
+              [
+                33,
+                0.2088471325,
+                0.7110803382
+              ],
+              [
+                34,
+                0.3223722842,
+                0.6415943835
+              ],
+              [
+                36,
+                0.2088471325,
+                0.7971763143
+              ],
+              [
+                48,
+                0.1763554512,
+                0.7384472531
+              ],
+              [
+                51,
+                0.1702877275,
+                0.7317335341
+              ],
+              [
+                56,
+                0.1763554512,
+                0.8972528143
+              ],
+              [
+                57,
+                -0.2630651791,
+                1.194422775
+              ]
+            ],
+            "distances": [
+              [
+                0.0,
+                0.5403094935,
+                0.4915120328,
+                0.9058069184,
+                0.8676823466,
+                1.0675239016,
+                0.8220680659
+              ],
+              [
+                0.5403094935,
+                0.0,
+                0.7117568739,
+                0.8135089198,
+                0.7510934463,
+                0.9971802034,
+                0.8433872397
+              ],
+              [
+                0.4915120328,
+                0.7117568739,
+                0.0,
+                0.915687932,
+                0.8955060155,
+                1.0592754211,
+                0.7239929153
+              ],
+              [
+                0.9058069184,
+                0.8135089198,
+                0.915687932,
+                0.0,
+                0.3443412717,
+                0.539728574,
+                0.8088621094
+              ],
+              [
+                0.8676823466,
+                0.7510934463,
+                0.8955060155,
+                0.3443412717,
+                0.0,
+                0.7096535787,
+                0.8334648556
+              ],
+              [
+                1.0675239016,
+                0.9971802034,
+                1.0592754211,
+                0.539728574,
+                0.7096535787,
+                0.0,
+                0.9091229508
+              ],
+              [
+                0.8220680659,
+                0.8433872397,
+                0.7239929153,
+                0.8088621094,
+                0.8334648556,
+                0.9091229508,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "runs": [
+          {
+            "key": "LL",
+            "work": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "response": 0.0,
+            "voltage": 0.0,
+            "stationary": 0.0,
+            "radiation": 0.0,
+            "free": [
+              0.0,
+              0.0
+            ],
+            "carried": [
+              -0.0446283426,
+              -0.0048746536,
+              -0.0015143725,
+              0.0,
+              -0.0002508785
+            ],
+            "track": [
+              [
+                0.6004404078,
+                0.0525154351
+              ],
+              [
+                0.6004404078,
+                0.0078870925
+              ],
+              [
+                0.6004404078,
+                0.0030124389
+              ],
+              [
+                0.6004404078,
+                0.0014980663
+              ],
+              [
+                0.6004404078,
+                0.0014980663
+              ],
+              [
+                0.6004404078,
+                0.0012471878
+              ],
+              [
+                0.6004404078,
+                0.0012471878
+              ]
+            ]
+          },
+          {
+            "key": "LU",
+            "work": [
+              0.3260043953,
+              0.2847522242,
+              0.1906678265,
+              0.0443815538,
+              -0.1253592798
+            ],
+            "response": 0.7510934463,
+            "voltage": 4.506560678,
+            "stationary": 0.0222393514,
+            "radiation": 0.6982073686,
+            "free": [
+              0.1220109538,
+              -0.0891311557
+            ],
+            "carried": [
+              -0.0963157396,
+              -0.1134015684,
+              -0.0693214664,
+              -0.0221907769,
+              0.0436239771
+            ],
+            "track": [
+              [
+                0.6648967416,
+                0.1169717688
+              ],
+              [
+                0.622171951,
+                0.1777793947
+              ],
+              [
+                0.5464025457,
+                0.1770405561
+              ],
+              [
+                0.5315108348,
+                0.170343802
+              ],
+              [
+                0.5977577217,
+                0.1494249147
+              ],
+              [
+                0.6938233007,
+                0.128662317
+              ],
+              [
+                0.7869076954,
+                0.130458399
+              ]
+            ]
+          },
+          {
+            "key": "UL",
+            "work": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "response": 0.0,
+            "voltage": 0.0,
+            "stationary": 0.0,
+            "radiation": 0.0,
+            "free": [
+              -0.1094630143,
+              0.0069521262
+            ],
+            "carried": [
+              -0.0446283426,
+              -0.0050244105,
+              -0.0018190761,
+              0.0,
+              -0.0013522555
+            ],
+            "track": [
+              [
+                0.7209177799,
+                0.0525154351
+              ],
+              [
+                0.6941933432,
+                0.0078870925
+              ],
+              [
+                0.6427477937,
+                0.0032957055
+              ],
+              [
+                0.6063984567,
+                0.0028146355
+              ],
+              [
+                0.5921485918,
+                0.0050618394
+              ],
+              [
+                0.5969217337,
+                0.0058527676
+              ],
+              [
+                0.6114547656,
+                0.0066434764
+              ]
+            ]
+          },
+          {
+            "key": "UU",
+            "work": [
+              0.3260043953,
+              0.2813852209,
+              0.1747539175,
+              0.0070292516,
+              -0.1827850526
+            ],
+            "response": 0.7510934463,
+            "voltage": 4.506560678,
+            "stationary": -0.0901391507,
+            "radiation": 0.6965268832,
+            "free": [
+              -0.0518867027,
+              -0.0678637765
+            ],
+            "carried": [
+              -0.0963157396,
+              -0.1118678237,
+              -0.0616281517,
+              -0.0035146258,
+              0.0649852265
+            ],
+            "track": [
+              [
+                0.7853741136,
+                0.1169717688
+              ],
+              [
+                0.7159248864,
+                0.1777793947
+              ],
+              [
+                0.5860146284,
+                0.1775146574
+              ],
+              [
+                0.5202756089,
+                0.1735906582
+              ],
+              [
+                0.5467227264,
+                0.158013442
+              ],
+              [
+                0.6282493585,
+                0.1364647419
+              ],
+              [
+                0.733487411,
+                0.1439607445
+              ]
+            ]
+          }
+        ],
+        "detector": {
+          "rates": [
+            0.8998195871,
+            6.7423066658,
+            3.4744316903,
+            4.6680531633,
+            3.4333570127,
+            2.6185846274,
+            4.2587646145,
+            4.1152459647,
+            3.0191412197,
+            1.8314904435,
+            2.492874045,
+            5.1272977281,
+            5.9844587631,
+            2.7967114921,
+            3.5314024315,
+            4.1864786747,
+            5.8026515143,
+            3.5098045433,
+            4.5230633558,
+            5.153245091,
+            3.0580452967,
+            5.7054587988,
+            2.1400471227,
+            5.2035322078,
+            4.8830277583,
+            3.5410598721,
+            4.3171924771,
+            5.1411512012,
+            4.1170399247,
+            4.1268294832,
+            6.3427763642,
+            4.262955391,
+            4.2998164214,
+            4.3688368779,
+            1.2607324526,
+            3.707777509,
+            3.6130032186,
+            3.2687360019,
+            5.3882440578,
+            2.4636861808,
+            2.3257930931,
+            3.370109666,
+            5.5549850516,
+            6.3268169924,
+            4.9668654889,
+            5.385240109,
+            5.2249322699,
+            3.8212554575,
+            7.8053776311,
+            4.5848262522,
+            4.4066171638,
+            4.4592835749,
+            6.4835120241
+          ],
+          "held": 5.5432523913,
+          "inferred": 0.7510934463,
+          "gain": 2.8683367585
+        }
+      }
+    ]
+  },
+  "closedPrice": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "prior_sha256": "38a6f7a4849c503b61cc0bdeb4b6ed898d7ef891af411c3b1cb60ab260d48f88",
+    "seed": 2026120113,
+    "unit": 1000000000000,
+    "contacts": [
+      [
+        5,
+        21
+      ],
+      [
+        14,
+        32
+      ]
+    ],
+    "receiver": [
+      52,
+      56
+    ],
+    "age": 13,
+    "inventory": {
+      "matches": {
+        "4": [
+          8,
+          154
+        ],
+        "11": [
+          26,
+          56400
+        ],
+        "31": [
+          40,
+          0
+        ],
+        "411": [
+          88,
+          0
+        ],
+        "3111": [
+          592,
+          0
+        ]
+      },
+      "nonbridge": 0,
+      "price": "80200834504272666355/247438371277461821058",
+      "next_single_inventory": "40218443729864648792/123719185638730910529",
+      "winners": [
+        [
+          16,
+          0,
+          3,
+          12,
+          0,
+          16,
+          -4
+        ],
+        [
+          16,
+          0,
+          4,
+          12,
+          0,
+          16,
+          -4
+        ],
+        [
+          0,
+          3,
+          12,
+          16,
+          0,
+          16,
+          4
+        ],
+        [
+          0,
+          4,
+          12,
+          16,
+          0,
+          16,
+          4
+        ]
+      ]
+    },
+    "exchange": {
+      "resistance": "11467953593866604950/13746576182081212281",
+      "contrasts": [
+        [
+          999409310118,
+          -9254054372
+        ],
+        [
+          999433007984,
+          6186212462
+        ]
+      ],
+      "bridge": [
+        0,
+        16
+      ],
+      "before": -2,
+      "after": 2,
+      "shifted": "4/9"
+    },
+    "mode_error": 10000000,
+    "extra": 10000,
+    "line_offset": 13,
+    "onset": 20,
+    "rows": [
+      {
+        "source": 19,
+        "out": 13,
+        "drop": 296475578213,
+        "release": [
+          1490766,
+          12807271
+        ],
+        "received": [
+          1490766,
+          12807271
+        ],
+        "prediction": [
+          1490766,
+          12807271
+        ],
+        "error": [
+          34519,
+          81674
+        ],
+        "sign": [
+          -35349106,
+          -12865033886
+        ],
+        "forecast": [
+          -35349106,
+          -12865033887
+        ],
+        "control": [
+          -35349106,
+          -12865033886
+        ]
+      },
+      {
+        "source": 20,
+        "out": 13,
+        "drop": 358814453220,
+        "release": [
+          2055973,
+          5565780
+        ],
+        "received": [
+          2055973,
+          5565780
+        ],
+        "prediction": [
+          2055973,
+          5565780
+        ],
+        "error": [
+          38777,
+          57284
+        ],
+        "sign": [
+          -867548954,
+          7256404881
+        ],
+        "forecast": [
+          -867548954,
+          7256404881
+        ],
+        "control": [
+          867548954,
+          -7256404881
+        ]
+      },
+      {
+        "source": 21,
+        "out": 16,
+        "drop": 198295628440,
+        "release": [
+          2035497,
+          272831
+        ],
+        "received": [
+          2035497,
+          272831
+        ],
+        "prediction": [
+          2035497,
+          272831
+        ],
+        "error": [
+          38634,
+          20547
+        ],
+        "sign": [
+          5194535970,
+          -932192633
+        ],
+        "forecast": [
+          5194535970,
+          -932192633
+        ],
+        "control": [
+          -5194535970,
+          932192633
+        ]
+      },
+      {
+        "source": 22,
+        "out": 16,
+        "drop": 211523141801,
+        "release": [
+          4300518,
+          517622
+        ],
+        "received": [
+          4300518,
+          517622
+        ],
+        "prediction": [
+          4300518,
+          517622
+        ],
+        "error": [
+          51575,
+          24489
+        ],
+        "sign": [
+          7547580571,
+          -1142220714
+        ],
+        "forecast": [
+          7547580571,
+          -1142220714
+        ],
+        "control": [
+          -7547580571,
+          1142220714
+        ]
+      }
+    ]
   },
   "receiverFirst": {
     "release": "20261203-electric-seams-v1",

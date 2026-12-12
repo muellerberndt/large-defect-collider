@@ -12,6 +12,54 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 [Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/66fd074065a2b45fe10cec0bc7b3d96ca7cc475c/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions/README.md)
 
+<a id="clocked-impulses"></a>
+
+## Can eighteen delays test an entire flight?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+Compare an early and a late pulse. The simulation gave two unexpected clicks in 525,769,130 successful preparations. Only 0.680% of attempts prepare the test pulse. Combining eighteen delays covers every wait through 262,145 counts.
+
+For one calibrated quantum the simultaneous 99% lower confidence bound on retention exceeds 99.12%. The test requires a repeatable process and unchanged blank reference. It can miss a device that converts two quanta into one.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_04/clocked_impulses/README.md)
+
+<a id="mobile-partner"></a>
+
+## What changes when the companion can move?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Let the companion move. With two groups fixed, none of 29,181 detached placements on layout A fits either price of the second chart. On two outcomes the exclusion survives moving all ten holders while retaining the charge of the nine.
+
+Giving the work store intermediate prices permits 23 detached placements on one positive branch with two groups fixed. A neutral member can leave with no change in the field. General binding remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_13/mobile_partner/README.md)
+
+<a id="partner-reference"></a>
+
+## What can moving the companion tell us about the nine?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Move the balancing stock while keeping all nine charge cuts fixed. If the remaining field pays for that entire change and the nine pay for their cuts, the neutral nine cost at least 0.008880 more in stationary field units.
+
+Seven placements fix that contribution under the stated response rule. An unmeasured cost carried by the stocks can still reverse the mass order.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_14/partner_reference/README.md)
+
+<a id="closed-price"></a>
+
+## Which charge can move without a work payment?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+The cheapest preparation for a charge change in one round of exactly balanced exchanges costs 0.324124 field units. All 56,554 allowed moves at the tested inventory use bridges. A local charge reading changes without a travelling signal.
+
+The rare changes of radiation line in a separate test already occur at launch. A control preserves work and every line count while reversing a phase comparison. No intrinsic change of coupling has been established.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/0ab1aef56d6680e57823a59435de5d41f01c71b3/model/candidate_laws/reciprocal_seam/openwave/row_23/closed_price/README.md)
+
 <a id="receiver-first"></a>
 
 ## Can the receiver finish before either opening resets?
