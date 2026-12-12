@@ -532,6 +532,20 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="same-kick"></a>
+
+## What cancels when two equally heavy markers move opposite ways?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+A known kick gives both red markers the same inertia of 32. Every kick costs the same work in both preparations. The observers open all 37 contacts without correcting the local timing.
+
+As the distant exchange rate increases, one pair responds inward at all ten settings. At 63 spacings the two waits give 98.7% and 104.6% of the leading inverse-square prediction. At 32 spacings a reading reaches 9.52 times that prediction because electric phases accumulate. Changing how two paths to a landing combine reverses the response at equal inertia. A common acceleration would survive averaging the two readings. This average vanishes.
+
+At a separate receiver, a colour hand accumulates a phase change when it meets fresh pairs. Reusing a single pair leaves its frequency fixed. Three exchange routes in a programmed material also slow light and predict an inward turn in the ray limit. A common gravitational cause remains open.
+
+[Two preparations](https://github.com/FloatingPragma/observer-patch-holography/blob/71b1f936c3ffbab98f69ba7d1c65a50e81ab4715/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/clock_pair/shield/NOTE.md) · [Timing proof](https://github.com/FloatingPragma/observer-patch-holography/blob/71b1f936c3ffbab98f69ba7d1c65a50e81ab4715/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/clock_pair/shield/PROOF.md) · [Clock](https://github.com/FloatingPragma/observer-patch-holography/blob/71b1f936c3ffbab98f69ba7d1c65a50e81ab4715/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/clock_pair/NOTE.md) · [Light](https://github.com/FloatingPragma/observer-patch-holography/blob/71b1f936c3ffbab98f69ba7d1c65a50e81ab4715/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/medium/NOTE.md) · [Two echoes](https://github.com/FloatingPragma/observer-patch-holography/blob/71b1f936c3ffbab98f69ba7d1c65a50e81ab4715/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/return_area/lapse/nested/NOTE.md)
+
 <a id="whole-group"></a>
 
 ## What moves when every marker is released?
