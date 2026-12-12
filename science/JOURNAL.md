@@ -1032,6 +1032,22 @@ Comparing three selected start times and an idle route rules out a device that m
 
 [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/experiments/same_load_signal/receiver/README.md)
 
+<a id="charged-support"></a>
+
+## Can the opening field alone supply the light?
+
+13 December 2026 · Reciprocal Seam · OW-02 · Level 202
+
+On simulated copies of footprint 79044661257994, compare two stationary fields. In the blank, remove the negative single and three balancing colours. Keep the original partner neutral. The archive gives the contacts and initial charges. The stationary preparations, timing and detectors are supplied. On five separate links, give an exchange two opportunities one local record apart. Compare arrival rates at two phases. Keeping a record of the order makes both rates ½.
+
+On the three original loops the phases recover 5/36 of a field energy unit. Add one complete neighbouring loop at a time with the new sites vacant. Across 1553752688–1553752691 the phases give 97/702 and the magnetic readings add 7/1404. Their sum 67/468 agrees with the direct stationary comparison. The other three additions retain 5/36. The original double gives the same readings. The energy of supplying the single remains unknown.
+
+Could that difference come out as light? Use each layout’s own difference. Keep the six positive and two negative readings inside and allow no additional work. On the original loops 24 of 36,036 assignments have enough energy left after the proposed release. None also gives zero at the source. With the loop across 1553752688–1553752691, two assignments still fit with both source and partner neutral. These are possible energy balances. No path to those assignments has been established.
+
+Across all five layouts, compare the signed sums at 1553752664 and 1553752999 with their blank readings of zero and −e. With those two readings the least remaining field energy exceeds the allowance by at least **1/63**. A combined absolute error below that gap preserves the exclusion for exact charge labels. Among the 13 original observers no single signed sum works across every layout. Three pairs do. They were selected after examining the records. This test assumes the energy constraint holds on each tested outcome.
+
+[Probabilities and counts](../docs/LSS/data/observer-readings/charged-support.json) · [Detector and calibration](https://github.com/FloatingPragma/observer-patch-holography/blob/317aa67139ad8f9181c6ad01cd7e05bafc703bfa/model/candidate_laws/reciprocal_seam/openwave/row_02/light_balance/support/PHASE.md) · [Energy bound and enumeration](https://github.com/FloatingPragma/observer-patch-holography/blob/317aa67139ad8f9181c6ad01cd7e05bafc703bfa/model/candidate_laws/reciprocal_seam/openwave/row_02/light_balance/support/DISCHARGE.md) · [Separate clock control](https://github.com/FloatingPragma/observer-patch-holography/blob/317aa67139ad8f9181c6ad01cd7e05bafc703bfa/model/candidate_laws/reciprocal_seam/openwave/row_02/light_balance/clock/README.md). Release `20261203-electric-seams-v1`, radius 7,904 manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`.
+
 <a id="charged-light"></a>
 
 ## Can two frequencies of light weigh the negative single?

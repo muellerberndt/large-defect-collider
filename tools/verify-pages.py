@@ -481,6 +481,16 @@ with sync_playwright() as p:
             assert signs.is_visible() and signs.get_attribute('download') is not None
             assert page.request.get(signs.evaluate('a => a.href')).json() == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-signs.json').read_text())
+            page.get_by_text('Can the standing field alone pay for the light?', exact=True).click()
+            support = page.get_by_text('Download the five field comparisons')
+            assert support.is_visible() and support.get_attribute('download') is not None
+            support_data = page.request.get(support.evaluate('a => a.href')).json()
+            assert support_data == json.loads((docs / 'LSS/data/observer-readings/charged-support.json').read_text())
+            panel = support.locator('xpath=ancestor::details[1]')
+            assert all(s in panel.inner_text() for s in ('24 of 36,036', '1/63', '1553752664', '1553752999'))
+            rows = panel.get_by_role('row').all_inner_texts()[1:]
+            for row, item in zip(rows, support_data['pairs']['panels'], strict=True):
+                assert row.split()[-2:] == [item['stationary_excess'], str(item['partner'])]
             page.get_by_text('Can a change in light energy weigh the charge?', exact=True).click()
             light_link = page.get_by_text('Download the light tests')
             assert light_link.is_visible() and light_link.get_attribute('download') is not None

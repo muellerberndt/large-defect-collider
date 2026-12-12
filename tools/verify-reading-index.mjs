@@ -381,6 +381,54 @@ const ranking = JSON.parse(rankingFile);
   assert.equal(light.rest_energy, null);
 }
 {
+  const {phases, pairs} = json('charged-support');
+  const value = s => { const [n,d = 1] = s.split('/').map(Number); return n / d; };
+  assert.equal(createHash('sha256').update(bytes('charged-support')).digest('hex'),
+    '750e88b83da228d5a40d2e3ac295a54de4fd7659c1d3048248aec23ee4ed0ff5');
+  for (const p of [phases,pairs]) {
+    assert.equal(p.lead, json('charged-phase').lead);
+    assert.equal(p.manifest_sha256, large);
+    assert.equal(p.input_sha256, phases.input_sha256);
+  }
+  assert.deepEqual(phases.with_order_mark,[.5,.5]);
+  assert.equal(phases.rest_energy,null);
+  assert.equal(phases.results.length,5);
+  for (const [i,r] of phases.results.entries()) {
+    const panel = pairs.panels[i];
+    assert.deepEqual(r.additional_face,panel.extra);
+    assert.equal(r.direct,panel.stationary_excess);
+    const faces = [...phases.base_faces,...r.additional_face];
+    assert.equal(r.ports.length,5);
+    const raw = 3*sum(r.ports.map(p=>Math.atan2(2*p.Y-1,2*p.X-1)));
+    close(raw,r.uncorrected);
+    const turns = faces.map((_,k)=>-3*sum(r.ports.map(p=>value(p.early[k])-value(p.late[k]))));
+    // Check the solution of the loop equations by multiplying it back.
+    const weights = i === 1 ? [-3,-1,-3,-14].map(x=>x/78) : faces.map(()=>0);
+    const next = (f,x,y) => f[(f.indexOf(x)+1)%f.length] === y && f.includes(x);
+    for (const [k,f] of faces.entries()) {
+      close(turns[k],r.turns[k]);
+      const dot = g => sum(f.map((x,j)=>{
+        const y = f[(j+1)%f.length];
+        return Number(next(g,x,y))-Number(next(g,y,x));
+      }));
+      close(sum(faces.map((g,j)=>dot(g)*weights[j])), turns[k]);
+    }
+    const correction = sum(turns.map((x,k)=>x*weights[k]))/36;
+    close(correction,value(r.correction));
+    close(raw+correction,r.recovered);
+    close(r.recovered,value(r.direct));
+    close(value(panel.minimum)-value(panel.remaining),value(panel.shortfall));
+  }
+  assert.deepEqual(pairs.panels.map(p=>p.within_budget),[24,134,189,4,189]);
+  assert.deepEqual(pairs.panels.map(p=>p.partner),[0,2,9,0,14]);
+  assert.ok(pairs.panels.every(p=>p.both===0));
+  close(Math.min(...pairs.panels.map(p=>value(p.shortfall))),1/63);
+  assert.deepEqual([pairs.reference[pairs.source],pairs.reference[pairs.second]],[0,-3]);
+  assert.ok(pairs.accepting_one.length===13 && pairs.accepting_one.every(n=>n>0));
+  assert.equal(pairs.excluding_pairs.length,3);
+  assert.deepEqual(pairs.excluding_pairs[0],[1553752664,1553752999]);
+}
+{
   const phase = json('charged-phase');
   assert.equal(phase.manifest_sha256, large);
   assert.equal(phase.supplier_sha256, createHash('sha256').update(bytes('charged-supplier')).digest('hex'));

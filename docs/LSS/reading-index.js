@@ -2629,6 +2629,16 @@ function chargedRoute(data, checks, key) {
       ]) +
       '<p>The first two deliveries differ locally, yet all measured field changes agree. This cancels the electric cost. The scale needs the total work against an empty receiver with the same neutral partner. <a href="journal.html#charged-supplier">Test the scale</a> · <a download href="' +
       file('charged-supplier') + '">Download both orders ↓</a></p>') +
+    more('Can the standing field alone pay for the light?',
+      '<p>Compare a negative single and three balancing positive charges with a blank missing all four. On Level 202 copies, five contacts use arrival rates and magnetic readings to measure the stationary field difference. Add one loop at a time. Short addresses here start at 1553752000.</p>' +
+      table(['Added loop across', 'Field difference', 'Source and partner neutral'], [
+        ['None', '5/36', '0'], ['688–691', '67/468', '2'], ['644–968', '5/36', '9'],
+        ['996–999', '5/36', '0'], ['968–1016', '5/36', '14'],
+      ]) +
+      '<p>Keep the charges inside. How many placements could pay that difference to light without extra work? On the original loops 24 of 36,036 pass. The last column counts those still possible if the source and its partner both read zero.</p>' +
+      '<p>Instead check the blank readings at ' + owner(1553752664) + ' (zero) and ' + owner(1553752999) +
+      ' (−e). No placement passes on any layout. At least 1/63 of a field energy unit is missing. No single original charge reading suffices across all five. The original double gives the same field difference, leaving the single’s rest energy open. <a href="journal.html#charged-support">How the test works</a> · <a download href="' +
+      file('charged-support') + '">Download the five field comparisons ↓</a></p>') +
     more('Can a change in light energy weigh the charge?',
       '<p>On simulated copies of three Level 202 loops, two pulses let the negative charge move. Send in one quantum of light. Count deliveries with exactly one quantum coming out at the other frequency. These are calculated rates per million launches of the negative charge. A, B and C are observers 1553752664, 1553752667 and 1553752665.</p>' +
       table(['Delivery', 'High to low', 'Low to high'], [
