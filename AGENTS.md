@@ -30,7 +30,9 @@ State the observable consequence of a finite theorem. An experiment closes its o
 
 For particle identification, rank the competing explanations and keep tied candidates visible. A result from one or two experiments changes the standing of the tested prediction. Keep the species on the register. Declare the scoring questions and controls before interpreting a new panel, count each experimental design once, and report how the ordering changes when a design is omitted. Distinguish an apparatus-specific mismatch from a theorem whose complete hypotheses have been measured. [Level 202 scoring rules](science/electric_catalogue/RANKING.md)
 
-When LDC particle experiments change what a receiver can distinguish, update the live Standard Model table and the relevant family page. Link the reproducible evidence, identify the preparation and cut, and use the published rubric for any score change.
+When LDC particle experiments change what a receiver can distinguish, update the relevant family page, and the live Standard Model table only when a score changes. Link the reproducible evidence, identify the preparation and cut, and use the published rubric for any score change.
+
+Keep each row of the Standard Model table (`docs/standard-model.html`) to one or two sentences: the reading that carries the score and what is open. Put new results, numbers and links in a collapsed experiment entry on the family page (`particles-leptons.html`, `particles-quarks.html` or `particles-bosons.html`), as `<details class="experiment" id="…">` with a one-line question and short answer in its summary. Never add them to a table row or as a paragraph on the table page. Keep the `studies` notes in `docs/data/top-candidates.json` to the same length, because the family tables are rebuilt from them when the page loads.
 
 ## Causal sets
 
