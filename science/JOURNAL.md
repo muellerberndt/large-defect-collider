@@ -1070,6 +1070,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="moving-shell"></a>
+
+## Can a moving source give the same pull?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+Two groups recover the total work of a moving pulse on the wave clock to within 3.425% at three ages. The bound covers every nonzero real combination of two launch settings on each of 61 central faces on both regular charts.
+
+The total estimate changes by at most 0.249% of that work over two counts. The calculation uses the frequency of each mode. The local work ledger differs by up to about 20.5%. The previous experiment measured a different quantity, the spatial spread.
+
+A shell of clocks could infer its acceleration from how fast its area starts changing after release. At first order, interior pressure cancels when we include the changing geometry of the survey. Pressure at the rim survives. In an independent control with identical spatial surveys the shell starts inward, remains at rest to this order or starts outward as that pressure changes.
+
+In the spherical exterior test the same positive coefficient predicts both a longer echo and an inward bend. Independent ray tracing through a supplied changing geometry confirms the formulas. A common physical calibration of volume, boundary stress, mass, light and clocks on the observer records remains open.
+
+[Moving source](https://github.com/FloatingPragma/observer-patch-holography/blob/14baa058de33dce68827237abedfd593726e8dea/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/shell/NOTE.md) · [All preparations](https://github.com/FloatingPragma/observer-patch-holography/blob/14baa058de33dce68827237abedfd593726e8dea/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/shell/bounds.json) · [Pressure controls](https://github.com/FloatingPragma/observer-patch-holography/blob/14baa058de33dce68827237abedfd593726e8dea/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/shell/METRIC.md) · [Two bearings](https://github.com/FloatingPragma/observer-patch-holography/blob/14baa058de33dce68827237abedfd593726e8dea/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/shell/LIGHT.md)
+
 <a id="pulse-spread"></a>
 
 ## How much of a pulse can three neighbours reconstruct?
