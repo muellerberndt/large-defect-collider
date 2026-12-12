@@ -1,6 +1,12 @@
 import { mountHeader } from './LSS/player-shell.js';
 import { discoveryRun, defaultCut } from './LSS/discovery-source.js';
 
+// Published links also use //standard-model.html. Keep relative links on the canonical path.
+if (location.pathname.startsWith('//')) {
+  const canonical = new URL(location.href);
+  canonical.pathname = '/' + location.pathname.replace(/^\/+/, '');
+  history.replaceState(null, '', canonical);
+}
 mountHeader('Particles');
 const find = (selector) => document.querySelector(selector);
 const table = find('#guess-table');
@@ -88,7 +94,11 @@ function expand(row, write = false) {
     row.classList.add('shown');
     row.querySelector('.open-entry').setAttribute('aria-expanded', 'true');
   }
-  if (write) history.replaceState(null, '', location.pathname + location.search + (row ? '#' + row.id : ''));
+  if (write) {
+    const url = new URL(location.href);
+    url.hash = row?.id || '';
+    history.replaceState(null, '', url);
+  }
 }
 function follow() {
   const id = location.hash.slice(1);

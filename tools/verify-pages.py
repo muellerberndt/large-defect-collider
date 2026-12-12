@@ -107,8 +107,12 @@ with sync_playwright() as p:
             page.wait_for_selector('#muon .case')
             assert not page.locator('#electron .case').is_visible()
             page.locator('#muon .close-entry').click()
-            page.goto(base + path.name + '?run=level202-r3000#neutrinos')
+            page.goto(base + '/' + path.name + '?run=level202-r3000#neutrinos')
             page.wait_for_selector('#electron-neutrino .case')
+            assert page.url == base + path.name + '?run=level202-r3000#neutrinos'
+            page.locator('#electron-neutrino .close-entry').click()
+            page.locator('#electron-neutrino .open-entry').click()
+            assert page.url == base + path.name + '?run=level202-r3000#electron-neutrino'
             assert 'run=level202-r3000' in page.locator('#electron-neutrino .case nav a').first.get_attribute('href')
             page.set_viewport_size({'width':390,'height':800})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
