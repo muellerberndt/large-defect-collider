@@ -108,6 +108,15 @@ If writers can rearrange the same charges, 141 successive queries suffice to rea
 
 [Readout and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/charge_routes/README.md) · [Whole-sphere assumptions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/charge_routes/GEOMETRY.md) · [Compare two readers](https://ldc.floatingpragma.ai/observer-records.html#charge-routes) · [Journal](https://ldc.floatingpragma.ai/journal.html#charge-routes)
 
+## How much energy stays, and whose clock changed?
+
+12 December 2026. [Local preparation](https://github.com/FloatingPragma/observer-patch-holography/blob/bb7b08539d7891e709a0dfacff6f56a195732503/model/candidate_laws/reciprocal_seam/openwave/row_26/catalogue_source/README.md) · [Enclosing groups](https://github.com/FloatingPragma/observer-patch-holography/blob/bb7b08539d7891e709a0dfacff6f56a195732503/model/candidate_laws/reciprocal_seam/openwave/experiments/compact_charge/README.md) · [Clock comparison](https://github.com/FloatingPragma/observer-patch-holography/blob/bb7b08539d7891e709a0dfacff6f56a195732503/model/candidate_laws/reciprocal_seam/openwave/row_27/catalogue_clocks/README.md)
+
+With the opening on faces 38077 and 38078, the first circulation difference is −3. A balanced three-unit circuit instead gives 42 and stores 7/2 units against a blank. Outside electric signals are unchanged by that circuit. On all 1,189 comparisons a seam projection and an area-weighted sum each give 859/168 units on the archived opening, correcting a duplicate contribution of 5/42. In a controlled mixture, the isolated circuit's information slope is constant across enclosing regions. A positive compact mass would require a growing ball response.
+
+A [second pair](https://github.com/FloatingPragma/observer-patch-holography/blob/bb7b08539d7891e709a0dfacff6f56a195732503/model/candidate_laws/reciprocal_seam/openwave/experiments/compact_charge/two_writes/README.md) shows cancellation on the actual opening. Under the controlled reweighting of two repairs at fixed marginals, the mean outside squared change predicts the projected energy even when a third independent fair repair is hidden. The Collider verifies all 32 local sharp combinations.
+
+At radius 3,000, two receivers predicted 2,199 further common sightings from two matches, at a rate of one record to one. In the replay one observer can obtain both signals on different contacts. The one-step separation does not establish a clock shift. The two apertures test distinct premises and supply no common gravitational response.
 ## What can one identify from the receiver record?
 
 12 December 2026. [Detector catalogue](https://ldc.floatingpragma.ai/catalogue.html#pairs) · [Identification guide](electric_catalogue/READINGS.md) · [Measurements and code](https://github.com/FloatingPragma/observer-patch-holography/tree/4f4524aba92fa10bf51147f67c8a8acc1f491cb6/model/candidate_laws/reciprocal_seam/particles/observer_census/)
@@ -133,6 +142,12 @@ We compared the difference of two local face circulations with the same incoming
 On the separate radius-3,000 chart, 54 increments suffice for either archived listener to resolve 25 lines. Both predicted every held increment exactly. Changing two initial loads at fixed total enables two additional frequencies, resolved by other listeners. The allowed sharp openings realize exactly eight distinct frequency sets on this closed chart. They do not identify eight species.
 
 A separate sharp-load intervention can give a difference that moves across eight primary services. Once settled, the same comparisons leave the loads fixed. The identity of a moving stock, free propagation across apertures and a calibrated relation between energy and momentum remain open.
+
+## Can one link predict a change in direction?
+
+On 12 December 2026, the [two signed circuits](https://github.com/FloatingPragma/observer-patch-holography/blob/6f21b91629a7cd1a4b636946af87610af3f6e69f/model/candidate_laws/reciprocal_seam/openwave/experiments/loop_caps/README.md) at faces 1 and 289 provided a source contrast at fixed initial seam energies. Observers 260 and 304 inferred the hidden fraction 0.75 in [0.702, 0.782] from the eighth second moment over simulated reversal pairs. With independent orientations as the baseline, this predicted a positive and then negative inward acceleration change for the lower tag at face 9. A 2,292-history sum confirmed both signs. The mobile vacancy and an added optical waveform were insensitive.
+
+Three regions report increasing modular contrast. Together with two single-circuit readings they exclude any common two-moment description with 0.006 nats of additional error per entry. [Twelve switch readings](https://github.com/FloatingPragma/observer-patch-holography/blob/6f21b91629a7cd1a4b636946af87610af3f6e69f/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/clock_gradient/README.md) predict charged motion while their frequencies stay fixed. On a separate [marked optical transfer](https://github.com/FloatingPragma/observer-patch-holography/blob/6f21b91629a7cd1a4b636946af87610af3f6e69f/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/optics/README.md) a late arrival has a distinct direction. The delay and direction contrasts vary with frequency. The stationary source and a common proper geometry for OW-26 and OW-27 remain open.
 
 ## Can the field pay for the separated charges?
 
