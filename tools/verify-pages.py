@@ -496,6 +496,16 @@ with sync_playwright() as p:
             assert signs.is_visible() and signs.get_attribute('download') is not None
             assert page.request.get(signs.evaluate('a => a.href')).json() == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-signs.json').read_text())
+            page.get_by_text('Can two neighbours separate the cost of moving from the light emitted?', exact=True).click()
+            undo = page.get_by_text('Download the reversal probabilities')
+            assert undo.is_visible() and undo.get_attribute('download') is not None
+            rates = page.request.get(undo.evaluate('a => a.href')).json()
+            assert rates == json.loads((docs / 'LSS/data/observer-readings/charged-reversal.json').read_text())
+            case = rates['cases']['H']
+            rows = undo.locator('xpath=ancestor::details[1]').get_by_role('row').all_inner_texts()[1:]
+            expected = case['rates'][:2] + [case['third_predicted'], case['rates'][2]]
+            for row, pair in zip(rows, expected, strict=True):
+                assert row.split()[-2:] == [f'{v:.2%}' for v in pair]
             page.get_by_text('Can the standing field alone pay for the light?', exact=True).click()
             support = page.get_by_text('Download the five field comparisons')
             assert support.is_visible() and support.get_attribute('download') is not None

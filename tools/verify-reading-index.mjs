@@ -394,6 +394,30 @@ const ranking = JSON.parse(rankingFile);
   assert.equal(light.rest_energy, null);
 }
 {
+  const data = json('charged-reversal');
+  assert.equal(createHash('sha256').update(bytes('charged-reversal')).digest('hex'), '50187020294800389c9f5aec79d8840a743231c9dd68d9f740632756ed59d659');
+  assert.equal(data.lead, json('charged-support').phases.lead);
+  assert.equal(data.rest_energy, null);
+  for (const [name, entry] of Object.entries(data.cases)) {
+    const z = entry.rates.map(([x,y]) => [2*x-1, 2*y-1]);
+    const [u,v,w] = z.map(pair => -Math.log(Math.hypot(...pair)));
+    const r = v/u - 2;
+    if (name === 'added_loop') {
+      assert.ok(w - u*(1+r)**2 > 7e-5);
+      assert.equal(entry.stationary, null);
+      continue;
+    }
+    close(w, u*(1+r)**2);
+    const [a,b] = z.map(([x,y]) => Math.atan2(y,x));
+    const price = 3*(r*a-b)/(2-r);
+    const radiated = 3*u*Math.sqrt((2+r)/(2-r));
+    close(price, {H:-1/12, B:1/28, other_lower_moved:5/84,
+      local_extra:-1/30, common_load_extra:-1/12}[name]);
+    close(radiated, 1/14);
+    entry.third_predicted.forEach((x,i) => close(x, entry.rates[2][i]));
+  }
+}
+{
   const {phases, pairs} = json('charged-support');
   const value = s => { const [n,d = 1] = s.split('/').map(Number); return n / d; };
   assert.equal(createHash('sha256').update(bytes('charged-support')).digest('hex'),

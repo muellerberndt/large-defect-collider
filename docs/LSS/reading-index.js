@@ -2695,6 +2695,15 @@ function chargedRoute(data, checks, key) {
       ]) +
       '<p>The first two deliveries differ locally, yet all measured field changes agree. This cancels the electric cost. The scale needs the total work against an empty receiver with the same neutral partner. <a href="journal.html#charged-supplier">Test the scale</a> · <a download href="' +
       file('charged-supplier') + '">Download both orders ↓</a></p>') +
+    more('Can two neighbours separate the cost of moving from the light emitted?',
+      '<p>On simulated Level 202 copies, leave both outcomes of a split open. Wait, try to reverse it and count successes. The second setting turns one alternative by a quarter cycle. The first two waits predict both rates at the third.</p>' +
+      table(['Wait', 'First setting', 'Quarter turn'], [
+        ['One', '99.42%', '50.20%'], ['Two', '98.13%', '51.27%'],
+        ['Third, predicted', '97.07%', '53.38%'], ['Third, simulated', '97.07%', '53.38%'],
+      ]) +
+      '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
+      ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
+      file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
     more('Can the standing field alone pay for the light?',
       '<p>Compare a negative single and three balancing positive charges with a blank missing all four. On Level 202 copies, five contacts use arrival rates and magnetic readings to measure the stationary field difference. Add one loop at a time. Short addresses here start at 1553752000.</p>' +
       table(['Added loop across', 'Field difference', 'Source and partner neutral'], [
