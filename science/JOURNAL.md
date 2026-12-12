@@ -116,6 +116,16 @@ A second detector compares mixtures of five settings for closed trips. If the we
 
 [Weak forecast and vacancy checks](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_12/production_current/README.md) · [Five-setting charge test](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_12/response_selection/README.md) · [Three-group detector](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_12/three_regions/README.md) · [Single contact and turn controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/particles/standard_model/weak_handedness/README.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#predicting-three-charges)
 
+## Do two products share the charge or does one carry it all?
+
+On the Level 1 ring, observers 17 and 14 compare a double with a vacancy. Observers 32 and 70 compare the two products of a second double. After a sequence of exchanges each pair reports whether the original order came back. On sharp links both answer yes half the time. Their answers agree with probability 75%. The same test on two Level 202 rings gives identical results.
+
+Doubling the winding gives a check on the size of the two changes. The difference between the products has the same magnitude as the whole parent. Pair the parent with each product in turn and only one matches it exactly. The other matches an empty site. The calculation includes 24 formation terms and 19,200 full exchanges. The coherent splitters and the ring schedules are supplied.
+
+A quarter split gives the same individual frequencies and passes all 201 comparisons of which alternatives can interfere in the ordinary material detector. On the sharp ring the answers agree only 50% of the time. That separates the readings. The registered electric rule determines which result the ring produces.
+
+[Return orders](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/experiments/return_balance/README.md) · [Charge selection test](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/experiments/return_balance/SELECTION.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#charge-return-orders)
+
 ## How can a neutral arrival raise the charge reading?
 
 Five Level 202 receivers each exchanged a double for one product of a local conversion. Three recorded no change. Two gained three raw units. It was the last two that received the neutral product. A negative double left each receiver.
