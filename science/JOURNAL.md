@@ -1,5 +1,13 @@
 # Collider research journal
 
+## 12 December 2026 · One source for a release and a bearing
+
+On the all-enrolled Level 4 sphere, a six-site cold packet accelerates toward a pentagon at 32 of 32 interior placements in the selected sector. Six Level 3 placements agree. The [analytic cone](https://github.com/FloatingPragma/observer-patch-holography/blob/f35ab70c36b45b9f450e78b1471c027b859da02d/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/cone/README.md) predicts a charge-dependent inverse-square term. At face 4 the same kinetic work curve permits inward, zero and outward motion. [Phase control](https://github.com/FloatingPragma/observer-patch-holography/blob/f35ab70c36b45b9f450e78b1471c027b859da02d/model/candidate_laws/reciprocal_seam/openwave/experiments/static_exterior/RING.md) · [Source excess](https://github.com/FloatingPragma/observer-patch-holography/blob/f35ab70c36b45b9f450e78b1471c027b859da02d/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/energy/README.md)
+
+The [echo around the same patch](https://github.com/FloatingPragma/observer-patch-holography/blob/f35ab70c36b45b9f450e78b1471c027b859da02d/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/README.md) returns two hand radians earlier at the offset targets than on the sixfold control. A separate [two-frame theorem and timing audit](https://github.com/FloatingPragma/observer-patch-holography/blob/f35ab70c36b45b9f450e78b1471c027b859da02d/model/candidate_laws/reciprocal_seam/openwave/experiments/static_exterior/README.md) gives the static exterior predictions and tests first arrivals on Levels 1 and 2. Establishing the proper geometry and a common mass calibration on this process remains open.
+
+Release 20261203-electric-seams-v1. Manifest SHA-256 dd98ef3fee08a642666aa16e93f2113458f986dc3bd88e3c99f010314e80107a.
+
 ## 12 December 2026 · Do the observers see more than strict formations?
 
 Compare the two neighbours’ primary, outward and inverse sharp readings at all admitted reporting routes. At radius 7,904 of `20261203-electric-seams-v1`, manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`, 10,759,678 of 16,913,758 exchanges move charge. Of those, 9,750,294 have neither owner in the strict station index or additional-station list. The difference from the primary reading captures 314,077 transfers that an outward-only test misses. Using only the final reading misses them all. The [three-shot replay](../docs/LSS/data/observer-repeats.json) recovers all 27 calibrated route and charge combinations on each shot across the population. The later shots use new sharp draws on the same bookings.
