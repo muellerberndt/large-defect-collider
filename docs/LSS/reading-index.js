@@ -1386,6 +1386,16 @@ function chargedRoute(data, checks, key) {
       '<p>Immediate return hides every split. Add the results of two consecutive waits, then divide by the same sum for the intact delivery. On this geometry the answer recovers the share for any positive number of updates in exact arithmetic. Small signals can fall below a real meter’s resolution.</p>' +
       '<p><a href="journal.html#charge-wait">Why the reference works</a> · <a download href="' +
         file('charge-wait') + '">Download the wait comparison ↓</a></p>') +
+    more('Can the signs tell us how much charge moved?',
+      '<p>Compare a separate sample of 989 archived pairs at radius 3,000. One owner keeps a product while the other sends its partner out and back. Each owner chooses a setting and records one of two signs. Here both use the same setting.</p>' +
+      table(['Setting', 'Opposite signs', 'After undoing the turn'], [
+        ['X', '46/98', '56/98'],
+        ['Y', '73/124', '59/124'],
+        ['Z', '80/119', '119/119'],
+      ]) +
+      '<p>All 119 pairs on Z gave opposite signs after correction. The detector treats the two Z labels differently. It gives exactly the same chances for a quarter and three quarters as for zero and one. These comparisons leave the electron, muon and tau tied.</p>' +
+      '<p><a href="journal.html#charge-signs">Test the twelve directions</a> · <a download href="' +
+        file('charge-signs') + '">Download the pair counts and controls ↓</a></p>') +
     more('Can splitting early or late cancel the electric cost?',
       '<p>On fresh copies, send the charge from ' + owner(1553752664) + ' to ' + owner(1553752667) +
       ' and back. Split the double before sending it or after its return. After one field update the four listener pairs read the following changes in thirds of e. Each row compares a separate replay.</p>' +

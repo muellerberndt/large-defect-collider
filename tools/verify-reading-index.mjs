@@ -322,6 +322,23 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const { archive: a, controls: c } = json('charge-signs');
+  assert.equal(a.manifest_sha256, small);
+  assert.equal(a.selected, 989);
+  assert.equal(sum(a.formed_idle.flat().map(row => row[0])), a.selected);
+  for (const [i, row] of a.formed_idle.entries())
+    for (const [j, counts] of row.entries())
+      assert.deepEqual(counts, counts.map((_, k) => a.by_route.same[i][j][k] + a.by_route.distinct[i][j][k]));
+  assert.deepEqual(a.formed_idle.map((row, i) => row[i]), [[98,46,56], [124,73,59], [119,80,119]]);
+  assert.deepEqual(a.zz_by_active_formation_mouth.reduce(([n,k],[r,s]) => [n+r,k+s], [0,0]), [119,119]);
+  const cap = (15 + Math.sqrt(5)) / 20;
+  close(c.opposite.one_fixed_port_per_trial_ZZ_max, cap);
+  close(c.primitive_upper_tail / cap ** 119, 1);
+  const purity = (1 + 4 * sum(c.common_rotation.line_counts.map(n => (n / 119) ** 2))) / 5;
+  const bound = ((4 + Math.sqrt(6 * purity - 2)) / 6) ** 119;
+  close(c.common_rotation.bound_using_only_line_counts / bound, 1);
+}
+{
   const wait = json('charge-wait');
   assert.equal(wait.manifest, large);
   assert.equal(wait.timed_sha256, createHash('sha256').update(bytes('charge-return')).digest('hex'));

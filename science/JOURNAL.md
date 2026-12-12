@@ -55,6 +55,19 @@ Recording the charge position before the first visit erases the change and prese
 
 [Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
 
+<a id="charge-signs"></a>
+
+## Which direction do the paired observers remember?
+
+12 December 2026 · Reciprocal Seam · OW-01 · Level 202 · Radius 3,000
+
+When the receiver undoes its turn, 119 of 119 pairs on Z report opposite signs. That includes 66 returns along the formation seam and 53 along a different seam. The X and Y pairs report opposite signs 56/98 and 59/124 times. Without correction, only 80 of the 119 Z pairs disagree.
+
+We checked the original receiver and partner copies for all 989 idle comparisons. Erasing colour from a single material port gives weak responses of zero and one in magnitude. But even the best aligned port predicts at most 86.2% opposite signs along Z. Under independent Born draws the probability of 119 successes is below 2.06 × 10⁻⁸. One common rotation of the recorded formation mouths gives a bound below 2.25 × 10⁻¹³. Letting each site choose its own alignment escapes that test.
+
+The simulator tells the terminal detector to distinguish two Z labels. Every nonzero charge difference on Z gives the same idle probabilities. The sign measurement leaves the magnitude of the gap open.
+
+[Counts and controls](https://ldc.floatingpragma.ai/LSS/data/observer-readings/charge-signs.json) · [Derivation and audit](https://github.com/FloatingPragma/observer-patch-holography/blob/4b07501b114a6b64287ddfcc32e97a82ec317afc/model/candidate_laws/reciprocal_seam/openwave/row_01/port_quotient/README.md)
 
 <a id="charge-wait"></a>
 

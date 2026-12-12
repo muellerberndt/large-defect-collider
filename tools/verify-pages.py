@@ -272,6 +272,13 @@ with sync_playwright() as p:
                 page.get_by_text('Download the wait comparison').click()
             assert json.loads(event.value.path().read_text()) == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-wait.json').read_text())
+            page.get_by_text('Can the signs tell us how much charge moved?', exact=True).click()
+            sign_panel = page.locator('#reading-body').inner_text()
+            assert all(x in sign_panel for x in ('56/98', '59/124', '119/119'))
+            signs = page.get_by_text('Download the pair counts and controls')
+            assert signs.is_visible() and signs.get_attribute('download') is not None
+            assert page.request.get(signs.evaluate('a => a.href')).json() == json.loads(
+                (docs / 'LSS/data/observer-readings/charge-signs.json').read_text())
             page.get_by_text('Can splitting early or late cancel the electric cost?', exact=True).click()
             comparison = page.locator('details').filter(has_text='Download both orders').last
             with page.expect_download() as event:
