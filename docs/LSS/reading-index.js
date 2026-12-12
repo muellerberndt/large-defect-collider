@@ -2957,6 +2957,7 @@ function chargedRoute(data, checks, key) {
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
     more('What if two charges share a neighbour?',
       '<p>On a separate Level 202 replica around 1553777120 a negative centre and three positive neighbours cost 1/12 of a field unit. Two separate groups cost 1/6. Sharing a neighbour raises the result to 5/24. The extra 1/24 enters circulation on separation.</p>' +
+      '<p><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/81f4db8df4744a579ba12b8d93f0d6dd077d4aa5/model/candidate_laws/reciprocal_seam/openwave/row_02/enclosure/pair/RADIAL.md">Four positions of the second charge</a> let the observers recover 1/12 without removing either charge. The calculation uses the voltage differences between positions.</p>' +
       '<p>The original double gives the same field readings. This measures the groups together. <a href="journal.html#screened-pair">Read the controls</a> · <a download href="' +
       file('screened-pair') + '">Download the screened pair readings ↓</a></p>') +
     more('Can two phase readings fix the rest energy?',
