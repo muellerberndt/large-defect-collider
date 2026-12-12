@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="local-input"></a>
+
+## Can one local kick test how a charge signal travels?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+At 52–56 one electric kick per illuminated trial tests whether radiation travels differently for two charge locations. A change invisible on empty input is detected even when all frequencies stay fixed.
+
+A delayed check reveals when a change disappears after thirteen records. The test needs calibrated contacts and a trusted reversal. The ordinary response shows no relative rotation.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/e004dda775fec73f9cfad707bd1174d06dda8ce2/model/candidate_laws/reciprocal_seam/openwave/row_04/local_input/README.md)
+
+<a id="field-tags"></a>
+
+## Can ordinary repairs form both charge patterns on the same nine holders?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Two ordinary repairs on six prepared colours give the same three identifiable groups without delivery bookings. Half the copies are neutral and half positive. A distant pulse tells which transfer occurred at 32 but cannot reveal the total charge.
+
+All four outcomes keep the nine together under isolated exchanges on disjoint contacts. A controller can extract work and split the positive example in two moves. Wider isolated operations can also separate the nine.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/e004dda775fec73f9cfad707bd1174d06dda8ce2/model/candidate_laws/reciprocal_seam/openwave/row_13/field_tags/README.md)
+
+<a id="sharp-reference"></a>
+
+## Which energy orders survive a distant return?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+For the earlier prepared releases the neutral field costs one third. The least positive price rises from 0.314081 at three contacts to 0.371930 at four when the balancing response is normalized and each station price is nonnegative.
+
+With those conditions a distant return gives a higher positive field price. A price per stock and a signed offset can still reverse the mass order.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/e004dda775fec73f9cfad707bd1174d06dda8ce2/model/candidate_laws/reciprocal_seam/openwave/row_14/sharp_reference/README.md)
+
+<a id="dynamic-scale"></a>
+
+## Does the cheapest active charge change another pair’s price?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+Four charge placements attain the lowest stationary field cost for an ordinary opening, 0.202919. At a common time resolution two of the four responses fall below half strength.
+
+The extra variation requires reversing the opening coherently. Recording the charge location removes it. The threshold identifies an eligible preparation. Intrinsic running remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/e004dda775fec73f9cfad707bd1174d06dda8ce2/model/candidate_laws/reciprocal_seam/openwave/row_23/dynamic_scale/README.md)
+
 <a id="local-copies"></a>
 
 ## Can one distant pair check the two-copy result?

@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "a07abbb66aa328312ca15a5554ca4a7b1ef07eb2"
+PIN = "e004dda775fec73f9cfad707bd1174d06dda8ce2"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "localInput": "row_04/local_input/result.json",
+    "fieldTags": "row_13/field_tags/result.json",
+    "sharpReference": "row_14/sharp_reference/result.json",
+    "dynamicScale": "row_23/dynamic_scale/result.json",
     "localCopies": "row_04/local_copies/result.json",
     "sharpFloor": "row_13/sharp_floor/result.json",
     "sharpSource": "row_13/sharp_floor/source/result.json",
@@ -304,6 +308,23 @@ def build(local=False):
         == result["inputs"]["responseFree"]["sha256"]
     )
     assert result["opposite"]["input_sha256"] == result["paired"]["input_sha256"]
+    for name in ("localInput", "fieldTags", "sharpReference", "dynamicScale"):
+        assert result[name]["manifest_sha256"] == binary["manifests"][0]
+        assert result[name]["release"] == result["visit"]["release"]
+        assert result[name]["archive_sha256"] == result["local"]["archive_sha256"]
+    assert (
+        result["localInput"]["probe_sha256"]
+        == result["inputs"]["chargeProbe"]["sha256"]
+    )
+    assert (
+        result["localInput"]["design_sha256"]
+        == sha256(read("row_04/local_input/DESIGN.md")).hexdigest()
+    )
+    for key, source in [("N", "sharpSource"), ("P", "sharpPositive")]:
+        assert (
+            result["sharpReference"]["source_sha256"][key]
+            == result["inputs"][source]["sha256"]
+        )
     check_crossing(result["crossing"])
     return result
 

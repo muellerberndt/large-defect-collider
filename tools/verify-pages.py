@@ -234,6 +234,9 @@ with sync_playwright() as p:
             page.get_by_text('Can one distant contact count the travelling packet?', exact=True).click()
             for value in ['95.10%', '41.73%', '0–3, 0–4, 1–3']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can one local kick test how a charge signal travels?', exact=True).click()
+            for value in ['0.12403', '2.56028', '0.09049']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can one distant pair check the two-copy result?', exact=True).click()
             for value in ['2.0538%', '98.42%', '0.00040890']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -302,6 +305,9 @@ with sync_playwright() as p:
             page.get_by_text('Can the nine keep their joint signal elsewhere?', exact=True).click()
             for value in ['20.0629%', '13.7392%', '9, 11, 36, 38, 57', '48 with 405']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can ordinary repairs form both charge patterns on the same nine holders?', exact=True).click()
+            for value in ['0.228304', '51.78%', '0.082187', '0.018508']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('How much work does it take to separate three identified groups?', exact=True).click()
             for value in ['0.008225', '0.369585', '0.037771', '460']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -326,6 +332,9 @@ with sync_playwright() as p:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can the standard change which group looks heavier?', exact=True).click()
             for value in ['-0.026028', '0.017653', '0.657582']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Which energy orders survive a distant return?', exact=True).click()
+            for value in ['0.008224758', '0.371930', '0.466657']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can the nine be weighed after subtracting their opposite partner?', exact=True).click()
             for value in ['-0.171012', '+0.066892', '-0.234450']:
@@ -589,6 +598,9 @@ with sync_playwright() as p:
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             page.get_by_text('Why does the lowest work reading jump?', exact=True).click()
             for value in ['45, 64, 65, 67', '5.58668', '3.70900']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Does the cheapest active charge change another pair’s price?', exact=True).click()
+            for value in ['0.202918707', '0.397531', '0.589542']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can two charge records detect a change in the travelling modes?', exact=True).click()
             for value in ['0.169753', '3.279580', '-0.00762677']:
