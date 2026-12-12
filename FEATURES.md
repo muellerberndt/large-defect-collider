@@ -1,5 +1,7 @@
 # LDC feature and evidence guide
 
+[Local persistence and interaction controls](science/electric_catalogue/READINGS.md#local-persistence-and-interaction-controls) links the 26 shared openings, conserving breakup alternatives, closed excursions and third-charge test. Run `python3 -B tools/build-confined-and-mediated.py --verify` and `node tools/verify-reading-index.mjs` to audit the download.
+
 [Moving charge and separation](science/electric_catalogue/READINGS.md#moving-charge-and-separation) describes the ambiguous sender, the conditional separation bound, the exterior return and the clock control. Rebuild the combined download with `python3 -B tools/build-charge-and-separation.py`. Check the pinned inputs with `--verify`, the comparisons with `node tools/verify-reading-index.mjs` and their display with `python3 -B tools/verify-pages.py --offline --only catalogue.html`.
 
 [Terminal comparisons](science/electric_catalogue/READINGS.md#terminal-comparisons) covers the staggered two-pair receiver, colour identity after separation, two competing calibrations of the same transfer and a crossing blind to incoming circulation. These simulated follow-ups have individual source digests. Run `python3 -B tools/build-terminal-comparisons.py --verify`, `node tools/verify-reading-index.mjs` and `python3 -B tools/verify-pages.py --offline --only catalogue.html`.

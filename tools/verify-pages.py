@@ -213,6 +213,14 @@ with sync_playwright() as p:
             for width, expected in [('1', '0 of 2'), ('4', '6 of 16'), ('8','70 of 256')]:
                 page.locator('#ends-width').select_option(width)
                 assert expected in page.locator('#ends-ramp').inner_text()
+            page.get_by_text('Can a birth stay on just two faces?', exact=True).click()
+            for value in ['1365652459', '0.0004783280', '1/57']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
+            assert page.locator('#confined-case option').count() == 26
+            page.locator('#confined-case').select_option('15')
+            for value in ('1562455092','0.0000002393'):
+                assert value in page.locator('#confined-report').inner_text(), value
             choose_reading('groups')
             page.get_by_text('Can the work meter also power the split?', exact=True).click()
             for value in ['6.975078', '5.021078']:
@@ -244,6 +252,14 @@ with sync_playwright() as p:
             for value in ['0.160471', '-0.002537', '-0.230695']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="charge-and-separation.json"]').count() >= 1
+            page.get_by_text('How many seams must change for a breakup?', exact=True).click()
+            for value in ['3 of 81']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
+            page.get_by_text('What remains after moving the nine out and back?', exact=True).click()
+            for value in ['0.266693', '24 paths']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             page.get_by_text('What if the controller keeps a work record?', exact=True).click()
             assert '7.000006150' in page.locator('#split-result').inner_text()
             page.select_option('#split-record', 'sigma_at_most_02158_upper')
@@ -481,6 +497,10 @@ with sync_playwright() as p:
             for value in ['0.585271', '1.060660', '0.94302951', '0.94356840', '2.101668']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="charge-and-separation.json"]').count() >= 1
+            page.get_by_text('Can a third charge link disjoint crossings?', exact=True).click()
+            for value in ['2.932817', '0.999921']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             page.get_by_text('Does the free beat set the response scale?', exact=True).click()
             for value in ['0.0085829', '0.0431979', '256 start positions']:
                 assert value in page.locator('#reading-body').inner_text()

@@ -19,6 +19,14 @@ These are fresh calculations on the stated preparations. The [download](../../do
 
 From this checkout run `python3 -B tools/build-release-comparisons.py --verify` with the adjacent research checkout. The builder replays the counts, prices and controls from the pinned revision. Run `node tools/verify-reading-index.mjs` to check the shipped comparisons alone. Each study supplies its full source replay through the link in its catalogue entry.
 
+## Local persistence and interaction controls
+
+The [four comparisons](../../docs/LSS/data/observer-readings/confined-and-mediated.json) include individual source links, release hashes and checksums. Rebuild with `python3 -B tools/build-confined-and-mediated.py` and verify with `--verify`. Keep the archived sharp records separate from the matched simulations and the fresh interference tests.
+
+* In **Phase memory**, select a [shared opening](https://ldc.floatingpragma.ai/journal.html#confined-birth). The archive gives 14 transfers and 12 zeros on 26 seams. On matched copies of each preparation change only that sharp outcome. The entire change stays on the two faces for every free comparison. A different seam changes by more than 1/11 in thirds on at least one of every two successive intervals. Changing a strict outer opening sends a signal outside in all 14 controls. Use the local charge reports before pooling coherent contrasts. A permanent record of the chosen arm destroys interference. This result concerns a fixed location.
+* In **Three groups**, keep all nine visible when testing a [breakup](https://ldc.floatingpragma.ai/journal.html#local-exit). A probe outside the nine can still link separated groups. Five and six seams are sharp thresholds under the stated conserving alternatives and radiation allowance. Compare the [closed excursion](https://ldc.floatingpragma.ai/journal.html#rest-response) at two clock settings. The residual is radiation. The isolated rest order is open.
+* In **Modes**, check the [third charge](https://ldc.floatingpragma.ai/journal.html#mediated-price) without intervention first. Only the intervention gives a nonzero induced price on these disjoint crossings. A single direction and their average have different half points even at equal radii.
+
 ## Moving charge and separation
 
 The [download](../../docs/LSS/data/observer-readings/charge-and-separation.json) links each input to its source and checksum. Separate the archived contact records from new comparisons on matched simulated copies. These studies do not change particle assignments.

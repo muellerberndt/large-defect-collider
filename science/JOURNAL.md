@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="confined-birth"></a>
+
+## Can a birth stay on just two faces?
+
+12 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 202
+
+Of 1,189 Level 202 face pairs, 26 have a strict opening on the shared edge. The archive records 14 transfers and 12 zeros there. In matched simulations, changing that single outcome changes readings on the two faces for every subsequent comparison. None of the difference reaches the outside.
+
+Three consecutive readings on another edge always distinguish the changing signal from a static one. Changing any of 14 nearby openings instead sends a signal outside at once. A mobile particle carrying this pattern remains unproved.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/efee6a6a764d23a38c7f0fdb89d85b391b815fc5/model/candidate_laws/reciprocal_seam/openwave/row_04/confined_birth/README.md)
+
+<a id="local-exit"></a>
+
+## How many seams must change for a breakup?
+
+12 December 2026 · Reciprocal Seam · OW-13 · Simulated Level 1
+
+On the two prepared groups of nine, an operation that conserves energy exactly can move a colour outside by changing five seams. Six suffice to leave three separate signed triples with a colour outside. The six-seam example works on 3 of 81 assignments of each preparation.
+
+The thresholds allow a small radiation tail and count the most seams changed in one operation. They apply to the nine alone. A separate probe can still connect groups. The experiment supplies the moves.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/efee6a6a764d23a38c7f0fdb89d85b391b815fc5/model/candidate_laws/reciprocal_seam/openwave/row_13/local_exit/README.md)
+
+<a id="rest-response"></a>
+
+## What remains after moving the nine out and back?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Simulated Level 1
+
+Move each group out and back. With waits that average away interference, the neutral preparation leaves more energy in radiation on all 20,128 directed paths tested. Moving the companion leaves this comparison unchanged.
+
+At full preparation, spacing the exchanges on each leg one record apart reverses 24 results. The comparison measures work left in the field. The ordering of the isolated rest masses remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/efee6a6a764d23a38c7f0fdb89d85b391b815fc5/model/candidate_laws/reciprocal_seam/openwave/row_14/rest_response/README.md)
+
+<a id="mediated-price"></a>
+
+## Can a third charge link disjoint crossings?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 4
+
+Left alone, the third charge adds zero to the interaction price. At a radius of two bonds, mixing its two alternatives at record 19 gives a joint probe score of 2.932817 against a limit of 1 for mixtures of independent preparations. Recording the initial location removes the effect.
+
+The half response arrives after seven records for one exchange direction and four for the combined comparison. Changing the charge radius from 1.5 to 2 bonds leaves those times unchanged. The operation and the choice of readings set the scale.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/efee6a6a764d23a38c7f0fdb89d85b391b815fc5/model/candidate_laws/reciprocal_seam/openwave/row_23/mediated_price/README.md)
+
 <a id="two-ends"></a>
 
 ## Do both changes leave the sender?

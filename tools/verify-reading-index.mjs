@@ -1588,3 +1588,79 @@ function verifyChargeAndSeparation(t) {
   }
   console.log('Verified the charge paths, all eight averages, both separation limits, return shells, timing and six corruptions.');
 }
+
+function verifyConfinedAndMediated(t) {
+  assert.equal(t.schema, 'oph.confined-and-mediated.v1');
+  assert.equal(t.archived, false);
+  assert.equal(Object.keys(t.inputs).length, 5);
+  for (const [key,source] of Object.entries(t.inputs)) {
+    assert.ok(t[key] && source.url.includes('/tree/'+t.revision+'/'));
+    assert.match(source.sha256,/^[0-9a-f]{64}$/);
+  }
+  const {birth,exit,rest,mediated,prices}=t;
+  assert.equal(birth.manifest_sha256,large);
+  assert.equal(birth.register,1189);
+  const pairs=json('pairs');
+  const shared=pairs.filter(p=>p[3] && p[8].some(e=>e[8] && e[7]>1));
+  assert.equal(shared.length,26);
+  assert.equal(birth.records.length,26);
+  assert.equal(birth.shared,26);
+  let transfers=0, controls=0;
+  for(const [i,r] of birth.records.entries()) {
+    const p=shared[i], edge=p[8].find(e=>e[8] && e[7]===r.u[0]-r.u[1]);
+    assert.deepEqual(r.faces,p.slice(0,2));
+    assert.deepEqual(r.owners,[edge[0],edge[3]]);
+    assert.equal(r.archived,edge[6]);
+    assert.equal(r.X,r.write*edge[7]);
+    assert.equal(Math.abs(r.write),3);
+    assert.ok(r.archived===0 || r.archived===r.write);
+    transfers+=Number(r.archived!==0);
+    assert.deepEqual(r.controls.map(c=>c.owners), p[8].filter(e=>e[8] && e!==edge).map(e=>[e[0],e[3]]));
+    for (const c of r.controls) {
+      const [a,b]=c.change.split('/').map(Number);
+      assert.ok(Math.abs(a/b)>=1/75);
+      controls++;
+    }
+    const gain=r.X**2/(36*7*r.N*Math.sqrt(7*29/36));
+    const floor=Math.exp(-2*gain);
+    assert.ok(floor>=r.all_wait_visibility_floor && floor-r.all_wait_visibility_floor<1e-10);
+    for (const [n,panel] of Object.entries(r.contrasts)) {
+      assert.equal(panel.length,2**r.controls.length);
+      const kept=panel.reduce((s,[a,b])=>s+Math.hypot(a,b),0)/r.unit;
+      assert.ok(Math.abs(kept-Math.exp(-gain*(1-Math.cos(+n*Math.acos(11/18)))))<4e-10);
+      if (+n===r.weakest) {
+        const [a,b]=panel.reduce(([x,y],[i,j])=>[x+i,y+j],[0,0]);
+        assert.ok(Math.abs(Math.hypot(a,b)/r.unit-r.blind_min_0_256)<4e-10);
+      }
+    }
+  }
+  assert.deepEqual([transfers,controls,birth.written,birth.rim_controls],[14,14,14,14]);
+  assert.equal(exit.manifest_sha256,rest.manifest_sha256);
+  assert.deepEqual([exit.neutral,exit.positive].map(x=>[x.gates.words.five_edge_colour,x.gates.words.six_edge_three]),[[2,3],[8,3]]);
+  assert.equal(rest.directed_paths,20128);
+  assert.deepEqual(rest.comparisons.map(x=>[x.trip.minimum,x.trip.maximum,x.fixed_legs.negative]),[[2981736,392970495,24],[23782061,378647823,4]]);
+  assert.equal(prices.total,38);
+  assert.deepEqual(mediated.map(x=>x.radius),[1.5,2]);
+  for(const run of mediated) {
+    for(const bank of run.banks) {
+      if(bank.arm!=='turn') assert.ok(Object.values(bank.samples).every(x=>x[1]===0 && x[2]===0));
+      else if(bank.kappa===18) {
+        assert.equal(bank.samples[19][0].toFixed(6),run.radius===2?'2.932817':'0.745918');
+        assert.equal(bank.half_first,4);
+        assert.equal(bank.one_half_first,7);
+      }
+    }
+  }
+}
+{
+  const load=()=>json('confined-and-mediated');
+  verifyConfinedAndMediated(load());
+  for(const change of [t=>t.birth.records[0].archived=0,t=>t.birth.records[15].contrasts[133][0][0]+=1e8,
+    t=>t.birth.records[0].controls[0].change='0/57',t=>t.exit.neutral.gates.words.six_edge_three++,
+    t=>t.rest.comparisons[0].fixed_legs.negative++,t=>t.mediated[1].banks[1].samples[19][0]=1]) {
+    const t=load();
+    change(t);
+    assert.throws(()=>verifyConfinedAndMediated(t));
+  }
+  console.log('Verified shared openings, interference, exits, closed paths and controlled mediation. Rejected six corruptions.');
+}
