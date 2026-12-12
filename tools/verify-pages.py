@@ -235,7 +235,7 @@ with sync_playwright() as p:
             for value in ['95.10%', '41.73%', '0–3, 0–4, 1–3']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can a second material pair recover the signal?', exact=True).click()
-            for value in ['97.13%', '4,571', '4,962']:
+            for value in ['97.13%', '4,571', '4,962', 'Can the third pair stay silent?', '106,397', '79.61%']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can one ordinary opening test every radiation line?', exact=True).click()
             for value in ['98,304 simulated trials', '3,415 failed returns', '89.87%', 'Can the silent location hide a change?']:
@@ -385,7 +385,7 @@ with sync_playwright() as p:
             for value in ['-0.026028', '0.017653', '0.657582']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('How much work could the receiver be hiding?', exact=True).click()
-            for value in ['60.3956%', '0.155', '0.260807']:
+            for value in ['60.3956%', '0.155', '0.260807', '0.21742410', '0.21056']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can a receiver set the price of the stock itself?', exact=True).click()
             for value in ['0.177254', '904,320', '0.007499']:

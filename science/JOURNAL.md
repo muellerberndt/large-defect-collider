@@ -20,9 +20,9 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 After 20,857 counts the second pair can recover a message about the first charge and its electric record. With one reported sign the simulated lower bound on recovery exceeds 97.13% at simultaneous 99% coverage under the stated calibration.
 
-Without the sign opposite phases look identical. The lower stays with its own pair. The three recorded birth sites also allow a simulated comparison with an extra report from the third pair.
+Without the sign opposite phases look identical. The lower stays with its own pair. At the three recorded birth sites, the third pair can stay silent if the others wait longer. Work measured on separate copies predicts when the same two signed settings give over 80% recovery in all six directions under the specified calibration.
 
-[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/ddcfe515cd79fd51536c3d1a52c9741489167c9e/model/candidate_laws/reciprocal_seam/openwave/row_04/material_signal/README.md)
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f6fb867cb27a886fd7150af6e93ccc5ff16e8d1d/model/candidate_laws/reciprocal_seam/openwave/row_04/material_signal/README.md)
 
 <a id="protected-route"></a>
 
@@ -44,9 +44,9 @@ The price alone allows a change that breaks a group. The successful trade needs 
 
 A pulse at 34–35 changes the weak label on 60.3956% of trials in either direction. If at least 95% of each final receiver energy distribution fits in one window of width 0.30, a neutral excess above 0.022254 follows under the stated calibration.
 
-The receiver window still needs measuring. A wider receiver can reverse the order while returning the same interference.
+The receiver window still needs measuring. A wider receiver can reverse the order while returning the same interference. The two alternatives predict mean work contrasts of 0 and 0.21742410. An independent reading is needed.
 
-[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/ddcfe515cd79fd51536c3d1a52c9741489167c9e/model/candidate_laws/reciprocal_seam/openwave/row_14/bare_reference/README.md)
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f6fb867cb27a886fd7150af6e93ccc5ff16e8d1d/model/candidate_laws/reciprocal_seam/openwave/row_14/bare_reference/README.md)
 
 <a id="charge-clock"></a>
 
