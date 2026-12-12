@@ -1,5 +1,5 @@
-import {archiveRoot,readBytes} from './electric-archive.js';
-import {sha256Hex} from './digest.js';
+import {archiveRoot} from './electric-archive.js';
+import {readBytes,sha256Hex} from './archive-read.js';
 
 const directory = new URL('data/observer-directory/',import.meta.url);
 const pin='3ab5fb46dfc9789fe5cb77fadcd2ad258faf16f4cf510b4e75f7800f4ae9600e';

@@ -1,5 +1,5 @@
 import {archiveRoot,release} from './electric-archive.js';
-import {sha256Hex as hashHex} from './digest.js';
+import {sha256} from './digest.js';
 
 // A radius enters this list only after its signed public products pass the release audit.
 const reviewedCatalogues=new Map([
@@ -21,11 +21,8 @@ export function selectCut(params=selected){
       throw Error('This Level 202 catalogue has not been released.');
     return value;
   }
-  return cutForId(params.get('id')) || defaultCut;
-}
-// A Level 202 footprint ID starts with the radius of its cut, followed by ten digits.
-export function cutForId(id){
-  return registeredCuts.find(run=>id && id.length>10 && id.slice(0,-10)===run.split('-r')[1]);
+  const id=params.get('id');
+  return registeredCuts.find(run=>id && id.length>10 && id.slice(0,-10)===run.split('-r')[1]) || defaultCut;
 }
 // A cut that the address names and that has not been released does not stop the page. The page reads the
 // default cut, and `refusedCut` carries the refusal, which is shown above the page.
@@ -99,7 +96,9 @@ async function verifyIndex(run,load){
     throw Error('Native acquisition manifest identifies a different run.');
   return {...index,digest:signed.sha256};
 }
-export {hashHex};
+export async function hashHex(bytes){
+  return Array.from(new Uint8Array(await sha256(bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+}
 export function discoveryIndex(run,load=fetch){
   if(!indexCache.has(run))indexCache.set(run,verifyIndex(run,load).catch(error=>{indexCache.delete(run);throw error;}));
   return indexCache.get(run);

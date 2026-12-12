@@ -1,6 +1,7 @@
 // The same signed pair is read at both ends. A recorded zero differs from an unread slot.
 import {discoveryRun, hashHex, refusedCut} from './discovery-source.js';
-import {archiveRoot, readBytes, release} from './electric-archive.js';
+import {archiveRoot, release} from './electric-archive.js';
+import {readBytes} from './archive-read.js';
 
 const run = 'level202-r7904';
 const manifest = 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac';

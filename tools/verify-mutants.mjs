@@ -22,7 +22,7 @@ without any change.`;
 const {values:v}=readOptions({options:{help:{type:'boolean'},deep:{type:'boolean'},only:{type:'string'},list:{type:'boolean'},jobs:{type:'string'}}});
 if(v.help){console.log(usage);process.exit(0);}
 
-const camera='docs/LSS/player-camera.js',live='docs/LSS/player-archive-camera.js',archive='docs/LSS/electric-archive.js',field='docs/LSS/electric-field.js',
+const camera='docs/LSS/player-camera.js',live='docs/LSS/player-archive-camera.js',archive='docs/LSS/electric-archive.js',archiveRead='docs/LSS/archive-read.js',field='docs/LSS/electric-field.js',
   settlement='docs/LSS/native-settlement.js',causal='docs/LSS/causal-set.js',chart='docs/LSS/causal-chart.js',replay='docs/LSS/player-causal.js',
   reader='tools/causal-set.mjs',study='tools/sphere-study.mjs',census='tools/settle.mjs',consensus='docs/LSS/consensus-sphere.js',consensusTool='tools/consensus.mjs',rulers='docs/LSS/record-rulers.js',rulersTool='tools/rulers.mjs';
 const checks={cameras:['tools/verify-player-cameras.mjs'],liveCamera:['tools/verify-archive-camera.mjs'],archive:['tools/verify-electric-archive.mjs'],
@@ -48,8 +48,8 @@ const mutants=[
   // The observer record decoder and the archive reads of the records and the detector census.
   ['observerRecords',records,'a gateway mark holds the own load below the peer load','load:mark&3,peerLoad:(mark>>2)&3','load:(mark>>2)&3,peerLoad:mark&3'],
   ['observerRecords',records,'an abstention has no reading','((change===-128)===(mark>>4===3))','(change!==-128||mark>>4===3)'],
-  ['detectorCensus',archive,'a refused request is no reading of the archive',"if(!response.ok)throw new Error('Could not read '","if(false)throw new Error('Could not read '"],
-  ['detectorCensus',archive,'a read that fails in transit names its source',"catch(cause){throw transit(cause,'The '+source+' could not be reached.');}","catch(cause){throw cause;}"],
+  ['detectorCensus',archiveRead,'a refused request is no reading of the archive',"if(!response.ok)throw new Error('Could not read '","if(false)throw new Error('Could not read '"],
+  ['detectorCensus',archiveRead,'a read that fails in transit names its source',"catch(cause){throw transit(cause,'The '+source+' could not be reached.');}","catch(cause){throw cause;}"],
   // The camera decoder. Its own check also disables every refusal as a whole; these entries weaken parts of them.
   ['cameras',camera,'a camera names a registered run',"(packet.run!=='level2'&&!/^level202-r[1-9][0-9]*$/.test(packet.run))","false"],
   ['cameras',camera,'the three material ports of an owner differ',"if(new Set(mouths).size!==3 || mouths.some(","if(mouths.some("],

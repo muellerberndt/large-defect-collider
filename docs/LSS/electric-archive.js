@@ -34,26 +34,6 @@ export async function supplementaryRuns({base=archiveRoot,load=fetch,signal}={})
     return {run,owners:manifest.owners,electricSHA256:manifest.electric_sha256};
   }));
 }
-// Read one whole file, or the byte range {start,end,size} of one. A request or a body that fails in transit
-// names its source in place of the browser's bare "Failed to fetch" or "network error". A refused request
-// names the file and its HTTP status. A range the server did not return is refused before its body is read.
-export async function readBytes(url,{load=fetch,signal,range,source}={}){
-  const file=url.pathname.split('/').pop();
-  source??=url.href.startsWith(archiveRoot.href)?'Level 202 observation archive':'site';
-  const options=range?{signal,headers:{Range:'bytes='+range.start+'-'+range.end}}:signal?{signal}:undefined;
-  const transit=(cause,message)=>cause instanceof TypeError?new Error(message,{cause}):cause;
-  let response;
-  try{response=await load(url,options);}
-  catch(cause){throw transit(cause,'The '+source+' could not be reached.');}
-  if(!response.ok)throw new Error('Could not read '+file+' ('+response.status+').');
-  // A server that ignores the range sends the whole file. Stop that transfer.
-  if(range&&(response.status!==206||response.headers.get('Content-Range')!=='bytes '+range.start+'-'+range.end+'/'+range.size)){
-    await response.body?.cancel().catch(()=>{});
-    throw new Error('The archive did not return the requested range of '+file+'.');
-  }
-  try{return await response.arrayBuffer();}
-  catch(cause){throw transit(cause,'The transfer of '+file+' from the '+source+' was interrupted.');}
-}
 function validateRow(index,owners) {
   if(!Number.isSafeInteger(index)||index<0||index>=owners)throw new RangeError('Observer row is outside this run.');
 }

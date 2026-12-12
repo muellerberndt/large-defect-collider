@@ -2,7 +2,9 @@ import {strictLinkEnergy} from './LSS/strict-link-energy.js';
 import {mountDiscoverySelector} from './LSS/discovery-select.js';
 import {profiles} from './LSS/formation-profiles.js';
 import {mountMap,peers} from './LSS/formation-map.js';
-import {cutForId,discoveryRun,registeredCuts} from './LSS/discovery-source.js';
+import {discoveryRun,registeredCuts} from './LSS/discovery-source.js';
+// A Level 202 footprint ID starts with the radius of its cut, followed by ten digits, as selectCut reads it.
+const cutForId=id=>registeredCuts.find(run=>id.length>10&&id.slice(0,-10)===run.split('-r')[1]);
 import {whenFootprintsShown} from './LSS/catalogue-view.js';
 mountDiscoverySelector();
 import {catalogueCameraParams} from './LSS/catalogue-camera-link.js';
