@@ -2861,6 +2861,8 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('Can two phase readings fix the rest energy?',
+      '<p>One detector compares the weak response with the colour response. A second compares the original double with its two products. Even with fully calibrated detectors and additive prices, both miss a common cost per unit of material. <a href="journal.html#charged-reference">Test an extra detector against an empty receiver</a></p>') +
     more('Where does a pattern carry charge?',
       '<p>Four pairs open around a circuit. Mark a move as 1 and a stay as 0. Check all groups of five consecutive observers. At a change of answer one group sees a whole charge. The sign depends on the direction of the change.</p>' +
       '<p>0010 and 1010 both cost 27/704 above a uniform pattern, with two and four boundaries respectively. <a href="journal.html#charged-walls">Why the cost agrees</a> · <a download href="' +
