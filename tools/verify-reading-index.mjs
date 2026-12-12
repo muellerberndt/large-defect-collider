@@ -433,6 +433,24 @@ const ranking = JSON.parse(rankingFile);
   assert.equal(light.rest_energy, null);
 }
 {
+  const copies = json('charged-copies');
+  assert.equal(copies.lead, json('charged-spread').lead);
+  assert.equal(copies.rest_energy, null);
+  const num = s => {
+    const [x, d=1] = s.split('/').map(Number);
+    return x/d;
+  };
+  for (const layout of [copies.separated, copies.connected]) {
+    const weights = [10816,-23439,20277,-9477,2187];
+    const [a,b] = layout.trials['10'].change.map(values =>
+      values.reduce((sum,x,i) => sum + num(x)*weights[i], 0)/364);
+    assert.ok(Math.abs((3-a-b)/6-num(layout.trials['11'].radiation))<1e-12);
+    assert.ok(Math.abs(b/6+num(layout.interaction))<1e-12);
+  }
+  assert.equal(copies.separated.joint_prediction, '1/12');
+  assert.equal(copies.connected.joint_prediction, '7/52');
+}
+{
   const data = json('charged-spread');
   assert.equal(data.lead, json('charged-reversal').lead);
   assert.equal(data.rest_energy, null);

@@ -2779,6 +2779,10 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('What doubles when the charge moves twice?',
+      '<p>On two simulated rings, one move releases 1/24 of a field unit on average. Independent moves release 1/12. With two more paths open, the second reader detects the first move after two waits. Five readings predict 7/52 for both moves.</p>' +
+      '<p>Each ring has one negative single either way. This measures a change of place. <a href="journal.html#charged-copies">Compare the layouts</a> · <a download href="' +
+      file('charged-copies') + '">Download the two-ring readings ↓</a></p>') +
     more('Does a zero average mean every transfer pays for itself?',
       '<p>On a simulated four-loop preparation, two neighbours count reversals at two settings after one and two waits. The first comparison gives zero mean field change on transfer. The second gives a standard deviation of 0.412918 field units. About 97% of transfers leave no light. The rarer transfers give the field a net gain.</p>' +
       '<p>A fixed starting total would require the rest of the apparatus to cover these differences. <a href="journal.html#charged-support">See the balance</a> · <a download href="' +

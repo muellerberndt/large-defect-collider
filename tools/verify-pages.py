@@ -530,6 +530,12 @@ with sync_playwright() as p:
             expected = case['rates'][:2] + [case['third_predicted'], case['rates'][2]]
             for row, pair in zip(rows, expected, strict=True):
                 assert row.split()[-2:] == [f'{v:.2%}' for v in pair]
+            page.get_by_text('What doubles when the charge moves twice?', exact=True).click()
+            copies = page.get_by_text('Download the two-ring readings ↓', exact=True)
+            assert copies.is_visible() and copies.get_attribute('download') is not None
+            data = page.request.get(copies.evaluate('a => a.href')).json()
+            assert data == json.loads((docs / 'LSS/data/observer-readings/charged-copies.json').read_text())
+            assert '7/52' in copies.locator('xpath=ancestor::details[1]').inner_text()
             page.get_by_text('Does a zero average mean every transfer pays for itself?', exact=True).click()
             spread = page.get_by_text('Download the work comparison ↓', exact=True)
             assert spread.is_visible() and spread.get_attribute('download') is not None
