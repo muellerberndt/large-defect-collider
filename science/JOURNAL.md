@@ -1142,7 +1142,7 @@ Recording the charge position before the first visit erases the change and prese
 
 [Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
 
-<a id="charge-probe"></a>
+<a id="charge-crossing-work"></a>
 
 ### Three prices for the same crossing
 

@@ -8,8 +8,16 @@ import {experiments,setups,pages} from '../docs/LSS/player-experiments.js';
 const root=new URL('../',import.meta.url),docs=new URL('docs/',root);
 const entries=new Set([...experiments,...setups].map(e=>e.id).concat(Object.keys(pages)));
 const html=readdirSync(docs).filter(name=>name.endsWith('.html'));
-const idsOf=new Map(html.map(name=>[name,new Set([...readFileSync(new URL(name,docs),'utf8').matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]))]));
 const problems=[];
+function pageIds(name,text){
+  const ids=new Set();
+  for(const [,id] of text.matchAll(/\sid="([^"]+)"/g)){
+    if(ids.has(id))problems.push(name+': duplicate anchor #'+id);
+    ids.add(id);
+  }
+  return ids;
+}
+const idsOf=new Map(html.map(name=>[name,pageIds(name,readFileSync(new URL(name,docs),'utf8'))]));
 let checked=0;
 function local(from,target,context){
   if(/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(target)||target.startsWith('data:'))return;
@@ -39,6 +47,7 @@ for(const name of ['README.md','FEATURES.md','ENGINE.md','AGENTS.md','CHANGELOG.
   const file=new URL(name,root);
   if(!existsSync(fileURLToPath(file)))continue;
   const text=readFileSync(file,'utf8');
+  if(name==='science/JOURNAL.md')pageIds(name,text);
   for(const [,target] of text.matchAll(/\]\(([^)\s]+)\)/g))local(file,target.split('#')[0]||name.split('/').at(-1),name);
 }
 for(const line of problems)console.error(line);

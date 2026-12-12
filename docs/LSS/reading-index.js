@@ -2828,7 +2828,7 @@ function chargedRoute(data, checks, key) {
         ['Two halves', '0', '0'],
       ]) +
       '<p>Here the first two prices set the endpoints at +½ and −½. Look where each final bill falls between them. Both orders occur equally often. Averaging the bills would give zero on every row. The model sets the charge assignment before these readings.</p>' +
-      '<p><a href="journal.html#charge-probe">Why the sign matters</a> · <a download href="' +
+      '<p><a href="journal.html#charge-crossing-work">Why the sign matters</a> · <a download href="' +
         file('charge-probe') + '">Download the crossings, returns and boundary prices ↓</a></p>') +
     more('Can a family match tell a whole from thirds?',
       '<p>On Level 2 the two occupied seats at 112 and 113 have just one enrolled neighbour, vacant 115. In a simulated test each visits 115 for two turns and comes back. One shared pointer gives plus if their families match. First require their charges to add to zero without any other source.</p>' +
