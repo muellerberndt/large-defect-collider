@@ -1,5 +1,15 @@
 # Collider research journal
 
+## Can the clock test work without a reply?
+
+Observer 0 sent three messages at 9, 35 and 61. The neighbours accepted them at 10, 36 and 62. Equal intervals appeared on all six routes at Levels 13 and 202. One route returned no reply during the observation.
+
+Direct light reaching a freely falling observer from another free clock in a de Sitter vacuum would stretch the second interval. Neither clock has to know how long the other clock’s tick lasts. The dates mark productive comparisons. The separate hand readings admit both flat and expanding histories.
+
+Four Level 1 clocks also exclude the first electric response as a direct static light distance. At Level 202, six returns on three joined loops rule out an extra coupled oscillator on the tested reciprocal channel. One winding in the opposite end predicted all 96 later contrasts. A free light ray crossing a surveyed shell would give a different comparison through its arrival angle. The physical horizon identification is open.
+
+[Three messages](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/one_way/README.md) · [Four clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/clock_invariant/README.md) · [Area calibration](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/absolute_calibration/README.md) · [Six returns](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_identity/README.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#three-messages)
+
 ## Does the shape of a repair path fix its formation energy?
 
 On the radius-7,904 cut, each endpoint reports the change in its charge in thirds of e. The two ends agree after reversing the sign. With zero incoming field, U is the sum of the squared readings at one end of each strict seam divided by 18. The 4,007,686 seams in 3,668,264 complete footprints include 2,001,734 nonzero transfers. This contribution leaves the whole rest mass undetermined.
