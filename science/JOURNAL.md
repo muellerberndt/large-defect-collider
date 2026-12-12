@@ -346,6 +346,118 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="horizon-loss"></a>
+
+## Could two changes in area tell us the size of the whole horizon?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Complete Level 4
+
+Start with an empty spherical reference and add the same amount of mass twice. On the specified vacuum branch, two readings of the total loss of horizon area would give the original area. There is no need to weigh the source in kilograms. This assumes the complete mass, including supports, increases in equal steps.
+
+The small sphere lets five observers compare how much extra information a neighbour gives them once they know whether an exchange was even or odd. If their first two losses measured the horizon, it would start with about 0.666 units of information. The third loss alone reaches 0.682. Changing the starting mass or the scale of the meter fails a separate test.
+
+Two preparations also agree on every material energy probability while the conditional information differs by about 0.060 unit. One has to establish which local reading measures loss at the same physical horizon.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/7dc1d9873115f953f31716e7569fb37e26836b3b/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_loss/README.md) · [Two losses and one check](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#horizon-loss) · [Journal](https://ldc.floatingpragma.ai/journal.html#horizon-loss)
+
+<a id="range-order"></a>
+
+## Can each caller at least tell which station is closer?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 202 · Two cuts
+
+Five callers each listen for the first reply from two stations. Perhaps their clocks differ, but an earlier reply might still identify the nearer station. We tested 13 reply stations in simulated follow-ups on copies of the measured patch.
+
+The callers split into two teams according to whose reply arrives first. Changing the pair produces all 15 possible divisions into two nonempty teams. In the static vacuum geometry a plane separates the two teams. For any five points in three dimensions at least one division is impossible.
+
+The result survives changing the trigger by a factor of a thousand. A less sensitive detector gives only 12 divisions. Assigning a different clock conversion to each caller cannot make these first replies into direct light ranges. Other ways of measuring distance remain possible.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/7dc1d9873115f953f31716e7569fb37e26836b3b/model/candidate_laws/reciprocal_seam/openwave/row_28/range_order/README.md) · [Why one split must be missing](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#range-order) · [Journal](https://ldc.floatingpragma.ai/journal.html#range-order)
+
+<a id="clock-ring"></a>
+
+## Why add a seventh clock when six agree?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 202 · Two cuts
+
+Five stations record two time units to each neighbour and three across the ring. A sixth records two to each. Interpreted as direct paths of light, these readings would suggest a curved vacuum. The stations were chosen for this pattern.
+
+A seventh station X hears A after one unit, D after four and E after three. From A to D and E takes three and two. Direct paths would therefore extend the same ray through A and put D and E one unit apart. They measure two. The uncertainty in the clocks is too small to explain this.
+
+The contradiction tests first electric responses as a ruler. The area theorem gives a value of Λ once the calibrated cell area adds up to the horizon of these observers on the vacuum branch.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/7dc1d9873115f953f31716e7569fb37e26836b3b/model/candidate_laws/reciprocal_seam/openwave/row_28/clock_ring/README.md) · [See two possible horizon sizes](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#clock-ring) · [Journal](https://ldc.floatingpragma.ai/journal.html#clock-ring)
+
+<a id="rim-reference"></a>
+
+## Can one set of exchanges measure both area balance and temperature?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Complete Level 4
+
+Five contacts give a balance between work and a change of information. A second use of the same readings would be to infer a temperature. Can the very same preparation serve both purposes?
+
+The balance requires a particular equality of exchange probabilities. At positive finite temperature the three measured energy lines would give unequal probabilities. Two thermal controls miss the required mean energy by more than 0.185 and 0.384 in the chosen units.
+
+This separates two calibrations on these contacts. A clock for a whole horizon could use different transitions.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/7dc1d9873115f953f31716e7569fb37e26836b3b/model/candidate_laws/reciprocal_seam/openwave/row_28/rim_reference/README.md) · [Which temperature matters](https://floatingpragma.ai/experiments/reciprocal-seam-row-28.html#rim-reference) · [Journal](https://ldc.floatingpragma.ai/journal.html#rim-reference)
+
+<a id="probe-budget"></a>
+
+## How much field work stays with the nine after release?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Complete Level 1
+
+Nine occupied stations and one outside partner share the same inventory on the two preparations. After release each end of a link counts half its electric work. Include the work of the faces meeting that station and put aside the outside partner.
+
+For every wait the neutral nine have between 0.083807 and 0.084315 more field work than the positive nine in this comparison. The outside charge limits the effect of changing the price per unit of charge. Even the most favourable such change leaves a positive difference if every local price stays nonnegative.
+
+Another division of the work preserves both calibration totals yet reverses the order. The outside owner would report a different amount. Which energy follows a free body is open.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/7dc1d9873115f953f31716e7569fb37e26836b3b/model/candidate_laws/reciprocal_seam/openwave/row_14/probe_budget/README.md) · [What travels with the group](https://floatingpragma.ai/experiments/reciprocal-seam-particles.html#probe-budget) · [Journal](https://ldc.floatingpragma.ai/journal.html#probe-budget)
+
+<a id="reference-cycle"></a>
+
+## Can the outside partner make the energy order look reversed?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Level 202 · Radius 7,904
+
+Let an outside holder move to an empty place. The measured energy difference for the whole reaction changes sign. The observers can move the outside stock away and use two empty places to measure its cost separately.
+
+Repeating only the inside exposure gives the same answer. The neutral group costs 0.328785 more per inside action at full timing and 0.157690 more at half timing. Even charging all measured return work to the positive group preserves the sign.
+
+The inner clock covers the contacts the experiment can switch. A free body could carry additional rest energy.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/7dc1d9873115f953f31716e7569fb37e26836b3b/model/candidate_laws/reciprocal_seam/openwave/row_14/reference_cycle/README.md) · [Compare the readings](https://floatingpragma.ai/experiments/reciprocal-seam-particles.html#reference-cycle) · [Journal](https://ldc.floatingpragma.ai/journal.html#reference-cycle)
+
+<a id="crossed-clocks"></a>
+
+## Does a different switching rhythm change the interaction itself?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Complete Level 1
+
+Two pairs of charges follow independently chosen switching rhythms over 32 records each. At four cycles a phase shift reaches 0.677922 radians. Doubling the cycles reduces it to 0.003775. Reversing who reads whom reverses the sign.
+
+Across three pairs the records recover the response at each of 32 delays in six directions. With one calibration, travelling electric pulses predict all 192 values. The responses predict 24 other phases to within 0.000000000067 radian.
+
+Let the third pair perform one extra operation halfway through. The prediction then misses by 0.000916 radian. The detector can see a change. This extra operation was scheduled, so it cannot identify a spontaneous onset.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/7dc1d9873115f953f31716e7569fb37e26836b3b/model/candidate_laws/reciprocal_seam/openwave/row_23/crossed_clocks/README.md) · [Compare the three clocks](https://floatingpragma.ai/experiments/reciprocal-seam-forces.html#crossed-clocks) · [Journal](https://ldc.floatingpragma.ai/journal.html#crossed-clocks)
+
+<a id="released-kernel"></a>
+
+## Can keeping only one answer make a response seem to reverse?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Complete Level 1
+
+Switch a charge at one station and compare two receiving pairs at the same age of 64 records. Select one outcome at the third pair. At four and sixteen cycles the apparent gains are +0.297 and −0.922.
+
+Counting both outcomes instead gives one relative to the independently measured travelling signal. The same propagation predicts all 336 final exchange prices.
+
+This comparison separates the choice of which outcomes to keep from the strength of the interaction after the travel of the signal is accounted for.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/7dc1d9873115f953f31716e7569fb37e26836b3b/model/candidate_laws/reciprocal_seam/openwave/row_23/released_kernel/README.md) · [Compare both selections](https://floatingpragma.ai/experiments/reciprocal-seam-forces.html#released-kernel) · [Journal](https://ldc.floatingpragma.ai/journal.html#released-kernel)
+
 <a id="support-echo"></a>
 
 ## Could one clock tell a supported station from an expanding universe?
