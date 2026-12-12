@@ -235,7 +235,7 @@ with sync_playwright() as p:
             for value in ['95.10%', '41.73%', '0–3, 0–4, 1–3']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can one ordinary opening test every radiation line?', exact=True).click()
-            for value in ['98,304 simulated trials', '3,415 failed returns', '89.87%']:
+            for value in ['98,304 simulated trials', '3,415 failed returns', '89.87%', 'Can the silent location hide a change?']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can eighteen delays test an entire flight?', exact=True).click()
             for value in ['2 dark-port events in 525,769,130', '262,145 records', '99.12%']:

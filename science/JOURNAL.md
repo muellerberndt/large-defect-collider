@@ -20,9 +20,9 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 Owners 52 and 56 choose when to stop. In 98,304 simulated trials the ordinary return missed zero times. A phase change preserved every line count but caused 3,415 misses.
 
-Under exact work and address preservation, a perfect return on a blank launch fixes the radiation response on each active movement pattern. Finite precision limits the inference. A phase common to a whole pattern can escape it.
+Under exact work and address preservation, a perfect return on a blank launch fixes the radiation response on each active movement pattern. Finite precision limits the inference. A phase common to a whole pattern can escape it. Reverse the second opening privately and compare one sign at each source. A location silent in one preparation emits in the other. With the same flight process, exact work and fixed charge locations, two perfect signs fix the radiation and relative phases on all four outcomes. Revealing the starting side lets a controller evade both tests.
 
-[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f82e1543a76d9f11fe4beddd823d999723fa21fc/model/candidate_laws/reciprocal_seam/openwave/row_04/both_parities/README.md)
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/3b3181bf159c1fe717951be9424c768c2b4183eb/model/candidate_laws/reciprocal_seam/openwave/row_04/both_parities/README.md)
 
 <a id="neutral-identity"></a>
 
