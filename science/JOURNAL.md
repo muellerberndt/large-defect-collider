@@ -1,5 +1,19 @@
 # Collider research journal
 
+<a id="resonant-source"></a>
+
+## How much of a late pulse is a change of shape?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+A neutral four-stock group keeps an exchange-energy difference of 0.962086 units even when the receivers do not know its age. One contact predicts the gap at another. The first inward change reaches three probes after 4, 6 and 8 local field records. Waiting longer can reverse the response.
+
+At receiver 429, after scaling each pulse to its own peak, the half-height rise moves later by 0.001062 and the fall by 0.001438 local intervals. Both bearings turn inward. A switch with the same total work between two colours gives zero first-order optical response. These are simulated comparisons on the complete Level 4 chart.
+
+The second route from face 34 to 18 lets the receivers finish their direct readings at 14. No response through the source can arrive until 17. The direct time and angle are unchanged. The results establish a calibrated scattering contribution. They leave a sustained inverse-square pull and gravitational delay open.
+
+[Persistent energy](https://github.com/FloatingPragma/observer-patch-holography/blob/adede3dd592692a4f0b8368dc5da16aaab8114d8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/resonant/README.md) · [Release](https://github.com/FloatingPragma/observer-patch-holography/blob/adede3dd592692a4f0b8368dc5da16aaab8114d8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/resonant/motion/README.md) · [Pulse edges](https://github.com/FloatingPragma/observer-patch-holography/blob/adede3dd592692a4f0b8368dc5da16aaab8114d8/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/front/README.md) · [Second path](https://github.com/FloatingPragma/observer-patch-holography/blob/adede3dd592692a4f0b8368dc5da16aaab8114d8/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/all_contacts/README.md)
+
 <a id="two-booked-replies"></a>
 
 ## Which receiver can answer first?
