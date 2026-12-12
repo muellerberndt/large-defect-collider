@@ -26,7 +26,12 @@ From this checkout run `python3 -B tools/build-release-comparisons.py --verify` 
 
 ## Equal visits and separation costs
 
-The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 66 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 70 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+
+* **[Receiver before reset](../../docs/journal.html#receiver-first).** At 52–56 complete the pointer comparison before the source tries to undo its opening. Include the extra clock interval and the effect of every pulse on later samples. The retention bounds are conditional sample requirements.
+* **[Carrying three holders](../../docs/journal.html#carried-groups).** Keep the other six and companion fixed. On layout A a limited work account blocks every detached placement on UL and UU but permits an intact move. A booked split can stay below the initial mean. Compare both descriptions of the work store.
+* **[Dividing a shared bill](../../docs/journal.html#boundary-recoil).** Reconstruct stationary work from the charge cuts. Compare the nine alone and the whole preparation. For directional flow include both sides of the strip and the balancing charge.
+* **[Two clocks at a threshold](../../docs/journal.html#local-threshold).** Convert the measured angles to work before locating a crossing. Use the empty probabilities to predict rates and the phase of both contacts. Test redistribution at the same mean.
 
 * **[Two ordinary returns](../../docs/journal.html#two-returns).** At 20,857 continuing counts take the two local signed products on separate preparations. The simulated count test concerns the dressed contacts. The separate radiation check needs the source held out of further service during pointer detection.
 * **[Same booked contacts](../../docs/journal.html#relocation-work).** Start the meter at the middle, with no inward timing record. Keep the preparation costs separate and reverse the detector payment as a control. A spare upper can preserve identification on the neutral branch.
