@@ -6,12 +6,17 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "3b850cd731554b22ac2bcb6e5ffee819369ccdb2"
+PIN = "298daf45fd639662d13f6ddcc1eaaf54f9a37f1e"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "resolve": "row_04/source_resolve/result.json",
+    "motion": "row_13/common_motion/result.json",
+    "mixed": "row_13/common_motion/mixed.json",
+    "joint": "row_14/common_response/result.json",
+    "scale": "row_23/scale_response/result.json",
     "local": "row_04/local_flight/result.json",
     "intact": "row_13/intact_release/result.json",
     "recoil": "row_14/recoil_reference/result.json",
@@ -184,6 +189,26 @@ def build(local=False):
         result["edge"]["prior_sha256"]
         == sha256(read("row_23/price_spectrum/records.json")).hexdigest()
     )
+    for name in ("resolve", "motion", "mixed", "joint", "scale"):
+        assert result[name]["manifest_sha256"] == binary["manifests"][0]
+        assert result[name]["release"] == result["visit"]["release"]
+    for name in ("resolve", "motion", "scale"):
+        assert result[name]["archive_sha256"] == result["local"]["archive_sha256"]
+    assert result["mixed"]["source_sha256"] == result["inputs"]["motion"]["sha256"]
+    assert result["resolve"]["previous_sha256"] == result["inputs"]["local"]["sha256"]
+    assert (
+        result["motion"]["programme_sha256"]
+        == sha256(read("row_13/common_motion/drives.json")).hexdigest()
+    )
+    assert (
+        result["motion"]["parent_sha256"]
+        == sha256(read("row_13/unconditional_breakup/receipt.json")).hexdigest()
+    )
+    assert (
+        result["motion"]["contrast_sha256"]
+        == result["intact"]["input_sha256"]["contrast_floor"]
+    )
+    assert result["joint"]["index_sha256"] == result["rest"]["index_sha256"]
     check_crossing(result["crossing"])
     return result
 

@@ -234,6 +234,9 @@ with sync_playwright() as p:
             page.get_by_text('Can one distant contact count the travelling packet?', exact=True).click()
             for value in ['95.10%', '41.73%', '0–3, 0–4, 1–3']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Which end sent the packet?', exact=True).click()
+            for value in ['96.45%', '0.015%', '18, 25, 40']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can equal visits launch a single quantum?', exact=True).click()
             for value in ['8,605 of 8,974', '0.15117%', '95.804%', '95.191%', '88.589%']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -287,6 +290,9 @@ with sync_playwright() as p:
             page.get_by_text('Can the nine keep their joint signal elsewhere?', exact=True).click()
             for value in ['20.0629%', '13.7392%', '9, 11, 36, 38, 57', '48 with 405']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can all nine move together below the separation price?', exact=True).click()
+            for value in ['41.3754%', '92.2968%', '42.2842%', '93.2805%', '0.9955%', '1.5179%', '680,651', '572,174']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can separation cost nothing at the end but require work on the way?', exact=True).click()
             for value in ['0.354748', '0.0122797', '1,374,504', '2,611,380']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -296,6 +302,9 @@ with sync_playwright() as p:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can the standard change which group looks heavier?', exact=True).click()
             for value in ['-0.026028', '0.017653', '0.657582']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('What does a round trip reveal about the three groups?', exact=True).click()
+            for value in ['0.779448', '0.895287', '20,128']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('What does the whole separated product cost?', exact=True).click()
             for value in ['0.633321', '+0.021901']:
@@ -544,6 +553,9 @@ with sync_playwright() as p:
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             page.get_by_text('Why does the lowest work reading jump?', exact=True).click()
             for value in ['45, 64, 65, 67', '5.58668', '3.70900']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('What changes when one pair reads a record later?', exact=True).click()
+            for value in ['-0.017861', '+0.017861', '1.117', '1.483']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can three openings stay linked when two local signals fade?', exact=True).click()
             for value in ['0.000990', '0.94459', '0.58030', '0.46782', '6.85 parts per million']:
