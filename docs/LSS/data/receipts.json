@@ -176,6 +176,7 @@
   "observer-readings/charge-signs.json": "b48b02ea2522054f6c3fbc52cdc867e8ed7370c4ec45a204672cc3262330a375",
   "observer-readings/charge-wait.json": "b98fda8482f3f498b4c0bcb678c3426bea6f93a14fc947c989132052e965c75e",
   "observer-readings/charged-crosscheck.json": "eff96028f1359a70238a3b8edc05012b4a000e5cbd46da405a983da1cee3015a",
+  "observer-readings/charged-light.json": "3805cc174606dc5144b14af892abb97de165efe65ad7fb6ee3d2b8aa05956b92",
   "observer-readings/charged-phase.json": "73b6c4d4911f0c7979a965eb69d6b2531abfa68531a614cacaca4669bf0b7aac",
   "observer-readings/charged-route.json": "afed3ccb4388221ee2297415a16efc51ed281226c7a4e32770984f75eb3f24eb",
   "observer-readings/charged-supplier.json": "8eb608970003b10b545c3a53aa3fdf0a4059ac1a283bf253e68fb5349ff2a974",

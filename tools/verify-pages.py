@@ -290,6 +290,17 @@ with sync_playwright() as p:
             assert signs.is_visible() and signs.get_attribute('download') is not None
             assert page.request.get(signs.evaluate('a => a.href')).json() == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-signs.json').read_text())
+            page.get_by_text('Can a change in light energy weigh the charge?', exact=True).click()
+            light_link = page.get_by_text('Download the light tests')
+            assert light_link.is_visible() and light_link.get_attribute('download') is not None
+            light = page.request.get(light_link.evaluate('a => a.href')).json()
+            assert light == json.loads((docs / 'LSS/data/observer-readings/charged-light.json').read_text())
+            panel = page.locator('details').filter(has_text='Download the light tests').last
+            rates = panel.get_by_role('row').all_inner_texts()[1:]
+            for row, route in zip(rates, ('AC', 'BC', 'AB'), strict=True):
+                counts = light['records'][route]['light']
+                assert row.split()[-2:] == [f'{counts[k] * 1e6:.2f}' if counts[k] else '0'
+                                            for k in ('down', 'up')]
             page.get_by_text('Can the partner help weigh the charge?', exact=True).click()
             phase = page.get_by_text('Download the phase and charge checks')
             assert phase.is_visible() and phase.get_attribute('download') is not None

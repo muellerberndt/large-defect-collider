@@ -357,6 +357,30 @@ const ranking = JSON.parse(rankingFile);
   close(c.common_rotation.bound_using_only_line_counts / bound, 1);
 }
 {
+  const light = json('charged-light');
+  assert.equal(light.manifest_sha256, large);
+  assert.equal(light.lead, json('charged-phase').lead);
+  assert.equal(sum(Object.values(light.aperture.charges)), 0);
+  const {AB, AC, BC} = light.records;
+  assert.deepEqual(AB.light, {down: 0, up: 0, marked: 0});
+  const high = Math.acos(1 - 7/18), low = Math.acos(1 - 4/18);
+  const cost = ({down, up, marked}, d) => 3 * Math.atan2(
+    (down - up) / Math.sin(d), (down + up - 2 * marked) / Math.cos(d));
+  // Rates rounded to 15 decimals give a work error below 1.81e-10 per route.
+  // Allow two routes and the stored difference rounded to 10 decimals.
+  const checkWork = (a, b) => assert.ok(Math.abs(a - b) < 4.2e-10, a + ' vs ' + b);
+  for (const [route, expected] of [[AC, 25/112], [BC, 3/16]]) {
+    checkWork(cost(route.light, high - low), expected);
+    checkWork(cost(route.opposite_delivery, high - low), -expected);
+    assert.ok(route.light.up > 0);
+  }
+  checkWork(cost(AC.light, high - low) - cost(BC.light, high - low), light.predicted_AB);
+  checkWork(cost(AB.one_zero, high), light.direct_AB);
+  close(light.direct_AB, 1/28);
+  close(AB.vacuum.down / AB.vacuum.marked, 1 + Math.cos(1/84));
+  assert.equal(light.rest_energy, null);
+}
+{
   const phase = json('charged-phase');
   assert.equal(phase.manifest_sha256, large);
   assert.equal(phase.supplier_sha256, createHash('sha256').update(bytes('charged-supplier')).digest('hex'));

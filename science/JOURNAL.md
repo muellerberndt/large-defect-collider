@@ -197,6 +197,18 @@ Comparing three selected start times and an idle route rules out a device that m
 
 [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/experiments/same_load_signal/receiver/README.md)
 
+<a id="charged-light"></a>
+
+## Can two frequencies of light weigh the negative single?
+
+12 December 2026 · Reciprocal Seam · OW-02 · Level 202
+
+On footprint 79044661257994 take the three loops meeting at A (1553752664). The archive supplies their contacts and charges. The restricted field, launch, paired pulses and light detectors are simulated on fresh copies. Send the negative single from A or B (1553752667) to C (1553752665). Count delivery and conversion of exactly one quantum jointly. Per million launches, switching the incident and outgoing frequencies gives 710.43 versus 698.12 from A and 107.68 versus 106.11 from B. Marking the pulse that carried the charge erases both contrasts.
+
+The two signed costs predict 25/112 − 3/16 = 1/28 of a field energy unit for A to B. The low mode has zero coupling there. A check using the high line against the vacuum recovers the same signed difference. Both calculations use the supplied static gradients. Replacing the single and neutral partner by the unsplit double with repair held fixed preserves every rate. On upward trials the light gains 0.489016 unit while the electric cost rises too. The pulses can supply work. This rules out a work-free recoil balance in this apparatus and leaves the rest energy open.
+
+[Joint rates](../docs/LSS/data/observer-readings/charged-light.json) · [Apparatus, controls and finite implications](https://github.com/FloatingPragma/observer-patch-holography/blob/452e40372ad2cd1527e7977bc31c7d23f72cd398/model/candidate_laws/reciprocal_seam/openwave/row_02/light_balance/README.md)
+
 <a id="charged-phase"></a>
 
 ## Can a phase comparison separate the charge’s energy from the source?

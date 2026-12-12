@@ -1428,6 +1428,13 @@ function chargedRoute(data, checks, key) {
       ]) +
       '<p>The first two deliveries differ locally, yet all measured field changes agree. This cancels the electric cost. The scale needs the total work against an empty receiver with the same neutral partner. <a href="journal.html#charged-supplier">Test the scale</a> · <a download href="' +
       file('charged-supplier') + '">Download both orders ↓</a></p>') +
+    more('Can a change in light energy weigh the charge?',
+      '<p>On simulated copies of three Level 202 loops, two pulses let the negative charge move. Send in one quantum of light. Count deliveries with exactly one quantum coming out at the other frequency. These are calculated rates per million launches of the negative charge. A, B and C are observers 1553752664, 1553752667 and 1553752665.</p>' +
+      table(['Delivery', 'High to low', 'Low to high'], [
+        ['A to C', '710.43', '698.12'], ['B to C', '107.68', '106.11'], ['A to B', '0', '0'],
+      ]) +
+      '<p>Comparing the two routes to C predicts a delivery cost of 1/28 of a field energy unit from A to B. The low line is silent there. A separate check with the high line and empty field agrees. Sending the original double gives the same readings. The energy of the charge at rest remains unknown. <a href="journal.html#charged-light">What powers the light?</a> · <a download href="' +
+      file('charged-light') + '">Download the light tests ↓</a></p>') +
     more('Can the partner help weigh the charge?',
       '<p>Compare both delivery orders on simulated copies of the same contact. Keep the choice of order open until the end. When the partner finishes neutral, the receiver sees one weak load in the early delivery and two in the late one. Both carry the same electric charge.</p>' +
       table(['Pulse setting', 'Chance of a positive result with a neutral partner at the end'], [
