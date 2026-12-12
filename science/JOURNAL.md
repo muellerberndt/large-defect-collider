@@ -974,6 +974,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="moving-group"></a>
+
+## Which way will the group move when the pulse passes?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+A passing pulse tilts a tagged flash. From that tilt we predicted the response of a group of 16 markers for two ways of assembling it. In one case the group starts inward on average. In the other it starts outward.
+
+First give the group a weak push. Give each pair of neighbouring positions the same interference contrast so the flow passes through all 33 stages of a move. For the source test use fresh copies with no push. Compare the initial motion of the centre with the response of the same group in the absence of a pulse.
+
+At a new pulse width of 12 and range of 112 pitches the light prediction and the separate material simulation agree within 4.3% for one preparation and 2.4% for the other. These comparisons sum initial responses over 449 launch ages. They do not follow one group over that time.
+
+The first comparison matches the mean work of opening the contacts and the recoil. We then matched the mean extra field work too. The sign reversal survives at all nine settings. We can explain an inverse square in the sum from radiation crossing a prepared receiver. A common gravitational acceleration and a shared geometry for light and clocks remain open.
+
+[Group motion](https://github.com/FloatingPragma/observer-patch-holography/blob/e2ab190adb6674bad8184d0eb9311bd87308fc1a/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/translate/mobile/NOTE.md) · [Both work measurements](https://github.com/FloatingPragma/observer-patch-holography/blob/e2ab190adb6674bad8184d0eb9311bd87308fc1a/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/translate/mobile/MATCHED.md) · [New pulse](https://github.com/FloatingPragma/observer-patch-holography/blob/e2ab190adb6674bad8184d0eb9311bd87308fc1a/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/translate/mobile/held.json) · [Light](https://github.com/FloatingPragma/observer-patch-holography/blob/e2ab190adb6674bad8184d0eb9311bd87308fc1a/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/NOTE.md) · [Two boundaries](https://github.com/FloatingPragma/observer-patch-holography/blob/e2ab190adb6674bad8184d0eb9311bd87308fc1a/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/held/survey/NOTE.md)
+
 <a id="two-markers"></a>
 
 ## What reverses when two contacts trade places?
