@@ -1,5 +1,13 @@
 # Collider research journal
 
+## 12 December 2026 · The whole charge from anonymous exchange records
+
+In the first and last Level 202 catalogue files at radius 7,904, the first 58 and 43 ordered deliveries covered all fourteen pairs of two products with seven receiving stocks. The selection uses the seeded sharp preparation before reading the electric changes. In each panel five distinct changes have multiplicities 2, 2, 3, 3 and 4. Keeping only magnitudes gives four classes. For real additive transfers these two counts force one zero and one full parent response. A separate parent–vacancy measurement gives the same inference without assuming the two shares sum to the parent. The inverse from one labelled entry and the first histogram recovers all seven stock responses, matching 14 bookings on the last panel and 28 birth records. These measurements use the deployed calibration. No species is assigned.
+
+A separate coherent comparison on the three addresses of footprint [79044708216267](../docs/catalogue.html?run=level202-r7904&id=79044708216267) agrees on both individual product returns with a material routing programme. The original formation has no terminal booking. Altering the electric shares preserves all material returns. The electric direction therefore needs independent selection for full OW-01 credit.
+
+Release `20261203-electric-seams-v1`. Native radius-7,904 manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`. [Raw receipts and checked implications](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_01/catalogue_echo/README.md) · [Three nested records](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_01/order_stabilizer/catalogue/README.md) · [Phase experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_01/primitive_character/README.md) · [Journal](../docs/journal.html#charge-receipts)
+
 ## How do we locate the middle of a neutral group?
 
 On both nine-site releases an observer who locates the one neutral weak stock finds positive charge within one link. An observer who uses all three weak stocks to locate the centre finds negative charge on the same records.
