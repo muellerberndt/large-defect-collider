@@ -286,6 +286,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="retarded-release"></a>
+
+## Does the inward response fall to a quarter?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+One neutral group repeatedly exchanges two charges. Six distant neighbours release a marker from rest and count where it lands. Doubling their separation from 32 to 64 face pitches leaves 25.1% of the inward change in initial acceleration. The predicted inverse-square term agrees within 0.44% at seven positions and two release times on the simulated regular chart.
+
+The arriving field changes how two routes to a landing reinforce one another. Opposite corners cancel the part they share. Their difference shifts the mean inward after averaging the source directions. The calculation uses the measured exchange work, drive rate and two-hop return. It fits no force law to the landing data.
+
+The source owners can move the extra work to parked contacts while matching their total opening work and their tag’s response to a kick. The distant change then disappears. The measured coefficient belongs to the driven contact. We still need to weigh the complete moving body and derive a common gravitational strength.
+
+In a separate Level 4 simulation, a second exchange reveals 0.00835461 extra work units to weak light. Faces 5 and 155 reproduce all six comparisons with unchanged transmission. They catch a deliberately inserted copy 44 records late. These are simulated means, with no new identification of a catalogue particle.
+
+[Landing measurements](https://github.com/FloatingPragma/observer-patch-holography/blob/cb3896cb2e91aae335402a143ab103b7f55b3f2a/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/release/NOTE.md) · [Derivation](https://github.com/FloatingPragma/observer-patch-holography/blob/cb3896cb2e91aae335402a143ab103b7f55b3f2a/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/ASYMPTOTIC.md) · [Matched source](https://github.com/FloatingPragma/observer-patch-holography/blob/cb3896cb2e91aae335402a143ab103b7f55b3f2a/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/source/NOTE.md) · [Two receivers](https://github.com/FloatingPragma/observer-patch-holography/blob/cb3896cb2e91aae335402a143ab103b7f55b3f2a/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/revisit/transfer/NOTE.md) · [Illustrated guide](https://floatingpragma.ai/experiments/reciprocal-seam-row-26.html#retarded)
+
 <a id="rim-energy"></a>
 
 ## How much energy can two echoes reveal?
