@@ -1,5 +1,19 @@
 # Collider research journal
 
+<a id="charge-wait"></a>
+
+## Can a longer wait hide a split?
+
+12 December 2026 · Reciprocal Seam · OW-01
+
+Immediate return hides the split. Combining two consecutive waits lets the sender recover it.
+
+Observer 1553752664 compares its two links on matched copies of Level 202 footprint 79044661257994. On one copy it repairs before a delivery, on the other after the return. Compare the final link differences on those copies. An intact exchange gives zero with no wait, −2 after one update and −40/9 after two, in thirds of the elementary charge.
+
+Add the results at two consecutive waits and divide by the matching intact sum. On the four repair outcomes the partner gets the whole charge twice and zero twice. The two short reference readings guarantee that the denominator stays nonzero for every positive wait on the stated finite charts. A signal can become too small to resolve. The test also recovers half if the electrical response is changed to halves.
+
+[Compare waits](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons) · [Download the measurements](https://ldc.floatingpragma.ai/LSS/data/observer-readings/charge-wait.json) · [Proof and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/220181134e1f5e6d222e7e4ee58afbabc715b63d/model/candidate_laws/reciprocal_seam/openwave/row_01/single_listener/WAIT.md)
+
 <a id="charge-return"></a>
 
 ## Can the neighbours tell whether a charge came back?

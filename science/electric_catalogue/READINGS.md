@@ -55,6 +55,12 @@ node tools/verify-reading-index.mjs
 python3 -B tools/verify-pages.py --offline --only catalogue.html
 ```
 
+## Charge after a wait
+
+At [the charged delivery](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons) open **Can a longer wait hide a split?** The [comparison](../../docs/LSS/data/observer-readings/charge-wait.json) uses observer 1553752664 and the same early and late schedules as the source energy control. Keep each partner outcome separate. Subtract the two final outward readings at the sender, then subtract the late result from the early one. Repeat with an intact swap. Divide the sum at two consecutive waits by the corresponding intact sum. This gives the fraction sent to the partner for a fixed response across copies.
+
+The finite inference uses the two intact readings −2 and −40/9 in e/3 units. It applies to any positive integer wait on the specified rational charts. Measured waits are zero, one and two. [Proof and error bounds](https://github.com/FloatingPragma/observer-patch-holography/blob/220181134e1f5e6d222e7e4ee58afbabc715b63d/model/candidate_laws/reciprocal_seam/openwave/row_01/single_listener/WAIT.md) · [Exact data](https://github.com/FloatingPragma/observer-patch-holography/blob/220181134e1f5e6d222e7e4ee58afbabc715b63d/model/candidate_laws/reciprocal_seam/openwave/row_01/single_listener/delay.json). Replay with `python3 -B -m model.candidate_laws.reciprocal_seam.openwave.row_01.single_listener.delay` from the research root. The index and mobile checks below verify the table and its download.
+
 ## A return on the first leg
 
 In the [charged delivery](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons), open **Can one pair tell if the charge came back?** Download [the separate replay](../../docs/LSS/data/observer-readings/charge-return.json). On footprint 79044661257994, pair 2 listens after three operations with one field update between readings. These timed replicas use the radius-7,904 geometry. The six preparations above put all writes before one field update.

@@ -172,6 +172,7 @@
   "observer-readings/changed.json": "3765f0b0c17d09753f2b13cbe3e02f2de875a2a2f94cf2503c7546e3ced064cc",
   "observer-readings/charge-groups.json": "72eaaf7c15999c197288f3a5fb2c1d470686e93dea75f787cec1fe5fe85a5f2f",
   "observer-readings/charge-return.json": "5eee05cad84857005b22bed7ba800ce0ed0dd86684755f7355b03b056045a99f",
+  "observer-readings/charge-wait.json": "b98fda8482f3f498b4c0bcb678c3426bea6f93a14fc947c989132052e965c75e",
   "observer-readings/charged-crosscheck.json": "eff96028f1359a70238a3b8edc05012b4a000e5cbd46da405a983da1cee3015a",
   "observer-readings/charged-route.json": "afed3ccb4388221ee2297415a16efc51ed281226c7a4e32770984f75eb3f24eb",
   "observer-readings/charged-supplier.json": "8eb608970003b10b545c3a53aa3fdf0a4059ac1a283bf253e68fb5349ff2a974",

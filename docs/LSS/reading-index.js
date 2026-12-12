@@ -1295,6 +1295,16 @@ function chargedRoute(data, checks, key) {
       '<p>The first signal keeps spreading after the charge returns. Averaging the two ways the whole charge can go gives exactly the half-charge result. Keep each trial separate to tell them apart. An intact double taking the same trip as the charged single gives the same three readings.</p>' +
       '<p><a href="journal.html#charge-return">See the calibration</a> · <a download href="' +
         file('charge-return') + '">Download the three readings and controls ↓</a></p>') +
+    more('Can a longer wait hide a split?',
+      '<p>Run the repair before the trip on one copy, after the return on another. At the end, the sender compares its own two links. Subtract the second result from the first. Repeat with an intact delivery to set the scale.</p>' +
+      table(['Share sent to the partner', 'Immediate', 'One update', 'Two updates'], [
+        ['Zero', '0', '0', '0'],
+        ['Half (control)', '0', '−1', '−20/9'],
+        ['Whole', '0', '−2', '−40/9'],
+      ]) +
+      '<p>Immediate return hides every split. Add the results of two consecutive waits, then divide by the same sum for the intact delivery. On this geometry the answer recovers the share for any positive number of updates in exact arithmetic. Small signals can fall below a real meter’s resolution.</p>' +
+      '<p><a href="journal.html#charge-wait">Why the reference works</a> · <a download href="' +
+        file('charge-wait') + '">Download the wait comparison ↓</a></p>') +
     more('Can splitting early or late cancel the electric cost?',
       '<p>On fresh copies, send the charge from ' + owner(1553752664) + ' to ' + owner(1553752667) +
       ' and back. Split the double before sending it or after its return. After one field update the four listener pairs read the following changes in thirds of e. Each row compares a separate replay.</p>' +

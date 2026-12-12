@@ -254,6 +254,12 @@ with sync_playwright() as p:
                 page.get_by_text('Download the three readings and controls').click()
             assert json.loads(event.value.path().read_text()) == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-return.json').read_text())
+            page.get_by_text('Can a longer wait hide a split?', exact=True).click()
+            assert '−40/9' in page.locator('#reading-body').inner_text()
+            with page.expect_download() as event:
+                page.get_by_text('Download the wait comparison').click()
+            assert json.loads(event.value.path().read_text()) == json.loads(
+                (docs / 'LSS/data/observer-readings/charge-wait.json').read_text())
             page.get_by_text('Can splitting early or late cancel the electric cost?', exact=True).click()
             comparison = page.locator('details').filter(has_text='Download both orders').last
             with page.expect_download() as event:

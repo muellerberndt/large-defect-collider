@@ -322,6 +322,25 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const wait = json('charge-wait');
+  assert.equal(wait.manifest, large);
+  assert.equal(wait.timed_sha256, createHash('sha256').update(bytes('charge-return')).digest('hex'));
+  assert.equal(wait.supplier_sha256, createHash('sha256').update(bytes('charged-supplier')).digest('hex'));
+  assert.deepEqual(wait.parent.map(r => r.difference), ['0', '-2', '-40/9']);
+  assert.deepEqual(wait.controls[0].local, ['0', '-1', '-29/9']);
+  assert.deepEqual(wait.orders.map(r => r.inferred).sort(), ['0','0','1','1']);
+  const value = (s) => { const [a, b = 1] = s.split('/').map(Number); return a / b; };
+  const delta = r => value(r.early[0]) - value(r.early[1]) - value(r.late[0]) + value(r.late[1]);
+  const ref = wait.parent.map(delta);
+  close((2 * ref[1] - ref[2]) / 3, 4/27);
+  for (const trial of wait.orders) {
+    const ds = trial.readings.map(delta);
+    close(ds[0], 0);
+    for (const n of [1, 2])
+      close((ds[n] + ds[n - 1]) / (ref[n] + ref[n - 1]), value(trial.inferred));
+  }
+}
+{
   const timed = json('charge-return');
   assert.equal(createHash('sha256').update(bytes('charge-return')).digest('hex'),
     '5eee05cad84857005b22bed7ba800ce0ed0dd86684755f7355b03b056045a99f');

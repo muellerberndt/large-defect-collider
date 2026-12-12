@@ -4,6 +4,8 @@
 
 [Catalogue audit](science/electric_catalogue/READINGS.md#checking-a-reading-before-using-it) covers the exact URL, release, preparation and controls. Each comparison verifies the SHA-256 of its data before display. An invalid measurement link shows no result. Download a candidate to inspect its archive readings, replays and separate experiments. Run `python3 -B tools/verify-reading-archive.py` for bounded reads of all three cuts and `python3 -B tools/verify-quiet-meters.py --online` for every quiet reading and margin. The latter also runs in the online test suite.
 
+[Charge after a wait](science/electric_catalogue/READINGS.md#charge-after-a-wait) compares the order of repair and delivery at three wait lengths. In the [charged catalogue](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons) open **Can a longer wait hide a split?** for the transfer table, calibration and [data](docs/LSS/data/observer-readings/charge-wait.json).
+
 [Charge return](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons) lets one listening pair distinguish a return from a missed return on separate simulated copies. Open **Can one pair tell if the charge came back?** for the three measurements, the half-charge comparison and [download](docs/LSS/data/observer-readings/charge-return.json). [Replay and browser checks](science/electric_catalogue/READINGS.md#a-return-on-the-first-leg).
 
 [Split early or late](docs/particles-leptons.html#charged-supplier) compares the source and delivery on matched field records. [Data and replay](science/electric_catalogue/READINGS.md#split-early-or-late) · [Journal](docs/journal.html#charged-supplier)
