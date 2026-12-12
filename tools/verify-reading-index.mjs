@@ -550,6 +550,23 @@ const ranking = JSON.parse(rankingFile);
   assert.equal(trials['0010'].excess,trials['1010'].excess);
 }
 {
+  const circuit = json('charge-circuit');
+  assert.equal(circuit.rest_energy, null);
+  assert.equal(circuit.sites[0], 1553777120);
+  const { returned, minimum } = circuit.measurements;
+  assert.deepEqual(returned.final, minimum.final);
+  for (const r of [returned, minimum]) {
+    assert.equal(r.transported_thirds, -3);
+    assert.equal(r.excess_at_end, '0');
+    assert.equal(r.visibility, 1);
+  }
+  assert.deepEqual([returned.exchanges, minimum.exchanges], [10, 36]);
+  assert.deepEqual([returned.peak, minimum.peak], ['2/3', '7/36']);
+  const { spoke } = circuit.extra_price_controls;
+  assert.deepEqual(spoke.field_only, spoke.extra_on_lower);
+  assert.ok(spoke.field_only.Y - spoke.extra_on_screen.Y > 0.013);
+}
+{
   const pair = json('screened-pair');
   assert.equal(pair.single_rest_energy, null);
   assert.equal(pair.apparatus.sites[0], 1553777120);

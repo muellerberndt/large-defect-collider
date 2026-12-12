@@ -581,6 +581,12 @@ with sync_playwright() as p:
             patterns = page.request.get(walls.evaluate('a => a.href')).json()
             assert patterns == json.loads((docs / 'LSS/data/observer-readings/charged-walls.json').read_text())
             assert '27/704' in walls.locator('xpath=ancestor::details[1]').inner_text()
+            page.get_by_text('Can the charge return without leaving a pulse?', exact=True).click()
+            circuit = page.get_by_text('Download the charge circuit readings ↓', exact=True)
+            assert circuit.is_visible() and circuit.get_attribute('download') is not None
+            trace = page.request.get(circuit.evaluate('a => a.href')).json()
+            assert trace == json.loads((docs / 'LSS/data/observer-readings/charge-circuit.json').read_text())
+            assert '7/36' in circuit.locator('xpath=ancestor::details[1]').inner_text()
             page.get_by_text('What if two charges share a neighbour?', exact=True).click()
             screened = page.get_by_text('Download the screened pair readings ↓', exact=True)
             assert screened.is_visible() and screened.get_attribute('download') is not None

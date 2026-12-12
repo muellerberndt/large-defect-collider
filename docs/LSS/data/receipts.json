@@ -172,6 +172,7 @@
   "observer-readings/changed.json": "3765f0b0c17d09753f2b13cbe3e02f2de875a2a2f94cf2503c7546e3ced064cc",
   "observer-readings/charge-and-separation.json": "29ab1da3f36f2c3e33d5089d1e6b2ed92a499fa8e306cce59f29d006affae9ee",
   "observer-readings/charge-balance.json": "b860fcc0d1acc58f28b3e021c81605774f9e03bf356926787a2302576bb188eb",
+  "observer-readings/charge-circuit.json": "eb095a9aa5b7ac23344fcece0633300be0ec6217bf554da95d2b678c117dddc5",
   "observer-readings/charge-flag.json": "c8372eb540036a7cfd49cc1151105b5080614172331e5060bfb94406a6fe8499",
   "observer-readings/charge-groups.json": "72eaaf7c15999c197288f3a5fb2c1d470686e93dea75f787cec1fe5fe85a5f2f",
   "observer-readings/charge-hosts.json": "23da1fbe78fe807f815f2ce16d8304e8d117773069ce9fff69bf270cac8f8d1d",
