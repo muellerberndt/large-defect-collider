@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "80f52442cf4c8a6ad10ed772e19211ce33dcdbb7"
+PIN = "f36c69ce92550f582a6dc1c138be4b792ec744db"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "terminalLine": "row_04/terminal_line/result.json",
+    "freeGroups": "row_13/free_groups/result.json",
+    "recoilAccount": "row_14/recoil_account/result.json",
+    "phaseResponse": "row_23/phase_response/result.json",
     "localCurrent": "row_04/local_current/result.json",
     "passiveGroups": "row_13/passive_groups/result.json",
     "groupInertia": "row_14/group_inertia/result.json",
@@ -505,6 +509,21 @@ def build(local=False):
     source = read("row_04/confined_birth/records.json")
     assert current["compact"]["prior_sha256"] == sha256(source).hexdigest()
     assert current["compact"]["manifest_sha256"] == json.loads(source)["manifest_sha256"]
+    for name, earlier in [
+        ("freeGroups", "passiveGroups"),
+        ("recoilAccount", "groupInertia"),
+        ("phaseResponse", "intrinsicWork"),
+    ]:
+        for key in ("manifest_sha256", "release", "archive_sha256"):
+            assert result[name][key] == result[earlier][key]
+        assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
+    assert result["recoilAccount"]["paired_sha256"] == result["inputs"]["pairedDelivery"]["sha256"]
+    terminal = result["terminalLine"]
+    assert terminal["release"] == current["release"]
+    assert terminal["manifest_sha256"] == current["compact"]["manifest_sha256"]
+    assert terminal["archive_sha256"] == current["compact"]["prior_sha256"]
+    assert terminal["prior_sha256"] == result["inputs"]["localCurrent"]["sha256"]
+    assert terminal["design_sha256"] == sha256(read("row_04/terminal_line/DESIGN.md")).hexdigest()
     check_crossing(result["crossing"])
     return result
 

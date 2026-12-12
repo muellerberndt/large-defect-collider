@@ -33,7 +33,12 @@ From this checkout run `python3 -B tools/build-release-comparisons.py --verify` 
 
 ## Equal visits and separation costs
 
-The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 87 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 91 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+
+* **[One terminal reading](../../docs/journal.html#terminal-line).** On Level 202 choose one of eleven delays and read the calibrated voltage once per copy. Keep all flags and the predicted midpoint separate from the original ground. The score allows any occupation tail. The receiver still needs the rotation during the additional 50 records.
+* **[Three signed groups](../../docs/journal.html#free-groups).** Use the openings at 44–48 and 40–56. Include every weak candidate in the identification. Follow the joint sign without further exchanges. The outside companion participates.
+* **[Field contribution to the nine](../../docs/journal.html#recoil-account).** Use all ten routes of the same new preparation. Repeat after changing the circulation and the companion location. A stock contribution can reverse the order. Checking one extra upper against a vacancy needs an independent reference.
+* **[A hidden phase](../../docs/journal.html#phase-response).** On 9–37 compare one incident frequency with two. Repeat the exchange on two singles without an opening. A planted phase can leave every number reading unchanged. A second comparison at 52–56 tests the phase acting on both branches.
 
 * **[Five pulses on one contact](../../docs/journal.html#local-current).** On Level 202 distinguish the 14 writes and 12 zero changes in the archive from the fresh coherent preparations. Compare both the flag rate and one count conditional on the flag. A frozen line can match the count. Check the change in phase. The work comparisons use a separate Level 1 chart.
 * **[Two isolated nines](../../docs/journal.html#passive-groups).** Let both copies rearrange. Preserve the schedule of disjoint contacts and price the combined account. Opposite charges can trade assignments without losing a tag.

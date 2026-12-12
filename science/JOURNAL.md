@@ -12,6 +12,54 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 [Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/66fd074065a2b45fe10cec0bc7b3d96ca7cc475c/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions/README.md)
 
+<a id="terminal-line"></a>
+
+## Can one final reading test for one quantum?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 202
+
+At 26 Level 202 openings each pair takes one final electric reading per fresh copy. With eleven possible stopping times the simulated lower bound for one quantum on that line is 91.03% given a corrected release, at simultaneous 99% confidence.
+
+The release succeeds about 0.22% to 0.29% of the time. With an early address record the upper bound is 68.50%. This comparison needs a calibrated rotation and a steady reference. It allows any number of extra quanta in other lines.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f36c69ce92550f582a6dc1c138be4b792ec744db/model/candidate_laws/reciprocal_seam/openwave/row_04/terminal_line/README.md)
+
+<a id="free-groups"></a>
+
+## What changes when the three groups are left alone?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Two ordinary openings leave three identifiable signed groups. With no exchange during the wait the joint score reaches 1.955 at count 131. Separate quantum memories with shared randomness cannot exceed one.
+
+The signal includes the outside companion. The colour preparation needs a prior exchange and the singles stay at their addresses. Unrestricted binding remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f36c69ce92550f582a6dc1c138be4b792ec744db/model/candidate_laws/reciprocal_seam/openwave/row_13/free_groups/README.md)
+
+<a id="recoil-account"></a>
+
+## Can the nine be priced without choosing where the companion waits?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Ten routes on the new nine separate the field work fixed by the nine outward readings. The neutral excess is 0.310237 or 0.173368. Adding a circulating pulse or relocating the companion leaves both intact.
+
+A stock price can still reverse the order. Under the stated additive and nonnegative regional accounts a separate upper-versus-vacancy price below 0.006084 would settle both signs. This comparison remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f36c69ce92550f582a6dc1c138be4b792ec744db/model/candidate_laws/reciprocal_seam/openwave/row_14/recoil_account/README.md)
+
+<a id="phase-response"></a>
+
+## Can a charged opening hide a phase on two incoming quanta?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+At 9–37 single-frequency readings predict the joint signs for 325 distinct pairs of frequencies. Across the charged price one predicted sign is 0.969224. Adding a phase invisible to the number readings changes it to 0.118149.
+
+The calibrated comparison detects that change. The opening shows no extra phase here. An intrinsic change of coupling with scale remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f36c69ce92550f582a6dc1c138be4b792ec744db/model/candidate_laws/reciprocal_seam/openwave/row_23/phase_response/README.md)
+
 <a id="local-current"></a>
 
 ## Can one contact count a trapped quantum?
