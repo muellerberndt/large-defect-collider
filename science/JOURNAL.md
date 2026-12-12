@@ -67,6 +67,8 @@ Any two nonzero changes can be made equal by a change of units and orientation. 
 
 Let 10 and 11 report one change instead and compare magnitudes against it. A quarter and three quarters give perfect cancellation too. The same happens if a private record lets the first pair compare the changes before and after a booked exchange. Two halves give no cancellation in any of the three tests. These are simulated measurements with the field parked. The registered electric rule picks a silent product before the test. The result leaves the origin of that rule and the lepton family open.
 
+[Repeating the test](https://github.com/FloatingPragma/observer-patch-holography/blob/851a19ef14df70c1f477dc85f4c3514a4fe28e69/model/candidate_laws/reciprocal_seam/openwave/row_01/original_flag/REPEATED.md) does not remove this ambiguity. If the reader compares the two magnitudes privately and accepts ties, the quarter assignment reproduces the complete bit record even when the next request depends on past answers. The field is parked and the extra query hidden. Raw link values separate the assignments.
+
 [All reader settings](https://ldc.floatingpragma.ai/LSS/data/observer-readings/charge-flag.json) · [Proof and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/72f05b6dff78bdabf2be1352f1dd60b27ce5f907/model/candidate_laws/reciprocal_seam/openwave/row_01/original_flag/README.md)
 
 <a id="charge-signs"></a>

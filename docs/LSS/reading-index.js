@@ -1404,7 +1404,7 @@ function chargedRoute(data, checks, key) {
         ['¼ and ¾', '100%', '0%', '0%'],
         ['½ and ½', '100%', '100%', '100%'],
       ]) +
-      '<p>The first reader needs no units. Only a zero change can match the opening. A second reading gives a reference that can distinguish two different fractions. The fractions test alternative electric rules. The simulation assigns the zero in advance.</p>' +
+      '<p>The first reader needs no units. Only a zero change can match the opening. A second reading gives a reference that can distinguish two different fractions. With a private exchange and a comparison that accepts ties, quarters can mimic every sequence of these memory answers. The fractions test alternative electric rules. The simulation assigns the zero in advance.</p>' +
       '<p><a href="journal.html#charge-flag">How the test works</a> · <a download href="' +
         file('charge-flag') + '">Download every reader setting ↓</a></p>') +
     more('Can the signs tell us how much charge moved?',
