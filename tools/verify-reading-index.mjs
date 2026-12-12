@@ -298,6 +298,39 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const timed = json('charge-return');
+  assert.equal(createHash('sha256').update(bytes('charge-return')).digest('hex'),
+    '5eee05cad84857005b22bed7ba800ce0ed0dd86684755f7355b03b056045a99f');
+  assert.equal(timed.route_sha256, createHash('sha256').update(bytes('charged-route')).digest('hex'));
+  assert.equal(timed.manifest, large);
+  assert.equal(timed.lead, json('charged-route').lead);
+  assert.deepEqual(timed.listener, json('charged-route').listeners[1]);
+  const { orders, parentAB, parentAH, parentOut } = timed.arms;
+  assert.equal(orders.length, 4);
+  assert.deepEqual(parentAB.timed, ['0', '1/3', '7/18']);
+  assert.deepEqual(parentAH.timed, ['-1/3', '-13/18', '-137/162']);
+  assert.deepEqual(parentOut.timed, ['0', '1/3', '13/18']);
+  assert.deepEqual(timed.controls.noReturn.timed, parentOut.timed);
+  assert.equal(timed.controls.noReturn.returned, false);
+  for (const coin of [0, 1]) {
+    const pair = orders.filter((r) => r.coin === coin);
+    assert.deepEqual(pair.map((r) => r.timed), [parentAH.timed, parentAB.timed]);
+    assert.deepEqual(pair.map((r) => r.parentUnits), [['1', '0', '0'], ['0', '1', '-1']]);
+    for (const r of pair) {
+      assert.equal(r.probability, 0.25);
+      assert.deepEqual(r.snapshots[0], r.snapshots[2]);
+    }
+  }
+  for (const half of timed.controls.half)
+    assert.deepEqual(half.timed, ['-1/6', '-7/36', '-37/162']);
+  const read = (s) => { const [n, d = 1] = s.split('/').map(Number); return n / d; };
+  for (const r of [...orders, parentAB, parentAH, parentOut, ...Object.values(timed.controls).flat()]) {
+    const [a, b, c] = r.timed.map(read);
+    const recovered = [-9*a, 9*b - 39*a/2, 9*c - 39*b/2 + 233*a/12];
+    recovered.forEach((x, i) => close(x, read(r.writes[i])));
+  }
+}
+{
   const route = json('charged-route');
   assert.equal(route.manifest, large);
   assert.equal(route.run, 'level202-r7904');

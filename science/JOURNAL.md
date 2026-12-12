@@ -1,5 +1,33 @@
 # Collider research journal
 
+<a id="charge-return"></a>
+
+## Can the neighbours tell whether a charge came back?
+
+12 December 2026 · Reciprocal Seam · OW-01
+
+Yes. A pair outside the exchange measures 7/18 after a return and 13/18 if the receiver keeps the charge.
+
+On fresh copies of Level 202 footprint 79044661257994, observers 1553752691 and 1553752689 listen after formation, delivery to the first receiver and return. Each compares its electric reading with an idle copy in thirds of the elementary charge. Send the intact double on separate copies and leave it there to calibrate the pair.
+
+The charge comes back while the first signal keeps spreading. Three readings recover the three transfers without assuming a return. Two equal halves copy the average of the two whole-charge orders. Keep each run separate and the two distributions differ. A double taking the same trip as a charged single remains electrically indistinguishable.
+
+[Compare the deliveries](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons) · [Signed records](https://ldc.floatingpragma.ai/LSS/data/observer-readings/charge-return.json) · [Calibration and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/9d20f3662c70cc22c6847b67816a3c71377f076d/model/candidate_laws/reciprocal_seam/openwave/row_01/single_listener/README.md)
+
+<a id="charge-turns"></a>
+
+## Does a whole turn at the ports explain a whole charge?
+
+12 December 2026 · Reciprocal Seam · OW-01
+
+The measured directions give two different whole numbers. Neither changes when the electric charge is split in half.
+
+On copies of one radius-3,000 encounter, observers compare 2,304 calculated return probabilities. They recover an angle for each triangle of three directions. Summing over the twenty triangles of the cell gives seven turns. Joining the most similar directions instead gives one turn.
+
+If electric phases had to agree on the same edges and triangles, the single turn would rule out fractions. Changing only the assigned electric transfers leaves all the material probabilities intact. The link between the two measurements remains open.
+
+[Port records](https://github.com/FloatingPragma/observer-patch-holography/blob/9d20f3662c70cc22c6847b67816a3c71377f076d/model/candidate_laws/reciprocal_seam/openwave/row_01/port_phase/README.md) · [Edge and triangle comparisons](https://github.com/FloatingPragma/observer-patch-holography/blob/9d20f3662c70cc22c6847b67816a3c71377f076d/model/candidate_laws/reciprocal_seam/openwave/row_01/port_phase/LIFTS.md) · [Check the colour calibration](https://github.com/FloatingPragma/observer-patch-holography/blob/9d20f3662c70cc22c6847b67816a3c71377f076d/model/candidate_laws/reciprocal_seam/openwave/row_01/port_phase/WEIGHTING.md)
+
 <a id="camera-release"></a>
 
 ## Can a group split and still pass the exchange test?

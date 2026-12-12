@@ -30,6 +30,21 @@ node tools/verify-reading-index.mjs
 python3 -B tools/verify-pages.py --offline --only catalogue.html
 ```
 
+## A return on the first leg
+
+In the [charged delivery](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons), open **Can one pair tell if the charge came back?** Download [the separate replay](../../docs/LSS/data/observer-readings/charge-return.json). On footprint 79044661257994, pair 2 listens after three operations with one field update between readings. These timed replicas use the radius-7,904 geometry. The six preparations above put all writes before one field update.
+
+In e/3 units, call the three signed changes relative to idle a, b and c. Recover the writes as −9a, 9b − 39a/2 and 9c − 39b/2 + 233a/12. Apply these expressions to individual trials. The mean of the two whole-charge orders is exactly the half-charge trace. The two intact calibration deliveries stay parked. The calculation covers three steps with matched openings and no other differing writes. The next step needs a wider guard. [Calibration, uncertainty and scope](https://github.com/FloatingPragma/observer-patch-holography/blob/9d20f3662c70cc22c6847b67816a3c71377f076d/model/candidate_laws/reciprocal_seam/openwave/row_01/single_listener/README.md)
+
+From the Collider root with the research checkout alongside it, run
+
+~~~sh
+study=model/candidate_laws/reciprocal_seam/openwave/row_01/single_listener
+cmp "../reverse-engineering-reality/$study/record.json" docs/LSS/data/observer-readings/charge-return.json
+node tools/verify-reading-index.mjs
+python3 -B tools/verify-pages.py --offline --only catalogue.html
+~~~
+
 ## Neutral partner
 
 Open [the first repair](https://ldc.floatingpragma.ai/catalogue.html#witness/all/38077-38078/9),

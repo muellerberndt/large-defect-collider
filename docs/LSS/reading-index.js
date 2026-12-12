@@ -1233,6 +1233,17 @@ function chargedRoute(data, checks, key) {
         ...data.arms[k].probes.map(probe), data.arms[k].tags])) +
     '</div>' +
     '<p>For two singles we start with an extra one in the middle and send it first. For the double we skip the initial split. The field changes agree even though the preparations differ. A zero from the swap is compatible with a neutral arrival or an empty place.</p>' +
+    more('Can one pair tell if the charge came back?',
+      '<p>On separate copies of the first leg, pair 2 listens three times. After each operation the field spreads for one step. Compare the first observer’s reading with the same opening left idle. The peer reads the opposite sign. All values below are in thirds of the elementary charge.</p>' +
+      table(['Simulation', 'Formation', 'Delivery', 'Last reading'], [
+        ['Charge goes out and back', '0', '1/3', '7/18'],
+        ['Leave it at the receiver', '0', '1/3', '13/18'],
+        ['Send the neutral partner', '−1/3', '−13/18', '−137/162'],
+        ['Two halves, one goes out and back', '−1/6', '−7/36', '−37/162'],
+      ]) +
+      '<p>The first signal keeps spreading after the charge returns. Averaging the two ways the whole charge can go gives exactly the half-charge result. Keep each trial separate to tell them apart. An intact double taking the same trip as the charged single gives the same three readings.</p>' +
+      '<p><a href="journal.html#charge-return">See the calibration</a> · <a download href="' +
+        file('charge-return') + '">Download the three readings and controls ↓</a></p>') +
     more('Where did the four readings come from?',
       table(['Pair', 'Observer · slot · port', 'Peer · slot · port', 'Face corners'],
         data.listeners.map((p, i) => [i + 1, endpoint(p.first), endpoint(p.peer), p.corners.join(' / ')])) +

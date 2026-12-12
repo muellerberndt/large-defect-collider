@@ -236,6 +236,14 @@ with sync_playwright() as p:
             assert checks == json.loads((docs / 'LSS/data/observer-readings/charged-crosscheck.json').read_text())
             desktop = page.viewport_size
             page.set_viewport_size({'width': 390, 'height': 800})
+            page.get_by_text('Can one pair tell if the charge came back?', exact=True).click()
+            panel = page.locator('#reading-body').inner_text()
+            for value in ('7/18', '13/18', '−137/162', '−37/162'):
+                assert value in panel
+            with page.expect_download() as event:
+                page.get_by_text('Download the three readings and controls').click()
+            assert json.loads(event.value.path().read_text()) == json.loads(
+                (docs / 'LSS/data/observer-readings/charge-return.json').read_text())
             page.get_by_text('Where did the four readings come from?', exact=True).click()
             assert '1553752998' in page.locator('#reading-body').inner_text()
             page.get_by_text('All 11 checks').click()
