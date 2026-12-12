@@ -1395,3 +1395,95 @@ function verifyReleasedTests(t) {
   }
   console.log('Verified joint reception, both delivery rates, released positions, spatial power, two-wait floor and five corruptions.');
 }
+
+function verifyTerminalComparisons(t) {
+  const {capture:c, ports:p, identity, branch, transfer, interaction, price, wave, incident}=t;
+  assert.equal(t.schema, 'oph.terminal-comparisons.v1');
+  assert.equal(t.archived, false);
+  assert.equal(Object.keys(t.inputs).length, 9);
+  for (const [name, input] of Object.entries(t.inputs)) {
+    assert.ok(t[name] && input.url.includes('/tree/'+t.revision+'/'));
+    assert.match(input.sha256, /^[0-9a-f]{64}$/);
+  }
+  assert.equal(c.manifest_sha256, json('released-tests').station.manifest_sha256);
+  assert.equal(p.comparison_sha256, t.inputs.capture.sha256);
+  assert.deepEqual(c.contacts, [[10,11],[26,60],[65,67]]);
+  assert.deepEqual(p.readers,c.contacts);
+  assert.equal(Object.keys(c.fixed).length,51);
+  assert.equal(Object.keys(c.refitted).length,139);
+  assert.deepEqual(Object.keys(c.fixed).filter(k=>c.fixed[k][0]>0), ['14/4/2','42/4/2','43/4/2','44/4/2']);
+  assert.equal(c.fixed[c.selected][0],.000160641);
+  assert.ok(c.controls.marked[1]<0 && c.controls.shuffled[1]<0);
+  assert.equal(p.unit,1e12);
+  assert.equal(p.ports,8);
+  // Recompute the transposed first-pointer test from all eight sign outcomes.
+  function checkPointer(bank,bounds) {
+    assert.equal(Object.keys(bank).length,27);
+    for (const row of Object.values(bank)) {
+      assert.ok(row.length===8 && row.every(v=>Number.isSafeInteger(v) && v>=0));
+      assert.ok(Math.abs(row.reduce((a,b)=>a+b,0)-p.unit)<=4);
+    }
+    const dot=c.weights.reduce((total,w,i)=>{
+      const axes=[i>>4,(i>>2)&3,i&3];
+      const key=axes.map(k=>'XXYZ'[k]).join('');
+      const mean=bank[key].reduce((sum,value,j)=>{
+        let sign=axes[0]===2?-1:1;
+        for (let k=0;k<3;k++) if(axes[k] && (j & (4>>k))) sign=-sign;
+        return sum+sign*value;
+      },0)/p.unit;
+      return total-w*mean/(8*c.weights[0]);
+    },0);
+    const error=c.error*c.weights.reduce((s,w)=>s+Math.abs(w),0)/(8*c.weights[0]);
+    assert.deepEqual(bounds,[Math.floor((dot-error)*1e9)/1e9,Math.ceil((dot+error)*1e9)/1e9]);
+  }
+  for (const [name,bank] of Object.entries(p.banks)) checkPointer(bank,p.bounds[name]);
+  checkPointer(p.forgotten,p.no_correction);
+  assert.equal(p.bounds[c.selected][0],.000323332);
+  assert.equal(identity.enrollment.manifest_sha256,large);
+  assert.equal(branch.source_sha256,t.inputs.identity.sha256);
+  assert.deepEqual(branch.cases.map(x=>[x.admitted_of_810,x.rate_x1e10.full[0]]),
+    [[18,6891107],[0,0],[9,23519],[360,8295712265]]);
+  assert.equal(branch.cases[3].rate_x1e10.half[0],8223555009);
+  assert.equal(transfer.level1_manifest_sha256,c.manifest_sha256);
+  assert.equal(transfer.source_manifest_sha256,large);
+  assert.equal(interaction.manifest_sha256,c.manifest_sha256);
+  assert.deepEqual(transfer.preparations.map(x=>x.survey.positive_at_least),[28,7]);
+  for (const [i,prep] of transfer.preparations.entries()) {
+    assert.equal(prep.survey.unoriented,382480);
+    assert.equal(prep.survey.positive_at_least+prep.survey.negative_at_least,382480);
+    assert.deepEqual(prep.prices.map(x=>x.probe),[78,76]);
+    assert.deepEqual(interaction.measurements[i].whole_x1e9,prep.prices[0].gain_x1e9);
+    for (const pair of prep.prices) {
+      assert.ok(pair.N_x1e9[0]-pair.P_x1e9[1]<=pair.gain_x1e9[0]);
+      assert.ok(pair.N_x1e9[1]-pair.P_x1e9[0]>=pair.gain_x1e9[1]);
+    }
+    const cuts=interaction.measurements[i].cuts;
+    assert.equal(cuts.length,20);
+    assert.equal(cuts[0].two_singlets,'1/3');
+    assert.equal(cuts.at(-1).two_singlets,'1/3');
+    assert.ok(cuts[0].excess_x1e9[0]>0 && cuts.at(-1).excess_x1e9[1]<0);
+  }
+  assert.equal(incident.manifest,json('released-tests').radius.manifest_sha256);
+  assert.equal(incident.first,price.records_sha256);
+  assert.equal(wave.sha256,t.inputs.incident.sha256);
+  assert.equal(wave.radiating_modes,1677);
+  assert.equal(incident.rows.length,175);
+  for (const [u,a,b] of price.direct.tables.original) {
+    assert.ok(Math.abs(a-5/72+Math.cos(u/9)/16)<1e-9);
+    assert.ok(Math.abs(b-5/72)<1e-9);
+  }
+  for(const x of wave.scales) assert.ok(Math.abs(x.signed_price+2*x.access_256/9)<1e-9);
+}
+{
+  const loadTerminal=()=>json('terminal-comparisons');
+  verifyTerminalComparisons(loadTerminal());
+  for (const damage of [t=>t.ports.banks['43/4/2'].XYZ[2]=0, t=>t.ports.bounds['43/4/2'][0]=1,
+    t=>t.branch.cases[3].rate_x1e10.full[0]++,t=>t.transfer.preparations[0].survey.positive_at_least++,
+    t=>t.interaction.measurements[0].cuts[0].excess_x1e9[0]=-1,t=>t.price.direct.tables.original[0][1]=1,
+    t=>t.wave.scales[0].signed_price=0,t=>t.incident.manifest='']) {
+    const copy=loadTerminal();
+    damage(copy);
+    assert.throws(()=>verifyTerminalComparisons(copy));
+  }
+  console.log('Verified pointer signs, affordable splits, both neutral calibrations, wave controls and eight corruptions.');
+}

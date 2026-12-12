@@ -1000,6 +1000,63 @@ function freeClock(row) {
     remoteLinks(row, 'free-scale'));
 }
 
+function terminalLinks(t, key, anchor) {
+  return '<div class="sources note"><a href="' + t.inputs[key].url +
+    '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
+    '">Journal</a> · <a download href="' + file('terminal-comparisons') +
+    '">Four simulated comparisons ↓</a></div>';
+}
+
+function staggeredReception(t) {
+  const c=t.capture, p=t.ports;
+  const pass=Object.entries(c.fixed).filter(([,x])=>x[0]>0).map(([k])=>k.split('/')[0]);
+  return more('Can two pairs catch a quantum signal?',
+    '<p>On fresh Level 1 copies, 10–11 closes after one record. Start 26–60 after 43 more and 65–67 two later. Stop both after another two records. Ignore the field. No result from the sender guides either receiver.</p>' +
+    table(['Comparison', 'Lower bound', 'Upper bound'], [
+      ['Six inputs with blank flag',c.fixed[c.selected]], ['Source path copied privately',c.controls.marked],
+      ['Trials shuffled',c.controls.shuffled], ['All eight local flags corrected',p.bounds[c.selected]],
+      ['Corrections lost',p.no_correction]
+    ].map(([name, a])=>[name, ...a.map(x=>x.toFixed(9))])) +
+    '<p>Above zero rules out a measurement followed by preparation. The first test counts failures in the denominator. Its fixed detector passes delays ' +
+    pass.join(', ') + ' among 0 through 50. The second uses local coherent memories and keeps every opening. Both assume error at most 10⁻⁶ per signed expectation. These settings were chosen after exploration.</p>' +
+    '<p>With one write per pair and no further controls, opening together and closing together always admits a classical explanation on this detector. One record of head start suffices with a separately chosen detector. Radiation between stationary pairs explains the successful readings.</p>' +
+    terminalLinks(t,'capture','staggered-reception'));
+}
+
+function terminalGroups(t) {
+  const percent=x=>(x[0]/1e8).toFixed(4)+'%';
+  const [full,half]=t.transfer.preparations;
+  const assignments=t.interaction.measurements[0].cuts;
+  const middle=x=>((x[0]+x[1])/2e9).toFixed(6);
+  return more('Can observers follow the same three groups?',
+    '<p>On the Level 202 contacts, two colour comparisons and a separate charge test identify the same three groups after release. A controller can move one group to a second ring while keeping this identification. Which routes stay within each charge arrangement’s starting mean field energy?</p>' +
+    table(['Launch', 'Return in thirds', 'Of 810', 'Full', 'Half'],t.branch.cases.map(r=>[
+      r.source==='N'?'Neutral':'Positive', r.return_thirds,r.admitted_of_810,
+      percent(r.rate_x1e10.full),percent(r.rate_x1e10.half)])) +
+    '<p>Arrangements have different probabilities. Each accepted route goes to a fixed destination. Every other arrangement is already too expensive there. The controller selects the order of exchanges. Its own energy cost and stability without it remain open.</p>' +
+    terminalLinks(t,'branch','three-identities')) +
+    more('Which receiver gets energy from the conversion?',
+    '<p>Use the same preparation recipe on a complete Level 1 sphere. Compare the neutral price to the positive price including the companion. A positive difference pays the meter. A different receiver or a different preparation reverses the sign.</p>' +
+    table(['Receiver','Full difference','Half difference'],full.prices.map((r,i)=>[r.probe,middle(r.gain_x1e9),middle(half.prices[i].gain_x1e9)])) +
+    '<p>Only ' + full.survey.positive_at_least + ' of ' + fmt(full.survey.unoriented) +
+    ' layouts pay out on average at full preparation. At half preparation ' + half.survey.positive_at_least + ' do.</p>' +
+    table(['Colour positions with the return', 'Colour pass', 'After subtraction'],[assignments[0], assignments.at(-1)].map(c=>[
+      c.return_colours.join(', '),c.two_singlets,middle(c.excess_x1e9)])) +
+    '<p>At receiver 78, subtract the measured interaction of two neutral parts. Swapping which colours accompany the return leaves the complete readings unchanged and gives opposite answers. Neither calibration isolates the rest energy of the nine.</p>' +
+    terminalLinks(t,'interaction','whole-transfer'));
+}
+
+function crossingPrice(t) {
+  const d=t.price.direct;
+  return more('Does the price change with wavelength?',
+    '<p>At 3665–3676 on Level 4, a visitor makes two controlled returns. Give the first visit extra records and shorten the second by the same amount. Compare a private record of the intermediate charge with keeping both possibilities coherent.</p>' +
+    table(['Extra records', 'Coherent price', 'Private record'], d.tables.original.map(([u,a,b])=>[u,a.toFixed(6),b.toFixed(6)])) +
+    '<p>Now hold the schedule fixed. Change the spatial variation of the incoming electric pattern. Reverse its sign and compare the two payments.</p>' +
+    table(['Spatial variation', 'Approach difference','Bridge difference'],t.wave.scales.map(v=>[v.k_rms.toFixed(6),v.signed_price.toFixed(6),'0'])) +
+    '<p>The approach detects the change. All ' + fmt(t.wave.radiating_modes) + ' circulating modes vanish on the bridge. The timing effect does not establish a change in interaction strength with wavelength.</p>' +
+    terminalLinks(t,'price','crossing-price'));
+}
+
 function releasedTestLinks(t, key, anchor) {
   return '<div class="sources note"><a href="' + t.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
@@ -1134,7 +1191,7 @@ function electricCount(data) {
     '<div class="sources note"><a href="' + data.source + '">Derivation and readings ↗</a> · <a href="journal.html#electric-count">Journal</a> · <a download href="' + file('electric-count') + '">Bounds and listener addresses ↓</a></div>');
 }
 
-function memory(data, remote, count, followup, releasedTests, [pair = '1-3', wait = '594']) {
+function memory(data, remote, count, followup, releasedTests, terminal, [pair = '1-3', wait = '594']) {
   const row = data.rows['04'];
   const calibration = row.ordinary_calibration;
   const arm = row.results.find((r) => r.owners.join('-') === pair);
@@ -1170,11 +1227,11 @@ function memory(data, remote, count, followup, releasedTests, [pair = '1-3', wai
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
     releaseLinks(row, 'released-memory') +
-    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests);
+    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal);
   for (const key of ['memory-pair', 'memory-wait']) on(key, () => {
     const choice = [el('memory-pair').value, el('memory-wait').value];
     route('memory', ...choice);
-    memory(data, remote, count, followup, releasedTests, choice);
+    memory(data, remote, count, followup, releasedTests, terminal, choice);
     focus(key);
   });
 }
@@ -1240,7 +1297,7 @@ function priceSpectrum(row) {
     '">All 26 lines and final prices ↓</a></div>');
 }
 
-function modes(data, changed, support, release, remote, prices, followup, releasedTests, [id]) {
+function modes(data, changed, support, release, remote, prices, followup, releasedTests, terminal, [id]) {
   const m = id == null ? data.modes[0] : data.modes.find((x) => String(x.id) === id);
   if (!m) return noMatch('modes');
   const taps = Object.keys(data.listeners).filter((k) => m[k]);
@@ -1309,7 +1366,7 @@ function modes(data, changed, support, release, remote, prices, followup, releas
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     twoCut(release.rows['23']) +
     freeClock(remote.rows['23']) +
-    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) +
+    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -1336,7 +1393,7 @@ function modes(data, changed, support, release, remote, prices, followup, releas
     sources('free_modes', 'modes', 'changed', 'supports');
   const change = (v, what) => {
     route('modes', v);
-    modes(data, changed, support, release, remote, prices, followup, releasedTests, [v]);
+    modes(data, changed, support, release, remote, prices, followup, releasedTests, terminal, [v]);
     focus(what);
   };
   on('mode-id', (v) => change(v, 'mode-id'));
@@ -1429,7 +1486,7 @@ function showGroupControls(extra) {
   }
 }
 
-function groups(d, selected, release, remote, extra, followup, releasedTests, [layout = 'I', tag = 'N', how = 'unsharp']) {
+function groups(d, selected, release, remote, extra, followup, releasedTests, terminal, [layout = 'I', tag = 'N', how = 'unsharp']) {
   if (!['I','II'].includes(layout) || !['P','N'].includes(tag)) return noMatch('groups');
   const i = layout === 'II' ? 1 : 0;
   const row = d.layouts[i], record = row[tag], split = record.separation;
@@ -1472,7 +1529,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, [l
     lateChoice(release.rows['13']) +
     deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
-    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) +
+    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +
@@ -1482,7 +1539,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, [l
   for (const key of ['group-layout', 'group-probe', 'group-rule']) on(key, () => {
     const choice = ['group-layout', 'group-probe', 'group-rule'].map((id) => el(id).value);
     route('groups', ...choice);
-    groups(d, selected, release, remote, extra, followup, releasedTests, choice);
+    groups(d, selected, release, remote, extra, followup, releasedTests, terminal, choice);
     focus(key);
   });
 }
@@ -2189,11 +2246,11 @@ async function show() {
     flight: [flight, 'rest', 'pairs', 'signal', 'quantum'],
     pulse: [pulses, 'observer-material'],
     pairs: [pairs, 'spectrum', 'pairs', 'pair-counts', 'dossiers', 'footprint-links'],
-    modes: [modes, 'modes', 'changed', 'supports', 'release-comparisons', 'remote-readings', 'price-spectrum', 'receiver-controls', 'released-tests'],
+    modes: [modes, 'modes', 'changed', 'supports', 'release-comparisons', 'remote-readings', 'price-spectrum', 'receiver-controls', 'released-tests', 'terminal-comparisons'],
     pattern: [pattern, 'shapes'],
     motion: [motion, 'motion'],
-    memory: [memory, 'release-comparisons', 'remote-readings', 'electric-count', 'receiver-controls', 'released-tests'],
-    groups: [groups, 'three-groups', 'selected-split', 'release-comparisons', 'remote-readings', 'group-controls', 'receiver-controls', 'released-tests'],
+    memory: [memory, 'release-comparisons', 'remote-readings', 'electric-count', 'receiver-controls', 'released-tests', 'terminal-comparisons'],
+    groups: [groups, 'three-groups', 'selected-split', 'release-comparisons', 'remote-readings', 'group-controls', 'receiver-controls', 'released-tests', 'terminal-comparisons'],
     witness: [witness, 'quiet-witness', 'transfer-assumptions'],
   }[key] || [(d, a) => records(d, key, a), 'information'];
   try {

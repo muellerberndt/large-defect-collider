@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="staggered-reception"></a>
+
+## Can two pairs catch a quantum signal?
+
+12 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+Two pairs open at different times and finish together. They can keep a quantum correlation with the source after discarding the radiation. On this apparatus a head start of one record suffices. Opening together always allows a classical explanation.
+
+At delay 43 the pairs also pass when all eight local flag combinations count. The stations compare records afterwards. No sender result guides the receivers. Radiation between fixed charges explains the result.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/b954b3263ea7f1cef478d76e3c00c18f620a70dc/model/candidate_laws/reciprocal_seam/openwave/row_04/capture/README.md)
+
+<a id="three-identities"></a>
+
+## Can observers follow the same three groups?
+
+12 December 2026 · Reciprocal Seam · OW-13 · Simulated Level 202
+
+Two colour settings identify the same three groups as the charge readings after the drive stops. An outside controller can then separate one group and keep the identity test intact.
+
+With return −2, 82.96% of the full positive preparation can reach the chosen destination within each branch’s starting mean field energy. Less than 0.07% of the neutral preparation can. This leaves the controller’s cost and free stability open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/b954b3263ea7f1cef478d76e3c00c18f620a70dc/model/candidate_laws/reciprocal_seam/openwave/row_13/released_colours/README.md)
+
+<a id="whole-transfer"></a>
+
+## Which receiver gets energy from the conversion?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Simulated Level 1
+
+A meter can gain energy when the neutral group changes into the positive group and its partner. Only 28 of 382,480 layouts give a positive mean at full preparation. Moving the receiver from 78 to 76 reverses the sign.
+
+Even after removing the measured interaction, two ways of grouping the same charges pass the same colour test and give opposite signs. The meter reads the whole conversion. The isolated rest masses remain unresolved.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/b954b3263ea7f1cef478d76e3c00c18f620a70dc/model/candidate_laws/reciprocal_seam/openwave/row_14/separated_clock/README.md)
+
+<a id="crossing-price"></a>
+
+## Does the price change with wavelength?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 4
+
+With two controlled returns, changing how long a visitor waits on each side changes its next payment from 0.006944 to 0.131915. Keeping a private record of the intermediate charge gives 0.069444 in both schedules.
+
+Changing the incoming wave affects the approach. All 1,677 circulating modes have zero response on the crossing itself. The timing effect alone cannot establish a change in the interaction strength.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/b954b3263ea7f1cef478d76e3c00c18f620a70dc/model/candidate_laws/reciprocal_seam/openwave/row_23/crossed_price/README.md)
+
 <a id="joint-birth"></a>
 
 ## What stays linked to the opening pair?

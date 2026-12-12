@@ -197,6 +197,10 @@ with sync_playwright() as p:
             for value in ['0.002440', '0.005842', '11 of 21', '0.00060']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="released-tests.json"]').count() >= 1
+            page.get_by_text('Can two pairs catch a quantum signal?', exact=True).click()
+            for value in ['0.000160641', '0.000323332', '14, 42, 43, 44']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="terminal-comparisons.json"]').count() >= 1
             choose_reading('groups')
             page.get_by_text('Can the work meter also power the split?', exact=True).click()
             for value in ['6.975078', '5.021078']:
@@ -212,6 +216,14 @@ with sync_playwright() as p:
             for value in ['2,784', '0.019048', '-0.147618']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="released-tests.json"]').count() >= 1
+            page.get_by_text('Can observers follow the same three groups?', exact=True).click()
+            for value in ['82.9571%', '0.0689%', '82.2356%']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="terminal-comparisons.json"]').count() >= 1
+            page.get_by_text('Which receiver gets energy from the conversion?', exact=True).click()
+            for value in ['382,480', '0.353848', '-0.191554']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="terminal-comparisons.json"]').count() >= 1
             page.get_by_text('What if the controller keeps a work record?', exact=True).click()
             assert '7.000006150' in page.locator('#split-result').inner_text()
             page.select_option('#split-record', 'sigma_at_most_02158_upper')
@@ -441,6 +453,10 @@ with sync_playwright() as p:
             for value in ['61.76%', '5.53%', '1.236740', '0.618370']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="released-tests.json"]').count() >= 1
+            page.get_by_text('Does the price change with wavelength?', exact=True).click()
+            for value in ['0.131915', '0.069444', '-0.008787', '1,677']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="terminal-comparisons.json"]').count() >= 1
             page.get_by_text('Does the free beat set the response scale?', exact=True).click()
             for value in ['0.0085829', '0.0431979', '256 start positions']:
                 assert value in page.locator('#reading-body').inner_text()

@@ -1,5 +1,7 @@
 # LDC feature and evidence guide
 
+[Terminal comparisons](science/electric_catalogue/READINGS.md#terminal-comparisons) covers the staggered two-pair receiver, colour identity after separation, two competing calibrations of the same transfer and a crossing blind to incoming circulation. These simulated follow-ups have individual source digests. Run `python3 -B tools/build-terminal-comparisons.py --verify`, `node tools/verify-reading-index.mjs` and `python3 -B tools/verify-pages.py --offline --only catalogue.html`.
+
 [After release](science/electric_catalogue/READINGS.md#after-release) gives the source and controls for four additional comparisons under Phase memory, Three groups and Frequency lines. The combined download contains simulated tests and a finite supply construction. Run `python3 -B tools/build-released-tests.py --verify`, `node tools/verify-reading-index.mjs` and `python3 -B tools/verify-pages.py --offline --only catalogue.html` to check the records and their display.
 
 [Counting the travelling signal](science/electric_catalogue/READINGS.md#counting-the-travelling-signal) connects the four-wait electric count, the work register, the moving ring and the timing control with their downloadable records, replay commands and tests.

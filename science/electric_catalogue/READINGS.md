@@ -19,6 +19,17 @@ These are fresh calculations on the stated preparations. The [download](../../do
 
 From this checkout run `python3 -B tools/build-release-comparisons.py --verify` with the adjacent research checkout. The builder replays the counts, prices and controls from the pinned revision. Run `node tools/verify-reading-index.mjs` to check the shipped comparisons alone. Each study supplies its full source replay through the link in its catalogue entry.
 
+## Terminal comparisons
+
+These [simulated follow-ups](../../docs/LSS/data/observer-readings/terminal-comparisons.json) use released contacts and charts. Each input has a source link and SHA-256. The measurements require commissioned preparations. Keep the simultaneous, marked, shuffled, separated and retimed alternatives in the catalogue. None assigns a new particle label.
+
+* **Phase memory** includes [staggered reception](https://ldc.floatingpragma.ai/journal.html#staggered-reception). On Level 1 the source closes at 10–11. Start 26–60 after 43 matched local records and 65–67 two later. Compare together after another two records. The six-input test includes the success flag in each expectation. A separate all-flag comparison uses coherent copies and local corrections. Both rule out a measurement followed by preparation under calibration. Radiation between stationary pairs suffices. The two receivers need no message from the sender.
+* **Three groups** includes [identity after release](https://ldc.floatingpragma.ai/journal.html#three-identities) on Level 202. The colour and weak settings identify the same triples. Each can survive transfer to a separate ring. The charged launch at return −2 has the highest weighted admission at the tested destinations under the individual mean field budgets. A controller chooses the route coherently by vacancy.
+* **Three groups** also includes [a whole conversion](https://ldc.floatingpragma.ai/journal.html#whole-transfer). Use the Level 202 recipe on a fresh Level 1 preparation. Keep the companion and the full electric price. Receivers 78 and 76 disagree on the sign. Two separately neutral calibrations agree on the colour test and give opposite signs after removing the mutual work. Neither calibration isolates the original nine.
+* **Frequency lines** includes [the crossing price](https://ldc.floatingpragma.ai/journal.html#crossing-price). Hold total exposure fixed on Level 4. Compare the two-return visitor with and without an intermediate charge mark. At fixed timings change the incoming spatial scale. The approach can register it. The bridge has zero response to every circulating mode.
+
+Replay with `python3 -B tools/build-terminal-comparisons.py --verify` beside the research checkout. The download keeps integers beyond JavaScript’s safe range as decimal strings.
+
 ## After release
 
 These [four follow-ups](../../docs/LSS/data/observer-readings/released-tests.json) use fresh copies of the named preparations. The download identifies each input by repository, revision and SHA-256. The archived geometry and the calculated controls have different roles. None of these comparisons adds a candidate identification or a credited design to the ranking.
