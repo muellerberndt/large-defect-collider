@@ -1,12 +1,16 @@
 import {strictLinkEnergy} from './LSS/strict-link-energy.js';
 import {mountDiscoverySelector} from './LSS/discovery-select.js';
-import {discoveryRun} from './LSS/discovery-source.js';
+import {profiles} from './LSS/formation-profiles.js';
+import {mountMap,peers} from './LSS/formation-map.js';
+import {discoveryRun,registeredCuts} from './LSS/discovery-source.js';
 mountDiscoverySelector();
 import {catalogueCameraParams} from './LSS/catalogue-camera-link.js';
 import {element,level,localLink,mountHeader} from './LSS/player-shell.js';
 mountHeader('Excitations');
 const by=id=>document.getElementById(id),size=24,format=new Intl.NumberFormat('en-US',{maximumFractionDigits:5});
 const params=new URLSearchParams(location.search),shapes={single_seam_dipole:'Single seam dipole',extended_balanced_path:'Balanced path',path_with_internal_face_sum:'Interior-mark path',branched_component:'Branched component',cycle:'Loop'};
+let map,profile;
+const receivers={no_third_receipt:'No delivery',other_axes_only:'Other axes',lower_only:'Lower',upper_only:'Upper',both:'Both signs'};
 let board='l202',kind=params.has('station')?'unmapped':'footprints',page=0,sort='component_id',order='asc',serial=0,detailSerial=0,timer;
 const number=n=>n==null?'—':format.format(n);
 const human=s=>shapes[s]||String(s??'—').replaceAll('_',' ');
@@ -21,6 +25,11 @@ const measurements={
   board:'The sphere refinement used for this run. Each level has its own screen addresses and recorded region.',
   shape:'How the faces touching repaired seams connect, and where a walk around a face gives a nonzero signed sum.',
   edges:'Number of seams in this footprint where both ends recorded a strict repair. A double and a vacancy became two singles.',
+  class_id:'Signed class of the initial load marks around the faces in this cut.',
+  nonzero_faces:'Faces with a nonzero signed sum of initial load marks, out of all faces in the footprint.',
+  readout_group:'Weak Z readings of the third receivers. Other axes means that deliveries exist but none measured Z.',
+  energy:'Primary electric energy U in field units. The second line counts transferring seams out of all strict seams. Whole-excitation rest mass remains unmeasured.',
+  per_seam:'Electric energy U divided by the number of strict seams in this footprint.',
   site_work_gaps:'Value of the registered site-work assignment on the observed sharp load change at each marked seam. A gap is one step of this meter. Particle rest energy needs its own measurement.',
   information_bits:'How rare this signed pattern is among complete footprints on its own level. Each halving of its frequency adds one bit.',
   station_offset:'The recorded address of one native observer, written as an offset within the archived region.',
@@ -82,6 +91,11 @@ function controls(){
   ],kind,v=>{kind=v;page=0;sort='component_id';order='asc';load();});
 }
 function columns(){
+  if(kind==='footprints' && map) return [
+    ['component_id','Footprint'],['energy','U (field)'],['shape','Shape'],['per_seam','U / seam'],
+    ['edges','Seams'],['nonzero_faces','Marked faces'],['class_id','Class'],['third_receipts','Deliveries'],
+    ['readout_group','Weak Z'],['site_work_gaps','Site gaps'],['bond_work_half_gaps','Bond ½-gaps'],['information_bits','Bits']
+  ];
   return kind==='footprints'?[['component_id','Footprint'],['shape','Shape'],['edges','Seams'],['site_work_gaps','Site work (gaps)'],['information_bits','Information (bits)']]:[['station_offset','Station'],['disposition','Disposition'],['partner_offset','Partner'],['formation_rank','Service rank']];
 }
 function headers(){
@@ -106,7 +120,14 @@ function draw(row){
         const badge=element('span',candidate.label,'candidate-label');badge.dataset.help=candidateHelp(candidate);badge.tabIndex=0;td.append(badge);
       }
     }
-    else{
+    else if(key==='energy'){
+      td.className='energy-cell';
+      td.append(number(value),element('span',row.moving_primary_seams+' / '+row.edges+' transfer'));
+      td.dataset.help=measurements.energy;
+    }else if(key==='readout_group'||key==='nonzero_faces'){
+      td.textContent=key==='readout_group'?receivers[value]:value+' / '+row.faces;
+      td.dataset.help=measurements[key];
+    }else{
       td.textContent=key==='board'?level(value):key==='shape'||key==='disposition'?human(value):key.endsWith('_offset')?String(value??'—'):number(value);
       td.dataset.help=valueHelp(key,value);
     }
@@ -116,6 +137,10 @@ function draw(row){
 }
 async function load(){
   clearTimeout(timer);const id=++serial;controls();headers();by('prev').disabled=true;by('next').disabled=true;
+  const comparing=kind==='footprints' && map;
+  by('formation-map').hidden=!comparing;
+  by('incomplete').hidden=kind!=='unmapped';
+  if(comparing) map.draw();
   const candidates=kind==='footprints'&&by('candidates').checked;
   by('candidate-scope').hidden=!candidates;
   const q=by('query').value.trim(),p=new URLSearchParams({limit:size,offset:page*size});
@@ -123,12 +148,18 @@ async function load(){
   if(candidates)p.set('candidate','sm');
   if(kind==='footprints'){p.set('sort',sort);p.set('order',order);}
   const url=new URL(location.href);
+  if(map) for(const [key,val] of Object.entries(map.filters)){
+    if(comparing && val){p.set(key,val);url.searchParams.set(key,val);}
+    else url.searchParams.delete(key);
+  }
   for(const [k,v] of Object.entries({board,q,candidate:candidates?'sm':'',kind:kind==='footprints'?'':kind,sort:sort==='component_id'?'':sort,order:order==='asc'?'':order,page:page?String(page+1):''})){
     if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);
   }
   history.replaceState(null,'',url);by('count').textContent='Reading catalogue…';
+  by('rows').replaceChildren();by('page').textContent='';
   try{
-    const data=await window.catalogueRequest('/api/'+kind+'?'+p);if(id!==serial)return;
+    const data=await window.catalogueRequest('/api/'+(comparing?'formation-profiles':kind)+'?'+p);if(id!==serial)return;
+    if(page>0 && page*size>=data.total){page=0;return load();}
     by('rows').replaceChildren(...data.rows.map(draw));
     const record=candidates?'candidate footprint':kind==='footprints'?'complete footprint':'additional station record';
     by('count').textContent=number(data.total)+' '+record+(data.total===1?'':'s');
@@ -157,13 +188,17 @@ async function inspect(row){
     const detail=mode==='footprints'?await window.catalogueRequest(path):null;
     if(id!==detailSerial)return;
     const item=detail?.footprint||row;
+    const u=detail?strictLinkEnergy(detail.seams,item.edges):null;
+    if(detail && row.energy!=null && u!==row.energy) throw Error('The reciprocal endpoints disagree with the index.');
     let note=detail?.annotation||item.annotation||{name:null,tags:[],note:'',version:0};
     const body=by('detail-body');by('detail-status').textContent='';
     const cells=mode==='footprints'?[
       ['Shape',human(item.shape),valueHelp('shape',item.shape)],
-      ['Connected faces',number(item.faces),measurements.faces],
+      ['Signed class',number(item.class_id),measurements.class_id],
+      ['Marked / connected faces',number(item.nonzero_faces)+' / '+number(item.faces),measurements.nonzero_faces],
       ['Tagged deliveries',number(item.third_receipts),measurements.third_receipts],
-      ['Primary strict-link energy (field units)',number(strictLinkEnergy(detail.seams,item.edges)),'Sum squared primary flux on the reciprocal birth links and divide by 18. Each link is counted once.'],
+      ['Primary strict-link energy (field units)',number(u),'Sum squared primary flux on the reciprocal birth links and divide by 18. Each link is counted once.'],
+      ['U per strict seam',number(u===null?null:u/item.edges),measurements.per_seam],
       ['Whole-excitation rest mass','Unmeasured','The complete excitation needs a calibrated rest-frame measurement.'],
       ['Active gravitational mass','Unmeasured','This formation has no same-source gravitational weighing.'],
       ['Site work (gaps)',number(item.site_work_gaps),measurements.site_work_gaps],
@@ -193,6 +228,7 @@ async function inspect(row){
       body.append(explanation);
     }
     body.append(fieldList(cells));
+    if(profile && detail && u!==null) body.append(peers(profile,detail,u));
     if(mode==='footprints'){
       const weighing=element('section',null,'observer-weighing');
       const title=element('h3','What the observer weighed');
@@ -243,6 +279,15 @@ by('query').value=params.get('q')||'';
 by('candidates').checked=params.get('candidate')==='sm';
 by('candidates').onchange=()=>{page=0;load();};
 if(params.get('kind')==='unmapped')kind='unmapped';
+if(registeredCuts.includes(discoveryRun)) {
+  try {
+    profile=await profiles(discoveryRun);
+    map=mountMap(profile,params,shapes,shapeHelp,()=>{page=0;load();});
+  }catch(err){
+    by('map-error').hidden=false;
+    by('map-error').textContent=err.message+' Showing the original catalogue columns.';
+  }
+}
 if(kind==='footprints'&&columns().some(c=>c[0]===params.get('sort')))sort=params.get('sort');
 if(params.get('order')==='desc')order='desc';
 page=Math.max(0,Math.min(2147483647,Number.parseInt(params.get('page'),10)||1)-1);

@@ -11,6 +11,9 @@ export function mountDiscoverySelector(){
   select.addEventListener('change',()=>{
     const url=new URL(location.href);
     for(const key of ['id','station','station_q','row','source','partner','component','face','offset','encounter'])url.searchParams.delete(key);
+    if(document.getElementById('formation-map')){
+      for(const key of ['class_id','page','q'])url.searchParams.delete(key);
+    }
     url.searchParams.set('run',select.value);
     location.assign(url.href);
   });

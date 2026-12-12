@@ -1,5 +1,15 @@
 # Collider research journal
 
+## Does the shape of a repair path fix its formation energy?
+
+On the radius-7,904 cut, each endpoint reports the change in its charge in thirds of e. The two ends agree after reversing the sign. With zero incoming field, U is the sum of the squared readings at one end of each strict seam divided by 18. The 4,007,686 seams in 3,668,264 complete footprints include 2,001,734 nonzero transfers. This contribution leaves the whole rest mass undetermined.
+
+At two seams, 153,563 balanced paths average 0.499134 field units and 127,104 paths with an interior mark average 0.499158. Restricting to footprints with a third-receiver delivery gives 0.49839 and 0.49968 on 30,428 and 26,585 paths respectively. Three distinct paths from the first shard, each with a lower Z reading, two site gaps, three bond half-gaps and a settled issuer charge of −e in the sharp comparison, give 0, ½ and 1. This establishes variation within that selection. It does not identify the three particles.
+
+At three seams, branches, balanced paths and interior-mark paths respectively have 2,420, 10,844 and 24,665 transferring seams in 1,628, 7,152 and 16,447 footprints. The corresponding mean energies per seam are 0.24775, 0.25270 and 0.24994. Coverage by at least one recorded third-receiver delivery is 14.25%, 26.55% and 28.01%. Count a footprint once even when several receivers report it. These are descriptive frequencies under the recorded bookings.
+
+Run manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`. [Matched observers and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/ea9f9802f9e33442b85b88590c708eeec8224c27/model/candidate_laws/reciprocal_seam/particles/defect_weighing/catalogue/README.md#does-one-shape-fix-the-electric-energy) · [Reproduce the full cut](electric_catalogue/README.md#formation-energy-by-shape) · [Interactive comparison](https://ldc.floatingpragma.ai/catalogue.html?run=level202-r7904&seams=3)
+
 ## Can three charged lines be the electron, muon and tau?
 
 Three energies share one negative charge. Each admits two independent internal directions. Yet the middle is exactly halfway between the other two. In laboratory measurements the muon lies 5.918764–5.919364% of the way from electron to tau. Changing one common energy zero or scale cannot reconcile the two readings.

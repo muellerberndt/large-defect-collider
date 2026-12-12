@@ -97,11 +97,11 @@ function stationKey(value,board) {
 function partFor(m,board,id) {
   return m.parts.find(p=>p.board===board && id>=p.first && id<=p.last);
 }
-async function notesDB(base) {
+async function notesDB(base,run=roots.get(base)?.run) {
   if (noteStores.has(base)) return noteStores.get(base);
   // Storage is scoped to this browser origin and the selected data collection.
   const db=await new Promise((resolve,reject)=>{
-    const request=indexedDB.open('oph-ldc-electric-notes:' + release + ':' + roots.get(base).run + ':' + base,1);
+    const request=indexedDB.open('oph-ldc-electric-notes:' + release + ':' + run + ':' + base,1);
     request.onupgradeneeded=()=>request.result.createObjectStore('entries',{keyPath:'key'});
     request.onsuccess=()=>resolve(request.result);
     request.onerror=()=>reject(request.error);
@@ -109,9 +109,9 @@ async function notesDB(base) {
   noteStores.set(base,db);
   return db;
 }
-async function notes(base) {
+async function notes(base,run) {
   const result=new Map();
-  const db=await notesDB(base);
+  const db=await notesDB(base,run);
   const rows=await new Promise((resolve,reject)=>{
     const q=db.transaction('entries').objectStore('entries').getAll();
     q.onsuccess=()=>resolve(q.result); q.onerror=()=>reject(q.error);
@@ -248,6 +248,21 @@ async function unmapped(base,m,p,n) {
 }
 async function dispatch({path,method,body,base,local,run}) {
   const url=new URL(path,'https://catalogue.invalid'),p=url.searchParams;
+  // The compact projection is pinned to the public edition. An explicit
+  // development mirror must have that identical catalogue before using it.
+  if(url.pathname==='/api/formation-profiles' && method==='GET'){
+    const {cutRoot}=await import('./discovery-source.js');
+    const {profiles,profileIndex,pageOf}=await import('./formation-profiles.js');
+    const profile=await profiles(run);
+    if(local && development){
+      localProducts.add(base);
+      if((await manifest(base)).catalogue_sha256!==profile.catalogue_sha256)
+        fail('The local catalogue differs from the reviewed formation index.');
+    } else if(base!==cutRoot(run).href) fail('Unregistered catalogue location.',502);
+    const limit=integer(p.get('limit')||25,1,100), offset=integer(p.get('offset')||0,0,2147483647);
+    const [index,annotations]=await Promise.all([profileIndex(profile),notes(base,run)]);
+    return pageOf(profile,index,annotations,Object.fromEntries(p),offset,limit);
+  }
   if(local && development) localProducts.add(base);
   else if(!signedRegisters.has(base)){
     const {cutRoot,discoveryIndex}=await import('./discovery-source.js');

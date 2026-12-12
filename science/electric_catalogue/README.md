@@ -19,6 +19,29 @@ python3 verify.py MATERIAL RUN_MANIFEST_JSON OUTPUT/catalogue OUTPUT/catalogue-a
 
 The static manifest identifies every compressed SQLite data file and its compressed and expanded SHA-256 digests. The detail shards contain the face, seam, formation-disposition and third-delivery records. The separate search and station tables can be queried locally or through the browser. The independent verifier walks each declared face in reverse, checks every published primary and booked reading against its native rows, checks every held-partner and receiver copy, and accounts for all in-core formed halves. The signed release audit records native bookmarks for negative, zero and positive primary flux, plus a third-receiver example.
 
+## Formation energy by shape
+
+In the [catalogue](https://ldc.floatingpragma.ai/catalogue.html), select a shape and an electric energy to narrow the list. **Compare at** resets the other filters and holds the number of seams at two or three. The **Seams** selector also supports the rarer sizes. **Receiver** separates absence of a delivery from a delivery on another axis, a lower or upper Z reading and both signs. **Common weak Z branch** accepts only footprints with one or more Z readings that agree. **Signed class** selects one pattern of initial load marks in this run. The class number can change across cuts. A change of cut clears that number, the text search and the page offset.
+
+The bars show the energy distribution within each shape for the selected size, class and receiver filters. Each colour button counts footprints in the selected shape across that energy bin. **Delivery** and **Z read** count footprints with any such record divided by footprints in the row. Mean U uses the same denominator. U per seam divides the energy sum by total seams. Select a column heading to sort, then a footprint ID to see both endpoint readings and its signed class distribution. Search by ID, tag or name narrows the list alone. **Clear filters** restores the complete cut. **Export groups** saves a CSV of the selected combinations with frequencies, example IDs and the source hashes, before text search.
+
+The primary field reads zero before formation. Sum the squares of one end’s electric changes in thirds of e and divide by 18. Both owners must record opposite changes in {−3, 0, 3}. Thus U in field units equals half the number of transferring seams. A mass equivalent U/c² in field units divided by c² has the same numerical value. Binding, surrounding fields, supports and the material contribution are unaccounted for. The CSV leaves whole rest mass blank. Site work counts seams by construction. Bond work is a separate assignment and the information column records the rarity of the signed class in this cut. None supplies a rest-frame energy calibration.
+
+The offline verifier checks the shipped ID index, class and receiver counts, energy histograms, query ordering and corruption controls. The CSV command streams every complete footprint on one cut, identified by run and component ID. It prints the acquisition hash to standard error. Pipe the output through gzip for the full catalogue.
+
+```sh
+node tools/verify-formation-profiles.mjs
+node tools/formation-csv.mjs --run level202-r7904 | gzip > level202-r7904.csv.gz
+```
+
+To rebuild from the signed electric release, use Python 3.11+ with `sqlite3.deserialize` and `cryptography`. The default input is the mounted observations directory. Use `--archive DIR` for another mirror and `--run level202-r3000` for a single cut. Omit `--verify` to build, then check the JSON digests in `docs/LSS/formation-profiles.js` and refresh `node tools/data-receipts.mjs --write` after reviewing the results.
+
+```sh
+python3 science/electric_catalogue/profiles.py --verify
+```
+
+Each JSON profile identifies the acquisition manifest and catalogue by SHA-256. The accompanying gzip file expands to pairs of unsigned LEB128 integers in ascending footprint order. The first integer advances the component ID from the previous ID, starting at radius × 10¹⁰. The second indexes the JSON group array from zero. The browser verifies the profile and expanded index digests, counts and first IDs. Opening an individual record reads the signed detail shard and recomputes U from the two ends. The additional stations across the cut boundary have no complete footprint energy.
+
 ## Compare nested cuts
 
 The radius-2,582 and radius-3,000 acquisitions use the same seed and native address base. The larger cut reproduces all 391,354 complete smaller footprints, 818,715 face records, 427,361 strict seams and 54,765 third-receiver records. Its wider boundary supplies 136,976 additional complete footprints. The comparison authenticates the two catalogue manifests and matches the native IDs and readings of each retained component. [Overlap receipt and both input hashes](../../docs/LSS/data/discovery/nested-small-cuts.json)
