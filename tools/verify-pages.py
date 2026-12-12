@@ -229,7 +229,7 @@ with sync_playwright() as p:
             page.locator('#confined-case').select_option('1')
             assert 'signal stays flat' in page.locator('#single-local').inner_text()
             page.get_by_text('Can equal visits launch a single quantum?', exact=True).click()
-            for value in ['8,605 of 8,974', '0.15117%', '95.804%']:
+            for value in ['8,605 of 8,974', '0.15117%', '95.804%', '95.191%', '88.589%']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="free-tests.json"]').count() >= 1
             for group, contacts, rate in [('native', '290 of 302', '0.14910%'), ('4','6,526 of 6,789','0.15350%')]:
@@ -276,7 +276,7 @@ with sync_playwright() as p:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             page.get_by_text('Can separation cost nothing at the end but require work on the way?', exact=True).click()
-            for value in ['0.354748', '0.0122797']:
+            for value in ['0.354748', '0.0122797', '1,374,504', '2,611,380']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="free-tests.json"]').count() >= 1
             page.get_by_text('What does the whole separated product cost?', exact=True).click()
@@ -525,7 +525,7 @@ with sync_playwright() as p:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             page.get_by_text('Can a nearby opening change the price of a crossing?', exact=True).click()
-            for value in ['42.50360%', '128 phase readings', '53.13730%', '1.317e-16']:
+            for value in ['42.50360%', '128 phase readings', '53.13730%', '1.317e-16', '1.12054', '1.16953']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="free-tests.json"]').count() >= 1
             page.get_by_text('Does the free beat set the response scale?', exact=True).click()

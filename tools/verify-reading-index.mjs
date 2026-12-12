@@ -1702,10 +1702,71 @@ function verifyFreeTests(free) {
   const {visit,barrier,rest,crossing}=free;
   assert.equal(free.schema,'oph.free-tests.v1');
   assert.equal(free.archived,false);
-  assert.equal(Object.keys(free.inputs).length,6);
+  assert.equal(Object.keys(free.inputs).length,9);
   for (const [key,input] of Object.entries(free.inputs)) {
     assert.ok(free[key] && input.url.includes('/tree/'+free.revision+'/'));
     assert.match(input.sha256,/^[0-9a-f]{64}$/);
+  }
+  const {binary,change,delay}=free;
+  assert.equal(binary.source_sha256,visit.source_sha256);
+  assert.deepEqual(binary.manifests,visit.manifests);
+  assert.equal(binary.phases,12);
+  assert.equal(binary.transmission,15/16);
+  assert.equal(binary.precision,.0001);
+  assert.deepEqual(binary.powers,[0,.5,1]);
+  assert.equal(binary.two_per_power_at_99,Math.ceil(Math.log(400)/(2*.0015**2)));
+  const e=Math.E, root=Math.SQRT2, eta=binary.transmission;
+  const u=root**6/Math.sqrt(479001600);
+  const leakage=2*root*u/(1-u);
+  const inverse=x=>(x/eta-.125)/.875;
+  const near=(x,y)=>assert.ok(Math.abs(x-y)<2e-9);
+  for(const [b,v] of [[binary.all,visit.all],[binary.native,visit.native],...binary.levels.map((x,i)=>[x,visit.levels[i]])]){
+    assert.equal(b.contacts,v.launching);
+    const [p,q,z]=b.no_click;
+    const score=4*Math.sqrt(e)*q-e*z-3*p;
+    near(b.minimum,inverse(score-.0001*(4*Math.sqrt(e)+e+4)));
+    near(b.single_min,inverse(((b.single_dark_min-.0001)*Math.exp(root)-leakage-1)/(root-1)));
+    assert.ok(b.single_min>.9519 && b.single_min<=b.two_min && b.two_min_relaxed>.946);
+    assert.equal(b.single_pass,b.contacts);
+    assert.deepEqual(b.stopped.map(r=>r.wait),[0,1,13,150,151,1024]);
+    for(const r of b.stopped.slice(2)){
+      assert.equal(r.below_94,b.contacts);
+      assert.equal(r.single_below,b.contacts);
+      assert.ok(r.upper<.829 && r.single_upper<.8859);
+    }
+  }
+  assert.equal(binary.all.stopped[1].over_94,8591);
+  assert.equal(change.manifest_sha256,visit.manifests[0]);
+  assert.equal(change.index_sha256,free.rest.index_sha256);
+  assert.deepEqual(change.small_supports,[[1,4],[2,35],[3,255],[4,1510],[5,9423]]);
+  const matches={'13_neutral':42471,'13_positive':82531,'14_neutral':1374504,'14_positive':2611380};
+  assert.equal(sum(Object.values(change.families).map(r=>r.swap.tested)),1047816);
+  for(const [key,total] of Object.entries(matches)){
+    const r=change.families[key];
+    assert.equal(r.matchings,total);
+    assert.equal(Math.min(...r.controls.filter(c=>c.price==='0').map(c=>c.width)),key.startsWith('13')?5:6);
+    for(const [width,price,count] of r.changes){
+      assert.ok((width===4 && ['1/18','-1/18'].includes(price)) || (width===5 && price==='0'));
+      assert.equal(sum(r.controls.filter(c=>c.width===width && c.price===price).map(c=>c.count)),count);
+    }
+  }
+  assert.equal(delay.manifest_sha256,change.manifest_sha256);
+  assert.equal(delay.choices.length,27);
+  assert.equal(delay.band,4.5);
+  assert.deepEqual(delay.records.map(x=>x.owners),free.lines.contacts.map(x=>x.owners));
+  for(const r of delay.records){
+    for(const [k,c] of Object.entries(r.cases)){
+      const read=p=>-Math.log1p(-p);
+      const soft=c.click[3].map((p,i)=>54*read(p)/r.soft_ref[i]);
+      const hard=delay.weights.map((w,i)=>54*sum(w.map((a,j)=>a*read(c.broad_click[j])))/r.hard_ref[i]);
+      close(soft[1]/soft[0],c.soft_ratio);
+      close(hard[1]/hard[0],c.hard_ratio);
+      if(k==='registered'){
+        for(const x of [...soft,...hard])close(x,1);
+      } else {
+        assert.ok(c.guard_4m>1 && c.soft_ratio>1.10 && c.hard_ratio>1.14);
+      }
+    }
   }
   assert.equal(free.work.parent_sha256,free.inputs.crossing.sha256);
   assert.equal(free.work.manifest_sha256,large);
@@ -1834,7 +1895,11 @@ function verifyFreeTests(free) {
 {
   const load=()=>json('free-tests');
   verifyFreeTests(load());
-  for (const corrupt of [t=>t.work.work_half=.42,t=>t.lines.contacts[1].observed.two[2]*=2,
+  for (const corrupt of [t=>t.binary.all.no_click[0]+=.01,t=>t.binary.native.single_dark_min+=.01,
+    t=>t.change.families['14_neutral'].changes[0][2]++,
+    t=>t.delay.records[0].cases.registered.click['3'][1]*=.9,
+    t=>t.delay.records[1].cases.planted.broad_click[0]+=.001,
+    t=>t.work.work_half=.42,t=>t.lines.contacts[1].observed.two[2]*=2,
     t=>t.visit.all.mean_success*=10,t=>t.visit.levels[1].frozen[2].over_94++,
     t=>t.barrier.common.schedule[0]=0,t=>t.barrier.positive.counts.neutral_moves=0,
     t=>t.rest.floors.connected.records[3].minimum_lo++,t=>t.rest.spectrum.far[0].external++,
@@ -1843,5 +1908,5 @@ function verifyFreeTests(free) {
     corrupt(t);
     assert.throws(()=>verifyFreeTests(t));
   }
-  console.log('Verified equal visits, local barriers, whole product prices and 128 phase readings. Rejected ten corruptions.');
+  console.log('Verified equal visits, local barriers, whole product prices and 128 phase readings. Verified binary readings, charge changes and passive delays. Rejected fifteen corruptions.');
 }

@@ -1004,7 +1004,7 @@ function freeTestLinks(free, key, anchor) {
   return '<div class="sources note"><a href="' + free.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
     '">Journal</a> · <a download href="' + file('free-tests') +
-    '">Download all four comparisons ↓</a></div>';
+    '">Download data and controls ↓</a></div>';
 }
 
 function equalVisit(free) {
@@ -1024,6 +1024,7 @@ function wireEqualVisit(free) {
   const v=free.visit;
   function show(key) {
     const x=key==='all'?v.all:key==='native'?v.native:v.levels[Number(key)-1];
+    const z=free.binary, b=key==='all'?z.all:key==='native'?z.native:z.levels[Number(key)-1];
     el('equal-report').innerHTML=
       '<p><strong>'+fmt(x.launching)+' of '+fmt(x.contacts)+'</strong> contacts can launch. The '+fmt(x.contacts-x.launching)+
       ' bridges never give the flag. Across all selected contacts, both directions included, the flag rate is <strong>'+
@@ -1032,7 +1033,14 @@ function wireEqualVisit(free) {
       '%</strong> for exactly one quantum in the predicted packet and none elsewhere, at every available wait. Keep a private record of the charge path and the best such probability is below '+
       (Math.ceil(x.marked_max*1e4)/100).toFixed(2)+'%.</p>' +
       table(['Records after launch','Best packet match with field stopped','Contacts above 94% in control'],
-        x.frozen.map(r=>[fmt(r.wait),(100*r.maximum).toFixed(3)+'%',fmt(r.over_94)]));
+        x.frozen.map(r=>[fmt(r.wait),(100*r.maximum).toFixed(3)+'%',fmt(r.over_94)])) +
+      '<h4>Can one yes or no answer identify the packet?</h4>' +
+      '<p>Mix the signal with a reference shaped like the predicted packet. Keep the power fixed and vary the phase at random among twelve settings. Ask only whether the retained output clicks. If the field stops while the reference advances, the upper bound after 13 records rules out a 94% match.</p>' +
+      table(['Reference powers','Lowest bound after a flag','Highest stopped bound at 13'],
+        [['One',b.single_min,b.stopped[2].single_upper],['Two',b.two_min,b.stopped[2].upper],['Three',b.minimum,b.stopped[2].upper]]
+        .map(([name,lo,hi])=>[name,(Math.floor(lo*1e5)/1000).toFixed(3)+'%',(Math.ceil(hi*1e5)/1000).toFixed(3)+'%'])) +
+      '<p>These are simulated probabilities allowing an error of 0.0001 per dark reading rate. One and two powers were tested after the three-power plan. With two powers even an error of 0.0015 leaves a lower bound of '+(Math.floor(b.two_min_relaxed*1e5)/1000).toFixed(3)+'%. A conservative 99% interval for one appointment at that precision costs '+fmt(z.two_per_power_at_99)+' successful copies per power. This assumes a complete detector and an independently calibrated reference.</p>'+
+      '<p><a href="journal.html#binary-packet">Detector controls</a> · <a href="'+free.inputs.binary.url.replace('/tree/','/blob/')+'/BINARY.md">How to read the bounds ↗</a></p>';
   }
   show(el('equal-level').value);
   on('equal-level',show);
@@ -1052,6 +1060,16 @@ function freeBarrier(free) {
     ' exchanges needs about <strong>'+(b.common.peak/b.unit).toFixed(6)+'</strong> without waits.</p>' +
     '<p>Require exact energy conservation at each set of disjoint exchanges, including the supply, with every other link untouched. No charge can start moving on these launches. A changed layout lets a store of 2/9 pay to move a triple. On the original positive launch '+
     b.positive.counts.neutral_moves+' assignments can separate all three triples just by moving neutral members. A separate probe can still connect them. These are controlled moves. The result gives no general breakup energy.</p>' +
+    '<h4>How small a change can move charge?</h4>'+
+    '<p>Require exact energy conservation, including any supply. If only two different charges swap places, the steady part of at least 101 of the 105 seam readings must change. Several holders acting together can change the pattern on just four. None can do it on three.</p>'+
+    table(['Preparation','Disjoint choices rejected','Four seams taking 1/18','Four seams returning 1/18','No store needed from'],
+      Object.entries(free.change.families).map(([name,r])=>{
+        const read=cost=>r.changes.find(([n,z])=>n===4 && z===cost)?.[2]??0;
+        const [row,sign]=name.split('_');
+        return ['OW-'+row+' '+sign,fmt(r.matchings),fmt(read('1/18')),fmt(read('-1/18')),row==='13'?'5 seams':'6 seams'];
+      }))+
+    '<p>Counts include distinct moves of the same preparation. The last column gives the smallest operation achieved anywhere in that family. These moves need a controller. Neutral movement can separate the nine without changing their charges. Relocating a companion even allows a one-seam charge change.</p>'+
+    '<p><a href="journal.html#first-change">First charge change</a> · <a href="'+free.inputs.change.url+'">All supports ↗</a></p>'+
     freeTestLinks(free,'barrier','free-barrier'));
 }
 
@@ -1096,6 +1114,15 @@ function freeCrossing(free) {
     }))+
     '<p>These are predictions per attempt. A finite measurement can easily miss the weakest lines.</p>'+
     '<p><a href="'+free.inputs.lines.url+'">Count comparison ↗</a></p>'+
+    '<h4>Do slower and faster signals give different strengths?</h4>'+
+    '<p>Use the three sharp Level 1 pulses. Split each pulse, delay one arm by three local records and recombine. One output favours slow oscillations and the other fast ones. Use a fresh copy for each click. Compare the faster strength divided by the slower strength after calibrating each output.</p>'+
+    table(['Contact','Three-record ratio','Inserted rise','Two separate bands','Inserted rise in bands'],
+      free.delay.records.map(r=>{
+        const {registered:a,planted:b}=r.cases;
+        return [r.owners.join('–'),...[a.soft_ratio,b.soft_ratio,a.hard_ratio,b.hard_ratio].map(x=>x.toFixed(5))];
+      }))+
+    '<p>Any steady rise or fall across the 26 illuminated frequencies would change the exact ratio. Increases and decreases can cancel. The separate bands use 27 settings. The readings assume calibrated delays and sharp pulses. Nothing here identifies a particle mass at the band edge.</p>'+
+    '<p><a href="journal.html#port-delay">Delay test</a> · <a href="'+free.inputs.delay.url+'">Frequency controls ↗</a></p>'+
     freeTestLinks(free,'crossing','free-crossing'));
 }
 

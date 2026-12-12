@@ -6,12 +6,15 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "5d76b0d9a18c75d21cc45643097a5371d4263452"
+PIN = "f3abf47f68a780d1d6d38d1457bcf331e0bd63b4"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "binary": "row_04/equal_visit/binary.json",
+    "change": "row_13/first_change/result.json",
+    "delay": "row_23/port_delay/result.json",
     "lines": "row_04/equal_visit/lines.json",
     "work": "row_23/free_crossing/work.json",
     "visit": "row_04/equal_visit/result.json",
@@ -115,6 +118,25 @@ def build(local=False):
     assert result["work"]["parent_sha256"] == result["inputs"]["crossing"]["sha256"]
     assert result["work"]["manifest_sha256"] == result["crossing"]["manifest_sha256"]
     assert result["lines"]["manifest_sha256"] == result["visit"]["manifests"][0]
+    binary = result["binary"]
+    assert binary["source_sha256"] == result["visit"]["source_sha256"]
+    assert binary["manifests"] == result["visit"]["manifests"]
+    assert binary["all"]["contacts"] == result["visit"]["all"]["launching"]
+    assert (
+        result["change"]["manifest_sha256"]
+        == binary["manifests"][0]
+        == result["delay"]["manifest_sha256"]
+    )
+    assert result["change"]["index_sha256"] == result["rest"]["index_sha256"]
+    assert (
+        result["delay"]["archive_sha256"]
+        == json.loads(read("row_04/equal_visit/trials.json"))["charts"][0][
+            "archive_sha256"
+        ]
+    )
+    assert [r["owners"] for r in result["delay"]["records"]] == [
+        r["owners"] for r in result["lines"]["contacts"]
+    ]
     check_crossing(result["crossing"])
     return result
 
