@@ -1,5 +1,47 @@
 # Collider research journal
 
+<a id="two-booked-replies"></a>
+
+## Which receiver can answer first?
+
+12 December 2026 · Reciprocal Seam · OW-20 and 29
+
+The station with higher voltage sends back the first detectable reply. The order survives a three-appointment wait and reversal of the answering circuit.
+
+On one balanced Level 202 preparation the two stations read 2.104 and 0.730. A receiver collects all six rim readings and requests a charge to carry a reply around the rim. The sender receives the complete reports at appointments 35 and 83. Correcting for the two reporting delays and travel to the receiver leaves 19 and 25. The voltage values here refer to this one preparation. The separate pulse survey averages 52.
+
+An idle carrier following the same approach gives no reply. Raising the detection threshold to a millionth delays both corrected intervals to 26 and 42. At one hundredth neither returns in the tested window. These are counts on a commissioned apparatus. Clock transfer and a physical distance scale are open.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/919f7e96f60b82f6b1e7234e7c5b163ba36a94a3/model/candidate_laws/reciprocal_seam/openwave/experiments/ranged_voltage/return_pair/README.md)
+
+<a id="electric-timings"></a>
+
+## Can a single contact predict which patterns a charge screens?
+
+12 December 2026 · Reciprocal Seam · OW-23
+
+A single transfer distinguishes the two supplied timings. A separate experiment on ten links confirms the predicted difference.
+
+Compare the work of writing an electric pattern with the charge parked and with the charge free to move on its guide. At the first timing the screening drops below half its uniform value at three cycles. Storing one extra turn moves that crossing to two cycles. At the second timing both crossings occur at two cycles.
+
+Across 24 simulated pulse histories the two unused routes agree with the predictions to better than one part in a million in absolute response. The same assigned timing governs both instruments. A physical claim needs the rate selected after release.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/919f7e96f60b82f6b1e7234e7c5b163ba36a94a3/model/candidate_laws/reciprocal_seam/openwave/experiments/screening_timing/README.md)
+
+<a id="tag-precision"></a>
+
+## Can rounding change which tags fit the three angles?
+
+12 December 2026 · Reciprocal Seam · OW-10
+
+All 36 assignments miss at least two target ranges, even when the calculation keeps 90 decimal digits.
+
+On the two commissioned guides, a tiny change in the probability of recovering one label can spoil the numerical check that the inferred shares add to one. From the original columns, 44 of 108 stored angles differ by more than the requested precision. The largest difference is under five billionths of a degree.
+
+The nearest edge of any allowed range is more than 0.039 degrees away. The numerical discrepancy changes no assignment. These are detector labels on a prepared guide. Identifying three particle families independently is open.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/919f7e96f60b82f6b1e7234e7c5b163ba36a94a3/model/candidate_laws/reciprocal_seam/openwave/experiments/tag_precision/README.md)
+
 <a id="arrival-identity"></a>
 
 ## Did the same charge reach the last station?
