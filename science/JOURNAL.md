@@ -1,5 +1,45 @@
 # Collider research journal
 
+## How do we locate the middle of a neutral group?
+
+On both nine-site releases an observer who locates the one neutral weak stock finds positive charge within one link. An observer who uses all three weak stocks to locate the centre finds negative charge on the same records.
+
+A returned exchange identifies the neutral stock. Separate references and eleven detectors around a ring recover the signed charges. Within one link the totals are +28/81 and +32/81 e. Choosing the occupied site closest in squared distance to the three weak stocks, with ties shared, gives −11/81 and −13/486 e.
+
+On the same releases, averaging the probe field over 80 destinations before computing its work makes the neutral group cost more. Averaging the individual costs reverses the order. A rest-energy comparison needs to identify the work that moves with the recoiling group.
+
+[Two reference tests](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/neutral_landmark/README.md) · [Locating a centre](https://floatingpragma.ai/experiments/reciprocal-seam-row-14.html#neutral-marker) · [Journal](https://ldc.floatingpragma.ai/journal.html#neutral-marker)
+
+## Does a third pair change the measured interaction?
+
+On the complete 80-owner sphere, observers 1 and 25 measured a different response when observer 10 brought two alternatives back together in an echo. In one setting the chance of moving charge at 10 rose by 1.46 percentage points and the phase response at 25 fell to 98.64% of the direct prediction.
+
+A copy of which alternative occurred removes the change. So does repeating the echo immediately. A separate calibration using two pulses predicts all 154 resolved spatial comparisons from the charge motion measured in six arrangements.
+
+The response to incoming waves of 26 different frequencies changes sign. Accounting for the field accumulated during the eleven records of exposure gives the same local response per unit exposure within each preparation. The detector has a frequency response. A change of the interaction strength itself needs a further test.
+
+[Three pairs and incoming waves](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/pair_response/README.md) · [Reading the two pulses](https://floatingpragma.ai/experiments/reciprocal-seam-row-23.html#two-pulses) · [Journal](https://ldc.floatingpragma.ai/journal.html#third-pair)
+
+## Can two late listeners predict a third signal?
+
+Observer 0 and a neighbour began listening after the pulse had passed. Nine readings on one private link and three on the other predicted all 78 withheld changes, including those on their shared link. The transfer rule also predicted 672 readings on eight other preparations.
+
+The observers used the same Level 202 three-loop aperture on two archived cuts. A one-record shift spoiled every held transfer comparison after recalibration. A different test pooled the primary signs, material readings and clock clicks. On one round of fresh samples the maximum information per owner is under 0.400352 nats at 99% recovery. The proposed area needs 0.407742.
+
+Different endpoint responses let a flat and a curved geometry produce exactly the same wave readings. Recovering the transfer rule and determining a horizon area are separate steps. Additional repeat access also changes what the record pool can retain.
+
+[Wave inverse](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/late_inverse/README.md) · [Information bound](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/terminal_capacity/README.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#late-listening)
+
+## Could the assumed expansion history give a wrong vacuum rate?
+
+In a synthetic sky with a slowly changing vacuum contribution, five spectral drifts suggested a constant rate of 53.2 km/s/Mpc. The sixth drift rules out that history at 0.00005 cm/s per decade of error per line.
+
+The receiver uses one clock. The test allows the matter, radiation and spatial curvature terms to vary and cancels a common additive offset. On two other simulated skies the same detector separates 55.27 from 55.77 km/s/Mpc. Both constants pass their own sixth-line check.
+
+At 0.01 cm/s per decade this inverse gives no bound. These simulations test what an instrument would need to measure. A free cosmological constant can reproduce the fixed screen rate. An independent determination of the horizon area would test its proposed origin.
+
+[Six synthetic spectra](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/drift_inverse/README.md) · [Expansion history](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#six-lines) · [Journal](https://ldc.floatingpragma.ai/journal.html#six-lines)
+
 ## 12 December 2026 · Do the same three charged tags give the target ratios for work?
 
 In the [two-circuit test](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam/openwave/row_11/echo/) the observers restore all occupants and record +3 and −4 on the shared edge. The coherent comparison predicts a phase of −2/9 and bright-port ratios of 1, 206.770 and 3477.473. Replacing the positive reference by a neutral gives −1/6 and ratios of 1, 25.843 and 579.069. The target guided the choice of detector. Holding each tag fixed gives electric plus exchange minima of 1.095489, 2.595489 and 2.595489. Replacing the internal and electric work by a price per bright click restores the ratios by construction. [Change the reference](../docs/particles-leptons.html#lepton-echo) · [Journal](../docs/journal.html#lepton-echo)
