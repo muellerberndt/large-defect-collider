@@ -515,6 +515,12 @@ with sync_playwright() as p:
             expected = case['rates'][:2] + [case['third_predicted'], case['rates'][2]]
             for row, pair in zip(rows, expected, strict=True):
                 assert row.split()[-2:] == [f'{v:.2%}' for v in pair]
+            page.get_by_text('Does a zero average mean every transfer pays for itself?', exact=True).click()
+            spread = page.get_by_text('Download the work comparison ↓', exact=True)
+            assert spread.is_visible() and spread.get_attribute('download') is not None
+            bills = page.request.get(spread.evaluate('a => a.href')).json()
+            assert bills == json.loads((docs / 'LSS/data/observer-readings/charged-spread.json').read_text())
+            assert '0.412918' in spread.locator('xpath=ancestor::details[1]').inner_text()
             page.get_by_text('Can the standing field alone pay for the light?', exact=True).click()
             support = page.get_by_text('Download the five field comparisons')
             assert support.is_visible() and support.get_attribute('download') is not None

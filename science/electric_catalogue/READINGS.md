@@ -190,6 +190,8 @@ On the [charged lepton page](https://ldc.floatingpragma.ai/catalogue.html#specie
 
 Use waits one and two to predict wait three. The [derivation and calibration](https://github.com/FloatingPragma/observer-patch-holography/blob/e351d8b8dd5fc01168cd7fd7147066e5e0aca610/model/candidate_laws/reciprocal_seam/openwave/row_02/light_balance/support/fringe/README.md) use the declared clock, stationary gradient and radiation ground. The extra loop fails the third check. Moving the other lower changes the stationary difference by 1/7 with no change in radiation. An extra local price changes the counts. A price common to each material unit cancels.
 
+The [four-loop control](../../docs/LSS/data/observer-readings/charged-spread.json) balances the field work on average. In each row form C = (2X−1) + i(2Y−1) from its two reversal probabilities per wait. With the same clock and initial radiation ground, −3 arg C at one wait gives the mean on transfer and −4.5 log |C| at two waits gives the variance. A spread of 0.412918 field units survives the zero mean.
+
 ## Five contacts and two charge readings
 
 On the [charged lepton page](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons), open **Can the standing field alone pay for the light?** The [download](../../docs/LSS/data/observer-readings/charged-support.json) pairs `phases.results` with `pairs.panels` in the same order. Each is a calculation on copies of Level 202 footprint 79044661257994. The blank lacks the negative single and three balancing positive charges. The original partner remains neutral.

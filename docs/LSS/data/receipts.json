@@ -183,6 +183,7 @@
   "observer-readings/charged-phase.json": "73b6c4d4911f0c7979a965eb69d6b2531abfa68531a614cacaca4669bf0b7aac",
   "observer-readings/charged-reversal.json": "50187020294800389c9f5aec79d8840a743231c9dd68d9f740632756ed59d659",
   "observer-readings/charged-route.json": "afed3ccb4388221ee2297415a16efc51ed281226c7a4e32770984f75eb3f24eb",
+  "observer-readings/charged-spread.json": "da4a4d4f7014ca4328ecb41cd6c8310072e3da1df65143599a0c0554ef438e21",
   "observer-readings/charged-supplier.json": "8eb608970003b10b545c3a53aa3fdf0a4059ac1a283bf253e68fb5349ff2a974",
   "observer-readings/charged-support.json": "750e88b83da228d5a40d2e3ac295a54de4fd7659c1d3048248aec23ee4ed0ff5",
   "observer-readings/confined-and-mediated.json": "26a789ac81bbd998e425261d5269b6b43465b1a2affbdb166703e631c7cef7bd",

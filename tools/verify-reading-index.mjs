@@ -413,6 +413,22 @@ const ranking = JSON.parse(rankingFile);
   assert.equal(light.rest_energy, null);
 }
 {
+  const data = json('charged-spread');
+  assert.equal(data.lead, json('charged-reversal').lead);
+  assert.equal(data.rest_energy, null);
+  assert.equal(data.balanced.prior, '-3/2');
+  assert.equal(data.balanced.stationary, '-' + data.balanced.radiation);
+  for (const record of Object.values(data.cases)) {
+    const [[x,y],[a,b]] = record.rates.map(pair => pair.map(p => 2*p-1));
+    const variance = -4.5 * Math.log(Math.hypot(a,b));
+    assert.ok(Math.abs(record.mean + 3*Math.atan2(y,x)) < 1e-9);
+    assert.ok(Math.abs(record.variance - variance) < 1e-9);
+    assert.ok(Math.abs(record.deviation - Math.sqrt(variance)) < 1e-9);
+  }
+  assert.equal(Math.abs(data.cases.balanced.mean), 0);
+  assert.equal(data.cases.balanced.deviation.toFixed(6), '0.412918');
+}
+{
   const data = json('charged-reversal');
   assert.equal(createHash('sha256').update(bytes('charged-reversal')).digest('hex'), '50187020294800389c9f5aec79d8840a743231c9dd68d9f740632756ed59d659');
   assert.equal(data.lead, json('charged-support').phases.lead);

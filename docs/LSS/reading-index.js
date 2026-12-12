@@ -2731,6 +2731,10 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('Does a zero average mean every transfer pays for itself?',
+      '<p>On a simulated four-loop preparation, two neighbours count reversals at two settings after one and two waits. The first comparison gives zero mean field change on transfer. The second gives a standard deviation of 0.412918 field units. About 97% of transfers leave no light. The rarer transfers give the field a net gain.</p>' +
+      '<p>A fixed starting total would require the rest of the apparatus to cover these differences. <a href="journal.html#charged-support">See the balance</a> · <a download href="' +
+      file('charged-spread') + '">Download the work comparison ↓</a></p>') +
     more('Can the standing field alone pay for the light?',
       '<p>Compare a negative single and three balancing positive charges with a blank missing all four. On Level 202 copies, five contacts use arrival rates and magnetic readings to measure the stationary field difference. Add one loop at a time. Short addresses here start at 1553752000.</p>' +
       table(['Added loop across', 'Field difference', 'Source and partner neutral'], [
