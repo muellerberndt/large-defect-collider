@@ -683,3 +683,14 @@
 .pulse + p + p {
   margin-top: 1rem;
 }
+
+.guide-basics {
+  margin-top: 0.8rem;
+  font-size: 0.94rem;
+}
+.guide-basics p {
+  margin-top: 0.75rem;
+}
+.guide-basics strong {
+  color: var(--bright);
+}
