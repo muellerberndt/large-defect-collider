@@ -1,5 +1,55 @@
 # Collider research journal
 
+## Can the field pay for the separated charges?
+
+Two neutral groups start with the same stock inventory as their possible products. Place the negative partner far enough away that the two boundaries share no seam. At an exchange score of at least 7.999999 out of eight, the products require over 0.10434 or 0.08328 units of extra field work.
+
+The bound covers every eligible placement on the 80-owner sphere. In a contact test one placement releases field work. The sign depends on what happens to the partner. A rest measurement would need the work of the controls and a freely moving group.
+
+Locating the centre by the field gives −109/243 and −88/243 of a unit charge through one link. A neutral stock used as the centre gives positive sums instead. Recoil could distinguish these choices.
+
+[Endpoint proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/sealed_transfer/README.md) · [How to find the centre](https://floatingpragma.ai/experiments/reciprocal-seam-row-14.html#field-centre) · [Journal](https://ldc.floatingpragma.ai/journal.html#separated-transfer)
+
+## Can the sender change which rhythm gets through?
+
+Observer 10 sends short charge pulses to a pair at 25. Observer 1 reads the outgoing field. Doubling the incident frequency twice gives normalized transfers of 0.012874, 0.063441 and 0.020440. An independent charge measurement predicts the strongest of the three.
+
+Each trial receives one sharp pulse or none. A difference of launch distributions sets the rhythm. No outcome at 25 is sent to the receiver. Copying the charge path erases the extra signal.
+
+Across the 256 possible first contacts, each wait has its own sensitivity. Fix one contact time for all trials and the weak response per unit of accumulated phase is constant. This resolves a frequency response of the prepared material. What selects the contact distribution in a free comparison is open.
+
+[Drive and fixed-contact control](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/delayed_contact/README.md) · [The three stations](https://floatingpragma.ai/experiments/reciprocal-seam-forces.html#driven-pair) · [Journal](https://ldc.floatingpragma.ai/journal.html#driven-pair)
+
+## Do four neighbouring clocks settle the vacuum rate?
+
+Observer 0 and three neighbours keep 65 records each. All 33,670 comparisons admit flat spacetime. If the four clocks fall freely, each record takes the same proper duration and the comparisons give the complete causal order, positive vacuum rates also fit up to a strict limit.
+
+That limit is 0.03639639 after rounding, in units of inverse record duration. The calculation allows different starting velocities. A direct arrangement at 120 degrees supplies histories arbitrarily close to the limit.
+
+The nested intervals contain 17 and 76 internal records. A constant conversion from proper volume to counts would need errors above 55.22 percent on the tested branch. The counts cannot select a positive rate by that calibration.
+
+[Geometry and checks](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/causal_midpoints/README.md) · [Read the four clocks](https://floatingpragma.ai/experiments/reciprocal-seam-row-28.html#clock-order) · [Journal](https://ldc.floatingpragma.ai/journal.html#four-clocks)
+
+## Can one more possible start time erase a bit?
+
+Two writers on the Level 202 aperture may each send a charge round a loop in either direction or keep it parked. With two possible consecutive ages an ideal joint receiver can recover one bit at 99 percent reliability from one field copy. A third possible age rules out every pair of the nine choices at that target.
+
+The first signed return on the joined chart is 911/90. A value of ten suffices for the positive result. The same measurement on the isolated three-face chart is twelve. On the complete small sphere, all 188 checks of the receiver give error below 0.007751.
+
+With zero error required, any finite number of sharp closed writes from the common ground gives overlapping radiation. Even adding the tested terminal readings with exposure counts hidden leaves at most 0.346574 nats per owner. Other public channels could change that bound.
+
+[Timing proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/quantum_words/README.md) · [Combined records](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/quantum_words/SUPPORT.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#launch-time)
+
+## Which galaxy distances challenge this message count?
+
+Suppose the restricted messages without exposure counts exhaust the horizon entropy. At Level 202 the vacuum rate must then be at least 59.9465 km/s/Mpc. The survey constrains that rate multiplied by the length of the acoustic ruler.
+
+At an assumed 147.05 Mpc, the original DESI distance analysis allows the lower edge. A replacement analysis of the forest data excludes the entire range in the 95 percent region for flat dust and constant vacuum. At 145 Mpc both allow the edge. The reductions overlap.
+
+That sensitivity makes the ruler and the identification of the horizon testable assumptions. It gives no verdict on a free cosmological constant or on additional messages the observers may retain.
+
+[Distance bounds](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/quantum_words/SUPPORT.md#a-sky-test-of-the-restricted-interpretation) · [Rulers and clocks](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#horizon-ruler) · [Journal](https://ldc.floatingpragma.ai/journal.html#horizon-ruler)
+
 ## 12 December 2026 · One source for a release and a bearing
 
 On the all-enrolled Level 4 sphere, a six-site cold packet accelerates toward a pentagon at 32 of 32 interior placements in the selected sector. Six Level 3 placements agree. The [analytic cone](https://github.com/FloatingPragma/observer-patch-holography/blob/f35ab70c36b45b9f450e78b1471c027b859da02d/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/cone/README.md) predicts a charge-dependent inverse-square term. At face 4 the same kinetic work curve permits inward, zero and outward motion. [Phase control](https://github.com/FloatingPragma/observer-patch-holography/blob/f35ab70c36b45b9f450e78b1471c027b859da02d/model/candidate_laws/reciprocal_seam/openwave/experiments/static_exterior/RING.md) · [Source excess](https://github.com/FloatingPragma/observer-patch-holography/blob/f35ab70c36b45b9f450e78b1471c027b859da02d/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/energy/README.md)
