@@ -24,6 +24,18 @@ With no other local writes, no fixed choice of line coordinates for each address
 
 [Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/ccb1731f7e8c10466f356eaa1dc150a646ca921e/model/candidate_laws/reciprocal_seam/openwave/row_04/whole_opening/README.md)
 
+<a id="private-cut"></a>
+
+## Can a fresh replacement fool both readers?
+
+13 December 2026 · Reciprocal Seam · OW-13 · Simulated Level 1
+
+Privately change the two opening phases on fresh copies. Seven neighbours report eight boundary readings. Each endpoint must hold a single, with one upper and one lower per pair. At count 131 the predicted signs certify at least 90.8% recovery of each charge pattern without a work assumption.
+
+A driven colour move fails the boundary sum, missing neutral members fail the load check and a fresh copy misses the private phases. This requires a common response with no access to the settings except through the prepared signal. Recovery at an appointment leaves earlier separation and return possible.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/1c68a106ed618e539c1a073d6326edd32c2ac4e3/model/candidate_laws/reciprocal_seam/openwave/row_13/collective_charge/private_cut/README.md)
+
 <a id="collective-charge"></a>
 
 ## Can two local readers locate six unseen charges?

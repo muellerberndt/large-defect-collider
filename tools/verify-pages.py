@@ -342,7 +342,7 @@ with sync_playwright() as p:
             for value in ['220 ways', '2/3', '144 give', '48 give', '78 pilot', '702 adjustable']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can two local readers locate six unseen charges?', exact=True).click()
-            for value in ['218,618,940 possible six-holder sets', '90.8% intact', 'more than 63% at any count']:
+            for value in ['218,618,940 possible six-holder sets', '90.8% intact', 'more than 63% at any count', '32 predicted products', 'without a work assumption']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('What changes when the three groups are left alone?', exact=True).click()
             for value in ['1.955 at count 131', '1.70 at least once every 263 counts', '58.535 millionths']:
