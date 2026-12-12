@@ -150,6 +150,76 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="support-echo"></a>
+
+## Could one clock tell a supported station from an expanding universe?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Constructed clocks and Level 202 · Radius 3,000
+
+A station held in place releases a reflector at rest beside it. The observer records that instant, sends a pulse at 3 and sees it return at 4. Both an accelerating station in flat space and a station in a curved vacuum can give that reading.
+
+In this constructed example a pulse sent at 5 returns at 9 in the curved geometry. The flat prediction is 8.6831. Two round trips separate the effects in the stated model. A third can check the result. Converting the inferred rate to seconds needs a calibrated clock.
+
+The seven recorded exchanges at Level 202 lack a witnessed release. Under these assumptions a compatible release would have to precede the first home reading by more than 9,055 reference radians. The recorded hand spans about 46. With an unobserved past, both flat and curved histories can fit the timing intervals at 99% simultaneous clock coverage. Neither is a measured expansion rate.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/aa8b1cf49d329562598f7125b7b7783a21defec0/model/candidate_laws/reciprocal_seam/openwave/row_28/release_age/README.md) · [Two predictions on one clock](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#support-echo) · [Journal](https://ldc.floatingpragma.ai/journal.html#support-echo)
+
+<a id="normal-transport"></a>
+
+## Do the three directional readings point along the horizon?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 202 · Radius 7,904
+
+If three shortest spatial paths start at one station and end on the same round horizon, their starting directions must lie in a plane. The Level 202 observer can test this proposed meaning of the three detector responses.
+
+The two triples of responses need three independent directions. The smallest independent signals are 0.08355 and 0.05819 in the calibrated comparison. The control gives only 0.00352. Projecting the addresses onto a plane would give six angles of 120 degrees around each tested hexagon. Their sum leaves no area on a sphere.
+
+Using the responses directly as horizon bearings fails. Independently measured angles from the centre and spatial directions on a smaller shell could instead determine its clock rate. The proper area of that shell would give a test of the horizon area.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/aa8b1cf49d329562598f7125b7b7783a21defec0/model/candidate_laws/reciprocal_seam/openwave/row_28/normal_transport/README.md) · [The geometry test](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#normal-transport) · [Journal](https://ldc.floatingpragma.ai/journal.html#normal-transport)
+
+<a id="exchange-bit"></a>
+
+## Can the receiver recover a bit without the date of the signal?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Levels 1 and 202
+
+A sender lets a charge take a round trip in one of two matched copies. The sender interferes the two ways to do this, keeping no trace of which copy moved. When the comparison gives a minus, the sender parks for the rest of the allotted time.
+
+The receiver compares both outgoing fields once. Exchanging them preserves or reverses the joint sign, even after an unknown common free wait. Three electric readings give a finite guarantee of at least 99.02% success for either choice within 1,280 appointments. The complete small sphere checks the sign rule. An extra wait on one copy alone can spoil it.
+
+Either field alone falls short of 99% on this code even with its age supplied. The receiver needs joint access. A long series of saved answers also requires continuing access and a memory. A count of these answers cannot by itself identify a horizon.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/aa8b1cf49d329562598f7125b7b7783a21defec0/model/candidate_laws/reciprocal_seam/openwave/row_28/exchange_bit/README.md) · [One final sign or a saved list](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#exchange-bit) · [Journal](https://ldc.floatingpragma.ai/journal.html#exchange-bit)
+
+<a id="rank-motion"></a>
+
+## Can the charged and neutral groups move as a whole?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Level 202 · Radius 7,904
+
+Nine occupied positions leave one vacancy on an enrolled ten-site ring. Move the vacancy through the group and check for the compact pattern one place over. At twice the chosen time interval, the chance of finding it there is about 91% for the neutral group and 99% for the charged group with the two lowest frequencies selected.
+
+On a straight guide that limits the group’s width, the response to a gentle push gives the neutral group about 9.5% more inertia at full electric timing and 4.8% more at half timing. The centre and nearest neighbours have positive mean charge and the outer shells negative mean charge.
+
+A third momentum check disagrees with the proposed rest-energy formula. The charged group can lower its energy by separating without the width limit. The separate binding test requires an almost even distribution of the label concentrated here in the middle. A free mass measurement is open.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/aa8b1cf49d329562598f7125b7b7783a21defec0/model/candidate_laws/reciprocal_seam/openwave/row_14/rank_motion/README.md) · [Which group moves more easily](https://floatingpragma.ai/experiments/reciprocal-seam-particles.html#rank-motion) · [Journal](https://ldc.floatingpragma.ai/journal.html#rank-motion)
+
+<a id="charge-radius"></a>
+
+## Can the size of a charged pair predict how quickly it responds?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Level 202 · Radius 7,904
+
+On the link where a pair formed, the two ends count how often each carries the charge. At one frequency the charge spreads over a radius of 0.485626 link. Its short exchange speed is about half a link per action. Dividing speed by radius predicts half the extra work at a rise rate of 1.02959 per action.
+
+At 1.029 a separate probe gives 50.0312% of its slow response. Pooling the two charge centres predicts less than half. All 60 tests on individually prepared pairs give the predicted side of half.
+
+A mixture of two electric settings matches the original mean squared radius and exchange speed but gives 49.4712% at the same probe rate. The variation of the squared radii tells these preparations apart. The direct price stays fixed throughout.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/aa8b1cf49d329562598f7125b7b7783a21defec0/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_radius/README.md) · [Which radius predicts the result](https://floatingpragma.ai/experiments/reciprocal-seam-forces.html#charge-radius) · [Journal](https://ldc.floatingpragma.ai/journal.html#charge-radius)
+
 <a id="angular-clock"></a>
 
 ## What does the number 0.008538 measure?
