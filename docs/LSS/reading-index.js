@@ -1502,6 +1502,62 @@ function fieldTags(free) {
 }
 
 
+function ordinarySignal(free) {
+  const s=free.ordinarySignal;
+  const percent=x=>(100*x).toFixed(4)+'%';
+  return more('Can one pair follow a signal without choosing the launch?',
+    '<p>Keep all '+s.outcomes+' outcomes of the openings at '+s.birth.map(a=>a.join('–')).join(' and ')+
+    '. At '+s.receiver.join('–')+' compare the electric readings at different ages. With calibrated products of readings accurate to within 10⁻¹¹, the predicted chance of exactly one moving quantum lies between <strong>'+
+    percent(s.one_lower)+' and '+percent(s.one_upper)+'</strong>. That includes trials with no pulse.</p>'+
+    '<p>Change the way the signal rotates while keeping the same frequencies. The first two tests miss the change. The mismatch rises to '+
+    s.hidden_rotation[2].toFixed(8)+' at count two and '+s.hidden_rotation[3].toFixed(8)+
+    ' at thirteen. This tests how the signal travels. It does not establish that an individual charged stock travelled with it.</p>'+
+    freeTestLinks(free,'ordinarySignal','ordinary-signal'));
+}
+
+function ordinaryMass(free) {
+  const s=free.ordinaryMass, a=s.source;
+  return more('Can two ordinary openings give the neutral nine a higher stationary price?',
+    '<p>Use the same nine holders and keep '+s.probe+' outside. Compare both openings after '+s.waits.slice(1).join(', ')+
+    ' records. Once the moving radiation is separated, even the cheaper neutral pattern costs <strong>'+
+    a.comparisons['UL-UU'].full.toFixed(6)+'</strong> more than the dearer positive pattern across the complete chart.</p>'+
+    '<p>The mean difference is '+a.mean.full.toFixed(6)+'. Count each internal contact fully and keep any fixed fraction of each other contact’s stationary work. The smallest mean difference rounds to '+
+    a.mean.least.toFixed(6)+'. Move one prepared colour from '+a.groups[0][1]+' to '+s.control.groups[0][1]+
+    '. The same shell readings now accompany a whole-chart difference of '+s.control.mean.full.toFixed(6)+
+    '. The comparison still includes a companion. An isolated mass order remains open.</p>'+
+    freeTestLinks(free,'ordinaryMass','ordinary-mass'));
+}
+
+function ordinaryScale(free) {
+  const s=free.ordinaryScale;
+  const value=x=>(x/s.unit).toFixed(6);
+  const odds=s.bands_predicted[0], changed=s.gains.changed.silence;
+  return more('Do different frequency bands need different charge strengths?',
+    '<p>After '+s.age+' records compare all '+s.locations+' location patterns. Among trials with no radiation in the selected band, the log odds ratio for transfers at '+
+    s.openings.slice(0,2).map(a=>a.join('–')).join(' and ')+' changes from '+value(odds[0])+' to '+value(odds[1])+
+    ' between the first two bands. Interference explains the sign change. The radiation and work tests recover the same strength on all <strong>'+
+    s.rank+' lines</strong>.</p>'+
+    '<p>Weakening the emitted waves makes the measured power factors fall from '+value(changed[0])+' to '+value(changed[changed.length-1])+
+    '. A detector that misses counts gives the same silence reports, but only weaker emission changes the work reading. This test finds no intrinsic change of coupling.</p>'+
+    freeTestLinks(free,'ordinaryScale','ordinary-scale'));
+}
+
+function colourSelection(free) {
+  const {selection:s,references:r,branches:b}=free.colourSelection;
+  const crossed=s.cases.find(x=>x.sign);
+  return more('Can three local comparisons select the joint colour signal?',
+    '<p>Shuffle three identical coherent pairs among six colour holders. Ask the contacts '+s.contacts.map(p=>p.join('–')).join(', ')+
+    ' to compare what happens when they exchange colours. Only '+s.crossed+' of '+s.cases.length+' source layouts can give three odd signs. Across all attempts the chance is <strong>'+
+    s.pooled.OOO+'</strong>. Each charge pattern contributes '+b.LL.per_attempt+'. Count the '+s.reject+' that failed as well.</p>'+
+    '<p>On the successful layouts a phase change at one source preserves all eight sign frequencies. Read each colour in a second, calibrated Fourier setting. The pass rate falls from '+
+    crossed.clean.fourier+' to '+crossed.drift.fourier+'. Independent single colours by themselves cannot give the joint signal with these measurements.</p>'+
+    '<p>Alternatively, keep six separate references and compare them in pairs. Only '+r.target_labels+' of '+r.matching_labels+
+    ' combinations can yield the target. Including the signs gives '+r.success+' per attempt. Another '+(r.alias_fourier['0']+r.alias_fourier['1/2'])+
+    ' combinations imitate the first colour reading. Of these, '+r.alias_fourier['0']+' fail the second setting every time and '+r.alias_fourier['1/2']+
+    ' pass half the time. These are simulated preparations. The selected colours alone establish no binding.</p>'+
+    freeTestLinks(free,'colourSelection','colour-selection'));
+}
+
 function freeTestLinks(free, key, anchor) {
   return '<div class="sources note"><a href="' + free.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
@@ -2045,7 +2101,7 @@ function memory(data, remote, count, followup, releasedTests, terminal, separati
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
     releaseLinks(row, 'released-memory') +
-    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free) + referenceTests(free) + oneContact(free) + launchDirection(free) + blindOrigin(free) + passiveOrigin(free) + sourceCopies(free) + localCopies(free) + localInput(free);
+    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free) + referenceTests(free) + oneContact(free) + launchDirection(free) + blindOrigin(free) + passiveOrigin(free) + sourceCopies(free) + localCopies(free) + localInput(free) + ordinarySignal(free);
   wireMovingEnds(separation);
   wireConfinedBirth(confined);
   wireEqualVisit(free);
@@ -2187,7 +2243,7 @@ function modes(data, changed, support, release, remote, prices, followup, releas
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     twoCut(release.rows['23']) +
     freeClock(remote.rows['23']) +
-    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) + threeOpenings(free) + lowestPrice(free) + staggeredPhase(free) + chargedStandard(free) + chargeOrigin(free) + freeResponse(free) + chargeProbe(free) + dynamicScale(free) +
+    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) + threeOpenings(free) + lowestPrice(free) + staggeredPhase(free) + chargedStandard(free) + chargeOrigin(free) + freeResponse(free) + chargeProbe(free) + dynamicScale(free) + ordinaryScale(free) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -2350,7 +2406,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, te
     lateChoice(release.rows['13']) +
     deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
-    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) + intactLocation(free) + twoStandards(free) + movedTogether(free) + jointWork(free) + boundedDrive(free) + releaseStandard(free) + freeInteraction(free) + clockOrigin(free) + sharedPhase(free) + pairedMass(free) + sharpFloor(free) + oppositeWork(free) + fieldTags(free) + sharpReference(free) +
+    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) + intactLocation(free) + twoStandards(free) + movedTogether(free) + jointWork(free) + boundedDrive(free) + releaseStandard(free) + freeInteraction(free) + clockOrigin(free) + sharedPhase(free) + pairedMass(free) + sharpFloor(free) + oppositeWork(free) + fieldTags(free) + sharpReference(free) + colourSelection(free) + ordinaryMass(free) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +

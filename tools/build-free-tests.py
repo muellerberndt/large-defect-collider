@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "e004dda775fec73f9cfad707bd1174d06dda8ce2"
+PIN = "b09adc23bc39511672c5c80cda4339ea204b3b82"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "ordinarySignal": "row_04/ordinary_signal/result.json",
+    "colourSelection": "row_13/colour_selection/result.json",
+    "ordinaryMass": "row_14/ordinary_mass/result.json",
+    "ordinaryScale": "row_23/ordinary_scale/result.json",
     "localInput": "row_04/local_input/result.json",
     "fieldTags": "row_13/field_tags/result.json",
     "sharpReference": "row_14/sharp_reference/result.json",
@@ -325,6 +329,21 @@ def build(local=False):
             result["sharpReference"]["source_sha256"][key]
             == result["inputs"][source]["sha256"]
         )
+    for name in ("ordinarySignal", "colourSelection", "ordinaryMass", "ordinaryScale"):
+        assert result[name]["manifest_sha256"] == binary["manifests"][0]
+        assert result[name]["release"] == result["visit"]["release"]
+        assert result[name]["archive_sha256"] == result["local"]["archive_sha256"]
+    tags = result["inputs"]["fieldTags"]["sha256"]
+    assert result["ordinarySignal"]["prior_sha256"] == tags
+    assert (
+        result["ordinarySignal"]["design_sha256"]
+        == sha256(read("row_04/ordinary_signal/DESIGN.md")).hexdigest()
+    )
+    assert result["colourSelection"]["previous_sha256"] == tags
+    assert result["ordinaryScale"]["source_sha256"] == {
+        "tags": tags,
+        "active": result["inputs"]["dynamicScale"]["sha256"],
+    }
     check_crossing(result["crossing"])
     return result
 

@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="ordinary-signal"></a>
+
+## Can one pair follow a signal without choosing the launch?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+After two ordinary openings, holders 52 and 56 compare electric readings from fresh copies. Keeping even the silent trials gives a predicted 1.4776% chance of exactly one travelling quantum. No reversal or launch announcement is needed.
+
+A relay that measures and replaces the pulse without knowing its age fails the comparison. A relay told the age can pass. Clock, ground and receiver calibration remain supplied.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/b09adc23bc39511672c5c80cda4339ea204b3b82/model/candidate_laws/reciprocal_seam/openwave/row_04/ordinary_signal/README.md)
+
+<a id="colour-selection"></a>
+
+## Can three local comparisons select the joint colour signal?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Shuffle three identical coherent pairs among six holders. Three local exchange tests select the joint colour signal on 2/135 of attempts. The same rule works on both preparations used to compare stationary costs.
+
+On all eight successful layouts a phase change can leave every exchange frequency unchanged. A second colour setting catches it every time. Independent single colours alone cannot supply the signal. Free binding remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/b09adc23bc39511672c5c80cda4339ea204b3b82/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/README.md)
+
+<a id="ordinary-mass"></a>
+
+## Can two ordinary openings give the neutral nine a higher stationary price?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Two clocks separate stationary field cost from radiation. On one preparation even the cheapest neutral pattern costs 0.018216 more than the dearest positive pattern. Around holder 52 the neutral readings start positive and turn negative in the next shell.
+
+Moving one prepared colour from 46 to 69 preserves all shell readings and reverses the mean difference. The price includes a companion. The isolated mass order remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/b09adc23bc39511672c5c80cda4339ea204b3b82/model/candidate_laws/reciprocal_seam/openwave/row_14/ordinary_mass/README.md)
+
+<a id="ordinary-scale"></a>
+
+## Do different frequency bands need different charge strengths?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+Nine ordinary openings give 512 charge patterns. Among trials with no radiation in the selected band, 25 of 28 transfer pairs reverse their apparent association between bands. The waves add before the detector registers silence.
+
+Radiation and work comparisons recover unit strength on all 26 measured lines. A weakened source and a lossy detector can agree on silence and disagree on work. Intrinsic running remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/b09adc23bc39511672c5c80cda4339ea204b3b82/model/candidate_laws/reciprocal_seam/openwave/row_23/ordinary_scale/README.md)
+
 <a id="local-input"></a>
 
 ## Can one local kick test how a charge signal travels?
