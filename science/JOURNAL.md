@@ -66,6 +66,22 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="circuit-quantum"></a>
+
+## Can two neighbours detect interference between trips around a loop?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202
+
+A charge can go around the same loop in either direction and finish where it started. On the radius-7,904 camera, the sender lets the two trips interfere and records which of two signals lights up. Two neighbours away from the loop compare their electric readings after 13 field steps.
+
+When the sender reports the rarer signal, the neighbours find a pattern that no mixture of coherent pulses reproduces with this meter. Keeping a record of the direction removes the effect. The calibrated simulation gives at least 92.89% probability of one quantum on selected trials, compared with 34.26% for a fixed trip.
+
+Of 8,388,608 simulated trials, 3,091,977 gave the selected signal. The average cosine of the scaled electric reading was −0.05750 ± 0.00212. The largest magnitude allowed by a mixture of coherent pulses was 0.04394. The 99% intervals cover sampling error. A separate count calculation reproduced the prediction.
+
+At radius 3,000 a different source gave a higher purity but triggered less often. Returning the charge after one comparison and correcting the phase raised the predicted one-quantum probability to 98.23% on 0.592% of trials. Without the phase correction it fell to 76.17%.
+
+The controller and the quantum calibration are supplied. To identify light, observers need two independent sideways responses at the same momentum and a common limiting speed. [Methods and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/eb8901df52bd93447d9f525ee676bf89a034dc44/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/QUANTUM.md)
+
 <a id="pulse-listeners"></a>
 
 ## How many listeners does it take to follow the whole pulse?
