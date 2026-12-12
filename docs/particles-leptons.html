@@ -43,6 +43,53 @@
 <p><output aria-live="polite"></output></p><p><a href="LSS/data/charged-lepton-identification.json">Download the exact simulated comparisons</a></p></fieldset>
 <script type="module" src="LSS/lepton-pair-reader.js"></script>
 <p>Observers can also tag the charged daughter of a freely decaying parent. If the daughter itself gives a second charged weak decay and each step lowers an independent rank, the three carriers are distinct. In a closed sector of at most three eligible carriers this orders the tau-like, muon-like and electron-like branches. The catalogue records no such chain. <a href="journal.html#charged-lepton-identification">Experiment and controls</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam/particles/standard_model/charged_lepton_comparison/composite_doublets">Catalogue, replay and identification proof</a></p></section>
+<section class="identity-audit" id="charged-energy-minima">
+  <h2>Do three steady readings mean three different masses?</h2>
+  <p>A ball balanced at the top of a hill can stay still. A small push reveals whether it can roll downhill. Five Level 202 observers on the radius-7,904 cut can try a similar test. They prepare three patterns with the same charge, −<i>e</i>, and the same response to a weak rotation. They compare the work before and after a slight exchange between neighbours.</p>
+  <p>Their apparatus gives three steady readings of 7/4, 11/4 and 15/4 exchange units. A small exchange between positions 1 and 2 raises the lowest reading and lowers both higher ones. At either outer pair all three readings stay fixed. Only the lowest is a minimum when the tags can change.</p>
+  <p><strong>What stays the same?</strong> The pairs at the two ends each report a sign. Together their signs tag the pattern. The apparatus preserves both signs as it runs. Hold the tag and the weak response fixed and only one pattern remains for each of the three tags.</p>
+  <p>The added pulse can mix tags. A quarter turn at positions 1 and 2 can take the middle tag to the lowest. A quarter turn at positions 2 and 3 can take the highest to the middle. In each case the tag changes with probability 3/8 and stays the same with probability 5/8. The work reading averages over both outcomes. Whether separate family identities protect three different minima remains open.</p>
+  <div id="charged-work-reader" hidden>
+    <p>Try these two quarter turns. In each case the mean work falls by 3/8 of a unit for the indicated preparation. The last column gives the chance of any change in the two signs.</p>
+    <div class="weighing-pickers">
+      <label>Neighbouring positions
+        <select data-pair>
+          <option value="01">0 and 1 · left end</option>
+          <option value="12" selected>1 and 2 · left of centre</option>
+          <option value="23">2 and 3 · right of centre</option>
+          <option value="34">3 and 4 · right end</option>
+        </select>
+      </label>
+      <label>Exchange weight
+        <select data-weight>
+          <option value="0">0% · no change</option>
+          <option value="1">1% · small pulse</option>
+          <option value="50" selected>50% · quarter turn</option>
+          <option value="100">100% · full swap</option>
+        </select>
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table aria-live="polite" aria-atomic="true">
+        <caption>Calculated mean work in exchange units</caption>
+        <thead><tr><th scope="col">Before</th><th scope="col">Change</th><th scope="col">After</th><th scope="col">Tag differs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"></th><td></td><td></td><td></td></tr>
+          <tr><th scope="row"></th><td></td><td></td><td></td></tr>
+          <tr><th scope="row"></th><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Each pair can compare an exchange with doing nothing. An odd result means that the two choices give opposite signs. Compare the calculated chance of an odd result before and after the pulse.</p>
+    <p><output aria-live="polite"></output></p>
+  </div>
+  <script type="module" src="LSS/charged-minima.js"></script>
+  <details><summary>How the observers compare work</summary>
+    <p>Positions 0 to 4 on the fixed path are observers 1569393264, 1569393220, 1569393544, 1569393547 and 1569393545. The archive supplies the connections. The calculation uses fresh copies, a balanced electric field and seven chosen pairs (01, 03, 04, 13, 14, 23 and 24). Free field updates are paused.</p>
+    <p>The observers add the electric cost on four links to the probabilities of finding an odd exchange on each chosen pair. The summed work operator preserves both end signs. Each of the three initial combinations selects just one direction in the weak doublet. Other pulses can also produce a fourth sign combination. Every change of tag counts in the last column. Work shared by all three outside the path cancels from the differences. A pulse with phase <i>t</i> on the odd outcome gives the exchange weight sin²(<i>t</i>/2). For these preparations each change equals that weight times the full swap change.</p>
+  </details>
+  <p>The experimenters choose the exchanges. How long a freely released pattern lasts is a separate question. Finding the electron, muon and tau still requires three stable rest energies on one scale. <a href="journal.html#charged-energy-minima">See the exact changes and controls</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam/openwave/row_11">Proof and calculation</a></p>
+</section>
 <section class="identity-audit" id="footprint-identity" aria-labelledby="identity-title">
     <h2 id="identity-title">What does a footprint identify?</h2>
     <p data-identity-status role="status">Checking the footprint and receiver comparisons for this cut…</p>

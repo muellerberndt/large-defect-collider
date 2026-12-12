@@ -379,6 +379,11 @@
         {
           "label": "Overlapping sources, exchange control and decay-order theorem",
           "href": "particles-leptons.html#family-identification"
+        },
+        {
+          "label": "Small exchanges and the three stationary work readings",
+          "href": "particles-leptons.html#charged-energy-minima",
+          "run": "level202-r7904"
         }
       ],
       "targets": [

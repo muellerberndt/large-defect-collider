@@ -798,7 +798,7 @@ function row11(kernel,{camera}){
       description:'A fresh −e single leaves the donor through each of its three gateway slots in one booked exchange. Each receiver reads the same whole charge and the crossed seam the same transfer. The three arrivals differ only in the slot and material port they use.',
       rows:deliveries.map(d=>['Through '+d.via,inE(d.cut)+' arrives · seam change '+frac(d.moved)+' thirds of e'])},
     {title:'What three charged leptons need',activeOffsets:[DONOR],
-      description:'OpenWave asks for exactly three charged minima with mass ratios 1 : 207 : 3477. The native alphabet gives one negatively charged single, and no native record fixes a rest energy. A separate 32-owner Level 202 survey found eight overlapping six-site candidates with one weak centre. Two internal doublets are distinguishable on booked transport. Three family rest energies on one calibration are open.',
+      description:'This replay checks charge. An electron, a muon and a tau would all give the same result. On a separate five-site apparatus a small exchange can lower two of three steady work readings by mixing their tags. Minima within distinct families remain open. OpenWave still needs exactly three charged-lepton minima with masses in the ratio 1 : 207 : 3477 on one scale.',
       rows:[['Negative single levels in the alphabet','1'],['Mass ratios','Unmeasured']]},
   ];
 }

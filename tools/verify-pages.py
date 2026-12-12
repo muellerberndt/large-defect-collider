@@ -16,6 +16,7 @@ Needs Python 3 with the playwright package and its Chromium (python3 -m pip inst
 then python3 -m playwright install chromium). Exits with status 77 when Playwright is missing.
 """
 import argparse, functools, http.server, json, os, pathlib, subprocess, sys, threading
+from fractions import Fraction
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("--offline", action="store_true", help="ignore failed requests to other hosts")
@@ -108,6 +109,32 @@ with sync_playwright() as p:
             assert [e["id"] for e in partial if e.get("error")] == ["row-30"]
             assert all(bool(e["frames"]) != bool(e.get("error")) for e in partial)
             assert "1 replay unavailable" in page.locator("#count").inner_text()
+        if path.name == "particles-leptons.html":
+            panel = page.locator("#charged-work-reader")
+            panel.wait_for(state="visible")
+            # Independent full-swap work differences in twelfths for the same
+            # three exchange flags. The two outer swaps are null controls.
+            shifts = {"01": (0, 0, 0), "12": (9, -9, -7), "23": (23, 9, -9), "34": (0, 0, 0)}
+            for pair, numerators in shifts.items():
+                panel.locator("[data-pair]").select_option(pair)
+                for weight in (0, 1, 50, 100):
+                    panel.locator("[data-weight]").select_option(str(weight))
+                    actual = panel.locator("tbody tr").evaluate_all(
+                        "rows => rows.map(row => Array.from(row.cells, c => c.textContent))")
+                    expected = []
+                    for start, numerator in zip((7, 11, 15), numerators):
+                        before = Fraction(start, 4)
+                        delta = Fraction(weight * numerator, 1200)
+                        signed = ("+" if delta > 0 else "") + str(delta).replace("-", "−")
+                        # Both end flags are preserved by an outer pulse. A full
+                        # inner swap gives the original two signs in 1/4 of trials.
+                        changed = Fraction(3 * weight if pair in ("12", "23") else 0, 400)
+                        expected.append([str(before), signed, str(before + delta), str(changed)])
+                    assert actual == expected, (pair, weight, actual)
+                    odds = panel.locator("output").inner_text()
+                    middle = 1 - Fraction(3 * weight if pair == "12" else 0, 400)
+                    top = Fraction(3, 4) - Fraction({"12": 2, "23": 3}.get(pair, 0) * weight, 400)
+                    assert f"from 1 to {middle}." in odds and f"from 3/4 to {top}." in odds, odds
         if path.name == "evidence.html":
             def export_evidence(button):
                 with page.expect_download() as download:

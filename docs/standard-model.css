@@ -72,3 +72,11 @@
 }
 
 .candidate-table .lead-score { color: var(--bright); font-weight: 600; }
+
+#charged-work-reader { max-width: 42rem; }
+#charged-work-reader table { table-layout: fixed; text-align: right; }
+#charged-work-reader thead th { white-space: normal; font-size: .85rem; }
+#charged-work-reader caption { color: var(--soft); text-align: left; font-size: .9rem; }
+#charged-work-reader tbody th { position: static; font: .85rem var(--mono); }
+#charged-work-reader tbody td:first-of-type { color: var(--bright); }
+#charged-work-reader output { color: var(--bright); }
