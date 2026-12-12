@@ -262,6 +262,18 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="matched-count"></a>
+
+## Can the receivers count one quantum without assuming which wave arrived?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+A simulated detector combines 100 loops at comparison 49. It checks whether a particular detector signal coincides with no radiation left in the monitored field. The receivers counted 639,409 such coincidences in 1,073,741,824 trials selected by the sender’s interference result.
+
+With a calibrated vacuum and coherent control of all routes, the readings give at least 91.12% probability of exactly one quantum across the monitored modes. The lower bound for one in the predicted wave alone is 83.74%. A scalar wave can also carry one quantum. Identifying a photon requires a separate polarization test.
+
+[Receiver comparisons and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/ce45a995c2cef490227a33b2f592279b2df5cc64/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/MATCHED.md)
+
 <a id="opposite-receiver"></a>
 
 ## Can one wave give two equally strong responses?
