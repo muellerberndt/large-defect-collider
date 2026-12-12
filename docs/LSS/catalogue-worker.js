@@ -202,7 +202,11 @@ async function search(base,m,p,n) {
     if(type==='footprints') db.run('INSERT INTO notes VALUES(?,?,?,?,?)',[b,Number(id),value.name,value.note,JSON.stringify(value.tags)]);
   }
   for(const [param,column] of Object.entries({board:'board',shape:'shape',class_id:'class_id',status:'topology_status',receiver:'readout_group'})) {
-    if(p.get(param)){clauses.push('f.'+column+'=?');args.push(p.get(param));}
+    const value=p.get(param);
+    if(!value)continue;
+    clauses.push('f.'+column+'=?');
+    // The published SQLite view has no affinity for class_id. Bind the stored integer type.
+    args.push(param==='class_id'?integer(value,1,Number.MAX_SAFE_INTEGER):value);
   }
   if(p.get('candidate')==='sm') clauses.push("f.readout_group IN ('lower_only','upper_only')");
   if(p.get('q')) {

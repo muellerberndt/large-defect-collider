@@ -344,6 +344,8 @@ with sync_playwright() as p:
             page.goto(base + path.name + "?run=level202-r2582&class_id=2")
             page.wait_for_function("document.querySelector('#filters select[name=class_id]')?.value === '2'")
             page.wait_for_function(searched, timeout=120000)
+            assert text(page, "result-count") == "16,483 matching footprints", text(page, "result-count")
+            assert page.locator("#result-rows tr:first-child td:nth-child(2) small").inner_text() == "Signed class 2"
             page.locator("[data-discovery-cut]").select_option("level202-r7904")
             page.wait_for_url("**/*run=level202-r7904*")
             page.wait_for_function(searched, timeout=120000)
