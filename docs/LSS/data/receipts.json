@@ -176,6 +176,7 @@
   "observer-readings/charge-flag.json": "c8372eb540036a7cfd49cc1151105b5080614172331e5060bfb94406a6fe8499",
   "observer-readings/charge-groups.json": "72eaaf7c15999c197288f3a5fb2c1d470686e93dea75f787cec1fe5fe85a5f2f",
   "observer-readings/charge-hosts.json": "23da1fbe78fe807f815f2ce16d8304e8d117773069ce9fff69bf270cac8f8d1d",
+  "observer-readings/charge-inertia.json": "f4f17c16bb979a036cc1f6d4e3c2f52d68b83c5b88fa0b27164d7ef50fd8322a",
   "observer-readings/charge-moments.json": "02406fea6f7c2838fbd282d2848a03162e18ca8f29a63fedd2a407cc9dfd7eda",
   "observer-readings/charge-probe.json": "00baf00e98dc6ab3837159d18318eeb5484b44452139957d4c5cd7a4ebecc8ed",
   "observer-readings/charge-return.json": "5eee05cad84857005b22bed7ba800ce0ed0dd86684755f7355b03b056045a99f",

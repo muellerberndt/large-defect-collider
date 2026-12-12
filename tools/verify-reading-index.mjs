@@ -11,6 +11,37 @@ const large = 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac'
 const small = '4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47';
 const close = (a, b) => assert.ok(Math.abs(a - b) < 2e-11, a + ' vs ' + b);
 {
+  const r = json('charge-inertia');
+  assert.equal(r.opening.lead, 79044661257994);
+  assert.equal(r.manifest_sha256, large);
+  assert.equal(r.single_rest_energy, null);
+  assert.deepEqual(r.opening.surroundings.enrolled.readings, ['3','7/3','41/27','7/6']);
+  assert.equal(r.opening.surroundings.enrolled.determinant,'11');
+  assert.deepEqual(r.panels.map(p=>p.gain),[1,0.5]);
+  for (const t of r.panels) {
+    assert.deepEqual(t.probabilities.map(p=>p.q),[0.002,0.004,0.006]);
+    const slopes = t.lines.map((line,i) => {
+      assert.ok(line.move > 0);
+      const measured = t.probabilities.reduce((s,p,j) =>
+        s+t.gain*[1.5,-0.6,0.1][j]*(p.plus[i]-p.minus[i])/p.q,0);
+      assert.ok(Math.abs(measured-line.slope)<1e-7);
+      return measured;
+    });
+    assert.equal(t.lines[1].stay,0);
+    const [a,b,c] = slopes;
+    const [e,f,g] = t.lines.map(x=>x.energy);
+    const forecast = (f-e)*a*b/((f-e)*b+(g-e)*(a-b));
+    assert.ok(Math.abs(forecast-t.comparison.predicted_slope)<1e-6);
+    assert.ok(forecast-c > t.minimum_miss && t.minimum_miss > 0.0002);
+    assert.ok(1/c-2/b+1/a > 0.0005);
+    for (const term of ['contact','potential','radiation']) {
+      const [x,y,z] = t.lines.map(line=>line[term]);
+      assert.ok(z-2*y+x < -8e-8);
+    }
+    assert.equal(new Set(t.fixed_oscillator.map(line=>line.slope)).size,1);
+  }
+}
+{
   const r = json('stationary-probes');
   assert.equal(r.lead, 79044661257994);
   assert.equal(r.manifest_sha256, large);

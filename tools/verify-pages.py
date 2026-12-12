@@ -599,6 +599,12 @@ with sync_playwright() as p:
             patterns = page.request.get(walls.evaluate('a => a.href')).json()
             assert patterns == json.loads((docs / 'LSS/data/observer-readings/charged-walls.json').read_text())
             assert '27/704' in walls.locator('xpath=ancestor::details[1]').inner_text()
+            page.get_by_text('Can a wave tell us what the charge weighs?', exact=True).click()
+            current = page.get_by_text('Download the current readings ↓', exact=True)
+            assert current.is_visible() and current.get_attribute('download') is not None
+            data = page.request.get(current.evaluate('a => a.href')).json()
+            assert data == json.loads((docs / 'LSS/data/observer-readings/charge-inertia.json').read_text())
+            assert '0.940865' in current.locator('xpath=ancestor::details[1]').inner_text()
             page.get_by_text('What can neighbours measure without moving the charges?', exact=True).click()
             probes = page.get_by_text('Download the spectator readings ↓', exact=True)
             assert probes.is_visible() and probes.get_attribute('download') is not None

@@ -3084,6 +3084,10 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('Can a wave tell us what the charge weighs?',
+      '<p>On simulated copies of the opening between ' + owner(1553752664) + ' and ' + owner(1553752688) + ', the same small change of phase produces less current when the loop holds more energy. The first two responses predict 0.941351 for the third if one conversion measures added inertia. The third gives 0.940865.</p>' +
+      '<p>The wave could remain in the loop while the charge moves. This test gives no rest energy. <a href="journal.html#charge-inertia">Compare both exchange rates</a> · <a download href="' +
+      file('charge-inertia') + '">Download the current readings ↓</a></p>') +
     more('What can neighbours measure without moving the charges?',
       '<p>On a simulated copy of 79044661257994, the singles at ' + owner(1553752664) + ' and ' + owner(1553752999) + ' stay in place. Four probes and two charge readings give 355/1008 of stationary field energy. A fifth probe measures the predicted phase of −41/378 radians.</p>' +
       '<p>This weighs the field on the three loops. The price of a single stays unknown. <a href="journal.html#stationary-probes">Compare the two preparations</a> · <a download href="' +
