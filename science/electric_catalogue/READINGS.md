@@ -8,6 +8,34 @@ Start with two records that neighbours can check. Describe a further comparison 
 - [Switch pulse preparations](https://ldc.floatingpragma.ai/catalogue.html#flight/38077-38078/distributed). At radius 3,000 compare both the opening and the subsequent changes. At radius 7,904 compare the selected pair and disjoint receivers. The commissioned three-face occupation experiment is a third instrument.
 - [Choose a proposed particle](https://ldc.floatingpragma.ai/catalogue.html#species/photon). **Download candidate record** gives the scored evidence, ranked alternative, design omissions, footprint links when available, related results and a proposed next test. The selectors below it compare charge sums for one owner, a seam or three owners. [Scoring rules](RANKING.md) apply to a single preparation. A shared design earns credit once.
 
+## Neutral partner
+
+Open [the first repair](https://ldc.floatingpragma.ai/catalogue.html#witness/all/38077-38078/9),
+[a second wait](https://ldc.floatingpragma.ai/catalogue.html#witness/later/3988425-3988426/7) or
+[an ambiguous pair](https://ldc.floatingpragma.ai/catalogue.html#witness/paired/1183374-1187182/5).
+Use the button to reveal the archived answer or save the individual case.
+The [machine-readable table](../../docs/LSS/data/observer-readings/quiet-witness.json)
+includes the receipt pins, exact rational changes, error limits, both endpoints,
+gateway slots and material ports. In each panel, the face pair and zero-based
+seam index refer to the [dossier](../../docs/LSS/data/observer-readings/dossiers.json)
+on the same run. Count 489 appearances as 481 unique contacts using unordered
+endpoint pairs. Do not add counts across the three nested cuts.
+
+Shot 0 supplies the opening. The next readings are simulations with matched
+incoming fields. The two possible sharp outcomes are supplied. A zero in the
+charge column means a neutral occupied single on this preparation. A null
+in `inferred_neutral` means both assignments survive. 463 locations follow
+from quiet field readings, 18 need nine additional local answers. Keep
+`checked_neutral` outside any prediction. It uses the archived charge record.
+The field alone does not establish free motion of the charge, mass, or species.
+The [method and independent check](https://github.com/FloatingPragma/observer-patch-holography/tree/e5dd6f58b0765ab5b9a730ba9cb998104422a5c5/model/candidate_laws/reciprocal_seam/openwave/row_09/quiet_witness)
+also give the exact alternatives and the limits of the detector.
+
+From the Collider root run `node tools/verify-reading-index.mjs` offline.
+Use `python3 -B tools/build-quiet-witness.py --verify` with the adjacent RER
+checkout and mounted release to regenerate the comparison. The script uses the
+same measured inputs and the Collider field engine. It refuses changed input hashes.
+
 ## Tentative matches by particle
 
 The [Standard Model table](https://ldc.floatingpragma.ai/standard-model.html) lists 30 particle and antiparticle entries. Select a family, search by name, symbol, observation or archive ID and sort by match, family or name. Each row links to one of [thirteen guides](https://ldc.floatingpragma.ai/particle-guide.html). Each guide explains the physical idea, the proposed mechanism, the receiver comparison and the tests that could distinguish the targets. A link ending in [#electron](https://ldc.floatingpragma.ai/standard-model.html#electron) highlights that row. The [negative lepton guide](https://ldc.floatingpragma.ai/particle-guide.html#charged-leptons) compares all three targets. The proton and neutron appear separately as composites.

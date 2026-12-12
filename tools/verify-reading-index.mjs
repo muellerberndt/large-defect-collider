@@ -317,3 +317,69 @@ const leads = new Set(Object.values(ranking.leads).flatMap((l) => l.bookmarks));
 assert.equal(leads.size, 4);
 assert([...leads].every((id) => !allIds.has(id)));
 console.log('Verified station links, strict contacts and signed class information for 542 footprints.');
+
+// Check each held-out repair and restriction against the independent dossier.
+{
+  const w = json('quiet-witness'), seen = new Map(), owners = new Set(), byCase = new Map();
+  assert.equal(w.schema, 'oph.observer-census.quiet-witness.v1');
+  assert.equal(w.manifest_sha256, large);
+  assert.equal(w.run, bundles.run);
+  assert.equal(w.release, bundles.release);
+  const priority = ['inner', 'outer', 'later', 'paired'];
+  const repairs = new Set();
+  for (const pair of Object.values(bundles.pairs)) {
+    for (const [i, t] of pair.archive.seams.entries()) {
+      if (t[8]) {
+        repairs.add(pair.id + '/' + i);
+        owners.add(t[0]);
+        owners.add(t[3]);
+      }
+    }
+  }
+  for (const x of w.panels) {
+    assert.equal(x.key, x.pair + '/' + x.index);
+    assert(repairs.delete(x.key));
+    const edge = bundles.pairs[x.pair].archive.seams[x.index];
+    assert.deepEqual(x.contact, edge.slice(0, 6));
+    assert.equal(x.incoming, edge[11]);
+    assert.equal(x.archived_change, edge[6]);
+    const final = x.incoming + x.archived_change;
+    assert([0, -3].includes(final));
+    assert.equal(x.checked_neutral, edge[final === 0 ? 0 : 3]);
+    assert.equal(x.inferred_neutral, x.stage === 'paired' ? null : x.checked_neutral);
+    assert.equal(x.readings.length === 0, x.stage === 'paired');
+    assert.equal(x.readings.some(([n]) => n === 2), x.stage === 'later');
+    for (const [n,t,val,gap] of x.readings) {
+      assert([1,2].includes(n) && !owners.has(t[0]) && !owners.has(t[3]));
+      assert(t.length === 6 && /^-?\d+(\/\d+)?$/.test(val) && /^[1-9]\d*(\/[1-9]\d*)?$/.test(gap));
+    }
+    const id = [edge[0], edge[3]].sort().join(':');
+    const rank = priority.indexOf(x.stage);
+    assert(rank >= 0);
+    seen.set(id, Math.min(rank,seen.get(id) ?? 4));
+    byCase.set(x.pair + ':' + x.contact.join(), x);
+  }
+  assert.equal(repairs.size,0);
+  assert.equal(seen.size, 481);
+  const counts = priority.map((_, i) => [...seen.values()].filter((r) => r === i).length);
+  assert.deepEqual(counts, [455,4,4,18]);
+  assert.deepEqual(priority.map((k) => w.scope.stage_counts[k]),counts);
+  const distinct = new Set();
+  for (const [pair, r] of Object.entries(w.additions)) {
+    assert.equal(pair, r.pair);
+    const end = r.addresses.map((t) => {
+      distinct.add(t[0]); distinct.add(t[3]);
+      const p = byCase.get(pair + ':' + t.join());
+      assert.equal(p.stage,'paired');
+      return p.incoming + p.archived_change;
+    });
+    assert.deepEqual(end,[r.added,r.predicted]);
+    assert.equal(r.possible.length,2);
+    assert.deepEqual(r.possible.find(([v]) => v === r.added),end);
+    assert(r.possible[0].every((v, i) => v !== r.possible[1][i]));
+  }
+  assert.equal(distinct.size,36);
+  assert.equal(w.scope.minimum_binary_additions,9);
+  assert.equal(w.scope.identical_field_histories,512);
+  console.log('Verified 463 quiet identifications and nine additional binary answers on 481 repairs.');
+}

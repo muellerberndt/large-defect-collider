@@ -169,6 +169,28 @@ with sync_playwright() as p:
             choose_reading('arrival')
             page.select_option('#outcome', 'home')
             assert page.locator('#reading-body .stats b').first.inner_text() == "1"
+            choose_reading('witness')
+            assert page.locator('#witness-case option').count() == 489
+            assert '463' in page.locator('#reading-body .stats').inner_text()
+            assert page.locator('#witness-answer').is_hidden()
+            page.click('#reveal-witness')
+            assert '1360103518' in page.locator('#witness-answer').inner_text()
+            page.select_option('#witness-stage', 'later')
+            assert page.locator('#witness-case option').count() == 4
+            assert '-2/225' in page.locator('#reading-body').inner_text()
+            page.select_option('#witness-stage', 'paired')
+            assert page.locator('#witness-case option').count() == 18
+            page.select_option('#witness-case', '1183374-1187182/5')
+            page.reload()
+            page.wait_for_selector('#reading-body[data-ready="witness"]')
+            assert page.locator('#witness-case').input_value() == '1183374-1187182/5'
+            assert 'Either end' in page.locator('#reading-body').inner_text()
+            with page.expect_download() as event:
+                page.click('#save-witness')
+            case = json.loads(event.value.path().read_text())
+            assert case['panel']['inferred_neutral'] is None
+            assert case['addition']['added'] == -3 and case['addition']['predicted'] == 0
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             choose_reading('species')
             assert page.locator('#signature option').count() == 13
             page.select_option('#signature', 'photon')

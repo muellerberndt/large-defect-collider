@@ -809,6 +809,8 @@ function pairs(d, all, counts, dossiers, index, [filter = 'live', ref, shot], qu
     ' in thirds of e</h3>' +
     wave(l, x) +
     describePair(dossiers, record, s) +
+    (edges.some((t) => t[8]) ?
+      '<p><a href="#witness/all/' + record.id + '">Can quiet observers locate the neutral partner on shot 0?</a></p>' : '') +
     displayLinks(linked[record.id], index) +
     '<p>For this comparison take <strong>' +
     ua +
@@ -953,6 +955,8 @@ function modes(data, changed, support, [id]) {
       '<p>As a calibration, give equal weight to each of the 64 possible openings on the original six contacts. There are 6 bits of opening choice. The changing history distinguishes 16 equally sized groups, retaining 4 bits. Keeping only the frequency set distinguishes silence from the same 25 lines, retaining just 0.3373 bits. This is a designed comparison. It assumes no prevalence across other preparations.</p>',
     ) +
     '<p class="note">The 27 active faces have a closed exterior and no further drive. These periods use the sampling convention of that chart. They do not give rest masses. The radius-7,904 comparison uses different boundaries.</p><a href="observer-records.html#field">Inspect the seam records ↗</a>' +
+    '<p>The Isolated and Connected listener pairs together cover all 27 lines in the changed preparation. ' +
+    'Near and Far miss lines 13 and 18. <a href="journal.html#noise-control">What a fringe test would add →</a></p>' +
     sources('free_modes', 'modes', 'changed', 'supports');
   const change = (v, what) => {
     route('modes', v);
@@ -966,6 +970,97 @@ function modes(data, changed, support, [id]) {
       body.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
     };
 }
+// The filters count mentions in face panels. Counts at the top deduplicate by the two owners.
+function witness(d, [requested, pair, idx]) {
+  const stages = [
+    ['all', 'All comparisons'],
+    ['inner', 'First wait · nearby'],
+    ['outer', 'First wait · wider group'],
+    ['later', 'Second wait'],
+    ['paired', 'Needs a local answer'],
+  ];
+  const stage = stages.some(([k]) => k === requested) ? requested : 'all';
+  const entries = d.panels.filter((p) => stage === 'all' || p.stage === stage);
+  const p = entries.find((e) => e.key === pair + '/' + idx) ||
+    entries.find((e) => e.pair === pair) || entries[0];
+  const added = d.additions[p.pair];
+  const address = (t, i) => owner(t[i]) + ' · ' + t[i+1] + ' · ' + t[i+2];
+  const [a,,,b] = p.contact;
+  const s = d.scope;
+  const link = (k) => '#witness/' + k + '/' + d.panels.find((r) => r.stage === k).key;
+  const charge = (q) => q === 0 ? 'neutral' : 'charged (−e)';
+  body.innerHTML =
+    heading(
+      'Radius 7,904 · Archived openings and simulated follow-up',
+      'Where did the neutral partner form?',
+      'A double beside a vacancy becomes two occupied singles. One is neutral. Hide both answers and ask neighbours who took part in no such repair. Can their electric readings tell which end is neutral?',
+    ) +
+    stats([
+      [s.contacts, 'distinct repairs'],
+      [s.contacts - s.stage_counts.paired, 'identified by quiet neighbours'],
+      [s.stage_counts.paired, 'ambiguous contacts'],
+      [s.minimum_binary_additions, 'extra yes-or-no answers needed'],
+    ]) +
+    '<p>The nearest group identifies 455 contacts. A wider group adds four. ' +
+    '<a href="' + link('later') + '">A second reading</a> adds four more. ' +
+    '<a href="' + link('paired') + '">See why the last 18 stay ambiguous</a>.</p>' +
+    controls(
+      select('witness-stage', 'Who can tell?', stages, stage),
+      select('witness-case', fmt(entries.length) + ' entries · Faces / seam index',
+        entries.map((e) => [e.key, e.pair + ' / ' + e.index]), p.key),
+    ) +
+    '<p class="note">A repair can occur in more than one panel. The totals count each repair once. Read each address as observer · gateway slot · material port. Electric readings use thirds of e.</p>' +
+    '<h3>Repair at ' + owner(a) + ' and ' + owner(b) + '</h3>' +
+    '<p>From ' + address(p.contact, 0) + ' to ' + address(p.contact, 3) +
+    '. The first observer starts ' + (p.incoming === -3 ? 'with a double.' : 'empty.') + '</p>' +
+    (p.stage === 'paired'
+      ? '<div class="handoff"><strong>Either end could be neutral.</strong>' +
+        '<p>Two repairs on this panel can swap their answers. The changes cancel around every face. All later electric changes are identical, however long the witnesses wait.</p>' +
+        '<p>Ask ' + owner(added.addresses[0][0]) + ' whether it ended up neutral. The other repair can now be read too.</p>' +
+        '<button id="reveal-witness" type="button" aria-expanded="false" aria-controls="witness-answer">Add the local answer</button>'
+      : table(['Wait', 'From', 'To', 'Change', 'Error below'],
+          p.readings.map(([n,t,v,m]) => [n, address(t,0), address(t,3), v, m])) +
+        '<div class="handoff"><strong>The witnesses identify ' + owner(p.inferred_neutral) + ' as neutral.</strong>' +
+        '<p>Every allowed explanation of these changes agrees. The error column gives a sufficient bound for each reading, with the preparation and calibration held fixed. The subset was selected after the calculation.</p>' +
+        '<button id="reveal-witness" type="button" aria-expanded="false" aria-controls="witness-answer">Check the archived answer</button>') +
+    '<div id="witness-answer" hidden>' +
+    (p.stage === 'paired' ?
+      '<p>' + owner(added.addresses[0][0]) + ' ended up ' + charge(added.added) +
+      '. Together with the two full rounds of comparisons this predicts that ' + owner(added.addresses[1][0]) +
+      ' ended up ' + charge(added.predicted) + '.</p>' : '') +
+    '<p>On shot 0, ' + owner(a) + ' starts at ' + p.incoming + ' and records a change of ' +
+    p.archived_change + '. Its partner records the opposite. The neutral product formed at ' + owner(p.checked_neutral) + '.</p></div>' +
+    '<p><a href="#pairs/all/' + p.pair + '/0">Open the signed pair comparison</a>' +
+    '<button id="save-witness" type="button">Download this case ↓</button></p></div>' +
+    more('What is known before a reading?', '<p>' + d.assumptions.join(' ') +
+      '</p><p>Each repair allows the two placements of one neutral and one negative product. ' +
+      'The calculation varies the other outcomes too. At the first wait 447 contacts can be identified for every allowed opening on at least one panel.</p>') +
+    more('Why do nine answers suffice?', '<p>Nine disjoint pairs of repairs each admit two assignments after both waits. The choices are independent, so ' +
+      '512 different assignments give identical field changes. Eight binary answers can separate at most 256. One local answer per pair resolves all nine choices on this record.</p>') +
+    '<p>These comparisons locate formation. Whether a material particle moves or has a particular mass remains open. ' +
+    '<a href="#motion">Follow a moving load difference</a> or ' +
+    '<a href="journal.html#same-load">compare two signals with identical loads on a smaller sphere</a>.</p>' +
+    '<div class="sources note"><a href="' + d.source + '">Method, code and independent check ↗</a> · ' +
+    '<a download href="' + file('quiet-witness') + '">All witness records ↓</a></div>';
+  const change = (k, id, focusId) => {
+    const parts = [k, ...id.split('/')];
+    route('witness', ...parts);
+    witness(d, parts);
+    focus(focusId);
+  };
+  on('witness-stage', (k) => change(k, '', 'witness-stage'));
+  on('witness-case', (id) => change(stage, id, 'witness-case'));
+  el('reveal-witness').onclick = () => {
+    const answer = el('witness-answer');
+    answer.hidden = !answer.hidden;
+    el('reveal-witness').setAttribute('aria-expanded', String(!answer.hidden));
+  };
+  el('save-witness').onclick = () => {
+    const {panels, additions, ...header} = d;
+    downloadRecord('witness-' + p.pair + '-' + p.index, {...header, panel: p, addition: added || null});
+  };
+}
+
 function motion(d, [which = '1_to_2']) {
   if (!Object.hasOwn(d.witnesses, which)) which = '1_to_2';
   const w = d.witnesses[which].longest_with_later_read;
@@ -1007,6 +1102,7 @@ function motion(d, [which = '1_to_2']) {
     '<p class="note">The sweep stopped ' +
     fmt(d.stopped_at_first_exit) +
     ' paths at a first exit. Other triggers and collective preparations remain open.</p>' +
+    '<p><a href="#witness">Identify the neutral partner at formation</a> · <a href="journal.html#collective-relay">What a relay can reproduce on a small sphere</a></p>' +
     sources('free_material', 'motion');
   on('load-choice', (v) => {
     route('motion', v);
@@ -1413,6 +1509,7 @@ async function show() {
     modes: [modes, 'modes', 'changed', 'supports'],
     pattern: [pattern, 'shapes'],
     motion: [motion, 'motion'],
+    witness: [witness, 'quiet-witness'],
   }[key] || [(d, a) => records(d, key, a), 'information'];
   try {
     const data = await Promise.all(files.map(get));

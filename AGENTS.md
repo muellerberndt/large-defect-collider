@@ -12,6 +12,10 @@ Attribute a clock reading to the observer and the events it times. In Level 202 
 
 When using one Planck time per committed record write, name the observer, the counted write and the comparison that attaches the clock to the reading. Keep other observers' clocks separate unless a comparison supplies their correspondence. A time calibration can set energy units only through an independently linked phase or work relation for the measured transition.
 
+## Identifying an excitation
+
+Start with the [observer catalogue](https://ldc.floatingpragma.ai/catalogue.html) and the [measurement guide](science/electric_catalogue/READINGS.md). For a strict repair check [quiet witnesses](https://ldc.floatingpragma.ai/catalogue.html#witness) and the [machine-readable cases](docs/LSS/data/observer-readings/quiet-witness.json). Compare the archived opening against a later record on disjoint observers. Keep ambiguous assignments and the extra local answer separate. A receiver that locates a formation has yet to establish material motion or mass. Add new discriminating readings and their controls to the relevant catalogue view and export.
+
 ## Current data and player
 
 Start with the [feature and evidence guide](FEATURES.md) to choose an instrument and understand its evidence source. Document each browser control, headless entry point and verifier when adding or changing a feature.

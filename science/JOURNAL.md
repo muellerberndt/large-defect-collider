@@ -1,5 +1,103 @@
 # Collider research journal
 
+<a id="quiet-witness"></a>
+
+## Where did the neutral partner form?
+
+12 December 2026 · Reciprocal Seam · OW-09 · Level 202 · Radius 7,904
+
+Quiet neighbours identify the neutral end in 463 of 481 repairs.
+
+On matched copies of the Level 202 opening at radius 7,904, we hid both answers at every strict repair. Neighbours who took no part in those repairs compared electric changes over one or two records. Sometimes a zero gave the answer because the other outcome would have changed the reading.
+
+The remaining 18 repairs come in nine pairs. In each pair the alternatives give identical later electric changes. Asking one participant in each pair whether it became neutral resolves all 481 locations on this opening. The neutral product’s travel and mass remain open.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e5dd6f58b0765ab5b9a730ba9cb998104422a5c5/model/candidate_laws/reciprocal_seam/openwave/row_09/quiet_witness/README.md) · [Try the witness comparison](https://ldc.floatingpragma.ai/catalogue.html#witness)
+
+<a id="same-load"></a>
+
+## What can a receiver learn when all the loads stay the same?
+
+12 December 2026 · Reciprocal Seam · OW-04 and 09 · Level 1
+
+A second pair can distinguish the two charge locations on repeated copies. Checking the phase takes one more bit from the sender.
+
+On a complete Level 1 sphere, the sender at 10–11 kept a coherent record of the two alternatives. After 207 local records the sender recombined the alternatives and reported the result. Together with the receiver at 25–66 the calculated overlap with an entangled reference was 0.59695. Reading the input and preparing a replacement from that answer can score at most 0.5.
+
+Withholding the bit gives 0.38216 in this direction, the same as losing the phase at launch. The comparison uses a supplied memory and continuing clocks. The charge stayed at its original address during the wait.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e5dd6f58b0765ab5b9a730ba9cb998104422a5c5/model/candidate_laws/reciprocal_seam/openwave/experiments/same_load_signal/README.md)
+
+<a id="collective-relay"></a>
+
+## Can distant observers reconstruct a hidden launch?
+
+12 December 2026 · Reciprocal Seam · OW-02, 03, 04, 09 and 30 · Level 1
+
+Twelve reports distinguish all 27 load patterns on three hidden sites.
+
+On a prepared Level 1 sphere, six neighbours first checked what their partners held. Six later receivers then reported their own loads and whether a fresh pair formed. A quiet contact could reveal that the launch had already changed one partner.
+
+Without the earlier reports, different preparations can give the same answer. The receivers also miss a change of colour at fixed load. The records locate a launch while leaving the identity of a travelling particle open.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e5dd6f58b0765ab5b9a730ba9cb998104422a5c5/model/candidate_laws/reciprocal_seam/openwave/experiments/released_carrier/README.md)
+
+<a id="coherent-exit"></a>
+
+## Can clearing the path record hide a breakup?
+
+12 December 2026 · Reciprocal Seam · OW-13 · Level 1
+
+After a low-cost split in one round, the joint score stays below seven.
+
+On Level 1 a score above seven would distinguish the original signal from independent fragments. We tested all ways to split the nine occupants using disjoint exchanges in one round. Even with perfect erasure of the routes, a movable outside probe and all 280 ways to regroup the nine, a score above seven requires at least one route costing over 0.050 field units for the neutral preparation or 0.020 for the positive one.
+
+With more work, exchanging sites 11 and 8 lets a calibrated detector recover the signal. The bound limits the price of each allowed route. It leaves open repeated moves, a budget on average work alone and spontaneous breakup.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e5dd6f58b0765ab5b9a730ba9cb998104422a5c5/model/candidate_laws/reciprocal_seam/openwave/row_13/coherent_exit/README.md)
+
+<a id="charge-multiplicity"></a>
+
+## How many labels survive every exchange?
+
+12 December 2026 · Reciprocal Seam · OW-01 and 12 · Level 1
+
+Four positions give at most two independent labels that survive all six exchanges.
+
+At Level 1 observers 4, 7, 6 and 20 can tell where a double sits among three colours. Swapping the positions mixes some of the answers. On this path only two mutually distinguishable groups of answers can each stay intact under every swap.
+
+Under the study’s assumptions about particle content and anomaly cancellation, avoiding a one-third charge would require at least three independent copies of a pattern containing all three colour and both weak levels. We still need to show that every physical copy requires a separate retained label on this path and identify the electric current.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e5dd6f58b0765ab5b9a730ba9cb998104422a5c5/model/candidate_laws/reciprocal_seam/openwave/experiments/collective_charge/README.md)
+
+<a id="visibility-scale"></a>
+
+## What can the fading of a fringe predict?
+
+12 December 2026 · Reciprocal Seam · OW-20, 23 and 29 · Level 1
+
+Two waits predict all six reversals of a later charge signal.
+
+On the complete Level 1 sphere we kept only the strength of interference after one and two local records. With a calibrated vacuum this predicted the later reversal rates to nine decimal places and reproduced the static voltage calculation across 105 contacts.
+
+Raising the noise variance of every line by 25% mimicked a larger phase scale. One separate phase comparison at 1–3, with the charge at opposite ends of 10–11 on different copies, exposed the difference. A physical distance standard remains open.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e5dd6f58b0765ab5b9a730ba9cb998104422a5c5/model/candidate_laws/reciprocal_seam/openwave/experiments/visibility_calibration/README.md)
+
+<a id="noise-control"></a>
+
+## Does a faster pulse change the electric coupling?
+
+12 December 2026 · Reciprocal Seam · OW-20, 23 and 29 · Level 1
+
+One gain explains both pulse rates even when the background noise changes.
+
+Observer 10 sent four or sixteen cycles in 64 local records on Level 1. At observer 25 the phase changed from −0.083022 to −0.003049 radians. Calibrating the propagation with 26 contacts predicted both answers when extra noise favoured either high or low frequencies.
+
+The extra noise changed the strength of the interference. A deliberate 5% change in gain at the faster rate failed the phase check. The test covers charges held at the receiver’s two addresses. It leaves open how a freely responding charge would behave.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e5dd6f58b0765ab5b9a730ba9cb998104422a5c5/model/candidate_laws/reciprocal_seam/openwave/row_23/noise_control/README.md)
+
 <a id="charge-work-zero"></a>
 
 ## What does a split cost when moving the whole charge costs nothing?
