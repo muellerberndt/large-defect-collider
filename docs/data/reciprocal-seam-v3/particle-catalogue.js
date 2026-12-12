@@ -39,6 +39,9 @@ const labels = {
   same_nonzero: 'Equal nonzero perimeter sums',
   different_nonzero: 'Differing nonzero perimeter sums',
   zero_at_both: 'Zero perimeter sums at both',
+  outside_complete_footprint: 'On an incomplete footprint',
+  receiver_in_halo: 'Receiver in the buffer',
+  no_terminal_acquisition: 'No terminal acquisition',
   third_in_core: 'Third receiver in the recorded region',
   original_partner: 'Original partner',
   exterior_participant: 'Participant outside the recorded region',
@@ -154,7 +157,7 @@ function initialise(meta) {
       return boards.get(board) + ' · ' + count(formed - mapped) + ' outside complete footprints among ' + count(formed) + ' formed-half station records.';
     });
     const bookings = Object.values(meta.coverage).reduce((sum, inventory) => sum + inventory.distinct_third_excluded_incomplete_footprint, 0);
-    lines.push(count(bookings) + ' further distinct-third bookings fall outside the complete footprint table.');
+    lines.push(count(bookings) + ' further bookings with a distinct third receiver fall outside the complete footprint table, counting only those with the original partner also in the reporting core.');
     byId('station-coverage').textContent = lines.join(' ');
     byId('station-coverage').hidden = false;
   }
@@ -370,7 +373,7 @@ function showMeasurements(row,seams) {
   const meters = byId('meter-list');
   meters.replaceChildren();
   const primary = strictLinkEnergy(seams,row.edges);
-  addField(meters,'Primary strict-link energy (field units)',primary === null ? 'Unread' : fixed(primary));
+  addField(meters,'Zero-reference U (field units)',primary === null ? 'Unread' : fixed(primary));
   addField(meters,'Whole-excitation rest mass','Unmeasured');
   addField(meters,'Active gravitational mass','Unmeasured');
   const fields = ['edges','faces','nonzero_faces','curl_sum','absolute_curl_half','squared_curl_half','positive_marked_seams',

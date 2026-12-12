@@ -7,6 +7,15 @@ mountDiscoverySelector();
 import {catalogueCameraParams} from './LSS/catalogue-camera-link.js';
 import {element,level,localLink,mountHeader} from './LSS/player-shell.js';
 mountHeader('Excitations');
+function revealAudit(){
+  if(location.hash==='#cut-audit'){
+    const section=document.getElementById('cut-audit');
+    section.open=true;
+    section.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange',revealAudit);
+revealAudit();
 const by=id=>document.getElementById(id),size=24,format=new Intl.NumberFormat('en-US',{maximumFractionDigits:5});
 const params=new URLSearchParams(location.search),shapes={single_seam_dipole:'Single seam dipole',extended_balanced_path:'Balanced path',path_with_internal_face_sum:'Interior-mark path',branched_component:'Branched component',cycle:'Loop'};
 let map,profile;
@@ -28,8 +37,8 @@ const measurements={
   class_id:'Signed class of the initial load marks around the faces in this cut.',
   nonzero_faces:'Faces with a nonzero signed sum of initial load marks, out of all faces in the footprint.',
   readout_group:'Weak Z readings of the third receivers. Other axes means that deliveries exist but none measured Z.',
-  energy:'Primary electric energy U in field units. The second line counts transferring seams out of all strict seams. Whole-excitation rest mass remains unmeasured.',
-  per_seam:'Electric energy U divided by the number of strict seams in this footprint.',
+  energy:'U is the zero-reference energy of the electric changes. The second line counts transferring seams out of all strict seams. Whole-excitation rest mass remains unmeasured.',
+  per_seam:'Zero-reference U divided by the number of strict seams in this footprint.',
   site_work_gaps:'Value of the registered site-work assignment on the observed sharp load change at each marked seam. A gap is one step of this meter. Particle rest energy needs its own measurement.',
   information_bits:'How rare this signed pattern is among complete footprints on its own level. Each halving of its frequency adds one bit.',
   station_offset:'The recorded address of one native observer, written as an offset within the archived region.',
@@ -51,6 +60,9 @@ const shapeHelp={
   cycle:'The repaired seams form a closed path through the joined faces.'
 };
 const dispositionHelp={
+  outside_complete_footprint:'The cut omits part of the footprint. This entry identifies one reporting endpoint.',
+  receiver_in_halo:'The receiving station lies in the surrounding buffer.',
+  no_terminal_acquisition:'No terminal acquisition was recorded on this seam.',
   unacquired:'This source retained its half through the archived terminal stage without a booked acquisition.',
   passive_partner:'This station held the other half of the original pair. The active source owns the booking record.',
   original_partner:'The booking sent the active half to its original forming partner.',
@@ -197,7 +209,7 @@ async function inspect(row){
       ['Signed class',number(item.class_id),measurements.class_id],
       ['Marked / connected faces',number(item.nonzero_faces)+' / '+number(item.faces),measurements.nonzero_faces],
       ['Tagged deliveries',number(item.third_receipts),measurements.third_receipts],
-      ['Primary strict-link energy (field units)',number(u),'Sum squared primary flux on the reciprocal birth links and divide by 18. Each link is counted once.'],
+      ['Zero-reference U (field units)',number(u),'Square one end’s flux change per link and divide the sum by 18. The opening flux is unspecified.'],
       ['U per strict seam',number(u===null?null:u/item.edges),measurements.per_seam],
       ['Whole-excitation rest mass','Unmeasured','The complete excitation needs a calibrated rest-frame measurement.'],
       ['Active gravitational mass','Unmeasured','This formation has no same-source gravitational weighing.'],
@@ -247,7 +259,7 @@ async function inspect(row){
     replay.dataset.help='Watch the recorded native seam comparisons at this location in service order.';
     const original=element('a','Full measurement record');
     original.dataset.help='Inspect the forming seams, named participants and recorded measurements in the detailed Atlas catalogue.';
-    original.href=localLink('reciprocal-seam-particle-catalogue.html',{board:row.board,...(mode==='footprints'?{id:ref}:{station_q:ref})})+(mode==='unmapped'?'#unmapped':'');
+    original.href=localLink('reciprocal-seam-particle-catalogue.html',{run:discoveryRun,board:row.board,...(mode==='footprints'?{id:ref}:{station_q:ref})})+(mode==='unmapped'?'#unmapped':'');
     const actions=element('div',null,'sources');
     const delivery=detail?.deliveries?.find(d=>d.active_axis==='Z')??detail?.deliveries?.[0];
     if(delivery){

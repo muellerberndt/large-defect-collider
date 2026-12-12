@@ -84,6 +84,23 @@ with sync_playwright() as p:
         page.wait_for_timeout(2500)
         if not page.title(): problems.append("no title")
         if not page.evaluate("!!document.querySelector('h1')"): problems.append("no heading")
+        if path.name == "catalogue.html":
+            page.goto(base + path.name + "?run=level202-r7904&seams=6&energy=3#cut-audit")
+            page.wait_for_function("document.querySelector('#count').innerText.startsWith('2 ')")
+            assert page.locator("#cut-audit table").is_visible()
+            page.locator("[data-discovery-cut]").select_option("level202-r2582")
+            page.wait_for_url("**/*run=level202-r2582*")
+            page.wait_for_function("document.querySelector('#count').innerText.startsWith('0 ')")
+            assert page.locator("#seams").input_value() == "6"
+            assert page.locator('[data-focus="u3"]').get_attribute("aria-pressed") == "true"
+            assert page.locator("#export-map").is_disabled()
+        if path.name == "reciprocal-seam-particle-catalogue.html" and not args.offline:
+            page.goto(base + path.name + "?run=level202-r2582&class_id=2")
+            page.wait_for_function("document.querySelector('#filters select[name=class_id]')?.value === '2'")
+            page.locator("[data-discovery-cut]").select_option("level202-r7904")
+            page.wait_for_url("**/*run=level202-r7904*")
+            assert "class_id" not in page.url
+            assert page.locator("#filters select[name=class_id]").input_value() == ""
         if path.name == "particles-leptons.html":
             panel = page.locator("#relay-reader")
             panel.wait_for(state="visible")

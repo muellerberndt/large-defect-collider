@@ -1,0 +1,101 @@
+{
+  "schema": "ldc.nested-detail-audit.v1",
+  "release": "20261203-electric-seams-v1",
+  "cuts": {
+    "level202-r2582": {
+      "native_manifest_sha256": "51ae4864b4f0fc8c6ad85a5cbd39d03dea83904c1167f4027500914d001621f1",
+      "catalogue_sha256": "a1d774e48009f0b482e68a0f41ce484739d2eea4f1112053b057f60875ae34c9",
+      "reporting_owners": 10003960,
+      "classes": 35,
+      "truncated_components": 900,
+      "boundary_owners": 1595,
+      "boundary_third_all_in_core": 48,
+      "boundary_third_partner_outside": 17,
+      "station_routes": 909487,
+      "transport_filters": 54409,
+      "footprints": 391354,
+      "seams": 427361,
+      "deliveries": 54765,
+      "partial_surveys": 33,
+      "faces": 818715
+    },
+    "level202-r3000": {
+      "native_manifest_sha256": "4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47",
+      "catalogue_sha256": "9e8a82ece3dbd36c3c78ba804bfacc3c19dec5c527f6d13ea27c84a27d78a676",
+      "reporting_owners": 13504501,
+      "classes": 38,
+      "truncated_components": 1037,
+      "boundary_owners": 1864,
+      "boundary_third_all_in_core": 87,
+      "boundary_third_partner_outside": 11,
+      "station_routes": 1228016,
+      "transport_filters": 73566,
+      "footprints": 528330,
+      "seams": 576998,
+      "deliveries": 74020,
+      "partial_surveys": 25,
+      "faces": 1105328
+    },
+    "level202-r7904": {
+      "native_manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+      "catalogue_sha256": "288263d7ac90aeccaa828def34a8ed7deef9c4886a909f983947e0ce71854f86",
+      "reporting_owners": 93721681,
+      "classes": 68,
+      "truncated_components": 2590,
+      "boundary_owners": 4569,
+      "boundary_third_all_in_core": 231,
+      "boundary_third_partner_outside": 33,
+      "station_routes": 8529953,
+      "transport_filters": 511115,
+      "footprints": 3668264,
+      "seams": 4007686,
+      "deliveries": 514581,
+      "partial_surveys": 57,
+      "faces": 7675950
+    }
+  },
+  "pairs": {
+    "level202-r2582-to-level202-r3000": {
+      "footprints": 391354,
+      "faces": 818715,
+      "strict_seams": 427361,
+      "deliveries": 54765,
+      "class_numbers_changed": 2299,
+      "information_values_changed": 391354,
+      "receiver_surveys_completed": 33,
+      "example_completed_gateway": 4291536816,
+      "additional_complete_footprints": 136976
+    },
+    "level202-r2582-to-level202-r7904": {
+      "footprints": 391354,
+      "faces": 818715,
+      "strict_seams": 427361,
+      "deliveries": 54765,
+      "class_numbers_changed": 32063,
+      "information_values_changed": 391354,
+      "receiver_surveys_completed": 33,
+      "example_completed_gateway": 4291536816,
+      "additional_complete_footprints": 3276910
+    },
+    "level202-r3000-to-level202-r7904": {
+      "footprints": 528330,
+      "faces": 1105328,
+      "strict_seams": 576998,
+      "deliveries": 74020,
+      "class_numbers_changed": 44245,
+      "information_values_changed": 528330,
+      "receiver_surveys_completed": 25,
+      "example_completed_gateway": 4292890608,
+      "additional_complete_footprints": 3139934
+    }
+  },
+  "chart": {
+    "base": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529355951472640",
+    "center": "56601947985446557142046047589214066294664252941931586740751162929564500292164119447400570899889168912278343529357548623758",
+    "seed": 2026120202,
+    "shot": 0,
+    "reference": "change from the prepared seam value; no absolute balanced initialization",
+    "native": "18e3153e4cdb4ee1e436a6807e6e43aa17cc34e5f7e7bee6fe30abab2518ebc1",
+    "electric": "de9c49ec42ac42407e5ae7b99769b1100e94c415451c8d6a29e5190f2e3c27e5"
+  }
+}

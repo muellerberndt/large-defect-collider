@@ -1,4 +1,4 @@
-// At primary formation these signed increments are measured against zero incoming link flux.
+// The archive supplies signed changes. U uses zero as the reference for those changes.
 export function strictLinkEnergy(seams, expectedCount) {
   if (!Array.isArray(seams) || !Number.isInteger(expectedCount) || expectedCount < 1 || seams.length !== expectedCount) return null;
   let squared = 0;

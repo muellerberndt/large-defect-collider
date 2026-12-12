@@ -25,7 +25,7 @@ In the [catalogue](https://ldc.floatingpragma.ai/catalogue.html), select a shape
 
 The bars show the energy distribution within each shape for the selected size, class and receiver filters. Each colour button counts footprints in the selected shape across that energy bin. **Delivery** and **Z read** count footprints with any such record divided by footprints in the row. Mean U uses the same denominator. U per seam divides the energy sum by total seams. Select a column heading to sort, then a footprint ID to see both endpoint readings and its signed class distribution. Search by ID, tag or name narrows the list alone. **Clear filters** restores the complete cut. **Export groups** saves a CSV of the selected combinations with frequencies, example IDs and the source hashes, before text search.
 
-The primary field reads zero before formation. Sum the squares of one end’s electric changes in thirds of e and divide by 18. Both owners must record opposite changes in {−3, 0, 3}. Thus U in field units equals half the number of transferring seams. A mass equivalent U/c² in field units divided by c² has the same numerical value. Binding, surrounding fields, supports and the material contribution are unaccounted for. The CSV leaves whole rest mass blank. Site work counts seams by construction. Bond work is a separate assignment and the information column records the rarity of the signed class in this cut. None supplies a rest-frame energy calibration.
+The primary field record gives the change d from the prepared value. The zero-reference energy U sums d²/18 from one end of each seam in thirds of e. If the incoming field is F in those units, the corresponding change in electric energy is (2Fd + d²)/18 per seam. The archive leaves F unspecified. The CSV identifies the convention in `energy_reference`. Both owners must record opposite changes in {−3, 0, 3}. Thus U in field units equals half the number of transferring seams. A mass equivalent U/c² in field units divided by c² has the same numerical value. Binding, surrounding fields, supports and the material contribution are unaccounted for. The CSV leaves whole rest mass blank. Site work counts seams by construction. Bond work is a separate assignment and the information column records the rarity of the signed class in this cut. None supplies a rest-frame energy calibration.
 
 The offline verifier checks the shipped ID index, class and receiver counts, energy histograms, query ordering and corruption controls. The CSV command streams every complete footprint on one cut, identified by run and component ID. It prints the acquisition hash to standard error. Pipe the output through gzip for the full catalogue.
 
@@ -43,6 +43,34 @@ python3 science/electric_catalogue/profiles.py --verify
 Each JSON profile identifies the acquisition manifest and catalogue by SHA-256. The accompanying gzip file expands to pairs of unsigned LEB128 integers in ascending footprint order. The first integer advances the component ID from the previous ID, starting at radius × 10¹⁰. The second indexes the JSON group array from zero. The browser verifies the profile and expanded index digests, counts and first IDs. Opening an individual record reads the signed detail shard and recomputes U from the two ends. The additional stations across the cut boundary have no complete footprint energy.
 
 ## Compare nested cuts
+
+Use [Slice audit](https://ldc.floatingpragma.ai/catalogue.html?run=level202-r7904#cut-audit) to compare the three cuts. Select the linked examples to follow a repair across class renumbering. Changing cut clears a run-local class filter. Size and energy selections with zero matches stay visible. The radius-7,904 census contains every smaller complete footprint. Class numbers, frequencies and dense row positions belong to the selected cut. Compare the minimum directed gateway and the signed pattern. [Counts, examples and acquisition hashes](../../docs/LSS/data/discovery/nested-catalogues.json) · [Native overlap, journal and boundary accounting](https://github.com/FloatingPragma/observer-patch-holography/blob/e50ff29557871a0eb9361130fd2221e24942e9fe/model/candidate_laws/reciprocal_seam/particles/defect_weighing/catalogue/README.md#which-records-persist-across-the-cuts)
+
+From the repository root with Node, Python 3.11+, NumPy, cryptography and SQLite deserialization support, run the first two checks offline. For the others mount the release or give each Python command `--archive DIR` pointing to the observations directory.
+
+```sh
+node tools/verify-catalogue-overlap.mjs
+python3 science/electric_catalogue/test_audit_nested.py
+python3 science/electric_catalogue/profiles.py --verify
+python3 science/electric_catalogue/audit_nested.py --verify
+python3 science/electric_catalogue/audit_boundary.py
+```
+
+Run the native `verify.py` command above for each cut and compare its output with that cut’s signed `catalogue-audit.json`. This binds the endpoint records, reverse face walks, delivery copies and formed-owner coverage to the native files. The profile rebuild binds the compact browser groups to the authenticated detail rows. The offline reader independently decodes every gateway and compares the compact results with the detail receipt.
+
+The detail audit reads all 561 authenticated shards. It recomputes connectivity and signed tree signatures, checks every search field, station route and receiver filter, and compares all three pairs of cuts. A receiver survey may gain missing face readings only if each known reading, including a measured zero, persists. A partial survey still records a delivery. The boundary check reads the strict guards and walks both faces of every excluded seam. Every excluded component must reach a face outside the reporting core. A control rejects an excluded component whose faces are all internal.
+
+The independent replay returned the released native audit bytes for every cut. Boundary seams include crossings even when only one owner reports. Some seams have two complete faces and connect to another seam where a face runs out of the core.
+
+| Radius | Excluded seams | Of these, both faces in core | Truncated components | SHA-256 of reproduced native audit |
+| ---: | ---: | ---: | ---: | --- |
+| 2,582 | 980 | 41 | 900 | 467d7a3a0c61e6825596d228966227f8d1e34ff2d2fd26a27ee1325a1ad98735 |
+| 3,000 | 1,138 | 59 | 1,037 | a614dc39772e6ed9c4334555ad0daabd46ded360b675fb79727fa17da3b711af |
+| 7,904 | 2,805 | 116 | 2,590 | 59b35f95441f932273d1421ed281df41310e7367b02510b4da70def8025adf98 |
+
+The audit covers persistent strict formations in the named acquisitions. It does not establish that this detector covers every physical excitation. The separate 3,000-step field experiment has a different readout.
+
+### Earlier two-cut comparison
 
 The radius-2,582 and radius-3,000 acquisitions use the same seed and native address base. The larger cut reproduces all 391,354 complete smaller footprints, 818,715 face records, 427,361 strict seams and 54,765 third-receiver records. Its wider boundary supplies 136,976 additional complete footprints. The comparison authenticates the two catalogue manifests and matches the native IDs and readings of each retained component. [Overlap receipt and both input hashes](../../docs/LSS/data/discovery/nested-small-cuts.json)
 

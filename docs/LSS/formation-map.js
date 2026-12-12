@@ -81,8 +81,8 @@ function shapeRow(shape,label,help,groups,bins,filters,change) {
   total.dataset.help=count(s.count)+' complete footprints across '+count(s.classes)+' signed classes.';
   row.append(select,total,bar);
   for(const [name,text,tip] of [
-    ['Mean U',mean(s.mean),'Average field energy per footprint.'],
-    ['U / seam',mean(s.perSeam),'Total field energy divided by '+count(s.seams)+' strict seams.'],
+    ['Mean U',mean(s.mean),'Average zero-reference U per footprint.'],
+    ['U / seam',mean(s.perSeam),'Total zero-reference U divided by '+count(s.seams)+' strict seams.'],
     ['Delivery',fraction(s.tagged,s.count),count(s.tagged)+' footprints with a tagged delivery to a third observer.'],
     ['Z read',fraction(s.z,s.count),count(s.z)+' footprints with a Z reading on at least one delivery.']
   ]) {
@@ -97,21 +97,26 @@ export function mountMap(p,params,shapes,help,refresh) {
   const box=by('formation-map'), checks=by('candidates');
   by('matched-examples').hidden=p.run!=='level202-r7904';
   const classes=new Map(p.groups.map(g=>[g.class_id,g.shape]));
-  const bins=sorted(p.groups.map(energy));
+  // Keep a cut-to-cut comparison at the requested value even if its count is zero.
+  const requested=params.get('energy')?.trim(), u=Number(requested);
+  const selectedEnergy=requested && palette[2*u] ? String(u) : '';
+  const bins=sorted([...p.groups.map(energy),...(selectedEnergy ? [u] : [])]);
   by('map-scope').textContent='Level 202  /  Radius '+count(Number(p.run.split('-r')[1]))+'  /  '+
     count(p.footprints)+' footprints  /  '+count(classes.size)+' signed classes';
   const source=element('a','Download group data');
   source.href=new URL('data/profiles/'+p.run+'.json',import.meta.url);
   by('map-source').append(count(p.strict_links)+' strict seams. '+count(p.truncated_components)+
     ' boundary components excluded. Run SHA-256 '+p.native_manifest_sha256+'. ',source);
-  for(const n of sorted(p.groups.map(g=>g.edges))) by('seams').add(new Option(String(n),String(n)));
+  const sizes=p.groups.map(g=>g.edges), seams=Number(params.get('seams'));
+  if(Number.isSafeInteger(seams) && seams>0) sizes.push(seams);
+  for(const n of sorted(sizes)) by('seams').add(new Option(String(n),String(n)));
   for(const id of sorted(classes.keys())) by('class_id').add(new Option(id+' · '+shapes[classes.get(id)],String(id)));
   const f={shape:Object.hasOwn(glyphs,params.get('shape')) ? params.get('shape') : '',
-    energy:bins.map(String).includes(params.get('energy')) ? params.get('energy') : ''};
+    energy:selectedEnergy};
   const common=['','tagged','z','lower_only','upper_only'];
   for(const key of ['seams','receiver','class_id']) {
     const input=by(key);
-    input.value=params.get(key)||'';
+    input.value=key==='seams' ? String(seams) : params.get(key)||'';
     if(!input.value) input.value='';
     f[key]=input.value;
     input.onchange=()=>{

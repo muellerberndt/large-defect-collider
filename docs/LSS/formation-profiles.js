@@ -164,11 +164,11 @@ export function pageOf(p, {ids,group}, notes, filters, offset, limit) {
 export const readingColumns=['class_id','shape','edges','faces','nonzero_faces',
   'moving_primary_seams','strict_energy_field_units','energy_per_seam',
   'site_work_gaps','bond_work_half_gaps','information_bits','third_receipts','lower_z',
-  'upper_z','readout_group','whole_rest_mass','rest_mass_status'];
+  'upper_z','readout_group','energy_reference','whole_rest_mass','rest_mass_status'];
 export function readingValues(g) {
   return [g.class_id,g.shape,g.edges,g.faces,g.nonzero_faces,g.moving_primary_seams,energy(g),
     perSeam(g),g.site_work_gaps,g.bond_work_half_gaps,g.information_bits,g.third_receipts,
-    g.lower_z,g.upper_z,g.readout_group,'','unmeasured'];
+    g.lower_z,g.upper_z,g.readout_group,'squared_flux_change_zero_reference','','unmeasured'];
 }
 export function exportGroups(p, groups) {
   const header=['run','native_manifest_sha256','catalogue_sha256','footprints','example_id',...readingColumns];
