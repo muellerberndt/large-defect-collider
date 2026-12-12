@@ -366,6 +366,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="two-local-works"></a>
+
+## Can two neighbours predict the light returns across a sphere?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+Observers 59 and 58 record the work touching 58 and the work at the first contact used in a repair. The second tells them how often a single contact survives. Light cannot circulate through a dead end. Using both readings and three local light tests, the pair predicts the change in the light that returns to receivers across the sphere.
+
+Observers 22 and 28 repeat the test. The calculation accounts for all 72 simulated comparisons across six preparations, two centres, two surrounding layouts and three filters. They use the same underlying pulse records. Changing the stocks changes which trials succeed on the first try. Include every attempt and the average light response stays fixed.
+
+Two measures of angular area agree in a growing regular patch. Each closed contact removes one optical unit. The experiment still needs a link between this change and the proper area at fixed spatial volume. On a separate five-owner source the earliest light marks fail a distance test even with 10% tolerance.
+
+On the optical cone two images of a flash peak at comparison 708. A later component at 736 points back toward the tip. Its strength agrees with diffraction to about 1.4%. The delay belongs to a different signal and gives no evidence that either direct ray slowed down.
+
+[Two readings and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/8ddd01f036d3dfcdcb9518f18173d4a62c8d003b/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/return_area/NOTE.md) · [All offers](https://github.com/FloatingPragma/observer-patch-holography/blob/8ddd01f036d3dfcdcb9518f18173d4a62c8d003b/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/return_area/all.json) · [Angular speeds](https://github.com/FloatingPragma/observer-patch-holography/blob/8ddd01f036d3dfcdcb9518f18173d4a62c8d003b/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/return_area/SPEED.md) · [Clock checks](https://github.com/FloatingPragma/observer-patch-holography/blob/8ddd01f036d3dfcdcb9518f18173d4a62c8d003b/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/resonant/modular/calibration/clock/exit/NOTE.md) · [Late bearing](https://github.com/FloatingPragma/observer-patch-holography/blob/8ddd01f036d3dfcdcb9518f18173d4a62c8d003b/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/free_images/differential/NOTE.md)
+
 <a id="retarded-release"></a>
 
 ## Does the inward response fall to a quarter?
