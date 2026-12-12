@@ -1,5 +1,61 @@
 # Collider research journal
 
+<a id="singlet-band"></a>
+
+## Does a moving group keep its positive centre?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Level 202 · Radius 7,904
+
+On a loop of ten sites, eight occupied neighbours travel together. Both the compact group and the part passing the three charge and colour tests have their most likely position at 0, then 1, 2 and 3. Observers compare separate copies after zero, a quarter million, half a million and one million exchange actions.
+
+The arrivals give opposite signs. The compact centre measures +0.390 e. Requiring the charge and colour tag too leaves about 1.49% of trials and gives −1.238 e. Each outer layer of those tagged arrivals carries positive charge. The same pulse carries both selections.
+
+The first two gains above the zero momentum reading are 1.901 and 0.726 millionths of an exchange unit. Their order excludes a common positive relativistic mass on this phase ruler. The corresponding positive partner has no separate rest reading here.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_14/singlet_band/README.md) · [Moving group](https://floatingpragma.ai/experiments/reciprocal-seam-particles.html#singlet-band) · [Journal](https://ldc.floatingpragma.ai/journal.html#singlet-band)
+
+<a id="spatial-screening"></a>
+
+## How narrow a pattern can a charge screen?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Level 202 · Radius 7,904
+
+At one fixed rise time on ten links, a second charge measures the work of one exchange. On average the mobile negative charge lets through 84.6% of the direct signal for a uniform change, 91.3% for two cycles round the loop and 94.8% for three. The stationary comparison gives 100%.
+
+Both phases count. Less than half the original screening survives at three cycles. Store one turn before preparing the charge and the measured width rises from 0.759 to 0.992 signed steps. The crossing moves to two cycles. The stationary profile and first transition bound the static crossing in both preparations. Two unused routes check the reconstruction.
+
+One orientation alone can cross back. Halving the electric exposure relative to exchange gives a calculated first crossing of two cycles for both preparations. The spatial variation persists. The precise onset depends on the timing ratio.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_23/spatial_screening/README.md) · [Phase and timing checks](https://floatingpragma.ai/experiments/reciprocal-seam-forces.html#spatial-screening) · [Journal](https://ldc.floatingpragma.ai/journal.html#spatial-screening)
+
+<a id="charged-sectors"></a>
+
+## Does the lowest electric rhythm set the scale?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Level 202 · Radius 7,904
+
+Keep the same guide, independent writer and receiver. With just the positive charge moving, the first electric line at 0.153275 per exchange action accounts for more than 99.75% of the static reduction. Half the reduction is lost between 0.153 and 0.155 on the same rate scale.
+
+Let a negative charge move as well. The first line drops to 0.026246 and accounts for about 30.9%. The rate that costs half the screening rises to 0.655–0.657. Two direct pulse readings at 0.5 and 0.8 fall on the predicted opposite sides.
+
+The lines measure internal changes at fixed total charge. The experiment establishes a scale dependence for this preparation. Identifying the charged sector that a physical observer would see without the chosen loading is open.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_23/charged_sectors/README.md) · [Different moving charges](https://floatingpragma.ai/experiments/reciprocal-seam-row-23.html#charged-sectors) · [Journal](https://ldc.floatingpragma.ai/journal.html#charged-sectors)
+
+<a id="boost-overlap"></a>
+
+## Can three groups infer one stationary geometry?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Complete Level 4
+
+On the fully enrolled Level 4 sphere, groups of neighbours compare the changes in modular energy produced by the same circuit pulses. Pairing opposite directions removes the gain of each meter and the strength of each source. Two adjacent pairs each give a candidate clock ratio of 0.93764.
+
+If the pulses are centred and these are the stationary weights of a common vacuum geometry, the outer pair must reach at least 0.75833. It reaches at most 0.72630. Averaging the five directions around the pole after pairing leaves another inconsistency. The geometry needs at least 0.917447 and the reading is at most 0.865576.
+
+Wider checks allow different motions and unknown source shapes. The assumed common generators fail the held comparisons. All 160 tests predicting reversed circuit combinations succeed. This rules out a direct identification of the selected records. It leaves open how to identify the Level 202 horizon.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
+
 ## Can a positive centre tell us which group is heavier?
 
 12 December 2026 · Reciprocal Seam · OW-14 · Level 202 · Radius 7,904
