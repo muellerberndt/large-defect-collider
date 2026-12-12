@@ -28,7 +28,12 @@ From this checkout run `python3 -B tools/build-release-comparisons.py --verify` 
 
 ## Equal visits and separation costs
 
-The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 74 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 78 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+
+* **[Both parities](../../docs/journal.html#both-parities).** Use a private stop. The ordinary opening detects a phase on three occupied lines that every single and double pulse misses. Even a perfect return within each movement report can miss a phase between reports.
+* **[Neutral identity](../../docs/journal.html#neutral-identity).** Test a common route with all four opening outcomes. On UL compare occupancy at 34, 35 and 68 after the first extra appointment. A final read alone can miss a swap of identical upper members.
+* **[Stock prices](../../docs/journal.html#stock-price).** Move a colour temporarily to open the companion route. Check whether a price follows the stock or is offset by the receiver. A neutral loss can leave the stationary price bound intact.
+* **[Hidden phases](../../docs/journal.html#phase-scale).** At 52–56 ask for the signed change when both charges move. Use odd waits too. The two inserted switches cancel at every even wait.
 
 * **[Eighteen delays](../../docs/journal.html#clocked-impulses).** Combine timed pulses only if the free comparison repeats and the blank reference is stationary. Track the preparation rate separately. A substitution of one quantum for two at the detector can evade the odd-pulse checks.
 * **[Let the companion move](../../docs/journal.html#mobile-partner).** Distinguish the two sharp prices from a continuous allowance. Retain all ten holders and check the same net charge. Compare the upper occupancy lists to detect a silent loss.

@@ -12,6 +12,54 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 [Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/66fd074065a2b45fe10cec0bc7b3d96ca7cc475c/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions/README.md)
 
+<a id="both-parities"></a>
+
+## Can one ordinary opening test every radiation line?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+Owners 52 and 56 choose when to stop. In 98,304 simulated trials the ordinary return missed zero times. A phase change preserved every line count but caused 3,415 misses.
+
+Under exact work and address preservation, a perfect return on a blank launch fixes the radiation response on each active movement pattern. Finite precision limits the inference. A phase common to a whole pattern can escape it.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f82e1543a76d9f11fe4beddd823d999723fa21fc/model/candidate_laws/reciprocal_seam/openwave/row_04/both_parities/README.md)
+
+<a id="neutral-identity"></a>
+
+## Can the owners detect a neutral replacement?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Keep the routing fixed across four opening outcomes. Only one of 209 routing patterns passes all four charge checks. Two early occupancy reports distinguish idle, loss and replacement in the tested example.
+
+A route chosen after seeing the opening can hide a swap of identical neutral members. The 19 exchanges that carry the group require a drive. Unrestricted binding remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f82e1543a76d9f11fe4beddd823d999723fa21fc/model/candidate_laws/reciprocal_seam/openwave/row_13/neutral_identity/README.md)
+
+<a id="stock-price"></a>
+
+## Can a receiver set the price of the stock itself?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+After carriage, moving the companion with a temporary colour exchange puts the neutral excess in stationary field work at 0.177254 or more under the stated response rule.
+
+A receiver can compensate a charge price. Opposite price orderings reproduce all 904,320 held probabilities. A separately priced reference is needed to tell them apart.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f82e1543a76d9f11fe4beddd823d999723fa21fc/model/candidate_laws/reciprocal_seam/openwave/row_14/stock_price/README.md)
+
+<a id="phase-scale"></a>
+
+## Can a charge hide an interaction in phase alone?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+After 13 records the forward signed change is 0.079761. Two controls give 0.106491 and 0.068185 while keeping every line count unchanged.
+
+On this chart 27 exact signed readings per charge pattern on a mixed probe fix the radiation response if work and the material reports are preserved. This free process shows no added change of coupling.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f82e1543a76d9f11fe4beddd823d999723fa21fc/model/candidate_laws/reciprocal_seam/openwave/row_23/phase_scale/README.md)
+
 <a id="clocked-impulses"></a>
 
 ## Can eighteen delays test an entire flight?

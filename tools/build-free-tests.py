@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "0ab1aef56d6680e57823a59435de5d41f01c71b3"
+PIN = "f82e1543a76d9f11fe4beddd823d999723fa21fc"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "bothParities": "row_04/both_parities/result.json",
+    "neutralIdentity": "row_13/neutral_identity/result.json",
+    "stockPrice": "row_14/stock_price/result.json",
+    "phaseScale": "row_23/phase_scale/result.json",
     "clockedImpulses": "row_04/clocked_impulses/result.json",
     "mobilePartner": "row_13/mobile_partner/result.json",
     "partnerReference": "row_14/partner_reference/result.json",
@@ -444,6 +448,17 @@ def build(local=False):
         assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
     assert result["clockedImpulses"]["design_sha256"] == sha256(read("row_04/clocked_impulses/DESIGN.md")).hexdigest()
     assert result["clockedImpulses"]["clock_sha256"] == result["inputs"]["localThreshold"]["sha256"]
+    for name, earlier in [
+        ("bothParities", "clockedImpulses"),
+        ("neutralIdentity", "mobilePartner"),
+        ("stockPrice", "partnerReference"),
+        ("phaseScale", "closedPrice"),
+    ]:
+        for key in ("manifest_sha256", "release", "archive_sha256"):
+            assert result[name][key] == result[earlier][key]
+        assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
+    assert result["bothParities"]["design_sha256"] == sha256(read("row_04/both_parities/DESIGN.md")).hexdigest()
+    assert result["bothParities"]["price_sha256"] == result["inputs"]["closedPrice"]["sha256"]
     check_crossing(result["crossing"])
     return result
 

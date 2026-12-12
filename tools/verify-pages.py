@@ -234,6 +234,9 @@ with sync_playwright() as p:
             page.get_by_text('Can one distant contact count the travelling packet?', exact=True).click()
             for value in ['95.10%', '41.73%', '0–3, 0–4, 1–3']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can one ordinary opening test every radiation line?', exact=True).click()
+            for value in ['98,304 simulated trials', '3,415 failed returns', '89.87%']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can eighteen delays test an entire flight?', exact=True).click()
             for value in ['2 dark-port events in 525,769,130', '262,145 records', '99.12%']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -326,6 +329,9 @@ with sync_playwright() as p:
             page.get_by_text('Can two contacts at a time verify the joint colour signal?', exact=True).click()
             for value in ['220 ways', '2/3', '144 give', '48 give', '78 pilot', '702 adjustable']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can the owners detect a neutral replacement?', exact=True).click()
+            for value in ['1 of 209 routing patterns', '0.018740 before carriage and 0.018787 afterwards', '100, 010, 001']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('What changes when the companion can move?', exact=True).click()
             for value in ['none of 29,181 detached placements', '23 detached placements', 'A swap from 34 to 35']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -371,6 +377,9 @@ with sync_playwright() as p:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can the standard change which group looks heavier?', exact=True).click()
             for value in ['-0.026028', '0.017653', '0.657582']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can a receiver set the price of the stock itself?', exact=True).click()
+            for value in ['0.177254', '904,320', '0.007499']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('What can moving the companion tell us about the nine?', exact=True).click()
             for value in ['0.352088', '0.751093', '0.008880']:
@@ -717,6 +726,9 @@ with sync_playwright() as p:
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             page.get_by_text('Why does the lowest work reading jump?', exact=True).click()
             for value in ['45, 64, 65, 67', '5.58668', '3.70900']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can a charge hide an interaction in phase alone?', exact=True).click()
+            for value in ['0.079761', '0.106491', '27 signed readings per charge pattern']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Which charge can move without a work payment?', exact=True).click()
             for value in ['0.324124', '56,554 balanced moves', '+0.007256 to −0.007256']:
