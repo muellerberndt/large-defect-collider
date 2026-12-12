@@ -734,6 +734,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="two-paths"></a>
+
+## What changes when the probe changes?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+A small push moves four marks together. Changing one correlation leaves the work and the response to the push unchanged, yet reverses how all four respond to the distant source in the simulation.
+
+Two paths round a hexagon isolate a contribution to the initial motion of a single mark. After correcting static electric phases, all twelve releases agree with its inverse-square prediction within 2.8%. The two charges give strengths differing by a factor of 8.47. One raw release went the other way.
+
+A transmitted pulse arrives later and turns inward through a row of cold receivers. The charge response of one receiver and two arrival times predict both withheld directions. A single echo changes strength alone. Changing the balance of two overlapping echoes can imitate a delay.
+
+The simulations establish these responses for the specified probes and weak drive. A common mass coupling, unfitted gravitational strength and shared gravitational geometry remain open. Both rows retain local Partial standing.
+
+[Two paths](https://github.com/FloatingPragma/observer-patch-holography/blob/c9db125d54726565b262c38e0539403361bc9744/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/routes/NOTE.md) · [Four moving marks](https://github.com/FloatingPragma/observer-patch-holography/blob/c9db125d54726565b262c38e0539403361bc9744/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/source/translation/NOTE.md) · [Interval clock](https://github.com/FloatingPragma/observer-patch-holography/blob/c9db125d54726565b262c38e0539403361bc9744/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/source/diamond/NOTE.md) · [Transmitted pulse](https://github.com/FloatingPragma/observer-patch-holography/blob/c9db125d54726565b262c38e0539403361bc9744/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/medium/autonomous/flight/NOTE.md) · [Withheld directions](https://github.com/FloatingPragma/observer-patch-holography/blob/c9db125d54726565b262c38e0539403361bc9744/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/medium/autonomous/dispersion/calibrated/NOTE.md) · [Echo](https://github.com/FloatingPragma/observer-patch-holography/blob/c9db125d54726565b262c38e0539403361bc9744/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/medium/autonomous/flight/echo/NOTE.md)
+
 <a id="matched-history"></a>
 
 ## Can observers recognize a source when the inventory stays the same?
