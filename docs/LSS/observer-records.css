@@ -1,0 +1,43 @@
+.records{max-width:1120px;padding-bottom:5rem}
+.records .intro,.records section p{line-height:1.55;max-width:82ch;margin:.7rem 0 1rem;color:#c5d7cb}
+.records .intro{font-size:1.07rem;margin-bottom:1.7rem}
+.records .counts,.records .pair,#gateways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0}
+.records .counts>div,#gateways>div{background:#0b1710;padding:.85rem 1rem;border:1px solid #26432f;border-radius:6px;color:var(--soft);font:.81rem/1.45 var(--mono)}
+.records .counts b{font-size:1.45rem;font-weight:500;display:block;color:var(--bright)}
+.records section{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.4rem;scroll-margin-top:1rem}
+.records section .technical{color:var(--green);margin-top:0}
+.records .pair{grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.records h2{font-size:1.55rem;letter-spacing:-.025em;margin:0}
+.records h3{font-size:1rem;margin:1rem 0 .55rem}
+.records :is(.line,.examples,form){display:flex;align-items:center;gap:.7rem 1rem;flex-wrap:wrap;margin:1rem 0}
+.records .line{justify-content:space-between}
+.records .examples{font-size:.9rem}
+.records form label{font-weight:550}
+.records :is(input,select,button){font:.86rem var(--mono);background:#08120b;border:1px solid #395440;border-radius:4px;padding:.62rem;color:var(--bright);max-width:100%}
+.records input{flex:1;min-width:12rem}
+.records .pair select{width:100%;display:block;margin-top:.5rem}
+.records button{cursor:pointer}
+.records form button{background:#aff7be;color:#08100d}
+.records dl{margin:.3rem 0;display:grid;grid-template-columns:1fr 1.25fr;gap:.18rem .8rem}
+.records :is(dt,dd){margin:0;padding:.32rem 0;border-bottom:1px solid #1d3023;overflow-wrap:anywhere}
+.records dt,.records section .note{color:#a5bcad;font-size:.88rem}
+.records dd,#progress{font:.83rem/1.45 var(--mono)}
+.records :is(#history,#signal,#comparison){padding:.85rem 1rem;border-left:3px solid var(--green);background:#0b1810;color:#cfeddb;line-height:1.55;margin:1rem 0}
+.records pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.79rem/1.6 var(--mono)}
+.records summary{cursor:pointer;color:var(--bright)}
+.records #progress{color:var(--soft)}
+.records #progress.error{color:#ffbf78}
+.records #gateways strong{display:block;color:#d4edda;margin-bottom:.35rem}
+.records #gateways a{font-size:.95rem}
+.records #gateways span{display:block;margin-top:.35rem}
+.records .bar{background:#1e392a;margin:.35rem 0 .8rem;height:.48rem}
+.records .bar>div{height:100%;background:#79dda0}
+@media(max-width:760px){
+  .records :is(.counts,.pair,#gateways){grid-template-columns:minmax(0,1fr);gap:.6rem}
+  .records .ledger-title{flex-wrap:wrap;gap:.9rem}
+  .records form label{flex-basis:100%}
+  .records .counts b{font-size:1.2rem}
+  .records .counts>div{padding:.55rem .8rem}
+  .records .examples{gap:.6rem .85rem}
+  .records .pair>div{min-width:0}
+}

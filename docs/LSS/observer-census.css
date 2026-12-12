@@ -1,0 +1,38 @@
+#observer-census {margin:.9rem 0;scroll-margin-top:.8rem}
+#observer-census[open] {padding:1rem 1.15rem;background:#0a140e;border:1px solid #34523b;border-radius:5px}
+#observer-census [data-detector] {color:#b6c9bb;font-size:.9rem}
+#observer-census .detector-view {display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;margin:.9rem 0}
+#observer-census .detector-view > * {min-width:0}
+#observer-census .detector-view p:first-child {margin-top:0;color:#a4bcab}
+#observer-census .detector-view p:last-child {margin-bottom:0;border-left:2px solid #67c989;padding-left:.8rem;color:#d8f1e0}
+#observer-census strong {color:#c2f8cf;font-weight:560}
+#observer-census :is(.detector-options,.detector-source,label) {display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;font:.78rem/1.5 var(--mono)}
+#observer-census label {gap:.4rem;color:#bfd4c4;min-width:0}
+#observer-census .detector-options {flex-direction:column;align-items:start}
+#observer-census .detector-options label:has(select) {width:100%;display:grid;grid-template-columns:7.3rem minmax(0,1fr)}
+#observer-census :is(select,button) {color:var(--bright);background:#0b160f;border:1px solid #46634d;border-radius:3px;font:inherit;padding:.4rem .5rem;max-width:100%}
+#observer-census :is(select,button):hover {border-color:#83ba94;background:#182e22}
+#observer-census input[type=checkbox] {accent-color:var(--green);margin:0;width:1rem;height:1rem}
+#observer-census .detector-pair table {white-space:normal;table-layout:fixed}
+#observer-census :is(th,td) {font:.8rem/1.35 var(--mono);padding:.38rem .25rem;text-align:right;overflow-wrap:anywhere}
+#observer-census th:first-child {width:40%;text-align:left;color:#abc3b0}
+#observer-census thead th {color:#d6e7db}
+#observer-census .detector-reading {color:#b6ffcf;background:#122918}
+#observer-census .detector-source {gap:.8rem;margin:1rem 0}
+#observer-census .detector-digest {font:.76rem/1.55 var(--mono);margin-bottom:0}
+@media(max-width:920px) {
+  #observer-census .detector-view {display:flex;flex-direction:column;gap:1rem}
+  #observer-census .detector-options label:has(select) {max-width:28rem}
+}
+@media(max-width:510px) {
+  #observer-census[open] {padding:.8rem}
+  #observer-census .detector-options label:has(select) {grid-template-columns:minmax(0,1fr)}
+  #observer-census :is(th,td) {font-size:.73rem;padding:.34rem .1rem}
+  #observer-census th:first-child {width:35%}
+  #observer-census .detector-source {gap:.65rem}
+}
+#observer-census .detector-breakdown {margin-bottom:.75rem}
+#observer-census .detector-breakdown label {margin-top:.85rem}
+#observer-census .detector-breakdown ol {list-style:none;padding:0;margin:.7rem 0;max-width:60rem}
+#observer-census .detector-breakdown li {display:grid;grid-template-columns:1.7rem auto 6rem;align-items:center;gap:.8rem;font:.8rem/1.75 var(--mono);text-align:right;color:#c5deca}
+#observer-census .detector-breakdown i {height:.64rem;background:linear-gradient(to right,#81dca2 var(--share),#243b2c var(--share))}

@@ -76,6 +76,8 @@ for(const [label,script] of [
   ['player register and the journal replay','verify-player-register'],
   ['weighing player, station counts and guided controls','verify-weighing-player'],
   ['particle table against its ranking data','verify-particle-table'],
+  ['Level 202 two-end detector controls','verify-observer-census'],
+  ['Observer address index, journal and detector panels','verify-observer-records'],
   ['Level 202 nested catalogue and gateway controls','verify-catalogue-overlap'],
   ['Level 202 formation energies, class census and catalogue queries','verify-formation-profiles'],
   ['three charged lines against the relay receipt and return controls','verify-lepton-relay'],
