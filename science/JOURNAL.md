@@ -558,6 +558,24 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="loop-area"></a>
+
+## Can a signal count cells that never send a report?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Levels 2 and 202
+
+On the complete Level 2 sphere, observer 0 received reports from 317 of the 320 cells. The six owners of a circuit compared the electric changes around a loop. Their first 187 readings recovered the area contributed by all 320.
+
+A uniform change across every face leaves all the electric differences unchanged. The size of the missing part depends on how much of the whole surface the loop surrounds. The unit loop returned 159/160. Each cell contributes half a unit, so the whole surface has 160 units. Removing 1½ units far away changed the answer to 158½ even though the first three readings stayed the same.
+
+The open question is whether this area measures the same observer’s physical horizon. For a shell with a quarter of the proposed area, the squared clock ratio should be 3/4. If the horizon were four times as large it would be 15/16. The electric comparison alone would be unchanged.
+
+On the Level 202 wiring, two triangles between the same stations implied clock ratios of 0.232 and 0.706. Both used face 1, which includes observer 0, and face 37. The separate clock hands gave a ratio near one at equal exposure. A second test found two targets with the same launch direction and the same opening at the centre, but arrival angles 43.9° apart. The first electric changes fail as direct sky directions.
+
+These are simulated follow-ups on recorded connections. The missing physical comparison keeps OW-28 open.
+
+[One electric loop](https://github.com/FloatingPragma/observer-patch-holography/blob/866945cf6b9fd14277d7b63bad18955e7b3cb487/model/candidate_laws/reciprocal_seam/openwave/row_28/operational_endpoint/README.md) · [The focusing conditions](https://github.com/FloatingPragma/observer-patch-holography/blob/866945cf6b9fd14277d7b63bad18955e7b3cb487/model/candidate_laws/reciprocal_seam/openwave/row_28/vacuum_identity/README.md) · [Right triangles and clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/866945cf6b9fd14277d7b63bad18955e7b3cb487/model/candidate_laws/reciprocal_seam/openwave/row_28/grazing/README.md) · [Oblique rays](https://github.com/FloatingPragma/observer-patch-holography/blob/866945cf6b9fd14277d7b63bad18955e7b3cb487/model/candidate_laws/reciprocal_seam/openwave/row_28/paired_angles/README.md) · [Three apparent matches](https://github.com/FloatingPragma/observer-patch-holography/blob/866945cf6b9fd14277d7b63bad18955e7b3cb487/model/candidate_laws/reciprocal_seam/openwave/row_28/sky_angles/README.md) · [Two area calibrations](https://github.com/FloatingPragma/observer-patch-holography/blob/866945cf6b9fd14277d7b63bad18955e7b3cb487/model/candidate_laws/reciprocal_seam/openwave/row_28/area_identity/README.md) · [Three clocks and one echo](https://github.com/FloatingPragma/observer-patch-holography/blob/866945cf6b9fd14277d7b63bad18955e7b3cb487/model/candidate_laws/reciprocal_seam/openwave/row_28/source_clocks/README.md)
+
 <a id="horizon-loss"></a>
 
 ## Could two changes in area tell us the size of the whole horizon?
