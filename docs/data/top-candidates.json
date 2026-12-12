@@ -381,6 +381,11 @@
           "href": "particles-leptons.html#family-identification"
         },
         {
+          "label": "Three calibrated cycle labels, reference reversal and free transfer",
+          "href": "particles-leptons.html#lepton-registration",
+          "run": "level202-r7904"
+        },
+        {
           "label": "Two circuits, three click probabilities and an independent work test",
           "href": "particles-leptons.html#lepton-echo",
           "run": "level202-r7904"

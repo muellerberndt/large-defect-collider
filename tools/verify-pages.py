@@ -154,6 +154,35 @@ with sync_playwright() as p:
                 echo.locator("select").select_option(reference)
                 answer = echo.locator("output").inner_text()
                 assert phase in answer and f"1 : {ratio}." in answer, answer
+            registered = page.locator("#registration-reader")
+            registered.wait_for(state="visible")
+            # Joint probabilities are exact predictions. Reconstruct from the shuffled
+            # pilot rows, separately for all three controls and 36 pairs of orders.
+            results = registered.evaluate("""panel => {
+                const [action, left, right] = panel.querySelectorAll('select');
+                const rows = [];
+                for (const a of action.options) for (const x of left.options)
+                    for (const y of right.options) {
+                        action.value = a.value;
+                        left.value = x.value;
+                        right.value = y.value;
+                        action.dispatchEvent(new Event('change'));
+                        rows.push([a.value, x.value, y.value,
+                            [...panel.querySelectorAll('[data-tags] td')].map(e => e.textContent),
+                            panel.querySelector('output').textContent]);
+                    }
+                return rows;
+            }""")
+            assert len(results) == 108
+            for action, x, y, cells, message in results:
+                target = {"delivery": [0, 1, 2], "transposition": [0, 2, 1]}
+                if action == "location_copy":
+                    assert cells == ["33.33%"] * 9
+                else:
+                    assert cells == ["100.00%" if j == k else "0.00%"
+                                     for k in target[action] for j in range(3)]
+                if action == "delivery" and x == y:
+                    assert "90.42%" in message
             panel = page.locator("#charged-work-reader")
             panel.wait_for(state="visible")
             # Independent full-swap work differences in twelfths for the same

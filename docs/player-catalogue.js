@@ -239,6 +239,13 @@ async function inspect(row){
       color.tabIndex=0;spin.tabIndex=0;explanation.append(spin,color,document.createTextNode(' Rest energy or a decay signature could distinguish generations.'));
       body.append(explanation);
     }
+    if (mode === 'footprints' && String(ref) === '79044096602096') {
+      const note = element('p', 'On this footprint the opposite signed transfers orient three positions. On fresh copies observers can ');
+      const label = element('a', 'compare labels at two detectors');
+      label.href = 'particles-leptons.html#lepton-registration';
+      note.append(label, document.createTextNode('. The catalogue itself records no rest masses.'));
+      body.append(note);
+    }
     body.append(fieldList(cells));
     if(profile && detail && u!==null) body.append(peers(profile,detail,u));
     if(mode==='footprints'){
