@@ -936,6 +936,8 @@ Two identical colour markers respond toward each other at all 15 simulated setti
 
 Each observer lets a marker choose between two contacts. The difference in joint interference phase gives the leading contribution to the initial velocity response. The correction from the order of the contacts stays below 0.0014% of this term. Both terms come from the same interaction calculation. The simpler wave estimate misses the full response by a factor of 12.51 at 32 spacings and 640 comparisons.
 
+We then compared two placements of the entire 16-stock group. Fifteen pairs of charge readings reveal the relative phase. At 32 pitches, inverting a neutral source at unchanged isolated electric energy takes the excess of even over odd reports from −0.415 to +0.292. On these two placements the centre position cannot depend on that phase through order 39 in a short simultaneous release. [Whole-group comparison](https://github.com/FloatingPragma/observer-patch-holography/blob/79a2b6ab178165b7a3f165e463e245d454f08ad9/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/translate/NOTE.md)
+
 A separate slow exchange calculation follows two charge rhythms at one receiver. They lose 88.22 and 55.88 cycles per million near a neutral source. Slowing the source can make one rate rise and the other fall. The change in their ratio survives any common change of clock units.
 
 The first control identifies a response of the switch. The second identifies a response of the material. The open questions are how the source mass predicts the motion of a free body at an unfitted strength, and whether the same geometry explains a gravitational time shift and the bearing of light.
