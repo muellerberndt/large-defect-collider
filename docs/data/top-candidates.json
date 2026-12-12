@@ -478,7 +478,7 @@
       "standing": "Commissioned colour and charge candidate",
       "choice": "Natural +2e/3 charge sum and a separately metered colour pair",
       "reason": "At radius 7,904 two adjacent retained singles on footprint 79044077650042 each read +e/3. Their sum is +2e/3. On a separately prepared two-colour source the electric meter read +0.67715 ± 0.02075 at simultaneous 99% coverage, with Casimir 4/3 and the matching colour-centre response.",
-      "discriminator": "Two commissioned Level 1 preparations have less mean field work than every separated placement preserving the same pair charge readings. The measurements still allow cheaper arrangements if those readings change. Distinguishing u, c and t still requires a flavour-sensitive record and physical spin on the same freely formed carrier.",
+      "discriminator": "Two commissioned Level 1 preparations have less mean field work than every separated placement preserving the same pair charge readings. A controller using four local charge readings separates both preparations while lowering mean field work. Some individual moves cost work. Distinguishing u, c and t still requires a flavour-sensitive record and physical spin on the same freely formed carrier.",
       "comparison": "colour-single",
       "receipts": [
         {
