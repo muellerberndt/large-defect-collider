@@ -1022,6 +1022,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="balanced-release"></a>
+
+## Which part of the pull survives a change of paths?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+One release setting responds toward the centre of a standing wave pattern. Switch the order of two paths in the preparation and the response vanishes. Both settings still detect a separate test pull.
+
+Four markers take two steps apiece. The observers keep all nine placements possible until they open the contacts. The same two faces are sampled the same number of times in both preparations. Each position probability, the mean electric work and the recoil agree. The order determines whether two contributions to the acceleration add or cancel.
+
+On the radial preparation the measured tilt of a tagged flash predicts the initial response within 2.8% at 96 and 128 pitches. At 128 pitches the mean delay is 241 trillionths of a paired count. No averaging over launch times is required. Reflect the angular control through the row of optical encounters and the signed pilot signal stays unchanged. The response of the first group reverses. A face just off that row carries the missing information.
+
+On the balanced setting the response to radiation cancels exactly. A separate calculation with an injected inverse-square pull recovers it at five ranges. The unmodified opening gives zero common acceleration on this detector. The standing waves extend to the receivers and the optical effect requires a charged encounter. Attribution to gravity remains open.
+
+[Balanced release](https://github.com/FloatingPragma/observer-patch-holography/blob/2d880dee62f8692707880a15a39afedcb7670469/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/translate/mobile/balanced/NOTE.md) · [Sensitivity check](https://github.com/FloatingPragma/observer-patch-holography/blob/2d880dee62f8692707880a15a39afedcb7670469/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/translate/mobile/balanced/test_four_stock.py) · [Standing waves](https://github.com/FloatingPragma/observer-patch-holography/blob/2d880dee62f8692707880a15a39afedcb7670469/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/standing/NOTE.md) · [Two compact groups](https://github.com/FloatingPragma/observer-patch-holography/blob/2d880dee62f8692707880a15a39afedcb7670469/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/recoil/pair/field/NOTE.md) · [Interior comparison](https://github.com/FloatingPragma/observer-patch-holography/blob/2d880dee62f8692707880a15a39afedcb7670469/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/NOTE.md)
+
 <a id="moving-group"></a>
 
 ## Which way will the group move when the pulse passes?
