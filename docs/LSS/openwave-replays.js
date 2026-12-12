@@ -896,7 +896,7 @@ function row14(kernel,{camera}){
       rows:[['Centre cut, colour at the centre',fixed(outer.enclosed([DONOR])/3,6)+' e'],['Centre cut, −e single at the centre',fixed(inner.enclosed([DONOR])/3,6)+' e']]},
     profileStage(kernel),
     {title:'What the ordering needs',activeOffsets:TRIO,
-      description:'A separate nine-site study in the journal found that resolving each charge can reverse the signed moment. Neutral copies have larger field fluctuations on both release layouts. Their total field work changes order. On both layouts the charge within one link changes sign when all three weak stocks locate the centre instead of the neutral stock. Separating the charged products at high exchange score costs extra field work on both layouts. The rest energies and physical ranges are open.',
+      description:'In separate nine-site checks, resolving each charge can reverse a moment and the centre choice changes the inner sign. Neutral groups have larger field fluctuations on both layouts, but their total work changes order. Separation at high exchange score costs extra field work. A ten-place guide lets observers use the same position meter for recoil and charge. Among 1,208 equally short routes, 33 reverse the inertia ordering and 517 reverse the inner charge. Physical rest energies and ranges remain open.',
       rows:[['Mass ordering','Unmeasured'],['Charge profile of an identified neutron','Unmeasured']]},
   ];
 }
@@ -1176,8 +1176,8 @@ function row23(kernel,{camera}){
       rows:[4,6,8,10].map(r=>['Cut of radius '+r,fixed(screened.enclosed(ball(chart,r))/3,6)+' e'])},
     collarStage(),
     {title:'What a running coupling needs',activeOffsets:[DONOR],
-      description:'Cuts here measure charge. In a separate ring comparison, resolving more spatial patterns reduced the inferred exchange strength. Two rings under a shared drive reproduce the same readings. In another comparison one induced current per arrangement accounts for 154 spatial readings. The peak at the charged frequency in a separate drive depends on the distribution of contact times. The physical coupling is open.',
-      rows:[['Calibrated probes at two scales','Open']]},
+      description:'These cuts measure charge. A shared drive reproduces the earlier ring comparison, and one induced current predicts 154 spatial readings in another setup. In a separate Level 1 study, three pairs give 90%, 65%, 33% and 10% of the squared response of a localized charge across four spatial bands. This local Partial result for OW-23 covers the finite pair’s form factor. Moving the balancing charges changes the complete circuit. The total strength across all outcomes stays constant. A separate driven peak depends on the contact times. Running of the elementary coupling remains open.',
+      rows:[['Elementary coupling across probe scales','Open']]},
   ];
 }
 
@@ -1338,7 +1338,7 @@ function row28(kernel,{camera}){
     baoAcceleration(),
     baoClockScale(),
     {title:'Apply the conditional Level 202 area theorem',activeOffsets:[0],
-      description:'Level 202 has 20 · 4^202 owners. If the full screen at the declared cell area of '+cellArea+' Planck areas is the horizon of the same late observers on the 3+1-dimensional de Sitter branch, the de Sitter relation Λ = 12π/A gives the value below. Two late listeners predict a third link, but different passive endpoints can conceal different horizon areas. Four local histories admit flat and positive vacuum rates. Two field writers lose their 99 percent bit with three possible start times. That identification is the open premise. In a separate small-sphere comparison three pairs exclude a thermal interpretation of their detector at inverse temperatures up to 21 records.',
+      description:'Level 202 has 20 · 4^202 owners. If the full screen at the declared cell area of '+cellArea+' Planck areas is the horizon of the same late observers on the 3+1-dimensional de Sitter branch, the de Sitter relation Λ = 12π/A gives the value below. The horizon identification remains open. Four local histories admit flat and positive vacuum rates. Two field writers lose their 99 percent bit with three possible start times. In a separate Level 202 test, four stationary clocks can confuse receiver acceleration with vacuum expansion. A fifth port rules out using all the first signals as direct stationary light rays. Observer 0 and a neighbour also recovered the same 271 charges through repeated exchanges. What a late observer can keep depends on continued access to those routes.',
       rows:[['Owners at Level 202',sci(cells,2)],['Λ on the horizon identification',sci(lambda,2)+' m⁻²'],['Horizon identification','Open'],['Held test on the vacuum branch','Compare a separately surveyed round area with the clock ratio at that shell. A resolved mismatch falsifies this attachment.']]},
   ];
 }

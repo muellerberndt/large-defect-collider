@@ -1,5 +1,77 @@
 # Collider research journal
 
+## How can a short journal hold so many readings?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Catalogue closure
+
+On the complete 80-owner sphere, owners 0 and 16 seal their catalogues at versions 12 and 13. Both recover all 80 initial loads with their addresses. On the 320-owner sphere, owners 0 and 64 agree on all 317 homes they can reach. Three homes belong to a separate group.
+
+One update can deliver many addresses. Reading one charge at a time has a different limit. Even granting owner 0 an extra charge reading at every version, including home and seal, plus one final appointment, gives just 14 and 27 opportunities on these spheres. Reaching the proposed horizon information density by that route takes at least 31 and 120 queries respectively for the observed inventories.
+
+At Level 202 a separate calculation assumes independent initial loads and link offers. With high probability a large component’s sealed lists can carry more information than the proposed horizon allowance, even with the load totals known. The measured journal at radius 7,904 is still incomplete. Whether a late observer keeps these lists remains open.
+
+[One charge per query](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/charge_routes/LIFETIME.md) · [Sealed lists and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/sealed_loads/README.md) · [Compare two catalogues](https://ldc.floatingpragma.ai/observer-records.html#sealed-loads) · [Journal](https://ldc.floatingpragma.ai/journal.html#sealed-loads)
+
+## Which group moves less after the same kick?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Level 1
+
+Nine occupied places and one vacancy give the observers a way to measure motion. The guide runs from owner 0 to 51 and avoids owner 37. On this route the neutral group responds a little less than its positive partner. Its inferred inertia on the guide is 1.005156 times the positive value.
+
+Using that same position reading to centre the charge measurement gives +0.016893 e within one link of the neutral group’s centre. The remaining sites balance it. Reversing the path preserves both results.
+
+The position also follows the vacancy. Among 1,208 equally short oriented paths on the 80-owner sphere, 33 reverse the inertia ordering and 517 reverse the sign of the inner charge. OW-14 stays open. A freely moving proton and neutron still need a common rest-mass measurement.
+
+[Kicks and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/packet_recoil/README.md) · [All routes](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/packet_recoil/checks.json) · [Why the path matters](https://ldc.floatingpragma.ai/particles-quarks.html#packet-recoil) · [Journal](https://ldc.floatingpragma.ai/journal.html#packet-recoil)
+
+## Can a finer electric probe make a pair look weaker?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Level 1
+
+Three pairs of observers take part on the 80-owner sphere. In each pair a sharp measurement finds one negative charge at either end with equal probability. Compare voltage patterns that vary more and more quickly between neighbours. The pair’s calibrated squared response falls through 0.900, 0.649, 0.330 and 0.101 of the localized reference across four bands.
+
+A random choice of one end predicts the same average field and distant readings. To distinguish it, the pair reverses its preparation after eleven records and two other pairs’ signals. Its calculated chance of restoring the starting mark ranges from 82.4% to 98.3% after averaging the exterior alternatives. Keeping a private record of the charged end gives 50%.
+
+The measured spread over one link predicts the reduction. Our local Partial assessment for OW-23 covers this finite composite form factor alone. Filing remains on hold. Counting every outcome gives constant total strength. No running of the elementary coupling or universal onset has been established.
+
+[Pairs and electric profiles](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/spatial_pair/README.md) · [Detector controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/spatial_pair/elastic.json) · [Keep the balancing charges](https://ldc.floatingpragma.ai/journal.html#balanced-power) · [Journal](https://ldc.floatingpragma.ai/journal.html#spatial-pair)
+
+## What changes when the balancing charges move?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Level 1
+
+Keep all three balancing charges in each measurement on the same 80-owner sphere. Across the four bands the pooled squared response falls from 0.933 to 0.310 on one placement and from 0.939 to 0.288 on another. The reference in each case is a localized charge with those same balancing charges.
+
+Changing where a voltmeter reads zero leaves each complete circuit’s work unchanged. Moving the charges changes the circuit. At the pair 25 and 66 the last band even turns upward on both placements. One cannot use the pooled curve to assign every pair a single threshold.
+
+One difference survives both placements. The mean of the two squared readings exceeds the square of their mean by one quarter of the squared voltage difference across the pair, in the chosen charge units. This separates the effect of the pair’s size from the choice of return.
+
+[Calibrated comparisons](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/balanced_power/check.json) · [Balanced detector](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/balanced_power/README.md) · [A guide to charge measurements](https://ldc.floatingpragma.ai/particles-leptons.html#spatial-pair) · [Journal](https://ldc.floatingpragma.ai/journal.html#balanced-power)
+
+## Can four clocks distinguish cosmic acceleration from a push?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 202
+
+On three connected faces shared by the two Level 202 cuts, observer 0 times an electric mark and its reply. Two neighbours each give a two-record round trip. Between the neighbours it takes four. A fourth station extends the line. Separate exchange clocks measure the time added when a reply is held.
+
+In a control, a freely falling observer in an expanding vacuum and an accelerated observer in flat space report exactly the same four clock ratios and distances. An independent measure of the receiver’s own acceleration would distinguish these explanations.
+
+A fifth port with its own pair of owners tests a further direction. Direct stationary rays would place two receivers at the same point, yet their round trip takes two records. Even one percent errors in the tested ranges and ratios cannot reconcile these readings. This rules out that use of the first signals as light rays. OW-28 stays open.
+
+[Clocks and uncertainty](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/lapse_line/README.md) · [Signed returns](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/lapse_line/readings.json) · [Follow the fifth station](https://ldc.floatingpragma.ai/particles-bosons.html#lapse-line) · [Journal](https://ldc.floatingpragma.ai/journal.html#lapse-line)
+
+## How much can two neighbours learn through their own links?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 202
+
+On a panel of 378 owners, observer 0 and neighbour 1597151106 each recovered the same ordered list of 271 charges. The replay uses sharp readings shared by the radius-3,000 and radius-7,904 cuts. It adds a sequence of exchanges that takes each charge to the reader and brings it back.
+
+Each reader compares the last link before and after delivery. Waiting until the return trip ends erases the difference. Both readers also recover a shifted list. An unknown shuffle before the first reading can hide the original order.
+
+If writers can rearrange the same charges, 141 successive queries suffice to reach the proposed information density for these 378 owners. A separate whole-sphere bound exceeds the proposed horizon count with high probability under independent draws and continued access to the exchanges. Which records late observers can retain remains open.
+
+[Readout and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/charge_routes/README.md) · [Whole-sphere assumptions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/charge_routes/GEOMETRY.md) · [Compare two readers](https://ldc.floatingpragma.ai/observer-records.html#charge-routes) · [Journal](https://ldc.floatingpragma.ai/journal.html#charge-routes)
+
 ## What can one identify from the receiver record?
 
 12 December 2026. [Detector catalogue](https://ldc.floatingpragma.ai/catalogue.html#pairs) · [Identification guide](electric_catalogue/READINGS.md) · [Measurements and code](https://github.com/FloatingPragma/observer-patch-holography/tree/4f4524aba92fa10bf51147f67c8a8acc1f491cb6/model/candidate_laws/reciprocal_seam/particles/observer_census/)
