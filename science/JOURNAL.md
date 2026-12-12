@@ -1812,6 +1812,30 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="three-swaps"></a>
+
+## Can three swaps charge a capacitor?
+
+13 December 2026 · Reciprocal Seam · Level 202 · OW-28
+
+Yes. Choose a small group of neighbours with exactly three links to the outside. Exchange one label across each link. The group gains one electric unit, the outside loses one, and the field difference stays put. This is a simulated follow-up using the Level 202 catalogue.
+
+**How do they know the work is minimal?** The three links carry equal changes. Concentrating more on one link costs extra because the work depends on the squares of the changes. At faces 77348 and 77458 the direct transfer costs 1/12 in model units and adds no wave. The second example on face 38077 needs one extra preparation outside the group.
+
+**Could a wave fool the neighbours?** Yes. On the first patch, send one transfer the long way. The final charges, the total work and the clock signal of the chosen pair all agree with the direct route. A neighbour on face 77352 breaks the tie. Its first change is −2 on the detour and zero on the direct route.
+
+**What does the clock actually measure?** Send a charge round a loop before or after a free field update. Reversing the tour lets the two owners cancel the initial signal in a phase comparison. This recovers the field step of 1/3. Using the raw phase as elapsed time gives conflicting answers even when each pair uses only its own clock.
+
+**Could work reveal Λ?** On a round vacuum region, the work to separate charges between concentric shells depends on the time light takes to reach each shell. Take four successive intervals of equal light time. Three work readings can predict the fourth even if the common work unit and the starting distance are unknown.
+
+**What did observer 0 find?** Neighbours compared 38 boundaries around observer 0. They added signed changes from separate trials. Count the crossings as a measure of how much charge can be separated for a given voltage. Of 35 tests, only one set of three readings fits positive curvature at a finite starting distance. Its readings of 9, 15 and 23 predict 33.43 next. They found 29.
+
+**Could rounding explain it?** Even if each of the last three readings changes by 3%, those readings fail the equal-time test. A count of contacts does not establish how long light takes. The result rules out this choice of ruler.
+
+**What would settle the scale?** One route compares two stationary clocks with the centre, times a prompt echo and measures charging work on the same shells. Under a bound on how the clock rate varies with radius, one work limit suffices. Replacing the inner clock by a second echo can give a false positive. The physical clock and shell comparison keeps OW-28 open.
+
+[Three swaps](https://github.com/FloatingPragma/observer-patch-holography/blob/c4caea36e0485c5269ad1fdd1ab31fdcc8098ab5/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/cuts/README.md) · [Work readings](https://github.com/FloatingPragma/observer-patch-holography/blob/c4caea36e0485c5269ad1fdd1ab31fdcc8098ab5/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/cuts/record.json) · [Detour check](https://github.com/FloatingPragma/observer-patch-holography/blob/c4caea36e0485c5269ad1fdd1ab31fdcc8098ab5/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/cuts/test_cuts.py) · [Clock phase](https://github.com/FloatingPragma/observer-patch-holography/blob/c4caea36e0485c5269ad1fdd1ab31fdcc8098ab5/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/catalogue/phase/README.md) · [Fourth prediction](https://github.com/FloatingPragma/observer-patch-holography/blob/c4caea36e0485c5269ad1fdd1ab31fdcc8098ab5/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/layers/README.md) · [Boundary records](https://github.com/FloatingPragma/observer-patch-holography/blob/c4caea36e0485c5269ad1fdd1ab31fdcc8098ab5/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/layers/record.json) · [Error bound](https://github.com/FloatingPragma/observer-patch-holography/blob/c4caea36e0485c5269ad1fdd1ab31fdcc8098ab5/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/layers/Layers.lean) · [Two clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c4caea36e0485c5269ad1fdd1ab31fdcc8098ab5/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/clocks/README.md)
+
 <a id="colour-ball"></a>
 
 ## Can a clock and a ruler emerge from colour signs?
