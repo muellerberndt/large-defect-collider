@@ -994,7 +994,33 @@ function modes(data, changed, support, [id]) {
       body.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
     };
 }
-function groups(d, [layout = 'I', tag = 'N', how = 'unsharp']) {
+function selectedSplit(r) {
+  const value = (ratio) => {
+    const [x,y] = ratio.split('/').map(Number);
+    return x / y;
+  };
+  const bound = (ratio) => (Math.ceil(value(ratio)*1e6)/1e6).toFixed(6);
+  return more('Does selecting one split change the answer?',
+    '<p><strong>Separate Level 1 calculation.</strong> Keep the positive group and wait ' + fmt(r.delay) +
+    ' comparisons between the two rounds. Station 79 then stands apart from the other eight on the selected outcome.' +
+    ' A programmed detector can still distinguish the group from independent fragments. Only ' +
+    (100*value(r.given_herald)).toFixed(4) + '% of trials with a start signal give this split, or ' +
+    (100*value(r.including_herald)).toFixed(5) + '% of all preparation attempts.</p>' +
+    table(['Which records count?', 'Joint score'], [
+      ['Only this split', 'above ' + (Math.floor(value(r.score_lower)*1e5)/1e5).toFixed(5)],
+      ['This split across all starts', 'at most ' + bound(r.per_herald_upper)],
+      ['Selected, keep the input label', 'at most ' + bound(r.input_tape_upper)],
+      ['Selected, keep the route', r.route_tape],
+      ['Selected, omit detector corrections', 'at most ' + (r.no_loops_upper_millionths/1e6).toFixed(6)],
+    ]) +
+    '<p>The detector itself uses ' + r.analyzer_exchanges.map(fmt).join(' to ') +
+    ' exchanges on each active branch. The movement budget excludes the controller and detector.' +
+    ' This comparison establishes neither spontaneous breakup nor binding.</p>' +
+    '<p><a href="journal.html#selected-split">Read the controls</a> · <a href="' +
+    r.source + '">Proof and replay ↗</a> · <a download href="' + file('selected-split') +
+    '">Download the Level 1 comparison ↓</a></p>');
+}
+function groups(d, selected, [layout = 'I', tag = 'N', how = 'unsharp']) {
   if (!['I','II'].includes(layout) || !['P','N'].includes(tag)) return noMatch('groups');
   const i = layout === 'II' ? 1 : 0;
   const row = d.layouts[i], record = row[tag], split = record.separation;
@@ -1032,6 +1058,7 @@ function groups(d, [layout = 'I', tag = 'N', how = 'unsharp']) {
         ? 'The exact answer leaves a distinguishing record. Both routes lose enough interference to bring the score to seven or below.'
         : 'The random choice uses the same answer frequencies as the 90% detector. It preserves every comparison but raises mean work.') +
     ' The price excludes control and memory. Neither free binding nor rest mass follows.</p>' +
+    selectedSplit(selected) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +
@@ -1040,7 +1067,7 @@ function groups(d, [layout = 'I', tag = 'N', how = 'unsharp']) {
   for (const key of ['group-layout', 'group-probe', 'group-rule']) on(key, () => {
     const choice = ['group-layout', 'group-probe', 'group-rule'].map((id) => el(id).value);
     route('groups', ...choice);
-    groups(d, choice);
+    groups(d, selected, choice);
     focus(key);
   });
 }
@@ -1705,7 +1732,7 @@ async function show() {
     modes: [modes, 'modes', 'changed', 'supports'],
     pattern: [pattern, 'shapes'],
     motion: [motion, 'motion'],
-    groups: [groups, 'three-groups'],
+    groups: [groups, 'three-groups', 'selected-split'],
     witness: [witness, 'quiet-witness', 'transfer-assumptions'],
   }[key] || [(d, a) => records(d, key, a), 'information'];
   try {

@@ -183,6 +183,13 @@ with sync_playwright() as p:
             assert page.locator('#group-rule').input_value() == 'sharp'
             page.select_option('#group-rule','uninformed')
             assert '8.000' in page.locator('#reading-body .stats').inner_text()
+            page.get_by_text('Does selecting one split change the answer?', exact=True).click()
+            for reading in ('7.01159','0.316405','4.5126%', '108,801'):
+                assert reading in page.locator('#reading-body').inner_text()
+            with page.expect_download() as event:
+                page.get_by_text('Download the Level 1 comparison').click()
+            split = json.loads(event.value.path().read_text())
+            assert split['level'] == 1 and not split['archived'] and split['free_binding'] is None
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             choose_reading('witness')
             assert page.locator('#witness-case option').count() == 489

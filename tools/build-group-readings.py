@@ -1,4 +1,4 @@
-"""Join the observer-facing Level 202 comparisons to their versioned source measurements."""
+"""Join the observer-facing comparisons to their versioned source measurements."""
 
 from pathlib import Path
 from hashlib import sha256
@@ -14,8 +14,8 @@ OW = "model/candidate_laws/reciprocal_seam/openwave/"
 URL = f"https://github.com/FloatingPragma/observer-patch-holography/tree/{PIN}/{OW}"
 
 
-def receipt(name):
-    raw = subprocess.check_output(["git", "show", PIN + ":" + OW + name], cwd=SOURCE)
+def receipt(name, pin=PIN):
+    raw = subprocess.check_output(["git", "show", pin + ":" + OW + name], cwd=SOURCE)
     return json.loads(raw), sha256(raw).hexdigest()
 
 
@@ -49,11 +49,32 @@ if __name__ == "__main__":
         particle_identity=None,
     )
     publish("three-groups", data)
+    # Keep the smaller sphere separate. Preserve the integer normalizer as a
+    # string so that a JSON reader using binary64 cannot round it.
+    pin = "6adcac1ba1f35341502ceaa6ec58dbb17d59900a"
+    study = "row_13/coherent_exit/overlap/common/attainable/"
+    selected, digest = receipt(study + "receipt.json", pin)
+    selected["controller_M"] = str(selected["controller_M"])
+    selected.update(
+        schema="oph.selected-split.v1",
+        source=URL.replace(PIN, pin) + study,
+        receipt_sha256=digest,
+        level=1,
+        seed=2026120113,
+        archived=False,
+        preparation="Positive release, two booked rounds, coherent controller and no path record. Last occupied entry is the exterior probe.",
+        detector="Resolve both quadratures per colour word before summing. Ten further field updates. Detector and controller work excluded.",
+        allowance="1/1000000 above each sharp input after either booking round in field units",
+        herald_probability="1/108",
+        free_binding=None,
+        particle_identity=None,
+    )
+    publish("selected-split", selected)
     witness = "row_09/quiet_witness/"
     joint, digest = receipt(witness + "comparison.json")
     assert joint["manifest_sha256"] == data["manifest_sha256"]
     joint.update(source=URL + witness, receipt_sha256=digest)
     publish("transfer-assumptions", joint)
     print(
-        "Verified two overlapping layouts and the transfer assumptions for 481 contacts."
+        "Checked two overlapping layouts, the separate Level 1 selection and 481 contacts."
     )

@@ -42,6 +42,20 @@ Mean field work falls by 1/60 for the neutral group and 1/12 for the positive gr
 
 [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/row_14/camera_release/README.md)
 
+<a id="selected-split"></a>
+
+## Can a separated group still pass the joint test?
+
+12 December 2026 · Reciprocal Seam · OW-13 and 14 · Level 1
+
+On a small sphere, a programmed detector scores above seven on a selected positive split even though observer 79 is isolated from the other eight.
+
+Two rounds of exchanges are separated by 2,108 comparisons. Keep only this split and the joint score is 7.01159, above the limit for independent fragments. It happens on 4.5126% of trials after a start signal. Count all those trials and its contribution is at most 0.316405.
+
+Keeping a route record gives zero. Without the detector corrections the score is below 6.576. Those corrections help bring the active branch to 108,801–138,843 exchanges after the split. The work limit applies to the two moves. The controller and detector are supplied, and passive binding remains open.
+
+[Calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/6adcac1ba1f35341502ceaa6ec58dbb17d59900a/model/candidate_laws/reciprocal_seam/openwave/row_13/coherent_exit/overlap/common/attainable/README.md) · [Signed comparisons](https://github.com/FloatingPragma/observer-patch-holography/blob/6adcac1ba1f35341502ceaa6ec58dbb17d59900a/model/candidate_laws/reciprocal_seam/openwave/row_13/coherent_exit/overlap/common/attainable/crosscheck.py) · [Catalogue](https://ldc.floatingpragma.ai/catalogue.html#groups)
+
 <a id="overlapping-exits"></a>
 
 ## Can a second round of exchanges free the group cheaply?
@@ -52,7 +66,7 @@ On Level 1, separated groups contribute at most 6.621 points for the neutral pre
 
 Allow the same observer to exchange twice, with any wait in between. At the end of each round, field work can rise at most 0.000001 above the starting value on each input and route. Count every prepared trial, including zero points for failures and groups that stay together.
 
-Keeping only successful splits changes the test. At longer waits the bounds then allow scores above seven. A larger work budget lets the same apparatus split a group with a score above 7.999999.
+The later selected positive split passes seven. The neutral preparation stays at or below seven when all alternatives wait equally long. A larger work budget lets the same apparatus split a group with a score above 7.999999.
 
 [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/row_13/coherent_exit/overlap/README.md)
 

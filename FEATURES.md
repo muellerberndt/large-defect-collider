@@ -1,5 +1,7 @@
 # LDC feature and evidence guide
 
+[Which trials count?](https://ldc.floatingpragma.ai/catalogue.html#groups) Open **Does selecting one split change the answer?** to compare the selected signal, the contribution per start and three controls. The Level 1 download is separate from the two Level 202 layouts. Verify with `python3 -B tools/build-group-readings.py --verify` and `node tools/verify-reading-index.mjs`.
+
 [Catalogue audit](science/electric_catalogue/READINGS.md#checking-a-reading-before-using-it) covers the exact URL, release, preparation and controls. Each comparison verifies the SHA-256 of its data before display. An invalid measurement link shows no result. Download a candidate to inspect its archive readings, replays and separate experiments. Run `python3 -B tools/verify-reading-archive.py` for bounded reads of all three cuts and `python3 -B tools/verify-quiet-meters.py --online` for every quiet reading and margin. The latter also runs in the online test suite.
 
 [Charge return](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons) lets one listening pair distinguish a return from a missed return on separate simulated copies. Open **Can one pair tell if the charge came back?** for the three measurements, the half-charge comparison and [download](docs/LSS/data/observer-readings/charge-return.json). [Replay and browser checks](science/electric_catalogue/READINGS.md#a-return-on-the-first-leg).

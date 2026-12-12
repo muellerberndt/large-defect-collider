@@ -11,6 +11,30 @@ const large = 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac'
 const small = '4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47';
 const close = (a, b) => assert.ok(Math.abs(a - b) < 2e-11, a + ' vs ' + b);
 {
+  const r = json('selected-split');
+  assert.equal(r.level1_manifest_sha256, 'af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3');
+  assert.equal(r.archived, false);
+  assert.equal(r.level, 1);
+  assert.equal(r.free_binding, null);
+  assert.equal(r.programmes.length, r.assignments);
+  assert.equal(r.assignments, 63);
+  assert.equal(r.directed * r.colours_per_assignment, 20736);
+  assert.equal(r.delay, 2108);
+  const weight = r.weights.reduce((total,[,v]) => total + BigInt(v)**2n, 0n);
+  const denominator = 81n * BigInt(r.controller_M);
+  const [n,d] = r.given_herald.split('/').map(BigInt);
+  const [a,b] = r.including_herald.split('/').map(BigInt);
+  const [lo,ld] = r.score_lower.split('/').map(BigInt);
+  const [hi,hd] = r.score_upper.split('/').map(BigInt);
+  const [per,pd] = r.per_herald_upper.split('/').map(BigInt);
+  assert.equal(n * denominator, weight * d);
+  assert.equal(a * d * 108n, n * b);
+  assert.equal(per * d * hd, n * hi * pd);
+  assert(lo > 7n * ld && lo * hd < hi * ld && per * 1000000n < pd * 316405n);
+  assert.equal(r.route_tape, 0);
+  assert(r.no_loops_upper_millionths < 7000000);
+}
+{
   const cases = json('three-groups'), joint = json('transfer-assumptions');
   assert.equal(cases.manifest_sha256, large);
   assert.equal(joint.manifest_sha256, large);
