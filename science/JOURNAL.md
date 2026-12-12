@@ -346,6 +346,18 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="receiver-coverage"></a>
+
+## Would the receivers notice a different wave?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+The receivers set two loops to cancel the predicted signal. They tried 99 settings at comparison 13. Three other wave patterns could escape every test. Three extra settings at comparison 49 caught those patterns. A simulated signal missed by all 99 tests gave 44,218 counts in the extra settings.
+
+The selected source gave zero counts across all 102 settings. Combined with the positive count, that gives at least 91.05% probability of one quantum in the predicted wave on selected trials. This assumes a calibrated vacuum and coherent control. The test covers the 103 connected loops. It cannot show which polarizations the sender can produce.
+
+[Receiver comparisons and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/b6de67377aba4565b83986a5e626bc7bb4963948/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/ACCEPTANCE.md)
+
 <a id="turning-receiver"></a>
 
 ## Could turning the receiver hide the second polarization?
