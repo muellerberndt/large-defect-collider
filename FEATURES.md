@@ -1,5 +1,7 @@
 # LDC feature and evidence guide
 
+[Equal visits and separation costs](science/electric_catalogue/READINGS.md#equal-visits-and-separation-costs) covers the complete four-chart launch, the tested separation route, the closed reaction and two definitions of work. Replay the six receipts with `python3 -B tools/build-free-tests.py --verify`.
+
 [Local persistence and interaction controls](science/electric_catalogue/READINGS.md#local-persistence-and-interaction-controls) links the 26 shared openings, conserving breakup alternatives, closed excursions and third-charge test. Run `python3 -B tools/build-confined-and-mediated.py --verify` and `node tools/verify-reading-index.mjs` to audit the download.
 
 [Moving charge and separation](science/electric_catalogue/READINGS.md#moving-charge-and-separation) describes the ambiguous sender, the conditional separation bound, the exterior return and the clock control. Rebuild the combined download with `python3 -B tools/build-charge-and-separation.py`. Check the pinned inputs with `--verify`, the comparisons with `node tools/verify-reading-index.mjs` and their display with `python3 -B tools/verify-pages.py --offline --only catalogue.html`.

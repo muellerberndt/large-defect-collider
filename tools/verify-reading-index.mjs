@@ -1698,3 +1698,150 @@ function verifyConfinedAndMediated(t) {
   }
   console.log('Verified shared openings, interference, exits, closed paths and controlled mediation. Verified 1,230 raw windows and rejected eight corruptions.');
 }
+function verifyFreeTests(free) {
+  const {visit,barrier,rest,crossing}=free;
+  assert.equal(free.schema,'oph.free-tests.v1');
+  assert.equal(free.archived,false);
+  assert.equal(Object.keys(free.inputs).length,6);
+  for (const [key,input] of Object.entries(free.inputs)) {
+    assert.ok(free[key] && input.url.includes('/tree/'+free.revision+'/'));
+    assert.match(input.sha256,/^[0-9a-f]{64}$/);
+  }
+  assert.equal(free.work.parent_sha256,free.inputs.crossing.sha256);
+  assert.equal(free.work.manifest_sha256,large);
+  close(free.work.work_half,.5313730334031139);
+  close(free.work.late_work_half,.11808289631180313);
+  assert.equal(free.lines.contacts.length,3);
+  assert.equal(free.lines.k.length,26);
+  for(const line of free.lines.contacts)for(const [i,k] of free.lines.k.entries()){
+    const w=Math.sqrt(k*(1-k/36));
+    for(const [bank,expected] of [[line.observed,1/54],[line.control,(1+k/(9+k))/54]]){
+      const v=2*w*bank.two[i]/(3*line.kick_squared[i]*(2-k/18)*bank.one[i]);
+      close(v,expected);
+      close(bank.strength[i],expected);
+    }
+  }
+  assert.equal(visit.manifests[0],barrier.manifest_sha256);
+  assert.equal(rest.manifest_sha256,barrier.manifest_sha256);
+  assert.equal(crossing.manifest_sha256,large);
+  assert.match(visit.source_sha256,/^[0-9a-f]{64}$/);
+  assert.deepEqual(visit.levels.map(x=>[x.contacts,x.launching]),[[105,101],[409,383],[1671,1595],[6789,6526]]);
+  assert.deepEqual([visit.native.contacts,visit.native.launching],[302,290]);
+  for (const k of ['contacts','launching']) assert.equal(visit.all[k],sum(visit.levels.map(x=>x[k])));
+  close(visit.all.mean_success,sum(visit.levels.map(x=>x.contacts*x.mean_success))/visit.all.contacts);
+  close(visit.all.detector_lower,Math.min(...visit.levels.map(x=>x.detector_lower)));
+  close(visit.all.marked_max,Math.max(...visit.levels.map(x=>x.marked_max)));
+  for (const v of [visit.all,visit.native,...visit.levels]) {
+    assert.ok(v.detector_lower>.958 && v.detector_lower<=v.one_min && v.one_max<1);
+    assert.ok(v.min_success>0 && v.min_success<v.mean_success && v.mean_success<v.max_success);
+    assert.ok(v.marked_max>0 && v.marked_max<.0251 && v.no_swap_min<.71);
+    assert.deepEqual(v.frozen.map(t=>t.wait),[0,1,13,150,151,1024]);
+    assert.deepEqual(v.frozen.map(t=>t.over_94),[v.launching,v.launching,0,0,0,0]);
+    close(v.frozen[0].minimum,v.one_min);
+    close(v.frozen[0].maximum,v.one_max);
+    assert.ok(v.frozen[1].minimum>.944 && v.frozen[2].maximum<.819 && v.frozen[5].maximum<.487);
+  }
+
+  assert.equal(barrier.unit,1e9);
+  assert.equal(barrier.common.peak,354747679);
+  assert.equal(barrier.common.schedule.length,15);
+  const sites=Array.from({length:80},(_,i)=>i);
+  for (const k of barrier.common.schedule) {
+    const [i,j]=barrier.links[k];
+    [sites[i],sites[j]]=[sites[j],sites[i]];
+  }
+  assert.deepEqual([sites[33],sites[35],sites[74]],[10,11,36]);
+  for (const [i,row] of [barrier.neutral,barrier.positive].entries()) {
+    const {counts:c,peak_index_relaxed_nominal:p}=row;
+    assert.deepEqual([c.paid_0,c.paid_1,c.paid_4],[27,27,27]);
+    assert.deepEqual([c.matchings,c.bank_split,c.neutral_moves??0],i?[82531,18,3]:[42471,9,0]);
+    assert.equal(p.length,i?9:18);
+    assert.deepEqual([1,2].map(k=>Math.min(...p.map(t=>t[k]))),[i?25573566:12279982,197885102]);
+    assert.ok(p.every(([,a,b])=>a<b && b<barrier.common.peak));
+  }
+
+  assert.deepEqual([rest.floors.connected.supports,rest.floors.one_gap.supports],[19177,46340]);
+  assert.deepEqual(rest.spectrum.by_clearance,[[1,727],[2,82],[4,1]]);
+  assert.equal(rest.spectrum.far.length,1);
+  const far=rest.spectrum.far[0];
+  assert.deepEqual(far.input_indices,[461]);
+  assert.deepEqual(far.colours,[1,4,5,7,11,16]);
+  assert.equal(far.external,38);
+  for (const f of Object.values(rest.floors)) {
+    assert.equal(f.records[0].tests,f.supports*71*252);
+    for (const [i,t] of f.records.entries()) {
+      assert.equal(t.clearance,i+1);
+      assert.equal(new Set([...t.colours,...t.upper,...t.lower]).size,10);
+      assert.ok(t.minimum_hi>t.minimum_lo && t.minimum_hi-t.minimum_lo<=2);
+      if(i) assert.ok(t.minimum_lo>f.records[i-1].minimum_hi);
+    }
+  }
+  for (const launch of rest.launches) {
+    for (const [i,t] of launch.thresholds.entries()) {
+      const low=Math.min(...Object.values(rest.floors).map(x=>x.records[i].minimum_lo));
+      assert.ok([0,1].includes(low-launch.N_mean-t.min_gap));
+      assert.equal(t.min_gap>0,i>=3);
+      if(i===3) assert.ok(t.denied_probability>579500000);
+    }
+  }
+
+  const previous=json('confined-and-mediated');
+  for(const [k,reference] of [['phases','birth'],['series','traces'],['shots','single']])
+    assert.equal(crossing.hashes[k],previous.inputs[reference].sha256);
+  assert.deepEqual([crossing.contacts,crossing.writers,crossing.contexts],[13,14,16]);
+  assert.equal(crossing.comparisons.length,crossing.contexts);
+  const theta=Math.acos(11/18), fraction=s=>{const [x,y]=s.split('/').map(Number);return x/y;};
+  close(crossing.angular_frequency,theta);
+  close(crossing.half_rate,Math.acosh(25/18));
+  close(crossing.half_q,Math.exp(-crossing.half_rate));
+  for (const sample of crossing.schedule) {
+    const q=fraction(sample.q);
+    let partial=0;
+    for (let k=0;k<=16;k++) partial+=(1-q)*q**k*(1-Math.cos((k+.5)*theta)/Math.cos(theta/2));
+    close(sample.finite,partial);
+    close(sample.predicted,7*q/(9-11*q+9*q*q));
+    close(sample.one_late,sample.predicted/q);
+    close(sample.tail,2.12*q**17);
+    assert.ok(Math.abs(partial-sample.predicted)<sample.tail);
+    assert.ok(sample.one_late>.5);
+  }
+  assert.ok(crossing.schedule[1].finite+crossing.schedule[1].tail<.5);
+  assert.ok(crossing.schedule[2].finite-crossing.schedule[2].tail>.5);
+  let count=0;
+  for (const r of crossing.comparisons) {
+    const p=previous.birth.records.find(x=>x.owners.join()===r.to.join());
+    assert.deepEqual(p.faces,r.faces);
+    const i=p.controls.findIndex(x=>x.owners.join()===r.writer.join());
+    assert.ok(i>=0);
+    const shift=2**(p.controls.length-1-i);
+    const base=(r.other??0)*(shift===1?2:1);
+    const A=p.X*(p.X_other[base+shift]-p.X_other[base])/(7*p.N);
+    close(fraction(r.stationary),-A/9);
+    close(fraction(r.price1),-A*7/81);
+    for (const [n,value] of Object.entries(r.angles)) {
+      const phase=([a,b])=>Math.atan2(b,a);
+      const raw=k=>phase(p.contrasts[k][base+shift])-phase(p.contrasts[k][base]);
+      const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
+      close(wrap(value-raw(n)+raw(0)),0);
+      const expected=A*(n-Math.sin(n*theta)/Math.sin(theta))/54;
+      assert.ok(Math.abs(wrap(value-expected))<1e-9);
+      if(+n>0)count++;
+    }
+  }
+  assert.equal(count,crossing.summary.phase_checks);
+  assert.equal(count,128);
+}
+{
+  const load=()=>json('free-tests');
+  verifyFreeTests(load());
+  for (const corrupt of [t=>t.work.work_half=.42,t=>t.lines.contacts[1].observed.two[2]*=2,
+    t=>t.visit.all.mean_success*=10,t=>t.visit.levels[1].frozen[2].over_94++,
+    t=>t.barrier.common.schedule[0]=0,t=>t.barrier.positive.counts.neutral_moves=0,
+    t=>t.rest.floors.connected.records[3].minimum_lo++,t=>t.rest.spectrum.far[0].external++,
+    t=>t.crossing.comparisons[0].angles[9]+=.001,t=>t.crossing.schedule[1].finite+=.001]) {
+    const t=load();
+    corrupt(t);
+    assert.throws(()=>verifyFreeTests(t));
+  }
+  console.log('Verified equal visits, local barriers, whole product prices and 128 phase readings. Rejected ten corruptions.');
+}

@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="equal-visit"></a>
+
+## Can equal visits launch a single quantum?
+
+12 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1 to 4
+
+Two neighbours exchange charges once between equal waits. That cancels the unknown stationary phase. On four simulated spheres 8,605 of 8,974 contacts can launch a radiative quantum. Counting every attempt, including the bridges, the mean launch rate is 0.15117%.
+
+After a successful launch the chance of exactly one quantum in the predicted packet exceeds 95.8% at every free comparison. Freezing the signal leaves the particle count unchanged. By record 13 every frozen packet fails the 94% match. The source and detectors are supplied.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/5d76b0d9a18c75d21cc45643097a5371d4263452/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit/README.md)
+
+<a id="free-barrier"></a>
+
+## Can separation cost nothing at the end but require work on the way?
+
+12 December 2026 · Reciprocal Seam · OW-13 · Simulated Level 1
+
+A group of three can finish apart with the same field energy it started with. On this seven-site patch every order of the exchanges needs more than 0.0122797 units of extra energy along the way, even allowing free waits.
+
+In three assignments of the positive preparation, a different split can separate three triples by exchanging neutral members alone. The measured barrier belongs to a particular route. A general breakup energy remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/5d76b0d9a18c75d21cc45643097a5371d4263452/model/candidate_laws/reciprocal_seam/openwave/row_13/free_barrier/README.md)
+
+<a id="common-rest"></a>
+
+## What does the whole separated product cost?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Simulated Level 1
+
+On the 80-owner sphere, put the compensating charge at least four contacts away. No placement of three connected product triples matches an available energy of the isolated neutral preparation. With two contacts of clearance a control succeeds.
+
+For the connected and one-gap layouts the cheapest product at four contacts costs over 0.02190067 more than the full neutral mean. At three contacts the sign reverses. The whole price includes the companion, leaving the isolated rest masses unresolved.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/5d76b0d9a18c75d21cc45643097a5371d4263452/model/candidate_laws/reciprocal_seam/openwave/row_14/common_rest/README.md)
+
+<a id="free-crossing"></a>
+
+## Can a nearby opening change the price of a crossing?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 202
+
+At 13 shared contacts a nearby opening changes what a second pair pays, with no intervention during the wait. When holders decide at each record whether to wait again, the electric response reaches half at a 42.50% chance of continuing. Including magnetic work moves it to 53.14%.
+
+An independent comparison of one- and two-quantum counts gives the same strength across 26 frequencies on three contacts. The timing, the measured work and the frequency of the signal must be distinguished before inferring a change in coupling.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/5d76b0d9a18c75d21cc45643097a5371d4263452/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing/README.md)
+
 <a id="local-transfer"></a>
 
 ## Can two holders recognize the transfer on their own?

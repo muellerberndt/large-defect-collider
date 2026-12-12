@@ -228,6 +228,14 @@ with sync_playwright() as p:
                 assert '0 thirds' in observed and 'signal changes' in observed
             page.locator('#confined-case').select_option('1')
             assert 'signal stays flat' in page.locator('#single-local').inner_text()
+            page.get_by_text('Can equal visits launch a single quantum?', exact=True).click()
+            for value in ['8,605 of 8,974', '0.15117%', '95.804%']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="free-tests.json"]').count() >= 1
+            for group, contacts, rate in [('native', '290 of 302', '0.14910%'), ('4','6,526 of 6,789','0.15350%')]:
+                page.locator('#equal-level').select_option(group)
+                report = page.locator('#equal-report').inner_text()
+                assert contacts in report and rate in report
             choose_reading('groups')
             page.get_by_text('Can the work meter also power the split?', exact=True).click()
             for value in ['6.975078', '5.021078']:
@@ -267,6 +275,14 @@ with sync_playwright() as p:
             for value in ['0.266693', '24 paths']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
+            page.get_by_text('Can separation cost nothing at the end but require work on the way?', exact=True).click()
+            for value in ['0.354748', '0.0122797']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="free-tests.json"]').count() >= 1
+            page.get_by_text('What does the whole separated product cost?', exact=True).click()
+            for value in ['0.633321', '+0.021901']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="free-tests.json"]').count() >= 1
             page.get_by_text('What if the controller keeps a work record?', exact=True).click()
             assert '7.000006150' in page.locator('#split-result').inner_text()
             page.select_option('#split-record', 'sigma_at_most_02158_upper')
@@ -508,6 +524,10 @@ with sync_playwright() as p:
             for value in ['2.932817', '0.999921']:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
+            page.get_by_text('Can a nearby opening change the price of a crossing?', exact=True).click()
+            for value in ['42.50360%', '128 phase readings', '53.13730%', '1.317e-16']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="free-tests.json"]').count() >= 1
             page.get_by_text('Does the free beat set the response scale?', exact=True).click()
             for value in ['0.0085829', '0.0431979', '256 start positions']:
                 assert value in page.locator('#reading-body').inner_text()

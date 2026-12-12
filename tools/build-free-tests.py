@@ -1,0 +1,138 @@
+"""Equal visits, local barriers, stationary product costs and free crossing prices."""
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+
+PIN = "5d76b0d9a18c75d21cc45643097a5371d4263452"
+ROOT = Path(__file__).resolve().parents[1]
+RER = ROOT.parent / "reverse-engineering-reality"
+BASE = "model/candidate_laws/reciprocal_seam/openwave/"
+OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
+TESTS = {
+    "lines": "row_04/equal_visit/lines.json",
+    "work": "row_23/free_crossing/work.json",
+    "visit": "row_04/equal_visit/result.json",
+    "barrier": "row_13/free_barrier/receipt.json",
+    "rest": "row_14/common_rest/result.json",
+    "crossing": "row_23/free_crossing/result.json",
+}
+
+
+def safe_integer(text):
+    value = int(text)
+    return value if abs(value) < 2**53 else text
+
+
+def check_visits(result, raw):
+    visit = result["visit"]
+    assert sha256(raw).hexdigest() == visit["source_sha256"]
+    trials = json.loads(raw)
+    assert trials["release"] == visit["release"]
+    assert trials["register_sha256"] == result["rest"]["index_sha256"]
+    assert [x["manifest_sha256"] for x in trials["charts"]] == visit["manifests"]
+
+    def check(rows, summary):
+        live = [x for x in rows if x[3]]
+        assert len(rows) == summary["contacts"] and len(live) == summary["launching"]
+        assert (
+            abs(
+                sum(x[3] for x in rows) / len(rows) / trials["unit"]
+                - summary["mean_success"]
+            )
+            < 6e-12
+        )
+        assert (
+            abs(min(x[7] for x in live) / trials["unit"] - summary["detector_lower"])
+            < 6e-12
+        )
+        assert (
+            abs(max(x[10] for x in live) / trials["unit"] - summary["marked_max"])
+            < 6e-12
+        )
+        assert [f["wait"] for f in summary["frozen"]] == trials["waits"]
+
+    all_rows = []
+    for chart, summary in zip(trials["charts"], visit["levels"], strict=True):
+        check(chart["rows"], summary)
+        assert summary["contacts"] - summary["launching"] == chart["bridges"]
+        all_rows.extend(chart["rows"])
+    check(all_rows, visit["all"])
+    check([x for x in all_rows if x[2]], visit["native"])
+
+
+def check_crossing(crossing):
+    previous = json.loads((OUT.parent / "confined-and-mediated.json").read_bytes())
+    assert crossing["manifest_sha256"] == previous["birth"]["manifest_sha256"]
+    for key, source in (("phases", "birth"), ("series", "traces"), ("shots", "single")):
+        assert crossing["hashes"][key] == previous["inputs"][source]["sha256"]
+    assert (
+        crossing["hashes"]["pairs"]
+        == sha256((OUT.parent / "pairs.json").read_bytes()).hexdigest()
+    )
+    expected = sorted(
+        (r["faces"], r["owners"], c["owners"], s)
+        for r in previous["birth"]["records"]
+        for c in r["controls"]
+        for s in ([0, 1] if len(r["controls"]) == 2 else [None])
+    )
+    actual = sorted(
+        (x["faces"], x["to"], x["writer"], x["other"]) for x in crossing["comparisons"]
+    )
+    assert actual == expected
+
+
+def build(local=False):
+    def read(path):
+        if local:
+            return (RER / BASE / path).read_bytes()
+        return subprocess.check_output(
+            ["git", "show", PIN + ":" + BASE + path], cwd=RER
+        )
+
+    result = dict(schema="oph.free-tests.v1", archived=False, revision=PIN, inputs={})
+    for key, path in TESTS.items():
+        raw = read(path)
+        result["inputs"][key] = dict(
+            sha256=sha256(raw).hexdigest(),
+            file=Path(path).name,
+            url=f"https://github.com/FloatingPragma/observer-patch-holography/tree/{PIN}/{BASE}{path.rsplit('/', 1)[0]}",
+        )
+        result[key] = json.loads(raw, parse_int=safe_integer)
+    assert (
+        result["barrier"]["manifest_sha256"]
+        == result["rest"]["manifest_sha256"]
+        == result["visit"]["manifests"][0]
+    )
+    assert (
+        result["visit"]["release"]
+        == result["barrier"]["release"]
+        == result["crossing"]["release"]
+    )
+    check_visits(result, read("row_04/equal_visit/trials.json"))
+    assert result["work"]["parent_sha256"] == result["inputs"]["crossing"]["sha256"]
+    assert result["work"]["manifest_sha256"] == result["crossing"]["manifest_sha256"]
+    assert result["lines"]["manifest_sha256"] == result["visit"]["manifests"][0]
+    check_crossing(result["crossing"])
+    return result
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Enable assertions")
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--verify", action="store_true")
+    p.add_argument(
+        "--local",
+        action="store_true",
+        help="Preview unpinned local inputs before refreshing PIN",
+    )
+    args = p.parse_args()
+    raw = json.dumps(build(args.local), indent=2, ensure_ascii=False) + "\n"
+    if args.verify:
+        if raw != OUT.read_text():
+            raise SystemExit("Follow-up data differ from their source inputs")
+    else:
+        OUT.write_text(raw)

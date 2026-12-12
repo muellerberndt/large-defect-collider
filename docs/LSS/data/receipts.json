@@ -186,6 +186,7 @@
   "observer-readings/electric-count.json": "601b8cfcda10efd0bac486272add405545622e161d998fbd20e4d2f35b20beb4",
   "observer-readings/flat.json": "32ba3c5aa3663f95bad99face1e27822cb0d98e15d1d017fd151c9a626d1d782",
   "observer-readings/footprint-links.json": "c354724a5ed20067e154d991b5177c7294b469d1671de2aa3f98c511d99198ac",
+  "observer-readings/free-tests.json": "a7702694e980272df7cf1cb993723b4eb11797ede3e2a1822853dfaed9cd2fb4",
   "observer-readings/group-controls.json": "384075a702c9157fffad9f5c5522b5da72cf2d685073c91a965d13fc0161711d",
   "observer-readings/identification.json": "4812554ac83dc3a4ede6f918ba03142238686f2bbacf230b255508a62b38f61a",
   "observer-readings/information.json": "99787abcea76c61a9b52232e9caf5b6b675cd9f2d11db83a750800a3c7da419b",
