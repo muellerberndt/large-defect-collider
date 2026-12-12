@@ -12,6 +12,54 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 [Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/66fd074065a2b45fe10cec0bc7b3d96ca7cc475c/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions/README.md)
 
+<a id="private-signal"></a>
+
+## Can a relay replace a pulse when the appointment is public?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+Keep the starting side of a transfer private until 52 and 56 commit their readings. A relay that measures the released radiation and makes a replacement can match every average. Even with the arrival time it adds detectable noise.
+
+The relay must leave at least 0.007371 excess occupation, against an allowance of 0.00000008. A copy of the initial gradient can reveal the choice. The calibrated receiver and a private source remain essential.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/882f190786c6bab45469e634f88e776af4d51f0f/model/candidate_laws/reciprocal_seam/openwave/row_04/private_signal/README.md)
+
+<a id="isolated-groups"></a>
+
+## Can three intact groups separate at the same energy?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+After two ordinary openings, exact field energy and ten loads keep the six colour holders connected on two preparations. No collective move can separate three intact groups there. A third preparation allows a split at exactly the same energy.
+
+A neutral member can leave at zero field cost and destroy a group. A split can also cost less. The nearest difference on the first preparation is about 0.000000000529. Protection under exact isolation alone cannot establish full binding.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/882f190786c6bab45469e634f88e776af4d51f0f/model/candidate_laws/reciprocal_seam/openwave/row_13/isolated_groups/README.md)
+
+<a id="isolated-response"></a>
+
+## Can one pair isolate the part of the price that changes with the nine?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Observers 48 and 44 distinguish six ways to prepare the nine without reading the other opening. Moving a colour from 46 to 69 lowers the extra stationary cost of the neutral pattern by 0.038099 on three backgrounds.
+
+A rule reaching two contacts can mimic all six readings. A separate move from 53 to 73 exposes the difference. The comparison leaves a common price per charge undetermined, so the isolated mass order remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/882f190786c6bab45469e634f88e776af4d51f0f/model/candidate_laws/reciprocal_seam/openwave/row_14/isolated_response/README.md)
+
+<a id="dressed-scale"></a>
+
+## Can a charge move with no change in total field work?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+Combine two ordinary openings. Either transfer alone changes the total field work. Both can occur together for zero field work in about 23% of all trials. Fluctuations in the full work readings predict all 27 rates on a held preparation.
+
+Reversing one opening moves the deepest dip from frequency line 7 to 24. All 26 calibrated strengths are equal. The measured interaction explains the dip without establishing intrinsic running.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/882f190786c6bab45469e634f88e776af4d51f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/dressed_scale/README.md)
+
 <a id="ordinary-signal"></a>
 
 ## Can one pair follow a signal without choosing the launch?

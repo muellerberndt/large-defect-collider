@@ -6,12 +6,17 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "66fd074065a2b45fe10cec0bc7b3d96ca7cc475c"
+PIN = "882f190786c6bab45469e634f88e776af4d51f0f"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "privateSignal": "row_04/private_signal/result.json",
+    "isolatedGroups": "row_13/isolated_groups/result.json",
+    "splitClocks": "row_13/isolated_groups/clocks.json",
+    "isolatedResponse": "row_14/isolated_response/result.json",
+    "dressedScale": "row_23/dressed_scale/result.json",
     "collisions": "row_13/colour_selection/collisions/result.json",
     "ordinarySignal": "row_04/ordinary_signal/result.json",
     "colourSelection": "row_13/colour_selection/result.json",
@@ -350,6 +355,31 @@ def build(local=False):
     assert (
         result["collisions"]["source_sha256"]
         == result["inputs"]["colourSelection"]["sha256"]
+    )
+    for name in (
+        "privateSignal",
+        "isolatedGroups",
+        "splitClocks",
+        "isolatedResponse",
+        "dressedScale",
+    ):
+        for key in ("manifest_sha256", "release", "archive_sha256"):
+            assert result[name][key] == result["ordinarySignal"][key]
+    assert (
+        result["privateSignal"]["prior_sha256"]
+        == result["inputs"]["ordinarySignal"]["sha256"]
+    )
+    assert (
+        result["privateSignal"]["design_sha256"]
+        == sha256(read("row_04/private_signal/DESIGN.md")).hexdigest()
+    )
+    assert (
+        result["isolatedResponse"]["prior_sha256"]
+        == result["inputs"]["ordinaryMass"]["sha256"]
+    )
+    assert (
+        result["dressedScale"]["spectrum_sha256"]
+        == result["inputs"]["spectrum"]["sha256"]
     )
     check_crossing(result["crossing"])
     return result
