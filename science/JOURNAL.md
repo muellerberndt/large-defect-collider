@@ -1046,6 +1046,18 @@ Recording the charge position before the first visit erases the change and prese
 
 [Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
 
+<a id="charge-balance"></a>
+
+### Two visits to one empty neighbour
+
+13 December 2026 · Reciprocal Seam · OW-01 · Level 2
+
+Observers 112 and 113 each hold one stock next to vacant 115. Their archived sharp readings sum to +1 in thirds, while both link changes are zero. On copies, compare idle with two round trips to 115 and chart 38 twice per visitor. The shared pointer gives plus exactly for equal families. Keeping a visit record gives equal odds.
+
+With exact absolute balance of these three seats and no other source, a positive plus probability forces one silent weak label and one whole. At the calibrated colour ratio there is one balanced pair out of 25 for whole transfers and six for thirds, all six giving minus. Whole-sphere balance can mask a local deficit. The source supplies the coupling and the original preparation lacks the required joint reading. In a separate Level 1 comparison the minimum of seven signed changes on 49 bookings needs a physical capacity bound before it can select a rule.
+
+[Trio data](../docs/LSS/data/observer-readings/charge-balance.json) · [Three-owner proof](https://github.com/FloatingPragma/observer-patch-holography/blob/198d8de5ee45a9529f964a157dc59a746934b63e/model/candidate_laws/reciprocal_seam/openwave/row_01/home_balance/README.md) · [Exchange counts](https://github.com/FloatingPragma/observer-patch-holography/blob/198d8de5ee45a9529f964a157dc59a746934b63e/model/candidate_laws/reciprocal_seam/openwave/row_01/shift_counts/README.md)
+
 <a id="charge-voltage"></a>
 
 ## One repair on a preparation with no weak singles

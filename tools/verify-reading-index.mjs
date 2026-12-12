@@ -322,6 +322,29 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const b = json('charge-balance');
+  assert.equal(b.manifest_sha256, '1224d7926950ec05890252f9d3f1fd155bd05520b7ec89dd8f98c8635c094594');
+  assert.deepEqual(b.path.pointer.word, [2,2,6,2,2,6]);
+  assert.equal(b.connected.length, 5);
+  const r = b.path.home_records;
+  assert.deepEqual([112,113,115].map(i => r[i].sharp0[5]), [1,0,0]);
+  assert.deepEqual([112,113,115].map(i => r[i].sharp0.slice(0,3).filter(x => x !== -128)), [[0],[0],[0,0]]);
+  for (const [key, hist] of Object.entries(b.path.balanced_pairs_of_25)) {
+    const [n, d = 1] = key.split('/').map(Number);
+    const q = [d,d,d,-3*n,3*(n-d)], name = 'CCCUL', actual = {};
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {
+      const label = name[i] + name[j];
+      if (q[i] + q[j] === 0) actual[label] = (actual[label] || 0) + 1;
+      for (const [k, record] of Object.entries(b.path.pointer.by_repetitions)) {
+        const plus = Number(k !== '1' || (i < 3) === (j < 3));
+        assert.equal(record.plus[i][j], plus);
+        assert.equal(record.minus[i][j], 1 - plus);
+      }
+    }
+    assert.deepEqual(actual, hist);
+  }
+}
+{
   const v = json('charge-voltage');
   assert.equal(v.manifest_sha256, 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac');
   assert.equal(v.offset, 1360240000);

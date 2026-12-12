@@ -2746,6 +2746,16 @@ function chargedRoute(data, checks, key) {
       '<p>Immediate return hides every split. Add the results of two consecutive waits, then divide by the same sum for the intact delivery. On this geometry the answer recovers the share for any positive number of updates in exact arithmetic. Small signals can fall below a real meter’s resolution.</p>' +
       '<p><a href="journal.html#charge-wait">Why the reference works</a> · <a download href="' +
         file('charge-wait') + '">Download the wait comparison ↓</a></p>') +
+    more('Can a family match tell a whole from thirds?',
+      '<p>On Level 2 the two occupied seats at 112 and 113 have just one enrolled neighbour, vacant 115. In a simulated test each visits 115 for two turns and comes back. One shared pointer gives plus if their families match. First require their charges to add to zero without any other source.</p>' +
+      table(['Weak shares', 'Balanced pairs out of 25', 'Balanced pairs giving plus'], [
+        ['Zero and whole', '1', '1'],
+        ['⅓ and ⅔', '6', '0'],
+        ['½ and ½', '0', '0'],
+      ]) +
+      '<p>The actual shot had two quiet links and a starting total of a third. It lacks this balance and the visits. Without checking the total, 13 pairs give plus for every split.</p>' +
+      '<p><a href="journal.html#charge-balance">What would make this decisive?</a> · <a download href="' +
+        file('charge-balance') + '">Download the 25 comparisons ↓</a></p>') +
     more('Which reading separates halves from wholes on Level 202?',
       '<p>Prepare only doubles, colour singles and vacancies. Seven local arrangements leave one ordinary repair available. On fresh copies, observers 1360241243 and 1360241240 compare their contact one field count later. The first average hides the split. The second squares each change before averaging and removes the background contribution.</p>' +
       table(['Product shares', 'Mean change', 'Mean square'], [
