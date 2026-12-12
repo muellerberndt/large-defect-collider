@@ -1310,6 +1310,34 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="fifth-bearing"></a>
+
+## Where should the fifth flash appear?
+
+12 December 2026 · Reciprocal Seam · Level 202 · OW-28
+
+Picture a pulse of light passing a row of markers. Each sends you a flash as the pulse goes by. You keep a clock and a compass that holds its direction as you fall freely. The directions of four flashes and the time gaps between them can tell you the vacuum curvature. The fifth flash checks your answer.
+
+**Why can one person do this?** In a region of constant vacuum curvature, the direction to the passing pulse turns in a particular way on your clock. Compare four gaps between dots on your sky. In the right ratio, the distance to the track and the place where the pulse started cancel. The time you measure sets the scale.
+
+**What did observer 0’s group see?** On the Level 202 wiring, the group assigned a direction to each first electric change. Suppose each local report takes the same proper time. Four readings then predict −59.945° for the fifth. The group gets −74.008°. The apparent positive rate from the first four fails this check.
+
+**Could uneven clock ticks explain it?** Try a different last marker on a matched copy. Its signal points exactly where the third one did, four reports later. A light pulse passing to one side of a freely falling observer cannot return to the same direction. Changing the tick lengths cannot repair the order of the sightings.
+
+**Can we check the events without a compass?** Yes. In a separate test a single signal triggers four replies. Two groups each receive all four together. In the proposed geometry, if another listener gets three of those replies together, the fourth must join them. The reason is that the first two groups constrain the four relay events to one circle. Three points fix its plane.
+
+**Did the replies arrive together?** Loop 15 gets three signals at its fifth report after launch. The fourth arrives at its second. Two reports suffice to identify all 81 possible messages. This rules out treating all those first changes as direct light in the proposed geometry.
+
+**Can a clock replace the distance survey?** Yes, if the observer who sends and receives the four signals coasts freely, turns once and coasts again. The angles and frequency changes tell us how to correct for the motion. One elapsed time then gives the scale.
+
+**Can the receivers read frequency changes?** A calibrated filter recovers three successive points on a changing wave on all eight paths. All eight miss the fourth point. To turn a phase change into a physical frequency, the receivers also need a calibrated clock.
+
+**Can quiet neighbours set that clock?** Two ways of nudging the same pair give clock conversions that differ by over 1.51%. Extending the nudges outside the pair in a specific way makes the conversions agree. The pair’s own initial readings cannot tell whether that preparation was used.
+
+**What would settle the value of Λ?** At the chosen Level 202 calibration, the formula gives Λ = 1.0708228 × 10⁻⁵² m⁻² if the full area is the physical vacuum horizon of these observers. Establishing that identification would suffice on the stated vacuum branch. A qualified passing pulse could check it independently.
+
+[Passing pulse](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/passing/README.md) · [Direction proof](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/passing/Track.lean) · [Five readings](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/passing/record.json) · [Second ending](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/passing/read.py) · [Event proof](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/incidence/README.md) · [Loop 15](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/incidence/record.json) · [Carried clock](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/ruler/README.md) · [Phase comparison](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/bands/README.md) · [Local pulses](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/local_equilibrium/README.md) · [Area premise](https://github.com/FloatingPragma/observer-patch-holography/blob/41b804b66a06463f8bc677a22639e6d793c57fab/model/candidate_laws/reciprocal_seam/openwave/row_28/static_cap/README.md)
+
 <a id="two-listeners"></a>
 
 ## Can two listeners agree on the same four flashes?
