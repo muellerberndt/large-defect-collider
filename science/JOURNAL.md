@@ -1142,6 +1142,16 @@ Recording the charge position before the first visit erases the change and prese
 
 [Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
 
+<a id="ow01-unread"></a>
+
+### Which contact remembers the order?
+
+13 December 2026 · Reciprocal Seam · OW-01 · Level 202
+
+Among corrected idle original pairs, 107 of 222 equal-axis X and Y pairs gave matching signs. Equal halves alone predict none. Add a reversible unread mark to every operated contact on a fresh copy. One bit recovers all released material probabilities. On the held reference an additional comparison of opposite flips separates these controls, but a three-valued mark recovers the complete output. Direct electric readings distinguish both. Neither mark is in the specification.
+
+[Counts and controls](../docs/LSS/data/observer-readings/ow01-unread.json) · [Exact partitions](https://github.com/FloatingPragma/observer-patch-holography/blob/19412c5bb031d4a0a0895113deed031edb964665/model/candidate_laws/reciprocal_seam/openwave/row_01/catalogue_pairs/TAG.md) · [Calibration history](https://github.com/FloatingPragma/observer-patch-holography/blob/19412c5bb031d4a0a0895113deed031edb964665/model/candidate_laws/reciprocal_seam/openwave/row_01/catalogue_pairs/ORIGIN.md)
+
 <a id="charge-crossing-work"></a>
 
 ### Three prices for the same crossing

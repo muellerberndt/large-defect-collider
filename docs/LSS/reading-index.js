@@ -2819,6 +2819,14 @@ function chargedRoute(data, checks, key) {
       '<p>Immediate return hides every split. Add the results of two consecutive waits, then divide by the same sum for the intact delivery. On this geometry the answer recovers the share for any positive number of updates in exact arithmetic. Small signals can fall below a real meter’s resolution.</p>' +
       '<p><a href="journal.html#charge-wait">Why the reference works</a> · <a download href="' +
         file('charge-wait') + '">Download the wait comparison ↓</a></p>') +
+    more('What if the contact remembers which product moved?',
+      '<p>One owner sends a product to a neighbour and gets it back. The other keeps the partner. Both compare signs on the same axis after the turn is undone. In the Level 202 idle sample they sometimes agree on X and Y.</p>' +
+      table(['Axis', 'Matching signs', 'Opposite signs'], [
+        ['X', '42', '56'], ['Y', '65', '59'], ['Z', '0', '119'],
+      ]) +
+      '<p>Half charges alone would give opposite signs every time. Try a different control. Let each contact keep an unread yes or no mark when a particular label crosses. The halves now give exactly the same material probabilities as the whole charge on every released setting. The electric measurements distinguish them.</p>' +
+      '<p><a href="journal.html#ow01-unread">A stronger comparison</a> · <a download href="' +
+        file('ow01-unread') + '">Download the counts and controls ↓</a></p>') +
     more('What does the same crossing cost three times?',
       '<p>At 726 and 1049, send a double across into a vacancy. The neighbours supply both visitors. Measure the work on that crossing and undo the visit. Repeat with the intact parent across the link, then after the ordinary repair. These visits are simulated additions to the Level 3 record.</p>' +
       table(['Shares under test', 'Price for order 4, 5', 'Price for order 5, 4'], [

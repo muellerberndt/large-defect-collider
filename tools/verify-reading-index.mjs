@@ -322,6 +322,24 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const r = json('ow01-unread');
+  assert.equal(r.manifest, small);
+  assert.deepEqual(r.idle_total_opposite, {X:[98,56],Y:[124,59],Z:[119,119]});
+  const {whole,quarter,half,half_tagged: tagged} = r.cases;
+  assert.deepEqual(whole, quarter);
+  assert.deepEqual(whole, r.half_trit);
+  assert.deepEqual(tagged[0], whole[0]);
+  assert.deepEqual(tagged[2], whole[2]);
+  assert.notDeepEqual(tagged[1], whole[1]);
+  assert.deepEqual(whole[2].map(p => new Set(p).size), [2,2,4,4]);
+  assert.deepEqual(half[2].map(p => new Set(p).size), [1,1,1,1]);
+  const p = r.probabilities_per_orientation;
+  assert.equal(p.held.count, 120*157*24*2);
+  for (const q of [p.same,p.different]) assert.equal(q.count, 120*157*9*2);
+  assert.equal(p.held.half_changed+p.same.half_changed+p.different.half_changed, 575668);
+  assert.deepEqual(r.controls.matches, ['0000011','0000101','0111011','0111101']);
+}
+{
   const { level3: b, level202: w } = json('charge-probe');
   const value = s => {
     const [n, d = 1] = s.split('/').map(Number);
