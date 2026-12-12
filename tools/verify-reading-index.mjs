@@ -733,7 +733,7 @@ function verifyRemoteReadings(r, prior, camera) {
   assert.equal(r.release, prior.release);
   assert.match(r.revision, /^[a-f0-9]{40}$/);
   const folders = {
-    '04': ['charge_release','electric.json','verdict.json'],
+    '04': ['charge_release','coverage/bounds.json','coverage/prediction.json','electric.json','verdict.json'],
     '13': ['silent_exit','receipt.json'],
     '14': ['common_reference','floor/fixed/fixed.json','floor/floors.json','record.json'],
     '23': ['free_scale','comparison.json','records.json'],
@@ -803,6 +803,7 @@ function verifyRemoteReadings(r, prior, camera) {
     assert.ok(t.matched > .99 && t.matched <= m.banks.compensated.one);
   }
   assert.ok(m.packets[4].fixed < .021 && m.packets[4].reverse < .037);
+  verifyCoverage(m, r.release, q);
 
   const {neutral,positive} = g.population;
   for (const x of [neutral,positive]) {
@@ -945,6 +946,76 @@ function verifyRemoteReadings(r, prior, camera) {
     }
   }
 }
+// Lower bounds concern only the compensated ensemble and the two selected
+// modes. The collector forecast is a separate calculation for each launch.
+function verifyCoverage(m, release, q) {
+  const {bounds:b,prediction:p} = m.coverage;
+  const bank = m.banks.compensated, matrix = b.matrix;
+  for (const data of [b,p]) {
+    assert.equal(data.release,release);
+    assert.equal(data.manifest_sha256,m.manifest_sha256);
+    assert.equal(data.level,m.level);
+    assert.equal(data.electric_sha256 ?? data.source_sha256,m.inputs['electric.json']);
+    assert.deepEqual(data.owners ?? data.listener,m.receiver.owners);
+  }
+  assert.equal(b.witness_lower,bank.lower);
+  assert.equal(b.trace_upper,bank.trace_upper);
+  assert.equal(b.weights_floor.length,26);
+  assert.ok(b.weights_floor.every(v=>Number.isSafeInteger(v) && v>0));
+  const missing = b.unit-sum(b.weights_floor);
+  assert.ok(missing>=0 && missing<=26 && q(b.allowed_intensity_error)===1e-7);
+  const A = matrix.a_bounds.map(q), B = matrix.b_bounds.map(q);
+  const [f,g] = p.gram_eigenvalues, tol = q(b.allowed_intensity_error);
+  assert.deepEqual([A,B], [[.08568,.08569],[.06430,.06431]]);
+  assert.ok(A[0]+tol<g && g<A[1]-tol && B[0]+tol<f && f<B[1]-tol);
+  assert.equal(p.cap,A[1]);
+  assert.equal(matrix.minor_scale,1e15);
+  assert.deepEqual(matrix.minors_floor,[46257994202601,1132672025019,453052,61]);
+  const gamma = q(matrix.gamma), beta = q(matrix.beta), cap = q(b.single_cap);
+  const alpha = 1-gamma, tau = .572, eta = q(b.multi_cap);
+  assert.deepEqual([gamma,beta,cap],[.0928,.0604,.02866]);
+  assert.ok(A[1]/(A[1]+B[0])<tau);
+  close(eta,alpha*(1+tau)-1);
+  const corners = [];
+  for (const a of A) for (const h of B) {
+    assert.ok((cap+alpha*tau*a)*(cap+alpha*tau*h)>alpha**2*a*h);
+    corners.push([beta**2+beta*gamma*(a+h)+(2*gamma-1)*a*h,
+      beta*(1+gamma)+2*gamma*a+(2*gamma-1)*h, beta*(1+gamma)+2*gamma*h+(2*gamma-1)*a]);
+  }
+  for (const i of [0,1,2]) {
+    const v = q(matrix.coefficients_min[i]);
+    assert.ok(v>0);
+    close(v, Math.min(...corners.map(row=>row[i])));
+  }
+  const W = .013654, L = .019096, net = W-eta*L;
+  assert.ok(W<bank.lower && L>=bank.trace_upper && net>0 && W/L<2*alpha-1);
+  const floor = x => Math.floor(x*1e4)/1e4;
+  assert.equal(b.nonempty_floor,floor(W/beta));
+  assert.equal(b.one_in_pair_floor,floor(net/cap));
+  assert.equal(b.filter_success_floor,floor(net/((2*alpha-1-eta)*A[1])));
+  assert.equal(b.bell_overlap_floor,floor((1+W/L)/(2*alpha)));
+  assert.equal(q(p.one_moved),m.selection);
+  assert.deepEqual(Object.keys(p.results).sort(),['compensated','marked','uncompensated']);
+  for (const [name,t] of Object.entries(p.results)) {
+    const old = m.banks[name==='uncompensated' ? 'raw' : name];
+    const x = t.given_release, bell = t.bell_given_filter_success;
+    close(t.blank_given_one_moved,old.blank);
+    close(t.release_per_triple,t.blank_given_one_moved*m.selection);
+    close(t.release_per_triple,old.total);
+    assert.ok(0<x.filter_success && x.filter_success<=x.one && x.one<=x.nonempty && x.nonempty<=1);
+    close(x.filter_success*p.cap,t.s1);
+    close(2*t.s1*bell,t.t1);
+    close(x.filter_success*bell,x.filter_and_bell);
+    for (const k of ['nonempty','one','filter_success','filter_and_bell'])
+      close(x[k]*t.release_per_triple,t.per_prepared_triple[k]);
+    assert.ok(bell>0 && bell<=1);
+    assert.equal(bell<.5,name==='marked');
+    if (name==='compensated') {
+      assert.ok(x.nonempty>=b.nonempty_floor && x.one>=b.one_in_pair_floor);
+      assert.ok(x.filter_success>=b.filter_success_floor && bell>=b.bell_overlap_floor);
+    }
+  }
+}
 {
   const r = json('remote-readings'), prior = json('release-comparisons'), camera = json('three-groups');
   verifyRemoteReadings(r, prior, camera);
@@ -952,6 +1023,8 @@ function verifyRemoteReadings(r, prior, camera) {
   for (const mutate of [
     rows=>{ rows['04'].banks.compensated.lower += .0001; },
     rows=>{ rows['04'].banks.raw.total = rows['04'].banks.raw.blank; },
+    rows=>{ rows['04'].coverage.bounds.one_in_pair_floor += .0001; },
+    rows=>{ rows['04'].coverage.prediction.results.marked.bell_given_filter_success = .95; },
     rows=>{ rows['13'].routes[0].travel[0].pop(); },
     rows=>{ rows['14'].layouts[0].probes[0].gradient_N_minus_P[1] *= -1; },
     rows=>{ rows['14'].floors.layouts[1].gap_three[5] *= -1; },

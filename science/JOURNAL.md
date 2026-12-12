@@ -10,9 +10,9 @@ Observers 52 and 56 can rule out a device that simply measures the input and sen
 
 On simulated Level 1 copies, three pairs prepare a shared signal. In about 0.073% of the phase-corrected trials, the preparation succeeds and all six source positions return to their opening arrangement. The sender then stops. The two observers compare their electric readings with a separate reference, using fresh copies at 1,353 different waits.
 
-Under the stated calibration, a replacement scores at most zero. The calculated score exceeds 0.01365 even after the error allowance. Recording which pair moved removes the advantage. The test detects a travelling field signal and leaves the motion of the original charge open.
+Under the stated calibration, a replacement scores at most zero. The calculated score exceeds 0.01365 even after the error allowance. Recording which pair moved removes the advantage. The test detects a travelling field signal and leaves the motion of the original charge open. With separate calibration of the 26 lines, the same readings require exactly one quantum in two selected modes on more than 19.24% of successful releases. Other modes may carry radiation. A proposed collector would filter those two modes without recording which one carried the signal. The source calculation predicts about 161 successes per million prepared triples.
 
-[Compare the pair readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-leptons.html#charge-release)
+[Compare the pair readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/117f6194d65af841bb678438ca15a5a48f64b7b4/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-leptons.html#charge-release)
 
 <a id="silent-exit"></a>
 

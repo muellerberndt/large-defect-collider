@@ -11,7 +11,7 @@ from cmath import phase
 from collections import Counter
 from fractions import Fraction as Q
 from hashlib import sha256
-from itertools import combinations, pairwise
+from itertools import combinations, pairwise, permutations, product
 import json
 from math import cos, exp, hypot, sin
 from pathlib import Path
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "docs/LSS/data/observer-readings/remote-readings.json"
 OW = "model/candidate_laws/reciprocal_seam/openwave/"
 REPO = "https://github.com/FloatingPragma/observer-patch-holography"
-PIN = "e86c622eba5172b02624c96d55f28a2ee1c6a2b7"
+PIN = "117f6194d65af841bb678438ca15a5a48f64b7b4"
 RELEASE = "20261203-electric-seams-v1"
 LEVEL = {
     1: "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
@@ -103,6 +103,141 @@ def receiver(d, v):
             "filter_caps",
         ),
     )
+
+
+def aperture(d, b, p):
+    """Rebuild the two-mode Gram and all four Schur minors in rational arithmetic."""
+    matrix = b["matrix"]
+    levels = b["weights_floor"]
+    unit = b["unit"]
+    assert unit == 10**12 and len(levels) == 26 and min(levels) > 0
+    assert sum(levels) <= unit <= sum(levels) + 26
+    err = Q(b["allowed_intensity_error"])
+    assert err == Q(1, 10**7)
+    gamma = Q(matrix["gamma"])
+    shift = gamma / (1 + 2 * gamma)
+
+    # Rational complex entries represented as (real, imaginary).
+    def mul(z, w):
+        x, y = z
+        u, v = w
+        return x * u - y * v, x * v + y * u
+
+    def conj(z):
+        return z[0], -z[1]
+
+    slack = [
+        [[Q(i == j) - shift * (i in (0, 3) and j in (0, 3)), 0] for j in range(4)]
+        for i in range(4)
+    ]
+    x = y = r = s = 0
+    for weight, col in zip(levels, zip(*d["prediction"], strict=True), strict=True):
+        z = [(Q(a, d["unit"]), Q(b, d["unit"])) for a, b in col]
+        R = [[mul(v, conj(w)) for w in z] for v in z]
+        x += weight * R[0][0][0] / unit
+        y += weight * R[1][1][0] / unit
+        r += weight * R[0][1][0] / unit
+        s += weight * R[0][1][1] / unit
+        denom = 1 + R[0][0][0] + R[1][1][0]
+        # Subtract (I - R/(1+tr R)) tensor conjugate(R).
+        for i, j, k, lane in product(range(2), repeat=4):
+            a1, a2 = R[i][j]
+            term = mul(((i == j) - a1 / denom, -a2 / denom), conj(R[k][lane]))
+            for f, value in enumerate(term):
+                slack[2 * i + k][2 * j + lane][f] -= value
+    # Independent Leibniz determinant expansion includes every rounded phase.
+    assert matrix["minor_scale"] == 10**15 and len(matrix["minors_floor"]) == 4
+    for n, minor in enumerate(matrix["minors_floor"], 1):
+        re = im = 0
+        for order in permutations(range(n)):
+            t = ((-1) ** sum(i > j for i, j in combinations(order, 2)), 0)
+            for i, j in enumerate(order):
+                t = mul(t, slack[i][j])
+            re += t[0]
+            im += t[1]
+        assert im == 0 and re * matrix["minor_scale"] // 1 == minor > 0
+
+    def determinant(t):
+        return (x - t) * (y - t) - r * r - s * s
+
+    for key, value in zip(("b_bounds", "a_bounds"), p["gram_eigenvalues"], strict=True):
+        lo, hi = map(Q, matrix[key])
+        assert determinant(lo + err) * determinant(hi - err) < 0 and lo < value < hi
+    lo, hi = p["gram_eigenvalues"]
+    assert abs(x + y - lo - hi) < 4e-12 and abs(x * y - r * r - s * s - lo * hi) < 1e-12
+
+
+def coverage(src, banks):
+    d = src["electric.json"]
+    b, p = src["coverage/bounds.json"], src["coverage/prediction.json"]
+    for k in ("level", "release", "manifest_sha256"):
+        assert b[k] == p[k] == d[k]
+    assert b["owners"] == p["listener"] == d["inputs"]["listener"]
+    assert p["one_moved"] == d["source_filter"]
+    assert b["condition"] and b["witness_lower"] == banks["compensated"]["lower"]
+    assert b["trace_upper"] == banks["compensated"]["trace_upper"]
+    aperture(d, b, p)
+    m = b["matrix"]
+    gamma, beta = Q(m["gamma"]), Q(m["beta"])
+    alpha = 1 - gamma
+    a, f = [list(map(Q, m[k])) for k in ("a_bounds", "b_bounds")]
+    tau = Q(572, 1000)
+    eta = Q(b["multi_cap"])
+    cap = Q(b["single_cap"])
+    assert float(a[1]) == p["cap"] and a[1] / (a[1] + f[0]) < tau
+    assert eta == alpha * (1 + tau) - 1 and cap == Q(2866, 100000)
+    # All coefficients are separately affine over both calibration boxes.
+    corners = []
+    for g, h in product(a, f):
+        assert (cap + alpha * tau * g) * (cap + alpha * tau * h) > alpha**2 * g * h
+        corners.append(
+            (
+                beta**2 + beta * gamma * (g + h) + (2 * gamma - 1) * g * h,
+                beta * (1 + gamma) + 2 * gamma * g + (2 * gamma - 1) * h,
+                beta * (1 + gamma) + 2 * gamma * h + (2 * gamma - 1) * g,
+            )
+        )
+    minima = list(map(min, zip(*corners)))
+    assert min(minima) > 0 and minima == list(map(Q, m["coefficients_min"]))
+    W, L = Q(13654, 10**6), Q(19096, 10**6)
+    assert W < b["witness_lower"] and 0 < b["trace_upper"] <= L
+    assert 0 < eta < W / L < 2 * alpha - 1
+    net = W - eta * L
+    limits = dict(
+        nonempty_floor=W / beta,
+        one_in_pair_floor=net / cap,
+        filter_success_floor=net / ((2 * alpha - 1 - eta) * a[1]),
+        bell_overlap_floor=(1 + W / L) / (2 * alpha),
+    )
+    for key, value in limits.items():
+        assert Q(str(b[key])) == Q(value * 10000 // 1, 10000)
+    assert set(p["results"]) == {"compensated", "uncompensated", "marked"}
+    for key, t in p["results"].items():
+        row = banks["raw" if key == "uncompensated" else key]
+        pred = t["given_release"]
+        prob = t["release_per_triple"]
+        bell = t["bell_given_filter_success"]
+        assert (
+            abs(row["blank"] - t["blank_given_one_moved"]) < 6e-12
+            and abs(row["total"] - prob) < 3e-12
+        )
+        assert 0 < pred["filter_success"] <= pred["one"] <= pred["nonempty"] <= 1
+        assert abs(pred["filter_success"] * p["cap"] - t["s1"]) < 1e-12
+        assert abs(2 * t["s1"] * bell - t["t1"]) < 2e-12
+        assert abs(pred["filter_success"] * bell - pred["filter_and_bell"]) < 2e-12
+        for k, v in pred.items():
+            assert abs(prob * v - t["per_prepared_triple"][k]) < 2e-12
+        assert (bell < 0.5) == (key == "marked")
+        if key == "compensated":
+            assert (
+                pred["nonempty"] >= b["nonempty_floor"]
+                and pred["one"] >= b["one_in_pair_floor"]
+            )
+            assert (
+                pred["filter_success"] >= b["filter_success_floor"]
+                and bell >= b["bell_overlap_floor"]
+            )
+    return dict(bounds=b, prediction=p)
 
 
 def discharge(src):
@@ -196,6 +331,7 @@ def discharge(src):
         receiver=receiver(d, v),
         packets=packets,
         banks=banks,
+        coverage=coverage(src, banks),
     )
 
 
@@ -670,7 +806,18 @@ def free(src):
 def build(research, revision):
     rows = {}
     for key, name, level, files, convert in [
-        ("04", "charge_release", 1, ("electric.json", "verdict.json"), discharge),
+        (
+            "04",
+            "charge_release",
+            1,
+            (
+                "electric.json",
+                "verdict.json",
+                "coverage/bounds.json",
+                "coverage/prediction.json",
+            ),
+            discharge,
+        ),
         ("13", "silent_exit", 1, ("receipt.json",), silence),
         ("14", "common_reference", 202, ("record.json",), reference),
         ("23", "free_scale", 4, ("records.json", "comparison.json"), free),
@@ -694,6 +841,14 @@ def build(research, revision):
             src[filename] = json.loads(raw)
         if key == "04":
             assert src["verdict.json"]["source_sha256"] == inputs["electric.json"]
+            assert (
+                src["coverage/bounds.json"]["electric_sha256"]
+                == inputs["electric.json"]
+            )
+            assert (
+                src["coverage/prediction.json"]["source_sha256"]
+                == inputs["electric.json"]
+            )
         if "floor/floors.json" in src:
             assert src["floor/floors.json"]["parent_sha256"] == inputs["record.json"]
             assert (

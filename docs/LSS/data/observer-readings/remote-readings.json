@@ -1,13 +1,15 @@
 {
   "schema": "oph.observer-census.remote-readings.v1",
   "release": "20261203-electric-seams-v1",
-  "revision": "e86c622eba5172b02624c96d55f28a2ee1c6a2b7",
+  "revision": "117f6194d65af841bb678438ca15a5a48f64b7b4",
   "rows": {
     "04": {
-      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release",
+      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/117f6194d65af841bb678438ca15a5a48f64b7b4/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release",
       "inputs": {
         "electric.json": "51e299602c480acfa15326444e2b8c3bb5eda1a517088ad8f37460961f5fde08",
-        "verdict.json": "ef99ed44d49eb70c2c88bb891a037744ba5ba8f13e9dd2263ac669e47208ca22"
+        "verdict.json": "ef99ed44d49eb70c2c88bb891a037744ba5ba8f13e9dd2263ac669e47208ca22",
+        "coverage/bounds.json": "9a0bba0d1f554001af9e05241ccf8bf2ea57f1a9d6f33433de4b9ed1c6532ebd",
+        "coverage/prediction.json": "512364b66fc64be032d20149f8add2a6c515474b480495402dce1209faf1cab6"
       },
       "level": 1,
       "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
@@ -252,10 +254,160 @@
           "lower": null,
           "trace_upper": null
         }
+      },
+      "coverage": {
+        "bounds": {
+          "release": "20261203-electric-seams-v1",
+          "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+          "electric_sha256": "51e299602c480acfa15326444e2b8c3bb5eda1a517088ad8f37460961f5fde08",
+          "owners": [
+            52,
+            56
+          ],
+          "level": 1,
+          "weights_floor": [
+            855424675,
+            3957852330,
+            27808702023,
+            1054837992,
+            15776777476,
+            62123173279,
+            2863330134,
+            15367705955,
+            11078442837,
+            8505028353,
+            94593512596,
+            12827025084,
+            12038231604,
+            1021208077,
+            22926845932,
+            169027688241,
+            6249551197,
+            19153141877,
+            4599923575,
+            150164718,
+            130663912622,
+            6426647938,
+            24553848917,
+            206459301,
+            286091790546,
+            60078772708
+          ],
+          "unit": 1000000000000,
+          "allowed_intensity_error": "1/10000000",
+          "witness_lower": 0.0136545,
+          "trace_upper": 0.0190958,
+          "matrix": {
+            "gamma": "58/625",
+            "beta": "151/2500",
+            "a_bounds": [
+              "1071/12500",
+              "8569/100000"
+            ],
+            "b_bounds": [
+              "643/10000",
+              "6431/100000"
+            ],
+            "minor_scale": 1000000000000000,
+            "minors_floor": [
+              46257994202601,
+              1132672025019,
+              453052,
+              61
+            ],
+            "coefficients_min": [
+              "6215349/6250000000000",
+              "1845829/62500000",
+              "509579/62500000"
+            ]
+          },
+          "multi_cap": "66581/156250",
+          "nonempty_floor": 0.226,
+          "single_cap": "1433/50000",
+          "one_in_pair_floor": 0.1924,
+          "filter_success_floor": 0.1658,
+          "bell_overlap_floor": 0.9452,
+          "condition": "Per compensated source success. The additional coherent mode filter is a predicted operation. Occupations outside the two modes are unrestricted."
+        },
+        "prediction": {
+          "source_sha256": "51e299602c480acfa15326444e2b8c3bb5eda1a517088ad8f37460961f5fde08",
+          "release": "20261203-electric-seams-v1",
+          "level": 1,
+          "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+          "listener": [
+            52,
+            56
+          ],
+          "one_moved": "3/8",
+          "cap": 0.08569,
+          "gram_eigenvalues": [
+            0.064301913907,
+            0.08568644657
+          ],
+          "results": {
+            "compensated": {
+              "blank_given_one_moved": 0.001956572088,
+              "release_per_triple": 0.000733714533,
+              "s1": 0.018808639323,
+              "t1": 0.03674711365,
+              "given_release": {
+                "nonempty": 0.25535540049,
+                "one": 0.255075850584,
+                "filter_success": 0.219496316054,
+                "filter_and_bell": 0.214418914983
+              },
+              "per_prepared_triple": {
+                "nonempty": 0.000187357968,
+                "one": 0.000187152859,
+                "filter_success": 0.000161047637,
+                "filter_and_bell": 0.000157322274
+              },
+              "bell_given_filter_success": 0.976867944021
+            },
+            "uncompensated": {
+              "blank_given_one_moved": 0.002399263226,
+              "release_per_triple": 0.00089972371,
+              "s1": 0.015326804263,
+              "t1": 0.029896228929,
+              "given_release": {
+                "nonempty": 0.208062235104,
+                "one": 0.207834171828,
+                "filter_success": 0.178863394363,
+                "filter_and_bell": 0.174444094581
+              },
+              "per_prepared_triple": {
+                "nonempty": 0.000187198526,
+                "one": 0.000186993332,
+                "filter_success": 0.000160927637,
+                "filter_and_bell": 0.000156951488
+              },
+              "bell_given_filter_success": 0.975292318484
+            },
+            "marked": {
+              "blank_given_one_moved": 0.125,
+              "release_per_triple": 0.046875,
+              "s1": 0.00021198145,
+              "t1": 0.000206996311,
+              "given_release": {
+                "nonempty": 0.002871738345,
+                "one": 0.002866672862,
+                "filter_success": 0.002473817831,
+                "filter_and_bell": 0.001207820696
+              },
+              "per_prepared_triple": {
+                "nonempty": 0.000134612735,
+                "one": 0.00013437529,
+                "filter_success": 0.000115960211,
+                "filter_and_bell": 5.6616595e-05
+              },
+              "bell_given_filter_success": 0.488241567704
+            }
+          }
+        }
       }
     },
     "13": {
-      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_13/silent_exit",
+      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/117f6194d65af841bb678438ca15a5a48f64b7b4/model/candidate_laws/reciprocal_seam/openwave/row_13/silent_exit",
       "inputs": {
         "receipt.json": "5df4799bbe4a8cdfc99877d2297ef9b0e39f5ed47f5d80d46b917217015deb37"
       },
@@ -621,7 +773,7 @@
       }
     },
     "14": {
-      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_14/common_reference",
+      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/117f6194d65af841bb678438ca15a5a48f64b7b4/model/candidate_laws/reciprocal_seam/openwave/row_14/common_reference",
       "inputs": {
         "record.json": "6c3cbd55a030a6bad982a5f00db11fceb2d280db13d431bb16620f40a1b2f4be",
         "floor/floors.json": "ba53811801a777508a5778299eb9431b1a8729bb69bcfbf00f4f4b65c5e91810",
@@ -1147,7 +1299,7 @@
       }
     },
     "23": {
-      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_23/free_scale",
+      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/117f6194d65af841bb678438ca15a5a48f64b7b4/model/candidate_laws/reciprocal_seam/openwave/row_23/free_scale",
       "inputs": {
         "records.json": "c407358103f44c7a6a56d02dd01f1ef15745d886a0a0c08647869df16396d4c7",
         "comparison.json": "4945026707ee5dd6a96e3b68d4cf8738402a1551cca583e282cf39cbfd5cdf3b"

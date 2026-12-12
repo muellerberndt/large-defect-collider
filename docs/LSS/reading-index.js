@@ -903,6 +903,28 @@ function remoteLinks(row, journal) {
     file('remote-readings') + '">Four follow-up tests ↓</a></div>';
 }
 
+function twoModeCount(row) {
+  const { bounds, prediction } = row.coverage;
+  const base = prediction.results.compensated;
+  const pct = (v) => (v*100).toFixed(2) + '%';
+  return '<h4>What if the receiver could collect two modes?</h4>' +
+    '<p>Consider two particular patterns of the travelling field. Allow any amount of radiation in the other patterns. The distant readings limit what a proposed collector would find. This needs a separate calibration of the intensity of each of the 26 lines to ' +
+    bounds.allowed_intensity_error + ' absolute error. The second column uses the readings and calibration. The third predicts the result from the launch.</p>' +
+    table(['After release', 'Above', 'Prediction'], [
+      ['At least one in the two modes',pct(bounds.nonempty_floor),pct(base.given_release.nonempty)],
+      ['Exactly one in the two modes',pct(bounds.one_in_pair_floor),pct(base.given_release.one)],
+      ['One and filter passes',pct(bounds.filter_success_floor),pct(base.given_release.filter_success)],
+      ['Bell overlap after filtering',bounds.bell_overlap_floor.toFixed(4),base.bell_given_filter_success.toFixed(5)]
+    ]) +
+    '<p>These fractions use only releases that passed both original checks with phase correction. The collector must count one quantum without recording which of the two modes carried it. It would then compare three pairs of signs with the reference. A perfect match scores one. A measure-and-replace device can reach half.</p>' +
+    table(['Launch model', 'Passes per million starts', 'Bell overlap'],
+      [['compensated','Corrected'],['uncompensated','Uncorrected'],['marked','Position recorded']].map(([key,label]) => {
+        const p = prediction.results[key];
+        return [label, (p.per_prepared_triple.filter_success * 1e6).toFixed(2), p.bell_given_filter_success.toFixed(5)];
+      })) +
+    '<p>These are predictions for extra equipment. The original observers only measured the electric signal and reference on matched copies. <a href="' + row.source + '/coverage">Proof and collector controls ↗</a></p>';
+}
+
 function distantReport(row) {
   const { receiver: r, banks, two_setting: cal, counterfeit } = row;
   return more('Can a distant pair hear the phase?',
@@ -919,6 +941,7 @@ function distantReport(row) {
     '<p>The quantum fraction comes from the source calculation. The distant score uses the receiver readings and a trusted reference. It needs identical preparations, no other shared entanglement, calibrated frequencies to ' +
     r.phase_error + ' radian per record and moment error at most ' + r.moment_error +
     ' in the stated units. These are simulated expectations. A field prepared with the same correlations would pass. A travelling material charge remains unverified.</p>' +
+    twoModeCount(row) +
     '<h4>Why check two settings?</h4><p>In a separate calibration on 1–3, an altered background and ' +
     counterfeit.scale + ' times the gain give ' + counterfeit.contrast.toFixed(6) +
     ' contrast. That clears the one-count threshold of 0.99142. Two settings at right angles remove the unknown stable phase. Allowing ' + cal.error +
