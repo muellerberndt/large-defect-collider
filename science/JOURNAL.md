@@ -2358,6 +2358,34 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="frame-turn"></a>
+
+## What does a returning direction tell us?
+
+13 December 2026 · Reciprocal Seam · Level 202 · OW-28
+
+Observer 0 and a partner start with matching signs. They make three comparisons and return to their starting balance. The two records together reveal which way around the triangle they went.
+
+**How do you read the turn?** Compare the partner’s horizontal sign with the home vertical sign. Subtract the fraction that disagree from the fraction that agree. With a half exchange the answer is −9/41 on one route and +9/41 on the reverse. The home sign alone is equally likely to be positive or negative both times.
+
+**What could fool the detector?** Turning the partner’s measuring axes at the end also changes the comparison. The test uses the same axes and pairs each exchange with one in the opposite phase. Going straight out and back gives zero turn.
+
+**Can we compare clocks without assuming the marks stay put?** Yes, conditionally. Run two triangles in succession. The first turn changes the comparison by about −0.085 from zero. The next turn on its own gives about −0.0085. If the marks are connected by prompt light and the directions travel along those paths without extra twisting, the two turns fix ratios of elapsed time on the tested clock readings.
+
+**Which light paths count?** On matched trials keep a list of the original attempts. A further selection can only remove trials for each home sign. The same final sign test identifies which selections can follow which. A message caused by the first choice can fail this test. The physical light paths need their own identification.
+
+**What did the independent clock say?** Use the two settings from catalogue event 30004791520251. In simulated follow-ups the two short orders each take 194 free comparisons. The two long orders each take 388. A single extra wait when the colour changes can break both ties without affecting any sign.
+
+**Why does a tie matter?** Five turns around fixed marks give a separate distance test. The Near setting produces the larger mark. In the proposed geometry its prompt out-and-back light time should be about 81 times the Far one. Both long relays take 388 counts. They include requests and replies, so the full interval fails as a light clock.
+
+**Can one label cover the sky?** Ask for a single label before choosing one of twelve directions. At the best attainable contrast, about 79.47%, the measured rates and sign comparisons force twenty triangular labels with equal probability. One home address receives all twenty. A label alone tells us no area in square metres.
+
+**How much area would settle the scale?** Two returns per direction place the twelve marks at three fifths of the horizon radius if they trace the same optical geometry. Area scales with radius squared. One of twenty equal sectors there covers 9/500 of the horizon area. Measuring its proper area would suffice.
+
+**What is left for OW-28?** Connect the recorded paths and turns to physical light and direction measurements in the same vacuum, and calibrate one duration or area. The proposed Level 202 horizon gives Λ = 1.0708228 × 10⁻⁵² m⁻². The choice of level used distance and age data. These comparisons give no independent verdict against ΛCDM.
+
+[Five turns](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/turn/README.md) · [Joint readings](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/turn/record.json) · [Controls](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/turn/test_turn.py) · [Two turns](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/turn/TWICE.md) · [Order proof](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/order/README.md) · [Timed returns](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/returns/README.md) · [Echo ratios](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/turn/echo.json) · [Twenty labels](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/area/README.md) · [Twelve bearings](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/area/bearings/README.md) · [Scale proof](https://github.com/FloatingPragma/observer-patch-holography/blob/ba8e0386d0f7a9f23442b5bc587291c0b4198b4e/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/turn/Twice.lean)
+
 <a id="four-flags"></a>
 
 ## Can one list of trials locate a horizon?
