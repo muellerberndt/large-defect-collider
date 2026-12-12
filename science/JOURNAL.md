@@ -1,4 +1,61 @@
 # Collider research journal
+
+<a id="charge-release"></a>
+
+## Can distant observers detect a signal after the charges return?
+
+12 December 2026 · Reciprocal Seam · OW-04
+
+Observers 52 and 56 can rule out a device that simply measures the input and sends a replacement.
+
+On simulated Level 1 copies, three pairs prepare a shared signal. In about 0.073% of the phase-corrected trials, the preparation succeeds and all six source positions return to their opening arrangement. The sender then stops. The two observers compare their electric readings with a separate reference, using fresh copies at 1,353 different waits.
+
+Under the stated calibration, a replacement scores at most zero. The calculated score exceeds 0.01365 even after the error allowance. Recording which pair moved removes the advantage. The test detects a travelling field signal and leaves the motion of the original charge open.
+
+[Compare the pair readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-leptons.html#charge-release)
+
+<a id="silent-exit"></a>
+
+## Can a group go quiet on a route we can actually follow?
+
+12 December 2026 · Reciprocal Seam · OW-13
+
+On three of 81 neutral preparations, observers can guide the middle group apart without ever raising field work above its own starting value.
+
+In a Level 1 simulation, the owners first report their charges. After two exchanges and 5,202 free field updates, a controller moves the same three members to 12, 16 and 19. Skipping the wait costs over 0.13 extra field work units on each route. An earlier experiment priced a different, separately prepared endpoint.
+
+All 34 local comparisons across the split give zero change at every wait. Observers 12 and 16 can still send a pulse between themselves. A longer listening path through other owners detects a signal from outside. Reading the charges destroys the original interference, so this controlled separation leaves spontaneous breakup open.
+
+[Compare the listening paths](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_13/silent_exit/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-quarks.html#silent-exit)
+
+<a id="common-reference"></a>
+
+## Can the same electric readings support opposite energy rankings?
+
+12 December 2026 · Reciprocal Seam · OW-14
+
+The neutral group costs more when observers count only interactions among the nine. Including the outside partner reverses the order.
+
+On two simulated Level 202 layouts at radius 7,904, observers compare how much field work the measured charges require after separating out the propagating signal. The mean neutral excess for internal pairs exceeds 0.58 field work units. Including the outside partner makes the positive group cost over 0.026 units more at all three probe locations on both layouts.
+
+One common rule for sharing the partner’s cost can reverse the ranking assigned to the nine while preserving every total. Even the minimum work depends on who reports. Include five rings of neighbours and allow eight return sites. Choosing the cheapest site for each record and fixing one for every trial give opposite rankings of the bounds. At the fourth return the clock still reads lower total opening work for neutral on both layouts. The comparison needs the joint charge readings. Using just the average at each site gives a different answer. An independent rest mass measurement remains open.
+
+[Compare the two layouts](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_14/common_reference/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-quarks.html#common-reference)
+
+<a id="free-scale"></a>
+
+## Does the pair’s own rhythm set the rate where its response changes?
+
+12 December 2026 · Reciprocal Seam · OW-23
+
+The pair has a measurable rhythm. The apparent change in strength follows the timing of two scheduled exchanges.
+
+On simulated Level 4 copies, the cost of crossing the link between 481 and 483 reveals a phase change of 1/36 radian per record. A visiting charge stays for one record. With the pair left free between preparation and readout, the final crossing cost is identical for all 256 possible visit times. The reader can still distinguish one visit from two.
+
+With two scheduled exchanges, shifting both together moves the halfway point from 0.00858 to 0.04320 per record. Without the visitor all four schedules give the same result. This test finds a timing effect. An intrinsic change in coupling remains open.
+
+[Compare the probe timings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_23/free_scale/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#free-scale)
+
 <a id="released-memory"></a>
 
 ## Can a pair still answer after release?
@@ -7,7 +64,7 @@
 
 Reports from two other pairs help the original observers recover information about a phase label.
 
-On fresh Level 1 copies a sender gives the pair at 1 and 3 one of four labels and stops intervening. After 594 records, keeping all four combinations of their answers gives a simulated agreement score of 0.98490. The best three-message score is 0.92704. On untagged copies, one blank count at 1–3 bounds the recoverable overlap above 0.94474 at all three pairs for every wait under a common optical calibration. The count does not determine the phase corrections.
+On fresh Level 1 copies a sender gives the pair at 1 and 3 one of four labels and stops intervening. After 594 records, keeping all four combinations of their answers gives a simulated agreement score of 0.98490. The best three-message score is 0.92704. On untagged copies, one count of blank returns at 1–3 guarantees a recoverable overlap above 0.94474 at all three pairs for every wait when the optical calibration fixes the extra phase shift at zero. An unknown background can change the phase and the count. With a stable unknown shift, two detector settings still give a bound above 0.94048. Later phase corrections need their own calibration.
 
 Under the calibrated test, a device that measures the input and prepares a replacement scores at most 0.75. Two fixed sites could retain this signal. Free motion remains open.
 
@@ -23,7 +80,7 @@ On Level 1 a late choice inside one group changes what a second group reads.
 
 On fresh copies of the positive group, the sender places its weak label at 20 or 7 on a path through 6. Observer 11 reads toward 8. The difference starts at zero and reaches −1/9 of the transmitted charge contrast after one field update. Reversing the choice reverses the sign.
 
-At a sensitivity of 1/200, only five of 786,225 placements of three intact groups leave one group without a detectable link to either other group. Independent groups sharing an electric field can also pass the test. With one group dispersed, the same nine holders and outside probe admit silent endpoints at work 7/18 and 5/9. An extended path restores a signal. Whether the original launches can reach those endpoints remains open.
+At a sensitivity of 1/200, only five of 786,225 placements of three intact groups leave one group without a detectable link to either other group. Independent groups sharing an electric field can also pass the test. Starting with one group already dispersed gives two quiet arrangements at field work 7/18 and 5/9. An extended listening path restores a signal. Reaching those exact arrangements from the original launches remains open. A separate [guided route](#silent-exit) reaches a different quiet arrangement on three of 81 neutral charge readings.
 
 [Compare the three groups](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/7d0bf6f1b1562019254ddaa181177b793e602a1a/model/candidate_laws/reciprocal_seam/openwave/row_13/local_response/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-quarks.html#local-response)
 

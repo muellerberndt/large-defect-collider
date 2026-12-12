@@ -1,0 +1,1311 @@
+{
+  "schema": "oph.observer-census.remote-readings.v1",
+  "release": "20261203-electric-seams-v1",
+  "revision": "e86c622eba5172b02624c96d55f28a2ee1c6a2b7",
+  "rows": {
+    "04": {
+      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release",
+      "inputs": {
+        "electric.json": "51e299602c480acfa15326444e2b8c3bb5eda1a517088ad8f37460961f5fde08",
+        "verdict.json": "ef99ed44d49eb70c2c88bb891a037744ba5ba8f13e9dd2263ac669e47208ca22"
+      },
+      "level": 1,
+      "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+      "preparation": "Coherently keep exactly one moved lower among three signed strict writes. Entangle the dressed choice with a retained reference. After one local record, require all three inverse blanks before release.",
+      "scope": "One is the calculated one-quantum weight after both selections. Blank is conditional on the first selection. Total counts both. A positive lower bound excludes separable replacement of the joint field under the stated calibration. It identifies neither moving charge nor entanglement on one seam alone.",
+      "controls": "Compensate the incoming gradient, omit compensation, mark the location, or prepare the common direction. With no wait the compensated blank vanishes. Omitting the inverses leaves orthogonal stock labels. Packet overlaps are predictions on the compensated source.",
+      "apparatus": "Supplied coherent filter, inverse, trusted reference and phases. Compare normalized electric squares on independent copies of one ensemble with common clock and mode calibration. Error budgets are assumptions on moments and frequencies.",
+      "sphere_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+      "extra": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "selection": 0.375,
+      "contacts": [
+        {
+          "owners": [
+            1,
+            3
+          ],
+          "seam": 4,
+          "rank": 36,
+          "slots": [
+            1,
+            0
+          ],
+          "incoming": -2.75499375669,
+          "angle": -0.06972187537,
+          "contrast": [
+            0.99266253815,
+            -0.06932265924
+          ]
+        },
+        {
+          "owners": [
+            10,
+            11
+          ],
+          "seam": 19,
+          "rank": 32,
+          "slots": [
+            1,
+            1
+          ],
+          "incoming": -2.37115087406,
+          "angle": -0.04839727078,
+          "contrast": [
+            0.99072491603,
+            -0.04798585357
+          ]
+        },
+        {
+          "owners": [
+            25,
+            66
+          ],
+          "seam": 38,
+          "rank": 8,
+          "slots": [
+            0,
+            2
+          ],
+          "incoming": -0.72218250139,
+          "angle": 0.04321208326,
+          "contrast": [
+            0.98979998163,
+            0.04279796118
+          ]
+        }
+      ],
+      "counterfeit": {
+        "extra": [
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "shift": -1.9460464386,
+        "scale": 1.5,
+        "theta": 0.125,
+        "contrast": 0.99194368638
+      },
+      "two_setting": {
+        "amplitude": 0.9950801705,
+        "error": 0.0004,
+        "contrast_floor": 0.9946,
+        "theta_upper": 0.1,
+        "retention_floor": 0.94048
+      },
+      "receiver": {
+        "owners": [
+          52,
+          56
+        ],
+        "distance": 7,
+        "stationary": -0.00668890367,
+        "field_unit": 2.56411111065,
+        "first": 177,
+        "last": 262094,
+        "settings": 1353,
+        "phase_error": 1e-12,
+        "moment_error": 1e-06,
+        "residual": 1e-08,
+        "filter_caps": [
+          67,
+          21
+        ]
+      },
+      "packets": [
+        {
+          "wait": 0,
+          "matched": 0.99134056211,
+          "fixed": 0.99134056211,
+          "reverse": 0.99134056211
+        },
+        {
+          "wait": 1,
+          "matched": 0.99134056211,
+          "fixed": 0.95831109701,
+          "reverse": 0.86557542622
+        },
+        {
+          "wait": 7,
+          "matched": 0.99134056211,
+          "fixed": 0.23666792735,
+          "reverse": 0.19646035997
+        },
+        {
+          "wait": 13,
+          "matched": 0.99134056211,
+          "fixed": 0.22022027625,
+          "reverse": 0.06668834035
+        },
+        {
+          "wait": 150,
+          "matched": 0.99134056211,
+          "fixed": 0.02029262135,
+          "reverse": 0.03616911969
+        },
+        {
+          "wait": 151,
+          "matched": 0.99134056211,
+          "fixed": 0.03251185517,
+          "reverse": 0.05906704405
+        },
+        {
+          "wait": 1024,
+          "matched": 0.99134056211,
+          "fixed": 0.11168018885,
+          "reverse": 0.0161825709
+        },
+        {
+          "wait": 262144,
+          "matched": 0.99134056212,
+          "fixed": 0.03031449948,
+          "reverse": 0.06134520433
+        }
+      ],
+      "banks": {
+        "compensated": {
+          "one": 0.99229596317,
+          "blank": 0.00195657209,
+          "total": 0.00073371453375,
+          "vacuum": 0.00032496013,
+          "range_one": [
+            0.99020495647,
+            0.99443327899
+          ],
+          "range_blank": [
+            0.0018346291,
+            0.00207851507
+          ],
+          "witness": 0.01421325,
+          "trace": 0.01892058,
+          "error": 0.0005587,
+          "lower": 0.0136545,
+          "trace_upper": 0.0190958
+        },
+        "raw": {
+          "one": 0.80919650403,
+          "blank": 0.00239926323,
+          "total": 0.00089972371125,
+          "vacuum": 0.18478587596,
+          "range_one": [
+            0.6744589467,
+            0.99405612801
+          ],
+          "range_blank": [
+            0.00200400072,
+            0.00279452573
+          ],
+          "witness": 0.01152151,
+          "trace": 0.01543127,
+          "error": 0.0005523,
+          "lower": 0.0109692,
+          "trace_upper": 0.0156045
+        },
+        "marked": {
+          "one": 0.01469670759,
+          "blank": 0.125,
+          "total": 0.046875,
+          "vacuum": 0.98518623875,
+          "range_one": [
+            0.01214684165,
+            0.01724657352
+          ],
+          "range_blank": [
+            0.125,
+            0.125
+          ],
+          "witness": -0.0001121,
+          "trace": 0.00028405,
+          "error": 0.0005247,
+          "lower": -0.0006368,
+          "trace_upper": 0.0004486
+        },
+        "uniform": {
+          "one": 0.00438783576,
+          "blank": 0.37108685582,
+          "total": 0.1391575709325,
+          "vacuum": 0.99557168926,
+          "range_one": [
+            0.00438783576
+          ],
+          "range_blank": [
+            0.37108685582
+          ],
+          "witness": null,
+          "trace": null,
+          "error": null,
+          "lower": null,
+          "trace_upper": null
+        }
+      }
+    },
+    "13": {
+      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_13/silent_exit",
+      "inputs": {
+        "receipt.json": "5df4799bbe4a8cdfc99877d2297ef9b0e39f5ed47f5d80d46b917217015deb37"
+      },
+      "level": 1,
+      "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+      "preparation": "Disclose all nine sharp charges. Keep all 81 words of each class. Exchange two occupied pairs, wait on continuing records, then deliver the middle three by full exchanges within one field interval.",
+      "scope": "All 34 specified directed electric comparisons across the split stay silent. Only these destinations, opening moves and final delivery block are tested. The delivered group has a separated singleton.",
+      "controls": "The same routes without the wait exceed the field allowance. At 241 updates only record 52 passes. The other groups can signal each other. An outside listening path restores a response.",
+      "apparatus": "Exploratory wait and booked movements after disclosure. Launch and gradient bracket the initial and final gradient prices from below and above respectively. Peak changes exclude the empty prefix, communication, programming and detector costs.",
+      "sphere_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+      "launch_sha256": "6f67da46389c848ec5e7e374aadac30f02a70807f5e11353c4503a25e9ccd8c0",
+      "sites": [
+        6,
+        20,
+        9,
+        10,
+        11,
+        36,
+        37,
+        39,
+        78,
+        7
+      ],
+      "allowance": "1/1000000",
+      "wait": 5202,
+      "opening": [
+        [
+          37,
+          78
+        ],
+        [
+          6,
+          20
+        ]
+      ],
+      "early_wait": 241,
+      "conditional": "1/27",
+      "selection": "1/108",
+      "overall": "1/2916",
+      "population": {
+        "neutral": {
+          "total": 81,
+          "no_upper": 54,
+          "gradient": 24,
+          "integer": 0,
+          "delivered": 3
+        },
+        "positive": {
+          "total": 81,
+          "no_upper": 27,
+          "gradient": 53,
+          "integer": 1,
+          "delivered": 0
+        }
+      },
+      "routes": [
+        {
+          "record": 34,
+          "upper_from": 10,
+          "travel": [
+            [
+              10,
+              13,
+              15,
+              14,
+              17,
+              29,
+              31,
+              28,
+              18,
+              1,
+              3,
+              0,
+              16,
+              12
+            ],
+            [
+              11,
+              8,
+              4,
+              0,
+              16
+            ],
+            [
+              36,
+              10,
+              13,
+              15,
+              14,
+              17,
+              19
+            ]
+          ],
+          "bookings": 25,
+          "launch": 0.95801914179,
+          "gradient": 0.66959496878,
+          "peak_upper": -0.02483666659,
+          "instant_lower": 0.21779377513,
+          "early_upper": 0.04272865088,
+          "delivery_lower": 0.92617293289
+        },
+        {
+          "record": 43,
+          "upper_from": 11,
+          "travel": [
+            [
+              11,
+              8,
+              4,
+              0,
+              16,
+              12
+            ],
+            [
+              10,
+              11,
+              8,
+              4,
+              0,
+              16
+            ],
+            [
+              36,
+              10,
+              13,
+              15,
+              14,
+              17,
+              19
+            ]
+          ],
+          "bookings": 18,
+          "launch": 0.99666175549,
+          "gradient": 0.66959496878,
+          "peak_upper": -0.06628132137,
+          "instant_lower": 0.23610960595,
+          "early_upper": 0.05639814458,
+          "delivery_lower": 0.92298023973
+        },
+        {
+          "record": 52,
+          "upper_from": 36,
+          "travel": [
+            [
+              36,
+              74,
+              33,
+              35,
+              32,
+              70,
+              29,
+              31,
+              28,
+              18,
+              1,
+              3,
+              0,
+              16,
+              12
+            ],
+            [
+              11,
+              8,
+              4,
+              0,
+              16
+            ],
+            [
+              10,
+              13,
+              15,
+              14,
+              17,
+              19
+            ]
+          ],
+          "bookings": 25,
+          "launch": 0.97185715029,
+          "gradient": 0.66959496878,
+          "peak_upper": -0.0518971853,
+          "instant_lower": 0.13556078673,
+          "early_upper": -0.00095576874,
+          "delivery_lower": 0.91334107477
+        }
+      ],
+      "detectors": {
+        "groups": [
+          [
+            6,
+            20,
+            9
+          ],
+          [
+            12,
+            16,
+            19
+          ],
+          [
+            37,
+            39,
+            78
+          ]
+        ],
+        "send": [
+          [
+            [
+              6,
+              20
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              20,
+              6,
+              9
+            ]
+          ],
+          [
+            [
+              12,
+              16
+            ]
+          ],
+          [
+            [
+              37,
+              39
+            ],
+            [
+              37,
+              78
+            ],
+            [
+              39,
+              37,
+              78
+            ]
+          ]
+        ],
+        "listen": [
+          [
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              20
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              37
+            ],
+            [
+              20,
+              23
+            ],
+            [
+              20,
+              78
+            ],
+            [
+              20,
+              6,
+              9
+            ]
+          ],
+          [
+            [
+              0,
+              16
+            ],
+            [
+              12,
+              16
+            ],
+            [
+              17,
+              19
+            ]
+          ],
+          [
+            [
+              9,
+              37
+            ],
+            [
+              20,
+              78
+            ],
+            [
+              36,
+              39
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              37,
+              78
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              78,
+              79
+            ],
+            [
+              39,
+              37,
+              78
+            ]
+          ]
+        ],
+        "contrasts": 34,
+        "active": {
+          "send": [
+            6,
+            9
+          ],
+          "listen": [
+            37,
+            78
+          ],
+          "first": "-2/15",
+          "persistent": "-653951306173008086/4582192060693737427"
+        },
+        "expanded": {
+          "path": [
+            12,
+            16,
+            0,
+            3,
+            1,
+            18,
+            28,
+            31,
+            29,
+            17,
+            19
+          ],
+          "persistent": "516541350041919889/4582192060693737427"
+        }
+      },
+      "barrier": {
+        "record": 63,
+        "minimum": 11,
+        "gradient_squared": "29243458298641731188/4582192060693737427",
+        "norm_sum_upper": 0.94282496104
+      }
+    },
+    "14": {
+      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_14/common_reference",
+      "inputs": {
+        "record.json": "6c3cbd55a030a6bad982a5f00db11fceb2d280db13d431bb16620f40a1b2f4be",
+        "floor/floors.json": "ba53811801a777508a5778299eb9431b1a8729bb69bcfbf00f4f4b65c5e91810",
+        "floor/fixed/fixed.json": "2176316b402955258c0547626b4aa8af291a54ea0a92145eb41e954297f162ca"
+      },
+      "level": 202,
+      "manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+      "floors": {
+        "scope": "Neutral minus positive field-work floors. At each depth from zero to five, minimize over the three or eight returns for each charge record before averaging. At five links compare the best fixed address with a choice conditioned on each charge record. The separate opening clocks use only the first four addresses. The quarter shifts the charged allocation. The charged-only control adds one ring just to the positive price. Array and gap midpoints have error at most 5 × 10⁻⁹. These assignments do not measure rest mass.",
+        "layouts": [
+          {
+            "name": "I",
+            "nine": [
+              0.6059418976085643,
+              0.44546245935134826,
+              0.16047943825721603
+            ],
+            "quarter_gap": -0.089520565,
+            "minimum_increment": 0.12639826830542011,
+            "average": 0.170410206148391,
+            "charged_gap": -0.009930765,
+            "turn": 4,
+            "owners": [
+              9,
+              17,
+              24,
+              34,
+              45,
+              56
+            ],
+            "neutral": [
+              0.605941895,
+              0.679335995,
+              0.689553555,
+              0.694543805,
+              0.699129575,
+              0.701366265
+            ],
+            "positive_three": [
+              0.445462455,
+              0.645674575,
+              0.677509305,
+              0.690867055,
+              0.703015055,
+              0.708654945
+            ],
+            "positive_eight": [
+              0.445462455,
+              0.615872665,
+              0.641746425,
+              0.652633915,
+              0.662062895,
+              0.666584045
+            ],
+            "gap_three": [
+              0.160479435,
+              0.033661415,
+              0.012044245,
+              0.003676755,
+              -0.003885485,
+              -0.007288685
+            ],
+            "gap_eight": [
+              0.160479435,
+              0.063463325,
+              0.047807125,
+              0.041909895,
+              0.037066685,
+              0.034782215
+            ],
+            "fourth_owner": 1553016906,
+            "fixed": [
+              {
+                "count": 3,
+                "fixed": -0.042513145,
+                "conditional": -0.007288685,
+                "gain": 0.035224455,
+                "fixed_index": 0,
+                "best_fixed_clock": "-8/9",
+                "best_conditional_clock": "-65/162"
+              },
+              {
+                "count": 4,
+                "fixed": -0.027520725,
+                "conditional": 0.008408225,
+                "gain": 0.035928945,
+                "fixed_index": 3,
+                "best_fixed_clock": "-5/9",
+                "best_conditional_clock": "-22/81"
+              },
+              {
+                "count": 8,
+                "fixed": -0.027520725,
+                "conditional": 0.034782215,
+                "gain": 0.062302935,
+                "fixed_index": 3,
+                "best_fixed_clock": null,
+                "best_conditional_clock": null
+              }
+            ],
+            "positive_fixed": [
+              0.743879405,
+              0.793786745,
+              0.808351845,
+              0.728886985,
+              0.782467235,
+              0.754256805,
+              0.846172965,
+              0.816862775
+            ],
+            "fourth_clock": "-5/9",
+            "fourth_visibility_ppm": 533360
+          },
+          {
+            "name": "II",
+            "nine": [
+              0.5850132833255196,
+              0.4189977600666771,
+              0.16601552325884253
+            ],
+            "quarter_gap": -0.083984475,
+            "minimum_increment": 0.12637519000625028,
+            "average": 0.17410920506982006,
+            "charged_gap": -0.008093685,
+            "turn": 5,
+            "owners": [
+              9,
+              17,
+              25,
+              35,
+              46,
+              57
+            ],
+            "neutral": [
+              0.585013285,
+              0.663813535,
+              0.676298465,
+              0.681385805,
+              0.686857745,
+              0.689044045
+            ],
+            "positive_three": [
+              0.418997765,
+              0.623944965,
+              0.657787905,
+              0.671489055,
+              0.685767565,
+              0.690979625
+            ],
+            "positive_eight": [
+              0.418997765,
+              0.593106965,
+              0.617215575,
+              0.627107255,
+              0.637627485,
+              0.641579595
+            ],
+            "gap_three": [
+              0.166015525,
+              0.039868565,
+              0.018510555,
+              0.009896745,
+              0.001090175,
+              -0.001935575
+            ],
+            "gap_eight": [
+              0.166015525,
+              0.070706565,
+              0.059082885,
+              0.054278545,
+              0.049230265,
+              0.047464445
+            ],
+            "fourth_owner": 1553016906,
+            "fixed": [
+              {
+                "count": 3,
+                "fixed": -0.043351385,
+                "conditional": -0.001935575,
+                "gain": 0.041415805,
+                "fixed_index": 0,
+                "best_fixed_clock": "-53/54",
+                "best_conditional_clock": "-68/243"
+              },
+              {
+                "count": 4,
+                "fixed": -0.043351385,
+                "conditional": 0.008683335,
+                "gain": 0.052034725,
+                "fixed_index": 0,
+                "best_fixed_clock": "-35/54",
+                "best_conditional_clock": "-37/162"
+              },
+              {
+                "count": 8,
+                "fixed": -0.043351385,
+                "conditional": 0.047464445,
+                "gain": 0.090815835,
+                "fixed_index": 0,
+                "best_fixed_clock": null,
+                "best_conditional_clock": null
+              }
+            ],
+            "positive_fixed": [
+              0.732395435,
+              0.778785545,
+              0.782923725,
+              0.742942785,
+              0.894896775,
+              0.780482375,
+              0.760835975,
+              0.795884965
+            ],
+            "fourth_clock": "-35/54",
+            "fourth_visibility_ppm": 533360
+          }
+        ]
+      },
+      "preparation": "Two Level 202 nine-site layouts with three matched companion addresses. Compare neutral minus positive gradient work using joint charge counts.",
+      "scope": "The interaction contrast is positive after removing the companion term. Including the companion reverses the ordering on both camera layouts. Assigning the least companion price per unit charge to the nine also reverses their assigned contrast while preserving all whole readings. An isolated rest mass remains unresolved.",
+      "controls": "The one-record clock reports positive minus neutral. Replacing joint charges by products of means changes the prediction. Level 1 uses different complete preparations, including a closed-loop pulse.",
+      "apparatus": "Prepared contacts, field work, resistance bounds and a supplied companion reference. Level 202 intervals cover completions of the surveyed graph. The Level 1 finite clock checks are separate.",
+      "run": "level202-r7904",
+      "component": 890,
+      "edges": 1148,
+      "unknown_slots": 95,
+      "minimum": "17/108",
+      "camera_sha256": "65cb23cf38f6c7ad50a497b4b84a5dc16a1652e1a1bb845441c299422909d375",
+      "clock_sha256": "b6399942b74fc1294232849f433f35a5674ee9fe69d8c4c6d1ebac69637047f3",
+      "common_offset_gap_lower": 0.02091802,
+      "layouts": [
+        {
+          "name": "I",
+          "sites": [
+            47957863,
+            47957858,
+            47957860,
+            48006045,
+            47957857,
+            47957905,
+            48006089,
+            48006065,
+            48006092
+          ],
+          "tree_pair_N_minus_P": "10/9",
+          "gradient_pair_N_minus_P": [
+            0.58103512,
+            0.76633257
+          ],
+          "means_control": [
+            0.33335171,
+            0.42965584
+          ],
+          "probes": [
+            {
+              "probe": 47957864,
+              "clock_P_minus_N": "19/18",
+              "tree_return": "13/6",
+              "gradient_return": [
+                0.68005329,
+                1.32047126
+              ],
+              "gradient_N_minus_P": [
+                -0.62710617,
+                -0.02605069
+              ],
+              "cross_layout": [
+                -0.62180812,
+                -0.02091802
+              ]
+            },
+            {
+              "probe": 48006090,
+              "clock_P_minus_N": "8/9",
+              "tree_return": "2",
+              "gradient_return": [
+                0.75763077,
+                1.02816641
+              ],
+              "gradient_N_minus_P": [
+                -0.36995452,
+                -0.06847496
+              ],
+              "cross_layout": [
+                -0.35638574,
+                -0.04941462
+              ]
+            },
+            {
+              "probe": 47957851,
+              "clock_P_minus_N": "19/18",
+              "tree_return": "13/6",
+              "gradient_return": [
+                0.73361758,
+                0.93379094
+              ],
+              "gradient_N_minus_P": [
+                -0.24705849,
+                -0.07298234
+              ],
+              "cross_layout": [
+                -0.22772295,
+                -0.04872104
+              ]
+            }
+          ]
+        },
+        {
+          "name": "II",
+          "sites": [
+            47957863,
+            47957858,
+            48006047,
+            48006045,
+            47957857,
+            47957860,
+            48006089,
+            48006065,
+            48006092
+          ],
+          "tree_pair_N_minus_P": "32/27",
+          "gradient_pair_N_minus_P": [
+            0.61201159,
+            0.71844531
+          ],
+          "means_control": [
+            0.33492007,
+            0.398694
+          ],
+          "probes": [
+            {
+              "probe": 47957864,
+              "clock_P_minus_N": "53/54",
+              "tree_return": "13/6",
+              "gradient_return": [
+                0.69535211,
+                1.29474172
+              ],
+              "gradient_N_minus_P": [
+                -0.61303389,
+                -0.04660304
+              ],
+              "cross_layout": [
+                -0.64639887,
+                -0.02366879
+              ]
+            },
+            {
+              "probe": 48006090,
+              "clock_P_minus_N": "53/54",
+              "tree_return": "13/6",
+              "gradient_return": [
+                0.76292623,
+                0.99024182
+              ],
+              "gradient_N_minus_P": [
+                -0.34722305,
+                -0.07548809
+              ],
+              "cross_layout": [
+                -0.39534848,
+                -0.0599918
+              ]
+            },
+            {
+              "probe": 47957851,
+              "clock_P_minus_N": "53/54",
+              "tree_return": "13/6",
+              "gradient_return": [
+                0.7329033,
+                0.89090838
+              ],
+              "gradient_N_minus_P": [
+                -0.21736268,
+                -0.0759921
+              ],
+              "cross_layout": [
+                -0.26983408,
+                -0.06711754
+              ]
+            }
+          ]
+        }
+      ],
+      "complete": {
+        "level": 1,
+        "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+        "launch_sha256": "6f67da46389c848ec5e7e374aadac30f02a70807f5e11353c4503a25e9ccd8c0",
+        "engine_sha256": "f03c0a550c047cdd0fa3a1f424bd6e8b16a0f52a26886147bb3692eb9a023f6e",
+        "window": [
+          24,
+          10
+        ],
+        "layouts": [
+          {
+            "sites": [
+              6,
+              20,
+              9,
+              10,
+              11,
+              36,
+              37,
+              39,
+              78,
+              7
+            ],
+            "contrast": [
+              0.44863627,
+              0.44863956
+            ],
+            "neutral_positive": [
+              {
+                "interaction": [
+                  0.58054113,
+                  0.58054526
+                ],
+                "whole": [
+                  0.58054113,
+                  0.58054526
+                ],
+                "companion": [
+                  0.0,
+                  0.0
+                ],
+                "radiation": [
+                  1e-07,
+                  1.1e-07
+                ]
+              },
+              {
+                "interaction": [
+                  0.13190485,
+                  0.13190571
+                ],
+                "whole": [
+                  0.74942586,
+                  0.74943244
+                ],
+                "companion": [
+                  0.61752101,
+                  0.61752674
+                ],
+                "radiation": [
+                  1.1e-07,
+                  1.2e-07
+                ]
+              }
+            ]
+          },
+          {
+            "sites": [
+              6,
+              20,
+              7,
+              10,
+              11,
+              36,
+              37,
+              39,
+              78,
+              9
+            ],
+            "contrast": [
+              0.46837129,
+              0.46837483
+            ],
+            "neutral_positive": [
+              {
+                "interaction": [
+                  0.60160132,
+                  0.60160571
+                ],
+                "whole": [
+                  0.60160132,
+                  0.60160571
+                ],
+                "companion": [
+                  0.0,
+                  0.0
+                ],
+                "radiation": [
+                  9e-08,
+                  1e-07
+                ]
+              },
+              {
+                "interaction": [
+                  0.13323003,
+                  0.13323088
+                ],
+                "whole": [
+                  0.59301347,
+                  0.59301772
+                ],
+                "companion": [
+                  0.45978344,
+                  0.45978684
+                ],
+                "radiation": [
+                  9e-08,
+                  1e-07
+                ]
+              }
+            ]
+          }
+        ],
+        "paths": 45,
+        "max_bias": 1.1444093796875e-05,
+        "loop": {
+          "path": [
+            37,
+            78,
+            79,
+            77,
+            38,
+            39,
+            37
+          ],
+          "initial": 6,
+          "weighted": -3.81e-10
+        }
+      }
+    },
+    "23": {
+      "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/e86c622eba5172b02624c96d55f28a2ee1c6a2b7/model/candidate_laws/reciprocal_seam/openwave/row_23/free_scale",
+      "inputs": {
+        "records.json": "c407358103f44c7a6a56d02dd01f1ef15745d886a0a0c08647869df16396d4c7",
+        "comparison.json": "4945026707ee5dd6a96e3b68d4cf8738402a1551cca583e282cf39cbfd5cdf3b"
+      },
+      "level": 4,
+      "manifest_sha256": "c2a013ac6c3938ee4dbab0f85574ebc0a70fc56f27e40c41aec6dae0c574fae6",
+      "preparation": "Load the full signed 403–400 column at 481–483. Move one colour for one record in each of 256 slots on separate copies. A second colour reads the crossing work.",
+      "scope": "An idle pair registers the dose but cannot distinguish equal-dose timing at fixed duration without a schedule log. The half rate describes a terminal contrast. An intrinsic coupling onset remains unresolved.",
+      "controls": "Marking the initial location removes contrast. Move two swaps 128 records apart at fixed one-time profiles and unprobed return. Compare adjacent and separated double visits.",
+      "apparatus": "Supplied balanced charge, bridge phase, local record correspondence, visits and terminal analyzer. The after field counts available slots following the second swap. A null value denotes idle.",
+      "owners": [
+        481,
+        483
+      ],
+      "writer": 480,
+      "reader": 291,
+      "visitor_seat": 290,
+      "wait": 260,
+      "guard": 2,
+      "sphere_sha256": "bcb6e3a640ca2d4214c754f6d02720a0b0754006203deb0b2831d1982c1e9593",
+      "birth": [
+        403,
+        400
+      ],
+      "slots": 256,
+      "free_radians_per_record": 0.0277777778,
+      "rates_per_record": [
+        "0",
+        "1/128",
+        "1/64",
+        "1/36",
+        "1/32",
+        "1/24",
+        "1/16"
+      ],
+      "price_unit": 1000000000000,
+      "comparisons": [
+        {
+          "after": null,
+          "unprobed": [
+            0,
+            132547124870,
+            150582475833
+          ],
+          "signed_wait": 260,
+          "distinct_single": 1,
+          "normalized_response": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "half_per_record": null,
+          "phase_adjacent": 0.111111111,
+          "phase_separated": 0.111111111,
+          "max_contrast_error": 2.475e-09,
+          "max_response_error": 4.06e-10
+        },
+        {
+          "after": 0,
+          "unprobed": [
+            0,
+            166152792378,
+            92573552376
+          ],
+          "signed_wait": 4,
+          "distinct_single": 2,
+          "normalized_response": [
+            0.0,
+            -0.462117157,
+            -0.761594156,
+            -0.94445565,
+            -0.96402758,
+            -0.990390494,
+            -0.999329299
+          ],
+          "half_per_record": 0.0085829085,
+          "phase_adjacent": -0.111111111,
+          "phase_separated": 0.0,
+          "max_contrast_error": 7.3e-11,
+          "max_response_error": 3.52e-10
+        },
+        {
+          "after": 32,
+          "unprobed": [
+            0,
+            166152792378,
+            92573552376
+          ],
+          "signed_wait": 4,
+          "distinct_single": 2,
+          "normalized_response": [
+            0.0,
+            -0.138697987,
+            -0.068460866,
+            0.200610384,
+            0.277474631,
+            0.475338762,
+            0.729420203
+          ],
+          "half_per_record": 0.0431979246,
+          "phase_adjacent": 0.111111111,
+          "phase_separated": 0.0,
+          "max_contrast_error": 5.6e-11,
+          "max_response_error": 3.52e-10
+        },
+        {
+          "after": 64,
+          "unprobed": [
+            0,
+            166152792378,
+            92573552376
+          ],
+          "signed_wait": 4,
+          "distinct_single": 2,
+          "normalized_response": [
+            0.0,
+            0.113181116,
+            0.351945726,
+            0.671361104,
+            0.734197771,
+            0.861700799,
+            0.963381006
+          ],
+          "half_per_record": 0.0205774671,
+          "phase_adjacent": 0.111111111,
+          "phase_separated": 0.0,
+          "max_contrast_error": 5.6e-11,
+          "max_response_error": 3.52e-10
+        },
+        {
+          "after": 128,
+          "unprobed": [
+            0,
+            166152792378,
+            92573552376
+          ],
+          "signed_wait": 4,
+          "distinct_single": 2,
+          "normalized_response": [
+            0.0,
+            0.462117157,
+            0.761594156,
+            0.94445565,
+            0.96402758,
+            0.990390494,
+            0.999329299
+          ],
+          "half_per_record": 0.0085829085,
+          "phase_adjacent": 0.111111111,
+          "phase_separated": 0.0,
+          "max_contrast_error": 5.6e-11,
+          "max_response_error": 3.52e-10
+        }
+      ]
+    }
+  }
+}

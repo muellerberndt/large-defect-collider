@@ -725,3 +725,242 @@ console.log('Verified station links, strict contacts and signed class informatio
   }
   console.log('Verified 30 phase banks, two group inventories, six transfer clocks and both two-cut schedules.');
 }
+
+// Cross-check compact follow-ups without the research checkout. Source replay
+// and the full electric-moment inversion remain in the pinned research tools.
+function verifyRemoteReadings(r, prior, camera) {
+  assert.equal(r.schema, 'oph.observer-census.remote-readings.v1');
+  assert.equal(r.release, prior.release);
+  assert.match(r.revision, /^[a-f0-9]{40}$/);
+  const folders = {
+    '04': ['charge_release','electric.json','verdict.json'],
+    '13': ['silent_exit','receipt.json'],
+    '14': ['common_reference','floor/fixed/fixed.json','floor/floors.json','record.json'],
+    '23': ['free_scale','comparison.json','records.json'],
+  };
+  assert.deepEqual(Object.keys(r.rows).sort(), Object.keys(folders).sort());
+  for (const [k, [folder, ...files]] of Object.entries(folders)) {
+    const row = r.rows[k];
+    assert.equal(row.source, 'https://github.com/FloatingPragma/observer-patch-holography/tree/' +
+      r.revision + '/model/candidate_laws/reciprocal_seam/openwave/row_' + k + '/' + folder);
+    assert.ok(row.scope && row.preparation && row.apparatus && row.controls);
+    assert.equal(row.level, prior.rows[k].level);
+    assert.equal(row.manifest_sha256, prior.rows[k].manifest_sha256);
+    assert.deepEqual(Object.keys(row.inputs).sort(), files);
+    for (const value of Object.values(row.inputs)) assert.match(value, /^[0-9a-f]{64}$/);
+  }
+  const {'04': m, '13': g, '14': c, '23': p} = r.rows;
+  const q = (s) => { const [a,b=1] = s.split('/').map(Number); return a/b; };
+  const within = (a,b,tol) => assert.ok(Number.isFinite(a) && Math.abs(a-b) < tol, a+' vs '+b);
+  assert.equal(m.sphere_sha256, g.sphere_sha256);
+  assert.equal(m.contacts.length, 3);
+  for (const [i, x] of m.contacts.entries()) {
+    const before = prior.rows['04'].results[i];
+    assert.deepEqual(x.owners, before.owners);
+    assert.equal(x.seam, before.seam);
+    close(x.angle, 1/12 + x.incoming/18);
+    close(x.angle, Math.atan2(x.contrast[1], x.contrast[0]));
+  }
+  const z = Math.hypot(...m.contacts[0].contrast), a = m.two_setting, fake = m.counterfeit;
+  within(a.amplitude, z, 1e-10);
+  assert.ok(z-a.error > a.contrast_floor && a.contrast_floor*(1+.05468*a.theta_upper) > 1);
+  assert.ok((1+(1-.614*a.theta_upper)**2)/2 > a.retention_floor && a.retention_floor >= .94048);
+  close(fake.theta, fake.scale/12);
+  within(fake.contrast, z**fake.scale * Math.cos(fake.theta + fake.scale*fake.shift/18), 3e-11);
+  assert.ok(fake.contrast > .99142 && fake.theta > .09);
+  const h = m.receiver;
+  assert.deepEqual([h.owners,h.distance,h.settings,h.first,h.last], [[52,56],7,1353,177,262094]);
+  assert.deepEqual([h.phase_error,h.moment_error,h.residual,h.filter_caps], [1e-12,1e-6,1e-8,[67,21]]);
+  const error = (cap, L) => cap*h.moment_error +
+    26*(2*L+.5)*(h.residual + 2*262144*h.phase_error*cap);
+  assert.equal(m.selection, 3/8);
+  for (const name of ['compensated','raw','marked','uniform']) {
+    const b = m.banks[name];
+    close(m.selection * b.blank, b.total);
+    for (const k of ['one','blank']) {
+      const range = b['range_'+k];
+      assert.ok(0 <= range[0] && range[0] <= b[k] && b[k] <= range.at(-1) && range.at(-1) <= 1);
+    }
+    assert.ok(b.vacuum >= 0 && b.vacuum+b.one <= 1);
+    if (name === 'uniform') {
+      assert.deepEqual([b.witness,b.lower,b.error,b.trace,b.trace_upper], [null,null,null,null,null]);
+      continue;
+    }
+    // The occupancy bound must hold using its own error, before using
+    // that bound in the witness. Allow for the two tabulation precisions.
+    const [wCap,lCap] = h.filter_caps;
+    const excess = b.trace_upper - b.trace - error(lCap, b.trace_upper);
+    assert.ok(excess > -6e-9 && excess < 1.06e-7);
+    const err = error(wCap, b.trace_upper);
+    within(b.error, err, 1.01e-7);
+    assert.ok(b.witness-err-b.lower > -6e-9 && b.witness-err-b.lower < 1.06e-7);
+  }
+  assert.ok(m.banks.compensated.lower > .013654 && m.banks.raw.lower > 0 && m.banks.marked.witness < 0);
+  assert.ok(m.banks.compensated.range_one[0] > .99 && m.banks.raw.one < .81);
+  assert.deepEqual(m.packets.map(x=>x.wait), [0,1,7,13,150,151,1024,262144]);
+  for (const t of m.packets) {
+    close(t.matched, m.packets[0].matched);
+    assert.ok(t.matched > .99 && t.matched <= m.banks.compensated.one);
+  }
+  assert.ok(m.packets[4].fixed < .021 && m.packets[4].reverse < .037);
+
+  const {neutral,positive} = g.population;
+  for (const x of [neutral,positive]) {
+    assert.equal(x.no_upper+x.gradient+x.integer+x.delivered, x.total);
+    assert.equal(x.total, 81);
+  }
+  assert.deepEqual([neutral.delivered, positive.delivered, positive.integer], [3,0,1]);
+  close(q(g.conditional), g.routes.length/neutral.total);
+  close(q(g.overall), q(g.conditional)*q(g.selection));
+  assert.equal(g.selection, '1/108');
+  assert.deepEqual([g.wait,g.early_wait,g.opening], [5202,241,[[37,78],[6,20]]]);
+  assert.deepEqual(g.routes.map(x=>x.record), [34,43,52]);
+  for (const x of g.routes) {
+    const occupied = new Set(g.sites);
+    assert.equal(x.travel[0][0], x.upper_from);
+    assert.deepEqual(x.travel.map(v=>v[0]).sort((a,b)=>a-b), [10,11,36]);
+    assert.deepEqual(x.travel.map(v=>v.at(-1)), [12,16,19]);
+    let moves = g.opening.length;
+    for (const path of x.travel) for (let i=1; i<path.length; i++) {
+      assert.ok(occupied.delete(path[i-1]) && !occupied.has(path[i]));
+      occupied.add(path[i]);
+      moves++;
+    }
+    assert.equal(x.bookings, moves);
+    assert.deepEqual(occupied, new Set([...g.detectors.groups.flat(),7]));
+    assert.ok(x.peak_upper < 0 && x.instant_lower > .13 && x.delivery_lower > x.gradient);
+    assert.ok(x.launch+x.peak_upper >= x.delivery_lower-1e-11);
+    assert.equal(x.early_upper < 0, x.record === 52);
+  }
+  assert.ok(g.barrier.minimum-q(g.barrier.gradient_squared) > g.barrier.norm_sum_upper**2);
+  const dt = g.detectors;
+  const across = [[0,1],[2,1],[1,0],[1,2]];
+  assert.equal(sum(across.map(([i,j])=>dt.send[i].length*dt.listen[j].length)), dt.contrasts);
+  assert.equal(dt.contrasts, 34);
+  assert.deepEqual(dt.listen[1], prior.rows['13'].dissolved.geometry.all_A_readings);
+  close(q(dt.active.first), -2/15);
+  assert.ok(q(dt.active.persistent) < -.1 && q(dt.expanded.persistent) > .1);
+
+  const clock = prior.rows['14'];
+  assert.equal(c.clock_sha256, clock.inputs['clock.json']);
+  assert.equal(c.camera_sha256, clock.camera_record_sha256);
+  close(q(c.minimum), 11/36-4/27);
+  const upper = [];
+  assert.equal(c.layouts.length, 2);
+  for (const [i, row] of c.layouts.entries()) {
+    const saved = camera.layouts[i];
+    assert.deepEqual(row.sites, saved.sites);
+    // Camera records use row numbers. The earlier control reports offsets.
+    const origin = saved.offsets.at(-1)-saved.probe;
+    assert.deepEqual(row.probes.map(p=>p.probe+origin), clock.layouts[i].probes);
+    assert.deepEqual(row.probes.map(p=>p.clock_P_minus_N), clock.layouts[i].delta);
+    const [lo,hi] = row.gradient_pair_N_minus_P;
+    assert.ok(q(c.minimum)<lo && lo<=hi && row.means_control[1]<lo);
+    for (const probe of row.probes) {
+      close(q(probe.tree_return)-q(row.tree_pair_N_minus_P), q(probe.clock_P_minus_N));
+      for (const bounds of [probe.gradient_N_minus_P,probe.cross_layout]) {
+        assert.ok(bounds[0]<=bounds[1] && bounds[1]<-.0209);
+        upper.push(bounds[1]);
+      }
+    }
+  }
+  close(c.common_offset_gap_lower, -Math.max(...upper));
+  assert.ok(c.floors.scope && c.floors.layouts.length === 2);
+  for (const [i, t] of c.floors.layouts.entries()) {
+    const [n, b, gap] = t.nine;
+    assert.equal(t.name,c.layouts[i].name);
+    close(n-b,gap);
+    within(t.quarter_gap,gap-.25,5.1e-9);
+    within(t.charged_gap,gap-t.average,5.1e-9);
+    within(t.positive_eight[1]-b,t.average,5.1e-9);
+    assert.ok(0 < t.minimum_increment && t.minimum_increment < gap && gap < t.average);
+    assert.equal(t.owners.length,6);
+    assert.equal(t.owners[0],9);
+    within(t.neutral[0],n,5.1e-9);
+    within(t.positive_three[0],b,5.1e-9);
+    within(t.positive_eight[0],b,5.1e-9);
+    assert.equal(t.turn,i+4);
+    for (let j=0; j<6; j++) {
+      if (j) for (const series of [t.owners,t.neutral,t.positive_three,t.positive_eight]) {
+        assert.ok(series[j]>series[j-1]);
+      }
+      within(t.gap_three[j],t.neutral[j]-t.positive_three[j],1.51e-8);
+      within(t.gap_eight[j],t.neutral[j]-t.positive_eight[j],1.51e-8);
+      assert.ok(t.gap_eight[j] > 0 && t.gap_eight[j] >= t.gap_three[j]);
+      assert.equal(Math.sign(t.gap_three[j]),j<t.turn ? 1 : -1);
+    }
+    // A return chosen before disclosing the charge word must use one
+    // fixed mean P price. Opening clocks have their own choice of return.
+    assert.deepEqual(t.fixed.map(x=>x.count),[3,4,8]);
+    assert.equal(t.positive_fixed.length,8);
+    assert.equal(t.fourth_owner,1553016906);
+    assert.equal(t.fourth_clock,['-5/9','-35/54'][i]);
+    assert.equal(t.fourth_visibility_ppm,533360);
+    const openings = [...c.layouts[i].probes.map(p=>-q(p.clock_P_minus_N)),q(t.fourth_clock)];
+    for (const x of t.fixed) {
+      const least = Math.min(...t.positive_fixed.slice(0,x.count));
+      assert.equal(x.fixed_index,t.positive_fixed.indexOf(least));
+      within(x.fixed,t.neutral[5]-least,1.51e-8);
+      within(x.gain,x.conditional-x.fixed,1.51e-8);
+      assert.ok(x.fixed<0 && x.gain>0);
+      assert.equal(Math.sign(x.conditional),x.count===3 ? -1 : 1);
+      if (x.count===3) close(x.conditional,t.gap_three[5]);
+      if (x.count===8) {
+        close(x.conditional,t.gap_eight[5]);
+        assert.deepEqual([x.best_fixed_clock,x.best_conditional_clock],[null,null]);
+      } else {
+        close(q(x.best_fixed_clock),Math.max(...openings.slice(0,x.count)));
+        assert.ok(q(x.best_fixed_clock)<=q(x.best_conditional_clock) && q(x.best_conditional_clock)<0);
+      }
+    }
+  }
+  assert.equal(c.complete.manifest_sha256, g.manifest_sha256);
+  assert.equal(c.complete.launch_sha256, g.launch_sha256);
+  assert.equal(c.complete.paths, 10*9/2);
+  assert.ok(c.complete.loop.initial===6 && Math.abs(c.complete.loop.weighted)<c.complete.max_bias);
+  for (const [i, layout] of c.complete.layouts.entries()) {
+    const [n,b] = layout.neutral_positive;
+    assert.ok(layout.contrast[0]>0 && layout.contrast[0]>=n.interaction[0]-b.interaction[1]-1e-8);
+    assert.ok(layout.contrast[1]<=n.interaction[1]-b.interaction[0]+1e-8);
+    assert.ok(i===0 ? n.whole[1]<b.whole[0] : n.whole[0]>b.whole[1]);
+  }
+
+  assert.deepEqual(p.birth, prior.rows['23'].birth);
+  assert.equal(p.wait, p.slots+2*p.guard);
+  assert.deepEqual(p.comparisons.map(x=>x.after), [null,0,32,64,128]);
+  within(p.free_radians_per_record, 1/36, 1e-10);
+  for (const x of p.comparisons) {
+    const r = x.after;
+    const response = (s) => r === null ? 1 : 1-2*Math.exp(-r*s)/(1+Math.exp(-p.slots*s/2));
+    assert.equal(x.normalized_response.length, p.rates_per_record.length);
+    p.rates_per_record.forEach((s,j)=>within(x.normalized_response[j],response(q(s)),2e-9));
+    within(x.phase_adjacent, (r===0 ? -4 : 4)/36, 1e-9);
+    within(x.phase_separated, r===null ? 4/36 : 0, 1e-9);
+    assert.equal(x.distinct_single,r===null ? 1 : 2);
+    assert.equal(x.signed_wait,r===null ? p.wait : 2*p.guard);
+    if (r===null) assert.equal(x.half_per_record,null);
+    else {
+      assert.deepEqual(x.unprobed,p.comparisons[1].unprobed);
+      within(response(x.half_per_record),r===0 ? -.5 : .5,1e-8);
+    }
+  }
+}
+{
+  const r = json('remote-readings'), prior = json('release-comparisons'), camera = json('three-groups');
+  verifyRemoteReadings(r, prior, camera);
+  // Check that plausible edits to each headline inference are rejected.
+  for (const mutate of [
+    rows=>{ rows['04'].banks.compensated.lower += .0001; },
+    rows=>{ rows['04'].banks.raw.total = rows['04'].banks.raw.blank; },
+    rows=>{ rows['13'].routes[0].travel[0].pop(); },
+    rows=>{ rows['14'].layouts[0].probes[0].gradient_N_minus_P[1] *= -1; },
+    rows=>{ rows['14'].floors.layouts[1].gap_three[5] *= -1; },
+    rows=>{ const t = rows['14'].floors.layouts[0].fixed[1]; t.fixed = t.conditional; },
+    rows=>{ rows['23'].comparisons[2].half_per_record *= 2; },
+  ]) {
+    const changed = structuredClone(r);
+    mutate(changed.rows);
+    assert.throws(()=>verifyRemoteReadings(changed,prior,camera), assert.AssertionError);
+  }
+  console.log('Verified the 52–56 witness budget, three delivered routes, six companion comparisons and five timing controls.');
+}

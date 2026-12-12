@@ -182,14 +182,26 @@ with sync_playwright() as p:
             assert '8,553,968,580' in page.locator('#reading-body').inner_text()
             assert '0.90776' in page.locator('#reading-body').inner_text()
             assert page.locator('#reading-body a[download][href$="release-comparisons.json"]').count() == 1
+            page.get_by_text('Can a distant pair hear the phase?', exact=True).click()
+            for value in ['0.07337%', '0.0136545', '0.94048', '1,353']:
+                assert value in page.locator('#reading-body').inner_text()
+            assert page.locator('#reading-body a[download][href$="remote-readings.json"]').count() == 1
             choose_reading('groups')
             assert '786,225' in page.locator('#reading-body').text_content()
             assert '46 / 81' in page.locator('#reading-body').text_content()
             assert '37/36' in page.locator('#reading-body').text_content()
             assert '7.130' in page.locator('#reading-body .stats').inner_text()
             assert '-1/60' in page.locator('#reading-body .stats').inner_text()
+            page.get_by_text('Can we subtract the outside charge?', exact=True).click()
+            for value in ['0.58103512', '0.03478', '-0.02752', '1553016906', '-5/9', '-22/81']:
+                assert value in page.locator('#reading-body').inner_text()
+            page.get_by_text('Can the same launch reach a silent split?', exact=True).click()
+            for value in ['5,202', '1/2916', '-0.02483', '34 local comparisons']:
+                assert value in page.locator('#reading-body').inner_text()
             page.select_option('#group-layout','II')
             page.select_option('#group-probe','P')
+            for value in ['0.61201159', '0.04746', '-0.04335', '-35/54', '-37/162']:
+                assert value in page.locator('#reading-body').text_content()
             assert '7.269' in page.locator('#reading-body .stats').inner_text()
             assert '-1/12' in page.locator('#reading-body .stats').inner_text()
             page.select_option('#group-rule','sharp')
@@ -386,6 +398,9 @@ with sync_playwright() as p:
             assert '0.85754' in page.locator('#reading-body').text_content()
             page.click('[data-line="13"]')
             assert 'Absent' in page.locator('#reading-body .stats').inner_text()
+            page.get_by_text('Does the free beat set the response scale?', exact=True).click()
+            for value in ['0.0085829', '0.0431979', '256 start positions']:
+                assert value in page.locator('#reading-body').inner_text()
             choose_reading('motion')
             assert '8 transfers' in page.locator('#reading-body').inner_text()
             choose_reading('pattern')

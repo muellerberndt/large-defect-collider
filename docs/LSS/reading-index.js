@@ -897,7 +897,87 @@ function releaseLinks(row, journal) {
     file('release-comparisons') + '">Four release comparisons ↓</a></div>';
 }
 
-function memory(data, [pair = '1-3', wait = '594']) {
+function remoteLinks(row, journal) {
+  return '<div class="sources note"><a href="' + row.source + '">Calculation and records ↗</a> · ' +
+    '<a href="journal.html#' + journal + '">Journal</a> · <a download href="' +
+    file('remote-readings') + '">Four follow-up tests ↓</a></div>';
+}
+
+function distantReport(row) {
+  const { receiver: r, banks, two_setting: cal, counterfeit } = row;
+  return more('Can a distant pair hear the phase?',
+    '<p>On fresh Level 1 copies, keep exactly one of the three moves without recording which one. Keep a reference to its phase. After one record, undo the openings. Count every attempt where all three contacts return blank. All original charges are home before the receivers start. With phase correction just <strong>' +
+    (100 * banks.compensated.total).toFixed(5) + '%</strong> of prepared triples pass both selections.</p>' +
+    '<p>Observers ' + r.owners.join(' and ') + ' are ' + r.distance +
+    ' contacts from the nearest launch address. They square their electric reading after subtracting the steady background and compare it to a sign at the source. Each copy supplies one comparison. The ' +
+    fmt(r.settings) + ' appointments span ' + fmt(r.first) + ' to ' + fmt(r.last) + ' local records. A device that only reads the input and sends a replacement can score at most zero on this test.</p>' +
+    table(['Preparation', 'One quantum on success', 'Distant score', 'Lower bound'],
+      [['compensated','Phase corrected'],['raw','Uncorrected'],['marked','Position recorded'],['uniform','No reference tag']].map(([key,label]) => {
+        const b = banks[key];
+        return [label, b.one.toFixed(6), b.witness?.toFixed(8) ?? 'Untested', b.lower?.toFixed(7) ?? 'Untested'];
+      })) +
+    '<p>The quantum fraction comes from the source calculation. The distant score uses the receiver readings and a trusted reference. It needs identical preparations, no other shared entanglement, calibrated frequencies to ' +
+    r.phase_error + ' radian per record and moment error at most ' + r.moment_error +
+    ' in the stated units. These are simulated expectations. A field prepared with the same correlations would pass. A travelling material charge remains unverified.</p>' +
+    '<h4>Why check two settings?</h4><p>In a separate calibration on 1–3, an altered background and ' +
+    counterfeit.scale + ' times the gain give ' + counterfeit.contrast.toFixed(6) +
+    ' contrast. That clears the one-count threshold of 0.99142. Two settings at right angles remove the unknown stable phase. Allowing ' + cal.error +
+    ' error in their combined length gives a recoverable overlap above ' + cal.retention_floor +
+    ' at every wait with both other charge reports, the specified vacuum and suitable corrections for that wait.</p>' +
+    remoteLinks(row, 'charge-release'));
+}
+
+function deliveredSplit(row) {
+  return more('Can the same launch reach a silent split?',
+    '<p>On separate Level 1 copies disclose all nine charges. Keep the outside probe at 7. Exchange 37 with 78 and 6 with 20. Wait ' +
+    fmt(row.wait) + ' field updates, then deliver the middle group to ' + row.detectors.groups[1].join(', ') +
+    '. Three of 81 neutral records succeed. The overall share including preparation is ' + row.overall +
+    '. The routes have different final holdings from the two separately prepared examples with the probe at 0.</p>' +
+    table(['Record', 'Exchanges', 'Peak change after a move ≤', 'Last change without wait ≥'],
+      row.routes.map((r) => [r.record, r.bookings, (Math.ceil(r.peak_upper*1e5)/1e5).toFixed(5), (Math.floor(r.instant_lower*1e5)/1e5).toFixed(5)])) +
+    '<p>Every move costs less in total field work than that copy had at launch. No positive record qualifies with these destinations and the final transfer between two updates. The delay was chosen by search. Reading out the charges destroys interference. This tests guided separation with controller work excluded.</p>' +
+    '<p>All ' + row.detectors.contrasts + ' local comparisons across the split stay silent. The other two groups still hear one another at ' +
+    row.detectors.active.first + ' per unit pulse after one update. Allowing an outside path from 12 to 19 restores a signal.</p>' +
+    remoteLinks(row, 'silent-exit'));
+}
+
+function sameNine(row, i) {
+  const l = row.layouts[i];
+  const bound = row.floors.layouts[i];
+  const interval = (v) => v.map((x) => x.toFixed(8)).join(' to ');
+  return more('Can we subtract the outside charge?',
+    '<p>On Level 202 layout ' + l.name +
+    ', compare all pairs inside the same nine on matched copies. Use each pair of charge readings together before averaging. After removing circulating radiation and the companion contribution, the internal interaction costs more for neutral than positive by <strong>' +
+    interval(l.gradient_pair_N_minus_P) + '</strong> field work units. Multiplying separate charge averages gives ' + interval(l.means_control) + ' and misses this interval.</p>' +
+    table(['Outside probe', 'Whole gradient, neutral minus positive'],
+      l.probes.map((p,k) => [['Original','Opposite','Near'][k], interval(p.gradient_N_minus_P)])) +
+    '<p>The whole field including the companion gives the opposite sign on both layouts. The bounds allow unknown connections outside the ' +
+    fmt(row.component) + ' surveyed owners. A common change in how we divide mean work between the nine and their companion reverses the inferred mass order while preserving every reading. The signed interaction alone cannot weigh an isolated group.</p>' +
+    '<h4>What if more neighbours report?</h4><p>Compare the minimum field work consistent with the readings. At zero distance only the nine sites report. Each extra ring adds their neighbours. For each charge record, allow the cheapest of three or eight return sites. The entries are the difference between two lower bounds, neutral minus positive.</p>' +
+    table(['Rings', 'Observers', 'Three sites', 'Eight sites'],
+      bound.owners.map((n,k) => [k, n, bound.gap_three[k].toFixed(5), bound.gap_eight[k].toFixed(5)])) +
+    '<h4>When is the return site chosen?</h4><p>Keep all five rings. Compare one site chosen for the whole experiment with a fresh choice for each disclosed charge record. The fourth site is the vacant address of observer ' + bound.fourth_owner + '.</p>' +
+    table(['Sites offered', 'One fixed site', 'Choose per record'],
+      bound.fixed.map((c) => [c.count, c.fixed.toFixed(5), c.conditional.toFixed(5)])) +
+    '<p>At the fourth site a separate clock comparison on simulated copies gives <strong>' + bound.fourth_clock +
+    '</strong> for the whole opening, neutral minus positive. Even choosing the cheapest opening on each record from four sites leaves ' +
+    bound.fixed[1].best_conditional_clock +
+    '. A difference between two lower bounds cannot determine the difference between actual costs. No adaptive controller ran on these copies.</p>' +
+    remoteLinks(row, 'common-reference'));
+}
+
+function freeClock(row) {
+  const k = row.rates_per_record.indexOf('1/36');
+  return more('Does the free beat set the response scale?',
+    '<p>On a different Level 4 preparation the clock at ' + row.owners.join('–') + ' advances by 1/36 radian per record. A single visit costs the same at all ' +
+    row.slots + ' start positions. Insert two booked swaps 128 records apart. Move them together while preserving the return measured without a visit across the four schedules.</p>' +
+    table(['Records to first swap', 'Response at 1/36', 'Half point per record'],
+      row.comparisons.map((c) => [c.after ?? 'No swaps', c.normalized_response[k].toFixed(5), c.half_per_record?.toFixed(7) ?? 'None'])) +
+    '<p>The half point shifts fivefold. The reader distinguishes one visit from two. Without swaps the accumulated phase measures total exposure alone. This timing effect leaves the physical size and the intrinsic coupling open.</p>' +
+    remoteLinks(row, 'free-scale'));
+}
+
+function memory(data, remote, [pair = '1-3', wait = '594']) {
   const row = data.rows['04'];
   const calibration = row.ordinary_calibration;
   const arm = row.results.find((r) => r.owners.join('-') === pair);
@@ -927,16 +1007,17 @@ function memory(data, [pair = '1-3', wait = '594']) {
       '</strong> with four messages at this wait. Even a general decoder of the same qubit and reports has a three-message ceiling of ' +
       (Math.ceil(bank.ordinary.three_upper * 100000) / 100000).toFixed(5) + '. This comparison assumes perfect retention of the two sharp charge locations and a trusted detector. It includes a pair correlated with another observer.</p>' +
       '<p>At 1–3 after one record, ' + fmt(calibration.blanks) + ' of ' + fmt(calibration.trials) +
-      ' ordinary copies returned blank. If one gain sets both the electric phase and the loss, this single count puts the recoverable overlap above 0.94474 for all three pairs at every free wait. It allows 0.0002 error on the signed contrast. The required phase corrections still need separate calibration. A distant reader cannot tell opposite phases apart while one endpoint keeps a perfect charge record.</p>') +
+      ' ordinary copies returned blank. With zero extra reference phase, if one gain sets both the electric phase and the loss, this single count puts the recoverable overlap above 0.94474 for all three pairs at every free wait. It allows 0.0002 error on the signed contrast. The required phase corrections still need separate calibration. A distant reader cannot tell opposite phases apart while one endpoint keeps a perfect charge record.</p>') +
     more('What if the phase convention is unknown?',
       '<p>The original four-tag test instead uses the length of the first pair of contrasts. On the selected contact, visibility is at least ' + lower(arm.first_visibility_lower) +
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
-    releaseLinks(row, 'released-memory');
+    releaseLinks(row, 'released-memory') +
+    distantReport(remote.rows['04']);
   for (const key of ['memory-pair', 'memory-wait']) on(key, () => {
     const choice = [el('memory-pair').value, el('memory-wait').value];
     route('memory', ...choice);
-    memory(data, choice);
+    memory(data, remote, choice);
     focus(key);
   });
 }
@@ -951,7 +1032,7 @@ function lateChoice(row) {
     '<h4>What if one group breaks apart?</h4><p>Keep the same nine holders and the outside probe at 0 in two new examples. At 12, 16 and 19, only 12 and 16 can exchange internally. They can see their own choice. No internal choice changes a signed reading across this split, even at finer resolution. The other two groups still hear each other.</p>' +
     table(['Nine holders', 'Work at this endpoint', 'Launch records with at least this much work'], row.dissolved.endpoints.map((r,i) =>
       [i ? 'Positive' : 'Neutral', r.cost, r.affordable_sharp_count + ' / 81'])) +
-    '<p>Moving the charge between 4 and 0 connects the two examples. Allowing a path through outside stations makes the silent group detectable again. The examples show why keeping groups intact matters. No path to them from the original launch has been demonstrated.</p><p>The same 0–4 transfer changes from −1/36 to +0.00905762 radians when a separately supplied field is added to both openings. Every material charge is unchanged. This is a control on the clock, with no assumption that ordinary exchanges produce the added field.</p>' +
+    '<p>Moving the charge between 4 and 0 connects the two examples. Allowing a path through outside stations makes the silent group detectable again. The examples show why keeping groups intact matters. A route to those exact endpoints remains open. The separate delivery test keeps the outside probe at 7.</p><p>The same 0–4 transfer changes from −1/36 to +0.00905762 radians when a separately supplied field is added to both openings. Every material charge is unchanged. This is a control on the clock, with no assumption that ordinary exchanges produce the added field.</p>' +
     releaseLinks(row, 'local-response'));
 }
 
@@ -980,7 +1061,7 @@ function twoCut(row) {
     releaseLinks(row, 'two-cut'));
 }
 
-function modes(data, changed, support, release, [id]) {
+function modes(data, changed, support, release, remote, [id]) {
   const m = id == null ? data.modes[0] : data.modes.find((x) => String(x.id) === id);
   if (!m) return noMatch('modes');
   const taps = Object.keys(data.listeners).filter((k) => m[k]);
@@ -1048,6 +1129,7 @@ function modes(data, changed, support, release, [id]) {
     '<p><a href="#rest">Can the neighbours account for these frequencies?</a> · <a href="#species">Compare particle types</a></p>' +
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     twoCut(release.rows['23']) +
+    freeClock(remote.rows['23']) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -1074,7 +1156,7 @@ function modes(data, changed, support, release, [id]) {
     sources('free_modes', 'modes', 'changed', 'supports');
   const change = (v, what) => {
     route('modes', v);
-    modes(data, changed, support, release, [v]);
+    modes(data, changed, support, release, remote, [v]);
     focus(what);
   };
   on('mode-id', (v) => change(v, 'mode-id'));
@@ -1110,7 +1192,7 @@ function selectedSplit(r) {
     r.source + '">Proof and replay ↗</a> · <a download href="' + file('selected-split') +
     '">Download the Level 1 comparison ↓</a></p>');
 }
-function groups(d, selected, release, [layout = 'I', tag = 'N', how = 'unsharp']) {
+function groups(d, selected, release, remote, [layout = 'I', tag = 'N', how = 'unsharp']) {
   if (!['I','II'].includes(layout) || !['P','N'].includes(tag)) return noMatch('groups');
   const i = layout === 'II' ? 1 : 0;
   const row = d.layouts[i], record = row[tag], split = record.separation;
@@ -1149,7 +1231,9 @@ function groups(d, selected, release, [layout = 'I', tag = 'N', how = 'unsharp']
         : 'The random choice uses the same answer frequencies as the 90% detector. It preserves every comparison but raises mean work.') +
     ' The price excludes control and memory. Neither free binding nor rest mass follows.</p>' +
     transferClock(release.rows['14'], i) +
+    sameNine(remote.rows['14'], i) +
     lateChoice(release.rows['13']) +
+    deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
@@ -1159,7 +1243,7 @@ function groups(d, selected, release, [layout = 'I', tag = 'N', how = 'unsharp']
   for (const key of ['group-layout', 'group-probe', 'group-rule']) on(key, () => {
     const choice = ['group-layout', 'group-probe', 'group-rule'].map((id) => el(id).value);
     route('groups', ...choice);
-    groups(d, selected, release, choice);
+    groups(d, selected, release, remote, choice);
     focus(key);
   });
 }
@@ -1866,11 +1950,11 @@ async function show() {
     flight: [flight, 'rest', 'pairs', 'signal', 'quantum'],
     pulse: [pulses, 'observer-material'],
     pairs: [pairs, 'spectrum', 'pairs', 'pair-counts', 'dossiers', 'footprint-links'],
-    modes: [modes, 'modes', 'changed', 'supports', 'release-comparisons'],
+    modes: [modes, 'modes', 'changed', 'supports', 'release-comparisons', 'remote-readings'],
     pattern: [pattern, 'shapes'],
     motion: [motion, 'motion'],
-    memory: [memory, 'release-comparisons'],
-    groups: [groups, 'three-groups', 'selected-split', 'release-comparisons'],
+    memory: [memory, 'release-comparisons', 'remote-readings'],
+    groups: [groups, 'three-groups', 'selected-split', 'release-comparisons', 'remote-readings'],
     witness: [witness, 'quiet-witness', 'transfer-assumptions'],
   }[key] || [(d, a) => records(d, key, a), 'information'];
   try {
