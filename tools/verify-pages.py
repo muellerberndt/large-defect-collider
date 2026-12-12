@@ -476,6 +476,12 @@ with sync_playwright() as p:
                 page.get_by_text('Download the wait comparison').click()
             assert json.loads(event.value.path().read_text()) == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-wait.json').read_text())
+            page.get_by_text('Can two neighbours untangle three distant signals?', exact=True).click()
+            distant = page.get_by_text('Download the distant readings')
+            assert distant.is_visible() and distant.get_attribute('download') is not None
+            assert '729/256' in distant.locator('xpath=ancestor::details[1]').inner_text()
+            assert page.request.get(distant.evaluate('a => a.href')).json() == json.loads(
+                (docs / 'LSS/data/observer-readings/charge-moments.json').read_text())
             page.get_by_text('Can counting the other seats rule out halves?', exact=True).click()
             hosts = page.get_by_text('Download the three preparations')
             assert hosts.is_visible() and hosts.get_attribute('download') is not None

@@ -322,6 +322,25 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const r = json('charge-moments');
+  assert.equal(r.manifest_sha256, json('charge-hosts').manifest_sha256);
+  assert.deepEqual(r.receiver, [52,56]);
+  assert.deepEqual(r.sources, [[1,3],[10,11],[25,66]]);
+  assert.deepEqual(r.archived_shot, [0,0,0]);
+  assert.deepEqual(r.first_impulse, ['0','1/2673','209/247860']);
+  assert.deepEqual(r.conditioning.map(x => x.det_mod_101), [33,41,40,4]);
+  assert.equal(r.counts_2_to_17.length, 16);
+  for (const [name, ratio, residual] of [
+    ['registered','1','0'], ['quarters','1/4','729/256'], ['halves','0','81/16'],
+  ]) {
+    assert.equal(r.checks[name].first_ratio, ratio);
+    assert.deepEqual(r.checks[name].sources.map(x => x.residual), Array(3).fill(residual));
+  }
+  assert.deepEqual(r.checks.tied.sources, r.checks.registered.sources);
+  assert.notEqual(r.checks.tied.mixed12, r.checks.registered.mixed12);
+  assert.equal(r.checks.mixed.sources[0].residual, '243/16');
+}
+{
   const { manifest_sha256, primary, prepared, delivery, counts } = json('charge-hosts');
   assert.equal(manifest_sha256, 'af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3');
   assert.deepEqual([primary.initial_thirds, primary.settled_thirds], [-46, -46]);

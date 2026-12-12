@@ -938,6 +938,20 @@ Recording the charge position before the first visit erases the change and prese
 
 [Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
 
+<a id="charge-moments"></a>
+
+## Recovering three opening currents at 52–56
+
+13 December 2026 · Reciprocal Seam · OW-01 · Level 1
+
+On the complete seed 2026120113 preparation the first contributions to the 52–56 comparison come at count 3 with gains 0, 1/2673 and 209/247860. With independent identical fair draws the ratio of excess variance to squared mean change, multiplied by the squared sum of gains divided by their sum of squares, is 1 for the registered split, ¼ for quarters and 0 for halves. The first opening is invisible at that count.
+
+Separate terminal reads at counts 2 through 17 give all 34 joint moments through order four under an independent stationary background. The four interpolation determinants modulo 101 are 33, 41, 40 and 4. For each current X the expectation of X²(X−3)² is zero. Under additive balance and complementary symmetry the full step is twice the mean. Correlated endpoint choices pass even when the first ratio fails. A mixture of two overshoots and six halves matches the tied endpoint moments through degree three and gives 243/16 at the fourth test. The archive gives just one draw. The repeated copies take their shifts from the charge table. Independent review reproduced all local moments and confirmed the endpoint implication.
+
+On the ten-holder comparison an isolated move retaining the six colour sites would force a silent weak product. The booked route also moves a quarter if driven. Two extra supplied weak stocks can balance intermediate phase turns for any split. The coupling question stays open.
+
+[Raw readings](../docs/LSS/data/observer-readings/charge-moments.json) · [Theory and sensitivity](https://github.com/FloatingPragma/observer-patch-holography/blob/026489d41b0a6efaeef20c5e4849e5814d88d04f/model/candidate_laws/reciprocal_seam/openwave/row_01/distant_moments/README.md) · [Isolation and interference controls](https://github.com/FloatingPragma/observer-patch-holography/blob/026489d41b0a6efaeef20c5e4849e5814d88d04f/model/candidate_laws/reciprocal_seam/openwave/row_01/REVIEW_20261213.md)
+
 <a id="charge-hosts"></a>
 
 ## Three preparations that distinguish a whole charge from fractions

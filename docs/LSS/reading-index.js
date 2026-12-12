@@ -2654,6 +2654,16 @@ function chargedRoute(data, checks, key) {
       '<p>Immediate return hides every split. Add the results of two consecutive waits, then divide by the same sum for the intact delivery. On this geometry the answer recovers the share for any positive number of updates in exact arithmetic. Small signals can fall below a real meter’s resolution.</p>' +
       '<p><a href="journal.html#charge-wait">Why the reference works</a> · <a download href="' +
         file('charge-wait') + '">Download the wait comparison ↓</a></p>') +
+    more('Can two neighbours untangle three distant signals?',
+      '<p>Observers 52 and 56 listen to their shared contact once per copy. At count 2 they hear the background. At count 3 two signals overlap. Compare the change in average and spread with the signal strengths predicted by the geometry. For independent openings with the same two equally likely shares, this gives a simple ratio.</p>' +
+      table(['Shares', 'Ratio at first arrival', 'Fourth moment test'], [
+        ['Whole and zero', '1', '0'],
+        ['Quarter and three quarters', '¼', '729/256'],
+        ['Half and half', '0', '81/16'],
+      ]) +
+      '<p>The last column uses 16 appointments and all three openings. It averages the square of the received amount times the square of its difference from the full step, after separating the sources. Only zero or a full step can give exactly zero. The openings can be correlated. The background must be independent. These simulated readings use the assigned charges. The archived shot alone cannot give the averages.</p>' +
+      '<p><a href="journal.html#charge-moments">How to separate the signals</a> · <a download href="' +
+        file('charge-moments') + '">Download the distant readings ↓</a></p>') +
     more('Can counting the other seats rule out halves?',
       '<p>Count a double twice, a single once and a vacancy zero times. On three Level 1 copies, let every weak single be of either kind. Ask which counts could make all the contact readings balance without an outside source. The last column tests a different charge rule with different contents.</p>' +
       table(['Copy', 'Total load', 'Colour stocks', 'Colour stocks for a quarter split'], [
