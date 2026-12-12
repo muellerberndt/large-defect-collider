@@ -1,5 +1,15 @@
 # Collider research journal
 
+<a id="two-images"></a>
+
+## Can the same flash come from two directions?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+The [single-pulse test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/free_images/README.md) recovers two directions 29.99° and 30.60° apart on the fully enrolled optical cone. A fresh seven-channel test recovers +28.50° and −28.31° without a reference waveform. Four ordinary controls show no split. The [two optical lengths](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/free_images/LIMIT.md) explain gaps of 35 and 22 hand radians within two radians. The local assessment is Partial for conical bending. No Shapiro residual or gravitational clock shift has been identified.
+
+[Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
+
 <a id="singlet-band"></a>
 
 ## Does a moving group keep its positive centre?
