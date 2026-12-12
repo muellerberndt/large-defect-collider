@@ -234,6 +234,9 @@ with sync_playwright() as p:
             page.get_by_text('Can one distant contact count the travelling packet?', exact=True).click()
             for value in ['95.10%', '41.73%', '0–3, 0–4, 1–3']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can two ordinary openings produce a joint signal on their own?', exact=True).click()
+            for value in ['20,857', '1.9524', '95.40%']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can the launch be public?', exact=True).click()
             for value in ['0.96285', '0.007061', '0.0187%']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -317,6 +320,9 @@ with sync_playwright() as p:
             page.get_by_text('Can two contacts at a time verify the joint colour signal?', exact=True).click()
             for value in ['220 ways', '2/3', '144 give', '48 give', '78 pilot', '702 adjustable']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Does losing the neutral member cost more than moving it?', exact=True).click()
+            for value in ['same 14 booked contacts', '6 neutral cases', '38 work units']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can a neutral member leave without changing the field?', exact=True).click()
             for value in ['1/2 of selected attempts', '6 matched comparisons', 'Compare 50 with 69']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -353,6 +359,9 @@ with sync_playwright() as p:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can the standard change which group looks heavier?', exact=True).click()
             for value in ['-0.026028', '0.017653', '0.657582']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can a direction carried by the field weigh the nine?', exact=True).click()
+            for value in ['-0.004471 to 0.004471', '0.006555 to -0.006555', '5.071455 or 10.142911']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can a second opening supply the missing mass reference?', exact=True).click()
             for value in ['-0.163832 to -0.171364', '0.015262 to 0.054318', '3,020 of 3,025']:
@@ -684,6 +693,9 @@ with sync_playwright() as p:
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             page.get_by_text('Why does the lowest work reading jump?', exact=True).click()
             for value in ['45, 64, 65, 67', '5.58668', '3.70900']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can a rare burst fool the work test?', exact=True).click()
+            for value in ['unit strength on all 26 lines', '11 lines still distinguish it']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can a relay pass every frequency test and lose the signal?', exact=True).click()
             for value in ['One extra test with no incoming quantum', 'above 94.87%']:

@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "cf66cfb4aef31c1426c8b0ac711a501bed0e3950"
+PIN = "14ad495f3701d0160795ce04ead4aa626a26e61f"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "twoReturns": "row_04/two_returns/result.json",
+    "relocationWork": "row_13/relocation_work/result.json",
+    "relativeMotion": "row_14/relative_motion/result.json",
+    "delayedWork": "row_23/delayed_work/result.json",
     "publicSignal": "row_04/public_signal/result.json",
     "materialLoss": "row_13/material_loss/result.json",
     "independentOffset": "row_14/independent_offset/result.json",
@@ -395,6 +399,21 @@ def build(local=False):
             assert result[name][key] == result[earlier][key]
         assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
     assert result["publicSignal"]["design_sha256"] == sha256(read("row_04/public_signal/DESIGN.md")).hexdigest()
+    for name, earlier in [
+        ("twoReturns", "privateTransfer"),
+        ("relocationWork", "materialLoss"),
+        ("relativeMotion", "isolatedGroups"),
+        ("delayedWork", "privateTransfer"),
+    ]:
+        for key in ("manifest_sha256", "release", "archive_sha256"):
+            assert result[name][key] == result[earlier][key]
+        if name != "delayedWork":
+            assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
+    assert result["twoReturns"]["design_sha256"] == sha256(read("row_04/two_returns/DESIGN.md")).hexdigest()
+    assert result["relocationWork"]["offset_sha256"] == result["inputs"]["independentOffset"]["sha256"]
+    assert result["relativeMotion"]["spectrum_sha256"] == result["inputs"]["spectrum"]["sha256"]
+    for key, name in [("private", "privateTransfer"), ("pair", "dressedScale"), ("active", "dynamicScale")]:
+        assert result["delayedWork"]["source_sha256"][key] == result["inputs"][name]["sha256"]
     check_crossing(result["crossing"])
     return result
 

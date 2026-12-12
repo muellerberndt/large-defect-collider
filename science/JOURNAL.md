@@ -12,6 +12,54 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 [Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/66fd074065a2b45fe10cec0bc7b3d96ca7cc475c/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions/README.md)
 
+<a id="two-returns"></a>
+
+## Can two ordinary openings produce a joint signal on their own?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+At count 20,857 ask one pair where its charge is and the other to try to undo its opening. Swap the questions on fresh copies. On vacuum the two signed products sum to 1.9524. Mixtures of independent contact readings reach at most 1 with the calibrated instruments.
+
+Over both orientations and 27 incident preparations, simulated counts give a 99% lower confidence bound of 95.4% for overlap with a maximally entangled pair. The separate radiation check needs a precise pointer and a pause at the source during detection. This leaves the question of free material motion open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/14ad495f3701d0160795ce04ead4aa626a26e61f/model/candidate_laws/reciprocal_seam/openwave/row_04/two_returns/README.md)
+
+<a id="relocation-work"></a>
+
+## Does losing the neutral member cost more than moving it?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+After staging, use the same booked contacts in two orders. One ending restores the three groups. The other loses a member. Both cost zero extra field work. In six neutral cases a spare can replace a departing member and every identification passes.
+
+The positive preparation has no spare at fixed charge locations. A detector can pay 38 work units on learning the outcome. Reversing that payment preserves the group readings, so it cannot establish a breakup price.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/14ad495f3701d0160795ce04ead4aa626a26e61f/model/candidate_laws/reciprocal_seam/openwave/row_13/relocation_work/README.md)
+
+<a id="relative-motion"></a>
+
+## Can a direction carried by the field weigh the nine?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Observers 52 and 56 see a signed reading reverse between counts 455 and 1,364. On two ordinary preparations the signs are opposite. Adding one or two quanta costs the same for either charge class.
+
+The added energy is all in the radiation. On these eight material alternatives every conserved directional reading that reverses with the specified clock reversal vanishes. A local recoil comparison and the isolated mass order remain open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/14ad495f3701d0160795ce04ead4aa626a26e61f/model/candidate_laws/reciprocal_seam/openwave/row_14/relative_motion/README.md)
+
+<a id="delayed-work"></a>
+
+## Can a rare burst fool the work test?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+A rare burst in a control preserves average bills but raises the apparent strength inferred from their squares by 18% to 55%. After release choose between reading the pulse and checking whether the outgoing radiation is empty.
+
+The second test recovers equal strength on all 26 lines. With protected inputs and the stated precision it rejects a planted increase. The model gives no independent onset on these preparations.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/14ad495f3701d0160795ce04ead4aa626a26e61f/model/candidate_laws/reciprocal_seam/openwave/row_23/delayed_work/README.md)
+
 <a id="public-signal"></a>
 
 ## Can the launch be public?

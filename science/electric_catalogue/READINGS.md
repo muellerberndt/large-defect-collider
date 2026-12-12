@@ -25,7 +25,12 @@ From this checkout run `python3 -B tools/build-release-comparisons.py --verify` 
 
 ## Equal visits and separation costs
 
-The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 62 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 66 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+
+* **[Two ordinary returns](../../docs/journal.html#two-returns).** At 20,857 continuing counts take the two local signed products on separate preparations. The simulated count test concerns the dressed contacts. The separate radiation check needs the source held out of further service during pointer detection.
+* **[Same booked contacts](../../docs/journal.html#relocation-work).** Start the meter at the middle, with no inward timing record. Keep the preparation costs separate and reverse the detector payment as a control. A spare upper can preserve identification on the neutral branch.
+* **[Direction of the signal](../../docs/journal.html#relative-motion).** At 52–56 compare 455 with 1364 after the ordinary releases. Account for every added work quantum in the radiation before attributing recoil to the nine.
+* **[One delayed work bit](../../docs/journal.html#delayed-work).** Keep the incident line, starting orientation and movement reports private through detector commitment. Compare a threshold with the squared work reading on the rare-burst control.
 
 * **[Public launch](../../docs/journal.html#public-signal).** In Phase memory use fresh copies and choose the detector after transit. Copying the address can preserve every distant reading but erases the echo. Keep both calibrated address sectors and exclude extra records at the echo.
 * **[The missing neutral member](../../docs/journal.html#material-loss).** In Three groups compare reports three contacts apart after a booked exchange. Electric readings alone miss the change. The balanced comparisons tie on every material region of diameter two or less.
