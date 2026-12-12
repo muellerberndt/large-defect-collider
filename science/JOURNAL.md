@@ -1,5 +1,19 @@
 # Collider research journal
 
+## Which preparations fit the same signal?
+
+12 December 2026. [Choose a measured outcome](https://ldc.floatingpragma.ai/catalogue.html#primary) · [Receipts, readers and controls](https://github.com/FloatingPragma/observer-patch-holography/tree/f1d24c87d955c58f1abef1008c2cb93e39fc4032/model/candidate_laws/reciprocal_seam/particles/observer_census/)
+
+Start with the two signed copies of the primary comparison at Level 202, radius 7,904. Zero is compatible with 119,530,277 quiet and 2,006,862 strict encounters. A second measurement of the input loads distinguishes them. Replacing the signed change d with d²/18 preserves the information about whether a repair took place. It loses 0.01621 bits per contact about which ordered loads met. Each eligible pair counts once. Abstentions have no reading.
+
+Pooling the separately acquired electric and receiver outcomes by complete footprint gives 30 occupied bins. Only five bins select a single signed class. Each contains just one record. The average information about class is 0.099179 bits. Conditional on the number of seams it falls to 0.000196 bits. This inversion treats each complete footprint as one example. It presupposes the grouping is available. The observers' individual records and experimental deliveries are distinguished in the [catalogue](https://ldc.floatingpragma.ai/catalogue.html#pattern/0.5/both).
+
+We compared the difference of two local face circulations with the same incoming field in each preparation. The enrolled chart admits 1,189 two-face patterns in the certified search, spanning 1,175 independent directions. The stored opening has a nonzero component on 233 comparisons. On the declared area-weighted free step, adding an exterior disturbance changes individual readings but leaves all 38,048 tested projected values exact. The support test is exhaustive for one or two closed faces with known neighbours. Wider modes remain open.
+
+On the separate radius-3,000 chart, 54 increments suffice for either archived listener to resolve 25 lines. Both predicted every held increment exactly. Changing two initial loads at fixed total enables two additional frequencies, resolved by other listeners. The allowed sharp openings realize exactly eight distinct frequency sets on this closed chart. They do not identify eight species.
+
+A separate sharp-load intervention can give a difference that moves across eight primary services. Once settled, the same comparisons leave the loads fixed. The identity of a moving stock, free propagation across apertures and a calibrated relation between energy and momentum remain open.
+
 ## Can the field pay for the separated charges?
 
 Two neutral groups start with the same stock inventory as their possible products. Place the negative partner far enough away that the two boundaries share no seam. At an exchange score of at least 7.999999 out of eight, the products require over 0.10434 or 0.08328 units of extra field work.

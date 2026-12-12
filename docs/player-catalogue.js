@@ -106,7 +106,7 @@ function columns(){
   if(kind==='footprints' && map) return [
     ['component_id','Footprint'],['energy','U (field)'],['shape','Shape'],['per_seam','U / seam'],
     ['edges','Seams'],['nonzero_faces','Marked faces'],['class_id','Class'],['third_receipts','Deliveries'],
-    ['readout_group','Weak Z'],['site_work_gaps','Site gaps'],['bond_work_half_gaps','Bond ½-gaps'],['information_bits','Bits']
+    ['readout_group','Weak Z'],['site_work_gaps','Site gaps'],['bond_work_half_gaps','Bond ½-gaps'],['information_bits','Class rarity (bits)']
   ];
   return kind==='footprints'?[['component_id','Footprint'],['shape','Shape'],['edges','Seams'],['site_work_gaps','Site work (gaps)'],['information_bits','Information (bits)']]:[['station_offset','Station'],['disposition','Disposition'],['partner_offset','Partner'],['formation_rank','Service rank']];
 }
@@ -205,18 +205,18 @@ async function inspect(row){
     let note=detail?.annotation||item.annotation||{name:null,tags:[],note:'',version:0};
     const body=by('detail-body');by('detail-status').textContent='';
     const cells=mode==='footprints'?[
-      ['Shape',human(item.shape),valueHelp('shape',item.shape)],
-      ['Signed class',number(item.class_id),measurements.class_id],
-      ['Marked / connected faces',number(item.nonzero_faces)+' / '+number(item.faces),measurements.nonzero_faces],
       ['Tagged deliveries',number(item.third_receipts),measurements.third_receipts],
       ['Zero-reference U (field units)',number(u),'Square one end’s flux change per link and divide the sum by 18. The opening flux is unspecified.'],
       ['U per strict seam',number(u===null?null:u/item.edges),measurements.per_seam],
       ['Whole-excitation rest mass','Unmeasured','The complete excitation needs a calibrated rest-frame measurement.'],
       ['Active gravitational mass','Unmeasured','This formation has no same-source gravitational weighing.'],
+      ['Shape',human(item.shape),valueHelp('shape',item.shape)],
+      ['Signed class',number(item.class_id),measurements.class_id],
+      ['Marked / connected faces',number(item.nonzero_faces)+' / '+number(item.faces),measurements.nonzero_faces],
       ['Site work (gaps)',number(item.site_work_gaps),measurements.site_work_gaps],
       ['Bond work (half-gaps)',number(item.bond_work_half_gaps),measurements.bond_work_half_gaps],
-      ['Endpoint ΔH (nats)',number(item.endpoint_load_entropy_change_nats),measurements.endpoint_load_entropy_change_nats],
-      ['Signed-class information (bits)',number(item.information_bits),measurements.information_bits],
+      ['Endpoint load ΔH (nats)',number(item.endpoint_load_entropy_change_nats),measurements.endpoint_load_entropy_change_nats],
+      ['Signed-class rarity (bits)',number(item.information_bits),measurements.information_bits],
       ['Enclosing comparison',human(item.topology_status),valueHelp('topology_status',item.topology_status)],
       ['Screen x / y / z',[item.x,item.y,item.z].map(number).join(' / '),measurements.coordinates]
     ]:[
@@ -245,6 +245,11 @@ async function inspect(row){
       label.href = 'particles-leptons.html#lepton-registration';
       note.append(label, document.createTextNode('. The catalogue itself records no rest masses.'));
       body.append(note);
+    }
+    if(discoveryRun==='level202-r7904' && detail && u!==null && item.readout_group){
+      const inverse=element('a','Which other shapes fit these readings?');
+      inverse.href='catalogue.html#pattern/'+u+'/'+item.readout_group;
+      body.append(inverse);
     }
     body.append(fieldList(cells));
     if(profile && detail && u!==null) body.append(peers(profile,detail,u));

@@ -23,7 +23,7 @@ export function mountHeader(current) {
   const nav = document.querySelector('.mast nav');
   for (const [label, path, help] of [
     ['Player','./','Watch the native screen and the central observer’s readings on the same replay.'],
-    ['Excitations','catalogue.html','Browse individual recorded repair footprints and the candidate readouts linked to each.'],
+    ['Excitations','catalogue.html','Start with a measured signal and inspect compatible preparations, free responses or repair footprints.'],
     ['Particles','standard-model.html','Compare current candidates for the Standard Model particles and inspect the evidence for each.'],
     ['Instruments','instruments.html','Run the work meter, inspect observer records or apply a local seam comparison.'],
     ['Journal','journal.html','Read what each experiment measured, which preparation was used, and where its records are stored.'],

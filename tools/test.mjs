@@ -76,6 +76,7 @@ for(const [label,script] of [
   ['player register and the journal replay','verify-player-register'],
   ['weighing player, station counts and guided controls','verify-weighing-player'],
   ['particle table against its ranking data','verify-particle-table'],
+  ['Reading to preparation and free signals','verify-reading-index'],
   ['Level 202 two-end detector controls','verify-observer-census'],
   ['Observer address index, journal and detector panels','verify-observer-records'],
   ['Level 202 nested catalogue and gateway controls','verify-catalogue-overlap'],
