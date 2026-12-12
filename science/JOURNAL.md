@@ -72,7 +72,7 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 A neutral group on the Level 4 rim gained 0.00835461 exchange units without changing the weak magnetic response to a common beam at first order. Five outside receivers recovered the increase by comparing a pulse sent once around a loop with one sent twice. The inferred energy agreed with separate kicks to the vacancy and the negative charge.
 
-We checked all 99 independent changes of the ten alternatives. At a uniform opening, the entropy change of five parity readings is ln(3/2) times the change in material energy. The neighbours lose the same amount of conditional uncertainty. An extra report on just one outcome breaks this balance. A proper-area measurement is still needed.
+We checked all 99 independent changes of the ten alternatives. At a uniform opening, the entropy change of five parity readings is ln(3/2) times the change in material energy. The neighbours lose the same amount of conditional uncertainty. An extra report on just one outcome breaks this balance. To predict area contraction from this result, the boundary record must have the calibrated area cost on a region of fixed proper volume. A structural proof of that correspondence would suffice.
 
 At two receivers a source exchange slowed one wave pattern by 0.339 parts per billion in the specified observation window. A second pattern started at the same rate and kept it. In a separate trial two material hands kept their rates through three source exchanges. These simulated controls distinguish a selective optical response from a common clock change. Whole-body mass and an independent gravitational coupling remain open.
 
