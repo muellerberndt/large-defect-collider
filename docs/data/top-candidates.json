@@ -522,6 +522,11 @@
           "label": "Colour pairing and breakup on the complete 80-observer sphere",
           "href": "journal.html#three-colour-pairs-and-breakup",
           "run": "level1"
+        },
+        {
+          "label": "Colour and weak responses on the same pair",
+          "href": "journal.html#one-colour-and-weak-response",
+          "run": "level1"
         }
       ],
       "targets": [
@@ -534,7 +539,7 @@
         "a symmetric pair with the same charge and centre phase unless odd exchange or the Casimir is also read",
         "independent same-sign stocks in the settlement"
       ],
-      "same_source_test": "Connect the same naturally formed stock to the colour and exchange readers, physical spin and flavour-selective reactions or gauge-invariant spectroscopy. On this cut, independent neighbours pass the same-rim singlet test at the observed rate. A flavour-sensitive reaction or colour-neutral spectral line must follow the same candidate."
+      "same_source_test": "A prepared colour pair and its occupied weak centre give one six-dimensional internal response. The measured turns span 36 independent operations. Two unmixed triplets permit at most 18. Twelve longer sequences agree with the reconstruction. Identical copies give the same readings, leaving the three flavours in each charge class tied. Connect the same naturally formed stock to the colour and exchange readers, physical spin and flavour-selective reactions or gauge-invariant spectroscopy. On this cut, independent neighbours pass the same-rim singlet test at the observed rate. A flavour-sensitive reaction or colour-neutral spectral line must follow the same candidate."
     },
     "down-type": {
       "standing": "Measured local charge sum",
@@ -601,6 +606,11 @@
           "label": "Colour pairing and breakup on the complete 80-observer sphere",
           "href": "journal.html#three-colour-pairs-and-breakup",
           "run": "level1"
+        },
+        {
+          "label": "Colour and weak responses on the same pair",
+          "href": "journal.html#one-colour-and-weak-response",
+          "run": "level1"
         }
       ],
       "targets": [
@@ -614,7 +624,7 @@
         "a composite with the same total charge",
         "two neighbouring retained colour stocks alongside a lower weak endpoint"
       ],
-      "same_source_test": "A same-preparation centre, colour representation, spin and flavour-selective production/decay or colour-neutral spectroscopy. The ten-face field comparison included six seams the archive refused. Its twelve electric-energy minima fall outside the bounds on the enrolled network at those endpoints. On this cut, independent neighbours pass the same-rim singlet test at the observed rate. A flavour-sensitive reaction or colour-neutral spectral line must follow the same candidate."
+      "same_source_test": "A prepared colour pair and its occupied weak centre give one six-dimensional internal response. The measured turns span 36 independent operations. Two unmixed triplets permit at most 18. Twelve longer sequences agree with the reconstruction. Identical copies give the same readings, leaving the three flavours in each charge class tied. A same-preparation centre, colour representation, spin and flavour-selective production/decay or colour-neutral spectroscopy. The ten-face field comparison included six seams the archive refused. Its twelve electric-energy minima fall outside the bounds on the enrolled network at those endpoints. On this cut, independent neighbours pass the same-rim singlet test at the observed rate. A flavour-sensitive reaction or colour-neutral spectral line must follow the same candidate."
     },
     "anti-up-type": {
       "standing": "Identity open",
@@ -910,7 +920,7 @@
   },
   "scientific_mapping": {
     "schema": "oph.reciprocal-seam.standard-model-candidate-map.v1",
-    "sha256": "ff18654897bd3e514684fef0b958071ddce247b22e3689b9d0a055444c6d1a46",
+    "sha256": "babd43d73791083403cebe85cbdd94af72cc287493ad293cca2d148c8bddb083",
     "href": "LSS/data/excitations/standard-model-map.json"
   }
 }
