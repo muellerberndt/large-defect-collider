@@ -410,6 +410,18 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="signed-flow"></a>
+
+## Do both waves carry energy the same way?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+A group of 59 loops has just one crossing to its neighbours. From comparison 13 to 14, simulated counters show that the group gains energy for the original pulse and loses energy for the timed pulse. This test isolates the contribution from exactly one quantum.
+
+Over comparisons 13 to 62, the calculation predicts a net gain for every combination of the two patterns. The amount varies with the combination. A difference in arrival times can explain the short reading, so the receivers need an independent direction measurement to identify polarization.
+
+[Receiver comparisons and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/93de637aaa1420bd0c828e2ce97dabc47386246f/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/FLOW.md)
+
 <a id="home-timing"></a>
 
 ## Can the charge stay near home and send both waves?
