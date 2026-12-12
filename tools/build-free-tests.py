@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "59c01c921ab2f192d12be69762476f82396f4ef5"
+PIN = "7231917612802ebb9221a445acf41850f1708f50"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "selection": "row_04/selection_free/result.json",
+    "shared": "row_13/shared_phase/result.json",
+    "paired": "row_14/paired_mass/result.json",
+    "responseFree": "row_23/free_response/result.json",
     "passive": "row_04/passive_origin/result.json",
     "interaction": "row_13/free_interaction/result.json",
     "basis": "row_13/free_interaction/basis.json",
@@ -256,6 +260,20 @@ def build(local=False):
     for name in ("basis", "clockOrigin"):
         for path, h in result[name]["sha256"].items():
             assert sha256(read("row_13/" + path)).hexdigest() == h
+    for name in ("selection", "shared", "paired", "responseFree"):
+        assert result[name]["manifest_sha256"] == binary["manifests"][0]
+        assert result[name]["release"] == result["visit"]["release"]
+        assert result[name]["archive_sha256"] == result["local"]["archive_sha256"]
+    assert (
+        result["selection"]["source_sha256"]
+        == sha256(read("row_04/capture/PROOF.md")).hexdigest()
+    )
+    assert (
+        result["selection"]["design_sha256"]
+        == sha256(read("row_04/selection_free/DESIGN.md")).hexdigest()
+    )
+    assert result["shared"]["phase_sha256"] == result["inputs"]["interaction"]["sha256"]
+    assert result["paired"]["input_sha256"] == result["motion"]["parent_sha256"]
     check_crossing(result["crossing"])
     return result
 
