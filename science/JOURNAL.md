@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="passive-origin"></a>
+
+## Can an ordinary opening launch a clean packet?
+
+12 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+An ordinary opening alone gives less than a 1.78% chance of one quantum per attempt. Calibrate one angle on matched copies and try to undo the opening after one comparison. No exchange is needed.
+
+Only about one to three attempts in a thousand give the release flag. Among flagged trials the predicted probability of one quantum in the travelling packet and none elsewhere exceeds 96.56% across all 228,228 placements. The return and the detector still require apparatus.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/59c01c921ab2f192d12be69762476f82396f4ef5/model/candidate_laws/reciprocal_seam/openwave/row_04/passive_origin/README.md)
+
+<a id="free-interaction"></a>
+
+## Can three phase comparisons locate all nine holders?
+
+12 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Hide the addresses from the analyst. Three changes in the timing of interference identify all nine holders in six simulated cases, including both splits. The detector still needs to know where to act.
+
+Even separated groups affect one another. Regrouping the same nine holders reveals an interaction missed by the nine clocks. The records distinguish the controlled moves, while free movement and binding remain open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/59c01c921ab2f192d12be69762476f82396f4ef5/model/candidate_laws/reciprocal_seam/openwave/row_13/free_interaction/README.md)
+
+<a id="common-origin"></a>
+
+## Can nine clocks put both preparations on one scale?
+
+12 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+With the companion at 9, changing one clock reverses the apparent work difference. Nine local comparisons recover the original +0.008588. With the companion at 7 the corrected result is −0.168886.
+
+The price includes the companion. A cost proportional to signed charge cancels from every complete comparison and can reverse the order for the nine alone.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/59c01c921ab2f192d12be69762476f82396f4ef5/model/candidate_laws/reciprocal_seam/openwave/row_14/common_origin/README.md)
+
+<a id="charge-origin"></a>
+
+## Can observers measure the price of one charged source?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+At holder 10, three exchanges costing 1/18 each recover a field price of 1/6 if the cost is a sum over contacts. A similar calibration works at 44 of 53 centres without changing the inventory.
+
+A separate price for each colour can mimic the remaining strength change. The comparisons still leave the rest mass and the onset of a change in strength open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/59c01c921ab2f192d12be69762476f82396f4ef5/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_origin/README.md)
+
 <a id="blind-origin"></a>
 
 ## Can observers locate the launch without knowing the balancing charges?

@@ -6,12 +6,18 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "0c9d32bf7e1449cc8cda5156ce1245db941a0c3e"
+PIN = "59c01c921ab2f192d12be69762476f82396f4ef5"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "passive": "row_04/passive_origin/result.json",
+    "interaction": "row_13/free_interaction/result.json",
+    "basis": "row_13/free_interaction/basis.json",
+    "flavours": "row_13/free_interaction/flavours.json",
+    "clockOrigin": "row_14/common_origin/result.json",
+    "chargeOrigin": "row_23/charge_origin/result.json",
     "blind": "row_04/blind_origin/result.json",
     "drive": "row_13/bounded_drive/result.json",
     "standard": "row_14/release_standard/result.json",
@@ -229,6 +235,27 @@ def build(local=False):
     )
     assert result["standard"]["contrast_sha256"] == result["motion"]["contrast_sha256"]
     assert result["standard"]["launch_sha256"] == result["motion"]["parent_sha256"]
+    for name in (
+        "passive",
+        "interaction",
+        "basis",
+        "flavours",
+        "clockOrigin",
+        "chargeOrigin",
+    ):
+        assert result[name]["manifest_sha256"] == binary["manifests"][0]
+        assert result[name]["release"] == result["visit"]["release"]
+        assert result[name]["archive_sha256"] == result["local"]["archive_sha256"]
+    assert result["passive"]["filter_sha256"] == result["inputs"]["resolve"]["sha256"]
+    assert (
+        result["passive"]["design_sha256"]
+        == sha256(read("row_04/passive_origin/DESIGN.md")).hexdigest()
+    )
+    assert result["interaction"]["drive_sha256"] == result["inputs"]["drive"]["sha256"]
+    assert result["flavours"]["prior_sha256"] == result["inputs"]["basis"]["sha256"]
+    for name in ("basis", "clockOrigin"):
+        for path, h in result[name]["sha256"].items():
+            assert sha256(read("row_13/" + path)).hexdigest() == h
     check_crossing(result["crossing"])
     return result
 

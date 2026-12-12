@@ -2229,7 +2229,7 @@ function cycleChecks(free) {
   const near=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<=e,a+' vs '+b);
   const frac=x=>{const [a,b]=x.split('/').map(Number);return a/b};
   const total=a=>a.reduce((x,y)=>x+y,0);
-  assert.equal(Object.keys(inputs).length,28);
+  assert.equal(Object.keys(inputs).length,34);
   for(const a of [r,m,j,s,free.mixed]){
     assert.equal(a.release,local.release);
     assert.equal(a.manifest_sha256,local.manifest_sha256);
@@ -2668,16 +2668,258 @@ function driveChecks(free) {
   }
 }
 
+function interactionChecks(free,G) {
+  const {interaction:r, basis:b, flavours:f}=free;
+  for(const data of [r,b,f]){
+    for(const k of ['archive_sha256','manifest_sha256','release'])assert.equal(data[k],free.local[k]);
+    assert.equal(data.unit,1e12);
+  }
+  assert.equal(r.drive_sha256,free.inputs.drive.sha256);
+  assert.equal(f.prior_sha256,free.inputs.basis.sha256);
+  assert.equal(r.single_inputs,45);
+  assert.deepEqual(r.strict_changes,[[-3,0],[0,3]]);
+  assert.equal(r.error_pp12,100000);
+  assert.deepEqual(r.waits,[1,16,256,4096,65536]);
+  assert.deepEqual(r.slots,[[0,1,3,4],[3,5,6,7],[6,8,0,2],[1,2,4,5]]);
+  const rect=([i,j,k,l])=>G[i][k]-G[j][k]-G[i][l]+G[j][l];
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10);
+  let q=0;
+  for(const k of ['neutral','positive']){
+    const parent=free.motion[k];
+    for(const route of ['launch','together','apart']){
+      const z=r[k][route];
+      assert.deepEqual(z.decoded,(route==='launch'?parent.start:parent[route].end).slice(0,9));
+      assert.equal(z.connected,route!=='apart');
+      assert.equal(z.coarse,[9,10,4,18,3,11][q++]);
+      assert.equal(z.coarse_intact,1);
+      assert.equal(z.coarse_connected,Number(z.connected));
+      assert.equal(z.records.length,4);
+      for(const [i,record] of z.records.entries()){
+        const M=rect(r.slots[i].map(v=>z.decoded[v]));
+        near(record.mixed_pp12/r.unit,M);
+        assert.equal(record.scale,k==='neutral'?16:4);
+        near(record.phase_pp12/r.unit,-record.scale*M/54);
+      }
+      assert.equal(z.prediction_pp12,z.records[3].mixed_pp12);
+      const x=z.input_radius_pp12/r.unit, t=z.detector_pp12/r.unit, e=2*x*t+x*x;
+      const v=1-2*x-t*t/2-e;
+      assert.ok(v>.99917 && z.phase_error_pp12/r.unit<.000000424);
+      near(v,z.visibility_pp12/r.unit);
+      near(e/v,z.phase_error_pp12/r.unit);
+    }
+  }
+  assert.equal(b.rank,27);
+  assert.equal(b.readings.length,b.rank);
+  for(const row of b.readings)near(row.phase,-16*rect(row.pairs)/54);
+  near(b.control.with_interaction,b.readings[0].phase-4/75);
+  near(f.control.base_phase,b.readings[0].phase/4);
+  near(f.control.added_phase,f.control.base_phase-1/300);
+  const sites=b.layouts[0].groups.flat().sort((a,b)=>a-b);
+  const pairs=sites.flatMap(i=>sites.filter(j=>j!==i).map(j=>[i,j]));
+  for(const [type,menu] of [['original',f.original],['alternative',f.alternative]]){
+    for(const [directed,block] of [[false,menu.symmetric],[true,menu.ordered]]){
+      assert.equal(block.rank,directed?55:27);
+      assert.equal(block.settings.length,block.rank);
+      const columns=pairs.filter(([i,j])=>directed||i<j);
+      const matrix=block.settings.map(([layout,i,j,k,l])=>{
+        const owner=v=>f.layouts[layout].groups.findIndex(g=>g.includes(v));
+        assert.ok([0,1,type==='original'?2:3].includes(layout));
+        assert.equal(owner(i),owner(j));
+        assert.equal(owner(k),owner(l));
+        assert.notEqual(owner(i),owner(k));
+        const at=(a,b)=>((a===i)-(a===j))*((b===k)-(b===l));
+        return columns.map(([a,b])=>at(a,b)+(directed?0:at(b,a)));
+      });
+      // Recompute the leading independent minor, including its winding factor.
+      let n=0,det=1;
+      for(let j=0;j<columns.length && n<matrix.length;j++){
+        const pivot=matrix.findIndex((row,i)=>i>=n&&Math.abs(row[j])>1e-8);
+        if(pivot===-1)continue;
+        [matrix[n],matrix[pivot]]=[matrix[pivot],matrix[n]];
+        const scale=matrix[n][j];
+        det*=scale*(pivot===n?1:-1);
+        for(let i=n+1;i<matrix.length;i++){
+          const factor=matrix[i][j]/scale;
+          for(let k=j;k<columns.length;k++)matrix[i][k]-=factor*matrix[n][k];
+        }
+        n++;
+      }
+      assert.equal(n,block.rank);
+      near(Math.abs(det),Math.abs(block.det));
+      assert.equal(Math.abs(block.det),directed && type==='original'?3:1);
+    }
+  }
+}
+
+function originChecks(free) {
+  const {passive:p,clockOrigin:s,chargeOrigin:c,local}=free;
+  const near=(x,y,e=1e-9)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<=e,x+' vs '+y);
+  const frac=r=>{const [a,b=1]=r.split('/').map(Number);return a/b;};
+  const sum=a=>a.reduce((x,y)=>x+y,0);
+  const mean=a=>sum(a)/a.length;
+  for(const r of [p,s,c])for(const k of ['archive_sha256','manifest_sha256','release'])assert.equal(r[k],local[k]);
+  // Rebuild the measured contact graph from the exterior bills, including the three guard links.
+  const vec=f=>Array.from({length:80},(_,i)=>f(i));
+  const adj=vec(()=>new Set());
+  for(const [a,b] of [[12,16],[17,19],[45,65],...free.charged.reports.map(x=>x.slice(2,4))]){
+    adj[a].add(b);adj[b].add(a);
+  }
+  assert.equal(sum(adj.map(x=>x.size)),210);
+  const lap=vec(i=>[...vec(j=>i===j?adj[i].size+Number(i===0):-Number(adj[i].has(j))),...vec(j=>Number(i===j))]);
+  for(let i=0;i<80;i++){
+    const pivot=lap[i][i];assert.ok(pivot>1e-10);
+    lap[i]=lap[i].map(x=>x/pivot);
+    for(let j=0;j<80;j++)if(j!==i){
+      const q=lap[j][i];
+      for(let k=i;k<160;k++)lap[j][k]-=q*lap[i][k];
+    }
+  }
+  const G=lap.map(x=>x.slice(80));
+  interactionChecks(free,G);
+  const drop=(a,b)=>vec(i=>G[a][i]-G[b][i]);
+  assert.equal(p.filter_sha256,free.inputs.resolve.sha256);
+  assert.deepEqual(p.waits,local.waits);
+  assert.deepEqual(p.receiver,local.receiver);
+  assert.deepEqual(p.records.map(r=>r.owners),[[1,3],[10,11],[25,66]]);
+  assert.deepEqual([p.source_sign_error,p.phase_error,p.late_pointer_sd,p.detector_sign_error,p.empty_sign],[.003,.005,.01,.000363,.5]);
+  assert.equal(p.calibration_trials,Math.ceil(2*Math.log(600)/p.source_sign_error**2));
+  const W1=8*Math.exp(-.5)-2, E=p.detector_sign_error;
+  const loss=E*W1+82*Math.exp(-20)+1e-8;
+  const lower=x=>x-loss-25*(2*E+2*Math.exp(-20)+1e-8);
+  for(const row of p.records){
+    const [a,b]=row.owners,d=drop(a,b),s0=row.norm_squared,v=Math.exp(-s0/2);
+    near(v,row.visibility);
+    const one=t=>s0*Math.exp(-s0)/(2*(1-v*t));
+    let lo=1,hi=-1,miss=0,total=0;
+    const pool=vec(i=>i).filter(i=>i!==a&&i!==b);
+    for(let i=0;i<76;i++)for(let j=i+1;j<77;j++)for(let k=j+1;k<78;k++){
+      const angle=-(9+6*(d[pool[i]]+d[pool[j]]+d[pool[k]]-3*d[a]))/108;
+      lo=Math.min(lo,angle);hi=Math.max(hi,angle);
+      miss+=Number(one(Math.cos(angle))<.94); total++;
+    }
+    assert.equal(row.placements,total);assert.equal(row.unadjusted_below_94,miss);
+    assert.equal(row.extrema.length,2);
+    for(const [k,x] of row.extrema.entries()){
+      assert.equal(new Set([a,b,...x.guards]).size,5);assert.equal(x.guards.length,3);
+      near(x.steady,sum(x.guards.map(n=>d[n]))-3*d[a]);
+      near(x.phase,[lo,hi][k]);near(x.phase,-(9+6*x.steady)/108);
+      near(x.blank_quarter,(1+v*Math.sin(x.phase))/2);
+    }
+    near(row.calibration_bias_upper,Math.max(...[lo,hi].map(t=>Math.abs(t-v*Math.sin(t)))));
+    assert.ok(row.calibration_bias_upper+p.source_sign_error+.0004<p.phase_error);
+    near(row.fixed_phase_best,one(Math.cos((hi-lo)/2)),2e-9);assert.ok(row.fixed_phase_best<.94);
+    const good=one(Math.cos(p.phase_error)),late=Math.exp(-.5*(p.late_pointer_sd/18)**2);
+    near(row.rate_min,(1-v)/4); near(row.rate_max,(1-v*Math.cos(p.phase_error))/4);
+    near(row.exactly_one,one(1)); near(row.one_sign_min,good/W1);
+    near(row.packet_lower,lower(good));near(row.late_packet_lower,lower(one(late)));
+    near(row.late_rate,(1-v*late)/8);near(row.marked_upper,one(0)+loss);
+    assert.equal(row.frozen_upper.length,p.waits.length);near(row.frozen_upper[0],one(1)+loss);
+    assert.ok(row.frozen_upper.slice(2).every(t=>t>0&&t<.31)&&row.other_upper>0&&row.other_upper<.06);
+    assert.ok(row.unclosed_any_one>0&&row.unclosed_any_one<.5/Math.E);
+  }
+
+  assert.equal(s.sha256['contrast_floor/readings.json'],free.motion.contrast_sha256);
+  assert.deepEqual(s.guards,[12,19,45]);assert.equal(s.unit,1e12);
+  assert.deepEqual([s.phase_resolution,s.calibration_resolution,s.added_at_7],['1/100000','1/100000','9/50']);
+  const edge=(i,j)=>[Math.min(i,j),Math.max(i,j)].join(',');
+  const tree=new Set();
+  for(const t of s.standards){
+    const [a,b]=t.link,d=drop(a,b);
+    tree.add(edge(a,b));assert.ok(adj[a].has(b));
+    near(frac(t.drop),sum(s.guards.map(x=>d[x]))-3*d[a]);
+    near(frac(t.price),.5+frac(t.drop)/3);
+    near(frac(t.price),-6*Math.atan2(2*t.sin_plus-1,2*t.cos_plus-1));
+  }
+  assert.equal(tree.size,9);assert.equal(s.standards.length,9);
+  const words=positive=>Array.from({length:81},(_,n)=>{
+    const q=Array(9).fill(1);
+    for(let k=0;k<3;k++)q[3*k+Math.floor(n/3**(3-k))%3]=((k===n%3)===positive)?-3:0;
+    return [...q,positive?-3:0];
+  });
+  for(const port of [9,7]){
+    const r=s['port'+port],u=r.sites;
+    assert.deepEqual(u,[6,20,16-port,10,11,36,37,39,78,port]);
+    const depth=Math.max(...Object.values(r.paths).map(a=>a.length-1));
+    assert.equal(r.largest_depth,depth);
+    for(const i of u.slice(0,9)){
+      const h=r.paths[i];assert.equal(h[0],i);assert.equal(h.at(-1),port);
+      assert.equal(h.length,new Set(h).size);
+      h.slice(1).forEach((a,k)=>assert.ok(tree.has(edge(h[k],a))));
+    }
+    const w=x=>sum(x.map((v,i)=>v*sum(x.map((t,j)=>t*G[u[i]][u[j]]))))/18;
+    const N=words(false),P=words(true),bills=[],pair=[],wrapped=[];
+    let hit=0;
+    for(const [i,x] of N.entries())for(const [j,y] of P.entries()){
+      const k=x.findIndex((v,a)=>v!==y[a]);
+      if(k===9||x[k]!==-3||y[k]!==0||x.some((v,a)=>a!==9&&a!==k&&v!==y[a]))continue;
+      const bill=w(x)-w(y); bills.push(bill);
+      if(r.marker.neutral===i&&r.marker.positive===j){
+        hit++;assert.equal(r.marker.from_site,u[k]);near(frac(r.marker.neutral_minus_positive),bill);
+      }
+      pair.push(bill+.02*(x[0]*x[u.indexOf(7)]-y[0]*y[u.indexOf(7)]));
+      const angle=(bill+.8125*(port**2-u[k]**2))/6;
+      wrapped.push(6*Math.atan2(Math.sin(angle),Math.cos(angle)));
+    }
+    assert.equal(hit,1); assert.equal(bills.length,162); assert.equal(r.bridges,bills.length);
+    assert.equal(r.positive,bills.filter(t=>t>0).length);
+    const q=mean(bills),shift=q+(port===7?1:-1/9)*frac(s.added_at_7);
+    near(frac(r.mean_n_minus_p),q);near(frac(r.whole_field_n_minus_p),q,1e-6);
+    near(frac(r.shifted_mean),shift);
+    assert.ok(shift*q<0&&r.min_overlap_ppb>999999000&&r.min_overlap_ppb<1e9);
+    const err=r.mode_bias_upper/s.unit;
+    assert.ok(err>0&&err<.000006);
+    near(r.with_resolution_upper/s.unit,err+6*(depth+1)*frac(s.phase_resolution)+depth*frac(s.calibration_resolution),1e-12);
+    for(const [key,m] of Object.entries({reference:q,one_site:shift,wrapped:mean(wrapped)})){
+      const v=r.clock[key];assert.ok(v.largest_error>0&&v.largest_error<err);
+      near(v.raw_mean,m,err);near(v.corrected_mean,q,err);
+    }
+    near(r.clock.pair_control,mean(pair),err);
+  }
+
+  assert.equal(c.seed,2026120113);
+  const m=c.calibration, uncovered=[],covered=[],weights=new Map();
+  for(const i of free.charged.first_centers){
+    const tips=[...adj[i]].sort((a,b)=>a-b);
+    const pairs=tips.map(a=>[a,tips.find(k=>k!==a&&adj[k].size===3&&!adj[k].has(a))]);
+    if(pairs.some(([,k])=>k===undefined)){uncovered.push(i);continue;}
+    const r=m.covered[covered.length];covered.push(i);
+    assert.equal(r.center,i);assert.deepEqual(r.tip_and_reference,pairs);
+    assert.equal(r.unequal_spoke_bills.length,3);
+    near(frac(r.unequal_total),sum(r.unequal_spoke_bills.map(frac)));
+    for(const [k,b] of r.unequal_spoke_bills.entries()){
+      const j=frac(b)*18*105-106,e=edge(i,tips[k]);
+      near(j,Math.round(j));assert.ok(j>=-1e-8&&j<=104+1e-8);
+      if(weights.has(e))near(j,weights.get(e));
+      weights.set(e,Math.round(j));
+    }
+  }
+  assert.equal(covered.length,44);assert.equal(m.covered.length,44);assert.deepEqual(m.uncovered,uncovered);
+  assert.equal(weights.size,new Set(weights.values()).size);
+  assert.equal(m.covered.find(x=>x.center===10).unequal_total,'25/126');
+  near(frac(m.common_bill),1/18);near(frac(m.native_total),3*frac(m.common_bill));
+  assert.equal(m.contact_inferred,m.native_total);near(frac(m.contact_actual),frac(m.native_total)+12/72);
+  assert.deepEqual(c.marks,{local_terms:104,terminal_matrices:2*120*157,active_weak:36068,mod_three_violations:0});
+  assert.deepEqual(c.comparisons.map(r=>r.records),[0,1,19,56,113]);
+  for(const r of c.comparisons){
+    for(const [name,price] of Object.entries({bridge:-.5,supplied_native:frac(m.native_total),supplied_contact:frac(m.contact_actual)})){
+      assert.equal(r[name].length,2);
+      [Math.cos,Math.sin].forEach((f,k)=>near(r[name][k],(1+f(price*r.records/6))/2,6e-13));
+    }
+    assert.deepEqual(r.uncleared,[.5,.5]);
+  }
+}
+
 function verifyFreeTests(free) {
   additionalChecks(free);
   latestChecks(free);
   cycleChecks(free);
   newChecks(free);
   driveChecks(free);
+  originChecks(free);
   const {visit,barrier,rest,crossing}=free;
   assert.equal(free.schema,'oph.free-tests.v1');
   assert.equal(free.archived,false);
-  assert.equal(Object.keys(free.inputs).length,28);
+  assert.equal(Object.keys(free.inputs).length,34);
   for (const [key,input] of Object.entries(free.inputs)) {
     assert.ok(free[key] && input.url.includes('/tree/'+free.revision+'/'));
     assert.match(input.sha256,/^[0-9a-f]{64}$/);
@@ -2946,6 +3188,29 @@ function verifyFreeTests(free) {
   t=>t.drive.neutral.apart.mean.upper--,
   t=>t.drive.positive.split_ppm++,
   t=>t.drive.neutral.together.exchange_deficit_upper--,
+
+  t=>t.passive.records[0].extrema[0].guards[0]++,
+  t=>t.passive.records[1].unadjusted_below_94++,
+  t=>t.passive.records[2].packet_lower=t.passive.records[2].exactly_one,
+  t=>t.passive.records[1].late_rate*=2,
+  t=>t.passive.records[0].marked_upper=1,
+  t=>t.clockOrigin.standards[1].sin_plus=.5,
+  t=>t.clockOrigin.port7.paths[36].splice(1,1),
+  t=>t.clockOrigin.port9.positive++,
+  t=>t.clockOrigin.port7.clock.one_site.corrected_mean=t.clockOrigin.port7.clock.one_site.raw_mean,
+  t=>t.clockOrigin.port9.clock.pair_control=t.clockOrigin.port9.clock.reference.corrected_mean,
+  t=>t.chargeOrigin.calibration.covered[0].tip_and_reference[0][1]++,
+  t=>t.chargeOrigin.calibration.covered[10].unequal_total='1/6',
+  t=>t.chargeOrigin.calibration.contact_actual='1/6',
+  t=>t.chargeOrigin.marks.mod_three_violations++,
+  t=>t.chargeOrigin.comparisons[4].supplied_contact[0]=t.chargeOrigin.comparisons[4].supplied_native[0],
+  t=>t.interaction.neutral.launch.records[1].mixed_pp12+=10000,
+  t=>t.interaction.positive.apart.decoded[0]++,
+  t=>t.interaction.positive.together.coarse++,
+  t=>t.basis.control.with_interaction+=.02,
+  t=>t.flavours.original.ordered.det=1,
+  t=>t.flavours.alternative.ordered.settings[1]=t.flavours.alternative.ordered.settings[0],
+  t=>t.flavours.control.added_phase+=.01,
     t=>t.binary.all.no_click[0]+=.01,t=>t.binary.native.single_dark_min+=.01,
     t=>t.change.families['14_neutral'].changes[0][2]++,
     t=>t.delay.records[0].cases.registered.click['3'][1]*=.9,
@@ -2959,5 +3224,5 @@ function verifyFreeTests(free) {
     corrupt(t);
     assert.throws(()=>verifyFreeTests(t));
   }
-  console.log('Verified equal visits, local barriers, whole product prices and 128 phase readings. Verified binary readings, charge changes and passive delays. Checked paired launches, the exact prices and 233-wait bound. Verified the local contact, relocation limits, reference reversal and charged outcomes. Checked source directions, controlled motion, mixed limits, joint response and staggered readings. Verified hidden sources, bounded work, impulse response and charge standards. Rejected 87 corruptions.');
+  console.log('Verified equal visits, local barriers, whole product prices and 128 phase readings. Verified binary readings, charge changes and passive delays. Checked paired launches, the exact prices and 233-wait bound. Verified the local contact, relocation limits, reference reversal and charged outcomes. Checked source directions, controlled motion, mixed limits, joint response and staggered readings. Verified hidden sources, bounded work, impulse response and charge standards. Verified calibrated packet sources, phase decoding, pair prices, clocks and inventory controls. Rejected 109 corruptions.');
 }
