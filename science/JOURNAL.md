@@ -181,6 +181,18 @@ Comparing three selected start times and an idle route rules out a device that m
 
 [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/experiments/same_load_signal/receiver/README.md)
 
+<a id="charged-phase"></a>
+
+## Can a phase comparison separate the charge’s energy from the source?
+
+12 December 2026 · Reciprocal Seam · OW-02 · Level 202
+
+Compare the two delivery orders of footprint 79044661257994 on coherent replicas. At a common wait the final partner is neutral half the time. Within that half the positive rate changes from ¾ to ¼ when receiver 1553752667 reverses the pulse. Pulsing the partner too gives ½. Both paths expose two weak loads. Even a coherent source spanning several total loads leaves the common energy per load unreadable by a detector that conserves the total.
+
+On the same rim two independent sharp bookings record changes of +3 and +4 thirds. The source at 1553752664 has an archived +3 with a vacancy and a predicted +4 with its colour neighbour. No common starting stock reverses both changes. A weak charge reflection cannot justify dividing a pair energy equally on all local preparations. A restricted composite remains possible. The electron, muon, tau and a scalar with these readings remain tied.
+
+[Readings](../docs/LSS/data/observer-readings/charged-phase.json) · [Calculations, controls and finite proofs](https://github.com/FloatingPragma/observer-patch-holography/blob/7a45ced5822e075daca26b00970a6040d963611a/model/candidate_laws/reciprocal_seam/openwave/row_02/coherent_reference/README.md)
+
 <a id="charged-circulation"></a>
 
 ## Does the same push weigh the same charge after a closed exchange?

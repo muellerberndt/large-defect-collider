@@ -339,6 +339,22 @@ const ranking = JSON.parse(rankingFile);
   close(c.common_rotation.bound_using_only_line_counts / bound, 1);
 }
 {
+  const phase = json('charged-phase');
+  assert.equal(phase.manifest_sha256, large);
+  assert.equal(phase.supplier_sha256, createHash('sha256').update(bytes('charged-supplier')).digest('hex'));
+  assert.equal(phase.lead, json('charged-supplier').lead);
+  for (const [key, turn] of Object.entries({idle: 0, positive: 1, negative: -1, both: 0, copied: 0})) {
+    const {X, Y} = phase.fringes[key];
+    close(sum(X), .5);
+    close(sum(Y), .5);
+    close(X[0] - X[1], key === 'copied' ? 0 : .5 * Math.cos(turn * Math.PI / 6));
+    close(Y[0] / sum(Y), .5 + turn / 4);
+  }
+  assert.deepEqual(phase.mirror_test.archived_blank.slice(2), [3,-3]);
+  assert.deepEqual(phase.mirror_test.archived_colour.slice(2), [4,-4]);
+  assert.equal(phase.rest_energy, null);
+}
+{
   const wait = json('charge-wait');
   assert.equal(wait.manifest, large);
   assert.equal(wait.timed_sha256, createHash('sha256').update(bytes('charge-return')).digest('hex'));

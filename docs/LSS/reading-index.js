@@ -1407,6 +1407,14 @@ function chargedRoute(data, checks, key) {
       ]) +
       '<p>The first two deliveries differ locally, yet all measured field changes agree. This cancels the electric cost. The scale needs the total work against an empty receiver with the same neutral partner. <a href="journal.html#charged-supplier">Test the scale</a> · <a download href="' +
       file('charged-supplier') + '">Download both orders ↓</a></p>') +
+    more('Can the partner help weigh the charge?',
+      '<p>Compare both delivery orders on simulated copies of the same contact. Keep the choice of order open until the end. When the partner finishes neutral, the receiver sees one weak load in the early delivery and two in the late one. Both carry the same electric charge.</p>' +
+      table(['Pulse setting', 'Chance of a positive result with a neutral partner at the end'], [
+        ['Off', '½'], ['Forward at receiver', '¾'], ['Reverse at receiver', '¼'],
+        ['Forward at receiver and partner', '½'], ['Forward with order recorded', '½'],
+      ]) +
+      '<p>The partner holds the other load during the early delivery. Pulsing both places gives two turns either way. Changing the assumed energy per load leaves all five predictions unchanged. <a href="journal.html#charged-phase">How this test works</a> · <a download href="' +
+      file('charged-phase') + '">Download the phase and charge checks ↓</a></p>') +
     more('Where did the four readings come from?',
       table(['Pair', 'Observer · slot · port', 'Peer · slot · port', 'Face corners'],
         data.listeners.map((p, i) => [i + 1, endpoint(p.first), endpoint(p.peer), p.corners.join(' / ')])) +
