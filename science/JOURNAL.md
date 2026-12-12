@@ -638,6 +638,20 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="magnetic-survey"></a>
+
+## Why does turning the clock change the weight of the source?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+A radial rate and a ruler agree within 0.12% in a simulated gravity test. Turn that instrument 60 degrees and it assigns more than twice as much mass to the same source.
+
+The observers first pool magnetic readings and use the typical difference between neighbours to draw triangles. With a round three-dimensional interpretation the two-shell coefficient comes to 0.0040146 per unit source work and drive rate. A charge kick at the source predicts the part of the work that contributes. Equal average work alone gives no unique prediction.
+
+The trial clock divides the change per comparison by the size of the same difference. The shared denominator explains the agreement along a radius. A separate marked pulse keeps its timing and bearing in free propagation. At nearly equal recoil inertia two broad probes give inward changes differing by a factor of 8.47. These tests leave a common gravitational response unresolved.
+
+[Source kick](https://github.com/FloatingPragma/observer-patch-holography/blob/97bfc8bd2b8f521a6f88a75b0ee49f2ec8800c96/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/source/NOTE.md) · [Survey](https://github.com/FloatingPragma/observer-patch-holography/blob/97bfc8bd2b8f521a6f88a75b0ee49f2ec8800c96/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/dual/NOTE.md) · [Bounded records](https://github.com/FloatingPragma/observer-patch-holography/blob/97bfc8bd2b8f521a6f88a75b0ee49f2ec8800c96/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/local/NOTE.md) · [Clock and pulse](https://github.com/FloatingPragma/observer-patch-holography/blob/97bfc8bd2b8f521a6f88a75b0ee49f2ec8800c96/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/ticks/NOTE.md) · [Releases](https://github.com/FloatingPragma/observer-patch-holography/blob/97bfc8bd2b8f521a6f88a75b0ee49f2ec8800c96/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/NOTE.md)
+
 <a id="same-kick"></a>
 
 ## What cancels when two equally heavy markers move opposite ways?
