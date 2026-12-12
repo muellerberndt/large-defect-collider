@@ -56,6 +56,18 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="pulse-listeners"></a>
+
+## How many listeners does it take to follow the whole pulse?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 3,000
+
+Two pairs of neighbours suffice on the closed radius-3,000 chart. Each pair compares the electric change across its shared seam. One pair hears a tone the other misses. After 26 comparisons they predicted the next six changes on all 193 seams, both for the catalogue opening and for a single isolated transfer.
+
+A test signal changed other seams immediately but stayed hidden from both pairs through comparison 25. Adding a signal just at the distant receiver broke all six predictions there. A classical wave passes the original test too. Two listening pairs do not establish two polarizations.
+
+[Reproduce the listener test](https://github.com/FloatingPragma/observer-patch-holography/blob/bc438c3e5b346791cec469347b0a062b7a70055c/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/README.md#can-two-listening-pairs-recover-every-changing-signal)
+
 ## Can a positive centre tell us which group is heavier?
 
 12 December 2026 · Reciprocal Seam · OW-14 · Level 202 · Radius 7,904
