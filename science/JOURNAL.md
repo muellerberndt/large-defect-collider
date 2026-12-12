@@ -1,5 +1,19 @@
 # Collider research journal
 
+<a id="rim-energy"></a>
+
+## How much energy can two echoes reveal?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+A neutral group on the Level 4 rim gained 0.00835461 exchange units without changing the weak magnetic response to a common beam at first order. Five outside receivers recovered the increase by comparing a pulse sent once around a loop with one sent twice. The inferred energy agreed with separate kicks to the vacancy and the negative charge.
+
+We checked all 99 independent changes of the ten alternatives. At a uniform opening, the entropy change of five parity readings is ln(3/2) times the change in material energy. The neighbours lose the same amount of conditional uncertainty. An extra report on just one outcome breaks this balance. A proper-area measurement is still needed.
+
+At two receivers a source exchange slowed one wave pattern by 0.339 parts per billion in the specified observation window. A second pattern started at the same rate and kept it. In a separate trial two material hands kept their rates through three source exchanges. These simulated controls distinguish a selective optical response from a common clock change. Whole-body mass and an independent gravitational coupling remain open.
+
+[Joint readings](https://github.com/FloatingPragma/observer-patch-holography/blob/589997f2639842de8570d49178874e7c8df2eab6/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/resonant/modular/README.md) · [Echoes](https://github.com/FloatingPragma/observer-patch-holography/blob/589997f2639842de8570d49178874e7c8df2eab6/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/resonant/modular/LIGHT.md) · [Phase recovery](https://github.com/FloatingPragma/observer-patch-holography/blob/589997f2639842de8570d49178874e7c8df2eab6/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/resonant/modular/aperture/README.md) · [Optical frequency](https://github.com/FloatingPragma/observer-patch-holography/blob/589997f2639842de8570d49178874e7c8df2eab6/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/clock/README.md) · [Material hands](https://github.com/FloatingPragma/observer-patch-holography/blob/589997f2639842de8570d49178874e7c8df2eab6/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/clock/material/README.md)
+
 <a id="resonant-source"></a>
 
 ## How much of a late pulse is a change of shape?
