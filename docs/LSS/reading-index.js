@@ -2671,6 +2671,16 @@ function chargedRoute(data, checks, key) {
       '<p>Immediate return hides every split. Add the results of two consecutive waits, then divide by the same sum for the intact delivery. On this geometry the answer recovers the share for any positive number of updates in exact arithmetic. Small signals can fall below a real meter’s resolution.</p>' +
       '<p><a href="journal.html#charge-wait">Why the reference works</a> · <a download href="' +
         file('charge-wait') + '">Download the wait comparison ↓</a></p>') +
+    more('Which reading separates halves from wholes on Level 202?',
+      '<p>Prepare only doubles, colour singles and vacancies. Seven local arrangements leave one ordinary repair available. On fresh copies, observers 1360241243 and 1360241240 compare their contact one field count later. The first average hides the split. The second squares each change before averaging and removes the background contribution.</p>' +
+      table(['Product shares', 'Mean change', 'Mean square'], [
+        ['Zero and whole', '−1/6', '1/18'],
+        ['¼ and ¾', '−1/6', '5/144'],
+        ['½ and ½', '−1/6', '1/36'],
+      ]) +
+      '<p>The first row uses the registered electric rule. The other rows keep the same preparation and change the rule. Only the first leaves the mean field energy unchanged here. Whether the opening must obey that balance is open.</p>' +
+      '<p><a href="journal.html#charge-voltage">How the seven preparations work</a> · <a download href="' +
+        file('charge-voltage') + '">Download the Level 202 split test ↓</a></p>') +
     more('Can two neighbours untangle three distant signals?',
       '<p>Observers 52 and 56 listen to their shared contact once per copy. At count 2 they hear the background. At count 3 two signals overlap. Compare the change in average and spread with the signal strengths predicted by the geometry. For independent openings with the same two equally likely shares, this gives a simple ratio.</p>' +
       table(['Shares', 'Ratio at first arrival', 'Fourth moment test'], [

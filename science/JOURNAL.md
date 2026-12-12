@@ -950,6 +950,18 @@ Recording the charge position before the first visit erases the change and prese
 
 [Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
 
+<a id="charge-voltage"></a>
+
+## One repair on a preparation with no weak singles
+
+13 December 2026 · Reciprocal Seam · OW-01 · Level 202 · Radius 7,904
+
+On the 1360241572–1360241575 catalogue contact, put a second double at the competing neighbour 1360241240 or 1360241592. Use three colour singles per double and vacancies elsewhere. Five interior layouts in the first case and two in the second leave only the named opening eligible and give the intact parent zero exchange cost. No one-double layout passes both tests. Each exterior seat gives one further placement in the first case.
+
+At 1360241243 toward 1360241240 after one matched comparison the mean change is −1/6 for every fixed split. After background correction the mean square of 1/18 is equivalent to zero mean field work at opening on these layouts. Halves give 1/36 and quarters give 5/144. Off centre, a signed split of −1/6 and 7/6 can restore the zero mean work. The calculation removes all weak fillers. The release supplies the geometry and the producer supplies the electric shifts. Conservation in free flight leaves the bill at opening undetermined.
+
+[Data](../docs/LSS/data/observer-readings/charge-voltage.json) · [Exact test](https://github.com/FloatingPragma/observer-patch-holography/blob/ba216f1440094ea47e3c0436c73500fb22d88754/model/candidate_laws/reciprocal_seam/openwave/row_01/catalogue_voltage/README.md) · [Why ordinary material readings cannot select the split](https://github.com/FloatingPragma/observer-patch-holography/blob/ba216f1440094ea47e3c0436c73500fb22d88754/model/candidate_laws/reciprocal_seam/openwave/row_01/common_shift/ORDINARY.md)
+
 <a id="charge-moments"></a>
 
 ## Recovering three opening currents at 52–56

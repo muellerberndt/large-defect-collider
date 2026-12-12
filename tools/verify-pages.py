@@ -479,6 +479,12 @@ with sync_playwright() as p:
                 page.get_by_text('Download the wait comparison').click()
             assert json.loads(event.value.path().read_text()) == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-wait.json').read_text())
+            page.get_by_text('Which reading separates halves from wholes on Level 202?', exact=True).click()
+            voltage = page.get_by_text('Download the Level 202 split test')
+            assert voltage.is_visible() and voltage.get_attribute('download') is not None
+            assert '5/144' in voltage.locator('xpath=ancestor::details[1]').inner_text()
+            assert page.request.get(voltage.evaluate('a => a.href')).json() == json.loads(
+                (docs / 'LSS/data/observer-readings/charge-voltage.json').read_text())
             page.get_by_text('Can two neighbours untangle three distant signals?', exact=True).click()
             distant = page.get_by_text('Download the distant readings')
             assert distant.is_visible() and distant.get_attribute('download') is not None

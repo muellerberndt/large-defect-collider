@@ -322,6 +322,26 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const v = json('charge-voltage');
+  assert.equal(v.manifest_sha256, 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac');
+  assert.equal(v.offset, 1360240000);
+  assert.deepEqual(v.opening, [1572,1575]);
+  assert.deepEqual(v.receiver, [1243,1240]);
+  for (const [d, expected] of [['none',0], ['1240',5], ['1592',2]]) {
+    const layout = v.layouts[d];
+    assert.equal(layout.centered.length, expected);
+    for (const colours of layout.centered) {
+      const sum = sites => sites.reduce((total, i) => total + v.levels_204[i], 0);
+      assert.equal(sum(colours) - 3*sum(layout.doubles), -306);
+    }
+    assert.equal(layout.zero_mean['1/2'].count, 0);
+  }
+  const table = v.mean_work_mean_signal_second_moment;
+  assert.deepEqual(table['0'], ['0','-1/6','1/18']);
+  assert.deepEqual(table['1/4'], ['-3/64','-1/6','5/144']);
+  assert.deepEqual(table['1/2'], ['-1/16','-1/6','1/36']);
+}
+{
   const r = json('charge-moments');
   assert.equal(r.manifest_sha256, json('charge-hosts').manifest_sha256);
   assert.deepEqual(r.receiver, [52,56]);

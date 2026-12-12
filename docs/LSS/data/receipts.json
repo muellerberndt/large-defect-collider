@@ -177,6 +177,7 @@
   "observer-readings/charge-moments.json": "02406fea6f7c2838fbd282d2848a03162e18ca8f29a63fedd2a407cc9dfd7eda",
   "observer-readings/charge-return.json": "5eee05cad84857005b22bed7ba800ce0ed0dd86684755f7355b03b056045a99f",
   "observer-readings/charge-signs.json": "b48b02ea2522054f6c3fbc52cdc867e8ed7370c4ec45a204672cc3262330a375",
+  "observer-readings/charge-voltage.json": "9cbd305d86196e41a1a55c291122fcbcd0b45b8c083a29b51be36aee7c32b695",
   "observer-readings/charge-wait.json": "b98fda8482f3f498b4c0bcb678c3426bea6f93a14fc947c989132052e965c75e",
   "observer-readings/charged-crosscheck.json": "eff96028f1359a70238a3b8edc05012b4a000e5cbd46da405a983da1cee3015a",
   "observer-readings/charged-light.json": "3805cc174606dc5144b14af892abb97de165efe65ad7fb6ee3d2b8aa05956b92",
