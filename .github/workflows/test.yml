@@ -3,10 +3,10 @@ on:
   push:
     branches: [main]
   pull_request:
-# A newer push to the same branch replaces a run that has not finished.
+# A run that has started finishes. A newer push to the same branch waits for it and replaces any run still waiting.
 concurrency:
   group: test-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   checks:
     runs-on: ubuntu-latest
