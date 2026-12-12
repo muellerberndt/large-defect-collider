@@ -1328,6 +1328,14 @@ Picture a pulse of light passing a row of markers. Each sends you a flash as the
 
 **Did the replies arrive together?** Loop 15 gets three signals at its fifth report after launch. The fourth arrives at its second. Two reports suffice to identify all 81 possible messages. This rules out treating all those first changes as direct light in the proposed geometry.
 
+**Can the groups agree on what they heard?** Yes. Each group reads six sides. Two nearby faces touch both groups. Each group can subtract the part of its own signal that it has kept from one report to the next and work out the same two readings from different sides.
+
+**Does that predict anything?** Four test signals set the correspondence. The groups then agree on all eight signals left out of that step. Using the wrong contact on one side breaks all eight matches. After three reports either group can work out how strongly each of the four original senders contributed, even when their signals overlap.
+
+**Do matching signals give matching directions?** The groups can place the same four dots on a sphere by combining two successive reports. But if the dots are the directions of the four relays in this light experiment, all four must lie on a circle. Three dots fix the circle and the fourth misses it for every tested way of mixing those two reports.
+
+[Shared readings](https://github.com/FloatingPragma/observer-patch-holography/blob/648d2c5c1f9e8eda6f402c1772d5ad5ff3ed4061/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/shared/README.md) · [Eight checks](https://github.com/FloatingPragma/observer-patch-holography/blob/648d2c5c1f9e8eda6f402c1772d5ad5ff3ed4061/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/shared/record.json) · [Direction test](https://github.com/FloatingPragma/observer-patch-holography/blob/648d2c5c1f9e8eda6f402c1772d5ad5ff3ed4061/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/shared/Shared.lean)
+
 **Can a clock replace the distance survey?** Yes, if the observer who sends and receives the four signals coasts freely, turns once and coasts again. The angles and frequency changes tell us how to correct for the motion. One elapsed time then gives the scale.
 
 **Can the receivers read frequency changes?** A calibrated filter recovers three successive points on a changing wave on all eight paths. All eight miss the fourth point. To turn a phase change into a physical frequency, the receivers also need a calibrated clock.
