@@ -40,21 +40,21 @@
       "candidate": "The negative member of a pair",
       "reading": "A source reads −e and a second detector registers delivery in replay.",
       "scope": "Radius 7,904 · archived source and booked replay",
-      "evidence": "Observer 1553752664 records −e. A matched replay routes the occupied position through 1553752667 to 1553752665. Blocking either exchange removes the arrival. The receiving probe distinguishes occupation.",
-      "alternative": "A charged scalar would pass the same test. Changing the neutral part of a separate experiment also shifts its three frequencies, so they cannot label these three particles.",
-      "experiment": "particles-leptons.html#charged-relay",
+      "evidence": "At footprint 79044661257994, observer 1553752664 holds the negative member of a newly formed pair. On a copy, two booked exchanges take it through 1553752667 to 1553752665. Blocking either exchange removes the arrival. The receiver compares the delivery with an empty neighbour and checks the signed transfer.",
+      "alternative": "A double has the same charge and fails the first comparison. A scalar with the same internal readings passes both. The electron, muon and tau are tied.",
+      "experiment": "particles-leptons.html#charged-route",
       "footprint": 79044661257994,
-      "receipt": "LSS/data/excitations/level202-r7904-weak-two-hop.json",
+      "receipt": "LSS/data/observer-readings/charged-route.json",
       "title": "Negative charged leptons",
       "summary": "A source reads −e. A second receiver detects delivery on a scheduled route.",
       "special": "An electron, a muon and a tau carry the same negative electric charge. A meter that only reads charge prints the same answer three times.",
       "role": "These are three relatives with spin ½, a quantum property tested through rotations. The electron is the lightest. The heavier two can decay, so their lifetimes and the particles they leave behind help tell them apart.",
       "steps": [
-        "Take a reading at the source. Use e for one unit of positive charge. The lower of two choices in the model gives −e.",
-        "Schedule two exchanges between neighbours. At the far end ask a simpler question. Can the receiver tell that a previously empty place is occupied?",
-        "Block each exchange in turn. If either block removes the arrival, the route matters. To join charge and delivery into one identification, measure the arriving signal’s charge and spin there too."
+        "Find a pair with one negative member and one neutral member. Schedule two exchanges to send the negative member to a receiver that started empty.",
+        "Let the receiver compare the delivery with a spare empty neighbour. A double would split into two singles. A single leaves both places unchanged.",
+        "If nothing split, swap the delivery with the empty neighbour and back. A change of +3 thirds of e at the receiver, matched by −3 next door, identifies the negative single."
       ],
-      "finding": "The receiver can tell whether the route was open. This links a negative source with delivery in a controlled replay. It leaves all three names tied."
+      "finding": "The last receiver recognizes a negative single on the booked route. Crossing two links with one charge costs the same electric work as crossing one link with each of two charges on a blank field reference. The receiver can count the arrivals, but that work cannot tell us their rest energy."
     },
     "charged-antileptons": {
       "vibe": 1,

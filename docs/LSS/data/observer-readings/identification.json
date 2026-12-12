@@ -1,9 +1,9 @@
 {
   "charged-leptons": {
-    "reading": "At footprint 79044661257994 the source reads −e, and on matched copies the second occupancy probe distinguishes delivery from withholding either exchange.",
-    "limit": "The weak sign and sharp charge came from separate copies and agreed at only two of five charged sources.",
-    "next": "Compare the arrival charge and weak sign on the same tagged delivery, then test whether an exchange sign follows the charge when the spectators change.",
-    "href": "particles-leptons.html#charged-leptons"
+    "reading": "At footprint 79044661257994 a negative single forms at 1553752664. On a replay with two booked exchanges, 1553752665 recognizes a negative single by a quiet comparison and a signed exchange. Blocking either hop removes the arrival.",
+    "limit": "Other receivers can reconstruct the charge transfers. The same changes occur if a double travels instead. A local test separates them. The terminal weak sign comes from a different preparation.",
+    "next": "Weigh this same signal against a reference that accounts for its source. Test a second prediction with the scale fixed, and distinguish its spin and family.",
+    "href": "particles-leptons.html#charged-route"
   },
   "charged-antileptons": {
     "reading": "Observers on opposite ends of a seam report opposite flux changes, and on a separate guide filled with negative stock a vacancy reads +0.99763e ± 0.00734e at 99% confidence.",

@@ -215,6 +215,36 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             choose_reading('species')
             assert page.locator('#signature option').count() == 13
+            page.select_option('#signature', 'charged-leptons')
+            assert page.locator('#charged-case option').count() == 6
+            for key, matches in [('park', 1), ('upper', 1), ('one', 1), ('two', 3), ('reversed', 3), ('double', 3)]:
+                page.select_option('#charged-case', key)
+                answer = page.locator('#charged-answers').inner_text()
+                assert str(matches) + ' of 6 preparations' in answer
+                if matches == 3:
+                    assert '−2/3' in answer and 'split, no swap' in answer and 'quiet, +3' in answer
+            page.reload()
+            page.wait_for_selector('#reading-body[data-ready="species"]')
+            assert page.locator('#charged-case').input_value() == 'double'
+            with page.expect_download() as event:
+                page.click('#save-lead')
+            lead = json.loads(event.value.path().read_text())
+            delivery = lead['calculatedDelivery']
+            assert delivery.pop('selected') == 'double'
+            assert delivery == json.loads((docs / 'LSS/data/observer-readings/charged-route.json').read_text())
+            checks = lead['separateBookings']
+            assert checks == json.loads((docs / 'LSS/data/observer-readings/charged-crosscheck.json').read_text())
+            desktop = page.viewport_size
+            page.set_viewport_size({'width': 390, 'height': 800})
+            page.get_by_text('Where did the four readings come from?', exact=True).click()
+            assert '1553752998' in page.locator('#reading-body').inner_text()
+            page.get_by_text('All 11 checks').click()
+            assert page.locator('#reading-body a[href^="#witness/all/"]:visible').count() == len(checks['cases']) == 11
+            with page.expect_download() as event:
+                page.get_by_text('Download all 11 cases').click()
+            assert json.loads(event.value.path().read_text()) == checks
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.set_viewport_size(desktop)
             page.select_option('#signature', 'photon')
             with page.expect_download() as event:
                 page.click('#save-lead')

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { posterior, footprints, entropy, trajectory, sum, fraction } from '../docs/LSS/reading-model.js';
+import { posterior, footprints, entropy, trajectory, sum, fraction, chargedRoutePrediction } from '../docs/LSS/reading-model.js';
 const bytes = (n) =>
   readFileSync(new URL('../docs/LSS/data/observer-readings/' + n + '.json', import.meta.url));
 const json = (n) => JSON.parse(bytes(n));
@@ -297,6 +297,37 @@ const rankingFile = readFileSync(
 );
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
+{
+  const route = json('charged-route');
+  assert.equal(route.manifest, large);
+  assert.equal(route.run, 'level202-r7904');
+  assert.equal(route.units, 'e/3');
+  assert(ranking.leads['charged-leptons'].bookmarks.includes(route.lead));
+  const endpoints = route.listeners.flatMap(({ first, peer }) => [first, peer]);
+  assert.equal(new Set(endpoints.map(([offset]) => offset)).size, 8);
+  for (const [, slot, port] of endpoints) assert(slot >= 0 && slot < 3 && port >= 0 && port < 12);
+  const controls = {
+    park: [[0, 0, 0], [0, 0]], upper: [[3, 0, 0], [0, 0]], one: [[0, 3, 0], [3, 0]],
+    two: [[0, 3, 3], [0, 3]], reversed: [[0, 3, 3], [3, 3]], double: [[0, 3, 3], [0, null]],
+  };
+  assert.deepEqual(Object.keys(route.arms).sort(), Object.keys(controls).sort());
+  for (const [name, { writes, increments, probes, tags, farGuard, restEnergy }] of Object.entries(route.arms)) {
+    assert.deepEqual([writes, probes], controls[name]);
+    const [x, y, z] = writes;
+    assert.deepEqual(increments, [-x, x - y, -z, y + z].map((turn, i) =>
+      fraction(-2 * turn, 3 * route.listeners[i].corners[0])));
+    const predicted = chargedRoutePrediction(increments.slice(0, 3));
+    assert.deepEqual(predicted.transfers, writes.map(String));
+    assert.equal(predicted.fourth, increments[3]);
+    assert.equal(farGuard, probes[1] === null ? 'strict' : 'quiet');
+    assert.equal(tags, probes.filter((p) => p === 3).length);
+    assert.equal(restEnergy, null);
+  }
+  assert.deepEqual(route.arms.two.increments, ['0', '1/3', '1/6', '-2/3']);
+  assert.deepEqual(route.arms.double.increments, route.arms.two.increments);
+  assert.deepEqual(route.arms.reversed.increments, route.arms.two.increments);
+  console.log('Verified the four listener pairs and six delivery controls.');
+}
 assert.deepEqual(Object.keys(notes).sort(), species.rows.map((r) => r.id).sort());
 for (const r of species.rows) {
   const lead = ranking.leads[r.id];
@@ -414,4 +445,33 @@ console.log('Verified station links, strict contacts and signed class informatio
   assert.equal(w.scope.minimum_binary_additions,9);
   assert.equal(w.scope.identical_field_histories,512);
   console.log('Verified 463 quiet identifications and nine additional binary answers on 481 repairs.');
+
+  const checks = json('charged-crosscheck');
+  for (const k of ['release', 'run', 'manifest_sha256']) assert.equal(checks[k], w[k]);
+  for (const [file, key] of [['quiet-witness', 'witness_sha256'], ['footprint-links', 'footprints_sha256']])
+    assert.equal(createHash('sha256').update(bytes(file)).digest('hex'), checks[key]);
+  assert.equal(checks.counts.contacts, seen.size);
+  assert.equal(checks.counts.joined, checks.counts.resolved + checks.counts.unresolved);
+  assert.equal(checks.counts.resolved, checks.counts.occupied + checks.cases.length);
+  assert.equal(checks.cases.length, 11);
+  assert.equal(new Set(checks.cases.map((r) => r.id)).size, 11);
+  for (const c of checks.cases) {
+    const wCase = w.panels.find((p) => p.key === c.key);
+    assert.equal(wCase.stage, 'inner');
+    const contact = wCase.contact;
+    const [source,,,partner] = c.birth;
+    assert.deepEqual(c.birth, contact[0] === source ? contact : [...contact.slice(3), ...contact.slice(0, 3)]);
+    assert.strictEqual(c.neutral, wCase.inferred_neutral);
+    assert.equal(c.gate[0], source);
+    assert.equal(new Set([source, partner, c.gate[3]]).size, 3);
+    assert(strictIds.has(c.id) && !leads.has(c.id));
+    const predicted = c.neutral === partner ? 3 : 0;
+    assert.equal(c.predict, predicted);
+    assert.deepEqual(c.read, predicted ? [3, -3] : [0, 0]);
+    assert.deepEqual(c.reset, [0, 0]);
+    assert.equal(c.simulation.accepted, predicted ? 'sent' : 'neutral');
+  }
+  assert.equal(checks.cases.filter((r) => r.read[1] === -3).length, 4);
+  assert.equal(checks.cases.filter((r) => r.read[1] === 0).length, 7);
+  console.log('Verified 11 separate signed bookings against quiet witnesses and the return readings.');
 }

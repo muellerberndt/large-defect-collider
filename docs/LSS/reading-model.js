@@ -36,6 +36,21 @@ export function fraction(n, d = 1) {
   return d === g ? String(n / g) : n / g + '/' + d / g;
 }
 
+// First field comparison on footprint 79044661257994. The six controls
+// have exact increments in sixths of the instrument unit (e/3).
+export function chargedRoutePrediction(readings) {
+  const [a, b, c] = readings.map((s) => {
+    const [n, d = 1] = s.split('/').map(Number);
+    const sixths = (6 * n) / d;
+    if (!Number.isSafeInteger(sixths)) throw Error('Unexpected charged route increment');
+    return sixths;
+  });
+  return {
+    transfers: [fraction(9 * a, 6), fraction(9 * (a + b), 6), fraction(18 * c, 6)],
+    fourth: fraction(-a - b - 2 * c, 6),
+  };
+}
+
 // Preserve every station hit. A single endpoint may be a booked receiver.
 export function linkFootprints(record, index) {
   const hits = {};

@@ -8,6 +8,28 @@ Start with two records that neighbours can check. Describe a further comparison 
 - [Switch pulse preparations](https://ldc.floatingpragma.ai/catalogue.html#flight/38077-38078/distributed). At radius 3,000 compare both the opening and the subsequent changes. At radius 7,904 compare the selected pair and disjoint receivers. The commissioned three-face occupation experiment is a third instrument.
 - [Choose a proposed particle](https://ldc.floatingpragma.ai/catalogue.html#species/photon). **Download candidate record** gives the scored evidence, ranked alternative, design omissions, footprint links when available, related results and a proposed next test. The selectors below it compare charge sums for one owner, a seam or three owners. [Scoring rules](RANKING.md) apply to a single preparation. A shared design earns credit once.
 
+## Charged delivery
+
+Open the [negative source and delivery](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons). Select one of six preparations. The URL retains the selection. **Download candidate record** includes the selected key and the [six calculations](../../docs/LSS/data/observer-readings/charged-route.json) under `calculatedDelivery`. The field comparison and the local probes use separate copies. The scored source and delivery records stay in `evidence`.
+
+On footprint 79044661257994 the forming contact, first booked exchange and second exchange are oriented from 1553752664 to 1553752688, from 1553752664 to 1553752667 and from 1553752667 to 1553752665. Only the first two contacts contribute archived transfers to this comparison. The six alternatives use that geometry with matched incident fields and no intervening field update. In each entry of `listeners`, the two triples are observer offset, gateway slot and material port. The first observer gives the signed increment and the peer gives its opposite. The two corner counts fix the face weights.
+
+Write a, b and c for the first three increments in units of e/3. The reconstructed transfers are 9a, 9(a + b) and 18c. The fourth increment must be −a − b − 2c. If each of the first three errors is strictly below 1/12 in these units, rounding recovers transfers that are multiples of three. The six records use exact arithmetic. The two `probes` entries are the signed changes at the middle and far receivers on swapping with an empty neighbour after a quiet comparison. A null means a double split and the swap was refused. A zero admits both a neutral single and a vacancy. All `restEnergy` entries are null because there is no independent rest balance.
+
+Open **All 11 checks** in the same panel to compare the signed archival transfers on separate contacts at radius 7,904. Each row links back to the two-choice quiet witnesses for that formation. The [eleven records](../../docs/LSS/data/observer-readings/charged-crosscheck.json) are also in the candidate download under `separateBookings`. A positive `predict` names the sender’s outward change. The receiver reads the opposite sign. The `simulation` section inserts a field update before the return on a copy. [Selection and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/c2c00e27e0b6510ae115c3a05a6d3a16c4925c7e/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/CROSSCHECK.md) · [Original records](https://github.com/FloatingPragma/observer-patch-holography/blob/c2c00e27e0b6510ae115c3a05a6d3a16c4925c7e/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/crosscheck.json)
+
+The shipped file is a byte copy of [the four-pair replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c2c00e27e0b6510ae115c3a05a6d3a16c4925c7e/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/listeners.json). From the Collider root with the research checkout alongside it and the electric archive mounted, run
+
+```sh
+study=../reverse-engineering-reality/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance
+python3 -B "$study/listeners.py" . --verify
+python3 -B "$study/crosscheck.py"
+cmp "$study/crosscheck.json" docs/LSS/data/observer-readings/charged-crosscheck.json
+cmp "$study/listeners.json" docs/LSS/data/observer-readings/charged-route.json
+node tools/verify-reading-index.mjs
+python3 -B tools/verify-pages.py --offline --only catalogue.html
+```
+
 ## Neutral partner
 
 Open [the first repair](https://ldc.floatingpragma.ai/catalogue.html#witness/all/38077-38078/9),

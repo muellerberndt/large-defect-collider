@@ -6,6 +6,7 @@ import {
   footprints,
   trajectory,
   fraction,
+  chargedRoutePrediction,
 } from './reading-model.js';
 import { catalogueView, hashParts } from './catalogue-view.js';
 
@@ -1198,9 +1199,64 @@ const signatures = {
   'z-boson': 'A weak analyzer reports a sign',
   higgs: 'A bond gives a return line',
 };
-function species(d, g, notes, ranking, [id, size = '3', q = '-1']) {
+const routeChoices = {
+  two: 'One single crosses both links',
+  reversed: 'Two singles cross one link each',
+  double: 'One double crosses both links',
+  one: 'Stop at the middle receiver',
+  park: 'Keep the charge at home',
+  upper: 'Send the neutral partner instead',
+};
+function chargedRoute(data, checks, key) {
+  const arm = data.arms[key];
+  const { transfers, fourth } = chargedRoutePrediction(arm.increments.slice(0, 3));
+  const rivals = Object.keys(routeChoices).filter((k) =>
+    data.arms[k].increments.every((value, i) => value === arm.increments[i]),
+  );
+  const signed = (x) => String(x).replace('-', '−');
+  const endpoint = ([offset, slot, port]) => owner(offset) + ' · ' + slot + ' · ' + port;
+  const probe = (x) => x === null ? 'split, no swap' : 'quiet, ' + (x === 3 ? '+3' : x);
+  return (
+    '<h3>Can four pairs of neighbours count the arrivals?</h3>' +
+    '<p>On copies of the recorded contacts, follow a route from ' + owner(1553752664) +
+    ' through ' + owner(1553752667) + ' to ' + owner(1553752665) +
+    '. The four pairs take no part in the delivery. They compare electric changes after one field update against a matched opening. All six trials are calculations.</p>' +
+    controls(select('charged-case', 'Preparation', Object.entries(routeChoices), key)) +
+    '<div id="charged-answers" aria-live="polite">' +
+    stats(arm.increments.map((x, i) => [signed(x), 'pair ' + (i + 1) + ' · e/3'])) +
+    '<p>From pairs 1–3 we infer the transfers at formation and on the two hops, in thirds of e. They give <strong>' +
+    transfers.join(', ') + '</strong> and predict <strong>' + signed(fourth) + '</strong> at pair 4.</p>' +
+    '<p><strong>' + rivals.length + ' of 6 preparations match the four readings.</strong></p>' +
+    '<p>Now each receiver compares its delivery with an empty neighbour on a separate copy. A double splits. If nothing splits, a swap and return tests the charge. Only a negative single gives a quiet comparison and +3 on the first swap.</p>' +
+    table(['Matching preparation', 'Middle', 'Far end', 'Negative singles at receivers'],
+      rivals.map((k) => [k === key ? '<strong>' + routeChoices[k] + '</strong>' : routeChoices[k],
+        ...data.arms[k].probes.map(probe), data.arms[k].tags])) +
+    '</div>' +
+    '<p>For two singles we start with an extra one in the middle and send it first. For the double we skip the initial split. The field changes agree even though the preparations differ. A zero from the swap is compatible with a neutral arrival or an empty place.</p>' +
+    more('Where did the four readings come from?',
+      table(['Pair', 'Observer · slot · port', 'Peer · slot · port', 'Face corners'],
+        data.listeners.map((p, i) => [i + 1, endpoint(p.first), endpoint(p.peer), p.corners.join(' / ')])) +
+      '<p>For this geometry, call the first three readings a, b and c. The inferred transfers are 9a, 9(a + b) and 18c. The fourth pair should report −a − b − 2c. Each peer reads the opposite sign. All selected operations precede the field update.</p>') +
+    '<p>These readings recover charge transfers. They give no rest energy and leave the electron, muon and tau tied. <a href="journal.html#charged-route">Read the energy control</a> · <a href="journal.html#charged-three-pushes">Recoil and the two loops</a> · <a download href="' +
+    file('charged-route') + '">All six comparisons ↓</a></p>' +
+    more('Did the neighbours predict a different receiver’s reading? All 11 checks',
+      '<p>These are separate contacts on the same cut. In 60 bookings a member of a pair exchanged with someone else. Neighbours identified the negative end in 57 cases from simulated field changes. Eleven of those bookings had an empty receiver.</p>' +
+      '<p>Compare the predicted change with the two archived readings in thirds of e. Four receivers read −3 and seven read zero. All eleven matched. A zero leaves a neutral arrival and an empty place tied. Every inverse restored both opening readings.</p>' +
+      table(['Formation', 'Booked sender', 'Receiver', 'Predicted at receiver', 'Archived sender / receiver'],
+        checks.cases.map((r) => [
+          '<a href="#witness/all/' + r.key + '">' + r.key + '</a>', owner(r.gate[0]), owner(r.gate[3]),
+          signed(-r.predict), r.read.map(signed).join(' / '),
+        ])) +
+      '<p>Open a formation to check its witnesses. The download separates the archived readings from a further simulation that inserts a field update before the inverse swap. <a download href="' +
+        file('charged-crosscheck') + '">Download all 11 cases ↓</a></p>')
+  );
+}
+
+function species(d, g, notes, ranking, delivery, checks, [id, size = '3', q = '-1', arm]) {
   const rows = Object.keys(signatures).map((k) => d.rows.find((r) => r.id === k));
   const r = rows.find((item) => item.id === id) || rows[0];
+  const showRoute = r.id === 'charged-leptons';
+  const chosen = Object.hasOwn(routeChoices, arm) ? arm : 'two';
   const cases = g.groups.find((group) => String(group.owners) === size) || g.groups[2];
   const current = cases.by_sum.find((b) => String(b.q) === q) || cases.by_sum[0];
   const charged = (v) => fraction(v, 3).replace('-', '−') + (v ? ' e' : '');
@@ -1250,6 +1306,7 @@ function species(d, g, notes, ranking, [id, size = '3', q = '-1']) {
     credits +
     '</div>' +
     leadEvidence(r, notes[r.id], ranking.leads[r.id]) +
+    (showRoute ? chargedRoute(delivery, checks, chosen) : '') +
     '<p><strong>Another explanation still fits</strong> · ' +
     r.alternative +
     '</p>' +
@@ -1312,9 +1369,10 @@ function species(d, g, notes, ranking, [id, size = '3', q = '-1']) {
     '<p class="note">Each comparison uses the archived settled charge. A three-owner path counts once by its centre and two distinct local contacts. Owners recur across paths. These sums are audit comparisons of local readings. No receipt says one receiver collected them all.</p>' +
     sources('species', 'species', 'identification') +
     sources('charge_groups', 'charge-groups');
-  const change = (tag, k, v, focusId) => {
-    species(d, g, notes, ranking, [tag, k, v]);
-    route('species', tag, k, el('group-sum').value);
+  const change = (tag, k, v, focusId, selection = chosen) => {
+    const tail = tag === 'charged-leptons' ? [selection] : [];
+    species(d, g, notes, ranking, delivery, checks, [tag, k, v, ...tail]);
+    route('species', tag, k, el('group-sum').value, ...tail);
     focus(focusId);
   };
   el('save-lead').onclick = () =>
@@ -1328,7 +1386,9 @@ function species(d, g, notes, ranking, [id, size = '3', q = '-1']) {
       criteria: r,
       evidence: ranking.leads[r.id],
       research: notes[r.id],
+      ...(showRoute ? { calculatedDelivery: { selected: chosen, ...delivery }, separateBookings: checks } : {}),
     });
+  if (showRoute) on('charged-case', (v) => change(r.id, String(cases.owners), String(current.q), 'charged-case', v));
   on('signature', (v) => change(v, cases.owners + '', String(current.q), 'signature'));
   on('group-size', (v) => change(r.id, v, String(current.q), 'group-size'));
   on('group-sum', (v) => change(r.id, String(cases.owners), v, 'group-sum'));
@@ -1573,7 +1633,7 @@ async function show() {
   delete body.dataset.ready;
   body.innerHTML = '<p role="status">Checking the measurement tables…</p>';
   const [draw, ...files] = {
-    species: [species, 'species', 'charge-groups', 'identification', 'ranking'],
+    species: [species, 'species', 'charge-groups', 'identification', 'ranking', 'charged-route', 'charged-crosscheck'],
     rest: [rest, 'rest', 'pairs', 'flat', 'aperture'],
     flight: [flight, 'rest', 'pairs', 'signal', 'quantum'],
     pulse: [pulses, 'observer-material'],

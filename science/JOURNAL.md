@@ -56,6 +56,46 @@ Comparing three selected start times and an idle route rules out a device that m
 
 [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/experiments/same_load_signal/receiver/README.md)
 
+<a id="charged-three-pushes"></a>
+
+## Does the same negative single recoil like a free charge?
+
+12 December 2026 · Reciprocal Seam · OW-02 · Level 202 · Radius 7,904
+
+On copies of the two links of footprint 79044661257994, a three-site exchange apparatus keeps every energy reached by the sharp launch. Three equal steps in a phase command give a second difference of −0.04322 exchange units, or −0.00838 with the extra load cost. Every fixed mixture of free relativistic particles receiving equal momentum increments would give a nonnegative result. Resolving the three levels separately shows that the current connects different energies. The two incident faces at the final contact independently recover a field coefficient of 1/9 and zero common field term. The source rest energy stays unmeasured.
+
+Release `20261203-electric-seams-v1`, manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`. [Recoil and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/ea72604c694a3ad6d3d23db859b0fd6c6db372ec/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/IMPULSE.md) · [Three resolved lines](https://github.com/FloatingPragma/observer-patch-holography/blob/ea72604c694a3ad6d3d23db859b0fd6c6db372ec/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/LINES.md) · [Two face readings](https://github.com/FloatingPragma/observer-patch-holography/blob/ea72604c694a3ad6d3d23db859b0fd6c6db372ec/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/rest.json)
+
+<a id="charged-recoil-speed"></a>
+
+## Can a stronger push slow the charge?
+
+12 December 2026 · Reciprocal Seam · OW-02 · Level 4 replica
+
+On a 66-position guide, observers 5017 and 5019 compared the charge return with a resting reference. After 9 and 18 pulse holds the phase gave kinetic increments of 0.439562 and 0.800833 exchange units. On other copies the change in the right bank’s charge count gave speeds of 0.874250 and 0.539620 guide spacings per exchange exposure. Each setting used 2³⁴ accepted inputs in the seeded simulation. The holds specify the push. The observers use separate records for the return and the flight.
+
+The increase exceeds 0.36122 and the fall exceeds 0.32842 with simultaneous 99% counting coverage under the simulation model, including selection and finite guide errors. Halving the gain preserves the ordering. A synthetic comparison with a common positive rest energy gives increasing speed. In one inertial frame a fixed positive rest energy and signal speed require greater speed at higher kinetic energy. The guide cannot supply both quantities under this identification. The Level 202 delivery requires a separate weighing.
+
+Release `20261203-electric-seams-v1`, seed 2026120113, Level 4 manifest SHA-256 `c2a013ac6c3938ee4dbab0f85574ebc0a70fc56f27e40c41aec6dae0c574fae6`. [Speed ordering and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/c2c00e27e0b6510ae115c3a05a6d3a16c4925c7e/model/candidate_laws/reciprocal_seam/openwave/row_02/dressed_charge/VELOCITY.md) · [Lepton experiments](https://ldc.floatingpragma.ai/particles-leptons.html#charged-recoil-speed)
+
+<a id="charged-route"></a>
+
+## Can the electric work of a route weigh the charge?
+
+12 December 2026 · Reciprocal Seam · OW-02 · Level 202 · Radius 7,904
+
+The negative single forms at 1553752664 on footprint 79044661257994. Its formation changes the local load while the forming seam records zero charge transfer. The first booked swap to 1553752667 gives reciprocal changes +3 and −3 in thirds of e. The continuation to 1553752665 and the neighbouring field readings below are simulated on copies of these contacts.
+
+Compare one single crossing both links, two singles crossing one each in reverse order with an extra single prepared in the middle, and a double crossing both links when the initial split is withheld. Wait one field comparison after the writes on matched incident fields. All three give the same changes at four disjoint pairs, 0, +1/3, +1/6 and −2/3 in units of e/3. The first three predict the fourth. The openings and delivery histories differ.
+
+On separate copies with spare vacancies, a double splits on contact. A quiet comparison followed by a full exchange sorts the negative single by +3 at the sender and −3 at the spare. At the middle and far receivers this identifies one, two and zero negative singles in the three trials. The test leaves a neutral arrival and an empty place tied. Blocking either exchange on the single route removes the far arrival.
+
+A separate comparison joins 481 distinct repairs on shot 0 to later signed exchanges. Of 60 exchanges with a third observer, neighbours on matched copies resolved 57 placements. Eleven receivers started empty. All four predicted negative transfers gave +3 at the sender and −3 at the receiver. The seven predicted zeros gave zero at both ends. Every inverse exchange restored both readings. The records share a charge rule. A further simulation inserts a field step before the inverse, which separates negative delivery from withholding but leaves the neutral cases tied. [Selection and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/c2c00e27e0b6510ae115c3a05a6d3a16c4925c7e/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/CROSSCHECK.md) · [Eleven cases](../docs/LSS/data/observer-readings/charged-crosscheck.json)
+
+On a zero opening, scale the electric work of one crossing to 511 keV as a control. The route meter then gives 1,022 keV in all three trials. That response follows the crossings. No separate total rest energy is available. The test addresses the charged family, with electron, muon, tau and a scalar with the same internal readings unresolved. The negative source and controlled delivery cover two of five checks. Probing the same delivery again adds no independent design.
+
+Release `20261203-electric-seams-v1`, manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`. [Try the controls](https://ldc.floatingpragma.ai/catalogue.html#species/charged-leptons) · [Six calculations](../docs/LSS/data/observer-readings/charged-route.json) · [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/c2c00e27e0b6510ae115c3a05a6d3a16c4925c7e/model/candidate_laws/reciprocal_seam/openwave/row_02/catalogue_balance/README.md)
+
 <a id="quiet-currents"></a>
 
 ## Can neighbours tell how much charge moved without a list of possible answers?
