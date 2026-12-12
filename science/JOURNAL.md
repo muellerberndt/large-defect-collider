@@ -1118,6 +1118,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="three-surveys"></a>
+
+## Can a third survey tell us how a shell falls?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+Three groups share the records of a pulse. For the central launch on the period-192 chart, two neighbouring layers estimate 1.000248 and 0.999592 times the wave work. Three different preparations rule out fixing all the discrepancies with one conversion per group on both charts.
+
+In a static spherical geometry, radial and circular light times combined with an independent volume survey predict the initial pull. With a moving interior the pressure at the edge matters. The distance-weighted wave force there is below 7.4 billionths of the work for the tested family. The link to the total pressure in the reconstructed geometry remains open.
+
+A separate cold receiver calculation gives a delay and bend compatible with one weak spherical mass if its local response continues over the whole path. We supplied that response to a wave simulation and followed the energy centre of two opposite signals. Doubling the range from 896 to 1,792 gives nearly the same inward reading after multiplying by range squared, 1.026 and 1.025 in the comparison units.
+
+At the larger range, rotating the launch changes the scaled inward reading from −2.919 to +4.960. The response to a test kick changes by about one percent. The waves can separate. The averaged reading cannot establish universal fall. The spatial and optical experiments still need a common source and calibrated clocks.
+
+[Three groups](https://github.com/FloatingPragma/observer-patch-holography/blob/bd43ad3ea6a7f859098cb713d106d930a904e476/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/shell/optical/NOTE.md) · [Pressure](https://github.com/FloatingPragma/observer-patch-holography/blob/bd43ad3ea6a7f859098cb713d106d930a904e476/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/shell/stress/NOTE.md) · [Moving observers](https://github.com/FloatingPragma/observer-patch-holography/blob/bd43ad3ea6a7f859098cb713d106d930a904e476/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/shell/stress/pooled/NOTE.md) · [Neutral pair](https://github.com/FloatingPragma/observer-patch-holography/blob/bd43ad3ea6a7f859098cb713d106d930a904e476/model/candidate_laws/reciprocal_seam/openwave/row_26/inertial_transfer/NOTE.md) · [Light times](https://github.com/FloatingPragma/observer-patch-holography/blob/bd43ad3ea6a7f859098cb713d106d930a904e476/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/medium/autonomous/flight/recoil/NOTE.md) · [Wave simulation](https://github.com/muellerberndt/large-defect-collider/blob/ebfa44c0176f54ca52b9e59dc817b71d573ecbc9/science/packet_release/NOTES.md) · [Eight ticks](https://github.com/FloatingPragma/observer-patch-holography/blob/bd43ad3ea6a7f859098cb713d106d930a904e476/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/optical_mass/NOTE.md)
+
 <a id="moving-shell"></a>
 
 ## Can a moving source give the same pull?
