@@ -154,6 +154,11 @@ export async function showObserverWinding(run, survey, roster) {
     const stringTests = colourStringTests(result);
     readings.replaceChildren(archive, perimeter, spectator, chamber, coincidence, sources, controls,
       stringTests, pageLink('Download the observer records, controls and Lean proofs', url));
+    // The family page folds these readings into an experiment entry; a link to them opens it.
+    if (['#quark-winding', '#native-pair-colour', '#colour-string-tests'].includes(location.hash)) {
+      const fold = panel.querySelector('details');
+      if (fold) fold.open = true;
+    }
     if (location.hash === '#quark-winding') panel.scrollIntoView();
     if (location.hash === '#native-pair-colour') sources.scrollIntoView();
     if (location.hash === '#colour-string-tests') stringTests.scrollIntoView();

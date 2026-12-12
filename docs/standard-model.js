@@ -80,6 +80,16 @@ function show(row,study,s){
   if(study.same_source_test)controls.append(element('p',study.same_source_test));
   tests.replaceChildren(element('p',study.discriminator),controls);
 }
+// A link to a collapsed experiment opens it, together with every enclosing details element.
+function revealTarget(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const target=id&&document.getElementById(id);
+  if(!target)return;
+  for(let node=target;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+  target.scrollIntoView({block:'start'});
+}
+addEventListener('hashchange',revealTarget);
+revealTarget();
 for(const button of filters)button.addEventListener('click',()=>{family=button.dataset.family;render();});
 search.addEventListener('input',render);
 addEventListener('hashchange',()=>{

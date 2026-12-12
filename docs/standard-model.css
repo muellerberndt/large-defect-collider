@@ -110,3 +110,19 @@
 #charged-work-reader tbody th { position: static; font: .85rem var(--mono); }
 #charged-work-reader tbody td:first-of-type { color: var(--bright); }
 #charged-work-reader output { color: var(--bright); }
+
+.code-table { width: 100%; max-width: 52rem; margin: .4rem 0 .6rem; }
+.code-table caption { color: var(--soft); text-align: left; font: .78rem/1.45 var(--mono); padding-bottom: .35rem; }
+.code-table td { color: #becfc2; font: .88rem/1.5 var(--sans); }
+.code-table td:nth-child(2) { font-family: var(--mono); color: var(--bright); white-space: nowrap; }
+.detector-list { max-width: 83ch; margin: .55rem 0; padding-left: 1.2rem; color: #bfcfc3; line-height: 1.5; }
+.detector-list li + li { margin-top: .45rem; }
+.detector-list strong { color: #e1efe3; }
+.identity-audit details.experiment { margin: 0; border-top: 1px solid var(--line); padding: .55rem 0; scroll-margin-top: 1.25rem; }
+.identity-audit details.experiment:last-of-type { border-bottom: 1px solid var(--line); }
+.identity-audit details.experiment > summary { color: #bfcfc3; line-height: 1.45; }
+.identity-audit details.experiment > summary strong { color: var(--bright); }
+.identity-audit details.experiment[open] > summary { margin-bottom: .2rem; }
+.identity-audit details.experiment p { padding-left: 1rem; }
+.identity-audit h3 + details.experiment { margin-top: .3rem; }
+.group-summary { max-width: 83ch; color: #bfcfc3; line-height: 1.55; }
