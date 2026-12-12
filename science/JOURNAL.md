@@ -2418,6 +2418,34 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="shared-field"></a>
+
+## Can a pulse bring a pair back into agreement?
+
+13 December 2026 · Reciprocal Seam · Level 202 · OW-28
+
+Yes. In a simulated follow-up to catalogue event 30004791520251, two visitors ask the same question at one electric contact. They exchange places between visits. When both pass, observer 0 and its partner recover the full original agreement after allowing for the opposite signs of the pair.
+
+**What changes on the second visit?** Call the colours A and R. The two possible orders are AR and RA. The field treats the colours differently. After one visit it can carry information about the order. After two passes each order has experienced both interactions with the same field. The order leaves no trace in the field on those trials.
+
+**How can the observers check?** Use a fresh field with the same statistics for the second visit. Exactly the same fraction of pairs comes back. Compare signs in a second direction and the difference is visible. At Near with a quarter turn, opposite signs agree after reversal with correlation 1 on the shared field and about 0.989 on separate fields.
+
+**How many come back?** In the quarter-turn test with no pulse, half of the eligible pairs return. With the pulse about 50.136% return at Near and 49.985% at Far. The field travels freely until the booked test. It stays parked during the colour comparisons.
+
+**Can this time the trip?** A second cycle on the same field selects from the trials that passed the first. At Near its success rate rises to about 51.235%. Two identical operations need not give equal readings on the proposed clock.
+
+**Can one return rule out the blank?** A stronger detector with an extra oscillator can do that at count 24. At best about 0.600% of eligible live trials return at Near and 0.128% at Far. The detector can miss the pulse. The two ages are equal, but treating the returns as physical clock marks would require a duration ratio near 1.302.
+
+**When can the observer answer on every trial?** With a known start, known baseline and an enlarged coherent meter, count 49 is the first certain decision about source 71 in all 64 tested openings. A meter running before launch can sound an alarm at 2 or 3 and date the pulse by 6 or 5. Its interaction also changes the field at the sender.
+
+**What do the other clocks say?** Of six paired readings, only two give the same fraction on every repetition of a selected outcome. Applying one Planck time per record to that fraction would give a curvature about 116 orders of magnitude above the Level 202 proposal. This identifies a problem with that clock assignment.
+
+**Could the first failure measure area?** Three stops would assign the horizon an entropy of 1.2403 in natural units if the recorded failures were a complete stationary distribution at fixed mean volume. Shifting the test by one stop gives 12.6665 for that same horizon. Those records do not meet the assumption.
+
+**What would settle OW-28?** Establish which comparisons describe physical light and direction measurements in the same vacuum. One calibrated prompt interval or the proper area of one identified sector would then fix the scale. The proposed Level 202 horizon gives Λ = 1.0708228 × 10⁻⁵² m⁻². The pair test measures no absolute area.
+
+[Two visits](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/pair/README.md) · [Exchange replay](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/pair/read.py) · [Control](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/pair/test_pair.py) · [Rates](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/pair/record.json) · [Scalar proof](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/pair/Pair.lean) · [Return bounds](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/pair/dark.json) · [Launch identification](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/returns/flight/README.md) · [Six pairs](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/order/clock/README.md) · [Area test](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/area/ruler/README.md) · [Clock theorem](https://github.com/FloatingPragma/observer-patch-holography/blob/370f9fe60789396b9e2c36936734b332373102cc/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_response/normalization/pulse/turn/TWICE.md)
+
 <a id="frame-turn"></a>
 
 ## What does a returning direction tell us?
