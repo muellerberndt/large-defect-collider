@@ -742,6 +742,30 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="equal-skies"></a>
+
+## Could two identical skies give different values of Λ?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Levels 3, 4 and 202
+
+Yes. Imagine two observers who see the same round sky. They measure the same area and hear the same wave frequencies. In one vacuum geometry the sphere begins to grow. In the other it keeps its radius. The first value of Λ is three times the second.
+
+A single clock could tell them apart. Start when the radius is momentarily steady. Send light to a freely falling mirror 22.5° away and time its prompt return along the sphere. If light takes one unit of time to travel one initial radius, the two predictions are 0.8814 and 0.7854. These are calculated examples. The test needs a calibrated clock, a known radius and angle, and a light path that stays on the surveyed surface.
+
+Observer 0 has seven timed replies from the same neighbour on Level 202. We checked the clock by replaying both pulse settings. Every reply spans two local commitments. Two examples with the same initial radius and a much smaller angle fit all seven timing intervals, even though their values of Λ differ by a factor of three. The neighbour replies when it can exchange records. We need to show when a light signal would return.
+
+On the complete Level 4 sphere, observers sent a short electric signal around each loop. The echoes gave an estimate of area. They then listened much longer at two loops. Combining the area with the three lowest tones gives 1 on a round sphere. They got 1.019. A flat surface with opposite edges joined gave 1.801. The three tones cover the sky once, though five small triangles point backwards.
+
+The first scan picked up two extra peaks. We doubled the record to 65,536 readings and raised the detection threshold. An independent calculation confirmed the three frequencies. Removing those tones from the area calculation gives about 1.017. The shortest measurement window gives 0.836.
+
+At Level 202 two neighbours each compared 24 electric readings. We checked the same two loops using the phase of a transferred charge. Under the proposed local electromagnetic interpretation, the two areas must have a harmonic mean of at least 1.670 in squared light ticks per cell. One pair of measurement windows gives at most 0.554. The widest pair gives 1.676 to 2.048. It passes this check. A light tick is the distance light would travel during one calibrated comparison.
+
+We also compared two nested groups of observers on a small sphere with every link enabled. The larger group picked up every tested change more strongly. For all 31 independent changes and their combinations, the response fell short of what the proposed geometric clock requires.
+
+The Level 202 calculation gives Λ = 1.0708228 × 10⁻⁵² m⁻² if the calibrated area of the cells is the physical horizon area of these observers on the de Sitter vacuum branch. The observers need evidence for that identification. The echo test could check the geometry without resolving cosmic acceleration directly.
+
+[Timed return](https://github.com/FloatingPragma/observer-patch-holography/blob/57249cc548e2398594392cc587e799c0d4385914/model/candidate_laws/reciprocal_seam/openwave/row_28/normal_plane/README.md) · [Tones and area](https://github.com/FloatingPragma/observer-patch-holography/blob/57249cc548e2398594392cc587e799c0d4385914/model/candidate_laws/reciprocal_seam/openwave/row_28/spectral_area/README.md) · [Sky directions](https://github.com/FloatingPragma/observer-patch-holography/blob/57249cc548e2398594392cc587e799c0d4385914/model/candidate_laws/reciprocal_seam/openwave/row_28/spectral_area/SKY.md) · [Two local records](https://github.com/FloatingPragma/observer-patch-holography/blob/57249cc548e2398594392cc587e799c0d4385914/model/candidate_laws/reciprocal_seam/openwave/row_28/light_area/README.md) · [Window bounds](https://github.com/FloatingPragma/observer-patch-holography/blob/57249cc548e2398594392cc587e799c0d4385914/model/candidate_laws/reciprocal_seam/openwave/row_28/light_area/PAIRED.md) · [Same two loops](https://github.com/FloatingPragma/observer-patch-holography/blob/57249cc548e2398594392cc587e799c0d4385914/model/candidate_laws/reciprocal_seam/openwave/row_28/action_area/FACES.md) · [Two groups](https://github.com/FloatingPragma/observer-patch-holography/blob/57249cc548e2398594392cc587e799c0d4385914/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_flow/README.md)
+
 <a id="three-circuits"></a>
 
 ## Can three outside observers recover three signals?
