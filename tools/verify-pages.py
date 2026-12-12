@@ -106,10 +106,43 @@ with sync_playwright() as p:
             choose_reading('arrival')
             page.select_option('#outcome', 'home')
             assert page.locator('#reading-body .stats b').first.inner_text() == "1"
+            choose_reading('species')
+            assert page.locator('#signature option').count() == 13
+            page.select_option('#signature', 'photon')
+            with page.expect_download() as event:
+                page.click('#save-lead')
+            lead = json.loads(event.value.path().read_text())
+            assert lead['criteria']['id'] == 'photon' and lead['evidence']['score'] == 2
+            assert '15.74900%' in page.locator('#reading-body').inner_text()
+            page.select_option('#group-size', '2')
+            page.select_option('#group-sum', '2')
+            assert '22,700,189' in page.locator('#reading-body').inner_text()
+            choose_reading('rest')
+            page.select_option('#rest-filter', '2')
+            assert page.locator('#rest-pair option').count() == 230
+            page.select_option('#rest-pair', '38077-38078')
+            assert '5,843' in page.locator('#reading-body').inner_text()
+            choose_reading('flight')
+            page.select_option('#launch', 'distributed')
+            assert '10,036' in page.locator('#reading-body').inner_text()
+            assert '92.2924%' in page.locator('#reading-body').inner_text()
             choose_reading('pairs')
             assert '59/27' in page.locator('#pair-view').inner_text()
             page.select_option('#selected-shot', '2')
             assert '0 → 0 → 0' in page.locator('#pair-view').inner_text()
+            with page.expect_download() as event:
+                page.click('#save-pair')
+            bundle = json.loads(event.value.path().read_text())
+            assert bundle['selectedShot'] == 2 and bundle['record']['archive']['opening'] == -3
+            assert bundle['footprintLinks']['items'][0]['id'] == 79044080310539
+            for k,n in [('shared',12),('cancelled',7),('singular',3),('none',688),('address',76)]:
+                page.select_option('#pair-filter', k)
+                assert page.locator('#face-pair option').count() == n
+            page.fill('#find-pair','79044080310539')
+            page.click('#locate')
+            assert page.locator('#face-pair').input_value() == '38077-38078'
+            page.get_by_text('Linked footprints', exact=False).first.click()
+            assert '0.1268' in page.locator('#pair-view').inner_text()
             page.select_option('#pair-filter', 'unequal')
             assert page.locator('#face-pair option').count()==17
             page.fill('#find-pair','1360103509')

@@ -1,0 +1,80 @@
+{
+  "charged-leptons": {
+    "reading": "At footprint 79044661257994 the source reads −e, and on matched copies the second occupancy probe distinguishes delivery from withholding either exchange.",
+    "limit": "The weak sign and sharp charge came from separate copies and agreed at only two of five charged sources.",
+    "next": "Compare the arrival charge and weak sign on the same tagged delivery, then test whether an exchange sign follows the charge when the spectators change.",
+    "href": "particles-leptons.html#charged-leptons"
+  },
+  "charged-antileptons": {
+    "reading": "Observers on opposite ends of a seam report opposite flux changes, and on a separate guide filled with negative stock a vacancy reads +0.99763e ± 0.00734e at 99% confidence.",
+    "limit": "The vacancy and the negative stock were measured against different energy references.",
+    "next": "Use one vacuum reference to compare two separately enclosed charges and measure both charges and the outgoing energy when they meet.",
+    "href": "particles-leptons.html#charged-antileptons"
+  },
+  "neutrinos": {
+    "reading": "At footprint 79044080098360 the source reads zero charge, yet the second occupancy probe detects delivery on matched copies with both gates open.",
+    "limit": "The separately booked weak sign agrees with the sharp charge at five of nine neutral sources, and the occupancy probe cannot resolve spin.",
+    "next": "Hold occupancy fixed and compare the same tagged neutral arrival in two opposite flight directions with a calibrated spin analyzer and a scalar control.",
+    "href": "particles-leptons.html#neutrinos"
+  },
+  "up-type": {
+    "reading": "At footprint 79044077650042 two adjacent owners each read +e/3, giving +2e/3 together.",
+    "limit": "On matched rim preparations the three-colour test passed about once in 27 trials, against once in nine for deliberately paired colours.",
+    "next": "Measure the work to separate the tagged pair and repeat the colour test after release alongside independently prepared neighbours.",
+    "href": "particles-quarks.html#rim-singlet"
+  },
+  "down-type": {
+    "reading": "At footprint 79044077650042 including the −e endpoint beside the two +e/3 owners changes the enclosed sum to −e/3.",
+    "limit": "The same rim gives the up-type sum when the endpoint is omitted, so the boundary choice alone changes the assignment.",
+    "next": "Follow all three tags after release and compare their joint arrival and separation work with a preparation containing three independent stocks.",
+    "href": "particles-quarks.html#quark-structures"
+  },
+  "anti-up-type": {
+    "reading": "At footprint 79044077650042 the −e endpoint and just one adjacent +e/3 owner sum to −2e/3.",
+    "limit": "A separate prepared filling gives a conjugate colour response, which has yet to be linked to the two-owner reading.",
+    "next": "At a new receiver test whether the full −2e/3 and conjugate colour response follow one tag when the two paths can separate.",
+    "href": "particles-quarks.html#anti-up-type"
+  },
+  "anti-down-type": {
+    "reading": "At footprint 79044077650042 receiver row 251 reads +e/3 after exchange with row 248 and zero after ordinary repair or a withheld exchange.",
+    "limit": "All three colour letters give the same positive third, and the booked exchange supplies the motion.",
+    "next": "Compare the delivered tag and an ordinary +e/3 stock in a conjugate colour test and a flavour-selective reaction at the same receiver.",
+    "href": "particles-quarks.html#anti-down-type"
+  },
+  "photon": {
+    "reading": "At footprint 79044096602096 adjacent faces read +e and zero circulation, and reversible propagation predicts all nine simulated receiver settings on this geometry.",
+    "limit": "A classical wave fits these records, while the one-quantum bound used a different three-face apparatus with declared quantization.",
+    "next": "On this same source compare paired detector counts with a coherent pulse of equal mean energy and resolve two transverse polarizations at fixed momentum against a longitudinal control.",
+    "href": "particles-bosons.html#one-quantum"
+  },
+  "gluon": {
+    "reading": "On a prepared radius-3,000 route the remote receiver resolved eight colour directions with the source tag and zero joint response with the resident tag.",
+    "limit": "Exchange of colour-bearing matter accounts for this result, and the route differs from the radius-7,904 scoring cut.",
+    "next": "Keep the resident tag at the receiver, block matter exchange and compare its colour response with a blank and a calibrated local turn.",
+    "href": "particles-bosons.html#colour-disturbance"
+  },
+  "w-plus": {
+    "reading": "At a sharp unit transfer one endpoint records a gain of +e.",
+    "limit": "The peer records the opposite change in the same transaction, leaving the spin and energy of a separate positive carrier open.",
+    "next": "Compare positive charged-current events with direct stock transfers and test for a spin-one resonance on an independent energy calibration.",
+    "href": "particles-bosons.html#w-plus"
+  },
+  "w-minus": {
+    "reading": "At a sharp unit transfer one endpoint records a change of −e while its peer gains +e.",
+    "limit": "The two endpoint signs describe one transfer, and a negative sign alone cannot identify a second event or an emitted carrier.",
+    "next": "Reverse the charged-current preparation and compare the negative channel’s resonance energy and angular distribution with the positive channel on the same calibration.",
+    "href": "particles-bosons.html#w-minus"
+  },
+  "z-boson": {
+    "reading": "On the radius-7,904 cut booked weak comparisons gave 85,776 lower and 85,748 upper results on the chosen Z axis.",
+    "limit": "These counts label material analyzer outcomes and leave a neutral vector resonance unmeasured.",
+    "next": "At fixed charge compare neutral-current responses across calibrated energies and angles against electromagnetic and analyzer-only controls.",
+    "href": "particles-bosons.html#z-boson"
+  },
+  "higgs": {
+    "reading": "On twelve radius-3,000 birth geometries the commissioned exchange experiment gave a 0.618034 line at the partner for three of five launch bonds.",
+    "limit": "The other two bonds and idle control stayed below resolution, and exchange on the marked bond accounts for the line.",
+    "next": "With a rotation-invariant source test for a neutral scalar resonance and measure whether varying its amplitude shifts an independent gap on the same vacuum.",
+    "href": "particles-bosons.html#marked-bond"
+  }
+}

@@ -35,3 +35,22 @@ export function fraction(n, d = 1) {
   const g = gcd(Math.abs(n), d);
   return d === g ? String(n / g) : n / g + '/' + d / g;
 }
+
+// Preserve every station hit. A single endpoint may be a booked receiver.
+export function linkFootprints(record, index) {
+  const hits = {};
+  for (const [i, e] of record.archive.seams.entries()) {
+    const x = index.stations[e[0]] || [],
+      y = index.stations[e[3]] || [];
+    for (const id of new Set([...x, ...y])) {
+      const item = (hits[id] ??= { id, profile: index.footprints[id], offsets: [], strict: [], nonzero: [] });
+      if (x.includes(id) && !item.offsets.includes(e[0])) item.offsets.push(e[0]);
+      if (y.includes(id) && !item.offsets.includes(e[3])) item.offsets.push(e[3]);
+      if (e[8] && x.includes(id) && y.includes(id)) {
+        item.strict.push(i);
+        if (e[6]) item.nonzero.push(i);
+      }
+    }
+  }
+  return Object.values(hits);
+}

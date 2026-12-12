@@ -1,5 +1,17 @@
 # Collider research journal
 
+## What can one identify from the receiver record?
+
+12 December 2026. [Detector catalogue](https://ldc.floatingpragma.ai/catalogue.html#pairs) · [Identification guide](electric_catalogue/READINGS.md) · [Measurements and code](https://github.com/FloatingPragma/observer-patch-holography/tree/4f4524aba92fa10bf51147f67c8a8acc1f491cb6/model/candidate_laws/reciprocal_seam/particles/observer_census/)
+
+On the Level 202 radius-7,904 release the transfer between offsets 1458965640 and 1458965688 enters two +3 comparisons. In seven other cases two nonzero transfers cancel. The 1,189 eligible pairs span 1,175 independent spatial directions. Of these comparisons, 233 give nonzero sums spread across 227 groups of faces, with two normalized time profiles. No individual occupation count follows. The station index connects the participating observers to 542 complete footprints, of which 242 contribute a nonzero transfer. None of the four scored candidate footprint IDs appears in the 542.
+
+In the replay the two central histories and neighbouring readings separate propagation and a common rest term for 230 of the 233 nonzero sums. The three other pairs require calibration. On each of 2,336 faces the independent flat test gives zero rest term and detects a planted 1/9. The clock, area calibration and field step are declared. These are simulated field responses. Individual rest energies remain unknown.
+
+On the radius-3,000 aperture two archived receivers predict 5,843 held changes. In a separate launch comparison the receivers distinguish a strict transfer at comparisons 2 and 3. An opening with no strict repair but a supplied distributed field reproduces all 10,036 simulated changes. Its absolute opening differs. A classical field still fits. The single-quantum bound from a different aperture cannot be assigned to this pulse.
+
+The settled local charges give −e/3 on 15.74900% of 217,133,760 enrolled three-owner paths. Independently re-pairing the same role frequencies gives 15.74894%. All ten possible totals survive that control. A binding claim requires an independent response on the same proposed group. The catalogue records next tests for all 13 groups. Scores stay unchanged.
+
 ## Which preparations fit the same signal?
 
 12 December 2026. [Choose a measured outcome](https://ldc.floatingpragma.ai/catalogue.html#primary) · [Receipts, readers and controls](https://github.com/FloatingPragma/observer-patch-holography/tree/f1d24c87d955c58f1abef1008c2cb93e39fc4032/model/candidate_laws/reciprocal_seam/particles/observer_census/)

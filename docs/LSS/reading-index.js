@@ -1,4 +1,12 @@
-import { sum, entropy, posterior, footprints, trajectory, fraction } from './reading-model.js';
+import {
+  linkFootprints,
+  sum,
+  entropy,
+  posterior,
+  footprints,
+  trajectory,
+  fraction,
+} from './reading-model.js';
 
 const el = (id) => document.getElementById(id),
   body = el('reading-body');
@@ -10,8 +18,11 @@ const pct = (x) =>
   x === 1 ? '100%' : x < 0.0001 ? '<0.01%' : x > 0.9999 ? '>99.99%' : (x * 100).toFixed(2) + '%';
 const missing = 'No matches for this comparison.';
 const root =
-  'https://github.com/FloatingPragma/observer-patch-holography/tree/f1d24c87d955c58f1abef1008c2cb93e39fc4032/model/candidate_laws/reciprocal_seam/particles/observer_census/';
-const file = (name) => (name === 'observer-material' ? 'LSS/data/' : base) + name + '.json';
+  'https://github.com/FloatingPragma/observer-patch-holography/tree/4f4524aba92fa10bf51147f67c8a8acc1f491cb6/model/candidate_laws/reciprocal_seam/particles/observer_census/';
+const file = (name) =>
+  name === 'ranking'
+    ? 'LSS/data/excitations/level202-r7904-lead-ranking.json'
+    : (name === 'observer-material' ? 'LSS/data/' : base) + name + '.json';
 function get(name) {
   if (!cache.has(name))
     cache.set(
@@ -419,11 +430,243 @@ function wave(lambda, x) {
     ' · Lines connect discrete predictions.</p>'
   );
 }
-const label = (p) => p[0] + '–' + p[1];
-function pairs(d, all, [filter = 'live', ref, shot], query = '') {
+const label = (p) => p[0] + '-' + p[1];
+function downloadRecord(id, value) {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(value, null, 2) + '\n'], { type: 'application/json' }),
+  );
+  const a = document.createElement('a');
+  a.download = 'level202-r7904-' + id + '.json';
+  a.href = url;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+const caseLink = (id) => '<a href="#pairs/all/' + id + '/0">' + id + '</a>';
+function describePair(d, record, s) {
+  const { comparison: c, replay, archive, calibration } = record;
+  const pop = d.openingDistribution;
+  const observed = pop.counts[archive.opening];
+  const members = [...new Set((c.sharedSeams || []).flatMap((t) => t.also))];
+  const same = c.contributors.flatMap((t) => t.also);
+  const observations = {
+    active:
+      'The opening is nonzero. ' +
+      c.contributors.length +
+      ' contact' +
+      (c.contributors.length === 1 ? ' contributes.' : 's contribute.'),
+    quiet: 'All contributing contacts have zero opening change.',
+    cancelled: 'Two nonzero transfers cancel in this comparison.',
+  };
+  const plan =
+    c.status === 'cancelled'
+      ? 'Read the two contributing contacts separately and compare a shot where only one changes.'
+      : same.length
+        ? 'Vary the shared transfer once and compare all affected sums together.'
+        : !replay.rank || replay.rank === 1
+          ? 'Acquire an independent pulse to separate the spatial response from the restoring term.'
+          : 'Follow this opening with a second receiver after release and compare with a balanced, confined launch.';
+  const trace = replay.shots.find((r) => String(r[0]) === String(s))[1];
+  return (
+    '<div class="handoff"><strong>Archived shot 0 · ' +
+    archive.opening +
+    ' in thirds of e</strong><p>' +
+    observations[c.status] +
+    (same.length
+      ? ' The same transfer also enters ' + [...new Set(same)].map(caseLink).join(', ') + '.'
+      : '') +
+    '</p>' +
+    '<p><strong>Next comparison</strong> · ' +
+    plan +
+    '</p>' +
+    '<button type="button" id="save-pair">Download this record ↓</button> <a download href="' +
+    file('dossiers') +
+    '">All 1,189 records ↓</a></div>' +
+    more(
+      'Information, overlap and exact replay',
+      '<p>On ' +
+        fmt(observed) +
+        ' of ' +
+        fmt(pop.sampleSize) +
+        ' pairs the archived sum is ' +
+        archive.opening +
+        '. Choosing a pair uniformly gives ' +
+        bits(-Math.log2(observed / pop.sampleSize)) +
+        ' bits of surprisal for this value. The full opening distribution has entropy ' +
+        bits(pop.entropyBits) +
+        ' bits. Overlapping pairs count separately.</p>' +
+        '<p>Holding the repairs fixed on this pair gives the assignments below. Equal weight per local binary assignment gives ' +
+        bits(c.uniform_bits) +
+        ' bits of entropy for the sum. This is a calibration choice. Witness shots establish which values are possible.</p>' +
+        table(['Possible sum (e/3)', 'Local assignments'], c.histogram) +
+        '<p>Shot ' +
+        s +
+        ' · ' +
+        trace.join(' → ') +
+        '. The predicted angular rate is ' +
+        replay.radiansPerComparison.toFixed(6) +
+        ' radians per matched comparison. A zero trace leaves that rate unobserved.</p>' +
+        '<p>' +
+        (members.length
+          ? 'Other comparisons using any of the same contacts include ' +
+            members.map(caseLink).join(', ') +
+            '.'
+          : 'No other listed pair uses these contacts.') +
+        ' Face group ' +
+        record.group.join(', ') +
+        '.</p>' +
+        '<p>The shot 0 replay gives ' +
+        replay.rank +
+        ' independent local constraint' +
+        (replay.rank === 1 ? '' : 's') +
+        '. Separate calibration gives a = ' +
+        calibration.a +
+        ' and μ = ' +
+        calibration.mu +
+        '. Species, spin, occupation, rest energy, free transport and receipt by observer 0 remain open.</p>',
+    ) +
+    more(
+      'Which owners, ports and charges are involved?',
+      '<p>Each row gives the two offsets with gateway slot and material port, then the two initial charges in thirds of e. Strict means the contact required a strict repair, even when its sharp transfer was zero.</p>' +
+        table(
+          ['Owner · slot · port', 'Peer · slot · port', 'Charges', 'Strict'],
+          archive.seams.map((t) => [
+            owner(t[0]) + ' · ' + t[1] + ' · ' + t[2],
+            owner(t[3]) + ' · ' + t[4] + ' · ' + t[5],
+            t[11] + ' / ' + t[12],
+            t[8] ? 'Yes' : 'No',
+          ]),
+        ),
+    )
+  );
+}
+function leadEvidence(r, note, lead) {
+  const citations = Object.entries(lead.measured).flatMap(([k, records]) =>
+    records.map((x) => [
+      k,
+      x.reading,
+      '<a href="LSS/data/excitations/' + x.receipt + '">' + x.design + ' ↗</a>',
+    ]),
+  );
+  return (
+    '<div class="handoff"><strong>Recorded</strong><p>' +
+    note.reading +
+    '</p><p>' +
+    note.limit +
+    '</p><strong>Proposed next test</strong><p>' +
+    note.next +
+    '</p><a href="' +
+    note.href +
+    '">Family evidence ↗</a> ' +
+    lead.bookmarks
+      .map((id) => '<a href="catalogue.html?run=level202-r7904&id=' + id + '">Footprint ' + id + ' ↗</a>')
+      .join(' ') +
+    '<button id="save-lead" type="button">Download candidate record ↓</button></div>' +
+    more(
+      'Scored measurements and sensitivity to omitted tests',
+      (citations.length
+        ? table(['Check', 'Record', 'Receipt'], citations)
+        : '<p>This group has no credited measurement on the scored preparation.</p>') +
+        '<p>Omitting one design at a time gives a score range of ' +
+        lead.score_range.join('–') +
+        ' and rank range of ' +
+        lead.rank_range.join('–') +
+        ' with ties. The notes include related experiments. Only the scored preparation enters this ranking.</p><a href="' +
+        file('ranking') +
+        '">Full ranking and controls ↓</a>',
+    )
+  );
+}
+function quantumTest(q) {
+  const [one, coherent] = q.arms.map((r) => r.inferred);
+  const labels = ['Heralded preparation', 'Matched coherent pulse', 'Vacuum', 'Half efficiency'];
+  const scale = (x) => (x / 1e6).toFixed(6);
+  return (
+    '<h3>Single-quantum test · Separate three-face apparatus</h3><p>Observer ' +
+    owner(q.sender) +
+    ' flags the preparation. Observer ' +
+    owner(q.diagnostic_station) +
+    ' measures electric field components. Repeated readings give a simultaneous 99% lower bound of <strong>' +
+    (one.single_probability_lower_millionths / 10000).toFixed(4) +
+    '%</strong> on exactly one quantum across the three centred modes, conditional on the flag and the declared detector model.</p>' +
+    more(
+      'How the quantum test distinguishes equal mean signals',
+      '<p>The second factorial moment counts ordered pairs. Its upper bound is ' +
+        scale(one.factorial_second_millionths[1]) +
+        ' for the heralded preparation. The coherent control has lower bound ' +
+        scale(coherent.factorial_second_millionths[0]) +
+        '. Negative statistical endpoints are retained in these intervals.</p>' +
+        table(
+          ['Launch', 'Mean quanta', 'Mean ordered pairs'],
+          q.arms.map((arm, i) => [
+            labels[i],
+            ...['mean_quanta_millionths', 'factorial_second_millionths'].map((k) =>
+              arm.inferred[k].map(scale).join(' to '),
+            ),
+          ]),
+        ) +
+        '<p>This simulation supplies quantization, the vacuum, controller and calibrated meter. These are ensemble bounds inferred from field measurements. They cannot be assigned to an individual pair above. <a href="particles-bosons.html#one-quantum">Experiment</a> · <a href="' +
+        file('quantum') +
+        '">Raw counts and bounds ↓</a></p>',
+    ) +
+    '<p><strong>Next detector</strong> · Split one released pulse between two independent counters. Compare coincidences at matched arrivals against a blank, a coherent pulse and a two-quantum control. Then resolve two transverse polarizations at fixed direction with a sensitive longitudinal control. Test charge response and propagation on the same signal. <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=904158#page=40">Two-detector method ↗</a></p>'
+  );
+}
+
+function displayLinks(found, index) {
+  const n = found.length;
+  const show = found.map(({ id, profile: p, strict, nonzero, offsets }) => [
+    '<a href="catalogue.html?run=level202-r7904&id=' +
+      id +
+      '">' +
+      id +
+      ' ↗</a><br>' +
+      (shapes[p.shape] || p.shape),
+    (nonzero.length ? 'Nonzero transfer' : strict.length ? 'Strict, zero transfer' : 'Address only') +
+      '<br>' +
+      offsets.map(owner).join(' '),
+    p.class_id + ' · ' + bits(p.information_bits),
+    p.edges + ' · ' + p.energy18 / 18,
+    '<a href="#pattern/' +
+      p.energy18 / 18 +
+      '/' +
+      p.readout_group +
+      '">' +
+      (receivers[p.readout_group] || p.readout_group) +
+      '</a>',
+  ]);
+  const matched = n
+    ? table(['Footprint and shape', 'Shared record', 'Class · bits', 'Seams · U', 'Booked weak record'], show)
+    : '<p>No support address appears in the complete footprint index. A calibrated pulse can still elicit a response.</p>';
+  return more(
+    'Linked footprints · ' + n,
+    matched +
+      '<p>Of ' +
+      fmt(index.summary.observers) +
+      ' observers on the detector supports, ' +
+      fmt(index.summary.linked) +
+      ' have routes to ' +
+      index.summary.footprints +
+      ' complete footprints. A strict link requires both endpoints in the same footprint index entry. Address alone can include a booked receiver. This comparison cannot assign a source to a field signal.</p><p>U sums squared primary changes divided by 18 over the whole footprint with a zero reference. It omits material and binding contributions. Bits give the surprisal of its signed class among all 3,668,264 complete footprints. Weak signs come from separate bookings. Select a sign to compare other shapes with that U and receiver record.</p>',
+  );
+}
+function pairs(d, all, counts, dossiers, index, [filter = 'live', ref, shot], query = '') {
+  const linked = Object.fromEntries(
+    Object.entries(dossiers.pairs).map(([id, r]) => [id, linkFootprints(r, index)]),
+  );
   const filters = [
     ['live', 'Nonzero at opening'],
     ['all', 'Every eligible pair'],
+    ['cancelled', 'Opposite transfers cancel'],
+    ['shared', 'Transfer used more than once'],
+    ['quiet', 'No nonzero transfer at opening'],
+    ['none', 'No linked footprint'],
+    ['address', 'Address links only'],
+    ['multi', 'Strict links to multiple footprints'],
+    ['weak', 'Linked strict repair with a Z record'],
+    ...Object.entries(shapes)
+      .filter(([k]) => Object.values(index.footprints).some((p) => p.shape === k))
+      .map(([k, v]) => [k, v + ' · strict link']),
+    ['singular', 'Nonzero with unresolved coefficients'],
     ['other', 'Only on a fresh shot'],
     ['silent', 'Silent for these repairs'],
     ['6', 'λ = 6'],
@@ -435,6 +678,17 @@ function pairs(d, all, [filter = 'live', ref, shot], query = '') {
     (p) =>
       ({
         live: p[6] !== 0,
+        none: !linked[label(p)].length,
+        address: !!linked[label(p)].length && !linked[label(p)].some((t) => t.strict.length),
+        multi: linked[label(p)].filter((t) => t.strict.length).length > 1,
+        weak: linked[label(p)].some((t) => t.strict.length && (t.profile.lower_z || t.profile.upper_z)),
+        ...(Object.hasOwn(shapes, filter)
+          ? { [filter]: linked[label(p)].some((t) => t.strict.length && t.profile.shape === filter) }
+          : {}),
+        cancelled: dossiers.pairs[label(p)].comparison.status === 'cancelled',
+        shared: dossiers.pairs[label(p)].comparison.contributors.some((t) => t.also.length),
+        quiet: dossiers.pairs[label(p)].comparison.status === 'quiet',
+        singular: p[6] !== 0 && dossiers.pairs[label(p)].replay.fit === null,
         all: true,
         other: !p[6] && p[7].length > 1,
         silent: p[7].length === 1,
@@ -444,6 +698,7 @@ function pairs(d, all, [filter = 'live', ref, shot], query = '') {
       })[filter] &&
       (!query ||
         label(p).includes(query) ||
+        linked[label(p)].some((t) => String(t.id).includes(query)) ||
         p[8].some((e) => String(e[0]).includes(query) || String(e[3]).includes(query))),
   );
   body.innerHTML =
@@ -454,13 +709,16 @@ function pairs(d, all, [filter = 'live', ref, shot], query = '') {
     ) +
     stats([
       ['1,189', 'face pairs'],
-      ['1,175', 'independent patterns'],
+      [fmt(counts.spatial_rank), 'spatial directions'],
       ['233', 'nonzero in shot 0'],
       ['2', 'distinct rates'],
     ]) +
+    '<p>These are detector comparisons. The 233 nonzero sums span ' +
+    fmt(counts.active_groups) +
+    ' groups of faces. A single transfer can register twice. The number of individual particles is unknown.</p>' +
     controls(
       select('pair-filter', 'Show', filters, filter),
-      '<label>Face or observer offset<input id="find-pair" type="search" inputmode="numeric" placeholder="e.g. 1360103509" size="16"></label>',
+      '<label>Face, observer or footprint<input id="find-pair" type="search" inputmode="numeric" placeholder="e.g. 1360103509" size="16"></label>',
       '<button id="locate">Find</button>',
     ) +
     '<div id="pair-view"></div>' +
@@ -472,10 +730,27 @@ function pairs(d, all, [filter = 'live', ref, shot], query = '') {
         fmt(d.measurement.first_changes) +
         ' changes. A seam with a zero opening can respond. This count concerns individual readings, independently of the pair test.</p>',
     ) +
-    sources('free_field', 'spectrum', 'pairs');
+    more(
+      'How often is one reading counted twice?',
+      '<p>Fourteen triples each add one redundant pair. Five triples and 222 isolated pairs have a nonzero signal. The active rows span ' +
+        counts.active_row_rank +
+        ' independent directions. The same transfer at offsets 1458965640 and 1458965688 contributes to ' +
+        caseLink('7729378-7729391') +
+        ' and ' +
+        caseLink('7729378-7729392') +
+        '. Both sums are +3. The third difference vanishes.</p><p>' +
+        fmt(dossiers.observers) +
+        ' observers participate in these comparisons. Of ' +
+        counts.distinct_nonzero_strict_contacts +
+        ' distinct nonzero contacts, ' +
+        counts.repeated_sources.length +
+        ' enter two sums. Normalizing by each nonzero opening leaves two simulated time profiles. <a href="#species">Compare candidate types ↗</a></p>',
+    ) +
+    sources('free_field', 'spectrum', 'pairs') +
+    sources('free_field/rest_term', 'pair-counts', 'dossiers', 'footprint-links');
   el('find-pair').value = query;
   const change = (type, ref, k, id, q = '') => {
-    pairs(d, all, [type, ref, k], q);
+    pairs(d, all, counts, dossiers, index, [type, ref, k], q);
     route('pairs', type, el('face-pair')?.value || '', el('selected-shot')?.value || '');
     focus(id);
   };
@@ -487,11 +762,12 @@ function pairs(d, all, [filter = 'live', ref, shot], query = '') {
   };
   if (!rows.length) {
     el('pair-view').textContent =
-      'No supported pair at this offset in the table. Clear the search to see all pairs.';
+      'No supported pair matches these digits. Clear the search to see all pairs.';
     return;
   }
   const row = rows.find((r) => label(r) === ref) || rows[0];
   const [a, b, l, m, ka, kb, x0, draws, edges] = row;
+  const record = dossiers.pairs[label(row)];
   const [x, s] = draws.find(([v, k]) => k === Number(shot)) || draws.find(([v]) => v === x0);
   const ua = kb / Math.min(ka, kb),
     ub = ka / Math.min(ka, kb);
@@ -525,6 +801,8 @@ function pairs(d, all, [filter = 'live', ref, shot], query = '') {
     fraction(x * ((18 - l) * (9 - l) - 81), 81) +
     ' in thirds of e</h3>' +
     wave(l, x) +
+    describePair(dossiers, record, s) +
+    displayLinks(linked[record.id], index) +
     '<p>For this comparison take <strong>' +
     ua +
     ' × circulation on face ' +
@@ -551,6 +829,11 @@ function pairs(d, all, [filter = 'live', ref, shot], query = '') {
       : '<p>The selected preparation has zero projection. A zero trace alone cannot establish its rate. A separate calibrated launch gives λ = ' +
         l +
         '.</p>') +
+    '<p><a href="#rest/all/' +
+    label(row) +
+    '">Test the rest term</a> · <a href="#flight/' +
+    label(row) +
+    '">Compare travelling and confined pulses</a></p>' +
     more(
       'Reconstruct shot 0 from ' + edges.length + ' endpoint comparisons',
       '<p>Each row is oriented from the first owner to the second. Each owner link opens the archived record. Multiply d by the displayed coefficient and add the contributions to obtain ' +
@@ -559,6 +842,21 @@ function pairs(d, all, [filter = 'live', ref, shot], query = '') {
         table(['Offset · port', 'Peer · port', 'd', 'Weight', 'Contribution'], signal),
     ) +
     '<p class="note">The list gives one witness shot per possible opening sum for this pair, with enrollment and strict repairs held fixed. The reading uses matched incoming fields and zero magnetic contrast. It is a comparison across local records. Delivery to observer 0 has not been established.</p>';
+  el('save-pair').onclick = () => {
+    const { pairs, ...header } = dossiers;
+    downloadRecord(record.id, {
+      ...header,
+      method: root + 'free_field/rest_term',
+      selectedShot: s,
+      record,
+      footprintLinks: {
+        catalogue_sha256: index.catalogue_sha256,
+        guide: index.guide,
+        inputs: index.inputs,
+        items: linked[record.id],
+      },
+    });
+  };
   on('face-pair', (v) => change(filter, v, null, 'face-pair', query));
   on('selected-shot', (v) => change(filter, label(row), v, 'selected-shot', query));
 }
@@ -626,6 +924,7 @@ function modes(data, changed, support, [id]) {
         changed.contacts[m.lambda === 6 ? 0 : 1].changed +
         ' excites it. The original two listeners remain blind to this line.') +
     '</p>' +
+    '<p><a href="#rest">Can the neighbours account for these frequencies?</a> · <a href="#species">Compare particle types</a></p>' +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -709,6 +1008,372 @@ function motion(d, [which = '1_to_2']) {
   });
 }
 
+// The keys are LDC target groups. Several groups use the same physical reading.
+const signatures = {
+  'charged-leptons': 'A negative source and a delivery',
+  neutrinos: 'A neutral source and a delivery',
+  'anti-down-type': 'A positive third arrives',
+  photon: 'A circulation changes at a receiver',
+  'up-type': 'Two neighbours sum to +2e/3',
+  'down-type': 'Three neighbours sum to −e/3',
+  'anti-up-type': 'Two neighbours sum to −2e/3',
+  'charged-antileptons': 'A peer reads positive flux',
+  gluon: 'Colour changes at fixed charge',
+  'w-plus': 'Positive charge transfer',
+  'w-minus': 'Negative charge transfer',
+  'z-boson': 'A weak analyzer reports a sign',
+  higgs: 'A bond gives a return line',
+};
+function species(d, g, notes, ranking, [id, size = '3', q = '-1']) {
+  const rows = Object.keys(signatures).map((k) => d.rows.find((r) => r.id === k));
+  const r = rows.find((item) => item.id === id) || rows[0];
+  const cases = g.groups.find((group) => String(group.owners) === size) || g.groups[2];
+  const current = cases.by_sum.find((b) => String(b.q) === q) || cases.by_sum[0];
+  const charged = (v) => fraction(v, 3).replace('-', '−') + (v ? ' e' : '');
+  const labels = {
+    source: 'Source',
+    receiver: 'Receiver',
+    control: 'Control',
+    representation: 'Spin or field',
+    species: 'Species',
+  };
+  const credits = Object.entries(labels)
+    .map(
+      ([key, name]) =>
+        '<span class="' +
+        (r.credited.includes(key) ? 'yes' : '') +
+        '">' +
+        (r.credited.includes(key) ? '✓ ' : r.measured.includes(key) ? '↔ ' : '· ') +
+        name +
+        '</span>',
+    )
+    .join('');
+  const tuples = cases.tuples.filter((row) => sum(row.q) === current.q);
+  const counts = (tuple) => tuple.q.map((v) => charged(v)).join(' , ');
+  const selectGroup = rows.map((group) => [group.id, signatures[group.id] + ' · ' + group.score + '/5']);
+  const all = [
+    [2, 'Two independent checks'],
+    [1, 'One check'],
+    [0, 'No credited check'],
+  ].map(([n, text]) => [text, d.scores[n]]);
+  body.innerHTML =
+    heading(
+      'Level 202 · Radius 7,904 · Candidate comparison',
+      'How much of the Standard Model can we distinguish?',
+      'Select a signal to inspect the assignments that share it. The register tests particle identities on a single preparation. Repeating a spatial pattern, or counting its frequency lines, cannot by itself identify a species.',
+    ) +
+    stats([
+      [d.conventional_targets, 'elementary targets'],
+      [d.groups, 'groups tested'],
+      [d.criteria.source, 'groups with a source signature'],
+      [d.identified, 'species identified'],
+    ]) +
+    controls(select('signature', 'Signal or proposed detector', selectGroup, r.id)) +
+    '<h3>Candidate assignment · ' +
+    r.targets.join(', ') +
+    '</h3>' +
+    '<div class="credits">' +
+    credits +
+    '</div>' +
+    leadEvidence(r, notes[r.id], ranking.leads[r.id]) +
+    '<p><strong>Another explanation still fits</strong> · ' +
+    r.alternative +
+    '</p>' +
+    '<p class="note">A tick means one credited design. A shared design (↔) earns credit once. A dot means the question remains open. Scores rank follow-up tests and give no probability of a match.</p>' +
+    '<p class="note">The four scored footprint IDs have no station match among these <a href="#pairs">1,189 detector pairs</a>. The tests use different preparations. A match needs evidence on the same released signal.</p>' +
+    '<p><a href="standard-model.html#' +
+    r.id +
+    '">See the measured evidence and gaps ↗</a> · <a href="#flight">Can a field pulse identify a photon?</a></p>' +
+    more(
+      'How 17 targets relate to 13 groups',
+      '<p>We count six quark flavours, six leptons, four kinds of force carrier and the Higgs, grouping antiparticles, colours and W signs in the usual <a href="https://home.cern/science/physics/standard-model/">Standard Model overview</a>. The Collider groups unresolved flavours but splits some charge conjugates. Four groups reach two of five checks. None resolves physical spin or field representation and a species discriminator on the same preparation.</p>' +
+        bars(all) +
+        table(
+          ['Signal', 'Proposed assignment', 'Score'],
+          rows.map((item) => [
+            '<a href="#species/' + item.id + '">' + signatures[item.id] + '</a>',
+            item.targets.join(', '),
+            item.score + '/5',
+          ]),
+        ),
+    ) +
+    more(
+      'Would an early hot universe give a fixed number of signals?',
+      '<p>In the ideal high-temperature Standard Model plasma, the fields contribute 28 bosonic and 90 fermionic internal degrees of freedom. Weighting the latter by 7/8 gives 106.75 for radiation energy density. An actual detection count depends on temperature, sampled volume, duration and detector response. Level 202 has no established correspondence to that thermal epoch. <a href="https://w0.ned.ipac.caltech.edu/level5/Sept19/Giovannini/paper.pdf#page=161">Relativistic degree count ↗</a></p>',
+    ) +
+    '<h3>Can adding local charges imitate a particle?</h3><p>The sharp charge reader has three local values in the declared code. Add the readings of enrolled neighbours and compare the result with independently re-paired readings preserving the charge frequencies at each position.</p>' +
+    controls(
+      select(
+        'group-size',
+        'Records to add',
+        [
+          [1, 'One owner'],
+          [2, 'Two ends of a seam'],
+          [3, 'Centre and two neighbours'],
+        ],
+        cases.owners,
+      ),
+      select(
+        'group-sum',
+        'Total charge',
+        cases.by_sum.map((row) => [row.q, charged(row.q)]),
+        current.q,
+      ),
+    ) +
+    stats([
+      [fmt(current.count), 'matching groups'],
+      [((100 * current.count) / cases.n).toFixed(5) + '%', 'observed share'],
+      [(100 * current.product_share).toFixed(5) + '%', 'independent control'],
+    ]) +
+    '<p>All ' +
+    cases.readings +
+    ' totals in these comparisons are also possible in the independent control. The frequencies can differ. A matching sum does not demonstrate a bound group or its transport.</p>' +
+    more(
+      'Inputs and example owner offsets',
+      table(
+        ['Charges', 'Count', 'Example offsets'],
+        tuples.map((row) => [counts(row), fmt(row.count), row.owners.map(owner).join(' ')]),
+      ),
+    ) +
+    '<p class="note">Each comparison uses the archived settled charge. A three-owner path counts once by its centre and two distinct local contacts. Owners recur across paths. These sums are audit comparisons of local readings. No receipt says one receiver collected them all.</p>' +
+    sources('species', 'species', 'identification') +
+    sources('charge_groups', 'charge-groups');
+  const change = (tag, k, v, focusId) => {
+    species(d, g, notes, ranking, [tag, k, v]);
+    route('species', tag, k, el('group-sum').value);
+    focus(focusId);
+  };
+  el('save-lead').onclick = () =>
+    downloadRecord(r.id, {
+      release: d.release,
+      run: d.run,
+      manifest_sha256: d.manifest_sha256,
+      method: root + 'species',
+      ranking_sha256: d.ranking_sha256,
+      sourceBase: new URL('LSS/data/excitations/', location.href).href,
+      criteria: r,
+      evidence: ranking.leads[r.id],
+      research: notes[r.id],
+    });
+  on('signature', (v) => change(v, cases.owners + '', String(current.q), 'signature'));
+  on('group-size', (v) => change(r.id, v, String(current.q), 'group-size'));
+  on('group-sum', (v) => change(r.id, String(cases.owners), v, 'group-sum'));
+}
+
+function rest(d, all, flat, small, [filter = 'active', pair]) {
+  const filters = [
+    ['active', 'Nonzero at opening'],
+    ['all', 'Every pair'],
+    ['2', 'Opening replay resolves both'],
+    ['1', 'Only one constraint'],
+    ['0', 'No local constraint'],
+  ].filter(([k]) => !/^\d$/.test(k) || d.rows.some((row) => String(row[2]) === k));
+  if (!filters.some(([k]) => k === filter)) filter = 'active';
+  const choices = d.rows.filter(
+    (r, i) => filter === 'all' || (filter === 'active' ? all[i][6] !== 0 : String(r[2]) === filter),
+  );
+  const item = choices.find((r) => label(r) === pair) || choices[0];
+  const [a, b, rank, n2, n3, far, sharp, samples] = item,
+    row = all[d.rows.indexOf(item)];
+  const comment =
+    [
+      'Neither face gives a constraint here.',
+      'The two readings give only one independent equation.',
+      'The two readings determine both coefficients under a common local law.',
+    ][rank] || 'The second ring is incomplete.';
+  const titles = [
+    'Opening · ' + a,
+    'Opening · ' + b,
+    'Pulse · ' + a,
+    'Equal pulse on centre and neighbours',
+    'Pulse on a neighbour',
+  ];
+  const measured = samples.map((vals, i) => [titles[i + (rank < 0 ? 2 : 0)], vals[1], vals[0], vals[2]]);
+  body.innerHTML =
+    heading(
+      'Radius 7,904 · Free field simulation',
+      'What remains after accounting for the neighbours?',
+      'Each receiver compares three successive circulations. A wave can oscillate because nearby readings differ. We measure how much of the local change remains after including those differences.',
+    ) +
+    stats([
+      [fmt(d.counts.faces), 'distinct faces tested'],
+      [d.propagation, 'propagation coefficient'],
+      [d.rest_term, 'common rest term μ'],
+    ]) +
+    '<p>With both faces and their neighbours, ' +
+    d.rank.active['2'] +
+    ' of 233 nonzero openings give two independent equations in replay. The other three require an extra preparation. <a href="#pairs/singular">Inspect those three ↗</a></p>' +
+    controls(
+      select('rest-filter', 'Show', filters, filter),
+      select(
+        'rest-pair',
+        fmt(choices.length) + ' pairs · Face IDs',
+        choices.map((r) => [label(r), label(r)]),
+        label(item),
+      ),
+    ) +
+    '<h3>What the selected pair establishes</h3><p>' +
+    comment +
+    ' The archive supplies only the opening. The later readings use the declared field step. Separate test pulses distinguish propagation from an extra restoring term at each face.</p>' +
+    table(['Preparation', 'Circulation t', 'Spatial S', 'Temporal D'], measured) +
+    '<p>At each face, the test is <strong>D = a S + μ t</strong>. The independently calibrated coefficient a = ' +
+    d.propagation +
+    ' accounts for the change, leaving μ = ' +
+    d.rest_term +
+    '. ' +
+    (row[6]
+      ? 'The paired signal alone gives D/X = ' +
+        fraction(row[2], 9) +
+        '. That single ratio would also fit a different propagation speed and a positive rest term.'
+      : 'The opening gives zero on the paired detector. Its silence alone yields no rest-frequency measurement.') +
+    '</p>' +
+    '<p><a href="#pairs/all/' +
+    label(row) +
+    '/0">Reconstruct the opening ↗</a> · <a href="#flight/' +
+    label(row) +
+    '">Check where the pulse went ↗</a></p>' +
+    more(
+      'How the test could have failed',
+      '<p>The temporal change is twice the middle circulation minus the first and last. Spatial variation sums the difference in circulation per unit area across every common seam. Separate pulses drive the centre alone, then the centre and its neighbours together. The neighbour pulse is a held test.</p><p>An independent calibration makes the middle reading equal per unit area on the centre and all adjacent faces. An added term of ' +
+        flat.planted_mu +
+        ' then becomes visible on all ' +
+        fmt(flat.planted_recovered) +
+        ' tested faces. Changing the field step to ¼ gives a = ' +
+        d.rate_control[0] +
+        ' and μ = ' +
+        d.rate_control[1] +
+        '.</p>',
+    ) +
+    '<h3>Independent records at radius 3,000</h3><p>The first ' +
+    small.archive.prefix +
+    ' changes at Near recover the same zero term on ' +
+    small.archive.visible +
+    ' visible lines. The two listeners predict ' +
+    fmt(small.archive.near_held + small.archive.far_held) +
+    ' held changes exactly. A changed preparation tests all 27 directions and predicts ' +
+    fmt(small.panel.held) +
+    ' additional circuit readings.</p>' +
+    '<p class="note">The inferred term belongs to the tested field equation under the supplied clock, areas and comparisons. The result is compatible with a classical field. No material rest energy, photon identity or complete particle spectrum follows.</p>' +
+    sources('free_field/rest_term', 'rest', 'flat') +
+    sources('free_modes/rest_term', 'aperture');
+  const change = (f, p, id) => {
+    rest(d, all, flat, small, [f, p]);
+    route('rest', f, el('rest-pair').value);
+    focus(id);
+  };
+  on('rest-filter', (v) => change(v, null, 'rest-filter'));
+  on('rest-pair', (v) => change(filter, v, 'rest-pair'));
+}
+
+function flight(d, all, small, quantum, [ref, kind = 'seam']) {
+  const item = d.rows.find((row) => label(row) === ref) || d.rows.find((row) => row[6] !== null);
+  const [a, b, , n2, n3, far, sharp] = item;
+  const edges = all[d.rows.indexOf(item)][8];
+  const endpoint = (e) => owner(e[0]) + ' → ' + owner(e[3]);
+  const offerings = [
+    ['seam', 'Isolated strict transfer'],
+    ['loop', 'Supplied field loop'],
+    ['distributed', 'Supplied distributed field'],
+  ];
+  if (!offerings.some((r) => r[0] === kind)) kind = 'seam';
+  const trial = kind === 'loop' ? 'local_loop_series' : 'series';
+  const who = small.listeners;
+  const contrasts = Array.from({ length: small.common_steps }, (_, i) => [
+    String(i + 1),
+    ...who.map((r) => r[trial][i]),
+  ]);
+  const notes = {
+    seam: 'Both receivers first read zero. In the simulation the difference between shots 40 and 17 isolates a single opening transfer on seam 71. All 32 matched comparisons give the same early signal while the prepared load journals are unchanged.',
+    loop: 'A closed field loop on a separately prepared aperture with no strict repairs reaches both receivers. This is a supplied pulse. It gives no evidence for spontaneous emission.',
+    distributed:
+      'With no strict repair and a supplied distributed electric opening, all 10,036 signed changes match the isolated transfer. The absolute opening differs. The observers could tell these preparations apart by saving the opening as well as the increments.',
+  };
+  body.innerHTML =
+    heading(
+      'Level 202 · Matched detector tests',
+      'Does a field signal identify a photon?',
+      'A receiver can detect a changing field without a passing material repair. A classical wave can reproduce these readings. Identifying a photon needs additional measurements on that same signal.',
+    ) +
+    '<h3>Two receivers · Closed chart at radius 3,000</h3>' +
+    controls(select('launch', 'Preparation or contrast', offerings, kind)) +
+    '<p>' +
+    notes[kind] +
+    '</p>' +
+    (kind === 'distributed'
+      ? '<p>Absolute openings in thirds of e are ' +
+        who
+          .map(
+            (t) =>
+              t.label +
+              ' ' +
+              '≈ ' +
+              t.distributed_opening
+                .split('/')
+                .map(Number)
+                .reduce((n, v) => n / v)
+                .toFixed(6),
+          )
+          .join(' and ') +
+        '.</p>'
+      : '') +
+    table(['Sample', 'Near · ΔE', 'Far · ΔE'], contrasts) +
+    '<p class="note">Changes are in thirds of e. Near reads from ' +
+    who[0].owners.join(' to ') +
+    '. Far reads from ' +
+    who[1].owners.join(' to ') +
+    '. These are simulated comparisons. The shot-0 listeners also agree with every archived sample. <a href="catalogue.html?run=level202-r3000&id=' +
+    small.source.footprint +
+    '">Visit the source footprint ↗</a></p>' +
+    '<h3>Where does a pulse go at radius 7,904?</h3>' +
+    controls(
+      select(
+        'flight-pair',
+        'Pair of faces',
+        d.rows.map((r) => [label(r), label(r)]),
+        label(item),
+      ),
+    ) +
+    stats([
+      [fmt(n2), 'receivers at step 2'],
+      [fmt(n3), 'receivers at step 3'],
+    ]) +
+    '<p>A pulse on face ' +
+    a +
+    ' reaches contacts with neither owner on the source boundaries or any strict repair. At ' +
+    endpoint(far) +
+    ' the first change is ' +
+    far[6] +
+    ' at step 3. Balancing the launch across both faces confines it. The same distant receivers then read zero.</p>' +
+    (sharp
+      ? '<p>In another trial a strict contact at ' +
+        endpoint(edges[sharp[0]]) +
+        ' supplies a transfer at opening. A separate seam at ' +
+        endpoint(edges[sharp[1]]) +
+        ' reads ' +
+        sharp[3] +
+        ' on the first free step. In shot ' +
+        sharp[2] +
+        ' the source transfer vanishes and that reading becomes ' +
+        sharp[4] +
+        '. The other inputs in this ' +
+        sharp[5] +
+        '-seam comparison are matched.</p>'
+      : '<p>There is no nonzero sharp opening transfer on this pair to isolate. The pulse test uses a commissioned field.</p>') +
+    '<p><a href="#rest/all/' +
+    label(item) +
+    '">Test the rest term for these faces ↗</a></p>' +
+    quantumTest(quantum) +
+    sources('free_modes/photon', 'signal') +
+    sources('free_field/rest_term', 'rest');
+  const change = (name, trial, id) => {
+    route('flight', name, trial);
+    flight(d, all, small, quantum, [name, trial]);
+    focus(id);
+  };
+  on('flight-pair', (v) => change(v, kind, 'flight-pair'));
+  on('launch', (v) => change(label(item), v, 'launch'));
+}
+
 let serial = 0;
 const links = [...document.querySelectorAll('#instruments a')];
 const initialFootprint = new URLSearchParams(location.search);
@@ -730,7 +1395,9 @@ const legacy =
   (initialFootprint.has('run') && initialFootprint.get('run') !== 'level202-r7904');
 async function show() {
   const ticket = ++serial;
-  const [key, ...args] = (location.hash.slice(1) || (legacy ? 'formations' : 'primary')).split('/');
+  const [key, ...args] = (location.hash.slice(1) || (legacy ? 'formations' : 'primary'))
+    .replace(/%E2%80%93/gi, '-')
+    .split('/');
   const selected = links.find((a) => a.hash === '#' + key);
   el('formations').hidden = !!selected;
   el('reading-index').hidden = !selected;
@@ -747,8 +1414,11 @@ async function show() {
   delete body.dataset.ready;
   body.innerHTML = '<p role="status">Checking the measurement tables…</p>';
   const [draw, ...files] = {
+    species: [species, 'species', 'charge-groups', 'identification', 'ranking'],
+    rest: [rest, 'rest', 'pairs', 'flat', 'aperture'],
+    flight: [flight, 'rest', 'pairs', 'signal', 'quantum'],
     pulse: [pulses, 'observer-material'],
-    pairs: [pairs, 'spectrum', 'pairs'],
+    pairs: [pairs, 'spectrum', 'pairs', 'pair-counts', 'dossiers', 'footprint-links'],
     modes: [modes, 'modes', 'changed', 'supports'],
     pattern: [pattern, 'shapes'],
     motion: [motion, 'motion'],

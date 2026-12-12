@@ -1,0 +1,58 @@
+# Identifying a signal in the Level 202 catalogue
+
+Start with two records that neighbours can check. Describe a further comparison that would separate the remaining explanations. Save the failing control and the resolving power along with any positive result.
+
+- [Choose a paired reading](https://ldc.floatingpragma.ai/catalogue.html#pairs/live/38077-38078/0). Search by face ID, observer offset or complete footprint ID. Select a filter and a witness shot. **Download this record** preserves shot 0, all other local witnesses, coefficients and the associated footprint profiles. The URL identifies the selected pair and shot.
+- [Inspect a cancellation](https://ldc.floatingpragma.ai/catalogue.html#pairs/cancelled/9011228-9011229/0) and [a repeated transfer](https://ldc.floatingpragma.ai/catalogue.html#pairs/shared/7729378-7729391/0) before counting events. The two-face instrument has 1,175 spatial directions. It does not measure an occupation number.
+- [Compare the local equations](https://ldc.floatingpragma.ai/catalogue.html#rest/all/38077-38078). Filter by rank. A single projected rate fixes only aλ + μ. Rank two uses separate local histories and the neighbours in replay. The separate calibration resolves a field term even if a particular pair is silent. A mass assignment still requires a calibrated energy and momentum comparison for the same released excitation.
+- [Switch pulse preparations](https://ldc.floatingpragma.ai/catalogue.html#flight/38077-38078/distributed). At radius 3,000 compare both the opening and the subsequent changes. At radius 7,904 compare the selected pair and disjoint receivers. The commissioned three-face occupation experiment is a third instrument.
+- [Choose a proposed particle](https://ldc.floatingpragma.ai/catalogue.html#species/photon). **Download candidate record** gives the scored evidence, ranked alternative, design omissions, footprint links when available, related results and a proposed next test. The selectors below it compare charge sums for one owner, a seam or three owners. [Scoring rules](RANKING.md) apply to a single preparation. A shared design earns credit once.
+
+## Reading one case headlessly
+
+From the Collider root, use the [joined detector records](../../docs/LSS/data/observer-readings/dossiers.json) and [footprint index](../../docs/LSS/data/observer-readings/footprint-links.json). They work offline.
+
+```sh
+node --input-type=module <<'JS'
+import {readFileSync} from 'node:fs'
+import {linkFootprints} from './docs/LSS/reading-model.js'
+const read = name => JSON.parse(readFileSync('docs/LSS/data/observer-readings/'+name+'.json'))
+const all = read('dossiers'), links = read('footprint-links')
+if (all.manifest_sha256 !== links.manifest_sha256) throw Error('Different cuts')
+const r = all.pairs['38077-38078']
+console.log(r.comparison, r.replay.shots, r.replay.fit, r.unresolved)
+console.log(linkFootprints(r, links))
+JS
+```
+
+This case has one nonzero contribution from seam 9 and a weighted sum of −3. The same endpoints have a common station entry for footprint 79044080310539. The first two subsequent readings in the declared field replay are −2/3 and 59/27. The alternate shot 2 gives zero. The separate matched test changes just one input within the chosen receiver's dependencies at shot 5. These are different comparisons.
+
+| Key | Scope |
+| --- | --- |
+| release, run, manifest_sha256, id | Use all four to identify a detector. Face numbers are local to this chart. A run plus footprint ID identifies a different object. |
+| archive.seams | Compare offsets, slots, material ports, opening changes and initial charges. Column names are in the file header. Orient both endpoints consistently. |
+| comparison, group | Repeated contributions, any shared contacts, cancellations, face overlap, and a histogram under equal weight per local sharp assignment. A per-pair witness need not coexist with other chosen witnesses. |
+| openingDistribution | One vote per support, including zero sums. Entropy is 0.99128 bits for this measurement population. It carries no assumption of thermodynamic equilibrium. |
+| replay, calibration | The opening is archived only for shot 0. Other samples use the pinned field engine and declared comparison schedule. A null fit preserves a singular local comparison. The separate calibration uses added pulses. |
+| unresolved | Unknown species, spin, occupation, rest energy, free transport and delivery to observer 0 stay null. A predicted field oscillation cannot fill these fields. |
+| linkFootprints | Preserve every route. An address can be a receiver. A strict link has both endpoints in one footprint entry. The nonzero list gives the subset with nonzero local transfer, including terms which cancel. |
+| profile | Shape, signed class, its surprisal, seam and face counts, zero-reference U = energy18 / 18, local work units, delivery counts and booked weak signs. U excludes binding and material terms. A missing Z comparison leaves the sign open. |
+
+Of 542 distinct complete footprints linked to an address, 447 match both ends of a strict contact and 242 contribute a nonzero input. Those 242 comprise 196 single-seam dipoles, 24 balanced paths and 22 paths with an internal face sum. A footprint can contribute to more than one comparison. All four [scored footprint IDs](../../docs/LSS/data/excitations/level202-r7904-lead-ranking.json) lie outside the 542. To combine the two experiments, first demonstrate a common preparation or an operational correspondence. The [notes by candidate](../../docs/LSS/data/observer-readings/identification.json) name next tests. No label is inferred from a station or shape alone.
+
+## Provenance and verification
+
+Release `20261203-electric-seams-v1`. The radius-7,904 manifest is `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`. For the radius-3,000 closed chart it is `4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47`. [Research source and reproduction instructions](https://github.com/FloatingPragma/observer-patch-holography/tree/4f4524aba92fa10bf51147f67c8a8acc1f491cb6/model/candidate_laws/reciprocal_seam/particles/observer_census/)
+
+In [observer-readings](../../docs/LSS/data/observer-readings), rest, flat and pair-counts copy free_field/rest_term/{readings,flat,counts}. Aperture and signal copy the readings under free_modes/rest_term and free_modes/photon. Species and charge-groups copy the respective species and charge_groups readings. Quantum copies [the separate counter experiment](https://github.com/FloatingPragma/observer-patch-holography/tree/4f4524aba92fa10bf51147f67c8a8acc1f491cb6/model/candidate_laws/reciprocal_seam/openwave/row_29/occupation_counters/). Identification is curated against the family pages. The two builders below create the other two files. For the first, use a sibling research checkout or supply `--rer PATH`. For the second use Python 3.11+ with SQLite deserialization and the mounted observation indexes or supply `--archive DIR`. Omit `--verify` on either builder to regenerate its data.
+
+```sh
+node tools/build-reading-dossiers.mjs --verify
+python3 tools/build-reading-footprints.py --verify
+node tools/verify-reading-index.mjs
+node tools/verify-particle-table.mjs
+node tools/data-receipts.mjs
+python3 tools/verify-pages.py --offline --only catalogue.html
+```
+
+The last four checks use the shipped files. The browser check needs Playwright Chromium. Test a proposed identification against a named alternative on the same apparatus before changing a score.

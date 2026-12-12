@@ -120,3 +120,188 @@ console.log(
   pairs.length,
   'pairs, 27 lines and 4 material paths.',
 );
+
+const bundles = json('dossiers'),
+  totals = json('pair-counts'),
+  rest = json('rest'),
+  flat = json('flat'),
+  aperture = json('aperture'),
+  signal = json('signal'),
+  groups = json('charge-groups'),
+  quantum = json('quantum'),
+  species = json('species'),
+  notes = json('identification');
+for (const r of [bundles, totals, rest, flat, groups, quantum, species])
+  assert.equal(r.manifest_sha256, large);
+for (const r of [aperture, signal]) assert.equal(r.manifest_sha256, small);
+for (const [name, hash] of Object.entries(bundles.inputs)) {
+  if (!name.endsWith('.gz'))
+    assert.equal(
+      createHash('sha256')
+        .update(bytes(name.slice(0, -5)))
+        .digest('hex'),
+      hash,
+    );
+}
+assert.equal(Object.keys(bundles.pairs).length, pairs.length);
+const seen = new Set(),
+  contacts = new Map(),
+  faceGroups = new Map();
+const histogram = {};
+let cancelled = 0,
+  live = 0,
+  matched = 0,
+  totalShots = 0;
+for (const [i, [a, b, lambda, shared, ka, kb, x, shots, edges]] of pairs.entries()) {
+  const r = bundles.pairs[a + '-' + b];
+  assert.equal(r.row, i);
+  assert.deepEqual(
+    r.archive.seams.map((e) => e.slice(0, 9)),
+    edges,
+  );
+  assert.deepEqual(r.geometry, { lambda, shared, corners: [ka, kb] });
+  assert.equal(r.archive.opening, x);
+  histogram[x] = (histogram[x] || 0) + 1;
+  const active = edges.filter((e) => e[6]);
+  const status = x ? 'active' : active.length ? 'cancelled' : 'quiet';
+  assert.equal(r.comparison.status, status);
+  if (status === 'cancelled') cancelled++;
+  if (x) live++;
+  if (r.replay.matched) matched++;
+  for (const e of edges) {
+    const addr = [e[0], e[3]].sort((u, v) => u - v);
+    addr.forEach((x) => seen.add(x));
+    const tag = addr.join('-'),
+      outward = e[0] === addr[0] ? e[6] : -e[6];
+    if (contacts.has(tag)) assert.equal(contacts.get(tag), outward || 0);
+    contacts.set(tag, outward || 0);
+  }
+  assert(r.group.includes(a) && r.group.includes(b));
+  const g = r.group.join('-');
+  if (!faceGroups.has(g)) faceGroups.set(g, { size: r.group.length, live: false, count: 0 });
+  const group = faceGroups.get(g);
+  group.live ||= !!x;
+  group.count++;
+  const [f, h, rank, n2, n3, far, comparison, rows] = rest.rows[i];
+  assert.deepEqual(
+    [f, h, rank, n2, n3, far, comparison, rows],
+    [
+      a,
+      b,
+      r.replay.rank,
+      ...r.calibration.receivers,
+      r.calibration.far,
+      r.replay.matched,
+      [...r.replay.rows, ...r.calibration.rows],
+    ],
+  );
+  assert.deepEqual(r.replay.fit, rank === 2 ? { a: '1/9', mu: '0' } : null);
+  assert.deepEqual(
+    r.replay.shots.map(([k, s]) => [+s[0], k]),
+    shots,
+  );
+  totalShots += shots.length;
+  close(r.replay.radiansPerComparison, Math.acos(1 - lambda / 18));
+  assert(Object.values(r.unresolved).every((v) => v === null));
+}
+assert.equal(bundles.observers, seen.size);
+assert.deepEqual(
+  [seen.size, contacts.size, live, cancelled, matched, totalShots],
+  [11870, 12960, 233, 7, 240, 1691],
+);
+assert.equal([...contacts.values()].filter(Boolean).length, totals.distinct_nonzero_strict_contacts);
+const grouped = [...faceGroups.values()];
+assert(grouped.every((g) => g.count === (g.size * (g.size - 1)) / 2));
+assert.equal(sum(grouped.map((g) => g.size - 1)), totals.spatial_rank);
+assert.equal(grouped.filter((g) => g.live).length, totals.active_groups);
+assert.equal(sum(grouped.filter((g) => g.live).map((g) => g.size - 1)), totals.active_row_rank);
+assert.deepEqual(histogram, bundles.openingDistribution.counts);
+close(entropy(Object.values(histogram)), bundles.openingDistribution.entropyBits);
+assert.deepEqual(rest.rank.active, { 1: 3, 2: 230 });
+assert.equal(flat.planted_recovered, flat.faces);
+assert.equal(flat.faces, rest.counts.faces);
+assert.equal(flat.mu, '0');
+assert.equal(flat.planted_mu, '1/9');
+assert.equal(aperture.archive.rest_term, '0');
+assert.equal(aperture.archive.errors, 0);
+assert.equal(aperture.archive.far_held + aperture.archive.near_held, 5843);
+assert.equal(signal.controls.distributed_increments_matched, (signal.samples - 1) * signal.seams);
+assert.deepEqual(
+  signal.listeners.map((l) => l.series.findIndex((x) => x !== '0') + 1),
+  [2, 3],
+);
+const [one, ref] = quantum.arms.map((arm) => arm.inferred);
+assert.equal(one.single_probability_lower_millionths, 922924);
+assert(one.factorial_second_millionths[1] < ref.factorial_second_millionths[0]);
+for (const { owners, n, by_sum, tuples } of groups.groups) {
+  assert.equal(sum(tuples.map((t) => t.count)), n);
+  assert.equal(tuples.length, 3 ** owners);
+  const roles = Array.from({ length: owners }, (_, i) =>
+    Object.fromEntries(
+      [-3, 0, 1].map((q) => [q, sum(tuples.filter((t) => t.q[i] === q).map((t) => t.count)) / n]),
+    ),
+  );
+  for (const row of by_sum) {
+    const matches = tuples.filter((t) => sum(t.q) === row.q);
+    assert.equal(sum(matches.map((t) => t.count)), row.count);
+    close(sum(matches.map((t) => t.q.reduce((p, q, i) => p * roles[i][q], 1))), row.product_share);
+  }
+  close(sum(by_sum.map((x) => x.product_share)), 1);
+}
+const rankingFile = readFileSync(
+  new URL('../docs/LSS/data/excitations/level202-r7904-lead-ranking.json', import.meta.url),
+);
+assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
+const ranking = JSON.parse(rankingFile);
+assert.deepEqual(Object.keys(notes).sort(), species.rows.map((r) => r.id).sort());
+for (const r of species.rows) {
+  const lead = ranking.leads[r.id];
+  assert.equal(lead.score, r.score);
+  assert.equal(r.score, new Set(Object.values(r.designs)).size);
+  assert.equal(r.credited.includes('species'), false);
+  const note = notes[r.id];
+  assert(note.reading && note.limit && note.next);
+  const [page, id] = note.href.split('#');
+  assert(readFileSync(new URL('../docs/' + page, import.meta.url), 'utf8').includes('id="' + id + '"'));
+  for (const entry of Object.values(lead.measured).flat())
+    assert(readFileSync(new URL('../docs/LSS/data/excitations/' + entry.receipt, import.meta.url)).length);
+}
+console.log(
+  'Checked opening overlaps, receiver controls, rest terms, charge sums and all 13 candidate groups.',
+);
+const index = json('footprint-links');
+assert.equal(index.manifest_sha256, large);
+assert.equal(index.catalogue_sha256, species.catalogue_sha256);
+assert.equal(index.inputs['pairs.json'], d.pairs_sha256);
+const { linkFootprints } = await import('../docs/LSS/reading-model.js');
+const strictIds = new Set(),
+  nonzeroIds = new Set(),
+  allIds = new Set();
+let occurrences = 0,
+  none = 0;
+for (const r of Object.values(bundles.pairs)) {
+  const matches = linkFootprints(r, index);
+  if (!matches.length) none++;
+  for (const t of matches) {
+    const p = t.profile;
+    allIds.add(t.id);
+    if (t.strict.length) strictIds.add(t.id);
+    if (t.nonzero.length) nonzeroIds.add(t.id);
+    occurrences += t.strict.length;
+    assert.equal(p.energy18, 9 * p.moving_primary_seams);
+    const frequency = sum(shapes.cells.filter((row) => row[4] === p.class_id).map((row) => row[5]));
+    close(p.information_bits, -Math.log2(frequency / n));
+  }
+  for (const [i, e] of r.archive.seams.entries())
+    assert.equal(matches.filter((t) => t.strict.includes(i)).length, e[8]);
+}
+assert.deepEqual(
+  [allIds.size, strictIds.size, nonzeroIds.size, occurrences, none],
+  [542, 447, 242, 489, 688],
+);
+assert.equal(occurrences, index.summary.strict_occurrences);
+assert.equal(Object.keys(index.stations).length, 1117);
+const leads = new Set(Object.values(ranking.leads).flatMap((l) => l.bookmarks));
+assert.equal(leads.size, 4);
+assert([...leads].every((id) => !allIds.has(id)));
+console.log('Verified station links, strict contacts and signed class information for 542 footprints.');

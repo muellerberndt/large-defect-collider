@@ -330,3 +330,49 @@
     font-size: 0.75rem;
   }
 }
+#reading-body .credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding: 0.9rem 0;
+  font: 0.85rem/1.5 var(--mono);
+  color: var(--soft);
+}
+#reading-body .credits .yes {
+  color: var(--green);
+}
+#reading-body .grid-line span {
+  overflow-wrap: anywhere;
+}
+#reading-body .handoff {
+  border-left: 2px solid #4f9065;
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  background: #0e1a13;
+  overflow-wrap: anywhere;
+}
+#reading-body .handoff p {
+  margin: 0.4rem 0 0.8rem;
+}
+#reading-body .handoff a {
+  display: inline-block;
+  margin: 0.35rem 0.7rem 0.35rem 0;
+}
+#reading-body .handoff button {
+  padding: 0.55rem 0.8rem;
+  font: 0.8rem/1.4 var(--mono);
+  background: #152d1e;
+  color: #b1ecc1;
+  border: 1px solid #408855;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0.25rem 0.7rem 0.25rem 0;
+  max-width: 100%;
+}
+#reading-body .handoff button:hover {
+  background: #24402d;
+}
+#reading-body .handoff #save-lead {
+  display: block;
+  margin-top: 0.65rem;
+}

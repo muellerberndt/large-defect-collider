@@ -8,6 +8,8 @@ The face collar measures the direction of the initial double load. Electric circ
 
 The footprint number consists of the core radius times ten billion plus the smallest directed native strict gateway in the component, encoded as three times its native address offset plus its slot. The dense native row index locates the actual data bytes. The absolute decimal station address is the run’s address base plus its offset. The player and address index use these distinct identifiers. Screening by weak Z branch finds a class of measured records. The acquisition supplies no intrinsic rest mass, constituent inertia, colour Casimir or particle identification.
 
+[Identify a measured signal](READINGS.md) · [Browse the detector records](https://ldc.floatingpragma.ai/catalogue.html#pairs) · [Compare candidate assignments](https://ldc.floatingpragma.ai/catalogue.html#species)
+
 ## Reproduce the catalogue
 
 Use the geometry, boundary, material and electric files from the named run’s material directory together with its published run manifest. The builder verifies all source hashes before extracting any measurements. Use a fresh output directory and an existing scratch directory. Python requires NumPy and a C++17 compiler.
