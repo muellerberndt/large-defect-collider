@@ -1246,6 +1246,34 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="two-listeners"></a>
+
+## Can two listeners agree on the same four flashes?
+
+12 December 2026 · Reciprocal Seam · Levels 1 and 202 · OW-28
+
+Four groups each choose silence, a turn one way or a turn the other way. That makes 81 possible messages. Two listening groups, one including observer 0, can each identify all 81 from six electric readings in a simulated follow-up on Level 202. Can those readings also tell them where the signals came from?
+
+**What should match?** Suppose both groups see the same four flashes as direct light. Each group receives all four together on its own clock. Picture four dots on a small globe around each listener. Multiply the straight distances between dots 1 and 2 and between dots 3 and 4. Divide by the product for pairs 1 and 3 and 2 and 4. Each dot occurs once above and once below. The effects of motion and viewing distance cancel in this ratio on the vacuum geometry being tested.
+
+**What did they get?** Using the first electric changes to assign directions, the groups get 0.583 and 0.274. Even allowing two degrees of error per direction, the ranges stay apart. Adjusting for the areas of the neighbouring regions gives 0.670 and 0.421. That also fails. This tests a particular way of reading a direction.
+
+**Can a listener recover what it missed?** One turn on loop 36 and three turns on loop 39 give observer 0’s group exactly the same six readings at first contact. A second group assigns directions 109.1° apart. One comparison later the first group can distinguish the launches too.
+
+**How could the flashes measure Λ?** Send four signals from one event and have four relays send replies that arrive together. Record the angles, the changes in frequency on both legs and one optical distance. The optical distance comes from how large a small patch of known area looks. On the constant-curvature vacuum branch these readings give Λ even when the observers accelerate. A fifth relay checks the result.
+
+**Did that calculation work?** Yes, on examples with known answers. It gives zero for flat geometry and 3/25 in inverse square length units for a vacuum radius of five. Changing the observer velocities gives the same answers. The Level 202 direction test failed before the calculation could be applied there.
+
+**Could the detector miss the start?** Yes. Of six journeys between four stations, three get shorter by one comparison when each station checks all three gateways. These times also fail a distance test for direct light in a stationary vacuum geometry.
+
+**Can a thermometer check the clock?** In a quiet field on the Level 202 wiring the model predicts a click on fewer than 31.80% of trials. A proposed equilibrium location just inside the horizon with one Planck time per comparison requires more than 33.05%. Two small-sphere meters recovered the temperature of a heated control. A different preparation fooled both, so a click rate by itself cannot prove equilibrium.
+
+**How much does the boundary reveal?** Two neighbours can reconstruct both charges from the recorded electric changes. Reading the absolute electric field in the model’s quiet preparation is a different experiment. The predicted uncertainty left after that reading averages 0.1553 to 0.26992 nats, a unit of information. The archive contains changes only.
+
+**Where does that leave the prediction?** At the chosen Level 202 calibration, identifying the full surface as the vacuum horizon gives Λ = 1.0708228 × 10⁻⁵² m⁻². The four-flash route would bypass that identification if the observers establish the required light paths and readings. Neither the controls nor the angle discrepancy decides which cosmology better predicts galaxy distances.
+
+[Four marks](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/flashes.json) · [Angle test](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/README.md#a-test-before-trying-to-measure-a-ruler) · [Two receivers](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/flashes.py) · [Same six readings](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/short.json) · [Optical ruler](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/README.md) · [Moving controls](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/aperture_distance/control.json) · [Gateways](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/focal/README.md) · [Threshold](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/clock_transfer/README.md) · [Boundary](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/joint_cut/README.md) · [Area route](https://github.com/FloatingPragma/observer-patch-holography/blob/72482336b11bf8e3611a83644c1d7aa9093a3292/model/candidate_laws/reciprocal_seam/openwave/row_28/static_cap/README.md)
+
 <a id="late-pulse"></a>
 
 ## Can one loop tell us how large the surface is?
