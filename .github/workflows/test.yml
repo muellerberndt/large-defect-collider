@@ -3,44 +3,51 @@ on:
   push:
     branches: [main]
   pull_request:
+# A newer push to the same branch replaces a run that has not finished.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
       - name: Pinned Rust with the browser target
         run: rustup show active-toolchain
-      - name: Python packages for the wiring check, source comparison and chart method
-        run: |
-          python3 -m pip install numpy sympy scipy scs
+      - name: Pinned Python packages
+        run: python3 -m pip install -r tools/requirements.txt
       - name: The pinned revision of the research law, without its files
         run: |
           git init -q ../reverse-engineering-reality
           git -C ../reverse-engineering-reality remote add origin https://github.com/FloatingPragma/observer-patch-holography
           git -C ../reverse-engineering-reality fetch -q --depth 1 --filter=blob:none origin "$(sed -n 's/.*pub const PIN: &str = "\([0-9a-f]*\)".*/\1/p' src/electric.rs)"
-      - name: Every offline check and the mutation run
-        run: node tools/test.mjs --mutants
+      - name: Every offline check, the release archive checks and the mutation run
+        run: node tools/test.mjs --online --mutants
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Browser test dependencies
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Pinned Playwright and its Chromium
         run: |
-          python3 -m pip install playwright
+          python3 -m pip install -r tools/requirements.txt
           python3 -m playwright install --with-deps chromium
       - name: Every page, replay, stage and complete instrument export
         run: python3 tools/verify-pages.py

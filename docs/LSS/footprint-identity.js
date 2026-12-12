@@ -1,6 +1,7 @@
 import {discoveryRun, hashHex} from './discovery-source.js';
 import {excitationSurvey, footprintView, ownerView, pageLink, webPage} from './excitation-catalogue.js';
 import {element} from './player-shell.js';
+import {whenFootprintsShown} from './catalogue-view.js';
 
 const number = new Intl.NumberFormat('en-US');
 const panel = document.querySelector('#footprint-identity');
@@ -161,6 +162,7 @@ function show(audit, survey, pins) {
   openFromLink();
 }
 
-if (panel) readAudit().then(({audit, survey, pins}) => show(audit, survey, pins)).catch(error => {
+// The panel belongs to the footprint index and reads its sources when the index is first shown.
+if (panel) whenFootprintsShown(() => readAudit().then(({audit, survey, pins}) => show(audit, survey, pins)).catch(error => {
   panel.querySelector('[data-identity-status]').textContent = error.message;
-});
+}));

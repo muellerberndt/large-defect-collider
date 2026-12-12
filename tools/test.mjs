@@ -15,7 +15,7 @@ Runs the checks of the collider and prints one line per check.
               the largest published causal interval and every level of the complete-sphere study.
               Several minutes and about 8 GB of memory.
   --mutants   Adds the mutation run: one rule of a reader or tool is weakened at a time and its check
-              must fail. About twelve minutes.
+              must fail. It runs one check per processor, one at a time with --deep.
   --online    Adds the checks that read the published release archive.
   --browser   Adds the headless browser run over every page and every replay. Needs Playwright for Python.
               Set LDC_PYTHON to the interpreter that has it.
@@ -77,8 +77,8 @@ for(const [label,script] of [
   ['weighing player, station counts and guided controls','verify-weighing-player'],
   ['particle table against its ranking data','verify-particle-table'],
   ['Reading to preparation and free signals','verify-reading-index'],
-  ['Level 202 two-end detector controls','verify-observer-census'],
-  ['Observer address index, journal and detector panels','verify-observer-records'],
+  ['Level 202 two-end detector controls and named read failures','verify-observer-census'],
+  ['Observer 0 arrival journal, detector receipts, record decoder and named read failures','verify-observer-records'],
   ['Level 202 nested catalogue and gateway controls','verify-catalogue-overlap'],
   ['Level 202 formation energies, class census and catalogue queries','verify-formation-profiles'],
   ['three charged lines against the relay receipt and return controls','verify-lepton-relay'],
@@ -129,6 +129,8 @@ run('Agreement energy: exact reconstruction of every terminal branch',python,
   ['science/agreement_energy/reconstruct.py','--check'],
   {skip:has(python,'-c','import mpmath, sympy')?null:'mpmath and SymPy are not installed for '+python});
 run('Level 202 catalogue wiring against the native subdivision',python,['tools/verify-level202-wiring.py'],{skip:has(python,'-c','import numpy')?null:'NumPy is not installed for '+python});
+run('Level 202 nested-cut audit: boundary components, persistence classes and browser indexes',python,['science/electric_catalogue/test_audit_nested.py'],
+  {skip:has(python,'-c','import numpy, cryptography')?null:'NumPy and cryptography are not installed for '+python});
 {
   const research=root+'/../reverse-engineering-reality';
   run('native terms against the pinned research law',python,['-B','tools/check-rer.py',research],{skip:native()??(existsSync(research)?null:'no research checkout beside this one')});
@@ -159,6 +161,8 @@ if(v.online||v.all){
   const archive='https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261203-electric-seams-v1/observations/audits/';
   for(const cut of ['level202-r2582','level202-r3000','level202-r7904'])node('online: signed catalogue and native charts of '+cut,'tools/verify-discovery-register.mjs',cut);
   node('online: catalogue-to-camera identity on level202-r7904','tools/verify-discovery-view.mjs',archive+'level202-r7904-defect-catalogue/','level202-r7904');
+  node('online: observer 0, the OW-01 vacancy receivers and five detector pairs from their archive rows','tools/verify-observer-records.mjs','--online');
+  node('online: both ends of the five detector pairs from their archive rows','tools/verify-observer-census.mjs','--online');
 }
 if(v.browser||v.all)run('browser: every page, every replay and the earlier links',python,['tools/verify-pages.py']);
 

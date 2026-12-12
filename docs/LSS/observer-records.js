@@ -1,6 +1,8 @@
 import {repeat} from './observer-shots.js';
 import {mountHeader,element as el} from './player-shell.js';
 import {reader} from './observer-record-reader.js';
+import {readBytes} from './electric-archive.js';
+import {sha256Hex} from './digest.js';
 mountHeader('Excitations');
 const id=s=>document.getElementById(s);
 const fmt=n=>n.toLocaleString('en-US'), signed=n=>n>0?'+'+n:String(n).replace('-','−');
@@ -98,7 +100,8 @@ async function show(input){
     if(ticket!==serial)return;
     table=null;
     id('progress').className='error';
-    id('progress').textContent=e.message+' Check the address or retry the archive.';
+    // An address that names no certified record gives the same answer on every retry.
+    id('progress').textContent=e instanceof RangeError?e.message:e.message+' Select Read record to try again.';
   }
 }
 id('find').onsubmit=e=>{
@@ -111,10 +114,8 @@ id('offset').value=params.get('offset')??'1597151118';
 show(id('offset').value);
 
 async function receipt(name,pin){
-  const resp=await fetch(new URL('data/observer-'+name+'.json',import.meta.url));
-  const data=await resp.arrayBuffer();
-  const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
-  if(pin!==hex)throw Error('Detector receipt failed its integrity check.');
+  const data=await readBytes(new URL('data/observer-'+name+'.json',import.meta.url));
+  if(pin!==await sha256Hex(data))throw Error('Detector receipt failed its integrity check.');
   return JSON.parse(new TextDecoder().decode(data));
 }
 function field(f){

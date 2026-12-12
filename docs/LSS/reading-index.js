@@ -7,13 +7,14 @@ import {
   trajectory,
   fraction,
 } from './reading-model.js';
+import { catalogueView, hashParts } from './catalogue-view.js';
 
 const el = (id) => document.getElementById(id),
   body = el('reading-body');
 const base = 'LSS/data/observer-readings/',
   cache = new Map(),
   fmt = (x) => x.toLocaleString('en-US');
-const bits = (x) => (x === 0 ? '0' : x < 0.0001 ? x.toPrecision(3) : x.toFixed(4));
+const bits = (x) => (x == null ? '—' : x === 0 ? '0' : x < 0.0001 ? x.toPrecision(3) : x.toFixed(4));
 const pct = (x) =>
   x === 1 ? '100%' : x < 0.0001 ? '<0.01%' : x > 0.9999 ? '>99.99%' : (x * 100).toFixed(2) + '%';
 const missing = 'No matches for this comparison.';
@@ -27,10 +28,15 @@ function get(name) {
   if (!cache.has(name))
     cache.set(
       name,
-      fetch(file(name)).then((r) => {
-        if (!r.ok) throw Error('Missing receipt ' + name);
-        return r.json();
-      }),
+      fetch(file(name))
+        .then((r) => {
+          if (!r.ok) throw Error('Missing receipt ' + name);
+          return r.json();
+        })
+        .catch((e) => {
+          cache.delete(name);
+          throw e;
+        }),
     );
   return cache.get(name);
 }
@@ -104,7 +110,8 @@ const select = (id, title, items, chosen) =>
 const controls = (...items) => '<div class="choices">' + items.join('') + '</div>';
 const on = (id, fn) => (el(id).onchange = () => fn(el(id).value));
 const focus = (id) => el(id)?.focus({ preventScroll: true });
-const route = (...parts) => history.replaceState(null, '', '#' + parts.join('/'));
+const route = (...parts) =>
+  history.replaceState(null, '', '#' + parts.map((part) => encodeURIComponent(part)).join('/'));
 const methods = more(
   'What do the bits mean?',
   '<p>Give each eligible record one vote. A reading seen in a fraction p of those records has surprisal −log₂ p bits. Entropy averages this quantity. The remaining entropy uses the distribution of possible explanations <strong>within that reading</strong>. Zero means one recorded alternative in this sample. It can still hide distinctions the experiment never tested.</p><p>Information gain for a particular reading compares the proportions after selection with those before selection using KL divergence. Its average is mutual information. Both depend on the chosen population. These figures describe record frequencies. They supply no thermodynamic entropy or independent probability law for the universe.</p>',
@@ -864,7 +871,7 @@ function modes(data, changed, support, [id]) {
   const m = data.modes.find((x) => String(x.id) === id) || data.modes[0];
   const taps = Object.keys(data.listeners).filter((k) => m[k]);
   const sp = support.supports.map((row) => [
-    row.factors.join(' + ').replace('p', '25 lines') || 'Quiet',
+    row.factors.map((f) => (f === 'p' ? '25 lines' : 'λ = ' + f)).join(' + ') || 'Quiet',
     String(row.frequencies),
     row.edges.join(', ') || 'None',
     row.listener_degrees.join(' / '),
@@ -1286,7 +1293,7 @@ function flight(d, all, small, quantum, [ref, kind = 'seam']) {
     seam: 'Both receivers first read zero. In the simulation the difference between shots 40 and 17 isolates a single opening transfer on seam 71. All 32 matched comparisons give the same early signal while the prepared load journals are unchanged.',
     loop: 'A closed field loop on a separately prepared aperture with no strict repairs reaches both receivers. This is a supplied pulse. It gives no evidence for spontaneous emission.',
     distributed:
-      'With no strict repair and a supplied distributed electric opening, all 10,036 signed changes match the isolated transfer. The absolute opening differs. The observers could tell these preparations apart by saving the opening as well as the increments.',
+      'With no strict repair and a supplied distributed electric opening, all 10,036 signed seam increments match the isolated transfer. The absolute opening differs. The observers could tell these preparations apart by saving the opening as well as the increments.',
   };
   body.innerHTML =
     heading(
@@ -1376,28 +1383,12 @@ function flight(d, all, small, quantum, [ref, kind = 'seam']) {
 
 let serial = 0;
 const links = [...document.querySelectorAll('#instruments a')];
-const initialFootprint = new URLSearchParams(location.search);
-const legacy =
-  [
-    'id',
-    'station',
-    'class_id',
-    'shape',
-    'energy',
-    'seams',
-    'q',
-    'receiver',
-    'kind',
-    'candidate',
-    'sort',
-    'page',
-  ].some((k) => initialFootprint.has(k)) ||
-  (initialFootprint.has('run') && initialFootprint.get('run') !== 'level202-r7904');
 async function show() {
   const ticket = ++serial;
-  const [key, ...args] = (location.hash.slice(1) || (legacy ? 'formations' : 'primary'))
-    .replace(/%E2%80%93/gi, '-')
-    .split('/');
+  // An address that opens the footprint index names it, so that a reload or a change of cut keeps it.
+  if (!location.hash && catalogueView() === 'formations') history.replaceState(null, '', '#formations');
+  // Earlier links wrote a face pair with an en dash.
+  const [key, ...args] = (location.hash ? hashParts() : ['primary']).map((part) => part.replace(/–/g, '-'));
   const selected = links.find((a) => a.hash === '#' + key);
   el('formations').hidden = !!selected;
   el('reading-index').hidden = !selected;

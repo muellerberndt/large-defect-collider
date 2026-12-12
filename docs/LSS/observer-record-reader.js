@@ -1,10 +1,12 @@
-import {archiveRoot} from './electric-archive.js';
+import {archiveRoot,readBytes} from './electric-archive.js';
+import {sha256Hex} from './digest.js';
 
 const directory = new URL('data/observer-directory/',import.meta.url);
 const pin='3ab5fb46dfc9789fe5cb77fadcd2ad258faf16f4cf510b4e75f7800f4ae9600e';
 export const run='level202-r7904';
-const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 function check(ok,what){ if(!ok)throw Error(what); }
+// The address names no certified observer record. Retrying the archive does not change this answer.
+function refuse(ok,what){ if(!ok)throw RangeError(what); }
 const status=['','Acquired','No single stock','Passive formed partner','Endpoint declined','Ambiguous frame','Outside certificate','Lost reservation','Protected receiver'];
 const payload=['Vacancy or double','Prepared single','Formed weak half'];
 const guard=['Quiet','Strict',null,'Abstained'];
@@ -45,19 +47,10 @@ export function decodeOwner(index,offset,row,bytes,flux,links,arrival,base){
 }
 
 export async function reader(load=fetch){
-  async function bytes(url,hash,options){
-    let r;
-    try{
-      r=await load(url,options);
-    }catch(cause){
-      if(!(cause instanceof TypeError))throw cause;
-      const source=url.href.startsWith(archiveRoot.href)?'Level 202 observation archive':'observer directory';
-      throw new Error('The '+source+' could not be reached.',{cause});
-    }
-    check(r.ok,'Could not read '+url.pathname.split('/').pop()+' ('+r.status+').');
-    if(options)check(r.status===206 && r.headers.get('Content-Range')===options.expected,'Archive range unavailable.');
-    const data=await r.arrayBuffer();
-    check(await sha(data)===hash,'Downloaded records differ from the verified release.');
+  const source=url=>url.href.startsWith(directory.href)?'observer directory':undefined;
+  async function bytes(url,hash,range){
+    const data=await readBytes(url,{load,range,source:source(url)});
+    check(await sha256Hex(data)===hash,'Downloaded records differ from the verified release.');
     return data;
   }
   const json=b=>JSON.parse(new TextDecoder().decode(b));
@@ -78,8 +71,7 @@ export async function reader(load=fetch){
     return memo(name+'-'+b,async()=>{
       const path=run+'/material/'+name;
       check(manifest.files[path].bytes===d.owners*width,'Unexpected native length.');
-      return new DataView(await bytes(new URL(path,archiveRoot),d.blocks[name][b],
-        {headers:{Range:'bytes='+start+'-'+end},expected:'bytes '+start+'-'+end+'/'+(d.owners*width)}));
+      return new DataView(await bytes(new URL(path,archiveRoot),d.blocks[name][b],{start,end,size:d.owners*width}));
     });
   }
   const read=async(name,row)=>{
@@ -89,12 +81,11 @@ export async function reader(load=fetch){
   async function arrival(row){
     const b=Math.floor(row/d.chunk);
     const data=await memo('arrival-'+b,async()=>{
-      const r=await load(new URL(b+'.bin',directory));
-      check(r.ok,'Arrival index unavailable.');
-      const a=new Uint8Array(await r.arrayBuffer());
+      const url=new URL(b+'.bin',directory);
+      const a=new Uint8Array(await readBytes(url,{load,source:source(url)}));
       // Hosts may already have removed content encoding.
       const raw=a[0]===31 && a[1]===139 ? await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():a.buffer;
-      check(await sha(raw)===d.arrivals[b],'Journal block differs.');
+      check(await sha256Hex(raw)===d.arrivals[b],'Journal block differs.');
       const v=new DataView(raw), values=new Uint16Array(v.byteLength/2);
       for(let i=0;i<values.length;i++)values[i]=(i?values[i-1]:0)+v.getUint16(2*i,true);
       return values;
@@ -102,19 +93,19 @@ export async function reader(load=fetch){
     return data[row%d.chunk];
   }
   async function locate(offset){
-    check(Number.isSafeInteger(offset)&&offset>=d.first[0]&&offset<=4294967295,'Native offset outside this slice.');
+    refuse(Number.isSafeInteger(offset)&&offset>=d.first[0]&&offset<=4294967295,'Native offset outside this slice.');
     let i=0,j=d.first.length;
     while(i+1<j){const mid=Math.floor((i+j)/2); if(d.first[mid]>offset)j=mid;else i=mid;}
     const keys=await tile('keys.u64',i);
     let lo=0,hi=keys.byteLength/8;
     while(lo<hi){const mid=Math.floor((lo+hi)/2); if(Number(keys.getBigUint64(mid*8,true))<offset)lo=mid+1;else hi=mid;}
-    check(lo<keys.byteLength/8&&Number(keys.getBigUint64(lo*8,true))===offset,'Offset absent from this acquisition.');
+    refuse(lo<keys.byteLength/8&&Number(keys.getBigUint64(lo*8,true))===offset,'Offset absent from this acquisition.');
     const row=i*d.block+lo;
-    check((await read('core-mask.u8',row)).getUint8(0)===1,'This offset is in the buffer. No certified observer record.');
+    refuse((await read('core-mask.u8',row)).getUint8(0)===1,'This offset is in the buffer. No certified observer record.');
     return row;
   }
   async function lookup(value){
-    check(/^\d{1,130}$/.test(value),'Use digits for a native offset or full address.');
+    refuse(/^\d{1,130}$/.test(value),'Use digits for a native offset or full address.');
     const k=BigInt(value),base=BigInt(geometry.address_base);
     const offset=Number(k>=base?k-base:k);
     const row=await locate(offset);
