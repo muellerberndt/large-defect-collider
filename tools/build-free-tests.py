@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "f36c69ce92550f582a6dc1c138be4b792ec744db"
+PIN = "ccb1731f7e8c10466f356eaa1dc150a646ca921e"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "wholeOpening": "row_04/whole_opening/result.json",
+    "collectiveCharge": "row_13/collective_charge/result.json",
+    "upperCost": "row_14/upper_cost/result.json",
+    "sourceScale": "row_23/source_scale/result.json",
     "terminalLine": "row_04/terminal_line/result.json",
     "freeGroups": "row_13/free_groups/result.json",
     "recoilAccount": "row_14/recoil_account/result.json",
@@ -524,6 +528,16 @@ def build(local=False):
     assert terminal["archive_sha256"] == current["compact"]["prior_sha256"]
     assert terminal["prior_sha256"] == result["inputs"]["localCurrent"]["sha256"]
     assert terminal["design_sha256"] == sha256(read("row_04/terminal_line/DESIGN.md")).hexdigest()
+    for name, earlier in [
+        ("wholeOpening", "terminalLine"),
+        ("collectiveCharge", "freeGroups"),
+        ("upperCost", "recoilAccount"),
+        ("sourceScale", "phaseResponse"),
+    ]:
+        for key in ("manifest_sha256", "release", "archive_sha256"):
+            assert result[name][key] == result[earlier][key]
+        assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
+    assert result["wholeOpening"]["design_sha256"] == sha256(read("row_04/whole_opening/DESIGN.md")).hexdigest()
     check_crossing(result["crossing"])
     return result
 

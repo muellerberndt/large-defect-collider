@@ -34,7 +34,12 @@ From this checkout run `python3 -B tools/build-release-comparisons.py --verify` 
 
 ## Equal visits and separation costs
 
-The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 91 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains 95 receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+
+* **[All trials of one opening](../../docs/journal.html#whole-opening).** Compare the final location and voltage with the exchange signs at the same contact. With no other writes, two successive appointments exclude a common separable explanation under any fixed unitary change of line coordinates per address. Keep the coherent simulations separate from archived sharp outcomes.
+* **[Where the six charges finish](../../docs/journal.html#collective-charge).** On Level 1 read only 44–48 and 40–56. Charge placement is identifiable with an independent stationary work store and exact combined conservation. A driven colour move can pass after breaking the group.
+* **[An upper against a vacancy](../../docs/journal.html#upper-cost).** Across 12–16 count five strokes in one direction and compare the return. Require an independent total work calibration. A charged reference misses a hidden neutral cost.
+* **[A moving colour](../../docs/journal.html#source-scale).** At 9–37 compare a stationary charge at 20 with one arriving from 78. The wave cancels the steady change at count one. At count two test the phase in both directions.
 
 * **[One terminal reading](../../docs/journal.html#terminal-line).** On Level 202 choose one of eleven delays and read the calibrated voltage once per copy. Keep all flags and the predicted midpoint separate from the original ground. The score allows any occupation tail. The receiver still needs the rotation during the additional 50 records.
 * **[Three signed groups](../../docs/journal.html#free-groups).** Use the openings at 44–48 and 40–56. Include every weak candidate in the identification. Follow the joint sign without further exchanges. The outside companion participates.
