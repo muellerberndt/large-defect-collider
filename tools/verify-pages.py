@@ -169,7 +169,19 @@ with sync_playwright() as p:
             choose_reading('arrival')
             page.select_option('#outcome', 'home')
             assert page.locator('#reading-body .stats b').first.inner_text() == "1"
+            choose_reading('memory')
+            assert '0.92704' in page.locator('#reading-body .stats').inner_text()
+            assert page.locator('#memory-pair option').count() == 3
+            assert page.locator('#memory-wait option').count() == 10
+            page.select_option('#memory-pair', '10-11')
+            page.select_option('#memory-wait', '1144')
+            assert '0.90745' in page.locator('#reading-body .stats').inner_text()
+            assert '25–66' in page.locator('#memory-report').inner_text()
+            assert page.url.endswith('#memory/10-11/1144')
+            assert page.locator('#reading-body a[download][href$="release-comparisons.json"]').count() == 1
             choose_reading('groups')
+            assert '786,225' in page.locator('#reading-body').text_content()
+            assert '37/36' in page.locator('#reading-body').text_content()
             assert '7.130' in page.locator('#reading-body .stats').inner_text()
             assert '-1/60' in page.locator('#reading-body .stats').inner_text()
             page.select_option('#group-layout','II')
@@ -334,6 +346,7 @@ with sync_playwright() as p:
             page.click('#locate')
             assert '59/27' in page.locator('#pair-view').inner_text()
             choose_reading('modes')
+            assert '0.85754' in page.locator('#reading-body').text_content()
             page.click('[data-line="13"]')
             assert 'Absent' in page.locator('#reading-body .stats').inner_text()
             choose_reading('motion')
@@ -399,6 +412,7 @@ with sync_playwright() as p:
                 'witness/all/7431580-7431622', 'witness/all/99999999-88888888/1',
                 'pairs/live/38077-38078/999', 'pairs/live/38077-38078/0/1', 'pairs/all/99-99',
                 'rest/all/99-99', 'flight/38077-38078/unknown', 'species/unknown',
+                'memory/10-11/11', 'memory/10-12/1144', 'memory/1-3/0/extra',
                 'species/charged-leptons/3/-1/unknown', 'groups/II/N/unknown', 'modes/999', 'motion/missing',
                 'primary/guard_U/999', 'load/missing', 'pulse/8/999', 'pattern/unknown',
             ]:

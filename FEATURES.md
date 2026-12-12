@@ -1,5 +1,7 @@
 # LDC feature and evidence guide
 
+[Phase memory](https://ldc.floatingpragma.ai/catalogue.html#memory/10-11/1144) compares the same released pair with a recorded charge location, an isolated pair and a changed field response. [Three groups](https://ldc.floatingpragma.ai/catalogue.html#groups) adds late local choices and the outside probe clock. [Frequency lines](https://ldc.floatingpragma.ai/catalogue.html#modes) compares broad and fine interaction prices. The [reading guide](science/electric_catalogue/READINGS.md#four-controlled-release-comparisons) gives the limits and replay command for all four.
+
 [Which trials count?](https://ldc.floatingpragma.ai/catalogue.html#groups) Open **Does selecting one split change the answer?** to compare the selected signal, the contribution per start and three controls. The Level 1 download is separate from the two Level 202 layouts. Verify with `python3 -B tools/build-group-readings.py --verify` and `node tools/verify-reading-index.mjs`.
 
 [Catalogue audit](science/electric_catalogue/READINGS.md#checking-a-reading-before-using-it) covers the exact URL, release, preparation and controls. Each comparison verifies the SHA-256 of its data before display. An invalid measurement link shows no result. Download a candidate to inspect its archive readings, replays and separate experiments. Run `python3 -B tools/verify-reading-archive.py` for bounded reads of all three cuts and `python3 -B tools/verify-quiet-meters.py --online` for every quiet reading and margin. The latter also runs in the online test suite.

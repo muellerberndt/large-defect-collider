@@ -891,7 +891,85 @@ function pairs(d, all, counts, dossiers, index, [filter = 'live', ref, shot], qu
   on('face-pair', (v) => change(filter, v, null, 'face-pair', query));
   on('selected-shot', (v) => change(filter, label(row), v, 'selected-shot', query));
 }
-function modes(data, changed, support, [id]) {
+function releaseLinks(row, journal) {
+  return '<div class="sources note"><a href="' + row.source + '">Calculation and records ↗</a> · ' +
+    '<a href="journal.html#' + journal + '">Journal</a> · <a download href="' +
+    file('release-comparisons') + '">Four release comparisons ↓</a></div>';
+}
+
+function memory(data, [pair = '1-3', wait = '594']) {
+  const row = data.rows['04'];
+  const arm = row.results.find((r) => r.owners.join('-') === pair);
+  const bank = arm?.banks.find((b) => String(b.wait) === wait);
+  if (!bank) return noMatch('memory');
+  const lower = (x) => (Math.floor(x * 100000) / 100000).toFixed(5);
+  const others = row.results.filter((r) => r !== arm).map((r) => r.owners.join('–'));
+  body.innerHTML =
+    heading('Level 1 · Simulated copies of three births',
+      'Does the pair remember its preparation?',
+      'Give one pair a phase tag, leave all three alone and then compare the returns at the birth sites. Each other pair reports which end carries charge. Try keeping all four combinations of answers, then merging some of them.') +
+    controls(
+      select('memory-pair', 'Reporting pair', row.results.map((r) => [r.owners.join('-'), r.owners.join('–')]), pair),
+      select('memory-wait', 'Free records before return', arm.banks.map((b) => [b.wait, fmt(b.wait)]), wait)) +
+    stats([[bank.release[3].toFixed(5), 'overlap with all reports'], [bank.release[2].toFixed(5), 'best with three messages'],
+      [lower(arm.all_wait_floor), 'four-message floor at every wait']]) +
+    '<p id="memory-report">The observers at ' + others.join(' and ') +
+    ' each send one yes or no. In each column we allow the best grouping into that many messages and one phase correction per message. The score measures how closely the recovered phases match the four inputs across many copies. A fresh pair unaware of the tag scores 0.5.</p>' +
+    table(['Messages', 'Released', 'Marked', 'Isolated', 'Double kick'],
+      [0,1,2,3].map((k) => [k + 1, ...['release','fresh_or_marked','isolated','twice_kick'].map((name) => bank[name][k].toFixed(5))])) +
+    '<p>The marked control records the charge location at birth. The isolated control removes mutual phase shifts. Doubling all kicks changes the field response outside this law. The two final settings count every blank and both other returns.</p>' +
+    more('Why do four answers matter?',
+      '<p>At 594 records for 1–3, 1,144 for 10–11 and 712 for 25–66, even the best three messages fall below 0.94. These waits were chosen after inspecting predictions. The comparison applies to one message per copy derived from the other charge locations. Other measurements could behave differently.</p>' +
+      '<p>With trusted inputs and output calibration, a device that measures the tag and prepares a replacement scores at most 0.75. The test with separate phase calibrations uses every joint count, even if the reports occur with unequal frequencies.</p>') +
+    more('How can one return bound all later waits?',
+      '<p>The first return gives a visibility of at least ' + lower(arm.first_visibility_lower) +
+      '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
+    '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
+    releaseLinks(row, 'released-memory');
+  for (const key of ['memory-pair', 'memory-wait']) on(key, () => {
+    const choice = [el('memory-pair').value, el('memory-wait').value];
+    route('memory', ...choice);
+    memory(data, choice);
+    focus(key);
+  });
+}
+
+function lateChoice(row) {
+  return more('Can three intact groups still signal on Level 1?',
+    '<p>In a separate calculation an observer changes a local charge position late. Another group detects which choice was made. At sensitivity ' + row.sensitivity +
+    ', only ' + row.silent + ' of ' + fmt(row.placements) + ' placements lose every detectable link across some split. All three groups must remain internally connected.</p>' +
+    table(['Preparation', 'Release work', 'Least silent work', 'Protected launches'],
+      Object.entries(row.limits).map(([name,r]) => [name, r.launch.toFixed(7), r.floor.toFixed(7), r.protected + ' / ' + row.assignments])) +
+    '<p>The last column allows 0.000001 extra field work for each launch with all charges revealed. Both gaps disappear at coarser resolution. Distant groups sharing an electric field could also signal. Mechanical binding remains open.</p>' +
+    releaseLinks(row, 'local-response'));
+}
+
+function transferClock(row, i) {
+  const layout = row.layouts[i];
+  return more('Does the outside probe change the transition?',
+    '<p>On fresh copies of layout ' + layout.name +
+    ' compare switching from neutral to positive before or after one free record. The same nine remain in place. Only the companion probe moves.</p>' +
+    table(['Probe position', 'Observer', 'Positive minus neutral'],
+      layout.probes.map((id,k) => [['Original', 'Opposite', 'Near'][k], owner(id), layout.delta[k]])) +
+    '<p>The move across the group changes this clock by ' + row.layouts[0].shift + ' on I and zero on II. A common exit price misses at least one reading by ' +
+    row.shared_exit_fit.max_error_floor + '. Subtracting the separate track price gives a neutral excess of ' +
+    layout.far.balanced_excess + ' on the long route and ' + layout.near.balanced_excess +
+    ' on the short one. That reversal leaves the free rest ordering open.</p>' + releaseLinks(row, 'transfer-clock'));
+}
+
+function twoCut(row) {
+  const trial = row.trials[0];
+  return more('Does changing the probe change the price on Level 4?',
+    '<p>A separate preparation on ' + row.owners.join('–') + ' repeats two electric returns every ' +
+    row.records_per_cycle + ' records. The broad and fine probes see changes of opposite sign. The charge profile stays the same. The last column locates half the signed correction in spatial phase, in radians per link.</p>' +
+    table(['Rise per cycle', 'Broad change', 'Fine change', 'Half point'], row.rise.map((v,k) =>
+      [v, ...trial.price[k].map((p) => (p > 0 ? '+' : '') + (100*p).toFixed(4) + '%'),
+        trial.spatial_half[k]?.toFixed(5) ?? 'None'])) +
+    '<p>Recording the charge location or skipping the returns erases the correction. A prepared charge responding to these repeated visits can explain the effect with a fixed electric coefficient. A universal change in interaction strength remains open.</p>' +
+    releaseLinks(row, 'two-cut'));
+}
+
+function modes(data, changed, support, release, [id]) {
   const m = id == null ? data.modes[0] : data.modes.find((x) => String(x.id) === id);
   if (!m) return noMatch('modes');
   const taps = Object.keys(data.listeners).filter((k) => m[k]);
@@ -958,6 +1036,7 @@ function modes(data, changed, support, [id]) {
     '</p>' +
     '<p><a href="#rest">Can the neighbours account for these frequencies?</a> · <a href="#species">Compare particle types</a></p>' +
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
+    twoCut(release.rows['23']) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -984,7 +1063,7 @@ function modes(data, changed, support, [id]) {
     sources('free_modes', 'modes', 'changed', 'supports');
   const change = (v, what) => {
     route('modes', v);
-    modes(data, changed, support, [v]);
+    modes(data, changed, support, release, [v]);
     focus(what);
   };
   on('mode-id', (v) => change(v, 'mode-id'));
@@ -1020,7 +1099,7 @@ function selectedSplit(r) {
     r.source + '">Proof and replay ↗</a> · <a download href="' + file('selected-split') +
     '">Download the Level 1 comparison ↓</a></p>');
 }
-function groups(d, selected, [layout = 'I', tag = 'N', how = 'unsharp']) {
+function groups(d, selected, release, [layout = 'I', tag = 'N', how = 'unsharp']) {
   if (!['I','II'].includes(layout) || !['P','N'].includes(tag)) return noMatch('groups');
   const i = layout === 'II' ? 1 : 0;
   const row = d.layouts[i], record = row[tag], split = record.separation;
@@ -1058,6 +1137,8 @@ function groups(d, selected, [layout = 'I', tag = 'N', how = 'unsharp']) {
         ? 'The exact answer leaves a distinguishing record. Both routes lose enough interference to bring the score to seven or below.'
         : 'The random choice uses the same answer frequencies as the 90% detector. It preserves every comparison but raises mean work.') +
     ' The price excludes control and memory. Neither free binding nor rest mass follows.</p>' +
+    transferClock(release.rows['14'], i) +
+    lateChoice(release.rows['13']) +
     selectedSplit(selected) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
@@ -1067,7 +1148,7 @@ function groups(d, selected, [layout = 'I', tag = 'N', how = 'unsharp']) {
   for (const key of ['group-layout', 'group-probe', 'group-rule']) on(key, () => {
     const choice = ['group-layout', 'group-probe', 'group-rule'].map((id) => el(id).value);
     route('groups', ...choice);
-    groups(d, selected, choice);
+    groups(d, selected, release, choice);
     focus(key);
   });
 }
@@ -1739,10 +1820,11 @@ async function show() {
     flight: [flight, 'rest', 'pairs', 'signal', 'quantum'],
     pulse: [pulses, 'observer-material'],
     pairs: [pairs, 'spectrum', 'pairs', 'pair-counts', 'dossiers', 'footprint-links'],
-    modes: [modes, 'modes', 'changed', 'supports'],
+    modes: [modes, 'modes', 'changed', 'supports', 'release-comparisons'],
     pattern: [pattern, 'shapes'],
     motion: [motion, 'motion'],
-    groups: [groups, 'three-groups', 'selected-split'],
+    memory: [memory, 'release-comparisons'],
+    groups: [groups, 'three-groups', 'selected-split', 'release-comparisons'],
     witness: [witness, 'quiet-witness', 'transfer-assumptions'],
   }[key] || [(d, a) => records(d, key, a), 'information'];
   try {

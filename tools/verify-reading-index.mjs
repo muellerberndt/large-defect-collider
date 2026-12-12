@@ -588,3 +588,54 @@ console.log('Verified station links, strict contacts and signed class informatio
   assert.equal(checks.cases.filter((r) => r.read[1] === 0).length, 7);
   console.log('Verified 11 separate signed bookings against quiet witnesses and the return readings.');
 }
+{
+  const r = json('release-comparisons');
+  assert.equal(r.schema, 'oph.observer-census.release-comparisons.v1');
+  assert.equal(r.release, '20261203-electric-seams-v1');
+  assert.match(r.revision, /^[a-f0-9]{40}$/);
+  for (const [n, row] of Object.entries(r.rows)) {
+    assert.ok(row.source.includes('/tree/' + r.revision + '/model/candidate_laws/reciprocal_seam/openwave/row_' + n + '/'));
+    assert.ok(row.preparation && row.scope && row.controls);
+    for (const hash of Object.values(row.inputs)) assert.match(hash, /^[a-f0-9]{64}$/);
+  }
+  const {'04': memory, '13': groups, '14': clock, '23': price} = r.rows;
+  assert.deepEqual([memory.level,groups.level,clock.level,price.level], [1,1,202,4]);
+  assert.equal(clock.manifest_sha256, large);
+  assert.equal(memory.manifest_sha256, json('selected-split').level1_manifest_sha256);
+  assert.equal(groups.manifest_sha256, memory.manifest_sha256);
+  assert.equal(price.manifest_sha256,'c2a013ac6c3938ee4dbab0f85574ebc0a70fc56f27e40c41aec6dae0c574fae6');
+  assert.deepEqual(memory.results.map((r) => r.owners), [[1,3],[10,11],[25,66]]);
+  for (const [i,arm] of memory.results.entries()) {
+    assert.deepEqual(arm.banks.map((b) => b.wait), [0,1,594,712,1024,1025,1144,2048,4096,8192]);
+    assert.ok(arm.all_wait_floor > 0.94 && arm.all_wait_floor < arm.first_visibility_lower);
+    for (const b of arm.banks) {
+      assert.equal(b.release.length, 4);
+      assert.ok(b.release[3] > arm.all_wait_floor - 0.0003);
+      assert.ok(Math.max(...b.fresh_or_marked) < 0.5001);
+      assert.ok(b.isolated[3] - b.isolated[0] < 0.0001);
+      if (b.wait === [594,1144,712][i]) assert.ok(b.release[2] + 0.0003 < 0.94);
+    }
+    assert.ok(Math.min(...arm.banks.map((b) => b.twice_kick[3])) + 0.0003 < 0.94);
+  }
+  assert.deepEqual([groups.placements,groups.silent,groups.sensitivity],[786225,5,'1/200']);
+  for (const x of Object.values(groups.limits)) {
+    close(x.floor - x.launch, x.margin);
+    assert.ok(x.margin > 0 && x.first_cheap_strength > 1/200 && x.first_cheap_strength < 0.0056);
+  }
+  const q = (s) => { const [n,d=1] = s.split('/').map(Number); return n/d; };
+  for (const x of clock.layouts) {
+    const [base,far,near] = x.delta.map(q);
+    close(far-base, q(x.shift));
+    close(q(x.far.balanced_excess), (q(x.far.track_work)-base-far)/2);
+    close(q(x.near.balanced_excess), (q(x.near.track_work)-base-near)/2);
+    assert.ok(q(x.far.balanced_excess) > 0 && q(x.near.balanced_excess) < 0);
+  }
+  close(Math.abs(q(clock.layouts[0].shift) - q(clock.layouts[1].shift))/4, q(clock.shared_exit_fit.max_error_floor));
+  for (const trial of price.trials) {
+    const [a,b] = trial.price[price.rise.indexOf(0.1)], [c,d] = trial.price[price.rise.indexOf(0.75)];
+    close(a*d-b*c,trial.determinant);
+    assert.ok(a < 0 && b > 0 && trial.determinant < -1e-5);
+    assert.ok(trial.spatial_half.every((x,j) => price.rise[j] < 1 ? x > 0 : x === null));
+  }
+  console.log('Verified 30 phase banks, two group inventories, six transfer clocks and both two-cut schedules.');
+}

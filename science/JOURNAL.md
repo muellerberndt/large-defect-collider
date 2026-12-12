@@ -1,4 +1,60 @@
 # Collider research journal
+<a id="released-memory"></a>
+
+## Can a pair still answer after release?
+
+12 December 2026 · Reciprocal Seam · OW-04
+
+Reports from two other pairs help the original observers recover information about a phase label.
+
+On fresh Level 1 copies a sender gives the pair at 1 and 3 one of four labels and stops intervening. After 594 records, keeping all four combinations of their answers gives a simulated agreement score of 0.98490. The best three-message score is 0.92704.
+
+Under the calibrated test, a device that measures the input and prepares a replacement scores at most 0.75. Two fixed sites could retain this signal. Free motion remains open.
+
+[Compare the reports](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_04/released_memory/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-leptons.html#released-memory)
+
+<a id="local-response"></a>
+
+## Can one group send a signal to another after release?
+
+12 December 2026 · Reciprocal Seam · OW-13
+
+On Level 1 a late choice inside one group changes what a second group reads.
+
+On fresh copies of the positive group, the sender places its weak label at 20 or 7 on a path through 6. Observer 11 reads toward 8. The difference starts at zero and reaches −1/9 of the transmitted charge contrast after one field update. Reversing the choice reverses the sign.
+
+At a sensitivity of 1/200, only five of 786,225 placements of three intact groups leave one group without a detectable link to either other group. Independent groups sharing an electric field can also pass the test.
+
+[Compare the three groups](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_13/local_response/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-quarks.html#local-response)
+
+<a id="transfer-clock"></a>
+
+## Can we subtract one fixed cost for the outside probe?
+
+12 December 2026 · Reciprocal Seam · OW-14
+
+Moving the probe along the same eight links changes the reading on one layout and leaves it unchanged on the other.
+
+On fresh Level 202 copies at radius 7,904, nine observers compare a transfer just before or just after one field update. Moving the outside probe lowers the positive minus neutral transition by 1/6 of a field work unit on layout I. The measured charge profiles predict both replies.
+
+A shared probe cost would miss at least one reading by 1/24 of a unit. Changing the reference route can reverse which group appears heavier. An independent rest mass comparison remains open.
+
+[Check the two layouts](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_14/transfer_clock/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-quarks.html#transfer-clock)
+
+<a id="two-cut"></a>
+
+## Can one visit change what the next visitor pays?
+
+12 December 2026 · Reciprocal Seam · OW-23
+
+Yes. The direction of the effect changes with the pattern used to probe the two crossings.
+
+On fresh Level 4 copies, observers at 481, 483 and 482 compare two electric crossings. With the left echo first and a time weighting of 0.10 per cycle, the broad pattern lowers the direct interaction by 3.785%. The finer pattern raises it by 0.0333%.
+
+Recording the charge position before the first visit erases the change and preserves the opening profile. A responsive charged preparation explains the effect. A changing vacuum coupling remains open.
+
+[Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
+
 
 <a id="charge-wait"></a>
 
