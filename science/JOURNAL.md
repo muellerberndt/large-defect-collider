@@ -1,5 +1,69 @@
 # Collider research journal
 
+<a id="quantum-flight"></a>
+
+## Does one quantum survive as the wave spreads?
+
+12 December 2026 · Reciprocal Seam · OW-04 · Level 1
+
+On the complete 80-observer sphere, a charge went around a six-sided loop in two possible directions. A signal at the source selected 2.45% to 4.35% of attempts before the wait began. No one steered the wave after launch.
+
+Two counters tested the number of quanta. A separate interference test checked which wave arrived. Across 66 starting arrangements and six waits through 1,024 local comparisons, the simulated counts put at least 98.63% of selected launches in the predicted moving packet with no extra quantum anywhere on the sphere, at simultaneous 99% confidence.
+
+The free evolution preserves this count even as the original shape disperses. Omitting the electric return in the first free step lowers the predicted probability of exactly one quantum to 8.07–8.33%. The result depends on the quantum calibration and ideal detectors. Identifying a photon still requires independent tests of polarization and speed.
+
+Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3`
+
+[Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_04/quantum_flight/README.md) · [Counter records](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_04/quantum_flight/readings.json) · [Independent check](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_04/quantum_flight/AUDIT.md)
+
+<a id="unconditional-breakup"></a>
+
+## Can observers separate the groups after they read every charge?
+
+12 December 2026 · Reciprocal Seam · OW-13 · Level 1
+
+On the complete Level 1 sphere, nine observers revealed their charges. A controller then tried to separate the original nine occupants into disconnected groups by exchanging neighbours. Each of 81 possible records had its own budget. Field work could never exceed its starting value by more than one millionth of a work unit.
+
+With the outside probe fixed, the controller found a route for all 81 positive records and 70 of 81 neutral records. Moving the probe opened five more neutral routes. For the six remaining records, even waiting between exchanges could not pay for an exit under these rules.
+
+Finding a cheaper final arrangement does not guarantee a path to it. The calculation excludes the cost of collecting the reports and directing the exchanges. It gives no spontaneous breakup rate or identification of the three groups as quarks.
+
+Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3`
+
+[Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_13/unconditional_breakup/README.md) · [All routes](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_13/unconditional_breakup/receipt.json) · [Path bounds](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_13/unconditional_breakup/PROOF.md)
+
+<a id="independent-mass"></a>
+
+## Can one recoil scale weigh both groups?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Level 202 · Radius 7,904
+
+On a guide with nine occupied positions and one gap, observers tracked three groups of three after a push. Repeated checks still identified the groups at every later wait in the calculation. The centre of the neutral body stayed positive and its four outer shells stayed negative under both exposure settings.
+
+The neutral body resisted a small push more than the positive body. The two inferred inertia ratios were 1.0946 and 1.0482. But a common relativistic mass relation predicts that the ratio of kinetic gains should fall as the push increases. It rose instead. Exact arithmetic resolves a relative change of about 6.44 × 10⁻¹⁵ at the first tested setting under full electric exposure.
+
+The simulated counters have no demonstrated precision at that scale. Observers still need a recoil comparison that accounts for any momentum carried away by the guide before they can infer free neutron and proton masses.
+
+Release `20261203-electric-seams-v1` · manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`
+
+[Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/independent_mass/README.md) · [Recoil records](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/independent_mass/receipt.json) · [Independent check](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/independent_mass/AUDIT.md)
+
+<a id="released-onset"></a>
+
+## Why can the measured response change sign?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Level 1
+
+On the complete Level 1 sphere, one pair recorded which end carried charge. A second pair compared the two possible paths back to its starting arrangement. No one moved the charges between formation and the final detector. The electric signal changed how the two paths interfered.
+
+Observers gave less weight to later readings, using the number of comparisons on their own clocks. From sender 10 to receiver 1, with pair 25 unread, the difference in how often the detector registered a charge transfer reversed sign between rates of 0.07891 and 0.07991 per record. An independent calibration of the charge and radiation predicted the crossing at 0.079410.
+
+All six directions showed a reversal. Across 12,264 resolved comparisons, the measured phase change per accumulated electric signal stayed at 1/18. A fixed electrical coupling and the accumulated phase of the two paths explain the variation. The physical onset of a change in coupling remains open.
+
+Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3`
+
+[Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
+
 <a id="rim-energy"></a>
 
 ## How much energy can two echoes reveal?

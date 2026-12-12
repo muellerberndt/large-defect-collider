@@ -83,6 +83,15 @@ function pulse() {
   <p><strong>Which clock dates the arrival?</strong> Two receivers measure equal return times for a neutral marker. Their electric signals arrive one interval apart because the routes cross different numbers of field loops. <a href="particles-bosons.html#signed-flight">Compare the clocks</a></p>
   <p><strong>Can the receivers check the count independently?</strong> A separate experiment on three other faces at radius 7,904 used a source signal to select trials. Under its detector assumptions the probability of exactly one quantum in three selected patterns of vibration was at least 92.29% at 99% confidence. The counters inferred this from electric readings on a different preparation. <a href="particles-bosons.html#one-quantum">Counting experiment →</a></p>`;
 }
+function recentComparison(id) {
+  if (id === 'photon')
+    return '<p><strong>What if the wave spreads out?</strong> On a complete small sphere, one test counted quanta and another recognized the moving pattern. Together they found one quantum in the predicted pattern on at least 98.63% of selected launches at 99% confidence. A signal from the source selected those launches before the wait. <a href="particles-bosons.html#quantum-flight">Follow the packet →</a></p>';
+  if (id === 'charged-leptons')
+    return '<p><strong>Can one charge affect a second pair while both stay put?</strong> Yes. On the small sphere, the electric signal changed how two paths added together at the detector. Reading which path the charge took erased the effect. The same electric coupling explained the whole comparison. <a href="particles-leptons.html#released-onset">Compare the two pairs →</a></p>';
+  if (id === 'up-type' || id === 'down-type')
+    return '<p><strong>How hard is it to pull the groups apart?</strong> On a small sphere, observers read all nine charges and then controlled the exchanges. With the outside probe fixed, the field work budget allowed every positive arrangement to split. Eleven of 81 neutral arrangements resisted. <a href="particles-quarks.html#unconditional-breakup">Trace the routes →</a></p>\n<p><strong>Which body is harder to move?</strong> In a separate Level 202 test, the neutral group resisted a push more. A guide kept both groups together and could take some of the push. Their free masses remain unknown. <a href="particles-quarks.html#independent-mass">Check the recoil →</a></p>';
+  return '';
+}
 function makeGuide([id, g]) {
   const peers = data.particles.filter((p) => p.group === id);
   const links = [
@@ -110,7 +119,7 @@ function makeGuide([id, g]) {
 <ol class="steps">${g.steps.map((s) => '<li>' + esc(s) + '</li>').join('')}</ol>
 <section class="finding"><h3>What did the observers find?</h3><p class="scope">${esc(g.scope)}</p><p>${esc(g.finding)}</p>
 <details><summary>Experiment and other explanations</summary><p>${esc(g.evidence)}</p><p>${esc(g.alternative)}</p></details></section>
-${id === 'photon' ? pulse() : ''}
+${id === 'photon' ? pulse() + '\n' : ''}${recentComparison(id)}
 <h3>${peers.length > 1 ? 'How could we tell them apart?' : 'What would make the case stronger?'}</h3>
 ${peers.length > 1 ? '<p>These names share one lead. Each needs a further test.</p>' : ''}
 <dl class="targets">${peers.map((p) => '<div><dt><a href="standard-model.html#' + p.id + '">' + esc(p.name) + '</a></dt><dd>' + esc(p.test) + '</dd></div>').join('')}</dl>
