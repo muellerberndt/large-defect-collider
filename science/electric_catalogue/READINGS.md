@@ -21,7 +21,12 @@ From this checkout run `python3 -B tools/build-release-comparisons.py --verify` 
 
 ## Equal visits and separation costs
 
-The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains nine receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains fifteen receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+
+* **[Paired launches](../../docs/journal.html#paired-receiver).** Under Phase memory, compare matched ages and a stagger of 13 on independent copies. Two equally old signals alone cannot distinguish both of them stopping. Compare the number of attempts per pair of flags with the number of calibrated detector trials.
+* **[Exact work](../../docs/journal.html#radiation-price).** Under Three groups, compare the 1/18 transfer with the three-quantum near miss. The joint clock agrees with idle on all six matching neutral assignments. Read the stocks separately to distinguish them. The score ceiling applies to a particular positive placement and a conserving supply.
+* **[Matched returns](../../docs/journal.html#equal-return).** Use both settings and keep the same inventory. A fixed price for the return cannot account for the opposite changes. After correcting the measured interaction two allocations still reverse the inferred mass order.
+* **[Three openings](../../docs/journal.html#three-openings).** Under Frequency lines, check the three-group witness when the local signals nearly vanish. The spectral bound needs the stated positive response and precision. Detecting inserted changes tests sensitivity.
 
 The [one-power detector](../../docs/journal.html#binary-packet) uses a matched coherent reference and an all-mode click. Its error allowance is per probability. The [first charge change](../../docs/journal.html#first-change) counts the seams touched in one energy-conserving operation. A power supply can pay for four. Neutral-only motion can evade the charge comparison. The [delayed port](../../docs/journal.html#port-delay) uses separate copies and one click per copy with no reference pulse. Compare the unchanged and planted gains. A signed change can cancel in the two broad outputs.
 

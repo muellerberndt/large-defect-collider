@@ -1000,6 +1000,82 @@ function freeClock(row) {
     remoteLinks(row, 'free-scale'));
 }
 
+function referenceTests(free) {
+  const {levels,rates,error}=free.reference;
+  const low=f=>(Math.floor(1e5*Math.min(...levels.map(f)))/1000).toFixed(3)+'%';
+  const high=f=>(Math.ceil(1e5*Math.max(...levels.map(f)))/1000).toFixed(3)+'%';
+  const arms=levels.flatMap(x=>x.sharp_histories);
+  return more('Can two launches check each other without a reference wave?',
+    '<p>Prepare two independent copies of the same launch. Mix their signals when both are flagged. Four yes or no detectors record which outputs click. Test each input alone too. With both clocks showing the same age, all '+fmt(rates.nonbridge)+' launching contacts give at least <strong>'+
+    low(x=>x.pair.matched.any_phase.min_low)+'</strong> probability of exactly one quantum in a common packet and none elsewhere. No waveform or relative phase setting is needed.</p>'+
+    '<p>Two stopped copies would also agree. Launch one copy 13 local records earlier. The squared overlap of the two inferred directions now falls to at most <strong>'+
+    high(x=>x.pair[13].any_phase.max_principal_directions_squared)+'</strong>. A one-record difference is inconclusive. Copying which path the charge took leaves at most '+
+    high(x=>x.pair.controls_upper.marked)+' in the calibrated packet.</p>'+
+    '<p>A separate receiver builds its own reference from '+fmt(Math.min(...arms))+' to '+fmt(Math.max(...arms))+
+    ' definite charge paths and needs phase control. It gives at least '+low(x=>x.sharp.matched.low[0])+
+    ' at equal ages. These simulations assume calibrated mixing, complete detection and error at most '+error+
+    ' per distribution or dark probability. Including failed contacts, two simultaneous flags average only '+
+    (1e6*rates.two_independent_flags_mean).toFixed(3)+' per million attempts.</p>'+
+    freeTestLinks(free,'reference','paired-receiver'));
+}
+
+function radiationTests(free) {
+  const {match:m,spectrum:s,supply:u}=free;
+  const miss=s.examples.at(-1), n=u.necessary_to_exceed_seven;
+  const [a,b]=u.any_single_gap.score_ceiling.split('/').map(Number);
+  const probe=m.appointments.find(x=>x.n===150);
+  return more('Can radiation pay the price of a charge move?',
+    '<p>On Level 1 the stationary prices are rational. No combination of changes in the '+free.lines.k.length+
+    ' radiation counts can supply a nonzero rational difference exactly. Trying to pay 1/18 with '+miss.quanta+
+    ' quanta on each side can miss by just '+(Math.abs(Number(miss.mismatch_floor_1e20))/1e20).toExponential(3)+
+    '. A meter accurate to one millionth could miss that difference.</p>'+
+    '<p>Two separate four-contact changes can balance each other. This works on '+m.records.length+
+    ' of the 810 neutral OW-14 assignments. Compare moving early with moving late. After '+probe.n+
+    ' local records a simulated phase probe gives '+probe.take[1].toFixed(6)+' and '+probe.give[1].toFixed(6)+
+    ' for the two changes separately. Together it reads '+probe.joint[1].toFixed(5)+
+    ', just as if neither happened. The charge reports distinguish them. A controller books the exchanges. Ordinary release leaves both groups in place.</p>'+
+    '<p>For the positive OW-13 split ending at holder '+u.end[8]+', a two-level store with gap '+u.external_gap+
+    ' leaves '+u.unchanged_ladder.length+' possible outputs and caps the exchange score at '+u.score_ceiling+
+    '. Even retuning the gap gives at most '+(a/b).toFixed(3)+'. Beating seven needs at least '+n.distinct_gaps+
+    ' distinct positive energy gaps among at least '+n.distinct_levels+
+    ' levels. These bounds assume exact total work conservation through delivery. Free binding remains open.</p>'+
+    freeTestLinks(free,'match','radiation-price'));
+}
+
+function equalReturn(free) {
+  const m=free.mass, [a,b]=m.ports, rows=m.records_x1e9;
+  const show=x=>(x>0?'+':'')+(x/1e9).toFixed(6);
+  return more('Can the outside partner have one fixed price?',
+    '<p>On Level 1, compare neutral and positive groups of nine. Give the four outside contacts the same total cost on each trial. Swap two balancing charges and average both readings to remove their contribution. Route the return through holder '+
+    b+' instead of '+a+'. A fixed extra price for the return would shift both families the same way.</p>'+
+    table(['Preparation','Positive price via '+a,'Via '+b,'Change'],
+      rows.map(r=>['OW-'+r.preparation,...r.positive_with_return.map(x=>(x/1e9).toFixed(6)),show(r.positive_port_shift)]))+
+    '<p>The signs disagree. After accounting for the interaction, assigning 0.1 or 0.9 to the return at '+a+
+    ' reproduces the very same totals. At full duty the neutral price minus the inferred positive price becomes '+
+    rows[1].assigned_neutral_minus_positive.map(show).join(' or ')+
+    '. These stationary calculations leave both orders of isolated rest mass possible.</p>'+
+    freeTestLinks(free,'mass','equal-return'));
+}
+
+function threeOpenings(free) {
+  const x=free.response, first=x.joint[0];
+  const ppm=Math.ceil(1e8*Math.max(...x.registered.relative_to_static))/100;
+  return more('Can three openings stay linked when two local signals fade?',
+    '<p>Release the Level 1 pairs '+x.contacts.map(c=>c.join('–')).join(', ')+
+    ' together. After '+first.wait+' local records the first two interference signals have strengths '+
+    first.local_visibility.slice(0,2).map(z=>z.toFixed(6)).join(' and ')+
+    '. Compare each group’s phase with the other two locations on fresh copies. The agreement beats every mixture where one group is separate on each trial.</p>'+
+    table(['Local records','Joint fidelity at least','Separate limit','Copy third location'],
+      x.joint.map(r=>[r.wait,(Math.floor(r.fidelity_lower*1e5)/1e5).toFixed(5),
+        (Math.ceil(r.biseparable_upper*1e5)/1e5).toFixed(5),r.copied_third_score.toFixed(5)]))+
+    '<p>Copying the third location destroys the evidence. Does a new interaction appear near the charge frequencies? Over '+
+    x.filter_waits+' waits the bound in the band '+x.low_band.join(' to ')+' radians per record is '+ppm.toFixed(2)+
+    ' parts per million of each static coupling. Two inserted responses can cancel between groups yet still register locally.</p>'+
+    '<p>These are simulations with calibrated phase measurements. The band test assumes a positive spectral response and probability errors at most '+
+    x.eps_per_probability.toExponential(0)+'. The comparison leaves the onset of a changing coupling unresolved.</p>'+
+    freeTestLinks(free,'response','three-openings'));
+}
+
 function freeTestLinks(free, key, anchor) {
   return '<div class="sources note"><a href="' + free.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
@@ -1543,7 +1619,7 @@ function memory(data, remote, count, followup, releasedTests, terminal, separati
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
     releaseLinks(row, 'released-memory') +
-    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free);
+    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free) + referenceTests(free);
   wireMovingEnds(separation);
   wireConfinedBirth(confined);
   wireEqualVisit(free);
@@ -1685,7 +1761,7 @@ function modes(data, changed, support, release, remote, prices, followup, releas
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     twoCut(release.rows['23']) +
     freeClock(remote.rows['23']) +
-    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) +
+    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) + threeOpenings(free) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -1848,7 +1924,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, te
     lateChoice(release.rows['13']) +
     deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
-    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + commonRest(free) +
+    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +

@@ -1,5 +1,53 @@
 # Collider research journal
 
+<a id="paired-receiver"></a>
+
+## Can two launches check each other?
+
+12 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1 to 4
+
+Send two independent successful launches into a balanced mixer and count which of four cells click. The receivers need no preset wave shape. On all 8,605 launching contacts the readings put at least 94.46% in one single-quantum direction at each tested age.
+
+If the signal stopped on both copies, the two would still agree. Start one 13 records earlier and the squared overlap of their dominant directions is below 88.53%. This conditional prediction needs complete collection and calibrated mixing. Simultaneous success averages only 2.71 pairs per million attempts.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_04/paired_receiver/README.md)
+
+<a id="radiation-price"></a>
+
+## Who can pay the first charge transfer?
+
+12 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+One group needs 1/18 of a work unit. On six of the 810 neutral path assignments a second group can supply exactly that much. The two moves together have the same phase as doing nothing, but the holders can distinguish them by comparing their signed changes.
+
+Under exact conservation on this sphere, no rearrangement of radiation alone can pay any nonzero rational price. Three quanta can come within 0.000000205 of paying. The paired move still needs a controller. Neutral rearrangements and some equal-price splits remain possible.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange/README.md)
+
+<a id="equal-return"></a>
+
+## Does the outside partner always cost the same?
+
+12 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Use two settings to cancel the work of the extra charges. Move the return from holder 17 to 65. The positive group’s price rises by 0.091788 on the binding preparation and falls by 0.018930 on the full path preparation.
+
+The price of the return depends on the group. Even after measuring that interaction, two positive ways to divide the total price give opposite mass orders. The isolated masses need a further comparison.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_14/equal_return/README.md)
+
+<a id="three-openings"></a>
+
+## Can three openings stay linked when two local signals fade?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+At record 383 two local interference signals fall below 0.001. Comparing all three groups gives a match of at least 94.45% to a shared prediction. Mixtures in which one group is separate on each trial reach at most 58.04% on the calibrated test.
+
+A second test uses 233 waits to limit an extra response between 0.05 and 0.08 radians per record. It resolves a planted one percent change. The bound assumes a positive spectral response and calibrated phases. The original readings still agree with one strength.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_23/three_openings/README.md)
+
 <a id="binary-packet"></a>
 
 ## Can a yes or no detector recognise the moving packet?

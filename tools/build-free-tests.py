@@ -6,12 +6,18 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "f3abf47f68a780d1d6d38d1457bcf331e0bd63b4"
+PIN = "e77f29b865167c09fb7a82d1a54865fbf4fea613"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "reference": "row_04/paired_receiver/result.json",
+    "spectrum": "row_13/radiation_exchange/spectrum.json",
+    "match": "row_13/radiation_exchange/match.json",
+    "supply": "row_13/radiation_exchange/supply.json",
+    "mass": "row_14/equal_return/result.json",
+    "response": "row_23/three_openings/result.json",
     "binary": "row_04/equal_visit/binary.json",
     "change": "row_13/first_change/result.json",
     "delay": "row_23/port_delay/result.json",
@@ -137,6 +143,24 @@ def build(local=False):
     assert [r["owners"] for r in result["delay"]["records"]] == [
         r["owners"] for r in result["lines"]["contacts"]
     ]
+    assert result["match"]["parent_sha256"] == result["inputs"]["change"]["sha256"]
+    assert result["supply"]["spectrum_sha256"] == result["inputs"]["spectrum"]["sha256"]
+    assert result["mass"]["source13_sha256"] == result["supply"]["launch_sha256"]
+    assert result["mass"]["source14_index"] == result["rest"]["index_sha256"]
+    assert result["reference"]["trials_sha256"] == result["visit"]["source_sha256"]
+    assert [v["manifest"] for v in result["reference"]["levels"]] == binary["manifests"]
+    for name in ("spectrum", "match", "supply", "response"):
+        assert (
+            result[name]["manifest_sha256"]
+            == result["mass"]["level1_manifest_sha256"]
+            == binary["manifests"][0]
+        )
+    for name in ("spectrum", "supply", "response"):
+        assert result[name]["archive_sha256"] == result["delay"]["archive_sha256"]
+    assert (
+        result["response"]["release_records_sha256"]
+        == sha256(read("row_23/released_onset/records.json")).hexdigest()
+    )
     check_crossing(result["crossing"])
     return result
 

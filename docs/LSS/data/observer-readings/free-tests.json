@@ -1,53 +1,3478 @@
 {
   "schema": "oph.free-tests.v1",
   "archived": false,
-  "revision": "f3abf47f68a780d1d6d38d1457bcf331e0bd63b4",
+  "revision": "e77f29b865167c09fb7a82d1a54865fbf4fea613",
   "inputs": {
+    "reference": {
+      "sha256": "026d6e8d0ee9960b3058297a7fd14d8869617ce6677f539cfa1de7b610e9072d",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_04/paired_receiver"
+    },
+    "spectrum": {
+      "sha256": "fdccdd5c7cd85260b46de5d4e0f0151a1ebc5a41ac394c2d6b65f280fd899a6c",
+      "file": "spectrum.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
+    },
+    "match": {
+      "sha256": "714964cef0cd070d4b339907d90c98375974358889193ae7c214ea985baac866",
+      "file": "match.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
+    },
+    "supply": {
+      "sha256": "950e7baf86bee7b8495b2b4021cd206cf5f8bec543eda63dca54c690412cab33",
+      "file": "supply.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_13/radiation_exchange"
+    },
+    "mass": {
+      "sha256": "69c393cf20cb6d6d84ce26a505da5ab37d3727431535dcdcbf2dd6fc659e0dd1",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_14/equal_return"
+    },
+    "response": {
+      "sha256": "0411b655270aaf4b979b00ee2976c30b3a85bad1d94c7d7cede67cbbc754e24d",
+      "file": "result.json",
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_23/three_openings"
+    },
     "binary": {
       "sha256": "de8abf8ac7de313d0cf9cb518bc315a27aa5ed80064f43ba308a2937f218c9d1",
       "file": "binary.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/f3abf47f68a780d1d6d38d1457bcf331e0bd63b4/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
     },
     "change": {
       "sha256": "54f96a045ca88f0db97955606f5ffe5488833a8545fd21d7d8547ec8016d1edb",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/f3abf47f68a780d1d6d38d1457bcf331e0bd63b4/model/candidate_laws/reciprocal_seam/openwave/row_13/first_change"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_13/first_change"
     },
     "delay": {
       "sha256": "392b17fdbdbaaa609d1c9d0690a0e951d343b8b3554b778c04598004d74c246f",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/f3abf47f68a780d1d6d38d1457bcf331e0bd63b4/model/candidate_laws/reciprocal_seam/openwave/row_23/port_delay"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_23/port_delay"
     },
     "lines": {
       "sha256": "68bd827ae9c52045d60dd84b97bb5fc9973898ae4d5e98007c1a41c0a5d0e466",
       "file": "lines.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/f3abf47f68a780d1d6d38d1457bcf331e0bd63b4/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
     },
     "work": {
       "sha256": "590efa8cba919edb12373e5dd04927f50dda951400982a86178a242a511579f2",
       "file": "work.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/f3abf47f68a780d1d6d38d1457bcf331e0bd63b4/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
     },
     "visit": {
       "sha256": "cd37781bab426daae8dbdc0b9a715392e603a33af7e9608836e86e5b7a5cd7ed",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/f3abf47f68a780d1d6d38d1457bcf331e0bd63b4/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_04/equal_visit"
     },
     "barrier": {
       "sha256": "8c5824d284d5a87b79831cd7371532f5b74cb78c0fae436f0fd293344d816ed1",
       "file": "receipt.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/f3abf47f68a780d1d6d38d1457bcf331e0bd63b4/model/candidate_laws/reciprocal_seam/openwave/row_13/free_barrier"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_13/free_barrier"
     },
     "rest": {
       "sha256": "c6ae710801f0f510826a4985f7f086e084f5c38f637121f698cd97234c00fca9",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/f3abf47f68a780d1d6d38d1457bcf331e0bd63b4/model/candidate_laws/reciprocal_seam/openwave/row_14/common_rest"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_14/common_rest"
     },
     "crossing": {
       "sha256": "751fddb60921c5c68b75237cff59eb918297b3da3e524d4de79ce43f014afb72",
       "file": "result.json",
-      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/f3abf47f68a780d1d6d38d1457bcf331e0bd63b4/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
+      "url": "https://github.com/FloatingPragma/observer-patch-holography/tree/e77f29b865167c09fb7a82d1a54865fbf4fea613/model/candidate_laws/reciprocal_seam/openwave/row_23/free_crossing"
     }
+  },
+  "reference": {
+    "rates": {
+      "contacts": 8974,
+      "nonbridge": 8605,
+      "flag_mean": 0.0015117092785289726,
+      "two_independent_flags_mean": 2.712736968217184e-06,
+      "batch_range": [
+        1563,
+        30460
+      ],
+      "at_least_two_min": 0.908440354875517,
+      "two_staggered_batches_min": 0.9637156500952391
+    },
+    "release": "20261203-electric-seams-v1",
+    "trials_sha256": "133df854f69d7a57ed1515aac13a301026465650d7039acc130e3542e2c1e026",
+    "design_sha256": "35afacaa4a15ca696cb49415b03da7a41f196c93452347e10822d49c6121bbb3",
+    "error": 0.0005,
+    "levels": [
+      {
+        "level": 1,
+        "manifest": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+        "addresses": 105,
+        "launching": 101,
+        "sharp_histories": [
+          256,
+          1024
+        ],
+        "one_pair_intensity": [
+          0.0022141916,
+          0.0100697833
+        ],
+        "retained": [
+          0.434596083,
+          0.446744489
+        ],
+        "mean_single_flag": 0.0015634622,
+        "mean_simultaneous_pair_flag": 2.8409e-06,
+        "native_flags": 3,
+        "eligible_flags": 3,
+        "sharp": {
+          "matched": {
+            "low": [
+              0.9483987811,
+              0.9761232782
+            ],
+            "max_upper": 1.0,
+            "pass94": 101,
+            "reject94": 0
+          },
+          "worst": {
+            "owners": [
+              37,
+              78
+            ],
+            "measured": 0.9483987811,
+            "arms": 256,
+            "sign_sum": 106,
+            "dark": [
+              0.9900049373,
+              0.6434592158,
+              0.4575128408,
+              0.4897032658
+            ]
+          },
+          "controls_upper": {
+            "orthogonal": 0.0076205175,
+            "marked": 0.0266004605
+          },
+          "1": {
+            "low": [
+              0.9362980651,
+              0.9588992723
+            ],
+            "max_upper": 1.0,
+            "pass94": 91,
+            "reject94": 0
+          },
+          "13": {
+            "low": [
+              0.0,
+              0.6259783877
+            ],
+            "max_upper": 0.6792476841,
+            "pass94": 0,
+            "reject94": 101
+          },
+          "150": {
+            "low": [
+              0.0,
+              0.5324273602
+            ],
+            "max_upper": 0.5898045686,
+            "pass94": 0,
+            "reject94": 101
+          },
+          "151": {
+            "low": [
+              0.0,
+              0.5290573467
+            ],
+            "max_upper": 0.5864173314,
+            "pass94": 0,
+            "reject94": 101
+          },
+          "1024": {
+            "low": [
+              0.0,
+              0.4650501997
+            ],
+            "max_upper": 0.5051379012,
+            "pass94": 0,
+            "reject94": 101
+          }
+        },
+        "pair": {
+          "matched": {
+            "low": [
+              0.9464769116,
+              0.9765700079
+            ],
+            "max_upper": 0.9922068668,
+            "pass94": 101,
+            "reject94": 0,
+            "any_phase": {
+              "min_low": 0.9446165807,
+              "max_upper": 0.9926909709,
+              "max_overlap": 0.9776427401,
+              "max_principal_directions_squared": 1.0
+            }
+          },
+          "worst": {
+            "owners": [
+              37,
+              78
+            ],
+            "measured": 0.9464769116,
+            "histogram": [
+              [
+                0.0,
+                0.22996404758,
+                0.22996694827
+              ],
+              [
+                0.24467452013,
+                0.00996001877,
+                0.00996014441
+              ],
+              [
+                0.27525862929,
+                0.00010784509,
+                0.00010784645
+              ]
+            ],
+            "single": [
+              0.0,
+              0.96921394315,
+              0.03057776544,
+              0.00020794737,
+              3.4403e-07
+            ]
+          },
+          "controls_upper": {
+            "orthogonal": 0.0099728697,
+            "marked": 0.0266004605
+          },
+          "1": {
+            "low": [
+              0.9357564799,
+              0.959776159
+            ],
+            "max_upper": 0.9756863326,
+            "pass94": 92,
+            "reject94": 0,
+            "any_phase": {
+              "min_low": 0.9331872753,
+              "max_upper": 0.9762374592,
+              "max_overlap": 0.9591363921,
+              "max_principal_directions_squared": 1.0
+            }
+          },
+          "13": {
+            "low": [
+              0.0157570003,
+              0.6382659038
+            ],
+            "max_upper": 0.6564049485,
+            "pass94": 0,
+            "reject94": 101,
+            "any_phase": {
+              "min_low": 0.0150101985,
+              "max_upper": 0.6580793105,
+              "max_overlap": 0.6369662514,
+              "max_principal_directions_squared": 0.6959774775
+            }
+          },
+          "150": {
+            "low": [
+              0.0,
+              0.5494419859
+            ],
+            "max_upper": 0.5684177377,
+            "pass94": 0,
+            "reject94": 101,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.570436085,
+              "max_overlap": 0.5500977487,
+              "max_principal_directions_squared": 0.6067200393
+            }
+          },
+          "151": {
+            "low": [
+              0.0,
+              0.5466298379
+            ],
+            "max_upper": 0.5656015508,
+            "pass94": 0,
+            "reject94": 101,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.5673088067,
+              "max_overlap": 0.5470819704,
+              "max_principal_directions_squared": 0.6033938429
+            }
+          },
+          "1024": {
+            "low": [
+              0.0,
+              0.4775351198
+            ],
+            "max_upper": 0.4933818776,
+            "pass94": 0,
+            "reject94": 101,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.4939574244,
+              "max_overlap": 0.483275189,
+              "max_principal_directions_squared": 0.5199267859
+            }
+          }
+        }
+      },
+      {
+        "level": 2,
+        "manifest": "1224d7926950ec05890252f9d3f1fd155bd05520b7ec89dd8f98c8635c094594",
+        "addresses": 409,
+        "launching": 383,
+        "sharp_histories": [
+          256,
+          4096
+        ],
+        "one_pair_intensity": [
+          0.000797445,
+          0.0100757956
+        ],
+        "retained": [
+          0.4356551568,
+          0.4469946777
+        ],
+        "mean_single_flag": 0.0013841626,
+        "mean_simultaneous_pair_flag": 2.3932e-06,
+        "native_flags": 20,
+        "eligible_flags": 20,
+        "sharp": {
+          "matched": {
+            "low": [
+              0.948642903,
+              0.9828370902
+            ],
+            "max_upper": 1.0,
+            "pass94": 383,
+            "reject94": 0
+          },
+          "worst": {
+            "owners": [
+              104,
+              260
+            ],
+            "measured": 0.948642903,
+            "arms": 256,
+            "sign_sum": 106,
+            "dark": [
+              0.9899980233,
+              0.6432620103,
+              0.4575012633,
+              0.489737135
+            ]
+          },
+          "controls_upper": {
+            "orthogonal": 0.0076130049,
+            "marked": 0.026482689
+          },
+          "1": {
+            "low": [
+              0.9353537702,
+              0.9622785145
+            ],
+            "max_upper": 1.0,
+            "pass94": 371,
+            "reject94": 0
+          },
+          "13": {
+            "low": [
+              0.0,
+              0.7100789898
+            ],
+            "max_upper": 0.773580288,
+            "pass94": 0,
+            "reject94": 383
+          },
+          "150": {
+            "low": [
+              0.0,
+              0.2932322282
+            ],
+            "max_upper": 0.3509512795,
+            "pass94": 0,
+            "reject94": 383
+          },
+          "151": {
+            "low": [
+              0.0,
+              0.3012329423
+            ],
+            "max_upper": 0.3589926489,
+            "pass94": 0,
+            "reject94": 383
+          },
+          "1024": {
+            "low": [
+              0.0,
+              0.2496488172
+            ],
+            "max_upper": 0.2962745752,
+            "pass94": 0,
+            "reject94": 383
+          }
+        },
+        "pair": {
+          "matched": {
+            "low": [
+              0.9466400841,
+              0.9834329411
+            ],
+            "max_upper": 0.9984551553,
+            "pass94": 383,
+            "reject94": 0,
+            "any_phase": {
+              "min_low": 0.9447958295,
+              "max_upper": 0.9986049764,
+              "max_overlap": 0.9899314788,
+              "max_principal_directions_squared": 1.0
+            }
+          },
+          "worst": {
+            "owners": [
+              104,
+              260
+            ],
+            "measured": 0.9466400841,
+            "histogram": [
+              [
+                0.0,
+                0.23002774163,
+                0.23003064716
+              ],
+              [
+                0.24470502859,
+                0.00990430499,
+                0.00990443009
+              ],
+              [
+                0.27521462136,
+                0.00010661242,
+                0.00010661377
+              ]
+            ],
+            "single": [
+              0.0,
+              0.96931454764,
+              0.03047916682,
+              0.00020594817,
+              3.3737e-07
+            ]
+          },
+          "controls_upper": {
+            "orthogonal": 0.0099402908,
+            "marked": 0.026482689
+          },
+          "1": {
+            "low": [
+              0.936870815,
+              0.9630174735
+            ],
+            "max_upper": 0.9787434567,
+            "pass94": 363,
+            "reject94": 0,
+            "any_phase": {
+              "min_low": 0.9355243173,
+              "max_upper": 0.9792294856,
+              "max_overlap": 0.9693378625,
+              "max_principal_directions_squared": 1.0
+            }
+          },
+          "13": {
+            "low": [
+              0.0,
+              0.7207303275
+            ],
+            "max_upper": 0.7414089641,
+            "pass94": 0,
+            "reject94": 383,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.7443296018,
+              "max_overlap": 0.7138174084,
+              "max_principal_directions_squared": 0.7984936749
+            }
+          },
+          "150": {
+            "low": [
+              0.0,
+              0.3201379694
+            ],
+            "max_upper": 0.33938249,
+            "pass94": 0,
+            "reject94": 383,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.3412731755,
+              "max_overlap": 0.3282971159,
+              "max_principal_directions_squared": 0.3643293218
+            }
+          },
+          "151": {
+            "low": [
+              0.0,
+              0.3279423949
+            ],
+            "max_upper": 0.3471981977,
+            "pass94": 0,
+            "reject94": 383,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.3490133092,
+              "max_overlap": 0.3357429504,
+              "max_principal_directions_squared": 0.3725923729
+            }
+          },
+          "1024": {
+            "low": [
+              0.0,
+              0.2711082316
+            ],
+            "max_upper": 0.2879885104,
+            "pass94": 0,
+            "reject94": 383,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.2890156751,
+              "max_overlap": 0.2807592157,
+              "max_principal_directions_squared": 0.3040888868
+            }
+          }
+        }
+      },
+      {
+        "level": 3,
+        "manifest": "3d219cfc680b34b9ac5a66d3b6e870b5d0a23f1e7370322791dee0dac3801135",
+        "addresses": 1671,
+        "launching": 1595,
+        "sharp_histories": [
+          256,
+          4096
+        ],
+        "one_pair_intensity": [
+          0.0007830864,
+          0.0100658169
+        ],
+        "retained": [
+          0.4355063867,
+          0.4470570671
+        ],
+        "mean_single_flag": 0.001445086,
+        "mean_simultaneous_pair_flag": 2.5242e-06,
+        "native_flags": 61,
+        "eligible_flags": 57,
+        "sharp": {
+          "matched": {
+            "low": [
+              0.9485417112,
+              0.9835782828
+            ],
+            "max_upper": 1.0,
+            "pass94": 1595,
+            "reject94": 0
+          },
+          "worst": {
+            "owners": [
+              544,
+              1168
+            ],
+            "measured": 0.9485417112,
+            "arms": 256,
+            "sign_sum": 106,
+            "dark": [
+              0.9900018657,
+              0.6433715988,
+              0.4575125998,
+              0.4897235569
+            ]
+          },
+          "controls_upper": {
+            "orthogonal": 0.0076147703,
+            "marked": 0.026527282
+          },
+          "1": {
+            "low": [
+              0.935184104,
+              0.9653708633
+            ],
+            "max_upper": 1.0,
+            "pass94": 1559,
+            "reject94": 0
+          },
+          "13": {
+            "low": [
+              0.0,
+              0.8020101715
+            ],
+            "max_upper": 0.8617768549,
+            "pass94": 0,
+            "reject94": 1595
+          },
+          "150": {
+            "low": [
+              0.0,
+              0.3249029986
+            ],
+            "max_upper": 0.3828013909,
+            "pass94": 0,
+            "reject94": 1595
+          },
+          "151": {
+            "low": [
+              0.0,
+              0.3264244081
+            ],
+            "max_upper": 0.3843305315,
+            "pass94": 0,
+            "reject94": 1595
+          },
+          "1024": {
+            "low": [
+              0.0,
+              0.1735739032
+            ],
+            "max_upper": 0.2307033034,
+            "pass94": 0,
+            "reject94": 1595
+          }
+        },
+        "pair": {
+          "matched": {
+            "low": [
+              0.9465746986,
+              0.9842734888
+            ],
+            "max_upper": 0.9992398139,
+            "pass94": 1595,
+            "reject94": 0,
+            "any_phase": {
+              "min_low": 0.9447241387,
+              "max_upper": 0.9993608835,
+              "max_overlap": 0.9914851939,
+              "max_principal_directions_squared": 1.0
+            }
+          },
+          "worst": {
+            "owners": [
+              544,
+              1168
+            ],
+            "measured": 0.9465746986,
+            "histogram": [
+              [
+                0.0,
+                0.23000219479,
+                0.23000509775
+              ],
+              [
+                0.24469331385,
+                0.0099256315,
+                0.00992575678
+              ],
+              [
+                0.27523383611,
+                0.00010708394,
+                0.00010708529
+              ]
+            ],
+            "single": [
+              0.0,
+              0.96927420701,
+              0.03051872046,
+              0.00020673258,
+              3.3996e-07
+            ]
+          },
+          "controls_upper": {
+            "orthogonal": 0.0099532155,
+            "marked": 0.026527282
+          },
+          "1": {
+            "low": [
+              0.9360846786,
+              0.9660897082
+            ],
+            "max_upper": 0.9816401472,
+            "pass94": 1530,
+            "reject94": 0,
+            "any_phase": {
+              "min_low": 0.9335226283,
+              "max_upper": 0.9825345516,
+              "max_overlap": 0.9704502078,
+              "max_principal_directions_squared": 1.0
+            }
+          },
+          "13": {
+            "low": [
+              0.0,
+              0.8073675467
+            ],
+            "max_upper": 0.8271897399,
+            "pass94": 0,
+            "reject94": 1595,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.8297253923,
+              "max_overlap": 0.798491758,
+              "max_principal_directions_squared": 0.8852026991
+            }
+          },
+          "150": {
+            "low": [
+              0.0,
+              0.350665106
+            ],
+            "max_upper": 0.3699576618,
+            "pass94": 0,
+            "reject94": 1595,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.3719049109,
+              "max_overlap": 0.3577597459,
+              "max_principal_directions_squared": 0.3970386071
+            }
+          },
+          "151": {
+            "low": [
+              0.0,
+              0.3523045223
+            ],
+            "max_upper": 0.3715994481,
+            "pass94": 0,
+            "reject94": 1595,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.3733844606,
+              "max_overlap": 0.3591830218,
+              "max_principal_directions_squared": 0.3986181461
+            }
+          },
+          "1024": {
+            "low": [
+              0.0,
+              0.2046611507
+            ],
+            "max_upper": 0.2237426302,
+            "pass94": 0,
+            "reject94": 1595,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.2254960136,
+              "max_overlap": 0.2169194172,
+              "max_principal_directions_squared": 0.2407352539
+            }
+          }
+        }
+      },
+      {
+        "level": 4,
+        "manifest": "c2a013ac6c3938ee4dbab0f85574ebc0a70fc56f27e40c41aec6dae0c574fae6",
+        "addresses": 6789,
+        "launching": 6526,
+        "sharp_histories": [
+          256,
+          4096
+        ],
+        "one_pair_intensity": [
+          0.0005238621,
+          0.0100825739
+        ],
+        "retained": [
+          0.4349823387,
+          0.4470395879
+        ],
+        "mean_single_flag": 0.0015349911,
+        "mean_simultaneous_pair_flag": 2.7764e-06,
+        "native_flags": 218,
+        "eligible_flags": 210,
+        "sharp": {
+          "matched": {
+            "low": [
+              0.948421992,
+              0.9838554023
+            ],
+            "max_upper": 1.0,
+            "pass94": 6526,
+            "reject94": 0
+          },
+          "worst": {
+            "owners": [
+              2432,
+              4928
+            ],
+            "measured": 0.948421992,
+            "arms": 256,
+            "sign_sum": 106,
+            "dark": [
+              0.9900038516,
+              0.6434282449,
+              0.4575088712,
+              0.4897062796
+            ]
+          },
+          "controls_upper": {
+            "orthogonal": 0.0076209721,
+            "marked": 0.0265911354
+          },
+          "1": {
+            "low": [
+              0.9338010771,
+              0.9676420332
+            ],
+            "max_upper": 1.0,
+            "pass94": 6276,
+            "reject94": 0
+          },
+          "13": {
+            "low": [
+              0.0,
+              0.7509626422
+            ],
+            "max_upper": 0.8103438296,
+            "pass94": 0,
+            "reject94": 6526
+          },
+          "150": {
+            "low": [
+              0.0,
+              0.2953770657
+            ],
+            "max_upper": 0.3533425698,
+            "pass94": 0,
+            "reject94": 6526
+          },
+          "151": {
+            "low": [
+              0.0,
+              0.2959909124
+            ],
+            "max_upper": 0.3540831733,
+            "pass94": 0,
+            "reject94": 6526
+          },
+          "1024": {
+            "low": [
+              0.0,
+              0.1306956737
+            ],
+            "max_upper": 0.1899280198,
+            "pass94": 0,
+            "reject94": 6526
+          }
+        },
+        "pair": {
+          "matched": {
+            "low": [
+              0.9464914257,
+              0.9847805742
+            ],
+            "max_upper": 0.999718895,
+            "pass94": 6526,
+            "reject94": 0,
+            "any_phase": {
+              "min_low": 0.9446324699,
+              "max_upper": 0.9998255876,
+              "max_overlap": 0.9924345648,
+              "max_principal_directions_squared": 1.0
+            }
+          },
+          "worst": {
+            "owners": [
+              2432,
+              4928
+            ],
+            "measured": 0.9464914257,
+            "histogram": [
+              [
+                0.0,
+                0.22996971934,
+                0.22997262073
+              ],
+              [
+                0.24467700743,
+                0.00995550752,
+                0.00995563312
+              ],
+              [
+                0.27525402097,
+                0.00010774476,
+                0.00010774612
+              ]
+            ],
+            "single": [
+              0.0,
+              0.96922289867,
+              0.03056898151,
+              0.00020777636,
+              3.4347e-07
+            ]
+          },
+          "controls_upper": {
+            "orthogonal": 0.0099700203,
+            "marked": 0.0265911354
+          },
+          "1": {
+            "low": [
+              0.9354452484,
+              0.9683575499
+            ],
+            "max_upper": 0.9837558661,
+            "pass94": 6025,
+            "reject94": 0,
+            "any_phase": {
+              "min_low": 0.9334753647,
+              "max_upper": 0.984067665,
+              "max_overlap": 0.9717821858,
+              "max_principal_directions_squared": 1.0
+            }
+          },
+          "13": {
+            "low": [
+              0.0,
+              0.7583641512
+            ],
+            "max_upper": 0.7780856819,
+            "pass94": 0,
+            "reject94": 6526,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.7805072652,
+              "max_overlap": 0.7511967448,
+              "max_principal_directions_squared": 0.8325647313
+            }
+          },
+          "150": {
+            "low": [
+              0.0,
+              0.3222799338
+            ],
+            "max_upper": 0.3415852255,
+            "pass94": 0,
+            "reject94": 6526,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.3435002056,
+              "max_overlap": 0.3303803369,
+              "max_principal_directions_squared": 0.3668160961
+            }
+          },
+          "151": {
+            "low": [
+              0.0,
+              0.32313087
+            ],
+            "max_upper": 0.3424663409,
+            "pass94": 0,
+            "reject94": 6526,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.3442897058,
+              "max_overlap": 0.3311098942,
+              "max_principal_directions_squared": 0.3677142359
+            }
+          },
+          "1024": {
+            "low": [
+              0.0,
+              0.1649275305
+            ],
+            "max_upper": 0.1850272199,
+            "pass94": 0,
+            "reject94": 6526,
+            "any_phase": {
+              "min_low": 0.0,
+              "max_upper": 0.1870078739,
+              "max_overlap": 0.179222095,
+              "max_principal_directions_squared": 0.2008472134
+            }
+          }
+        }
+      }
+    ]
+  },
+  "spectrum": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "design_sha256": "0de2745def2fa1d281dc3e3d56bcca8631aba69ae903b5ec9118f91a2dc24f4b",
+    "coefficients": [
+      "138518448052222486918756814062500000000",
+      "0",
+      "-67598639069986992879043427550234375000000",
+      "0",
+      "15788437325963163262984159258111546875000000",
+      "0",
+      "-2348973681929302273677298168196072674218750000",
+      "0",
+      "249960368559234942351859727263693490886093750000",
+      "0",
+      "-20250585079702881152327313833431472031374625000000",
+      "0",
+      "1298117176589953270160860897408546739927619632812500",
+      "0",
+      "-67553434604257926647550485335195359229532713577812500",
+      "0",
+      "2905338472417163986633723275644006340805044845149312500",
+      "0",
+      "-104587177302219814895506381680395514686438526124865737500",
+      "0",
+      "3179926695747389671974820048606377084185024448335592847500",
+      "0",
+      "-82173748105896821450536940042904942892243750548477782347500",
+      "0",
+      "1812087624084631956962714447575528881271988943602892942106725",
+      "0",
+      "-34172895291023675310587741044521750491825173010966182250415150",
+      "0",
+      "551334772117706747983600357992979109633788499520150093167337285",
+      "0",
+      "-7600194598951908895916695258793552027552952536399763757250974184",
+      "0",
+      "89247927816108831783842576774080096904377216421597947440608084740",
+      "0",
+      "-888359171606498998176149524025185304039338339674735008477874812208",
+      "0",
+      "7441622717329362596910935072564404155689135026814367924692606270144",
+      "0",
+      "-51937857785199865633702871791266222099734619840884096645662523243008",
+      "0",
+      "297900033689564359068099036828162880662623795417584754089895544997888",
+      "0",
+      "-1377808848483417379100453852918029055639259333196283037920711459876864",
+      "0",
+      "5002392840925847341122669808805331680987242219445239276687813237784576",
+      "0",
+      "-13700830052525923124960022743688584039467441526004075420070374632062976",
+      "0",
+      "26557042750498855810539447809032269770370174535381420669463456821280768",
+      "0",
+      "-32397976304805039540615675658723877721815080354241367389211939093610496",
+      "0",
+      "18659920769582888905668992387107079720781457331702986089363466742661120"
+    ],
+    "primes": [
+      293,
+      331
+    ],
+    "degrees": [
+      [
+        2,
+        25,
+        25
+      ],
+      [
+        52
+      ]
+    ],
+    "examples": [
+      {
+        "quanta": 1,
+        "initial": [
+          23
+        ],
+        "final": [
+          21
+        ],
+        "mismatch_floor_1e20": "52724735803696299",
+        "mismatch_ceil_1e20": "52724735803696300",
+        "all_pairs_abs_lower_1e20": "52724735803696298"
+      },
+      {
+        "quanta": 2,
+        "initial": [
+          7,
+          21
+        ],
+        "final": [
+          8,
+          18
+        ],
+        "mismatch_floor_1e20": "1253839183745213",
+        "mismatch_ceil_1e20": "1253839183745214",
+        "all_pairs_abs_lower_1e20": "1253839183745211"
+      },
+      {
+        "quanta": 3,
+        "initial": [
+          8,
+          9,
+          9
+        ],
+        "final": [
+          1,
+          24,
+          25
+        ],
+        "mismatch_floor_1e20": "-20474009038609",
+        "mismatch_ceil_1e20": "-20474009038608",
+        "all_pairs_abs_lower_1e20": "20474009038606"
+      }
+    ]
+  },
+  "match": {
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "parent_sha256": "54f96a045ca88f0db97955606f5ffe5488833a8545fd21d7d8547ec8016d1edb",
+    "quiet": 36,
+    "strict": [
+      [
+        -3,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "pairs": {
+      "13_neutral": [
+        {
+          "left": [
+            11,
+            8
+          ],
+          "right": [
+            20,
+            23
+          ],
+          "work18": 2,
+          "both": [
+            38,
+            41
+          ],
+          "left_only": 10,
+          "right_only": 10
+        },
+        {
+          "left": [
+            11,
+            8
+          ],
+          "right": [
+            39,
+            38
+          ],
+          "work18": 2,
+          "both": [
+            12,
+            39
+          ],
+          "left_only": 10,
+          "right_only": 10
+        },
+        {
+          "left": [
+            20,
+            23
+          ],
+          "right": [
+            39,
+            38
+          ],
+          "work18": 2,
+          "both": [
+            31,
+            40
+          ],
+          "left_only": 10,
+          "right_only": 10
+        }
+      ],
+      "14_neutral": [
+        {
+          "left": [
+            11,
+            8
+          ],
+          "right": [
+            38,
+            39
+          ],
+          "work18": 0,
+          "both": [
+            48,
+            129,
+            405,
+            414
+          ],
+          "left_only": 80,
+          "right_only": 26
+        },
+        {
+          "left": [
+            11,
+            8
+          ],
+          "right": [
+            38,
+            77
+          ],
+          "work18": 0,
+          "both": [
+            730,
+            739
+          ],
+          "left_only": 82,
+          "right_only": 16
+        }
+      ],
+      "13_positive": [
+        {
+          "left": [
+            20,
+            23
+          ],
+          "right": [
+            39,
+            38
+          ],
+          "work18": 2,
+          "both": [],
+          "left_only": 6,
+          "right_only": 6
+        }
+      ],
+      "14_positive": [
+        {
+          "left": [
+            11,
+            8
+          ],
+          "right": [
+            38,
+            39
+          ],
+          "work18": 0,
+          "both": [],
+          "left_only": 42,
+          "right_only": 24
+        },
+        {
+          "left": [
+            11,
+            8
+          ],
+          "right": [
+            38,
+            77
+          ],
+          "work18": 0,
+          "both": [],
+          "left_only": 42,
+          "right_only": 9
+        }
+      ]
+    },
+    "records": [
+      {
+        "index": 48,
+        "routes": [
+          [
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              36,
+              39
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              38,
+              39
+            ]
+          ]
+        ],
+        "changes": [
+          {
+            "work18": 1,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ]
+            ]
+          },
+          {
+            "work18": -1,
+            "sites": [
+              36,
+              37,
+              38,
+              39,
+              77
+            ],
+            "start": [
+              4,
+              0,
+              5,
+              3,
+              2
+            ],
+            "end": [
+              3,
+              2,
+              4,
+              5,
+              0
+            ],
+            "shifts": [
+              [
+                36,
+                39,
+                1
+              ],
+              [
+                37,
+                39,
+                1
+              ],
+              [
+                38,
+                39,
+                2
+              ],
+              [
+                38,
+                77,
+                1
+              ]
+            ]
+          },
+          {
+            "work18": 0,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11,
+              36,
+              37,
+              38,
+              39,
+              77
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5,
+              4,
+              0,
+              5,
+              3,
+              2
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1,
+              3,
+              2,
+              4,
+              5,
+              0
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ],
+              [
+                36,
+                39,
+                1
+              ],
+              [
+                37,
+                39,
+                1
+              ],
+              [
+                38,
+                39,
+                2
+              ],
+              [
+                38,
+                77,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "index": 129,
+        "routes": [
+          [
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              36,
+              39
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              38,
+              39
+            ]
+          ]
+        ],
+        "changes": [
+          {
+            "work18": 1,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ]
+            ]
+          },
+          {
+            "work18": -1,
+            "sites": [
+              36,
+              37,
+              38,
+              39,
+              77
+            ],
+            "start": [
+              4,
+              0,
+              5,
+              3,
+              2
+            ],
+            "end": [
+              3,
+              2,
+              4,
+              5,
+              0
+            ],
+            "shifts": [
+              [
+                36,
+                39,
+                1
+              ],
+              [
+                37,
+                39,
+                1
+              ],
+              [
+                38,
+                39,
+                2
+              ],
+              [
+                38,
+                77,
+                1
+              ]
+            ]
+          },
+          {
+            "work18": 0,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11,
+              36,
+              37,
+              38,
+              39,
+              77
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5,
+              4,
+              0,
+              5,
+              3,
+              2
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1,
+              3,
+              2,
+              4,
+              5,
+              0
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ],
+              [
+                36,
+                39,
+                1
+              ],
+              [
+                37,
+                39,
+                1
+              ],
+              [
+                38,
+                39,
+                2
+              ],
+              [
+                38,
+                77,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "index": 405,
+        "routes": [
+          [
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              36,
+              39
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              38,
+              39
+            ]
+          ]
+        ],
+        "changes": [
+          {
+            "work18": 1,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ]
+            ]
+          },
+          {
+            "work18": -1,
+            "sites": [
+              36,
+              37,
+              38,
+              39,
+              77
+            ],
+            "start": [
+              0,
+              0,
+              5,
+              3,
+              2
+            ],
+            "end": [
+              3,
+              2,
+              0,
+              5,
+              0
+            ],
+            "shifts": [
+              [
+                36,
+                39,
+                1
+              ],
+              [
+                37,
+                39,
+                1
+              ],
+              [
+                38,
+                39,
+                2
+              ],
+              [
+                38,
+                77,
+                1
+              ]
+            ]
+          },
+          {
+            "work18": 0,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11,
+              36,
+              37,
+              38,
+              39,
+              77
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5,
+              0,
+              0,
+              5,
+              3,
+              2
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1,
+              3,
+              2,
+              0,
+              5,
+              0
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ],
+              [
+                36,
+                39,
+                1
+              ],
+              [
+                37,
+                39,
+                1
+              ],
+              [
+                38,
+                39,
+                2
+              ],
+              [
+                38,
+                77,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "index": 414,
+        "routes": [
+          [
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              36,
+              39
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              38,
+              39
+            ]
+          ]
+        ],
+        "changes": [
+          {
+            "work18": 1,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ]
+            ]
+          },
+          {
+            "work18": -1,
+            "sites": [
+              36,
+              37,
+              38,
+              39,
+              77
+            ],
+            "start": [
+              0,
+              0,
+              5,
+              3,
+              2
+            ],
+            "end": [
+              3,
+              2,
+              0,
+              5,
+              0
+            ],
+            "shifts": [
+              [
+                36,
+                39,
+                1
+              ],
+              [
+                37,
+                39,
+                1
+              ],
+              [
+                38,
+                39,
+                2
+              ],
+              [
+                38,
+                77,
+                1
+              ]
+            ]
+          },
+          {
+            "work18": 0,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11,
+              36,
+              37,
+              38,
+              39,
+              77
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5,
+              0,
+              0,
+              5,
+              3,
+              2
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1,
+              3,
+              2,
+              0,
+              5,
+              0
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ],
+              [
+                36,
+                39,
+                1
+              ],
+              [
+                37,
+                39,
+                1
+              ],
+              [
+                38,
+                39,
+                2
+              ],
+              [
+                38,
+                77,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "index": 730,
+        "routes": [
+          [
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              38,
+              77
+            ],
+            [
+              57,
+              77
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              77,
+              79
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              57,
+              77
+            ]
+          ]
+        ],
+        "changes": [
+          {
+            "work18": 1,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ]
+            ]
+          },
+          {
+            "work18": -1,
+            "sites": [
+              38,
+              39,
+              57,
+              77,
+              79
+            ],
+            "start": [
+              5,
+              2,
+              0,
+              3,
+              0
+            ],
+            "end": [
+              0,
+              0,
+              3,
+              5,
+              2
+            ],
+            "shifts": [
+              [
+                38,
+                39,
+                1
+              ],
+              [
+                38,
+                77,
+                2
+              ],
+              [
+                57,
+                77,
+                1
+              ],
+              [
+                77,
+                79,
+                -1
+              ]
+            ]
+          },
+          {
+            "work18": 0,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11,
+              38,
+              39,
+              57,
+              77,
+              79
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5,
+              5,
+              2,
+              0,
+              3,
+              0
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1,
+              0,
+              0,
+              3,
+              5,
+              2
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ],
+              [
+                38,
+                39,
+                1
+              ],
+              [
+                38,
+                77,
+                2
+              ],
+              [
+                57,
+                77,
+                1
+              ],
+              [
+                77,
+                79,
+                -1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "index": 739,
+        "routes": [
+          [
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              38,
+              77
+            ],
+            [
+              57,
+              77
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              77,
+              79
+            ],
+            [
+              38,
+              77
+            ],
+            [
+              38,
+              39
+            ],
+            [
+              57,
+              77
+            ]
+          ]
+        ],
+        "changes": [
+          {
+            "work18": 1,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ]
+            ]
+          },
+          {
+            "work18": -1,
+            "sites": [
+              38,
+              39,
+              57,
+              77,
+              79
+            ],
+            "start": [
+              5,
+              2,
+              0,
+              3,
+              0
+            ],
+            "end": [
+              0,
+              0,
+              3,
+              5,
+              2
+            ],
+            "shifts": [
+              [
+                38,
+                39,
+                1
+              ],
+              [
+                38,
+                77,
+                2
+              ],
+              [
+                57,
+                77,
+                1
+              ],
+              [
+                77,
+                79,
+                -1
+              ]
+            ]
+          },
+          {
+            "work18": 0,
+            "sites": [
+              4,
+              8,
+              9,
+              10,
+              11,
+              38,
+              39,
+              57,
+              77,
+              79
+            ],
+            "start": [
+              0,
+              0,
+              2,
+              1,
+              5,
+              5,
+              2,
+              0,
+              3,
+              0
+            ],
+            "end": [
+              2,
+              5,
+              0,
+              0,
+              1,
+              0,
+              0,
+              3,
+              5,
+              2
+            ],
+            "shifts": [
+              [
+                4,
+                8,
+                1
+              ],
+              [
+                8,
+                11,
+                -2
+              ],
+              [
+                9,
+                11,
+                -1
+              ],
+              [
+                10,
+                11,
+                -1
+              ],
+              [
+                38,
+                39,
+                1
+              ],
+              [
+                38,
+                77,
+                2
+              ],
+              [
+                57,
+                77,
+                1
+              ],
+              [
+                77,
+                79,
+                -1
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "weights": [
+      {
+        "duty": 1,
+        "eligible_floor_1e12": 18505937203
+      },
+      {
+        "duty": 2,
+        "eligible_floor_1e12": 18515140790
+      }
+    ],
+    "appointments": [
+      {
+        "n": 0,
+        "take": [
+          1.0,
+          0.5
+        ],
+        "give": [
+          1.0,
+          0.5
+        ],
+        "joint": [
+          1.0,
+          0.5
+        ],
+        "idle": [
+          1.0,
+          0.5
+        ],
+        "marked": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "n": 1,
+        "take": [
+          0.999978566683,
+          0.495370436523
+        ],
+        "give": [
+          0.999978566683,
+          0.504629563477
+        ],
+        "joint": [
+          1.0,
+          0.5
+        ],
+        "idle": [
+          1.0,
+          0.5
+        ],
+        "marked": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "n": 13,
+        "take": [
+          0.996382114953,
+          0.439960047014
+        ],
+        "give": [
+          0.996382114953,
+          0.560039952986
+        ],
+        "joint": [
+          1.0,
+          0.5
+        ],
+        "idle": [
+          1.0,
+          0.5
+        ],
+        "marked": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "n": 150,
+        "take": [
+          0.590452933679,
+          0.008249792284
+        ],
+        "give": [
+          0.590452933679,
+          0.991750207716
+        ],
+        "joint": [
+          1.0,
+          0.5
+        ],
+        "idle": [
+          1.0,
+          0.5
+        ],
+        "marked": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "n": 151,
+        "take": [
+          0.585895878663,
+          0.007433356764
+        ],
+        "give": [
+          0.585895878663,
+          0.992566643236
+        ],
+        "joint": [
+          1.0,
+          0.5
+        ],
+        "idle": [
+          1.0,
+          0.5
+        ],
+        "marked": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "n": 1024,
+        "take": [
+          0.000803606962,
+          0.528336569613
+        ],
+        "give": [
+          0.000803606962,
+          0.471663430387
+        ],
+        "joint": [
+          1.0,
+          0.5
+        ],
+        "idle": [
+          1.0,
+          0.5
+        ],
+        "marked": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  "supply": {
+    "release": "20261203-electric-seams-v1",
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "launch_sha256": "1c67c57f39b674a50b31d582c60963d7085cdfa6ceb5604110f71f4a735fc6a8",
+    "detector_sha256": "d9142d231c11025d18f67fbccae56faa36d5f93d9dc3362653c8d45775d9eb10",
+    "previous_sha256": "58d7323b2cca04816366b9334ea43c7ac126035b3cf00a46c13517770e9d4b16",
+    "spectrum_sha256": "fdccdd5c7cd85260b46de5d4e0f0151a1ebc5a41ac394c2d6b65f280fd899a6c",
+    "start": [
+      6,
+      20,
+      7,
+      10,
+      11,
+      36,
+      37,
+      39,
+      78,
+      9
+    ],
+    "end": [
+      6,
+      7,
+      20,
+      10,
+      11,
+      36,
+      37,
+      39,
+      79,
+      9
+    ],
+    "gradient_denominator": "494876742554923642116",
+    "external_gap": "109/250",
+    "largest_absolute_gradient_change": "3842806871295292231/9164384121387474854",
+    "unchanged_ladder": [
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        33,
+        60
+      ],
+      [
+        34,
+        61
+      ],
+      [
+        42,
+        69
+      ],
+      [
+        43,
+        70
+      ],
+      [
+        51,
+        78
+      ],
+      [
+        52,
+        79
+      ],
+      [
+        60,
+        33
+      ],
+      [
+        61,
+        34
+      ],
+      [
+        69,
+        42
+      ],
+      [
+        70,
+        43
+      ],
+      [
+        78,
+        51
+      ],
+      [
+        79,
+        52
+      ]
+    ],
+    "directed_score_terms": 90,
+    "score_ceiling": 5,
+    "earlier_rate_bounds": [
+      {
+        "split_probability": "23997401726477816731/531787078577304922392",
+        "excited_probability_upper": "20794326371866164380203807910277903891/11998700863238908365500000000000000000000000",
+        "small_supply_upper_millionths": 6975078,
+        "ladder_upper_millionths": 5021078
+      },
+      {
+        "split_probability": "1/100",
+        "excited_probability_upper": "2815396535733464281/360000000000000000000000",
+        "small_supply_upper_millionths": 6998807,
+        "ladder_upper_millionths": 5044807
+      }
+    ],
+    "any_single_gap": {
+      "absolute_price_differences_including_zero": 6391,
+      "extra_vertex_histogram": {
+        "0": 1288,
+        "1": 5103
+      },
+      "maximum_assignments": 19,
+      "score_ceiling": "5049/1000"
+    },
+    "necessary_to_exceed_seven": {
+      "distinct_gaps": 37,
+      "distinct_levels": 10,
+      "equally_spaced_levels": 38
+    },
+    "changed_gap": {
+      "input": 8,
+      "output": 8,
+      "supply_decrease": "1599511052928854938/13746576182081212281",
+      "new_partners": [
+        6,
+        7
+      ],
+      "ideal_graph_quotient": "1145/227"
+    }
+  },
+  "mass": {
+    "release": "20261203-electric-seams-v1",
+    "level1_manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "source13_sha256": "1c67c57f39b674a50b31d582c60963d7085cdfa6ceb5604110f71f4a735fc6a8",
+    "source14_index": "dd98ef3fee08a642666aa16e93f2113458f986dc3bd88e3c99f010314e80107a",
+    "exterior": {
+      "pairs": 11,
+      "different_drops": [
+        [
+          -4,
+          3,
+          4
+        ],
+        [
+          -4,
+          4,
+          3
+        ],
+        [
+          -3,
+          3,
+          3
+        ],
+        [
+          0,
+          -1,
+          4
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          4,
+          -1
+        ]
+      ]
+    },
+    "bank": {
+      "max_three_contrast": "-209569141685472910/13746576182081212281",
+      "pair_queries": 2049300
+    },
+    "ports": [
+      17,
+      65
+    ],
+    "pilot_shift_x1e9": 121306043,
+    "records_x1e9": [
+      {
+        "preparation": "13",
+        "neutral": 580543194,
+        "positive_with_return": [
+          1249588963,
+          1341376959
+        ],
+        "positive_minimum": [
+          1052636291,
+          1187451427
+        ],
+        "single_card_gaps": [
+          [
+            -374670286,
+            -963421251
+          ],
+          [
+            -420134575,
+            -1101532954
+          ]
+        ],
+        "mean_gaps": [
+          -669045769,
+          -760833764
+        ],
+        "positive_port_shift": 91787996,
+        "assigned_neutral_minus_positive": [
+          -569045769,
+          230954231
+        ]
+      },
+      {
+        "preparation": "14 duty 2/2",
+        "neutral": 611420175,
+        "positive_with_return": [
+          1302917676,
+          1283987294
+        ],
+        "positive_minimum": [
+          1025410507,
+          1112883531
+        ],
+        "single_card_gaps": [
+          [
+            -363280052,
+            -1019714949
+          ],
+          [
+            -298025964,
+            -1047108274
+          ]
+        ],
+        "mean_gaps": [
+          -691497501,
+          -672567119
+        ],
+        "positive_port_shift": -18930382,
+        "assigned_neutral_minus_positive": [
+          -591497501,
+          208502499
+        ]
+      },
+      {
+        "preparation": "14 duty 1/2",
+        "neutral": 615187818,
+        "positive_with_return": [
+          1296879231,
+          1291824162
+        ],
+        "positive_minimum": [
+          1025410507,
+          1112883531
+        ],
+        "single_card_gaps": [
+          [
+            -365418485,
+            -997964342
+          ],
+          [
+            -314039709,
+            -1039232978
+          ]
+        ],
+        "mean_gaps": [
+          -681691413,
+          -676636343
+        ],
+        "positive_port_shift": -5055070,
+        "assigned_neutral_minus_positive": [
+          -581691413,
+          218308587
+        ]
+      }
+    ],
+    "placements": {
+      "ports": [
+        0,
+        17,
+        65
+      ],
+      "paths": 5009,
+      "profile_preserving": 1549,
+      "largest_at_0": [
+        3,
+        1,
+        25,
+        27,
+        24,
+        2,
+        5,
+        7,
+        4,
+        8
+      ],
+      "surveys": [
+        {
+          "duty_x2": 2,
+          "positive_per_port": [
+            1,
+            0,
+            0
+          ],
+          "max_gap_x1e16": [
+            181573911322944,
+            -374836888870723,
+            -482410370452328
+          ]
+        },
+        {
+          "duty_x2": 1,
+          "positive_per_port": [
+            0,
+            0,
+            0
+          ],
+          "max_gap_x1e16": [
+            -124732854804619,
+            -640346914583744,
+            -749544321742425
+          ]
+        }
+      ]
+    }
+  },
+  "response": {
+    "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+    "release": "20261203-electric-seams-v1",
+    "archive_sha256": "7d8e08e1537ba838aebe0c90dc107acd0b1048e784758bcff4c1a42f4b3c0a1e",
+    "release_records_sha256": "82b5a7fa61678a1aeb1699ff5e298abc8513364dae501f0fdc5f0262a960dfb7",
+    "contacts": [
+      [
+        1,
+        3
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        25,
+        66
+      ]
+    ],
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "phase_per_write": 0.08333333333419432,
+    "sharp_matrix_error": 7.358238462984446e-10,
+    "static": [
+      [
+        0.06952005989326407,
+        0.0041056197380691445,
+        0.0024359947478219232
+      ],
+      [
+        0.0041056197380691445,
+        0.061536721121300285,
+        -0.003425865918471009
+      ],
+      [
+        0.0024359947478219232,
+        -0.003425865918471009,
+        0.060290140181912026
+      ]
+    ],
+    "first_optical": 0.36600659279729963,
+    "low_band": [
+      0.05,
+      0.08
+    ],
+    "filter_waits": 233,
+    "l1": 0.06029221914266369,
+    "eps_per_probability": 1e-08,
+    "registered": {
+      "filtered": [
+        [
+          2.73077582999496e-15,
+          -2.488521576399823e-15,
+          -1.1381237175862542e-15
+        ],
+        [
+          1.0896281799353211e-15,
+          -2.6678946466685343e-15,
+          3.0495823335174287e-15
+        ],
+        [
+          -7.016676678699742e-15,
+          -2.210962316838448e-15,
+          8.053699950117456e-15
+        ]
+      ],
+      "minimum_visibility": 0.9415067253897034,
+      "max_step": 0.1025669459047478,
+      "max_conditional_residual": 3.90087961932295e-12,
+      "reciprocity_error": 2.2524204723595176e-12,
+      "band_diagonal_upper": [
+        1.66743166661285e-08,
+        1.667429319364817e-08,
+        1.667433980927685e-08
+      ],
+      "pair_total_variation_upper": [
+        1.6674304929884206e-08,
+        1.667432823769866e-08,
+        1.667431650144622e-08
+      ],
+      "relative_to_static": [
+        4.061336897636327e-06,
+        6.8449770889726035e-06,
+        4.867183041678437e-06
+      ]
+    },
+    "planted": {
+      "gap": 0.060290140181912026,
+      "weight": 2.4359947478219232e-05,
+      "one": {
+        "direction": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "filtered_difference": [
+          [
+            1.875288818903339e-05,
+            1.875288818900187e-05,
+            1.8752888189003708e-05
+          ],
+          [
+            1.875288818900315e-05,
+            1.8752888188983054e-05,
+            1.8752888189003806e-05
+          ],
+          [
+            1.8752888189005395e-05,
+            1.875288818900333e-05,
+            1.8752888189024447e-05
+          ]
+        ],
+        "peak_blank_change": 0.06030636616363094,
+        "max_pair_matrix_change": 0.02530392478110599
+      },
+      "opposite": {
+        "direction": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ],
+        "filtered_difference": [
+          [
+            3.750577637799357e-05,
+            -1.8827111052140945e-18,
+            2.6901718597683965e-19
+          ],
+          [
+            -1.5088751037564139e-18,
+            3.750577637797339e-05,
+            1.9242160349277927e-19
+          ],
+          [
+            -6.7679917719088724e-21,
+            -5.929230668645426e-21,
+            0.0
+          ]
+        ],
+        "peak_blank_change": 0.02465690152201444,
+        "max_pair_matrix_change": 7.105427357601002e-15
+      }
+    },
+    "shots_per_receiver_per_wait": 8192,
+    "joint_confidence_cost": 0.06463416321636596,
+    "joint": [
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "wait": 383,
+        "phase": 3.138220351354704,
+        "stabilizers": [
+          0.9793010781276947,
+          0.9563424680937362,
+          0.9535481999756805
+        ],
+        "local_visibility": [
+          0.0009902303072594325,
+          0.00043183699726578114,
+          0.15313570129775794
+        ],
+        "fidelity_lower": 0.9445958730985557,
+        "biseparable_upper": 0.5802978293557339,
+        "cut_limits": [
+          0.5005055801123629,
+          0.5002257752882917,
+          0.5802978293557339
+        ],
+        "shuffled_score": -0.48770293745004945,
+        "copied_third_score": 0.4678217731107155
+      },
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "wait": 459,
+        "phase": -3.156715011205111,
+        "stabilizers": [
+          0.9782359793051799,
+          0.9658133120460433,
+          0.9649769714007465
+        ],
+        "local_visibility": [
+          0.13130483823975217,
+          0.0022741951636020214,
+          0.0031447797943631416
+        ],
+        "fidelity_lower": 0.9545131313759849,
+        "biseparable_upper": 0.567113069352634,
+        "cut_limits": [
+          0.567113069352634,
+          0.5011773471851242,
+          0.5016294584707736
+        ],
+        "shuffled_score": -0.4911799274795301,
+        "copied_third_score": 0.47202464567561164
+      },
+      {
+        "pair": [
+          0,
+          2
+        ],
+        "wait": 645,
+        "phase": 3.1464181244482314,
+        "stabilizers": [
+          0.96912456564525,
+          0.9480923199350454,
+          0.9495014269181234
+        ],
+        "local_visibility": [
+          0.0020628511514997998,
+          0.5019731359809434,
+          0.0013748513164282385
+        ],
+        "fidelity_lower": 0.9333591562492094,
+        "biseparable_upper": 0.7647279834719132,
+        "cut_limits": [
+          0.5010642858713648,
+          0.7647279834719132,
+          0.5007239859186714
+        ],
+        "shuffled_score": -0.36711047311836364,
+        "copied_third_score": 0.4586084427901477
+      }
+    ]
   },
   "binary": {
     "design_sha256": "d63ed3f5ede60cd9fdd240c4ee31c64af26ea4d226b7afc65e9fc4ad7fdb3b80",
