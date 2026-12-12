@@ -410,6 +410,18 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="home-timing"></a>
+
+## Can the charge stay near home and send both waves?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+Yes. The charge goes around one loop once in each alternative. The controller combines 512 possible launch times. This produces the second one-quantum pattern without taking the charge to a receiver. A pair of neighbours can detect the running experiment before the last chance to send.
+
+In the simulation, two receiving loops compare how the wave cycles line up. At comparison 13 the phase difference between the two preparations is about +0.49 radians. At 49 it is about −0.50. Changing the timing changes the pattern even when both waves have the same frequency weights. That leaves the polarization test open.
+
+[Receiver comparisons and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/0a44eb1014fc9e21d185ecb912262866fa365a69/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/TIMING.md)
+
 <a id="same-frequencies"></a>
 
 ## Do two waves with the same frequencies carry the same signal?
