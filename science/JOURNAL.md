@@ -1,5 +1,29 @@
 # Collider research journal
 
+## Does a patch on the sphere measure a clock rate?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 3
+
+Five of eighteen patch measurements passed the numerical check on the registered sphere. Each compares a small change in the patch with the response of a flat disk of equal area. Could this ratio measure how fast a stationary clock runs relative to a clock at the centre?
+
+We compared two patch sizes at each of two centres. This cancels a common clock calibration. If the patches measure the area and clock rate of shells inside the proposed horizon, the squared ratio should fall with area share at a normalized slope of one. The two slopes were 0.495 and 0.524.
+
+A separate two-dimensional control followed the predicted curve more closely. Removing probes with flagged pure modes left the ranges of the individual estimates unchanged. The test identifies a dependence on area. It cannot identify the shell clock or extrapolate to Level 202 without a theorem connecting the two readings.
+
+[Proof and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/cce46e770607b7c63b17d446a477591eb60a34a1/model/candidate_laws/reciprocal_seam/openwave/row_28/static_cap/README.md) · [Which area matters?](https://floatingpragma.ai/experiments/reciprocal-seam-row-28.html#static-area) · [Beginner’s guide](https://ldc.floatingpragma.ai/observer-records.html#static-cap) · [Journal](https://ldc.floatingpragma.ai/journal.html#static-cap)
+
+## Can four counts of fresh records predict a fifth?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Synthetic controls
+
+Observers count fresh events in the same region moving with them, over equal intervals on a calibrated clock. Assume a constant production rate per unit of proper volume and time. In a flat model with dust and a constant vacuum term, counts of 2,321, 4,241, 8,273 and 16,433 predict 32,801.
+
+Dust alone also gives rising counts, from 7 through 19, 37 and 61 to 91. A separate test uses two spectral lines drifting in opposite directions to infer the vacuum rate. A changing vacuum term can mimic the pair. A third line distinguishes the simulated histories.
+
+Both tests use synthetic readings. Neither is required for the static derivation of the cosmological constant if the calibrated screen area is established as the area of the same observers’ de Sitter horizon. That identification is open.
+
+[Four counts](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/late_query/WINDOWS.md) · [Spectral drifts](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/late_query/DRIFTS.md) · [Beginner’s guide](https://ldc.floatingpragma.ai/observer-records.html#fresh-windows) · [Journal](https://ldc.floatingpragma.ai/journal.html#fresh-windows)
+
 ## Does the negative charge travel with the moving tip?
 
 12 December 2026 · Reciprocal Seam · OW-14 · Level 202
