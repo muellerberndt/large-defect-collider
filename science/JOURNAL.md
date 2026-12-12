@@ -1,5 +1,45 @@
 # Collider research journal
 
+## Which part of the neutral group’s field costs more?
+
+On two Level 1 layouts the neutral preparation carried 0.219842 and 0.222051 more units of work in electric and magnetic fluctuations than its positive partner. The total work differences were −0.168886 and +0.008588.
+
+On fresh copies, the owners of 105 links and 27 faces compare the readings in the same probe class. Subtract one copy from the other before measuring the work. Half the mean of that result measures how much work is in fluctuations. The neutral group has two strongly negative readings that change position within their groups of three. The positive group has only one. Holding all three weak positions fixed makes the difference vanish on the electric cuts.
+
+The same sign appears on disconnected groups. The subtraction removes the positive group’s own steady field along with the probe field. The calculated difference isolates one contribution to the work. A measurement of the total rest energies is open.
+
+[Pair measurements](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/paired_work/README.md) · [Full field calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/paired_work/FULL.md) · [Weighing two groups](https://floatingpragma.ai/experiments/reciprocal-seam-row-14.html#paired-work) · [Journal](https://ldc.floatingpragma.ai/journal.html#two-copies)
+
+## Where is the charge when the detector sees all nine sites?
+
+After two local repairs the closest groups together held +e/3 and the outer group held −e/3 on neutral trials. In a control that exchanged two weak partners the inner mean fell to −e/6.
+
+Nine observers weighted each reading by the square of its distance from each of the nine markers. Counting each group at its centre gave a negative sum on 537 of 537 layouts on the 80-observer sphere. Counting the separate sites gave a negative sum on just 18. On 14 surveyed layouts at Level 202 the sum changed from negative to positive every time.
+
+The comparison counts enrolled links. Identifying a physical neutron requires a calibrated distance measurement and an independent particle identification.
+
+[Charge and distance tests](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/partner_profile/README.md) · [Nine sites](https://floatingpragma.ai/experiments/reciprocal-seam-row-14.html#nine-sites) · [Journal](https://ldc.floatingpragma.ai/journal.html#nine-charge-sites)
+
+## Can two tags seem to interact when their rings are separate?
+
+A detector resolving two spatial patterns inferred an exchange strength of 1.532. With all nine patterns it inferred 1. Both values came from the same position readings on a ten-owner Level 202 ring.
+
+The neighbours used one travelling colour to calibrate their exchanges. They compared two colours with independent walkers stopped when they meet. A coarse reading counts repeat encounters together. One contact strength predicted every separation probability at seven settings.
+
+Separate rings receiving identical instructions reproduced every position history. An interference test distinguished ordinary random instructions. A shared quantum controller with a matched source and detectors reproduced even that test. The comparison leaves the intrinsic force strength and its physical scale open.
+
+[Scattering test](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/colour_scattering/README.md) · [Shared instructions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/colour_scattering/SHARED.md) · [Four references](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/scattering_check/README.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#shared-colour-drive)
+
+## Can one local tick distinguish two vacuum references?
+
+Three pairs on the 80-observer sphere retained more interference than a thermal reference would allow for any positive inverse temperature up to 21 records.
+
+Four optical pulses calibrated the prediction. After one record, owners 1 and 3 had a computed interference loss between 0.004931941 and 0.004932002 on the logarithmic scale. The thermal minimum was 0.004932335. The intervals include an absolute probability error of one part in a hundred million.
+
+The calculation uses the supplied ground reference. It excludes a direct thermal reading of this clock through this detector. The physical horizon and clock at Level 202 are open. Separately, the acoustic survey constrains a product of the vacuum rate and a length. A pair of spectral drifts could test two fixed rates without that ruler.
+
+[Pulse and detector records](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/vacuum_balance/README.md) · [Ruler bounds](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/acoustic_scale/README.md) · [Try the two spectra](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#two-spectra) · [Journal](https://ldc.floatingpragma.ai/journal.html#one-tick-echo)
+
 ## Can three groups stay together after the apparatus stops?
 
 On the 80-observer sphere a neutral preparation gave mean field work 0.580543. Every disconnected placement with the same pair charge readings costs at least 0.596655. For a positive preparation the corresponding numbers are 0.593016 and 0.600238. The bounds allow the outside probe to move and all fields to relax.

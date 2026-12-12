@@ -896,7 +896,7 @@ function row14(kernel,{camera}){
       rows:[['Centre cut, colour at the centre',fixed(outer.enclosed([DONOR])/3,6)+' e'],['Centre cut, −e single at the centre',fixed(inner.enclosed([DONOR])/3,6)+' e']]},
     profileStage(kernel),
     {title:'What the ordering needs',activeOffsets:TRIO,
-      description:'The tagged neutral candidate has a reproducible signed profile in surveyed port ranges. Identified physical nucleons, the rest-energy ordering and a physical length calibration remain open.',
+      description:'A separate nine-site study in the journal found that resolving each charge can reverse the signed moment. Neutral copies have larger field fluctuations on both release layouts. Their total field work changes order. The rest energies and physical ranges are open.',
       rows:[['Mass ordering','Unmeasured'],['Charge profile of an identified neutron','Unmeasured']]},
   ];
 }
@@ -1176,7 +1176,7 @@ function row23(kernel,{camera}){
       rows:[4,6,8,10].map(r=>['Cut of radius '+r,fixed(screened.enclosed(ball(chart,r))/3,6)+' e'])},
     collarStage(),
     {title:'What a running coupling needs',activeOffsets:[DONOR],
-      description:'The strength of one interaction read with calibrated probes at two scales. A cut reading of charge is scale-independent and is no such probe.',
+      description:'Cuts here measure charge. In a separate ring comparison, resolving more spatial patterns reduced the inferred exchange strength. Two rings under a shared drive reproduce the same readings. The physical coupling is open.',
       rows:[['Calibrated probes at two scales','Open']]},
   ];
 }
@@ -1338,7 +1338,7 @@ function row28(kernel,{camera}){
     baoAcceleration(),
     baoClockScale(),
     {title:'Apply the conditional Level 202 area theorem',activeOffsets:[0],
-      description:'Level 202 has 20 · 4^202 owners. If the full screen at the declared cell area of '+cellArea+' Planck areas is the horizon of the same late observers on the 3+1-dimensional de Sitter branch, the de Sitter relation Λ = 12π/A gives the value below. That identification is the open premise.',
+      description:'Level 202 has 20 · 4^202 owners. If the full screen at the declared cell area of '+cellArea+' Planck areas is the horizon of the same late observers on the 3+1-dimensional de Sitter branch, the de Sitter relation Λ = 12π/A gives the value below. That identification is the open premise. In a separate small-sphere comparison three pairs exclude a thermal interpretation of their detector at inverse temperatures up to 21 records.',
       rows:[['Owners at Level 202',sci(cells,2)],['Λ on the horizon identification',sci(lambda,2)+' m⁻²'],['Horizon identification','Open'],['Held test on the vacuum branch','Compare a separately surveyed round area with the clock ratio at that shell. A resolved mismatch falsifies this attachment.']]},
   ];
 }
