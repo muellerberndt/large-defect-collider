@@ -463,6 +463,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="whole-group"></a>
+
+## What moves when every marker is released?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+The observers weigh four markers by sharing a small push so all four gain the same speed. They then release every member of the neutral group.
+
+Increasing the distant exchange rate changes the centre’s motion inward on all 28 simulated releases. At 64 pitches an identical second source multiplies the change by about 2.06. A different receiver preparation reverses the response at the same inertia.
+
+Two centred sources with the same work and inertia also give different responses. An electrical reading predicts a ratio of 121/81 at large separation. At 64 pitches the simulation gives 1.495 and 1.497. This identifies a response to the imposed exchanges. A common attraction between masses remains open.
+
+In a separate test two local clock hands agree on all 1,232 intervals after electrical calibration. A proposed boundary identification gives the wrong sign for all twelve optical measurements with a distant reference clock. The comparison depends on which volume the observers hold fixed.
+
+[Weigh and release](https://github.com/FloatingPragma/observer-patch-holography/blob/452e40372ad2cd1527e7977bc31c7d23f72cd398/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/groups/NOTE.md) · [Matched sources](https://github.com/FloatingPragma/observer-patch-holography/blob/452e40372ad2cd1527e7977bc31c7d23f72cd398/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/groups/MATCHED.md) · [Recoil and light](https://github.com/FloatingPragma/observer-patch-holography/blob/452e40372ad2cd1527e7977bc31c7d23f72cd398/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/optical_recoil/NOTE.md) · [Both hands](https://github.com/FloatingPragma/observer-patch-holography/blob/452e40372ad2cd1527e7977bc31c7d23f72cd398/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/return_area/hands/NOTE.md) · [Clock ratio](https://github.com/FloatingPragma/observer-patch-holography/blob/452e40372ad2cd1527e7977bc31c7d23f72cd398/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/return_area/lapse/NOTE.md)
+
 <a id="two-local-works"></a>
 
 ## Can two neighbours predict the light returns across a sphere?
