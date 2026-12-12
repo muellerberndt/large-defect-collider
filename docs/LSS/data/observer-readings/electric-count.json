@@ -1,0 +1,512 @@
+{
+  "schema": "oph.electric-count.v1",
+  "revision": "9c5ee53f09551b5fa3a8e4ded6e51b1c8e49b1ec",
+  "inputs": {
+    "model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/electric_count/readings.json": "5664ef21fbea3d835b7459a2a2992412e13b7b06f6a381f63c0aee3fa1d45f0e",
+    "model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/electric_count/result.json": "e9c11f05032fa4b9f81970db6f6906a932b7a5c78c5e70959a0578666d0e8134",
+    "model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/electric_count/price-check.json": "edcd17a6f5ba479d8e818dd3140c023cc0a1820114293f6fde09cc231377c048",
+    "model/candidate_laws/reciprocal_seam/openwave/row_23/price_spectrum/records.json": "2793829c75ecd0820c890a5cfc40a6f33b79c1c81065deef7eb9cc6fa4aecff0"
+  },
+  "source": "https://github.com/FloatingPragma/observer-patch-holography/tree/9c5ee53f09551b5fa3a8e4ded6e51b1c8e49b1ec/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/electric_count",
+  "release": "20261203-electric-seams-v1",
+  "seed": 2026120113,
+  "manifest_sha256": "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
+  "level": 1,
+  "archived": false,
+  "field": "all 26 radiative modes",
+  "material_motion": null,
+  "intrinsic_onset": null,
+  "launches": [
+    [
+      1,
+      3
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      25,
+      66
+    ]
+  ],
+  "array": {
+    "listeners": [
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        6,
+        20
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        18,
+        28
+      ],
+      [
+        21,
+        23
+      ],
+      [
+        22,
+        61
+      ],
+      [
+        24,
+        62
+      ],
+      [
+        26,
+        65
+      ],
+      [
+        29,
+        31
+      ],
+      [
+        30,
+        69
+      ],
+      [
+        32,
+        70
+      ],
+      [
+        33,
+        74
+      ],
+      [
+        34,
+        35
+      ],
+      [
+        37,
+        39
+      ],
+      [
+        40,
+        44
+      ],
+      [
+        41,
+        58
+      ],
+      [
+        42,
+        43
+      ],
+      [
+        48,
+        52
+      ],
+      [
+        49,
+        51
+      ],
+      [
+        53,
+        55
+      ],
+      [
+        54,
+        72
+      ],
+      [
+        57,
+        77
+      ],
+      [
+        68,
+        71
+      ],
+      [
+        73,
+        75
+      ],
+      [
+        78,
+        79
+      ]
+    ],
+    "distance": [
+      3,
+      2,
+      2,
+      2,
+      1,
+      4,
+      6,
+      2,
+      2,
+      2,
+      3,
+      4,
+      2,
+      3,
+      2,
+      5,
+      6,
+      5,
+      6,
+      4,
+      5,
+      4,
+      4,
+      5,
+      3,
+      3
+    ],
+    "ranks": [
+      26,
+      26,
+      25,
+      22,
+      18,
+      12,
+      7,
+      1
+    ]
+  },
+  "prices": {
+    "source": "2793829c75ecd0820c890a5cfc40a6f33b79c1c81065deef7eb9cc6fa4aecff0",
+    "appointments": 171,
+    "last": 1103,
+    "rows": [
+      {
+        "thirds": 1,
+        "errors": [
+          2.8e-13,
+          1.82e-12,
+          1.95e-12
+        ],
+        "late": [
+          0.0633,
+          0.0633,
+          0.06676
+        ]
+      },
+      {
+        "thirds": -3,
+        "errors": [
+          1.7e-13,
+          8.3e-13,
+          7.7e-13
+        ],
+        "late": [
+          0.0633,
+          0.0633,
+          0.06676
+        ]
+      }
+    ]
+  },
+  "receiver": [
+    52,
+    56
+  ],
+  "bridge": [
+    12,
+    16
+  ],
+  "blank_unit": 100000000000,
+  "blank": {
+    "registered": [
+      99826489335,
+      54161845810
+    ],
+    "changed": [
+      99922859350,
+      52776349100
+    ]
+  },
+  "result": {
+    "phase": [
+      0.36600659,
+      1.00874891
+    ],
+    "singular": 0.00602006,
+    "amplification": [
+      4109,
+      49601,
+      62655
+    ],
+    "product_error": 1e-09,
+    "scale_error": 1e-07,
+    "evaluation_error": 1e-05,
+    "banks": {
+      "registered": {
+        "positive": [
+          0.0185126,
+          0.0189049
+        ],
+        "scale": 0.0185185185,
+        "records": [
+          {
+            "without_bridge": 0.700719,
+            "input": "corrected",
+            "start": 0,
+            "packet": "forward",
+            "N": 1.0070956,
+            "S": 1.0032895,
+            "T": 1.9930738,
+            "errors": [
+              7.6e-05,
+              1.14e-05,
+              1.42e-05
+            ],
+            "lower": 0.972346,
+            "upper": 0.996544
+          },
+          {
+            "without_bridge": 0.700678,
+            "input": "corrected",
+            "start": 150,
+            "packet": "forward",
+            "N": 1.0070956,
+            "S": 1.0032895,
+            "T": 1.9930738,
+            "errors": [
+              7.6e-05,
+              1.21e-05,
+              1.5e-05
+            ],
+            "lower": 0.972343,
+            "upper": 0.996545
+          },
+          {
+            "input": "corrected",
+            "start": 150,
+            "packet": "fixed",
+            "N": 1.0070956,
+            "S": 0.0415238,
+            "T": 0.0412995,
+            "errors": [
+              7.6e-05,
+              6.2e-06,
+              3.7e-06
+            ],
+            "lower": 0,
+            "upper": 0.020652
+          },
+          {
+            "input": "corrected",
+            "start": 150,
+            "packet": "reverse",
+            "N": 1.0070956,
+            "S": 0.0974181,
+            "T": 0.0740091,
+            "errors": [
+              7.6e-05,
+              7.1e-06,
+              4.5e-06
+            ],
+            "lower": 0,
+            "upper": 0.037007
+          },
+          {
+            "without_bridge": 0.700682,
+            "input": "corrected",
+            "start": 1024,
+            "packet": "forward",
+            "N": 1.0070956,
+            "S": 1.0032895,
+            "T": 1.9930738,
+            "errors": [
+              7.6e-05,
+              1.2e-05,
+              1.49e-05
+            ],
+            "lower": 0.972343,
+            "upper": 0.996545
+          },
+          {
+            "input": "corrected",
+            "start": 1024,
+            "packet": "fixed",
+            "N": 1.0070956,
+            "S": 0.1532891,
+            "T": 0.2248591,
+            "errors": [
+              7.6e-05,
+              6.8e-06,
+              4.7e-06
+            ],
+            "lower": 0,
+            "upper": 0.112432
+          },
+          {
+            "input": "corrected",
+            "start": 1024,
+            "packet": "reverse",
+            "N": 1.0070956,
+            "S": 0.1294612,
+            "T": 0.0333794,
+            "errors": [
+              7.6e-05,
+              7.3e-06,
+              4.3e-06
+            ],
+            "lower": 0,
+            "upper": 0.016692
+          },
+          {
+            "input": "marked",
+            "start": 150,
+            "packet": "forward",
+            "N": 0.0149315,
+            "S": 0.0111254,
+            "T": 0.0108547,
+            "errors": [
+              7.07e-05,
+              6.7e-06,
+              4.3e-06
+            ],
+            "lower": 0,
+            "upper": 0.00543
+          },
+          {
+            "input": "raw",
+            "start": 150,
+            "packet": "forward",
+            "N": 0.8212656,
+            "S": 0.8174595,
+            "T": 1.6213314,
+            "errors": [
+              7.5e-05,
+              1.11e-05,
+              1.3e-05
+            ],
+            "lower": 0.786355,
+            "upper": 0.810673
+          }
+        ]
+      },
+      "changed": {
+        "positive": [
+          0.012343,
+          0.0125331
+        ],
+        "scale": 0.012345679,
+        "records": [
+          {
+            "without_bridge": 0.782749,
+            "input": "corrected",
+            "start": 0,
+            "packet": "forward",
+            "N": 1.0047258,
+            "S": 1.0021884,
+            "T": 1.9947149,
+            "errors": [
+              0.0001138,
+              1.66e-05,
+              2.08e-05
+            ],
+            "lower": 0.980139,
+            "upper": 0.997368
+          },
+          {
+            "without_bridge": 0.782722,
+            "input": "corrected",
+            "start": 150,
+            "packet": "forward",
+            "N": 1.0047258,
+            "S": 1.0021884,
+            "T": 1.9947149,
+            "errors": [
+              0.0001138,
+              1.71e-05,
+              2.13e-05
+            ],
+            "lower": 0.980137,
+            "upper": 0.997369
+          },
+          {
+            "input": "corrected",
+            "start": 150,
+            "packet": "fixed",
+            "N": 1.0047258,
+            "S": 0.0412942,
+            "T": 0.0412014,
+            "errors": [
+              0.0001138,
+              8.9e-06,
+              5e-06
+            ],
+            "lower": 0,
+            "upper": 0.020604
+          },
+          {
+            "input": "corrected",
+            "start": 150,
+            "packet": "reverse",
+            "N": 1.0047258,
+            "S": 0.0971787,
+            "T": 0.0737346,
+            "errors": [
+              0.0001138,
+              9.7e-06,
+              5.6e-06
+            ],
+            "lower": 0,
+            "upper": 0.036871
+          },
+          {
+            "without_bridge": 0.782724,
+            "input": "corrected",
+            "start": 1024,
+            "packet": "forward",
+            "N": 1.0047258,
+            "S": 1.0021884,
+            "T": 1.9947149,
+            "errors": [
+              0.0001138,
+              1.71e-05,
+              2.12e-05
+            ],
+            "lower": 0.980137,
+            "upper": 0.997368
+          },
+          {
+            "input": "corrected",
+            "start": 1024,
+            "packet": "fixed",
+            "N": 1.0047258,
+            "S": 0.1531226,
+            "T": 0.2249817,
+            "errors": [
+              0.0001138,
+              9.8e-06,
+              6.4e-06
+            ],
+            "lower": 0,
+            "upper": 0.112494
+          },
+          {
+            "input": "corrected",
+            "start": 1024,
+            "packet": "reverse",
+            "N": 1.0047258,
+            "S": 0.1292262,
+            "T": 0.0331416,
+            "errors": [
+              0.0001138,
+              1e-05,
+              5.3e-06
+            ],
+            "lower": 0,
+            "upper": 0.016574
+          }
+        ]
+      }
+    }
+  }
+}

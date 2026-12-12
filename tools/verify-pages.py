@@ -186,7 +186,22 @@ with sync_playwright() as p:
             for value in ['0.07337%', '0.0136545', '0.94048', '1,353', '19.24%', '0.9452', '161.05', '0.48824']:
                 assert value in page.locator('#reading-body').inner_text()
             assert page.locator('#reading-body a[download][href$="remote-readings.json"]').count() == 1
+            page.get_by_text('How many quanta travelled?', exact=True).click()
+            for value in ['97.2343%', '70.0678%', '2.0652%', '3.7007%', '0.5430%', '81.0673%', '0.01234568']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            assert page.locator('#reading-body a[download][href$="electric-count.json"]').count() == 1
             choose_reading('groups')
+            page.get_by_text('What if the controller keeps a work record?', exact=True).click()
+            assert '7.000006150' in page.locator('#split-result').inner_text()
+            page.select_option('#split-record', 'sigma_at_most_02158_upper')
+            assert '6.999995663' in page.locator('#split-result').inner_text()
+            page.select_option('#split-record', 'route_record_upper')
+            assert '0.000000000' in page.locator('#split-result').inner_text()
+            page.get_by_text('Which part of a moving group costs more to run?', exact=True).click()
+            assert '-0.311344' in page.locator('#ring-result').inner_text()
+            page.select_option('#ring-duty', '1')
+            assert '0.083506' in page.locator('#ring-result').inner_text()
+            assert page.locator('#reading-body a[download][href$="group-controls.json"]').count() == 2
             assert '786,225' in page.locator('#reading-body').text_content()
             assert '46 / 81' in page.locator('#reading-body').text_content()
             assert '37/36' in page.locator('#reading-body').text_content()

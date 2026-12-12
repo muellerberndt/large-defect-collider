@@ -1,5 +1,63 @@
 # Collider research journal
 
+<a id="electric-count"></a>
+
+## Can electric listeners count one travelling quantum?
+
+12 December 2026 · Reciprocal Seam · OW-04 and OW-23
+
+Yes, if the source checks pass and the receivers compare the same experiment at four consecutive waits.
+
+On simulated Level 1 copies, three pairs open and undo a charge transfer. Only 0.07337% of prepared triples pass both checks. All charges are home. Twenty-six pairs of listeners compare signed electric products with a reference held at the source.
+
+Among successful launches, the match with exactly one travelling quantum and no other radiation exceeds 97.23%. Without a separate phase comparison it still exceeds 70.06%. At 150 records the original shape scores below 2.07% and the reversed one below 3.71%. Keeping the launch position on file brings the travelling match below 0.55%.
+
+The receivers need calibrated pulses, matched clocks and a trusted reference. The count uses simulated averages. A second source producing identical radiation would pass. The same pulse calibration also predicts two exchange prices at 52–56 on 171 appointments.
+
+[Observer comparisons](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Count and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/9c5ee53f09551b5fa3a8e4ded6e51b1c8e49b1ec/model/candidate_laws/reciprocal_seam/openwave/row_04/charge_release/electric_count/README.md) · [Remote prices](#price-spectrum)
+
+<a id="work-record"></a>
+
+## Can a group keep its shared signal when the controller records the work?
+
+12 December 2026 · Reciprocal Seam · OW-13
+
+It depends on how finely the controller distinguishes the different routes.
+
+On the complete Level 1 sphere, observers compare nine occupied sites after a split. Independent fragments can score at most seven. For either prepared charge, so can any split if interfering routes all change the field work by the same amount. The limit holds for any number of booked exchanges and waits.
+
+One positive split passes seven on selected copies if a supplied two-level register balances the mean work on each route. Keeping a more precise record can remove the advantage. The split occurs on 4.5126% of successful preparations. With the other trials included its contribution is below 0.317. Free breakup remains open.
+
+[Observer comparisons](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/9c5ee53f09551b5fa3a8e4ded6e51b1c8e49b1ec/model/candidate_laws/reciprocal_seam/openwave/row_13/work_record/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-quarks.html#work-record)
+
+<a id="integer-balance"></a>
+
+## Can the moving group exchange a member and still reach the far end?
+
+12 December 2026 · Reciprocal Seam · OW-14
+
+Yes. The detector also tells which part of the apparatus costs more to run.
+
+On a monitored ring at Level 202, radius 7,904, the observers take turns changing the circulation in steps of one third of a charge unit. On these simulated copies the group can exchange a weak member with a companion either before travel or afterwards. At full electric exposure the far detector accepts over 96% of early exchanges and 89% of late ones.
+
+Switch on the ring alone and the neutral group costs 0.188656 more per exposure. Include its connection to the companion and it costs 0.311344 less. Both readings can stay fixed while the assigned free mass order changes. To settle the masses the observers still need an independent reference.
+
+[Observer comparisons](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/9c5ee53f09551b5fa3a8e4ded6e51b1c8e49b1ec/model/candidate_laws/reciprocal_seam/openwave/row_14/integer_balance/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-quarks.html#integer-balance)
+
+<a id="price-spectrum"></a>
+
+## Can a late reading look like a weaker interaction?
+
+12 December 2026 · Reciprocal Seam · OW-23
+
+An error of one record can imitate a change in strength across all 26 frequencies.
+
+On simulated Level 1 copies, observers 52 and 56 compare the cost of one exchange after three pairs open. Measurements at 53 waits with the first source predict the replies at 14 other waits for all three sources and two probe charges. With matched timing, every frequency gives unit relative strength within the calculation tolerance.
+
+Read one record early or late with equal probability and the apparent strength falls from 0.934 to 0.533 across the band. All the sources and both probes still agree. These comparisons distinguish a timing effect and leave an intrinsic change of coupling open.
+
+[Observer comparisons](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/9c5ee53f09551b5fa3a8e4ded6e51b1c8e49b1ec/model/candidate_laws/reciprocal_seam/openwave/row_23/price_spectrum/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#price-spectrum)
+
 <a id="charge-release"></a>
 
 ## Can distant observers detect a signal after the charges return?

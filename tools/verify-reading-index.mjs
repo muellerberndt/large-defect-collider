@@ -1037,3 +1037,222 @@ function verifyCoverage(m, release, q) {
   }
   console.log('Verified the 52–56 witness budget, three delivered routes, six companion comparisons and five timing controls.');
 }
+
+// A different Level 1 preparation keeps the material location readable.
+function verifyPriceSpectrum(r) {
+  assert.equal(r.schema, 'oph.observer-census.price-spectrum.v1');
+  assert.equal(r.archived, false);
+  assert.equal(r.level, 1);
+  assert.equal(r.release, '20261203-electric-seams-v1');
+  assert.equal(r.seed, 2026120113);
+  assert.equal(r.manifest_sha256, 'af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3');
+  assert.equal(r.source_path, 'model/candidate_laws/reciprocal_seam/openwave/row_23/price_spectrum');
+  assert.deepEqual(r.contacts, [[1,3],[10,11],[25,66]]);
+  assert.deepEqual(r.receiver, [52,56]);
+  assert.equal(r.location.length, 4);
+  for (const [coin,collar,shift,left,right,rest,swapped] of r.location) {
+    assert.ok([0,1].includes(coin) && collar === 2 && [0,3].includes(shift));
+    assert.equal(rest, left);
+    assert.equal(swapped, right);
+    assert.notEqual(rest, swapped);
+  }
+  assert.equal(r.unit, 1e12);
+  assert.deepEqual(r.probes.map((p) => p.q), [1,-3]);
+  assert.equal(r.hold.length, 14);
+  assert.equal(r.hold.at(-1), 1103);
+  assert.equal(r.exact_coverage.appointment_rank, 53);
+  assert.deepEqual(r.exact_coverage.cyclic, [26,26,26,26]);
+  assert.equal(r.settings, 171);
+  assert.ok(r.constant_max_gain_error < 2.9e-9 && r.max_normalized_error_first_price_to_held < 1.3e-11);
+  assert.equal(r.lines.length, 26);
+  let previous = 0;
+  for (const [phi,residue,gain,phase,error,blur,ideal] of r.lines) {
+    assert.ok(phi > previous && phi < Math.PI && residue > .00009869);
+    previous = phi;
+    assert.ok(Math.hypot(gain-1,phase) <= error + 2e-11 && error < 2.9e-9);
+    close(Math.cos(phi),ideal);
+    assert.ok(Math.abs(blur-ideal) < 2.8e-9);
+  }
+  assert.ok(r.lines[8][5]**2 > .5 && r.lines[9][5]**2 < .5);
+  for (const {q,last} of r.probes) {
+    assert.equal(last.length, 8);
+    for (const [e,w] of last) assert.ok(Math.abs(18*w - 2*q*e - q*q*r.unit) <= 12);
+  }
+  for (let source = 0; source < 3; source++) {
+    const crossed = r.probes.map(({q,last}) => {
+      const mean = (column) => sum(last.map((v,i) => v[column]*(2*r.bits[i][source]-1))) / (4*r.unit);
+      close(mean(0)/3, 3*mean(1)/q);
+      return [mean(0)/3, 3*mean(2)/q];
+    });
+    close(crossed[0][0],crossed[1][0]);
+    close(crossed[0][1],crossed[1][1]);
+  }
+}
+{
+  const prices = json('price-spectrum');
+  verifyPriceSpectrum(prices);
+  for (const alter of [
+    r => { r.lines[0][5] = 1; },
+    r => { r.location[0][5] = r.location[0][6]; },
+    r => { r.probes[0].last[0][1] += 1000; },
+    r => { r.probes[1].last[7][2] += 1000; },
+  ]) {
+    const changed = structuredClone(prices);
+    alter(changed);
+    assert.throws(() => verifyPriceSpectrum(changed), assert.AssertionError);
+  }
+  console.log('Verified 26 timed price comparisons and the final probe readings at 52–56.');
+}
+
+function checkGroupControls(extra) {
+  const selected = json('selected-split'), work = extra.work, ring = extra.ring;
+  const w = work.record, r = ring.record, prices = w.selected_positive;
+  assert.equal(extra.schema, 'oph.observer-census.group-controls.v1');
+  assert.equal(extra.archived, false);
+  assert.equal(extra.release, selected.release);
+  assert.equal(work.free_binding, null);
+  assert.equal(ring.rest_mass_order, null);
+  assert.equal(w.level1_manifest_sha256, selected.level1_manifest_sha256);
+  assert.equal(r.enrollment.manifest_sha256, large);
+  assert.equal(prices.detector_sha256, selected.receipt_sha256);
+  assert.equal(prices.split_given_herald, selected.given_herald);
+  assert.equal(prices.split_including_herald, selected.including_herald);
+  assert.equal(BigInt(w.denominator) % BigInt(w.modulus), 0n);
+  assert.equal(BigInt(w.modulus).toString(2).length, 55);
+  for (const [s, count] of [[w.neutral,84],[w.positive,3]]) {
+    assert.equal(s.split_groups, count);
+    assert.equal(sum(s.maximum_support_histogram.map(([,n])=>n)), count);
+    assert.equal(Math.max(...s.maximum_support_histogram.map(([v])=>5+3*v/81)), s.score_at_most);
+    assert.equal(s.score_at_most, 7);
+  }
+  const gains = new Map(prices.gain_after_first_and_second_by_output);
+  const [base,gap] = work.register_levels, blank = work.blank_mean;
+  const ratio = (s) => { const [n,d] = s.split('/').map(Number); return n/d; };
+  const norm = sum(selected.weights.map(([,v])=>v*v));
+  assert.equal(base,0);
+  assert.equal(gap,.436);
+  assert.equal(gains.size,selected.weights.length);
+  assert.equal(work.ceiling_sigma,.2158);
+  let upper = 0, lower = 0, bins = 0, pairs = 0;
+  const levelAngle = (gain) => Math.asin(Math.sqrt((blank+gain)/gap));
+  const final = (i) => gains.get(i)[1].map((x)=>x/prices.price_scale);
+  for (const [i,v] of selected.weights) {
+    for (const bounds of gains.get(i)) {
+      assert.ok(bounds[0] <= bounds[1]);
+      assert.ok(bounds[0] >= -prices.price_scale/1e6);
+      assert.ok(blank+bounds[1]/prices.price_scale <= gap);
+    }
+    const [a,b] = final(i);
+    for (const [j,y] of selected.weights) {
+      // Four ternary coordinates, exactly one changed by a detector swap.
+      if ([1,3,9,27].filter((d)=>Math.floor(i/d)%3 !== Math.floor(j/d)%3).length !== 1) continue;
+      const [c,d] = final(j), term = v*y/norm;
+      const distance = Math.max(0, a-d, c-b);
+      upper += term / Math.hypot(1, distance/(2*work.ceiling_sigma));
+      lower += term * Math.cos(Math.max(levelAngle(b)-levelAngle(c), levelAngle(d)-levelAngle(a)));
+      if (distance <= .08) bins += term;
+      pairs++;
+    }
+  }
+  const s = prices.score_bounds;
+  lower *= ratio(selected.visibility_lower);
+  assert.equal(pairs,432);
+  assert.ok(upper < 7 && lower > 7);
+  for (const [exact,bound] of [[upper,s.sigma_at_most_02158_upper],
+      [lower,s.two_levels_0_and_0436_lower],[bins,s.orthogonal_at_gap_above_008_upper]]) {
+    assert.ok(Math.abs(exact-bound/prices.score_scale) < 1.1e-9);
+  }
+  assert.equal(ring.travel_hand_actions,2**33);
+  for (const [index,values] of r.integer_currents.entries()) {
+    const mean = sum(values.map((x,j)=>r.durations[j]*x))/8;
+    close(mean,-1.5*index);
+    close(sum(values.map((x,j)=>r.durations[j]*(x-mean)**2))/8,1/4);
+  }
+  assert.deepEqual(r.readings.map((row)=>row.duty_twice),[2,1]);
+  for (const row of r.readings) {
+    const price = row.ring_x1e12[0]/1e12, leg = row.duty_twice/4;
+    close(price-leg,row.whole_x1e12[0]/1e12);
+    close(price-.25,row.ring_minus_quarter_x1e12[0]/1e12);
+    assert.ok(price > 0 && price < Math.min(.25,leg));
+    for (const [i,j] of [[1,1],[2,1],[1,0],[0,1]]) {
+      const counter = row.counts['ring'+i+'_leg'+j].counters_at_256;
+      for (const [t,[x,y,z,v]] of counter.entries()) {
+        close(x+y,z+v);
+        assert.ok(Math.abs(Math.atan2(z-v,x-y)-(t+1)*(i*price-j*leg))<.0002);
+      }
+    }
+    const {early_2T:[lo,hi],late_2T:late,at_zero:initial} = row.tagged;
+    assert.ok(initial < 1e-5 && late > .86 && late < lo && lo < hi && hi < 1);
+  }
+}
+{
+  const original = json('group-controls');
+  checkGroupControls(original);
+  for (const corrupt of [
+    x=>{ x.work.record.neutral.maximum_support_histogram.at(-1)[0]++; },
+    x=>{ x.work.record.selected_positive.score_bounds.two_levels_0_and_0436_lower+=5000; },
+    x=>{ x.ring.record.integer_currents[1][0]=0; },
+    x=>{ x.ring.record.readings[1].counts.ring1_leg1.counters_at_256[0].reverse(); },
+  ]) {
+    const bad = structuredClone(original);
+    corrupt(bad);
+    assert.throws(()=>checkGroupControls(bad),assert.AssertionError);
+  }
+  console.log('Checked 432 work comparisons and both monitored ring exposures.');
+}
+
+function checkElectricCount(r) {
+  assert.equal(r.schema,'oph.electric-count.v1');
+  assert.equal(r.manifest_sha256,json('selected-split').level1_manifest_sha256);
+  assert.equal(r.archived,false);
+  assert.equal(r.level,1);
+  assert.equal(r.material_motion,null);
+  assert.equal(r.intrinsic_onset,null);
+  assert.equal(r.array.listeners.length,26);
+  assert.equal(new Set([...r.launches,...r.array.listeners].flat()).size,58);
+  assert.deepEqual(r.array.ranks,[26,26,25,22,18,12,7,1]);
+  assert.equal(r.array.distance.filter(x => x === 1).length,1);
+  assert.deepEqual(r.receiver,[52,56]);
+  assert.equal(r.prices.appointments,171);
+  assert.equal(r.prices.last,1103);
+  assert.deepEqual(r.prices.rows.map(x=>x.thirds),[1,-3]);
+  for (const row of r.prices.rows) {
+    assert.ok(Math.max(...row.errors) < 2.1e-12);
+    assert.ok(Math.min(...row.late) > .06);
+  }
+  for (const [name,bank] of Object.entries(r.result.banks)) {
+    const [x,y] = r.blank[name].map(a=>2*a/r.blank_unit-1);
+    const scale = Math.atan2(y,x)/4.5;
+    assert.ok(Math.abs(bank.scale-scale)<1e-10);
+    assert.ok(bank.positive[0]<scale && scale<bank.positive[1] && bank.positive[1]<scale+4*Math.PI/9);
+    const main = bank.records.filter(z=>z.input==='corrected' && z.packet==='forward');
+    assert.deepEqual(main.map(z=>z.start),[0,150,1024]);
+    for (const row of main) {
+      const [en,es,et] = row.errors;
+      assert.ok(row.without_bridge>.7006 && row.without_bridge<row.lower && row.lower>.9723);
+      assert.ok(row.lower<=2*(row.T-et)-2*(row.S+es)-row.N-en+1e-6);
+      assert.ok(row.upper>=(row.T+et)/2-1e-6 && row.upper<=1);
+    }
+    const other = bank.records.filter(z=>z.input==='corrected' && z.packet!=='forward');
+    assert.equal(other.length,4);
+    assert.ok(other.every(z=>z.upper<.113));
+  }
+  const data=r.result.banks.registered.records;
+  assert.ok(data.find(z=>z.input==='raw').upper<.811);
+  assert.ok(data.find(z=>z.input==='marked').upper<.0055);
+}
+{
+  checkElectricCount(json('electric-count'));
+  for (const damage of [
+    x=>x.archived=true,
+    x=>x.array.listeners[1]=x.array.listeners[0],
+    x=>x.blank.registered.reverse(),
+    x=>x.result.banks.registered.records[0].lower=.99,
+    x=>x.prices.rows[0].late.fill(0),
+  ]) {
+    const r=json('electric-count');
+    damage(r);
+    assert.throws(()=>checkElectricCount(r));
+  }
+  console.log('Verified the electric count, action ambiguity, price transfer and five damaged controls.');
+}
