@@ -2236,6 +2236,32 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="archived-colour-counts"></a>
+
+## When can a receiver tell that a pulse was sent?
+
+13 December 2026 · Reciprocal Seam · Level 202 · OW-28
+
+At the Far end of catalogue event 30004791520251, observer 1597173456 can identify the transfer at count two by comparing two contacts. Listening only on the Far contact delays that answer until count three. The archive gives the first changes at Near and Far. The comparison uses a replay of all 64 allowed openings.
+
+**Did the pulse go through Near?** One change travels from contact 71 through 57 and 52 to contact 1 at Far. Near records the change at 51 on a side branch. Each first change carries one ninth of the size on the preceding link. This checks a field step in the model’s units.
+
+**What does the receiver add?** Use the same direction for reading each contact as in the published record. Multiply both changes at count two by 27. Contact 52 gives one point for the source and another for the background. Contact 1 subtracts the background. Add the readings. One means the source fired and zero means it was quiet.
+
+**Why does the question matter?** Select the largest response on 52 at count two and then the positive response on 1 at count three. Each selects sixteen different openings. All 32 have the same source answer, so the interval detector assigns zero to both losses together on that tag. Asking about an unrelated transfer gives both answers and a positive interval. This comparison alone cannot establish a physical light cone.
+
+**Do the recorded signs actually cover one sky?** On a separate survey, group 300,795 trials by port. Subtract two click rates in each of three detector settings. The three differences give one direction. Join the twelve directions into twenty labelled triangles. Both groups using the shared frame cover the sphere once. No ideal angle went into the count.
+
+**How can we check the count?** Imagine crossing a shared edge. One triangle should end where the next begins. This happens on all thirty edges after the frame correction. Just one triangle contains the chosen test direction. Together these checks give one cover. The raw comparison folds back on fifteen edges. Stretching one axis preserves the cover and changes the areas.
+
+**Does each incoming report advance the same clock?** Observer 0 received 91,149,109 first reports from other owners over 7,904 updates. Give each report a fixed contribution according to which neighbour brought it and the load it described. Every category grows from update 7,000 to update 7,904. Any such nonnegative rule misses a common positive rate by at least 4.93 percent on one of those two updates.
+
+**Could the home contact act as a thermal clock?** In a simulated test a single pulse gives 6, then 4/3, then −1723/405. A single free thermal oscillator matching the first two would give 6 or −118/27 at the third reading. Some of the response spreads to other contacts. A larger system could behave differently.
+
+**What is left for Λ?** The counts fix an angular cover. They allow the whole drawing to change size. To determine Λ, identify the same observers’ physical vacuum horizon area or calibrate proper time and light on the interval they infer. The Level 202 value assumes that area identification. These records alone do not decide between OPH and ΛCDM.
+
+[Two local contacts](https://github.com/FloatingPragma/observer-patch-holography/blob/e7e3210490c886728ef20c5ad3df29bc6d507388/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/vacuum/ray/README.md) · [Pulse data](https://github.com/FloatingPragma/observer-patch-holography/blob/e7e3210490c886728ef20c5ad3df29bc6d507388/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/vacuum/ray/record.json) · [Reproduction](https://github.com/FloatingPragma/observer-patch-holography/blob/e7e3210490c886728ef20c5ad3df29bc6d507388/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/vacuum/ray/read.py) · [Tag checks](https://github.com/FloatingPragma/observer-patch-holography/blob/e7e3210490c886728ef20c5ad3df29bc6d507388/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/vacuum/ray/test_ray.py) · [Sky counts](https://github.com/FloatingPragma/observer-patch-holography/blob/e7e3210490c886728ef20c5ad3df29bc6d507388/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/ports/cover/README.md) · [All faces](https://github.com/FloatingPragma/observer-patch-holography/blob/e7e3210490c886728ef20c5ad3df29bc6d507388/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/ports/cover/record.json) · [Journal growth](https://github.com/FloatingPragma/observer-patch-holography/blob/e7e3210490c886728ef20c5ad3df29bc6d507388/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/vacuum/origins/README.md) · [Home pulse](https://github.com/FloatingPragma/observer-patch-holography/blob/e7e3210490c886728ef20c5ad3df29bc6d507388/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/vacuum/temperature/README.md) · [Clock proof](https://github.com/FloatingPragma/observer-patch-holography/blob/e7e3210490c886728ef20c5ad3df29bc6d507388/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/recovery/vacuum/README.md)
+
 <a id="gateway-pointers"></a>
 
 ## Which part of the sky did a pulse light up?
