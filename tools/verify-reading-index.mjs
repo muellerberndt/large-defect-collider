@@ -1592,7 +1592,7 @@ function verifyChargeAndSeparation(t) {
 function verifyConfinedAndMediated(t) {
   assert.equal(t.schema, 'oph.confined-and-mediated.v1');
   assert.equal(t.archived, false);
-  assert.equal(Object.keys(t.inputs).length, 5);
+  assert.equal(Object.keys(t.inputs).length, 7);
   for (const [key,source] of Object.entries(t.inputs)) {
     assert.ok(t[key] && source.url.includes('/tree/'+t.revision+'/'));
     assert.match(source.sha256,/^[0-9a-f]{64}$/);
@@ -1600,6 +1600,40 @@ function verifyConfinedAndMediated(t) {
   const {birth,exit,rest,mediated,prices}=t;
   assert.equal(birth.manifest_sha256,large);
   assert.equal(birth.register,1189);
+  const {single,traces}=t;
+  assert.equal(single.manifest_sha256,large);
+  assert.equal(single.inputs_sha256,t.inputs.birth.sha256);
+  assert.equal(single.traces_sha256,t.inputs.traces.sha256);
+  let windows=0, zeroBeats=0, activeBeats=0, flat=0;
+  assert.equal(traces.length,26);
+  assert.equal(single.contacts.length,26);
+  for (const [i,r] of single.contacts.entries()) {
+    assert.deepEqual(r.owners,birth.records[i].owners);
+    assert.equal(r.opening,birth.records[i].archived);
+    assert.deepEqual(r.late,traces[i][r.shot0].slice(-3));
+    assert.equal(r.words[r.shot0][0],r.opening);
+    assert.equal(traces[i].length,r.words.length);
+    for (const [k,raw] of traces[i].entries()) {
+      const values=raw.map(t=>{const [x,y]=t.split('/').map(Number); return x/y;});
+      const [w,g,amp]=r.words[k];
+      const [x,y=1]=g.split('/').map(Number);
+      assert.equal(values.length,17);
+      assert.equal(values[0],w);
+      if(amp==='0')flat++; else if (w===0)zeroBeats++; else activeBeats++;
+      for(let n=0;n<15;n++) {
+        const [a,b,c]=values.slice(n,n+3);
+        const centre=(9*a-11*b+9*c)/7;
+        close(centre,x/y);
+        assert.equal(centre>15/14?3:centre< -15/14?-3:0,w);
+        assert.equal(Math.max(Math.abs(a-b),Math.abs(c-b))>1/22,amp!=='0');
+        windows++;
+      }
+    }
+  }
+  assert.deepEqual([windows,zeroBeats,activeBeats,flat],[1230,14,41,27]);
+  assert.equal(windows,single.windows);
+  assert.equal(single.rates.held,12*(activeBeats+zeroBeats));
+  assert.equal(Math.max(...single.meter.map(x=>x.corrected_worst)),0.0050639963);
   const pairs=json('pairs');
   const shared=pairs.filter(p=>p[3] && p[8].some(e=>e[8] && e[7]>1));
   assert.equal(shared.length,26);
@@ -1655,12 +1689,12 @@ function verifyConfinedAndMediated(t) {
 {
   const load=()=>json('confined-and-mediated');
   verifyConfinedAndMediated(load());
-  for(const change of [t=>t.birth.records[0].archived=0,t=>t.birth.records[15].contrasts[133][0][0]+=1e8,
+  for(const change of [t=>t.traces[0][0][16]="1/2",t=>t.single.contacts[0].shot0=0,t=>t.birth.records[0].archived=0,t=>t.birth.records[15].contrasts[133][0][0]+=1e8,
     t=>t.birth.records[0].controls[0].change='0/57',t=>t.exit.neutral.gates.words.six_edge_three++,
     t=>t.rest.comparisons[0].fixed_legs.negative++,t=>t.mediated[1].banks[1].samples[19][0]=1]) {
     const t=load();
     change(t);
     assert.throws(()=>verifyConfinedAndMediated(t));
   }
-  console.log('Verified shared openings, interference, exits, closed paths and controlled mediation. Rejected six corruptions.');
+  console.log('Verified shared openings, interference, exits, closed paths and controlled mediation. Verified 1,230 raw windows and rejected eight corruptions.');
 }

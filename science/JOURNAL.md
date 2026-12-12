@@ -1,5 +1,17 @@
 # Collider research journal
 
+<a id="local-transfer"></a>
+
+## Can two holders recognize the transfer on their own?
+
+12 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 202
+
+Two holders compare three successive electric readings on their shared contact. In all 1,230 simulated windows they recover whether charge crossed at the opening, even without knowing how long they waited. Of the 12 archived zeros, three later oscillate because of nearby transfers.
+
+The first five readings predict 660 later values. The same rhythm occurs with and without a transfer. A supplied quantum detector can identify the charge with worst predicted error below 0.51%. The rhythm alone cannot identify a particle clock.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/9645afddfd1fcf3e4d616583ebd0e9ebd7784cc9/model/candidate_laws/reciprocal_seam/openwave/row_04/confined_birth/single/README.md)
+
 <a id="confined-birth"></a>
 
 ## Can a birth stay on just two faces?

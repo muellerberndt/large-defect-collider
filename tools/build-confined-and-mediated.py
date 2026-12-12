@@ -7,12 +7,14 @@ from math import isclose
 from pathlib import Path
 import subprocess
 
-PIN = "efee6a6a764d23a38c7f0fdb89d85b391b815fc5"
+PIN = "9645afddfd1fcf3e4d616583ebd0e9ebd7784cc9"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/confined-and-mediated.json"
 TESTS = {
+    "single": "row_04/confined_birth/single/result.json",
+    "traces": "row_04/confined_birth/single/traces.json",
     "birth": "row_04/confined_birth/records.json",
     "exit": "row_13/local_exit/receipt.json",
     "rest": "row_14/rest_response/result.json",
@@ -92,6 +94,9 @@ def build(local=False):
         == result["rest"]["manifest_sha256"]
         == "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3"
     )
+    assert result["single"]["traces_sha256"] == result["inputs"]["traces"]["sha256"]
+    assert result["single"]["inputs_sha256"] == result["inputs"]["birth"]["sha256"]
+    assert result["single"]["manifest_sha256"] == result["birth"]["manifest_sha256"]
     check_birth(result["birth"])
     check_prices(result)
     return result

@@ -19,6 +19,12 @@ These are fresh calculations on the stated preparations. The [download](../../do
 
 From this checkout run `python3 -B tools/build-release-comparisons.py --verify` with the adjacent research checkout. The builder replays the counts, prices and controls from the pinned revision. Run `node tools/verify-reading-index.mjs` to check the shipped comparisons alone. Each study supplies its full source replay through the link in its catalogue entry.
 
+## One shared contact
+
+In [Phase memory](https://ldc.floatingpragma.ai/catalogue.html#memory), select **Can a birth stay on just two faces?** Choose a shared opening and any three successive records. The first holder’s raw readings are on the archive orientation. The initial record is from the archive on draw zero, while later values are simulated. For the [reader](https://ldc.floatingpragma.ai/journal.html#local-transfer), write the three readings as a,b,c and take (9a − 11b + 9c)/7. Above 15/14 report +3, below −15/14 report −3, otherwise report zero. Test changes separately. On 1562455092 toward 1562455080 the initial transfer is zero but nearby activity makes the local signal oscillate. The same frequency occurs on 41 transfer patterns and 14 zero alternatives.
+
+In the [download](../../docs/LSS/data/observer-readings/confined-and-mediated.json) read `traces[contact][word]` for 17 exact fractions. The actual opening uses `single.contacts[contact].shot0`. All 82 patterns and 1,230 windows count. The terminal pointer is a separate supplied instrument. Its error bound applies to the stationary charge comparison only. Never interpret successive conditional means as three nondisturbing sharp measurements on one quantum copy.
+
 ## Local persistence and interaction controls
 
 The [four comparisons](../../docs/LSS/data/observer-readings/confined-and-mediated.json) include individual source links, release hashes and checksums. Rebuild with `python3 -B tools/build-confined-and-mediated.py` and verify with `--verify`. Keep the archived sharp records separate from the matched simulations and the fresh interference tests.

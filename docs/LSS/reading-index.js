@@ -1004,7 +1004,7 @@ function confinedLinks(confined, key, anchor) {
   return '<div class="sources note"><a href="' + confined.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
     '">Journal</a> · <a download href="' + file('confined-and-mediated') +
-    '">Download all four comparisons ↓</a></div>';
+    '">Download comparisons and raw traces ↓</a></div>';
 }
 
 function confinedBirth(confined) {
@@ -1019,11 +1019,36 @@ function confinedBirth(confined) {
     '<p>Compare the two possible outcomes of that one opening on matched copies. Three successive readings at another edge always show a change. Its size exceeds 1/11 in thirds on at least one interval. It never reaches an outside seam. Other signals can still cross the same region. All ' +
     b.rim_controls + ' comparison openings on an outer edge change an outside reading immediately.</p>' +
     '<p>On separate coherent copies, try to undo the opening. Nearby charges can rotate the interference signal in different directions. Compare each group of reports before averaging their strengths. Pooling first can hide a strong signal. The archive holds sharp readings only.</p>' +
-    confinedLinks(confined, 'birth', 'confined-birth'));
+    confinedLinks(confined, 'birth', 'confined-birth') +
+    '<h4>Can two holders recognize the transfer on their own?</h4>' +
+    '<p>Use only three successive readings on the selected contact. The simulation starts from the archived draw. Try another interval. A nearby transfer can make a zero oscillate.</p>' +
+    controls(select('single-start','First record', Array.from({length:15},(_,i)=>[i,i+' to '+(i+2)]),14)) +
+    '<div id="single-local" aria-live="polite"></div>' +
+    '<p>Compute (9 × first − 11 × middle + 9 × last) / 7. Above 15/14 read +3, below −15/14 read −3. Otherwise read zero. Use the unrounded numbers. Check for a change greater than 1/22 separately.</p>' +
+    '<p>All 1,230 simulated windows pass. Three archived zeros pick up nearby oscillations. A separate quantum pointer reads the stationary part with worst predicted error below 0.51% at the stated precision. That instrument alone cannot establish oscillation.</p>' +
+    confinedLinks(confined, 'single', 'local-transfer'));
 }
 
 function wireConfinedBirth(confined) {
+  function local() {
+    const i=Number(el('confined-case').value), n=Number(el('single-start').value);
+    const r=confined.single.contacts[i];
+    const values=confined.traces[i][r.shot0].slice(n,n+3).map(fraction=>{
+      const [a,b]=fraction.split('/').map(Number);
+      return a/b;
+    });
+    const [a,b,c]=values;
+    const g=(9*a-11*b+9*c)/7;
+    const result=g>15/14?3:g< -15/14?-3:0;
+    const moving=Math.max(Math.abs(b-a),Math.abs(c-b))>1/22;
+    el('single-local').innerHTML=table(['First','Middle','Last','Stationary part'],
+      [[...values,g].map(x=>x.toFixed(5))]) +
+      '<p>Recovered transfer <strong>' + result + ' thirds</strong>. ' +
+      (moving?'The signal changes.':'The signal stays flat.') + '</p>';
+  }
+  on('single-start',local);
   function show(value) {
+    local();
     const r = confined.birth.records[Number(value)];
     const outside = r.controls.length ?
       table(['Outer opening','Outside witnesses','First change in thirds'],
@@ -1094,7 +1119,7 @@ function separationLinks(t, key, anchor) {
   return '<div class="sources note"><a href="' + t.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
     '">Journal</a> · <a download href="' + file('charge-and-separation') +
-    '">Download all four comparisons ↓</a></div>';
+    '">Download comparisons and raw traces ↓</a></div>';
 }
 
 function movingEnds(t) {

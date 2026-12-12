@@ -218,9 +218,16 @@ with sync_playwright() as p:
                 assert value in page.locator('#reading-body').inner_text(), value
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             assert page.locator('#confined-case option').count() == 26
+            assert '-3 thirds' in page.locator('#single-local').inner_text()
             page.locator('#confined-case').select_option('15')
             for value in ('1562455092','0.0000002393'):
                 assert value in page.locator('#confined-report').inner_text(), value
+            for start in range(15):
+                page.locator('#single-start').select_option(str(start))
+                observed = page.locator('#single-local').inner_text()
+                assert '0 thirds' in observed and 'signal changes' in observed
+            page.locator('#confined-case').select_option('1')
+            assert 'signal stays flat' in page.locator('#single-local').inner_text()
             choose_reading('groups')
             page.get_by_text('Can the work meter also power the split?', exact=True).click()
             for value in ['6.975078', '5.021078']:
