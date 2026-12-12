@@ -6,12 +6,17 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "ddcfe515cd79fd51536c3d1a52c9741489167c9e"
+PIN = "80f52442cf4c8a6ad10ed772e19211ce33dcdbb7"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "localCurrent": "row_04/local_current/result.json",
+    "passiveGroups": "row_13/passive_groups/result.json",
+    "groupInertia": "row_14/group_inertia/result.json",
+    "pairedDelivery": "row_14/group_inertia/paired/result.json",
+    "intrinsicWork": "row_23/intrinsic_work/result.json",
     "materialSignal": "row_04/material_signal/result.json",
     "protectedRoute": "row_13/protected_route/result.json",
     "bareReference": "row_14/bare_reference/result.json",
@@ -479,6 +484,27 @@ def build(local=False):
             assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
     assert result["materialSignal"]["design_sha256"] == sha256(read("row_04/material_signal/DESIGN.md")).hexdigest()
     assert result["materialSignal"]["calibration_sha256"] == result["inputs"]["twoReturns"]["sha256"]
+    for name, earlier in [
+        ("localCurrent", "materialSignal"),
+        ("passiveGroups", "protectedRoute"),
+        ("groupInertia", "bareReference"),
+        ("pairedDelivery", "groupInertia"),
+        ("intrinsicWork", "chargeClock"),
+    ]:
+        for key in ("manifest_sha256", "release", "archive_sha256"):
+            assert result[name][key] == result[earlier][key]
+        assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
+    assert result["pairedDelivery"]["groups_sha256"] == result["inputs"]["passiveGroups"]["sha256"]
+    current = result["localCurrent"]
+    for key, path in [
+        ("design", "local_current/DESIGN.md"),
+        ("native", "material_signal/native.json"),
+        ("front", "local_current/front.json"),
+    ]:
+        assert current[key + "_sha256"] == sha256(read("row_04/" + path)).hexdigest()
+    source = read("row_04/confined_birth/records.json")
+    assert current["compact"]["prior_sha256"] == sha256(source).hexdigest()
+    assert current["compact"]["manifest_sha256"] == json.loads(source)["manifest_sha256"]
     check_crossing(result["crossing"])
     return result
 

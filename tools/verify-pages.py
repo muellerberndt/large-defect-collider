@@ -234,6 +234,9 @@ with sync_playwright() as p:
             page.get_by_text('Can one distant contact count the travelling packet?', exact=True).click()
             for value in ['95.10%', '41.73%', '0–3, 0–4, 1–3']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can one contact count a trapped quantum?', exact=True).click()
+            for value in ['94.366% to 98.692%', '0.218% to 0.291%', '1.806%', 'Simulated Level 202 and Level 1']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can a second material pair recover the signal?', exact=True).click()
             for value in ['97.13%', '4,571', '4,962', 'Can the third pair stay silent?', '106,397', '79.61%']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -250,7 +253,7 @@ with sync_playwright() as p:
             for value in ['20,857', '1.9524', '95.40%']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can the launch be public?', exact=True).click()
-            for value in ['0.96285', '0.007061', '0.0187%']:
+            for value in ['0.96285', '0.007060', '0.0187%']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can a relay replace a pulse when the appointment is public?', exact=True).click()
             for value in ['0.00000008', '0.007371', '1.4776%']:
@@ -332,6 +335,9 @@ with sync_playwright() as p:
             page.get_by_text('Can two contacts at a time verify the joint colour signal?', exact=True).click()
             for value in ['220 ways', '2/3', '144 give', '48 give', '78 pilot', '702 adjustable']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can two nines stay together without a referee?', exact=True).click()
+            for value in ['176.811 millionths', '0.429346 millionths', '1.323427 millionths', 'Simulated Level 1']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can partners trade places without losing a group?', exact=True).click()
             for value in ['4,834 competing matchings', 'more than 0.000229', 'Recording the first decision drops that to 50%']:
                 assert value in page.locator('#reading-body').inner_text(), value
@@ -360,7 +366,7 @@ with sync_playwright() as p:
             for value in ['0.228304', '51.78%', '0.082187', '0.018508']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('How much work does it take to separate three identified groups?', exact=True).click()
-            for value in ['0.008225', '0.369585', '0.037771', '460']:
+            for value in ['0.008224', '0.369585', '0.037771', '460']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can three groups develop a joint signal while left alone?', exact=True).click()
             for value in ['55,474', '3.710', '2.995', '486']:
@@ -383,6 +389,9 @@ with sync_playwright() as p:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can the standard change which group looks heavier?', exact=True).click()
             for value in ['-0.026028', '0.017653', '0.657582']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can moving all nine together measure their inertia?', exact=True).click()
+            for value in ['0.713532', '1.153852', '0.446412', '-0.307894']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('How much work could the receiver be hiding?', exact=True).click()
             for value in ['60.3956%', '0.155', '0.260807', '0.21742410', '0.21056']:
@@ -759,6 +768,9 @@ with sync_playwright() as p:
             assert page.locator('#reading-body a[download][href$="confined-and-mediated.json"]').count() >= 1
             page.get_by_text('Why does the lowest work reading jump?', exact=True).click()
             for value in ['45, 64, 65, 67', '5.58668', '3.70900']:
+                assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Does the charge clock change a visitor’s bill?', exact=True).click()
+            for value in ['0.883588 per record towards 20', '0.335253 towards 79', '0.999102 and 0.993040']:
                 assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can two charge prices predict the half point?', exact=True).click()
             for value in ['1.097763 to 0.355188', '0.520697 and 0.480047', 'Sampling only even waits gives the same bracket.']:

@@ -12,6 +12,54 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 [Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/66fd074065a2b45fe10cec0bc7b3d96ca7cc475c/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions/README.md)
 
+<a id="local-current"></a>
+
+## Can one contact count a trapped quantum?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 202 and Level 1
+
+At 26 Level 202 openings five pulses separate the oscillation from the steady charge. In the simulation the corrected release succeeds on about 0.22% to 0.29% of attempts. Given success, the detector counts exactly one quantum on that line 94.36% to 98.70% of the time.
+
+Recording the address early lowers that conditional chance to at most 2.42%. The detector changes the field. A separate Level 1 test recovers a message with under 2% of the launch work at the receiving faces.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/80f52442cf4c8a6ad10ed772e19211ce33dcdbb7/model/candidate_laws/reciprocal_seam/openwave/row_04/local_current/README.md)
+
+<a id="passive-groups"></a>
+
+## Can two nines stay together without a referee?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Isolate two prepared copies and let both rearrange by disjoint contact exchanges. Exact combined work conservation protects all three signed groups in each nine without a check at holder 13.
+
+Opposite charges can trade places at zero combined cost. A different preparation splits at zero. Overlapping exchanges can evade the protection. Free binding remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/80f52442cf4c8a6ad10ed772e19211ce33dcdbb7/model/candidate_laws/reciprocal_seam/openwave/row_13/passive_groups/README.md)
+
+<a id="group-inertia"></a>
+
+## Can moving all nine together measure their inertia?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Moving one triple gives the same extra 0.025439 for the neutral preparation as three routes moving all nine. One coherent opening at 17–19 reads that difference. A missed circulation reverses its sign without changing the charges.
+
+Even with all 36 internal distances preserved, moving the companion can reverse the order. These booked transfers include field work. The isolated masses remain open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/80f52442cf4c8a6ad10ed772e19211ce33dcdbb7/model/candidate_laws/reciprocal_seam/openwave/row_14/group_inertia/README.md)
+
+<a id="intrinsic-work"></a>
+
+## Does the charge clock change a visitor’s bill?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+After the same opening at 9–37 two visitors see half the steady effect at 0.883588 and 0.335253 per record. Propagation predicts both. At the earlier return’s half point both visitors still see over 99% of that effect.
+
+Under stationary passive linear response, 54 exact mean bills at the opening fix all frequencies visible to that source. The test detects a planted one-percent change. Intrinsic running remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/80f52442cf4c8a6ad10ed772e19211ce33dcdbb7/model/candidate_laws/reciprocal_seam/openwave/row_23/intrinsic_work/README.md)
+
 <a id="material-signal"></a>
 
 ## Can a second material pair recover the signal?
