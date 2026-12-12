@@ -80,6 +80,22 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="electric-direction"></a>
+
+## How can a receiver tell which field arrived?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+Send the charge around its usual loop. At another loop, compare how the passing wave shifts three probes. The reference shifts by +0.44751 radians. The neutral probe stays at zero. Together they predict a shift of −0.44751 radians for the third probe. The receiver finds that shift on the declared electric scale.
+
+On fresh trials the sender lets the two directions interfere. When the sender reports the rarer outcome, the receiver compares two charged paths. In 155,993 of 4,194,304 simulated trials the detector signals a difference and the field returns to its calibrated vacuum. A blank gives zero such coincidences.
+
+Recording the receiver’s path spoils the blank. Over a quarter of those blank trials then give a coincidence. The two paths must be able to interfere for this detector to work.
+
+For the calibrated wave shape, those coincidences imply at least an 88.84% chance of one quantum. Allow arbitrary incoming shapes and the lower bound drops to 0.276%. This test uses a supplied vacuum meter. An oscillator with the same electric coupling can pass it without having both polarizations of light.
+
+[Methods and readings](https://github.com/FloatingPragma/observer-patch-holography/blob/ecbdd21fdf855715cd6f2ade724490b3cfec1cc9/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/DIRECTION.md)
+
 <a id="circuit-quantum"></a>
 
 ## Can two neighbours detect interference between trips around a loop?
