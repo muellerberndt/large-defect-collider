@@ -100,7 +100,7 @@ hashes with `python3 tools/build-evidence-catalogue.py`.
 | [Moving defect](docs/propagation.html) | On either registered patch, step driven `Z₂` travel, hold, sustain, split, fuse or removal and compare a held control. Read station and enclosed parity, route, destination, reference and boundary data. Path flips are instrument commands. |
 | [Ensembles](docs/ensembles.html) | Set the patch, seed and pair count, prepare and advance sweeps. Compare exclusion gas, two-charge plasma and the underlying tracer protocol. Read populations, proposal outcomes, Poisson potential and residual in model units. |
 | [Complete spheres](docs/spheres.html) | Compare the deposited Levels 1–10 settlement and observer-0 histories. Inspect strict births, record arrivals per local version, processed journal seal and agreement between named observers. |
-| [Standard Model mapping](docs/standard-model.html) | Read the candidate table and its cut-specific rank. Follow the [lepton](docs/particles-leptons.html), [quark and baryon](docs/particles-quarks.html) and [boson](docs/particles-bosons.html) pages for filterable studies, named comparison tests, controls and evidence downloads. Coverage scores order follow-up and do not estimate identification probabilities. |
+| [Standard Model mapping](docs/standard-model.html) | Filter 30 particle entries by family, search readings and sort by name or subjective match. Open a row for tied candidates, alternative explanations and evidence. Download [the estimates](docs/data/particle-guesses.json). Rebuild with `node tools/build-particle-table.mjs` and check with `node tools/verify-particle-table.mjs`. [Controls and scoring](science/electric_catalogue/READINGS.md#tentative-matches-by-particle). Follow the [lepton](docs/particles-leptons.html), [quark and baryon](docs/particles-quarks.html) and [boson](docs/particles-bosons.html) pages for filterable studies, named comparison tests, controls and evidence downloads. The separate coverage checklist orders follow-up tests. Neither score estimates a probability. |
 
 ### Player replay selection
 
@@ -200,7 +200,7 @@ Every JSON output names its format in `schema`. A reader refuses a format it doe
 | `ldc.sphere-light.v1` | `science/sphere_light/light.py assemble`: the light readings |
 | `ldc.sphere-vacuum.v1` | `science/sphere_vacuum/run.py assemble`: the readings of cap observers |
 | `ldc.pair-field.v1` | `science/pair_field/run.py`: the readings of strict pairs in the field |
-| `ldc.particle-lead-ranking.v1` | The ranking behind the Standard Model table |
+| `ldc.particle-lead-ranking.v1` | The 13-group experimental checklist in the excitation catalogue |
 | `ldc.data-receipts.v1` | `tools/data-receipts.mjs`: the digest of every shipped data file |
 | `oph.reciprocal-seam.*` | Products of the research release that the collider reads: the electric summary, run manifests, the discovery register and the catalogue |
 
