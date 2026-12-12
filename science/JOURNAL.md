@@ -1,5 +1,35 @@
 # Collider research journal
 
+## How can a neutral arrival raise the charge reading?
+
+Five Level 202 receivers each exchanged a double for one product of a local conversion. Three recorded no change. Two gained three raw units. It was the last two that received the neutral product. A negative double left each receiver.
+
+Each conversion has the same two possible products. Charge conservation makes the change at a double the opposite of the charge on the product left behind. The two different changes therefore fix the pair at zero and −3 relative to a vacancy. Two equal halves would give +1.5 every time. Both ends agreed at all five bookings on the radius-7,904 cut.
+
+On the radius-3,000 cut two remote listeners separately resolved zero and −3 from different conversions. Four recovered transfers predict 6,002 signed readings. At an error of 0.001 per reading, the first 64 field updates suffice to recover each visible transfer within 0.024. The listeners cannot hear two other sources. These checks test the rule that writes the charges. They leave its origin open.
+
+[Occupied receivers](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/experiments/occupied_receivers/README.md) · [Two listeners](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_01/remote_charge/README.md) · [Resolution bound](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/experiments/occupied_receivers/RESOLUTION.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#occupied-receivers)
+
+## Can arrival rates tell us which product is lighter?
+
+On copies of a Level 202 birth, receiver 1569405421 saw the neutral product with probability 1/4 and its charged partner with probability 8/33 at zero initial circulation. A strong electric bias reduced the charged probability to 8/1713. This makes a neutral arrival 53.53 times as likely.
+
+The receiver compared occupancy with two signed readings on separate copies. The inferred exchange strengths were equal at all five field settings. Deliberately slowing the charged product by a factor of 16 gave the corresponding change in the inferred rate. At zero circulation the inferred strengths and biases predicted arrival probabilities of 19/260 and 632/9797 at the next receiver, 1569405413.
+
+The archive records a quiet contact at the first receiver. The flight comparison supplies a guide, a timer and fresh copies on both Level 1 and Level 202 wiring. Opposite rest energy shifts leave the results unchanged. A light product of a decay needs a separate energy or recoil measurement.
+
+[Flight and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_09/sibling_flight/README.md) · [Occupied receivers](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/experiments/occupied_receivers/README.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#sibling-flight)
+
+## What can two fair signs reveal about fractional charge?
+
+On three commissioned circuits, two observers send stocks around a ring and compare each return with a private reference. Each sign is equally likely to be positive or negative. With three forward laps against one reverse lap, the exact probability of agreement is 48.72%. Recording the first stock label during the trip raises it to 50%.
+
+A separate set of equal-lap comparisons establishes equal charge for the three colours on the sharp electric instrument. Only one third of the weak charge difference gives the observed sign law in this family. Two other lap settings give the predicted agreement rates of 51.92% and 49.52%. A vacancy comparison supplies the absolute zero.
+
+The archive supplies the wiring for these calculations. In a separate archived test, 45 of 75 prepared singles entering doubles gave +4. Replacing −3 with +1 explains the pulse. The electric rule supplies the ratio. The experiment assigns no quark flavour.
+
+[Paired sign test](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_12/joint_returns/README.md) · [Occupied receivers](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/experiments/occupied_receivers/README.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#joint-returns)
+
 ## Does a pulse have a rest mass of its own?
 
 On the Level 202 radius-7,904 wiring, the pairs at 1557806101, 1557806128 and 1557806105 recorded one released pulse. The difference of the outer two and an independent single-hop measurement predicted a squared gap of 4/9. Their three-way sum measured it directly, giving 0.679674 radians per local record at zero longitudinal phase. The response of the fourth pair at 1557804600 on a wider opening fixes the exposed-side weight at 1/9 per side. The local squared gap is zero in the tested equation. At appointment three the fourth pair supplied exactly the missing 1/243 of an electric reading unit. A matched control with a local squared gap of 1/9 gives the identical narrow answer and misses the second wide sum by 1/108.
