@@ -84,6 +84,35 @@ with sync_playwright() as p:
         page.wait_for_timeout(2500)
         if not page.title(): problems.append("no title")
         if not page.evaluate("!!document.querySelector('h1')"): problems.append("no heading")
+        if path.name == 'standard-model.html':
+            page.wait_for_selector('#guess-table.enhanced')
+            rows = page.locator('#guess-table tbody:visible')
+            assert rows.count() == 30 and rows.first.get_attribute('id') == 'photon'
+            assert page.locator('#photon .map-reading').evaluate('(el)=>el.getBoundingClientRect().width') > 200
+            for k,n in [('Leptons',12),('Quarks',12),('Bosons',6),('All',30)]:
+                page.locator('#map-filters button').filter(has_text=k).click()
+                assert rows.count()==n
+            page.fill('#map-search','W-')
+            assert rows.count()==1 and rows.first.get_attribute('id')=='w-minus'
+            page.fill('#map-search','79044080098360')
+            assert rows.count()==6
+            page.fill('#map-search','unlisted-test-value')
+            page.locator('#map-empty button').click()
+            page.select_option('#map-sort','name')
+            assert rows.first.get_attribute('id')=='antimuon'
+            page.select_option('#map-sort','best')
+            page.locator('#electron .open-entry').click()
+            assert page.locator('#electron .case').is_visible()
+            page.locator('#electron .ties a[href="#muon"]').click()
+            page.wait_for_selector('#muon .case')
+            assert not page.locator('#electron .case').is_visible()
+            page.locator('#muon .close-entry').click()
+            page.goto(base + path.name + '?run=level202-r3000#neutrinos')
+            page.wait_for_selector('#electron-neutrino .case')
+            assert 'run=level202-r3000' in page.locator('#electron-neutrino .case nav a').first.get_attribute('href')
+            page.set_viewport_size({'width':390,'height':800})
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            assert page.locator('#electron-neutrino .case').is_visible()
         if path.name == "catalogue.html":
             page.wait_for_selector('#reading-body[data-ready="primary"]')
             assert '2,006,862' in page.locator('#reading-body').inner_text()

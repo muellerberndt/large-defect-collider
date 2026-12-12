@@ -52,7 +52,7 @@ const caveats=[
   ['the chain range belongs to its chain length','tools/rulers.mjs --help',/rho belongs to its T and is a range only for chains long against the separation\./],
   ['a bearing of a chart is no bearing in space','ENGINE.md',/a bearing of a chart is no bearing in space/],
   ['a particle name is a lead','README.md',/The points order the next measurements and estimate no probability\./],
-  ['a particle name is a lead','docs/standard-model.html',/The points order the next measurements and estimate no probability\./],
+  ['a particle name is a lead','docs/standard-model.html',/It gives no probability, and even a 5 would still need a species test\./],
   ['the detector draws from seed and trial','README.md',/Two settings with the same click probability return identical records under one seed\./],
   ['the detector draws from seed and trial','tools/observe.mjs --help',/Two settings with the same click probability therefore return identical records under one seed\./],
   ['the detector measures no range','tools/observe.mjs --help',/It measures no range, bearing or elapsed time\./],

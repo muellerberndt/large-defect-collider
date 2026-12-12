@@ -1,5 +1,7 @@
 # Ranking Level 202 particle leads
 
+The [evidence checklist](https://ldc.floatingpragma.ai/catalogue.html#species) uses the five questions below. The [individual particle table](https://ldc.floatingpragma.ai/standard-model.html) gives a separate subjective estimate of resemblance. Its vibe scores can change with the interpretation of earlier experiments. Only the measurements and design rules below can change the checklist.
+
 This round ranks candidates for follow-up on the radius-7,904 electric run. Keep every target on the register, including targets with no scored measurements. A low score identifies an untested or poorly distinguished assignment. An experiment can give a precise result for one apparatus while leaving the particle assignment open.
 
 ## Score the evidence on a named preparation

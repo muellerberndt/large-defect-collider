@@ -1,0 +1,404 @@
+{
+  "schema": "ldc.particle-guesses.v1",
+  "date": "2026-12-12",
+  "release": "20261203-electric-seams-v1",
+  "referenceRun": "level202-r7904",
+  "referenceManifest": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+  "scope": "Each score is a subjective assessment of resemblance. The named preparations differ. A shared signature leaves the individual identities tied. No species has been confirmed.",
+  "scale": [
+    "No persuasive match",
+    "Weak hint",
+    "Plausible family",
+    "Leading analogy",
+    "Distinctive match",
+    "Compelling match"
+  ],
+  "research": "https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/",
+  "groups": {
+    "photon": {
+      "vibe": 3,
+      "candidate": "A travelling electric pulse",
+      "reading": "Receivers still detect the field after the charged source stops.",
+      "scope": "Radius 7,904 · field replay",
+      "evidence": "On a copy of the chart, a charge completes a circuit and stops. Distant contacts distinguish the pulse from a control where the charge stayed parked. This is the clearest match to radiation in the catalogue.",
+      "alternative": "A classical wave explains the same readings. The separate three-face quantum experiment used a different source and detector.",
+      "experiment": "particles-bosons.html#field-pulse",
+      "related": "catalogue.html#flight"
+    },
+    "charged-leptons": {
+      "vibe": 2,
+      "candidate": "The negative member of a pair",
+      "reading": "A source reads −e and a second detector registers delivery in replay.",
+      "scope": "Radius 7,904 · archived source and booked replay",
+      "evidence": "Observer 1553752664 records −e. A matched replay routes the occupied position through 1553752667 to 1553752665. Blocking either exchange removes the arrival. The receiving probe distinguishes occupation.",
+      "alternative": "A charged scalar would pass the same test. The three lines in a separate relay can also change when the neutral part changes, so they cannot label these three particles.",
+      "experiment": "particles-leptons.html#charged-relay",
+      "footprint": 79044661257994,
+      "receipt": "LSS/data/excitations/level202-r7904-weak-two-hop.json"
+    },
+    "charged-antileptons": {
+      "vibe": 1,
+      "candidate": "A positive four-part arrival",
+      "reading": "A receiver reads about +e when all four prepared constituents arrive.",
+      "scope": "Earlier Level 202 chart · prepared guide",
+      "evidence": "Observer 1431127797 sometimes receives three colour components together with the upper weak component from 1431127786. Conditioning on joint arrival gives a positive unit of charge within uncertainty. The simulation supplies the preparation.",
+      "alternative": "The components usually separate. A vacancy in a filled negative guide also looks positive under a different reference. A common vacuum and conjugate reaction remain open.",
+      "experiment": "particles-leptons.html#lepton-structures",
+      "paper": "CONJUGATE_RELEASE.md"
+    },
+    "neutrinos": {
+      "vibe": 1,
+      "candidate": "The neutral member of a pair",
+      "reading": "A second receiver detects occupancy after a zero-charge preparation.",
+      "scope": "Radius 7,904 · archived source and booked replay",
+      "evidence": "Observer 1360032786 reads zero charge. On matched copies the second receiver at 1360032784 distinguishes a delivery through 1360032787 from a blocked route. A sign on a separate weak analyzer cannot assign a flavour to this arrival.",
+      "alternative": "A neutral scalar gives the same result. A tagged weak reaction would need to establish the outgoing charged lepton and its sign. All six channels remain tied.",
+      "experiment": "particles-leptons.html#neutrinos",
+      "footprint": 79044080098360,
+      "receipt": "LSS/data/excitations/level202-r7904-weak-two-hop.json"
+    },
+    "up-type": {
+      "vibe": 2,
+      "candidate": "A +⅔e colour pair",
+      "reading": "Two prepared colours give a shared response under a colour rotation.",
+      "scope": "Earlier Level 202 chart · held colour and weak tests",
+      "evidence": "At 1431127786 the prepared antisymmetric pair has the colour response shared by the down-type candidate. A weak turn connects the two charge readings. This is a plausible internal symmetry match, conditional on the prepared code.",
+      "alternative": "On the separate archived rim two independent +e/3 neighbours already give the same sum. The colour preparation has yet to be identified on that rim after release.",
+      "experiment": "particles-quarks.html#rim-singlet",
+      "paper": "QUARKS.md",
+      "related": "catalogue.html#species/up-type/2/2",
+      "footprint": 79044077650042
+    },
+    "down-type": {
+      "vibe": 2,
+      "candidate": "A −⅓e group of three",
+      "reading": "Adding a lower weak component to the colour pair changes the charge but preserves its colour response.",
+      "scope": "Earlier Level 202 chart · held colour and weak tests",
+      "evidence": "At 1431127786 the prepared pair with a lower weak component reads −e/3. The same weak operation can change that reading to +2e/3. The shared colour response makes this a candidate for the down side of the doublet.",
+      "alternative": "On the archived rim, adding a negative endpoint to two independent neighbours also gives −e/3. A freely travelling object that keeps all three readings together remains open.",
+      "experiment": "particles-quarks.html#unbound-sums",
+      "paper": "WEAK_PARTNERS.md",
+      "related": "catalogue.html#species/down-type/3/-1",
+      "footprint": 79044077650042
+    },
+    "anti-up-type": {
+      "vibe": 2,
+      "candidate": "A −⅔e colour and weak combination",
+      "reading": "One colour with a lower weak component gives the conjugate colour response.",
+      "scope": "Earlier Level 202 chart · held colour and weak tests",
+      "evidence": "A detector on the prepared chart at 1431127786 sees the opposite sign of the colour phase from the two-colour candidate. Its weak partner gives +e/3. Which orientation is called colour is a common convention for all four quark readings.",
+      "alternative": "At the separate archived rim a negative endpoint and one positive third already have the right charge. The prepared conjugate response would need to follow that sum in flight.",
+      "experiment": "particles-quarks.html#anti-up-type",
+      "paper": "QUARKS.md",
+      "related": "catalogue.html#species/anti-up-type/2/-2",
+      "footprint": 79044077650042
+    },
+    "anti-down-type": {
+      "vibe": 2,
+      "candidate": "A single +⅓e colour reading",
+      "reading": "The positive third reaches a neutral receiver in a booked exchange.",
+      "scope": "Radius 7,904 · booked exchange and separate colour test",
+      "evidence": "On the archived rim a receiver reads +e/3 after the exchange and zero with the exchange withheld. A separate prepared one-colour comparison at 1431127786 has the conjugate colour response relative to the two-colour pair.",
+      "alternative": "Any of the three ordinary positive-third colours fits the transferred charge. The same delivered signal still needs a conjugate colour test and a flavour tag.",
+      "experiment": "particles-quarks.html#vacant-receiver-charge",
+      "paper": "QUARKS.md",
+      "receipt": "LSS/data/excitations/level202-r7904-rim-transfer.json",
+      "footprint": 79044077650042
+    },
+    "gluon": {
+      "vibe": 1,
+      "candidate": "A colour change at fixed charge",
+      "reading": "A receiver distinguishes eight colour responses carried with the source tag.",
+      "scope": "Radius 3,000 · prepared exchange",
+      "evidence": "Observer 1597151113 measures the colour response on a route from 1597151106 through observer 0. The effect follows the incoming material tag. The resident tag gives zero on that comparison.",
+      "alternative": "Moving colour-bearing matter accounts for everything observed. To test a field carrier, keep the resident tag, prevent matter exchange and check for a response against a sensitive control.",
+      "experiment": "particles-bosons.html#colour-disturbance",
+      "receipt": "LSS/data/colour-tagged-response.json"
+    },
+    "w-plus": {
+      "vibe": 1,
+      "candidate": "A positive weak transition",
+      "reading": "The receiver gains one charge unit relative to a prepared lower reference.",
+      "scope": "Earlier Level 202 chart · prepared weak transition",
+      "evidence": "A weak turn on a lower-filled guide gives the upper reading at the receiver. The reverse preparation has a matching transfer probability and the opposite charge.",
+      "alternative": "Carrying the changed material across the seam explains the result. The positive and negative endpoints of an ordinary transfer also record opposite signs.",
+      "experiment": "particles-bosons.html#w-plus",
+      "paper": "BOSONS.md"
+    },
+    "w-minus": {
+      "vibe": 1,
+      "candidate": "A negative weak transition",
+      "reading": "The receiver loses one charge unit relative to a prepared upper reference.",
+      "scope": "Earlier Level 202 chart · prepared weak transition",
+      "evidence": "A weak turn on an upper-filled guide gives the lower reading at the receiver. Its charge change reverses the positive trial on a separately prepared reference.",
+      "alternative": "The detector can be reading the transported lower component itself. Both channels require a common energy calibration and a spin measurement.",
+      "experiment": "particles-bosons.html#w-minus",
+      "paper": "BOSONS.md"
+    },
+    "z-boson": {
+      "vibe": 1,
+      "candidate": "An electrically silent weak response",
+      "reading": "A prepared pair responds to a neutral weak drive and stays quiet under the electric drive.",
+      "scope": "Commissioned local comparison · separate from the booked Z axis",
+      "evidence": "The instrument compares an upper weak component shared with a vacancy under two different drives. A selective neutral response makes this a better clue than the name of the analyzer axis.",
+      "alternative": "A local response of the prepared pair fits the same tests. The lower and upper readings on an axis labelled Z cannot establish the production of a Z boson.",
+      "experiment": "particles-bosons.html#boson-energy-scales",
+      "paper": "BOSONS.md"
+    },
+    "higgs": {
+      "vibe": 0,
+      "candidate": "No persuasive match",
+      "reading": "The closest clue is a return tone when one marked bond is driven.",
+      "scope": "Radius 3,000 · prepared exchange",
+      "evidence": "A partner detects a repeatable oscillation for some choices of the driven bond. A symmetric drive gives no resolved response on the tested modes.",
+      "alternative": "Exchange on the selected bond already accounts for the tone. The null applies only to this drive and detector. A scalar coupling that changes an independent gap remains untested here.",
+      "experiment": "particles-bosons.html#marked-bond",
+      "paper": "BOSONS.md"
+    }
+  },
+  "particles": [
+    {
+      "group": "photon",
+      "id": "photon",
+      "name": "Photon",
+      "symbol": "γ",
+      "test": "One quantum and two transverse polarizations on the same pulse."
+    },
+    {
+      "group": "charged-leptons",
+      "id": "electron",
+      "name": "Electron",
+      "symbol": "e⁻",
+      "generation": 1,
+      "test": "A stable, light charged line with spin ½."
+    },
+    {
+      "group": "charged-leptons",
+      "id": "muon",
+      "name": "Muon",
+      "symbol": "μ⁻",
+      "generation": 2,
+      "test": "A heavier charged line that decays to an electron and neutral products."
+    },
+    {
+      "group": "charged-leptons",
+      "id": "tau",
+      "name": "Tau",
+      "symbol": "τ⁻",
+      "generation": 3,
+      "test": "A distinct heavy line with both lepton and hadron decays."
+    },
+    {
+      "group": "charged-antileptons",
+      "id": "positron",
+      "name": "Positron",
+      "symbol": "e⁺",
+      "generation": 1,
+      "test": "The electron’s rest energy on the same vacuum and a matched annihilation."
+    },
+    {
+      "group": "charged-antileptons",
+      "id": "antimuon",
+      "name": "Antimuon",
+      "symbol": "μ⁺",
+      "generation": 2,
+      "test": "A positive muon line with a decay to a positron and neutral products."
+    },
+    {
+      "group": "charged-antileptons",
+      "id": "antitau",
+      "name": "Antitau",
+      "symbol": "τ⁺",
+      "generation": 3,
+      "test": "A positive tau line with conjugate lepton and hadron decays."
+    },
+    {
+      "group": "neutrinos",
+      "id": "electron-neutrino",
+      "name": "Electron neutrino",
+      "symbol": "νe",
+      "generation": 1,
+      "test": "A tagged weak interaction producing an electron."
+    },
+    {
+      "group": "neutrinos",
+      "id": "electron-antineutrino",
+      "name": "Electron antineutrino",
+      "symbol": "νe",
+      "overbar": true,
+      "generation": 1,
+      "test": "A tagged weak interaction producing a positron."
+    },
+    {
+      "group": "neutrinos",
+      "id": "muon-neutrino",
+      "name": "Muon neutrino",
+      "symbol": "νμ",
+      "generation": 2,
+      "test": "A tagged weak interaction producing a negative muon."
+    },
+    {
+      "group": "neutrinos",
+      "id": "muon-antineutrino",
+      "name": "Muon antineutrino",
+      "symbol": "νμ",
+      "overbar": true,
+      "generation": 2,
+      "test": "A tagged weak interaction producing a positive muon."
+    },
+    {
+      "group": "neutrinos",
+      "id": "tau-neutrino",
+      "name": "Tau neutrino",
+      "symbol": "ντ",
+      "generation": 3,
+      "test": "A tagged weak interaction producing a negative tau."
+    },
+    {
+      "group": "neutrinos",
+      "id": "tau-antineutrino",
+      "name": "Tau antineutrino",
+      "symbol": "ντ",
+      "overbar": true,
+      "generation": 3,
+      "test": "A tagged weak interaction producing a positive tau."
+    },
+    {
+      "group": "up-type",
+      "id": "up",
+      "name": "Up quark",
+      "symbol": "u",
+      "generation": 1,
+      "test": "A light up-flavour tag in a bound group."
+    },
+    {
+      "group": "up-type",
+      "id": "charm",
+      "name": "Charm quark",
+      "symbol": "c",
+      "generation": 2,
+      "test": "A charm tag with a characteristic weak decay."
+    },
+    {
+      "group": "up-type",
+      "id": "top",
+      "name": "Top quark",
+      "symbol": "t",
+      "generation": 3,
+      "test": "A heavy resonance decaying to a bottom quark and W⁺."
+    },
+    {
+      "group": "down-type",
+      "id": "down",
+      "name": "Down quark",
+      "symbol": "d",
+      "generation": 1,
+      "test": "A light down-flavour tag in a charged-current reaction."
+    },
+    {
+      "group": "down-type",
+      "id": "strange",
+      "name": "Strange quark",
+      "symbol": "s",
+      "generation": 2,
+      "test": "A strange hadron with a resolved strangeness-changing decay."
+    },
+    {
+      "group": "down-type",
+      "id": "bottom",
+      "name": "Bottom quark",
+      "symbol": "b",
+      "generation": 3,
+      "test": "A bottom-flavoured hadron with a decay to charm."
+    },
+    {
+      "group": "anti-up-type",
+      "id": "anti-up",
+      "name": "Up antiquark",
+      "symbol": "u",
+      "overbar": true,
+      "generation": 1,
+      "test": "A conjugate light up-flavour tag in a bound group."
+    },
+    {
+      "group": "anti-up-type",
+      "id": "anti-charm",
+      "name": "Charm antiquark",
+      "symbol": "c",
+      "overbar": true,
+      "generation": 2,
+      "test": "An anticharm tag with the conjugate decay."
+    },
+    {
+      "group": "anti-up-type",
+      "id": "anti-top",
+      "name": "Top antiquark",
+      "symbol": "t",
+      "overbar": true,
+      "generation": 3,
+      "test": "A heavy resonance decaying to a bottom antiquark and W⁻."
+    },
+    {
+      "group": "anti-down-type",
+      "id": "anti-down",
+      "name": "Down antiquark",
+      "symbol": "d",
+      "overbar": true,
+      "generation": 1,
+      "test": "A conjugate down-flavour tag in the reverse reaction."
+    },
+    {
+      "group": "anti-down-type",
+      "id": "anti-strange",
+      "name": "Strange antiquark",
+      "symbol": "s",
+      "overbar": true,
+      "generation": 2,
+      "test": "An antistrange hadron with the opposite strangeness change."
+    },
+    {
+      "group": "anti-down-type",
+      "id": "anti-bottom",
+      "name": "Bottom antiquark",
+      "symbol": "b",
+      "overbar": true,
+      "generation": 3,
+      "test": "An antibottom hadron with a decay to anticharm."
+    },
+    {
+      "group": "gluon",
+      "id": "gluon",
+      "name": "Gluon",
+      "symbol": "g",
+      "test": "A colour signal that arrives while matter exchange is blocked."
+    },
+    {
+      "group": "w-plus",
+      "id": "w-plus",
+      "name": "W⁺ boson",
+      "symbol": "W⁺",
+      "test": "A positive spin-one resonance in a charged weak reaction."
+    },
+    {
+      "group": "w-minus",
+      "id": "w-minus",
+      "name": "W⁻ boson",
+      "symbol": "W⁻",
+      "test": "A negative spin-one resonance on the same scale as W⁺."
+    },
+    {
+      "group": "z-boson",
+      "id": "z-boson",
+      "name": "Z boson",
+      "symbol": "Z⁰",
+      "test": "A neutral spin-one resonance in an independent reaction."
+    },
+    {
+      "group": "higgs",
+      "id": "higgs",
+      "name": "Higgs boson",
+      "symbol": "H",
+      "test": "A spin-zero resonance that changes another particle’s mass gap."
+    }
+  ]
+}

@@ -8,6 +8,14 @@ Start with two records that neighbours can check. Describe a further comparison 
 - [Switch pulse preparations](https://ldc.floatingpragma.ai/catalogue.html#flight/38077-38078/distributed). At radius 3,000 compare both the opening and the subsequent changes. At radius 7,904 compare the selected pair and disjoint receivers. The commissioned three-face occupation experiment is a third instrument.
 - [Choose a proposed particle](https://ldc.floatingpragma.ai/catalogue.html#species/photon). **Download candidate record** gives the scored evidence, ranked alternative, design omissions, footprint links when available, related results and a proposed next test. The selectors below it compare charge sums for one owner, a seam or three owners. [Scoring rules](RANKING.md) apply to a single preparation. A shared design earns credit once.
 
+## Tentative matches by particle
+
+The [Standard Model table](https://ldc.floatingpragma.ai/standard-model.html) lists 30 particle and antiparticle entries. Select a family, search by name, symbol, observation or archive ID and sort by match, family or name. Open a row for the preparation, an alternative explanation and links to tied targets. A URL ending in [#electron](https://ldc.floatingpragma.ai/standard-model.html#electron) opens the associated evidence. The proton and neutron appear separately as composites.
+
+The vibe score is a judgment of resemblance on a scale of zero to five. Zero leaves no persuasive match and five would indicate a compelling one. The estimate can draw on separate experiments. State which preparation produced each reading, keep unresolved flavours tied, and require an identification on the same signal before reporting a species. A preparation on an earlier Level 202 chart is labelled separately from the current cut. The [experimental checklist](RANKING.md) retains its own design counts and omission tests.
+
+Edit [particle-guesses.json](../../docs/data/particle-guesses.json) to change a guess. Each particle supplies a target, group and discriminating test. The group supplies the interpretation and its scope. Run `node tools/build-particle-table.mjs` to regenerate the static table, then `node tools/verify-particle-table.mjs` and `python3 tools/verify-pages.py --offline --only standard-model.html`. The verifier checks the complete roster, links to evidence, exact table generation and the independent coverage calculation. It cannot validate a subjective score.
+
 ## Reading one case headlessly
 
 From the Collider root, use the [joined detector records](../../docs/LSS/data/observer-readings/dossiers.json) and [footprint index](../../docs/LSS/data/observer-readings/footprint-links.json). They work offline.

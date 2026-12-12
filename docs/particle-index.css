@@ -1,0 +1,494 @@
+#particle-map {
+  max-width: 1440px;
+  padding-bottom: 4rem;
+}
+.map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.7rem 0 1.5rem;
+}
+.map-header .technical {
+  color: #8edca2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.map-header h1 {
+  margin: 0.5rem 0 0.8rem;
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+}
+.map-header p:last-child,
+.key-body {
+  font-size: 0.95rem;
+  color: #bed0c2;
+  line-height: 1.6;
+}
+.map-header strong {
+  font-weight: 500;
+  color: #e3ede5;
+}
+.export-map,
+.map-tools select {
+  background: #0c150f;
+  border: 1px solid #35503e;
+  border-radius: 5px;
+  color: #d0e5d5;
+  white-space: nowrap;
+  padding: 0.72rem 0.9rem;
+  font: 0.79rem var(--mono);
+  text-decoration: none;
+}
+.export-map span {
+  color: var(--green);
+  font-size: 1rem;
+  margin-left: 0.6rem;
+}
+.map-key {
+  border: 1px solid var(--line);
+  background: #0b140e;
+  border-radius: 6px;
+  padding: 0 1rem;
+}
+.map-key summary {
+  padding: 0.8rem 0;
+  cursor: pointer;
+  color: #a8bfae;
+  font-size: 0.89rem;
+}
+.map-key summary::marker {
+  color: var(--green);
+}
+.map-key strong {
+  font-weight: 550;
+  color: #e1eee4;
+  margin: 0 0.55rem;
+}
+.key-link {
+  float: right;
+  font: 0.8rem/1.55 var(--mono);
+  color: #9ae0ae;
+}
+.key-body {
+  max-width: 98ch;
+  padding: 0.25rem 0.35rem 0.9rem;
+  font-size: 0.92rem;
+}
+.key-body p + p {
+  margin-top: 0.6rem;
+}
+.key-body ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style-position: inside;
+  padding: 0;
+  row-gap: 0.5rem;
+}
+.key-body li::marker {
+  font-family: var(--mono);
+  color: var(--green);
+}
+.map-tools,
+.map-inputs,
+#map-filters,
+.map-status,
+.map-more {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.map-tools,
+.map-status {
+  justify-content: space-between;
+}
+.map-tools {
+  margin: 1.8rem 0 1rem;
+}
+#map-filters {
+  gap: 0.3rem;
+}
+#map-filters button,
+#map-empty button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 0.54rem 0.8rem;
+  color: #b8cbbd;
+  font-size: 0.93rem;
+}
+#map-filters button span {
+  font: 0.76rem var(--mono);
+  margin-left: 0.25rem;
+  opacity: 0.8;
+}
+#map-filters button[aria-pressed='true'] {
+  background: #13291c;
+  color: var(--green);
+  border-color: #325a3d;
+}
+#map-filters button:hover,
+.export-map:hover,
+#map-empty button {
+  border-color: #598262;
+  color: var(--bright);
+}
+.map-inputs .search {
+  height: 40px;
+  border-radius: 5px;
+}
+.map-inputs input {
+  width: 11rem;
+}
+.map-tools select {
+  height: 40px;
+  cursor: pointer;
+}
+.map-status,
+.cut-context {
+  font: 0.75rem/1.45 var(--mono);
+  color: #a1b6a6;
+}
+.map-status {
+  margin-bottom: 0.6rem;
+}
+.cut-context {
+  margin: 0.7rem 0;
+}
+#guess-table {
+  table-layout: fixed;
+  white-space: normal;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+#guess-table thead th {
+  background: #101c14;
+  color: #b5caba;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  font: 0.73rem/1.5 var(--mono);
+  border-top: 1px solid var(--line);
+}
+#guess-table thead th:nth-child(1) {
+  width: 21%;
+}
+#guess-table thead th:nth-child(2) {
+  width: 37%;
+}
+#guess-table thead th:nth-child(4) {
+  width: 11.8rem;
+}
+#guess-table td,
+#guess-table th {
+  padding: 0.92rem 1rem;
+  vertical-align: middle;
+}
+#guess-table .map-entry {
+  --tint: #b8a1fd;
+  --dim: #1c1829;
+  scroll-margin-top: 1rem;
+}
+#guess-table .map-entry[data-family='Leptons'] {
+  --tint: #74deef;
+  --dim: #0c2024;
+}
+#guess-table .map-entry[data-family='Quarks'] {
+  --tint: #f3bf77;
+  --dim: #221c12;
+}
+#guess-table .overview {
+  cursor: pointer;
+}
+#guess-table .overview:hover,
+#guess-table tbody.shown {
+  background: #0e1b12;
+}
+#guess-table tbody.shown .overview > * {
+  border-color: transparent;
+}
+#guess-table .open-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.87rem;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 550;
+  color: #edf4ef;
+}
+#guess-table .open-entry small {
+  display: block;
+  color: #9db2a2;
+  font: 0.73rem/1.5 var(--mono);
+  margin-top: 0.2rem;
+}
+.symbol {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex: none;
+  width: 2.68rem;
+  line-height: 2.68rem;
+  background: var(--dim);
+  color: var(--tint);
+  border-radius: 7px;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+.symbol sub {
+  font-size: 0.72em;
+  line-height: 0;
+  align-self: center;
+  transform: translateY(0.35rem);
+}
+.overbar {
+  text-decoration: overline;
+}
+#guess-table .map-reading,
+#guess-table .test {
+  font: 0.91rem/1.5 var(--sans);
+  color: #b2c5b7;
+  overflow-wrap: anywhere;
+}
+#guess-table .map-reading strong {
+  display: block;
+  color: #e3ede5;
+  font-weight: 550;
+  margin-bottom: 0.15rem;
+}
+#guess-table .vibe {
+  white-space: nowrap;
+  font: 0.85rem var(--mono);
+  color: #dae7dd;
+}
+.vibe b {
+  font-weight: 500;
+}
+.meter {
+  display: inline-flex;
+  gap: 3px;
+  margin-right: 0.7rem;
+  vertical-align: middle;
+}
+.meter i {
+  width: 0.75rem;
+  height: 7px;
+  background: #2a3c30;
+  border-radius: 2px;
+}
+.meter .on {
+  background: #7be69b;
+}
+.chevron {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-bottom: 1px solid #b4ceba;
+  border-right: 1px solid #b4ceba;
+  transform: rotate(45deg);
+  margin: 0 0 0.17rem 1.15rem;
+}
+.shown .chevron {
+  transform: rotate(225deg);
+  margin-bottom: -0.06rem;
+}
+#guess-table .info {
+  display: none;
+}
+#guess-table .shown .info,
+#guess-table:not(.enhanced) tbody:target .info {
+  display: table-row;
+}
+#guess-table .info td {
+  padding: 0;
+}
+#guess-table .info:hover {
+  background: transparent;
+}
+.case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 2rem;
+  border-left: 2px solid var(--tint);
+  padding: 1rem 1.4rem 1.2rem;
+  color: #c5d8ca;
+  font: 0.91rem/1.55 var(--sans);
+}
+.case h3 {
+  color: var(--tint);
+  font: 0.78rem/1.55 var(--mono);
+  margin-bottom: 0.4rem;
+}
+.case nav,
+.case .ties {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  font: 0.8rem/1.6 var(--mono);
+}
+.case .ties {
+  display: block;
+  line-height: 1.9;
+}
+.case .close-entry {
+  margin-left: auto;
+}
+#map-empty {
+  text-align: center;
+  padding: 2rem;
+}
+.map-more {
+  margin: 1.5rem 0;
+  gap: 0.8rem 1.5rem;
+  font: 0.85rem/1.45 var(--mono);
+}
+@media (max-width: 1050px) {
+  #guess-table td,
+  #guess-table th {
+    padding: 0.85rem 0.55rem;
+  }
+  #guess-table thead th:nth-child(4) {
+    width: 9.8rem;
+  }
+  .chevron {
+    margin-left: 0.65rem;
+  }
+  .meter i {
+    width: 0.65rem;
+  }
+  #guess-table .open-entry {
+    gap: 0.5rem;
+    font-size: 0.92rem;
+  }
+  .map-tools {
+    gap: 0.7rem;
+  }
+}
+@media (max-width: 830px) {
+  .map-header {
+    align-items: start;
+    flex-direction: column;
+    margin: 1.75rem 0 1.1rem;
+    gap: 0.75rem;
+  }
+  .map-header h1 {
+    margin: 0.5rem 0;
+  }
+  .key-link {
+    display: none;
+  }
+  .key-body ol {
+    grid-template-columns: 1fr 1fr;
+  }
+  #guess-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  #guess-table,
+  #guess-table tbody,
+  #guess-table .info td {
+    display: block;
+  }
+  #guess-table .overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    padding: 1rem 0.4rem;
+    border-top: 1px solid var(--line);
+  }
+  #guess-table .overview > * {
+    border: 0;
+    padding: 0;
+  }
+  #guess-table .overview .test,
+  #guess-table .overview .map-reading {
+    grid-column: 1/-1;
+    font-size: 0.89rem;
+  }
+  #guess-table .overview .test:before {
+    content: 'Still needed  ·  ';
+    color: #9debb3;
+  }
+  #guess-table .vibe {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+  #guess-table .shown .info,
+  #guess-table:not(.enhanced) tbody:target .info {
+    display: block;
+  }
+  .case {
+    grid-template-columns: 1fr;
+    padding: 0.8rem;
+  }
+  .map-status {
+    gap: 0.25rem 1rem;
+  }
+  .map-tools {
+    margin: 1rem 0;
+  }
+  .map-key {
+    padding: 0 0.7rem;
+  }
+  .map-more {
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+}
+@media (max-width: 510px) {
+  #map-filters,
+  .map-inputs {
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 0.25rem;
+  }
+  #map-filters button {
+    flex: 1;
+    padding: 0.45rem 0.15rem;
+    font-size: 0.84rem;
+  }
+  #map-filters button span {
+    display: block;
+    margin: 0.2rem 0 0;
+  }
+  .map-inputs .search {
+    flex: 1;
+    min-width: 0;
+  }
+  .map-inputs input {
+    width: 100%;
+  }
+  .map-tools select {
+    padding: 0.45rem;
+  }
+  .map-status span:last-child {
+    font: 0.8rem var(--sans);
+  }
+  .meter i {
+    width: 0.45rem;
+  }
+  .meter {
+    gap: 2px;
+    margin-right: 0.4rem;
+  }
+  .symbol {
+    width: 2.1rem;
+    line-height: 2.35rem;
+  }
+  .map-key summary > span:first-of-type {
+    display: block;
+    margin: 0.2rem 0 0 1.6rem;
+  }
+}
