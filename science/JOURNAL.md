@@ -1566,6 +1566,34 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="six-stations"></a>
+
+## Can six listeners find a horizon?
+
+12 December 2026 · Reciprocal Seam · Level 202 · OW-28
+
+Split six people into two teams of three. Each person draws an imaginary sphere around their own position so that all three people on the opposite team sit exactly on it. The spheres can start out with different sizes. Can all six people succeed?
+
+**Why would this tell us anything about Λ?** In ordinary flat space with three dimensions this is impossible. In a particular round description of a vacuum it works only if each person draws an equator of their universe. Think of the North Pole on Earth. Every point on the equator is a quarter of the way around the globe from it. On the vacuum slice in this test, that equator marks the horizon. Its full area would give Λ.
+
+**How do we check the ruler?** In a simulation on Level 202 connections, each station sends a pulse in turn. Record the first report when another station detects it. Try treating report two as one precise distance and report one as closer. In one group a seventh listener Z hears A and B on report two. The geometry then puts X at that same distance from Z. But Z hears X on report one.
+
+**Could the same counts come from flat space?** Yes. Draw the seven stations on a flat page. Measure each straight line and round its length up. Lines of length 1.12 and 1.34 both score two. A single drawing gives every count in the example. The counts can also fit many curved spaces.
+
+**Could another group work?** Among 369 stations, 151,634 ways of making the two teams meet the initial timing conditions. Every grouping fails a distance check, sometimes within a team and sometimes when more stations join. This rules out using this timing rule as an exact ruler in that survey. It leaves the question of expansion open.
+
+**Can we avoid measuring the horizon?** Release two round shells of test clocks from rest. Measure how fast each starts to shrink or grow on its own clocks. If the gap is empty and the rims feel no pressure, a weighted difference removes the pull of everything inside the smaller shell. Even two shrinking shells could reveal a positive Λ.
+
+**Why keep the absolute readings?** Suppose we repeat the release with a pulse and subtract a run without the pulse. This measures the effect of the pulse. It also erases the contribution of Λ shared by both runs. A separate wave simulation bounds the pulse contribution under a proposed conversion. We need the actual releases and the complete pressure and energy check.
+
+**What sets the area of a cell?** In one description a thin layer carries the electric signals. Double both the squared charge strength and the layer thickness. Every measurement along the layer comes out the same. A light pulse sent across the thickness and back could tell the two descriptions apart.
+
+**How precise must the clock be?** For two proposed area calculations, a clock that counts whole steps with unknown starting phase could distinguish them after 5,350 uninterrupted round trips. One predicts 3,400 or 3,401 ticks and the other 3,398 or 3,399. This assumes a calibrated path with no waiting. Such a path has yet to be measured.
+
+**Where does the number come from?** If the full counted area at Level 202 in the proposed units is the horizon area of these observers on the vacuum branch, the theorem gives Λ = 1.0708228 × 10⁻⁵² m⁻². The tests leave that identification open. They give no evidence that ΛCDM gets the expansion wrong.
+
+[Six stations](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/common_cut/README.md) · [Geometric proof](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/common_cut/Cut.lean) · [Station records](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/common_cut/record.json) · [Flat drawing check](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/common_cut/test_cut.py) · [Survey code](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/common_cut/read.py) · [Released shells](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/dynamic_trace/README.md) · [Pulse calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/dynamic_trace/record.json) · [Area units](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/grain/README.md) · [Timing predictions](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/grain/record.json) · [Horizon theorem](https://github.com/FloatingPragma/observer-patch-holography/blob/be0a1bbc56fb20794e9723badf011cef51b7760d/model/candidate_laws/reciprocal_seam/openwave/row_28/static_cap/README.md)
+
 <a id="fourth-loop"></a>
 
 ## Why listen to a fourth loop?
