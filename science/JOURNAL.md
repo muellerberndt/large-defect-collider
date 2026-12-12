@@ -12,6 +12,54 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 [Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/66fd074065a2b45fe10cec0bc7b3d96ca7cc475c/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions/README.md)
 
+<a id="public-signal"></a>
+
+## Can the launch be public?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+Yes, if the source can test the two alternatives together at the end. On separate copies, ask 32 and 70 to undo the opening or ask 52 and 56 to compare eleven consecutive readings. A timed replacement keyed to the charge can match every distant reading but erases the return at home.
+
+A longer comparison limits the share of independent charge and pulse preparations mixed by classical records to less than 0.0187% at eight tested ages. This needs precise calibrated meters and a common process up to the detector choice. A coherent reconstruction acting on both records could pass.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/cf66cfb4aef31c1426c8b0ac711a501bed0e3950/model/candidate_laws/reciprocal_seam/openwave/row_04/public_signal/README.md)
+
+<a id="material-loss"></a>
+
+## Can a neutral member leave without changing the field?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+One booked swap destroys the three groups on half the selected attempts while leaving the electric readings and colour signal unchanged. In six further comparisons every material region spanning at most two contacts gives the same statistics for loss and intact relocation.
+
+Two reports three contacts apart distinguish the outcomes perfectly. This shows how to detect a lost member. It leaves open whether losing that member costs more work or happens freely.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/cf66cfb4aef31c1426c8b0ac711a501bed0e3950/model/candidate_laws/reciprocal_seam/openwave/row_13/material_loss/README.md)
+
+<a id="independent-offset"></a>
+
+## Can a second opening supply the missing mass reference?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+An outside companion can hide a price change of 0.050 inside the nine. A separate exchange between 56 and 50 without either companion exposes the change. A longer interaction fools that calibration and fails a separate check at count 12.
+
+On a calibrated phase branch, exchanges resolve 3,020 independent combinations of 3,025 site and neighbouring pair costs. Even absolute costs of all balanced preparations miss a constant per signed charge. This leaves the isolated mass order open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/cf66cfb4aef31c1426c8b0ac711a501bed0e3950/model/candidate_laws/reciprocal_seam/openwave/row_14/independent_offset/README.md)
+
+<a id="private-transfer"></a>
+
+## Can a relay pass every frequency test and lose the signal?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+Yes. Copying which of 27 signals arrived can destroy a superposition. One extra test with a private reversal links all 27. With protected choices and sign averages accurate to one part in a trillion, the inferred chance of preserving any superposition exceeds 94.87%.
+
+The same receiver predicts 54 joint transfer rates. An alternative passes all 28 calibration inputs yet changes the results on the 26 reserved tests. All calibrated strengths agree. An intrinsic change with frequency remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/cf66cfb4aef31c1426c8b0ac711a501bed0e3950/model/candidate_laws/reciprocal_seam/openwave/row_23/private_transfer/README.md)
+
 <a id="private-signal"></a>
 
 ## Can a relay replace a pulse when the appointment is public?
