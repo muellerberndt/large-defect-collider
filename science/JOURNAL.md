@@ -1,5 +1,41 @@
 # Collider research journal
 
+## Does the negative charge travel with the moving tip?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Level 202
+
+On a replay of the Level 202 cut at radius 7,904, changing a double to a single at offset 1427772578 sends a one-unit load difference along six contacts. A neighbour confirms its arrival at 1427772576.
+
+Across 64 equally likely electric outcomes in the neutral comparison, the tip gains half an elementary charge on average. The matching negative half stays at launch. Its distance from the tip grows from one link to four, then falls to two as the path turns back.
+
+Changing the total contrast to +e leaves every primary current and every charge reading away from launch unchanged under matched draws. These readings cannot identify two different moving particles or order their rest masses.
+
+[Method and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/moving_tip/README.md) · [Readings](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/moving_tip/receipts.json) · [Follow six transfers](https://ldc.floatingpragma.ai/catalogue.html#motion/2_to_1) · [Beginner’s guide](https://ldc.floatingpragma.ai/particles-quarks.html#moving-tip) · [Journal](https://ldc.floatingpragma.ai/journal.html#moving-tip)
+
+## Why does one quantum have a bigger effect at higher frequency?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Level 202
+
+On a replica of the Level 202 chart at radius 3,000, observers expose six charged pairs to 27 standing waves, one at a time. Four pairs respond to 25 frequencies each. The other two sit where the field stays zero.
+
+With one quantum in the wave, interference contrast falls by more than twice as much at the highest frequency as at the lowest after correcting for the wave’s shape. The measured increase in local electric variance grows by the same factor.
+
+The gain calibrated at the lowest frequency predicts the other responses and a pulse from contact 71. One comparison per exposure finds no additional change in coupling strength. The single quantum and the charge detector are supplied in this replay.
+
+[Method and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/incident_modes/README.md) · [Readings](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/incident_modes/readings.json) · [Explore the frequency lines](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Beginner’s guide](https://ldc.floatingpragma.ai/particles-bosons.html#incident-modes) · [Journal](https://ldc.floatingpragma.ai/journal.html#incident-modes)
+
+## Can arrival totals answer a question about one address?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 202
+
+Observer 0 records a load of zero, one or two beside each address. Through version 3,000 the most common load at each inlet is one. Guessing by inlet alone on the later arrivals through version 7,904 gives 55,743,325 correct answers out of 78,035,394. Keeping the addressed entries gives every answer.
+
+A separate full-sphere calculation asks about one uniformly random unrevealed address after storage, with no further contact. Assume independent initial loads, a sufficiently large connected group and a typical class of load arrangements. Give the decoder all arrival versions, inlets and corresponding load totals for free.
+
+If its remaining information is capped at the proposed horizon allowance, the average error must exceed 8.76%. This conditional bound says nothing about mistakes in the recorded archive. The radius-7,904 cut ends before the journal seals.
+
+[Method and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/late_query/README.md) · [Readings](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/late_query/recall.json) · [Inspect the first arrivals](https://ldc.floatingpragma.ai/catalogue.html#arrival) · [Beginner’s guide](https://ldc.floatingpragma.ai/observer-records.html#late-query) · [Journal](https://ldc.floatingpragma.ai/journal.html#late-query)
+
 ## How can a short journal hold so many readings?
 
 12 December 2026 · Reciprocal Seam · OW-28 · Catalogue closure
