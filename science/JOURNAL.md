@@ -842,6 +842,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="held-field"></a>
+
+## What holds the magnetic pattern still?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+Stop the current that keeps a magnetic pattern still. The central observer reads 18 once more, then 4. The outward pressure on each chart axis has a first moment of 3.5 in the same units as the stored field work. The current had been cancelling that momentum at every completed return.
+
+Two groups of neighbours estimate the energy of the field on release within 2.62% for every drive on 37 central faces on the two regular charts. For the sharpest central pattern that energy is 4.083. The difference from stored work falls to 0.34% for the smoothest profile tested.
+
+An ideal receiver with fixed output allowances loses one nat of message capacity for every extra nat of uncertainty about the hidden source, to first order at zero source probability. Matching proper volume imposes an additional condition on the radial and angular travel times. Free signals miss that condition.
+
+A charged loop through the source changes the timing and bearing together. At 18 pitches with the 280-count filter, the centre of the simulated pulse arrives 0.00001845 comparisons later and turns inward by 1.165 microradians. A shorter filter reverses the delay. Moving the loop outside the pattern removes the contrast. This isolates a local scattering effect. A common gravitational geometry, total mass including the supports and unfitted strength remain open.
+
+[Closed paths](https://github.com/FloatingPragma/observer-patch-holography/blob/504665631de74fd57976fe8b7d6d1b8836bd046e/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/held/loop/NOTE.md) · [Pressure](https://github.com/FloatingPragma/observer-patch-holography/blob/504665631de74fd57976fe8b7d6d1b8836bd046e/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/held/stress/NOTE.md) · [Information and volume](https://github.com/FloatingPragma/observer-patch-holography/blob/504665631de74fd57976fe8b7d6d1b8836bd046e/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/held/NOTE.md) · [One charged encounter](https://github.com/FloatingPragma/observer-patch-holography/blob/504665631de74fd57976fe8b7d6d1b8836bd046e/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/held/NOTE.md) · [Finite proofs](https://github.com/FloatingPragma/observer-patch-holography/blob/504665631de74fd57976fe8b7d6d1b8836bd046e/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/held/Capacity.lean)
+
 <a id="weigh-pulse"></a>
 
 ## Two circles weigh a pulse. Does the light triangle change?
