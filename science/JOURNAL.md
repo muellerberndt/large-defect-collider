@@ -80,7 +80,7 @@ Of 8,388,608 simulated trials, 3,091,977 gave the selected signal. The average c
 
 At radius 3,000 a different source gave a higher purity but triggered less often. Returning the charge after one comparison and correcting the phase raised the predicted one-quantum probability to 98.23% on 0.592% of trials. Without the phase correction it fell to 76.17%.
 
-The controller and the quantum calibration are supplied. To identify light, observers need two independent sideways responses at the same momentum and a common limiting speed. [Methods and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/eb8901df52bd93447d9f525ee676bf89a034dc44/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/QUANTUM.md)
+The electric reading tests interference. The count estimate also uses the supplied controller and quantum calibration. Reversing the trip flips the sign of the one-quantum wave and leaves its shape unchanged. To identify light, observers need two independent sideways responses at the same momentum and a common limiting speed. [Methods and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/87a76d08dae4f8ab5fdfe3b6455173ee160e82a7/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/QUANTUM.md)
 
 <a id="pulse-listeners"></a>
 
