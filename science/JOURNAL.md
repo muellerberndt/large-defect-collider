@@ -1,5 +1,61 @@
 # Collider research journal
 
+<a id="camera-release"></a>
+
+## Can a group split and still pass the exchange test?
+
+12 December 2026 · Reciprocal Seam · OW-13 and 14
+
+Yes. On two Level 202 layouts, nine observers can keep a shared signal after their group splits.
+
+In fresh simulations, the neutral group has a positive centre and two negative outer shells. After two free comparisons its exchange score exceeds seven, the limit for independent fragments. On separate copies at release, one charge reading with 90% accuracy guides a split. Both answers give scores above seven. Together they score 112/15.
+
+Mean field work falls by 1/60 for the neutral group and 1/12 for the positive group. Some trials cost work. A precise reading blurred afterward gives the same costs and scores only 20/3. The prepared groups have vacant neighbours. The signal alone cannot establish binding.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/row_14/camera_release/README.md)
+
+<a id="overlapping-exits"></a>
+
+## Can a second round of exchanges free the group cheaply?
+
+12 December 2026 · Reciprocal Seam · OW-13 and 14
+
+On Level 1, separated groups contribute at most 6.621 points for the neutral preparation and 6.908 for the positive one. Both fall below the limit of seven for independent fragments.
+
+Allow the same observer to exchange twice, with any wait in between. At the end of each round, field work can rise at most 0.000001 above the starting value on each input and route. Count every prepared trial, including zero points for failures and groups that stay together.
+
+Keeping only successful splits changes the test. At longer waits the bounds then allow scores above seven. A larger work budget lets the same apparatus split a group with a score above 7.999999.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/row_13/coherent_exit/overlap/README.md)
+
+<a id="two-line-delay"></a>
+
+## Can two listeners work out how often they sampled?
+
+12 December 2026 · Reciprocal Seam · OW-20, 21, 23, 27 and 29
+
+Either listener alone has at least 21 explanations for two interference readings. Together they recover both sampling intervals in all 64 timing tests.
+
+Two listeners on a Level 202 patch each mark their own records at a fixed interval of one to eight ticks. Comparing how quickly the two interference patterns fade also identifies the common field step. One phase measurement predicts 31 others. A 5% change at the second listener fails that check.
+
+On this patch a free pulse cannot cross between the listeners. Three scheduled exchanges carry the charge difference across. The receiver first sees a change at record 8. Raising the detection threshold to 1/30 of the electron charge delays the reading until record 40. Physical distance remains open.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/experiments/two_line_delay/README.md)
+
+<a id="distant-phase"></a>
+
+## Can a distant pair read the phase without a message from the sender?
+
+12 December 2026 · Reciprocal Seam · OW-04, 23 and 29
+
+Observers 4 and 8 can distinguish opposite phases after one extra wait. At immediate start their readings agree.
+
+Observers 44 and 48 make two controlled round trips and leave their controller unread. Ten contacts away, the receiver compares staying home with a round trip. Waiting one record reveals a phase contribution of 2/232551 radians from the second source trip. Omitting that trip erases the contrast.
+
+Comparing three selected start times and an idle route rules out a device that measures the input and prepares a replacement from its answer. The check also passes on all 94 directions between disjoint six-owner loops. It assumes calibrated controls. The signal travels through the field and the charges return home.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/c8a9860329ebd84cbd48fbabab9e3ec6afc41f3b/model/candidate_laws/reciprocal_seam/openwave/experiments/same_load_signal/receiver/README.md)
+
 <a id="quiet-currents"></a>
 
 ## Can neighbours tell how much charge moved without a list of possible answers?

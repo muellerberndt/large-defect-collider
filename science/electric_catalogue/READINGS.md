@@ -92,3 +92,11 @@ python3 tools/verify-pages.py --offline --only catalogue.html
 ```
 
 The last four checks use the shipped files. The browser check needs Playwright Chromium. Test a proposed identification against a named alternative on the same apparatus before changing a score.
+
+## Three groups, two different work questions
+
+[Switch the layout, charge or decision rule](https://ldc.floatingpragma.ai/catalogue.html#groups). The [download](../../docs/LSS/data/observer-readings/three-groups.json) includes the two catalogue IDs, owner offsets, seeded labels, exchanges, probe, shell means, both score bounds, conditional costs and a pinned source. The two layouts share eight owners and both strict encounters. Neither seeded input passes the colour projection. The calculated follow-up requires replacement colours and a vacant exterior. Compare the independent-fragment ceiling of seven with both replies. Always distinguish peak work per route from the mean across all replies. No binding or mass assignment follows from a high score alone.
+
+For [neutral partner cases](https://ldc.floatingpragma.ai/catalogue.html#witness), the exported `pooled_two_wait_condition` describes the weakest of the three tested transfer assumptions sufficient across both waits. Join [the assumptions](../../docs/LSS/data/observer-readings/transfer-assumptions.json) by sorted endpoint addresses, counting repeats once. The 448 unrestricted, 14 bounded, one two-choice and 18 unresolved cases are disjoint. The 450 unrestricted cases in the wider one-wait test use additional listeners with one quiet endpoint.
+
+From the Collider root, `python3 -B tools/build-group-readings.py --verify` compares both downloads with the pinned research commit available in the adjacent checkout. See also the [two-clock test](https://ldc.floatingpragma.ai/journal.html#two-line-delay) and [distant phase test](https://ldc.floatingpragma.ai/journal.html#distant-phase).

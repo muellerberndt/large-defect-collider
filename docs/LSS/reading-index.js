@@ -934,6 +934,7 @@ function modes(data, changed, support, [id]) {
         ' excites it. The original two listeners remain blind to this line.') +
     '</p>' +
     '<p><a href="#rest">Can the neighbours account for these frequencies?</a> · <a href="#species">Compare particle types</a></p>' +
+    more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -971,7 +972,58 @@ function modes(data, changed, support, [id]) {
     };
 }
 // The filters count mentions in face panels. Counts at the top deduplicate by the two owners.
-function witness(d, [requested, pair, idx]) {
+function groups(d, [layout, tag, how]) {
+  const i = layout === 'II' ? 1 : 0;
+  tag = tag === 'P' ? 'P' : 'N';
+  const row = d.layouts[i], record = row[tag], split = record.separation;
+  const policies = split.binary.strategies;
+  if (!Object.hasOwn(policies, how)) how = 'unsharp';
+  const policy = policies[how];
+  const decimal = (f, lower = false) => {
+    const [a, b = 1] = f.split('/').map(Number);
+    return (lower ? Math.floor(1000 * a / b) / 1000 : a / b).toFixed(3);
+  };
+  const overlaps = d.footprints.map((id) => '<a href="?run=' + d.run + '&id=' + id + '">' + id + '</a>');
+  body.innerHTML =
+    heading('Radius 7,904 · New preparations on archived contacts',
+      'Can the nine split and still share a signal?',
+      'At ' + overlaps.join(' and ') + ' the archived charges add to zero on two overlapping sets of nine sites. The original colours fail the joint test. These fresh copies use two replacements, a filter and vacant exits. Only one attempt in 3,456 passes preparation for each charge class on average.') +
+    controls(
+      select('group-layout', 'Layout', [['I', 'I'], ['II', 'II']], i ? 'II' : 'I'),
+      select('group-probe', 'Group', [['N', 'Neutral'], ['P', 'Positive']], tag),
+      select('group-rule', 'How to decide where to split', [['unsharp', '90% accurate reading'], ['sharp', 'Exact reading'], ['uninformed', 'Random choice']], how)) +
+    stats([[record.radial_e[0] + ' e', 'mean central charge'], [decimal(record.lower.weighted[2], true), 'score floor after two waits'],
+      [decimal(policy.score), 'split score at launch'], [policy.mean, 'mean change in field work']]) +
+    '<h3>Wait with no further bookings</h3><p>' + owner(row.offsets[4]) +
+    ' is the centre by the shortest paths within the nine. Its charge and the three shells are averages on matched copies. The second table gives lower bounds on the shared signal, out of eight. A score above seven excludes mixtures of independent fragments with the same inventory.</p>' +
+    table(['Distance in contacts', 'Mean charge'], record.radial_e.map((q,j) => [j, q + ' e'])) +
+    table(['Free waits', 'Score floor', 'Weighted score floor'], record.lower.weighted.map((q,j) =>
+      [j, decimal(record.lower.raw[j],true), decimal(q,true)])) +
+    more('Why two scores?', '<p>The source makes one of three placements four times more often than either of the others. Giving that placement half the weight in each arm makes the three contributions equal at launch. The same limit of seven applies to both scores. The split test uses the weighted score.</p>') +
+    '<h3>Split immediately on separate copies</h3><p>' + owner(row.offsets[0]) +
+    ' asks whether its charge is +e/3. A yes moves that member. A no swaps two members and moves a third. Both choices disconnect the nine. The detector follows the original groups, returning the stocks for the final comparison.</p>' +
+    table(['Answer', 'Share', 'Mean work change', 'Split score'], policy.replies.map((r,j) =>
+      [j ? 'Yes' : 'No', r.probability, r.mean_given_reply, r.weighted_score])) +
+    '<p id="group-interpretation">' + (how === 'unsharp'
+      ? 'The imperfect reading leaves enough interference to pass on both answers. Some trials cost work even though the average falls. Taking an exact reading and then misreporting it 10% of the time gives the same average price but only 20/3 points.'
+      : how === 'sharp'
+        ? 'The exact answer leaves a distinguishing record. Both routes lose enough interference to bring the score to seven or below.'
+        : 'The random choice uses the same answer frequencies as the 90% detector. It preserves every comparison but raises mean work.') +
+    ' The price excludes control and memory. Neither free binding nor rest mass follows.</p>' +
+    more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
+      ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
+      '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +
+    '<div class="sources note"><a href="' + d.source + '">Derivation and tests ↗</a> · <a href="journal.html#overlapping-exits">What if every route has a spending limit?</a> · ' +
+    '<a download href="' + file('three-groups') + '">Both layouts and controls ↓</a></div>';
+  for (const key of ['group-layout', 'group-probe', 'group-rule']) on(key, () => {
+    const choice = ['group-layout', 'group-probe', 'group-rule'].map((id) => el(id).value);
+    route('groups', ...choice);
+    groups(d, choice);
+    focus(key);
+  });
+}
+
+function witness(d, comparison, [requested, pair, idx]) {
   const stages = [
     ['all', 'All comparisons'],
     ['inner', 'First wait · nearby'],
@@ -986,6 +1038,14 @@ function witness(d, [requested, pair, idx]) {
   const added = d.additions[p.pair];
   const address = (t, i) => owner(t[i]) + ' · ' + t[i+1] + ' · ' + t[i+2];
   const [a,,,b] = p.contact;
+  const match = comparison.additional_locations.find((r) => r.contact[0] === Math.min(a,b) && r.contact[1] === Math.max(a,b));
+  const condition = match?.sufficient || (p.stage === 'paired' ? 'extra_local' : 'any_real');
+  const meaning = {
+    any_real: 'The two quiet waits identify this transfer even if it could be any real amount.',
+    bounded: 'This case also needs a bound. The empty side received between −e and zero.',
+    binary: 'This is the one case where the two quiet waits still need the two-choice assumption after bounding the transfer.',
+    extra_local: 'Two assignments survive here even with the two-choice assumption. An extra local report distinguishes them.',
+  };
   const s = d.scope;
   const link = (k) => '#witness/' + k + '/' + d.panels.find((r) => r.stage === k).key;
   const charge = (q) => q === 0 ? 'neutral' : 'charged (−e)';
@@ -1036,7 +1096,10 @@ function witness(d, [requested, pair, idx]) {
       '</p><p>Each repair allows the two placements of one neutral and one negative product. ' +
       'The calculation varies the other outcomes too. At the first wait 447 contacts can be identified for every allowed opening on at least one panel.</p>') +
     more('What if the transfer could be any amount?',
-      '<p>Allow a separate unknown charge at every repair. One field comparison then identifies 450 transfers. Fifteen local readings resolve the other 31.</p>' +
+      '<p id="transfer-condition">' + meaning[condition] + '</p>' +
+      '<p>Pooling both waits across all quiet pairs locates 448 unrestricted transfers. A bound resolves 14 more, and two allowed values resolve one more. That leaves 18. <a download href="' +
+      file('transfer-assumptions') + '">Download the comparison ↓</a></p>' +
+      '<p>A wider test also uses seams with just one quiet end. It locates 450 unrestricted transfers after one wait. Fifteen local readings resolve the remaining 31.</p>' +
       (p.key === '7431580-7431622/4'
         ? '<p>Here the quiet readings rule out two equal halves. They also fit a split into two fifths and three fifths if three other transfers vary. The first change from 1458034272 towards 1458034368 distinguishes the openings. The replay gives −1/15. The split would give +1/15.</p>'
         : p.stage === 'paired'
@@ -1053,7 +1116,7 @@ function witness(d, [requested, pair, idx]) {
   const change = (k, id, focusId) => {
     const parts = [k, ...id.split('/')];
     route('witness', ...parts);
-    witness(d, parts);
+    witness(d, comparison, parts);
     focus(focusId);
   };
   on('witness-stage', (k) => change(k, '', 'witness-stage'));
@@ -1065,7 +1128,7 @@ function witness(d, [requested, pair, idx]) {
   };
   el('save-witness').onclick = () => {
     const {panels, additions, ...header} = d;
-    downloadRecord('witness-' + p.pair + '-' + p.index, {...header, panel: p, addition: added || null});
+    downloadRecord('witness-' + p.pair + '-' + p.index, {...header, panel: p, addition: added || null, pooled_two_wait_condition: condition, comparison: comparison.source});
   };
 }
 
@@ -1405,6 +1468,7 @@ function flight(d, all, small, quantum, [ref, kind = 'seam']) {
       'Does a field signal identify a photon?',
       'A receiver can detect a changing field without a passing material repair. A classical wave can reproduce these readings. Identifying a photon needs additional measurements on that same signal.',
     ) +
+    more('Does a sender have to report its result?', '<p>In a separate Level 1 test, two controlled round trips return all charges home. Observers 4 and 8 can still distinguish opposite input phases after one extra wait. Three later start times and an idle comparison exclude a measurement followed by a classical replacement on the calibrated instrument. <a href="journal.html#distant-phase">Read the controls</a>.</p>') +
     '<h3>Two receivers · Closed chart at radius 3,000</h3>' +
     controls(select('launch', 'Preparation or contrast', offerings, kind)) +
     '<p>' +
@@ -1517,7 +1581,8 @@ async function show() {
     modes: [modes, 'modes', 'changed', 'supports'],
     pattern: [pattern, 'shapes'],
     motion: [motion, 'motion'],
-    witness: [witness, 'quiet-witness'],
+    groups: [groups, 'three-groups'],
+    witness: [witness, 'quiet-witness', 'transfer-assumptions'],
   }[key] || [(d, a) => records(d, key, a), 'information'];
   try {
     const data = await Promise.all(files.map(get));

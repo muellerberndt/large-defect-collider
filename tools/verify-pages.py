@@ -169,6 +169,21 @@ with sync_playwright() as p:
             choose_reading('arrival')
             page.select_option('#outcome', 'home')
             assert page.locator('#reading-body .stats b').first.inner_text() == "1"
+            choose_reading('groups')
+            assert '7.130' in page.locator('#reading-body .stats').inner_text()
+            assert '-1/60' in page.locator('#reading-body .stats').inner_text()
+            page.select_option('#group-layout','II')
+            page.select_option('#group-probe','P')
+            assert '7.269' in page.locator('#reading-body .stats').inner_text()
+            assert '-1/12' in page.locator('#reading-body .stats').inner_text()
+            page.select_option('#group-rule','sharp')
+            assert '6.667' in page.locator('#reading-body .stats').inner_text()
+            page.reload()
+            page.wait_for_selector('#reading-body[data-ready="groups"]')
+            assert page.locator('#group-rule').input_value() == 'sharp'
+            page.select_option('#group-rule','uninformed')
+            assert '8.000' in page.locator('#reading-body .stats').inner_text()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             choose_reading('witness')
             assert page.locator('#witness-case option').count() == 489
             assert '463' in page.locator('#reading-body .stats').inner_text()
@@ -180,6 +195,7 @@ with sync_playwright() as p:
             assert '-2/225' in page.locator('#reading-body').inner_text()
             page.select_option('#witness-case', '7431580-7431622/4')
             page.get_by_text('What if the transfer could be any amount?', exact=True).click()
+            assert 'one case' in page.locator('#transfer-condition').inner_text()
             assert '−1/15' in page.locator('#reading-body').inner_text()
             assert '+1/15' in page.locator('#reading-body').inner_text()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -193,6 +209,7 @@ with sync_playwright() as p:
             with page.expect_download() as event:
                 page.click('#save-witness')
             case = json.loads(event.value.path().read_text())
+            assert case['pooled_two_wait_condition']=='extra_local'
             assert case['panel']['inferred_neutral'] is None
             assert case['addition']['added'] == -3 and case['addition']['predicted'] == 0
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

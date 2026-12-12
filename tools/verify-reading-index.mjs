@@ -10,6 +10,38 @@ const json = (n) => JSON.parse(bytes(n));
 const large = 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac';
 const small = '4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47';
 const close = (a, b) => assert.ok(Math.abs(a - b) < 2e-11, a + ' vs ' + b);
+{
+  const cases = json('three-groups'), joint = json('transfer-assumptions');
+  assert.equal(cases.manifest_sha256, large);
+  assert.equal(joint.manifest_sha256, large);
+  const value = (r) => { const [a,b = 1] = r.split('/').map(Number); return a/b; };
+  const unique = new Map();
+  for (const p of json('quiet-witness').panels) {
+    const [a,,,b] = p.contact, key = [Math.min(a,b),Math.max(a,b)].join('-');
+    const detail = joint.additional_locations.find((c) => c.contact.join('-') === key);
+    if (detail) assert.equal(detail.neutral, p.checked_neutral);
+    const code = detail?.sufficient || (p.stage === 'paired' ? 'extra_local' : 'any_real');
+    assert.equal(unique.get(key) || code, code);
+    unique.set(key, code);
+  }
+  assert.equal(unique.size, 481);
+  for (const [k,n] of Object.entries(joint.counts)) assert.equal([...unique.values()].filter(x => x === k).length, n);
+  assert.equal(cases.layouts.length, 2);
+  for (const d of cases.layouts) for (const [tag,charge] of [['N',0],['P',1]]) {
+    const r = d[tag], policies = r.separation.binary.strategies;
+    close(sum(r.radial_e.map(value)),charge);
+    assert.equal(d.offsets[4],1553016904);
+    assert.ok(value(r.lower.weighted[2]) > 7);
+    assert.ok(value(r.separation.fixed) > 0 && value(policies.uninformed.mean) > 0);
+    const q = policies.unsharp;
+    close(sum(q.replies.map(x => value(x.probability) * value(x.mean_given_reply))), value(q.mean));
+    close(value(q.mean), charge ? -1/12 : -1/60);
+    close(sum(q.replies.map(x => value(x.probability) * value(x.weighted_score))), 112/15);
+    assert.ok(q.replies.every(x => value(x.weighted_score) > 7 && value(x.highest_work) > 0));
+    close(value(policies.sharp.score), 20/3);
+  }
+  console.log('Verified both split controls and all 481 transfer assumptions.');
+}
 const info = json('information'),
   shapes = json('shapes'),
   d = json('spectrum'),
