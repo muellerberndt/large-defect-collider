@@ -1,5 +1,61 @@
 # Collider research journal
 
+<a id="arrival-identity"></a>
+
+## Did the same charge reach the last station?
+
+12 December 2026 · Reciprocal Seam · OW-02, 04, 09 and 30
+
+The last two stations always spot a launch. They cannot tell which station launched it or which charge it had.
+
+On a five-station path, add a neutral or negative tag at the first or third station. Leave a fifth copy unchanged. Only the four launches leave a single at the last station. Each time it is equally likely to be neutral or negative. A direct tag placed there is easy to distinguish.
+
+The first contact tells us which station launched the signal. That station retained its tag. The receiving pair made a fresh pair of products. This tests ordinary completed services on one Level 202 path, with the other contacts held quiet. It leaves the identity of a freely travelling body open.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/627056035fa8f207f4bed3b243a326d3582545d6/model/candidate_laws/reciprocal_seam/openwave/experiments/free_matter_identity/README.md)
+
+<a id="helper-charge"></a>
+
+## Can a helper lend a charge and come back unchanged?
+
+12 December 2026 · Reciprocal Seam · OW-01, 08, 09 and 12
+
+A finite helper that gives up one count on every successful attempt leaves a detectable change.
+
+Give the helper three possible stock counts, zero through two. On separate copies compare the distribution before the experiment with the distribution after success. If half the attempts succeed, the probability of some set of counts must change by at least one sixth. The bound allows observers to keep only successful returns, provided they count every attempt.
+
+An idle control gives no change. The calculation covers a definite transfer in one direction, with every auxiliary stock counted. Combining opposite transfers can hide it. The tested operations leave the origin of the one-third assignment open.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/627056035fa8f207f4bed3b243a326d3582545d6/model/candidate_laws/reciprocal_seam/openwave/experiments/charge_identifiability/README.md)
+
+<a id="pulse-voltage"></a>
+
+## Does the earlier pulse pick out the lower voltage?
+
+12 December 2026 · Reciprocal Seam · OW-20, 21 and 29
+
+Two Level 202 receivers give the opposite order. The first reports 1.228 and the second 0.896 relative to the same neighbour of a negative source.
+
+On the radius-24 camera, the observers repeat 52 balanced preparations and time a separate circuit pulse. Of 141 selected stations, 85 detect it. The two receivers first respond at appointments 9 and 12. Moving either reading by one appointment preserves their order.
+
+An inverse range and a logarithm are distinguishable on this apparatus. Both miss the three groups held out of the fit. Transferring a clock rate to every appointment is a supplied calibration. The result tests these labels as a ruler. It leaves the physical distance law open.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/627056035fa8f207f4bed3b243a326d3582545d6/model/candidate_laws/reciprocal_seam/openwave/experiments/ranged_voltage/README.md)
+
+<a id="finite-shared-record"></a>
+
+## How much should two guards change their joint reports?
+
+12 December 2026 · Reciprocal Seam · OW-19 and 26
+
+The uncertainty in their pooled records rises most at one fifth of the available preparation change. At half the change it falls below its starting value.
+
+Two guards try to predict a neighbour’s charge from their own reports. We vary the frequencies of eight openings among 132 possible preparations. Their guesses keep improving as the uncertainty reverses direction. Both Level 202 cuts give the same result. Adding a random bit preserves the effect. Sharing the actual charge removes the difference between opposite settings.
+
+The peak increase is 0.00104881 nats, a unit of information. A gravity test needs an independent reading of boundary area at fixed volume on this same region. The measured change gives a precision target once the full entropy and ordinary stress are accounted for.
+
+[Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/627056035fa8f207f4bed3b243a326d3582545d6/model/candidate_laws/reciprocal_seam/openwave/experiments/finite_source_response/README.md)
+
 <a id="source-switch"></a>
 
 ## What reaches the probe after a source gains energy?
@@ -79,6 +135,18 @@ If the pulses are centred and these are the stationary weights of a common vacuu
 Wider checks allow different motions and unknown source shapes. The assumed common generators fail the held comparisons. All 160 tests predicting reversed circuit combinations succeed. This rules out a direct identification of the selected records. It leaves open how to identify the Level 202 horizon.
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
+
+<a id="two-circuits"></a>
+
+## Do two different arrivals mean two polarizations?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+One station hears the first launch after eight comparisons and the second after ten. Another station hears them after fourteen and sixteen. At comparison fourteen the receivers can tell the launches apart. Yet one pair of neighbours at the shared boundary can predict both histories from its own readings.
+
+A third station on a different route hears the second launch first. The prediction from a single input fails there. Two paths can carry different messages. To identify light we need two independent sideways responses at the same momentum.
+
+[Receiver histories and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/03187688e033ae19db4415f508d4812f25a54ec7/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/ROUTES.md)
 
 <a id="electric-direction"></a>
 
