@@ -54,6 +54,20 @@ Both ceilings fall below the proposed horizon allowance of 0.407742 nats per own
 
 [Method and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/counted_pool/README.md) · [Readings](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/counted_pool/counted.json) · [Beginner’s guide](https://ldc.floatingpragma.ai/observer-records.html#counted-pool) · [Journal](https://ldc.floatingpragma.ai/journal.html#counted-pool)
 
+## How do you weigh an excitation?
+
+12 December 2026. [Signed endpoints](https://github.com/FloatingPragma/observer-patch-holography/blob/01d464da0dc1783885ec5082442850c9dce33011/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/recoil_mass/README.md) · [Held gain](https://github.com/FloatingPragma/observer-patch-holography/blob/01d464da0dc1783885ec5082442850c9dce33011/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/kinetic_shell/README.md) · [Stress in a stationary chamber](https://github.com/FloatingPragma/observer-patch-holography/blob/01d464da0dc1783885ec5082442850c9dce33011/model/candidate_laws/reciprocal_seam/openwave/row_26/tagged_mass_response/boost_weighing/README.md)
+
+Simulated counts at observer 228 give the broad negative packet a directional inertia of 4.195 to 4.197 in exchange units. They predict a held velocity of 0.208777 to 0.208864. The release gives 0.208829. Changing width at fixed tag raises inertia by about 12%. A double shares the lower response despite 24 extra units of phase energy. Fitting the first two gains with equal increments of mechanical momentum predicts 0.76514 to 0.76813 for a third. Simulated counters give 0.75581 to 0.75591. The [Level 202 chamber](https://github.com/FloatingPragma/observer-patch-holography/blob/01d464da0dc1783885ec5082442850c9dce33011/model/candidate_laws/reciprocal_seam/openwave/row_02/energy_exchange/README.md) has its own energy reference. Neither assigns a rest mass to an archived footprint.
+
+## Can three readings test an area without measuring the volume?
+
+12 December 2026. [Three orientations](https://github.com/FloatingPragma/observer-patch-holography/blob/90cbfca689066a6c894d49fbaa3c1b8a69526331/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/README.md) · [Charged release](https://github.com/FloatingPragma/observer-patch-holography/blob/90cbfca689066a6c894d49fbaa3c1b8a69526331/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/mesh_limit/README.md) · [Timing](https://github.com/FloatingPragma/observer-patch-holography/blob/90cbfca689066a6c894d49fbaa3c1b8a69526331/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/band_drift/README.md) · [Light](https://github.com/FloatingPragma/observer-patch-holography/blob/90cbfca689066a6c894d49fbaa3c1b8a69526331/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/geodesic/README.md) · [Clock](https://github.com/FloatingPragma/observer-patch-holography/blob/90cbfca689066a6c894d49fbaa3c1b8a69526331/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/return_clock/README.md)
+
+The closed-address entropy and marked pulse weight balance on all 18 prepared arms at 59 and 22. With a common volume derivative across the rotations, the best common conversion of the directional optical areas at 22 leaves a combined residual between 9.56% and 9.57%. The test leaves contact-dependent clock factors open.
+
+On fully enrolled subdivisions the scaled inward acceleration of the six-owner release tends to 169.6096 millionths for the lower stock, 20.0195 for a colour and zero for a vacancy. This limit separates a charged response from one coupling to an ordinary mass. The two paths at 444 meet 30° apart. Matched regular paths explain their echo times within 0.016 hand radians. Changing the field returns per tour changes the matter clock’s fractional rate shift from 4.85 to 77.74 parts per million.
+
 ## Does a patch on the sphere measure a clock rate?
 
 12 December 2026 · Reciprocal Seam · OW-28 · Level 3
