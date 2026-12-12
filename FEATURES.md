@@ -130,6 +130,14 @@ The [player register](docs/LSS/player-experiments.js) lists the IDs, groups, cam
 
 ## Headless experiments and readers
 
+For the [four-receiver mass comparison](https://ldc.floatingpragma.ai/journal.html#field-rest-gap), run
+`node science/sphere_field/guide-gap.mjs [RER-checkout]`. It defaults to the sibling
+`reverse-engineering-reality` checkout. The [replay](science/sphere_field/guide-gap.mjs) verifies
+the registered wiring, runs both openings and checks all signed readings against
+[the saved receipt](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/field_mass/guide.json). The optional
+`--save` creates a missing receipt and refuses to overwrite one. The archive inversion and
+changed-law checks run separately with [the Python reader](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/field_mass/README.md#replay).
+
 Run these from the LDC checkout. Each reader exposes its flags with `--help`.
 
 | Tool | In the browser | Use and source |

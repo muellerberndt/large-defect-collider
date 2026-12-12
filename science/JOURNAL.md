@@ -1,5 +1,11 @@
 # Collider research journal
 
+## Does a pulse have a rest mass of its own?
+
+On the Level 202 radius-7,904 wiring, the pairs at 1557806101, 1557806128 and 1557806105 recorded one released pulse. The difference of the outer two and an independent single-hop measurement predicted a squared gap of 4/9. Their three-way sum measured it directly, giving 0.679674 radians per local record at zero longitudinal phase. The response of the fourth pair at 1557804600 on a wider opening fixes the exposed-side weight at 1/9 per side. The local squared gap is zero in the tested equation. At appointment three the fourth pair supplied exactly the missing 1/243 of an electric reading unit. A matched control with a local squared gap of 1/9 gives the identical narrow answer and misses the second wide sum by 1/108.
+
+In the separate radius-3,000 archive, two pairs provided an independent inversion from the first six appointments. Their result predicted 2,994 later far changes from the near input. The exact echo is sensitive to rounding. The four-pair comparison gives a tighter error bound at the same absolute reading precision. Neither test weighs the material source. [Observer comparison and limits](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/field_mass/README.md) · [Readings and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_02/field_mass/readings.json) · [Collider replay](sphere_field/guide-gap.mjs) · [Journal](https://ldc.floatingpragma.ai/journal.html#field-rest-gap)
+
 ## Do the colour and weak readings come from one carrier?
 
 A prepared colour pair and its occupied weak centre give one six-dimensional internal response. The measured turns span 36 independent operations. Two unmixed triplets permit at most 18. Twelve longer sequences agree with the reconstruction. Identical copies give the same readings, leaving the three flavours in each charge class tied. Two native weak births on a prepared six-colour source link neutral and positive partners. A common detector changes the exterior probe with probability 1/9 given its initial reading. With the initial probe unread the common output is dark. Copying that reading gives 2/9 and recording the route gives 1/3.
