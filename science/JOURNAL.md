@@ -1984,6 +1984,36 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="two-turns"></a>
+
+## Can a charge come home and leave a signal?
+
+13 December 2026 · Reciprocal Seam · Level 202 · OW-28
+
+Yes. Near 38077, observer 1360103643 sends charges around either of two loops. Each trip returns every label to its owner. The receivers see no change during preparation. After one free comparison, observer 1360103510 reads three contacts and can tell which loop the sender chose. This is a simulated follow-up to the Level 202 opening.
+
+**Can the sender choose a contact to leave quiet?** Go round the first loop once and the second twice. The middle contact reads zero because two changes cancel exactly. Its neighbours record −1/6 and +1/6. A listener watching only the middle contact would miss the signal.
+
+**How does the sender know it arrived?** The listener checks two contacts and sends a reply around a closed loop. Back at the sender, one contact changes by 1/39 after two free comparisons. Hold the reply for one comparison and the mark arrives at three. Block the reply and the mark disappears.
+
+**Is that enough to aim a light ray?** Five launch settings test six ways of reading the three contacts as a direction, including the share of the signal on each. Light crossing the same two round shells must obey one rule for how its angle changes. All six readings break that rule even if both observers can rotate their instruments freely.
+
+**Why choose different loops?** The catalogue selects pairs with a trapped oscillation. Across all 1,189 selected pairs, restoring the charges before any free step leaves at most one independent electrical signal outside the two rims. The nearby loops 38129 and 38130 give two. They reach the listener in different proportions.
+
+**Could a listener know the choice before launch?** Yes. At 77348–77458, pause midway through the exchanges and a listener sees a change during the pause. Undoing the exchanges then restores the labels but leaves two distinct signals. Requiring a quiet preparation removes that shortcut.
+
+**Can the same observer time another reply?** At 77348–77458 a second listener returns a mark to 1360241572 at count four. Waiting one extra comparison moves it to five. A further listener sees the outgoing signal one comparison later, with a change of shape.
+
+**How can they tell the shape changed?** Divide the second reading by the first nonzero one. At the further listener this ratio increases by exactly 23/15 for every detectable launch of the tested kind. A copy that just travelled longer or got weaker would keep the same ratio.
+
+**Can counting the records fix Λ instead?** It could, with two independent facts about the same horizon. A physical area measurement must put the horizon at least as high as the proposed area. An encoding of all its alternatives must cap it there. If the bounds meet, the area sets Λ.
+
+**What goes wrong with two copies?** A sign fixed before the sender picks a message gives them no extra choice. Under the tested assumptions, two readings of the same choice at 99% decoding success carry at most 0.398166 nats per owner. A nat is a unit of information. The proposed horizon needs about 0.407742. This rules out that channel alone.
+
+**What would finish the comparison?** The electrical readings need an independent connection to measured light directions and travel times, or the observers need both horizon bounds. Until one route works, these signals give no physical value of Λ and no measured disagreement with ΛCDM.
+
+[Two turns](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/beam/README.md) · [Five settings](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/beam/record.json) · [Relay controls](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/beam/test_beam.py) · [Bearing proof](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/beam/Bearing.lean) · [Pair census](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/beam/read.py) · [Quiet launch](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/echo/direction/pilot/README.md) · [Later return](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/echo/spectrum/README.md) · [Pulse changes](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/echo/spectrum/record.json) · [Horizon bounds](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/simpler_route/enclosure/README.md) · [Counting controls](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/simpler_route/enclosure/record.json) · [One-clock inference](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/local/FLIGHT.md) · [Angular checks](https://github.com/FloatingPragma/observer-patch-holography/blob/90008e284fae355bdd35aeb99c690dd7c4c6cfcd/model/candidate_laws/reciprocal_seam/openwave/row_28/record_ball/capacitor/beam/angles.py)
+
 <a id="timed-electrodes"></a>
 
 ## Can one clock tell how space curves?
