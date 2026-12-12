@@ -467,6 +467,12 @@ with sync_playwright() as p:
                 page.get_by_text('Download the wait comparison').click()
             assert json.loads(event.value.path().read_text()) == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-wait.json').read_text())
+            page.get_by_text('Can counting the other seats rule out halves?', exact=True).click()
+            hosts = page.get_by_text('Download the three preparations')
+            assert hosts.is_visible() and hosts.get_attribute('download') is not None
+            assert '376,200' in hosts.locator('xpath=ancestor::details[1]').inner_text()
+            assert page.request.get(hosts.evaluate('a => a.href')).json() == json.loads(
+                (docs / 'LSS/data/observer-readings/charge-hosts.json').read_text())
             page.get_by_text('Can a single comparison rule out a split?', exact=True).click()
             flag = page.get_by_text('Download every reader setting')
             assert flag.is_visible() and flag.get_attribute('download') is not None

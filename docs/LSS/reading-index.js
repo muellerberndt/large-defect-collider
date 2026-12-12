@@ -2598,6 +2598,16 @@ function chargedRoute(data, checks, key) {
       '<p>Immediate return hides every split. Add the results of two consecutive waits, then divide by the same sum for the intact delivery. On this geometry the answer recovers the share for any positive number of updates in exact arithmetic. Small signals can fall below a real meter’s resolution.</p>' +
       '<p><a href="journal.html#charge-wait">Why the reference works</a> · <a download href="' +
         file('charge-wait') + '">Download the wait comparison ↓</a></p>') +
+    more('Can counting the other seats rule out halves?',
+      '<p>Count a double twice, a single once and a vacancy zero times. On three Level 1 copies, let every weak single be of either kind. Ask which counts could make all the contact readings balance without an outside source. The last column tests a different charge rule with different contents.</p>' +
+      table(['Copy', 'Total load', 'Colour stocks', 'Colour stocks for a quarter split'], [
+        ['A', '80', '3', '36'],
+        ['B', '79', '3', '39'],
+        ['C', '80', '9', '42'],
+      ]) +
+      '<p>Only 44 of 376,200 count combinations balance in the first test. Every one puts the whole charge on one product and zero on the other. Either order works. The charge table helped choose the contents of the copies. The archived sphere starts with a net charge of −46 thirds. It records changes from that starting point.</p>' +
+      '<p><a href="journal.html#charge-hosts">Why the spare vacancy matters</a> · <a download href="' +
+        file('charge-hosts') + '">Download the three preparations ↓</a></p>') +
     more('Can a single comparison rule out a split?',
       '<p>On fresh Level 1 copies, observers 1 and 3 compare their link with its opening value. On a match they turn a phase and erase the answer. They repeat once and then try to undo the formation. The table gives the chance of success. The other columns change what the reader compares.</p>' +
       table(['Charges', 'Opening', 'Pair 10 and 11', 'After exchange'], [

@@ -322,6 +322,19 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const { manifest_sha256, primary, prepared, delivery, counts } = json('charge-hosts');
+  assert.equal(manifest_sha256, 'af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3');
+  assert.deepEqual([primary.initial_thirds, primary.settled_thirds], [-46, -46]);
+  assert.deepEqual(Object.values(prepared).map(p => [p.total_load, p.layout[2].length, p.quarter_control.C]),
+    [[80,3,36],[79,3,39],[80,9,42]]);
+  assert.deepEqual(prepared.B.exhaustive_schedule, [[35,1,18]]);
+  assert.equal(counts.tested, 376200);
+  assert.equal(counts.feasible.length, 44);
+  assert.deepEqual([...new Set(counts.feasible.map(row => row.slice(3,5).join(',')))].sort(), ['0,1','1,0']);
+  assert.equal(delivery.parked_route.at(-1), 79);
+  assert.deepEqual(delivery.orders.map(row => row.slice(-2)), [[0,-3],[-3,0],[0,-3],[-3,0]]);
+}
+{
   const { manifest_sha256, contacts, programs, scans } = json('charge-flag');
   assert.equal(manifest_sha256, 'af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3');
   assert.deepEqual(contacts.map(c => c.owners), [[1,3], [10,11], [25,66]]);

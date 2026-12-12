@@ -890,6 +890,20 @@ Recording the charge position before the first visit erases the change and prese
 
 [Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
 
+<a id="charge-hosts"></a>
+
+## Three preparations that distinguish a whole charge from fractions
+
+13 December 2026 · Reciprocal Seam · OW-01 · Level 1
+
+On complete copies, count singles once and doubles twice. Hide the weak labels and allow real charge responses. Require absolute balance against a common vacancy zero and a nonzero double on each. Load totals 80 and 79 already exclude halves. Keep three colour stocks at both loads and compare a third copy with load 80 and nine colour stocks. Of 376,200 weak count triples, 44 balance, each with one silent product. Neither order is selected. Independent elimination confirmed the count and the minimum incompatible residual of 1/322 of a parent.
+
+On the second copy a vacancy at 18 takes the opening before 3 unless the opening is commissioned. Moving the spare vacancy to 79 allows 1–3 with ordinary scheduling. After a nine-edge delivery route, 79 and 3 record zero and −3 thirds in either order. The archived primary retains a total of −46 thirds. The follow-ups use the assigned charges in choosing their contents. At 36, 39 and 42 colour stocks, a different electric rule admits quarters. An independent reason for the three balanced inventories is open.
+
+In a separate replay, four averages from two source contacts predict the third to within 8 × 10⁻¹⁴. Quarters recover all 64 signs when the action scale and local phases change with the coupling. Additional tests constrain coherent phase control and a common interaction during staging.
+
+[Counts and delivery](../docs/LSS/data/observer-readings/charge-hosts.json) · [Proof and control](https://github.com/FloatingPragma/observer-patch-holography/blob/470b1f7b30daf16d3b1f31c1b8b2773afa4362a0/model/candidate_laws/reciprocal_seam/openwave/row_01/closed_hosts/README.md) · [Four tests](https://github.com/FloatingPragma/observer-patch-holography/blob/470b1f7b30daf16d3b1f31c1b8b2773afa4362a0/model/candidate_laws/reciprocal_seam/openwave/row_01/REVIEW_20261213.md)
+
 <a id="charge-flag"></a>
 
 ## Can a reader tell whether the whole charge moved?
