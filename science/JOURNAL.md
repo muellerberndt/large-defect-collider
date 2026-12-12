@@ -685,6 +685,32 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="three-circuits"></a>
+
+## Can three outside observers recover three signals?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Levels 2, 3 and 202
+
+At Level 202, observer 0 can send a charge around three circuits. Each turn brings the charge home. The direction sets the sign of the turn. Three pairs of neighbours outside those circuits each compare one electric reading with a quiet copy. Put their reports together after one free field step and they can recover all three signed counts.
+
+One forward turn on the first circuit, two backward on the second and three forward on the third give readings of −9, 21 and −3 in units of 1/54 of the launch charge. This example was replayed. Other settings use the measured response matrix.
+
+Every circuit changes a different combination of the three readings. No combination of turns can hide all three signals unless the net count on every circuit is zero. The outside therefore carries more information than one average can hold. We replayed the preparation on connections recorded in two overlapping cuts. The step counts an operation. The experiment gives no elapsed travel time in seconds.
+
+On the complete Level 2 sphere three circuits told observer 0 how much energy a separate magnetic signal would need. The predicted minimum was about 3.2561 in the model’s energy units. A uniform preparation gave that value exactly. Moving flux between two outside faces kept the totals fixed and raised the energy by about 0.6034.
+
+Could that cost tell us how far apart two places are? We found 398 pairs of separate groups with the same area weights and all nine starting readings identical. Every pair differed on at least one next reading. The energy rule alone cannot predict how the signal travels.
+
+We also turned a probe by 90° inside the same Level 3 patch. Its apparent clock ratio changed from about 0.871 to 0.815. Enabling every connection gave about 0.884 in both directions. A separate timing test gave 0.1752 where a point detector would allow at most 0.1474. A real probe covers several faces, which also changes the result on a round control.
+
+Counting whole faces cannot give the exact round areas at three different durations measured in fixed ticks on Level 202. A detector can register a fraction of a face. At equal average signal, intermittent and steady launches then differ in how much the readings fluctuate. We need to show which fraction measures a physical area.
+
+There is a way to determine Λ without locating the horizon first. On a closed surface shaped like a sphere, follow three narrow bundles of light at every point. Two cross the surface straight on from opposite sides. The third crosses at an angle. Compare each bundle’s area before, at and after the crossing.
+
+If neither outside reading is smaller than the middle one, ordinary focusing forces each bundle to keep its area. This gives Λ times the surface area equal to 12π under the vacuum assumptions, including free rays without twist or crossings. The missing measurements are the proper areas of the same surface and light bundles. The electric signals above do not supply those measurements.
+
+[Three receivers](https://github.com/FloatingPragma/observer-patch-holography/blob/dde9eface4930b554ac98aa24ff00a00871917cb/model/candidate_laws/reciprocal_seam/openwave/row_28/redistribution/local/README.md) · [The energy calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/dde9eface4930b554ac98aa24ff00a00871917cb/model/candidate_laws/reciprocal_seam/openwave/row_28/redistribution/README.md) · [Turning the probe](https://github.com/FloatingPragma/observer-patch-holography/blob/dde9eface4930b554ac98aa24ff00a00871917cb/model/candidate_laws/reciprocal_seam/openwave/row_28/cap_response/README.md) · [Three delays](https://github.com/FloatingPragma/observer-patch-holography/blob/dde9eface4930b554ac98aa24ff00a00871917cb/model/candidate_laws/reciprocal_seam/openwave/row_28/modular_range/README.md) · [Whole faces](https://github.com/FloatingPragma/observer-patch-holography/blob/dde9eface4930b554ac98aa24ff00a00871917cb/model/candidate_laws/reciprocal_seam/openwave/row_28/loop_time/README.md) · [Fractional readings](https://github.com/FloatingPragma/observer-patch-holography/blob/dde9eface4930b554ac98aa24ff00a00871917cb/model/candidate_laws/reciprocal_seam/openwave/row_28/loop_time/masks/README.md) · [Surface curvature](https://github.com/FloatingPragma/observer-patch-holography/blob/dde9eface4930b554ac98aa24ff00a00871917cb/model/candidate_laws/reciprocal_seam/openwave/row_28/vacuum_source/README.md) · [The light test](https://github.com/FloatingPragma/observer-patch-holography/blob/dde9eface4930b554ac98aa24ff00a00871917cb/model/candidate_laws/reciprocal_seam/openwave/row_28/vacuum_source/pencils/README.md)
+
 <a id="loop-area"></a>
 
 ## Can a signal count cells that never send a report?
