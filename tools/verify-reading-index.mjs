@@ -550,6 +550,24 @@ const ranking = JSON.parse(rankingFile);
   assert.equal(trials['0010'].excess,trials['1010'].excess);
 }
 {
+  const arrival = json('empty-arrival');
+  assert.equal(arrival.rest_energy, null);
+  const a = arrival.vacancy_delay_nine;
+  assert.deepEqual(a.all_sites, a.field_only);
+  assert.ok(a.receiver_only.Y > a.field_only.Y + 0.12);
+  for (const [key, gap, phase] of [['024','0','0'], ['015','1/6','-1/2'], ['123','-1/6','1/2']]) {
+    const c = arrival.cases[key];
+    assert.equal(c.stationary_work, gap);
+    assert.equal(c.vacancy_control[2], 0);
+    assert.equal(c.paths.return.final.lower, 1553777122);
+    for (const bias of [-3, 0, 3]) {
+      assert.equal(c.tests.return[9][bias].phase, phase);
+      assert.equal(c.tests.return[9][bias].visibility, 1);
+      assert.ok(c.tests.direct[9][bias].visibility < 1);
+    }
+  }
+}
+{
   const circuit = json('charge-circuit');
   assert.equal(circuit.rest_energy, null);
   assert.equal(circuit.sites[0], 1553777120);

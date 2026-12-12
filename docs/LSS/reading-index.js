@@ -2992,6 +2992,10 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('What does an empty receiver gain?',
+      '<p>On a fresh Level 202 replica, ten exchanges and two waits take the single from 1553777120 to 1553777122. The direct path leaves 1/6 circulating. The detour leaves none. Changing the positive neighbours between trials gives stationary field differences of 0 and ±1/6.</p>' +
+      '<p>The donor loses the single that arrives. <a href="journal.html#empty-arrival">Compare the two clocks</a> · <a download href="' +
+      file('empty-arrival') + '">Download the arrival readings ↓</a></p>') +
     more('Can the charge return without leaving a pulse?',
       '<p>On a twelve-observer replica around 1553777120, ten scheduled exchanges send one negative charge round the loop. Each link records the transfer and the field returns exactly. A longer trip lowers the peak field work to 7/36.</p>' +
       '<p>Both paths hold the single for the same time as their idle controls. Its own rest energy cancels in each comparison. <a href="journal.html#charge-circuit">Compare the routes</a> · <a download href="' +
