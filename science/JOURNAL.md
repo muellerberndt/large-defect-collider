@@ -1262,6 +1262,30 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="clock-release"></a>
+
+## Can a colour clock predict the first step and the flash?
+
+13 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+On a simulated standing wave, local colour readings predicted nine inward releases and sixteen later arrivals with inward turns. The predictor saw 16,447 pairs of local probabilities and the instrument settings. It received no map of the wave strength.
+
+For the four largest ranges the release agreed within 0.11% with the inverse-square estimate from a separate push and the clock profile. The source spreads through the region. The measured work inside a ring grows with its radius.
+
+We then used a marked colour as the sender. One circuit reduced outgoing field work relative to blue and gave outward motion. With an equal draw between one forward circuit and four circuits with the exchange reversed, the sender added work and a second marker moved inward. We chose the mixture to test those signs. The strength multiplied by range squared varied by a factor of 2.8 across nine ranges.
+
+With independent timing and a lead of 352 counts the beam turned inward. Its delay was +0.661 by paired counts and −0.391 on the receiving hand per unit product of exposure probabilities. The hand itself slowed. The observer comparison is calculable, while the physical choice of clock and the strength between free masses remain open.
+
+In a second experiment the source has a fixed chance to act at every count. A coherent pulse on seven faces gives an inverse-square impulse per unit change in this rate, along two bearings in the long-history limit. At matched outgoing work, twice the centre pulse gives only one part in 3.496 of the horizontal strength. The complete source inertia and the origin of this rate remain open.
+
+Separate catalogue simulations tested what the instruments can infer. On the complete Level 1 sphere, observers 52 and 56 recover mean emitted work of 0.01461526 in the model units. On the Level 202 patch, two readings on face 75 predict a change at 69. The replay gives a delay of 0.001079 calibrated intervals and a turn of 229.51 microradians. Reversing the meter reverses both changes.
+
+On two other Level 202 patches a zero-charge neighbour lets a confined signal affect outside readers. With the sign randomized, their mean electric changes vanish while their squared readings increase by 0.00003705 and 0.00040714. The archived openings and the subsequent commissioned operations have separate records.
+
+The catalogue comparisons use release 20261203-electric-seams-v1. The Level 1 manifest SHA-256 is af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3. The Level 202 radius-7,904 manifest SHA-256 is c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac.
+
+[Seven faces](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/optical_mass/gateway/active/flower/NOTE.md) · [Two catalogue pairs](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_26/catalogue_source/broadcast/NOTE.md) · [Receiver weighing](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_26/catalogue_source/weights/NOTE.md) · [Local flight](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_27/catalogue_link/NOTE.md) · [Clock and recoil](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/optical_mass/gateway/NOTE.md) · [Beam](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/optical_mass/beam/NOTE.md) · [Collider calculation](https://github.com/muellerberndt/large-defect-collider/blob/2c6342f6717bbaa5da949ca62cedbbd6eed61146/science/gateway_clock/NOTES.md) · [Marked sender](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/optical_mass/gateway/active/mixed/NOTE.md) · [Independent timing](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/optical_mass/gateway/active/mixed/INDEPENDENT.md) · [Work and pressure](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/shell/optical/standing/NOTE.md) · [Finite theorem](https://github.com/FloatingPragma/observer-patch-holography/blob/aaa030d0901e3b6d8ea0f0be07ef935189c7f186/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/optical_mass/gateway/active/mixed/TRANSFER.md)
+
 <a id="three-surveys"></a>
 
 ## Can a third survey tell us how a shell falls?
