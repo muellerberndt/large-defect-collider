@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "docs/LSS/data/observer-readings/release-comparisons.json"
 OW = "model/candidate_laws/reciprocal_seam/openwave/"
 REPO = "https://github.com/FloatingPragma/observer-patch-holography"
-PIN = "8c9ecc098b39cb119b493990563880d9d2b71f0f"
+PIN = "7d0bf6f1b1562019254ddaa181177b793e602a1a"
 RELEASE = "20261203-electric-seams-v1"
 LEVEL = {
     1: "af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3",
@@ -59,6 +59,21 @@ def score_counts(record, trials):
 
 def memory(src):
     d = src["readings.json"]
+    plain = src["ordinary.json"]
+    cal = plain["calibration"]
+    first = d["results"][0]["banks"][1]
+    bank = first["observed"]["release"]["counts"][0][0]
+    assert d["tags"][0] == d["settings"][0] == cal["setting"] == "1"
+    assert d["results"][0]["owners"] == cal["owners"] == [1, 3]
+    assert first["wait"] == cal["wait"] == 1
+    assert sum(map(sum, bank)) == cal["trials"] == d["trials_per_setting"]
+    assert sum(q[0] for q in bank) == cal["blanks"]
+    x = 2 * Q(cal["blanks"], cal["trials"]) - 1
+    assert x == Q(cal["contrast"]) and x - Q(2, 10000) >= Q(99142, 100000)
+    assert Q(cal["theta_upper"]) == Q(9, 100)
+    assert Q(cal["every_wait_lower"]) == 1 - Q(9, 100) * Q(614, 1000)
+    assert plain["manifest_sha256"] == d["manifest_sha256"] and len(plain["arms"]) == 3
+    assert Q(plain["joint_error"]) == Q(3, 10000)
     assert d["level"] == 1 and d["trials_per_setting"] == 2**33
     results = []
     for case in d["results"]:
@@ -85,6 +100,40 @@ def memory(src):
             banks.append(dict(wait=bank["wait"], **scores))
         assert len(banks) == 10 and min(v["release"][2] for v in banks) < 0.939
         assert min(v["twice_kick"][3] for v in banks) < 0.94
+        ordinary = plain["arms"][len(results)]
+        assert case["owners"] == ordinary["owners"]
+        for obs, bound, record in zip(
+            banks, ordinary["banks"], case["banks"], strict=True
+        ):
+            a, b = record["observed"]["release"]["counts"][0]
+            c = [
+                complex(x - y - z, w + v - u) / cal["trials"]
+                for (x, y, z), (u, v, w) in zip(a, b, strict=True)
+            ]
+            score = (1 + sum(map(abs, c))) / 2
+            best3 = max(
+                0.5
+                + sum(abs(sum(y for y, k in zip(c, p) if k == j)) for j in range(3)) / 2
+                for p in product(range(3), repeat=4)
+            )
+            axis = (
+                0.5
+                + max(
+                    abs(sum(y * k for y, k in zip(c, p)))
+                    for p in product((-1, 1), repeat=4)
+                )
+                / 2
+            )
+            assert obs["wait"] == bound["wait"]
+            assert (
+                0.972 < bound["four_lower"]
+                and abs(score - 0.0003 - bound["four_lower"]) < 1.01e-8
+            )
+            assert abs(min(1.0, best3 + 0.0003) - bound["three_upper"]) < 1.01e-8
+            assert abs(min(1.0, axis + 0.0003) - bound["one_axis_ceiling"]) < 1.01e-8
+            obs["ordinary"] = fields(
+                bound, "four_lower", "three_upper", "one_axis_ceiling"
+            )
         results.append(dict(**item, banks=banks))
     assert [r["owners"] for r in results] == [[1, 3], [10, 11], [25, 66]]
     return dict(
@@ -103,12 +152,39 @@ def memory(src):
         scope="Conditional equatorial overlaps for one to four message symbols in that order. The all-wait bound uses four symbols, an aligned phase frame and the calibrated chart.",
         controls="One isolated birth, a fresh or marked pair, and doubled electric kicks.",
         results=results,
+        ordinary_calibration=cal,
     )
 
 
 def response(src):
     r = src["receipt.json"]
     t = src["traces.json"]
+    alt = src["dissolved/receipt.json"]
+    assert alt["level1_manifest_sha256"] == LEVEL[1] and alt["probe"] == 0
+    assert alt["geometry"]["all_A_readings"] == [[0, 16], [12, 16], [17, 19]]
+    assert Q(alt["geometry"]["active"]["first"]) == -Q(2, 87)
+    assert abs(Q(alt["geometry"]["expanded"]["persistent"])) > Q(1, 200)
+    a = alt["supplied_real"]
+    R = Q(a["residual_work"])
+    assert Q(a["factor"]) == -Q(4, 3)
+    assert Q(a["N"]) == Q(7, 18) + Q(16, 9) * R
+    assert Q(a["P"]) == Q(5, 9) - Q(8, 9) * R
+    assert Q(a["angle"]) == (Q(a["N"]) - Q(a["P"])) / 6 > 0
+    n, p = alt["preparations"]
+    for case, total in ((n, 7), (p, 10)):
+        net = {a: 0 for a, _ in case["labels"]}
+        for a, b, v in case["fields"]:
+            net[a] = net.get(a, 0) + v
+            net[b] = net.get(b, 0) - v
+        assert len(case["fields"]) == 7
+        assert net == {
+            a: {1: 1, 2: 1, 3: 1, 4: 0, 5: -3}[stock] for a, stock in case["labels"]
+        }
+        assert sum(v * v for _, _, v in case["fields"]) == total
+        assert Q(case["cost"]) == Q(total, 18) < Q(case["launch"])
+    assert n["fields"][1:] == p["fields"][1:]
+    assert (n["fields"][0], p["fields"][0]) == ([0, 4, 1], [0, 4, -2])
+    assert -6 * Q(alt["transfer"]["angle"]) == Q(p["cost"]) - Q(n["cost"]) == Q(1, 6)
     assert r["window"] == t["window"] == [24, 10] and r["sensitivity"] == "1/200"
     limits = {}
     for key in ("neutral", "positive"):
@@ -163,6 +239,14 @@ def response(src):
         assignments=81,
         limits=limits,
         traces=traces,
+        dissolved=dict(
+            **fields(alt, "groups", "probe", "geometry", "transfer", "supplied_real"),
+            endpoints=[
+                fields(case, "labels", "fields", "cost", "affordable_sharp_count")
+                for case in (n, p)
+            ],
+            scope="Static endpoints. Group A remains silent across its cut for internal exchanges. A path using outside holders can reconnect it. Reachability from the launch is unknown.",
+        ),
     )
 
 
@@ -318,8 +402,14 @@ def cuts(src):
 def build(research, revision):
     rows = {}
     for key, name, level, files, convert in [
-        ("04", "released_memory", 1, ("readings.json",), memory),
-        ("13", "local_response", 1, ("receipt.json", "traces.json"), response),
+        ("04", "released_memory", 1, ("readings.json", "ordinary.json"), memory),
+        (
+            "13",
+            "local_response",
+            1,
+            ("receipt.json", "traces.json", "dissolved/receipt.json"),
+            response,
+        ),
         ("14", "transfer_clock", 202, ("clock.json",), clock),
         ("23", "two_cut", 4, ("records.json", "comparison.json"), cuts),
     ]:
@@ -335,6 +425,8 @@ def build(research, revision):
                 raw = (research / path).read_bytes()
             inputs[file] = sha256(raw).hexdigest()
             src[file] = json.loads(raw)
+        if key == "04":
+            assert src["ordinary.json"]["source_sha256"] == inputs["readings.json"]
         first = src[files[0]]
         assert first.get("release", RELEASE) == RELEASE
         pin = (

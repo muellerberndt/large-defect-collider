@@ -637,12 +637,17 @@ console.log('Verified station links, strict contacts and signed class informatio
   assert.equal(memory.manifest_sha256, json('selected-split').level1_manifest_sha256);
   assert.equal(groups.manifest_sha256, memory.manifest_sha256);
   assert.equal(price.manifest_sha256,'c2a013ac6c3938ee4dbab0f85574ebc0a70fc56f27e40c41aec6dae0c574fae6');
+  const cal = memory.ordinary_calibration;
+  assert.ok(2 * cal.blanks / cal.trials - 1 - 0.0002 > 0.99142);
+  assert.equal(cal.every_wait_lower, '47237/50000');
   assert.deepEqual(memory.results.map((r) => r.owners), [[1,3],[10,11],[25,66]]);
   for (const [i,arm] of memory.results.entries()) {
     assert.deepEqual(arm.banks.map((b) => b.wait), [0,1,594,712,1024,1025,1144,2048,4096,8192]);
     assert.ok(arm.all_wait_floor > 0.94 && arm.all_wait_floor < arm.first_visibility_lower);
     for (const b of arm.banks) {
       assert.equal(b.release.length, 4);
+      assert.ok(b.ordinary.four_lower > .972 && b.ordinary.four_lower < b.release[3]);
+      assert.ok(b.ordinary.three_upper >= b.release[2] && b.ordinary.three_upper <= 1);
       assert.ok(b.release[3] > arm.all_wait_floor - 0.0003);
       assert.ok(Math.max(...b.fresh_or_marked) < 0.5001);
       assert.ok(b.isolated[3] - b.isolated[0] < 0.0001);
@@ -656,6 +661,12 @@ console.log('Verified station links, strict contacts and signed class informatio
     assert.ok(x.margin > 0 && x.first_cheap_strength > 1/200 && x.first_cheap_strength < 0.0056);
   }
   const q = (s) => { const [n,d=1] = s.split('/').map(Number); return n/d; };
+  const cut = groups.dissolved;
+  assert.deepEqual(cut.groups[0], [12,16,19]);
+  assert.deepEqual(cut.endpoints.map(x=>x.affordable_sharp_count),[81,46]);
+  for (const e of cut.endpoints) close(q(e.cost),sum(e.fields.map(x=>x[2]**2))/18);
+  close(q(cut.endpoints[1].cost)-q(cut.endpoints[0].cost), -6*q(cut.transfer.angle));
+  assert.ok(Math.abs(q(cut.geometry.expanded.persistent))>1/200);
   for (const x of clock.layouts) {
     const [base,far,near] = x.delta.map(q);
     close(far-base, q(x.shift));

@@ -899,6 +899,7 @@ function releaseLinks(row, journal) {
 
 function memory(data, [pair = '1-3', wait = '594']) {
   const row = data.rows['04'];
+  const calibration = row.ordinary_calibration;
   const arm = row.results.find((r) => r.owners.join('-') === pair);
   const bank = arm?.banks.find((b) => String(b.wait) === wait);
   if (!bank) return noMatch('memory');
@@ -912,7 +913,7 @@ function memory(data, [pair = '1-3', wait = '594']) {
       select('memory-pair', 'Reporting pair', row.results.map((r) => [r.owners.join('-'), r.owners.join('–')]), pair),
       select('memory-wait', 'Free records before return', arm.banks.map((b) => [b.wait, fmt(b.wait)]), wait)) +
     stats([[bank.release[3].toFixed(5), 'overlap with all reports'], [bank.release[2].toFixed(5), 'best with three messages'],
-      [lower(arm.all_wait_floor), 'four-message floor at every wait']]) +
+      [lower(arm.all_wait_floor), 'floor from four tags at every wait']]) +
     '<p id="memory-report">The observers at ' + others.join(' and ') +
     ' each send one yes or no. In each column we allow the best grouping into that many messages and one phase correction per message. The score measures how closely the recovered phases match the four inputs across many copies. A fresh pair unaware of the tag scores 0.5.</p>' +
     table(['Messages', 'Released', 'Marked', 'Isolated', 'Double kick'],
@@ -921,8 +922,14 @@ function memory(data, [pair = '1-3', wait = '594']) {
     more('Why do four answers matter?',
       '<p>At 594 records for 1–3, 1,144 for 10–11 and 712 for 25–66, even the best three messages fall below 0.94. These waits were chosen after inspecting predictions. The comparison applies to one message per copy derived from the other charge locations. Other measurements could behave differently.</p>' +
       '<p>With trusted inputs and output calibration, a device that measures the tag and prepares a replacement scores at most 0.75. The test with separate phase calibrations uses every joint count, even if the reports occur with unequal frequencies.</p>') +
-    more('How can one return bound all later waits?',
-      '<p>The first return gives a visibility of at least ' + lower(arm.first_visibility_lower) +
+    more('What if nobody adds a tag?',
+      '<p>With the original birth alone, two return settings on these simulated copies give a lower bound of <strong>' + lower(bank.ordinary.four_lower) +
+      '</strong> with four messages at this wait. Even a general decoder of the same qubit and reports has a three-message ceiling of ' +
+      (Math.ceil(bank.ordinary.three_upper * 100000) / 100000).toFixed(5) + '. This comparison assumes perfect retention of the two sharp charge locations and a trusted detector. It includes a pair correlated with another observer.</p>' +
+      '<p>At 1–3 after one record, ' + fmt(calibration.blanks) + ' of ' + fmt(calibration.trials) +
+      ' ordinary copies returned blank. If one gain sets both the electric phase and the loss, this single count puts the recoverable overlap above 0.94474 for all three pairs at every free wait. It allows 0.0002 error on the signed contrast. The required phase corrections still need separate calibration. A distant reader cannot tell opposite phases apart while one endpoint keeps a perfect charge record.</p>') +
+    more('What if the phase convention is unknown?',
+      '<p>The original four-tag test instead uses the length of the first pair of contrasts. On the selected contact, visibility is at least ' + lower(arm.first_visibility_lower) +
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
     releaseLinks(row, 'released-memory');
@@ -941,6 +948,10 @@ function lateChoice(row) {
     table(['Preparation', 'Release work', 'Least silent work', 'Protected launches'],
       Object.entries(row.limits).map(([name,r]) => [name, r.launch.toFixed(7), r.floor.toFixed(7), r.protected + ' / ' + row.assignments])) +
     '<p>The last column allows 0.000001 extra field work for each launch with all charges revealed. Both gaps disappear at coarser resolution. Distant groups sharing an electric field could also signal. Mechanical binding remains open.</p>' +
+    '<h4>What if one group breaks apart?</h4><p>Keep the same nine holders and the outside probe at 0 in two new examples. At 12, 16 and 19, only 12 and 16 can exchange internally. They can see their own choice. No internal choice changes a signed reading across this split, even at finer resolution. The other two groups still hear each other.</p>' +
+    table(['Nine holders', 'Work at this endpoint', 'Launch records with at least this much work'], row.dissolved.endpoints.map((r,i) =>
+      [i ? 'Positive' : 'Neutral', r.cost, r.affordable_sharp_count + ' / 81'])) +
+    '<p>Moving the charge between 4 and 0 connects the two examples. Allowing a path through outside stations makes the silent group detectable again. The examples show why keeping groups intact matters. No path to them from the original launch has been demonstrated.</p><p>The same 0–4 transfer changes from −1/36 to +0.00905762 radians when a separately supplied field is added to both openings. Every material charge is unchanged. This is a control on the clock, with no assumption that ordinary exchanges produce the added field.</p>' +
     releaseLinks(row, 'local-response'));
 }
 

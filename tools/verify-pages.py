@@ -178,9 +178,13 @@ with sync_playwright() as p:
             assert '0.90745' in page.locator('#reading-body .stats').inner_text()
             assert '25–66' in page.locator('#memory-report').inner_text()
             assert page.url.endswith('#memory/10-11/1144')
+            page.get_by_text('What if nobody adds a tag?', exact=True).click()
+            assert '8,553,968,580' in page.locator('#reading-body').inner_text()
+            assert '0.90776' in page.locator('#reading-body').inner_text()
             assert page.locator('#reading-body a[download][href$="release-comparisons.json"]').count() == 1
             choose_reading('groups')
             assert '786,225' in page.locator('#reading-body').text_content()
+            assert '46 / 81' in page.locator('#reading-body').text_content()
             assert '37/36' in page.locator('#reading-body').text_content()
             assert '7.130' in page.locator('#reading-body .stats').inner_text()
             assert '-1/60' in page.locator('#reading-body .stats').inner_text()
