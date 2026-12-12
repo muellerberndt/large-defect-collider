@@ -1,5 +1,25 @@
 # Collider research journal
 
+## Can three groups stay together after the apparatus stops?
+
+On the 80-observer sphere a neutral preparation gave mean field work 0.580543. Every disconnected placement with the same pair charge readings costs at least 0.596655. For a positive preparation the corresponding numbers are 0.593016 and 0.600238. The bounds allow the outside probe to move and all fields to relax.
+
+Two local conversions and a comparison of three possible orderings supply three groups, each with two colour readings and one weak reading. Given the two conversions and prepared colours, the selected detector outcomes and one probe value occur together with probability 1/108. The preparation uses 1,079,436 booked exchanges around closed paths over 20 field intervals to reduce outgoing radiation. After release the owners record free field comparisons. On fresh copies they compare each of the 45 possible pairs in two detector settings. At every recorded wait the predicted sum of the interference contrasts exceeds 7.49 in both preparations. Mixtures of independent fragments reach at most 7 in the same test.
+
+The separation price depends on retaining the pair readings. Two separated controls score above seven and cost only 0.579176 and 0.591717. They keep the individual charge frequencies but change the correlations between groups. If observers first read which group has the exceptional charge, they can choose a different final location in each case. The resulting separated arrangements cost less on average. That calculation prices the endpoints alone. The measurement leaves the work of getting there open. These are predictions from commissioned operations on Level 1 wiring. Free stability of an identified proton or neutron remains open.
+
+[Release detector](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_13/uniform_source/README.md) · [Field work after release](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_13/uniform_release/README.md) · [Neutral placements](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_13/neutral_floor/README.md) · [Positive placements](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_13/charged_floor/README.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#three-groups-after-release)
+
+## Can the neighbours predict a charge before it arrives?
+
+Observers 0, 4 and 9 exchange their weak signals in pairs on fresh copies. Observer 37 sends its own output to an empty receiver. These comparisons predict which of three groups will deliver +2e/3 and which will deliver −e/3. On the complete Level 1 sphere the receiving sums agree in all six delivery orders. The total is zero or +e.
+
+The reference matters. Reversing the outer preparation without retaining its charge record shifts every forecast by a third. Each observer can instead record a local vacancy. Requiring opposite readings on every shared seam and zero charge at each vacancy fixes the reference for all four orientations of this source. An extra colour stock changes which fraction passes that test.
+
+A second detector compares mixtures of five settings for closed trips. If the weak interference signal predicts the colour signal for every mixture, the observed transfer direction selects +e/3. That prediction rule is an extra assumption. One local contact also switches the same pairs from a weak singlet response to a weak doublet. Changing the order of three turns gives the same contrast on a bare weak pair. The result leaves physical handedness and the six flavour assignments open.
+
+[Weak forecast and vacancy checks](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_12/production_current/README.md) · [Five-setting charge test](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_12/response_selection/README.md) · [Three-group detector](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_12/three_regions/README.md) · [Single contact and turn controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/particles/standard_model/weak_handedness/README.md) · [Journal](https://ldc.floatingpragma.ai/journal.html#predicting-three-charges)
+
 ## How can a neutral arrival raise the charge reading?
 
 Five Level 202 receivers each exchanged a double for one product of a local conversion. Three recorded no change. Two gained three raw units. It was the last two that received the neutral product. A negative double left each receiver.

@@ -457,7 +457,7 @@
       "standing": "Commissioned colour and charge candidate",
       "choice": "Natural +2e/3 charge sum and a separately metered colour pair",
       "reason": "At radius 7,904 two adjacent retained singles on footprint 79044077650042 each read +e/3. Their sum is +2e/3. On a separately prepared two-colour source the electric meter read +0.67715 ± 0.02075 at simultaneous 99% coverage, with Casimir 4/3 and the matching colour-centre response.",
-      "discriminator": "Three commissioned colour-pair tags can form charged or neutral composites below their breakup floors. Distinguishing u, c and t still requires a flavour-sensitive record and physical spin on the same freely formed carrier.",
+      "discriminator": "Two commissioned Level 1 preparations have less mean field work than every separated placement preserving the same pair charge readings. The measurements still allow cheaper arrangements if those readings change. Distinguishing u, c and t still requires a flavour-sensitive record and physical spin on the same freely formed carrier.",
       "comparison": "colour-single",
       "receipts": [
         {
@@ -527,6 +527,16 @@
           "label": "Colour and weak responses on the same pair",
           "href": "journal.html#one-colour-and-weak-response",
           "run": "level1"
+        },
+        {
+          "label": "Can three groups stay together after the apparatus stops?",
+          "href": "journal.html#three-groups-after-release",
+          "run": "level1"
+        },
+        {
+          "label": "Can the neighbours predict a charge before it arrives?",
+          "href": "journal.html#predicting-three-charges",
+          "run": "level1"
         }
       ],
       "targets": [
@@ -545,7 +555,7 @@
       "standing": "Measured local charge sum",
       "choice": "A lower weak endpoint beside two +e/3 singles",
       "reason": "At radius 7,904 the three adjacent stocks on footprint 79044077650042 read −e, +e/3 and +e/3. They sum to −e/3. On the other end of the same face the neutral weak stock and two retained singles sum to +2e/3.",
-      "discriminator": "The separately prepared three-constituent chamber resolves a −e/3 tag made by adding a lower weak stock to an antisymmetric colour pair. Identify a common carrier on the natural three-station rim and distinguish d, s and b through a flavour-sensitive response.",
+      "discriminator": "On a separate Level 1 preparation the weak comparisons predict a −e/3 delivery from the lower partner and two colours in all six orders. Identify a common carrier on the natural three-station rim and distinguish d, s and b through a flavour-sensitive response.",
       "comparison": "colour-single",
       "receipts": [
         {
@@ -610,6 +620,16 @@
         {
           "label": "Colour and weak responses on the same pair",
           "href": "journal.html#one-colour-and-weak-response",
+          "run": "level1"
+        },
+        {
+          "label": "Can three groups stay together after the apparatus stops?",
+          "href": "journal.html#three-groups-after-release",
+          "run": "level1"
+        },
+        {
+          "label": "Can the neighbours predict a charge before it arrives?",
+          "href": "journal.html#predicting-three-charges",
           "run": "level1"
         }
       ],
@@ -920,7 +940,7 @@
   },
   "scientific_mapping": {
     "schema": "oph.reciprocal-seam.standard-model-candidate-map.v1",
-    "sha256": "babd43d73791083403cebe85cbdd94af72cc287493ad293cca2d148c8bddb083",
+    "sha256": "f970c5257eeb1671dec6d8ae2f6faad863711b2426d060d0f3eec4afc2cdccb1",
     "href": "LSS/data/excitations/standard-model-map.json"
   }
 }
