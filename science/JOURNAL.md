@@ -1,5 +1,59 @@
 # Collider research journal
 
+## Can a positive centre tell us which group is heavier?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Level 202 · Radius 7,904
+
+On a twelve-site guide the neutral group carries +0.321825 e within one step of its centre. The enclosed charge turns negative by three steps. Positive charge farther out brings the total back to zero.
+
+Weighting each charge by squared distance gives a positive mean even after selecting trials that pass all three charge and colour tests. Moving the centre anywhere between the average positions of the colours and the negative charges preserves that sign.
+
+The neutral group initially moves less after an equal push. Counting one extra neutral stock in the positive group reverses this ordering without changing its electric readings or initial energy. Including one link to the balancing charge also reverses the energy difference. The comparison leaves the rest masses open.
+
+[Method and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/singlet_impulse/README.md) · [Readings](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_14/singlet_impulse/readings.json) · [Beginner’s guide](https://ldc.floatingpragma.ai/particles-quarks.html#singlet-impulse) · [Journal](https://ldc.floatingpragma.ai/journal.html#singlet-impulse)
+
+<a id="mobile-response"></a>
+
+## Can a moving charge weaken an electric interaction?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Level 202 · Radius 7,904
+
+On a ten-site guide a colour charge goes around the loop to send a signal. A prepared negative charge can move in response. Its own trip around the loop measures the electric work. The direct response sets the unit.
+
+Increasing the rise rate from 0.2 to 1.2 per exchange action raises the response from 0.845830 to 0.958425 of that unit. At the reserved test rate of 0.5 per exchange action, the two-charge comparison gives 0.8904100. One extra turn before loading changes it to 0.8099582. Pulses are one eighth of an action apart.
+
+Keeping the negative charge still removes the reduction. A separate colour reader confirms the effect. This measures screening by the prepared charge on this guide. Identifying a universal change of coupling would require a link to the lightest charged excitation.
+
+[Method and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/mobile_response/README.md) · [Readings](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/mobile_response/ramp_comparison.json) · [Beginner’s guide](https://ldc.floatingpragma.ai/particles-leptons.html#mobile-response) · [Journal](https://ldc.floatingpragma.ai/journal.html#mobile-response)
+
+<a id="sky-radar"></a>
+
+## Can a sideways drift hide a change in echo time?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 202 · Radius 3,000
+
+Observer 0 sends seven tags to the same neighbour and times each return on its own clock. The test allows the neighbour to move sideways. It needs no measurement of direction or clock reading from the neighbour.
+
+Assume both move freely in a region of constant nonnegative curvature, light travels directly, the tag returns immediately and the clock measures elapsed proper time. The two-pulse replay rules out vacuum rates at or above 0.008539 per reference radian with simultaneous 99% coverage for the simulated counts.
+
+A sideways trajectory at 0.008538 fits all seven returns. Zero fits too. The two nearby numbers locate an upper limit in units of the hand. If the beacon must move with the expansion, the limit drops to 0.000316 per reference radian. A synthetic example with increasing round trips lets four timings predict a fifth. Applying that example to a physical vacuum would need independent evidence for the motion, return path and clock calibration.
+
+[Method and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/sky_radar/README.md) · [Readings](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/sky_radar/receipt.json) · [Beginner’s guide](https://ldc.floatingpragma.ai/observer-records.html#sky-radar) · [Journal](https://ldc.floatingpragma.ai/journal.html#sky-radar)
+
+<a id="counted-pool"></a>
+
+## Can keeping both counts fill the proposed information budget?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 202 · Whole-sphere bound
+
+Two pairs may need the same partner. Only one can complete the repair. That competition limits the messages a reader can distinguish even when it collects every final sign, clock result, material reading and both exposure counts.
+
+Draw fresh loads of zero, one and two independently in proportions 1, 5 and 1 outside the fixed addresses. For one acquisition require at least 99% success for each message. Except on a set of preparations of probability below exp(−400), the rate is at most 0.406340 nats per owner. Fix proposals independently of the loads and the ceiling falls to 0.335455.
+
+Both ceilings fall below the proposed horizon allowance of 0.407742 nats per owner. The limit applies to this single comparison. A reader with a history of addressed records has different information. The bound cannot identify a horizon.
+
+[Method and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/counted_pool/README.md) · [Readings](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/counted_pool/counted.json) · [Beginner’s guide](https://ldc.floatingpragma.ai/observer-records.html#counted-pool) · [Journal](https://ldc.floatingpragma.ai/journal.html#counted-pool)
+
 ## Does a patch on the sphere measure a clock rate?
 
 12 December 2026 · Reciprocal Seam · OW-28 · Level 3
