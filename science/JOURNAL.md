@@ -432,6 +432,8 @@ Observers 59 and 58 record the work touching 58 and the work at the first contac
 
 Observers 22 and 28 repeat the test. The calculation accounts for all 72 simulated comparisons across six preparations, two centres, two surrounding layouts and three filters. They use the same underlying pulse records. Changing the stocks changes which trials succeed on the first try. Include every attempt and the average light response stays fixed.
 
+Both neighbours also tried listening for the same flash from a separate loop. On a dead end only the neighbour away from the centre heard it. When both had to hear it, one energy reading sufficed to predict the average light response. This establishes which records they can compare. It leaves the physical volume of the region undetermined. [Common flash and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/6094e23db572e908fc3166eef703d5be70748687/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/return_area/LISTEN.md)
+
 Two measures of angular area agree in a growing regular patch. Each closed contact removes one optical unit. The experiment still needs a link between this change and the proper area at fixed spatial volume. On a separate five-owner source the earliest light marks fail a distance test even with 10% tolerance.
 
 On the optical cone two images of a flash peak at comparison 708. A later component at 736 points back toward the tip. Its strength agrees with diffraction to about 1.4%. The delay belongs to a different signal and gives no evidence that either direct ray slowed down.
