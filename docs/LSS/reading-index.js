@@ -1190,6 +1190,67 @@ function staggeredPhase(free) {
     freeTestLinks(free,'scale','scale-response'));
 }
 
+function blindOrigin(free) {
+  const b=free.blind;
+  const links=b.ports.map(p=>p.join('–'));
+  return more('Can observers locate the launch without knowing the balancing charges?',
+    '<p>Repeat one hidden launch along '+b.path.join('–')+' in the simulation. The balancing charges can move between trials. At '+links[0]+
+    ', accompanying radiation gives a mean sign of +'+b.odd.forward[0].toFixed(6)+' in the forward direction and '+b.odd.reverse[0].toFixed(6)+
+    ' in reverse. The packet count alone misses the direction.</p>'+
+    '<p>Only '+(100*b.launch_rate).toFixed(5)+'% of attempts give the launch flag. With the stated calibration, <strong>'+
+    fmt(b.odd.successful_trials)+'</strong> independent flagged trials suffice to bound the direction error by 1%. This is a sample requirement.</p>'+
+    '<p>To locate the contact, add steady electric readings at '+links.slice(1).join(', ')+'. Errors up to '+b.error.toFixed(3)+
+    ' per reading still separate the contacts across '+fmt(b.menu.ordered)+' possible preparations once the direction is known. No later source exchange is needed. Restrict all links to endpoints outside the launch region and '+
+    fmt(b.menu.fully_remote_ties)+' ties remain.</p>'+freeTestLinks(free,'blind','blind-origin'));
+}
+
+function releaseStandard(free) {
+  const s=free.standard;
+  const value=x=>{const [n,d=1]=x.split('/');return Number(n)/Number(d);};
+  const fourth=s.readings.find(r=>r.wait===4);
+  return more('Does a pulse that reaches the nine make them recoil?',
+    '<p>Send a pulse around a separate circuit of '+(s.circuit.length-1)+' contacts. On fresh simulated copies, observers '+s.pair.join(' and ')+
+    ' can read all '+s.phase_hankel.size+' moving field components by varying the wait. For an exchange of four thirds of a unit charge, phases at counts 3 and 5 predict a work change of <strong>+'+
+    value(fourth.work4).toFixed(6)+'</strong> at count 4. Ignoring the magnetic correction would give +'+(value(fourth.raw)*4/9).toFixed(6)+'.</p>'+
+    '<p>Across exchanges that change charge, the mean squared phase responses of neutral and positive groups are in the ratio '+
+    s.neutral.mean_square_nonzero+' to '+s.positive.mean_square_nonzero+'. Matching the exchanged charges removes the difference. Averaging over opposite pulses leaves the whole added '+
+    s.even_work+' work unit in the field. The nine stocks stay in place until the detector acts. Their free recoil and mass order remain open.</p>'+
+    freeTestLinks(free,'standard','release-standard'));
+}
+
+function chargedStandard(free) {
+  const s=free.charged;
+  const price=s.standard_prices['1'][0];
+  const [num,den]=s.resistance.split('/').map(Number);
+  const next=(3+num/den)/18;
+  const example=k=>s.reports[s.analysis.examples[k]];
+  const change=r=>r[2]+' → '+r[3]+' gives '+(r[4]>r[6]?'+':'')+((r[4]-r[6])/s.unit).toFixed(9);
+  return more('When does the cheapest local charge become visible outside?',
+    '<p>On the simulated chart, the lowest steady field work for a balanced pattern with local charge is '+price+
+    '. At any of '+s.first_centers.length+' centres, three neighbours balance one negative charge. A visitor exchanging places outside those four sees no change in cost.</p>'+
+    '<p>Move one balancing colour by one link in the next cheapest pattern. The work rises to <strong>'+next.toFixed(12)+
+    '</strong>. Compare the visitor’s original bill minus the new one. The exchange '+change(example('displaced'))+' and the separate check at '+change(example('holdout'))+'.</p>'+
+    '<p>Moving a charge changes the field profile. Across '+s.analysis.lines+' spatial scales, an extra cost fixed by the charge inventory remains invisible to all '+
+    s.reports.length+' bill differences. These thresholds measure balanced preparations. They leave the lightest charged mass and any change of interaction strength with scale open.</p>'+
+    freeTestLinks(free,'charged','charged-standard'));
+}
+
+function boundedDrive(free) {
+  const b=free.drive;
+  const pair=f=>['neutral','positive'].map(k=>f(b[k])).join(' and ');
+  const range=t=>fmt(t.lower)+'–'+fmt(t.upper);
+  return more('Can a finite supply pay for every exchange?',
+    '<p>Compare neutral first, then positive. On matched simulated copies, stop after any one of the '+
+    pair(x=>fmt(x.together.bookings))+' exchanges. Placing corrections before and after the move gives peak mean field work of <strong>'+
+    pair(x=>range(x.together.mean))+'</strong>. The earlier schedule exceeded 572,000 units in its first correction.</p>'+
+    '<p>Separate the groups instead. The peaks fall to '+pair(x=>range(x.apart.mean))+
+    ', yet the final cost rises. Only the intact routes stay within the mean increase of 1/150 if everyone follows the chosen route. All four keep a joint score above 7.999999 of eight.</p>'+
+    '<p>With random control and the same average allowance, at least '+pair(x=>(x.split_ppm/1e4).toFixed(4)+'%')+
+    ' of trials can split. Both the supply and the schedule are external. Initial supply energy stays below '+fmt(b.store.initial_upper)+
+    ' units. Exact tuning and roughly 3.63 × 10<sup>146</sup> labels are required by this design. Turning off bookings leaves the nine in place.</p>'+
+    freeTestLinks(free,'drive','bounded-drive'));
+}
+
 function freeTestLinks(free, key, anchor) {
   return '<div class="sources note"><a href="' + free.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
@@ -1733,7 +1794,7 @@ function memory(data, remote, count, followup, releasedTests, terminal, separati
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
     releaseLinks(row, 'released-memory') +
-    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free) + referenceTests(free) + oneContact(free) + launchDirection(free);
+    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free) + referenceTests(free) + oneContact(free) + launchDirection(free) + blindOrigin(free);
   wireMovingEnds(separation);
   wireConfinedBirth(confined);
   wireEqualVisit(free);
@@ -1875,7 +1936,7 @@ function modes(data, changed, support, release, remote, prices, followup, releas
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     twoCut(release.rows['23']) +
     freeClock(remote.rows['23']) +
-    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) + threeOpenings(free) + lowestPrice(free) + staggeredPhase(free) +
+    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) + threeOpenings(free) + lowestPrice(free) + staggeredPhase(free) + chargedStandard(free) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -2038,7 +2099,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, te
     lateChoice(release.rows['13']) +
     deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
-    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) + intactLocation(free) + twoStandards(free) + movedTogether(free) + jointWork(free) +
+    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) + intactLocation(free) + twoStandards(free) + movedTogether(free) + jointWork(free) + boundedDrive(free) + releaseStandard(free) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +

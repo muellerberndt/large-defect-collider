@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "298daf45fd639662d13f6ddcc1eaaf54f9a37f1e"
+PIN = "0c9d32bf7e1449cc8cda5156ce1245db941a0c3e"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "blind": "row_04/blind_origin/result.json",
+    "drive": "row_13/bounded_drive/result.json",
+    "standard": "row_14/release_standard/result.json",
+    "charged": "row_23/charged_standard/result.json",
     "resolve": "row_04/source_resolve/result.json",
     "motion": "row_13/common_motion/result.json",
     "mixed": "row_13/common_motion/mixed.json",
@@ -209,6 +213,22 @@ def build(local=False):
         == result["intact"]["input_sha256"]["contrast_floor"]
     )
     assert result["joint"]["index_sha256"] == result["rest"]["index_sha256"]
+    for name in ("blind", "drive", "standard", "charged"):
+        assert result[name]["manifest_sha256"] == binary["manifests"][0]
+        assert result[name]["release"] == result["visit"]["release"]
+        assert result[name]["archive_sha256"] == result["local"]["archive_sha256"]
+    assert result["blind"]["parent_sha256"] == result["inputs"]["resolve"]["sha256"]
+    assert (
+        result["blind"]["design_sha256"]
+        == sha256(read("row_04/blind_origin/DESIGN.md")).hexdigest()
+    )
+    assert result["drive"]["previous_sha256"] == result["inputs"]["motion"]["sha256"]
+    assert (
+        result["drive"]["pulses_sha256"]
+        == sha256(read("row_13/bounded_drive/pulses.json")).hexdigest()
+    )
+    assert result["standard"]["contrast_sha256"] == result["motion"]["contrast_sha256"]
+    assert result["standard"]["launch_sha256"] == result["motion"]["parent_sha256"]
     check_crossing(result["crossing"])
     return result
 
