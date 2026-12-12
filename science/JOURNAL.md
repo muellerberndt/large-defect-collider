@@ -260,6 +260,18 @@ A third station on a different route hears the second launch first. The predicti
 
 [Receiver histories and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/03187688e033ae19db4415f508d4812f25a54ec7/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/ROUTES.md)
 
+<a id="signed-flight"></a>
+
+## Does an equal round trip mean equal travel time for the pulse?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Level 202 · Radius 7,904
+
+Two receivers each time a neutral marker going to the sending loop and back. Both clocks count four intervals. Yet one receiver can first tell which way the sender moved a charge after two intervals and the other after three.
+
+The marker takes two steps each way. On the first route, both steps touch the same field loop. On the second, the electric signal must cross two loops. This extra comparison explains the delay. The marker alone cannot establish a common speed for light.
+
+[Receiver histories and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/384a02fd0fe5dbe7f3f26f7c1df96dc1ebe08394/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/FLIGHT.md)
+
 <a id="electric-direction"></a>
 
 ## How can a receiver tell which field arrived?
