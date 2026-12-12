@@ -381,6 +381,16 @@
           "href": "particles-leptons.html#family-identification"
         },
         {
+          "label": "Two circuits, three click probabilities and an independent work test",
+          "href": "particles-leptons.html#lepton-echo",
+          "run": "level202-r7904"
+        },
+        {
+          "label": "Counting sharp electric readings on two balanced arms",
+          "href": "journal.html#lepton-arm-count",
+          "run": "level202-r7904"
+        },
+        {
           "label": "Small exchanges and the three stationary work readings",
           "href": "particles-leptons.html#charged-energy-minima",
           "run": "level202-r7904"

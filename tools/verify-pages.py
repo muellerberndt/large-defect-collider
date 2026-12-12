@@ -130,6 +130,13 @@ with sync_playwright() as p:
             assert all(bool(e["frames"]) != bool(e.get("error")) for e in partial)
             assert "1 replay unavailable" in page.locator("#count").inner_text()
         if path.name == "particles-leptons.html":
+            echo = page.locator("#lepton-echo-reader")
+            echo.wait_for(state="visible")
+            for reference, phase, ratio in (("neutral", "−1/6", "25.843 : 579.069"),
+                                            ("colour", "−2/9", "206.770 : 3477.473")):
+                echo.locator("select").select_option(reference)
+                answer = echo.locator("output").inner_text()
+                assert phase in answer and f"1 : {ratio}." in answer, answer
             panel = page.locator("#charged-work-reader")
             panel.wait_for(state="visible")
             # Independent full-swap work differences in twelfths for the same
