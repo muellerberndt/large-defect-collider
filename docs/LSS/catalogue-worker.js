@@ -1,7 +1,10 @@
 /* Query measured SQLite shards asynchronously. No server-side query endpoint or network writes. */
 'use strict';
 importScripts('vendor/sql-wasm.js','electric-benches-worker.js');
-const sqlReady = initSqlJs({locateFile:file => new URL('vendor/' + file, self.location.href).href});
+// SQLite starts with the first shard. The footprint list reads compact profiles and never needs it.
+let sqlReady = null;
+const sql = () => sqlReady ??= initSqlJs({locateFile:file => new URL('vendor/' + file, self.location.href).href})
+  .catch(error => { sqlReady = null; throw error; });
 const roots = new Map();
 const parts = new Map();
 const databases = new Map();
@@ -59,7 +62,7 @@ async function database(base,reference,detail=false) {
   const folder = localProducts.has(base) ? new URL('catalogue/',base) : new URL(m.products_base);
   const url = new URL(reference.file,folder).href;
   if (cache.has(url)) return cache.get(url);
-  const SQL = await sqlReady;
+  const SQL = await sql();
   const db = new SQL.Database(await unpack(url,reference));
   if (detail && cache.size >= 4) {
     const oldest = cache.keys().next().value;
@@ -299,11 +302,14 @@ async function dispatch({path,method,body,base,local,run}) {
   }
   fail('Unrecognized catalogue operation.',404);
 }
+async function answer(data){
+  try { self.postMessage({id:data.id,result:await dispatch(data)}); }
+  catch(e){ self.postMessage({id:data.id,error:e.message||String(e),status:e.status||500}); }
+}
 // One query at a time keeps temporary note overlays and the bounded shard cache consistent.
+// The footprint list reads only same-origin profiles and stored notes, so it never waits behind an archive read.
 let queue=Promise.resolve();
 self.onmessage=({data})=>{
-  queue=queue.then(async()=>{
-    try { self.postMessage({id:data.id,result:await dispatch(data)}); }
-    catch(e){ self.postMessage({id:data.id,error:e.message||String(e),status:e.status||500}); }
-  });
+  if(data.method==='GET' && new URL(data.path,'https://catalogue.invalid').pathname==='/api/formation-profiles'){answer(data);return;}
+  queue=queue.then(()=>answer(data));
 };

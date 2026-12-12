@@ -2,22 +2,24 @@
 /** Mutation run. Each entry weakens one rule of a reader, of the settlement replay or of a tool, and the named
  *  check must then fail. A check that still passes has stopped testing that rule. */
 import {readOptions} from './options.mjs';
-import {spawnSync} from 'node:child_process';
+import {spawn} from 'node:child_process';
+import {availableParallelism} from 'node:os';
 import {existsSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
-const usage=`node tools/verify-mutants.mjs [--deep] [--only TEXT] [--list]
+const usage=`node tools/verify-mutants.mjs [--deep] [--only TEXT] [--list] [--jobs N]
 
 Weakens one rule at a time and runs the check that covers it. The check must fail.
   --deep       Adds the entries that need the deep tier of their check.
   --only TEXT  Runs the entries whose rule, file or check contains TEXT.
   --list       Prints the entries and runs nothing.
+  --jobs N     Runs N checks at a time. The default is the number of processors, and 1 with --deep.
 
 Each entry names a file, a piece of its source and a replacement. The change is made in memory for one child
 process and no file is written. An entry whose source text no longer occurs exactly once is reported as stale.
 The exit status is 1 when a weakened rule passes its check, when an entry is stale or when a check fails
 without any change.`;
-const {values:v}=readOptions({options:{help:{type:'boolean'},deep:{type:'boolean'},only:{type:'string'},list:{type:'boolean'}}});
+const {values:v}=readOptions({options:{help:{type:'boolean'},deep:{type:'boolean'},only:{type:'string'},list:{type:'boolean'},jobs:{type:'string'}}});
 if(v.help){console.log(usage);process.exit(0);}
 
 const camera='docs/LSS/player-camera.js',live='docs/LSS/player-archive-camera.js',archive='docs/LSS/electric-archive.js',field='docs/LSS/electric-field.js',
@@ -26,9 +28,28 @@ const camera='docs/LSS/player-camera.js',live='docs/LSS/player-archive-camera.js
 const checks={cameras:['tools/verify-player-cameras.mjs'],liveCamera:['tools/verify-archive-camera.mjs'],archive:['tools/verify-electric-archive.mjs'],
   electric:['tools/verify-electric.mjs'],settlement:['tools/verify-settlement.mjs'],causalSet:['tools/verify-causal-set.mjs'],
   causalTools:['tools/verify-causal-tools.mjs'],consensus:['tools/verify-consensus.mjs'],consensusDeep:['tools/verify-consensus.mjs','--deep'],rulers:['tools/verify-rulers.mjs'],study:['tools/verify-sphere-study.mjs'],studyDeep:['tools/verify-sphere-study.mjs','--deep'],workBay:['tools/verify-work-bay.mjs'],
-  bayCensus:['tools/verify-bay-census.mjs'],sphereField:['tools/verify-sphere-field.mjs','--quick']};
+  bayCensus:['tools/verify-bay-census.mjs'],sphereField:['tools/verify-sphere-field.mjs','--quick'],
+  readings:['tools/verify-reading-index.mjs'],formations:['tools/verify-formation-profiles.mjs'],
+  observerRecords:['tools/verify-observer-records.mjs'],detectorCensus:['tools/verify-observer-census.mjs']};
+const readingModel='docs/LSS/reading-model.js',formationProfiles='docs/LSS/formation-profiles.js',records='docs/LSS/observer-record-reader.js';
 // [check, file, the rule that the change removes, source text, replacement]
 const mutants=[
+  // The model behind the observer readings of the catalogue.
+  ['readings',readingModel,'surprisal is the log of the inverse share of a reading','surprise: Math.log2(table.n / n)','surprise: -Math.log2(table.n / n)'],
+  ['readings',readingModel,'footprints are grouped by shape and by seam count','shapes: grouped(2), sizes: grouped(3)','shapes: grouped(3), sizes: grouped(2)'],
+  ['readings',readingModel,'groups are listed from the largest count down','return [...map].sort((a, b) => b[1] - a[1]);','return [...map].sort((a, b) => a[1] - b[1]);'],
+  ['readings',readingModel,'the predicted wave covers comparisons 0 to 32','while (values.length <= n)','while (values.length < n)'],
+  // The footprint index: export, search and sort.
+  ['formations',formationProfiles,'each exported column holds its own reading','g.lower_z,g.upper_z,g.readout_group','g.upper_z,g.lower_z,g.readout_group'],
+  ['formations',formationProfiles,'the energy per seam divides by the strict seams','export const perSeam = g => energy(g) / g.edges;','export const perSeam = g => energy(g) / g.faces;'],
+  ['formations',formationProfiles,'a search lists its IDs in the chosen direction',"const j=sort==='component_id' && desc ? len-1-t : t;","const j=sort==='component_id' && desc && !subset ? len-1-t : t;"],
+  ['formations',formationProfiles,'text columns sort as text','.sort((a,b)=>(a<b?-1:a>b?1:0)*(desc?-1:1))','.sort((a,b)=>(a-b)*(desc?-1:1))'],
+  ['formations',formationProfiles,'the search reads the note text','[note.name,note.note,...note.tags]','[note.name,...note.tags]'],
+  // The observer record decoder and the archive reads of the records and the detector census.
+  ['observerRecords',records,'a gateway mark holds the own load below the peer load','load:mark&3,peerLoad:(mark>>2)&3','load:(mark>>2)&3,peerLoad:mark&3'],
+  ['observerRecords',records,'an abstention has no reading','((change===-128)===(mark>>4===3))','(change!==-128||mark>>4===3)'],
+  ['detectorCensus',archive,'a refused request is no reading of the archive',"if(!response.ok)throw new Error('Could not read '","if(false)throw new Error('Could not read '"],
+  ['detectorCensus',archive,'a read that fails in transit names its source',"catch(cause){throw transit(cause,'The '+source+' could not be reached.');}","catch(cause){throw cause;}"],
   // The camera decoder. Its own check also disables every refusal as a whole; these entries weaken parts of them.
   ['cameras',camera,'a camera names a registered run',"(packet.run!=='level2'&&!/^level202-r[1-9][0-9]*$/.test(packet.run))","false"],
   ['cameras',camera,'the three material ports of an owner differ',"if(new Set(mouths).size!==3 || mouths.some(","if(mouths.some("],
@@ -243,8 +264,21 @@ const root=fileURLToPath(new URL('..',import.meta.url));
 const hook='data:text/javascript,'+encodeURIComponent('import{register}from"node:module";register('+JSON.stringify(new URL('mutant-loader.mjs',import.meta.url).href)+');');
 const chosen=mutants.filter(([check,file,rule])=>(v.deep||!checks[check].includes('--deep'))&&(!v.only||(check+' '+file+' '+rule).includes(v.only)));
 if(v.list){for(const [check,file,rule] of chosen)console.log(checks[check].join(' ').padEnd(44)+file.padEnd(36)+rule);process.exit(0);}
-const run=(check,mutant)=>spawnSync(process.execPath,checks[check],{cwd:root,encoding:'utf8',maxBuffer:1<<28,
-  env:mutant?{...process.env,NODE_OPTIONS:((process.env.NODE_OPTIONS??'')+' --import='+hook).trim(),LDC_MUTANT:JSON.stringify(mutant)}:process.env});
+const jobs=Number(v.jobs??(v.deep?1:availableParallelism()));
+if(!Number.isInteger(jobs)||jobs<1){console.error('--jobs takes a whole number of at least 1. Use --help.');process.exit(2);}
+// Each check runs in its own process and writes only to its own temporary folder, so checks can run side by side.
+const run=(check,mutant)=>new Promise(resolve=>spawn(process.execPath,checks[check],{cwd:root,stdio:'ignore',
+  env:mutant?{...process.env,NODE_OPTIONS:((process.env.NODE_OPTIONS??'')+' --import='+hook).trim(),LDC_MUTANT:JSON.stringify(mutant)}:process.env})
+  .on('error',()=>resolve(1)).on('close',(code,signal)=>resolve(signal?1:code)));
+// Runs every task with at most `jobs` of them at a time and reports each result in the order of the tasks.
+async function inOrder(tasks,start,report){
+  const results=tasks.map(()=>{let settle;const promise=new Promise(r=>settle=r);return {promise,settle};});
+  let next=0;
+  const worker=async()=>{while(next<tasks.length){const i=next++;results[i].settle(await start(tasks[i]));}};
+  const workers=Array.from({length:Math.min(jobs,tasks.length)},worker);
+  for(let i=0;i<tasks.length;i++)report(tasks[i],await results[i].promise);
+  await Promise.all(workers);
+}
 let failed=0;
 // An entry that no longer matches its file would fail its check for the wrong reason.
 for(const [,file,rule,search] of chosen){
@@ -253,20 +287,21 @@ for(const [,file,rule,search] of chosen){
 }
 if(failed)process.exit(1);
 // Each check passes on the unchanged source.
-const usable=new Set();
+const usable=new Set(),baselines=[];
 for(const check of new Set(chosen.map(m=>m[0]))){
-  if(check==='electric'&&!existsSync(root+'target/release/lss')){console.log('skipped   '+checks[check].join(' ')+' (the native runner is not built)');continue;}
-  const started=Date.now(),r=run(check);
+  if(check==='electric'&&!existsSync(root+'target/release/lss'))console.log('skipped   '+checks[check].join(' ')+' (the native runner is not built)');
+  else baselines.push(check);
+}
+await inOrder(baselines,async check=>{const started=Date.now();return {status:await run(check),seconds:(Date.now()-started)/1000};},(check,r)=>{
   if(r.status===0)usable.add(check);
   else{console.log('FAILED    '+checks[check].join(' ')+' fails without any change');failed++;}
-  console.log('baseline  '+checks[check].join(' ')+'  '+((Date.now()-started)/1000).toFixed(0)+' s');
-}
+  console.log('baseline  '+checks[check].join(' ')+'  '+r.seconds.toFixed(0)+' s');
+});
 let killed=0;
-for(const [check,file,rule,search,replace] of chosen){
-  if(!usable.has(check))continue;
-  const r=run(check,{url:new URL('../'+file,import.meta.url).href,search,replace});
-  if(r.status===0){console.log('SURVIVED  '+file+': '+rule+'  ('+checks[check].join(' ')+' still passes)');failed++;}
-  else{console.log('killed    '+file+': '+rule);killed++;}
-}
+await inOrder(chosen.filter(([check])=>usable.has(check)),([check,file,,search,replace])=>run(check,{url:new URL('../'+file,import.meta.url).href,search,replace}),
+  ([check,file,rule],status)=>{
+    if(status===0){console.log('SURVIVED  '+file+': '+rule+'  ('+checks[check].join(' ')+' still passes)');failed++;}
+    else{console.log('killed    '+file+': '+rule);killed++;}
+  });
 console.log('\nWeakened rules caught: '+killed+'. Not caught: '+failed+'.');
 process.exit(failed?1:0);

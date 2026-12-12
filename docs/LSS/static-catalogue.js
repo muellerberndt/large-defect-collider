@@ -8,7 +8,7 @@
   const pending = new Map();
   let worker, nextId = 0;
   function openWorker() {
-    worker = new Worker(new URL('catalogue-worker.js?v=profiles1', folder));
+    worker = new Worker(new URL('catalogue-worker.js?v=profiles2', folder));
     worker.onmessage = ({data}) => {
       const request = pending.get(data.id);
       if (!request) return;

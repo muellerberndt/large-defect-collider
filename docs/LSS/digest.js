@@ -4,3 +4,6 @@ export async function sha256(bytes) {
   await import('./vendor/js-sha256.js');
   return globalThis.sha256.arrayBuffer(bytes);
 }
+export async function sha256Hex(bytes) {
+  return Array.from(new Uint8Array(await sha256(bytes)), v => v.toString(16).padStart(2, '0')).join('');
+}

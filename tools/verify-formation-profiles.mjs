@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {decode,energy,exportGroups,hasZ,matches,pageOf,summarize,verifyProfile} from '../docs/LSS/formation-profiles.js';
+import {execFileSync} from 'node:child_process';
+import {decode,energy,exportGroups,hasZ,matches,pageOf,readingColumns,summarize,verifyProfile} from '../docs/LSS/formation-profiles.js';
 const read=name=>readFileSync(new URL('../docs/LSS/data/'+name,import.meta.url));
 // Independent histograms from the Reciprocal Seam weighing register.
 const histograms={
@@ -24,6 +25,16 @@ for(const [radius,bins] of Object.entries(histograms)){
   const [header,...rows]=exportGroups(p,p.groups).trim().split('\r\n');
   assert.equal(rows.length,p.groups.length);
   assert.ok(rows.every(row=>row.endsWith(',,unmeasured') && row.split(',').length===header.split(',').length));
+  // Every exported column carries its own reading, read back by name.
+  const names=header.split(','),text=v=>v==null?'':String(v);
+  rows.forEach((row,n)=>{
+    const g=p.groups[n],cell=Object.fromEntries(row.split(',').map((v,i)=>[names[i],v]));
+    assert.deepEqual([cell.run,cell.native_manifest_sha256,cell.footprints,cell.example_id],[run,p.native_manifest_sha256,text(g.count),text(g.first_id)]);
+    for(const k of ['class_id','shape','edges','faces','nonzero_faces','moving_primary_seams','site_work_gaps','bond_work_half_gaps',
+      'information_bits','third_receipts','lower_z','upper_z','readout_group'])assert.equal(cell[k],text(g[k]),k);
+    assert.equal(Number(cell.strict_energy_field_units),g.moving_primary_seams/2);
+    assert.equal(Number(cell.energy_per_seam),g.moving_primary_seams/2/g.edges);
+  });
   assert.deepEqual(bins.map((_,i)=>all.bins.get(i/2)),bins);
   assert.equal(all.bins.size,bins.length);
   assert.equal(all.classes,survey.classes.length);
@@ -52,6 +63,17 @@ for(const [radius,bins] of Object.entries(histograms)){
   notes.set('footprints/l202/'+id,{name:'test',tags:['Leaf'],note:''});
   assert.equal(page({q:'leaf'}).rows[0].name,'test');
   assert.equal(page({q:'absent'}).total,0);
+  // Notes are searched by their text as well, and a search keeps the order of the IDs in both directions.
+  const first=index.ids[0];
+  notes.set('footprints/l202/'+first,{name:'',tags:[],note:'Marked for the relay comparison'});
+  notes.set('footprints/l202/'+id,{name:'test',tags:['Leaf'],note:'Second relay mark'});
+  assert.deepEqual(page({q:'relay'}).rows.map(r=>r.component_id),[first,id]);
+  assert.deepEqual(page({q:'relay',order:'desc'}).rows.map(r=>r.component_id),[id,first]);
+  // Text columns sort as text: the last footprint of the first shape is followed by the first of the next.
+  const byShape=[...new Set(p.groups.map(g=>g.shape))].sort();
+  const firstShape=summarize(p.groups.filter(g=>g.shape===byShape[0])).count;
+  assert.deepEqual(page({sort:'shape'},firstShape-1,2).rows.map(r=>r.shape),byShape.slice(0,2));
+  assert.equal(page({sort:'shape',order:'desc'}).rows[0].shape,byShape.at(-1));
   assert.equal(page({energy:'0'}).total,bins[0]);
   assert.equal(page({energy:'0',seams:'1',shape:'branched_component'}).total,0);
   assert.equal(page({receiver:'tagged'}).total,all.tagged);
@@ -100,4 +122,17 @@ for(const [radius,bins] of Object.entries(histograms)){
     await assert.rejects(verifyProfile('level202-r3000',read('profiles/'+run+'.json')),/disagree/);
   }
   console.log(run,all.count,'complete footprints,',all.tagged,'with a delivery,',all.z,'with Z. Verified.');
+}
+// The command-line export writes one row per complete footprint of the smallest cut, in ID order.
+{
+  const run='level202-r2582',p=await verifyProfile(run,read('profiles/'+run+'.json'));
+  const csv=execFileSync(process.execPath,[new URL('formation-csv.mjs',import.meta.url).pathname,'--run',run],
+    {encoding:'utf8',maxBuffer:1<<28,stdio:['ignore','pipe','pipe']});
+  const lines=csv.split('\r\n');
+  assert.equal(lines.pop(),'');
+  assert.equal(lines.length,p.footprints+1);
+  assert.equal(lines[0],['run','component_id',...readingColumns].join(','));
+  const ids=lines.slice(1).map(line=>BigInt(line.split(',')[1]));
+  assert.ok(lines.slice(1).every(line=>line.startsWith(run+',')) && ids.every((id,i)=>!i||ids[i-1]<id));
+  console.log('The command-line export lists',p.footprints,'footprints of',run+'.');
 }

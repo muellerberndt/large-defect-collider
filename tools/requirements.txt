@@ -1,0 +1,10 @@
+# Python packages of the checks, at the versions CI installs: python3 -m pip install -r tools/requirements.txt
+# The browser tier also needs Chromium: python3 -m playwright install chromium
+# A Playwright release changes the browser and what it reports, so raise this pin only together with a passing browser run.
+cryptography==51.0.1
+mpmath==1.3.0
+numpy==2.5.5
+playwright==1.66.0
+scipy==1.18.1
+scs==3.3.2
+sympy==1.14.0

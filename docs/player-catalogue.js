@@ -2,7 +2,8 @@ import {strictLinkEnergy} from './LSS/strict-link-energy.js';
 import {mountDiscoverySelector} from './LSS/discovery-select.js';
 import {profiles} from './LSS/formation-profiles.js';
 import {mountMap,peers} from './LSS/formation-map.js';
-import {discoveryRun,registeredCuts} from './LSS/discovery-source.js';
+import {cutForId,discoveryRun,registeredCuts} from './LSS/discovery-source.js';
+import {whenFootprintsShown} from './LSS/catalogue-view.js';
 mountDiscoverySelector();
 import {catalogueCameraParams} from './LSS/catalogue-camera-link.js';
 import {element,level,localLink,mountHeader} from './LSS/player-shell.js';
@@ -45,7 +46,6 @@ const measurements={
   formation_rank:'The repair’s place in the service order. Equal ranks allow independent appointments to happen together.',
   partner_offset:'The other native observer whose reciprocal receipt corroborates the forming repair.',
   disposition:'What the terminal records say happened to the two halves created in this repair.',
-  faces:'Number of distinct screen faces joined by recorded strict repairs in this footprint.',
   third_receipts:'Number of recorded deliveries to a third observer, corroborated by that receiver and the original forming pair.',
   bond_work_half_gaps:'Value of the registered bond-work assignment reconstructed from neighboring loads at the formation rank. Two half-gaps equal one apparatus gap.',
   endpoint_load_entropy_change_nats:'Change in uncertainty about a randomly chosen endpoint’s load. Before repair, empty and double were equally frequent. Afterwards every endpoint was single. Nats use natural logarithms.',
@@ -297,25 +297,37 @@ async function inspect(row){
       }catch(err){if(id===detailSerial)by('detail-status').textContent=err.message;}
       finally{save.disabled=false;}
     };
-  }catch(err){if(id===detailSerial)by('detail-status').textContent=err.message;}
-}
-by('query').value=params.get('q')||'';
-by('candidates').checked=params.get('candidate')==='sm';
-by('candidates').onchange=()=>{page=0;load();};
-if(params.get('kind')==='unmapped')kind='unmapped';
-if(registeredCuts.includes(discoveryRun)) {
-  try {
-    profile=await profiles(discoveryRun);
-    map=mountMap(profile,params,shapes,shapeHelp,()=>{page=0;load();});
   }catch(err){
-    by('map-error').hidden=false;
-    by('map-error').textContent=err.message+' Showing the original catalogue columns.';
+    if(id!==detailSerial)return;
+    // The ID of a footprint in another released cut names no record of this one. Link to its own cut.
+    const owner=mode==='footprints'&&row.board==='l202'?cutForId(String(ref)):undefined;
+    if(owner&&owner!==discoveryRun){
+      const there=element('a','Open it in that cut');there.href=localLink('catalogue.html',{run:owner,board:'l202',id:ref});
+      by('detail-status').replaceChildren('Footprint '+ref+' belongs to the cut of radius '+Number(owner.split('-r')[1]).toLocaleString('en-US')+'. ',there);
+    }else by('detail-status').textContent=err.message;
   }
 }
-if(kind==='footprints'&&columns().some(c=>c[0]===params.get('sort')))sort=params.get('sort');
-if(params.get('order')==='desc')order='desc';
-page=Math.max(0,Math.min(2147483647,Number.parseInt(params.get('page'),10)||1)-1);
-by('query').oninput=()=>{clearTimeout(timer);page=0;timer=setTimeout(load,200);};by('prev').onclick=()=>{if(page>0)page--;load();};by('next').onclick=()=>{page++;load();};
-load();
-if(params.has('id')&&board)inspect({board,component_id:params.get('id')});
-if(params.has('station')&&board){const result=await window.catalogueRequest('/api/unmapped?board='+board+'&q='+encodeURIComponent(params.get('station')));if(result.rows[0])inspect(result.rows[0]);}
+async function start(){
+  by('query').value=params.get('q')||'';
+  by('candidates').checked=params.get('candidate')==='sm';
+  by('candidates').onchange=()=>{page=0;load();};
+  if(params.get('kind')==='unmapped')kind='unmapped';
+  if(registeredCuts.includes(discoveryRun)) {
+    try {
+      profile=await profiles(discoveryRun);
+      map=mountMap(profile,params,shapes,shapeHelp,()=>{page=0;load();});
+    }catch(err){
+      by('map-error').hidden=false;
+      by('map-error').textContent=err.message+' Showing the original catalogue columns.';
+    }
+  }
+  if(kind==='footprints'&&columns().some(c=>c[0]===params.get('sort')))sort=params.get('sort');
+  if(params.get('order')==='desc')order='desc';
+  page=Math.max(0,Math.min(2147483647,Number.parseInt(params.get('page'),10)||1)-1);
+  by('query').oninput=()=>{clearTimeout(timer);page=0;timer=setTimeout(load,200);};by('prev').onclick=()=>{if(page>0)page--;load();};by('next').onclick=()=>{page++;load();};
+  load();
+  if(params.has('id')&&board)inspect({board,component_id:params.get('id')});
+  if(params.has('station')&&board){const result=await window.catalogueRequest('/api/unmapped?board='+board+'&q='+encodeURIComponent(params.get('station')));if(result.rows[0])inspect(result.rows[0]);}
+}
+// The footprint index reads its profiles and opens the catalogue worker only once it is shown.
+whenFootprintsShown(start);

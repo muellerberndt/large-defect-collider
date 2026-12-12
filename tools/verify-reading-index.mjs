@@ -41,6 +41,8 @@ for (const t of info.comparisons) {
   }
   close(shift, t.mutual_bits);
   close(residual, t.x_given_y_bits);
+  // The surprisal shown for a reading, weighted by how often that reading occurs, is the entropy of the readings.
+  close(sum(post.map((p) => (p ? (p.surprise * p.n) / t.n : 0))), t.y_bits);
   close(entropy(marginal) - residual, shift);
 }
 assert.deepEqual(
@@ -63,6 +65,15 @@ for (const key of bins) {
 assert.equal(n, 3668264);
 assert.equal(bins.size, 30);
 close(left / n, shapes.overall.h_class_given_joint);
+const everything = footprints(shapes, 'any', 'any');
+assert.deepEqual(Object.fromEntries(everything.shapes), Object.fromEntries(shapes.by_shape.map((g) => [g.shape, g.count])));
+assert.deepEqual(Object.fromEntries(everything.sizes), Object.fromEntries(shapes.by_seams.map((g) => [g.edges, g.count])));
+assert.equal(everything.classes.length, shapes.overall.classes);
+for (const key of bins) {
+  const p = footprints(shapes, ...key.split(':'));
+  for (const list of [p.classes, p.shapes, p.sizes])
+    assert.ok(list.every(([, count], i) => i === 0 || list[i - 1][1] >= count), 'listed by count');
+}
 close(footprints(shapes, 'any', 'any').remaining - left / n, shapes.overall.i_class_joint);
 const half = footprints(shapes, '0.5', 'both');
 assert.equal(half.n, 154);
@@ -86,6 +97,7 @@ for (const l of [6, 7]) {
     assert.ok(shots.some(([v]) => v === 0));
     assert.equal(new Set(shots.map((s) => s[0])).size, shots.length);
     const readings = trajectory(l, x);
+    assert.equal(readings.length, 33);
     close(readings[1], ((9 - l) * x) / 9);
     close(readings[2], (((18 - l) * (9 - l) - 81) * x) / 81);
     assert.equal(l === 6, m === 0);

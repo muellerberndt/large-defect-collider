@@ -116,9 +116,9 @@ node tools/test.mjs --browser   # adds a headless browser run over every page, e
 node tools/test.mjs --all
 ~~~
 
-The deep tier takes several minutes and about 8 GB of memory, and the mutation run about twelve minutes. The browser tier needs Playwright for Python: `python3 -m pip install playwright`, then `python3 -m playwright install chromium`. Set `LDC_PYTHON` to the interpreter that has it. The wiring check needs NumPy, the source comparison NumPy and SymPy, the exact OpenWave continuation check SymPy, and the largest-margin example NumPy, SciPy and scs. A check whose package is missing is reported as skipped.
+The deep tier takes several minutes and about 8 GB of memory. The mutation run executes one check per processor, and one at a time with `--deep`. `python3 -m pip install -r tools/requirements.txt` installs the Python packages at the versions CI uses, and `python3 -m playwright install chromium` adds the browser for the browser tier. Set `LDC_PYTHON` to the interpreter that has them. The wiring check needs NumPy, the nested-cut audit NumPy and cryptography, the source comparison NumPy and SymPy, the exact OpenWave continuation check SymPy, and the largest-margin example NumPy, SciPy and scs. A check whose package is missing is reported as skipped.
 
-`LDC_CHROMIUM` can name an installed compatible Chromium executable. The browser check visits every replay and verifies that the unified instrument downloads all branches, journals and controller records. CI runs the offline/mutation checks and the browser sweep in parallel jobs, with the browser's complete output retained in its job log.
+`LDC_CHROMIUM` can name an installed compatible Chromium executable. The browser check visits every replay and verifies that the unified instrument downloads all branches, journals and controller records. CI runs two jobs in parallel on every push to `main` and every pull request: `node tools/test.mjs --online --mutants` and `python3 tools/verify-pages.py`. A newer push to the same branch cancels an unfinished run.
 
 The source comparison reads the law from the revision of the research repository that the engine names, and from nothing else. It looks for that repository beside this checkout, in a folder named `reverse-engineering-reality`. One revision without its files is enough, and the comparison then fetches the files it reads:
 

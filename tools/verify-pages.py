@@ -55,7 +55,7 @@ def watch(page, problems, offline=args.offline):
     local = lambda url: url.startswith(base)
     page.on("pageerror", lambda e: problems.append("script error: " + str(e)[:200]))
     page.on("console", lambda m: problems.append("console error: " + m.text[:200]) if m.type == "error" and not (offline and "Failed to load resource" in m.text) else None)
-    page.on("requestfailed", lambda r: problems.append("failed request: " + r.url[:160]) if local(r.url) or not offline else None)
+    page.on("requestfailed", lambda r: problems.append(f"failed request ({r.failure}): {r.url[:160]}") if local(r.url) or not offline else None)
     page.on("response", lambda r: problems.append(f"HTTP {r.status}: {r.url[:160]}") if r.status >= 400 and (local(r.url) or not offline) else None)
 
 READY = "document.getElementById('timeline') && !document.getElementById('timeline').disabled"
@@ -77,7 +77,10 @@ with sync_playwright() as p:
     for path in sorted(docs.glob("*.html")):
         if not wanted(path.name): continue
         page, problems = fresh()
-        camera_reads = []
+        camera_reads, index_reads = [], []
+        if path.name == "catalogue.html":
+            page.on("request", lambda request: index_reads.append(request.url) if any(
+                part in request.url for part in ("/profiles/", "sql-wasm", "catalogue-worker", "discovery.json")) else None)
         if path.name == "journal.html":
             page.on("request", lambda request: camera_reads.append(request.url.split("/")[-1])
                     if "/player-electric/" in request.url else None)
@@ -144,6 +147,8 @@ with sync_playwright() as p:
                 assert sorted(targets) == sorted(expected), group
         if path.name == "catalogue.html":
             page.wait_for_selector('#reading-body[data-ready="primary"]')
+            # The readings view reads no footprint profiles, no SQLite and no archive index.
+            assert not index_reads, index_reads
             assert '2,006,862' in page.locator('#reading-body').inner_text()
             page.select_option('#comparison', 'pair_primary')
             page.select_option('#outcome', '3')
@@ -215,22 +220,135 @@ with sync_playwright() as p:
             page.select_option('#energy-bin','0.5')
             page.select_option('#arrival-bin','both')
             assert page.locator('#reading-body .stats b').first.inner_text()=='154'
+            # Leaving a footprint view while its identity panel reads the archive aborts those reads,
+            # so each step waits for that panel as well as the list.
+            identified = "!document.querySelector('[data-identity-status]').textContent.startsWith('Checking')"
             page.get_by_text("Browse these footprints",exact=False).click()
-            page.wait_for_function("document.querySelector('#count').innerText.startsWith('154 ')")
+            page.wait_for_function("document.querySelector('#count').innerText.startsWith('154 ') && " + identified)
             page.goto(base + path.name + "?run=level202-r7904&seams=6&energy=3#cut-audit")
-            page.wait_for_function("document.querySelector('#count').innerText.startsWith('2 ')")
+            page.wait_for_function("document.querySelector('#count').innerText.startsWith('2 ') && " + identified)
             assert page.locator("#cut-audit table").is_visible()
             page.locator("[data-discovery-cut]").select_option("level202-r2582")
             page.wait_for_url("**/*run=level202-r2582*")
-            page.wait_for_function("document.querySelector('#count').innerText.startsWith('0 ')")
+            page.wait_for_function("document.querySelector('#count').innerText.startsWith('0 ') && " + identified)
             assert page.locator("#seams").input_value() == "6"
             assert page.locator('[data-focus="u3"]').get_attribute("aria-pressed") == "true"
             assert page.locator("#export-map").is_disabled()
-        if path.name == "reciprocal-seam-particle-catalogue.html" and not args.offline:
-            page.goto(base + path.name + "?run=level202-r2582&class_id=2")
-            page.wait_for_function("document.querySelector('#filters select[name=class_id]')?.value === '2'")
+            counted = "/[0-9] complete footprints?$/.test(document.getElementById('count')?.innerText ?? '') && " + identified
+            # An address of the footprint index keeps the index through a change of cut.
+            page.goto(base + path.name + "?run=level202-r3000")
+            page.wait_for_function(counted)
+            assert page.url.endswith("#formations"), page.url
             page.locator("[data-discovery-cut]").select_option("level202-r7904")
             page.wait_for_url("**/*run=level202-r7904*")
+            page.wait_for_function(counted)
+            assert page.locator("#formations").is_visible() and page.locator("#reading-index").is_hidden()
+            # A reading keeps its outcome, including one written with a slash, through a reload.
+            page.goto(base + path.name + "#primary")
+            page.wait_for_selector('#reading-body[data-ready="primary"]')
+            page.select_option('#comparison', 'guard_U')
+            page.select_option('#outcome', '1/2')
+            assert '2,002,588' in page.locator('#reading-body .stats').inner_text()
+            page.reload()
+            page.wait_for_selector('#reading-body[data-ready="primary"]')
+            assert page.locator('#outcome').input_value() == '1/2'
+            assert '2,002,588' in page.locator('#reading-body .stats').inner_text()
+            # A link names a face pair with an ASCII hyphen, and a selected pair survives a reload.
+            page.goto(base + path.name + "#pairs/live/57870-57986/0")
+            page.wait_for_selector('#reading-body[data-ready="pairs"]')
+            page.reload()
+            page.wait_for_selector('#reading-body[data-ready="pairs"]')
+            assert page.locator('#face-pair').input_value() == '57870-57986'
+            third = page.locator('#face-pair option').nth(2).get_attribute('value')
+            page.select_option('#face-pair', third)
+            page.reload()
+            page.wait_for_selector('#reading-body[data-ready="pairs"]')
+            assert page.locator('#face-pair').input_value() == third
+            # The supports list eigenvalues and lines by name, not as counts.
+            page.goto(base + path.name + "#modes")
+            page.wait_for_selector('#reading-body[data-ready="modes"]')
+            lines = page.locator('#reading-body').text_content()
+            assert 'λ = 6 + λ = 7 + 25 lines' in lines and '6 + 7 + 25 lines' not in lines
+            # A table that failed once is read again on the next visit.
+            failed = []
+            def fail_once(route):
+                if failed: return route.continue_()
+                failed.append(route.request.url)
+                route.fulfill(status=200, body="{", content_type="application/json")
+            page.route("**/observer-readings/shapes.json", fail_once)
+            before = len(problems)
+            page.goto(base + path.name + "#pattern")
+            page.wait_for_selector('#reading-body [role=alert]')
+            # The page logs the failed read. That console error is the expected one.
+            assert all(p.startswith("console error:") for p in problems[before:]), problems[before:]
+            del problems[before:]
+            page.goto(base + path.name + "#primary")
+            page.wait_for_selector('#reading-body[data-ready="primary"]')
+            page.goto(base + path.name + "#pattern")
+            page.wait_for_selector('#reading-body[data-ready="pattern"]')
+            page.unroute("**/observer-readings/shapes.json")
+            # The ID of a footprint in another cut names that cut and links to the record there.
+            page.goto(base + path.name + "?run=level202-r7904&id=25824290773008")
+            page.wait_for_function("!!document.querySelector('#detail-status a') && " + counted, timeout=120000)
+            assert page.locator('#detail-status').inner_text().startswith('Footprint 25824290773008 belongs to the cut of radius 2,582.')
+            page.locator('#detail-status a').click()
+            page.wait_for_url("**/*run=level202-r2582*")
+            weighed = "!/^Checking/.test(document.querySelector('#detail .observer-weighing p:last-of-type')?.textContent ?? 'Checking')"
+            page.wait_for_function("document.getElementById('detail').open && document.getElementById('detail-status').textContent === '' && "
+                                   + weighed + " && " + counted, timeout=120000)
+            assert page.locator('#detail-title').inner_text() == 'Footprint 25824290773008'
+            page.locator('#detail .close').click()
+            # A held archive read does not hold up the footprint list, which reads same-origin profiles.
+            # This step comes last: the page closes before the reads that it releases complete.
+            page.goto(base + path.name + "?run=level202-r7904#formations")
+            page.wait_for_function(counted)
+            held, archive = [], "https://dovybzrnzxfo1.cloudfront.net/**"
+            page.route(archive, lambda route: held.append(route))
+            page.locator('#rows .row-link').first.click()
+            page.wait_for_function("document.getElementById('detail').open")
+            page.wait_for_function("document.getElementById('detail-status').textContent.startsWith('Reading')")
+            page.locator('#detail .close').click()
+            listed = page.locator('#count').inner_text()
+            page.locator('#formation-map [data-focus]:not([data-focus^="u"])').first.click()
+            page.wait_for_function(counted + " && document.getElementById('count').innerText !== " + json.dumps(listed), timeout=5000)
+            assert held, "opening a record read nothing from the archive"
+            for route in held: route.continue_()
+            page.unroute(archive)
+        if path.name == "observer-records.html" and not args.offline:
+            progress = "document.getElementById('progress')"
+            page.wait_for_function(progress + ".textContent.startsWith('Verified')", timeout=60000)
+            # An address that names no record is refused as an address, with no advice to retry.
+            page.fill('#offset', 'abc')
+            page.click('#find button')
+            page.wait_for_function(progress + ".className === 'error'")
+            assert text(page, 'progress') == 'Use digits for a native offset or full address.'
+            # A refused archive read names its file and status. The next try reads the archive again.
+            refused = "**/level202-r7904/manifest.json"
+            page.route(refused, lambda route: route.fulfill(status=403, body="denied"))
+            before = len(problems)
+            page.fill('#offset', '1597151118')
+            page.click('#find button')
+            page.wait_for_function(progress + ".textContent.startsWith('Could not')")
+            assert text(page, 'progress') == 'Could not read manifest.json (403). Select Read record to try again.'
+            # The browser logs the refused response. Those are the expected problems.
+            assert all(x.startswith(("console error:", "HTTP 403:")) for x in problems[before:]), problems[before:]
+            del problems[before:]
+            page.unroute(refused)
+            page.click('#find button')
+            page.wait_for_function(progress + ".textContent.startsWith('Verified')", timeout=60000)
+        if path.name == "reciprocal-seam-particle-catalogue.html" and not args.offline:
+            # Leaving the page while its worker downloads a search index aborts that request,
+            # so every step waits for the search to report its count.
+            searched = "/matching footprints/.test(document.getElementById('result-count')?.textContent ?? '')"
+            page.wait_for_function(searched, timeout=120000)
+            page.goto(base + path.name + "?run=level202-r2582&class_id=2")
+            page.wait_for_function("document.querySelector('#filters select[name=class_id]')?.value === '2'")
+            page.wait_for_function(searched, timeout=120000)
+            page.locator("[data-discovery-cut]").select_option("level202-r7904")
+            page.wait_for_url("**/*run=level202-r7904*")
+            page.wait_for_function(searched, timeout=120000)
+            # The new cut has listed its classes, and none of them is selected.
+            page.wait_for_function("document.querySelector('#filters select[name=class_id]').options.length > 1")
             assert "class_id" not in page.url
             assert page.locator("#filters select[name=class_id]").input_value() == ""
         if path.name == "particles-leptons.html":

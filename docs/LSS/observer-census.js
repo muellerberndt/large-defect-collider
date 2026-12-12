@@ -1,6 +1,6 @@
 // The same signed pair is read at both ends. A recorded zero differs from an unread slot.
 import {discoveryRun, hashHex, refusedCut} from './discovery-source.js';
-import {archiveRoot, release} from './electric-archive.js';
+import {archiveRoot, readBytes, release} from './electric-archive.js';
 
 const run = 'level202-r7904';
 const manifest = 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac';
@@ -84,20 +84,12 @@ export async function decodeCensus(bytes) {
 // comparison does not authenticate entire arrays or recompute the census totals.
 export async function checkArchive(data, key, load = fetch, signal) {
   const {a,b} = validateCensus(data).examples[key];
-  const response = await load(manifestURL, {signal});
-  check(response.ok, 'manifest availability');
-  const bytes = await response.arrayBuffer();
+  const bytes = await readBytes(manifestURL, {load, signal});
   check(await hashHex(bytes) === manifest, 'run manifest');
   const files = JSON.parse(new TextDecoder().decode(bytes)).files;
   async function row(name, width, i) {
-    const path = run+'/material/'+name;
-    const start = i*width, end = start+width-1;
-    const r = await load(new URL(path, archiveRoot), {signal, headers:{Range:'bytes='+start+'-'+end}});
-    if (r.status !== 206 || r.headers.get('Content-Range') !== 'bytes '+start+'-'+end+'/'+files[path].bytes) {
-      await r.body?.cancel();
-      throw Error('The archive did not return the requested range for '+name+'.');
-    }
-    const buffer = await r.arrayBuffer();
+    const path = run+'/material/'+name, start = i*width;
+    const buffer = await readBytes(new URL(path, archiveRoot), {load, signal, range:{start, end:start+width-1, size:files[path].bytes}});
     check(buffer.byteLength === width, name+' width');
     return new DataView(buffer);
   }

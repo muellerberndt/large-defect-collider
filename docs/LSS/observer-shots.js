@@ -1,3 +1,4 @@
+import {sha256} from './digest.js';
 // Electric stock and strict-pair draw domains include a terminating NUL.
 // The calibrated stock outcomes and booking are fixed across matched sharp shots.
 async function draw(domain,shot,a,b){
@@ -5,7 +6,7 @@ async function draw(domain,shot,a,b){
   data.set(label);
   const view=new DataView(data.buffer,label.length);
   [2026120202,shot,a,b].forEach((x,i)=>view.setBigUint64(i*8,BigInt(x),true));
-  return new Uint8Array(await crypto.subtle.digest('SHA-256',data))[0];
+  return new Uint8Array(await sha256(data))[0];
 }
 function support(r){
   if(r.partner!==null)return [-3,0];

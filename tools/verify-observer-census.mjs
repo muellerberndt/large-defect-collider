@@ -60,6 +60,17 @@ for (const change of [
 }
 console.log('Verified Level 202 detector receipt, two preparation controls, missing readings and corruption tests.');
 
+// A read that fails names its source, and a refused one its file and status. Neither is a disagreement of the
+// detector records, which the page reports only for records it has read.
+const dropped = new TypeError('Failed to fetch'), torn = new TypeError('network error');
+const answers = answer => checkArchive(data,'idle_moving',async () => answer());
+await assert.rejects(answers(() => { throw dropped; }),
+  error => error.cause === dropped && error.message === 'The Level 202 observation archive could not be reached.');
+await assert.rejects(answers(() => new Response('denied',{status:403})),{message:'Could not read manifest.json (403).'});
+await assert.rejects(answers(() => new Response(new ReadableStream({start(c) { c.error(torn); }}))),
+  error => error.cause === torn && error.message === 'The transfer of manifest.json from the Level 202 observation archive was interrupted.');
+console.log('Unavailable archive reads named.');
+
 async function mirror(url,{headers}={}) {
   assert.ok(url.href.startsWith(archiveRoot.href));
   const path = join(root,url.href.slice(archiveRoot.href.length));
@@ -89,5 +100,8 @@ if (mode) {
   const endpoint = altered.examples.idle_moving.a;
   endpoint.port = (endpoint.port+1)%12;
   await assert.rejects(checkArchive(altered,'idle_moving',load),/address, slot or port/);
-  console.log('Altered port rejected.');
+  // A server that answers a range request with the whole file is refused before the body is read.
+  const whole = async (url,options) => options?.headers ? new Response('whole file') : load(url,options);
+  await assert.rejects(checkArchive(data,'idle_moving',whole),/^Error: The archive did not return the requested range of [a-z-]+\.(u8|u32|u64|i8)\.$/);
+  console.log('Altered port and an unanswered range rejected.');
 }
