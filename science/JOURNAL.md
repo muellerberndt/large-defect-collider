@@ -262,6 +262,18 @@ Wider checks allow different motions and unknown source shapes. The assumed comm
 
 [Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/1bf98478f05aae1e11a2e1306e0df9a530b144f4/model/candidate_laws/reciprocal_seam/openwave/row_28/boost_overlap/README.md) · [What the clocks require](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#boost-overlap) · [Journal](https://ldc.floatingpragma.ai/journal.html#boost-overlap)
 
+<a id="opposite-receiver"></a>
+
+## Can one wave give two equally strong responses?
+
+12 December 2026 · Reciprocal Seam · OW-29 · Levels 1 and 202
+
+Yes. Observer 3 sends a charge around three loops in separate trials on an 80-observer sphere with every gateway enrolled. Across the sphere, observer 55 can distinguish two independent combinations of the sends. Both arrive together and have equal strength. One neighbour sees unequal strengths at the same comparison count.
+
+A wave described by one number per loop reproduces both records. On the Level 202 camera, 103 electric readings predicted the other 340 at every check, with all 22,440 predictions correct. To establish photon polarization we need to vary the sideways response while keeping the measured direction of travel and momentum fixed.
+
+[Receiver comparisons and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/fbf969391c4066c7c0c6c752f78c127687a43e74/model/candidate_laws/reciprocal_seam/openwave/row_29/OPPOSITE.md)
+
 <a id="two-circuits"></a>
 
 ## Do two different arrivals mean two polarizations?
