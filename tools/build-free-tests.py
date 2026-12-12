@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "e77f29b865167c09fb7a82d1a54865fbf4fea613"
+PIN = "3b850cd731554b22ac2bcb6e5ffee819369ccdb2"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "local": "row_04/local_flight/result.json",
+    "intact": "row_13/intact_release/result.json",
+    "recoil": "row_14/recoil_reference/result.json",
+    "edge": "row_23/charged_edge/result.json",
     "reference": "row_04/paired_receiver/result.json",
     "spectrum": "row_13/radiation_exchange/spectrum.json",
     "match": "row_13/radiation_exchange/match.json",
@@ -160,6 +164,25 @@ def build(local=False):
     assert (
         result["response"]["release_records_sha256"]
         == sha256(read("row_23/released_onset/records.json")).hexdigest()
+    )
+    for name in ("local", "intact", "recoil", "edge"):
+        assert result[name]["manifest_sha256"] == binary["manifests"][0]
+        assert result[name]["release"] == result["visit"]["release"]
+    for name in ("local", "edge"):
+        assert result[name]["archive_sha256"] == result["delay"]["archive_sha256"]
+    assert result["local"]["trials_sha256"] == result["visit"]["source_sha256"]
+    assert (
+        result["intact"]["permission"]["input_sha256"]
+        == result["inputs"]["match"]["sha256"]
+    )
+    assert (
+        result["intact"]["input_sha256"]["radiation_exchange"]
+        == result["inputs"]["spectrum"]["sha256"]
+    )
+    assert result["recoil"]["index_sha256"] == result["rest"]["index_sha256"]
+    assert (
+        result["edge"]["prior_sha256"]
+        == sha256(read("row_23/price_spectrum/records.json")).hexdigest()
     )
     check_crossing(result["crossing"])
     return result

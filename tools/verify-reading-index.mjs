@@ -1965,12 +1965,272 @@ function additionalChecks(free) {
   assert.ok(z.one.max_pair_matrix_change>.02 && z.opposite.max_pair_matrix_change<1e-12);
 }
 
+function latestChecks(free) {
+  const {local:r,intact:t,recoil:m,edge:e,visit,lines}=free;
+  const near=(a,b,eps=8e-10)=>assert.ok(Math.abs(a-b)<eps,a+' vs '+b);
+  const fraction=x=>{const [a,b]=x.split('/').map(Number);return a/b;};
+  for(const a of [r,t,m,e]){
+    assert.equal(a.manifest_sha256,visit.manifests[0]);
+    assert.equal(a.release,visit.release);
+  }
+  for(const a of [r,e])assert.equal(a.archive_sha256,free.delay.archive_sha256);
+  assert.equal(r.trials_sha256,visit.source_sha256);
+  assert.deepEqual(r.receiver,[52,56]);
+  assert.deepEqual(r.waits,[0,1,13,150,151,1024]);
+  assert.deepEqual(r.records.map(x=>x.owners),lines.contacts.map(x=>x.owners));
+  assert.equal(r.complete_contacts,visit.levels[0].launching);
+  assert.equal(r.complete_contacts+r.blind_bridges,visit.levels[0].contacts);
+  assert.equal(r.slots.length,2*lines.k.length);
+  assert.ok(r.slots.every((x,i)=>Number.isInteger(x) && x>=0 && x<1024 && (!i || x>r.slots[i-1])));
+  assert.equal(r.slots.at(-1),1019);
+  const theta=lines.k.map(k=>2*Math.asin(Math.sqrt(k)/6));
+  const omega=lines.k.map(k=>Math.sqrt(k*(1-k/36)));
+  const cap=r.radial_limit, cost=r.sign_tolerance+r.extra_sign_allowance;
+  assert.deepEqual([cap,r.sign_tolerance,r.extra_sign_allowance,r.calibration_tolerance],[40,.0002,.00016,1e-12]);
+  assert.ok(r.minimum_gain>.047 && (Math.sqrt(10*cap)+cap)*80*r.slots.length*r.calibration_tolerance/.047**2<r.extra_sign_allowance);
+  assert.equal(r.per_bank_99,Math.ceil(2*Math.log(4*r.records.length*r.waits.length/.01)/r.sign_tolerance**2));
+  const W=8*Math.exp(-.5)-2;
+  const penalty=cost*W+2*(cap+1)*Math.exp(-cap/2)+1e-8;
+  const bound=(a,b)=>Math.max(0,W*a-penalty-25*Math.max(0,1-2*(b-cost)+2*Math.exp(-cap/2)+1e-8));
+  near(r.controls.coherent_one_upper,1/Math.E);
+  assert.equal(bound(...r.controls.matching_plus_orthogonal),0);
+  assert.deepEqual(r.records.map(y=>y.first_sharp_difference),[[2,'-73943/237202020'],[1,'1/891'],[1,'209/82620']]);
+  assert.deepEqual(r.records[0].equivalent_contacts,[[0,3],[0,4],[1,3]]);
+  for(const [i,h] of r.records.entries()){
+    // From the earlier measured line weights alone, independently rebuild
+    // the two mean signs and every held-wait marginal.
+    const w=lines.contacts[i].kick_squared.map((u,k)=>u/(36*omega[k]));
+    const re=n=>sum(w.map((x,k)=>x*Math.cos(theta[k]*n)));
+    const im=n=>sum(w.map((x,k)=>x*Math.sin(theta[k]*n)));
+    const s=re(0), x=s-re(1), y=im(1), den=1-Math.exp(-x)*Math.cos(y);
+    const p=x*Math.exp(-s)/den, inside=(x*x+y*y)/(2*x), outside=s-inside;
+    let q=1, term=1;
+    for(let j=0;j<12;j++){term*=-outside/(25+j);q+=term;}
+    near(h.flag,den/4);
+    near(h.truth,p);
+    near(h.mean_number,(s-Math.exp(-x)*(re(1)*Math.cos(y)-y*Math.sin(y)))/den);
+    near(h.one_sign,p*Math.exp(outside)/W);
+    near(h.empty_sign,q/2);
+    near(h.lower,bound(h.one_sign,h.empty_sign),4e-9);
+    near(h.marked_upper,inside*Math.exp(-inside)+penalty);
+    assert.ok(h.lower>.951 && h.wrong_source_upper<.053 && h.mean_number<2);
+    for(const [j,n] of r.waits.entries()){
+      const ar=re(n)-re(n-1), ai=im(n)-im(n-1);
+      const br=re(n+1)-re(n), bi=im(n+1)-im(n);
+      const a=(ar*ar+ai*ai)/(2*x), b=(br*br+bi*bi)/(2*x);
+      const z=(ar*br+ai*bi)/(2*x), v=(ar*bi-ai*br)/(2*x);
+      const cross=Math.exp(-x-z)*(z*Math.cos(y-v)-v*Math.sin(y-v));
+      near(h.missed_wait_upper[j],(.5*(a*Math.exp(-a)+b*Math.exp(-b))-cross)/den+penalty);
+    }
+  }
+
+  // Generate the neutral inventory in path order. Codes 2 and 0 distinguish
+  // the upper holder and the hole. Both have zero signed charge.
+  const b=t.permission, path=free.rest.path;
+  assert.equal(t.input_sha256.radiation_exchange,free.inputs.spectrum.sha256);
+  assert.equal(b.input_sha256,free.inputs.match.sha256);
+  assert.deepEqual([t.tags,t.candidates],[288,5570]);
+  const words=[];
+  for(let hole=0;hole<10;hole++)for(let upper=0;upper<3;upper++)for(let mask=0;mask<27;mask++){
+    const w=Array(9).fill(1);
+    for(let i=0;i<3;i++)w[3*i+Math.floor(mask/3**(2-i))%3]=i===upper?2:-3;
+    w.splice(hole,0,0);words.push(w);
+  }
+  const charges=words.map(w=>w.map(x=>x===2?0:x)), occupied=words.map(w=>w.map(x=>Number(x!==0)));
+  assert.equal(b.launch_count,words.length);
+  assert.equal(b.different_charge_words,new Set(charges.map(w=>w.join())).size);
+  // A donor requires both recorded current patterns on the very same word.
+  const labels=words.map(w=>{
+    const active=free.match.pairs['14_neutral'].filter(p=>{
+      const edges=free.match.records.find(x=>x.index===p.both[0]).changes[2].shifts;
+      const before=Object.fromEntries(path.map((v,i)=>[v,w[i]===2?0:w[i]]));
+      const after={...before};
+      for(const [a,c,z] of edges){
+        after[a]=(after[a]??0)+z;after[c]=(after[c]??0)-z;
+      }
+      return [p.left,p.right].every(([a,c],i)=>{
+        const sites=free.match.records.find(x=>x.index===p.both[0]).changes[i].sites;
+        const bag=q=>sites.map(v=>q[v]??0).sort().join();
+        return bag(before)===bag(after) && 2*((before[a]??0)-(before[c]??0))+7===(i?-1:1);
+      });
+    });
+    assert.ok(active.length<=1);
+    return active.length?active[0].right[1]:0;
+  });
+  const accept=labels.flatMap((v,i)=>v?[i]:[]);
+  assert.deepEqual(accept,b.evidence.map(x=>x.index));
+  assert.deepEqual(accept,free.match.records.map(x=>x.index));
+  assert.equal(b.oriented_quiet_checks,2*accept.length*visit.levels[0].contacts);
+  assert.deepEqual(b.strict,free.match.strict[1]);
+  assert.deepEqual(b.permission_path,[38,39,37,9,11]);
+  assert.deepEqual(b.knows_permission,b.permission_path.map((_,i)=>i===4));
+  for(const v of b.evidence){
+    const i=v.index;
+    assert.equal(v.donor,labels[i]);
+    assert.deepEqual(v.charge_alias,charges.flatMap((y,j)=>y.join()===charges[i].join()?[j]:[]));
+    assert.deepEqual(v.upper_before,[path[words[i].indexOf(2)],free.change.probe]);
+    const cases=free.match.records.find(x=>x.index===i).changes;
+    const read=(c,id)=>sum(c.shifts.map(([a,d,z])=>z*((a===id)-(d===id))));
+    assert.deepEqual(v.controls,[[0,0,0],...[1,0,2].map(j=>[read(cases[j],11),read(cases[j],38),cases[j].work18])]);
+  }
+  // Bit masks hitting all pairwise differences from the six positive cases.
+  function solve(table,identify){
+    const target=i=>labels[i]?(identify?i:labels[i]):0;
+    const needed=new Set();
+    for(const i of accept)for(let j=0;j<table.length;j++)if(target(i)!==target(j)){
+      const mask=table[i].reduce((s,v,k)=>s+(v===table[j][k]?0:1<<k),0);
+      if(!mask)return null;
+      needed.add(mask);
+    }
+    const valid=[];
+    for(let mask=0;mask<1024;mask++)if([...needed].every(z=>z&mask))
+      valid.push(path.flatMap((_,j)=>mask&(1<<j)?[j]:[]));
+    valid.sort((a,b)=>a.length-b.length||a.join().localeCompare(b.join()));
+    const ids=valid[0], rows=new Map();
+    for(const i of accept){
+      const reply=ids.map(j=>table[i][j]);
+      rows.set(reply.join(),{reply,donor:target(i)});
+    }
+    const cmp=(a,b)=>a.reply.reduce((v,x,j)=>v||x-b.reply[j],0);
+    return {minimum:ids.length,settings:valid.filter(x=>x.length===ids.length).length,
+      first:{holders:ids.map(j=>path[j]),accept:[...rows.values()].sort(cmp)}};
+  }
+  assert.equal(solve(charges,true),null);
+  assert.deepEqual(b.readers,{charge:solve(charges,false),occupied:solve(occupied,false),
+    combined:solve(words,false),identify:solve(words,true)});
+  for(const [i,h] of [t.neutral,t.positive].entries()){
+    const deg=h.changed_degree_histogram, split=h.split_degree_histogram;
+    assert.equal(sum(Object.values(deg)),h.changed_covers);
+    assert.equal(sum(Object.values(split)),h.split_covers);
+    assert.equal(h.changed_covers-h.split_covers,26);
+    assert.ok(Object.keys(split).every(k=>split[k]<=deg[k]));
+    assert.deepEqual([h.patterns,h.changed_covers,h.max_terms],[i?1714:2168,i?2250:1119,i?24:18]);
+    assert.deepEqual(Object.values(deg),i?[1578,221,370,26,17,38]:[44,723,155,140,52,5]);
+    assert.deepEqual(Object.values(split),i?[1574,219,358,26,9,38]:[44,718,148,137,44,2]);
+    assert.equal(h.example_cover.terms,h.max_terms);
+    assert.equal(new Set(h.example_cover.sites).size,9);
+    assert.equal(h.changed_score_upper,Math.max(h.incomplete.max_degree,...Object.keys(deg)));
+    assert.deepEqual([h.original_degree,h.original_terms,h.changed_score_upper],[8,81,5]);
+    const [n,d]=h.launch_deficit.split('/').map(BigInt);
+    const ceil=(n,d)=>(n+d-1n)/d;
+    assert.equal(BigInt(h.moved_probability_per_billion_upper),ceil(1000000000n*n,3n*d));
+    const leakage=D=>Math.floor(1e6*(Math.sqrt((81-h.max_terms)*(3-D))-Math.sqrt(h.max_terms*D))**2/243);
+    assert.equal(h.outside_per_million_at_seven,leakage(1));
+    assert.equal(h.outside_per_million_at_launch,leakage(fraction(h.launch_deficit)));
+  }
+  // Anchor each work bound to the earlier balanced bills. Mixing fields
+  // rather than prices subtracts one common squared-distance correction.
+  assert.equal(m.source_sha256,free.mass.source13_sha256);
+  assert.equal(m.index_sha256,free.rest.index_sha256);
+  assert.deepEqual(m.ports,free.mass.ports);
+  assert.deepEqual(m.pilot,[14,26,28]);
+  assert.deepEqual(m.order,['13','14 full','14 half']);
+  assert.deepEqual(m.X,[21,40,76]);
+  assert.deepEqual(m.Y,[21,40,22]);
+  assert.ok(m.pilot_complete_x1e9.every(v=>v>0 && v<9e8));
+  const gaps=m.positive_minus_neutral;
+  assert.deepEqual(gaps.map(i=>i.weight_X_16),[0,1,15,16]);
+  const penaltyMix=[];
+  for(const [i,v] of free.mass.records_x1e9.entries()){
+    for(const [j,gap] of v.mean_gaps.entries()){
+      const low=m.lower_bound_x1e9[i][j];
+      assert.ok(low>0 && Math.abs(low+gap+m.pilot_complete_x1e9[j])<=1);
+    }
+    const [y,one,fifteen,x]=gaps.map(a=>a.gaps_x1e9[i]);
+    assert.ok(y>0 && one>0 && (x<0)===(i>0) && (fifteen<0)===(i>0));
+    penaltyMix.push((15*y+x)/16-one,(15*x+y)/16-fifteen);
+  }
+  assert.ok(Math.min(...penaltyMix)>0 && Math.max(...penaltyMix)-Math.min(...penaltyMix)<=2);
+  assert.deepEqual(m.positive_shift_x1e9,[657582185,654897187]);
+  assert.deepEqual(m.end_effects_N_P_x1e9,[[-4276960,-3117162],[-17911780,-15591812]]);
+  assert.deepEqual(m.sweep.map(s=>s.distance),[2,3]);
+  for(const [i,s] of m.sweep.entries()){
+    const n=s.eligible_sites;
+    assert.equal(s.triples,n*(n-1)*(n-2)/6);
+    assert.deepEqual(s.positive_lighter,i?[0,0,0]:[2,236,194]);
+    assert.equal(s.reversing_one_contact_both_duties,i?0:343);
+    assert.equal(s.positive_lighter_together.length,Math.min(...s.positive_lighter));
+    assert.ok(s.min_gap_x1e9.every((x,j)=>(x<0)===(s.positive_lighter[j]>0)));
+  }
+
+  // Rebuild the one-bit optical probabilities, then the quadratic
+  // inclusion-exclusion identity for the logarithms of all eight.
+  assert.deepEqual(e.contacts,r.records.map(x=>x.owners));
+  assert.equal(e.unit,1e10);
+  assert.equal(e.reference,56);
+  assert.deepEqual(e.words,Array.from({length:8},(_,i)=>i.toString(2).padStart(3,'0')));
+  const c=e.calibration,U=e.unit,q=c.word_edge_per_launch.map(v=>8*v/U);
+  near(c.first_quantum,2*Math.min(...omega));
+  for(const [i,y] of lines.contacts.entries()){
+    const intensity=sum(y.kick_squared.map((a,k)=>a/(4*lines.k[k]*omega[k])));
+    near(q[4>>i],Math.exp(-intensity));
+  }
+  near(q[0],1);
+  near(q[7]*q[4]*q[2]*q[1],q[3]*q[5]*q[6]*q[0],2e-9);
+  near(c.second_edge_given_first/U,q[2]);
+  assert.ok(Math.min(...q)*q[2]/8>1/24);
+  assert.ok(1-q[6]<fraction(c.probability_111_cheaper.before_upper) && q[7]>fraction(c.probability_111_cheaper.after_lower));
+  assert.equal(e.trials_per_placement,320);
+  assert.deepEqual(e.banks.map(a=>a.return_site),[9,12]);
+  const miss=2*66*8*(23/24)**e.trials_per_placement;
+  assert.ok(miss<e.miss_probability_upper && e.miss_probability_upper<miss+2e-10);
+  const expectedSwitch=[[45,64,65,67],[]], visits=new Map();
+  for(const [k,bank] of e.banks.entries()){
+    const rows=bank.rows, base=rows.find(v=>v.site===e.reference);
+    assert.deepEqual(rows.map(v=>v.site),Array.from({length:80},(_,i)=>i).filter(i=>![...e.contacts.flat(),0,2,4,5,6,7,8,bank.return_site].includes(i)));
+    assert.deepEqual(bank.path,[56,40,44,47,46,64,67,66]);
+    const gap=U*fraction(bank.opening_gap), cross=U*fraction(bank.cross_term);
+    near(gap,base.edges[7]-base.edges[6],1.1);
+    near(cross,base.edges[7]-base.edges[6]-base.edges[5]+base.edges[4],2.1);
+    assert.ok(gap>0 && cross<0);
+    let minimum=Infinity;
+    const live=[];
+    for(const v of rows){
+      if(visits.has(v.site))assert.deepEqual([v.incident,v.distance],visits.get(v.site));
+      visits.set(v.site,[v.incident,v.distance]);
+      if(bank.path.includes(v.site))assert.equal(v.distance,7-bank.path.indexOf(v.site));
+      for(const [i,z] of v.edges.entries()){
+        const shift=sum(v.incident.map((a,j)=>a*Number(e.words[i][j])));
+        near(z-v.edges[0],base.edges[i]-base.edges[0]+shift,3.6);
+      }
+      const [db,dm]=v.incident.slice(1), changed=Number(gap+dm<0);
+      const win=6+changed;
+      if(changed)live.push(v.site);
+      assert.equal(v.word,Number(e.words[win]));
+      assert.equal(v.after,v.edges[win-2]);
+      assert.equal(Math.min(...v.edges),v.edges[win]);
+      for(const bit of [0,1]){
+        const ids=[0,1,2,3,4,5,6,7].filter(i=>((i>>1)&1)===bit).sort((i,j)=>v.edges[i]-v.edges[j]);
+        assert.equal(ids[0],bit?win:4);
+        minimum=Math.min(minimum,v.edges[ids[1]]-v.edges[ids[0]]);
+      }
+      near(v.unfiltered_swap_mean-base.unfiltered_swap_mean,-db,1.6);
+      near(v.edge_swap_mean-base.edge_swap_mean,-db-cross*changed,1.6);
+      assert.ok(v.edge_swap_mean>=v.after-v.edges[win]);
+      if(db===0){
+        assert.equal(v.site,e.reference);
+        assert.deepEqual([v.edge_ratio,v.swap_ratio],[null,null]);
+      }else{
+        assert.ok(Math.abs(db)>8e6);
+        near((v.edge_ratio-1)*db,-Math.max(0,-gap-dm),2);
+        near((v.swap_ratio-1)*db,cross*changed,2);
+        if(!changed)assert.deepEqual([v.edge_ratio,v.swap_ratio],[1,1]);
+      }
+    }
+    near(minimum,U*fraction(bank.minimum_gap),1.1);
+    assert.ok(minimum>8*U*fraction(e.work_error) && minimum>3e7);
+    assert.deepEqual(live,bank.switched);
+    assert.deepEqual(live,expectedSwitch[k]);
+  }
+}
+
 function verifyFreeTests(free) {
   additionalChecks(free);
+  latestChecks(free);
   const {visit,barrier,rest,crossing}=free;
   assert.equal(free.schema,'oph.free-tests.v1');
   assert.equal(free.archived,false);
-  assert.equal(Object.keys(free.inputs).length,15);
+  assert.equal(Object.keys(free.inputs).length,19);
   for (const [key,input] of Object.entries(free.inputs)) {
     assert.ok(free[key] && input.url.includes('/tree/'+free.revision+'/'));
     assert.match(input.sha256,/^[0-9a-f]{64}$/);
@@ -2178,6 +2438,23 @@ function verifyFreeTests(free) {
   t=>t.response.joint[0].stabilizers[2]-=.01,
   t=>t.response.registered.relative_to_static[1]*=.5,
   t=>t.response.planted.opposite.filtered_difference[0][1]=.001,
+
+  t=>t.local.records[1].empty_sign+=.001,
+  t=>t.local.records[2].missed_wait_upper[2]+=.01,
+  t=>t.local.records[0].lower+=.01,
+  t=>t.intact.permission.readers.charge.first.accept[0].reply[2]=2,
+  t=>t.intact.permission.readers.identify.settings--,
+  t=>t.intact.permission.evidence[0].controls[2][0]--,
+  t=>t.intact.permission.evidence[1].charge_alias.pop(),
+  t=>t.intact.neutral.moved_probability_per_billion_upper--,
+  t=>t.intact.positive.outside_per_million_at_launch--,
+  t=>{t.intact.positive.changed_degree_histogram[0]++;t.intact.positive.changed_degree_histogram[1]--;},
+  t=>t.recoil.lower_bound_x1e9[1][0]+=10,
+  t=>t.recoil.positive_minus_neutral[1].gaps_x1e9[2]+=10,
+  t=>t.edge.banks[0].rows.find(v=>v.site===67).swap_ratio=1,
+  t=>t.edge.banks[1].rows[4].edges[7]+=100,
+  t=>t.edge.banks[0].rows[2].unfiltered_swap_mean+=10,
+  t=>t.edge.calibration.word_edge_per_launch[5]+=1000,
     t=>t.binary.all.no_click[0]+=.01,t=>t.binary.native.single_dark_min+=.01,
     t=>t.change.families['14_neutral'].changes[0][2]++,
     t=>t.delay.records[0].cases.registered.click['3'][1]*=.9,
@@ -2191,5 +2468,5 @@ function verifyFreeTests(free) {
     corrupt(t);
     assert.throws(()=>verifyFreeTests(t));
   }
-  console.log('Verified equal visits, local barriers, whole product prices and 128 phase readings. Verified binary readings, charge changes and passive delays. Checked paired launches, the exact prices and 233-wait bound. Rejected 29 corruptions.');
+  console.log('Verified equal visits, local barriers, whole product prices and 128 phase readings. Verified binary readings, charge changes and passive delays. Checked paired launches, the exact prices and 233-wait bound. Verified the local contact, relocation limits, reference reversal and charged outcomes. Rejected 45 corruptions.');
 }

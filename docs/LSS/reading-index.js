@@ -1076,6 +1076,63 @@ function threeOpenings(free) {
     freeTestLinks(free,'response','three-openings'));
 }
 
+function oneContact(free) {
+  const r=free.local;
+  const source=r.records.map(t=>t.owners.join('–')+' ('+t.distance+' contacts, '+(100*t.flag).toFixed(4)+'% flagged)').join(', ');
+  const stop=r.waits.indexOf(13);
+  const ties=r.records[0].equivalent_contacts.map(p=>p.join('–')).join(', ');
+  return more('Can one distant contact count the travelling packet?',
+    '<p>On fresh simulated copies, '+r.receiver.join(' and ')+' compare their shared contact. The sources and their success rates are '+
+    source+'. Failed launches count against the rate. Each successful test uses '+r.slots.length+' pulses through '+fmt(r.slots.at(-1))+
+    ' further records after a wait of '+r.waits.map(fmt).join(', ')+'. The two averages require separate copies.</p>'+
+    '<p>Across all settings the probability of just one quantum in the expected packet with no other radiation is at least <strong>'+
+    (Math.floor(10000*Math.min(...r.records.map(t=>t.lower)))/100).toFixed(2)+'%</strong>. A stop for 13 records gives at most '+
+    (Math.ceil(10000*Math.max(...r.records.map(t=>t.missed_wait_upper[stop])))/100).toFixed(2)+
+    '%. Missing a single record is inconclusive. These readings leave '+ties+' tied. Keep the source report.</p>'+
+    '<p>The estimate requires accurate pulse calibration. A conservative 99% sampling plan needs '+fmt(r.per_bank_99)+
+    ' successful copies per setting and sign. This is a simulated bound. The source charge stays home.</p>'+
+    freeTestLinks(free,'local','local-flight'));
+}
+
+function intactLocation(free) {
+  const {neutral:n,positive:p,permission:b}=free.intact;
+  const test=b.readers.charge.first;
+  const responses=test.accept.map(x=>x.reply.join(', ')+' for 38–'+x.donor).join(' or ');
+  return more('Can the nine keep their joint signal elsewhere?',
+    '<p>For the two uniform launches the original holders score above 7.999999 of eight. On this sphere, another nine score at most <strong>'+
+    n.changed_score_upper+'</strong> even when still connected. This assumes the same stocks, exact energy conservation and no outside work. It can also happen if the group is pinned.</p>'+
+    '<p>A relocated group scoring seven needs charge reports outside the admitted patterns on at least '+
+    (n.outside_per_million_at_seven/10000).toFixed(4)+'% of neutral or '+(p.outside_per_million_at_seven/10000).toFixed(4)+
+    '% of positive trials. A sharp split that loses the joint signal is still possible.</p>'+
+    '<p>On a separate path preparation, read holders '+test.holders.join(', ')+'. Of '+b.launch_count+' assignments, '+b.evidence.length+
+    ' support balanced work. The two replies in thirds are '+responses+'. Charge alone ties 48 with 405 and 129 with 414. Six holders reading charge and occupancy distinguish all six.</p>'+
+    '<p>Ordinary release changes neither sum. Book both moves and holders 11 and 38 record +4 and +3, although the joint clock reads idle. A fresh permission can reach 11 by the route '+
+    b.permission_path.join(' → ')+'. This is a message path. It supplies no work.</p>'+freeTestLinks(free,'intact','intact-release'));
+}
+
+function twoStandards(free) {
+  const x=free.recoil;
+  const gap=w=>x.positive_minus_neutral.find(v=>v.weight_X_16===w).gaps_x1e9.slice(1).map(n=>(n/1e9).toFixed(6)).join(' and ');
+  return more('Can the standard change which group looks heavier?',
+    '<p>Use the same nine and the same return. At full and half exposure the positive group minus the neutral one gives <strong>'+
+    gap(16)+'</strong> against the reference at '+x.X.join(', ')+'. Move one reference colour to '+x.Y[2]+
+    '. The two assigned differences become <strong>'+gap(0)+'</strong>.</p>'+
+    '<p>Moving the nine still costs '+x.positive_shift_x1e9.map(n=>(n/1e9).toFixed(6)).join(' and ')+
+    ' on the field comparison in both accounts. Both agree on the whole bill. This does not tell observers which group has the greater rest mass.</p>'+
+    freeTestLinks(free,'recoil','recoil-reference'));
+}
+
+function lowestPrice(free) {
+  const [a,b]=free.edge.banks;
+  const rates=a.rows.filter(x=>[64,67].includes(x.site)).map(x=>x.site+' gives '+Number(x.swap_ratio).toFixed(5)+' times the calibrated change').join(', ');
+  return more('Why does the lowest work reading jump?',
+    '<p>Try '+a.rows.length+' visitor sites with the return charge at '+a.return_site+'. The cheapest charge pattern switches at '+
+    a.switched.join(', ')+'. Select that reading and reverse the exchange at 10–11. After allowing for the direct response, '+
+    rates+'.</p><p>Move the return charge to '+b.return_site+' and the switch count falls to '+b.switched.length+
+    '. Keeping each charge pattern fixed or averaging all starting reports for the reverse exchange recovers one strength. Adjusting which outcome counts can imitate a change in coupling.</p>'+
+    freeTestLinks(free,'edge','charged-edge'));
+}
+
 function freeTestLinks(free, key, anchor) {
   return '<div class="sources note"><a href="' + free.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
@@ -1619,7 +1676,7 @@ function memory(data, remote, count, followup, releasedTests, terminal, separati
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
     releaseLinks(row, 'released-memory') +
-    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free) + referenceTests(free);
+    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free) + referenceTests(free) + oneContact(free);
   wireMovingEnds(separation);
   wireConfinedBirth(confined);
   wireEqualVisit(free);
@@ -1761,7 +1818,7 @@ function modes(data, changed, support, release, remote, prices, followup, releas
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     twoCut(release.rows['23']) +
     freeClock(remote.rows['23']) +
-    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) + threeOpenings(free) +
+    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) + threeOpenings(free) + lowestPrice(free) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -1924,7 +1981,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, te
     lateChoice(release.rows['13']) +
     deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
-    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) +
+    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) + intactLocation(free) + twoStandards(free) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +

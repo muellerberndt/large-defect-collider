@@ -21,7 +21,12 @@ From this checkout run `python3 -B tools/build-release-comparisons.py --verify` 
 
 ## Equal visits and separation costs
 
-The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains fifteen receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+The [download](../../docs/LSS/data/observer-readings/free-tests.json) contains nineteen receipts, their digests and versioned links. Run `python3 -B tools/build-free-tests.py --verify` to check the individual encounters, including the larger source file held with the study. The archives supply the preparation geometry and native flags. The launches, waits, interventions and detector readings are simulated.
+
+* **[Single contact](../../docs/journal.html#local-flight).** In Phase memory keep the launch flag and source record. Contacts 0–3, 0–4 and 1–3 give identical packet counts. A receiver uses 52 calibrated pulses after a free wait. A one-record stop can be missed.
+* **[Relocation and permission](../../docs/journal.html#intact-release).** Under Three groups the score ceiling of five includes different connected nines. In the separate neutral path test, charge reports from 9, 11, 36, 38 and 57 suffice to find both work routes. Six readings including occupancy distinguish the eligible inputs. Compare changes at 11 and 38 to separate double payment from idle.
+* **[Two standards](../../docs/journal.html#recoil-reference).** In Three groups compare the same translation with the reference colour at 76 or 22. The assigned order reverses. Neither comparison determines recoil.
+* **[Lowest work](../../docs/journal.html#charged-edge).** Under Frequency lines compare the lowest report with all reports on the same reversed exchange. Keep the visitor address, return address and initial charge outcomes. A change of winner can resemble running.
 
 * **[Paired launches](../../docs/journal.html#paired-receiver).** Under Phase memory, compare matched ages and a stagger of 13 on independent copies. Two equally old signals alone cannot distinguish both of them stopping. Compare the number of attempts per pair of flags with the number of calibrated detector trials.
 * **[Exact work](../../docs/journal.html#radiation-price).** Under Three groups, compare the 1/18 transfer with the three-quantum near miss. The joint clock agrees with idle on all six matching neutral assignments. Read the stocks separately to distinguish them. The score ceiling applies to a particular positive placement and a conserving supply.
