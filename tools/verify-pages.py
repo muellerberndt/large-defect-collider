@@ -178,6 +178,11 @@ with sync_playwright() as p:
             page.select_option('#witness-stage', 'later')
             assert page.locator('#witness-case option').count() == 4
             assert '-2/225' in page.locator('#reading-body').inner_text()
+            page.select_option('#witness-case', '7431580-7431622/4')
+            page.get_by_text('What if the transfer could be any amount?', exact=True).click()
+            assert '−1/15' in page.locator('#reading-body').inner_text()
+            assert '+1/15' in page.locator('#reading-body').inner_text()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.select_option('#witness-stage', 'paired')
             assert page.locator('#witness-case option').count() == 18
             page.select_option('#witness-case', '1183374-1187182/5')

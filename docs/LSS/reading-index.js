@@ -993,7 +993,7 @@ function witness(d, [requested, pair, idx]) {
     heading(
       'Radius 7,904 · Archived openings and simulated follow-up',
       'Where did the neutral partner form?',
-      'A double beside a vacancy becomes two occupied singles. One is neutral. Hide both answers and ask neighbours who took part in no such repair. Can their electric readings tell which end is neutral?',
+      'A double beside a vacancy becomes two occupied singles. This test allows only zero and −e. Hide both answers and ask neighbours who took part in no such repair. Can their electric readings tell which end is neutral?',
     ) +
     stats([
       [s.contacts, 'distinct repairs'],
@@ -1035,6 +1035,14 @@ function witness(d, [requested, pair, idx]) {
     more('What is known before a reading?', '<p>' + d.assumptions.join(' ') +
       '</p><p>Each repair allows the two placements of one neutral and one negative product. ' +
       'The calculation varies the other outcomes too. At the first wait 447 contacts can be identified for every allowed opening on at least one panel.</p>') +
+    more('What if the transfer could be any amount?',
+      '<p>Allow a separate unknown charge at every repair. One field comparison then identifies 450 transfers. Fifteen local readings resolve the other 31.</p>' +
+      (p.key === '7431580-7431622/4'
+        ? '<p>Here the quiet readings rule out two equal halves. They also fit a split into two fifths and three fifths if three other transfers vary. The first change from 1458034272 towards 1458034368 distinguishes the openings. The replay gives −1/15. The split would give +1/15.</p>'
+        : p.stage === 'paired'
+          ? '<p>Here both empty ends could receive half a unit. The changes would cancel around every affected face. Their local reports could tell the difference.</p>'
+          : '<p><a href="#witness/later/7431580-7431622/4">Open a case where ruling out halves leaves another split possible.</a></p>') +
+      '<p><a href="journal.html#quiet-currents">How much can neighbours recover?</a> The original two-choice calculation and its download keep the zero and −e assumption.</p>') +
     more('Why do nine answers suffice?', '<p>Nine disjoint pairs of repairs each admit two assignments after both waits. The choices are independent, so ' +
       '512 different assignments give identical field changes. Eight binary answers can separate at most 256. One local answer per pair resolves all nine choices on this record.</p>') +
     '<p>These comparisons locate formation. Whether a material particle moves or has a particular mass remains open. ' +

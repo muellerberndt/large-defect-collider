@@ -1,5 +1,23 @@
 # Collider research journal
 
+<a id="quiet-currents"></a>
+
+## Can neighbours tell how much charge moved without a list of possible answers?
+
+12 December 2026 · Reciprocal Seam · OW-01 · Level 202 · Radius 7,904
+
+Of 481 empty ends, 251 received a whole charge and 230 received zero. Neighbours could identify 450 transfers from field changes alone. Fifteen local readings settled the rest.
+
+On the Level 202 opening we let each repair transfer any real amount in the calculation. We kept every other repair that could affect the readings. At one link, neighbours 1360103519 and 1360103517 saw opposite changes. The first saw +⅓. Two half charges at the source would have given +⅙.
+
+A different group ruled out halves but could have missed a split into two fifths and three fifths. One more link distinguishes the two openings. Its first change was −1/15. The alternative predicts +1/15.
+
+With 15 direct reports, 500 first changes suffice and fewer fail on this instrument. At 18 contacts even waiting indefinitely could miss equal halves if the transfers varied independently. These are tests of the receivers. The simulator selects the charge rule before the repair.
+
+Release `20261203-electric-seams-v1`, shot 0, manifest SHA-256 `c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac`. First differences use the declared field step on copies of the archived opening. Fifteen directions have zero circulation on every affected face. With the two-choice rule on the same contacts, [nine binary answers suffice](#quiet-witness).
+
+[All signed inferences](https://github.com/FloatingPragma/observer-patch-holography/blob/028fedd197e4db1a2900cb27495c66bc399c5784/model/candidate_laws/reciprocal_seam/openwave/row_01/quiet_currents/README.md) · [Reader minimum](https://github.com/FloatingPragma/observer-patch-holography/blob/028fedd197e4db1a2900cb27495c66bc399c5784/model/candidate_laws/reciprocal_seam/openwave/row_01/quiet_currents/MINIMUM.md) · [Offset control](https://github.com/FloatingPragma/observer-patch-holography/blob/028fedd197e4db1a2900cb27495c66bc399c5784/model/candidate_laws/reciprocal_seam/openwave/row_01/catalogue_pairs/README.md) · [Two-choice case](https://ldc.floatingpragma.ai/catalogue.html#witness/later/7431580-7431622/4)
+
 <a id="quiet-witness"></a>
 
 ## Where did the neutral partner form?
