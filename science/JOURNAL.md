@@ -890,6 +890,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="two-markers"></a>
+
+## What reverses when two contacts trade places?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+Two identical colour markers respond toward each other at all 15 simulated settings. Exchange the connections at one station and only that marker reverses. Its recoil and the work of activating each contact stay the same.
+
+Each observer lets a marker choose between two contacts. The difference in joint interference phase gives the leading contribution to the initial velocity response. The correction from the order of the contacts stays below 0.0014% of this term. Both terms come from the same interaction calculation. The simpler wave estimate misses the full response by a factor of 12.51 at 32 spacings and 640 comparisons.
+
+A separate slow exchange calculation follows two charge rhythms at one receiver. They lose 88.22 and 55.88 cycles per million near a neutral source. Slowing the source can make one rate rise and the other fall. The change in their ratio survives any common change of clock units.
+
+The first control identifies a response of the switch. The second identifies a response of the material. The open questions are how the source mass predicts the motion of a free body at an unfitted strength, and whether the same geometry explains a gravitational time shift and the bearing of light.
+
+[Marker comparison](https://github.com/FloatingPragma/observer-patch-holography/blob/0f4792eccf4a0fd32703998bfda9dd7df678e822/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/NOTE.md) · [Time orders](https://github.com/FloatingPragma/observer-patch-holography/blob/0f4792eccf4a0fd32703998bfda9dd7df678e822/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/Action.lean) · [Mobile group](https://github.com/FloatingPragma/observer-patch-holography/blob/0f4792eccf4a0fd32703998bfda9dd7df678e822/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/recoil/NOTE.md) · [Stationary spectra](https://github.com/FloatingPragma/observer-patch-holography/blob/0f4792eccf4a0fd32703998bfda9dd7df678e822/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/lattice/NOTE.md) · [Two clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/0f4792eccf4a0fd32703998bfda9dd7df678e822/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/dispersion/NOTE.md)
+
 <a id="held-field"></a>
 
 ## What holds the magnetic pattern still?
