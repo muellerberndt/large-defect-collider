@@ -80,6 +80,76 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="angular-clock"></a>
+
+## What does the number 0.008538 measure?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 202 · Radius 3,000
+
+It was a trial rate near the edge of the earlier timing intervals. Observer 0 times seven echoes. Each clock reading combines two click counts, like the horizontal and vertical position of a clock hand. The direction of the hand can be bounded more tightly than by giving each coordinate its full error allowance.
+
+Using the same simulated counts, the first, third and seventh echoes exclude every rate from 0.007115 per reference radian, including 0.008538. The result has 99% simultaneous coverage under the independent counter model. It assumes free motion, direct light and prompt reflection in a constant-curvature vacuum. If the neighbour follows the expansion, the limit is 0.000220195. A constant round trip of 1.448 reference radians passes both tests.
+
+The conditional horizon prediction gives a vacuum rate of 55.26745 km/s/Mpc. Comparing that prediction with a reading in radians needs an independent duration per radian. Choosing the duration to force the two numbers to match would assign 151 million years per radian and fail the sharper test.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/fcf6e333839c99e101cc903aa13fef52702657bd/model/candidate_laws/reciprocal_seam/openwave/row_28/sky_radar/angular/README.md) · [The two clock tests](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#angular-clock) · [Journal](https://ldc.floatingpragma.ai/journal.html#angular-clock)
+
+<a id="return-threshold"></a>
+
+## Can a neutral group develop a positive centre?
+
+12 December 2026 · Reciprocal Seam · OW-14 · Level 202 · Radius 7,904
+
+Nine holders and a return station prepare three groups. Observers locate the groups by counting weak members without reading their charge. Each group starts with zero average charge. Keep checking the exchange pattern and select the lowest frequency with the receiver set to its least costly idle return. One quarter of neutral launches pass with the outside contacts stopped.
+
+The middle averages +0.63807 units of elementary charge and each end −0.31904. All nine individual means have the sign of their group. The signs survive unequal contact times. Skip the frequency selection and the middle gives −0.00909 after one action. Changing the initial electric return can reverse the filtered result too.
+
+In the same experiment the complete device releases 0.051007 units of exchange energy on transfer to a positive group. The receiver changes as well. This gives a reaction energy. We still need an independent comparison of the free groups to say which weighs more.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/fcf6e333839c99e101cc903aa13fef52702657bd/model/candidate_laws/reciprocal_seam/openwave/row_14/return_threshold/README.md) · [How the sign appears](https://floatingpragma.ai/experiments/reciprocal-seam-particles.html#return-threshold) · [Journal](https://ldc.floatingpragma.ai/journal.html#return-threshold)
+
+<a id="birth-line"></a>
+
+## Can an electric rhythm predict the strength of an interaction?
+
+12 December 2026 · Reciprocal Seam · OW-23 · Level 202 · Radius 7,904
+
+Use both possible locations of the original charged pair on its birth link. Let the two ends exchange while the surrounding links wait. One charge changes the work a second pays. The faster the first signal rises, the less time the pair has to respond.
+
+Measure the frequency at which the charged end changes places. That frequency predicts the speed where the extra work falls by half in the weak limit. At equal costs the frequency is one radian per exchange action under either clock setting. On the original unequal costs a rise rate of 1.015 leaves 50.72% and 49.63% of the extra work.
+
+Mark the original location and the extra response disappears. The exchange and the exterior preparation are controlled settings. A universal scale for the interaction has yet to follow from the records.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/fcf6e333839c99e101cc903aa13fef52702657bd/model/candidate_laws/reciprocal_seam/openwave/row_23/birth_line/README.md) · [The half point](https://floatingpragma.ai/experiments/reciprocal-seam-forces.html#birth-line) · [Journal](https://ldc.floatingpragma.ai/journal.html#birth-line)
+
+<a id="parity-lapse"></a>
+
+## Do different local energies change three remote clocks?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Complete Level 4
+
+Switch two neutral contacts between opposite exchange readings. Their combined energy takes the values 16, 17, 17 and 18. Three distant clocks show no corresponding change of rate. A known change of 50 parts per million would survive this comparison.
+
+An added stationary electric field moves every directed hand by at least 0.16 radians. Combining six directions removes this effect. The test separates an electric shift of the hands from a common change of elapsed time.
+
+Three clock comparisons could isolate the vacuum term with two measured area ratios and equal changes to the gravitating mass including the supports. The one-unit changes here have no measured link to that mass.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/fcf6e333839c99e101cc903aa13fef52702657bd/model/candidate_laws/reciprocal_seam/openwave/row_28/parity_lapse/README.md) · [What a clock could settle](https://floatingpragma.ai/experiments/reciprocal-seam-row-28.html#parity-lapse) · [Journal](https://ldc.floatingpragma.ai/journal.html#parity-lapse)
+
+<a id="quantum-return"></a>
+
+## Would keeping every returned link supply the proposed horizon information?
+
+12 December 2026 · Reciprocal Seam · OW-28 · Level 4 and a conditional Level 202 bound
+
+Two pairs on the small sphere can distinguish two commands at 99.37% success when a receiver can measure all their returns together. One fixed pointer at the active end gives a fair coin for both commands.
+
+Now give an ideal receiver every operated electric link, the exact counts of both hands and both sets of returning stocks. Under the independent Level 202 preparation a single comparison still carries at most 0.406524 units of information per owner at 99% recovery. The proposed horizon value is 0.407742 in the same units, called nats.
+
+The limit covers this one comparison. Earlier messages, repeated use and correlations across preparations could change it. Deciding which records count toward a physical horizon is still necessary.
+
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/fcf6e333839c99e101cc903aa13fef52702657bd/model/candidate_laws/reciprocal_seam/openwave/row_28/quantum_return/README.md) · [What the receiver keeps](https://floatingpragma.ai/experiments/reciprocal-seam-row-28.html#quantum-return) · [Journal](https://ldc.floatingpragma.ai/journal.html#quantum-return)
+
 <a id="singlet-band"></a>
 
 ## Does a moving group keep its positive centre?
@@ -228,7 +298,7 @@ Observer 0 sends seven tags to the same neighbour and times each return on its o
 
 Assume both move freely in a region of constant nonnegative curvature, light travels directly, the tag returns immediately and the clock measures elapsed proper time. The two-pulse replay rules out vacuum rates at or above 0.008539 per reference radian with simultaneous 99% coverage for the simulated counts.
 
-A sideways trajectory at 0.008538 fits all seven returns. Zero fits too. The two nearby numbers locate an upper limit in units of the hand. If the beacon must move with the expansion, the limit drops to 0.000316 per reference radian. A synthetic example with increasing round trips lets four timings predict a fifth. Applying that example to a physical vacuum would need independent evidence for the motion, return path and clock calibration.
+In the original wider intervals a sideways trajectory at 0.008538 fits all seven returns. The later direct angular test above excludes that example. Zero fits too. The two nearby numbers locate an upper limit in units of the hand. If the beacon must move with the expansion, the limit drops to 0.000316 per reference radian. A synthetic example with increasing round trips lets four timings predict a fifth. Applying that example to a physical vacuum would need independent evidence for the motion, return path and clock calibration.
 
 [Method and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/sky_radar/README.md) · [Readings](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_28/sky_radar/receipt.json) · [Beginner’s guide](https://ldc.floatingpragma.ai/observer-records.html#sky-radar) · [Journal](https://ldc.floatingpragma.ai/journal.html#sky-radar)
 
