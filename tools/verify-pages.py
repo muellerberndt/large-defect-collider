@@ -617,6 +617,17 @@ with sync_playwright() as p:
             patterns = page.request.get(walls.evaluate('a => a.href')).json()
             assert patterns == json.loads((docs / 'LSS/data/observer-readings/charged-walls.json').read_text())
             assert '27/704' in walls.locator('xpath=ancestor::details[1]').inner_text()
+            page.get_by_text('Can the charge arrive without a new wave?', exact=True).click()
+            quiet = page.get_by_text('Download the quiet transfer readings ↓', exact=True)
+            assert quiet.is_visible() and quiet.get_attribute('download') is not None
+            transfers = page.request.get(quiet.evaluate('a => a.href')).json()
+            assert transfers == json.loads((docs / 'LSS/data/observer-readings/quiet-charge.json').read_text())
+            rows = quiet.locator('xpath=ancestor::details[1]').get_by_role('row')
+            assert rows.count() == 5
+            for i, name in enumerate(('00', '10', '01', '11'), 1):
+                cells = rows.nth(i).get_by_role('cell').all_inner_texts()
+                assert cells[1].replace('−', '-') == transfers['tests'][name]['work']
+                assert cells[2] == ('0', '½ radian', '½ radian', '1 radian')[i-1]
             page.get_by_text('Can the charge move while the wave stays behind?', exact=True).click()
             trapped = page.get_by_text('Download the trapped wave readings ↓', exact=True)
             assert trapped.is_visible() and trapped.get_attribute('download') is not None

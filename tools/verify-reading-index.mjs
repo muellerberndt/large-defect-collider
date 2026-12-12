@@ -11,6 +11,49 @@ const large = 'c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac'
 const small = '4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47';
 const close = (a, b) => assert.ok(Math.abs(a - b) < 2e-11, a + ' vs ' + b);
 {
+  const r = json('quiet-charge');
+  assert.equal(r.manifest_sha256, large);
+  assert.equal(r.footprint, 79044661257994);
+  assert.equal(r.owners.length, 224);
+  assert.equal(r.moves.length, 16);
+  assert.deepEqual(r.destinations.as_found.retained, []);
+  assert.deepEqual(r.destinations.prepared.retained, [[691, [666,691,996], [645,688,700]]]);
+  assert.equal(sum(r.destinations.prepared.checked), 395342748502);
+  const phase = [];
+  for (const label of ['00', '10', '01', '11']) {
+    const t = r.tests[label];
+    const q = Object.fromEntries(r.owners.map(([id,,,charge]) => [id,charge]));
+    const swap = (a,b) => { [q[a],q[b]] = [q[b],q[a]]; };
+    for (const [a,b] of t.stage) swap(a,b);
+    const before = {...q};
+    const flux = new Map();
+    for (const [a,b] of r.moves) {
+      const link = a + '/' + b;
+      flux.set(link, (flux.get(link) ?? 0) + q[b] - q[a]);
+      swap(a,b);
+    }
+    const jump = r.tests['00'];
+    assert.equal(flux.size, 9);
+    for (const [a,b,v] of jump.writes) assert.equal(flux.get(a+'/'+b), v);
+    assert.deepEqual(Object.keys(q).filter(i => q[i] !== before[i]).map(i => [+i,before[i],q[i]]), jump.changes);
+    assert.deepEqual([before[664],q[664],before[691],q[691]], [-3,0,1,-3]);
+    const cost = sum([...flux.values()].map(x => x*x));
+    const pairing = before[664]-before[666]-before[689]-before[690]-2*before[691];
+    assert.equal(pairing, t.pairing);
+    assert.equal(cost, 12);
+    assert.equal(fraction(cost+2*pairing,36), t.work);
+    const angle = -(cost+2*pairing)/4;
+    const [x,y] = r.coherent_control['27'].pairs[phase.length];
+    close(2*x-1, Math.cos(angle));
+    close(2*y-1, Math.sin(angle));
+    phase.push(angle);
+  }
+  assert.equal(phase[1]+phase[2]-phase[0], 1);
+  assert.equal(phase[3], 1);
+  assert.deepEqual(r.coherent_control['27'].pairs[3], r.coherent_control['27'].predict_11);
+  assert.deepEqual(r.at_664_toward_688, {unprepared:['3','19/9'],one_wait_after:'1',one_wait_inside:'1/3'});
+}
+{
   const r = json('charge-trapped');
   assert.equal(r.manifest_sha256, large);
   assert.equal(r.register.length, 26);

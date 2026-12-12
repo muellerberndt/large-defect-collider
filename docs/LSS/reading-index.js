@@ -3161,6 +3161,13 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('Can the charge arrive without a new wave?',
+      '<p>On copies of 79044661257994, two neighbours first make room for the transfer. Then 16 booked exchanges send the negative single from ' + owner(1553752664) + ' to ' + owner(1553752691) + '. Three positive charges also change places. The added field stays steady. With the original archive placements, no such transfer fits the same limits.</p>' +
+      table(['Extra charges nearby', 'Field work', 'Phase after 27 waits'], [
+        ['Neither', '0', '0'], ['First', '−1/18', '½ radian'], ['Second', '−1/18', '½ radian'], ['Both', '−1/9', '1 radian'],
+      ]) +
+      '<p>With an extra device comparing the whole transfer before or after the waits, the first three settings predict the last. The field work leaves the rest energy of the single unknown. <a href="journal.html#quiet-charge">Check the preparation and timing</a> · <a download href="' +
+      file('quiet-charge') + '">Download the quiet transfer readings ↓</a></p>') +
     more('Can the charge move while the wave stays behind?',
       '<p>On a separate pair of Level 202 faces, compare three electric readings at the same contact. In the simulation the negative charge moves from ' + owner(1596276371) + ' to ' + owner(1596276374) + '. Each reading rises by 3/2. The oscillation stays unchanged.</p>' +
       table(['Program', 'Charge ends at', 'Wave energy'], [
