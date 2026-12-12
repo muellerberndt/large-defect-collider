@@ -686,6 +686,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="matched-history"></a>
+
+## Can observers recognize a source when the inventory stays the same?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+Two sources give the same frequency for each of 90 stock arrangements. A charge oscillation reveals a work difference of 0.686765 in the exposure hand. That difference predicts a distant magnetic survey and, after one local charge report, the change in a history of alternating exchanges.
+
+The history gains uncertainty in proportion to the range, but its size misses the stress prediction on the tested clocks. Following all sixteen stocks at release shows opposite internal motions and no initial acceleration of the equal-weight centre.
+
+In a separate simulation with the same source contrast a marked pulse crosses 41 stations calibrated to leave a weak test wave unchanged at first order in isolation. Five receivers see a delay and an inward tilt, in both directions of travel and at two start times. Copying the central response across the strip preserves the delay and removes the tilt. Changing the preparation can reverse both signs.
+
+The material also reshapes the pulse. In the extended medium the radial wave slows more than the transverse wave in all 30 comparisons. The magnetic ruler requires the opposite ordering in a shared static chart. Both gravity rows remain Partial.
+
+[Measured work](https://github.com/FloatingPragma/observer-patch-holography/blob/f2201fd4a9ab0900f4df5849a2fbec2fb334bcd3/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/source/stress/NOTE.md) · [Whole group](https://github.com/FloatingPragma/observer-patch-holography/blob/f2201fd4a9ab0900f4df5849a2fbec2fb334bcd3/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/source/body/NOTE.md) · [Charge and history](https://github.com/FloatingPragma/observer-patch-holography/blob/f2201fd4a9ab0900f4df5849a2fbec2fb334bcd3/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/source/history/after/NOTE.md) · [Three instruments](https://github.com/FloatingPragma/observer-patch-holography/blob/f2201fd4a9ab0900f4df5849a2fbec2fb334bcd3/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/NOTE.md) · [Marked pulse](https://github.com/FloatingPragma/observer-patch-holography/blob/f2201fd4a9ab0900f4df5849a2fbec2fb334bcd3/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/medium/dynamic/pilot/NOTE.md)
+
 <a id="magnetic-survey"></a>
 
 ## Why does turning the clock change the weight of the source?
