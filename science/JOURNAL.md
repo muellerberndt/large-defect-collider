@@ -1614,6 +1614,26 @@ The [single-pulse test](https://github.com/FloatingPragma/observer-patch-hologra
 
 [Passive clocks](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/README.md) give 422 and 564 parts per million between the same stations. A [neutral source](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/README.md) changes exchange energy by 132/365 with no change in initial acceleration of the two outer probes on this fixed chart. The [area test](https://github.com/FloatingPragma/observer-patch-holography/blob/c0a15d7b1e0f872d296787d1c13f349dec2b6fc8/model/candidate_laws/reciprocal_seam/openwave/row_26/operational_coarea/rotating_rim/local_calibration/README.md) distinguishes two proposed clock ratios.
 
+<a id="one-free-shell"></a>
+
+## Can one shrinking shell reveal Λ?
+
+13 December 2026 · Reciprocal Seam · Level 202 · OW-28
+
+Yes, in a particular vacuum experiment. Imagine a ring of people holding hands, then imagine enough rings to cover a globe. Each person carries a clock. Everyone starts at rest and lets go. The test clocks fall freely. The region they pass through must be empty, but there can be an unknown mass inside the globe.
+
+**What should the observers write down?** Record the total area at release and at two later ages on the clocks. Divide each later area by the starting area. It makes no difference whether the observers measured in square metres or square miles. Keep their clocks calibrated. If the shell changes size, the two ratios and their times separate the effect of the mass from the vacuum contribution. One more reading checks the answer.
+
+**Can we subtract a reference run?** Subtract just the two starting accelerations and the shared effect of Λ disappears. There is a way to retain it. Raise each area ratio to the power 5/6 before taking the difference. This particular power cancels the unknown mass when comparing the second and fourth derivatives at release. The fourth derivative measures how the acceleration of the transformed reading bends over time.
+
+**Could a moving mark give us the radius?** Two Level 202 stations count where a neutral mark appears. Try their average position as the radius. In one preparation the transformed reading has zero starting acceleration but a nonzero fourth derivative. The shell rule requires both to vanish together. This average position fails the test even if the clocks run at different speeds.
+
+**What about an electric signal?** Take readings one and two equal clock intervals after release. Compare each change with the starting value. For a free shell with nonnegative mass and Λ, the second change in the transformed reading must be at least 3.89 times the first. On three loops at observer 0 every matched combination of the centred signals gives less than 3.6. This rules out the proposed conversion on those clocks.
+
+**How do we know the test can work?** In checks where the motion and clock are known, the two measurements recover the same positive Λ from a shrinking shell and an expanding shell. A third check recovers zero. We need evidence that observers in the model can measure the area and elapsed time of such a release. The horizon area offers a separate way to settle the question.
+
+[Shell conditions](https://github.com/FloatingPragma/observer-patch-holography/blob/887758b1f6446f92f2299e6b586d7b4c17691cf9/model/candidate_laws/reciprocal_seam/openwave/row_28/dynamic_trace/contrast/README.md) · [Two readings](https://github.com/FloatingPragma/observer-patch-holography/blob/887758b1f6446f92f2299e6b586d7b4c17691cf9/model/candidate_laws/reciprocal_seam/openwave/row_28/dynamic_trace/contrast/README.md#exact-alternative-with-two-later-readings) · [Power proof](https://github.com/FloatingPragma/observer-patch-holography/blob/887758b1f6446f92f2299e6b586d7b4c17691cf9/model/candidate_laws/reciprocal_seam/openwave/row_28/dynamic_trace/contrast/Contrast.lean) · [Station records](https://github.com/FloatingPragma/observer-patch-holography/blob/887758b1f6446f92f2299e6b586d7b4c17691cf9/model/candidate_laws/reciprocal_seam/openwave/row_28/dynamic_trace/contrast/record.json) · [Loop calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/887758b1f6446f92f2299e6b586d7b4c17691cf9/model/candidate_laws/reciprocal_seam/openwave/row_28/dynamic_trace/contrast/read.py) · [Positive controls](https://github.com/FloatingPragma/observer-patch-holography/blob/887758b1f6446f92f2299e6b586d7b4c17691cf9/model/candidate_laws/reciprocal_seam/openwave/row_28/dynamic_trace/contrast/test_contrast.py)
+
 <a id="six-stations"></a>
 
 ## Can six listeners find a horizon?
