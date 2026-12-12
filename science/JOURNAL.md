@@ -1022,6 +1022,22 @@ Release `20261203-electric-seams-v1` · manifest SHA-256 `af8af2c44fbe1e488c101c
 
 [Experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/README.md) · [Six directions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/comparison.json) · [Response calculation](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_23/released_onset/PROOF.md)
 
+<a id="pulse-spread"></a>
+
+## How much of a pulse can three neighbours reconstruct?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+Neighbours recover how far a pulse has spread using their clock comparisons and the energy crossing their shared edges. The direction of the original circulation stays hidden.
+
+A triangle supplies the clue. The signed differences around it add to zero. The largest difference must oppose the other two. Following the shared edges fixes the relative signs, with one extra magnetic square where two groups are disconnected. A reversal of every sign leaves the result unchanged.
+
+At the second comparison on a smooth pulse, the flow term is −0.016733 and the clock correction is 0.626707, giving 0.609974 in work times squared spacing. The smaller and larger disk entropy estimates give 0.629011 and 0.634148. Both exceed the independent local bounds of 0.608972 to 0.610351. On a sharp one-face launch the mismatch grows to 31–37%. These are predictions for ideal averages on a regular chart. Distinguishing the smallest clock signal from zero in the sharp case needs accuracy better than four parts in ten trillion.
+
+A marked flash arrives later and turns inward when a charged detector responds at count 68. At count 72 it arrives earlier and turns outward, even with the same source age. Two opposed electric probes also separate the change of shared information from a local clock rate. The link from source spread to physical volume and the gravitational share of the optical readings remain open.
+
+[Clocks and currents](https://github.com/FloatingPragma/observer-patch-holography/blob/7c005db4910c06b9eeb0d7feb5489492ccbd2600/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/history/current/NOTE.md) · [Local work](https://github.com/FloatingPragma/observer-patch-holography/blob/7c005db4910c06b9eeb0d7feb5489492ccbd2600/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/moment/NOTE.md) · [Two probes](https://github.com/FloatingPragma/observer-patch-holography/blob/7c005db4910c06b9eeb0d7feb5489492ccbd2600/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/cold/region/disk/causal/pooled/NOTE.md) · [Flash timing](https://github.com/FloatingPragma/observer-patch-holography/blob/7c005db4910c06b9eeb0d7feb5489492ccbd2600/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/radiation/history/NOTE.md) · [Static pair test](https://github.com/FloatingPragma/observer-patch-holography/blob/7c005db4910c06b9eeb0d7feb5489492ccbd2600/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/retarded/dispersion/recoil/pair/field/secular/NOTE.md)
+
 <a id="balanced-release"></a>
 
 ## Which part of the pull survives a change of paths?
