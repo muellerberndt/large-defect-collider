@@ -6,12 +6,16 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "f82e1543a76d9f11fe4beddd823d999723fa21fc"
+PIN = "ddcfe515cd79fd51536c3d1a52c9741489167c9e"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "materialSignal": "row_04/material_signal/result.json",
+    "protectedRoute": "row_13/protected_route/result.json",
+    "bareReference": "row_14/bare_reference/result.json",
+    "chargeClock": "row_23/charge_clock/result.json",
     "bothParities": "row_04/both_parities/result.json",
     "neutralIdentity": "row_13/neutral_identity/result.json",
     "stockPrice": "row_14/stock_price/result.json",
@@ -459,6 +463,22 @@ def build(local=False):
         assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
     assert result["bothParities"]["design_sha256"] == sha256(read("row_04/both_parities/DESIGN.md")).hexdigest()
     assert result["bothParities"]["price_sha256"] == result["inputs"]["closedPrice"]["sha256"]
+    for name, earlier in [
+        ("materialSignal", "bothParities"),
+        ("protectedRoute", "neutralIdentity"),
+        ("bareReference", "stockPrice"),
+        ("chargeClock", "phaseScale"),
+    ]:
+        for key in ("manifest_sha256", "release", "archive_sha256"):
+            assert result[name][key] == result[earlier][key]
+        if name == "materialSignal":
+            body = read("row_04/both_parities/addresses.json")
+            assert result[name]["prior_sha256"] == sha256(body).hexdigest()
+            assert json.loads(body)["prior_sha256"] == result["inputs"][earlier]["sha256"]
+        else:
+            assert result[name]["prior_sha256"] == result["inputs"][earlier]["sha256"]
+    assert result["materialSignal"]["design_sha256"] == sha256(read("row_04/material_signal/DESIGN.md")).hexdigest()
+    assert result["materialSignal"]["calibration_sha256"] == result["inputs"]["twoReturns"]["sha256"]
     check_crossing(result["crossing"])
     return result
 

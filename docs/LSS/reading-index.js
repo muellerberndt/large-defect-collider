@@ -1797,6 +1797,44 @@ function phaseScale(free){
     freeTestLinks(free,'phaseScale','phase-scale'));
 }
 
+function materialSignal(free) {
+  const d=free.materialSignal,low=Math.min(...d.cases.map(c=>c.lower))/d.unit;
+  const count=x=>x.toLocaleString('en-US');
+  return more('Can a second material pair recover the signal?',
+    '<p>At '+count(d.half)+' counts the first pair sends one sign. The second pair combines it with a local reading. On both sender choices the simulated 99% lower bound on recovery exceeds <strong>'+(Math.floor(10000*low)/100).toFixed(2)+'%</strong> under the shared calibration. Without that sign opposite input phases give identical receiver readings.</p>'+
+    '<p>Of '+count(d.cover.active+d.cover.inactive)+' pairs of contacts with no competition, '+count(d.cover.active)+' support this comparison after adjusting for local prices. Every exception includes a bridge. On the three recorded birth sites, a simulated follow-up keeps the third pair. Its report improves recovery in all six directions.</p>'+
+    '<p>The comparison follows a charge together with its electric record. Each lower stays at its own contact. These are simulated readings, separate from the original archive.</p>'+
+    freeTestLinks(free,'materialSignal','material-signal'));
+}
+
+function protectedRoute(free){
+  const r=free.protectedRoute,n=r.rows.reduce((s,z)=>s+z.counts[0]+z.counts[1],0),low=Math.min(...r.rows.map(z=>z.windows[0].floor/r.unit));
+  return more('Can partners trade places without losing a group?',
+    '<p>A colour and its weak partner can trade places at '+r.active.join('–')+'. The four opening outcomes keep their three signed groups. The controller may know the outcome and use different exchanges each time.</p>'+
+    '<p>Check the stationary field price and the outward sum at 13 after a secretly chosen round. Across '+n.toLocaleString('en-US')+' competing matchings, a wrong step that clears 13 misses both prices by more than '+(Math.floor(low*1e6)/1e6).toFixed(6)+'. Without the extra check one exact price match loses a group.</p>'+
+    '<p>With three coherent decisions at 13–15 a colour leaves its partners on '+(r.rows[0].trials[1].free[2]*100)+'% of trials. Recording the first decision drops that to '+(r.rows[0].trials[1].marked[2]*100)+'%. Use fresh copies for early readings.</p>'+
+    '<p>On the control, '+r.control.edge.join('–')+' splits the nine into '+r.control.split[0].join(' and ')+' for zero field work. The working trade needs a drive. The separate bound including radiation needs an isolated work reference at every round. Neither supplies free travel.</p>'+
+    freeTestLinks(free,'protectedRoute','protected-route'));
+}
+
+function bareReference(free) {
+  const s=free.bareReference,c=s.capacity,p=s.parity;
+  const flip=s.menu.trials.find(v=>v[0]===10)[1];
+  return more('How much work could the receiver be hiding?',
+    '<p>Send an upper or a lower from 34 to 35. The selected pulse changes the label in <strong>'+(100*flip).toFixed(4)+'%</strong> of trials either way. At the proposed precision, finding both final receiver energies inside the same '+(2*c.radius).toFixed(2)+'-wide window at least 95% of the time would limit the stock price difference to '+c.split.toFixed(3)+'. This energy measurement is still needed.</p>'+
+    '<p>Use the receiver twice and compare the two returned labels together with their links. The minus sign occurs with probability '+p.same[1].toFixed(6)+' for a shared register and '+p.replaced[1].toFixed(6)+' for fresh records. Even the shared register can hide enough work to reverse the mass order.</p>'+
+    freeTestLinks(free,'bareReference','bare-reference'));
+}
+
+function chargeClock(free){
+  const d=free.chargeClock,x=d.cross,fmt=y=>(y/d.unit).toFixed(6),g=x.bands.filter(a=>a.stride===1);
+  return more('Can two charge prices predict the half point?',
+    '<p>The pair at '+d.cases[0].contact.join('–')+' opens once. On different copies a balancing charge starts at '+x.probe[0]+' or '+x.probe[1]+'. The pair waits undisturbed and tries to undo its opening once. The observers total the field work on every outcome. A smaller test charge predicts a reversal from +'+fmt(x.direct.gates[0].measured)+' at 100 records to '+fmt(x.direct.gates[1].measured)+' at 300.</p>'+
+    '<p>Compared with keeping a record of which charge moved, the price difference falls from <strong>'+fmt(g[0].read[0])+' to '+fmt(g[5].read[0])+'</strong> as the observation time shortens. Separate charge prices predict a crossing of half between 0.030 and 0.032 per record. The measured ratios are '+fmt(g[3].read[0])+' and '+fmt(g[4].read[0])+'. Sampling only even waits gives the same bracket.</p>'+
+    '<p>Keeping the location record gives one throughout. The final comparison converts the accumulated charge phase into work. This clock depends on the charge arrangement. An intrinsic change of the interaction strength remains open.</p>'+
+    freeTestLinks(free,'chargeClock','charge-clock'));
+}
+
 function freeTestLinks(free, key, anchor) {
   return '<div class="sources note"><a href="' + free.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
@@ -2340,7 +2378,7 @@ function memory(data, remote, count, followup, releasedTests, terminal, separati
       '. The measured geometry limits how far the field can reduce that visibility later. The floor allows 0.0003 for sampling, another 0.0001 of visibility uncertainty and a calibrated phase correction for each wait. It assumes the specified vacuum, clocks and free evolution. It gives no bound on a drifting phase reference.</p>') +
     '<p>Two fixed storage sites could retain this joint material and electric signal. Motion and rest mass remain open. <a href="#witness">Compare archived Level 202 births</a>.</p>' +
     releaseLinks(row, 'released-memory') +
-    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free) + referenceTests(free) + oneContact(free) + launchDirection(free) + blindOrigin(free) + passiveOrigin(free) + sourceCopies(free) + localCopies(free) + localInput(free) + ordinarySignal(free) + privateSignal(free) + publicSignal(free) + twoReturns(free) + receiverFirst(free) + clockedImpulses(free) + bothParities(free);
+    distantReport(remote.rows['04']) + electricCount(count) + oneSign(followup) + jointBirth(releasedTests) + staggeredReception(terminal) + movingEnds(separation) + confinedBirth(confined) + equalVisit(free) + referenceTests(free) + oneContact(free) + launchDirection(free) + blindOrigin(free) + passiveOrigin(free) + sourceCopies(free) + localCopies(free) + localInput(free) + ordinarySignal(free) + privateSignal(free) + publicSignal(free) + twoReturns(free) + receiverFirst(free) + clockedImpulses(free) + bothParities(free) + materialSignal(free);
   wireMovingEnds(separation);
   wireConfinedBirth(confined);
   wireEqualVisit(free);
@@ -2482,7 +2520,7 @@ function modes(data, changed, support, release, remote, prices, followup, releas
     more('Can two lines calibrate a clock?', '<p>On fresh copies the two extra lines give loss ratios 10/3 and 29/9. Together they recover the two sampling intervals in all 64 schedules. A single phase predicts 31 others. The delay of a relayed signal changes from 8 to 40 records with the detection threshold. <a href="journal.html#two-line-delay">Read the clock test</a>.</p>') +
     twoCut(release.rows['23']) +
     freeClock(remote.rows['23']) +
-    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) + threeOpenings(free) + lowestPrice(free) + staggeredPhase(free) + chargedStandard(free) + chargeOrigin(free) + freeResponse(free) + chargeProbe(free) + dynamicScale(free) + ordinaryScale(free) + dressedScale(free) + privateTransfer(free) + delayedWork(free) + localThreshold(free) + closedPrice(free) + phaseScale(free) +
+    priceSpectrum(prices) + visitorTurn(followup) + releasedRadius(releasedTests) + crossingPrice(terminal) + incidentResponse(separation) + mediatedPrice(confined) + freeCrossing(free) + threeOpenings(free) + lowestPrice(free) + staggeredPhase(free) + chargedStandard(free) + chargeOrigin(free) + freeResponse(free) + chargeProbe(free) + dynamicScale(free) + ordinaryScale(free) + dressedScale(free) + privateTransfer(free) + delayedWork(free) + localThreshold(free) + closedPrice(free) + phaseScale(free) + chargeClock(free) +
     '<h3>What changes the spectrum?</h3>' +
     table(
       ['Preparation', 'Sharp lines', 'λ = 6 projection', 'λ = 7 projection'],
@@ -2645,7 +2683,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, te
     lateChoice(release.rows['13']) +
     deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
-    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) + intactLocation(free) + twoStandards(free) + movedTogether(free) + jointWork(free) + boundedDrive(free) + releaseStandard(free) + freeInteraction(free) + clockOrigin(free) + sharedPhase(free) + pairedMass(free) + sharpFloor(free) + oppositeWork(free) + fieldTags(free) + sharpReference(free) + colourSelection(free) + missingColours(free) + ordinaryMass(free) + isolatedGroups(free) + isolatedResponse(free) + materialLoss(free) + independentOffset(free) + relocationWork(free) + relativeMotion(free) + carriedGroups(free) + boundaryRecoil(free) + mobilePartner(free) + partnerReference(free) + neutralIdentity(free) + stockPrice(free) +
+    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) + intactLocation(free) + twoStandards(free) + movedTogether(free) + jointWork(free) + boundedDrive(free) + releaseStandard(free) + freeInteraction(free) + clockOrigin(free) + sharedPhase(free) + pairedMass(free) + sharpFloor(free) + oppositeWork(free) + fieldTags(free) + sharpReference(free) + colourSelection(free) + missingColours(free) + ordinaryMass(free) + isolatedGroups(free) + isolatedResponse(free) + materialLoss(free) + independentOffset(free) + relocationWork(free) + relativeMotion(free) + carriedGroups(free) + boundaryRecoil(free) + mobilePartner(free) + partnerReference(free) + neutralIdentity(free) + stockPrice(free) + protectedRoute(free) + bareReference(free) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +

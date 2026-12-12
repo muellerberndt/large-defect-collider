@@ -12,6 +12,54 @@ All 192 lookalikes from the reference test sometimes name the same colour. Repea
 
 [Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/66fd074065a2b45fe10cec0bc7b3d96ca7cc475c/model/candidate_laws/reciprocal_seam/openwave/row_13/colour_selection/collisions/README.md)
 
+<a id="material-signal"></a>
+
+## Can a second material pair recover the signal?
+
+13 December 2026 · Reciprocal Seam · OW-04 · Simulated Level 1
+
+After 20,857 counts the second pair can recover a message about the first charge and its electric record. With one reported sign the simulated lower bound on recovery exceeds 97.13% at simultaneous 99% coverage under the stated calibration.
+
+Without the sign opposite phases look identical. The lower stays with its own pair. The three recorded birth sites also allow a simulated comparison with an extra report from the third pair.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#memory) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/ddcfe515cd79fd51536c3d1a52c9741489167c9e/model/candidate_laws/reciprocal_seam/openwave/row_04/material_signal/README.md)
+
+<a id="protected-route"></a>
+
+## Can partners trade places without losing a group?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+Check the stationary price for the original opening and the outward sum at 13 after each exchange round. Together they rule out every wrong step among 4,834 alternatives on this preparation at the stated precision.
+
+The price alone allows a change that breaks a group. The successful trade needs a drive. A separate bound on loss including radiation needs an isolated work reference.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/ddcfe515cd79fd51536c3d1a52c9741489167c9e/model/candidate_laws/reciprocal_seam/openwave/row_13/protected_route/README.md)
+
+<a id="bare-reference"></a>
+
+## How much work could the receiver be hiding?
+
+13 December 2026 · Reciprocal Seam · OW-13 and OW-14 · Simulated Level 1
+
+A pulse at 34–35 changes the weak label on 60.3956% of trials in either direction. If at least 95% of each final receiver energy distribution fits in one window of width 0.30, a neutral excess above 0.022254 follows under the stated calibration.
+
+The receiver window still needs measuring. A wider receiver can reverse the order while returning the same interference.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#groups) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/ddcfe515cd79fd51536c3d1a52c9741489167c9e/model/candidate_laws/reciprocal_seam/openwave/row_14/bare_reference/README.md)
+
+<a id="charge-clock"></a>
+
+## Can two charge prices predict the half point?
+
+13 December 2026 · Reciprocal Seam · OW-23 · Simulated Level 1
+
+After one opening at 9–37 two charge prices predict where the change in field work falls to half its marked value. The crossing lies between 0.030 and 0.032 per record even when only even waits are sampled.
+
+Keeping the location record removes the change. This clock depends on the charges and the terminal return. An intrinsic change of strength remains open.
+
+[Compare the readings](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Calculation and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/ddcfe515cd79fd51536c3d1a52c9741489167c9e/model/candidate_laws/reciprocal_seam/openwave/row_23/charge_clock/README.md)
+
 <a id="both-parities"></a>
 
 ## Can one ordinary opening test every radiation line?
