@@ -322,6 +322,62 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const { level3: b, level202: w } = json('charge-probe');
+  const value = s => {
+    const [n, d = 1] = s.split('/').map(Number);
+    return n / d;
+  };
+  assert.equal(b.manifest_sha256, '3d219cfc680b34b9ac5a66d3b6e870b5d0a23f1e7370322791dee0dac3801135');
+  assert.deepEqual(b.edges[2], [726,0,1049,2,9,24,18,-3]);
+  const trials = b.price.trials_by_share_then_label_at_726;
+  assert.deepEqual(Object.keys(trials).sort(), ['0','1/2','1/3','1/4']);
+  for (const [split, outcomes] of Object.entries(trials)) {
+    const t = value(split), q = [0,1,1,1,-3*t,-3*(1-t),-3];
+    for (const label of [4,5]) {
+      const r = outcomes[label], f = {}, bills = [];
+      const labels = Object.fromEntries(Object.entries(b.starting_loads).map(([i,x]) => [i,x*3]));
+      assert.equal(r.swaps.length, 14);
+      for (const [k,[i,j,x,y,shift]] of r.swaps.entries()) {
+        if (k === 8) {
+          assert.deepEqual([labels[726],labels[1049]], [0,6]);
+          labels[726] = label;
+          labels[1049] = 9 - label;
+          f['726-1049'] = q[label];
+        }
+        assert.deepEqual([labels[i],labels[j]], [x,y]);
+        close(value(shift), q[y]-q[x]);
+        const key = i+'-'+j, before = f[key] || 0;
+        f[key] = before + value(shift);
+        if (i === 726 && j === 1049 && x === 6 && y === 0)
+          bills.push((f[key]**2 - before**2)/18);
+        [labels[i],labels[j]] = [y,x];
+      }
+      assert.deepEqual([labels[732],labels[726],labels[1049],labels[1051]], [6,label,9-label,0]);
+      close(f['726-1049'], q[label]);
+      close(f['732-726'], 0);
+      close(f['1051-1049'], 0);
+      assert.equal(bills.length, 3);
+      bills.forEach((x,k) => close(x, value(r.prices[k])));
+      close((bills[2]-bills[0])/(bills[1]-bills[0]), value(r.share));
+      close(value(r.share), label === 4 ? t : 1-t);
+    }
+  }
+  for (const row of b.echo.fixed_labels) {
+    const [a,c,d] = row.jump;
+    close(a*d-(c-a)**2, row.residual);
+  }
+  assert.equal(w.manifest_sha256, large);
+  const costs = w.changes_by_order_then_share;
+  assert.equal(Object.keys(costs).length, 16);
+  for (const s of Object.keys(trials)) {
+    const t = value(s), peak = 51*t*(t-1)/55;
+    for (const [bits, prices] of Object.entries(costs)) {
+      close(value(prices[s]), peak + value(prices['0'])*(1-2*t)**2);
+      assert.equal(Math.abs(peak-value(prices[s])) < 1e-12, t === 0.5 || bits[1] !== bits[2]);
+    }
+  }
+}
+{
   const b = json('charge-balance');
   assert.equal(b.manifest_sha256, '1224d7926950ec05890252f9d3f1fd155bd05520b7ec89dd8f98c8635c094594');
   assert.deepEqual(b.path.pointer.word, [2,2,6,2,2,6]);

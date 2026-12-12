@@ -1094,6 +1094,18 @@ Recording the charge position before the first visit erases the change and prese
 
 [Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
 
+<a id="charge-probe"></a>
+
+### Three prices for the same crossing
+
+13 December 2026 · Reciprocal Seam · OW-01 · Levels 3 and 202
+
+On Level 3 the registered opening at 726–1049 records −3 thirds at 726. Neighbours 732 and 1051 start with a double and a vacancy. In a new calculation, stage them for an outward crossing before and after repair. Compare with the reverse leg of a full exchange of the original holdings. Keep the signed price for the same leg each time. The displacement from the first price divided by the reference gap gives the transferred fraction. Any common background, nonzero gain and price zero cancel. The two orders average to the same price for every split.
+
+On fresh copies a second instrument uses three return counts at each of two spectator settings. It needs a calibrated phase on the bridge. The two-word clock alone permits the same relative phase for different charges. On Level 202, eight of sixteen outcomes achieve the highest stationary work for every unequal split. Only a whole assignment makes that peak equal the opening work. These readings still depend on the deployed charges.
+
+[Replay data](../docs/LSS/data/observer-readings/charge-probe.json) · [Crossing proof](https://github.com/FloatingPragma/observer-patch-holography/blob/33f91abb3cb2aa69801989b45cea53e7eacd6432/model/candidate_laws/reciprocal_seam/openwave/row_01/bridge_price/README.md) · [Clock control](https://github.com/FloatingPragma/observer-patch-holography/blob/33f91abb3cb2aa69801989b45cea53e7eacd6432/model/candidate_laws/reciprocal_seam/openwave/row_01/bridge_line/CLOCK.md) · [Boundary work](https://github.com/FloatingPragma/observer-patch-holography/blob/33f91abb3cb2aa69801989b45cea53e7eacd6432/model/candidate_laws/reciprocal_seam/openwave/row_01/wall_scale/README.md)
+
 <a id="charge-balance"></a>
 
 ### Two visits to one empty neighbour

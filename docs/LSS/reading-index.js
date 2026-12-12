@@ -2781,6 +2781,17 @@ function chargedRoute(data, checks, key) {
       '<p>Immediate return hides every split. Add the results of two consecutive waits, then divide by the same sum for the intact delivery. On this geometry the answer recovers the share for any positive number of updates in exact arithmetic. Small signals can fall below a real meter’s resolution.</p>' +
       '<p><a href="journal.html#charge-wait">Why the reference works</a> · <a download href="' +
         file('charge-wait') + '">Download the wait comparison ↓</a></p>') +
+    more('What does the same crossing cost three times?',
+      '<p>At 726 and 1049, send a double across into a vacancy. The neighbours supply both visitors. Measure the work on that crossing and undo the visit. Repeat with the intact parent across the link, then after the ordinary repair. These visits are simulated additions to the Level 3 record.</p>' +
+      table(['Shares under test', 'Price for order 4, 5', 'Price for order 5, 4'], [
+        ['Zero and whole', '+½', '−½'],
+        ['⅓ and ⅔', '+⅙', '−⅙'],
+        ['¼ and ¾', '+¼', '−¼'],
+        ['Two halves', '0', '0'],
+      ]) +
+      '<p>Here the first two prices set the endpoints at +½ and −½. Look where each final bill falls between them. Both orders occur equally often. Averaging the bills would give zero on every row. The model sets the charge assignment before these readings.</p>' +
+      '<p><a href="journal.html#charge-probe">Why the sign matters</a> · <a download href="' +
+        file('charge-probe') + '">Download the crossings, returns and boundary prices ↓</a></p>') +
     more('Can a family match tell a whole from thirds?',
       '<p>On Level 2 the two occupied seats at 112 and 113 have just one enrolled neighbour, vacant 115. In a simulated test each visits 115 for two turns and comes back. One shared pointer gives plus if their families match. First require their charges to add to zero without any other source.</p>' +
       table(['Weak shares', 'Balanced pairs out of 25', 'Balanced pairs giving plus'], [
