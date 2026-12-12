@@ -468,9 +468,9 @@ Start with an empty spherical reference and add the same amount of mass twice. O
 
 The small sphere lets five observers compare how much extra information a neighbour gives them once they know whether an exchange was even or odd. If their first two losses measured the horizon, it would start with about 0.666 units of information. The third loss alone reaches 0.682. Changing the starting mass or the scale of the meter fails a separate test.
 
-Two preparations also agree on every material energy probability while the conditional information differs by about 0.060 unit. One has to establish which local reading measures loss at the same physical horizon.
+Two preparations also agree on every material energy probability while the conditional information differs by about 0.060 unit. Among 4,140 ways of grouping three neighbours’ charge reports, 1,694 preserve both local exchange comparisons. All give the opposite sign from the horizon prediction at four settings. This leaves the local balance intact. The proof also covers random reporting with a fixed rule independent of the exchange result.
 
-[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/7dc1d9873115f953f31716e7569fb37e26836b3b/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_loss/README.md) · [Two losses and one check](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#horizon-loss) · [Journal](https://ldc.floatingpragma.ai/journal.html#horizon-loss)
+[Experiment and proof](https://github.com/FloatingPragma/observer-patch-holography/blob/9c31cebc3c68a12ccf3488aaac5eb1f8fdcf42ba/model/candidate_laws/reciprocal_seam/openwave/row_28/horizon_loss/README.md) · [Two losses and one check](https://floatingpragma.ai/experiments/reciprocal-seam-history.html#horizon-loss) · [Journal](https://ldc.floatingpragma.ai/journal.html#horizon-loss)
 
 <a id="range-order"></a>
 
