@@ -539,6 +539,12 @@ with sync_playwright() as p:
             expected = case['rates'][:2] + [case['third_predicted'], case['rates'][2]]
             for row, pair in zip(rows, expected, strict=True):
                 assert row.split()[-2:] == [f'{v:.2%}' for v in pair]
+            page.get_by_text('Where does a pattern carry charge?', exact=True).click()
+            walls = page.get_by_text('Download all 16 patterns ↓', exact=True)
+            assert walls.is_visible() and walls.get_attribute('download') is not None
+            patterns = page.request.get(walls.evaluate('a => a.href')).json()
+            assert patterns == json.loads((docs / 'LSS/data/observer-readings/charged-walls.json').read_text())
+            assert '27/704' in walls.locator('xpath=ancestor::details[1]').inner_text()
             page.get_by_text('What doubles when the charge moves twice?', exact=True).click()
             copies = page.get_by_text('Download the two-ring readings ↓', exact=True)
             assert copies.is_visible() and copies.get_attribute('download') is not None

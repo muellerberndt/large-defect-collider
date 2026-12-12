@@ -2826,6 +2826,10 @@ function chargedRoute(data, checks, key) {
       '<p>When the charge moves from ' + owner(1553752664) + ' to ' + owner(1553752688) +
       ' the light carries 1/14 of a field unit and the stationary field loses 1/12. Move the other negative charge and prepare the field again. The light carries the same energy and the stationary field gains 5/84. Both outcomes include the same material, so the single’s rest energy cancels. <a href="journal.html#charged-support">Check both routes</a> · <a download href="' +
       file('charged-reversal') + '">Download the reversal probabilities ↓</a></p>') +
+    more('Where does a pattern carry charge?',
+      '<p>Four pairs open around a circuit. Mark a move as 1 and a stay as 0. Check all groups of five consecutive observers. At a change of answer one group sees a whole charge. The sign depends on the direction of the change.</p>' +
+      '<p>0010 and 1010 both cost 27/704 above a uniform pattern, with two and four boundaries respectively. <a href="journal.html#charged-walls">Why the cost agrees</a> · <a download href="' +
+      file('charged-walls') + '">Download all 16 patterns ↓</a></p>') +
     more('What doubles when the charge moves twice?',
       '<p>On two simulated rings, one move releases 1/24 of a field unit on average. Independent moves release 1/12. With two more paths open, the second reader detects the first move after two waits. Five readings predict 7/52 for both moves.</p>' +
       '<p>Each ring has one negative single either way. This measures a change of place. <a href="journal.html#charged-copies">Compare the layouts</a> · <a download href="' +

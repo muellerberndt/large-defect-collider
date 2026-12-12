@@ -456,6 +456,26 @@ const ranking = JSON.parse(rankingFile);
   assert.equal(light.rest_energy, null);
 }
 {
+  const {rim,trials} = json('charged-walls');
+  assert.equal(Object.keys(trials).length,16);
+  const value = s => {
+    const [a,b=1] = s.split('/').map(Number);
+    return a/b;
+  };
+  for (const [word, trial] of Object.entries(trials)) {
+    let cost = 0;
+    const hits = {};
+    for (let i=0; i<4; i++) {
+      const delta = 3*(word[(i+1)%4]-word[i]);
+      if (delta) hits[rim[5*i+1]] = delta;
+      if (word[i]==='1') cost += (value(trials['0000'].stationary_contacts[i])+value(trial.stationary_contacts[i]))/12;
+    }
+    assert.deepEqual(trial.hits,hits);
+    assert.ok(Math.abs(cost-value(trial.excess))<1e-12);
+  }
+  assert.equal(trials['0010'].excess,trials['1010'].excess);
+}
+{
   const copies = json('charged-copies');
   assert.equal(copies.lead, json('charged-spread').lead);
   assert.equal(copies.rest_energy, null);
