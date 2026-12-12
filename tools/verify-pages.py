@@ -4,6 +4,7 @@
 Serves docs/ on a free local port and checks, with Playwright's Chromium:
   - every page loads without a script error, a failed request or an error response,
   - every page fits a phone 390 pixels wide without sideways scrolling,
+  - each particle guide opens by hash, links to its experiment and leads back to the matching particles,
   - with every other host blocked, no page shows a bare browser error or raises a script error,
   - every entry of the player opens under its title and shows observers on the screen substrate,
   - every stage of every entry, reached with the keyboard, has a label and lights at least one observer
@@ -101,22 +102,46 @@ with sync_playwright() as p:
             page.select_option('#map-sort','name')
             assert rows.first.get_attribute('id')=='antimuon'
             page.select_option('#map-sort','best')
+            assert page.locator('#guess-table .case, #guess-table tr.info').count() == 0
             page.locator('#electron .open-entry').click()
-            assert page.locator('#electron .case').is_visible()
-            page.locator('#electron .ties a[href="#muon"]').click()
-            page.wait_for_selector('#muon .case')
-            assert not page.locator('#electron .case').is_visible()
-            page.locator('#muon .close-entry').click()
-            page.goto(base + '/' + path.name + '?run=level202-r3000#neutrinos')
-            page.wait_for_selector('#electron-neutrino .case')
-            assert page.url == base + path.name + '?run=level202-r3000#neutrinos'
-            page.locator('#electron-neutrino .close-entry').click()
-            page.locator('#electron-neutrino .open-entry').click()
-            assert page.url == base + path.name + '?run=level202-r3000#electron-neutrino'
-            assert 'run=level202-r3000' in page.locator('#electron-neutrino .case nav a').first.get_attribute('href')
+            page.wait_for_url(base + 'particle-guide.html#charged-leptons')
+            page.locator('article#charged-leptons .targets a[href$="#muon"]').click()
+            page.wait_for_url(base + 'standard-model.html#muon')
+            page.wait_for_selector('#muon.shown')
+            assert page.locator('#guess-table .shown').count() == 1
+            # Legacy group bookmarks and the selected cut survive the round trip on a phone.
             page.set_viewport_size({'width':390,'height':800})
+            page.goto(base + '/' + path.name + '?run=level202-r3000#neutrinos')
+            page.wait_for_selector('#electron-neutrino.shown')
+            assert page.url == base + path.name + '?run=level202-r3000#neutrinos'
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-            assert page.locator('#electron-neutrino .case').is_visible()
+            page.locator('#electron-neutrino .open-entry').click()
+            page.wait_for_url(base + 'particle-guide.html?run=level202-r3000#neutrinos')
+            panel = page.locator('article#neutrinos')
+            panel.wait_for(state='visible')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            assert panel.locator('.sources a').first.evaluate('a => a.href') == (
+                base + 'particles-leptons.html?run=level202-r3000#neutrinos')
+            panel.locator('.targets a[href$="#tau-antineutrino"]').click()
+            page.wait_for_url(base + 'standard-model.html?run=level202-r3000#tau-antineutrino')
+            page.wait_for_selector('#tau-antineutrino.shown')
+        if path.name == 'particle-guide.html':
+            data = json.loads((docs / 'data/particle-guesses.json').read_text())
+            guides = page.locator('article.group-guide')
+            visible = page.locator('article.group-guide:visible')
+            assert guides.count() == len(data['groups']) == 13
+            assert visible.count() == 1 and visible.first.get_attribute('id') == 'photon'
+            for group, entry in data['groups'].items():
+                page.goto(base + path.name + '#' + group)
+                guide = page.locator('article.group-guide#' + group)
+                guide.wait_for(state='visible')
+                assert visible.count() == 1, group
+                assert guide.locator('ol.steps > li:visible').count() == 3, group
+                assert guide.locator('.sources a').first.evaluate('a => a.href') == base + entry['experiment'], group
+                targets = guide.locator('.targets a:visible').evaluate_all('links => links.map(a => a.href)')
+                expected = [base + 'standard-model.html#' + row['id']
+                            for row in data['particles'] if row['group'] == group]
+                assert sorted(targets) == sorted(expected), group
         if path.name == "catalogue.html":
             page.wait_for_selector('#reading-body[data-ready="primary"]')
             assert '2,006,862' in page.locator('#reading-body').inner_text()

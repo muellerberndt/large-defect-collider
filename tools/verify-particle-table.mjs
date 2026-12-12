@@ -1,5 +1,5 @@
 // Verify the subjective mapping and the independently computed experimental coverage.
-import { data as map, render } from './build-particle-table.mjs';
+import { data as map, render, renderGuide } from './build-particle-table.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -9,7 +9,8 @@ const docs = new URL('../docs/', import.meta.url),
 const bytes = readFileSync(new URL('LSS/data/excitations/' + run + '-lead-ranking.json', docs)),
   ranking = JSON.parse(bytes);
 const roster = JSON.parse(readFileSync(new URL('data/top-candidates.json', docs))),
-  page = readFileSync(new URL('standard-model.html', docs), 'utf8');
+  page = readFileSync(new URL('standard-model.html', docs), 'utf8'),
+  guide = readFileSync(new URL('particle-guide.html', docs), 'utf8');
 assert.deepEqual(
   [ranking.schema, ranking.run, ranking.release, roster.default_run],
   ['ldc.particle-lead-ranking.v1', run, roster.release, run],
@@ -109,10 +110,22 @@ assert.equal(map.particles.length, 30);
 assert.equal(new Set(map.particles.map((t) => t.id)).size, 30);
 assert.equal(new Set(map.particles.map((t) => t.test)).size, 30);
 assert.equal(new Set(map.particles.map((t) => (t.overbar ? 'bar' : '') + t.symbol)).size, 30);
-assert.equal((page.match(/<tbody class="map-entry"/g) || []).length, 30);
+const rowBlocks = page.match(/<tbody class="map-entry"[^>]*>[\s\S]*?<\/tbody>/g) ?? [],
+  articles = guide.match(/<article\b[^>]*>[\s\S]*?<\/article>/g) ?? [];
+assert.equal(rowBlocks.length, 30);
+assert.equal(articles.length, 13);
 assert.equal(render(page), page, 'Rebuild docs/standard-model.html with node tools/build-particle-table.mjs');
+assert.equal(
+  renderGuide(guide),
+  guide,
+  'Rebuild docs/particle-guide.html with node tools/build-particle-table.mjs',
+);
+assert.equal(Object.keys(map.groups).length, 13);
 assert.deepEqual(Object.keys(map.groups).sort(), Object.keys(leads).sort());
 const normalize = (s) => s.toLowerCase().normalize('NFKC').replaceAll('−', '-');
+const html = (s) =>
+  s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const byId = (blocks, id) => blocks.find((b) => b.slice(0, b.indexOf('>')).includes(' id="' + id + '"'));
 for (const [id, entry] of Object.entries(map.groups)) {
   const rows = map.particles.filter((t) => t.group === id);
   const expected = roster.studies[id].targets.map(normalize).sort();
@@ -120,6 +133,15 @@ for (const [id, entry] of Object.entries(map.groups)) {
   assert.deepEqual(checklist.rows.find((t) => t.id === id).score, leads[id].score);
   assert(Number.isInteger(entry.vibe) && entry.vibe >= 0 && entry.vibe <= 5);
   assert(entry.reading && entry.scope && entry.alternative && entry.evidence && entry.candidate);
+  const article = byId(articles, id);
+  assert.ok(article, id + ' guide');
+  assert.equal(entry.steps.length, 3, id + ' explanation');
+  assert.ok(entry.summary.trim(), id + ' summary');
+  const explanation = [entry.title, entry.special, entry.role, ...entry.steps, entry.finding];
+  for (const value of [...explanation, entry.evidence, entry.alternative]) {
+    assert.ok(value.trim() && article.includes(html(value)), id + ' missing guide text: ' + value);
+  }
+  assert.ok(article.includes('href="' + html(entry.experiment) + '"'), id + ' experiment link');
   const [file, anchor] = entry.experiment.split('#');
   assert(readFileSync(new URL(file, docs), 'utf8').includes('id="' + anchor + '"'), entry.experiment);
   if (entry.receipt) assert(readFileSync(new URL(entry.receipt, docs)).length);
@@ -127,7 +149,17 @@ for (const [id, entry] of Object.entries(map.groups)) {
   assert(page.includes('id="' + id + '"'), id + ' old group link');
   for (const row of rows) {
     assert(row.symbol && row.test && row.name && row.id && /^[a-z0-9-]+$/.test(row.id));
-    assert(page.includes('id="' + row.id + '"'));
+    const block = byId(rowBlocks, row.id);
+    assert.ok(block, row.id);
+    assert.equal(block.match(/<tr\b/g)?.length, 1, row.id + ' should be a single summary row');
+    const text = block.replace(/<[^>]*>/g, ' ');
+    assert.ok(text.includes(html(entry.summary)), row.id + ' summary');
+    assert.ok(block.includes('href="particle-guide.html#' + id + '"'), row.id + ' guide link');
+    assert.ok(article.includes('href="standard-model.html#' + row.id + '"'), row.id + ' return link');
+    assert.ok(article.includes(html(row.test)), row.id + ' individual test');
+    for (const detail of [entry.evidence, entry.alternative, row.test]) {
+      assert.ok(!text.includes(html(detail)), row.id + ' detail belongs in the guide');
+    }
   }
 }
 const linked = new Set(Object.values(leads).flatMap((g) => g.bookmarks));
@@ -156,5 +188,5 @@ for (const [, text, score] of JSON.stringify(roster).matchAll(
     text,
   );
 console.log(
-  'Verified all 30 particle entries and their evidence links. The 13 separate checklist scores, ranks and omission ranges recompute.',
+  'Verified 30 particle summaries, 13 guides, individual tests and evidence links. The separate checklist scores, ranks and omission ranges recompute.',
 );

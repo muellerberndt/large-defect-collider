@@ -176,14 +176,14 @@
   font: 0.73rem/1.5 var(--mono);
   border-top: 1px solid var(--line);
 }
-#guess-table thead th:nth-child(1) {
-  width: 21%;
+#guess-table thead th:first-child {
+  width: 25%;
 }
-#guess-table thead th:nth-child(2) {
-  width: 37%;
+#guess-table thead th:nth-child(3) {
+  width: 11rem;
 }
-#guess-table thead th:nth-child(4) {
-  width: 11.8rem;
+#guess-table thead th:last-child {
+  width: 7rem;
 }
 #guess-table td,
 #guess-table th {
@@ -250,17 +250,10 @@
 .overbar {
   text-decoration: overline;
 }
-#guess-table .map-reading,
-#guess-table .test {
+#guess-table .map-reading {
   font: 0.91rem/1.5 var(--sans);
   color: #b2c5b7;
   overflow-wrap: anywhere;
-}
-#guess-table .map-reading strong {
-  display: block;
-  color: #e3ede5;
-  font-weight: 550;
-  margin-bottom: 0.15rem;
 }
 #guess-table .vibe {
   white-space: nowrap;
@@ -285,61 +278,12 @@
 .meter .on {
   background: #7be69b;
 }
-.chevron {
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-bottom: 1px solid #b4ceba;
-  border-right: 1px solid #b4ceba;
-  transform: rotate(45deg);
-  margin: 0 0 0.17rem 1.15rem;
+#guess-table .guide-link {
+  font: 0.86rem var(--mono);
+  white-space: nowrap;
 }
-.shown .chevron {
-  transform: rotate(225deg);
-  margin-bottom: -0.06rem;
-}
-#guess-table .info {
-  display: none;
-}
-#guess-table .shown .info,
-#guess-table:not(.enhanced) tbody:target .info {
-  display: table-row;
-}
-#guess-table .info td {
-  padding: 0;
-}
-#guess-table .info:hover {
-  background: transparent;
-}
-.case {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem 2rem;
-  border-left: 2px solid var(--tint);
-  padding: 1rem 1.4rem 1.2rem;
-  color: #c5d8ca;
-  font: 0.91rem/1.55 var(--sans);
-}
-.case h3 {
-  color: var(--tint);
-  font: 0.78rem/1.55 var(--mono);
-  margin-bottom: 0.4rem;
-}
-.case nav,
-.case .ties {
-  grid-column: 1/-1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 1.25rem;
-  font: 0.8rem/1.6 var(--mono);
-}
-.case .ties {
-  display: block;
-  line-height: 1.9;
-}
-.case .close-entry {
-  margin-left: auto;
+#guess-table .overview:hover .open-entry {
+  color: var(--green);
 }
 #map-empty {
   text-align: center;
@@ -355,11 +299,8 @@
   #guess-table th {
     padding: 0.85rem 0.55rem;
   }
-  #guess-table thead th:nth-child(4) {
-    width: 9.8rem;
-  }
-  .chevron {
-    margin-left: 0.65rem;
+  #guess-table thead th:nth-child(3) {
+    width: 9rem;
   }
   .meter i {
     width: 0.65rem;
@@ -396,8 +337,7 @@
     overflow: hidden;
   }
   #guess-table,
-  #guess-table tbody,
-  #guess-table .info td {
+  #guess-table tbody {
     display: block;
   }
   #guess-table .overview {
@@ -411,27 +351,26 @@
     border: 0;
     padding: 0;
   }
-  #guess-table .overview .test,
   #guess-table .overview .map-reading {
     grid-column: 1/-1;
     font-size: 0.89rem;
-  }
-  #guess-table .overview .test:before {
-    content: 'Still needed  ·  ';
-    color: #9debb3;
   }
   #guess-table .vibe {
     grid-column: 2;
     grid-row: 1;
     align-self: center;
   }
-  #guess-table .shown .info,
-  #guess-table:not(.enhanced) tbody:target .info {
-    display: block;
+  #guess-table .guide-link {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    text-align: right;
   }
-  .case {
-    grid-template-columns: 1fr;
-    padding: 0.8rem;
+  #guess-table .overview .map-reading {
+    grid-column: 1;
+  }
+  #guess-table .vibe {
+    justify-self: end;
   }
   .map-status {
     gap: 0.25rem 1rem;
@@ -491,4 +430,256 @@
     display: block;
     margin: 0.2rem 0 0 1.6rem;
   }
+}
+#particle-guide {
+  max-width: 1170px;
+  padding-bottom: 4rem;
+}
+.guide-layout {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin: 2.5rem 0;
+}
+.guide-layout aside {
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+}
+.back-map,
+.sources,
+.pulse a {
+  font: 0.87rem/1.55 var(--mono);
+}
+.guide-layout h1 {
+  font-size: 1.65rem;
+  margin: 1.4rem 0 0.8rem;
+}
+.guide-layout aside p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #b1c3b6;
+}
+#chapters {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.7rem;
+}
+.guide-layout summary {
+  cursor: pointer;
+  color: var(--green);
+}
+#chapters nav {
+  margin: 0.7rem 0;
+  display: grid;
+}
+#chapters a {
+  padding: 0.38rem 0.7rem;
+  border-left: 2px solid var(--line);
+  text-decoration: none;
+  color: #bed0c2;
+  font-size: 0.94rem;
+}
+#chapters a:hover,
+#chapters a[aria-current] {
+  color: var(--green);
+  border-color: var(--green);
+  background: #0e2016;
+}
+.guide-body {
+  min-width: 0;
+  max-width: 75ch;
+}
+.group-guide {
+  color: #c6d6cb;
+  font-size: 1.04rem;
+  line-height: 1.63;
+  margin-bottom: 1.8rem;
+}
+.group-guide header {
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+.group-guide h2 {
+  font: 600 clamp(2rem, 4vw, 3.1rem) / 1.1 var(--sans);
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--bright);
+  margin: 0.65rem 0;
+  outline: none;
+}
+.group-guide h3 {
+  font: 550 1.24rem/1.35 var(--sans);
+  color: var(--bright);
+  margin: 1.65rem 0 0.55rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.group-guide p {
+  margin: 0;
+  line-height: inherit;
+}
+.group-guide .technical,
+.group-guide .scope {
+  color: var(--green);
+  font: 0.84rem/1.6 var(--mono);
+}
+.group-guide .roster {
+  color: #c5b7fb;
+  font-weight: 500;
+}
+.group-guide .steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.steps li {
+  position: relative;
+  counter-increment: step;
+  padding: 0.5rem 0 0.65rem 2.85rem;
+}
+.steps li:before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  border: 1px solid #30513c;
+  border-radius: 50%;
+  width: 1.9rem;
+  text-align: center;
+  font: 1rem/1.9rem var(--mono);
+  color: var(--green);
+  background: #102217;
+}
+.finding,
+.pulse {
+  border: 1px solid #294936;
+  border-radius: 0.6rem;
+  padding: 1.25rem;
+  margin: 1.2rem 0;
+  background: #0b160f;
+}
+.finding h3 {
+  margin-top: 0;
+}
+.finding details,
+.finding p + p,
+.finding summary + p,
+.pulse p {
+  margin: 0.8rem 0 0;
+}
+.finding details {
+  border-top: 1px solid #274330;
+  font-size: 0.95rem;
+  padding-top: 0.7rem;
+}
+.targets {
+  margin: 0.6rem 0 1rem;
+}
+.targets div {
+  display: grid;
+  grid-template-columns: minmax(11rem, 30%) 1fr;
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+  gap: 0.6rem;
+}
+.targets dd {
+  margin: 0;
+}
+.sources {
+  display: flex;
+  gap: 0.75rem 1.3rem;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.pulse {
+  background: #0c1418;
+  border-color: #263d48;
+  font-size: 0.96rem;
+}
+.pulse figcaption {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--bright);
+}
+.pulse p {
+  margin-bottom: 1rem;
+}
+.arrival {
+  display: grid;
+  grid-template-columns: 6.5rem repeat(5, 1fr);
+  text-align: center;
+  align-items: center;
+  font: 0.85rem/1.85rem var(--mono);
+}
+.arrival span:first-child {
+  text-align: left;
+}
+.arrival i,
+.arrival b {
+  background: #29424d;
+  border-radius: 50%;
+  width: 0.44rem;
+  height: 0.44rem;
+  justify-self: center;
+}
+.arrival b {
+  background: #77dbf5;
+  width: 0.88rem;
+  height: 0.88rem;
+}
+.trial {
+  padding: 0.5rem 0;
+  border-block-start: 1px solid #263d48;
+}
+.trial strong {
+  font-size: 0.9rem;
+  color: #b0dce8;
+}
+.trial:last-of-type b {
+  background: #ffcb76;
+}
+@media (max-width: 830px) {
+  .guide-layout {
+    display: block;
+    margin: 1.3rem 0;
+  }
+  .guide-layout aside {
+    position: static;
+    max-height: none;
+    margin-bottom: 1rem;
+  }
+  .guide-layout h1 {
+    margin: 0.7rem 0 0.3rem;
+    font-size: 1.35rem;
+  }
+  .guide-layout aside p {
+    font-size: 0.85rem;
+  }
+  #chapters {
+    border-block: 1px solid var(--line);
+    padding: 0.65rem 0;
+  }
+  .group-guide {
+    font-size: 1rem;
+  }
+  .targets div {
+    display: block;
+  }
+  .finding,
+  .pulse {
+    padding: 1rem;
+  }
+}
+
+/* Keep navigation visible on initial fragment jumps, including on phones. */
+.group-guide {
+  scroll-margin-top: 22rem;
+}
+.pulse + p + p {
+  margin-top: 1rem;
 }

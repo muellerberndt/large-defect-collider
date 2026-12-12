@@ -21,7 +21,7 @@
 <section class="map-header" aria-labelledby="map-title">
   <div><p class="technical">Reciprocal Seam &nbsp; / &nbsp; Level 202</p>
     <h1 id="map-title">Standard Model candidates</h1>
-    <p>Which readings look most like each particle? These are our best guesses. <strong>No individual species is confirmed.</strong></p>
+    <p>30 particle names, 13 groups of readings. These are our best guesses. <strong>No individual species is confirmed.</strong></p>
   </div>
   <a class="export-map" href="data/particle-guesses.json" download>Download JSON <span aria-hidden="true">↓</span></a>
 </section>
@@ -48,401 +48,251 @@
     <select id="map-sort" aria-label="Order particles"><option value="best">Best match</option><option value="family">By family</option><option value="name">Name A–Z</option></select>
   </div>
 </div>
-<div class="map-status"><span id="map-count" role="status">30 entries</span><span>Open a row for evidence and alternatives</span></div>
+<div class="map-status"><span id="map-count" role="status">30 entries</span><span>Choose a particle to read its group guide</span></div>
 <section id="candidate-results" aria-labelledby="map-title">
 <table id="guess-table">
 <caption class="visually-hidden" id="lead-ranking">Most likely candidates for individual Standard Model particles in Reciprocal Seam</caption>
-<thead><tr><th scope="col">Particle</th><th scope="col">Best match in the readings</th><th scope="col">What would help identify it?</th><th scope="col">Vibe score</th></tr></thead>
+<thead><tr><th scope="col">Particle</th><th scope="col">What observers recorded</th><th scope="col">Vibe score</th><th scope="col">Details</th></tr></thead>
 <!-- particle rows -->
-<tbody class="map-entry" id="photon" data-family="Bosons" data-group="photon" data-vibe="3" data-name="Photon">
+<tbody class="map-entry" id="photon" data-family="Bosons" data-group="photon" data-vibe="3" data-name="Photon" data-terms="A travelling electric pulse Receivers still detect the field after the charged source stops.  Photon One quantum and two transverse polarizations on the same pulse.">
 <tr class="overview">
-  <th scope="row"><a href="#photon" class="open-entry" aria-controls="info-photon"><span class="symbol" aria-hidden="true">γ</span><span>Photon<small>Boson</small></span></a></th>
-  <td class="map-reading"><strong>A travelling electric pulse</strong> Receivers still detect the field after the charged source stops.</td>
-  <td class="test">One quantum and two transverse polarizations on the same pulse.</td>
-  <td class="vibe" title="Leading analogy"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>3/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#photon" class="open-entry"><span class="symbol" aria-hidden="true">γ</span><span>Photon<small>Boson</small></span></a></th>
+  <td class="map-reading">An electric pulse reaches distant receivers after the source stops.</td>
+  <td class="vibe" title="Leading analogy"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>3/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#photon" aria-label="Photon guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-photon"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · field replay</h3><p>On a copy of the chart, a charge completes a circuit and stops. Distant contacts distinguish the pulse from a control where the charge stayed parked. This is the clearest match to radiation in the catalogue.</p></div>
-  <div><h3>What else fits?</h3><p>A classical wave explains the same readings. The separate three-face quantum experiment used a different source and detector.</p></div>
-  <nav aria-label="Photon evidence"><a href="particles-bosons.html#field-pulse">Experiment</a><a href="catalogue.html#species/photon">Catalogue</a><a href="catalogue.html#flight">Pulse controls</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="electron" data-family="Leptons" data-group="charged-leptons" data-vibe="2" data-name="Electron">
+<tbody class="map-entry" id="electron" data-family="Leptons" data-group="charged-leptons" data-vibe="2" data-name="Electron" data-terms="The negative member of a pair A source reads −e and a second detector registers delivery in replay. 79044661257994 Negative charged leptons A stable, light charged line with spin ½.">
 <tr class="overview" id="charged-leptons">
-  <th scope="row"><a href="#electron" class="open-entry" aria-controls="info-electron"><span class="symbol" aria-hidden="true">e⁻</span><span>Electron<small>Lepton · Gen I</small></span></a></th>
-  <td class="map-reading"><strong>The negative member of a pair</strong> A source reads −e and a second detector registers delivery in replay.</td>
-  <td class="test">A stable, light charged line with spin ½.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#charged-leptons" class="open-entry"><span class="symbol" aria-hidden="true">e⁻</span><span>Electron<small>Lepton · Gen I</small></span></a></th>
+  <td class="map-reading">A source reads −e. A second receiver detects delivery on a scheduled route.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#charged-leptons" aria-label="Electron guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-electron"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · archived source and booked replay</h3><p>Observer 1553752664 records −e. A matched replay routes the occupied position through 1553752667 to 1553752665. Blocking either exchange removes the arrival. The receiving probe distinguishes occupation.</p></div>
-  <div><h3>What else fits?</h3><p>A charged scalar would pass the same test. The three lines in a separate relay can also change when the neutral part changes, so they cannot label these three particles.</p></div>
-  <p class="ties">Same lead as <a href="#muon">Muon</a>, <a href="#tau">Tau</a></p><nav aria-label="Electron evidence"><a href="particles-leptons.html#charged-relay">Experiment</a><a href="catalogue.html#species/charged-leptons">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044661257994">Archive · 79044661257994</a><a href="LSS/data/excitations/level202-r7904-weak-two-hop.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="muon" data-family="Leptons" data-group="charged-leptons" data-vibe="2" data-name="Muon">
+<tbody class="map-entry" id="muon" data-family="Leptons" data-group="charged-leptons" data-vibe="2" data-name="Muon" data-terms="The negative member of a pair A source reads −e and a second detector registers delivery in replay. 79044661257994 Negative charged leptons A heavier charged line that decays to an electron and neutral products.">
 <tr class="overview">
-  <th scope="row"><a href="#muon" class="open-entry" aria-controls="info-muon"><span class="symbol" aria-hidden="true">μ⁻</span><span>Muon<small>Lepton · Gen II</small></span></a></th>
-  <td class="map-reading"><strong>The negative member of a pair</strong> A source reads −e and a second detector registers delivery in replay.</td>
-  <td class="test">A heavier charged line that decays to an electron and neutral products.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#charged-leptons" class="open-entry"><span class="symbol" aria-hidden="true">μ⁻</span><span>Muon<small>Lepton · Gen II</small></span></a></th>
+  <td class="map-reading">A source reads −e. A second receiver detects delivery on a scheduled route.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#charged-leptons" aria-label="Muon guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-muon"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · archived source and booked replay</h3><p>Observer 1553752664 records −e. A matched replay routes the occupied position through 1553752667 to 1553752665. Blocking either exchange removes the arrival. The receiving probe distinguishes occupation.</p></div>
-  <div><h3>What else fits?</h3><p>A charged scalar would pass the same test. The three lines in a separate relay can also change when the neutral part changes, so they cannot label these three particles.</p></div>
-  <p class="ties">Same lead as <a href="#electron">Electron</a>, <a href="#tau">Tau</a></p><nav aria-label="Muon evidence"><a href="particles-leptons.html#charged-relay">Experiment</a><a href="catalogue.html#species/charged-leptons">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044661257994">Archive · 79044661257994</a><a href="LSS/data/excitations/level202-r7904-weak-two-hop.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="tau" data-family="Leptons" data-group="charged-leptons" data-vibe="2" data-name="Tau">
+<tbody class="map-entry" id="tau" data-family="Leptons" data-group="charged-leptons" data-vibe="2" data-name="Tau" data-terms="The negative member of a pair A source reads −e and a second detector registers delivery in replay. 79044661257994 Negative charged leptons A distinct heavy line with both lepton and hadron decays.">
 <tr class="overview">
-  <th scope="row"><a href="#tau" class="open-entry" aria-controls="info-tau"><span class="symbol" aria-hidden="true">τ⁻</span><span>Tau<small>Lepton · Gen III</small></span></a></th>
-  <td class="map-reading"><strong>The negative member of a pair</strong> A source reads −e and a second detector registers delivery in replay.</td>
-  <td class="test">A distinct heavy line with both lepton and hadron decays.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#charged-leptons" class="open-entry"><span class="symbol" aria-hidden="true">τ⁻</span><span>Tau<small>Lepton · Gen III</small></span></a></th>
+  <td class="map-reading">A source reads −e. A second receiver detects delivery on a scheduled route.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#charged-leptons" aria-label="Tau guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-tau"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · archived source and booked replay</h3><p>Observer 1553752664 records −e. A matched replay routes the occupied position through 1553752667 to 1553752665. Blocking either exchange removes the arrival. The receiving probe distinguishes occupation.</p></div>
-  <div><h3>What else fits?</h3><p>A charged scalar would pass the same test. The three lines in a separate relay can also change when the neutral part changes, so they cannot label these three particles.</p></div>
-  <p class="ties">Same lead as <a href="#electron">Electron</a>, <a href="#muon">Muon</a></p><nav aria-label="Tau evidence"><a href="particles-leptons.html#charged-relay">Experiment</a><a href="catalogue.html#species/charged-leptons">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044661257994">Archive · 79044661257994</a><a href="LSS/data/excitations/level202-r7904-weak-two-hop.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="up" data-family="Quarks" data-group="up-type" data-vibe="2" data-name="Up quark">
+<tbody class="map-entry" id="up" data-family="Quarks" data-group="up-type" data-vibe="2" data-name="Up quark" data-terms="A +⅔e colour pair Two prepared colours give a shared response under a colour rotation. 79044077650042 Up-type quarks A light up-flavour tag in a bound group.">
 <tr class="overview" id="up-type">
-  <th scope="row"><a href="#up" class="open-entry" aria-controls="info-up"><span class="symbol" aria-hidden="true">u</span><span>Up quark<small>Quark · Gen I</small></span></a></th>
-  <td class="map-reading"><strong>A +⅔e colour pair</strong> Two prepared colours give a shared response under a colour rotation.</td>
-  <td class="test">A light up-flavour tag in a bound group.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#up-type" class="open-entry"><span class="symbol" aria-hidden="true">u</span><span>Up quark<small>Quark · Gen I</small></span></a></th>
+  <td class="map-reading">Two prepared colour components give +2e/3.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#up-type" aria-label="Up quark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-up"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · held colour and weak tests</h3><p>At 1431127786 the prepared antisymmetric pair has the colour response shared by the down-type candidate. A weak turn connects the two charge readings. This is a plausible internal symmetry match, conditional on the prepared code.</p></div>
-  <div><h3>What else fits?</h3><p>On the separate archived rim two independent +e/3 neighbours already give the same sum. The colour preparation has yet to be identified on that rim after release.</p></div>
-  <p class="ties">Same lead as <a href="#charm">Charm quark</a>, <a href="#top">Top quark</a></p><nav aria-label="Up quark evidence"><a href="particles-quarks.html#rim-singlet">Experiment</a><a href="catalogue.html#species/up-type">Catalogue</a><a href="catalogue.html#species/up-type/2/2">Charge controls</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/QUARKS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="charm" data-family="Quarks" data-group="up-type" data-vibe="2" data-name="Charm quark">
+<tbody class="map-entry" id="charm" data-family="Quarks" data-group="up-type" data-vibe="2" data-name="Charm quark" data-terms="A +⅔e colour pair Two prepared colours give a shared response under a colour rotation. 79044077650042 Up-type quarks A charm tag with a characteristic weak decay.">
 <tr class="overview">
-  <th scope="row"><a href="#charm" class="open-entry" aria-controls="info-charm"><span class="symbol" aria-hidden="true">c</span><span>Charm quark<small>Quark · Gen II</small></span></a></th>
-  <td class="map-reading"><strong>A +⅔e colour pair</strong> Two prepared colours give a shared response under a colour rotation.</td>
-  <td class="test">A charm tag with a characteristic weak decay.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#up-type" class="open-entry"><span class="symbol" aria-hidden="true">c</span><span>Charm quark<small>Quark · Gen II</small></span></a></th>
+  <td class="map-reading">Two prepared colour components give +2e/3.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#up-type" aria-label="Charm quark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-charm"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · held colour and weak tests</h3><p>At 1431127786 the prepared antisymmetric pair has the colour response shared by the down-type candidate. A weak turn connects the two charge readings. This is a plausible internal symmetry match, conditional on the prepared code.</p></div>
-  <div><h3>What else fits?</h3><p>On the separate archived rim two independent +e/3 neighbours already give the same sum. The colour preparation has yet to be identified on that rim after release.</p></div>
-  <p class="ties">Same lead as <a href="#up">Up quark</a>, <a href="#top">Top quark</a></p><nav aria-label="Charm quark evidence"><a href="particles-quarks.html#rim-singlet">Experiment</a><a href="catalogue.html#species/up-type">Catalogue</a><a href="catalogue.html#species/up-type/2/2">Charge controls</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/QUARKS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="top" data-family="Quarks" data-group="up-type" data-vibe="2" data-name="Top quark">
+<tbody class="map-entry" id="top" data-family="Quarks" data-group="up-type" data-vibe="2" data-name="Top quark" data-terms="A +⅔e colour pair Two prepared colours give a shared response under a colour rotation. 79044077650042 Up-type quarks A heavy resonance decaying to a bottom quark and W⁺.">
 <tr class="overview">
-  <th scope="row"><a href="#top" class="open-entry" aria-controls="info-top"><span class="symbol" aria-hidden="true">t</span><span>Top quark<small>Quark · Gen III</small></span></a></th>
-  <td class="map-reading"><strong>A +⅔e colour pair</strong> Two prepared colours give a shared response under a colour rotation.</td>
-  <td class="test">A heavy resonance decaying to a bottom quark and W⁺.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#up-type" class="open-entry"><span class="symbol" aria-hidden="true">t</span><span>Top quark<small>Quark · Gen III</small></span></a></th>
+  <td class="map-reading">Two prepared colour components give +2e/3.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#up-type" aria-label="Top quark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-top"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · held colour and weak tests</h3><p>At 1431127786 the prepared antisymmetric pair has the colour response shared by the down-type candidate. A weak turn connects the two charge readings. This is a plausible internal symmetry match, conditional on the prepared code.</p></div>
-  <div><h3>What else fits?</h3><p>On the separate archived rim two independent +e/3 neighbours already give the same sum. The colour preparation has yet to be identified on that rim after release.</p></div>
-  <p class="ties">Same lead as <a href="#up">Up quark</a>, <a href="#charm">Charm quark</a></p><nav aria-label="Top quark evidence"><a href="particles-quarks.html#rim-singlet">Experiment</a><a href="catalogue.html#species/up-type">Catalogue</a><a href="catalogue.html#species/up-type/2/2">Charge controls</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/QUARKS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="down" data-family="Quarks" data-group="down-type" data-vibe="2" data-name="Down quark">
+<tbody class="map-entry" id="down" data-family="Quarks" data-group="down-type" data-vibe="2" data-name="Down quark" data-terms="A −⅓e group of three Adding a lower weak component to the colour pair changes the charge but preserves its colour response. 79044077650042 Down-type quarks A light down-flavour tag in a charged-current reaction.">
 <tr class="overview" id="down-type">
-  <th scope="row"><a href="#down" class="open-entry" aria-controls="info-down"><span class="symbol" aria-hidden="true">d</span><span>Down quark<small>Quark · Gen I</small></span></a></th>
-  <td class="map-reading"><strong>A −⅓e group of three</strong> Adding a lower weak component to the colour pair changes the charge but preserves its colour response.</td>
-  <td class="test">A light down-flavour tag in a charged-current reaction.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#down-type" class="open-entry"><span class="symbol" aria-hidden="true">d</span><span>Down quark<small>Quark · Gen I</small></span></a></th>
+  <td class="map-reading">A prepared colour pair and a negative component give −e/3.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#down-type" aria-label="Down quark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-down"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · held colour and weak tests</h3><p>At 1431127786 the prepared pair with a lower weak component reads −e/3. The same weak operation can change that reading to +2e/3. The shared colour response makes this a candidate for the down side of the doublet.</p></div>
-  <div><h3>What else fits?</h3><p>On the archived rim, adding a negative endpoint to two independent neighbours also gives −e/3. A freely travelling object that keeps all three readings together remains open.</p></div>
-  <p class="ties">Same lead as <a href="#strange">Strange quark</a>, <a href="#bottom">Bottom quark</a></p><nav aria-label="Down quark evidence"><a href="particles-quarks.html#unbound-sums">Experiment</a><a href="catalogue.html#species/down-type">Catalogue</a><a href="catalogue.html#species/down-type/3/-1">Charge controls</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/WEAK_PARTNERS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="strange" data-family="Quarks" data-group="down-type" data-vibe="2" data-name="Strange quark">
+<tbody class="map-entry" id="strange" data-family="Quarks" data-group="down-type" data-vibe="2" data-name="Strange quark" data-terms="A −⅓e group of three Adding a lower weak component to the colour pair changes the charge but preserves its colour response. 79044077650042 Down-type quarks A strange hadron with a resolved strangeness-changing decay.">
 <tr class="overview">
-  <th scope="row"><a href="#strange" class="open-entry" aria-controls="info-strange"><span class="symbol" aria-hidden="true">s</span><span>Strange quark<small>Quark · Gen II</small></span></a></th>
-  <td class="map-reading"><strong>A −⅓e group of three</strong> Adding a lower weak component to the colour pair changes the charge but preserves its colour response.</td>
-  <td class="test">A strange hadron with a resolved strangeness-changing decay.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#down-type" class="open-entry"><span class="symbol" aria-hidden="true">s</span><span>Strange quark<small>Quark · Gen II</small></span></a></th>
+  <td class="map-reading">A prepared colour pair and a negative component give −e/3.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#down-type" aria-label="Strange quark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-strange"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · held colour and weak tests</h3><p>At 1431127786 the prepared pair with a lower weak component reads −e/3. The same weak operation can change that reading to +2e/3. The shared colour response makes this a candidate for the down side of the doublet.</p></div>
-  <div><h3>What else fits?</h3><p>On the archived rim, adding a negative endpoint to two independent neighbours also gives −e/3. A freely travelling object that keeps all three readings together remains open.</p></div>
-  <p class="ties">Same lead as <a href="#down">Down quark</a>, <a href="#bottom">Bottom quark</a></p><nav aria-label="Strange quark evidence"><a href="particles-quarks.html#unbound-sums">Experiment</a><a href="catalogue.html#species/down-type">Catalogue</a><a href="catalogue.html#species/down-type/3/-1">Charge controls</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/WEAK_PARTNERS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="bottom" data-family="Quarks" data-group="down-type" data-vibe="2" data-name="Bottom quark">
+<tbody class="map-entry" id="bottom" data-family="Quarks" data-group="down-type" data-vibe="2" data-name="Bottom quark" data-terms="A −⅓e group of three Adding a lower weak component to the colour pair changes the charge but preserves its colour response. 79044077650042 Down-type quarks A bottom-flavoured hadron with a decay to charm.">
 <tr class="overview">
-  <th scope="row"><a href="#bottom" class="open-entry" aria-controls="info-bottom"><span class="symbol" aria-hidden="true">b</span><span>Bottom quark<small>Quark · Gen III</small></span></a></th>
-  <td class="map-reading"><strong>A −⅓e group of three</strong> Adding a lower weak component to the colour pair changes the charge but preserves its colour response.</td>
-  <td class="test">A bottom-flavoured hadron with a decay to charm.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#down-type" class="open-entry"><span class="symbol" aria-hidden="true">b</span><span>Bottom quark<small>Quark · Gen III</small></span></a></th>
+  <td class="map-reading">A prepared colour pair and a negative component give −e/3.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#down-type" aria-label="Bottom quark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-bottom"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · held colour and weak tests</h3><p>At 1431127786 the prepared pair with a lower weak component reads −e/3. The same weak operation can change that reading to +2e/3. The shared colour response makes this a candidate for the down side of the doublet.</p></div>
-  <div><h3>What else fits?</h3><p>On the archived rim, adding a negative endpoint to two independent neighbours also gives −e/3. A freely travelling object that keeps all three readings together remains open.</p></div>
-  <p class="ties">Same lead as <a href="#down">Down quark</a>, <a href="#strange">Strange quark</a></p><nav aria-label="Bottom quark evidence"><a href="particles-quarks.html#unbound-sums">Experiment</a><a href="catalogue.html#species/down-type">Catalogue</a><a href="catalogue.html#species/down-type/3/-1">Charge controls</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/WEAK_PARTNERS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="anti-up" data-family="Quarks" data-group="anti-up-type" data-vibe="2" data-name="Up antiquark">
+<tbody class="map-entry" id="anti-up" data-family="Quarks" data-group="anti-up-type" data-vibe="2" data-name="Up antiquark" data-terms="A −⅔e colour and weak combination One colour with a lower weak component gives the conjugate colour response. 79044077650042 Up-type antiquarks A conjugate light up-flavour tag in a bound group.">
 <tr class="overview" id="anti-up-type">
-  <th scope="row"><a href="#anti-up" class="open-entry" aria-controls="info-anti-up"><span class="symbol" aria-hidden="true"><span class="overbar">u</span></span><span>Up antiquark<small>Quark · Gen I</small></span></a></th>
-  <td class="map-reading"><strong>A −⅔e colour and weak combination</strong> One colour with a lower weak component gives the conjugate colour response.</td>
-  <td class="test">A conjugate light up-flavour tag in a bound group.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#anti-up-type" class="open-entry"><span class="symbol" aria-hidden="true"><span class="overbar">u</span></span><span>Up antiquark<small>Quark · Gen I</small></span></a></th>
+  <td class="map-reading">One prepared colour and a negative component give −2e/3.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#anti-up-type" aria-label="Up antiquark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-anti-up"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · held colour and weak tests</h3><p>A detector on the prepared chart at 1431127786 sees the opposite sign of the colour phase from the two-colour candidate. Its weak partner gives +e/3. Which orientation is called colour is a common convention for all four quark readings.</p></div>
-  <div><h3>What else fits?</h3><p>At the separate archived rim a negative endpoint and one positive third already have the right charge. The prepared conjugate response would need to follow that sum in flight.</p></div>
-  <p class="ties">Same lead as <a href="#anti-charm">Charm antiquark</a>, <a href="#anti-top">Top antiquark</a></p><nav aria-label="Up antiquark evidence"><a href="particles-quarks.html#anti-up-type">Experiment</a><a href="catalogue.html#species/anti-up-type">Catalogue</a><a href="catalogue.html#species/anti-up-type/2/-2">Charge controls</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/QUARKS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="anti-charm" data-family="Quarks" data-group="anti-up-type" data-vibe="2" data-name="Charm antiquark">
+<tbody class="map-entry" id="anti-charm" data-family="Quarks" data-group="anti-up-type" data-vibe="2" data-name="Charm antiquark" data-terms="A −⅔e colour and weak combination One colour with a lower weak component gives the conjugate colour response. 79044077650042 Up-type antiquarks An anticharm tag with the conjugate decay.">
 <tr class="overview">
-  <th scope="row"><a href="#anti-charm" class="open-entry" aria-controls="info-anti-charm"><span class="symbol" aria-hidden="true"><span class="overbar">c</span></span><span>Charm antiquark<small>Quark · Gen II</small></span></a></th>
-  <td class="map-reading"><strong>A −⅔e colour and weak combination</strong> One colour with a lower weak component gives the conjugate colour response.</td>
-  <td class="test">An anticharm tag with the conjugate decay.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#anti-up-type" class="open-entry"><span class="symbol" aria-hidden="true"><span class="overbar">c</span></span><span>Charm antiquark<small>Quark · Gen II</small></span></a></th>
+  <td class="map-reading">One prepared colour and a negative component give −2e/3.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#anti-up-type" aria-label="Charm antiquark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-anti-charm"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · held colour and weak tests</h3><p>A detector on the prepared chart at 1431127786 sees the opposite sign of the colour phase from the two-colour candidate. Its weak partner gives +e/3. Which orientation is called colour is a common convention for all four quark readings.</p></div>
-  <div><h3>What else fits?</h3><p>At the separate archived rim a negative endpoint and one positive third already have the right charge. The prepared conjugate response would need to follow that sum in flight.</p></div>
-  <p class="ties">Same lead as <a href="#anti-up">Up antiquark</a>, <a href="#anti-top">Top antiquark</a></p><nav aria-label="Charm antiquark evidence"><a href="particles-quarks.html#anti-up-type">Experiment</a><a href="catalogue.html#species/anti-up-type">Catalogue</a><a href="catalogue.html#species/anti-up-type/2/-2">Charge controls</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/QUARKS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="anti-top" data-family="Quarks" data-group="anti-up-type" data-vibe="2" data-name="Top antiquark">
+<tbody class="map-entry" id="anti-top" data-family="Quarks" data-group="anti-up-type" data-vibe="2" data-name="Top antiquark" data-terms="A −⅔e colour and weak combination One colour with a lower weak component gives the conjugate colour response. 79044077650042 Up-type antiquarks A heavy resonance decaying to a bottom antiquark and W⁻.">
 <tr class="overview">
-  <th scope="row"><a href="#anti-top" class="open-entry" aria-controls="info-anti-top"><span class="symbol" aria-hidden="true"><span class="overbar">t</span></span><span>Top antiquark<small>Quark · Gen III</small></span></a></th>
-  <td class="map-reading"><strong>A −⅔e colour and weak combination</strong> One colour with a lower weak component gives the conjugate colour response.</td>
-  <td class="test">A heavy resonance decaying to a bottom antiquark and W⁻.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#anti-up-type" class="open-entry"><span class="symbol" aria-hidden="true"><span class="overbar">t</span></span><span>Top antiquark<small>Quark · Gen III</small></span></a></th>
+  <td class="map-reading">One prepared colour and a negative component give −2e/3.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#anti-up-type" aria-label="Top antiquark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-anti-top"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · held colour and weak tests</h3><p>A detector on the prepared chart at 1431127786 sees the opposite sign of the colour phase from the two-colour candidate. Its weak partner gives +e/3. Which orientation is called colour is a common convention for all four quark readings.</p></div>
-  <div><h3>What else fits?</h3><p>At the separate archived rim a negative endpoint and one positive third already have the right charge. The prepared conjugate response would need to follow that sum in flight.</p></div>
-  <p class="ties">Same lead as <a href="#anti-up">Up antiquark</a>, <a href="#anti-charm">Charm antiquark</a></p><nav aria-label="Top antiquark evidence"><a href="particles-quarks.html#anti-up-type">Experiment</a><a href="catalogue.html#species/anti-up-type">Catalogue</a><a href="catalogue.html#species/anti-up-type/2/-2">Charge controls</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/QUARKS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="anti-down" data-family="Quarks" data-group="anti-down-type" data-vibe="2" data-name="Down antiquark">
+<tbody class="map-entry" id="anti-down" data-family="Quarks" data-group="anti-down-type" data-vibe="2" data-name="Down antiquark" data-terms="A single +⅓e colour reading The positive third reaches a neutral receiver in a booked exchange. 79044077650042 Down-type antiquarks A conjugate down-flavour tag in the reverse reaction.">
 <tr class="overview" id="anti-down-type">
-  <th scope="row"><a href="#anti-down" class="open-entry" aria-controls="info-anti-down"><span class="symbol" aria-hidden="true"><span class="overbar">d</span></span><span>Down antiquark<small>Quark · Gen I</small></span></a></th>
-  <td class="map-reading"><strong>A single +⅓e colour reading</strong> The positive third reaches a neutral receiver in a booked exchange.</td>
-  <td class="test">A conjugate down-flavour tag in the reverse reaction.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#anti-down-type" class="open-entry"><span class="symbol" aria-hidden="true"><span class="overbar">d</span></span><span>Down antiquark<small>Quark · Gen I</small></span></a></th>
+  <td class="map-reading">A receiver gains +e/3 when an exchange is allowed.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#anti-down-type" aria-label="Down antiquark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-anti-down"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · booked exchange and separate colour test</h3><p>On the archived rim a receiver reads +e/3 after the exchange and zero with the exchange withheld. A separate prepared one-colour comparison at 1431127786 has the conjugate colour response relative to the two-colour pair.</p></div>
-  <div><h3>What else fits?</h3><p>Any of the three ordinary positive-third colours fits the transferred charge. The same delivered signal still needs a conjugate colour test and a flavour tag.</p></div>
-  <p class="ties">Same lead as <a href="#anti-strange">Strange antiquark</a>, <a href="#anti-bottom">Bottom antiquark</a></p><nav aria-label="Down antiquark evidence"><a href="particles-quarks.html#vacant-receiver-charge">Experiment</a><a href="catalogue.html#species/anti-down-type">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="LSS/data/excitations/level202-r7904-rim-transfer.json">Readings ↓</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/QUARKS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="anti-strange" data-family="Quarks" data-group="anti-down-type" data-vibe="2" data-name="Strange antiquark">
+<tbody class="map-entry" id="anti-strange" data-family="Quarks" data-group="anti-down-type" data-vibe="2" data-name="Strange antiquark" data-terms="A single +⅓e colour reading The positive third reaches a neutral receiver in a booked exchange. 79044077650042 Down-type antiquarks An antistrange hadron with the opposite strangeness change.">
 <tr class="overview">
-  <th scope="row"><a href="#anti-strange" class="open-entry" aria-controls="info-anti-strange"><span class="symbol" aria-hidden="true"><span class="overbar">s</span></span><span>Strange antiquark<small>Quark · Gen II</small></span></a></th>
-  <td class="map-reading"><strong>A single +⅓e colour reading</strong> The positive third reaches a neutral receiver in a booked exchange.</td>
-  <td class="test">An antistrange hadron with the opposite strangeness change.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#anti-down-type" class="open-entry"><span class="symbol" aria-hidden="true"><span class="overbar">s</span></span><span>Strange antiquark<small>Quark · Gen II</small></span></a></th>
+  <td class="map-reading">A receiver gains +e/3 when an exchange is allowed.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#anti-down-type" aria-label="Strange antiquark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-anti-strange"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · booked exchange and separate colour test</h3><p>On the archived rim a receiver reads +e/3 after the exchange and zero with the exchange withheld. A separate prepared one-colour comparison at 1431127786 has the conjugate colour response relative to the two-colour pair.</p></div>
-  <div><h3>What else fits?</h3><p>Any of the three ordinary positive-third colours fits the transferred charge. The same delivered signal still needs a conjugate colour test and a flavour tag.</p></div>
-  <p class="ties">Same lead as <a href="#anti-down">Down antiquark</a>, <a href="#anti-bottom">Bottom antiquark</a></p><nav aria-label="Strange antiquark evidence"><a href="particles-quarks.html#vacant-receiver-charge">Experiment</a><a href="catalogue.html#species/anti-down-type">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="LSS/data/excitations/level202-r7904-rim-transfer.json">Readings ↓</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/QUARKS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="anti-bottom" data-family="Quarks" data-group="anti-down-type" data-vibe="2" data-name="Bottom antiquark">
+<tbody class="map-entry" id="anti-bottom" data-family="Quarks" data-group="anti-down-type" data-vibe="2" data-name="Bottom antiquark" data-terms="A single +⅓e colour reading The positive third reaches a neutral receiver in a booked exchange. 79044077650042 Down-type antiquarks An antibottom hadron with a decay to anticharm.">
 <tr class="overview">
-  <th scope="row"><a href="#anti-bottom" class="open-entry" aria-controls="info-anti-bottom"><span class="symbol" aria-hidden="true"><span class="overbar">b</span></span><span>Bottom antiquark<small>Quark · Gen III</small></span></a></th>
-  <td class="map-reading"><strong>A single +⅓e colour reading</strong> The positive third reaches a neutral receiver in a booked exchange.</td>
-  <td class="test">An antibottom hadron with a decay to anticharm.</td>
-  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#anti-down-type" class="open-entry"><span class="symbol" aria-hidden="true"><span class="overbar">b</span></span><span>Bottom antiquark<small>Quark · Gen III</small></span></a></th>
+  <td class="map-reading">A receiver gains +e/3 when an exchange is allowed.</td>
+  <td class="vibe" title="Plausible family"><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#anti-down-type" aria-label="Bottom antiquark guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-anti-bottom"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · booked exchange and separate colour test</h3><p>On the archived rim a receiver reads +e/3 after the exchange and zero with the exchange withheld. A separate prepared one-colour comparison at 1431127786 has the conjugate colour response relative to the two-colour pair.</p></div>
-  <div><h3>What else fits?</h3><p>Any of the three ordinary positive-third colours fits the transferred charge. The same delivered signal still needs a conjugate colour test and a flavour tag.</p></div>
-  <p class="ties">Same lead as <a href="#anti-down">Down antiquark</a>, <a href="#anti-strange">Strange antiquark</a></p><nav aria-label="Bottom antiquark evidence"><a href="particles-quarks.html#vacant-receiver-charge">Experiment</a><a href="catalogue.html#species/anti-down-type">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044077650042">Archive · 79044077650042</a><a href="LSS/data/excitations/level202-r7904-rim-transfer.json">Readings ↓</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/QUARKS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="positron" data-family="Leptons" data-group="charged-antileptons" data-vibe="1" data-name="Positron">
+<tbody class="map-entry" id="positron" data-family="Leptons" data-group="charged-antileptons" data-vibe="1" data-name="Positron" data-terms="A positive four-part arrival A receiver reads about +e when all four prepared constituents arrive.  Positive charged leptons The electron’s rest energy on the same vacuum and a matched annihilation.">
 <tr class="overview" id="charged-antileptons">
-  <th scope="row"><a href="#positron" class="open-entry" aria-controls="info-positron"><span class="symbol" aria-hidden="true">e⁺</span><span>Positron<small>Lepton · Gen I</small></span></a></th>
-  <td class="map-reading"><strong>A positive four-part arrival</strong> A receiver reads about +e when all four prepared constituents arrive.</td>
-  <td class="test">The electron’s rest energy on the same vacuum and a matched annihilation.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#charged-antileptons" class="open-entry"><span class="symbol" aria-hidden="true">e⁺</span><span>Positron<small>Lepton · Gen I</small></span></a></th>
+  <td class="map-reading">On rare joint arrivals, four prepared components give about +e.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#charged-antileptons" aria-label="Positron guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-positron"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · prepared guide</h3><p>Observer 1431127797 sometimes receives three colour components together with the upper weak component from 1431127786. Conditioning on joint arrival gives a positive unit of charge within uncertainty. The simulation supplies the preparation.</p></div>
-  <div><h3>What else fits?</h3><p>The components usually separate. A vacancy in a filled negative guide also looks positive under a different reference. A common vacuum and conjugate reaction remain open.</p></div>
-  <p class="ties">Same lead as <a href="#antimuon">Antimuon</a>, <a href="#antitau">Antitau</a></p><nav aria-label="Positron evidence"><a href="particles-leptons.html#lepton-structures">Experiment</a><a href="catalogue.html#species/charged-antileptons">Catalogue</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/CONJUGATE_RELEASE.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="antimuon" data-family="Leptons" data-group="charged-antileptons" data-vibe="1" data-name="Antimuon">
+<tbody class="map-entry" id="antimuon" data-family="Leptons" data-group="charged-antileptons" data-vibe="1" data-name="Antimuon" data-terms="A positive four-part arrival A receiver reads about +e when all four prepared constituents arrive.  Positive charged leptons A positive muon line with a decay to a positron and neutral products.">
 <tr class="overview">
-  <th scope="row"><a href="#antimuon" class="open-entry" aria-controls="info-antimuon"><span class="symbol" aria-hidden="true">μ⁺</span><span>Antimuon<small>Lepton · Gen II</small></span></a></th>
-  <td class="map-reading"><strong>A positive four-part arrival</strong> A receiver reads about +e when all four prepared constituents arrive.</td>
-  <td class="test">A positive muon line with a decay to a positron and neutral products.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#charged-antileptons" class="open-entry"><span class="symbol" aria-hidden="true">μ⁺</span><span>Antimuon<small>Lepton · Gen II</small></span></a></th>
+  <td class="map-reading">On rare joint arrivals, four prepared components give about +e.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#charged-antileptons" aria-label="Antimuon guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-antimuon"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · prepared guide</h3><p>Observer 1431127797 sometimes receives three colour components together with the upper weak component from 1431127786. Conditioning on joint arrival gives a positive unit of charge within uncertainty. The simulation supplies the preparation.</p></div>
-  <div><h3>What else fits?</h3><p>The components usually separate. A vacancy in a filled negative guide also looks positive under a different reference. A common vacuum and conjugate reaction remain open.</p></div>
-  <p class="ties">Same lead as <a href="#positron">Positron</a>, <a href="#antitau">Antitau</a></p><nav aria-label="Antimuon evidence"><a href="particles-leptons.html#lepton-structures">Experiment</a><a href="catalogue.html#species/charged-antileptons">Catalogue</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/CONJUGATE_RELEASE.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="antitau" data-family="Leptons" data-group="charged-antileptons" data-vibe="1" data-name="Antitau">
+<tbody class="map-entry" id="antitau" data-family="Leptons" data-group="charged-antileptons" data-vibe="1" data-name="Antitau" data-terms="A positive four-part arrival A receiver reads about +e when all four prepared constituents arrive.  Positive charged leptons A positive tau line with conjugate lepton and hadron decays.">
 <tr class="overview">
-  <th scope="row"><a href="#antitau" class="open-entry" aria-controls="info-antitau"><span class="symbol" aria-hidden="true">τ⁺</span><span>Antitau<small>Lepton · Gen III</small></span></a></th>
-  <td class="map-reading"><strong>A positive four-part arrival</strong> A receiver reads about +e when all four prepared constituents arrive.</td>
-  <td class="test">A positive tau line with conjugate lepton and hadron decays.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#charged-antileptons" class="open-entry"><span class="symbol" aria-hidden="true">τ⁺</span><span>Antitau<small>Lepton · Gen III</small></span></a></th>
+  <td class="map-reading">On rare joint arrivals, four prepared components give about +e.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#charged-antileptons" aria-label="Antitau guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-antitau"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · prepared guide</h3><p>Observer 1431127797 sometimes receives three colour components together with the upper weak component from 1431127786. Conditioning on joint arrival gives a positive unit of charge within uncertainty. The simulation supplies the preparation.</p></div>
-  <div><h3>What else fits?</h3><p>The components usually separate. A vacancy in a filled negative guide also looks positive under a different reference. A common vacuum and conjugate reaction remain open.</p></div>
-  <p class="ties">Same lead as <a href="#positron">Positron</a>, <a href="#antimuon">Antimuon</a></p><nav aria-label="Antitau evidence"><a href="particles-leptons.html#lepton-structures">Experiment</a><a href="catalogue.html#species/charged-antileptons">Catalogue</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/CONJUGATE_RELEASE.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="electron-neutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Electron neutrino">
+<tbody class="map-entry" id="electron-neutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Electron neutrino" data-terms="The neutral member of a pair A second receiver detects occupancy after a zero-charge preparation. 79044080098360 Neutrinos and antineutrinos A tagged weak interaction producing an electron.">
 <tr class="overview" id="neutrinos">
-  <th scope="row"><a href="#electron-neutrino" class="open-entry" aria-controls="info-electron-neutrino"><span class="symbol" aria-hidden="true">ν<sub>e</sub></span><span>Electron neutrino<small>Lepton · Gen I</small></span></a></th>
-  <td class="map-reading"><strong>The neutral member of a pair</strong> A second receiver detects occupancy after a zero-charge preparation.</td>
-  <td class="test">A tagged weak interaction producing an electron.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#neutrinos" class="open-entry"><span class="symbol" aria-hidden="true">ν<sub>e</sub></span><span>Electron neutrino<small>Lepton · Gen I</small></span></a></th>
+  <td class="map-reading">A neutral source produces a detectable arrival on a scheduled route.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#neutrinos" aria-label="Electron neutrino guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-electron-neutrino"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · archived source and booked replay</h3><p>Observer 1360032786 reads zero charge. On matched copies the second receiver at 1360032784 distinguishes a delivery through 1360032787 from a blocked route. A sign on a separate weak analyzer cannot assign a flavour to this arrival.</p></div>
-  <div><h3>What else fits?</h3><p>A neutral scalar gives the same result. A tagged weak reaction would need to establish the outgoing charged lepton and its sign. All six channels remain tied.</p></div>
-  <p class="ties">Same lead as <a href="#electron-antineutrino">Electron antineutrino</a>, <a href="#muon-neutrino">Muon neutrino</a>, <a href="#muon-antineutrino">Muon antineutrino</a>, <a href="#tau-neutrino">Tau neutrino</a>, <a href="#tau-antineutrino">Tau antineutrino</a></p><nav aria-label="Electron neutrino evidence"><a href="particles-leptons.html#neutrinos">Experiment</a><a href="catalogue.html#species/neutrinos">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044080098360">Archive · 79044080098360</a><a href="LSS/data/excitations/level202-r7904-weak-two-hop.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="electron-antineutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Electron antineutrino">
+<tbody class="map-entry" id="electron-antineutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Electron antineutrino" data-terms="The neutral member of a pair A second receiver detects occupancy after a zero-charge preparation. 79044080098360 Neutrinos and antineutrinos A tagged weak interaction producing a positron.">
 <tr class="overview">
-  <th scope="row"><a href="#electron-antineutrino" class="open-entry" aria-controls="info-electron-antineutrino"><span class="symbol" aria-hidden="true"><span class="overbar">ν</span><sub>e</sub></span><span>Electron antineutrino<small>Lepton · Gen I</small></span></a></th>
-  <td class="map-reading"><strong>The neutral member of a pair</strong> A second receiver detects occupancy after a zero-charge preparation.</td>
-  <td class="test">A tagged weak interaction producing a positron.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#neutrinos" class="open-entry"><span class="symbol" aria-hidden="true"><span class="overbar">ν</span><sub>e</sub></span><span>Electron antineutrino<small>Lepton · Gen I</small></span></a></th>
+  <td class="map-reading">A neutral source produces a detectable arrival on a scheduled route.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#neutrinos" aria-label="Electron antineutrino guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-electron-antineutrino"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · archived source and booked replay</h3><p>Observer 1360032786 reads zero charge. On matched copies the second receiver at 1360032784 distinguishes a delivery through 1360032787 from a blocked route. A sign on a separate weak analyzer cannot assign a flavour to this arrival.</p></div>
-  <div><h3>What else fits?</h3><p>A neutral scalar gives the same result. A tagged weak reaction would need to establish the outgoing charged lepton and its sign. All six channels remain tied.</p></div>
-  <p class="ties">Same lead as <a href="#electron-neutrino">Electron neutrino</a>, <a href="#muon-neutrino">Muon neutrino</a>, <a href="#muon-antineutrino">Muon antineutrino</a>, <a href="#tau-neutrino">Tau neutrino</a>, <a href="#tau-antineutrino">Tau antineutrino</a></p><nav aria-label="Electron antineutrino evidence"><a href="particles-leptons.html#neutrinos">Experiment</a><a href="catalogue.html#species/neutrinos">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044080098360">Archive · 79044080098360</a><a href="LSS/data/excitations/level202-r7904-weak-two-hop.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="muon-neutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Muon neutrino">
+<tbody class="map-entry" id="muon-neutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Muon neutrino" data-terms="The neutral member of a pair A second receiver detects occupancy after a zero-charge preparation. 79044080098360 Neutrinos and antineutrinos A tagged weak interaction producing a negative muon.">
 <tr class="overview">
-  <th scope="row"><a href="#muon-neutrino" class="open-entry" aria-controls="info-muon-neutrino"><span class="symbol" aria-hidden="true">ν<sub>μ</sub></span><span>Muon neutrino<small>Lepton · Gen II</small></span></a></th>
-  <td class="map-reading"><strong>The neutral member of a pair</strong> A second receiver detects occupancy after a zero-charge preparation.</td>
-  <td class="test">A tagged weak interaction producing a negative muon.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#neutrinos" class="open-entry"><span class="symbol" aria-hidden="true">ν<sub>μ</sub></span><span>Muon neutrino<small>Lepton · Gen II</small></span></a></th>
+  <td class="map-reading">A neutral source produces a detectable arrival on a scheduled route.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#neutrinos" aria-label="Muon neutrino guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-muon-neutrino"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · archived source and booked replay</h3><p>Observer 1360032786 reads zero charge. On matched copies the second receiver at 1360032784 distinguishes a delivery through 1360032787 from a blocked route. A sign on a separate weak analyzer cannot assign a flavour to this arrival.</p></div>
-  <div><h3>What else fits?</h3><p>A neutral scalar gives the same result. A tagged weak reaction would need to establish the outgoing charged lepton and its sign. All six channels remain tied.</p></div>
-  <p class="ties">Same lead as <a href="#electron-neutrino">Electron neutrino</a>, <a href="#electron-antineutrino">Electron antineutrino</a>, <a href="#muon-antineutrino">Muon antineutrino</a>, <a href="#tau-neutrino">Tau neutrino</a>, <a href="#tau-antineutrino">Tau antineutrino</a></p><nav aria-label="Muon neutrino evidence"><a href="particles-leptons.html#neutrinos">Experiment</a><a href="catalogue.html#species/neutrinos">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044080098360">Archive · 79044080098360</a><a href="LSS/data/excitations/level202-r7904-weak-two-hop.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="muon-antineutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Muon antineutrino">
+<tbody class="map-entry" id="muon-antineutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Muon antineutrino" data-terms="The neutral member of a pair A second receiver detects occupancy after a zero-charge preparation. 79044080098360 Neutrinos and antineutrinos A tagged weak interaction producing a positive muon.">
 <tr class="overview">
-  <th scope="row"><a href="#muon-antineutrino" class="open-entry" aria-controls="info-muon-antineutrino"><span class="symbol" aria-hidden="true"><span class="overbar">ν</span><sub>μ</sub></span><span>Muon antineutrino<small>Lepton · Gen II</small></span></a></th>
-  <td class="map-reading"><strong>The neutral member of a pair</strong> A second receiver detects occupancy after a zero-charge preparation.</td>
-  <td class="test">A tagged weak interaction producing a positive muon.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#neutrinos" class="open-entry"><span class="symbol" aria-hidden="true"><span class="overbar">ν</span><sub>μ</sub></span><span>Muon antineutrino<small>Lepton · Gen II</small></span></a></th>
+  <td class="map-reading">A neutral source produces a detectable arrival on a scheduled route.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#neutrinos" aria-label="Muon antineutrino guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-muon-antineutrino"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · archived source and booked replay</h3><p>Observer 1360032786 reads zero charge. On matched copies the second receiver at 1360032784 distinguishes a delivery through 1360032787 from a blocked route. A sign on a separate weak analyzer cannot assign a flavour to this arrival.</p></div>
-  <div><h3>What else fits?</h3><p>A neutral scalar gives the same result. A tagged weak reaction would need to establish the outgoing charged lepton and its sign. All six channels remain tied.</p></div>
-  <p class="ties">Same lead as <a href="#electron-neutrino">Electron neutrino</a>, <a href="#electron-antineutrino">Electron antineutrino</a>, <a href="#muon-neutrino">Muon neutrino</a>, <a href="#tau-neutrino">Tau neutrino</a>, <a href="#tau-antineutrino">Tau antineutrino</a></p><nav aria-label="Muon antineutrino evidence"><a href="particles-leptons.html#neutrinos">Experiment</a><a href="catalogue.html#species/neutrinos">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044080098360">Archive · 79044080098360</a><a href="LSS/data/excitations/level202-r7904-weak-two-hop.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="tau-neutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Tau neutrino">
+<tbody class="map-entry" id="tau-neutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Tau neutrino" data-terms="The neutral member of a pair A second receiver detects occupancy after a zero-charge preparation. 79044080098360 Neutrinos and antineutrinos A tagged weak interaction producing a negative tau.">
 <tr class="overview">
-  <th scope="row"><a href="#tau-neutrino" class="open-entry" aria-controls="info-tau-neutrino"><span class="symbol" aria-hidden="true">ν<sub>τ</sub></span><span>Tau neutrino<small>Lepton · Gen III</small></span></a></th>
-  <td class="map-reading"><strong>The neutral member of a pair</strong> A second receiver detects occupancy after a zero-charge preparation.</td>
-  <td class="test">A tagged weak interaction producing a negative tau.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#neutrinos" class="open-entry"><span class="symbol" aria-hidden="true">ν<sub>τ</sub></span><span>Tau neutrino<small>Lepton · Gen III</small></span></a></th>
+  <td class="map-reading">A neutral source produces a detectable arrival on a scheduled route.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#neutrinos" aria-label="Tau neutrino guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-tau-neutrino"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · archived source and booked replay</h3><p>Observer 1360032786 reads zero charge. On matched copies the second receiver at 1360032784 distinguishes a delivery through 1360032787 from a blocked route. A sign on a separate weak analyzer cannot assign a flavour to this arrival.</p></div>
-  <div><h3>What else fits?</h3><p>A neutral scalar gives the same result. A tagged weak reaction would need to establish the outgoing charged lepton and its sign. All six channels remain tied.</p></div>
-  <p class="ties">Same lead as <a href="#electron-neutrino">Electron neutrino</a>, <a href="#electron-antineutrino">Electron antineutrino</a>, <a href="#muon-neutrino">Muon neutrino</a>, <a href="#muon-antineutrino">Muon antineutrino</a>, <a href="#tau-antineutrino">Tau antineutrino</a></p><nav aria-label="Tau neutrino evidence"><a href="particles-leptons.html#neutrinos">Experiment</a><a href="catalogue.html#species/neutrinos">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044080098360">Archive · 79044080098360</a><a href="LSS/data/excitations/level202-r7904-weak-two-hop.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="tau-antineutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Tau antineutrino">
+<tbody class="map-entry" id="tau-antineutrino" data-family="Leptons" data-group="neutrinos" data-vibe="1" data-name="Tau antineutrino" data-terms="The neutral member of a pair A second receiver detects occupancy after a zero-charge preparation. 79044080098360 Neutrinos and antineutrinos A tagged weak interaction producing a positive tau.">
 <tr class="overview">
-  <th scope="row"><a href="#tau-antineutrino" class="open-entry" aria-controls="info-tau-antineutrino"><span class="symbol" aria-hidden="true"><span class="overbar">ν</span><sub>τ</sub></span><span>Tau antineutrino<small>Lepton · Gen III</small></span></a></th>
-  <td class="map-reading"><strong>The neutral member of a pair</strong> A second receiver detects occupancy after a zero-charge preparation.</td>
-  <td class="test">A tagged weak interaction producing a positive tau.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#neutrinos" class="open-entry"><span class="symbol" aria-hidden="true"><span class="overbar">ν</span><sub>τ</sub></span><span>Tau antineutrino<small>Lepton · Gen III</small></span></a></th>
+  <td class="map-reading">A neutral source produces a detectable arrival on a scheduled route.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#neutrinos" aria-label="Tau antineutrino guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-tau-antineutrino"><td colspan="4">
-  <div class="case"><div><h3>Radius 7,904 · archived source and booked replay</h3><p>Observer 1360032786 reads zero charge. On matched copies the second receiver at 1360032784 distinguishes a delivery through 1360032787 from a blocked route. A sign on a separate weak analyzer cannot assign a flavour to this arrival.</p></div>
-  <div><h3>What else fits?</h3><p>A neutral scalar gives the same result. A tagged weak reaction would need to establish the outgoing charged lepton and its sign. All six channels remain tied.</p></div>
-  <p class="ties">Same lead as <a href="#electron-neutrino">Electron neutrino</a>, <a href="#electron-antineutrino">Electron antineutrino</a>, <a href="#muon-neutrino">Muon neutrino</a>, <a href="#muon-antineutrino">Muon antineutrino</a>, <a href="#tau-neutrino">Tau neutrino</a></p><nav aria-label="Tau antineutrino evidence"><a href="particles-leptons.html#neutrinos">Experiment</a><a href="catalogue.html#species/neutrinos">Catalogue</a><a href="catalogue.html?run=level202-r7904&amp;id=79044080098360">Archive · 79044080098360</a><a href="LSS/data/excitations/level202-r7904-weak-two-hop.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="gluon" data-family="Bosons" data-group="gluon" data-vibe="1" data-name="Gluon">
+<tbody class="map-entry" id="gluon" data-family="Bosons" data-group="gluon" data-vibe="1" data-name="Gluon" data-terms="A colour change at fixed charge A receiver distinguishes eight colour responses carried with the source tag.  Gluon A colour signal that arrives while matter exchange is blocked.">
 <tr class="overview">
-  <th scope="row"><a href="#gluon" class="open-entry" aria-controls="info-gluon"><span class="symbol" aria-hidden="true">g</span><span>Gluon<small>Boson</small></span></a></th>
-  <td class="map-reading"><strong>A colour change at fixed charge</strong> A receiver distinguishes eight colour responses carried with the source tag.</td>
-  <td class="test">A colour signal that arrives while matter exchange is blocked.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#gluon" class="open-entry"><span class="symbol" aria-hidden="true">g</span><span>Gluon<small>Boson</small></span></a></th>
+  <td class="map-reading">Eight colour responses reach the receiver with moving matter.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#gluon" aria-label="Gluon guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-gluon"><td colspan="4">
-  <div class="case"><div><h3>Radius 3,000 · prepared exchange</h3><p>Observer 1597151113 measures the colour response on a route from 1597151106 through observer 0. The effect follows the incoming material tag. The resident tag gives zero on that comparison.</p></div>
-  <div><h3>What else fits?</h3><p>Moving colour-bearing matter accounts for everything observed. To test a field carrier, keep the resident tag, prevent matter exchange and check for a response against a sensitive control.</p></div>
-  <nav aria-label="Gluon evidence"><a href="particles-bosons.html#colour-disturbance">Experiment</a><a href="catalogue.html#species/gluon">Catalogue</a><a href="LSS/data/colour-tagged-response.json">Readings ↓</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="w-plus" data-family="Bosons" data-group="w-plus" data-vibe="1" data-name="W⁺ boson">
+<tbody class="map-entry" id="w-plus" data-family="Bosons" data-group="w-plus" data-vibe="1" data-name="W⁺ boson" data-terms="A positive weak transition The receiver gains one charge unit relative to a prepared lower reference.  W⁺ boson A positive spin-one resonance in a charged weak reaction.">
 <tr class="overview">
-  <th scope="row"><a href="#w-plus" class="open-entry" aria-controls="info-w-plus"><span class="symbol" aria-hidden="true">W⁺</span><span>W⁺ boson<small>Boson</small></span></a></th>
-  <td class="map-reading"><strong>A positive weak transition</strong> The receiver gains one charge unit relative to a prepared lower reference.</td>
-  <td class="test">A positive spin-one resonance in a charged weak reaction.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#w-plus" class="open-entry"><span class="symbol" aria-hidden="true">W⁺</span><span>W⁺ boson<small>Boson</small></span></a></th>
+  <td class="map-reading">A prepared weak switch changes the receiver’s charge by +e.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#w-plus" aria-label="W⁺ boson guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-w-plus"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · prepared weak transition</h3><p>A weak turn on a lower-filled guide gives the upper reading at the receiver. The reverse preparation has a matching transfer probability and the opposite charge.</p></div>
-  <div><h3>What else fits?</h3><p>Carrying the changed material across the seam explains the result. The positive and negative endpoints of an ordinary transfer also record opposite signs.</p></div>
-  <nav aria-label="W⁺ boson evidence"><a href="particles-bosons.html#w-plus">Experiment</a><a href="catalogue.html#species/w-plus">Catalogue</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/BOSONS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="w-minus" data-family="Bosons" data-group="w-minus" data-vibe="1" data-name="W⁻ boson">
+<tbody class="map-entry" id="w-minus" data-family="Bosons" data-group="w-minus" data-vibe="1" data-name="W⁻ boson" data-terms="A negative weak transition The receiver loses one charge unit relative to a prepared upper reference.  W⁻ boson A negative spin-one resonance on the same scale as W⁺.">
 <tr class="overview">
-  <th scope="row"><a href="#w-minus" class="open-entry" aria-controls="info-w-minus"><span class="symbol" aria-hidden="true">W⁻</span><span>W⁻ boson<small>Boson</small></span></a></th>
-  <td class="map-reading"><strong>A negative weak transition</strong> The receiver loses one charge unit relative to a prepared upper reference.</td>
-  <td class="test">A negative spin-one resonance on the same scale as W⁺.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#w-minus" class="open-entry"><span class="symbol" aria-hidden="true">W⁻</span><span>W⁻ boson<small>Boson</small></span></a></th>
+  <td class="map-reading">A prepared weak switch changes the receiver’s charge by −e.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#w-minus" aria-label="W⁻ boson guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-w-minus"><td colspan="4">
-  <div class="case"><div><h3>Earlier Level 202 chart · prepared weak transition</h3><p>A weak turn on an upper-filled guide gives the lower reading at the receiver. Its charge change reverses the positive trial on a separately prepared reference.</p></div>
-  <div><h3>What else fits?</h3><p>The detector can be reading the transported lower component itself. Both channels require a common energy calibration and a spin measurement.</p></div>
-  <nav aria-label="W⁻ boson evidence"><a href="particles-bosons.html#w-minus">Experiment</a><a href="catalogue.html#species/w-minus">Catalogue</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/BOSONS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="z-boson" data-family="Bosons" data-group="z-boson" data-vibe="1" data-name="Z boson">
+<tbody class="map-entry" id="z-boson" data-family="Bosons" data-group="z-boson" data-vibe="1" data-name="Z boson" data-terms="An electrically silent weak response A prepared pair responds to a neutral weak drive and stays quiet under the electric drive.  Z boson A neutral spin-one resonance in an independent reaction.">
 <tr class="overview">
-  <th scope="row"><a href="#z-boson" class="open-entry" aria-controls="info-z-boson"><span class="symbol" aria-hidden="true">Z⁰</span><span>Z boson<small>Boson</small></span></a></th>
-  <td class="map-reading"><strong>An electrically silent weak response</strong> A prepared pair responds to a neutral weak drive and stays quiet under the electric drive.</td>
-  <td class="test">A neutral spin-one resonance in an independent reaction.</td>
-  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#z-boson" class="open-entry"><span class="symbol" aria-hidden="true">Z⁰</span><span>Z boson<small>Boson</small></span></a></th>
+  <td class="map-reading">A prepared pair responds to a weak probe and stays quiet under an electric probe.</td>
+  <td class="vibe" title="Weak hint"><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#z-boson" aria-label="Z boson guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-z-boson"><td colspan="4">
-  <div class="case"><div><h3>Commissioned local comparison · separate from the booked Z axis</h3><p>The instrument compares an upper weak component shared with a vacancy under two different drives. A selective neutral response makes this a better clue than the name of the analyzer axis.</p></div>
-  <div><h3>What else fits?</h3><p>A local response of the prepared pair fits the same tests. The lower and upper readings on an axis labelled Z cannot establish the production of a Z boson.</p></div>
-  <nav aria-label="Z boson evidence"><a href="particles-bosons.html#boson-energy-scales">Experiment</a><a href="catalogue.html#species/z-boson">Catalogue</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/BOSONS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
-<tbody class="map-entry" id="higgs" data-family="Bosons" data-group="higgs" data-vibe="0" data-name="Higgs boson">
+<tbody class="map-entry" id="higgs" data-family="Bosons" data-group="higgs" data-vibe="0" data-name="Higgs boson" data-terms="No persuasive match The closest clue is a return tone when one marked bond is driven.  Higgs boson A spin-zero resonance that changes another particle’s mass gap.">
 <tr class="overview">
-  <th scope="row"><a href="#higgs" class="open-entry" aria-controls="info-higgs"><span class="symbol" aria-hidden="true">H</span><span>Higgs boson<small>Boson</small></span></a></th>
-  <td class="map-reading"><strong>No persuasive match</strong> The closest clue is a return tone when one marked bond is driven.</td>
-  <td class="test">A spin-zero resonance that changes another particle’s mass gap.</td>
-  <td class="vibe" title="No persuasive match"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>0/5</b><span class="chevron" aria-hidden="true"></span></td>
+  <th scope="row"><a href="particle-guide.html#higgs" class="open-entry"><span class="symbol" aria-hidden="true">H</span><span>Higgs boson<small>Boson</small></span></a></th>
+  <td class="map-reading">A selected connection rings when driven. No mass change has been shown.</td>
+  <td class="vibe" title="No persuasive match"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>0/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#higgs" aria-label="Higgs boson guide">Guide →</a></td>
 </tr>
-<tr class="info" id="info-higgs"><td colspan="4">
-  <div class="case"><div><h3>Radius 3,000 · prepared exchange</h3><p>A partner detects a repeatable oscillation for some choices of the driven bond. A symmetric drive gives no resolved response on the tested modes.</p></div>
-  <div><h3>What else fits?</h3><p>Exchange on the selected bond already accounts for the tone. The null applies only to this drive and detector. A scalar coupling that changes an independent gap remains untested here.</p></div>
-  <nav aria-label="Higgs boson evidence"><a href="particles-bosons.html#marked-bond">Experiment</a><a href="catalogue.html#species/higgs">Catalogue</a><a href="https://github.com/FloatingPragma/observer-patch-holography/blob/9f669ee7fa905d113d6e5288dd5f4ad9b41d03a4/model/candidate_laws/reciprocal_seam/particles/standard_model/BOSONS.md">Preparation ↗</a><a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
 </tbody>
 <!-- end particle rows -->
 </table>
@@ -451,6 +301,7 @@
 <nav class="map-more" aria-label="More measurements">
   <a href="particles-leptons.html">Lepton experiments</a><a href="particles-quarks.html">Quark experiments</a><a href="particles-bosons.html">Boson experiments</a><a href="#candidate-energy-bounds">Energy intervals</a><a href="#mass-and-gravity">Mass and gravity</a>
 </nav>
+<details class="map-key" id="measurements"><summary><strong>More measurements</strong> <span>Proton, neutron, energy intervals and gravity</span></summary>
 <details class="map-key" id="baryon-candidates">
   <summary><strong>Proton and neutron</strong> <span>Composite candidates</span></summary>
   <div class="key-body"><p>A prepared three-colour group is the closest lead for both. Some separation tests cost extra energy, while other preparations come apart more cheaply. Observers still need to distinguish the light flavours and establish binding after release. <a href="particles-quarks.html#baryon-candidates">See the composite tests</a>.</p></div>
@@ -485,4 +336,5 @@
 </ul>
 </details>
 </section>
+</details>
 </main></body></html>

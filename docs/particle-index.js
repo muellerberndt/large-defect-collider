@@ -28,7 +28,7 @@ if (discoveryRun !== defaultCut) {
     'Family pages open the selected cut. Each reading below retains its original experiment and cut.';
   context.hidden = false;
 }
-for (const a of document.querySelectorAll('#particle-map a[href^="particles-"]')) {
+for (const a of document.querySelectorAll('#particle-map a[href^="particle"]')) {
   const target = new URL(a.href);
   target.search = location.search;
   a.href = target.href;
@@ -51,16 +51,12 @@ const lookup = new Map(
       r.dataset.family,
       key,
       r.querySelector('.map-reading').textContent,
-      r.querySelector('.test').textContent,
-      r.querySelector('.case > div').textContent,
-      r.querySelector('.case > div + div').textContent,
-      r.querySelector('.case nav').textContent,
+      r.dataset.terms,
     ];
     return [r, { symbol: norm(key), words: norm(words.join(' ')) }];
   }),
 );
-let current = 0,
-  open;
+let current = 0;
 function filters() {
   const text = norm(query.value);
   const symbol = rows.some((r) => lookup.get(r).symbol === text);
@@ -82,23 +78,6 @@ function filters() {
   tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(current === i)));
   find('#map-count').textContent = count === rows.length ? '30 entries' : count + ' of 30 entries';
   find('#map-empty').hidden = count !== 0;
-  if (open?.hidden) expand(null, true);
-}
-function expand(row, write = false) {
-  if (open) {
-    open.classList.remove('shown');
-    open.querySelector('.open-entry').setAttribute('aria-expanded', 'false');
-  }
-  open = row;
-  if (row) {
-    row.classList.add('shown');
-    row.querySelector('.open-entry').setAttribute('aria-expanded', 'true');
-  }
-  if (write) {
-    const url = new URL(location.href);
-    url.hash = row?.id || '';
-    history.replaceState(null, '', url);
-  }
 }
 function follow() {
   const id = location.hash.slice(1);
@@ -107,31 +86,21 @@ function follow() {
     return;
   }
   const item = document.getElementById(id);
-  if (item?.tagName === 'DETAILS') item.open = true;
+  for (let el = item; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
   const row = item?.closest('tbody.map-entry');
   if (row?.hidden) {
     current = 0;
     query.value = '';
     filters();
   }
-  expand(row || null);
+  rows.forEach((r) => r.classList.toggle('shown', r === row));
   if (row) row.scrollIntoView({ block: 'start' });
 }
-for (const row of rows) {
-  row.querySelector('.open-entry').setAttribute('aria-expanded', 'false');
-  row.querySelector('.overview').addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    expand(row === open ? null : row, true);
-    if (row.getBoundingClientRect().top < 0 || row.getBoundingClientRect().bottom > innerHeight)
-      row.scrollIntoView({ block: 'start' });
-  });
-  row.querySelector('.close-entry').addEventListener('click', (e) => {
-    e.preventDefault();
-    expand(null, true);
-    row.querySelector('.open-entry').focus();
-  });
-}
+table.addEventListener('click', (e) => {
+  if (e.target.closest('a') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || getSelection().toString())
+    return;
+  e.target.closest('.overview')?.querySelector('.open-entry').click();
+});
 tabs.forEach(
   (b, i) =>
     (b.onclick = () => {

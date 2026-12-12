@@ -14,15 +14,72 @@ function symbol(p) {
   const sign = p.overbar ? '<span class="overbar">' + p.symbol[0] + '</span>' : p.symbol[0];
   return sign + (p.symbol.startsWith('ν') ? '<sub>' + p.symbol[1] + '</sub>' : p.symbol.slice(1));
 }
-function makeRows(p) {
+const guidePath = new URL('./particle-guide.html', path);
+function makeRow(p) {
   const g = data.groups[p.group];
   const family = p.name.includes('quark') ? 'Quarks' : p.generation ? 'Leptons' : 'Bosons';
-  const peers = data.particles.filter((t) => t.group === p.group);
+  const tag =
+    p.group !== p.id && data.particles.find((t) => t.group === p.group) === p ? ' id="' + p.group + '"' : '';
+  const name = esc(p.name);
+  const meter = Array.from({ length: 5 }, (_, i) => '<i' + (i < g.vibe ? ' class="on"' : '') + '></i>').join(
+    '',
+  );
+  const terms = [g.candidate, g.reading, g.footprint, g.title, p.test].join(' ');
+  return `<tbody class="map-entry" id="${p.id}" data-family="${family}" data-group="${p.group}" data-vibe="${g.vibe}" data-name="${name}" data-terms="${esc(terms)}">
+<tr class="overview"${tag}>
+  <th scope="row"><a href="particle-guide.html#${p.group}" class="open-entry"><span class="symbol" aria-hidden="true">${symbol(p)}</span><span>${name}<small>${family.slice(0, -1)}${p.generation ? ' · Gen ' + ['I', 'II', 'III'][p.generation - 1] : ''}</small></span></a></th>
+  <td class="map-reading">${esc(g.summary)}</td>
+  <td class="vibe" title="${esc(data.scale[g.vibe])}"><span class="meter" aria-hidden="true">${meter}</span><b>${g.vibe}/5</b></td>
+  <td class="guide-link"><a href="particle-guide.html#${p.group}" aria-label="${name} guide">Guide →</a></td>
+</tr>
+</tbody>`;
+}
+function pulse() {
+  const receipt = 'LSS/data/observer-readings/signal.json';
+  const { listeners } = JSON.parse(readFileSync(new URL(receipt, path)));
+  return `<figure class="pulse"><figcaption>When did each receiver first register a change?</figcaption>
+  <p>In a separate replay at radius 3,000, two receivers compare each reading with their own opening value. The dots mark the first change in a sequence of five comparisons.</p>
+  <div class="arrival"><span>Comparison</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  ${[
+    ['Transfer present', 'first_sample'],
+    ['Transfer absent', 'first_without_source'],
+  ]
+    .map(
+      ([title, key]) =>
+        '<div class="trial"><strong>' +
+        title +
+        '</strong>' +
+        listeners
+          .map(
+            (l) =>
+              '<div class="arrival"><span>' +
+              esc(l.label) +
+              '</span>' +
+              [1, 2, 3, 4, 5]
+                .map((n) =>
+                  n === l[key]
+                    ? '<b><span class="visually-hidden">First change at comparison ' + n + '</span></b>'
+                    : '<i></i>',
+                )
+                .join('') +
+              '</div>',
+          )
+          .join('') +
+        '</div>',
+    )
+    .join('')}
+  <p>Both trials include the same material repair. Only the electric transfer at contact 71 changes on this patch. Without it, both receivers register their first change two comparisons later. These counts tell us the order of arrivals. Converting them into a speed takes a calibrated clock and distance.</p>
+  <a href="${receipt}">Receiver records ↓</a> · <a href="catalogue.html#flight">Replay the comparison →</a></figure>
+  <p><strong>Could these two receivers miss a signal?</strong> Yes. They miss two frequencies. Two different pairs can reconstruct every changing reading on this closed patch after 26 comparisons under the tested rules. They predicted the next six changes at all 193 contacts for two openings. A classical wave passes too. <a href="particles-bosons.html#pulse-listeners">Listener test →</a></p>
+  <p><strong>Can a receiver count one quantum?</strong> A different experiment at radius 7,904 used a source signal to select trials. Under its detector assumptions the probability of exactly one quantum in three selected modes was at least 92.29% at 99% confidence. The counters inferred this from electric readings on a different preparation. <a href="particles-bosons.html#one-quantum">Counting experiment →</a></p>`;
+}
+function makeGuide([id, g]) {
+  const peers = data.particles.filter((p) => p.group === id);
   const links = [
     ['Experiment', g.experiment],
-    ['Catalogue', 'catalogue.html#species/' + p.group],
+    ['Catalogue', 'catalogue.html#species/' + id],
   ];
-  if (g.related) links.push([p.id === 'photon' ? 'Pulse controls' : 'Charge controls', g.related]);
+  if (g.related) links.push([id === 'photon' ? 'Pulse controls' : 'Charge controls', g.related]);
   if (g.footprint)
     links.push([
       'Archive · ' + g.footprint,
@@ -30,51 +87,65 @@ function makeRows(p) {
     ]);
   if (g.receipt) links.push(['Readings ↓', g.receipt]);
   if (g.paper) links.push(['Preparation ↗', data.research + g.paper]);
-  const tag = peers[0] === p && p.group !== p.id ? ' id="' + p.group + '"' : '';
-  const name = esc(p.name);
-  const tie =
-    peers.length > 1
-      ? '<p class="ties">Same lead as ' +
-        peers
-          .filter((t) => p !== t)
-          .map((t) => '<a href="#' + t.id + '">' + esc(t.name) + '</a>')
-          .join(', ') +
-        '</p>'
-      : '';
-  const meter = Array.from({ length: 5 }, (_, i) => '<i' + (i < g.vibe ? ' class="on"' : '') + '></i>').join(
-    '',
-  );
-  return `<tbody class="map-entry" id="${p.id}" data-family="${family}" data-group="${p.group}" data-vibe="${g.vibe}" data-name="${name}">
-<tr class="overview"${tag}>
-  <th scope="row"><a href="#${p.id}" class="open-entry" aria-controls="info-${p.id}"><span class="symbol" aria-hidden="true">${symbol(p)}</span><span>${name}<small>${family.slice(0, -1)}${p.generation ? ' · Gen ' + ['I', 'II', 'III'][p.generation - 1] : ''}</small></span></a></th>
-  <td class="map-reading"><strong>${esc(g.candidate)}</strong> ${esc(g.reading)}</td>
-  <td class="test">${esc(p.test)}</td>
-  <td class="vibe" title="${esc(data.scale[g.vibe])}"><span class="meter" aria-hidden="true">${meter}</span><b>${g.vibe}/5</b><span class="chevron" aria-hidden="true"></span></td>
-</tr>
-<tr class="info" id="info-${p.id}"><td colspan="4">
-  <div class="case"><div><h3>${esc(g.scope)}</h3><p>${esc(g.evidence)}</p></div>
-  <div><h3>What else fits?</h3><p>${esc(g.alternative)}</p></div>
-  ${tie}<nav aria-label="${name} evidence">${links.map(([text, href]) => '<a href="' + esc(href) + '">' + esc(text) + '</a>').join('')}<a href="#candidate-results" class="close-entry">Close ↑</a></nav></div>
-</td></tr>
-</tbody>`;
+  links.push(['Standard Model ↗', 'https://home.cern/science/physics/standard-model/']);
+  if (id === 'photon')
+    links.push(['Speed of light ↗', 'https://www.einstein-online.info/en/explandict/speed-of-light/']);
+  if (id === 'higgs') links.push(['Higgs field ↗', 'https://home.cern/science/physics/higgs-boson']);
+  return `<article id="${id}" class="group-guide">
+<header><p class="technical">Level 202 &nbsp; / &nbsp; Vibe ${g.vibe}/5 · ${esc(data.scale[g.vibe])}</p>
+<h2 tabindex="-1">${esc(g.title)}</h2><p class="roster">${peers.length === 1 ? symbol(peers[0]) : peers.map((p) => esc(p.name)).join(' · ')}</p></header>
+<h3>What makes this special?</h3><p>${esc(g.special)}</p>
+<h3>What does it represent?</h3><p>${esc(g.role)}</p>
+<h3>How could this arise in OPH?</h3>
+<ol class="steps">${g.steps.map((s) => '<li>' + esc(s) + '</li>').join('')}</ol>
+<section class="finding"><h3>What did the observers find?</h3><p class="scope">${esc(g.scope)}</p><p>${esc(g.finding)}</p>
+<details><summary>Experiment and other explanations</summary><p>${esc(g.evidence)}</p><p>${esc(g.alternative)}</p></details></section>
+${id === 'photon' ? pulse() : ''}
+<h3>${peers.length > 1 ? 'How could we tell them apart?' : 'What would make the case stronger?'}</h3>
+${peers.length > 1 ? '<p>These names share one lead. Each needs a further test.</p>' : ''}
+<dl class="targets">${peers.map((p) => '<div><dt><a href="standard-model.html#' + p.id + '">' + esc(p.name) + '</a></dt><dd>' + esc(p.test) + '</dd></div>').join('')}</dl>
+<nav class="sources" aria-label="${esc(g.title)} evidence">${links.map(([name, url]) => '<a href="' + esc(url) + '">' + esc(name) + '</a>').join('')}</nav>
+</article>`;
 }
-export function render(html) {
-  const marker = '<!-- particle rows -->',
-    end = '<!-- end particle rows -->';
+function replaceBlock(html, label, body) {
+  const marker = '<!-- ' + label + ' -->',
+    end = '<!-- end ' + label + ' -->';
   const before = html.indexOf(marker),
     after = html.indexOf(end);
-  if (before < 0 || after <= before) throw Error('Missing table boundaries');
-  const rows = [...data.particles]
-    .sort((a, b) => data.groups[b.group].vibe - data.groups[a.group].vibe)
-    .map(makeRows);
-  return html.slice(0, before + marker.length) + '\n' + rows.join('\n') + '\n' + html.slice(after);
+  if (before < 0 || after <= before) throw Error('Missing ' + label + ' boundaries');
+  return html.slice(0, before + marker.length) + '\n' + body + '\n' + html.slice(after);
+}
+export function render(html) {
+  return replaceBlock(
+    html,
+    'particle rows',
+    [...data.particles]
+      .sort((a, b) => data.groups[b.group].vibe - data.groups[a.group].vibe)
+      .map(makeRow)
+      .join('\n'),
+  );
+}
+export function renderGuide(html) {
+  const groups = Object.entries(data.groups);
+  const links = groups.map(([id, g]) => '<a href="#' + id + '">' + esc(g.title) + '</a>').join('\n');
+  return replaceBlock(
+    replaceBlock(html, 'guide links', links),
+    'group guides',
+    groups.map(makeGuide).join('\n'),
+  );
 }
 if (fileURLToPath(import.meta.url) === process.argv[1]) {
-  const source = readFileSync(path, 'utf8'),
-    next = render(source);
-  if (process.argv.includes('--verify')) {
-    if (source !== next) throw Error('Update the map with node tools/build-particle-table.mjs');
-  } else writeFileSync(path, next);
+  for (const [file, build] of [
+    [path, render],
+    [guidePath, renderGuide],
+  ]) {
+    const source = readFileSync(file, 'utf8'),
+      next = build(source);
+    if (process.argv.includes('--verify')) {
+      if (source !== next)
+        throw Error('Update ' + file.pathname + ' with node tools/build-particle-table.mjs');
+    } else writeFileSync(file, next);
+  }
   console.log(
     data.particles.length +
       ' individual particle entries from ' +
