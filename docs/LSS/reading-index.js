@@ -1397,6 +1397,16 @@ function chargedRoute(data, checks, key) {
       '<p>Immediate return hides every split. Add the results of two consecutive waits, then divide by the same sum for the intact delivery. On this geometry the answer recovers the share for any positive number of updates in exact arithmetic. Small signals can fall below a real meter’s resolution.</p>' +
       '<p><a href="journal.html#charge-wait">Why the reference works</a> · <a download href="' +
         file('charge-wait') + '">Download the wait comparison ↓</a></p>') +
+    more('Can a single comparison rule out a split?',
+      '<p>On fresh Level 1 copies, observers 1 and 3 compare their link with its opening value. On a match they turn a phase and erase the answer. They repeat once and then try to undo the formation. The table gives the chance of success. The other columns change what the reader compares.</p>' +
+      table(['Charges', 'Opening', 'Pair 10 and 11', 'After exchange'], [
+        ['Zero and whole', '0%', '0%', '0%'],
+        ['¼ and ¾', '100%', '0%', '0%'],
+        ['½ and ½', '100%', '100%', '100%'],
+      ]) +
+      '<p>The first reader needs no units. Only a zero change can match the opening. A second reading gives a reference that can distinguish two different fractions. The fractions test alternative electric rules. The simulation assigns the zero in advance.</p>' +
+      '<p><a href="journal.html#charge-flag">How the test works</a> · <a download href="' +
+        file('charge-flag') + '">Download every reader setting ↓</a></p>') +
     more('Can the signs tell us how much charge moved?',
       '<p>Compare a separate sample of 989 archived pairs at radius 3,000. One owner keeps a product while the other sends its partner out and back. Each owner chooses a setting and records one of two signs. Here both use the same setting.</p>' +
       table(['Setting', 'Opposite signs', 'After undoing the turn'], [

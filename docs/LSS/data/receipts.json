@@ -170,6 +170,7 @@
   "observer-material.json": "da85362dd8f7a02c3338686555b8f8341ecc0e28b69adbd7a4bd16fd2d2df28c",
   "observer-readings/aperture.json": "cca98b8033c2fb4a6766664e32a1976b1b998796ca30490c7f9b0a72f21ec150",
   "observer-readings/changed.json": "3765f0b0c17d09753f2b13cbe3e02f2de875a2a2f94cf2503c7546e3ced064cc",
+  "observer-readings/charge-flag.json": "c8372eb540036a7cfd49cc1151105b5080614172331e5060bfb94406a6fe8499",
   "observer-readings/charge-groups.json": "72eaaf7c15999c197288f3a5fb2c1d470686e93dea75f787cec1fe5fe85a5f2f",
   "observer-readings/charge-return.json": "5eee05cad84857005b22bed7ba800ce0ed0dd86684755f7355b03b056045a99f",
   "observer-readings/charge-signs.json": "b48b02ea2522054f6c3fbc52cdc867e8ed7370c4ec45a204672cc3262330a375",

@@ -322,6 +322,24 @@ const rankingFile = readFileSync(
 assert.equal(createHash('sha256').update(rankingFile).digest('hex'), species.ranking_sha256);
 const ranking = JSON.parse(rankingFile);
 {
+  const { manifest_sha256, contacts, programs, scans } = json('charge-flag');
+  assert.equal(manifest_sha256, 'af8af2c44fbe1e488c101cc5c00c36b556d5525c22e1cf24106615b139a4c7f3');
+  assert.deepEqual(contacts.map(c => c.owners), [[1,3], [10,11], [25,66]]);
+  assert.equal(scans.length, 2);
+  for (const scan of scans) {
+    assert.equal(scan.grid.length, 39);
+    for (const { total, k, original, swapped, peerKeys } of scan.grid) {
+      const endpoint = total !== 0 && (k === 0 || k === total);
+      const unequal = total !== 0 && 2*k !== total;
+      assert.deepEqual(programs[original].echo, endpoint ? ['1','1/2','0'] : ['1','1','1']);
+      assert.equal(programs[original].copiedThenPrivate, endpoint ? '1/2' : '1');
+      assert.equal(peerKeys.length, 4);
+      for (const key of [swapped, ...peerKeys])
+        assert.equal(programs[key].echo[2], unequal ? '0' : '1');
+    }
+  }
+}
+{
   const { archive: a, controls: c } = json('charge-signs');
   assert.equal(a.manifest_sha256, small);
   assert.equal(a.selected, 989);

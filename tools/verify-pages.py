@@ -276,6 +276,13 @@ with sync_playwright() as p:
                 page.get_by_text('Download the wait comparison').click()
             assert json.loads(event.value.path().read_text()) == json.loads(
                 (docs / 'LSS/data/observer-readings/charge-wait.json').read_text())
+            page.get_by_text('Can a single comparison rule out a split?', exact=True).click()
+            flag = page.get_by_text('Download every reader setting')
+            assert flag.is_visible() and flag.get_attribute('download') is not None
+            flag_panel = flag.locator('xpath=ancestor::details[1]')
+            assert '¼ and ¾' in flag_panel.inner_text()
+            assert page.request.get(flag.evaluate('a => a.href')).json() == json.loads(
+                (docs / 'LSS/data/observer-readings/charge-flag.json').read_text())
             page.get_by_text('Can the signs tell us how much charge moved?', exact=True).click()
             sign_panel = page.locator('#reading-body').inner_text()
             assert all(x in sign_panel for x in ('56/98', '59/124', '119/119'))

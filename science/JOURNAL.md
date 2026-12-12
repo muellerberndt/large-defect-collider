@@ -55,6 +55,20 @@ Recording the charge position before the first visit erases the change and prese
 
 [Compare the probe patterns](https://ldc.floatingpragma.ai/catalogue.html#modes) · [Preparation, controls and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/8c9ecc098b39cb119b493990563880d9d2b71f0f/model/candidate_laws/reciprocal_seam/openwave/row_23/two_cut/README.md) · [Particle notes](https://ldc.floatingpragma.ai/particles-bosons.html#two-cut)
 
+<a id="charge-flag"></a>
+
+## Can a reader tell whether the whole charge moved?
+
+12 December 2026 · Reciprocal Seam · OW-01 · Level 1
+
+On fresh copies of the contact between 1 and 3, compare the link with its opening value. Give the matching part two quarter turns, erasing the private answer after each turn. The probability of recovering the formation answer goes from one to one half to zero. An outside copy of the first answer leaves one half at the end.
+
+Any two nonzero changes can be made equal by a change of units and orientation. A yes-or-no comparison of a single change that is independent of those choices can only distinguish zero from nonzero. For the two possible orders of the products, cancellation requires one zero. The other change then carries the entire parent charge.
+
+Let 10 and 11 report one change instead and compare magnitudes against it. A quarter and three quarters give perfect cancellation too. The same happens if a private record lets the first pair compare the changes before and after a booked exchange. Two halves give no cancellation in any of the three tests. These are simulated measurements with the field parked. The registered electric rule picks a silent product before the test. The result leaves the origin of that rule and the lepton family open.
+
+[All reader settings](https://ldc.floatingpragma.ai/LSS/data/observer-readings/charge-flag.json) · [Proof and replay](https://github.com/FloatingPragma/observer-patch-holography/blob/72f05b6dff78bdabf2be1352f1dd60b27ce5f907/model/candidate_laws/reciprocal_seam/openwave/row_01/original_flag/README.md)
+
 <a id="charge-signs"></a>
 
 ## Which direction do the paired observers remember?
