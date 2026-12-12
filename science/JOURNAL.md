@@ -1,5 +1,19 @@
 # Collider research journal
 
+<a id="source-switch"></a>
+
+## What reaches the probe after a source gains energy?
+
+12 December 2026 · Reciprocal Seam · OW-26 and OW-27
+
+Observer 0 raises the work of a neutral four-stock group by 132/365 exchange units. The immediate motion of two remote probes stays unchanged. With a field interval between releases, the inward change begins after four local field records at receiver 53 and six at 228. At twelve records another switch with equal work gives a larger outward change.
+
+Six dark exchange readings predict how much of a signed flash reaches a second receiver through one source exchange. Delaying the launch by four records reduces the contrast from 3.25 to 1.74 millionths of a field unit. With the launch at the exchange the contrast is zero. In a separate transfer test two clocks cancel the electrical shift and recover an inserted 200 parts per million. Both agree with zero rate change for the tested source.
+
+These simulated comparisons separate a passing response from a sustained attraction. The source phase also loses its distinguishing power when its age is unknown and averaged over an increasingly long interval. OW-26 stays open. OW-27 retains partial credit locally for two light directions on the optical cone.
+
+[Two releases](https://github.com/FloatingPragma/observer-patch-holography/blob/1c55fe01734bbdbd0a2825b4bee85c1daf925548/model/candidate_laws/reciprocal_seam/openwave/row_26/vacuum_release/composite/field_release/README.md) · [Light transfer](https://github.com/FloatingPragma/observer-patch-holography/blob/1c55fe01734bbdbd0a2825b4bee85c1daf925548/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/README.md) · [Clock test](https://github.com/FloatingPragma/observer-patch-holography/blob/1c55fe01734bbdbd0a2825b4bee85c1daf925548/model/candidate_laws/reciprocal_seam/openwave/row_27/pentagon_light/proper_frequency/transfer/README.md) · [Unknown age](https://github.com/FloatingPragma/observer-patch-holography/blob/1c55fe01734bbdbd0a2825b4bee85c1daf925548/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/AGE.md)
+
 <a id="two-images"></a>
 
 ## Can the same flash come from two directions?
