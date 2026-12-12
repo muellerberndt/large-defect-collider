@@ -1558,6 +1558,23 @@ function colourSelection(free) {
     freeTestLinks(free,'colourSelection','colour-selection'));
 }
 
+function missingColours(free) {
+  const s=free.collisions, c=s.calibration;
+  const cases=s.labels.filter(v=>v.aliases);
+  const count=Object.values(s.three_questions).reduce((a,b)=>a+b,0);
+  return more('Can two contacts at a time verify the joint colour signal?',
+    '<p>First confirm three odd signs. Call the contacts '+s.contacts.map(p=>p.join('–')).join(', ')+
+    ' A, B and C in that order. On each fresh copy ask two contacts which colour each is missing. Compare AB and AC, once in the ordinary chart and again in the Fourier chart. The joint signal predicts zero matches for all four questions. All '+
+    count+' ways to choose just three questions leave alternatives.</p>'+
+    '<p>With imperfect readings include BC. Sum the six match probabilities. With one independent contact the sum is at least <strong>'+
+    s.settings[0].biseparable+'</strong>. For three independent contacts it is at least '+s.settings[0].separable+
+    '. Among the lookalikes, '+cases[0].aliases+' give a sum of '+cases[0].two+' and '+cases[1].aliases+' give '+cases[1].two+
+    '. All '+s.native.touch_colour+' ordinary service inputs touching a colour return it unchanged.</p>'+
+    '<p>Check the readers first. Repeating the same chart can give a false zero. A proposed check of the four charts uses '+
+    c.pilot_inputs+' pilot preparations and '+c.pilot_pulses+' adjustable port turns plus routing for one trial each. These are calculated requirements. The archive supplies no measured pilot precision.</p>'+
+    freeTestLinks(free,'collisions','missing-colours'));
+}
+
 function freeTestLinks(free, key, anchor) {
   return '<div class="sources note"><a href="' + free.inputs[key].url +
     '">Calculation and controls ↗</a> · <a href="journal.html#' + anchor +
@@ -2406,7 +2423,7 @@ function groups(d, selected, release, remote, extra, followup, releasedTests, te
     lateChoice(release.rows['13']) +
     deliveredSplit(remote.rows['13']) +
     selectedSplit(selected) +
-    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) + intactLocation(free) + twoStandards(free) + movedTogether(free) + jointWork(free) + boundedDrive(free) + releaseStandard(free) + freeInteraction(free) + clockOrigin(free) + sharedPhase(free) + pairedMass(free) + sharpFloor(free) + oppositeWork(free) + fieldTags(free) + sharpReference(free) + colourSelection(free) + ordinaryMass(free) +
+    groupControls(extra) + supplyAndRecoil(followup) + releasedGroups(releasedTests) + terminalGroups(terminal) + separationLimit(separation) + localExit(confined) + restResponse(confined) + freeBarrier(free) + radiationTests(free) + commonRest(free) + equalReturn(free) + intactLocation(free) + twoStandards(free) + movedTogether(free) + jointWork(free) + boundedDrive(free) + releaseStandard(free) + freeInteraction(free) + clockOrigin(free) + sharedPhase(free) + pairedMass(free) + sharpFloor(free) + oppositeWork(free) + fieldTags(free) + sharpReference(free) + colourSelection(free) + missingColours(free) + ordinaryMass(free) +
     more('Which sites were used?', table(['Triple', 'First', 'Second', 'Third'], [0,1,2].map((k) =>
       ['ABC'[k], ...row.offsets.slice(3*k,3*k+3).map(owner)])) +
       '<p>The exterior probe is ' + owner(row.offsets[9]) + '. Layouts I and II share eight of nine members. They reuse the same two openings.</p>') +

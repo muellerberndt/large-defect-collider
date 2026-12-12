@@ -308,6 +308,9 @@ with sync_playwright() as p:
             page.get_by_text('Can the nine keep their joint signal elsewhere?', exact=True).click()
             for value in ['20.0629%', '13.7392%', '9, 11, 36, 38, 57', '48 with 405']:
                 assert value in page.locator('#reading-body').inner_text(), value
+            page.get_by_text('Can two contacts at a time verify the joint colour signal?', exact=True).click()
+            for value in ['220 ways', '2/3', '144 give', '48 give', '78 pilot', '702 adjustable']:
+                assert value in page.locator('#reading-body').inner_text(), value
             page.get_by_text('Can three local comparisons select the joint colour signal?', exact=True).click()
             for value in ['2/135', '2/32805', '10935', '192']:
                 assert value in page.locator('#reading-body').inner_text(), value

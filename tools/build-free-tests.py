@@ -6,12 +6,13 @@ import json
 from pathlib import Path
 import subprocess
 
-PIN = "b09adc23bc39511672c5c80cda4339ea204b3b82"
+PIN = "66fd074065a2b45fe10cec0bc7b3d96ca7cc475c"
 ROOT = Path(__file__).resolve().parents[1]
 RER = ROOT.parent / "reverse-engineering-reality"
 BASE = "model/candidate_laws/reciprocal_seam/openwave/"
 OUT = ROOT / "docs/LSS/data/observer-readings/free-tests.json"
 TESTS = {
+    "collisions": "row_13/colour_selection/collisions/result.json",
     "ordinarySignal": "row_04/ordinary_signal/result.json",
     "colourSelection": "row_13/colour_selection/result.json",
     "ordinaryMass": "row_14/ordinary_mass/result.json",
@@ -344,6 +345,12 @@ def build(local=False):
         "tags": tags,
         "active": result["inputs"]["dynamicScale"]["sha256"],
     }
+    for key in ("manifest_sha256", "release", "archive_sha256"):
+        assert result["collisions"][key] == result["colourSelection"][key]
+    assert (
+        result["collisions"]["source_sha256"]
+        == result["inputs"]["colourSelection"]["sha256"]
+    )
     check_crossing(result["crossing"])
     return result
 
