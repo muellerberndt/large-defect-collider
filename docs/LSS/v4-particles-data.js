@@ -88,44 +88,44 @@ export const groups = [
       ['antimuon', 'Antimuon', 'μ⁺', 'II'],
       ['antitau', 'Antitau', 'τ⁺', 'III'],
     ],
-    'One transfer gives opposite readings at its two ends.',
-    'A separate positive partner has yet to be identified.',
-    'If one end reads positive, has it found a positron?',
-    'Losing negative charge also gives a positive change. Look for a positive excitation on the same reference and test a conjugate reaction with a negative partner.',
-    'charged',
+    'Three neighbours hold +e in total, consistent with three separate charges.',
+    'A single positive carrier and its flavour remain open.',
+    'Can one receiver recover the positive unit as a whole?',
+    'Three independent positive thirds also pass. Track the charge across a second region and test a conjugate reaction with a negative partner.',
+    'positive-region',
   ),
   group(
     1,
     'up-type',
     'Up-type quarks',
     quarks(up),
-    'Two prepared colour readings can sum to +2e/3.',
+    'Two neighbours hold +2e/3 in total, consistent with separate charges.',
     'Common motion and flavour are open.',
     'Do the two contributions stay together?',
     'Two independent contributions can add to the same charge. Track the whole group after release and compare its colour response and breakup energy with a separated control.',
-    'constituents',
+    'regional-charges',
   ),
   group(
     1,
     'down-type',
     'Down-type quarks',
     quarks(down),
-    'Two prepared colour readings and a negative one give −e/3.',
-    'The three signals need a joint identity.',
+    'Three nearby charges total −e/3, even if they move independently.',
+    'Common motion and flavour are open.',
     'Can an observer recover the same trio after the partners move?',
     'A fresh set of partners can have the same total. Test correlations across the group and look for a flavour-specific reaction on the recovered signal.',
-    'constituents',
+    'regional-charges',
   ),
   group(
     1,
     'anti-up-type',
     'Up-type antiquarks',
     quarks(up, true),
-    'A +e/3 contribution and a negative one would give −2e/3.',
-    'A joint carrier is open.',
+    'Two opposite signs on adjacent homes total −2e/3, consistent with separate charges.',
+    'Common motion and flavour are open.',
     'Is the pair the conjugate of an up-type signal?',
     'Separate contributions give the same arithmetic. Compare their joint colour response with that of the positive group and test whether the pair annihilates in a matched reaction.',
-    'constituents',
+    'regional-charges',
   ),
   group(
     1,
@@ -256,16 +256,18 @@ export const probeDigest = '7061cab720afeed4faf00f673a987ccf6087c10f2f6673fd8751
 export const markerDigest = 'b042e4f1814e08890ed108fbdbe31ec308889702bf0d0991ee7306896e092018';
 export const contrastDigest = '4b22cba1cd7f396c1f3e6e6c8ed0e5aae2c050f9d3f87e61ea6d4bce43ac8f7f';
 
+export const regionDigest = 'cca79c84ffdc102000f5d7f44d696bebbed381952f487bc75372cedafdce1b16';
 export const encounterDigest = '57dbb77fad3bdf208db4ef79562bd74c7dfdabc3f13e3f201012a7df26432ab7';
 export const delayedDigest = 'f52b0bfcb798d99d57c96d47f42e5b82a86948606072d5b350e8339a4adfe9a1';
 
 export async function evidence() {
-  const [probe, markers, contrast, encounter, delayed] = await Promise.all([
+  const [probe, markers, contrast, encounter, delayed, regions] = await Promise.all([
     receipt('probe.json', probeDigest),
     receipt('markers.json', markerDigest),
     receipt('contrast.json', contrastDigest),
     receipt('encounter.json', encounterDigest),
     receipt('delayed.json', delayedDigest),
+    receipt('regions.json', regionDigest),
   ]);
   if (
     probe.audit_sha256 !== auditDigest ||
@@ -274,7 +276,12 @@ export async function evidence() {
     encounter.inputs['probe.json'] !== probeDigest ||
     encounter.inputs['long_13952.json'] !== digest ||
     delayed.markers_sha256 !== markerDigest ||
-    [markers, contrast, probe, encounter, delayed].some(
+    regions.markers_sha256 !== markerDigest ||
+    regions.windows.length !== markers.windows.length ||
+    regions.windows.some((w, i) => w.first_row !== markers.windows[i].first_row ||
+      w.rows !== markers.windows[i].rows || w.observed.lower < 1 || w.observed.upper < 1 ||
+      w.observed.positive < 1 || !w.first.pair_blank || !w.first.triple_blank) ||
+    [markers, contrast, probe, encounter, delayed, regions].some(
       (r) => r.manifest_sha256 !== manifest || r.run !== run || r.seed !== 2026120202 || r.shot !== 0,
     ) ||
     markers.observer_audit_sha256 !== auditDigest ||
@@ -282,7 +289,7 @@ export async function evidence() {
     contrast.markers_sha256 !== markerDigest
   )
     throw Error('Evidence belongs to another preparation.');
-  return { markers, contrast, probe, encounter, delayed };
+  return { markers, contrast, probe, encounter, delayed, regions };
 }
 
 export async function loadRecords() {
@@ -297,8 +304,9 @@ export const designs = [
   {
     name: 'Primary settlement',
     question: 0,
-    leads: ['charged-leptons', 'neutrinos', 'anti-down-type', 'photon'],
-    scope: 'Archived local readings',
+    leads: ['charged-leptons', 'neutrinos', 'anti-down-type', 'photon',
+      'up-type', 'down-type', 'anti-up-type', 'charged-antileptons'],
+    scope: 'Archived local readings, including charge totals on adjacent homes',
   },
   {
     name: 'Booked charge transfer',
@@ -335,7 +343,7 @@ export function standings(omit = '') {
 }
 
 export function report(data) {
-  if (!data.markers || !data.contrast || !data.probe || !data.encounter || !data.delayed)
+  if (!data.markers || !data.contrast || !data.probe || !data.encounter || !data.delayed || !data.regions)
     throw Error('Missing marker receipts.');
   const trials = data.examples.map((e, i) => {
     const trial = data.probe.cases[i];
@@ -381,11 +389,13 @@ export function report(data) {
     encounter: data.encounter,
     delayed_sha256: delayedDigest,
     delayed: data.delayed,
+    regions_sha256: regionDigest,
+    regions: data.regions,
     archiveOnly: standings('archive'),
     census,
     recordURL: '/LSS/data/reciprocal_seam_v4/long_13952.json',
     scope:
-      '39 strict triples and two bounded windows. Local primary and booked readings are archived. The field steps, occupancy probe and equal-charge encounters are calculated on matched copies. Only the first field step and the occupancy probe earn controlled response credit. No species identified.',
+      '39 strict triples and two bounded windows. Local primary and booked readings are archived. Regional charge totals earn source credit only. Overlapping paths and independent contributions can give the same totals. The field steps, occupancy probe and equal-charge encounters are calculated on matched copies. Only the first field step and the occupancy probe earn controlled response credit. No species identified.',
     tests,
     designs,
     groups,

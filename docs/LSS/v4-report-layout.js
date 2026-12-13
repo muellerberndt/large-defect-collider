@@ -35,8 +35,9 @@ const note = ([heading, description, text, href], meta) =>
   '<article class="entry note-entry" id="' + slug(heading) + '"><details><summary><span class="technical">' + meta + '</span><h3>' + heading + '</h3></summary>' +
   '<div class="note-body"><div><p class="observation">' + description + '</p><div class="sources">' + link(text, href) + '</div></div></div></details></article>';
 
-// The research notes of 13 December 2026, as the v4 reports gave them.
+// Notes without an explicit date belong to the first v4 report.
 const notes = [
+  ['Which quark charges occur in the archive?', 'Two independent readers agree on the regional charges after repair. Shortening the same path gives different fractional sums. Shifting the neighbours’ readings still produces these sums, leaving common motion and flavour open.', 'Compare the regions and controls', 'particles-quarks.html#v4-regional-charges', '14 December 2026'],
   ['Can one charge reading distinguish two phases?', 'On fresh copies of release 1 at field 0, both individual contacts give the same initial price for two opposite phases. Ten counts later, A finds the negative charge with predicted probabilities of 55.62% and 37.97%. The difference comes from the order of the two exchanges. The price applies to the whole release.', 'Compare the quarter turns', 'catalogue.html#rest'],
   ['Does the energy of a release predict its return?', 'For 164,592 prepared triples we can compare two starting fields. On the first history the conserved response alone predicts a 31.09% return. Including the phase of the two visits gives 25.03%, matching a separate simulated charge reading. The catalogue gives both energy comparisons and the probabilities after two and eighteen counts.', 'Compare the twelve settings', 'catalogue.html#rest'],
   ['Can a vacancy record distinguish two equal charges?', 'On matched copies a field reversal separates two negative-input predictions. At zero charge the same detector provably loses the distinction for every sequence on these two bridges.', 'Compare the lepton controls', 'particles-leptons.html#v4-equal-charge'],
@@ -130,7 +131,7 @@ const journal = () =>
   '<nav class="journal-pages paging" aria-label="Journal pages at end" hidden></nav>' +
   '<section id="research-notes" class="journal-notes"><h2>Research notes</h2>' +
   '<p class="technical note-count" role="status"></p><nav class="paging note-pages" aria-label="Research note pages" hidden></nav>\n' +
-  notes.map((x) => note(x, '13 December 2026 · Reciprocal Seam v4')).join('\n') +
+  notes.map((x) => note(x, (x[4] ?? '13 December 2026') + ' · Reciprocal Seam v4')).join('\n') +
   '\n<nav class="paging note-pages" aria-label="Research note pages at end" hidden></nav></section>';
 
 const instruments = () =>
@@ -192,7 +193,7 @@ const evidence = () =>
     ['long_13952', 'Release histories', 'The 39 prepared triples and twelve histories that the player replays.', './'],
   ].map(([file, heading, text, href]) => entry('table-' + file, file + '.json', heading, [text],
     [['Read it in the collider', href], ['Download ' + file + '.json', '../LSS/data/reciprocal_seam_v4/' + file + '.json']])).join('\n') +
-  '</section><section class="journal-notes"><h2>Research notes</h2><p class="definition">' + notes.length + ' notes of 13 December 2026 with their calculations and controls. ' + link('Read them in the journal', 'journal.html#research-notes') + '.</p></section>';
+  '</section><section class="journal-notes"><h2>Research notes</h2><p class="definition">' + notes.length + ' notes with their calculations and controls. ' + link('Read them in the journal', 'journal.html#research-notes') + '.</p></section>';
 
 export const reports = Object.freeze({
   'journal.html': journal,

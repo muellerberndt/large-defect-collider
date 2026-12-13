@@ -10,7 +10,7 @@ import {loadEnergy,energyPanel,sweepTable,interval,probability,guide} from './v4
 import {loadGaps,lineText,beatURL} from './v4-gap.js';
 import {receiptDigest} from './v4-arrivals.js';
 import {decodeHistory,historyURL,selectPanel,simulate} from './v4-player-kernel.js';
-import {groups as particleGroups,standings,tests as particleTests} from './v4-particles-data.js';
+import {groups as particleGroups,regionDigest,standings,tests as particleTests} from './v4-particles-data.js';
 
 const informationDigest = '598fb0bbad3be41ee1ae1facff2b87babd3e952cc1a70a8b2a04e51755505adc';
 const eligibleDigest = '47e2ad1880d9ad02844b761a89a9951e41159c99b4591e516d841ede081353a9';
@@ -89,6 +89,7 @@ function get(name) {
     census: () => census(),
     eligible: () => json('eligible.json', eligibleDigest),
     arrivals: () => json('arrivals.json', receiptDigest),
+    regions: () => json('regions.json', regionDigest),
     lines: () => loadGaps(),
     energy: () => loadEnergy(),
     history: async () => {
@@ -304,7 +305,8 @@ function rest(c, data) {
   readings.setAttribute('aria-label', 'Relative energy in radians per sweep and predicted returns by release and field');
 }
 
-function species() {
+function species(regions) {
+  if (regions.manifest_sha256 !== pin || regions.run !== run) throw Error('Wrong regional readings');
   const ranks = standings();
   const score = (g) => ranks.find((r) => r.id === g.id);
   el('reading-body').innerHTML =
@@ -313,7 +315,9 @@ function species() {
     stats([['30', 'particle names'], [String(particleGroups.length), 'groups of readings'], [String(Math.max(...ranks.map((r) => r.score))) + ' / 5', 'highest score']]) +
     table(['Group', 'Particles', 'Score', 'What observers can distinguish'], particleGroups.map((g) => [
       g.name, g.particles.map((p) => p.symbol).join(' '), score(g).score + ' / 5', g.reading])) +
-    '<p><a href="standard-model.html">Open the Standard Model table</a> · <a href="particle-guide.html">Identification guide</a></p>';
+    '<p><a href="standard-model.html">Open the Standard Model table</a> · <a href="particle-guide.html">Identification guide</a></p>' +
+    '<p>Regional charge sums earn source credit only. Compare the <a href="particles-quarks.html#v4-regional-charges">fractional sums</a> and the <a href="particles-leptons.html#v4-positive-region">positive unit</a> with shifted readings.</p>' +
+    sources(builders + '/REGIONS.md', ['Regional readings and controls', dataURL('regions.json')]);
 }
 
 function heard(meta) {
@@ -394,7 +398,7 @@ async function show() {
       memory: [['history', 'eligible'], (h, e) => readings('memory', h, e, args)],
       modes: [['lines', 'history', 'eligible'], modes],
       rest: [['census', 'energy'], rest],
-      species: [[], species],
+      species: [['regions'], species],
       heard: [['arrivals'], heard],
     };
     const [needs, render] = views[key];

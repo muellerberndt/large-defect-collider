@@ -50,7 +50,7 @@ const intro = {
   Leptons:
     'Leptons are the matter particles without colour: the electron, muon and tau with charge −<i>e</i>, three neutral neutrinos and the antiparticles of all six. In v4 one repair leaves two occupied homes. One carries negative charge and the other is neutral. A third neighbour can test what gets delivered. Physical spin, the three families and their rest energies are open.',
   Quarks:
-    'Quarks carry colour and fractional charge. Observers can add local charge readings on prepared groups. Following the same group when its members move takes another test. No quark flavour has been identified on this run.',
+    'Quarks carry colour and fractional charge. Observers can add the charges held by neighbouring homes in the archive. Following the same group when its members move takes another test. No quark flavour has been identified on this run.',
   Bosons:
     'Bosons carry interactions. A field can transmit a change between receivers. Identifying the particle that could account for it takes measurements of that same signal: its spin, its coupling and its rest energy.',
 };
@@ -74,8 +74,24 @@ function experiments() {
   const totals = (key) => fmt(low.bookings.by_charge[key] + high.bookings.by_charge[key]);
   const fractional = data.encounter.cases.find((row) => row[0] === 1 && row[8]);
   const delayed = data.delayed.windows[0].first;
+  const regions = data.regions.windows;
+  const sum = (key, arm = 'observed') => regions.reduce((n, w) => n + w[arm][key], 0);
+  const hits = (arm) => fmt(sum('lower', arm) + sum('upper', arm));
+  const regionLinks = (name) => band([
+    ...regions[0].first[name].contacts.map((edge, i) => pairLink(edge, ['H–A', 'A–B', 'B–C', 'C–D'][i])),
+    link(raw('regions'), 'Both windows and controls (JSON)'),
+    link(methods.replace('MARKERS.md', 'REGIONS.md'), 'Method and independent check ↗'),
+  ]);
   return {
     Leptons: [
+      detail('positive-region', 'Does any region hold a positive unit after repair?',
+        'Yes. Three adjacent positive thirds give the same sum as one positive lepton.',
+        note('Starting from a repaired pair H–A, follow quiet links to three homes B, C and D that each kept one occupant. On ' +
+          fmt(sum('positive')) + ' of ' + fmt(sum('extensions')) + ' paths, all three report +e/3. This uses their settled charges, so the positive sign cannot come from a negative charge leaving.') +
+        note('Shift the neighbours’ charge records by one place within each window and ' + fmt(sum('positive', 'rotated')) +
+          ' paths still pass. The charge total earns source credit only. The test leaves three independent contributions, a positive composite and the three lepton flavours tied.') +
+        regionLinks('positive') + band([link('particles-quarks.html#v4-regional-charges', 'Compare the shorter regions')])),
+
       detail(
         'equal-charge',
         'Can a second input change the negative or neutral reply?',
@@ -170,6 +186,23 @@ function experiments() {
       ),
     ],
     Quarks: [
+      detail('regional-charges', 'Which fractional charges occur without preparing the group?',
+        'The same path gives three quark-compatible sums. Each earns source credit only.',
+        note('In the first and last 65,536 rows of the Level 202 cut, start at a repaired pair H–A. Follow two quiet contacts to B and C. Select the paths before reading charge. In ' +
+          hits() + ' of ' + fmt(sum('paths')) + ' paths, B and C each hold +e/3. Together they give <strong>+2e/3</strong>.') +
+        note('On ' + fmt(sum('lower')) + ' of those paths A holds −e. A and B then give <strong>−2e/3</strong>, while A, B and C give <strong>−e/3</strong>. On the other ' +
+          fmt(sum('upper')) + ' paths A is neutral. Inspect the settled charge column at each linked pair below. Each unit there is one third of e.') +
+        note('Paths can share homes. Shift the neighbours’ readings one place within each window and ' + hits('rotated') +
+          ' paths still give the positive pair. Independent contributions explain these sums too. No receiver here tracks the whole group or separates flavours.') +
+        regionLinks('lower') +
+        band([pairLink(regions[0].first.upper.contacts[1], 'Neutral A control'), pairLink(regions[0].first.pair_blank.contacts[2], 'Failed pair control'),
+          link('#v4-quiet-energy', 'Compare the energy readings'), link('particles-leptons.html#v4-positive-region', 'Extend to a positive unit')])),
+      detail('quiet-energy', 'Can the catalogue energy decide which quark this is?',
+        'The two positive neighbours still allow two different energy readings.',
+        note('Isolate B and C on a fresh copy. Equal colour labels give zero excess above the minimum. Distinct labels in a sharp preparation give π/4 radians above the minimum. Both cases have the same measured charges. The catalogue keeps both answers.') +
+        note('This comparison concerns the isolated pair. The three-home release with a vacant receiver uses a different preparation. Neither supplies an absolute rest energy or a measurement that distinguishes up, charm and top.') +
+        band([pairLink(regions[0].first.lower.contacts[2], 'Inspect B–C and its alternatives'), link('catalogue.html#rest', 'How to read relative energy')])),
+
       detail(
         'fractional-probe',
         'Does the positive third leave B occupied?',
@@ -568,7 +601,7 @@ export function sourcesLayout() {
   const read = (key) => link('catalogue.html#lookup/' + key, 'Read the first');
   const reader = (key) => key.includes('_to_') ? 'Issuer and receiver' : 'Two neighbours';
   const order = Object.keys(directory.groups).sort((a, b) => Number(reader(a) !== 'Two neighbours') - Number(reader(b) !== 'Two neighbours'));
-  const files = ['census.json', 'directory.json', 'eligible.json', 'long_13952.json'];
+  const files = ['census.json', 'directory.json', 'eligible.json', 'long_13952.json', 'regions.json'];
   return (
     '<nav class="catalogue-path" aria-label="Related views">' + link('./', 'Large Defect Collider') + link('catalogue.html', 'Excitation catalogue') +
     link('standard-model.html', 'Standard Model candidates') + '</nav>' +

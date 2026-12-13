@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { checkRecords, report, recordURL, evidence } from './v4-particles-data.js';
+import { isolated } from './v4-energy.js';
 import { decodeHistory } from './v4-player-kernel.js';
 
 const data = checkRecords(await decodeHistory(await readFile(recordURL)));
@@ -12,6 +13,49 @@ assert.throws(() => report(data), /Missing marker/);
 Object.assign(data, await evidence());
 const result = report(data);
 const [low, high] = result.markers.windows;
+assert.throws(() => report({...data, regions: null}), /Missing marker/);
+const regional = ['charged-antileptons', 'up-type', 'down-type', 'anti-up-type'];
+for (const id of regional) {
+  const reading = result.standings.find((row) => row.id === id);
+  assert.deepEqual(reading.passed, ['Source']);
+  assert.equal(reading.rank, 3);
+  assert.equal(result.archiveOnly.find((row) => row.id === id).score, 1);
+}
+assert.equal(result.regions.markers_sha256, result.marker_sha256);
+assert.equal(result.regions.manifest_sha256, result.manifest);
+assert.equal(result.regions.windows.length, 2);
+for (const [i, w] of result.regions.windows.entries()) {
+  assert.deepEqual(w.input_sha256, result.markers.windows[i].input_sha256);
+  for (const key of ['observed', 'rotated']) {
+    const p = w[key];
+    const count = (predicate) => p.patterns.reduce((n, row) => n + (predicate(row.charges) ? row.count : 0), 0);
+    assert.equal(count((r) => r.length === 3), p.paths);
+    assert.equal(count((r) => r.length === 4), p.extensions);
+    assert.equal(count((r) => r.join() === '-3,1,1'), p.lower);
+    assert.equal(count((r) => r.join() === '0,1,1'), p.upper);
+    assert.equal(count((r) => r.slice(1).join() === '1,1,1'), p.positive);
+    assert.ok(p.lower && p.upper && p.positive && p.positive < p.extensions);
+  }
+  const {lower, upper, positive, triple_blank, pair_blank} = w.first;
+  assert.deepEqual(lower.charges_HABC_D, [0, -3, 1, 1]);
+  assert.deepEqual(upper.charges_HABC_D, [-3, 0, 1, 1]);
+  assert.deepEqual(positive.charges_HABC_D.slice(2), [1, 1, 1]);
+  assert.notDeepEqual(pair_blank.charges_HABC_D.slice(2), [1, 1]);
+  assert.notDeepEqual(triple_blank.charges_HABC_D.slice(2), [1, 1, 1]);
+  for (const witness of Object.values(w.first)) {
+    const links = witness.contacts;
+    assert.equal(links.length + 1, witness.charges_HABC_D.length);
+    for (const [j, edge] of links.entries()) {
+      if (j) assert.equal(edge.offsets[0], links[j-1].offsets[1]);
+      assert.equal(edge.decision, j ? 0 : 1);
+      assert.equal(edge.primary[0] + edge.primary[1], 0);
+    }
+  }
+  // The archive leaves two possible colour assignments on B–C.
+  const bc = lower.contacts[2];
+  const home = (j) => ({row:bc.rows[j], offset:bc.offsets[j], settled:1, charges:[1,lower.charges_HABC_D[j+2]]});
+  assert.deepEqual(isolated({group:'quiet', a:home(0), b:home(1)}).alternatives, [0, Math.PI/4]);
+}
 assert.deepEqual(low.bookings.by_charge, { '-3': 283, 0: 256, 1: 869 });
 assert.deepEqual(high.bookings.by_charge, { '-3': 138, 0: 132, 1: 370 });
 assert.deepEqual(low.field.counts, { signal: 555, strict_zero: 572 });
@@ -174,7 +218,7 @@ for (const { standings, omitted } of [result, ...result.omission]) {
   for (const row of standings) {
     const points =
       Number(
-        ['charged-leptons', 'neutrinos', 'photon', 'anti-down-type'].includes(row.id) &&
+        ['charged-leptons', 'neutrinos', 'photon', 'anti-down-type', ...regional].includes(row.id) &&
           omitted !== 'Primary settlement',
       ) +
       Number(['charged-leptons', 'anti-down-type'].includes(row.id) && omitted !== 'Booked charge transfer') +

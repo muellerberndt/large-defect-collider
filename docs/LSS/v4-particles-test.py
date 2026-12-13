@@ -27,11 +27,11 @@ def run(browser, base, width):
     page.on("pageerror", lambda ex: errors.append(str(ex)))
     page.route(
         "**/*",
-        lambda route: route.continue_()
-        if route.request.url.startswith(base)
-        else route.abort(),
+        lambda route: (
+            route.continue_() if route.request.url.startswith(base) else route.abort()
+        ),
     )
-    root = page.locator(".vp")
+    root = page.locator('#law-main[data-law="reciprocal_seam_v4"]')
 
     def fits():
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
@@ -42,61 +42,90 @@ def run(browser, base, width):
 
     def visit(name, suffix=""):
         page.goto(
-            base + name + ".html?law=reciprocal_seam_v4" + suffix,
+            base + "v4/" + name + ".html" + suffix,
             wait_until="domcontentloaded",
         )
-        root.locator(".vp-footer").wait_for(state="attached")
+        root.wait_for(state="attached")
         page.wait_for_load_state("load")
         assert root.is_visible()
         assert len(page.locator("h1:visible").all()) == 1
-        assert root.locator(".vp-nav a[aria-current=page]").count() == 1
-        assert root.locator(".vp-nav a[href*='law=reciprocal_seam_v4']").count() == 6
+        assert page.locator(".mast nav a[aria-current]").count() == 1
+        assert (
+            page.locator(
+                '.mast [data-law="reciprocal_seam_v4"][aria-current="true"]'
+            ).count()
+            == 1
+        )
         fits()
         print(width, name, root.locator("h1").inner_text(), flush=True)
 
     visit("standard-model")
-    rows = root.locator(".vp-register tbody tr")
+    rows = root.locator("#guess-table .map-entry:visible")
     assert rows.count() == 30
-    root.locator(".vp-rubric summary").click()
+    root.locator("#score-guide summary").click()
     fits()
-    data = root.locator(".vp-download").evaluate(
+    root.locator("[data-v4-register][href]").wait_for()
+    data = root.locator("[data-v4-register]").evaluate(
         "async a=>await (await fetch(a.href)).json()"
     )
     assert len(data["groups"]) == 13 and len(data["trials"]) == 39
     assert sum(len(g["particles"]) for g in data["groups"]) == 30
     assert len(data["omission"]) == len(data["designs"]) == 4
     assert sum(t["reference"] is not None for t in data["trials"]) == 11
-    assert "3/5" in root.locator("#v4-electron").inner_text()
-    assert "3/5" in root.locator("#v4-anti-down").inner_text()
+    assert "3/5" in root.locator("#electron").inner_text()
+    assert "3/5" in root.locator("#anti-down").inner_text()
     for particle in ("photon", "electron-neutrino"):
-        assert "2/5" in root.locator("#v4-" + particle).inner_text()
+        assert "2/5" in root.locator("#" + particle).inner_text()
+    for group in data["groups"]:
+        result = next(x for x in data["standings"] if x["id"] == group["id"])
+        for entry in group["particles"]:
+            expect(root.locator("#" + entry["id"] + " .vibe b")).to_have_text(
+                f"{result['score']}/5"
+            )
+    assert data["regions"]["windows"][1]["observed"]["lower"] == 794
+    assert root.locator('.map-entry[data-vibe="1"]').count() == 12
     for name, n in [("Leptons", 12), ("Quarks", 12), ("Bosons", 6), ("All", 30)]:
-        root.get_by_role("button", name=name, exact=True).click()
+        root.locator("#map-filters button", has_text=name).click()
         assert rows.count() == n
-    root.locator("input").fill("positron")
+    root.locator("#map-search").fill("positron")
     assert rows.count() == 1
-    root.locator("input").fill("nonsense")
+    root.locator("#map-search").fill("nonsense")
     assert rows.count() == 0
-    root.locator("input").fill("")
-    root.locator("select").select_option("name")
+    root.locator("#map-search").fill("")
+    root.locator("#map-sort").select_option("name")
     assert rows.count() == 30
 
     visit("particle-guide", "#charged-leptons")
     for g in data["groups"]:
-        root.locator('.vp-chapters nav a[href="#' + g["id"] + '"]').click()
-        expect(root.locator("article h2")).to_have_text(g["name"])
+        if not root.locator("#chapters").evaluate("x => x.open"):
+            root.locator("#chapters summary").click()
+        root.locator('#chapters nav a[href="#' + g["id"] + '"]').click()
+        expect(root.locator(".group-guide:visible h2")).to_have_text(g["name"])
         fits()
 
     for family, count in [("leptons", 12), ("quarks", 12), ("bosons", 6)]:
         visit("particles-" + family)
-        assert rows.count() == count
+        assert root.locator(".candidate-table tbody tr").count() == sum(
+            g["family"].lower() == family for g in data["groups"]
+        )
+        assert (
+            sum(
+                int(x.get_attribute("data-targets"))
+                for x in root.locator(".candidate-table tbody tr").all()
+            )
+            == count
+        )
         for exp in root.locator(".experiment summary").all():
             exp.click()
             fits()
         if family == "leptons":
+            root.locator("[data-example] .v4-route").first.wait_for(state="attached")
             assert "87.10%" in root.inner_text()
             assert "1358976341" in root.inner_text()
     for family, test, result in [
+        ("leptons", "positive-region", "3,788"),
+        ("quarks", "regional-charges", "4,997"),
+        ("quarks", "quiet-energy", "π/4"),
         ("leptons", "equal-charge", "71.61"),
         ("quarks", "fractional-probe", "1,182"),
         ("quarks", "reference-bank", "13.65"),
@@ -114,23 +143,36 @@ def run(browser, base, width):
     assert "818" in root.locator("#v4-remote-field").inner_text()
     visit("particles-quarks", "#v4-single-transfer")
     assert "1,239" in root.locator("#v4-single-transfer").inner_text()
-    visit("reciprocal-seam-particle-catalogue", "&home=1358976341")
+    visit("reciprocal-seam-particle-catalogue", "?home=1358976341")
+    root.locator("#source-list .experiment").first.wait_for(state="attached")
     assert root.locator(".experiment").count() == 39
-    assert root.locator("#v4-home-1358976341").evaluate("x=>x.open")
+    assert root.locator("#home-1358976341").evaluate("x=>x.open")
     assert root.locator(".experiment a[href*='detector=occupied']").count() == 39
     assert (
         root.locator(
-            ".experiment a[href*='catalogue.html?law=reciprocal_seam_v4&home=']"
+            ".experiment .experiment-links a[href*='catalogue.html?offset=']"
         ).count()
         == 39
     )
-    assert "12,501,370" in root.inner_text()
-    root.locator("select").select_option("3")
+    assert "12,498,174" in root.locator("#coverage").inner_text()
+    assert data["census"]["strict_pairs"] == 12501370
+    assert root.locator("a[download][href$='regions.json']").count() == 1
+    root.locator("#source-filter").select_option("3")
     assert root.locator(".experiment").count() == 20
-    root.locator("select").select_option("0")
+    root.locator("#source-filter").select_option("0")
     assert root.locator(".experiment").count() == 19
-    root.locator("input").fill("1358976343")
+    root.locator("#source-search").fill("1358976343")
     assert root.locator(".experiment").count() == 1
+    page.goto(base + "v4/catalogue.html#species")
+    listing = page.locator('#reading-body[data-ready="species"]')
+    listing.wait_for()
+    for row in data["standings"]:
+        group = next(g for g in data["groups"] if g["id"] == row["id"])
+        assert group["name"] in listing.inner_text()
+    assert "4,997" not in listing.inner_text()
+    listing.locator('a[href*="#v4-regional-charges"]').click()
+    page.locator("#v4-regional-charges[open]").wait_for()
+    fits()
     assert not errors, errors
     page.close()
 
