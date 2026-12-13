@@ -21,3 +21,8 @@
 .records details.account>summary{font:.84rem/1.5 var(--mono);color:var(--bright);padding:.2rem 0}
 .records details.account[open]>summary{margin-bottom:.35rem}
 .records details.account>p:first-of-type{margin-top:.4rem}
+
+/* Particle family pages: one sentence leads to the table. The rest of the introduction folds. */
+.candidate-intro.intro-more{margin:.35rem 0 .6rem}
+.candidate-intro.intro-more>summary{cursor:pointer;color:var(--bright);font:.81rem/1.45 var(--mono)}
+.candidate-intro.intro-more[open]>summary{margin-bottom:.45rem}
