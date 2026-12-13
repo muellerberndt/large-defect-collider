@@ -62,11 +62,12 @@ export function banner(law, page) {
 // A complete page of a law that has its own folder. The shell mounts the law's view of
 // the page's data, as PAGES names it, into <main>. The player keeps the player layout.
 // frame, if given, is the page's static layout from the law's frames module: {html, css,
-// className}, css as paths below docs/ and className added to <main>.
+// className, body, layout}, css as paths below docs/, className added to <main>, body to
+// <body>, and layout, when not null, in place of the ledger or player class of <main>.
 export function lawPage(law, page, frame = null) {
   const title = SITE[law.id].pages[page];
   const section = PAGES[page];
-  const layout = section === 'replays' ? 'player' : 'ledger';
+  const layout = frame?.layout ?? (section === 'replays' ? 'player' : 'ledger');
   const canonical = `https://ldc.floatingpragma.ai/${SITE[law.id].folder}${page === 'index.html' ? '' : page}`;
   return `<!doctype html>
 <html lang="en" data-law="${law.id}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -77,10 +78,10 @@ export function lawPage(law, page, frame = null) {
 <link rel="stylesheet" href="../LSS/player.css">
 ${(frame?.css ?? []).map(href => `<link rel="stylesheet" href="../${href}">\n`).join('')}${headBlock(law, page)}
 <script type="module" src="../LSS/site-law.js"></script>
-</head><body class="law-page">
+</head><body class="law-page${frame?.body ? ' ' + frame.body : ''}">
 ${masthead(law, page)}
 ${banner(law, page)}
-<main class="${layout} law-main${frame ? ' law-frame' : ''}${frame?.className ? ' ' + frame.className : ''}" id="law-main" data-law="${law.id}" data-section="${section}" data-page="${page}" aria-busy="true">${frame ? frame.html : `<p class="law-loading" role="status">Loading the ${esc(short(law))} records…</p>`}</main>
+<main class="${layout ? layout + ' ' : ''}law-main${frame ? ' law-frame' : ''}${frame?.className ? ' ' + frame.className : ''}" id="law-main" data-law="${law.id}" data-section="${section}" data-page="${page}" aria-busy="true">${frame ? frame.html : `<p class="law-loading" role="status">Loading the ${esc(short(law))} records…</p>`}</main>
 </body></html>
 `;
 }

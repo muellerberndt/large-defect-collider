@@ -21,3 +21,41 @@
 .source-filter select{font:.8rem var(--mono);color:var(--bright);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.4rem .5rem}
 .candidate-ledger .lead-score{display:block}
 @media(max-width:640px){.v4-route{grid-template-columns:1fr}.v4-bars>div{grid-template-columns:7rem minmax(0,1fr) 4rem}}
+/* The detailed excitation catalogue: the atlas layout of the v3 catalogue
+   (data/reciprocal-seam-v3/particle-catalogue.css), scoped to this page. */
+.atlas-page .excitation-catalogue{width:min(83rem,calc(100% - 2.5rem))}
+.excitation-catalogue .catalogue-path{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:1.45rem 0 .55rem;font:.84rem/1.5 var(--mono)}
+.excitation-catalogue .ledger-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.9rem 0 1.05rem;font:.84rem/1.5 var(--mono)}
+.excitation-catalogue .catalogue-intro{max-width:82ch;margin:.55rem 0 1.3rem;color:var(--muted)}
+.excitation-catalogue .catalogue-intro label{display:inline-flex;align-items:center;gap:.5rem}
+.excitation-catalogue .catalogue-intro select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:.2rem;background:var(--surface);padding:.4rem .6rem}
+.excitation-catalogue details.definition{max-width:none;margin:.4rem 0;color:inherit}
+.excitation-catalogue details.definition>summary{cursor:pointer;font-weight:550;padding:.2rem 0}
+.excitation-catalogue .table-scroll{width:100%;max-height:34rem;overflow:auto;margin:.6rem 0 1rem;border:1px solid var(--line);border-radius:.2rem}
+.excitation-catalogue table.ledger{width:100%;border-collapse:collapse;font-size:.88rem}
+.excitation-catalogue table.ledger td{font:inherit}
+.excitation-catalogue table.ledger th,.excitation-catalogue table.ledger td{padding:.52rem .75rem;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+.excitation-catalogue table.ledger tr:last-child td{border-bottom:0}
+.excitation-catalogue table.ledger thead th{position:sticky;top:0;color:var(--muted);background:var(--tint,#0b120d);font-size:.77rem;letter-spacing:.02em;line-height:1.45}
+.excitation-catalogue table.ledger .number{text-align:right;font-variant-numeric:tabular-nums}
+.excitation-catalogue table.ledger .identity,.excitation-catalogue table.ledger .key{white-space:nowrap;font-family:var(--mono)}
+.excitation-catalogue table.ledger code{font-size:.78rem}
+.excitation-catalogue table.ledger tbody tr:hover{background:var(--surface)}
+.excitation-catalogue .summary-strip{display:grid;grid-template-columns:repeat(4,1fr);margin:1.2rem 0;border-block:1px solid var(--line);background:var(--surface)}
+.excitation-catalogue .summary-strip div{display:flex;flex-direction:column-reverse;padding:.7rem 1.1rem;border-inline-start:1px solid var(--line)}
+.excitation-catalogue .summary-strip div:first-child{border-inline-start:0}
+.excitation-catalogue .summary-strip dt{color:var(--muted);font-size:.8rem}
+.excitation-catalogue .summary-strip dd{margin:0;font:500 clamp(1.15rem,2.5vw,1.75rem)/1.35 var(--mono)}
+.excitation-catalogue .measure-guide{padding:.8rem 1rem;background:var(--surface);border-inline-start:2px solid var(--accent)}
+.excitation-catalogue .measure-guide summary{cursor:pointer;font-weight:550}
+.excitation-catalogue .downloads{margin:.6rem 0 0;padding-left:1.1rem;line-height:1.7}
+.excitation-catalogue .downloads code{overflow-wrap:anywhere;font-size:.74rem}
+.excitation-catalogue .source-catalogue{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media(max-width:47rem){
+  .atlas-page .excitation-catalogue{width:min(100%,calc(100% - 1.5rem))}
+  .excitation-catalogue .summary-strip{grid-template-columns:repeat(2,1fr)}
+  .excitation-catalogue .summary-strip div{padding:.55rem .75rem}
+  .excitation-catalogue .summary-strip div:nth-child(3){border-inline-start:0}
+  .excitation-catalogue .summary-strip div:nth-child(n+3){border-top:1px solid var(--line)}
+  .excitation-catalogue table.ledger th,.excitation-catalogue table.ledger td{padding:.45rem .6rem}
+}

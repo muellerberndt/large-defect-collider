@@ -319,7 +319,7 @@ async function openLookup(group, request) {
   el('reading-body').scrollIntoView({block: 'start'});
 }
 
-async function lookupView() {
+async function lookupView(args = []) {
   const body = el('reading-body');
   body.innerHTML = heading(tag('Two neighbours'), 'Read a pair of records',
     'Choose a comparison and an entry number, or enter a home offset and slot. Each lookup reads the two records from the public archive and checks them against each other. The examples load a recorded pair.') +
@@ -327,7 +327,8 @@ async function lookupView() {
     more('Scope and machine-readable records', '<p>Level 202 · radius 13,952 · 96 buffer rings · seed 2026120202 · shot 0 · release 20261203-electric-seams-v1. The primary settlement is shared by v3 and v4. Only the prepared releases test the extra v4 exchange.</p><p>Manifest SHA-256 <code>' + pin + '</code></p>') +
     sources(builders, ['manifest.json', cdn + run + '/manifest.json'], ['directory.json', dataURL('directory.json')]);
   lookup = mountLookup(el('v4-lookup'));
-  await lookup;
+  const reader = await lookup;
+  if (args.length) reader?.pick(args.join('/'));
 }
 
 const legacy = {'v4-find': 'lookup', 'v4-shapes': 'formations', 'v4-sample': 'releases', 'v4-releases': 'releases', 'v4-charge': 'primary', 'v4-energy': 'rest'};
@@ -347,7 +348,10 @@ async function show() {
   for (const [k, a] of Object.entries(tabs)) if (k === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   const body = el('reading-body');
   if (!selected) return noMatch('primary');
-  if (key === 'lookup' && body.dataset.ready === 'lookup') return;
+  if (key === 'lookup' && body.dataset.ready === 'lookup') {
+    if (args.length) (await lookup)?.pick(args.join('/'));
+    return;
+  }
   delete body.dataset.ready;
   body.innerHTML = '<p role="status">Checking the measurement tables…</p>';
   try {
@@ -358,7 +362,7 @@ async function show() {
       arrival: async () => information(key, await get('information'), args),
       routes: async () => routes(await get('census')),
       formations: async () => formations(await get('census'), await get('directory'), args),
-      lookup: () => lookupView(),
+      lookup: () => lookupView(args),
       releases: async () => releases(await get('census'), await get('eligible'), await get('lines'), await get('history')),
       witness: async () => readings('witness', await get('history'), await get('eligible'), args),
       memory: async () => readings('memory', await get('history'), await get('eligible'), args),

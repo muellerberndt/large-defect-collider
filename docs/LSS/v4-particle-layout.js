@@ -6,7 +6,11 @@
 // paragraphs on what each Standard Model particle is describe the target, not a
 // measurement, and are shared with v3 (docs/data/particle-guesses.json).
 import background from '../data/particle-guesses.json' with {type: 'json'};
+import directory from './data/reciprocal_seam_v4/directory.json' with {type: 'json'};
+import cut from './data/reciprocal_seam_v4/census.json' with {type: 'json'};
+import receipts from './data/receipts.json' with {type: 'json'};
 import {census, designs, families, groups, standings, study, tests} from './v4-particles-data.js';
+import {describe, names} from './v4-catalogue.js';
 
 export const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
 const fmt = (n) => n.toLocaleString('en-US');
@@ -384,17 +388,54 @@ export function guideLayout() {
 }
 
 // The 39 prepared sources, one collapsed entry each. v4-particles.js fills the entries.
+// The detailed excitation catalogue in the layout of its v3 counterpart: the path, the
+// slice, the footprint classes, the measured groups and the downloads, then the 39
+// selected sources. Every count is read from census.json and directory.json.
 export function sourcesLayout() {
+  const f = cut.footprints;
+  const cell = (text, cls = '') => '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + text + '</td>';
+  const read = (key) => link('catalogue.html#lookup/' + key, 'Read the first');
+  const reader = (key) => key.includes('_to_') ? 'Issuer and receiver' : 'Two neighbours';
+  const order = Object.keys(directory.groups).sort((a, b) => Number(reader(a) !== 'Two neighbours') - Number(reader(b) !== 'Two neighbours'));
+  const files = ['census.json', 'directory.json', 'eligible.json', 'long_13952.json'];
   return (
-    head('Source catalogue') +
-    '<p class="candidate-intro">Each entry joins three local records to observer 0’s receipt of their home loads. Here A and H repaired a double beside a vacancy. A also has a quiet contact with B. In the sharp electric trial B was vacant before the booked exchange. These deliberately selected examples cannot estimate particle abundance. ' +
+    '<nav class="catalogue-path" aria-label="Related views">' + link('./', 'Large Defect Collider') + link('catalogue.html', 'Defect catalogue') +
+    link('standard-model.html', 'Standard Model candidates') + '</nav>' +
+    '<h1>Excitation catalogue</h1>' +
+    '<p class="catalogue-intro"><label>Level 202 slice <select aria-label="Level 202 slice"><option>Radius 13,952</option></select></label> · ' +
+    link(archive + '#v4-files', 'Run receipt') + '</p>' +
+    '<p class="catalogue-intro">The v4 run of radius 13,952 supplies every record in this catalogue. A footprint joins complete faces across strict repairs. ' +
+    'Each class reads its first footprint from the public archive, where both partners’ electric readings and the copy kept at a booked receiver can be compared.</p>' +
+    '<p class="catalogue-intro">The primary readings measure changes in units of e/3. The catalogue records the initial and settled charges, the booked outward change and its inverse separately. ' +
+    'Rest energy stays unresolved: ' + cut.rest_energy.reason.replace(/^./, (c) => c.toLowerCase()) + ' ' + link('catalogue.html#primary', 'Weigh the readings in bits') + '.</p>' +
+    '<details class="definition" id="excitation-classes"><summary>All ' + directory.classes.length + ' footprint classes</summary>' +
+    '<div class="table-scroll"><table class="ledger" aria-label="Footprint classes"><thead><tr><th>Class</th><th>Geometry</th><th>Signed code</th><th class="number">Seams each</th>' +
+    '<th class="number">Footprints</th><th class="number">Transfers</th><th class="number">Third receipts</th><th>Native records</th></tr></thead><tbody>' +
+    directory.classes.map((d) => '<tr>' + cell(d.id, 'identity') + cell(names[d.shape] ?? d.shape) + cell('<code>' + d.code + '</code>', 'key') + cell(d.size, 'number') +
+      cell(fmt(d.count), 'number') + cell(fmt(d.moving), 'number') + cell(fmt(d.third), 'number') + cell(read('shape/' + d.id)) + '</tr>').join('') +
+    '</tbody></table></div></details>' +
+    '<details class="definition" id="excitation-readings"><summary>Stock, seam and receiver measurements</summary>' +
+    '<div class="table-scroll"><table class="ledger" aria-label="Measured groups"><thead><tr><th>Reader</th><th>Observation</th><th class="number">Count</th><th>Named record</th></tr></thead><tbody>' +
+    order.map((key) => '<tr>' + cell(reader(key)) + cell(describe(key)) + cell(fmt(directory.groups[key].count), 'number') + cell(read(key)) + '</tr>').join('') +
+    '</tbody></table></div></details>' +
+    '<dl class="summary-strip" id="coverage">' +
+    [[f.complete_components, 'Complete footprints'], [f.complete_seams, 'Strict repairs in complete footprints'], [f.third, 'Third receipts on complete footprints'], [0, 'Established topological particles']]
+      .map(([n, label]) => '<div><dt>' + label + '</dt><dd>' + fmt(n) + '</dd></div>').join('') + '</dl>' +
+    '<details class="measure-guide"><summary>Download the catalogue data</summary><ul class="downloads">' +
+    files.map((name) => '<li><a href="../LSS/data/reciprocal_seam_v4/' + name + '" download>' + name + '</a> <span class="caption">SHA-256 <code>' + receipts['reciprocal_seam_v4/' + name] + '</code></span></li>').join('') +
+    '</ul></details>' +
+    '<nav class="ledger-nav" aria-label="Catalogue sections"><a href="#excitation-classes">Complete footprints</a><a href="#sources">Selected sources</a>' +
+    link('catalogue.html#lookup', 'Read a pair') + link('catalogue.html#formations', 'Compare classes in bits') + '</nav>' +
+    '<section id="sources" class="source-catalogue" aria-labelledby="sources-title"><h2 id="sources-title">Selected sources</h2>' +
+    '<p class="catalogue-intro">Each entry joins three local records to observer 0’s receipt of their home loads. Here A and H repaired a double beside a vacancy. A also has a quiet contact with B. In the sharp electric trial B was vacant before the booked exchange. These deliberately selected examples cannot estimate particle abundance. ' +
     link('catalogue.html#releases', 'Explore every eligible triple') + '</p>' +
+    '<p class="candidate-status" id="source-state" role="status">Verifying the 39 source records…</p>' +
     '<div class="candidate-controls">' + link('standard-model.html', 'All particle candidates') +
     '<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg>' +
     '<input type="search" id="source-search" aria-label="Find a native offset" placeholder="Native offset" inputmode="numeric" autocomplete="off"></label>' +
     '<label class="source-filter">Booked reading <select id="source-filter"><option value="all">All booked readings</option><option value="3">B receives −e</option><option value="0">No charge change</option></select></label></div>' +
     '<p class="candidate-status" id="source-count" role="status"></p>' +
-    '<section class="identity-audit" id="source-list"></section>' +
+    '<div class="identity-audit" id="source-list"></div></section>' +
     footer()
   );
 }

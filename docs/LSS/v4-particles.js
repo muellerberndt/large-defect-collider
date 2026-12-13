@@ -77,7 +77,6 @@ function sources(root, data) {
     root.querySelector('#source-count').textContent =
       items.length + ' of 39 selected triples · 117 distinct native offsets across the full selection';
     list.innerHTML =
-      '<h2>Selected sources</h2>' +
       items
         .map(
           (ex) =>

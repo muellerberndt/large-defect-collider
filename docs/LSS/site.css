@@ -98,3 +98,5 @@ html[data-law-pending] body>:not(header.mast){visibility:hidden}
 .law-main:not(.law-frame) strong{color:#ffd88f}
 .law-main.law-frame{padding-top:0}
 .law-loading{color:var(--soft);font:.85rem "IBM Plex Mono",ui-monospace,monospace}
+/* The bench pages of the atlas give every button a minimum height; the masthead help stays round. */
+.mast .help-toggle{min-height:0}
