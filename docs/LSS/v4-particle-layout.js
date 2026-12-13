@@ -1,0 +1,400 @@
+// The static frames of the v4 particle pages in the markup of their v3 counterparts:
+// the Standard Model table (standard-model.html), the three family pages, the particle
+// guide and the source catalogue. tools/site-pages.mjs writes them into docs/v4/; the
+// view v4-particles.js adds search, the source records and the downloads. Every reading
+// and score here is the v4 assessment of v4-particles-data.js. The guide's two
+// paragraphs on what each Standard Model particle is describe the target, not a
+// measurement, and are shared with v3 (docs/data/particle-guesses.json).
+import background from '../data/particle-guesses.json' with {type: 'json'};
+import {census, designs, families, groups, standings, study, tests} from './v4-particles-data.js';
+
+export const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
+const fmt = (n) => n.toLocaleString('en-US');
+const link = (href, text) => '<a href="' + href + '">' + text + '</a>';
+const source = (path, text) => link(study + path, text);
+const replay = (a) => link('./?home=' + a + '&amp;detector=occupied&amp;field=0&amp;step=4', 'Open in player');
+const band = (links) => '<p class="experiment-links">' + links.join(' · ') + '</p>';
+const note = (txt) => '<p>' + txt + '</p>';
+// A collapsed experiment entry as on the v3 family pages: the question, the short answer,
+// then the preparation, the numbers and the links.
+const detail = (id, title, answer, body) =>
+  '<details class="experiment" id="v4-' + id + '"><summary><strong>' + title + '</strong></summary>' +
+  '<p><strong>' + answer + '</strong></p>' + body + '</details>';
+// Filled by v4-particles.js from the verified source records.
+const example = (kind) => '<div class="v4-example" data-example="' + kind + '"><p class="candidate-status">Verifying the source records…</p></div>';
+const ranks = standings();
+const scoreFor = (id) => ranks.find((r) => r.id === id);
+const scope = 'Reciprocal Seam v4 &nbsp; / &nbsp; Level 202 · radius 13,952';
+const familyPage = (family) => 'particles-' + family.toLowerCase() + '.html';
+// Of the 39 pinned source records (long_13952.json), 20 booked readings deliver −e to B.
+const charged = 20;
+
+const intro = {
+  Leptons:
+    'Leptons are the matter particles without colour: the electron, muon and tau with charge −<i>e</i>, three neutral neutrinos and the antiparticles of all six. In v4 one repair leaves two occupied homes. One carries negative charge and the other is neutral. A third neighbour can test what gets delivered. Physical spin, the three families and their rest energies are open.',
+  Quarks:
+    'Quarks carry colour and fractional charge. Observers can add local charge readings on prepared groups. Following the same group when its members move takes another test. No quark flavour has been identified on this run.',
+  Bosons:
+    'Bosons carry interactions. A field can transmit a change between receivers. Identifying the particle that could account for it takes measurements of that same signal: its spin, its coupling and its rest energy.',
+};
+
+function stats() {
+  return (
+    '<div class="candidate-overview">' +
+    '<div><strong>' + fmt(census.strict_pairs) + '</strong><span>Strict repairs in the reporting core</span></div>' +
+    '<div><strong>' + fmt(census.third_copies) + '</strong><span>Booked copies with all three homes inside</span></div>' +
+    '<div><strong>164,592</strong><span>Eligible triples with a vacant receiver</span></div>' +
+    '</div>'
+  );
+}
+
+function experiments() {
+  return {
+    Leptons: [
+      detail('comparison-gap','Does a stationary frequency identify the electron?',
+        'The first triple resolves a gap, with no absolute electron mass.',
+        note('At home 1442341207 compare vacancy with neutral occupancy. The line at 0.86217157 radians per sweep on the zero-field launch occurs in two disjoint time windows of the same calculation. A common price per upper cancels. The response is shared across possible species.')+
+        band([source('openwave/rest_reference/README.md','Relative line and controls ↗'),replay(1442341204)])),
+      detail(
+        'charged',
+        'Where did the negative charge go?',
+        'A vacant receiver gains a unit on the booked exchange.',
+        note(
+          'Among the 39 selected triples, ' +
+            charged +
+            ' give this signed reading. A positive outward change at A accompanies the loss of negative charge. Counting that sign again as a positive lepton would count one transfer twice.',
+        ) +
+          example('charged') +
+          band([
+            source('openwave/slice202/follow.md', 'Sharp readings and controls ↗'),
+            source('openwave/slice202/long_13952.md', 'Extended cut ↗'),
+          ]),
+      ),
+      detail(
+        'neutral',
+        'Can the receiver see a neutral arrival?',
+        'Occupancy can distinguish what charge alone misses.',
+        note(
+          'The other ' +
+            (39 - charged) +
+            ' bookings give zero electric change. A and H identify a neutral single by settled load and charge. B still needs a separate occupancy report for the booked delivery. A spinless neutral signal could also pass this check.',
+        ) +
+          example('neutral') +
+          note(
+            'The predicted occupancy contrast exceeds 24.2 percentage points at both tested field settings. Errors below 12 points per probability would preserve the sign. This distinguishes copying the route from leaving it unresolved on these preparations.',
+          ) +
+          band([
+            source('openwave/slice202/follow_test.py', 'Independent calculation ↗'),
+            source('openwave/slice202/long_13952.md', 'All 39 trials ↗'),
+          ]),
+      ),
+      detail(
+        'sign',
+        'Does an interference sign identify the family?',
+        'Changing the preparation can reverse the sign.',
+        note(
+          'On fresh coherent copies, B compares the negative charge probability with and without a mark of which partner formed where. In the ten examples where A began with a double, inserting a whole A–B exchange before release reverses this contrast at count three. A sign cannot identify a species independently of that operation.',
+        ) + band([source('openwave/slice202/intrinsic.md', 'Sources and controls ↗')]),
+      ),
+    ],
+    Quarks: [
+      detail('charge-cut','Did a positive group stay together?',
+        'Requiring net charge removes the gain in retention.',
+        note('At count 84 on a prepared guide, three positive reports fit inside seven sites with probability 0.773564. A net +1 reading occurs with probability 0.161244. Moving the negative return far away gives 0.161334 on the same charge test.')+
+        band([source('openwave/charged_bound/README.md','Charged guide and controls ↗')])),
+      detail(
+        'fraction',
+        'Can one meter distinguish the fractions?',
+        'A transfer through a vacancy gives two different signed answers.',
+        note(
+          'Prepare two colour readings with one weak partner. Move all three through a vacancy. Subtract the initial link reading and compare the change with delivery of one negative unit on the same meter. The neutral partner gives +2/3 and the negative partner gives −1/3. A single colour gives +1/3. The neutral four-member control gives zero.',
+        ) +
+          note(
+            'The comparison works with two starting link readings. An error below one sixth of a unit resolves adjacent answers. The charge assignments and whole exchanges are supplied. This experiment leaves the identity of a freely moving group open.',
+          ) +
+          band([
+            source('openwave/row_12/README.md', 'Charge test and controls ↗'),
+            source('research/group_records/adjacent.json', 'Prepared transfers ↗'),
+          ]),
+      ),
+
+      detail(
+        'constituents',
+        'Do three prepared groups keep their partners?',
+        'Most launches fail the combined test after two counts.',
+        note(
+          'In a separate v4 trial on the earlier radius 7,904 path, two colour contributions of +e/3 and a neutral or negative partner give +2e/3 or −e/3. Prepare three such groups and a balancing tenth member. A vacancy beside them lets them spread.',
+        ) +
+          note(
+            'After two counts, 13.90% of the neutral launches and 13.82% of the positive launches still pass the original tests of partner placement, colour correlations and no gaps together. Other assignments may survive a rearrangement. This is a calculated release of a supplied preparation.',
+          ) +
+          band([
+            source('openwave/row_13/README.md', 'Preparation and controls ↗'),
+            source('openwave/row_14/README.md', 'Charge profiles ↗'),
+          ]),
+      ),
+      detail(
+        'triple',
+        'Does moving together identify three quarks?',
+        'Even three identical neutral signals can stay close.',
+        note(
+          'On the radius 13,952 route, 2,049 neighbours provide the comparison order. The release uses a prepared packet of three identical neutral signals. At any of 319 complete stops, the probability of fewer than 200 vacancies in each of the two gaps exceeds 63.72% with exact calibration. A second packet fails the same separation test.',
+        ) +
+          note(
+            'On a separate 24-holder preparation the neighbouring observers 1375516542 and 1375516543 both report occupancy in 1.225% of trials. Placing one signal in each of three fixed blocks forbids this joint answer. These are occupancy and separation tests. They supply neither distinct colour tags nor a proton or neutron identity.',
+          ) +
+          band([
+            source('openwave/slice202/threshold.md', 'Bound and control ↗'),
+            source('openwave/slice202/occupancy.md', 'Two local readings ↗'),
+          ]),
+      ),
+    ],
+    Bosons: [
+      detail('price-test','Does the interaction strength vary with frequency?',
+        'The motion varies at a fixed electric coefficient.',
+        note('On four prepared holders the direct signal varies nearly 39-fold. The simultaneous exchange-sign comparison returns 1/108 across nine tests. This calibration identifies no mediator.')+
+        band([source('openwave/threshold_readout/inverse.md','Price and transfer controls ↗')])),
+      detail(
+        'field',
+        'Can a distant receiver sense charge motion?',
+        'A stopped release can feed a second field measurement.',
+        note(
+          'On a separate Level 1 experiment, stop the v4 release on 11–10–13 and use its electric report as input to one field step. On the link from 0 to 3 the three changes are −2/29, 0 and +2/29, depending on the final location of the charge. Neighbour 3 reads the opposite sign. Holding the field fixed makes all three zero.',
+        ) +
+          note(
+            'An error below 1/29 in the difference resolves the three readings. The handoff and clock alignment are supplied. A classical field also passes this detector.',
+          ) +
+          band([source('research/observer_clock/RECEIVER.md', 'Independent receiver and controls ↗')]),
+      ),
+      detail(
+        'current',
+        'Do opposite signs mean two charged particles?',
+        'Both receipts can describe the same transfer.',
+        note(
+          'In the radius 13,952 archive A records +3 thirds and B records −3 thirds on one booked comparison. A negative unit moves to B. No independent resonance or weak reaction has been identified.',
+        ) +
+          example('charged') +
+          band([source('openwave/slice202/census.md', 'Source and booking checks ↗')]),
+      ),
+      detail(
+        'ports',
+        'What do the twelve port readings establish?',
+        'They separate local responses on a prepared signal.',
+        note(
+          'A prepared five-level signal undergoes two free comparisons and a booked detector test. Raw and corrected probe settings jointly distinguish twelve independent directions. Leaving an extra copy of the input label reduces this to six with the same filter.',
+        ) +
+          note(
+            'The result tests access to colour and weak responses. Identifying a travelling gluon, a neutral massive mediator or a scalar resonance would require separate measurements.',
+          ) +
+          band([source('GAUGE.md', 'Port measurements and calibration ↗')]),
+      ),
+    ],
+  };
+}
+
+function head(title, family) {
+  return (
+    '<div class="ledger-title"><div><p class="technical">' + scope + '</p><h1>' + title + '</h1></div></div>' +
+    (family ? '<p class="candidate-intro">' + intro[family] + '</p>' : '') +
+    '<p class="candidate-intro">' +
+    link('catalogue.html', 'Excitation catalogue') + ' · ' +
+    link(archive + '#v4-files', 'Run receipt') + ' · ' +
+    link('standard-model.html', 'All particle groups') + ' · ' +
+    link('particle-guide.html', 'Particle guide') +
+    '</p>' +
+    stats() +
+    '<p class="candidate-status" id="source-state" role="status">Verifying the 39 source records…</p>'
+  );
+}
+
+function footer() {
+  return (
+    '<footer class="candidate-footer">' +
+    link('journal.html', 'Experimental journal') +
+    '<a data-v4-register download="v4-particles-r13952.json">Download the candidate register</a>' +
+    '<a href="../LSS/data/reciprocal_seam_v4/long_13952.json" download>Download the 39 source records</a>' +
+    link(archive + '#v4-files', 'Run and checksums ↗') +
+    link('https://home.cern/science/physics/standard-model', 'Standard Model scope · CERN') +
+    '</footer>'
+  );
+}
+
+// One family page: the group rows of that family, then its collapsed experiments.
+export function familyLayout(family) {
+  const rows = groups
+    .filter((g) => g.family === family)
+    .map((g) => {
+      const {score, rank, passed} = scoreFor(g.id);
+      return (
+        '<tr id="' + g.id + '" data-family="' + family.toLowerCase() + '" data-targets="' + g.particles.length + '" data-aliases="' +
+        g.particles.map((p) => p.id + ' ' + p.name).join(' ') + '">' +
+        '<th scope="row"><a href="particle-guide.html#' + g.id + '">' + g.name + '</a><small>' +
+        g.particles.map((p) => p.symbol).join(' · ') + '</small><small class="lead-score">Rank ' + rank + ' · ' + score + '/5</small></th>' +
+        '<td><span class="candidate-standing">' + (score ? 'Measured lead · ' + passed.join(', ').toLowerCase() : 'Identity open') +
+        '</span><strong>' + g.reading + '</strong> ' + g.gap +
+        '<div class="candidate-evidence">' + link('#v4-' + g.experiment, 'Experiment below') + link('particle-guide.html#' + g.id, 'Group guide') + '</div></td>' +
+        '<td><p>' + g.question + '</p><details class="candidate-comparison"><summary>Controls and alternatives</summary><p>' + g.alternative + '</p></details></td>' +
+        '</tr>'
+      );
+    })
+    .join('\n');
+  const lower = family.toLowerCase();
+  return (
+    head(family + ' · particle evidence', family) +
+    '<div class="candidate-controls">' + link('standard-model.html', 'All particle candidates') +
+    '<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg>' +
+    '<input type="search" id="candidate-search" aria-label="Search particles and readings" placeholder="Search particles and readings" autocomplete="off" spellcheck="false"></label></div>' +
+    '<p class="candidate-status" id="candidate-count" role="status"></p>' +
+    '<div class="candidate-table" id="candidate-results"><table aria-label="' + family.slice(0, -1) + ' leads and what would distinguish each species">' +
+    '<thead><tr><th scope="col">Particle targets</th><th scope="col">Lead and what observers read</th><th scope="col">What would distinguish the species</th></tr></thead><tbody>\n' +
+    rows + '\n</tbody></table></div>' +
+    '<p class="candidate-empty" id="candidate-empty" hidden>No matches. Try a particle name or a measured property.</p>' +
+    '<section class="identity-audit" id="' + lower.slice(0, -1) + '-experiments"><h2>More ' + lower.slice(0, -1) + ' experiments</h2>' +
+    '<p>Each line states the question. Open it for the short answer, the preparation, the numbers and the links.</p>' +
+    experiments()[family].join('\n') +
+    '</section>' +
+    footer()
+  );
+}
+
+const meter = (score) =>
+  '<span class="meter" aria-hidden="true">' + Array.from({length: 5}, (_, i) => '<i' + (i < score ? ' class="on"' : '') + '></i>').join('') + '</span>';
+
+function rubric() {
+  const subset = groups.filter((g) => scoreFor(g.id).score > 0);
+  const rows = [['All designs', ''], ...designs.map((d) => ['Without ' + d.name.toLowerCase(), d.name])];
+  return (
+    '<table class="v4-sensitivity"><thead><tr><th>Score · rank</th>' + subset.map((g) => '<th>' + g.name + '</th>').join('') + '<th>Others</th></tr></thead><tbody>' +
+    rows
+      .map(([name, omit]) => {
+        const r = standings(omit);
+        return '<tr><th>' + name + '</th>' +
+          [...subset, groups.find((g) => !scoreFor(g.id).score)].map((g) => {
+            const row = r.find((x) => x.id === g.id);
+            return '<td>' + row.score + '/5 · ' + row.rank + '</td>';
+          }).join('') + '</tr>';
+      })
+      .join('') +
+    '</tbody></table>'
+  );
+}
+
+// The Standard Model table in the markup of docs/standard-model.html.
+export function mapLayout() {
+  const entries = groups
+    .flatMap((g) => g.particles.map((p) => ({g, p, score: scoreFor(g.id).score})))
+    .sort((a, b) => b.score - a.score);
+  const count = (family) => entries.filter((e) => !family || e.g.family === family).length;
+  const body = entries
+    .map(({g, p, score}, i) => {
+      const family = g.family.slice(0, -1);
+      const first = entries.findIndex((e) => e.g === g) === i && g.id !== p.id;
+      return (
+        '<tbody class="map-entry" id="' + p.id + '" data-family="' + g.family + '" data-group="' + g.id + '" data-vibe="' + score + '" data-name="' + p.name +
+        '" data-terms="' + (g.name + ' ' + g.reading + ' ' + g.gap).replaceAll('"', '&quot;').replace(/<[^>]+>/g, '') + '">\n' +
+        '<tr class="overview"' + (first ? ' id="' + g.id + '"' : '') + '>\n' +
+        '  <th scope="row"><a href="particle-guide.html#' + g.id + '" class="open-entry"><span class="symbol" aria-hidden="true">' + p.symbol + '</span><span>' + p.name +
+        '<small>' + family + (p.generation ? ' · Gen ' + p.generation : '') + '</small></span></a></th>\n' +
+        '  <td class="map-reading">' + g.reading + '</td>\n' +
+        '  <td class="vibe" title="' + (scoreFor(g.id).passed.join(' · ') || 'No question answered yet') + '">' + meter(score) + '<b>' + score + '/5</b></td>\n' +
+        '  <td class="guide-link"><a href="particle-guide.html#' + g.id + '" aria-label="' + p.name + ' guide">Guide →</a></td>\n' +
+        '</tr>\n</tbody>'
+      );
+    })
+    .join('\n');
+  return (
+    '<section class="map-header" aria-labelledby="map-title"><div><p class="technical">' + scope + '</p>' +
+    '<h1 id="map-title">Standard Model candidates</h1>' +
+    '<p>' + entries.length + ' particle names, ' + groups.length + ' groups of readings. Each group scores the questions its records answer. <strong>No individual species is confirmed.</strong></p></div>' +
+    '<a class="export-map" data-v4-register download="v4-particles-r13952.json">Download JSON <span aria-hidden="true">↓</span></a></section>' +
+    '<details class="map-key" id="score-guide"><summary><strong>Evidence score</strong> <span>Questions answered out of 5</span> <span class="key-link">How to read this table</span></summary><div class="key-body">' +
+    '<p>Each group earns one point for each question its records answer:</p><ol>' + tests.map((t) => '<li>' + t + '</li>').join('') + '</ol>' +
+    '<p>One design can earn at most one point, and repeating the same test adds none. Ties share a rank. A score counts answered questions. It gives no probability, and even a 5 would still need a species test.</p>' +
+    '<p>The 17 conventional names expand to 30 entries when we list the twelve antimatter partners and both W signs. Names in one group share its evidence. This assessment uses only the Level 202 run of v4 at radius 13,952. The primary repair identifies charged and neutral partners. A separate booked transfer delivers a measured negative unit. Neutral delivery needs an occupancy check.</p>' +
+    '<p>Dropping one design shows how much each score depends on it:</p>' + rubric() +
+    '<p>' + link('catalogue.html#species', 'Evidence checklist in the catalogue') + ' · ' +
+    link('https://home.cern/science/physics/standard-model/', 'CERN overview ↗') + ' · ' +
+    link('https://github.com/muellerberndt/large-defect-collider/blob/main/science/electric_catalogue/RANKING.md', 'How the checklist is scored ↗') + '</p>' +
+    '</div></details>' +
+    '<div class="map-tools" hidden><div role="group" aria-label="Particle family" id="map-filters">' +
+    '<button type="button" aria-pressed="true">All <span>' + count() + '</span></button>' +
+    families.map((f) => '<button type="button" aria-pressed="false">' + f + ' <span>' + count(f) + '</span></button>').join('') +
+    '</div><div class="map-inputs"><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>' +
+    '<input type="search" aria-label="Find a particle or reading" id="map-search" placeholder="Particle or reading"></label>' +
+    '<select id="map-sort" aria-label="Order particles"><option value="best">Best match</option><option value="family">By family</option><option value="name">Name A–Z</option></select></div></div>' +
+    '<div class="map-status"><span id="map-count" role="status">' + entries.length + ' entries</span><span>Choose a particle to read its group guide</span></div>' +
+    '<section id="candidate-results" aria-labelledby="map-title"><table id="guess-table">' +
+    '<caption class="visually-hidden" id="lead-ranking">Candidates for individual Standard Model particles in Reciprocal Seam v4</caption>' +
+    '<thead><tr><th scope="col">Particle</th><th scope="col">What observers recorded</th><th scope="col">Evidence</th><th scope="col">Details</th></tr></thead>\n' +
+    body + '\n</table><p id="map-empty" hidden>No matching entries. <button type="button">Show all particles</button></p></section>' +
+    '<nav class="map-more" aria-label="More measurements">' +
+    families.map((f) => link(familyPage(f), f.slice(0, -1) + ' experiments')).join('') +
+    link('reciprocal-seam-particle-catalogue.html', 'Source catalogue') + '</nav>' +
+    '<details class="map-key" id="run-details"><summary><strong>Run details</strong> <span>Level 202 · radius 13,952 · shot 0</span></summary><div class="key-body">' +
+    '<p>Release 20261203-electric-seams-v1 · seed 2026120202 · sharp electric shot 0. The primary repair is shared with v3. Predictions after release use the v4 exchange on separate copies.</p>' +
+    '<p>' + link('../LSS/data/reciprocal_seam_v4/long_13952.json', '39 source records ↓') + ' · ' + link(archive + '#v4-files', 'Run and checksums ↗') + ' · ' +
+    source('openwave/slice202/long_13952.md', 'Methods and controls ↗') + '</p></div></details>'
+  );
+}
+
+// The particle guide in the markup of docs/particle-guide.html.
+export function guideLayout() {
+  const order = ['photon', 'charged-leptons', 'charged-antileptons', 'neutrinos', 'up-type', 'down-type', 'anti-up-type', 'anti-down-type', 'gluon', 'w-plus', 'w-minus', 'z-boson', 'higgs'];
+  const ordered = [...groups].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  const articles = ordered
+    .map((g) => {
+      const {score, passed} = scoreFor(g.id);
+      const about = background.groups[g.id] ?? {};
+      return (
+        '<article id="' + g.id + '" class="group-guide" data-members="' + g.particles.map((p) => p.id).join(' ') + '">\n' +
+        '<header><p class="technical">Level 202 · radius 13,952 &nbsp; / &nbsp; Evidence ' + score + '/5</p>\n' +
+        '<h2 tabindex="-1">' + g.name + '</h2><p class="roster">' + g.particles.map((p) => p.symbol).join(' ') + '</p></header>\n' +
+        (about.special ? '<h3>What makes this special?</h3><p>' + about.special + '</p>\n' : '') +
+        (about.role ? '<h3>What does it represent?</h3><p>' + about.role + '</p>\n' : '') +
+        '<section class="finding"><h3>What did the observers find?</h3><p class="scope">Radius 13,952 · v4 records</p><p>' + g.reading + ' ' + g.gap + '</p>' +
+        '<details><summary>Experiment and other explanations</summary><p><strong>' + g.question + '</strong></p><p>' + g.alternative + '</p></details></section>\n' +
+        '<h3>Which questions do the records answer?</h3>\n' +
+        '<dl class="targets">' + tests.map((t) => '<div><dt>' + t + '</dt><dd>' + (passed.includes(t) ? 'Answered by a v4 record' : 'Open') + '</dd></div>').join('') + '</dl>\n' +
+        '<nav class="sources" aria-label="' + g.name + ' evidence">' + link(familyPage(g.family) + '#v4-' + g.experiment, 'Experiment') +
+        link('standard-model.html#' + g.particles[0].id, 'Candidate table') + link('catalogue.html#species', 'Catalogue') +
+        link('https://home.cern/science/physics/standard-model/', 'Standard Model ↗') + '</nav>\n' +
+        '</article>'
+      );
+    })
+    .join('\n');
+  return (
+    '<div class="guide-layout"><aside>' + link('standard-model.html', '← Candidate table').replace('<a ', '<a class="back-map" ') +
+    '<h1>Particle guide</h1><p>In Observer Patch Holography (OPH), observers compare local records. A particle name is a guess about what explains those records. Start with a reading, then see what else could explain it and which measurement would tell the difference.</p>' +
+    '<details class="guide-basics"><summary>How the simulation works</summary>' +
+    '<p><strong>Who observes?</strong> Each cell has a local observer. Neighbours compare what they recorded at a shared boundary and apply a rule to resolve disagreements. An observer can use its own sequence of records as a clock.</p>' +
+    '<p><strong>What is new in v4?</strong> The primary repair is the same as in v3. v4 adds a registered exchange between a formed pair and a third observer. The prepared releases follow that exchange on fresh copies of three homes.</p>' +
+    '<p><strong>What did we supply?</strong> An archive contains records from a run. A replay repeats a comparison on a copy. In a prepared experiment we can add a source, route or detector. It tells us what that setup can do. Seeing the same event arise on its own takes another test.</p>' +
+    '<p><strong>What do the numbers mean?</strong> Level 202 specifies how finely the simulated sphere is divided. A radius counts links from the central observer. The evidence score counts the questions a group’s records answer.</p></details>' +
+    '<details class="guide-basics"><summary>Particle terms in plain language</summary>' +
+    '<p><strong>Charge.</strong> The symbol e is the size of an electron’s charge. An electron reads −e. Two contributions of +e/3 add to +2e/3.</p>' +
+    '<p><strong>Spin.</strong> A quantum property revealed by how a signal responds to rotations. The direction of a switch inside the simulation cannot tell us this by itself.</p>' +
+    '<p><strong>Weak pair.</strong> Two choices the model lets us switch between. The upper choice is electrically neutral and the lower one has charge −e.</p>' +
+    '<p><strong>Flavour.</strong> A name for which relative in a particle family took part in a reaction. Different flavours can carry exactly the same charge.</p>' +
+    '<p><strong>Resonance.</strong> A peak in how often a particular reaction happens as observers vary the available energy. Its position and the outgoing particles help identify what produced it.</p></details>' +
+    '<details id="chapters" open><summary>Choose a group</summary><nav aria-label="Particle groups">\n' +
+    ordered.map((g) => '<a href="#' + g.id + '">' + g.name + '</a>').join('\n') +
+    '\n</nav></details></aside><div class="guide-body">\n' + articles + '\n' +
+    link('standard-model.html', '← All ' + groups.reduce((n, g) => n + g.particles.length, 0) + ' candidates') + '</div></div>'
+  );
+}
+
+// The 39 prepared sources, one collapsed entry each. v4-particles.js fills the entries.
+export function sourcesLayout() {
+  return (
+    head('Source catalogue') +
+    '<p class="candidate-intro">Each entry joins three local records to observer 0’s receipt of their home loads. Here A and H repaired a double beside a vacancy. A also has a quiet contact with B. In the sharp electric trial B was vacant before the booked exchange. These deliberately selected examples cannot estimate particle abundance. ' +
+    link('catalogue.html#releases', 'Explore every eligible triple') + '</p>' +
+    '<div class="candidate-controls">' + link('standard-model.html', 'All particle candidates') +
+    '<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg>' +
+    '<input type="search" id="source-search" aria-label="Find a native offset" placeholder="Native offset" inputmode="numeric" autocomplete="off"></label>' +
+    '<label class="source-filter">Booked reading <select id="source-filter"><option value="all">All booked readings</option><option value="3">B receives −e</option><option value="0">No charge change</option></select></label></div>' +
+    '<p class="candidate-status" id="source-count" role="status"></p>' +
+    '<section class="identity-audit" id="source-list"></section>' +
+    footer()
+  );
+}

@@ -73,25 +73,28 @@ html[data-law-pending] body>:not(header.mast){visibility:hidden}
 @media (max-width:640px){.law-bar{padding:.55rem 1rem}.law-bar a{margin-left:0}}
 
 /* The frame of a page in a law's folder. A view that wants its own look scopes its CSS
-   under its own class; these rules only style plain content in the site theme. */
+   under its own class; these rules only style plain content in the site theme. A page
+   with a static frame (.law-frame) carries the layout of its v3 counterpart and keeps
+   the v3 look. */
 .law-main{--law-accent:#f2c66d;padding-top:2.4rem;padding-bottom:4rem}
 .law-main.player{padding-top:0}
-.law-main>h1:first-child{margin:0 0 1.1rem;max-width:30ch}
-.law-main>p,.law-main>details,.law-main>label,.law-main>div>p{max-width:78ch}
-.law-main>p{margin:.7rem 0;color:#c4d2c8;line-height:1.6}
-.law-main>h2{margin:2.4rem 0 .8rem;padding-top:1.4rem;border-top:1px solid var(--line);font:500 .86rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--law-accent)}
-.law-main a{color:var(--law-accent);text-underline-offset:.22em}
-.law-main a:hover{color:#ffe2a8}
-.law-main>nav{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
-.law-main>nav a{padding:.45rem .8rem;border:1px solid #4d3f1d;border-radius:4px;background:#14110a;font:.8rem "IBM Plex Mono",ui-monospace,monospace;text-decoration:none}
-.law-main>nav a:hover{border-color:#8a6f33;background:#1c170c}
-.law-main details{border-top:1px solid var(--line);padding:.8rem 0}
-.law-main details:last-of-type{border-bottom:1px solid var(--line)}
-.law-main details+details{border-top:1px solid var(--line)}
-.law-main summary{cursor:pointer;color:#e6e0cf;font-weight:550;line-height:1.45}
-.law-main summary:hover{color:#fff}
-.law-main details>p{margin:.5rem 0;color:#b9c7bc;font-size:.95rem}
-.law-main label{display:inline-flex;align-items:center;gap:.6rem;margin:.6rem 0;color:var(--soft);font:.8rem "IBM Plex Mono",ui-monospace,monospace}
-.law-main select{font:.8rem "IBM Plex Mono",ui-monospace,monospace;color:#f4e6c4;background:#14110a;border:1px solid #8a6f33;border-radius:3px;padding:.35rem .5rem;max-width:100%}
-.law-main strong{color:#ffd88f}
+.law-main:not(.law-frame)>h1:first-child{margin:0 0 1.1rem;max-width:30ch}
+.law-main:not(.law-frame)>p,.law-main:not(.law-frame)>details,.law-main:not(.law-frame)>label,.law-main:not(.law-frame)>div>p{max-width:78ch}
+.law-main:not(.law-frame)>p{margin:.7rem 0;color:#c4d2c8;line-height:1.6}
+.law-main:not(.law-frame)>h2{margin:2.4rem 0 .8rem;padding-top:1.4rem;border-top:1px solid var(--line);font:500 .86rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--law-accent)}
+.law-main:not(.law-frame) a{color:var(--law-accent);text-underline-offset:.22em}
+.law-main:not(.law-frame) a:hover{color:#ffe2a8}
+.law-main:not(.law-frame)>nav{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
+.law-main:not(.law-frame)>nav a{padding:.45rem .8rem;border:1px solid #4d3f1d;border-radius:4px;background:#14110a;font:.8rem "IBM Plex Mono",ui-monospace,monospace;text-decoration:none}
+.law-main:not(.law-frame)>nav a:hover{border-color:#8a6f33;background:#1c170c}
+.law-main:not(.law-frame) details{border-top:1px solid var(--line);padding:.8rem 0}
+.law-main:not(.law-frame) details:last-of-type{border-bottom:1px solid var(--line)}
+.law-main:not(.law-frame) details+details{border-top:1px solid var(--line)}
+.law-main:not(.law-frame) summary{cursor:pointer;color:#e6e0cf;font-weight:550;line-height:1.45}
+.law-main:not(.law-frame) summary:hover{color:#fff}
+.law-main:not(.law-frame) details>p{margin:.5rem 0;color:#b9c7bc;font-size:.95rem}
+.law-main:not(.law-frame) label{display:inline-flex;align-items:center;gap:.6rem;margin:.6rem 0;color:var(--soft);font:.8rem "IBM Plex Mono",ui-monospace,monospace}
+.law-main:not(.law-frame) select{font:.8rem "IBM Plex Mono",ui-monospace,monospace;color:#f4e6c4;background:#14110a;border:1px solid #8a6f33;border-radius:3px;padding:.35rem .5rem;max-width:100%}
+.law-main:not(.law-frame) strong{color:#ffd88f}
+.law-main.law-frame{padding-top:0}
 .law-loading{color:var(--soft);font:.85rem "IBM Plex Mono",ui-monospace,monospace}

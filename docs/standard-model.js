@@ -1,32 +1,15 @@
 import {showLeadRanking,showObserverWinding} from './LSS/lead-ranking.js';
 import {element,mountHeader} from './LSS/player-shell.js';
 import {mountDiscoverySelector} from './LSS/discovery-select.js';
+import {enhanceFamily} from './LSS/particle-map.js';
 import {discoveryRun,cutRoot} from './LSS/discovery-source.js';
 import {excitationSurvey,footprintView,ownerView,pageLink,webPage} from './LSS/excitation-catalogue.js';
 
 mountHeader();
 mountDiscoverySelector();
-const search=document.getElementById('candidate-search');
-const filters=[...document.querySelectorAll('#family-filter button')];
 const rows=[...document.querySelectorAll('.candidate-table tbody tr')];
-const table=document.getElementById('candidate-results');
-const count=document.getElementById('candidate-count');
-const empty=document.getElementById('candidate-empty');
 const run=discoveryRun;
 const number=new Intl.NumberFormat('en-US');
-let family='all';
-function render(){
-  const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  let targets=0, matches=0;
-  for(const row of rows){
-    const searchable=[row.textContent,row.dataset.aliases,row.dataset.family].join(' ').toLowerCase();
-    row.hidden=(family!=='all' && row.dataset.family!==family) || !terms.every(term=>searchable.includes(term));
-    if(!row.hidden){targets+=Number(row.dataset.targets);matches++;}
-  }
-  for(const button of filters)button.setAttribute('aria-pressed',String(button.dataset.family===family));
-  table.hidden=!matches;empty.hidden=!!matches;
-  count.textContent=matches ? targets+' targets in '+matches+' candidate rows' : '';
-}
 const rich=(fields={})=>webPage('reciprocal-seam-particle-catalogue.html',run,fields);
 function witness(study,s){
   if(study.comparison==='lower'||study.comparison==='upper'){
@@ -80,22 +63,7 @@ function show(row,study,s){
   if(study.same_source_test)controls.append(element('p',study.same_source_test));
   tests.replaceChildren(element('p',study.discriminator),controls);
 }
-// A link to a collapsed experiment opens it, together with every enclosing details element.
-function revealTarget(){
-  const id=decodeURIComponent(location.hash.slice(1));
-  const target=id&&document.getElementById(id);
-  if(!target)return;
-  for(let node=target;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
-  target.scrollIntoView({block:'start'});
-}
-addEventListener('hashchange',revealTarget);
-revealTarget();
-for(const button of filters)button.addEventListener('click',()=>{family=button.dataset.family;render();});
-search.addEventListener('input',render);
-addEventListener('hashchange',()=>{
-  const row=rows.find(item=>'#'+item.id===location.hash);
-  if(row?.hidden){family='all';search.value='';render();row.scrollIntoView();}
-});
+const render=enhanceFamily();
 const catalogueLink=document.getElementById('selected-catalogue');
 catalogueLink.href=rich();
 document.getElementById('signed-source').href=new URL('discovery.json',cutRoot(run));

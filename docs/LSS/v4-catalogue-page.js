@@ -1,0 +1,382 @@
+// The v4 excitation catalogue in the layout of the v3 catalogue: a list of observer
+// readings, each answered in the shared reading panel (catalogue-readings.js), plus the
+// footprint classes and a pair lookup. Every table belongs to the v4 run at radius 13,952
+// (campaign 20261213-v4-r13952-01, shot 0). No v3 table fills a gap.
+import {fmt,bits,pct,heading,stats,more,table,bars,select,controls,methods,missing,informationReading} from './catalogue-readings.js';
+import {entropy} from './reading-model.js';
+import {checked,files,pin,root as cdn,run,openIndex} from './v4-archive.js';
+import {census,mountLookup,names,signed} from './v4-catalogue.js';
+import {loadGaps,lineText,beatURL} from './v4-gap.js';
+import {receiptDigest} from './v4-arrivals.js';
+import {decodeHistory,historyURL,selectPanel,simulate} from './v4-player-kernel.js';
+import {groups as particleGroups,standings,tests as particleTests} from './v4-particles-data.js';
+
+const informationDigest = '598fb0bbad3be41ee1ae1facff2b87babd3e952cc1a70a8b2a04e51755505adc';
+const eligibleDigest = '47e2ad1880d9ad02844b761a89a9951e41159c99b4591e516d841ede081353a9';
+const research = 'https://github.com/FloatingPragma/observer-patch-holography/blob/e6fc51467d67b4af51a95116e3d1652b271af96c/model/candidate_laws/reciprocal_seam_v4/openwave/';
+const builders = 'https://github.com/muellerberndt/large-defect-collider/tree/main/science/reciprocal_seam_v4';
+const atlas = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
+const tag = (what, kind = 'Archived') => what + ' · Radius 13,952 · ' + kind;
+const el = (id) => document.getElementById(id);
+const on = (id, fn) => (el(id).onchange = () => fn(el(id).value));
+const focus = (id) => el(id)?.focus({preventScroll: true});
+const route = (...parts) => history.replaceState(null, '', '#' + parts.map(encodeURIComponent).join('/'));
+const sources = (path, ...items) =>
+  '<div class="sources note"><a href="' + path + '">Method and controls ↗</a> &nbsp; ' +
+  items.map(([name, href]) => '<a download href="' + href + '">' + name + ' ↓</a>').join(' &nbsp; ') + '</div>';
+const dataURL = (name) => new URL(name, files).href;
+const json = async (name, digest) => JSON.parse(new TextDecoder().decode(await checked(await fetch(new URL(name, files)), digest)));
+
+// The same comparisons as the v3 catalogue, in the wording of this run.
+const context = {
+  primary: [
+    tag('Two neighbours'),
+    'What does an electric change tell us?',
+    'One observer reports the outward change. Its neighbour records the opposite sign. Choose a reading at the lower offset to see which pairs could have produced it.',
+    [
+      ['guard_primary', 'Signed change in thirds of e', 'Repair decision'],
+      ['pair_primary', 'Signed change in thirds of e', 'Input loads at contact'],
+      ['guard_U', 'Squared change U', 'Repair decision'],
+      ['pair_U', 'Squared change U', 'Input loads at contact'],
+      ['primary_U', 'Squared change U', 'Signed change'],
+    ],
+    'Quiet means no load repair. Strict means opposite loads became two singles. Each enrolled pair counts once. The 53,038,830 abstentions have no reading. U = d²/108 is the electric term of the change from a zero starting link, in v4 generator units. Retaining the sign can distinguish which end held the double. Check both input loads to distinguish the two kinds of zero.',
+    '<a href="#lookup">Read both ends of a pair</a> · <a href="#formations">Compare complete footprints</a>',
+  ],
+  load: [
+    tag('Local observer'),
+    'Which loads fit the local reading?',
+    'Select a measured charge or a settled load. Compare what the same reporting owners recorded in the material and electric registers.',
+    [
+      ['initial_charge', 'Initial charge in thirds of e', 'Initial load'],
+      ['settled_charge', 'Settled charge in thirds of e', 'Settled load'],
+      ['load_repair', 'Settled load', 'Prepared load'],
+    ],
+    'The sharp material code assigns one letter to a vacancy, five to a single and one to a double. A single with charge +1 in thirds of e still admits three colour letters. A second, colour-sensitive comparison would be needed to separate them.',
+    '<a href="#lookup">Read a home and its three contacts</a> · <a href="#arrival">Compare the loads observer 0 received</a>',
+  ],
+  booked: [
+    tag('Issuer and receiver', 'Booked'),
+    'What moved and returned?',
+    'The issuer compares its outward reading with its primary reading. The receiver checks the opposite transfer. A third reading after the inverse returns to the primary value.',
+    [
+      ['charge_pair_0', 'Transfer in thirds of e', 'Issuer and receiver charges'],
+      ['route_0', 'Transfer in thirds of e', 'Booking class'],
+      ['outward', 'Outward reading in thirds of e', 'Idle transfer'],
+    ],
+    'The archive contains shot 0. Each booking used a fresh copy of the settled pair and then reversed the exchange. A detector reading only the outward value misses 980,605 of the 33,533,099 nonzero transfers.',
+    '<a href="#routes">Compare the four booking routes</a> · <a href="#lookup">Read a booked pair</a>',
+  ],
+  arrival: [
+    tag('Observer 0'),
+    'What reached the centre?',
+    'Observer 0 records a prepared load and the inlet of its first arrival. Use the inlet to see which loads actually arrived through it. The coverage check includes owners whose reports had not arrived by version 13,952.',
+    [
+      ['inlet', 'Receiving slot', 'Recorded load'],
+      ['receipt', 'Coverage through version 13,952', 'Prepared load'],
+    ],
+    'Of 15,317,396 enrolled pairs whose opposite home loads both reached observer 0, 3,128,194 compared quiet: at least one load had changed before the neighbours met, so a home report cannot predict a later meeting. When that meeting was the first service at both homes, all 2,193,949 pairs recorded a strict opening. The home double is time zero for observer 0. An absent arrival gives no load reading there. No cosmic date follows.',
+    '<a href="#heard">Which triples did observer 0 hear?</a> · <a href="spheres.html">Complete spheres</a>',
+  ],
+};
+
+let lookup;
+const cache = new Map();
+function get(name) {
+  const loaders = {
+    information: () => json('information.json', informationDigest),
+    census: () => census(),
+    eligible: () => json('eligible.json', eligibleDigest),
+    arrivals: () => json('arrivals.json', receiptDigest),
+    lines: () => loadGaps(),
+    history: async () => {
+      const response = await fetch(historyURL);
+      if (!response.ok) throw Error('Missing release records');
+      return decodeHistory(await response.arrayBuffer());
+    },
+    directory: async () => openIndex(await get('census')),
+  };
+  if (!cache.has(name)) cache.set(name, loaders[name]().catch((e) => { cache.delete(name); throw e; }));
+  return cache.get(name);
+}
+
+function noMatch(key) {
+  el('reading-body').innerHTML = '<p role="alert" id="missing-reading">No matching record for this selection. ' +
+    '<a href="#' + key + '">Choose a recorded example</a>.</p>';
+}
+
+function information(key, data, args) {
+  informationReading({
+    body: el('reading-body'), data, entry: context[key], key, args, noMatch, route,
+    sources: sources(builders + '/information', ['information.json', dataURL('information.json')]),
+  });
+}
+
+// Four routes of a booked exchange and the signed change each delivered.
+function routes(c) {
+  const b = c.booked;
+  const rows = Object.entries(c.signed_change_from_minus4_to_plus4);
+  const changes = Array.from({length: 9}, (_, j) => j - 4).filter((d) => rows.some(([, s]) => s[d + 4]));
+  el('reading-body').innerHTML =
+    heading(tag('Issuer and receiver', 'Booked'), 'Which routes carried a transfer?',
+      'Every booked exchange names an issuer, a receiver and a route. Read the outward change relative to the primary value, signed at the issuer, in thirds of e. Select a count to read the first pair of that group.') +
+    stats([[fmt(b.total), 'booked exchanges'], [fmt(b.moving), 'changed the reading'], [fmt(b.no_station_moving), 'changes with no formation station']]) +
+    table(['Route', ...changes.map(signed)], rows.map(([k, s]) => [names[k], ...changes.map((d) => s[d + 4]
+      ? '<button type="button" class="text" data-pick="' + k + '/' + d + '">' + fmt(s[d + 4]) + '</button>' : '0')])) +
+    '<p>' + fmt(b.no_station) + ' pairs had no formation station. Of these, ' + fmt(b.no_station_moving) + ' still transferred charge. Reading only the outward value would miss ' + fmt(b.outward_false_negative) + ' changes and falsely count ' + fmt(b.outward_false_positive) + ' others. Every inverse restored the primary reading. A primary and a booked count can refer to the same pair.</p>' +
+    '<p><a href="#booked">Weigh the routes in bits</a> · <a href="#lookup">Read a booked pair</a></p>' +
+    sources(research + 'slice202/census.md', ['census.json', dataURL('census.json')]);
+  for (const button of el('reading-body').querySelectorAll('[data-pick]')) button.onclick = () => openLookup(button.dataset.pick);
+}
+
+// The footprint classes: strict repairs joined along shared native faces.
+function formations(c, directory, [shape = 'any', size = 'any']) {
+  const f = c.footprints;
+  const shapes = [...new Set(directory.classes.map((d) => d.shape))];
+  const sizes = [...new Set(directory.classes.map((d) => d.size))].sort((a, b) => a - b);
+  if ((shape !== 'any' && !shapes.includes(shape)) || (size !== 'any' && !sizes.includes(Number(size)))) return noMatch('formations');
+  const chosen = directory.classes.filter((d) => (shape === 'any' || d.shape === shape) && (size === 'any' || d.size === Number(size)))
+    .sort((a, b) => b.count - a.count);
+  const total = chosen.reduce((n, d) => n + d.count, 0);
+  el('reading-body').innerHTML =
+    heading(tag('Shared faces'), 'Which repairs share a face?',
+      'Joining strict comparisons along a common native face gives complete footprints. The shapes describe where the observers compared records. A shape alone cannot identify a particle. Select a class to read its lowest-address seam.') +
+    controls(
+      select('shape', 'Shape', [['any', 'Any shape'], ...shapes.map((s) => [s, names[s] ?? s.replaceAll('_', ' ')])], shape),
+      select('size', 'Seams per footprint', [['any', 'Any count'], ...sizes.map((s) => [s, String(s)])], size),
+    ) +
+    stats([[fmt(total), 'complete footprints'], [fmt(chosen.length), chosen.length === 1 ? 'class' : 'classes'], [bits(entropy(chosen.map((d) => d.count))), 'bits across these classes']]) +
+    table(['Class', 'Seams each', 'Footprints', 'Transfers', 'Third receipts'], chosen.map((d) =>
+      ['<button type="button" class="text" data-pick="shape/' + d.id + '">' + (names[d.shape] ?? d.shape) + ' · ' + d.id + '</button>', d.size, fmt(d.count), fmt(d.moving), fmt(d.third)])) +
+    '<p>All ' + fmt(f.complete_components) + ' complete footprints contain ' + fmt(f.complete_seams) + ' repairs in ' + directory.classes.length + ' classes, the largest with ' + f.max_size + ' seams. The ' + fmt(f.boundary_components) + ' incomplete footprints touch the buffer and stay separate. Third receivers read a lower Z on ' + fmt(f.z_lower) + ' deliveries and an upper Z on ' + fmt(f.z_upper) + '.</p>' +
+    sources(research + 'slice202/CATALOGUE.md', ['directory.json', dataURL('directory.json')]);
+  on('shape', (v) => { route('formations', v, size); show(); focus('shape'); });
+  on('size', (v) => { route('formations', shape, v); show(); focus('size'); });
+  for (const button of el('reading-body').querySelectorAll('[data-pick]')) button.onclick = () => openLookup(button.dataset.pick);
+}
+
+// The six prepared releases and the 39 replays of the player.
+function releases(c, eligible, lines, history) {
+  const groupsOf = eligible.issuer_index.groups;
+  const k = eligible.counts;
+  const names39 = {catalogue: 'Earlier examples', interior: 'Earlier journal search', beyond: 'Extended journal search', prefix: 'First eligible rows'};
+  el('reading-body').innerHTML =
+    heading(tag('A, H and B', 'Prepared'), 'Which openings can we replay?',
+      'A third receiver can join a strict repair. Of the bookings with all three observers inside the cut, those with a vacant receiver fix the order and the sign of the starting write. The player isolates the three homes on a fresh copy and supplies two possible starting fields.') +
+    stats([[fmt(k.all_three_core), 'all-core third bookings'], [fmt(k.settled_B_0), 'with a vacant receiver'], ['6', 'preparations'], ['12', 'conditional histories']]) +
+    table(['Preparation', 'Sources', 'First meeting', 'A load', 'A charge', 'Line · field 0', 'Line · field −1', 'Replay'], groupsOf.map((g, i) => {
+      const ex = g.example;
+      return [String(i + 1), '<button type="button" class="text" data-pick="release/' + i + '">' + fmt(g.count) + '</button>', history.panels[g.panels[0]].birth_first ? 'A–H' : 'A–B', ex.loads[0], signed(ex.settled_charges[0]),
+        lines[g.panels[0]].gap.toFixed(8), lines[g.panels[1]].gap.toFixed(8),
+        '<a href="./?home=' + ex.owners[0] + '&amp;field=0&amp;step=3">Play</a>'];
+    })) +
+    '<p class="note">Lines are relative gaps in radians per two local counts between the vacancy and the neutral upper at B. Each count opens the first source of its class. A receiver holding a single (' + fmt(k.settled_B_1) + ') or a double (' + fmt(k.settled_B_2) + ') needs another preparation and detector.</p>' +
+    '<h3>39 prepared experiments</h3><p>These 39 examples use 117 distinct homes from the common settlement. Twenty triples lie entirely beyond the earlier cut. The selection is deliberate. Its proportions do not estimate particle frequencies.</p>' +
+    controls(select('selection', 'Selection', [['all', 'All 39 triples'], ...Object.entries(names39)], 'all')) +
+    '<div id="v4-triples"></div>' +
+    sources(research + 'rest_reference/eligible.md', ['eligible.json', dataURL('eligible.json')], ['long_13952.json', historyURL.href], ['beat.json', beatURL.href]);
+  const list = el('v4-triples');
+  const render = (which) => {
+    list.innerHTML = history.examples.map((ex, i) => {
+      if (which !== 'all' && ex.group !== which) return '';
+      const homes = ex.owners.map((home, j) => {
+        const a = ex.arrival[j];
+        return '<p class="note">' + 'AHB'[j] + ' · ' + home + ' · ' + (a ? 'initial load ' + a[2] + ' · slot ' + a[1] + ' · <a href="' + atlas + '&amp;tick=' + a[0] + '#notebook">entry ' + fmt(a[0]) + '</a> of observer 0' : 'no report at observer 0 by entry 13,952') + '</p>';
+      }).join('');
+      const settings = ex.panels.map((id) => '<a href="./?home=' + ex.owners[0] + '&amp;field=' + lines[id].f + '&amp;step=3">Field ' + signed(lines[id].f) + ' · ' + lineText(lines[id]) + '</a>').join('<br>');
+      return '<details><summary>Replay ' + String(i + 1).padStart(2, '0') + ' · A ' + ex.owners[0] + ' · ' + names39[ex.group] + '</summary>' + homes +
+        '<p>On the booked A–B comparison the electric changes in thirds were ' + ex.booked.map(signed).join(' and ') + '.</p><p>' + settings + '</p>' +
+        '<p><button type="button" class="text" data-offset="' + ex.owners[0] + '" data-slot="' + ex.birth[1] + '">Read A and H in the archive</button></p></details>';
+    }).join('');
+    for (const b of list.querySelectorAll('[data-offset]')) b.onclick = () => openLookup(null, {offset: +b.dataset.offset, slot: +b.dataset.slot});
+  };
+  render('all');
+  on('selection', render);
+  for (const button of el('reading-body').querySelectorAll('[data-pick]')) button.onclick = () => openLookup(button.dataset.pick);
+}
+
+// Detector readings on the twelve conditional histories, computed with the registered
+// v4 exchange in this browser.
+const detectorsV4 = {
+  negative: ['Negative at B', (r) => r[2], (r) => r[5]],
+  occupied: ['B occupied', (r) => r[3], (r) => r[6]],
+  odd: ['Odd A–B', (r) => r[4], (r) => r[7]],
+  upper: ['Upper at B', (r) => r[3] - r[2], (r) => r[6] - r[5]],
+};
+const countsV4 = [0, 1, 2, 3, 4, 8, 20, 2582, 3000, 7904, 13952];
+let traces;
+function histories(history, eligible) {
+  if (!traces) {
+    const ids = Object.keys(history.panels).sort();
+    traces = ids.map((id, i) => {
+      const panel = history.panels[id];
+      const sources = eligible.issuer_index.groups.filter((g) => g.panels.includes(id)).reduce((n, g) => n + g.count, 0);
+      return {id, i, panel, sources, at: simulate(history, panel)};
+    });
+  }
+  return traces;
+}
+function readings(key, history, eligible, [detector, count]) {
+  const memory = key === 'memory';
+  detector ??= memory ? 'odd' : 'upper';
+  count = count == null ? (memory ? 2 : 20) : Number(count);
+  if (!detectorsV4[detector] || !countsV4.includes(count)) return noMatch(key);
+  const [label, live, marked] = detectorsV4[detector];
+  const rows = histories(history, eligible).map((h) => ({h, p: live(h.at(count)), q: marked(h.at(count))}));
+  const sorted = rows.map((r) => r.p).sort((a, b) => a - b);
+  const gap = Math.min(...sorted.slice(1).map((x, i) => x - sorted[i]));
+  const distinct = new Set(sorted.map((x) => x.toFixed(6))).size;
+  const largest = Math.max(...rows.map((r) => Math.abs(r.p - r.q)));
+  el('reading-body').innerHTML =
+    heading(tag('Receiver B', 'Prepared'), memory ? 'Does marking every visit change the reading?' : 'Can B tell the neutral partner apart?',
+      memory
+        ? 'On identical copies, the unmarked trial keeps indistinguishable alternatives. The control marks all three positions after every visit and averages over the marks. Compare the same detector at the same local count.'
+        : 'On identical copies B reports a charge, an occupancy or the odd sign of A–B. Occupancy minus the negative reading isolates the neutral upper at B. Compare all twelve histories at one local count.') +
+    controls(
+      select('detector', 'Detector', Object.entries(detectorsV4).map(([k, [name]]) => [k, name]), detector),
+      select('count', 'Local count', countsV4.map((n) => [n, fmt(n)]), count),
+    ) +
+    stats(memory
+      ? [[pct(largest), 'largest marked difference'], [String(rows.filter((r) => Math.abs(r.p - r.q) > 1e-9).length) + ' of 12', 'histories changed by marking'], [fmt(count), 'local counts from release']]
+      : [[String(distinct) + ' of 12', 'distinct readings'], [(gap * 100).toFixed(2) + ' pp', 'smallest separation'], [fmt(count), 'local counts from release']]) +
+    table(['History', 'Opening', 'Field', 'Sources', 'Unmarked', 'Marked', 'Difference'], rows.map(({h, p, q}) => [
+      String(h.i + 1), (h.panel.birth_first ? 'A–H first' : 'A–B first') + ' · A ' + signed(h.panel.charge_A), signed(h.panel.gate_reference), fmt(h.sources),
+      pct(p), pct(q), ((p - q) * 100 > 0 ? '+' : '') + ((p - q) * 100).toFixed(2) + ' pp'])) +
+    (memory
+      ? '<p>The marked control records the complete word after every visit. A difference therefore measures interference between alternatives that no observer recorded. The two traces start together at release.</p>'
+      : '<p>' + (distinct === 12 ? 'At this count the detector separates all twelve histories. Each estimated probability can be off by ' + (gap * 50).toFixed(2) + ' percentage points and still name its history.' : 'At this count only ' + distinct + ' of the twelve histories give distinct readings. Choose another count or detector.') + ' Several histories share a frequency line, so a frequency alone cannot tell them apart. A mixture of histories can imitate a single history.</p>') +
+    '<p><a href="./?detector=' + detector + '&amp;step=' + count + '">Play the first replay with this detector</a> · <a href="#modes">Compare the frequency lines</a></p>' +
+    more('How is this computed?', '<p>Each history isolates A, H and B, holds the exterior fixed and alternates the two contacts in priority order. The page runs the registered v4 exchange on the six possible words and checks every stored stop of the release record to 2·10⁻¹¹. Local counts start at release on a fresh copy. They are no time on observer 0’s clock.</p>') +
+    sources(research + (memory ? 'slice202/long_13952.md' : 'rest_reference/discrimination.md'), ['long_13952.json', historyURL.href]);
+  on('detector', (v) => { route(key, v, count); show(); focus('detector'); });
+  on('count', (v) => { route(key, detector, v); show(); focus('count'); });
+}
+
+// The stationary lines of the twelve histories.
+function modes(lines, history, eligible) {
+  const rows = histories(history, eligible).map((h) => ({h, line: lines[h.id]}));
+  const distinct = new Set(rows.map((r) => r.line.gap.toFixed(8))).size;
+  el('reading-body').innerHTML =
+    heading(tag('Receiver B', 'Prepared'), 'Which frequencies can B resolve?',
+      'At B, subtract the probability of an upper from that of a vacancy. The difference oscillates with a stationary line on each history. Each sweep uses two local counts, and two windows of 1,024 sweeps measure each line.') +
+    stats([['12', 'histories'], [String(distinct), 'distinct lines'], ['Unresolved', 'absolute rest energy']]) +
+    table(['History', 'Opening', 'Field', 'Sources', 'Line (rad / two counts)', 'Early amplitude', 'Late amplitude'], rows.map(({h, line}) => [
+      String(h.i + 1), (h.panel.birth_first ? 'A–H first' : 'A–B first') + ' · A ' + signed(h.panel.charge_A), signed(line.f), fmt(h.sources),
+      line.gap.toFixed(8) + (line.coincident_high ? ' ·2' : ''), line.readings[0].amplitude.toFixed(5), line.readings[1].amplitude.toFixed(5)])) +
+    '<p class="note">·2 marks two coincident lines at the higher frequency. A second starting field splits them.</p>' +
+    '<p>On all 39 selected triples the charge and exchange-sign probabilities of two informative visits predict the line at both fields. A common energy offset per conserved upper cancels from every line, so the lines compare preparations and leave the absolute energy of each excitation open.</p>' +
+    '<p><a href="#rest">What would a rest energy need?</a> · <a href="#witness">Separate the histories at one count</a></p>' +
+    sources(research + 'rest_reference/README.md', ['beat.json', beatURL.href]);
+}
+
+function rest(c, lines) {
+  const values = Object.values(lines).map((l) => l.gap);
+  el('reading-body').innerHTML =
+    heading(tag('Every entry'), 'Can we weigh these excitations?',
+      'Each record gives a charge comparison. Its change in the electric part of the release energy depends on the field before the change. The archive fixes the difference only. Every entry therefore carries an unresolved rest energy, including those reporting zero electric change.') +
+    stats([['0', 'entries with a rest energy'], ['12', 'relative lines'], [Math.min(...values).toFixed(4) + '–' + Math.max(...values).toFixed(4), 'radians per two counts']]) +
+    '<p>A mass measurement needs a way to recognize the same excitation in a later comparison, a rest reference and a calibrated clock or recoil measurement. The prepared triples give relative lines on identical copies. A common price per conserved upper is invisible at every stop.</p>' +
+    '<p>' + c.rest_energy.reason + '</p>' +
+    '<p><a href="#modes">Compare the twelve lines</a> · <a href="instruments.html">Energy and occupancy tests</a> · <a href="journal.html">Journal</a></p>' +
+    sources(research + 'rest_reference/README.md', ['census.json', dataURL('census.json')]);
+}
+
+function species() {
+  const ranks = standings();
+  const score = (g) => ranks.find((r) => r.id === g.id);
+  el('reading-body').innerHTML =
+    heading(tag('Candidate groups', 'Assessed'), 'Which Standard Model targets fit these records?',
+      'Thirty particle names share thirteen groups of possible readings. Each group earns one point per question its records answer: ' + particleTests.join(', ').toLowerCase() + '. Charge narrows the search. No species has been identified.') +
+    stats([['30', 'particle names'], [String(particleGroups.length), 'groups of readings'], [String(Math.max(...ranks.map((r) => r.score))) + ' / 5', 'highest score']]) +
+    table(['Group', 'Particles', 'Score', 'What observers can distinguish'], particleGroups.map((g) => [
+      g.name, g.particles.map((p) => p.symbol).join(' '), score(g).score + ' / 5', g.reading])) +
+    '<p><a href="standard-model.html">Open the Standard Model table</a> · <a href="particle-guide.html">Identification guide</a></p>';
+}
+
+function heard(meta) {
+  const [none, one, two] = meta.covered.homes_per_triple;
+  const all = meta.triples - none - one - two;
+  el('reading-body').innerHTML =
+    heading(tag('Observer 0'), 'Which triples did observer 0 hear?',
+      'Each eligible triple has three homes. Observer 0 receives their initial loads in its own journal. Count how many of the three reports had arrived by its entry 13,952.') +
+    stats([[fmt(meta.triples), 'eligible triples'], [fmt(all), 'all three heard'], [bits(entropy([none, one, two, all])), 'bits across outcomes']]) +
+    '<h3>Reports received of the three</h3>' + bars([['none', none], ['one', one], ['two', two], ['all three', all]]) +
+    '<p>An absent report can still arrive after the last recorded entry. The journal is open at entry 13,952 and carries no closure seal. The later release counts of the player belong to separate experiments on fresh copies.</p>' +
+    '<p><a href="#arrival">Which loads reached the centre?</a> · <a href="' + atlas + '#notebook">Observer 0’s notebook</a></p>' +
+    sources(research + 'rest_reference/arrivals.md', ['arrivals.json', dataURL('arrivals.json')]);
+}
+
+// Open the lookup and read one entry. pushState fires no hashchange, so the lookup
+// mounts once.
+async function openLookup(group, request) {
+  if (location.hash !== '#lookup') {
+    history.pushState(null, '', '#lookup');
+    await show();
+  }
+  const reader = await lookup;
+  if (group) reader?.pick(group);
+  else if (request) reader?.inspect(request);
+  el('reading-body').scrollIntoView({block: 'start'});
+}
+
+async function lookupView() {
+  const body = el('reading-body');
+  body.innerHTML = heading(tag('Two neighbours'), 'Read a pair of records',
+    'Choose a comparison and an entry number, or enter a home offset and slot. Each lookup reads the two records from the public archive and checks them against each other. The examples load a recorded pair.') +
+    '<div id="v4-lookup"></div>' +
+    more('Scope and machine-readable records', '<p>Level 202 · radius 13,952 · 96 buffer rings · seed 2026120202 · shot 0 · release 20261203-electric-seams-v1. The primary settlement is shared by v3 and v4. Only the prepared releases test the extra v4 exchange.</p><p>Manifest SHA-256 <code>' + pin + '</code></p>') +
+    sources(builders, ['manifest.json', cdn + run + '/manifest.json'], ['directory.json', dataURL('directory.json')]);
+  lookup = mountLookup(el('v4-lookup'));
+  await lookup;
+}
+
+const legacy = {'v4-find': 'lookup', 'v4-shapes': 'formations', 'v4-sample': 'releases', 'v4-releases': 'releases', 'v4-charge': 'primary', 'v4-energy': 'rest'};
+const decode = (part) => { try { return decodeURIComponent(part); } catch { return part; } };
+let serial = 0;
+async function show() {
+  const ticket = ++serial;
+  const parts = location.hash.slice(1).split('/').map(decode);
+  let key = legacy[parts[0]] ?? parts[0];
+  if (!key) key = new URL(location.href).searchParams.has('offset') ? 'lookup' : 'primary';
+  const args = parts.slice(1).filter((x) => x !== '');
+  const links = [...document.querySelectorAll('#instruments a')];
+  const selected = links.find((a) => a.hash === '#' + key);
+  const tabs = {readings: el('show-readings'), formations: el('show-formations'), lookup: el('show-lookup')};
+  const tab = key === 'formations' || key === 'lookup' ? key : 'readings';
+  for (const a of links) a.toggleAttribute('aria-current', a === selected);
+  for (const [k, a] of Object.entries(tabs)) if (k === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  const body = el('reading-body');
+  if (!selected) return noMatch('primary');
+  if (key === 'lookup' && body.dataset.ready === 'lookup') return;
+  delete body.dataset.ready;
+  body.innerHTML = '<p role="status">Checking the measurement tables…</p>';
+  try {
+    const draw = {
+      primary: async () => information(key, await get('information'), args),
+      load: async () => information(key, await get('information'), args),
+      booked: async () => information(key, await get('information'), args),
+      arrival: async () => information(key, await get('information'), args),
+      routes: async () => routes(await get('census')),
+      formations: async () => formations(await get('census'), await get('directory'), args),
+      lookup: () => lookupView(),
+      releases: async () => releases(await get('census'), await get('eligible'), await get('lines'), await get('history')),
+      witness: async () => readings('witness', await get('history'), await get('eligible'), args),
+      memory: async () => readings('memory', await get('history'), await get('eligible'), args),
+      modes: async () => modes(await get('lines'), await get('history'), await get('eligible')),
+      rest: async () => rest(await get('census'), await get('lines')),
+      species: async () => species(),
+      heard: async () => heard(await get('arrivals')),
+    }[key];
+    if (ticket !== serial) return;
+    await draw();
+    if (ticket === serial) body.dataset.ready = key;
+  } catch (e) {
+    if (ticket === serial) body.innerHTML = '<p role="alert">Could not verify this measurement table against its receipt. Reload to retry or <a href="#lookup">read a pair from the archive</a>.</p>';
+    console.error(e);
+  }
+}
+
+export async function showCatalogue() {
+  addEventListener('hashchange', show);
+  await show();
+}

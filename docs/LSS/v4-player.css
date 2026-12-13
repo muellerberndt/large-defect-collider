@@ -1,14 +1,11 @@
 /* Keep the camera controls and playback transport on the shared theme. */
 .v4-player {--amber:#ffc857;--mint:#78f799;--blue:#79caff;--pink:#efa4ec}
 .v4-player .titlebar .offline-setup{max-width:66ch}
-.v4-pick,.v4-tools,.v4-tools>div,.v4-cursor,.v4-detectors{display:flex;align-items:center;gap:.6rem}
+.v4-tools,.v4-tools>div,.v4-detectors,#v4-stage{display:flex;align-items:center;gap:.6rem}
 .v4-player :is(select,input[type=number]),.v4-tools button,.v4-detectors button{background:#0b130e;border:1px solid #37553e;border-radius:3px;font:.81rem var(--mono);padding:.5rem .65rem;min-width:0;color:#c1ddca}
 .v4-player :is(select,button){cursor:pointer}
 .v4-player button:disabled{cursor:default}
-.v4-pick label,.v4-cursor,.v4-tools,.v4-home{color:var(--soft);font:.76rem/1.45 var(--mono)}
-.v4-pick label{display:grid;gap:.37rem;white-space:nowrap}
-.v4-pick label:first-child{min-width:0}
-.v4-pick select{height:40px;width:100%}
+.v4-tools,.v4-home,#v4-stage{color:var(--soft);font:.76rem/1.45 var(--mono)}
 .v4-player .views .viewport{height:clamp(402px,calc(100svh - 365px),730px)}
 .v4-player .v4-native canvas{height:calc(100% - 5.6rem);margin-top:2.8rem}
 .v4-native .readout{padding-right:8rem}
@@ -33,8 +30,13 @@
 .v4-player #v4-chart{touch-action:auto;cursor:crosshair;min-width:0;min-height:0}
 .v4-observer p,.v4-context p{font-size:.88rem;line-height:1.5;color:#a6bcab;max-width:86ch}
 .v4-observer p{font-size:.81rem;min-height:2.95em}
-.v4-cursor{grid-column:1/-1;justify-content:center}
-.v4-cursor input[type=number]{width:5.35rem;padding:.15rem .25rem}
+#v4-receiver{color:#c1ddca;font-size:.74rem}
+#v4-stage{grid-column:1/-1;justify-content:center;flex-wrap:wrap;gap:.3rem .6rem}
+#v4-stage label{display:flex;align-items:center;gap:.4rem}
+#v4-stage input[type=number]{width:5.35rem;padding:.15rem .25rem}
+#v4-stage select{padding:.15rem .3rem}
+.v4-observer header .view-switch{margin-left:auto;margin-right:.6rem}
+.v4-player .experiment-index{margin-top:.6rem}
 .v4-player .transport{padding:.8rem .95rem}
 .v4-player .scrub{gap:.1rem .45rem}
 .v4-tools{justify-content:space-between;flex-wrap:wrap;margin:.75rem 0 1.25rem}
@@ -52,7 +54,7 @@
 .v4-context summary{cursor:pointer;color:var(--bright);font:.86rem/1.4 var(--mono)}
 .v4-context details{margin:.7rem 0}
 .v4-context details p{margin:.7rem 0;overflow-wrap:anywhere}
-.v4-player #v4-warning{padding:2rem 0;color:var(--amber)}
+.v4-player #v4-status:not(:empty){color:var(--amber);margin:.4rem 0}
 @media(max-width:930px){
 .v4-player .titlebar{gap:1rem}
 .v4-player .titlebar .offline-setup{font-size:.81rem}
@@ -61,13 +63,12 @@
 }
 @media(max-width:760px){
 .v4-player .titlebar{flex-direction:column;align-items:stretch;padding-top:1rem}
-.v4-pick label:first-child{flex:1}
 .v4-player .views{grid-template-columns:minmax(0,1fr)}
 .v4-player .views .v4-native{height:clamp(262px,38svh,382px)}
 .v4-player .views .v4-observer{height:368px;gap:.55rem;padding-top:3rem}
 .v4-player .transport{grid-template-columns:auto minmax(0,1fr) auto;position:sticky;bottom:.2rem;padding:.55rem .7rem;gap:.55rem}
 .v4-player .step{width:35px;height:34px}
-.v4-cursor input[type=number]{padding:.32rem}
+#v4-stage input[type=number]{padding:.32rem}
 .v4-player .technical{font-size:.67rem}
 .v4-player .now h3{font-size:.93rem}
 .v4-player #v4-speed{padding:.5rem .22rem;font-size:.73rem;max-width:5rem}
@@ -87,18 +88,9 @@
 .v4-meters>div:not(:last-child) span::before{width:.6rem}
 .v4-meters span{font-size:.65rem}
 }
-/* Keep the transport between the camera and the chart on narrow screens. */
 @media(max-width:760px){
-.v4-player{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'title' 'native' 'controls' 'observer' 'actions' 'context'}
-.v4-player .titlebar{grid-area:title;gap:.55rem;padding-block:.95rem}
-.v4-player .views{display:contents}
-.v4-player .v4-native{grid-area:native}
-.v4-player .v4-observer{grid-area:observer}
-.v4-player .transport{grid-area:controls;top:.2rem;bottom:auto;margin:.62rem 0}
-.v4-player .v4-tools{grid-area:actions}
-.v4-player .v4-context{grid-area:context}
 .v4-player .v4-home a{white-space:nowrap}
-.v4-player .v4-cursor input[type=number]{font-size:1rem}
+.v4-player #v4-stage input[type=number]{font-size:1rem}
 .v4-player .v4-native canvas{height:calc(100% - 4.7rem);margin-top:2.25rem}
 }
 @media(max-width:365px){

@@ -57,7 +57,9 @@ export function banner(law, page) {
 
 // A complete page of a law that has its own folder. The shell mounts the law's view of
 // the page's data, as PAGES names it, into <main>. The player keeps the player layout.
-export function lawPage(law, page) {
+// frame, if given, is the page's static layout from the law's frames module: {html, css,
+// className}, css as paths below docs/ and className added to <main>.
+export function lawPage(law, page, frame = null) {
   const title = SITE[law.id].pages[page];
   const section = PAGES[page];
   const layout = section === 'replays' ? 'player' : 'ledger';
@@ -69,12 +71,12 @@ export function lawPage(law, page) {
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="../favicon.ico?v=8" sizes="16x16 32x32 48x48"><link rel="icon" href="../favicon.svg?v=8" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="../LSS/player.css">
-${headBlock(law, page)}
+${(frame?.css ?? []).map(href => `<link rel="stylesheet" href="../${href}">\n`).join('')}${headBlock(law, page)}
 <script type="module" src="../LSS/site-law.js"></script>
 </head><body class="law-page">
 ${masthead(law, page)}
 ${banner(law, page)}
-<main class="${layout} law-main" id="law-main" data-law="${law.id}" data-section="${section}" data-page="${page}" aria-busy="true"><p class="law-loading" role="status">Loading the ${esc(short(law))} records…</p></main>
+<main class="${layout} law-main${frame ? ' law-frame' : ''}${frame?.className ? ' ' + frame.className : ''}" id="law-main" data-law="${law.id}" data-section="${section}" data-page="${page}" aria-busy="true">${frame ? frame.html : `<p class="law-loading" role="status">Loading the ${esc(short(law))} records…</p>`}</main>
 </body></html>
 `;
 }

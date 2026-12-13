@@ -8,10 +8,10 @@ import {placeSlice} from './sphere-geometry.js';
 import {screenPoint} from './replay-data.js';
 import {loadMaterialPortChart} from './material-ports.js';
 import {columns,decodeHistory,historyDigest,historyURL,selectPanel,simulate} from './v4-player-kernel.js';
+import {playerLayout} from './v4-player-layout.js';
 
 const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
 const law = 'reciprocal_seam_v4';
-const groups = {catalogue:'Catalogue',interior:'Inner cut',beyond:'Beyond 7,904',prefix:'First eligible rows'};
 const fmt = n=>n.toLocaleString('en-US');
 const pct = p=>(p*100).toFixed(2)+'%';
 const signed = x=>x<0?'−'+(-x):x>0?'+'+x:'0';
@@ -76,101 +76,46 @@ function plot(canvas,at,n,total,column) {
   return start;
 }
 
-const layout = `
-  <div class="titlebar">
-    <div><h1>Large Defect Collider</h1>
-      <p class="offline-setup">Follow three neighbours after a repair. See how recording each exchange changes the odds at B.</p></div>
-    <div class="v4-pick">
-      <label>Preparation<select id="v4-home" data-help="Select one of 39 sharp openings by the native offset of holder A." aria-label="Choose a preparation"></select></label>
-      <label>Field A–B<select id="v4-field" data-help="Choose the supplied initial electric reading at A on the A–B link, in thirds." aria-label="Initial A–B field in thirds"><option value="0">0</option><option value="-1">−1</option></select></label>
-    </div>
-  </div>
-  <div id="v4-warning" role="alert" hidden></div>
-  <div class="views">
-    <section class="viewport v4-native">
-      <header><span class="view-icon screen-icon" aria-hidden="true"></span><h2>Screen substrate</h2><span class="pane-meta">Level 202 · 3 observers</span></header>
-      <canvas tabindex="0" id="v4-screen" aria-label="Three native observers. Drag to rotate and scroll to zoom."></canvas>
-      <div class="readout" id="v4-ports"></div>
-      <div class="zoom-controls" role="group" aria-label="Screen camera">
-        <button id="v4-out" aria-label="Zoom out">−</button><button id="v4-reset" aria-label="Reset camera">1×</button><button id="v4-in" aria-label="Zoom in">+</button>
-      </div>
-    </section>
-    <section class="viewport v4-observer">
-      <header><span class="view-icon globe-icon" aria-hidden="true"></span><h2>Observer view</h2><span id="v4-receiver" class="pane-meta"></span></header>
-      <div class="v4-detectors" role="group" aria-label="Detector"></div>
-      <div class="v4-meters">
-        <div><span>Unmarked</span><strong id="v4-live"></strong></div>
-        <div><span>Marked</span><strong id="v4-control"></strong></div>
-        <div tabindex="0" data-help="Unmarked minus marked probability, in percentage points."><span>Difference</span><strong id="v4-diff"></strong></div>
-      </div>
-      <canvas id="v4-chart" data-help="The horizontal axis counts local records from release. Click a point to stop at that count." aria-label="Detector probabilities on fresh copies by local count" role="img"></canvas>
-      <p id="v4-description"></p>
-    </section>
-  </div>
-  <footer class="transport">
-    <button id="v4-play" class="play" data-help="Play or pause the local releases. Play at the end restarts at count zero." aria-label="Play replay"><span aria-hidden="true"></span></button>
-    <div class="now"><span class="technical" id="v4-number"></span><h3 id="v4-now"></h3></div>
-    <div class="scrub">
-      <button class="step" id="v4-prev" aria-label="Previous count">‹</button>
-      <input type="range" id="v4-timeline" aria-label="Local count from release" min="0" step="1">
-      <button class="step" id="v4-next" aria-label="Next count">›</button>
-      <div class="v4-cursor"><label>Local count <input id="v4-step" aria-label="Go to local count" type="number" min="0" step="1"></label><span id="v4-end"></span></div>
-    </div>
-    <select id="v4-speed" data-help="Display speed in local counts per second of playback." aria-label="Playback speed in counts per second">
-      <option value="2">2 / s</option><option value="8">8 / s</option><option value="64">64 / s</option><option value="512">512 / s</option>
-    </select>
-  </footer>
-  <div class="v4-tools">
-    <div id="v4-stops" role="group" aria-label="Jump to a local count"></div>
-    <div><button id="v4-copy">Copy link</button><button id="v4-export">Export reading</button></div>
-  </div>
-  <section class="v4-context">
-    <h2>Which neighbour reports the negative charge?</h2>
-    <p>The percentages show the predicted responses on unmarked releases. The bright ports show the last contact. Drag the screen to rotate it.</p>
-    <div class="v4-homes"></div>
-    <details>
-      <summary>Recorded opening and release settings</summary>
-      <p id="v4-opening"></p><p id="v4-wiring"></p>
-      <p>The initial loads reached observer 0 at the journal entries linked above. The contacts and booking come from local records. This player prepares new copies with the measured charges and a vacancy at B. It isolates the two links, holds the exterior fixed and supplies the A–B reference in thirds. The other reference starts at zero before the opening.</p>
-      <p>After release each neighbour counts continuing records, including waits, starting together by agreement. The contacts alternate in priority order. The 13,952 counts are a chosen test length. Observer 0’s journal runs on a separate clock. Playback speed only sets how fast the display changes.</p>
-      <p>The unmarked trial preserves indistinguishable alternatives. The control marks all three positions after every visit and averages over the marks. The chart compares terminal probabilities on separate copies at each count. Its lines connect samples. The native screen shows wiring. These reports give no calibrated spatial range or bearing.</p>
-      <p id="v4-energy-line"></p>
-      <p>At B, subtract the probability of an upper from that of a vacancy. This equals one plus the negative reading minus twice the occupied reading. Each sweep uses two local counts. The frequency compares stationary modes on the prepared triple. Its absolute rest energy is unresolved. <a id="v4-read-pair">Inspect the original pair</a></p>
-      <p id="v4-source"></p>
-      <p><a id="v4-archive">Open this preparation in the Atlas</a> · <a id="v4-records">Source records (JSON)</a> · <a href="catalogue.html?law=reciprocal_seam_v4">Excitations</a></p>
-    </details>
-  </section>`;
+// Replays are grouped as in the catalogue's list of prepared experiments.
+const groupNames = {catalogue:'Earlier examples',interior:'Earlier journal search',beyond:'Extended journal search',prefix:'First eligible rows',archive:'From the archive'};
+const two = n=>String(n).padStart(2,'0');
+
+function arrivalText(ex) {
+  const heard = (ex.arrival??[]).filter(Boolean);
+  if (heard.length===3) return 'Observer 0 heard all three initial reports by entry '+fmt(Math.max(...heard.map(x=>x[0])))+'.';
+  if (!heard.length) return 'No initial report of the three reached observer 0 by entry 13,952.';
+  return heard.length+' of the three initial reports reached observer 0 by entry 13,952.';
+}
+
+// One finder entry and one index card per replay, in the shape of the v3 player register.
+function entries(data) {
+  return data.examples.map((ex,i)=>{
+    const first = data.panels[ex.panels[0]];
+    const number = ex.group==='archive'?'Archive':two(i+1);
+    return {ex,index:i,id:String(ex.owners[0]),group:groupNames[ex.group]??groupNames.archive,
+      title:(ex.group==='archive'?'From the archive':'Replay '+number)+' · A '+ex.owners[0],
+      category:(first.birth_first?'A–H first':'A–B first')+' · A charge '+signed(first.charge_A),
+      summary:'H '+ex.owners[1]+' and B '+ex.owners[2]+'. '+arrivalText(ex)};
+  });
+}
 
 function setupPlayer(root,data,chart,lines) {
-  root.innerHTML=layout;
+  if (!root.querySelector('#v4-screen')) root.innerHTML=playerLayout;
   const el=id=>root.querySelector('#v4-'+id);
   const params=new URL(location.href).searchParams, total=data.local_horizon;
-  const home=el('home'), field=el('field'), timeline=el('timeline'), step=el('step');
-  for (const [key,label] of Object.entries(groups)) {
-    const group=document.createElement('optgroup');
-    group.label=label;
-    for (const [i,x] of data.examples.entries()) if (x.group===key)
-      group.append(new Option(String(i+1).padStart(2,'0')+' · A '+x.owners[0],x.owners[0]));
-    home.append(group);
-  }
-  const extra=data.examples.find(x=>x.group==='archive');
-  if(extra)home.append(new Option('From archive · A '+extra.owners[0],extra.owners[0]));
+  const list=entries(data);
+  const timeline=el('timeline'), step=el('step');
   const requested=params.get('home');
-  if (requested!==null) {
-    const entry=data.examples.find(x=>x.owners.some(key=>String(key)===requested));
-    home.value=entry?entry.owners[0]:'';
-  }
-  field.value=params.get('field')??'0';
-  const known=Boolean(home.value)&&Boolean(field.value);
-  if (!known) {
-    el('warning').hidden=false;
-    el('warning').textContent='This preparation or field setting is unavailable. ';
+  let current=requested===null?list[0]:list.find(e=>e.ex.owners.some(key=>String(key)===requested));
+  let field=params.get('field')??'0';
+  if (!current || !['0','-1'].includes(field)) {
+    el('status').replaceChildren('This preparation or field setting is unavailable. ');
     const a=document.createElement('a');
-    a.href='?law='+law;
-    a.textContent='Choose from the 39 releases';
-    el('warning').append(a);
-    root.replaceChildren(el('warning'));
-    return;
+    a.href='./';
+    a.textContent='Choose one of the 39 replays';
+    el('status').append(a);
+    current=list[0];
+    field='0';
   }
   timeline.max=step.max=total;
   let n=Math.min(total,Math.max(0,Math.floor(Number(params.get('step'))||0)));
@@ -183,7 +128,8 @@ function setupPlayer(root,data,chart,lines) {
   el('reset').onclick=()=>screen.resetCamera();
   const link=()=>{
     const url=new URL(location.href);
-    for (const [key,value] of Object.entries({law,home:home.value,field:field.value,step:n,detector:detectorKeys[detector]})) url.searchParams.set(key,value);
+    url.searchParams.delete('law');
+    for (const [key,value] of Object.entries({home:ex.owners[0],field,step:n,detector:detectorKeys[detector]})) url.searchParams.set(key,value);
     if(ex.group==='archive')url.searchParams.set('sourceRow',ex.rows[0]);
     else url.searchParams.delete('sourceRow');
     return url.href;
@@ -260,38 +206,110 @@ function setupPlayer(root,data,chart,lines) {
   }
   function choose() {
     pause();
-    const index=data.examples.findIndex(x=>String(x.owners[0])===home.value);
-    ex=data.examples[index];
-    ({id,panel}=selectPanel(data,ex,Number(field.value)));
+    ex=current.ex;
+    ({id,panel}=selectPanel(data,ex,Number(field)));
     if(!traces.has(id)) traces.set(id,simulate(data,panel));
     at=traces.get(id);
     scene=makeScene(ex,chart);
-    el('number').textContent=ex.group==='archive'?'v4 simulation · archive lookup':'v4 simulation · '+(index+1)+' of 39';
-    el('receiver').textContent='B · '+ex.owners[2];
+    el('number').textContent='Reciprocal Seam v4 · Level 202 · '+(ex.group==='archive'?'archive lookup':'replay '+two(current.index+1)+' of 39');
+    el('receiver').textContent='Receiver B · '+ex.owners[2]+' ·';
     el('end').textContent='/ '+fmt(total);
+    for (const b of el('fields').children) b.setAttribute('aria-pressed',String(b.dataset.field===field));
+    for (const card of root.querySelectorAll('#experiment-index a[data-id]')) card.toggleAttribute('aria-current',card.dataset.id===current.id);
     root.querySelector('.v4-homes').replaceChildren(...ex.owners.map((owner,i)=>{
       const tag=document.createElement('div');
       tag.className='v4-home';
       if(!ex.arrival?.[i]){
-        tag.innerHTML='<span>'+'AHB'[i]+' · '+owner+'</span><strong></strong><div></div><span>Initial load '+ex.loads[i]+' · no arrival through entry 13,952 at observer 0</span>';
+        tag.innerHTML='<span>'+'AHB'[i]+' · '+owner+'</span><strong></strong><div></div><span>No initial report at observer 0 through entry 13,952</span>';
         return tag;
       }
       const [tick,slot,load]=ex.arrival[i];
       tag.innerHTML='<span>'+'AHB'[i]+' · '+owner+'</span><strong></strong><div></div><span>Initial load '+load+' · slot '+slot+' at observer 0 · <a href="'+archive+'&tick='+tick+'#notebook">entry '+fmt(tick)+'</a></span>';
       return tag;
     }));
-    el('opening').textContent=(groups[ex.group]||'Archive lookup')+' · The A–H opening gave A a charge of '+signed(panel.charge_A)+' thirds and a link change of '+signed(panel.write_AH)+'. A–B initially compared quietly. In a separate booked exchange A and B recorded changes of '+ex.booked.map(signed).join(' and ')+' thirds.';
+    el('opening').textContent=current.group+' · The A–H opening gave A a charge of '+signed(panel.charge_A)+' thirds and a link change of '+signed(panel.write_AH)+'. A–B initially compared quietly. In a separate booked exchange A and B recorded changes of '+ex.booked.map(signed).join(' and ')+' thirds.';
     el('wiring').textContent=[ex.birth,ex.gate].map((g,i)=>'A–'+'HB'[i]+' uses gateway slots '+g[1]+' and '+g[4]+', ports '+g[2]+' and '+g[5]+', priority '+ex.priority[i]+'.').join(' ')+' Each native cell has slots 0–2 and material ports 0–11.';
     el('source').textContent='Level 202 · shot 0 · seed '+data.seed+' · '+id+' · Manifest SHA-256 '+data.manifest_sha256;
-    el('archive').href=archive+'&home='+home.value+'&field='+field.value+'#exchange';
+    el('archive').href=archive+'&home='+ex.owners[0]+'&field='+field+'#exchange';
     el('archive').hidden=ex.group==='archive';
     el('records').href=historyURL;
     el('records').textContent=ex.group!=='archive'?'Source records (JSON)':'Reference templates (JSON)';
-    el('read-pair').href='catalogue.html?law='+law+'&offset='+ex.owners[0]+'&slot='+ex.birth[1]+'#v4-find';
+    el('read-pair').href='catalogue.html?offset='+ex.owners[0]+'&slot='+ex.birth[1]+'#lookup';
     paint();
+  }
+  function open(entry) {
+    current=entry;
+    choose();
+    sync();
+  }
+  // The finder lists matches group by group, as the v3 player does.
+  const find=el('find'), box=el('matches');
+  let matches=[], selected=-1;
+  const close=()=>{box.hidden=true;find.setAttribute('aria-expanded','false');find.removeAttribute('aria-activedescendant');};
+  const words=e=>[e.title,e.group,e.category,e.summary,e.ex.owners.join(' ')].join(' ').toLowerCase();
+  function search() {
+    const text=find.value.trim().toLowerCase();
+    matches=list.filter(e=>text.split(/\s+/).every(w=>words(e).includes(w)));
+    selected=-1;box.replaceChildren();box.hidden=false;find.setAttribute('aria-expanded','true');
+    let heading='';
+    for (const [i,e] of matches.entries()) {
+      if (e.group!==heading) {heading=e.group;const t=document.createElement('p');t.className='group';t.textContent=heading;t.setAttribute('role','presentation');box.append(t);}
+      const opt=document.createElement('div');
+      opt.id='v4-match-'+i;opt.setAttribute('role','option');opt.setAttribute('aria-selected','false');opt.dataset.help=e.summary;
+      const strong=document.createElement('strong'), small=document.createElement('small');
+      strong.textContent=e.title;small.textContent='Level 202 · '+e.category;
+      opt.append(strong,small);
+      opt.onmousedown=event=>event.preventDefault();
+      opt.onclick=()=>pick(e);
+      box.append(opt);
+    }
+    if (!matches.length) {const p=document.createElement('p');p.className='empty';p.textContent='No matching replays.';box.append(p);}
+  }
+  function focusResult(i) {
+    if (!matches.length) return;
+    selected=Math.max(0,Math.min(matches.length-1,i));
+    const options=[...box.querySelectorAll('[role=option]')];
+    options.forEach((o,k)=>o.setAttribute('aria-selected',String(k===selected)));
+    find.setAttribute('aria-activedescendant',options[selected].id);
+    options[selected].scrollIntoView({block:'nearest'});
+  }
+  function pick(e) {close();find.value='';open(e);scrollTo({top:0,behavior:'smooth'});}
+  find.onfocus=find.oninput=search;
+  find.onkeydown=e=>{
+    if (e.key==='Escape') {close();find.blur();}
+    if (e.key==='ArrowDown'||e.key==='ArrowUp') {e.preventDefault();if(box.hidden)search();focusResult(selected+(e.key==='ArrowDown'?1:-1));}
+    if (e.key==='Enter'&&!box.hidden&&matches.length) {e.preventDefault();pick(matches[Math.max(0,selected)]);}
+  };
+  find.addEventListener('blur',close);
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.finder'))close();});
+  document.addEventListener('keydown',e=>{
+    if (e.target.closest('input,textarea,button,a,select')||e.ctrlKey||e.metaKey||e.altKey) return;
+    if (e.key==='/') {e.preventDefault();find.focus();}
+    else if (e.key===' ') {e.preventDefault();play();}
+    else if (e.key==='ArrowRight') seek(n+1);
+    else if (e.key==='ArrowLeft') seek(n-1);
+  });
+  // The index under the player lists every replay with its summary, in the v3 card layout.
+  const index=root.querySelector('#experiment-index');
+  index.replaceChildren();
+  for (const name of [...new Set(list.map(e=>e.group))]) {
+    const section=document.createElement('section'), cards=document.createElement('div'), h=document.createElement('h3');
+    cards.className='cards';h.textContent=name;
+    section.append(h,cards);
+    for (const e of list.filter(x=>x.group===name)) {
+      const card=document.createElement('a');
+      card.href='./?home='+e.id;card.dataset.id=e.id;
+      const strong=document.createElement('strong'), small=document.createElement('small'), span=document.createElement('span');
+      strong.textContent=e.title;small.textContent='Level 202 · '+e.category;span.textContent=e.summary;
+      card.append(strong,small,span);
+      card.onclick=event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.button)return;event.preventDefault();pick(e);};
+      cards.append(card);
+    }
+    index.append(section);
   }
   for (const [i,[label,description]] of detectors.entries()) {
     const b=document.createElement('button');
+    b.type='button';
     b.textContent=label;
     b.dataset.help=description;
     b.onclick=()=>{
@@ -303,8 +321,10 @@ function setupPlayer(root,data,chart,lines) {
     };
     root.querySelector('.v4-detectors').append(b);
   }
+  for (const b of el('fields').children) b.onclick=()=>{field=b.dataset.field;choose();sync();};
   for(const k of [0,2,4,2582,3000,7904,total]) {
     const b=document.createElement('button');
+    b.type='button';
     b.textContent=fmt(k);
     b.setAttribute('aria-label','Jump to local count '+fmt(k));
     b.onclick=()=>seek(k);
@@ -318,7 +338,6 @@ function setupPlayer(root,data,chart,lines) {
   step.onfocus=pause;
   step.onchange=()=>seek(Number.isFinite(step.valueAsNumber)?step.valueAsNumber:n);
   step.onkeydown=e=>{if(e.key==='Enter')step.blur();};
-  home.onchange=field.onchange=()=>{choose();sync();};
   el('chart').onclick=e=>{
     if (Number.isInteger(plotStart)) seek(plotStart+Math.max(0,Math.min(32,(e.offsetX-42)*32/(el('chart').clientWidth-65))));
   };
@@ -338,9 +357,13 @@ function setupPlayer(root,data,chart,lines) {
       probabilities:Object.fromEntries(columns.map((k,i)=>[k,at(n)[i]])),url:link()};
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)+'\n'],{type:'application/json'}));
-    a.download='v4-'+home.value+'-'+id+'-'+n+'.json';
+    a.download='v4-'+ex.owners[0]+'-'+id+'-'+n+'.json';
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   };
+  addEventListener('popstate',()=>{
+    const p=new URL(location.href).searchParams, e=list.find(x=>x.id===p.get('home'));
+    if (e) {current=e;field=['0','-1'].includes(p.get('field'))?p.get('field'):'0';n=Math.min(total,Math.max(0,Math.floor(Number(p.get('step'))||0)));choose();}
+  });
   choose();
   root.querySelector('.v4-detectors').children[detector].click();
   const resize=new ResizeObserver(drawChart);
@@ -350,11 +373,14 @@ function setupPlayer(root,data,chart,lines) {
 
 export async function showPlayer(root) {
   root.classList.add('player','v4-player');
-  root.textContent='Checking v4 preparations…';
-  const style=document.createElement('link');
-  style.rel='stylesheet';
-  style.href=new URL('./v4-player.css', import.meta.url);
-  document.head.append(style);
+  if (!root.querySelector('#v4-screen')) root.innerHTML=playerLayout;
+  const css=new URL('./v4-player.css', import.meta.url).href;
+  if (![...document.querySelectorAll('link[rel=stylesheet]')].some(l=>l.href===css)) {
+    const style=document.createElement('link');
+    style.rel='stylesheet';
+    style.href=css;
+    document.head.append(style);
+  }
   try {
     const [response,chart,lines]=await Promise.all([fetch(historyURL),loadMaterialPortChart('l202'),loadGaps()]);
     if(!response.ok) throw Error('The v4 release data are unavailable.');
@@ -371,8 +397,10 @@ export async function showPlayer(root) {
     }
     setupPlayer(root,data,chart,lines);
   } catch (error) {
-    root.textContent='Cannot replay this v4 release. '+error.message;
-    root.setAttribute('role','alert');
+    const status=root.querySelector('#v4-status');
+    status.textContent='Cannot replay this v4 release. '+error.message;
+    status.setAttribute('role','alert');
+    root.querySelector('#v4-now').textContent='Replay unavailable';
     console.error(error);
   }
 }

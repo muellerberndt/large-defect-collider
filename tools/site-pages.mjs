@@ -6,12 +6,16 @@ import {pathToFileURL} from 'node:url';
 import {LAWS,SITE,lawPages} from '../docs/LSS/laws.js';
 import {headBlock,lawPage,masthead,banner} from '../docs/LSS/site-masthead.js';
 
+// The static page frames of each law that has its own folder, keyed by law id.
+const FRAMES = {reciprocal_seam_v4: (await import('../docs/LSS/v4-frames.js')).frames};
+
 const usage = `node tools/site-pages.mjs [--check]
 
 Writes the masthead, the law switch and the head block of every page from docs/LSS/laws.js.
 The default law's pages are the top-level docs/*.html: the tool replaces their
 <!-- site:head --> block and their <header class="mast" data-site="masthead">. Every other
-law's pages are written whole into its folder, such as docs/v4/.
+law's pages are written whole into its folder, such as docs/v4/, with the static frame
+that the law registers for the page (docs/LSS/v4-frames.js).
   --check   Write nothing. Exit 1 and name each page that differs.`;
 
 const docs = new URL('../docs/', import.meta.url);
@@ -21,7 +25,7 @@ const BAR = /\n?<div class="law-bar" data-site="law-bar"[\s\S]*?<\/div>/;
 
 // The page as the register writes it.
 export function expected(law, page, current) {
-  if (SITE[law.id].folder) return lawPage(law, page);
+  if (SITE[law.id].folder) return lawPage(law, page, FRAMES[law.id]?.[page] ?? null);
   if (!HEAD.test(current)) throw new Error(`${page} has no <!-- site:head --> block`);
   if (!MAST.test(current)) throw new Error(`${page} has no <header class="mast" data-site="masthead">`);
   const bar = banner(law, page);

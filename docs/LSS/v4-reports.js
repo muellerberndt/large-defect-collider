@@ -1,11 +1,6 @@
-import {lineText,loadGaps,beatURL} from './v4-gap.js';
-import {decodeHistory} from './v4-player-kernel.js';
-import {catalogue} from './v4-catalogue.js';
 import {files,root as cdn,pin} from './v4-archive.js';
 const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
 const research = 'https://github.com/FloatingPragma/observer-patch-holography/blob/1cf30cde26ec10b74989bfb8c8936a90a51951cb/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
-const records = new URL('./data/reciprocal_seam_v4/long_13952.json', import.meta.url);
-const groups = {catalogue: 'Earlier examples', interior: 'Earlier journal search', beyond: 'Extended journal search', prefix: 'First eligible rows'};
 const titles = {
   catalogue: 'Level 202 excitation catalogue',
   journal: 'Seven notebooks and a moving triple',
@@ -50,20 +45,7 @@ export async function show(root, page, node, carryLaw, filename = location.pathn
   const fmt=n=>n.toLocaleString('en-US');
   const local=(label,path)=>link(label,carryLaw(path));
   const player=(home,field=0)=>carryLaw('./?law=reciprocal_seam_v4&home='+home+'&field='+field+'&step=3');
-  if (page==='catalogue') {
-    await catalogue(root,carryLaw);
-    root.append(node('h2','What can a second receiver distinguish?'));
-    root.append(p('The transfer and field tests use two windows of this cut. Each experiment separates the archived source from follow-up readings on matched copies.'));
-    const tests=node('nav',null,{'aria-label':'Level 202 comparisons'});
-    tests.append(local('A positive third','particles-quarks.html#v4-single-transfer'),local('A silent booking','particles-leptons.html#v4-probe'),local('A distant field reading','particles-bosons.html#v4-remote-field'),link('Source audit (JSON)',new URL('observer-audit.json',files).href));
-    root.append(tests);
-    root.append(node('h2','What reached observer 0?'));
-    root.append(p('Observer 0 heard opposite initial loads from 15,317,396 enrolled pairs. In 3,128,194 cases the neighbours’ own comparison was quiet. At least one neighbour’s load had changed by the time they met. A report sent from home cannot tell us the result of a later meeting.'));
-    root.append(p('12,189,202 comparisons were strict. Of those, 6,092,292 wrote a nonzero electric transfer on the matched electric trial. All 2,193,949 pairs comparing first at both ends were strict.'));
-    root.append(link('See the census, local witnesses and quiet controls', research+'census.md'));
-  } else {
-    root.append(p('The common primary repair gives observer 0 reports from 284,099,809 homes including its own. On the Level 202 cut the notebook remains open. A tick adds a batch of reports to one receiver’s history.'));
-  }
+  root.append(p('The common primary repair gives observer 0 reports from 284,099,809 homes including its own. On the Level 202 cut the notebook remains open. A tick adds a batch of reports to one receiver’s history.'));
   const nav = node('nav',null,{'aria-label':'v4 results'});
   if (page !== 'catalogue') nav.append(local('All comparisons','catalogue.html'));
   if (page !== 'journal') nav.append(link('Experiment journal',carryLaw('journal.html')));
@@ -91,7 +73,7 @@ export async function show(root, page, node, carryLaw, filename = location.pathn
     if(filename==='native-inspection.html'||filename==='face-defect.html') {
       const f=filename==='face-defect.html';
       root.append(p(f?'Trace repairs across their shared native faces. Choose a class and a footprint, then open the anchor pair and follow its three slots.':'Read a pair at a native home offset. Compare the two ports, the decision, the opening loads and the electric changes.'),
-        local(f?'Explore all 104 classes':'Read both ends of a recorded comparison','catalogue.html'+(f?'#v4-shapes':'?offset=1358981654&slot=0#v4-find')));
+        local(f?'Explore all 104 classes':'Read both ends of a recorded comparison','catalogue.html'+(f?'#formations':'?offset=1358981654&slot=0#lookup')));
     }
     root.append(node('h2','Whose clock is this?'),p('The first home entry is tick zero for that receiver. Each productive update adds a batch of initial reports. Later arrivals extend this history. They do not date a repair at another home. Select a receiver to inspect the last certified batch.'));
     for(const r of runs.histories){
@@ -104,7 +86,7 @@ export async function show(root, page, node, carryLaw, filename = location.pathn
     root.append(p('Playback uses the same exchange rule at every prepared visit. A visitor can choose the history, field, count and detector. One count is one local comparison opportunity. Two consecutive counts form a sweep.'));
     root.append(node('h2','Choose a comparison'),p('On identical copies, change one detector or one preparation. The player computes terminal probabilities from the registered exchange. The marked control keeps a record of the placement after each visit.'));
     const a=1358981654;
-    note('Electric change','Compare a source with its neighbour and check that the inverse returns the primary value. A nonzero change can cancel a previous reading.','Inspect a local pair',carryLaw('catalogue.html#v4-find'));
+    note('Electric change','Compare a source with its neighbour and check that the inverse returns the primary value. A nonzero change can cancel a previous reading.','Inspect a local pair',carryLaw('catalogue.html#lookup'));
     note('Negative charge at B','In a prepared copy with the gate at zero, B reports the negative charge with probability 62.12% at count three.','Measure charge',player(a));
     note('Presence at B','An occupied neutral destination and an empty one can both report zero charge. Ask for occupancy on a separate copy.','Measure occupancy',player(a)+'&detector=occupied');
     note('Neutral occupancy at B','At count twenty, subtract negative probability from occupancy. With the same release clock the twelve possible histories differ by more than 2.379 percentage points. This needs repeated trials.','Compare the neutral reading',player(1442341204).replace('step=3','step=20')+'&detector=upper');
@@ -112,72 +94,11 @@ export async function show(root, page, node, carryLaw, filename = location.pathn
     note('Timing check','On A 1442341204 at field zero the first two visits admit an exposure 2.99438 times as long. At count three that rival predicts 58.51% odd on A–B. The registered rule gives 46.24%. The marked control in the player tests a separate question.','Check the registered value',player(1442341204)+'&detector=odd');
     note('Sensitivity to the starting field','Change the A–B starting link from zero to −1 while keeping the recorded opening. Compare the two curves at the same count.','Try the second field',player(a,-1));
     note('Rest energy','Measure motion from a sequence of displacements and compare phase on identical launches. A common offset per conserved constituent cancels from this comparison. The catalogue leaves absolute rest energy unresolved.','Read the two-speed comparison',research+'../transfer/action.md');
-    root.append(local('Compare all 39 experimental preparations','catalogue.html#v4-sample'));
+    root.append(local('Compare all 39 experimental preparations','catalogue.html#releases'));
   }
-  if (page === 'catalogue') {
-    const response = await fetch(records);
-    if (!response.ok) throw new Error('Missing archive');
-    const data = await decodeHistory(await response.arrayBuffer());
-    const lines = await loadGaps();
-    root.append(node('h2','39 prepared experiments',{id:'v4-sample'}));
-    root.append(p('These 39 examples use 117 distinct homes from the common settlement. Twenty triples lie entirely beyond the earlier cut. The selection is deliberate. Its proportions do not estimate particle frequencies.'));
-    root.append(p('Open an example to compare three initial readings with later local evidence. A and H repair a disagreement. A and B have a quiet contact. Each linked tick opens the whole batch observer 0 received. The two release histories are predictions on fresh copies with supplied gate settings.'));
-    root.append(p('Receiver B compares the probability of a vacancy with the probability of a neutral upper. Subtract twice the occupied reading from one plus the negative reading. Across the 12 distinct histories, the predicted relative frequency is visible in two separate windows of 1,024 sweeps each. An extra price per conserved upper remains invisible.'),
-      link('Download the stationary lines and controls',beatURL.href));
-    const select = node('select',null,{id:'v4-selection'});
-    select.append(node('option','All 39 triples',{value:'all'}));
-    for (const [key,label] of Object.entries(groups)) select.append(node('option',label,{value:key}));
-    const filter = node('label','Selection ');
-    filter.append(select);
-    const list = node('div',null,{id:'v4-triples'});
-    const result = p('');
-    result.setAttribute('aria-live','polite');
-    root.append(filter,result,list);
-    function render() {
-      list.replaceChildren();
-      for (const ex of data.examples) {
-        if (select.value !== 'all' && select.value !== ex.group) continue;
-        const item = node('details');
-        item.append(node('summary', 'A '+ex.owners[0]+' · '+groups[ex.group]));
-        for (const [i,home] of ex.owners.entries()) {
-          const [tick,slot,load] = ex.arrival[i];
-          const row = p('AHB'[i]+' · '+home+' · initial load '+load+' · incoming slot at observer 0 · '+slot+' · ');
-          row.append(link('tick '+tick.toLocaleString('en-US'),archive+'&tick='+tick+'#notebook'));
-          item.append(row);
-        }
-        item.append(p('On the booked A–B comparison the electric changes in thirds were '+ex.booked.join(' and ')+'.'));
-        const choices = p('Compare the prepared release · ');
-        for (const [i, title] of ['setting 0','setting −1'].entries()) {
-          if (i) choices.append(' · ');
-          choices.append(link(title,player(ex.owners[0],-i)));
-        }
-        item.append(choices);
-        for(const name of ex.panels){
-          const line=lines[name], [early,late]=line.readings;
-          item.append(p('Setting '+line.f+' · '+lineText(line)+'. Early and late amplitudes '+early.amplitude.toFixed(5)+' and '+late.amplitude.toFixed(5)+'.'));
-        }
-        item.append(local('Read A and H directly','catalogue.html?offset='+ex.owners[0]+'&slot='+ex.birth[1]+'#v4-find'),p('Stored histories · '+ex.panels.join(' and ')));
-        item.dataset.home=ex.owners[0];
-        if(ex.owners.includes(Number(new URL(location.href).searchParams.get('home'))))item.open=true;
-        list.append(item);
-      }
-      result.textContent = list.childElementCount+' examples · native offsets';
-    }
-    select.onchange = render;
-    render();
-    root.append(link('Download the records, preparations and controls (JSON)',records.href));
-  } else if (page === 'journal' || page === 'evidence') {
+  if (page === 'journal' || page === 'evidence') {
     root.append(node('h2','13 December 2026'));
     const route='https://github.com/FloatingPragma/observer-patch-holography/blob/e6fc51467d67b4af51a95116e3d1652b271af96c/model/candidate_laws/reciprocal_seam_v4/openwave/';
-    const markerStudy = 'https://github.com/muellerberndt/large-defect-collider/blob/main/science/reciprocal_seam_v4/MARKERS.md';
-    note('Can a vacancy record distinguish two equal charges?', 'On matched copies a field reversal separates two negative-input predictions. At zero charge the same detector provably loses the distinction for every sequence on these two bridges.', 'Compare the lepton controls',carryLaw('particles-leptons.html#v4-equal-charge'));
-    note('Can the positive third pass an occupancy test?', 'An extra detector is available on 1,182 of the 1,239 fractional bookings. All three compatible sharp inputs give the same occupancy response. A second comparison varies a supplied reference at fixed charge.', 'Inspect the fractional trials',carryLaw('particles-quarks.html#v4-fractional-probe'));
-    note('When does a distant field reading cancel?', 'After a silent first comparison, 77 pairs respond on the second and 24 remain silent despite a nonzero source. A scalar circulation calculation agrees on all tested pairs.', 'Compare source and receiver',carryLaw('particles-bosons.html#v4-delayed-field'));
-    note('Where did the 39 preparations come from?', 'An independent read matched 164,592 local triples to observer 0’s journal, including 12,113 missing home reports. Eleven earlier bookmarks retain their radius 7,904 fingerprints alongside the new row numbers and fingerprints for radius 13,952. The signs and selected arrivals agree.', 'Check the two audits',markerStudy+'#two-checks-on-the-catalogue');
-    note('Can a separate receiver detect the field change?', 'Across two Level 202 windows, 818 pairs have a measured circulation difference and 844 have a strict opening with zero change. On matched copies one field step predicts opposite changes of magnitude e/9 at the separate receiver pair in every nonzero case. A classical field also gives this response.', 'Open the field test',carryLaw('particles-bosons.html#v4-remote-field'));
-    note('Who received a positive third?', 'On 2,048 bookings to vacancies, receivers recorded 1,239 transfers of +e/3. Both ends and every inverse agree. A detector calibrated only for charge leaves the three down-type antiquark flavours tied with other carriers of the same charge.', 'Inspect the measured pairs',carryLaw('particles-quarks.html#v4-single-transfer'));
-    note('Can the receiver tell a silent booking from a vacancy?', 'In 19 electrically silent cases and 19 negative controls a separate probe distinguishes a booked arrival from an empty destination on matched copies. One charged case lacks a spare gateway. A delayed charge comparison can also reveal a neutral neighbour, but swapping that neighbour with the vacancy gives the same charge readings.', 'Compare the probes and controls',carryLaw('particles-leptons.html#v4-probe'));
-    note('Does a contact phase weigh the particles?', 'The latest comparison uses a calibrated two-stock phase to predict a later four-charge return on a Level 202 guide. Common prices for each conserved stock cancel. The observed phase comparison leaves absolute rest energies open.', 'Compare the two preparations','https://github.com/FloatingPragma/observer-patch-holography/blob/3be1e78ac7d1c7a31e7f2327803d860e1b74f941/model/candidate_laws/reciprocal_seam_v4/openwave/charged_bound/cross_phase.md');
     note('Can the energy balance after four visits?', 'On a Level 1 test of a proposed extension, holders 10, 11 and 13 compare two opposite incoming pulses. They get the same address and exchange readings during four visits, while the field gains differ by 0.0000307 in phase units. A fixed energy for each matter configuration cannot make both totals balance. The pulses become distinguishable at the contacts on the fifth count.', 'Compare the two launches',route+'local_energy/SCHEDULE.md');
     note('Can one distant reading test the energy balance?', 'In a proposed extension on Level 1, a lower charge moves from 10 to 11 on about half the first visits. At 6–20 the signed electric mean follows free propagation for every possible launch. On this chart those two facts rule out conserving the original field energy plus any fixed price on the three address alternatives. The proof uses an identity for every preparation. A few quiet measurements alone could miss a change.', 'Read the one-receiver proof',route+'local_energy/REMOTE.md');
     note('Can a wider interaction pay for a hop?', 'In a separate experiment the charge at 10 can give one quantum to a field and take it back at either contact. The total stays fixed through any change of partner. But trapping that quantum removes a pulse at 6–20. On the original randomized launch fewer than 25.9% return to 10 after four visits, compared with 32.43% for the earlier proposal. This trial changes the field rule and remains experimental.', 'Compare both actions and the lost pulse',route+'local_energy/ISOLATE.md');

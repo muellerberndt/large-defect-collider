@@ -1,0 +1,23 @@
+/* The v4 particle pages use the v3 style sheets (standard-model.css, particle-index.css).
+   These rules cover the parts only v4 has: the archived source examples, the score
+   sensitivity table and the source filter. */
+.law-frame.particle-map{max-width:1440px;padding-bottom:4rem}
+.law-frame.particle-guide{max-width:1170px;padding-bottom:4rem}
+.v4-example{margin:.8rem 0;padding:.9rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.v4-example .technical{margin:.2rem 0 .5rem}
+.v4-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.4rem 0 .8rem}
+.v4-route>div{display:grid;gap:.15rem;padding:.6rem .7rem;border:1px solid var(--line);border-radius:4px}
+.v4-route span:first-child{font:.7rem var(--mono);color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.v4-route strong{font:.92rem var(--mono);color:var(--bright)}
+.v4-route small{color:var(--soft)}
+.v4-slots{font:.76rem/1.6 var(--mono);color:var(--soft)}
+.v4-bars>div{display:grid;grid-template-columns:10rem minmax(0,1fr) 4.5rem;align-items:center;gap:.8rem;margin:.3rem 0;font-size:.85rem}
+.v4-bars>div>span:nth-child(2){height:.45rem;background:#143022;border-radius:3px;overflow:hidden}
+.v4-bars i{display:block;height:100%;background:var(--green)}
+.v4-bars b{font:500 .8rem var(--mono);text-align:right}
+.v4-sensitivity{border-collapse:collapse;margin:.6rem 0;font-size:.82rem}
+.v4-sensitivity th,.v4-sensitivity td{padding:.35rem .6rem;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.source-filter{display:inline-flex;gap:.5rem;align-items:center;color:var(--soft);font:.8rem var(--mono)}
+.source-filter select{font:.8rem var(--mono);color:var(--bright);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.4rem .5rem}
+.candidate-ledger .lead-score{display:block}
+@media(max-width:640px){.v4-route{grid-template-columns:1fr}.v4-bars>div{grid-template-columns:7rem minmax(0,1fr) 4rem}}

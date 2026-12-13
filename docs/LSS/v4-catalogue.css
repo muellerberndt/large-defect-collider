@@ -1,0 +1,10 @@
+/* The v4 catalogue reuses reading-index.css. These rules cover its own controls. */
+#reading-body button.text{padding:0;border:0;background:none;text-align:left;color:var(--bright);font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+#reading-body button.text:hover{color:#fff}
+#reading-body #v4-lookup form{margin:.8rem 0}
+#reading-body #v4-lookup .v4-shortcuts{display:inline-flex;flex-wrap:wrap;gap:.35rem .9rem}
+#reading-body #v4-receipt{margin-top:1rem}
+#reading-body #v4-receipt h3{margin:.4rem 0}
+#reading-body #v4-receipt nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.8rem 0}
+#reading-body #v4-triples details{border-top:1px solid var(--line);padding:.55rem 0}
+#reading-body #v4-triples summary{cursor:pointer}

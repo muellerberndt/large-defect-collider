@@ -10,16 +10,26 @@ import {
 } from './reading-model.js';
 import { checkedJSON } from './receipts.js';
 import { catalogueView, hashParts } from './catalogue-view.js';
+import {
+  fmt,
+  bits,
+  pct,
+  missing,
+  heading,
+  stats,
+  more,
+  table,
+  bars,
+  select,
+  controls,
+  methods,
+  informationReading,
+} from './catalogue-readings.js';
 
 const el = (id) => document.getElementById(id),
   body = el('reading-body');
 const base = 'LSS/data/observer-readings/',
-  cache = new Map(),
-  fmt = (x) => x.toLocaleString('en-US');
-const bits = (x) => (x == null ? '—' : x === 0 ? '0' : x < 0.0001 ? x.toPrecision(3) : x.toFixed(4));
-const pct = (x) =>
-  x === 1 ? '100%' : x < 0.0001 ? '<0.01%' : x > 0.9999 ? '>99.99%' : (x * 100).toFixed(2) + '%';
-const missing = 'No matches for this comparison.';
+  cache = new Map();
 const root =
   'https://github.com/FloatingPragma/observer-patch-holography/tree/4f4524aba92fa10bf51147f67c8a8acc1f491cb6/model/candidate_laws/reciprocal_seam/particles/observer_census/';
 const file = (name) =>
@@ -39,13 +49,6 @@ function get(name) {
   return cache.get(name);
 }
 const owner = (x) => '<a href="observer-records.html?offset=' + x + '">' + x + '</a>';
-const heading = (tag, title, intro) =>
-  '<p class="micro">' + tag + '</p><h2>' + title + '</h2><p>' + intro + '</p>';
-const stats = (items) =>
-  '<div class="stats">' +
-  items.map(([n, label]) => '<div><b>' + n + '</b>' + label + '</div>').join('') +
-  '</div>';
-const more = (label, info) => '<details><summary>' + label + '</summary>' + info + '</details>';
 const sources = (path, ...names) =>
   '<div class="sources note"><a href="' +
   root +
@@ -53,59 +56,6 @@ const sources = (path, ...names) =>
   '">Method and controls ↗</a> &nbsp; ' +
   names.map((n) => '<a download href="' + file(n) + '">' + n + '.json ↓</a>').join(' &nbsp; ') +
   '</div>';
-const table = (titles, rows) =>
-  '<div class="scroll" role="table">' +
-  [titles, ...rows]
-    .map(
-      (row, i) =>
-        '<div class="grid-line" role="row">' +
-        row.map((s) => '<span role="' + (i ? 'cell' : 'columnheader') + '">' + s + '</span>').join('') +
-        '</div>',
-    )
-    .join('') +
-  '</div>';
-function bars(rows) {
-  const n = sum(rows.map((x) => x[1]));
-  return (
-    '<div class="distribution">' +
-    rows
-      .filter((x) => x[1])
-      .map(
-        ([label, count]) =>
-          '<div class="dist"><span>' +
-          label +
-          '</span><div class="bar"><i style="width:' +
-          (100 * count) / n +
-          '%"></i></div><span>' +
-          fmt(count) +
-          '</span><span>' +
-          pct(count / n) +
-          '</span></div>',
-      )
-      .join('') +
-    '</div>'
-  );
-}
-const select = (id, title, items, chosen) =>
-  '<label>' +
-  title +
-  '<select id="' +
-  id +
-  '">' +
-  items
-    .map(
-      ([value, name]) =>
-        '<option value="' +
-        value +
-        '"' +
-        (String(value) === String(chosen) ? ' selected' : '') +
-        '>' +
-        name +
-        '</option>',
-    )
-    .join('') +
-  '</select></label>';
-const controls = (...items) => '<div class="choices">' + items.join('') + '</div>';
 const on = (id, fn) => (el(id).onchange = () => fn(el(id).value));
 const focus = (id) => el(id)?.focus({ preventScroll: true });
 const route = (...parts) =>
@@ -116,10 +66,6 @@ function noMatch(key) {
   body.innerHTML = '<p role="alert" id="missing-reading">No matching record for this selection. ' +
     '<a href="#' + key + '">Choose a recorded example</a>.</p>';
 }
-const methods = more(
-  'What do the bits mean?',
-  '<p>Give each eligible record one vote. A reading seen in a fraction p of those records has surprisal −log₂ p bits. Entropy averages this quantity. The remaining entropy uses the distribution of possible explanations <strong>within that reading</strong>. Zero means one recorded alternative in this sample. It can still hide distinctions the experiment never tested.</p><p>Information gain for a particular reading compares the proportions after selection with those before selection using KL divergence. Its average is mutual information. Both depend on the chosen population. These figures describe record frequencies. They supply no thermodynamic entropy or independent probability law for the universe.</p>',
-);
 const context = {
   primary: [
     'Two neighbours · Radius 7,904 · Archived',
@@ -172,100 +118,8 @@ const context = {
     '<a href="observer-records.html?offset=1360085543">Check a late arrival</a>',
   ],
 };
-function records(data, key, [test, value]) {
-  const [tag, title, intro, tests, scope, example] = context[key];
-  const choice = test == null ? tests[0] : tests.find((t) => t[0] === test);
-  if (!choice) return noMatch(key);
-  const [id, y, x] = choice;
-  const t = data.comparisons.find((c) => c.id === id),
-    opts = t.y_labels;
-  if (value != null && !opts.includes(value)) return noMatch(key);
-  if (value == null) value = opts.includes('0') ? '0' : opts[0];
-  const sel = posterior(t, value);
-  const note =
-    key === 'primary'
-      ? '<p class="note">Signing keeps the two possible directions distinct. Reading only U loses ' +
-        bits(
-          data.comparisons.find((c) => c.id === 'pair_primary').mutual_bits -
-            data.comparisons.find((c) => c.id === 'pair_U').mutual_bits,
-        ) +
-        ' bits about the ordered loads on average. It keeps all the evidence for the strict versus quiet decision.</p>'
-      : key === 'load'
-        ? '<p class="note">Across all prepared owners the remaining code uncertainty averages at most ' +
-          bits(data.substrate.load_only_unresolved_upper_bits) +
-          ' bits with load alone and ' +
-          bits(data.substrate.load_charge_unresolved_upper_bits) +
-          ' with load and charge. These are bounds from the declared code.</p>'
-        : '';
-  const change = (test, v, what) => {
-    records(data, key, [test, v]);
-    route(key, test, el('outcome').value);
-    focus(what);
-  };
-  body.innerHTML =
-    heading(tag, title, intro) +
-    controls(
-      select(
-        'comparison',
-        'Comparison',
-        tests.map(([i, a, b]) => [
-          i,
-          a
-            .replace('Signed change in thirds of e', 'Signed d')
-            .replace('Transfer in thirds of e', 'Transfer')
-            .replace(' in thirds of e', '')
-            .replace('Coverage through version 7,904', 'Coverage') +
-            ' → ' +
-            b,
-        ]),
-        id,
-      ),
-      select(
-        'outcome',
-        y,
-        opts.map((v) => [v, v]),
-        value,
-      ),
-    ) +
-    (sel
-      ? stats([
-          [fmt(sel.n), 'matching records'],
-          [bits(sel.surprise), 'bits of surprisal'],
-          [bits(sel.remaining), 'bits still unresolved'],
-        ]) +
-        '<h3>' +
-        x +
-        ' consistent with this reading</h3>' +
-        bars(t.x_labels.map((v, i) => [v.replaceAll('_', ' '), sel.counts[i]])) +
-        '<p>' +
-        scope +
-        '</p><p>' +
-        example +
-        '</p>' +
-        '<h3>Information about the substrate</h3><p>Among ' +
-        fmt(t.n) +
-        ' eligible records the reading has entropy <strong>' +
-        bits(t.y_bits) +
-        ' bits</strong>. This outcome shifts the distribution of ' +
-        t.x.toLowerCase() +
-        ' by <strong>' +
-        bits(t.given_y[opts.indexOf(value)].shift_bits) +
-        ' bits</strong>. The average gain over outcomes is ' +
-        bits(t.mutual_bits) +
-        ' bits.</p>' +
-        note
-      : missing) +
-    methods +
-    more(
-      'All recorded outcomes',
-      table(
-        ['Reading', 'Records', 'Entropy (bits)'],
-        data.rows.map((r) => [r.reading + ' · ' + r.id, fmt(r.n), bits(r.bits)]),
-      ),
-    ) +
-    sources('information', 'information');
-  on('comparison', (v) => change(v, undefined, 'comparison'));
-  on('outcome', (v) => change(id, v, 'outcome'));
+function records(data, key, args) {
+  informationReading({ body, data, entry: context[key], key, args, sources: sources('information', 'information'), noMatch, route });
 }
 function pulses(d, [port = '8', blade = '2', result = 'plus']) {
   const panel = d.panel.find((r) => String(r[0]) === port && String(r[1]) === blade);
