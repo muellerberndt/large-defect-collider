@@ -1380,7 +1380,8 @@ with sync_playwright() as p:
             checked += 1
             failures += [f"law switch from {start}: {x}" for x in problems]
             page.close()
-        for address, expected, now in [("?home=1358981654&step=20", "v4/?home=1358981654&step=20", "replay 25 of 39"), ("v4/?setup=central-journal", "?setup=central-journal", None)]:
+        for address, expected, now in [("?home=1358981654&step=20", "v4/?home=1358981654&step=20", "replay 25 of 39"), ("?replay=sphere-journal-3", "v4/?replay=sphere-journal-3", "complete Level 3 sphere"),
+                                       ("v4/?setup=central-journal", "?setup=central-journal", None)]:
             page, problems = fresh()
             page.goto(base + address, wait_until="load", timeout=60000)
             if not page.url.startswith(base + expected): problems.append(f"reached {page.url}")
@@ -1394,6 +1395,49 @@ with sync_playwright() as p:
             # The gate leaves the first page before its modules load; the browser aborts their requests.
             failures += [f"replay link {address}: {x}" for x in problems if "net::ERR_ABORTED" not in x]
             page.close()
+
+    # Settled replays of v4: each sphere settles in the browser and equals the archived run, and the observer pane
+    # shows its receipt shells, its stage readings or its causal set. A release on a complete sphere opens too.
+    if wanted("v4/settled"):
+        for address, view in [("v4/?replay=sphere-journal-3", "volume"), ("v4/?replay=sphere-settle-3", "state"), ("v4/?replay=sphere-consensus-2", "causal"),
+                              ("v4/?replay=sphere-journal-8", "volume"), ("v4/?replay=slice-journal", "volume"), ("v4/?replay=slice-far", "volume"),
+                              ("v4/?replay=slice-repairs", "volume"), ("v4/?replay=slice-growth", "causal"), ("v4/?home=122&level=8&view=volume", "volume"),
+                              ("v4/?replay=slice-growth&view=causal", "causal"), ("v4/?replay=sphere-journal-3&view=state", "state"), ("v4/?home=1358981654&view=causal", "state")]:
+            page, problems = fresh()
+            page.goto(base + address, wait_until="load", timeout=60000)
+            try: page.wait_for_function("(document.getElementById('v4-volume-meta')?.textContent ?? '').length > 0", timeout=90000)
+            except Exception: problems.append("the replay did not finish loading")
+            state = page.evaluate("""() => ({view: document.getElementById('v4-observer').dataset.view, status: document.getElementById('v4-status').textContent,
+              layer: {volume: !document.getElementById('v4-volume-layer').hidden, state: !document.getElementById('v4-state').hidden, causal: !document.getElementById('v4-causal-layer').hidden}})""")
+            if state["status"]: problems.append("status: " + state["status"][:120])
+            if state["view"] != view or not state["layer"][view]: problems.append(f"the observer pane shows {state['view']}, not {view}")
+            problems += shown_errors(page)
+            checked += 1
+            failures += [f"settled replay {address}: {x}" for x in problems]
+            page.close()
+        # Going back while another release plays restores the first one's settings, an unknown replay says so after
+        # the default replay loads, and a release opened after a settled replay shows its own screen label.
+        page, problems = fresh()
+        page.goto(base + "v4/?home=1442341204&field=-1&step=100&detector=upper", wait_until="load", timeout=60000)
+        page.wait_for_function("(document.getElementById('v4-number')?.textContent ?? '').includes('replay')", timeout=90000)
+        page.click('#experiment-index a[data-id="1454645032"]')
+        page.click('#v4-play'); page.wait_for_timeout(700); page.go_back(); page.wait_for_timeout(700)
+        state = page.evaluate("() => ({search: location.search, step: document.getElementById('v4-step').value, field: document.querySelector('#v4-fields [aria-pressed=true]')?.dataset.field})")
+        if "field=-1" not in state["search"] or "step=100" not in state["search"] or "detector=upper" not in state["search"] or state["step"] != "100" or state["field"] != "-1":
+            problems.append(f"back restored {state}")
+        page.goto(base + "v4/?replay=no-such-replay", wait_until="load", timeout=60000)
+        try: page.wait_for_function("(document.getElementById('v4-volume-meta')?.textContent ?? '').length > 0", timeout=90000)
+        except Exception: problems.append("the default replay did not load")
+        if "unavailable" not in page.evaluate("document.getElementById('v4-status').textContent"): problems.append("an unknown replay shows no notice")
+        page.goto(base + "v4/?replay=sphere-settle-3", wait_until="load", timeout=60000)
+        page.wait_for_function("(document.getElementById('v4-volume-meta')?.textContent ?? '').length > 0", timeout=90000)
+        page.click('#experiment-index a[data-id="8-122"]'); page.wait_for_timeout(600)
+        label = page.evaluate("document.getElementById('v4-screen-meta').textContent")
+        if not label.startswith("A, H and B"): problems.append(f"the release shows the screen label {label!r}")
+        problems += shown_errors(page)
+        checked += 1
+        failures += [f"v4 player navigation: {x}" for x in problems]
+        page.close()
 
     if wanted("links"):
         for ident, target in register["pages"].items():

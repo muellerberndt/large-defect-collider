@@ -10,7 +10,12 @@
 .v4-player .v4-native canvas{height:calc(100% - 5.6rem);margin-top:2.8rem}
 .v4-native .readout{padding-right:8rem}
 .v4-native .zoom-controls button:nth-child(2){font-size:.72rem;min-width:38px;border-inline:1px solid var(--line)}
-.v4-player .v4-observer{display:grid;grid-template-rows:auto auto minmax(110px,1fr) auto;padding:3.45rem 1.2rem .8rem;gap:.86rem;background:linear-gradient(180deg,#0a160e,#061009)}
+.v4-player .v4-observer{background:linear-gradient(180deg,#0a160e,#061009)}
+/* The detector of a release fills the observer state, as the stage readings of a settled replay do. */
+.v4-detector{display:grid;grid-template-rows:auto auto auto minmax(140px,1fr) auto;gap:.8rem;min-height:100%}
+.v4-detector-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.v4-detector-top .technical{font-size:.72rem}
+#v4-label{font:.76rem/1.35 var(--mono);color:var(--soft)}
 .v4-detectors{gap:0}
 .v4-detectors button{flex:1;padding:.47rem .23rem;font-size:clamp(.69rem,1.05vw,.84rem);border-radius:0}
 .v4-detectors button+button{margin-left:-1px}
@@ -28,14 +33,13 @@
 .v4-meters>div:not(:last-child) span::before{display:inline-block;content:"";border-top:2px solid;width:1rem;margin-right:.32rem;vertical-align:middle}
 .v4-meters>div:nth-child(2) span::before{border-top-style:dashed}
 .v4-player #v4-chart{touch-action:auto;cursor:crosshair;min-width:0;min-height:0}
-.v4-observer p,.v4-context p{font-size:.88rem;line-height:1.5;color:#a6bcab;max-width:86ch}
-.v4-observer p{font-size:.81rem;min-height:2.95em}
+.v4-detector p,.v4-context p{font-size:.88rem;line-height:1.5;color:#a6bcab;max-width:86ch}
+.v4-detector p{font-size:.81rem;min-height:2.95em;margin:0}
 #v4-receiver{color:#c1ddca;font-size:.74rem}
 #v4-stage{grid-column:1/-1;justify-content:center;flex-wrap:wrap;gap:.3rem .6rem}
 #v4-stage label{display:flex;align-items:center;gap:.4rem}
 #v4-stage input[type=number]{width:5.35rem;padding:.15rem .25rem}
 #v4-stage select{padding:.15rem .3rem}
-.v4-observer header .view-switch{margin-left:auto;margin-right:.6rem}
 .v4-player .experiment-index{margin-top:.6rem}
 .v4-player .transport{padding:.8rem .95rem}
 .v4-player .scrub{gap:.1rem .45rem}
@@ -59,13 +63,13 @@
 .v4-player .titlebar{gap:1rem}
 .v4-player .titlebar .offline-setup{font-size:.81rem}
 .v4-player .views .viewport{height:422px}
-.v4-player .v4-observer{padding-inline:.85rem}
 }
 @media(max-width:760px){
 .v4-player .titlebar{flex-direction:column;align-items:stretch;padding-top:1rem}
 .v4-player .views{grid-template-columns:minmax(0,1fr)}
 .v4-player .views .v4-native{height:clamp(262px,38svh,382px)}
-.v4-player .views .v4-observer{height:368px;gap:.55rem;padding-top:3rem}
+.v4-player .views .v4-observer:not([data-view=state]){height:368px}
+.v4-player .views .v4-observer[data-view=state]{height:auto;min-height:340px}
 .v4-player .transport{grid-template-columns:auto minmax(0,1fr) auto;position:sticky;bottom:.2rem;padding:.55rem .7rem;gap:.55rem}
 .v4-player .step{width:35px;height:34px}
 #v4-stage input[type=number]{padding:.32rem}
@@ -83,7 +87,7 @@
 .v4-player .viewport h2{font-size:.8rem}
 }
 @media(max-width:365px){
-.v4-player .views .v4-observer{height:390px}
+.v4-player .views .v4-observer:not([data-view=state]){height:390px}
 .v4-player .pane-meta,.v4-player .technical{font-size:.61rem}
 .v4-meters>div:not(:last-child) span::before{width:.6rem}
 .v4-meters span{font-size:.65rem}

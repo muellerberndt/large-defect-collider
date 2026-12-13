@@ -26,7 +26,7 @@
     if (a && location.hash) a.hash = location.hash;
   }, true);
   // On a player, a replay names its law: ?experiment= and ?setup= open v3 replays, ?home=
-  // a v4 replay. The link goes to the player of the law that recorded the replay.
+  // and ?replay= v4 replays. The link goes to the player of the law that recorded the replay.
   var names = function (node) { return (node.getAttribute('data-replays') || '').split(' ').filter(Boolean); };
   var named = function (node) { return names(node).some(function (key) { return params.has(key); }); };
   if (own && named(own)) name = own.content;

@@ -111,7 +111,7 @@ export const SITE = Object.freeze({
   }),
   reciprocal_seam_v4: Object.freeze({
     folder: 'v4/',
-    replays: Object.freeze(['home', 'sourceRow']),
+    replays: Object.freeze(['home', 'sourceRow', 'replay']),
     sections: Object.freeze(SECTIONS.map(section => section.id)),
     pages: Object.freeze({
       'index.html': 'Player',
