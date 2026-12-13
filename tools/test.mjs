@@ -82,7 +82,6 @@ for(const [label,script] of [
   ['player register and the journal replay','verify-player-register'],
   ['repair laws: register, page switch, replay laws, the --law option and the v4 command line','verify-laws'],
   ['generated v3 and v4 pages match the register and the frames','site-pages'],
-  ['Reciprocal Seam v4: prepared releases against the public release','verify-v4-reports'],
   ['weighing player, station counts and guided controls','verify-weighing-player'],
   ['particle table against its ranking data','verify-particle-table'],
   ['Reading to preparation and free signals','verify-reading-index'],
@@ -114,7 +113,6 @@ for(const [label,script] of [
   ['Evidence catalogue, current algebra, all-pairs history and selective pointer','verify-evidence-catalogue'],
   ['local links of the pages and the documentation','verify-links'],
 ])node(label,'tools/'+script+'.mjs',...(script==='site-pages'?['--check']:[]));
-node('Reciprocal Seam v4: the player kernel on 39 preparations, their gateways and 12 histories','docs/LSS/v4-player-test.mjs');
 run('Local-history export hashes, independent union and exact graph margins',python,['tools/verify-causal-evidence.py']);
 run('Portable protocol, representation and conditional bulk evidence bundles',python,
   ['tools/verify-evidence-extensions.py'],

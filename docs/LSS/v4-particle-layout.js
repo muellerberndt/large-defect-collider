@@ -9,8 +9,14 @@ import background from '../data/particle-guesses.json' with {type: 'json'};
 import directory from './data/reciprocal_seam_v4/directory.json' with {type: 'json'};
 import cut from './data/reciprocal_seam_v4/census.json' with {type: 'json'};
 import receipts from './data/receipts.json' with {type: 'json'};
-import {census, designs, families, groups, standings, study, tests} from './v4-particles-data.js';
+import {readFile} from 'node:fs/promises';
+import {census, checkRecords, designs, evidence, families, groups, recordURL, standings, study, tests} from './v4-particles-data.js';
+import {decodeHistory} from './v4-player-kernel.js';
 import {describe, names} from './v4-catalogue.js';
+
+// The verified 39 sources with the probe, marker, contrast, encounter and delayed receipts.
+// Only the page generator imports this module, so it reads them from disk once.
+const data = Object.assign(checkRecords(await decodeHistory(await readFile(recordURL))), await evidence());
 
 export const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
 const fmt = (n) => n.toLocaleString('en-US');
@@ -32,6 +38,13 @@ const scope = 'Reciprocal Seam v4 &nbsp; / &nbsp; Level 202 · radius 13,952';
 const familyPage = (family) => 'particles-' + family.toLowerCase() + '.html';
 // Of the 39 pinned source records (long_13952.json), 20 booked readings deliver −e to B.
 const charged = 20;
+const raw = (name) => '../LSS/data/reciprocal_seam_v4/' + name + '.json';
+const methods = 'https://github.com/muellerberndt/large-defect-collider/blob/main/science/reciprocal_seam_v4/MARKERS.md';
+const pairLink = (edge, text) => link('catalogue.html?offset=' + edge.offsets[0] + '&amp;slot=' + edge.slots[0] + '#lookup', text);
+const recordLinks = (section, name = 'markers') =>
+  band([link(raw(name), 'Readings and controls (JSON)'), link(methods + '#' + section, 'Method and independent check ↗')]);
+const studyLinks = (section, name = 'encounter') =>
+  band([link(raw(name), 'Readings and controls (JSON)'), link(methods.replace('MARKERS.md', 'DISCRIMINATION.md') + '#' + section, 'Method and independent check ↗')]);
 
 const intro = {
   Leptons:
@@ -53,8 +66,61 @@ function stats() {
 }
 
 function experiments() {
+  const [low, high] = data.markers.windows;
+  const sample = low.bookings.first['1'];
+  const field = low.field.first.signal;
+  const remote = field.faces[0][0];
+  const sourceEdge = field.faces.flat().find((x) => x.decision === 1);
+  const totals = (key) => fmt(low.bookings.by_charge[key] + high.bookings.by_charge[key]);
+  const fractional = data.encounter.cases.find((row) => row[0] === 1 && row[8]);
+  const delayed = data.delayed.windows[0].first;
   return {
     Leptons: [
+      detail(
+        'equal-charge',
+        'Can a second input change the negative or neutral reply?',
+        'A charged encounter distinguishes two exchange predictions. For neutral inputs the detector stays blind to that distinction.',
+        note(
+          'On fresh copies hold H fixed. Release a single at A toward vacant B and supply another at X with the same charge. At B compare vacancy frequencies after three matched counts. One charged case lacks a spare gateway. The other 19 charged and 19 neutral cases admit this test.',
+        ) +
+          note(
+            'Set both links toward B to −18 thirds, with an uncertainty of one third each. With two identical negative inputs B is vacant 71.61–73.37% of the time. A distinguishable tag predicts 48.86–54.32%. Reversing the field reverses the ordering. Marking every position gives another result. The tag is a rival model. These predictions leave electron, muon and tau tied.',
+          ) +
+          note(
+            'At zero charge, a symmetry forces both predictions to agree for every sequence of these two contacts. The neutral test needs a different observable. Neither comparison measures rest mass or physical spin.',
+          ) +
+          band([link('#v4-probe', 'How B detects a vacancy'), link('particles-quarks.html#v4-reference-bank', 'Compare equal-charge controls')]) +
+          studyLinks('two-inputs-one-vacancy'),
+      ),
+      detail(
+        'probe',
+        'Did the silent booking leave B occupied?',
+        'An added detector distinguishes delivery from a report sent to an empty receiver.',
+        note(
+          'All 19 silent bookings and 19 of the 20 charged controls have a spare quiet gateway. On separate copies B meets a double after each intervention. A vacancy triggers a strict repair with certainty. A single never does. The full exchange gives no strict repair. Withholding, ordinary repair and a round trip each restore the vacancy response.',
+        ) +
+          note(
+            'B at 1360016499 has no qualifying spare gateway. The probe cannot tell an arriving single from an identical replacement. The archive records the original link readings. The added detector earns one controlled response point per group, with no new receiver point.',
+          ) +
+          band([
+            pairLink(data.probe.cases.find((t) => t.branch === 'neutral' && t.auxiliary).auxiliary, 'Silent case · inspect the original B–X link'),
+            pairLink(data.probe.cases.find((t) => t.branch === 'negative' && t.auxiliary).auxiliary, 'Charged control · inspect B–X'),
+          ]) +
+          recordLinks('a-probe-for-the-silent-booking', 'probe'),
+      ),
+      detail(
+        'silent-partner',
+        'Can charge alone reveal a neutral neighbour?',
+        'At one supplied field setting, a delayed charge reading separates the paired launch from a vacancy control.',
+        note(
+          'On fresh copies of each of the 39 recorded triples, keep the negative partner and replace the neutral one with a vacancy. B measures negative charge after eight matched counts from release. At field −1 the probability changes by at least 2.45 percentage points across the six preparations. At field zero two preparations show no difference through count eight.',
+        ) +
+          note(
+            'The setting and stop were selected after comparing the results. Copying every position erases the contrast. Swapping the neutral partner and the vacancy leaves the charge test unchanged. The reading cannot locate the neutral partner, prove a booked arrival, or identify a neutrino.',
+          ) +
+          band([link('./?home=1442341204&amp;field=-1&amp;step=8', 'Replay the paired launch')]) +
+          recordLinks('a-silent-partner', 'contrast'),
+      ),
       detail('comparison-gap','Does a stationary frequency identify the electron?',
         'The first triple resolves a gap, with no absolute electron mass.',
         note('At home 1442341207 compare vacancy with neutral occupancy. The line at 0.86217157 radians per sweep on the zero-field launch occurs in two disjoint time windows of the same calculation. A common price per upper cancels. The response is shared across possible species.')+
@@ -70,6 +136,7 @@ function experiments() {
         ) +
           example('charged') +
           band([
+            link('#v4-probe', 'Check the occupancy control'),
             source('openwave/slice202/follow.md', 'Sharp readings and controls ↗'),
             source('openwave/slice202/long_13952.md', 'Extended cut ↗'),
           ]),
@@ -81,13 +148,14 @@ function experiments() {
         note(
           'The other ' +
             (39 - charged) +
-            ' bookings give zero electric change. A and H identify a neutral single by settled load and charge. B still needs a separate occupancy report for the booked delivery. A spinless neutral signal could also pass this check.',
+            ' bookings give zero electric change. A and H identify a neutral single by settled load and charge. B has no archived occupancy report after the booking. The separate probe tests this on a fresh copy. A spinless neutral signal could also pass this check.',
         ) +
           example('neutral') +
           note(
             'The predicted occupancy contrast exceeds 24.2 percentage points at both tested field settings. Errors below 12 points per probability would preserve the sign. This distinguishes copying the route from leaving it unresolved on these preparations.',
           ) +
           band([
+            link('#v4-probe', 'Check the occupancy control'),
             source('openwave/slice202/follow_test.py', 'Independent calculation ↗'),
             source('openwave/slice202/long_13952.md', 'All 39 trials ↗'),
           ]),
@@ -102,6 +170,58 @@ function experiments() {
       ),
     ],
     Quarks: [
+      detail(
+        'fractional-probe',
+        'Does the positive third leave B occupied?',
+        'After the booking a separate probe distinguishes occupancy from a vacancy on matched copies.',
+        note(
+          'Of 1,239 positive-third bookings, 1,182 have a second quiet contact inside the tested window. The other 57 remain untested. Give X a double at the stop. B and X record a strict repair with probability zero after the exchange and one after withholding, ordinary repair or the round trip. All three compatible inputs agree.',
+        ) +
+          note('This is the same occupancy control as for the leptons. It contributes one controlled response point. An identical replacement at B would also pass.') +
+          band([
+            pairLink({offsets: [fractional[1]], slots: [fractional[2]]}, 'Read the booked pair'),
+            pairLink({offsets: [fractional[3]], slots: [fractional[5]]}, 'Inspect the spare contact'),
+          ]) +
+          studyLinks('an-occupancy-check-for-a-positive-third'),
+      ),
+      detail(
+        'reference-bank',
+        'Can a charge-blind detector distinguish equal positive thirds?',
+        'The predicted vacancy rate depends on how many distinct equal-charge inputs the apparatus can supply.',
+        note(
+          'On separate copies use a second +e/3 input at X. At count three B reports only vacancy. With both fields toward B set to −18 ± 1 thirds, one internal alternative predicts 1.87–1.94% vacancy. An equal mixture of three orthogonal references gives 13.65–14.73%.',
+        ) +
+          note(
+            'At one percentage point of absolute error the three-reference result separates from one or two alternatives. Four still overlap. The apparatus supplies the reference choices. An external tag can mimic a distinction. No colour representation, spin or flavour point follows.',
+          ) +
+          studyLinks('equal-positive-thirds'),
+      ),
+      detail(
+        'single-transfer',
+        'Can a vacant neighbour receive +e/3?',
+        'Both ends confirm a fractional transfer and its return.',
+        note(
+          'On the first and last 65,536 rows of this cut, 2,048 bookings link a settled single to a vacant receiver. B gained +e/3 in ' + totals('1') + ' cases and −e in ' + totals('-3') +
+            '. The remaining ' + totals('0') + ' were electrically silent. Every inverse restored the primary link.',
+        ) +
+          note(
+            'At ' + sample.offsets.join(' and ') +
+              ' the quiet pair read zero. On the booked copy A read −1 and B read +1 in thirds of e. A single charge can give this signal without any antiquark identity. No colour rotation, confinement or flavour has been measured here.',
+          ) +
+          band([pairLink(sample, 'Read the first pair'), pairLink(high.bookings.first['1'], 'Repeat on the other window'), pairLink(low.bookings.first['0'], 'Zero control')]) +
+          band([link('#v4-fractional-probe', 'Test occupancy'), link('#v4-reference-bank', 'Compare equal charges')]) +
+          recordLinks('a-third-at-the-receiver'),
+      ),
+      detail(
+        'field-reversal',
+        'Can the same gate distinguish three charges?',
+        'Reversing a supplied electric field changes the two charged responses in opposite directions.',
+        note(
+          'On isolated copies of the bookmarked pairs, B checks occupancy after two continuing counts. For starting fields +18 and −18 in thirds of e, the +e/3 branch gives 95.81% and 95.33%. The negative unit gives 60.34% and 70.10%. A neutral single arrives with certainty in both calculations. Parking the exchange leaves B empty.',
+        ) +
+          note('A common rest price leaves these probabilities unchanged. The field settings and isolation are supplied. These predicted responses add no archive points.') +
+          recordLinks('reversing-the-field', 'contrast'),
+      ),
       detail('charge-cut','Did a positive group stay together?',
         'Requiring net charge removes the gain in retention.',
         note('At count 84 on a prepared guide, three positive reports fit inside seven sites with probability 0.773564. A net +1 reading occurs with probability 0.161244. Moving the negative return far away gives 0.161334 on the same charge test.')+
@@ -154,6 +274,47 @@ function experiments() {
       ),
     ],
     Bosons: [
+      detail(
+        'delayed-field',
+        'Can a distant source be silent at the first comparison?',
+        'The second field comparison predicts a delayed signal in 77 cases and cancellation in 24 more.',
+        note(
+          'The receiver and every edge on both adjoining faces start quiet. Ten complete enrolled faces fix the second comparison. On matched copies the first response is zero. At the second comparison, 77 pairs read opposite changes of magnitude e/81. Another 24 show cancellation despite a nonzero source. All 90 strict zero controls remain silent.',
+        ) +
+          note(
+            'Reversing the input reverses the signal. A gradient or parked field gives zero. A single signed circulation per face reproduces every result. This longer run establishes neither two polarizations nor quantization and earns no extra point.',
+          ) +
+          band([
+            pairLink(delayed.signal.source, 'Read the source'),
+            pairLink(delayed.signal.receiver, 'Delayed receiver'),
+            pairLink(delayed.cancel.source, 'Source with cancellation'),
+            pairLink(delayed.cancel.receiver, 'Silent receiver'),
+          ]) +
+          studyLinks('a-delayed-field-reading', 'delayed'),
+      ),
+      detail(
+        'remote-field',
+        'Can another pair detect the measured circulation?',
+        'One field step predicts opposite electric readings at two separate receivers.',
+        note(
+          'The first source pair, ' + sourceEdge.offsets.join(' and ') + ', recorded a strict transfer. The two complete contours at the quiet receiver pair ' + remote.offsets.join(' and ') +
+            ' have signed sums 0 and +e. Those changes are archived. The next reading is a calculation on a matched copy.',
+        ) +
+          note(
+            'Keep the matter fixed and match the initial magnetic readings. After one inherited field step, the receivers read differences of +e/9 and −e/9. Reversing the input reverses the signs. Holding the field still or withholding the input gives zero.',
+          ) +
+          note(
+            'Both calculations agree on 818 signal comparisons and 844 strict zero controls across two windows. One point comes from the measured source, one from the controlled field response. A classical field passes too. Polarization and quantized delivery remain open.',
+          ) +
+          band([
+            pairLink(sourceEdge, 'Read the source'),
+            pairLink(remote, 'Read the quiet receiver'),
+            pairLink(high.field.first.signal.faces[0][0], 'Opposite sign'),
+            pairLink(low.field.first.strict_zero.faces[0][0], 'Zero control'),
+          ]) +
+          band([link('#v4-delayed-field', 'Check the second comparison')]) +
+          recordLinks('a-remote-electric-reading'),
+      ),
       detail('price-test','Does the interaction strength vary with frequency?',
         'The motion varies at a fixed electric coefficient.',
         note('On four prepared holders the direct signal varies nearly 39-fold. The simultaneous exchange-sign comparison returns 1/108 across nine tests. This calibration identifies no mediator.')+
@@ -266,9 +427,9 @@ const meter = (score) =>
 
 function rubric() {
   const subset = groups.filter((g) => scoreFor(g.id).score > 0);
-  const rows = [['All designs', ''], ...designs.map((d) => ['Without ' + d.name.toLowerCase(), d.name])];
+  const rows = [['All designs', ''], ['Archive only', 'archive'], ...designs.map((d) => ['Without ' + d.name.toLowerCase(), d.name])];
   return (
-    '<table class="v4-sensitivity"><thead><tr><th>Score · rank</th>' + subset.map((g) => '<th>' + g.name + '</th>').join('') + '<th>Others</th></tr></thead><tbody>' +
+    '<div class="table-scroll"><table class="v4-sensitivity"><thead><tr><th>Score · rank</th>' + subset.map((g) => '<th>' + g.name + '</th>').join('') + '<th>Others</th></tr></thead><tbody>' +
     rows
       .map(([name, omit]) => {
         const r = standings(omit);
@@ -279,7 +440,7 @@ function rubric() {
           }).join('') + '</tr>';
       })
       .join('') +
-    '</tbody></table>'
+    '</tbody></table></div>'
   );
 }
 
@@ -314,7 +475,7 @@ export function mapLayout() {
     '<details class="map-key" id="score-guide"><summary><strong>Evidence score</strong> <span>Questions answered out of 5</span> <span class="key-link">How to read this table</span></summary><div class="key-body">' +
     '<p>Each group earns one point for each question its records answer:</p><ol>' + tests.map((t) => '<li>' + t + '</li>').join('') + '</ol>' +
     '<p>One design can earn at most one point, and repeating the same test adds none. Ties share a rank. A score counts answered questions. It gives no probability, and even a 5 would still need a species test.</p>' +
-    '<p>The 17 conventional names expand to 30 entries when we list the twelve antimatter partners and both W signs. Names in one group share its evidence. This assessment uses only the Level 202 run of v4 at radius 13,952. The primary repair identifies charged and neutral partners. A separate booked transfer delivers a measured negative unit. Neutral delivery needs an occupancy check.</p>' +
+    '<p>The 17 conventional names expand to 30 entries when we list the twelve antimatter partners and both W signs. Names in one group share its evidence. This assessment uses only the Level 202 run of v4 at radius 13,952 and its selected records. The archive supplies the primary readings and booked transfers. The field step and occupancy probe give controlled responses on matched copies. Archive only excludes both. A silent electric booking earns no receiver point.</p>' +
     '<p>Dropping one design shows how much each score depends on it:</p>' + rubric() +
     '<p>' + link('catalogue.html#species', 'Evidence checklist in the catalogue') + ' · ' +
     link('https://home.cern/science/physics/standard-model/', 'CERN overview ↗') + ' · ' +

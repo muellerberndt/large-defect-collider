@@ -14,6 +14,8 @@ const label = (txt) => '<p class="technical">' + txt + '</p>';
 function example(data, ex) {
   const [a] = ex.owners;
   const [pa, pb] = ex.booked;
+  const probe = data.probe.cases.find((c) => c.owners[0] === a)?.auxiliary;
+  const pairLink = (edge, text) => link('catalogue.html?offset=' + edge.offsets[0] + '&amp;slot=' + edge.slots[0] + '#lookup', text);
   const panel = data.panels[ex.panels[0]];
   const readings = panel.stops[data.stops.indexOf(4)];
   const bars = [
@@ -35,6 +37,11 @@ function example(data, ex) {
     ' in thirds of e. The return restored the starting link. ' + (pa ? 'B received one negative unit.' : 'Zero flux change at B also fits no delivery.') + '</p>' +
     '<p class="v4-slots">A–H · ' + slot(ex.birth, 0) + ' ↔ ' + slot(ex.birth, 3) + '<br>A–B · ' + slot(ex.gate, 0) + ' ↔ ' + slot(ex.gate, 3) + '</p>' +
     '<p>The linked entries date the initial home reports on observer 0’s own clock. The charge reports stayed local.</p>' +
+    (ex.reference ? '<p>The earlier bookmark came from radius 7,904. The download gives both sets of row numbers and hashes for these same three offsets.</p>' : '') +
+    label('Separate occupancy probe after booking') +
+    (probe
+      ? '<p>On a fresh copy B tests a double supplied at ' + probe.offsets[1] + '. B reports a strict repair only when the booking is withheld, replaced by quiet repair or reversed. ' + pairLink(probe, 'Inspect the spare gateway') + '</p>'
+      : '<p>No eligible spare gateway at B. No occupancy result for this booking.</p>') +
     label('Calculated v4 release · occupancy at B') +
     '<div class="v4-bars">' +
     bars.map(([name, value]) => '<div><span>' + name + '</span><span><i style="width:' + 100 * value + '%"></i></span><b>' + (100 * value).toFixed(2) + '%</b></div>').join('') +

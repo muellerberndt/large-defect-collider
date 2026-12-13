@@ -181,7 +181,7 @@ function releases(c, eligible, lines, history) {
       if (which !== 'all' && ex.group !== which) return '';
       const homes = ex.owners.map((home, j) => {
         const a = ex.arrival[j];
-        return '<p class="note">' + 'AHB'[j] + ' · ' + home + ' · ' + (a ? 'initial load ' + a[2] + ' · slot ' + a[1] + ' · <a href="' + atlas + '&amp;tick=' + a[0] + '#notebook">entry ' + fmt(a[0]) + '</a> of observer 0' : 'no report at observer 0 by entry 13,952') + '</p>';
+        return '<p class="note">' + 'AHB'[j] + ' · ' + home + ' · ' + (a ? 'initial load ' + a[2] + ' · incoming slot ' + a[1] + ' at observer 0 · <a href="' + atlas + '&amp;tick=' + a[0] + '#notebook">entry ' + fmt(a[0]) + '</a> of observer 0' : 'no report at observer 0 by entry 13,952') + '</p>';
       }).join('');
       const settings = ex.panels.map((id) => '<a href="./?home=' + ex.owners[0] + '&amp;field=' + lines[id].f + '&amp;step=3">Field ' + signed(lines[id].f) + ' · ' + lineText(lines[id]) + '</a>').join('<br>');
       return '<details><summary>Replay ' + String(i + 1).padStart(2, '0') + ' · A ' + ex.owners[0] + ' · ' + names39[ex.group] + '</summary>' + homes +

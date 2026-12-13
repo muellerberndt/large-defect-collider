@@ -1358,6 +1358,8 @@ with sync_playwright() as p:
                                      ("standard-model.html", "reciprocal_seam_v4", "v4/standard-model.html"), ("v4/", "reciprocal_seam", "")]:
             page, problems = fresh()
             page.goto(base + start, wait_until="load", timeout=60000)
+            # Leaving a page mid-load aborts its fetches; switch once the page has its records.
+            page.wait_for_load_state("networkidle", timeout=90000)
             page.click(f'.law-switch a[data-law="{law}"]')
             try: page.wait_for_url(base + expected, timeout=30000)
             except Exception: problems.append(f"the switch reached {page.url}")
