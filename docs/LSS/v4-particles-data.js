@@ -132,8 +132,8 @@ export const groups = [
     'anti-down-type',
     'Down-type antiquarks',
     quarks(down, true),
-    'A settled single transfers +e/3 to a vacant receiver on a booking.',
-    'A colour and flavour test must identify the carrier.',
+    'A booked +e/3 transfer passes an occupancy test on matched copies.',
+    'Colour and flavour remain open.',
     'Does one fractional reading distinguish an antiquark?',
     'A positive third fits all three antiquark flavours and a generic stock of that charge. Compare how the same excitation responds to a colour rotation and to a reaction that distinguishes those flavours.',
     'single-transfer',
@@ -143,7 +143,7 @@ export const groups = [
     'photon',
     'Photon',
     [['photon', 'Photon', 'γ']],
-    'A measured circulation predicts a remote response on a field replay.',
+    'A field replay predicts delayed signals and cancellations from measured changes.',
     'Two polarizations and a single quantum remain open.',
     'What would make the electric response a photon?',
     'A classical wave can transmit an electric change. Test two transverse polarizations and delivery in single energy quanta on the same signal.',
@@ -256,15 +256,25 @@ export const probeDigest = '7061cab720afeed4faf00f673a987ccf6087c10f2f6673fd8751
 export const markerDigest = 'b042e4f1814e08890ed108fbdbe31ec308889702bf0d0991ee7306896e092018';
 export const contrastDigest = '4b22cba1cd7f396c1f3e6e6c8ed0e5aae2c050f9d3f87e61ea6d4bce43ac8f7f';
 
+export const encounterDigest = '57dbb77fad3bdf208db4ef79562bd74c7dfdabc3f13e3f201012a7df26432ab7';
+export const delayedDigest = 'f52b0bfcb798d99d57c96d47f42e5b82a86948606072d5b350e8339a4adfe9a1';
+
 export async function evidence() {
-  const [probe, markers, contrast] = await Promise.all([
+  const [probe, markers, contrast, encounter, delayed] = await Promise.all([
     receipt('probe.json', probeDigest),
     receipt('markers.json', markerDigest),
     receipt('contrast.json', contrastDigest),
+    receipt('encounter.json', encounterDigest),
+    receipt('delayed.json', delayedDigest),
   ]);
   if (
     probe.audit_sha256 !== auditDigest ||
-    [markers, contrast, probe].some(
+    encounter.inputs['markers.json'] !== markerDigest ||
+    encounter.inputs['observer-audit.json'] !== auditDigest ||
+    encounter.inputs['probe.json'] !== probeDigest ||
+    encounter.inputs['long_13952.json'] !== digest ||
+    delayed.markers_sha256 !== markerDigest ||
+    [markers, contrast, probe, encounter, delayed].some(
       (r) => r.manifest_sha256 !== manifest || r.run !== run || r.seed !== 2026120202 || r.shot !== 0,
     ) ||
     markers.observer_audit_sha256 !== auditDigest ||
@@ -272,7 +282,7 @@ export async function evidence() {
     contrast.markers_sha256 !== markerDigest
   )
     throw Error('Evidence belongs to another preparation.');
-  return { markers, contrast, probe };
+  return { markers, contrast, probe, encounter, delayed };
 }
 
 export async function loadRecords() {
@@ -299,7 +309,7 @@ export const designs = [
   {
     name: 'Occupancy probe',
     question: 2,
-    leads: ['charged-leptons', 'neutrinos'],
+    leads: ['charged-leptons', 'neutrinos', 'anti-down-type'],
     replay: true,
     scope: 'Calculated at B with an added double on a spare gateway',
   },
@@ -325,7 +335,8 @@ export function standings(omit = '') {
 }
 
 export function report(data) {
-  if (!data.markers || !data.contrast || !data.probe) throw Error('Missing marker receipts.');
+  if (!data.markers || !data.contrast || !data.probe || !data.encounter || !data.delayed)
+    throw Error('Missing marker receipts.');
   const trials = data.examples.map((e, i) => {
     const trial = data.probe.cases[i];
     if (trial.owners.join() !== e.owners.join() || trial.branch !== (e.booked[1] ? 'negative' : 'neutral'))
@@ -366,11 +377,15 @@ export function report(data) {
     contrast: data.contrast,
     probe_sha256: probeDigest,
     probe: data.probe,
+    encounter_sha256: encounterDigest,
+    encounter: data.encounter,
+    delayed_sha256: delayedDigest,
+    delayed: data.delayed,
     archiveOnly: standings('archive'),
     census,
     recordURL: '/LSS/data/reciprocal_seam_v4/long_13952.json',
     scope:
-      '39 strict triples and two bounded windows. Local primary and booked readings are archived. The field step and occupancy probe are calculated on matched copies. Other prepared motion earns no point. No species identified.',
+      '39 strict triples and two bounded windows. Local primary and booked readings are archived. The field steps, occupancy probe and equal-charge encounters are calculated on matched copies. Only the first field step and the occupancy probe earn controlled response credit. No species identified.',
     tests,
     designs,
     groups,

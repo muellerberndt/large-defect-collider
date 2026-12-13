@@ -2,6 +2,10 @@
 
 [Catalogue](https://ldc.floatingpragma.ai/catalogue.html?law=reciprocal_seam_v4) · [Journal](https://ldc.floatingpragma.ai/journal.html?law=reciprocal_seam_v4) · [Atlas](https://floatingpragma.ai/experiments/lss202-data.html?law=v4) · [Local copy of the selected records](../../docs/LSS/data/reciprocal_seam_v4/long_13952.json)
 
+## 13 December 2026 · Equal-charge inputs and the delayed field
+
+[Experiments, comparisons and reproduction](DISCRIMINATION.md). The same booked occupancy test now also covers the positive third. The later field comparison has an exact cancellation control. A silent second reply can accompany a nonzero measured source.
+
 ## 13 December 2026 · Audit of the extended cut
 
 [Rebuild and controls](MARKERS.md) · [Current source fingerprints](../../docs/LSS/data/reciprocal_seam_v4/observer-audit.json) · [Candidate guide](../../docs/LSS/v4-particles.md)

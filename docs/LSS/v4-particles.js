@@ -348,8 +348,35 @@ function experiments(root, family, data) {
       link(raw(name), 'Readings and controls (JSON)'),
       link(methods + '#' + section, 'Method and independent check ↗'),
     ]);
+  const studyLinks = (section, name = 'encounter') =>
+    band([
+      link(raw(name), 'Readings and controls (JSON)'),
+      link(methods.replace('MARKERS.md', 'DISCRIMINATION.md') + '#' + section, 'Method and independent check ↗'),
+    ]);
+  const fractional = data.encounter.cases.find((row) => row[0] === 1 && row[8]);
+  const delayed = data.delayed.windows[0].first;
   const notes = {
     Leptons: [
+      detail(
+        'equal-charge',
+        'Can a second input change the negative or neutral reply?',
+        'A charged encounter distinguishes two exchange predictions. For neutral inputs the detector stays blind to that distinction.',
+        note(
+          'On fresh copies hold H fixed. Release a single at A toward vacant B and supply another at X with the same charge. At B compare vacancy frequencies after three matched counts. One charged case lacks a spare gateway. The other 19 charged and 19 neutral cases admit this test.',
+        ) +
+          note(
+            'Set both links toward B to −18 thirds, with an uncertainty of one third each. With two identical negative inputs B is vacant 71.61–73.37% of the time. A distinguishable tag predicts 48.86–54.32%. Reversing the field reverses the ordering. Marking every position gives another result. The tag is a rival model. These predictions leave electron, muon and tau tied.',
+          ) +
+          note(
+            'At zero charge, a symmetry forces both predictions to agree for every sequence of these two contacts. The neutral test needs a different observable. Neither comparison measures rest mass or physical spin.',
+          ) +
+          band([
+            link('#v4-probe', 'How B detects a vacancy'),
+            link('particles-quarks.html#v4-reference-bank', 'Compare equal-charge controls'),
+          ]) +
+          studyLinks('two-inputs-one-vacancy'),
+      ),
+
       detail(
         'probe',
         'Did the silent booking leave B occupied?',
@@ -440,6 +467,35 @@ function experiments(root, family, data) {
     ],
     Quarks: [
       detail(
+        'fractional-probe',
+        'Does the positive third leave B occupied?',
+        'After the booking a separate probe distinguishes occupancy from a vacancy on matched copies.',
+        note(
+          'Of 1,239 positive-third bookings, 1,182 have a second quiet contact inside the tested window. The other 57 remain untested. Give X a double at the stop. B and X record a strict repair with probability zero after the exchange and one after withholding, ordinary repair or the round trip. All three compatible inputs agree.',
+        ) +
+          note(
+            'This is the same occupancy control as for the leptons. It contributes one controlled response point. An identical replacement at B would also pass.',
+          ) +
+          band([
+            pairLink({ offsets: [fractional[1]], slots: [fractional[2]] }, 'Read the booked pair'),
+            pairLink({ offsets: [fractional[3]], slots: [fractional[5]] }, 'Inspect the spare contact'),
+          ]) +
+          studyLinks('an-occupancy-check-for-a-positive-third'),
+      ),
+      detail(
+        'reference-bank',
+        'Can a charge-blind detector distinguish equal positive thirds?',
+        'The predicted vacancy rate depends on how many distinct equal-charge inputs the apparatus can supply.',
+        note(
+          'On separate copies use a second +e/3 input at X. At count three B reports only vacancy. With both fields toward B set to −18 ± 1 thirds, one internal alternative predicts 1.87–1.94% vacancy. An equal mixture of three orthogonal references gives 13.65–14.73%.',
+        ) +
+          note(
+            'At one percentage point of absolute error the three-reference result separates from one or two alternatives. Four still overlap. The apparatus supplies the reference choices. An external tag can mimic a distinction. No colour representation, spin or flavour point follows.',
+          ) +
+          studyLinks('equal-positive-thirds'),
+      ),
+
+      detail(
         'single-transfer',
         'Can a vacant neighbour receive +e/3?',
         'Both ends confirm a fractional transfer and its return.',
@@ -461,6 +517,10 @@ function experiments(root, family, data) {
             pairLink(sample, 'Read the first pair'),
             pairLink(high.bookings.first['1'], 'Repeat on the other window'),
             pairLink(low.bookings.first['0'], 'Zero control'),
+          ]) +
+          band([
+            link('#v4-fractional-probe', 'Test occupancy'),
+            link('#v4-reference-bank', 'Compare equal charges'),
           ]) +
           recordLinks('a-third-at-the-receiver'),
       ),
@@ -533,6 +593,25 @@ function experiments(root, family, data) {
     ],
     Bosons: [
       detail(
+        'delayed-field',
+        'Can a distant source be silent at the first comparison?',
+        'The second field comparison predicts a delayed signal in 77 cases and cancellation in 24 more.',
+        note(
+          'The receiver and every edge on both adjoining faces start quiet. Ten complete enrolled faces fix the second comparison. On matched copies the first response is zero. At the second comparison, 77 pairs read opposite changes of magnitude e/81. Another 24 show cancellation despite a nonzero source. All 90 strict zero controls remain silent.',
+        ) +
+          note(
+            'Reversing the input reverses the signal. A gradient or parked field gives zero. A single signed circulation per face reproduces every result. This longer run establishes neither two polarizations nor quantization and earns no extra point.',
+          ) +
+          band([
+            pairLink(delayed.signal.source, 'Read the source'),
+            pairLink(delayed.signal.receiver, 'Delayed receiver'),
+            pairLink(delayed.cancel.source, 'Source with cancellation'),
+            pairLink(delayed.cancel.receiver, 'Silent receiver'),
+          ]) +
+          studyLinks('a-delayed-field-reading', 'delayed'),
+      ),
+
+      detail(
         'remote-field',
         'Can another pair detect the measured circulation?',
         'One field step predicts opposite electric readings at two separate receivers.',
@@ -555,6 +634,7 @@ function experiments(root, family, data) {
             pairLink(high.field.first.signal.faces[0][0], 'Opposite sign'),
             pairLink(low.field.first.strict_zero.faces[0][0], 'Zero control'),
           ]) +
+          band([link('#v4-delayed-field', 'Check the second comparison')]) +
           recordLinks('a-remote-electric-reading'),
       ),
       detail(

@@ -67,7 +67,8 @@ def run(browser, base, width):
     assert len(data["omission"]) == len(data["designs"]) == 4
     assert sum(t["reference"] is not None for t in data["trials"]) == 11
     assert "3/5" in root.locator("#v4-electron").inner_text()
-    for particle in ("photon", "anti-down", "electron-neutrino"):
+    assert "3/5" in root.locator("#v4-anti-down").inner_text()
+    for particle in ("photon", "electron-neutrino"):
         assert "2/5" in root.locator("#v4-" + particle).inner_text()
     for name, n in [("Leptons", 12), ("Quarks", 12), ("Bosons", 6), ("All", 30)]:
         root.get_by_role("button", name=name, exact=True).click()
@@ -95,6 +96,14 @@ def run(browser, base, width):
         if family == "leptons":
             assert "87.10%" in root.inner_text()
             assert "1358976341" in root.inner_text()
+    for family, test, result in [
+        ("leptons", "equal-charge", "71.61"),
+        ("quarks", "fractional-probe", "1,182"),
+        ("quarks", "reference-bank", "13.65"),
+        ("bosons", "delayed-field", "e/81"),
+    ]:
+        visit("particles-" + family, "#v4-" + test)
+        assert result in root.locator("#v4-" + test + "[open]").inner_text()
     visit("particles-leptons", "#v4-probe")
     assert root.locator("#v4-probe a[href*='offset=']").count() == 2
     visit("particles-bosons", "#v4-remote-field")

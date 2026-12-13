@@ -47,6 +47,80 @@ for (const t of result.trials.filter((t) => t.reference)) {
   assert.notEqual(t.reference.source_sha256, t.preparation);
   assert.notDeepEqual(t.reference.rows, t.rows);
 }
+const en = result.encounter;
+assert.equal(en.first_stop, null);
+assert.equal(en.cases.length, 1278);
+assert.equal(en.profiles.length, 90);
+for (const [q, c] of Object.entries(en.coverage)) {
+  const cases = en.cases.filter((row) => String(row[0]) === q);
+  for (const order of ['AB', 'BX', 'missing'])
+    assert.equal(cases.filter((row) => (row[8] ?? 'missing') === order).length, c[order]);
+  for (const [, a, s, b, r, p, x, u, order] of cases) {
+    assert.ok(s >= 0 && s < 3);
+    if (order) {
+      assert.equal(new Set([a, b, x]).size, 3);
+      assert.ok(p >= 0 && p < 3 && r !== u);
+      assert.equal(order, r < u ? 'AB' : 'BX');
+    } else assert.ok(x === null && u === null && p === null);
+  }
+}
+assert.deepEqual(en.coverage['1'], { AB: 1122, BX: 60, missing: 57 });
+assert.equal(en.booked_positive.length, 3);
+for (const p of en.booked_positive) {
+  assert.deepEqual(p.booked, { AB: [-1, 1], strict_BX: 0 });
+  for (const arm of ['ordinary', 'withheld', 'returned']) assert.deepEqual(p[arm], { AB: [0, 0], strict_BX: 1 });
+}
+for (const r of en.profiles) {
+  if (!r.q) assert.deepEqual(r.identical, r.distinguishable);
+  for (const arm of ['identical', 'distinguishable', 'marked']) {
+    assert.equal(r[arm].length, 9);
+    assert.ok(r[arm].every((p) => p >= 0 && p <= 1));
+    assert.equal(r[arm][0], 1);
+  }
+}
+for (const r of en.followup) {
+  const profiles = en.profiles.filter((p) => p.center === r.center && p.q === r.q);
+  for (const [name, key] of [
+    ['identical', 'identical'],
+    ['distinct', 'distinguishable'],
+    ['marked', 'marked'],
+  ]) {
+    const values = profiles.map((p) => p[key][3]);
+    assert.deepEqual(r[name], [Math.min(...values), Math.max(...values)]);
+  }
+  if (r.q === 1)
+    for (const k of [1, 2, 3, 4]) {
+      const values = profiles.map((p) => (p.identical[3] + (k - 1) * p.distinguishable[3]) / k);
+      const span = r.reference_bank[k];
+      assert.ok(
+        Math.abs(span[0] - Math.min(...values)) < 1e-11 && Math.abs(span[1] - Math.max(...values)) < 1e-11,
+      );
+    }
+}
+const choice = en.followup.find((r) => r.q === 1 && r.center === -18).reference_bank;
+assert.ok(choice[3][0] - choice[2][1] > 0.02 && choice[4][0] - choice[3][1] < 0.02);
+const fieldRows = result.delayed.windows.flatMap((w) => w.comparisons);
+assert.equal(fieldRows.length, 191);
+for (const [key, count] of [
+  ['signal', 77],
+  ['cancel', 24],
+  ['strict_zero', 90],
+]) {
+  const cases = fieldRows.filter((r) => r[7] === key);
+  assert.equal(cases.length, count);
+  for (const r of cases) {
+    assert.equal(r[5] === 0, key === 'strict_zero');
+    assert.equal(r[6] === '0', key !== 'signal');
+    if (key === 'signal') assert.ok(['1/27', '-1/27'].includes(r[6]));
+  }
+  for (const w of result.delayed.windows) {
+    const sample = w.first[key];
+    assert.equal(sample.faces.length, 10);
+    const z = sample.neighbour_curls;
+    const sign = (z.slice(6).reduce((a, b) => a + b) - z.slice(0, 6).reduce((a, b) => a + b)) / 3;
+    assert.equal(sample.second_in_thirds[0], sign ? sign + '/27' : '0');
+  }
+}
 const contrast = result.contrast;
 assert.equal(contrast.neutral.first_common, null);
 const lower = (key, n) => contrast.neutral.panels[key][n];
@@ -105,7 +179,7 @@ for (const { standings, omitted } of [result, ...result.omission]) {
       ) +
       Number(['charged-leptons', 'anti-down-type'].includes(row.id) && omitted !== 'Booked charge transfer') +
       Number(row.id === 'photon' && omitted !== 'Field step') +
-      Number(['charged-leptons', 'neutrinos'].includes(row.id) && omitted !== 'Occupancy probe');
+      Number(['charged-leptons', 'neutrinos', 'anti-down-type'].includes(row.id) && omitted !== 'Occupancy probe');
     assert.equal(row.score, points);
     const higher = new Set(standings.filter((s) => s.score > points).map((s) => s.score));
     assert.equal(row.rank, 1 + higher.size);

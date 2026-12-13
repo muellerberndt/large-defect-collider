@@ -64,6 +64,8 @@ On 19 neutral and 19 negative preparations the strict probabilities in the four 
 
 ## What earns a point?
 
+These scores describe the first study. [The follow-up](DISCRIMINATION.md) extends the same occupancy test to 1,182 fractional bookings. The current register gives the down-type antiquark group three points with that control and two for archived measurements alone.
+
 Apply the [five questions](../electric_catalogue/RANKING.md) and count each design once per group. The primary and booked records give the archive column. The matched field comparison uses the measured difference. The independently calibrated occupancy design uses the measured launch and an additional detector. Each earns controlled response only. The isolated tree with additional absolute fields is a prediction under extra settings, kept separate. The scores order follow-ups. They have no probability calibration.
 
 | Group | Archive only | All designs | Omit primary | Omit booking | Omit probe | Omit field step |
