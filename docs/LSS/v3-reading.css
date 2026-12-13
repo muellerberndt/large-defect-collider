@@ -1,0 +1,17 @@
+/* Folded reading on the v3 pages: the journal's research notes, the long accounts of the observer records and
+   the introductions of the particle family pages. Each page leads with its data. The text stays one click away. */
+
+/* Journal: a research note shows its date and question. Its body opens on request or from a link. */
+.journal-notes .note-entry{display:block;padding:0}
+.note-entry>details>summary{display:block;list-style:none;cursor:pointer;position:relative;padding:1rem 0 1rem 1.55rem}
+.note-entry>details>summary::-webkit-details-marker{display:none}
+.note-entry>details>summary::before{content:"";position:absolute;left:.2rem;top:1.28rem;border:.36rem solid transparent;border-left:.5rem solid var(--green);border-right:0}
+.note-entry>details[open]>summary::before{transform:rotate(90deg);transform-origin:.18rem 50%}
+.note-entry>details>summary:hover h3{color:var(--bright)}
+.note-entry summary h3{margin:.3rem 0 0;max-width:83ch}
+.note-entry .note-body{padding:0 0 1.3rem 1.55rem}
+.note-entry .note-body>div{min-width:0}
+.journal-notes>h2{margin-top:2.2rem}
+.note-count{margin:.45rem 0 .2rem}
+.note-pages{margin:.8rem 0}.note-pages:last-child{margin-top:1.2rem}
+.note-pages select{font:.78rem var(--mono);color:var(--bright);border:1px solid #476c50;border-radius:3px;background:#0b130e;padding:.32rem .5rem}
