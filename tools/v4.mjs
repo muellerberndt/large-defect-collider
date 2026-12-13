@@ -40,20 +40,14 @@ Commands
                               readings at the recorded counts, or at the counts given.
                               --field -1 starts B in the second gate reference.
   information [ID]            Mutual information between observer readings (bits).
-                              Without ID it lists the comparisons; ID prints one table.
+                              Without ID it lists the comparisons; ID prints one table,
+                              single:ID one single reading.
   pair OFFSET [--slot S]      Reads the two observer records of one seam from the archive
                               (network) and prints their comparison and its group.
 
 The other tools in tools/ and target/release/lss run Reciprocal Seam (v3).
 The web pages of this law are docs/v4/ (open them with ?law=v4 from any page).`;
 
-const take = (name, value = true) => {
-  const i = argv.indexOf(name);
-  if (i < 0) return null;
-  const [, v] = argv.splice(i, value ? 2 : 1);
-  if (value && (v == null || v.startsWith('--'))) stop(`${name} needs a value.`);
-  return value ? v : true;
-};
 const stop = why => { console.error(/ Run node /.test(why) ? why : why + ' Use --help.'); process.exit(2); };
 const integer = (text, what) => {
   if (!/^-?\d+$/.test(text ?? '')) stop(`${what} must be an integer.`);
@@ -61,9 +55,34 @@ const integer = (text, what) => {
 };
 const fmt = n => n == null ? '—' : n.toLocaleString('en-US');
 const pct = (x, n) => (100 * x / n).toFixed(2) + ' %';
-const json = Boolean(take('--json', false));
-if (take('--help', false) || take('-h', false) || !argv.length) { console.log(HELP); process.exit(0); }
-const command = argv.shift();
+
+// Options in any order, as --name VALUE or --name=VALUE; --count may repeat. The rest are
+// the command and its operands, checked before the command runs.
+const VALUED = ['--field', '--count', '--slot'], FLAGS = ['--json', '--help', '-h'];
+const options = {count: []}, operands = [];
+for (let i = 0; i < argv.length; i++) {
+  const [name, inline] = argv[i].startsWith('--') ? argv[i].split(/=(.*)/s) : [argv[i]];
+  if (FLAGS.includes(name) && inline === undefined) options[name.replace(/^-+/, '')] = true;
+  else if (VALUED.includes(name)) {
+    const value = inline ?? argv[++i];
+    if (value == null || value === '' || (inline === undefined && /^--/.test(value))) stop(`${name} needs a value.`);
+    if (name === '--count') options.count.push(value); else if (name.slice(2) in options) stop(`${name} is given twice.`); else options[name.slice(2)] = value;
+  } else if (/^--?[a-z]/i.test(argv[i]) && !/^-\d/.test(argv[i])) stop(`Unknown option ${argv[i]}.`);
+  else operands.push(argv[i]);
+}
+const json = Boolean(options.json);
+if (options.help || options.h || !operands.length) { console.log(HELP); process.exit(0); }
+const command = operands.shift();
+// Each command: the operands it takes (at most, at least) and its options.
+const SHAPE = {census: [0, 0, []], replays: [0, 0, []], replay: [1, 1, ['field', 'count']], information: [1, 0, []], pair: [1, 1, ['slot']]};
+if (!Object.hasOwn(SHAPE, command)) stop(`Unknown command ${command}.`);
+{
+  const [most, least, allowed] = SHAPE[command];
+  if (operands.length > most) stop(`Unexpected ${operands.slice(most).join(' ')}.`);
+  if (operands.length < least) stop(`${command} needs ${command === 'replay' ? 'N (1-39) or a native offset' : command === 'pair' ? 'a native offset' : 'an operand'}.`);
+  for (const name of ['field', 'slot']) if (name in options && !allowed.includes(name)) stop(`--${name} applies to ${name === 'field' ? 'replay' : 'pair'} only.`);
+  if (options.count.length && !allowed.includes('count')) stop('--count applies to replay only.');
+}
 const print = (value, text) => console.log(json ? JSON.stringify(value, null, 2) : text());
 const table = rows => {
   const width = rows[0].map((_, j) => Math.max(...rows.map(r => String(r[j]).length)));
@@ -78,6 +97,7 @@ const commands = {
   async census() {
     const c = await readCensus(), p = c.primary, b = c.booked, f = c.footprints;
     const enrolled = p.strict + p.quiet;
+    const route = key => c.signed_change_from_minus4_to_plus4[key].reduce((x, y) => x + y, 0);
     print(c, () => table([
       ['Reporting observers', fmt(c.reporting), ''],
       ['Enrolled pairs (quiet or strict)', fmt(enrolled), ''],
@@ -87,9 +107,8 @@ const commands = {
       ['Abstentions (no reading)', fmt(p.abstained), ''],
       ['Strict seams with one reporting end', fmt(p.strict_boundary), ''],
       ['Booked idle exchanges', fmt(b.total), ''],
-      ['  between two held singles', fmt(b.held_singles), pct(b.held_singles, b.total)],
-      ['  between original partners', fmt(b.original_partner), pct(b.original_partner, b.total)],
-      ['  formed to a third observer', fmt(b.formed_third), pct(b.formed_third, b.total)],
+      ...['held_to_held', 'held_to_nonsingle', 'formed_to_partner', 'formed_to_third']
+        .map(key => ['  ' + names[key].toLowerCase(), fmt(route(key)), pct(route(key), b.total)]),
       ['  that changed the reading', fmt(b.moving), pct(b.moving, b.total)],
       ['Complete strict footprints', fmt(f.complete_components), `${fmt(f.complete_seams)} seams, 1 to ${f.max_size} per footprint`],
     ]) + `\n\nRest energy: unresolved. ${c.rest_energy.reason}\nmanifest ${c.manifest_sha256} · shot ${c.shot}`);
@@ -107,13 +126,11 @@ const commands = {
   },
 
   async replay() {
-    const which = argv.shift();
-    if (which == null) stop('replay needs N (1-39) or a native offset.');
-    const field = integer(take('--field') ?? '0', '--field');
+    const key = integer(operands[0], 'The replay');
+    const field = integer(options.field ?? '0', '--field');
     if (field !== 0 && field !== -1) stop('--field is 0 or -1.');
-    const counts = [];
-    for (let c; (c = take('--count')) != null;) counts.push(integer(c, '--count'));
-    const h = await loadHistory(), key = integer(which, 'The replay');
+    const counts = options.count.map(c => integer(c, '--count'));
+    const h = await loadHistory();
     const index = key >= 1 && key <= h.examples.length ? key - 1 : h.examples.findIndex(x => x.owners.includes(key));
     if (index < 0) stop(`No prepared release is number ${key} or holds the offset ${key}. Run node tools/v4.mjs replays.`);
     const example = h.examples[index], {id, panel} = selectPanel(h, example, field), at = simulate(h, panel);
@@ -130,13 +147,17 @@ const commands = {
   },
 
   async information() {
-    const d = await local('information.json'), id = argv.shift();
+    const d = await local('information.json'), id = operands[0];
     if (!id) return print(d.comparisons.map(c => ({id: c.id, x: c.x, y: c.y, n: c.n, mutual_bits: c.mutual_bits})), () =>
       table([['ID', 'reading X', 'reading Y', 'observers', 'I(X;Y) bits'],
         ...d.comparisons.map(c => [c.id, c.x, c.y, fmt(c.n), c.mutual_bits.toPrecision(4)])]) +
-      `\n\nThe single readings: ${d.rows.map(r => r.id).join(', ')}.\nPrint one with: node tools/v4.mjs information ID`);
-    const c = d.comparisons.find(c => c.id === id), r = d.rows.find(r => r.id === id);
-    if (!c && !r) stop(`No comparison or reading named ${id}. Run node tools/v4.mjs information.`);
+      `\n\nPrint one with: node tools/v4.mjs information ID\n` +
+      `The single readings: ${d.rows.map(r => r.id).join(', ')}.\nPrint one with: node tools/v4.mjs information single:ID`);
+    // A comparison and a single reading can share a name: the plain name is the comparison.
+    const single = id.startsWith('single:') ? id.slice(7) : null;
+    const c = single ? null : d.comparisons.find(c => c.id === id);
+    const r = c ? null : d.rows.find(r => r.id === (single ?? id));
+    if (!c && !r) stop(`No ${single ? 'single reading' : 'comparison or reading'} named ${single ?? id}. Run node tools/v4.mjs information.`);
     if (r) return print(r, () => `${r.observer} · ${r.reading} · ${fmt(r.n)} observers · ${r.bits.toFixed(4)} of ${r.max_bits.toFixed(4)} bits\n\n` +
       table([['value', 'observers', 'share'], ...r.labels.map((l, i) => [l, fmt(r.counts[i]), pct(r.counts[i], r.n)])]));
     print(c, () => `${c.x} against ${c.y} · ${fmt(c.n)} observers\n` +
@@ -145,9 +166,18 @@ const commands = {
   },
 
   async pair() {
-    const offset = integer(argv.shift(), 'The native offset'), slot = integer(take('--slot') ?? '0', '--slot');
-    const c = await readCensus(), row = await archive.locate(c, offset);
-    const r = await archive.pair(row, slot), x = r.a.contacts[slot];
+    const offset = integer(operands[0], 'The native offset'), slot = integer(options.slot ?? '0', '--slot');
+    if (offset < 0 || offset > 4294967295) stop('The native offset runs from 0 to 4294967295.');
+    if (![0, 1, 2].includes(slot)) stop('--slot is 0, 1 or 2.');
+    let r;
+    try {
+      const c = await readCensus();
+      r = await archive.pair(await archive.locate(c, offset), slot);
+    } catch (e) {
+      stop(`Cannot read offset ${offset}, slot ${slot}: ${e.message}.`);
+    }
+    const x = r.a.contacts[slot];
+    const issuer = r.a.issuer ? r.a : r.b;
     const pick = o => ({row: o.row, offset: o.offset, home: o.home, settled: o.settled, formed: o.formed, charges: o.charges, core: o.core});
     print({...r, a: pick(r.a), b: pick(r.b)}, () => table([
       ['Observers', `${r.a.offset} (slot ${slot}) and ${r.b.offset}`],
@@ -155,13 +185,10 @@ const commands = {
       ['Primary change', x.primary == null ? 'abstained' : `${x.primary > 0 ? '+' : ''}${x.primary}/3 e at ${r.a.offset}`],
       ['Loads', `${r.a.home} and ${r.b.home}, settled ${r.a.settled} and ${r.b.settled}`],
       ['Charge before → after (e/3)', `${r.a.charges.join(' → ')} and ${r.b.charges.join(' → ')}`],
-      ['Booked transfer', r.route ? `${names[r.route]}, ${r.delta > 0 ? '+' : ''}${r.delta}/3 e` : 'none'],
+      ['Booked transfer', r.route ? `${names[r.route]}, ${r.issuerDelta > 0 ? '+' : ''}${r.issuerDelta}/3 e at the issuer ${issuer.offset}` : 'none'],
       ['Rest energy', 'unresolved: ' + r.restEnergyReason],
     ]) + `\n\nmanifest ${r.manifest_sha256} · run ${r.run} · shot ${r.shot}`);
   },
 };
 
-if (!commands[command]) stop(`Unknown command ${command}.`);
-if (argv.length && command !== 'replay' && command !== 'information' && command !== 'pair') stop(`Unexpected ${argv.join(' ')}.`);
 await commands[command]();
-if (argv.length) stop(`Unexpected ${argv.join(' ')}.`);

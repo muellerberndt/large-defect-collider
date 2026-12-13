@@ -342,7 +342,9 @@ fn ensemble_run(out: &mut impl Write, p: &Fixture, c: &Options) -> Result<(), St
 }
 fn execute() -> Result<(), String> {
     let mut args: Vec<String> = env::args().skip(1).collect();
-    let fallback = env::var("LDC_LAW").ok().filter(|name| !name.is_empty());
+    // Help is always available: a shell's LDC_LAW does not apply to it, an explicit --law does.
+    let help = args.iter().any(|a| a == "--help" || a == "-h");
+    let fallback = env::var("LDC_LAW").ok().filter(|name| !name.is_empty() && !help);
     take_law(&mut args, fallback.as_deref())?;
     if matches!(args.first().map(String::as_str), Some("repair" | "exchange" | "withhold")) {
         return electric_cli::run(&args);

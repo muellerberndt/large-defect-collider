@@ -8,3 +8,5 @@
 #reading-body #v4-receipt nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.8rem 0}
 #reading-body #v4-triples details{border-top:1px solid var(--line);padding:.55rem 0}
 #reading-body #v4-triples summary{cursor:pointer}
+/* Digests and other long codes wrap on a phone. */
+#reading-body code,#v4-receipt code{overflow-wrap:anywhere;word-break:break-all}

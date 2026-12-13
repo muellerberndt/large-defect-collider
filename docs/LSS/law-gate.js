@@ -8,15 +8,23 @@
 // hidden until law-context.js shows its notice. On a narrow screen, where the masthead
 // nav scrolls, the gate also brings the current section into view.
 (function () {
+  var params = new URLSearchParams(location.search);
+  var explicit = params.get('law');
+  var name = explicit;
+  var own = document.querySelector('meta[name="ldc-law"]');
+  var links = document.querySelectorAll('link[rel="alternate"][data-law]');
+  var mine = function (law) { return own && (law === own.content || law === own.getAttribute('data-alias')); };
   document.addEventListener('DOMContentLoaded', function () {
     var current = document.querySelector('header.mast nav [aria-current]');
     var nav = current && current.parentNode;
     if (nav && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = current.offsetLeft - nav.offsetLeft - 16;
   });
-  var params = new URLSearchParams(location.search);
-  var name = params.get('law');
-  var own = document.querySelector('meta[name="ldc-law"]');
-  var links = document.querySelectorAll('link[rel="alternate"][data-law]');
+  // The law switch keeps the reading in view: both laws share the catalogue keys and the
+  // particle ids, so the hash goes along. A player keeps its own replay instead.
+  if (own && !own.hasAttribute('data-replays')) document.addEventListener('click', function (event) {
+    var a = event.target.closest && event.target.closest('.law-switch a[data-law]');
+    if (a && location.hash) a.hash = location.hash;
+  }, true);
   // On a player, a replay names its law: ?experiment= and ?setup= open v3 replays, ?home=
   // a v4 replay. The link goes to the player of the law that recorded the replay.
   var names = function (node) { return (node.getAttribute('data-replays') || '').split(' ').filter(Boolean); };
@@ -24,7 +32,16 @@
   if (own && named(own)) name = own.content;
   else for (var j = 0; j < links.length; j++) if (named(links[j])) { name = links[j].getAttribute('data-law'); break; }
   if (!name) return;
-  if (!own || name === own.content || name === own.getAttribute('data-alias')) return;
+  if (!own || mine(name)) {
+    // The replay kept this page against ?law=: drop the parameter, so that the page and its
+    // links read the page's own law.
+    if (explicit && !mine(explicit)) {
+      params.delete('law');
+      var query = params.toString();
+      history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
+    }
+    return;
+  }
   for (var i = 0; i < links.length; i++) {
     var link = links[i];
     if (name !== link.getAttribute('data-law') && name !== link.getAttribute('data-alias')) continue;

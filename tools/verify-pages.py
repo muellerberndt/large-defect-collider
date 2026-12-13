@@ -1353,9 +1353,10 @@ with sync_playwright() as p:
             failures += [f"{name} at {width}: {x}" for x in problems]
             page.close()
     if wanted("v4/switch"):
-        # The law switch keeps the page, and a replay opens under the law that recorded it.
+        # The law switch keeps the page and its hash, and a replay opens under the law that recorded it.
         for start, law, expected in [("catalogue.html", "reciprocal_seam_v4", "v4/catalogue.html"), ("v4/catalogue.html", "reciprocal_seam", "catalogue.html"),
-                                     ("standard-model.html", "reciprocal_seam_v4", "v4/standard-model.html"), ("v4/", "reciprocal_seam", "")]:
+                                     ("standard-model.html", "reciprocal_seam_v4", "v4/standard-model.html"), ("v4/", "reciprocal_seam", ""),
+                                     ("v4/standard-model.html#muon", "reciprocal_seam", "standard-model.html#muon")]:
             page, problems = fresh()
             page.goto(base + start, wait_until="load", timeout=60000)
             # Leaving a page mid-load aborts its fetches; switch once the page has its records.

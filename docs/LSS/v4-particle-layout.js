@@ -121,8 +121,8 @@ function experiments() {
           band([link('./?home=1442341204&amp;field=-1&amp;step=8', 'Replay the paired launch')]) +
           recordLinks('a-silent-partner', 'contrast'),
       ),
-      detail('comparison-gap','Does a stationary frequency identify the electron?',
-        'The first triple resolves a gap, with no absolute electron mass.',
+      detail('comparison-gap','Does a stationary frequency fix a rest energy?',
+        'The first triple resolves a relative gap. Rest energy stays unresolved.',
         note('At home 1442341207 compare vacancy with neutral occupancy. The line at 0.86217157 radians per sweep on the zero-field launch occurs in two disjoint time windows of the same calculation. A common price per upper cancels. The response is shared across possible species.')+
         band([source('openwave/rest_reference/README.md','Relative line and controls ↗'),replay(1442341204)])),
       detail(

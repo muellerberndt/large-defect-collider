@@ -28,8 +28,10 @@ export function takeLaw(argv = process.argv, {runs = [DEFAULT_LAW], fallback = r
     name = value;
     i--;
   }
-  const from = name != null ? '' : process.env.LDC_LAW ? ' (from LDC_LAW)' : '';
-  name ??= process.env.LDC_LAW || fallback;
+  // Help is always available: a shell's LDC_LAW does not apply to it, an explicit --law does.
+  const env = argv.some(a => a === '--help' || a === '-h') ? '' : process.env.LDC_LAW;
+  const from = name != null ? '' : env ? ' (from LDC_LAW)' : '';
+  name ??= env || fallback;
   const law = resolveLaw(name);
   if (!law) refuse(`The collider has no law named ${name}${from}. Run node tools/laws.mjs to list them.`);
   if (!law.kernel) refuse(`${law.label} is ${law.status === 'development' ? 'in development' : law.status}: the collider has no kernel or runs for it yet.`);

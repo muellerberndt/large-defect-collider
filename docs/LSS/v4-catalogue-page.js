@@ -76,7 +76,7 @@ const context = {
       ['receipt', 'Coverage through version 13,952', 'Prepared load'],
     ],
     'Of 15,317,396 enrolled pairs whose opposite home loads both reached observer 0, 3,128,194 compared quiet: at least one load had changed before the neighbours met, so a home report cannot predict a later meeting. When that meeting was the first service at both homes, all 2,193,949 pairs recorded a strict opening. The home double is time zero for observer 0. An absent arrival gives no load reading there. No cosmic date follows.',
-    '<a href="#heard">Which triples did observer 0 hear?</a> · <a href="spheres.html">Complete spheres</a>',
+    '<a href="#heard">Which triples did observer 0 hear?</a> · <a href="spheres.html">Complete spheres</a> · <a href="' + research + 'slice202/census.md">Census of the home loads ↗</a>',
   ],
 };
 
@@ -355,24 +355,29 @@ async function show() {
   delete body.dataset.ready;
   body.innerHTML = '<p role="status">Checking the measurement tables…</p>';
   try {
-    const draw = {
-      primary: async () => information(key, await get('information'), args),
-      load: async () => information(key, await get('information'), args),
-      booked: async () => information(key, await get('information'), args),
-      arrival: async () => information(key, await get('information'), args),
-      routes: async () => routes(await get('census')),
-      formations: async () => formations(await get('census'), await get('directory'), args),
-      lookup: () => lookupView(args),
-      releases: async () => releases(await get('census'), await get('eligible'), await get('lines'), await get('history')),
-      witness: async () => readings('witness', await get('history'), await get('eligible'), args),
-      memory: async () => readings('memory', await get('history'), await get('eligible'), args),
-      modes: async () => modes(await get('lines'), await get('history'), await get('eligible')),
-      rest: async () => rest(await get('census'), await get('lines')),
-      species: async () => species(),
-      heard: async () => heard(await get('arrivals')),
-    }[key];
+    // Each view names the records it needs. They load first; a view renders only while its
+    // hash is still the current one, so a slow file cannot overwrite a later choice.
+    const info = ['information'];
+    const views = {
+      primary: [info, (d) => information(key, d, args)],
+      load: [info, (d) => information(key, d, args)],
+      booked: [info, (d) => information(key, d, args)],
+      arrival: [info, (d) => information(key, d, args)],
+      routes: [['census'], routes],
+      formations: [['census', 'directory'], (c, d) => formations(c, d, args)],
+      lookup: [[], () => lookupView(args)],
+      releases: [['census', 'eligible', 'lines', 'history'], releases],
+      witness: [['history', 'eligible'], (h, e) => readings('witness', h, e, args)],
+      memory: [['history', 'eligible'], (h, e) => readings('memory', h, e, args)],
+      modes: [['lines', 'history', 'eligible'], modes],
+      rest: [['census', 'lines'], rest],
+      species: [[], species],
+      heard: [['arrivals'], heard],
+    };
+    const [needs, render] = views[key];
+    const loaded = await Promise.all(needs.map((name) => get(name)));
     if (ticket !== serial) return;
-    await draw();
+    await render(...loaded);
     if (ticket === serial) body.dataset.ready = key;
   } catch (e) {
     if (ticket === serial) body.innerHTML = '<p role="alert">Could not verify this measurement table against its receipt. Reload to retry or <a href="#lookup">read a pair from the archive</a>.</p>';

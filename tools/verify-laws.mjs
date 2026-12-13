@@ -96,17 +96,18 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
     const attrs=html=>Object.fromEntries([...html.matchAll(/([a-z-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
     const metas=[...head.matchAll(/<meta name="ldc-law"[^>]*>/g)].map(m=>attrs(m[0]));
     const links=[...head.matchAll(/<link rel="alternate"[^>]*>/g)].map(m=>attrs(m[0]));
-    const el=a=>({...a,getAttribute:k=>a[k]??null,get content(){return a.content;},get href(){return new URL(a.href,href).href;}});
-    let replaced=null,pending=false,hidden=false;
-    const location={href,search:new URL(href).search,hash:new URL(href).hash,replace:url=>{replaced=url;}};
+    const el=a=>({...a,getAttribute:k=>a[k]??null,hasAttribute:k=>k in a,get content(){return a.content;},get href(){return new URL(a.href,href).href;}});
+    let replaced=null,pending=false,hidden=false,rewritten=null;
+    const location={href,pathname:new URL(href).pathname,search:new URL(href).search,hash:new URL(href).hash,replace:url=>{replaced=url;}};
+    const history={state:null,replaceState:(state,title,url)=>{rewritten=url;}};
     const document={
       addEventListener(){},
       querySelector:sel=>sel.startsWith('meta')&&metas[0]?el(metas[0]):null,
       querySelectorAll:()=>links.map(el),
       documentElement:{style:{set visibility(v){hidden=v==='hidden';}},setAttribute:k=>{if(k==='data-law-pending')pending=true;},removeAttribute(){}},
     };
-    runInNewContext(source,{location,document,URL,URLSearchParams,setTimeout:()=>{}});
-    return {replaced,pending,hidden};
+    runInNewContext(source,{location,history,document,URL,URLSearchParams,setTimeout:()=>{}});
+    return rewritten===null?{replaced,pending,hidden}:{replaced,pending,hidden,rewritten};
   };
   const page=name=>readFileSync(new URL(name,docs),'utf8');
   const site='https://ldc.floatingpragma.ai/';
@@ -130,7 +131,11 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
   // The replay decides over ?law=, in one step.
   r=gate(site+'?law=v3&home=1',page('index.html'));
   assert.equal(r.replaced,site+'v4/?home=1');
-  assert.equal(gate(site+'v4/?home=1&law=v3',page('v4/index.html')).replaced,null);
+  // A replay of the page's own law under another ?law= stays and drops the parameter.
+  r=gate(site+'v4/?home=1&law=v3#x',page('v4/index.html'));
+  assert.equal(r.replaced,null);assert.equal(r.rewritten,'/v4/?home=1#x');
+  r=gate(site+'?law=v4&experiment=row-4',page('index.html'));
+  assert.equal(r.replaced,null);assert.equal(r.rewritten,'/?experiment=row-4');
   // Its own replay and a page that is no player keep the page.
   for(const [href,name] of [[site+'v4/?home=1&experiment=row-04','v4/index.html'],[site+'?experiment=row-04&home=1','index.html'],
     [site+'catalogue.html?home=1','catalogue.html'],[site+'v4/catalogue.html?experiment=row-04','v4/catalogue.html']])
@@ -180,6 +185,10 @@ for(const law of LAWS.filter(law=>law.kernel&&law.id!==DEFAULT_LAW)){
   for(const r of [tool('tools/v4.mjs','replays','--json'),tool('tools/v4.mjs','--law','v4','replays','--json'),withLaw('v4','tools/v4.mjs','replays','--json')]){
     assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).length,39);
   }
+  // Help answers under any LDC_LAW; an explicit --law still decides.
+  for(const r of [withLaw('v3','tools/v4.mjs','--help'),withLaw('v4','tools/settle.mjs','--help'),withLaw('v4','tools/observe.mjs','--help')])
+    assert.equal(r.status,0,r.stderr);
+  assert.equal(tool('tools/observe.mjs','--law','v4','--help').status,2);
   for(const r of [tool('tools/v4.mjs','--law','v3','census'),withLaw('v3','tools/v4.mjs','census')]){
     assert.equal(r.status,2,'tools/v4.mjs ran v3');assert.ok(r.stderr.includes('use '+reference.command));
   }
@@ -217,6 +226,8 @@ if(existsSync(lss)){
     assert.notEqual(r.status,0,'the native runner ran '+law.id);
     assert.match(r.stderr,/no kernel of the law/);
     if(law.command)assert.ok(r.stderr.includes('use '+law.command),'the native runner did not name the command of '+law.id);
+    const help=spawnSync(fileURLToPath(lss),['--help'],{encoding:'utf8',env:{...process.env,LDC_LAW:law.id}});
+    assert.equal(help.status,0,'the native runner refused --help under LDC_LAW='+law.id);
   }
 }
 console.log(`laws: ${LAWS.length} registered, default ${DEFAULT_LAW}; ${pages.length} pages; ${experiments.length+setups.length} replays${existsSync(lss)?'; native runner checked':''}`);

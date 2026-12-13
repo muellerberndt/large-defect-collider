@@ -59,3 +59,5 @@
   .excitation-catalogue .summary-strip div:nth-child(n+3){border-top:1px solid var(--line)}
   .excitation-catalogue table.ledger th,.excitation-catalogue table.ledger td{padding:.45rem .6rem}
 }
+/* Wide tables scroll inside the page on a phone. */
+.law-frame .table-scroll{max-width:100%;overflow-x:auto}
