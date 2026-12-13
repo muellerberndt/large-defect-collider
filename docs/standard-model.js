@@ -4,7 +4,7 @@ import {mountDiscoverySelector} from './LSS/discovery-select.js';
 import {discoveryRun,cutRoot} from './LSS/discovery-source.js';
 import {excitationSurvey,footprintView,ownerView,pageLink,webPage} from './LSS/excitation-catalogue.js';
 
-mountHeader('Particles');
+mountHeader();
 mountDiscoverySelector();
 const search=document.getElementById('candidate-search');
 const filters=[...document.querySelectorAll('#family-filter button')];

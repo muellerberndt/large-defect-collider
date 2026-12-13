@@ -2,7 +2,7 @@ import {repeat} from './observer-shots.js';
 import {mountHeader,element as el} from './player-shell.js';
 import {reader} from './observer-record-reader.js';
 import {readBytes,sha256Hex} from './archive-read.js';
-mountHeader('Excitations');
+mountHeader();
 const id=s=>document.getElementById(s);
 const fmt=n=>n.toLocaleString('en-US'), signed=n=>n>0?'+'+n:String(n).replace('-','−');
 const list=(target,entries)=>{

@@ -10,7 +10,7 @@ import {createMeasurementReplay} from './player-measurement-replay.js';
 import {createCausalView} from './causal-view.js';
 import {archiveRoot} from './electric-archive.js';
 
-mountHeader('Player');
+mountHeader();
 const by=id=>document.getElementById(id);
 // The finder offers the entries recorded under the selected law.
 const choices=[...experiments,...setups].filter(e=>entryLaw(e)===currentLaw?.id);

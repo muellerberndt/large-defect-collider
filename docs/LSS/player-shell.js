@@ -22,23 +22,10 @@ export function element(tag, text, className) {
   if (className) node.className = className;
   return node;
 }
-export function mountHeader(current) {
-  const nav = document.querySelector('.mast nav');
-  for (const [label, path, help] of [
-    ['Player','./','Watch the native screen and the central observer’s readings on the same replay.'],
-    ['Excitations','catalogue.html','Start with a measured signal and inspect compatible preparations, free responses or repair footprints.'],
-    ['Particles','standard-model.html','Compare current candidates for the Standard Model particles and inspect the evidence for each.'],
-    ['Instruments','instruments.html','Run the work meter, inspect observer records or apply a local seam comparison.'],
-    ['Journal','journal.html','Read what each experiment measured, which preparation was used, and where its records are stored.'],
-    ['Evidence','evidence.html','Open executable evidence, export instructions, immutable sources and independent finite checks.'],
-  ]) {
-    const a = element('a', label);
-    a.href = localLink(path);
-    a.dataset.help=help;
-    if (label === current) a.setAttribute('aria-current','page');
-    nav.append(a);
-  }
-  document.querySelector('.brand').href = localLink('./');
+// The masthead is written into the page from the law register by tools/site-pages.mjs. Its
+// links keep the data folder, the law and the run of this visit.
+export function mountHeader() {
+  for (const a of document.querySelectorAll('.mast .brand, .mast nav a')) a.href = localLink(a.getAttribute('href'));
   mountHelp();
 }
 export function level(board) {

@@ -128,13 +128,9 @@ const intervals=JSON.parse(checks('order_intervals_checks.json'));
 assert.equal(digest(gunzipSync(checks('order_intervals_matched.json.gz'))),intervals.matched_endpoint_comparison.matched_output_sha256);
 const camera=JSON.parse(checks('charge_camera_checks.json'));
 assert.deepEqual(camera.records.level2_gateways,{abstained:69,quiet_zero:391,strict_unit:12,strict_zero:8});
-const navigation=read('docs/LSS/player-shell.js').toString();
-const added="    ['Evidence','evidence.html','Open executable evidence, export instructions, immutable sources and independent finite checks.'],\n";
-assert.ok(navigation.includes(added));
-assert.equal(navigation.split(added).length,2,'Evidence navigation appears exactly once.');
-if(process.argv.includes('--baseline')){
-  const original=Buffer.from(navigation.replace(added,''));
-  const originalBlob=createHash('sha1').update(Buffer.from('blob '+original.length+'\0')).update(original).digest('hex');
-  assert.equal(originalBlob,'0298efe59c4a958988d9712951d7bfb66ea84ba0','Baseline audit: navigation has only the intended addition.');
-}
+// The masthead of every page names the evidence catalogue once, from the law register.
+const {SECTIONS}=await import('../docs/LSS/laws.js');
+assert.equal(SECTIONS.filter(section=>section.page==='evidence.html').length,1,'Evidence navigation appears exactly once.');
+assert.equal(SECTIONS.find(section=>section.page==='evidence.html').label,'Evidence');
+assert.ok(page.includes('<header class="mast" data-site="masthead">'),'the evidence page has the site masthead');
 console.log('Verified 22 evidence entries, '+Object.keys(manifest.local_downloads).length+' SHA-bound downloads, gauge and pointer agreement with exact Python, all 477,753 causal pairs, retained protocol/bulk source identities and the E17–E22 receipt, record and comparison digests.');

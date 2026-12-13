@@ -50,7 +50,7 @@ export function mountHelp(){
   bubble=document.createElement('div');
   bubble.id='ldc-tooltip';bubble.setAttribute('role','tooltip');bubble.hidden=true;
   document.body.append(bubble);
-  for(const host of document.querySelectorAll('.mast nav, dialog .detail-head')){
+  for(const host of document.querySelectorAll('.mast .mast-tools, dialog .detail-head')){
     const b=document.createElement('button');
     b.type='button';b.className='help-toggle';b.textContent='?';
     b.dataset.help='Read the display. Hover or focus a label for its meaning. On a touchscreen, turn on ? and tap a mark or control. Tap ? again to resume normal controls.';

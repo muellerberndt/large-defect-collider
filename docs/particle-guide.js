@@ -1,5 +1,5 @@
 import { mountHeader } from './LSS/player-shell.js';
-mountHeader('Particles');
+mountHeader();
 const chapters = document.querySelector('#chapters');
 const small = matchMedia('(max-width: 830px)');
 const guides = Array.from(document.querySelectorAll('.group-guide'));

@@ -4,7 +4,7 @@ import {loadCamera} from './player-camera.js';
 import {loadKernel} from './electric-kernel.js';
 import {archiveRoot,release} from './electric-archive.js';
 
-mountHeader('Journal');
+mountHeader();
 const by=id=>document.getElementById(id), filter=by('filter');
 by('receipts').href=new URL('catalogue.json',archiveRoot);
 const notes=by('research-notes');

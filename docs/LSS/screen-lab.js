@@ -693,7 +693,8 @@ window.addEventListener('hashchange',showTab);
 el('show-faces').addEventListener('change',()=>{showJournal();draw();});
 new ResizeObserver(()=>{draw();loadWiring();}).observe(canvas);
 if(query.has('dataBase')) {
-  document.querySelector('.atlas-masthead nav a[href*="particle-catalogue"]').href=href('reciprocal-seam-particle-catalogue.html',{});
+  const catalogueLink=document.querySelector('a[href*="particle-catalogue"]');
+  if(catalogueLink)catalogueLink.href=href('reciprocal-seam-particle-catalogue.html',{});
   el('propagation-link').href=href('propagation.html',{});
   el('ensemble-link').href=href('ensembles.html',{});
   el('slice-link').href=href('slices.html',{});

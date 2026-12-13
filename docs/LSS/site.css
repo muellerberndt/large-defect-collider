@@ -1,0 +1,97 @@
+/* The masthead, the law switch and the law banner of every page, and the frame of the pages
+   in a law's own folder. Self-contained: the player, atlas and evidence themes load it after
+   their own sheets, and its selectors outrank their bare header and nav rules. */
+
+header.mast{
+  --mast-bg:#080d0a;--mast-line:#263b2c;--mast-soft:#96ab9b;--mast-ink:#dee9e0;--mast-accent:#78f799;
+  --mast-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  position:relative;z-index:5;box-sizing:border-box;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;
+  gap:0 clamp(.9rem,1.8vw,1.6rem);width:auto;min-height:63px;margin:0;padding:0 clamp(1rem,3.2vw,3.8rem);
+  border:0;border-bottom:1px solid var(--mast-line);background:var(--mast-bg);box-shadow:none;
+  color:var(--mast-ink);font:400 .83rem/1.4 var(--mast-mono);letter-spacing:0;text-transform:none;text-shadow:none
+}
+html[data-law=reciprocal_seam_v4] header.mast{--mast-accent:#f2c66d}
+header.mast *,header.mast *::before,header.mast *::after{box-sizing:border-box}
+header.mast a{text-decoration:none;text-shadow:none}
+
+header.mast .brand{display:flex;flex:none;align-items:center;gap:.7rem;color:var(--mast-ink);font:600 .86rem var(--mast-mono);letter-spacing:.01em}
+header.mast .brand svg{width:1.55rem;color:#78f799}
+header.mast .brand:hover{color:#fff}
+
+/* The law switch: one segment per law. The current law is filled, v3 green, v4 amber. */
+header.mast .law-switch{display:inline-flex;flex:none;align-items:stretch;margin:0;border:1px solid var(--mast-line);border-radius:5px;overflow:hidden;font:.74rem/1 var(--mast-mono)}
+header.mast .law-switch-name{display:flex;align-items:center;padding:0 .65rem;border-right:1px solid var(--mast-line);color:var(--mast-soft);white-space:nowrap}
+header.mast .law-switch a{display:flex;align-items:center;gap:.4rem;padding:.45rem .7rem;border:0;background:none;color:var(--mast-soft);font:inherit;white-space:nowrap}
+header.mast .law-switch a+a{border-left:1px solid var(--mast-line)}
+header.mast .law-switch a:hover{background:#101b14;color:var(--mast-ink)}
+header.mast .law-switch a[aria-current]{background:#78f799;color:#062012;font-weight:600}
+header.mast .law-switch a[data-law=reciprocal_seam_v4][aria-current]{background:#f2c66d;color:#271b04}
+header.mast .law-switch-status{padding:.12rem .3rem;border:1px solid currentColor;border-radius:3px;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+
+header.mast nav{display:flex;flex:0 1 auto;flex-wrap:nowrap;align-self:stretch;align-items:stretch;gap:clamp(1rem,2.2vw,2.6rem);
+  margin:0 0 0 auto;padding:0;border:0;background:none;font:inherit}
+header.mast nav a{position:relative;display:grid;align-items:center;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  color:var(--mast-soft);font:.83rem var(--mast-mono);letter-spacing:0;white-space:nowrap}
+header.mast nav a:hover{border:0;background:none;box-shadow:none;color:var(--mast-ink)}
+header.mast nav a[aria-current]{border:0;background:none;box-shadow:none;color:var(--mast-accent)}
+header.mast nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--mast-accent)}
+header.mast .mast-tools{display:flex;flex:none;align-items:center;gap:.6rem}
+header.mast .mast-tools:empty{display:none}
+
+/* Below the full width the switch drops the law name; below a tablet the nav takes a second row. */
+@media (max-width:1180px){header.mast .law-switch-name{display:none}}
+@media (max-width:980px){
+  header.mast{flex-wrap:wrap;min-height:0;padding-top:.55rem;row-gap:.35rem}
+  header.mast .mast-tools{margin-left:auto}
+  header.mast .law-switch{margin-left:auto}
+  header.mast .law-switch~.mast-tools{margin-left:0}
+  header.mast nav{order:3;flex:1 0 100%;min-height:42px;margin:0;padding-right:2.2rem;gap:1.5rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent)}
+  header.mast nav::-webkit-scrollbar{display:none}
+}
+@media (max-width:420px){
+  header.mast{column-gap:.6rem}
+  header.mast .brand{gap:.4rem;font-size:.76rem}
+  header.mast .brand svg{width:1.1rem}
+  header.mast nav{gap:1.1rem}
+  header.mast nav a{font-size:.76rem}
+  header.mast .law-switch a{padding:.4rem .55rem}
+}
+
+/* An unknown law keeps the page hidden until law-context.js shows its notice. */
+html[data-law-pending] body>:not(header.mast){visibility:hidden}
+
+/* The banner of a law in development. */
+.law-bar{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.4rem;margin:0;padding:.62rem clamp(1rem,3.2vw,3.8rem);
+  border-bottom:1px solid #4d3f1d;background:linear-gradient(90deg,#1c1508,#0c0d09 72%);color:#e6dfcb;font:.86rem/1.45 Inter,"Helvetica Neue",Arial,sans-serif}
+.law-bar p{margin:0}
+.law-bar-name{display:flex;align-items:center;gap:.6rem;color:#f2c66d;font:600 .74rem "IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.law-bar-name span{padding:.12rem .38rem;border:1px solid #8a6f33;border-radius:3px;color:#d9b467;font-weight:500;font-size:.64rem}
+.law-bar-text{flex:1 1 32ch;color:#cbc2a9}
+.law-bar a{margin-left:auto;color:#f2c66d;font:.78rem "IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;text-underline-offset:.22em;white-space:nowrap}
+.law-bar a::after{content:" →"}
+@media (max-width:640px){.law-bar{padding:.55rem 1rem}.law-bar a{margin-left:0}}
+
+/* The frame of a page in a law's folder. A view that wants its own look scopes its CSS
+   under its own class; these rules only style plain content in the site theme. */
+.law-main{--law-accent:#f2c66d;padding-top:2.4rem;padding-bottom:4rem}
+.law-main.player{padding-top:0}
+.law-main>h1:first-child{margin:0 0 1.1rem;max-width:30ch}
+.law-main>p,.law-main>details,.law-main>label,.law-main>div>p{max-width:78ch}
+.law-main>p{margin:.7rem 0;color:#c4d2c8;line-height:1.6}
+.law-main>h2{margin:2.4rem 0 .8rem;padding-top:1.4rem;border-top:1px solid var(--line);font:500 .86rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--law-accent)}
+.law-main a{color:var(--law-accent);text-underline-offset:.22em}
+.law-main a:hover{color:#ffe2a8}
+.law-main>nav{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
+.law-main>nav a{padding:.45rem .8rem;border:1px solid #4d3f1d;border-radius:4px;background:#14110a;font:.8rem "IBM Plex Mono",ui-monospace,monospace;text-decoration:none}
+.law-main>nav a:hover{border-color:#8a6f33;background:#1c170c}
+.law-main details{border-top:1px solid var(--line);padding:.8rem 0}
+.law-main details:last-of-type{border-bottom:1px solid var(--line)}
+.law-main details+details{border-top:1px solid var(--line)}
+.law-main summary{cursor:pointer;color:#e6e0cf;font-weight:550;line-height:1.45}
+.law-main summary:hover{color:#fff}
+.law-main details>p{margin:.5rem 0;color:#b9c7bc;font-size:.95rem}
+.law-main label{display:inline-flex;align-items:center;gap:.6rem;margin:.6rem 0;color:var(--soft);font:.8rem "IBM Plex Mono",ui-monospace,monospace}
+.law-main select{font:.8rem "IBM Plex Mono",ui-monospace,monospace;color:#f4e6c4;background:#14110a;border:1px solid #8a6f33;border-radius:3px;padding:.35rem .5rem;max-width:100%}
+.law-main strong{color:#ffd88f}
+.law-loading{color:var(--soft);font:.85rem "IBM Plex Mono",ui-monospace,monospace}

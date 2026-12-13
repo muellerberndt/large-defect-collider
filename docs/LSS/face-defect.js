@@ -1,7 +1,7 @@
 import {mountHeader,localLink} from './player-shell.js';
 import {wholeSpherePorts} from './whole-sphere.js';
 
-mountHeader('Excitations');
+mountHeader();
 const by=id=>document.getElementById(id);
 const canvas=by('face-map'),ctx=canvas.getContext('2d');
 const fmt=value=>value==null?'Unread':value>0?'+'+value:String(value);

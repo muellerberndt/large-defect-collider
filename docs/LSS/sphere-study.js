@@ -3,7 +3,7 @@
 import {mountHeader,assetBase} from './player-shell.js';
 import {checkedJSON} from './receipts.js';
 
-mountHeader('');
+mountHeader();
 const by=id=>document.getElementById(id),number=new Intl.NumberFormat('en-US'),tones=['#78f799','#5cdcca','#ffc857','#79caff','#efa4ec','#b7faca'];
 // A line chart with labelled axes. `series` are {name, points:[[x,y]…], dashed}.
 function chart(canvas,{series,x,y,ticksX,ticksY,low}){

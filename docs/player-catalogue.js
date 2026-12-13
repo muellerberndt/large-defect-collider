@@ -9,7 +9,7 @@ import {whenFootprintsShown} from './LSS/catalogue-view.js';
 mountDiscoverySelector();
 import {catalogueCameraParams} from './LSS/catalogue-camera-link.js';
 import {element,level,localLink,mountHeader} from './LSS/player-shell.js';
-mountHeader('Excitations');
+mountHeader();
 function revealAudit(){
   if(location.hash==='#cut-audit'){
     const section=document.getElementById('cut-audit');

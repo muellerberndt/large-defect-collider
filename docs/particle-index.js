@@ -7,7 +7,7 @@ if (location.pathname.startsWith('//')) {
   canonical.pathname = '/' + location.pathname.replace(/^\/+/, '');
   history.replaceState(null, '', canonical);
 }
-mountHeader('Particles');
+mountHeader();
 const find = (selector) => document.querySelector(selector);
 const table = find('#guess-table');
 const rows = Array.from(table.tBodies);

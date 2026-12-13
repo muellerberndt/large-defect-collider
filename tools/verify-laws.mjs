@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {DATASETS,DEFAULT_LAW,LAWS,PAGES,PROGRAMME,entryLaw,hasDataset,lawById,resolveLaw} from '../docs/LSS/laws.js';
+import {DATASETS,DEFAULT_LAW,LAWS,PAGES,PROGRAMME,SITE,counterpart,entryLaw,hasDataset,lawById,lawPages,pageHref,resolveLaw} from '../docs/LSS/laws.js';
 import {experiments,setups} from '../docs/LSS/player-experiments.js';
 import {release} from '../docs/LSS/electric-archive.js';
 import {takeLaw} from './laws.mjs';
@@ -53,6 +53,77 @@ for(const name of pages){
   assert.ok(shell||direct,name+' does not load the law switch');
 }
 for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'the register names a missing page '+name);
+
+// Each law has its own pages, written from the register: the masthead with the sections of
+// the law and the law switch, the head block and, for a law with a folder, the whole page.
+{
+  const {sitePages,expected}=await import('./site-pages.mjs');
+  const listed=sitePages();
+  for(const [law,page,url] of listed){
+    const html=readFileSync(url,'utf8');
+    assert.equal(html,expected(law,page,html),SITE[law.id].folder+page+' is out of date: run node tools/site-pages.mjs');
+    assert.equal((html.match(/<header class="mast" data-site="masthead">/g)||[]).length,1,page+' has no single masthead');
+    assert.ok(html.includes(`<meta name="ldc-law" content="${law.id}"`),page+' does not name its law');
+    for(const other of LAWS.filter(other=>other!==law)){
+      const target=counterpart(page,other);
+      assert.ok(lawPages(other).includes(target),page+' has no counterpart under '+other.id);
+      assert.ok(existsSync(new URL(SITE[other.id].folder+target,docs)),'missing counterpart '+SITE[other.id].folder+target);
+      assert.ok(html.includes(`<link rel="alternate" href="${pageHref(law,other,target)}" data-law="${other.id}"`),page+' does not link its '+other.id+' page');
+    }
+    if(SITE[law.id].folder){
+      // A page of another law loads its shell and nothing of the default law's data.
+      assert.ok(html.includes('src="../LSS/site-law.js"'),page+' does not load the law shell');
+      for(const v3 of ['player.js"','static-catalogue.js','reciprocal-seam-v3/','law-context.js','particle-index.js','standard-model.js'])
+        assert.ok(!html.includes(v3),SITE[law.id].folder+page+' loads '+v3);
+    }
+  }
+  const folders=LAWS.filter(law=>SITE[law.id].folder);
+  for(const law of folders)for(const name of readdirSync(new URL(SITE[law.id].folder,docs)))
+    assert.ok(!name.endsWith('.html')||lawPages(law).includes(name),SITE[law.id].folder+name+' is not in the register');
+  // Every page of a folder has a namesake under the default law, so the switch returns to it.
+  for(const law of folders)for(const page of lawPages(law))assert.equal(counterpart(page,reference),page);
+  assert.equal(resolveLaw('v4'),lawById('reciprocal_seam_v4'));assert.equal(resolveLaw('v3'),reference);
+}
+
+// The law gate sends a link with ?law= to the page of that law before the body is parsed,
+// with every other parameter and the hash.
+{
+  const {runInNewContext}=await import('node:vm');
+  const source=read('docs/LSS/law-gate.js');
+  const gate=(href,head)=>{
+    const attrs=html=>Object.fromEntries([...html.matchAll(/([a-z-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
+    const metas=[...head.matchAll(/<meta name="ldc-law"[^>]*>/g)].map(m=>attrs(m[0]));
+    const links=[...head.matchAll(/<link rel="alternate"[^>]*>/g)].map(m=>attrs(m[0]));
+    const el=a=>({...a,getAttribute:k=>a[k]??null,get content(){return a.content;},get href(){return new URL(a.href,href).href;}});
+    let replaced=null,pending=false,hidden=false;
+    const location={href,search:new URL(href).search,hash:new URL(href).hash,replace:url=>{replaced=url;}};
+    const document={
+      addEventListener(){},
+      querySelector:sel=>sel.startsWith('meta')&&metas[0]?el(metas[0]):null,
+      querySelectorAll:()=>links.map(el),
+      documentElement:{style:{set visibility(v){hidden=v==='hidden';}},setAttribute:k=>{if(k==='data-law-pending')pending=true;},removeAttribute(){}},
+    };
+    runInNewContext(source,{location,document,URL,URLSearchParams,setTimeout:()=>{}});
+    return {replaced,pending,hidden};
+  };
+  const page=name=>readFileSync(new URL(name,docs),'utf8');
+  const site='https://ldc.floatingpragma.ai/';
+  let r=gate(site+'?law=reciprocal_seam_v4&home=1358981654&field=0&step=3#notebook',page('index.html'));
+  assert.equal(r.replaced,site+'v4/?home=1358981654&field=0&step=3#notebook');assert.ok(r.hidden);
+  r=gate(site+'particles-leptons.html?law=v4',page('particles-leptons.html'));
+  assert.equal(r.replaced,site+'v4/particles-leptons.html');
+  r=gate(site+'slices.html?law=reciprocal_seam_v4&dataBase=x&id=7#tab',page('slices.html'));
+  assert.equal(r.replaced,site+'v4/slices.html?dataBase=x&id=7#tab');
+  r=gate(site+'evidence.html?law=reciprocal_seam_v4',page('evidence.html'));
+  assert.equal(r.replaced,site+'v4/evidence.html');
+  r=gate(site+'v4/catalogue.html?law=reciprocal_seam&run=level202-r7904',page('v4/catalogue.html'));
+  assert.equal(r.replaced,site+'catalogue.html?run=level202-r7904');
+  for(const [href,name] of [[site+'catalogue.html',  'catalogue.html'],[site+'catalogue.html?law=reciprocal_seam','catalogue.html'],[site+'catalogue.html?law=v3','catalogue.html'],
+    [site+'v4/catalogue.html?law=reciprocal_seam_v4&home=1','v4/catalogue.html'],[site+'v4/?law=v4','v4/index.html']])
+    assert.deepEqual(gate(href,page(name)),{replaced:null,pending:false,hidden:false},href+' moved');
+  r=gate(site+'catalogue.html?law=nope',page('catalogue.html'));
+  assert.equal(r.replaced,null);assert.ok(r.pending,'an unknown law shows the page before its notice');
+}
 assert.equal(PAGES[''],PAGES['index.html']);
 // The masthead pages load the switch through the shell.
 assert.match(read('docs/LSS/player-shell.js'),/from '\.\/law-context\.js'/);
