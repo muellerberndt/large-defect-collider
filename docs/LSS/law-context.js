@@ -98,6 +98,16 @@ function notice() {
     section.append(node('p', 'It names these laws:'), list);
     return section;
   }
+  if (currentLaw.id === 'reciprocal_seam_v4') {
+    section.append(node('p', 'Reciprocal Seam v4 · In development', {class: 'law-empty-label'}));
+    const records = node('div', 'Loading the published v4 records…', {class: 'v4-reports'});
+    section.append(records, here);
+    import('./v4-reports.js').then(({show}) => show(records, pageData, node, carryLaw))
+      .catch(() => {
+        records.replaceChildren(node('a', 'Open the v4 archive and histories', {href: 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4'}));
+      });
+    return section;
+  }
   section.append(
     node('p', `${currentLaw.label} · ${currentLaw.status === 'development' ? 'in development' : currentLaw.status}`, {class: 'law-empty-label'}),
     node('h1', `${currentLaw.title} has no ${DATASETS[pageData]} yet`),

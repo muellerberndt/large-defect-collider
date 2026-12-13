@@ -162,13 +162,13 @@ hashes with `python3 tools/build-evidence-catalogue.py`.
 
 ### Repair law
 
-Each page and tool reads one repair law at a time. [Reciprocal Seam (v3)](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam) is the default and the law of every published replay, catalogue and particle candidate. [Reciprocal Seam v4](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam_v4) is in development: the collider has no kernel and no runs for it.
+Each page and tool reads one repair law at a time. [Reciprocal Seam (v3)](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam) is the default and the law of the player replays and scored particle candidates. [Reciprocal Seam v4](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam_v4) is in development. The [v4 catalogue](docs/catalogue.html?law=reciprocal_seam_v4), [journal](docs/journal.html?law=reciprocal_seam_v4) and data links use archived reports and separately prepared experiments. The browser engine remains v3 only.
 
 - **Browser.** The masthead of every page has a law switch. It sets `?law=NAME`, and every link to another page of the collider keeps it. Without the parameter a page shows v3, so earlier links open as before. A page whose data the chosen law lacks shows a notice in place of its content and no reading of another law. The player names the law in the replay header and the record panel, and its export adds the law beside any pin the record carries.
 - **Command line.** `node tools/laws.mjs` lists the laws, their RER source, pinned revision, release and data (`--json` for the register). Every Node tool that reads options, as well as `tools/slice.mjs` and `tools/consensus-atlas.mjs`, accepts `--law NAME` and exits with status 2 on a law without a kernel. `./target/release/lss --law reciprocal_seam …` runs the native kernel and refuses any other law.
 - **Register.** [`docs/LSS/laws.js`](docs/LSS/laws.js) names each law, its kernel and release, the data recorded under it and the data each page shows. A player entry names its law in `law`; an entry without one belongs to v3. [`tools/verify-laws.mjs`](tools/verify-laws.mjs) checks the register against the shipped kernel, every page, every replay and the `--law` option of the Node tools and the native runner.
 
-When v4 is final, its runs repeat the v3 programme: complete settlement of the smaller spheres, a large slice of the Level 202 sphere for the excitation catalogue, then the Standard Model candidates. Each product is registered under the law that produced it, and the pages show it under that law only.
+The v4 reports cover settled spheres, the radius 13,952 Level 202 cut and 39 selected triples. Run `node tools/verify-v4-reports.mjs` to check the download digest, observers, controls and group counts. Standard Model assignments remain open. Each product is registered under the law that produced it, and the pages show it under that law only.
 
 ### Address parameters
 
