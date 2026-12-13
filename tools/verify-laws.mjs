@@ -6,11 +6,13 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {DATASETS,DEFAULT_LAW,LAWS,PAGES,PROGRAMME,SITE,counterpart,entryLaw,hasDataset,lawById,lawPages,pageHref,resolveLaw} from '../docs/LSS/laws.js';
+import {DATASETS,DEFAULT_LAW,LAWS,LAW_ALIASES,PAGES,PROGRAMME,SITE,counterpart,entryLaw,hasDataset,lawById,lawPages,pageHref,resolveLaw} from '../docs/LSS/laws.js';
 import {experiments,setups} from '../docs/LSS/player-experiments.js';
 import {release} from '../docs/LSS/electric-archive.js';
 import {takeLaw} from './laws.mjs';
 import {readOptions} from './options.mjs';
+// A shell that exports LDC_LAW would change the defaults these checks read.
+delete process.env.LDC_LAW;
 
 const root=new URL('../',import.meta.url),docs=new URL('docs/',root);
 const read=path=>readFileSync(new URL(path,root),'utf8');
@@ -118,6 +120,21 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
   assert.equal(r.replaced,site+'v4/evidence.html');
   r=gate(site+'v4/catalogue.html?law=reciprocal_seam&run=level202-r7904',page('v4/catalogue.html'));
   assert.equal(r.replaced,site+'catalogue.html?run=level202-r7904');
+  // A replay link reaches the player of the law that recorded it, with no ?law=.
+  r=gate(site+'?home=1358981654&step=3#notebook',page('index.html'));
+  assert.equal(r.replaced,site+'v4/?home=1358981654&step=3#notebook');assert.ok(r.hidden);
+  r=gate(site+'v4/?experiment=row-04',page('v4/index.html'));
+  assert.equal(r.replaced,site+'?experiment=row-04');
+  r=gate(site+'v4/?setup=central-journal&run=level202-r7904',page('v4/index.html'));
+  assert.equal(r.replaced,site+'?setup=central-journal&run=level202-r7904');
+  // The replay decides over ?law=, in one step.
+  r=gate(site+'?law=v3&home=1',page('index.html'));
+  assert.equal(r.replaced,site+'v4/?home=1');
+  assert.equal(gate(site+'v4/?home=1&law=v3',page('v4/index.html')).replaced,null);
+  // Its own replay and a page that is no player keep the page.
+  for(const [href,name] of [[site+'v4/?home=1&experiment=row-04','v4/index.html'],[site+'?experiment=row-04&home=1','index.html'],
+    [site+'catalogue.html?home=1','catalogue.html'],[site+'v4/catalogue.html?experiment=row-04','v4/catalogue.html']])
+    assert.deepEqual(gate(href,page(name)),{replaced:null,pending:false,hidden:false},href+' moved');
   for(const [href,name] of [[site+'catalogue.html',  'catalogue.html'],[site+'catalogue.html?law=reciprocal_seam','catalogue.html'],[site+'catalogue.html?law=v3','catalogue.html'],
     [site+'v4/catalogue.html?law=reciprocal_seam_v4&home=1','v4/catalogue.html'],[site+'v4/?law=v4','v4/index.html']])
     assert.deepEqual(gate(href,page(name)),{replaced:null,pending:false,hidden:false},href+' moved');
@@ -139,8 +156,42 @@ for(const e of [...experiments,...setups])assert.ok(hasDataset(lawById(entryLaw(
   assert.equal(takeLaw([]),reference);
   const options=readOptions({options:{seed:{type:'string'}}},['--seed','-3','--law',DEFAULT_LAW]);
   assert.equal(options.values.seed,'-3');assert.equal(options.law,reference);
+  // The short names choose the same law.
+  for(const [short,id] of Object.entries(LAW_ALIASES)){
+    const law=lawById(id);
+    if(law.kernel)assert.equal(takeLaw(['--law',short],{runs:[id]}),law);
+  }
 }
-const tool=(...args)=>spawnSync(process.execPath,args,{cwd:fileURLToPath(root),encoding:'utf8'});
+// Every law that runs names the command line that runs it.
+for(const law of LAWS.filter(law=>law.kernel))assert.ok(law.command,law.id+' names no command line');
+const tool=(...args)=>spawnSync(process.execPath,args,{cwd:fileURLToPath(root),encoding:'utf8',env:{...process.env,LDC_LAW:''}});
+const withLaw=(name,...args)=>spawnSync(process.execPath,args,{cwd:fileURLToPath(root),encoding:'utf8',env:{...process.env,LDC_LAW:name}});
+// The readers of the default law refuse another law that runs and name its command.
+for(const law of LAWS.filter(law=>law.kernel&&law.id!==DEFAULT_LAW)){
+  for(const reader of ['tools/observe.mjs','tools/slice.mjs','tools/consensus-atlas.mjs']){
+    for(const r of [tool(reader,'--law',law.id),withLaw(law.id,reader)]){
+      assert.equal(r.status,2,reader+' ran '+law.id);
+      assert.ok(r.stderr.includes('use '+law.command),reader+' did not name the command of '+law.id);
+    }
+  }
+}
+// The v4 command line runs v4, by default and by name, and refuses v3 with its command.
+{
+  for(const r of [tool('tools/v4.mjs','replays','--json'),tool('tools/v4.mjs','--law','v4','replays','--json'),withLaw('v4','tools/v4.mjs','replays','--json')]){
+    assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).length,39);
+  }
+  for(const r of [tool('tools/v4.mjs','--law','v3','census'),withLaw('v3','tools/v4.mjs','census')]){
+    assert.equal(r.status,2,'tools/v4.mjs ran v3');assert.ok(r.stderr.includes('use '+reference.command));
+  }
+  const replay=JSON.parse(tool('tools/v4.mjs','replay','1358981654','--count','20','--json').stdout);
+  assert.equal(replay.replay,25);assert.deepEqual(replay.readings.map(r=>r.count),[20]);
+  const census=JSON.parse(tool('tools/v4.mjs','census','--json').stdout);
+  assert.equal(census.reporting,292008385);
+  const info=JSON.parse(tool('tools/v4.mjs','information','--json').stdout);
+  assert.ok(info.some(c=>c.id==='guard_primary'));
+  for(const args of [['bogus'],['replay','99'],['replay','1','--field','2'],['census','extra']])
+    assert.equal(tool('tools/v4.mjs',...args).status,2,'tools/v4.mjs accepted '+args.join(' '));
+}
 for(const law of LAWS.filter(law=>!law.kernel)){
   for(const reader of ['tools/observe.mjs','tools/slice.mjs','tools/consensus-atlas.mjs']){
     const r=tool(reader,'--law',law.id);
@@ -158,13 +209,14 @@ for(const args of [['--law','nope'],['--law'],['--law',DEFAULT_LAW,'--law',DEFAU
 // The native runner takes the default law and refuses any other.
 const lss=new URL('target/release/lss',root);
 if(existsSync(lss)){
-  const run=(...args)=>spawnSync(fileURLToPath(lss),args,{encoding:'utf8'});
-  const plain=run('repair','1','0'),named=run('--law',DEFAULT_LAW,'repair','1','0');
-  assert.equal(named.status,0);assert.equal(named.stdout,plain.stdout);
+  const run=(...args)=>spawnSync(fileURLToPath(lss),args,{encoding:'utf8',env:{...process.env,LDC_LAW:''}});
+  const plain=run('repair','1','0'),named=run('--law',DEFAULT_LAW,'repair','1','0'),short=run('--law','v3','repair','1','0');
+  assert.equal(named.status,0);assert.equal(named.stdout,plain.stdout);assert.equal(short.stdout,plain.stdout);
   for(const law of LAWS.filter(law=>law.id!==DEFAULT_LAW)){
     const r=run('--law',law.id,'repair','1','0');
     assert.notEqual(r.status,0,'the native runner ran '+law.id);
     assert.match(r.stderr,/no kernel of the law/);
+    if(law.command)assert.ok(r.stderr.includes('use '+law.command),'the native runner did not name the command of '+law.id);
   }
 }
 console.log(`laws: ${LAWS.length} registered, default ${DEFAULT_LAW}; ${pages.length} pages; ${experiments.length+setups.length} replays${existsSync(lss)?'; native runner checked':''}`);

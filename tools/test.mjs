@@ -22,6 +22,8 @@ Runs the checks of the collider and prints one line per check.
   --all       Every tier.
 
 A check whose tool is missing is reported as skipped with the reason. The exit status is 1 when a check fails.`;
+// The checks cover every law: a shell's LDC_LAW applies to none of them.
+delete process.env.LDC_LAW;
 const {values:v}=readOptions({options:{help:{type:'boolean'},deep:{type:'boolean'},mutants:{type:'boolean'},online:{type:'boolean'},browser:{type:'boolean'},all:{type:'boolean'}}});
 if(v.help){console.log(usage);process.exit(0);}
 const root=fileURLToPath(new URL('..',import.meta.url)),python=process.env.LDC_PYTHON||'python3';
@@ -78,7 +80,9 @@ for(const [label,script] of [
   ['rulers from records against exact chain weights and the engine’s links','verify-rulers'],
   ['pinned readings with every sine, tangent and logarithm moved in its last place','verify-rounding'],
   ['player register and the journal replay','verify-player-register'],
-  ['repair laws: register, page switch, replay laws and the --law option','verify-laws'],
+  ['repair laws: register, page switch, replay laws, the --law option and the v4 command line','verify-laws'],
+  ['generated v3 and v4 pages match the register and the frames','site-pages'],
+  ['Reciprocal Seam v4: prepared releases against the public release','verify-v4-reports'],
   ['weighing player, station counts and guided controls','verify-weighing-player'],
   ['particle table against its ranking data','verify-particle-table'],
   ['Reading to preparation and free signals','verify-reading-index'],
@@ -109,7 +113,7 @@ for(const [label,script] of [
   ['Source-dependent fronts and two assigned first light rays','verify-source-front'],
   ['Evidence catalogue, current algebra, all-pairs history and selective pointer','verify-evidence-catalogue'],
   ['local links of the pages and the documentation','verify-links'],
-])node(label,'tools/'+script+'.mjs');
+])node(label,'tools/'+script+'.mjs',...(script==='site-pages'?['--check']:[]));
 run('Local-history export hashes, independent union and exact graph margins',python,['tools/verify-causal-evidence.py']);
 run('Portable protocol, representation and conditional bulk evidence bundles',python,
   ['tools/verify-evidence-extensions.py'],
@@ -141,7 +145,7 @@ run('Level 202 nested-cut audit: boundary components, persistence classes and br
   run('native terms against the pinned research law',python,['-B','tools/check-rer.py',research],{skip:native()??(existsSync(research)?null:'no research checkout beside this one')});
 }
 // The documented commands answer.
-for(const tool of ['causal-set','settle','sphere-study','consensus','rulers','work-meter','work-bay','bay-census','sphere-field','slice','observe'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
+for(const tool of ['causal-set','settle','sphere-study','consensus','rulers','work-meter','work-bay','bay-census','sphere-field','slice','observe','laws','v4'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
 node('documented example: causal growth on Level 202','tools/causal-set.mjs','growth','--level','202','--tip','16');
 node('documented example: four observers of the Level 1 sphere agree','tools/causal-set.mjs','check','--level','1','--observers','0,16,3,4','--tip','11');
 node('documented example: settlement census of Level 4','tools/settle.mjs','--level','4');
@@ -169,6 +173,7 @@ if(v.online||v.all){
   node('online: catalogue-to-camera identity on level202-r7904','tools/verify-discovery-view.mjs',archive+'level202-r7904-defect-catalogue/','level202-r7904');
   node('online: observer 0, the OW-01 vacancy receivers and five detector pairs from their archive rows','tools/verify-observer-records.mjs','--online');
   node('online: both ends of the five detector pairs from their archive rows','tools/verify-observer-census.mjs','--online');
+  node('online: both ends of one Reciprocal Seam v4 pair from the archive','tools/v4.mjs','pair','1358954518','--slot','1');
 }
 if(v.browser||v.all)run('browser: every page, every replay and the earlier links',python,['tools/verify-pages.py']);
 

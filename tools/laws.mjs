@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // The repair laws of the collider on the command line. Run directly, it lists them.
 // A reader imports takeLaw: it removes --law NAME from the arguments and returns the
-// registered law, or stops with exit status 2 when the collider cannot run that law.
+// registered law, or stops with exit status 2 when that tool cannot run the law.
 import {fileURLToPath} from 'node:url';
-import {DATASETS,DEFAULT_LAW,LAWS,PROGRAMME,lawById,lawSourceURL} from '../docs/LSS/laws.js';
+import {DATASETS,DEFAULT_LAW,LAWS,LAW_ALIASES,PROGRAMME,lawById,lawSourceURL,resolveLaw} from '../docs/LSS/laws.js';
 
 export {DEFAULT_LAW,LAWS,lawById};
 
@@ -12,8 +12,11 @@ function refuse(message) {
   process.exit(2);
 }
 
-// Accepts --law NAME and --law=NAME once. The default law needs no option.
-export function takeLaw(argv = process.argv) {
+// Accepts --law NAME and --law=NAME once, a registered name or its short form (v3, v4).
+// Without the option the law comes from the environment variable LDC_LAW, else it is
+// `fallback`. `runs` lists the laws the calling tool can run; any other registered law is
+// refused with the command that runs it.
+export function takeLaw(argv = process.argv, {runs = [DEFAULT_LAW], fallback = runs[0], tool = toolName()} = {}) {
   let name = null;
   for (let i = 0; i < argv.length; i++) {
     const match = /^--law(?:=(.*))?$/.exec(argv[i]);
@@ -25,10 +28,21 @@ export function takeLaw(argv = process.argv) {
     name = value;
     i--;
   }
-  const law = lawById(name ?? DEFAULT_LAW);
-  if (!law) refuse(`The collider has no law named ${name}. Run node tools/laws.mjs to list them.`);
+  const from = name != null ? '' : process.env.LDC_LAW ? ' (from LDC_LAW)' : '';
+  name ??= process.env.LDC_LAW || fallback;
+  const law = resolveLaw(name);
+  if (!law) refuse(`The collider has no law named ${name}${from}. Run node tools/laws.mjs to list them.`);
   if (!law.kernel) refuse(`${law.label} is ${law.status === 'development' ? 'in development' : law.status}: the collider has no kernel or runs for it yet.`);
+  if (!runs.includes(law.id)) {
+    const can = runs.map(id => lawById(id).label).join(' and ');
+    refuse(`${tool} runs ${can}, not ${law.label}${from}. For ${law.label} use ${law.command}.`);
+  }
   return law;
+}
+
+function toolName() {
+  const script = process.argv[1] ?? '';
+  return script ? 'node ' + script.split(/[\\/]/).slice(-2).join('/') : 'This tool';
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
@@ -37,9 +51,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(`node tools/laws.mjs [--json]
 
 Lists the repair laws the collider names, with the RER source, the pinned revision,
-the release and the data recorded under each. ${DEFAULT_LAW} is the default.
-Every reader that takes options accepts --law NAME and refuses a law without a kernel.
-The web pages take ?law=NAME.`);
+the release, the data recorded under each and the command line that runs it.
+${DEFAULT_LAW} is the default.
+
+Choosing a law on the command line:
+  --law NAME     on any tool, with NAME a registered name or its short form
+                 (${Object.entries(LAW_ALIASES).map(([k, v]) => k + ' = ' + v).join(', ')})
+  LDC_LAW=NAME   the same for every command of a shell, e.g. export LDC_LAW=v4
+A tool refuses a law it cannot run and names the command that runs it:
+${LAWS.map(law => '  ' + (Object.keys(LAW_ALIASES).find(k => LAW_ALIASES[k] === law.id) ?? law.id) + '  ' + law.command).join('\n')}
+The web pages take ?law=NAME and move to that law's pages.`);
     process.exit(0);
   }
   if (args.some(arg => arg !== '--json')) refuse('node tools/laws.mjs [--json]. Use --help.');
@@ -49,7 +70,8 @@ The web pages take ?law=NAME.`);
     for (const law of LAWS) {
       console.log(`${law.id}${law.id === DEFAULT_LAW ? ' (default)' : ''} · ${law.label} · ${law.status}`);
       console.log(`  RER: ${lawSourceURL(law)}`);
-      console.log(`  Kernel: ${law.kernel ?? 'none'} · Release: ${law.release ?? 'none'}`);
+      console.log(`  Kernel: ${law.kernel ?? 'none'} · Release: ${law.release ?? 'none'}${law.campaign ? ' · Campaign: ' + law.campaign : ''}`);
+      console.log(`  Command line: ${law.command ?? 'none'}`);
       console.log(`  Data: ${law.datasets.length ? law.datasets.join(', ') : 'none'}`);
     }
   }

@@ -1,6 +1,7 @@
 // The repair laws the collider can name. Pages, the player and the command-line
 // tools read the selected law here and show only the data recorded under it.
-// A law with no kernel runs nothing and shows no reading of another law.
+// A law with no kernel runs nothing and shows no reading of another law. command names
+// the command line that runs a law; a tool refuses a law it cannot run and points there.
 
 export const DEFAULT_LAW = 'reciprocal_seam';
 
@@ -44,8 +45,10 @@ export const LAWS = Object.freeze([
       pin: '161baf823dbdb809627b254cf5c2020964460dc2',
     }),
     release: '20261203-electric-seams-v1',
+    campaign: null,
     kernel: 'engine/lss.wasm',
     datasets: Object.freeze(Object.keys(DATASETS)),
+    command: 'the readers in tools/ and target/release/lss',
   }),
   Object.freeze({
     id: 'reciprocal_seam_v4',
@@ -58,11 +61,16 @@ export const LAWS = Object.freeze([
       name: 'reciprocal_seam_v4',
       role: 'experimental',
       source: 'model/candidate_laws/reciprocal_seam_v4/',
-      pin: null,
+      pin: 'e6fc51467d67b4af51a95116e3d1652b271af96c',
     }),
-    release: null,
-    kernel: null,
-    datasets: Object.freeze([]),
+    // The v4 campaign shares the primary settlement of this release; the prepared releases
+    // after it run the v4 exchange.
+    release: '20261203-electric-seams-v1',
+    campaign: '20261213-v4-r13952-01',
+    // The browser kernel of the prepared releases, relative to docs/LSS/.
+    kernel: 'v4-player-kernel.js',
+    datasets: Object.freeze(['replays', 'spheres', 'slice', 'catalogue', 'particles', 'journal', 'evidence']),
+    command: 'node tools/v4.mjs',
   }),
 ]);
 
@@ -98,9 +106,12 @@ export const SITE = Object.freeze({
     sections: Object.freeze(SECTIONS.map(section => section.id)),
     pages: null,
     banner: null,
+    // The parameters that name a replay of this law's player.
+    replays: Object.freeze(['experiment', 'setup']),
   }),
   reciprocal_seam_v4: Object.freeze({
     folder: 'v4/',
+    replays: Object.freeze(['home', 'sourceRow']),
     sections: Object.freeze(SECTIONS.map(section => section.id)),
     pages: Object.freeze({
       'index.html': 'Player',

@@ -38,11 +38,15 @@ struct Options {
     inverse_temperature: Option<f64>,
 }
 
-// The repair laws this binary runs. node tools/laws.mjs lists every law the collider names.
-const LAWS: [&str; 1] = ["reciprocal_seam"];
+// The repair laws this binary runs, with their short names. node tools/laws.mjs lists every
+// law the collider names and the command line that runs each.
+const LAWS: [(&str, &str); 1] = [("reciprocal_seam", "v3")];
+// Laws the collider runs elsewhere, with the command that runs them.
+const ELSEWHERE: [(&str, &str, &str); 1] = [("reciprocal_seam_v4", "v4", "node tools/v4.mjs")];
 
 // Removes --law NAME or --law=NAME from the arguments and refuses a law without a kernel here.
-fn take_law(args: &mut Vec<String>) -> Result<&'static str, String> {
+// Without the option the law comes from `fallback`, the variable LDC_LAW in main.
+fn take_law(args: &mut Vec<String>, fallback: Option<&str>) -> Result<&'static str, String> {
     let mut name: Option<String> = None;
     let mut i = 0;
     while i < args.len() {
@@ -62,10 +66,18 @@ fn take_law(args: &mut Vec<String>) -> Result<&'static str, String> {
             return Err("--law is given twice".into());
         }
     }
-    let name = name.unwrap_or_else(|| LAWS[0].into());
-    LAWS.iter().copied().find(|law| *law == name).ok_or_else(|| {
-        format!("this build runs no kernel of the law {name}; it runs {}", LAWS.join(", "))
-    })
+    let from = if name.is_none() && fallback.is_some() { " (from LDC_LAW)" } else { "" };
+    let name = name.or(fallback.map(String::from)).unwrap_or_else(|| LAWS[0].0.into());
+    if let Some((id, _)) = LAWS.iter().find(|(id, short)| *id == name || *short == name) {
+        return Ok(id);
+    }
+    let here = LAWS.map(|(id, short)| format!("{id} ({short})")).join(", ");
+    match ELSEWHERE.iter().find(|(id, short, _)| *id == name || *short == name) {
+        Some((id, _, command)) => Err(format!(
+            "this build runs no kernel of the law {id}{from}; it runs {here}. For {id} use {command}"
+        )),
+        None => Err(format!("this build runs no kernel of the law {name}{from}; it runs {here}")),
+    }
 }
 
 fn options(arguments: &[String]) -> Result<Options, String> {
@@ -330,7 +342,8 @@ fn ensemble_run(out: &mut impl Write, p: &Fixture, c: &Options) -> Result<(), St
 }
 fn execute() -> Result<(), String> {
     let mut args: Vec<String> = env::args().skip(1).collect();
-    take_law(&mut args)?;
+    let fallback = env::var("LDC_LAW").ok().filter(|name| !name.is_empty());
+    take_law(&mut args, fallback.as_deref())?;
     if matches!(args.first().map(String::as_str), Some("repair" | "exchange" | "withhold")) {
         return electric_cli::run(&args);
     }
@@ -379,24 +392,39 @@ mod law_tests {
     #[test]
     fn the_default_law_needs_no_option() {
         let mut a = args(&["--board", "l13"]);
-        assert_eq!(take_law(&mut a), Ok("reciprocal_seam"));
+        assert_eq!(take_law(&mut a, None), Ok("reciprocal_seam"));
         assert_eq!(a, args(&["--board", "l13"]));
     }
 
     #[test]
     fn the_option_is_removed_in_both_spellings() {
         let mut a = args(&["repair", "--law", "reciprocal_seam", "1", "0"]);
-        assert_eq!(take_law(&mut a), Ok("reciprocal_seam"));
+        assert_eq!(take_law(&mut a, None), Ok("reciprocal_seam"));
         assert_eq!(a, args(&["repair", "1", "0"]));
         let mut b = args(&["--law=reciprocal_seam", "--board", "l202"]);
-        assert_eq!(take_law(&mut b), Ok("reciprocal_seam"));
+        assert_eq!(take_law(&mut b, None), Ok("reciprocal_seam"));
         assert_eq!(b, args(&["--board", "l202"]));
     }
 
     #[test]
+    fn the_short_name_and_the_variable_choose_the_law() {
+        assert_eq!(take_law(&mut args(&["--law", "v3"]), None), Ok("reciprocal_seam"));
+        assert_eq!(take_law(&mut args(&[]), Some("v3")), Ok("reciprocal_seam"));
+        // The option wins over the variable.
+        assert_eq!(take_law(&mut args(&["--law", "v3"]), Some("v4")), Ok("reciprocal_seam"));
+        let refused = take_law(&mut args(&[]), Some("v4")).unwrap_err();
+        assert!(refused.contains("no kernel of the law reciprocal_seam_v4 (from LDC_LAW)"), "{refused}");
+    }
+
+    #[test]
     fn a_law_without_a_kernel_here_is_refused() {
-        assert!(take_law(&mut args(&["--law", "reciprocal_seam_v4"])).is_err());
-        assert!(take_law(&mut args(&["--law"])).is_err());
-        assert!(take_law(&mut args(&["--law", "reciprocal_seam", "--law=reciprocal_seam"])).is_err());
+        for name in ["reciprocal_seam_v4", "v4"] {
+            let refused = take_law(&mut args(&["--law", name]), None).unwrap_err();
+            assert!(refused.contains("no kernel of the law reciprocal_seam_v4"), "{refused}");
+            assert!(refused.contains("node tools/v4.mjs"), "{refused}");
+        }
+        assert!(take_law(&mut args(&["--law", "nope"]), None).is_err());
+        assert!(take_law(&mut args(&["--law"]), None).is_err());
+        assert!(take_law(&mut args(&["--law", "reciprocal_seam", "--law=reciprocal_seam"]), None).is_err());
     }
 }

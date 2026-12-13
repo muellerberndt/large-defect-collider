@@ -3,7 +3,8 @@
 // the top-level pages, every other law its folder, such as /v4/. A link with ?law=NAME to
 // a page of another law goes to that law's counterpart of the page, which the head names
 // in <link rel="alternate" data-law>. Every other parameter and the hash are kept, so
-// /?law=reciprocal_seam_v4&home=1 opens /v4/?home=1. An unknown name keeps the page
+// /?law=reciprocal_seam_v4&home=1 opens /v4/?home=1. On a player the parameter of a
+// replay names its law, with or without ?law=. An unknown name keeps the page
 // hidden until law-context.js shows its notice. On a narrow screen, where the masthead
 // nav scrolls, the gate also brings the current section into view.
 (function () {
@@ -14,10 +15,16 @@
   });
   var params = new URLSearchParams(location.search);
   var name = params.get('law');
-  if (!name) return;
   var own = document.querySelector('meta[name="ldc-law"]');
-  if (!own || name === own.content || name === own.getAttribute('data-alias')) return;
   var links = document.querySelectorAll('link[rel="alternate"][data-law]');
+  // On a player, a replay names its law: ?experiment= and ?setup= open v3 replays, ?home=
+  // a v4 replay. The link goes to the player of the law that recorded the replay.
+  var names = function (node) { return (node.getAttribute('data-replays') || '').split(' ').filter(Boolean); };
+  var named = function (node) { return names(node).some(function (key) { return params.has(key); }); };
+  if (own && named(own)) name = own.content;
+  else for (var j = 0; j < links.length; j++) if (named(links[j])) { name = links[j].getAttribute('data-law'); break; }
+  if (!name) return;
+  if (!own || name === own.content || name === own.getAttribute('data-alias')) return;
   for (var i = 0; i < links.length; i++) {
     var link = links[i];
     if (name !== link.getAttribute('data-law') && name !== link.getAttribute('data-alias')) continue;

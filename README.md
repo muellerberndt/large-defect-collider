@@ -132,6 +132,17 @@ The checks compare the browser module with the native runner step by step, the s
 
 ## Headless tools
 
+Every tool reads one repair law. Reciprocal Seam (v3) is the default and runs in the readers below and the native runner. Reciprocal Seam v4 has its own command line, which reads the same records as the [v4 pages](docs/v4/). Choose the law with `--law v3` or `--law v4`, or once for a shell with `export LDC_LAW=v4`; a tool refuses a law it cannot run and names the command that runs it.
+
+~~~sh
+node tools/laws.mjs                       # the laws, their pinned source, release, data and command line
+node tools/v4.mjs census                  # v4: the observer census of the radius-13,952 cut
+node tools/v4.mjs replays                 # v4: the 39 prepared releases
+node tools/v4.mjs replay 25 --count 20    # v4: detector readings of one release in the v4 kernel
+node tools/v4.mjs information guard_primary   # v4: one comparison in bits
+node tools/v4.mjs pair 1358954518 --slot 1    # v4: both ends of one seam from the archive
+~~~
+
 The CLI takes the operation, the two stock labels and an optional initial flux in integer thirds of e. Each output line is a native material term with its signed amplitude, collar, and both electric readings. The browser field supports arbitrary rational starting values and exact reversible circulation on registered faces. Use the Python environment of the research checkout for the independent source comparison.
 
 ~~~sh

@@ -11,6 +11,8 @@ Serves docs/ on a free local port and checks, with Playwright's Chromium:
     on the substrate or states that it reads another cut, and the last stage reports no error,
   - the long stage labels of the experiments fit a phone, and the transport bar fits a laptop screen,
   - a cut that has not been released shows a notice while the page works with the default cut,
+  - every page of Reciprocal Seam v4 fills its frame under its own law on a laptop and a phone,
+  - the law switch keeps the page, and a replay link opens under the law that recorded it,
   - earlier links resolve, and a row without a replay shows its notice.
 Requests to other hosts are allowed. With --offline their failures are ignored.
 Needs Python 3 with the playwright package and its Chromium (python3 -m pip install playwright,
@@ -1318,6 +1320,63 @@ with sync_playwright() as p:
                 except Exception: problems.append("the player did not load: " + text(page, "status")[:120])
             checked += 1
             failures += [f"unreleased cut {address}: {x}" for x in problems if not x.startswith("failed request") and not x.startswith("HTTP")]
+            page.close()
+
+    # The pages of Reciprocal Seam v4: each fills its static frame under its own law on a laptop
+    # and on a phone, and its law switch leads to the v3 page of the same name.
+    V4_STATE = """() => {
+      const main = document.getElementById('law-main'), v3 = document.querySelector('.law-switch a[data-law="reciprocal_seam"]');
+      return {law: document.documentElement.dataset.law, frame: main.classList.contains('law-frame'),
+        failed: [...main.querySelectorAll('.law-failed, .law-loading')].map(x => x.textContent.slice(0, 80)),
+        text: main.innerText.length, current: document.querySelector('.law-switch a[aria-current]')?.dataset.law,
+        v3: v3 ? new URL(v3.href).pathname : null, wide: document.documentElement.scrollWidth,
+        now: document.getElementById('v4-now')?.textContent ?? null}
+    }"""
+    for path in sorted((docs / "v4").glob("*.html")):
+        name = "v4/" + path.name
+        if not wanted(name): continue
+        for width, height in ((1400, 900), (390, 844)):
+            page, problems = fresh(width, height)
+            page.goto(base + name, wait_until="load", timeout=60000)
+            try: page.wait_for_function("!document.getElementById('law-main').hasAttribute('aria-busy')", timeout=90000)
+            except Exception: problems.append("the view did not finish loading")
+            state = page.evaluate(V4_STATE)
+            if state["law"] != "reciprocal_seam_v4" or state["current"] != "reciprocal_seam_v4": problems.append(f"the page shows the law {state['law']}, the switch {state['current']}")
+            if not state["frame"]: problems.append("the page has no static frame")
+            if state["failed"]: problems.append("the view failed: " + "; ".join(state["failed"]))
+            if state["text"] < 300: problems.append(f"the view holds {state['text']} characters")
+            v3 = "/" + (path.name if (docs / path.name).exists() and path.name != "index.html" else "")
+            if state["v3"] != v3: problems.append(f"the law switch leads to {state['v3']}, not {v3}")
+            if path.name == "index.html" and state["now"] in (None, "Loading replay…", "Replay unavailable"): problems.append(f"the replay did not load: {state['now']}")
+            if width == 390 and state["wide"] > 391: problems.append(f"the page is {state['wide']} pixels wide on a phone")
+            checked += 1
+            failures += [f"{name} at {width}: {x}" for x in problems]
+            page.close()
+    if wanted("v4/switch"):
+        # The law switch keeps the page, and a replay opens under the law that recorded it.
+        for start, law, expected in [("catalogue.html", "reciprocal_seam_v4", "v4/catalogue.html"), ("v4/catalogue.html", "reciprocal_seam", "catalogue.html"),
+                                     ("standard-model.html", "reciprocal_seam_v4", "v4/standard-model.html"), ("v4/", "reciprocal_seam", "")]:
+            page, problems = fresh()
+            page.goto(base + start, wait_until="load", timeout=60000)
+            page.click(f'.law-switch a[data-law="{law}"]')
+            try: page.wait_for_url(base + expected, timeout=30000)
+            except Exception: problems.append(f"the switch reached {page.url}")
+            checked += 1
+            failures += [f"law switch from {start}: {x}" for x in problems]
+            page.close()
+        for address, expected, now in [("?home=1358981654&step=20", "v4/?home=1358981654&step=20", "replay 25 of 39"), ("v4/?setup=central-journal", "?setup=central-journal", None)]:
+            page, problems = fresh()
+            page.goto(base + address, wait_until="load", timeout=60000)
+            if not page.url.startswith(base + expected): problems.append(f"reached {page.url}")
+            if now:
+                try: page.wait_for_function(f"(document.getElementById('v4-number')?.textContent ?? '').includes('{now}')", timeout=90000)
+                except Exception: problems.append("the v4 replay did not open")
+            else:
+                try: page.wait_for_function(READY, timeout=90000)
+                except Exception: problems.append("the v3 replay did not open")
+            checked += 1
+            # The gate leaves the first page before its modules load; the browser aborts their requests.
+            failures += [f"replay link {address}: {x}" for x in problems if "net::ERR_ABORTED" not in x]
             page.close()
 
     if wanted("links"):

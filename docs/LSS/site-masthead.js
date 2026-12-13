@@ -11,12 +11,16 @@ const BRAND = '<svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" s
 
 // The head block: the page's own law, a link to its counterpart under every other law,
 // the site stylesheet and the law gate. The gate reads the first two before the body exists.
+// On a player, data-replays names the parameters that open a replay of each law, so that
+// a replay link reaches the player of the law that recorded it.
 export function headBlock(law, page) {
   const up = SITE[law.id].folder ? '../' : '';
+  const player = (page || 'index.html') === 'index.html';
+  const replays = other => player ? ` data-replays="${SITE[other.id].replays.join(' ')}"` : '';
   const alternates = LAWS.filter(other => other !== law).map(other =>
-    `<link rel="alternate" href="${pageHref(law, other, counterpart(page, other))}" data-law="${other.id}" data-alias="${aliasOf(other)}" title="${esc(other.label)}">`);
+    `<link rel="alternate" href="${pageHref(law, other, counterpart(page, other))}" data-law="${other.id}" data-alias="${aliasOf(other)}"${replays(other)} title="${esc(other.label)}">`);
   return '<!-- site:head -->'
-    + `<meta name="ldc-law" content="${law.id}" data-alias="${aliasOf(law)}">`
+    + `<meta name="ldc-law" content="${law.id}" data-alias="${aliasOf(law)}"${replays(law)}>`
     + alternates.join('')
     + `<link rel="stylesheet" href="${up}LSS/site.css"><script src="${up}LSS/law-gate.js"></script>`
     + '<!-- /site:head -->';
