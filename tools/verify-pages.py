@@ -90,6 +90,11 @@ with sync_playwright() as p:
         page.wait_for_timeout(2500)
         if not page.title(): problems.append("no title")
         if not page.evaluate("!!document.querySelector('h1')"): problems.append("no heading")
+        # A script error that a page catches and prints raises no console error: read the page for it.
+        shown = page.evaluate(r"""() => (document.body.innerText.match(/[^\n]*(?:could not be loaded|Cannot (?:set|read) properties|is not a function|is not defined)[^\n]*/) || [''])[0]""")
+        if shown: problems.append("page shows an error: " + shown[:160])
+        if page.evaluate("!!document.querySelector('header.mast') && !document.querySelector('.mast .help-toggle')"):
+            problems.append("masthead without its ? toggle")
         if path.name == 'standard-model.html':
             page.wait_for_selector('#guess-table.enhanced')
             rows = page.locator('#guess-table tbody:visible')
