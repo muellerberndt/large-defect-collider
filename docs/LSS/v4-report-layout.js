@@ -37,6 +37,7 @@ const note = ([heading, description, text, href], meta) =>
 
 // The research notes of 13 December 2026, as the v4 reports gave them.
 const notes = [
+  ['Does the energy of a release predict its return?', 'For 164,592 prepared triples we can compare two starting fields. On the first history the conserved response alone predicts a 31.09% return. Including the phase of the two visits gives 25.03%, matching a separate simulated charge reading. The catalogue gives both energy comparisons and the probabilities after two and eighteen counts.', 'Compare the twelve settings', 'catalogue.html#rest'],
   ['Can a vacancy record distinguish two equal charges?', 'On matched copies a field reversal separates two negative-input predictions. At zero charge the same detector provably loses the distinction for every sequence on these two bridges.', 'Compare the lepton controls', 'particles-leptons.html#v4-equal-charge'],
   ['Can the positive third pass an occupancy test?', 'An extra detector is available on 1,182 of the 1,239 fractional bookings. All three compatible sharp inputs give the same occupancy response. A second comparison varies a supplied reference at fixed charge.', 'Inspect the fractional trials', 'particles-quarks.html#v4-fractional-probe'],
   ['When does a distant field reading cancel?', 'After a silent first comparison, 77 pairs respond on the second and 24 remain silent despite a nonzero source. A scalar circulation calculation agrees on all tested pairs.', 'Compare source and receiver', 'particles-bosons.html#v4-delayed-field'],

@@ -1,5 +1,6 @@
 import {arrivals,receiptDigest} from './v4-arrivals.js';
 import {table} from './catalogue-readings.js';
+import {compareEnergy,energyReading} from './v4-energy.js';
 import {loadGaps,lineText} from './v4-gap.js';
 import {files,root as cdn,run,pin,openIndex,selectRecord,locate,pair,checked,read,releaseFrom} from './v4-archive.js';
 
@@ -22,6 +23,10 @@ export async function census(){
   if(c.manifest_sha256!==pin)throw Error('Unexpected archive.');
   return c;
 }
+
+// For a three-home comparison the isolated pair is the original A–H opening.
+// The A–B booking is still reachable through the other slots.
+export const releaseSlot=source=>source.contacts.find(k=>k.status===1).slot;
 
 // The pair lookup of the catalogue. host receives the forms and the result. The group
 // list covers the primary classes, the booked routes, the footprint classes and the six
@@ -67,6 +72,12 @@ export async function mountLookup(host,{carry=href=>href}={}) {
     link.searchParams.set('offset',a.offset);
     link.searchParams.set('slot',s);
     link.hash='lookup';
+    link.searchParams.delete('group');
+    link.searchParams.delete('entry');
+    if(selected.group){
+      link.searchParams.set('group',selected.group);
+      link.searchParams.set('entry',selected.number);
+    }
     home.value=a.offset;slot.value=s;
     if(download)URL.revokeObjectURL(download);
     download=URL.createObjectURL(new Blob([JSON.stringify({...r,selection:selected},null,2)],{type:'application/json'}));
@@ -95,6 +106,8 @@ export async function mountLookup(host,{carry=href=>href}={}) {
         'AHB'[i]+' '+(entry?'at entry '+fmt(entry[0]):'absent through entry 13,952')).join(' · ')+'.';
       receipt.append(note,times,n);
     }
+    if(r.energy)receipt.insertAdjacentHTML('beforeend',energyReading(r.energy));
+    else receipt.insertAdjacentHTML('beforeend','<p>The energy comparison could not be verified. The archived pair above remains available.</p>');
     for(const btn of receipt.querySelectorAll('[data-slot]'))btn.onclick=()=>inspect({row:a.row,slot:+btn.dataset.slot});
     const other=receipt.querySelector('[data-peer]');
     if(other)other.onclick=()=>inspect({row:b.row,slot:x.back});
@@ -112,7 +125,7 @@ export async function mountLookup(host,{carry=href=>href}={}) {
         if(request.number<1||request.number>selected.count)throw Error('Invalid ordinal');
         source=await read(issuers[selected.byte_offset/4+request.number-1],signal);
       }
-      const hit=source?{row:source.row,slot:source.contacts.find(k=>k.booking).slot}:request.group?await selectRecord(c,request.group,request.number,signal):
+      const hit=source?{row:source.row,slot:releaseSlot(source)}:request.group?await selectRecord(c,request.group,request.number,signal):
         request.row!==undefined?request:{row:await locate(c,request.offset,signal),slot:request.slot};
       const record=await pair(hit.row,hit.slot,signal);
       if(signal.aborted)return;
@@ -127,7 +140,14 @@ export async function mountLookup(host,{carry=href=>href}={}) {
          request.group!==record.route+'/'+record.issuerDelta)throw Error('Group and record disagree');
       if(request.group?.startsWith('shape/')&&(!record.group.startsWith('strict/')||record.a.row>record.b.row))
         throw Error('Unexpected footprint anchor');
-      render(record,request);
+      try {
+        record.energy=await compareEnergy(record,request,c);
+      } catch (error) {
+        if(signal.aborted)return;
+        record.energy=null;
+        record.energyError=error.message;
+      }
+      if(!signal.aborted)render(record,request);
     }catch(e){if(!signal.aborted)receipt.textContent='Unable to verify this entry. '+e.message;}
   }
   group.onchange=()=>{index.value=1;update();};
@@ -148,6 +168,10 @@ export async function mountLookup(host,{carry=href=>href}={}) {
   }
   group.value='strict/0';update();
   const params=new URL(location.href).searchParams;
-  if(params.has('offset'))inspect({offset:Number(params.get('offset')),slot:Number(params.get('slot')||0)});
+  const key=params.get('group'), ordinal=Number(params.get('entry'));
+  if(Object.hasOwn(groups,key)&&Number.isInteger(ordinal)&&ordinal>=1&&ordinal<=groups[key].count){
+    group.value=key;group.onchange();index.value=ordinal;
+    inspect({group:key,number:ordinal});
+  }else if(params.has('offset'))inspect({offset:Number(params.get('offset')),slot:Number(params.get('slot')||0)});
   return {pick,inspect};
 }

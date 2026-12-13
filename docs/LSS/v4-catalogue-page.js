@@ -6,6 +6,7 @@ import {fmt,bits,pct,heading,stats,more,table,bars,select,controls,methods,missi
 import {entropy} from './reading-model.js';
 import {checked,files,pin,root as cdn,run,openIndex} from './v4-archive.js';
 import {census,mountLookup,names,signed} from './v4-catalogue.js';
+import {loadEnergy,energyPanel,interval,probability,guide} from './v4-energy.js';
 import {loadGaps,lineText,beatURL} from './v4-gap.js';
 import {receiptDigest} from './v4-arrivals.js';
 import {decodeHistory,historyURL,selectPanel,simulate} from './v4-player-kernel.js';
@@ -89,6 +90,7 @@ function get(name) {
     eligible: () => json('eligible.json', eligibleDigest),
     arrivals: () => json('arrivals.json', receiptDigest),
     lines: () => loadGaps(),
+    energy: () => loadEnergy(),
     history: async () => {
       const response = await fetch(historyURL);
       if (!response.ok) throw Error('Missing release records');
@@ -265,20 +267,40 @@ function modes(lines, history, eligible) {
       line.gap.toFixed(8) + (line.coincident_high ? ' ·2' : ''), line.readings[0].amplitude.toFixed(5), line.readings[1].amplitude.toFixed(5)])) +
     '<p class="note">·2 marks two coincident lines at the higher frequency. A second starting field splits them.</p>' +
     '<p>On all 39 selected triples the charge and exchange-sign probabilities of two informative visits predict the line at both fields. A common energy offset per conserved upper cancels from every line, so the lines compare preparations and leave the absolute energy of each excitation open.</p>' +
-    '<p><a href="#rest">What would a rest energy need?</a> · <a href="#witness">Separate the histories at one count</a></p>' +
+    '<p><a href="#rest">Compare relative energies and returns</a> · <a href="#witness">Separate the histories at one count</a></p>' +
     sources(research + 'rest_reference/README.md', ['beat.json', beatURL.href]);
 }
 
-function rest(c, lines) {
-  const values = Object.values(lines).map((l) => l.gap);
-  el('reading-body').innerHTML =
-    heading(tag('Every entry'), 'Can observers fix a rest energy?',
-      'Each record gives a charge comparison. Its change in the electric part of the release energy depends on the field before the change. The archive fixes the difference only. Every entry therefore carries an unresolved rest energy, including those reporting zero electric change.') +
-    stats([['0', 'entries with a rest energy'], ['12', 'relative lines'], [Math.min(...values).toFixed(4) + '–' + Math.max(...values).toFixed(4), 'radians per two counts']]) +
-    '<p>A rest-energy measurement needs a way to recognize the same excitation in a later comparison, a rest reference and a calibrated clock or recoil measurement. The prepared triples give relative lines on identical copies. A common price per conserved upper is invisible at every stop.</p>' +
-    '<p>' + c.rest_energy.reason + '</p>' +
-    '<p><a href="#modes">Compare the twelve lines</a> · <a href="instruments.html">Energy and occupancy tests</a> · <a href="journal.html">Journal</a></p>' +
-    sources(research + 'rest_reference/README.md', ['census.json', dataURL('census.json')]);
+// Each group of eligible issuers selects two field settings on isolated copies.
+function rest(c, data) {
+  const {index, study} = data;
+  if (index.directory_sha256 !== c.index_sha256) throw Error('Mismatched energy directory');
+  const rows = Object.keys(study.panels).sort().map((id, i) => {
+    const p = energyPanel(data, id), r = p.return_probability;
+    const group = Math.floor(i / 2);
+    return ['<a href="#lookup/release/' + group + '">Release ' + (group + 1) + '</a>', signed(p.gate_reference),
+      interval(p.conserved_duration_excess_interval), interval(p.minimum_mean_interval),
+      probability(r.lower_home_count_2, r.lower_home_radius), probability(r.full_arrangement_count_18, r.full_arrangement_radius)];
+  });
+  const first = study.panels.panel_00;
+  const body = el('reading-body');
+  body.innerHTML =
+    heading(tag('Three homes', 'Simulated follow-up'), 'How much energy does a release carry above its lowest mode?',
+      'The archive selects the three homes. On fresh, isolated copies, A visits H and B once each. These two local counts make one sweep. Each of the six preparations has two starting fields on A–B. Many archived triples share the same prediction.') +
+    stats([[fmt(index.statistics.releases), 'eligible triples'], [fmt(rows.length), 'settings tested'], ['Unresolved', 'absolute rest energy']]) +
+    '<p>Observers sample visits at random delays to isolate the conserved response to lengthening both visits. <strong>Duration excess</strong> measures how far that response sits above its minimum. <strong>Minimum mean</strong> bounds the smallest average excitation among constant generators that repeat the same sweep. Both intervals use radians per sweep.</p>' +
+    '<p>After two counts, is the negative charge (the lower) back home? After eighteen, are the lower, upper and vacancy all back in place? Select a release to inspect the first archived example at both fields.</p>' +
+    table(['Preparation', 'A–B field', 'Duration excess', 'Minimum mean', 'Lower home · 2 counts', 'All home · 18 counts'], rows) +
+    '<p class="note">Return probabilities include the phase of each calibrated visit. The ± allowances in percentage points (pp) cover simulated sampling and filtering under that calibration. The two sampling budgets give at least 98% joint coverage.</p>' +
+    '<h3>Why do the two energy readings differ?</h3>' +
+    '<p>The conserved response leaves out part of the phase that determines the return. For <a href="#lookup/release/0">release 1</a> at field 0, using that response alone predicts a ' + pct(first.home_from_duration_only) + ' chance of the lower returning home. Including the two visit phases predicts ' + pct(first.closure.home) + '. A separate simulated charge reading gives ' + pct(first.home_record) + '.</p>' +
+    more('Why is the rest mass still unknown?', '<p>These comparisons describe the whole release. Adding the same energy per conserved label leaves both returns and all relative lines unchanged. An individual rest mass needs an independent rest reference and a calibrated energy comparison for that same excitation.</p>') +
+    '<p><a href="#releases">Prepared openings</a> · <a href="#modes">Compare the twelve lines</a> · <a href="instruments.html">Energy and occupancy tests</a> · <a href="journal.html">Journal</a></p>' +
+    sources(guide, ['energy_index.json', dataURL('energy_index.json')], ['lapse.json', dataURL('lapse.json')], ['energy_index.bin', dataURL('energy_index.bin')]) +
+    '<p class="note"><a href="' + research + 'rest_reference/README.md">Frequency method and controls ↗</a> · <a download href="' + dataURL('census.json') + '">census.json ↓</a></p>';
+  const readings = body.querySelector('[role="table"]');
+  readings.tabIndex = 0;
+  readings.setAttribute('aria-label', 'Relative energy in radians per sweep and predicted returns by release and field');
 }
 
 function species() {
@@ -370,7 +392,7 @@ async function show() {
       witness: [['history', 'eligible'], (h, e) => readings('witness', h, e, args)],
       memory: [['history', 'eligible'], (h, e) => readings('memory', h, e, args)],
       modes: [['lines', 'history', 'eligible'], modes],
-      rest: [['census', 'lines'], rest],
+      rest: [['census', 'energy'], rest],
       species: [[], species],
       heard: [['arrivals'], heard],
     };
