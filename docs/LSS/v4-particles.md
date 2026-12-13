@@ -1,8 +1,8 @@
 # Reading the v4 particle register
 
-[All candidates](https://ldc.floatingpragma.ai/v4/standard-model.html) · [Group guide](https://ldc.floatingpragma.ai/v4/particle-guide.html) · [Source catalogue](https://ldc.floatingpragma.ai/v4/reciprocal-seam-particle-catalogue.html) · [Data](data/reciprocal_seam_v4/long_13952.json)
+[All candidates](https://ldc.floatingpragma.ai/v4/standard-model.html) · [Group guide](https://ldc.floatingpragma.ai/v4/particle-guide.html) · [Excitation catalogue](https://ldc.floatingpragma.ai/v4/reciprocal-seam-particle-catalogue.html) · [Data](data/reciprocal_seam_v4/long_13952.json)
 
-Use the law switch to select Reciprocal Seam v4. Filter the table by family, search for a name or reading and sort by evidence coverage, family or name. Choosing a particle opens the guide for its tied group. The family pages expand individual comparisons. The source catalogue accepts any of the three native offsets and filters by the receiver’s signed change. Open the player to compare the two occupancy predictions at count four, starting with gate reference zero. The JSON download includes the register, controls on ranking, source offsets, panel identifiers and input digests.
+Use the law switch to select Reciprocal Seam v4; the pages are those of v3 with v4 records. Filter the table by family, search for a name or reading and sort by evidence coverage, family or name. Choosing a particle opens the guide for its tied group. The family pages expand individual comparisons. The excitation catalogue lists the 104 footprint classes and every measured group, each with a link to its first entry in the pair lookup. Its selected sources accept any of the three native offsets and filter by the receiver’s signed change. Open the player to compare the two occupancy predictions at count four, starting with gate reference zero. The JSON download includes the register, controls on ranking, source offsets, panel identifiers and input digests.
 
 ## Scope of the assessment
 

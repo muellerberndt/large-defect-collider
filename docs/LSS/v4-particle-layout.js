@@ -333,7 +333,7 @@ export function mapLayout() {
     body + '\n</table><p id="map-empty" hidden>No matching entries. <button type="button">Show all particles</button></p></section>' +
     '<nav class="map-more" aria-label="More measurements">' +
     families.map((f) => link(familyPage(f), f.slice(0, -1) + ' experiments')).join('') +
-    link('reciprocal-seam-particle-catalogue.html', 'Source catalogue') + '</nav>' +
+    link('reciprocal-seam-particle-catalogue.html', 'Excitation catalogue') + '</nav>' +
     '<details class="map-key" id="run-details"><summary><strong>Run details</strong> <span>Level 202 · radius 13,952 · shot 0</span></summary><div class="key-body">' +
     '<p>Release 20261203-electric-seams-v1 · seed 2026120202 · sharp electric shot 0. The primary repair is shared with v3. Predictions after release use the v4 exchange on separate copies.</p>' +
     '<p>' + link('../LSS/data/reciprocal_seam_v4/long_13952.json', '39 source records ↓') + ' · ' + link(archive + '#v4-files', 'Run and checksums ↗') + ' · ' +

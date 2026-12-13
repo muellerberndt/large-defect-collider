@@ -114,6 +114,7 @@ for(const [label,script] of [
   ['Evidence catalogue, current algebra, all-pairs history and selective pointer','verify-evidence-catalogue'],
   ['local links of the pages and the documentation','verify-links'],
 ])node(label,'tools/'+script+'.mjs',...(script==='site-pages'?['--check']:[]));
+node('Reciprocal Seam v4: the player kernel on 39 preparations, their gateways and 12 histories','docs/LSS/v4-player-test.mjs');
 run('Local-history export hashes, independent union and exact graph margins',python,['tools/verify-causal-evidence.py']);
 run('Portable protocol, representation and conditional bulk evidence bundles',python,
   ['tools/verify-evidence-extensions.py'],
