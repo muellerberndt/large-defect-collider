@@ -1,6 +1,6 @@
 // Static records from the registered v4 experiments. No browser simulation is invoked.
 const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
-const research = 'https://github.com/FloatingPragma/observer-patch-holography/blob/34dff4d15df06d224c470e2f66e485e0bc37749c/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
+const research = 'https://github.com/FloatingPragma/observer-patch-holography/blob/undefined/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
 const records = new URL('./data/reciprocal_seam_v4/long_13952.json', import.meta.url);
 const groups = {catalogue: 'Earlier examples', interior: 'Earlier journal search', beyond: 'Extended journal search', prefix: 'First eligible rows'};
 const titles = {
@@ -77,7 +77,12 @@ export async function show(root, page, node, carryLaw) {
           item.append(row);
         }
         item.append(p('On the booked A–B comparison the electric changes in thirds were '+ex.booked.join(' and ')+'.'));
-        item.append(p('Prepared release at settings 0 and −1 · '+ex.panels.join(' and ')));
+        const choices = p('Compare the prepared release · ');
+        for (const [i, title] of ['setting 0','setting −1'].entries()) {
+          if (i) choices.append(' · ');
+          choices.append(link(title,archive+'&home='+ex.owners[0]+'&field='+(-i)+'#exchange'));
+        }
+        item.append(choices, p('Stored histories · '+ex.panels.join(' and ')));
         list.append(item);
       }
       result.textContent = list.childElementCount+' examples · native offsets';
@@ -91,6 +96,8 @@ export async function show(root, page, node, carryLaw) {
     note('How close is one flat map?', 'On seven histories and two selected home events, a stationary flat map can keep every dependency in three spatial dimensions if one extra signal is possible a tick early. This tests an exact order assumption. It leaves physical dimension and curvature open.', 'Compare the two maps',research+'ranges_relax.md');
     note('Can separate launches imitate the triple?', 'A phase comparison alone can agree. After 14 local counts the probability of at least one odd sign is 13.89% for a prepared neutral triple and exceeds 98.23% for both controls.', 'Check the detector and alternative launches',research+'guide_alias.md');
     note('What survives rearrangement?', 'A single exchange flips the interference contrast in 10 of 39 examples. A charge-only calibration predicts a separate held probability of 0.54414. A changed price rule gives 0.56169.', 'Follow the local charges',research+'intrinsic.md');
+    note('Can two holders separate the launches?', 'In the compact preparation, two neighbouring sites at the start of the aperture both answer upper with probability 0.01225. In the specified three separate blocks, only one can. This distinguishes the launches at the beginning. Persistence needs a later comparison.', 'Check the occupancy test', research+'occupancy.md');
+    note('Did the receivers miss a turn?', 'A much faster rotation can mimic six charge probabilities at three settings to within 0.00005. At a reversed setting, the sharp transfer probabilities differ by more than 0.006. This excludes that specific alternative on matched copies.', 'Test the reversed setting',research+'turns.md');
     note('Can the receivers compare an action?', 'Two moving groups compare their phase with a single compact group. Their relative phase predicts a reading at a second speed. Any common rest energy per constituent cancels.', 'Check the two speeds',research+'../transfer/action.md');
   }
   const source = p('13 December 2026 · Radius 13,952 · ');
