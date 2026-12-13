@@ -37,7 +37,7 @@ export async function show(root, page, node, carryLaw) {
   if (page === 'particles') root.append(p('The prepared signals yield relative phases and charge readings. No v4 trial here identifies a Standard Model particle or measures an absolute rest mass.'));
   if (page === 'spheres') root.append(p('Levels 1–4 contain every journal. Levels 8, 10 and 13 contain the complete settlement, component census and observer 0’s journal. Its final seals are at 1,536, 6,144 and 49,152 respectively.'));
   if (page === 'catalogue') {
-    root.append(p('Observer 0 heard opposite initial loads from 15,317,396 enrolled pairs. In 3,128,194 cases the neighbours’ own comparison was quiet. Their readings had changed by the time they met. A report sent from home cannot tell us the result of a later meeting.'));
+    root.append(p('Observer 0 heard opposite initial loads from 15,317,396 enrolled pairs. In 3,128,194 cases the neighbours’ own comparison was quiet. At least one neighbour’s load had changed by the time they met. A report sent from home cannot tell us the result of a later meeting.'));
     root.append(p('12,189,202 comparisons were strict. Of those, 6,092,292 wrote a nonzero electric transfer on the matched electric trial. All 2,193,949 pairs comparing first at both ends were strict.'));
     root.append(link('See the census, local witnesses and quiet controls', research+'census.md'));
   } else {
@@ -46,7 +46,7 @@ export async function show(root, page, node, carryLaw) {
   const nav = node('nav',null,{'aria-label':'v4 results'});
   if (page !== 'catalogue') nav.append(link('39 selected triples',carryLaw('catalogue.html')));
   if (page !== 'journal') nav.append(link('Experiment journal',carryLaw('journal.html')));
-  nav.append(link('Seven histories',archive+'#notebook'),link('Run a comparison',archive+'#exchange'),link('Downloads',archive+'#v4-files'));
+  nav.append(link('Seven histories',archive+'#notebook'),link('Compare releases',archive+'#exchange'),link('Downloads',archive+'#v4-files'));
   root.append(nav);
   if (page === 'catalogue') {
     const response = await fetch(records);
@@ -87,7 +87,7 @@ export async function show(root, page, node, carryLaw) {
     root.append(link('Download the records, preparations and controls (JSON)',records.href));
   } else if (page === 'journal' || page === 'evidence') {
     root.append(node('h2','13 December 2026'));
-    note('Could the centre predict the next batch?', 'All 981 missing partners and all 23,110 reports at tick 7,905 agreed with the earlier predictions. The centre learns the home load and which neighbour brought it.', 'Check the prediction',research+'census.md');
+    note('Could the old cut predict the next batch?', 'All 981 missing partners and all 23,110 reports at tick 7,905 agreed with predictions using the earlier cut’s records of neighbours and contacts. The centre learns the home load and which neighbour brought it.', 'Check the prediction',research+'census.md');
     note('How close is one flat map?', 'On seven histories and two selected home events, a stationary flat map can keep every dependency in three spatial dimensions if one extra signal is possible a tick early. This tests an exact order assumption. It leaves physical dimension and curvature open.', 'Compare the two maps',research+'ranges_relax.md');
     note('Can separate launches imitate the triple?', 'A phase comparison alone can agree. After 14 local counts the probability of at least one odd sign is 13.89% for a prepared neutral triple and exceeds 98.23% for both controls.', 'Check the detector and alternative launches',research+'guide_alias.md');
     note('What survives rearrangement?', 'A single exchange flips the interference contrast in 10 of 39 examples. A charge-only calibration predicts a separate held probability of 0.54414. A changed price rule gives 0.56169.', 'Follow the local charges',research+'intrinsic.md');
