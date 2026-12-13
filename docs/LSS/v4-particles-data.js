@@ -147,7 +147,7 @@ export const groups = [
     'Two polarizations and a single quantum remain open.',
     'What would make the electric response a photon?',
     'A classical wave can transmit an electric change. Test two transverse polarizations and delivery in single energy quanta on the same signal.',
-    'remote-field',
+    'photon-modes',
   ),
   group(
     2,
@@ -157,8 +157,8 @@ export const groups = [
     'Colour comparisons are possible at the receiver.',
     'A propagating colour exchange remains open.',
     'Who carries the change of colour?',
-    'A local probe can change colour directly. Compare exchange between separate sources after removing the drive and resolve the eight colour directions.',
-    'ports',
+    'Ordinary exchange between two occupied homes can carry the whole colour signal. Seek a separate field response while the material transfer is held fixed.',
+    'colour-transfer',
   ),
   group(
     2,
@@ -169,7 +169,7 @@ export const groups = [
     'A positive mediator needs its own reaction.',
     'Did a positive mediator cross the link?',
     'A negative departure accounts for the sign. Seek a positive charged-current transition and a spin-one resonance at the same energy across reactions.',
-    'current',
+    'weak-pair',
   ),
   group(
     2,
@@ -180,7 +180,7 @@ export const groups = [
     'That alone leaves the mediator open.',
     'What distinguishes a negative mediator from delivered charge?',
     'Delivery of a charged partner accounts for this sign. A charged-current reaction and a common spin-one resonance would supply different evidence.',
-    'current',
+    'weak-pair',
   ),
   group(
     2,
@@ -191,7 +191,7 @@ export const groups = [
     'A neutral weak resonance is open.',
     'Is a Z reading a Z boson?',
     'Z also names an axis on an instrument. Resolve a repeatable neutral-current resonance and its angular response with the same calibrated source.',
-    'ports',
+    'weak-pair',
   ),
   group(
     2,
@@ -201,8 +201,8 @@ export const groups = [
     'A neutral reading leaves many possible explanations.',
     'A scalar resonance and its couplings remain open.',
     'How could a neutral scalar be identified?',
-    'Vacancies and neutral partners can both give a silent electric reading. Resolve a spin-zero resonance with matching energy and characteristic coupling strengths across several decay channels.',
-    'ports',
+    'A marked bond in the added detector can produce a repeatable line by itself. Test whether a neutral spin-zero response changes other measured gaps on the same preparation.',
+    'marked-bond',
   ),
 ];
 
@@ -256,18 +256,20 @@ export const probeDigest = '7061cab720afeed4faf00f673a987ccf6087c10f2f6673fd8751
 export const markerDigest = 'b042e4f1814e08890ed108fbdbe31ec308889702bf0d0991ee7306896e092018';
 export const contrastDigest = '4b22cba1cd7f396c1f3e6e6c8ed0e5aae2c050f9d3f87e61ea6d4bce43ac8f7f';
 
+export const bosonDigest = '086181e86d26100ffcce4f90082a3c05168d9156cb304eeba025ccd1ac75db38';
 export const regionDigest = 'cca79c84ffdc102000f5d7f44d696bebbed381952f487bc75372cedafdce1b16';
 export const encounterDigest = '57dbb77fad3bdf208db4ef79562bd74c7dfdabc3f13e3f201012a7df26432ab7';
 export const delayedDigest = 'f52b0bfcb798d99d57c96d47f42e5b82a86948606072d5b350e8339a4adfe9a1';
 
 export async function evidence() {
-  const [probe, markers, contrast, encounter, delayed, regions] = await Promise.all([
+  const [probe, markers, contrast, encounter, delayed, regions, bosons] = await Promise.all([
     receipt('probe.json', probeDigest),
     receipt('markers.json', markerDigest),
     receipt('contrast.json', contrastDigest),
     receipt('encounter.json', encounterDigest),
     receipt('delayed.json', delayedDigest),
     receipt('regions.json', regionDigest),
+    receipt('bosons.json', bosonDigest),
   ]);
   if (
     probe.audit_sha256 !== auditDigest ||
@@ -276,12 +278,17 @@ export async function evidence() {
     encounter.inputs['probe.json'] !== probeDigest ||
     encounter.inputs['long_13952.json'] !== digest ||
     delayed.markers_sha256 !== markerDigest ||
+    bosons.inputs['regions.json'] !== regionDigest ||
+    bosons.inputs['delayed.json'] !== delayedDigest ||
+    bosons.inputs['long_13952.json'] !== digest ||
+    bosons.inputs['observer-audit.json'] !== auditDigest ||
+    bosons.pairs.length !== 39 ||
     regions.markers_sha256 !== markerDigest ||
     regions.windows.length !== markers.windows.length ||
     regions.windows.some((w, i) => w.first_row !== markers.windows[i].first_row ||
       w.rows !== markers.windows[i].rows || w.observed.lower < 1 || w.observed.upper < 1 ||
       w.observed.positive < 1 || !w.first.pair_blank || !w.first.triple_blank) ||
-    [markers, contrast, probe, encounter, delayed, regions].some(
+    [markers, contrast, probe, encounter, delayed, regions, bosons].some(
       (r) => r.manifest_sha256 !== manifest || r.run !== run || r.seed !== 2026120202 || r.shot !== 0,
     ) ||
     markers.observer_audit_sha256 !== auditDigest ||
@@ -289,7 +296,7 @@ export async function evidence() {
     contrast.markers_sha256 !== markerDigest
   )
     throw Error('Evidence belongs to another preparation.');
-  return { markers, contrast, probe, encounter, delayed, regions };
+  return { markers, contrast, probe, encounter, delayed, regions, bosons };
 }
 
 export async function loadRecords() {
@@ -343,9 +350,12 @@ export function standings(omit = '') {
 }
 
 export function report(data) {
-  if (!data.markers || !data.contrast || !data.probe || !data.encounter || !data.delayed || !data.regions)
+  if (!data.markers || !data.contrast || !data.probe || !data.encounter || !data.delayed || !data.regions || !data.bosons)
     throw Error('Missing marker receipts.');
   const trials = data.examples.map((e, i) => {
+    const pair = data.bosons.pairs[i];
+    if (pair.source_sha256 !== e.source_sha256 || pair.owners.join() !== e.owners.slice(0, 2).join())
+      throw Error('Wrong boson source.');
     const trial = data.probe.cases[i];
     if (trial.owners.join() !== e.owners.join() || trial.branch !== (e.booked[1] ? 'negative' : 'neutral'))
       throw Error('Wrong probe source.');
@@ -391,6 +401,8 @@ export function report(data) {
     delayed: data.delayed,
     regions_sha256: regionDigest,
     regions: data.regions,
+    bosons_sha256: bosonDigest,
+    bosons: data.bosons,
     archiveOnly: standings('archive'),
     census,
     recordURL: '/LSS/data/reciprocal_seam_v4/long_13952.json',

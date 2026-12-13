@@ -74,6 +74,10 @@ function experiments() {
   const totals = (key) => fmt(low.bookings.by_charge[key] + high.bookings.by_charge[key]);
   const fractional = data.encounter.cases.find((row) => row[0] === 1 && row[8]);
   const delayed = data.delayed.windows[0].first;
+  const bosonLinks = (...links) => band([...links, link(raw('bosons'), 'All four comparisons (JSON)'),
+    link(methods.replace('MARKERS.md', 'BOSONS.md'), 'Method and controls ↗')]);
+  const [pair] = data.bosons.pairs;
+  const birthLink = pairLink({offsets: pair.owners, slots: [data.examples[0].birth[1]]}, 'Inspect A–H');
   const regions = data.regions.windows;
   const sum = (key, arm = 'observed') => regions.reduce((n, w) => n + w[arm][key], 0);
   const hits = (arm) => fmt(sum('lower', arm) + sum('upper', arm));
@@ -307,6 +311,31 @@ function experiments() {
       ),
     ],
     Bosons: [
+      detail('photon-modes', 'Photon · Can the same pulse keep one receiver silent?',
+        'Yes. On the ten selected faces, one receiver stays silent at every step while a separate trial gives a delayed signal.',
+        note('Take the first signal, cancellation and zero control in each of the two windows. Hold the exterior fixed. On a fresh copy of the signal case, the receiver pair first reads zero, then opposite changes of e/81 and then 11e/243 in magnitude. Reversing the source reverses the signs.') +
+        note('In both cancellation cases the source also changes, but the paths cancel at that receiver. Ten exact comparisons of the face geometry prove this for any number of steps on that patch. Adding more faces changes the test.') +
+        note('One signed circulation per face reproduces all twelve tested steps. The three frequencies visible in the signal trace describe this finite patch. The receiver still needs a test for two transverse polarizations and single quanta.') +
+        bosonLinks(pairLink(delayed.signal.receiver, 'Signal receiver'), pairLink(delayed.cancel.receiver, 'Silent receiver'), link('#v4-delayed-field', 'Full second-step sample'))),
+      detail('colour-transfer', 'Gluon · Can colour travel while charge stays still?',
+        'All eight colour directions reach a second home in a prepared test. Matter exchange alone gives every answer.',
+        note('Start with B and C from each window’s first negative A and two positive neighbours. Both B and C hold +e/3. Supply nine colour preparations at B on fresh copies, and let C compare each with nine local colour settings. The archive supplies the charges and contacts. The colour settings are added.') +
+        note('C distinguishes zero directions before release and eight after either one or two matched counts. Both homes remain occupied. Their electric link records no change. After two counts C receives the full colour label by exchange of the occupants.') +
+        note('To distinguish a gluon, hold the matter transfer fixed and look for a colour response at a further receiver that the same exchanges cannot explain.') +
+        bosonLinks(pairLink(regions[0].first.lower.contacts[2], 'Inspect B–C'), link('particles-quarks.html#v4-regional-charges', 'Source selection'), link('#v4-ports','How the probes work'))),
+      detail('marked-bond', 'Higgs · Does the earlier line return at the v4 addresses?',
+        'Yes, in the added bond experiment. A uniform drive leaves the partner silent.',
+        note('At each of the 39 repaired pairs, keep the recorded ports and add the same two-cell exchange instrument used to investigate the v3 lead. Pulse one of the five bonds at the source opening. At every address, three bonds give a partner line at ' +
+          data.bosons.auxiliary_exchange_gap.toFixed(6) + ' in the instrument’s exchange units. The other two, the idle control and the uniform pulse stay dark.') +
+        note('Reducing the coupling to a quarter changes the time trace but leaves that line unchanged. Disconnecting the pair removes it. The local exchange geometry predicts the line. The archive itself records the repair, with no such pulse.') +
+        note('The free v4 comparison uses a different clock. Neither experiment establishes a neutral spin-zero resonance or a change in another particle’s mass gap.') +
+        bosonLinks(birthLink, link('../particles-bosons.html#marked-bond', 'Earlier v3 experiment'), link('#v4-weak-pair', 'Free v4 comparison'))),
+      detail('weak-pair', 'W⁺, W⁻ and Z · Do the two signs need another carrier?',
+        'The same exchange of a negative and a neutral occupant explains both signs and the neutral label reading.',
+        note('On fresh copies of the 39 repairs, isolate A and H with their recorded electric write. After two matched counts the predicted chance of exchanging the labels is ' +
+          (100 * pair.native.flip[1]).toFixed(2) + '% on every pair. A gains a unit on exchange for 20 preparations and loses one for 19. H gives the opposite answer.') +
+        note('The charge and the upper or lower reading at A always agree about the swap. Two identical neutral inputs give no change. The oscillation of this pair therefore leaves the W and Z assignments open. A separate charged or neutral current with a common spin-one resonance would distinguish them.') +
+        bosonLinks(birthLink, link('#v4-current', 'Compare the booked trial'), link('#v4-ports', 'Weak probe calibration'))),
       detail(
         'delayed-field',
         'Can a distant source be silent at the first comparison?',
@@ -601,7 +630,7 @@ export function sourcesLayout() {
   const read = (key) => link('catalogue.html#lookup/' + key, 'Read the first');
   const reader = (key) => key.includes('_to_') ? 'Issuer and receiver' : 'Two neighbours';
   const order = Object.keys(directory.groups).sort((a, b) => Number(reader(a) !== 'Two neighbours') - Number(reader(b) !== 'Two neighbours'));
-  const files = ['census.json', 'directory.json', 'eligible.json', 'long_13952.json', 'regions.json'];
+  const files = ['census.json', 'directory.json', 'eligible.json', 'long_13952.json', 'regions.json', 'bosons.json'];
   return (
     '<nav class="catalogue-path" aria-label="Related views">' + link('./', 'Large Defect Collider') + link('catalogue.html', 'Excitation catalogue') +
     link('standard-model.html', 'Standard Model candidates') + '</nav>' +

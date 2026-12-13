@@ -101,6 +101,9 @@ def run(browser, base, width):
             root.locator("#chapters summary").click()
         root.locator('#chapters nav a[href="#' + g["id"] + '"]').click()
         expect(root.locator(".group-guide:visible h2")).to_have_text(g["name"])
+        if g["family"] == "Bosons":
+            target = root.locator(".group-guide:visible .sources a").first
+            assert target.get_attribute("href").endswith("#v4-" + g["experiment"])
         fits()
 
     for family, count in [("leptons", 12), ("quarks", 12), ("bosons", 6)]:
@@ -130,6 +133,10 @@ def run(browser, base, width):
         ("quarks", "fractional-probe", "1,182"),
         ("quarks", "reference-bank", "13.65"),
         ("bosons", "delayed-field", "e/81"),
+        ("bosons", "photon-modes", "11e/243"),
+        ("bosons", "colour-transfer", "eight"),
+        ("bosons", "marked-bond", "0.618034"),
+        ("bosons", "weak-pair", "99.72%"),
     ]:
         visit("particles-" + family, "#v4-" + test)
         assert result in root.locator("#v4-" + test + "[open]").inner_text()
@@ -168,8 +175,12 @@ def run(browser, base, width):
     listing.wait_for()
     for row in data["standings"]:
         group = next(g for g in data["groups"] if g["id"] == row["id"])
-        assert group["name"] in listing.inner_text()
-    assert "4,997" not in listing.inner_text()
+        cells = (
+            listing.locator('[role="row"]')
+            .filter(has=page.get_by_text(group["name"], exact=True))
+            .locator('[role="cell"]')
+        )
+        expect(cells.nth(2)).to_have_text(str(row["score"]) + " / 5")
     listing.locator('a[href*="#v4-regional-charges"]').click()
     page.locator("#v4-regional-charges[open]").wait_for()
     fits()

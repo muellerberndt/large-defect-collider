@@ -317,6 +317,7 @@ function species(regions) {
       g.name, g.particles.map((p) => p.symbol).join(' '), score(g).score + ' / 5', g.reading])) +
     '<p><a href="standard-model.html">Open the Standard Model table</a> · <a href="particle-guide.html">Identification guide</a></p>' +
     '<p>Regional charge sums earn source credit only. Compare the <a href="particles-quarks.html#v4-regional-charges">fractional sums</a> and the <a href="particles-leptons.html#v4-positive-region">positive unit</a> with shifted readings.</p>' +
+    '<p>See what the <a href="particles-bosons.html#v4-photon-modes">photon</a>, <a href="particles-bosons.html#v4-colour-transfer">gluon</a>, <a href="particles-bosons.html#v4-marked-bond">Higgs</a> and <a href="particles-bosons.html#v4-weak-pair">W and Z</a> tests can distinguish.</p>' +
     sources(builders + '/REGIONS.md', ['Regional readings and controls', dataURL('regions.json')]);
 }
 

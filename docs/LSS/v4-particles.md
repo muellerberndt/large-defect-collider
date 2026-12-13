@@ -16,6 +16,8 @@ The [source audit](data/reciprocal_seam_v4/observer-audit.json) joins all 164,59
 - **Occupancy probe.** An extra enrolled contact on matched copies distinguishes a single from a vacancy in 19 silent, 19 negative and 1,182 positive-third cases. One negative case and 57 fractional cases lack a usable contact in the stated domains. A matching replacement would pass too.
 - **Field comparison.** A supplied step on two complete faces gives a nonzero response at a separate pair on matched copies. A classical field also passes. The archived cut supplies only the initial change.
 
+The [boson follow-up](../../science/reciprocal_seam_v4/BOSONS.md) tests the delayed signal, colour transfer, weak signs and marked-bond line. The additional apparatus and held exterior are identified for each calculation. Scores are unchanged.
+
 Open the family experiments for the preparations, controls and links to the addressed records. The [study and reproduction commands](../../science/reciprocal_seam_v4/MARKERS.md) include the charge reversal, companion and rest-price tests. The [next comparisons](../../science/reciprocal_seam_v4/DISCRIMINATION.md) cover the charged encounter, the neutral ambiguity and a field signal that can cancel. The register counts each design once per group. Its download also shows the archive-only scores and the scores and dense ranks when each design is omitted. A zero indicates no credited measurement for that assignment in this study. All species assignments, spin and absolute masses remain open.
 
 ## Checks from the collider root

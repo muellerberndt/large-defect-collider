@@ -13,6 +13,55 @@ assert.throws(() => report(data), /Missing marker/);
 Object.assign(data, await evidence());
 const result = report(data);
 const [low, high] = result.markers.windows;
+const bosons = result.bosons;
+const mismatched = structuredClone(data);
+mismatched.bosons.pairs[0].source_sha256 = bosons.pairs[1].source_sha256;
+assert.throws(() => report(mismatched), /Wrong boson source/);
+assert.equal(bosons.inputs['regions.json'], result.regions_sha256);
+assert.equal(bosons.inputs['delayed.json'], result.delayed_sha256);
+assert.equal(bosons.pairs.length, 39);
+assert.equal(bosons.field.length, 2);
+assert.equal(bosons.colour.length, 2);
+assert.equal(bosons.auxiliary_exchange_gap.toFixed(6), '0.618034');
+for (const [i, {auxiliary:a, native:n}] of bosons.pairs.entries()) {
+  assert.equal(n.exchange_change_thirds, result.trials[i].booked_thirds[0] ? 3 : -3);
+  assert.equal(n.write_thirds, data.panels[data.examples[i].panels[0]].write_AH);
+  assert.equal(n.neutral_control_max, 0);
+  assert.equal(n.flip.length, 8);
+  assert.ok(Math.abs(n.flip[1]-0.997188556048)<1e-11);
+  assert.equal(a.marked_line_abs.filter((x) => x > 1e-10).length, 3);
+  assert.deepEqual(a.idle_uniform_line_abs, [0,0]);
+  assert.equal(a.cut_peak_abs, 0);
+  assert.ok(a.largest_trace_change > 0.4);
+  assert.ok(a.quarter_line_abs.every((x,k)=>Math.abs(x-a.marked_line_abs[k]) < 1e-10));
+}
+for (const [i, field] of bosons.field.entries()) {
+  for (const [label, f] of Object.entries(field)) {
+    const raw = result.delayed.windows[i].first[label];
+    assert.deepEqual(f.receiver, raw.receiver.offsets);
+    assert.deepEqual(f.source, raw.source.offsets);
+    assert.equal(f.write_thirds, raw.source.primary[0]);
+    assert.equal(f.receiver_thirds.length, 12);
+    assert.equal(f.first_ten_moments.length, 10);
+    assert.equal(f.distinct_visible_eigenvalues, label === 'signal' ? 3 : 0);
+    if (label === 'signal') assert.deepEqual(f.receiver_thirds.slice(0,3), ['0','1/27','11/81']);
+    else {
+      assert.ok(f.first_ten_moments.every((x) => x===0));
+      assert.ok(f.receiver_thirds.every((x) => x==='0'));
+    }
+  }
+  const c = bosons.colour[i];
+  assert.deepEqual(c.pair, result.regions.windows[i].first.lower.contacts[2].offsets);
+  assert.deepEqual(c.tests.map((x)=>x.contrast_rank),[0,8,8]);
+  const [park,one,two] = c.tests;
+  for (let k=0;k<9;k++) {
+    assert.deepEqual(park.yes[k],park.yes[0]);
+    assert.equal(two.yes[k][k],1);
+    assert.ok(one.yes[k].every((x)=>x>=0 && x<=1));
+  }
+}
+for (const id of ['gluon','w-plus','w-minus','z-boson','higgs'])
+  assert.equal(result.standings.find((x)=>x.id===id).score, 0);
 assert.throws(() => report({...data, regions: null}), /Missing marker/);
 const regional = ['charged-antileptons', 'up-type', 'down-type', 'anti-up-type'];
 for (const id of regional) {
