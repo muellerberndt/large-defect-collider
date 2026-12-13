@@ -272,10 +272,10 @@ function modes(lines, history, eligible) {
 function rest(c, lines) {
   const values = Object.values(lines).map((l) => l.gap);
   el('reading-body').innerHTML =
-    heading(tag('Every entry'), 'Can we weigh these excitations?',
+    heading(tag('Every entry'), 'Can observers fix a rest energy?',
       'Each record gives a charge comparison. Its change in the electric part of the release energy depends on the field before the change. The archive fixes the difference only. Every entry therefore carries an unresolved rest energy, including those reporting zero electric change.') +
     stats([['0', 'entries with a rest energy'], ['12', 'relative lines'], [Math.min(...values).toFixed(4) + '–' + Math.max(...values).toFixed(4), 'radians per two counts']]) +
-    '<p>A mass measurement needs a way to recognize the same excitation in a later comparison, a rest reference and a calibrated clock or recoil measurement. The prepared triples give relative lines on identical copies. A common price per conserved upper is invisible at every stop.</p>' +
+    '<p>A rest-energy measurement needs a way to recognize the same excitation in a later comparison, a rest reference and a calibrated clock or recoil measurement. The prepared triples give relative lines on identical copies. A common price per conserved upper is invisible at every stop.</p>' +
     '<p>' + c.rest_energy.reason + '</p>' +
     '<p><a href="#modes">Compare the twelve lines</a> · <a href="instruments.html">Energy and occupancy tests</a> · <a href="journal.html">Journal</a></p>' +
     sources(research + 'rest_reference/README.md', ['census.json', dataURL('census.json')]);

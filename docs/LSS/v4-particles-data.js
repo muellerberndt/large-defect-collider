@@ -63,9 +63,9 @@ export const groups = [
       ['tau', 'Tau', 'τ⁻', 'III'],
     ],
     'A booked transfer carries −e to a vacant neighbour, and a replay probe confirms occupancy.',
-    'Its mass, spin and flavour remain open.',
+    'Spin and flavour need their own tests.',
     'Which negative partner did the receiver get?',
-    'An electron, muon and tau carry the same charge. A spinless signal could also pass this detector. Compare the same signal under rotation and in a calibrated decay or mass test.',
+    'An electron, muon and tau carry the same charge. A spinless signal could also pass this detector. Compare the same signal under rotation and in a calibrated decay or rest-energy test.',
     'charged',
   ),
   group(

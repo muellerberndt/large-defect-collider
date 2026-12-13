@@ -133,7 +133,7 @@ export const SITE = Object.freeze({
       'journal.html': 'Journal',
       'evidence.html': 'Evidence',
     }),
-    banner: 'Every reading on these pages comes from runs of the v4 law. No v3 measurement or score fills a gap.',
+    banner: 'Every reading here comes from v4 runs. No v3 value fills a gap.',
   }),
 });
 

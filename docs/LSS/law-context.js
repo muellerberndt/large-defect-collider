@@ -3,6 +3,7 @@
 // law switch into every masthead. A page that still sees a law it has no data for, such as
 // an unknown name, shows a notice in place of its content and no reading of another law.
 import {DATASETS,DEFAULT_LAW,LAWS,PAGES,PROGRAMME,hasDataset,lawById,lawSourceURL,resolveLaw} from './laws.js';
+import {mountHelp} from './player-help.js';
 
 const requested = new URLSearchParams(location.search).get('law');
 export const lawName = requested || DEFAULT_LAW;
@@ -103,5 +104,8 @@ if (typeof document !== 'undefined') {
     else document.body.prepend(notice());
   }
   document.documentElement.removeAttribute('data-law-pending');
+  // Every page with a masthead gets its ? toggle and the tooltips of its labels. Page scripts that
+  // mount the help themselves run first; mountHelp does nothing a second time.
+  if (header) document.addEventListener('DOMContentLoaded', () => mountHelp(), {once: true});
   if (requested) for (const type of ['pointerdown', 'focusin', 'click']) document.addEventListener(type, propagate, true);
 }

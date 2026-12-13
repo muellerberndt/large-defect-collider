@@ -2,7 +2,7 @@
 // the finder, the two panes, the transport and the index of replays) so that both laws
 // share one layout. tools/site-pages.mjs writes it into docs/v4/index.html, and
 // v4-player.js fills it in. This module imports nothing, so the page generator can read it.
-export const playerIntro = 'Each replay compares the native screen (left) with the readings of named observers (right). A v4 replay prepares three recorded neighbours on fresh copies and runs the registered v4 exchange.';
+export const playerIntro = 'Each replay compares the native screen with the readings of named observers. A v4 replay prepares three recorded neighbours on fresh copies and runs the registered v4 exchange.';
 
 const search = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg>';
 const notes = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14v16H7a2 2 0 0 1-2-2z M8 4v16 M11 9h5 M11 13h4"/></svg>';

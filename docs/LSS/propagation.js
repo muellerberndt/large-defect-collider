@@ -220,7 +220,9 @@ async function init() {
     if(!res.ok)throw Error('HTTP '+res.status);
     const data=await res.json();boards=data.boards;
     el('board').value=Object.hasOwn(boards,q.get('board'))?q.get('board'):'l202';
-    el('catalogue').href=href('catalogue.html');
+    // The masthead link to the catalogue keeps a dataBase parameter, as the bench links do.
+    const catalogue=document.querySelector('.mast nav a[href="catalogue.html"]');
+    if(catalogue)catalogue.href=href('catalogue.html');
     el('ensemble-link').href=href('ensembles.html');
     await loadBoard(el('board').value,true);
     el('sim-status').textContent='';

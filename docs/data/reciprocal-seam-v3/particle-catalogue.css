@@ -1,8 +1,11 @@
 .atlas-page main { width: min(83rem, calc(100% - 2.5rem)); }
 .atlas-page .catalogue-path { margin: 1.45rem 0 .55rem; }
 .catalogue-path a, .inspection-nav a { font-size: .84rem; }
-.atlas-page .ledger-nav { margin: -.3rem 0 1.05rem; }
+.atlas-page .ledger-nav { margin: .9rem 0 1.05rem; }
 .catalogue-intro { max-width: 82ch; margin: .55rem 0 1.3rem; color: var(--muted); }
+/* The slice choice and the receipt link share one line. */
+.catalogue-intro label { display: inline-flex; flex-direction: row; align-items: center; gap: .5rem; font-size: inherit; }
+.catalogue-intro select { width: auto; max-width: 100%; }
 [hidden] { display: none !important; }
 p { max-width: 90ch; }
 .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); background: var(--surface); margin: 1.2rem 0; }

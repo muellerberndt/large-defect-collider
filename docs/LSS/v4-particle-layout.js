@@ -87,7 +87,7 @@ function experiments() {
             'Set both links toward B to −18 thirds, with an uncertainty of one third each. With two identical negative inputs B is vacant 71.61–73.37% of the time. A distinguishable tag predicts 48.86–54.32%. Reversing the field reverses the ordering. Marking every position gives another result. The tag is a rival model. These predictions leave electron, muon and tau tied.',
           ) +
           note(
-            'At zero charge, a symmetry forces both predictions to agree for every sequence of these two contacts. The neutral test needs a different observable. Neither comparison measures rest mass or physical spin.',
+            'At zero charge, a symmetry forces both predictions to agree for every sequence of these two contacts. The neutral test needs a different observable. Neither comparison measures physical spin.',
           ) +
           band([link('#v4-probe', 'How B detects a vacancy'), link('particles-quarks.html#v4-reference-bank', 'Compare equal-charge controls')]) +
           studyLinks('two-inputs-one-vacancy'),
@@ -362,7 +362,7 @@ function head(title, family) {
     '<div class="ledger-title"><div><p class="technical">' + scope + '</p><h1>' + title + '</h1></div></div>' +
     (family ? '<p class="candidate-intro">' + intro[family] + '</p>' : '') +
     '<p class="candidate-intro">' +
-    link('catalogue.html', 'Excitation catalogue') + ' · ' +
+    link('reciprocal-seam-particle-catalogue.html', 'Detailed excitation catalogue') + ' · ' +
     link(archive + '#v4-files', 'Run receipt') + ' · ' +
     link('standard-model.html', 'All particle groups') + ' · ' +
     link('particle-guide.html', 'Particle guide') +
@@ -386,8 +386,10 @@ function footer() {
 
 // One family page: the group rows of that family, then its collapsed experiments.
 export function familyLayout(family) {
+  // Highest standing first, as the Standard Model table and the v3 family pages order them.
   const rows = groups
     .filter((g) => g.family === family)
+    .sort((a, b) => scoreFor(a.id).rank - scoreFor(b.id).rank)
     .map((g) => {
       const {score, rank, passed} = scoreFor(g.id);
       return (
@@ -494,7 +496,7 @@ export function mapLayout() {
     body + '\n</table><p id="map-empty" hidden>No matching entries. <button type="button">Show all particles</button></p></section>' +
     '<nav class="map-more" aria-label="More measurements">' +
     families.map((f) => link(familyPage(f), f.slice(0, -1) + ' experiments')).join('') +
-    link('reciprocal-seam-particle-catalogue.html', 'Excitation catalogue') + '</nav>' +
+    link('reciprocal-seam-particle-catalogue.html', 'Detailed excitation catalogue') + '</nav>' +
     '<details class="map-key" id="run-details"><summary><strong>Run details</strong> <span>Level 202 · radius 13,952 · shot 0</span></summary><div class="key-body">' +
     '<p>Release 20261203-electric-seams-v1 · seed 2026120202 · sharp electric shot 0. The primary repair is shared with v3. Predictions after release use the v4 exchange on separate copies.</p>' +
     '<p>' + link('../LSS/data/reciprocal_seam_v4/long_13952.json', '39 source records ↓') + ' · ' + link(archive + '#v4-files', 'Run and checksums ↗') + ' · ' +
@@ -560,9 +562,9 @@ export function sourcesLayout() {
   const order = Object.keys(directory.groups).sort((a, b) => Number(reader(a) !== 'Two neighbours') - Number(reader(b) !== 'Two neighbours'));
   const files = ['census.json', 'directory.json', 'eligible.json', 'long_13952.json'];
   return (
-    '<nav class="catalogue-path" aria-label="Related views">' + link('./', 'Large Defect Collider') + link('catalogue.html', 'Defect catalogue') +
+    '<nav class="catalogue-path" aria-label="Related views">' + link('./', 'Large Defect Collider') + link('catalogue.html', 'Excitation catalogue') +
     link('standard-model.html', 'Standard Model candidates') + '</nav>' +
-    '<h1>Excitation catalogue</h1>' +
+    '<h1>Detailed excitation catalogue</h1>' +
     '<p class="catalogue-intro"><label>Level 202 slice <select aria-label="Level 202 slice"><option>Radius 13,952</option></select></label> · ' +
     link(archive + '#v4-files', 'Run receipt') + '</p>' +
     '<p class="catalogue-intro">The v4 run of radius 13,952 supplies every record in this catalogue. A footprint joins complete faces across strict repairs. ' +

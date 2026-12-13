@@ -18,6 +18,7 @@ h1{font-size:clamp(1.8rem,3.2vw,3.25rem);font-weight:540;letter-spacing:-.055em;
 .search input{width:100%;min-width:0;outline:none;background:transparent;border:0;font:.84rem var(--mono)}
 .search input::placeholder{color:var(--soft)}
 .search kbd{font:.75rem var(--mono);background:#121f17;border:1px solid #2a4131;color:#acc3b2;padding:.05rem .35rem;border-radius:2px}
+@media (hover:none){.search kbd{display:none}}
 .results{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:min(65vh,32rem);overflow:auto;background:#0b130e;border:1px solid #44684b;box-shadow:0 14px 45px #000b;padding:.3rem}
 .results [role=option]{display:block;cursor:pointer;padding:.65rem .7rem;border-left:2px solid transparent}
 .results [aria-selected=true],.results [role=option]:hover{background:#18281c;border-left-color:var(--green)}
