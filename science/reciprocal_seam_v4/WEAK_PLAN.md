@@ -43,3 +43,22 @@ carrier. Test the matter explanation before considering new credit.
    boundary from persistence, binding, propagation of the whole group,
    calibrated mass, spin or a weak resonance. Preserve other possible
    assignments that give the same readings.
+
+## Follow-up after finding a joint response in the four occupied homes
+
+A closed four-home experiment cannot test whether four occupied homes stay
+together. Look for the same 56 classes with a quiet contact to a distinct
+vacancy beyond each end. Require both visits to follow the corresponding
+strict repair, with each vacancy empty both initially and at settlement.
+Choose the first eligible gateway per end and count the central link once.
+Use the recorded local order of these five contacts. Hold all others fixed.
+
+Compare the six occupancy readings on new copies through the same twelve
+counts. Test a rigid four-site footprint by summing its original and both
+translated placements. Record the separated fraction and how often both
+outside receivers report occupancy. Keep a control with both end exchanges
+parked at the same counts. Compare to the same release with the middle
+exchange parked. Require an independent reproduction of the predictions.
+Report every eligible pattern, including a missing comparison if any. A gap
+inside the four occupants tests strict contiguity only. It cannot decide
+whether a less rigid group stays within a finite radius on a larger domain.
