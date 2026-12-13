@@ -141,8 +141,9 @@ export async function buildSettled(entry,{query,signal}){
         meta:fmt(sphere.strict)+' strict services in '+fmt(sphere.maxDepth)+' ranks'};
     }
     if(entry.kind==='consensus'){
-      const {causalReplay}=await import('./player-causal.js');
-      const built=await causalReplay({causal:{kind:'consensus',observer:0}},camera,new URLSearchParams(),{base:assetBase,signal});
+      // Every journal of the sphere, written by the v4 transactions, with its seals.
+      const {consensusReplay}=await import('./v4-causal.js');
+      const built=consensusReplay(camera,sphere,{observer:0});
       if(signal?.aborted)return null;
       const a=arrivals(camera),volumeFrames=built.frames.map(f=>a.central[Math.min(f.step,a.central.length-1)]);
       const study=built.frames.map(f=>({title:f.label,phase:'Agreed history',caption:f.reading,rows:[['Screen',f.screen]]}));
@@ -180,8 +181,11 @@ export async function buildSettled(entry,{query,signal}){
     return {screen,wide,volume:{label:r.label,description:r.description,frames:r.central},study:{status:'Level 202 slice · run r13952',scope:sliceCheck,frames:study},context,view:'volume',meta:'Central gateway receipts'};
   }
   if(entry.kind==='slice-growth'){
-    const {causalReplay}=await import('./player-causal.js');
-    const built=await causalReplay({causal:{kind:'growth',tip:16}},wide,query,{base:assetBase,signal});
+    // Observer 0's records and every record below them, written by the v4 transactions on the cut.
+    const {growthReplay}=await import('./v4-causal.js');
+    const scope=query?.get('scope')==='past'?'past':'interval',rule=query?.get('rule')==='consultations'?'consultations':'credited';
+    const tip=/^\d+$/.test(query?.get('tip')??'')?Number(query.get('tip')):16;
+    const built=growthReplay(wide,{tip,scope,rule});
     if(signal?.aborted)return null;
     const a=arrivals(wide),volumeFrames=built.frames.map(f=>a.central[Math.min(f.step??0,a.central.length-1)]);
     const screen={...fitCamera(wide,6),...built.screen,frames:built.frames.map(f=>({label:f.label,reading:f.screen,activeOffsets:f.activeOffsets,events:[]})),kind:'instrument'};

@@ -68,6 +68,7 @@ node('v4 catalogue, footprints, arrival counts and release comparisons','docs/LS
 node('v4 relative energy, duration and return comparisons','docs/LSS/v4-energy-test.mjs');
 node('v4 player and marked controls','docs/LSS/v4-player-test.mjs');
 node('v4 settled spheres, the Level 202 camera and releases on complete spheres','tools/verify-v4-player-data.mjs');
+node('v4 causal set reader: transactions, seals, the archived journals and the v3 order on versions','tools/verify-v4-causal-set.mjs');
 node('v4 particle sources, controlled responses and sensitivity to omitted designs','docs/LSS/v4-particles-test.mjs');
 for(const [label,script] of [
   ['archive reader and its corruption controls','verify-electric-archive'],

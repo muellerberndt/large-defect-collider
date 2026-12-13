@@ -1402,7 +1402,7 @@ with sync_playwright() as p:
         for address, view in [("v4/?replay=sphere-journal-3", "volume"), ("v4/?replay=sphere-settle-3", "state"), ("v4/?replay=sphere-consensus-2", "causal"),
                               ("v4/?replay=sphere-journal-8", "volume"), ("v4/?replay=slice-journal", "volume"), ("v4/?replay=slice-far", "volume"),
                               ("v4/?replay=slice-repairs", "volume"), ("v4/?replay=slice-growth", "causal"), ("v4/?home=122&level=8&view=volume", "volume"),
-                              ("v4/?replay=slice-growth&view=causal", "causal"), ("v4/?replay=sphere-journal-3&view=state", "state"), ("v4/?home=1358981654&view=causal", "state")]:
+                              ("v4/?replay=slice-growth&view=causal", "causal"), ("v4/?replay=sphere-journal-3&view=state", "state"), ("v4/?home=1358981654&view=causal", "causal")]:
             page, problems = fresh()
             page.goto(base + address, wait_until="load", timeout=60000)
             try: page.wait_for_function("(document.getElementById('v4-volume-meta')?.textContent ?? '').length > 0", timeout=90000)

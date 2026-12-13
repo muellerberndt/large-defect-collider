@@ -5,7 +5,8 @@ import {lineText,loadGaps,result} from './v4-gap.js';
 // read the shared primary records of the v4 runs. Release replays run the v4 exchange on prepared copies.
 import {createScreenView} from './player-screen.js';
 import {createVolumeView} from './player-volume.js';
-import {createCausalView} from './causal-view.js';
+import {createCausalView,prepareScene} from './causal-view.js';
+import {releaseOrder} from './v4-causal-set.js';
 import {placeSlice} from './sphere-geometry.js';
 import {screenPoint} from './replay-data.js';
 import {loadMaterialPortChart} from './material-ports.js';
@@ -54,6 +55,29 @@ function makeScene(entry,chart) {
 // A release involves three cells. Their records give observer 0 no spatial effective description, so the
 // volume stays empty, as for the experiments of the reference player. The versions at which observer 0 first
 // holds the initial reports of A, H and B stand in the stage readings.
+// The records that A, H and B append on a copy after release, in a window of the last 16 local counts. The v4
+// reader lists them (v4-causal-set.js): a comparison reads both participants' previous records, a wait only the
+// waiting participant's own.
+const names=['A','H','B'],spots=[[0,0],[1.6,.9],[1.6,-.9]];
+function releaseScene(birthFirst,through,width=16) {
+  const contacts=birthFirst?[[0,1],[0,2]]:[[0,2],[0,1]],from=Math.max(0,through-width),set=releaseOrder(contacts,through,from);
+  const members=Int32Array.from({length:set.size},(_,x)=>x),place=new Float32Array(3*set.size);
+  for (const x of members) {const [px,py]=spots[set.owner[x]];place[3*x]=px;place[3*x+1]=py;place[3*x+2]=set.version[x]-from;}
+  const describe=x=>{
+    const who=names[set.owner[x]],k=set.version[x];
+    if (!k) return who+', release record on a fresh copy of the preparation.';
+    const earlier=k===from?' The record it read lies before this window.':'';
+    if (set.kinds[x]===2) return who+', record '+fmt(k)+' from release: a wait while its neighbour compares. It read its own record '+fmt(k-1)+'.'+earlier;
+    const [a,b]=contacts[(k-1)%2];
+    return who+', record '+fmt(k)+' from release: the comparison of '+names[a]+' and '+names[b]+'. It read record '+fmt(k-1)+' of both.'+earlier;
+  };
+  return prepareScene({set,members,place,radius:2,height:Math.max(1,through-from),describe,appear:Int32Array.from(set.version),
+    own:Uint8Array.from(set.owner,o=>o===0?1:0),captions:[0,1,2].map(p=>[set.id(p,through),names[p]]),
+    summary:'Each dot is one record of A, H or B on a copy after release. Height is the local count from release, which is no clock. A comparison joins the previous records of both participants. A wait joins only the waiting participant’s own previous record. The horizontal directions only separate the three participants. Select a dot to see what lies below and above it.',
+    legend:[['first','Records of A'],['event','Records of H and B']]});
+}
+const releaseMeta=['Release records · v4 reader','The records that A, H and B append on a copy after release, read by the v4 reader: one per local count, a comparison or a wait. The window shows the last 16 counts.'];
+
 const releaseVolume={label:'No volume reading',
   description:'A release involves three cells: A, H and B. Their records support no spatial effective description at observer 0. Such a description needs the records of many observers. The settled journals of the large spheres and of the Level 202 slice show them.',
   frames:[{label:'',reading:'',marks:[]}]};
@@ -201,6 +225,7 @@ function setupPlayer(root,data,complete,chart,lines) {
   el('in').onclick=()=>screen.setZoom(screen.getZoom()*1.25);
   el('reset').onclick=()=>screen.resetCamera();
   el('causal-clear').onclick=()=>causalView.select(-1);
+  const causalHelp=el('right-causal').dataset.help;
 
   // The right pane, as in the v3 player: the observer's receipt shells, the readings of the instrument, or the causal set.
   function changeView(mode,remember) {
@@ -223,7 +248,7 @@ function setupPlayer(root,data,complete,chart,lines) {
     if (!['0','-1'].includes(field)) {fail('This field setting is unavailable.');field='0';}
     let n=Math.min(total,Math.max(0,Math.floor(Number(params.get('step'))||0)));
     let detector=Math.max(0,detectorKeys.indexOf(params.get('detector')));
-    let at,ex=entry.ex,panel,id,scene,playing=false,timer,plotStart;
+    let at,ex=entry.ex,panel,id,scene,records,playing=false,timer,plotStart;
     if (!traceCache.has(data)) traceCache.set(data,new Map());
     const traces=traceCache.get(data), sphere=entry.level!==202;
     const link=()=>{
@@ -265,6 +290,13 @@ function setupPlayer(root,data,complete,chart,lines) {
       }
       if (view==='volume') {volumeView.draw(volume,1);el('volume-reading').textContent=volume.frames[0].reading;}
       if (view==='state') drawChart();
+      if (view==='causal') {
+        records=releaseScene(panel.birth_first,n);causalView.draw(records,n,1);
+        const waiter=contact?(contact===ex.birth?'B':'H'):null;
+        el('causal-reading').textContent='Local count '+fmt(n)+' from release. '+(contact?pair.replace('–',' and ')+' compared, and '+waiter+' waited. ':'A, H and B each appended a release record on a fresh copy. ')+
+          'A count runs from release, is no clock and extends no sealed home journal.';
+        el('causal-legend').replaceChildren(...records.legend.map(([tone,text])=>{const item=document.createElement('li');item.textContent=text;item.dataset.tone=tone;return item;}));
+      }
     }
     function pause() {
       if (!playing) return;
@@ -346,8 +378,10 @@ function setupPlayer(root,data,complete,chart,lines) {
         return b;
       }));
       timeline.min=0;timeline.max=step.max=total;timeline.step=1;
-      paneMeta('No spatial reconstruction from three cells',volume.description);
+      paneMeta(...(view==='causal'?releaseMeta:['No spatial reconstruction from three cells',volume.description]));
       el('volume-empty').hidden=false;
+      el('right-causal').hidden=false;
+      el('right-causal').dataset.help='Show the records of A, H and B after release as a causal set: one dot per record, one line per record it read.';
       screen.resetCamera();
       paint();
     }
@@ -380,7 +414,12 @@ function setupPlayer(root,data,complete,chart,lines) {
         playing=false;cancelAnimationFrame(timer);
         el('play').dataset.playing='false';el('play').setAttribute('aria-label','Play replay');
       },
-      meta(){paneMeta('No spatial reconstruction from three cells',volume.description);},
+      meta(){paneMeta(...(view==='causal'?releaseMeta:['No spatial reconstruction from three cells',volume.description]));},
+      select(x) {
+        const note=el('causal-selection');
+        el('causal-clear').hidden=note.hidden=x==null||x<0;
+        if (x!=null&&x>=0&&records) note.textContent=records.describe(x);
+      },
       receipt(){
         return {law,run:data.run??'level'+entry.level,seed:data.seed,shot:0,
           ...(sphere?{level:entry.level,primary_records_sha256:data.primary_sha256,detector_readings_sha256:data.clock_sha256,source_sha256:ex.source_sha256}:{manifest_sha256:data.manifest_sha256,history_sha256:historyDigest}),
@@ -391,7 +430,7 @@ function setupPlayer(root,data,complete,chart,lines) {
           probabilities:Object.fromEntries(columns.map((k,i)=>[k,at(n)[i]])),url:link()};
       },
       file:()=>'v4-'+(sphere?'L'+entry.level+'-':'')+ex.owners[0]+'-'+id+'-'+n+'.json',
-      resize:()=>{if(view==='state')drawChart();}};
+      resize:()=>{if(view==='state')drawChart();if(view==='causal')paint();}};
   }
 
   // A settled replay: the shared primary repair and observer 0's journal, stage by stage as in the v3 player.
@@ -568,11 +607,11 @@ function setupPlayer(root,data,complete,chart,lines) {
     el('detector').hidden=settled;
     el('right-state').textContent=settled?'Stage readings':'Detector';
     el('right-state').dataset.help=settled?'The readings of the current stage, each with the observer or the instrument that took it.':'The readings of the four detectors on fresh copies at each local count.';
-    el('right-causal').hidden=true;el('causal-selection').hidden=el('causal-clear').hidden=true;el('causal-reading').textContent='';
+    el('right-causal').hidden=true;el('right-causal').dataset.help=causalHelp??'';el('causal-selection').hidden=el('causal-clear').hidden=true;el('causal-reading').textContent='';
     el('screen').style.visibility=el('volume').style.visibility='visible';
     el('play').disabled=el('prev').disabled=el('next').disabled=timeline.disabled=false;
     for (const card of root.querySelectorAll('#experiment-index a[data-id]')) card.toggleAttribute('aria-current',card.dataset.id===entry.id);
-    chosenView=['volume','state','causal'].includes(wanted)&&(settled||wanted!=='causal')?wanted:null;
+    chosenView=['volume','state','causal'].includes(wanted)?wanted:null;
     view=chosenView??(settled?'volume':'state');
     if (!settled) studyView.start(null);
     active=settled?settledReplay(entry,params):releaseReplay(entry,params);

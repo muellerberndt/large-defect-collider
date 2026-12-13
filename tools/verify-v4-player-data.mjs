@@ -13,7 +13,7 @@ import {readFileSync} from 'node:fs';
 import {settleSphere,observerJournal,sphereDigests,sphereCamera,placeSphere,journalCounts,journalBins,NEVER} from '../docs/LSS/v4-spheres.js';
 import {decodeCamera,arrivals,repairs} from '../docs/LSS/player-camera.js';
 import {loadMaterialPortChart} from '../docs/LSS/material-ports.js';
-import {causalReplay} from '../docs/LSS/player-causal.js';
+import {consensusReplay} from '../docs/LSS/v4-causal.js';
 import {selectPanel,simulate} from '../docs/LSS/v4-player-kernel.js';
 
 const read=name=>JSON.parse(readFileSync(new URL('../docs/LSS/data/'+name,import.meta.url)));
@@ -64,9 +64,9 @@ for(const record of spheres.levels){
     assert.equal(a.central.at(-1).count,record.origins);
     assert.equal(r.native.filter(f=>f.rank).reduce((n,f)=>n+f.events.filter(g=>g.strict).length,0),record.strict);
     if(record.level===2){
-      const built=await causalReplay({causal:{kind:'consensus',observer:0}},camera,new URLSearchParams());
+      const built=consensusReplay(camera,sphere,{observer:0});
       assert.ok(built.frames.length>record.last_version);
-      assert.match(built.meta,/^All 317 observers/);
+      assert.match(built.meta,/^All 317 observers .* v4 reader$/);
     }
   }
   checks++;

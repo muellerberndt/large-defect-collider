@@ -15,6 +15,16 @@ A version counts observer 0's own records and is no elapsed time. A shell's radi
 
 `node tools/verify-v4-player-data.mjs` settles the spheres of Levels 1 to 4 and 8 from the seed and compares both digests, decodes the Level 202 camera with the native port chart and requires every primary column to equal the v3 camera of the same seed, checks the journal bins against the camera, and replays both fields of every release on a complete sphere. [`science/reciprocal_seam_v4/player.py`](../../science/reciprocal_seam_v4/player.py) writes the four files from the archived run and checks each against its manifest.
 
+### The v4 causal set reader
+
+[Reader](v4-causal-set.js) · [Replays](v4-causal.js) · [Offline verifier](../../tools/verify-v4-causal-set.mjs)
+
+The causal set replays read the records with a reader of v4 itself. It executes the transactions of the protected journal that the v4 specification keeps: version zero holds an owner's home record; to make version r, an unsealed owner reads its own version r − 1 and version r − 1 of each mutually enrolled neighbour, appends each origin it has not seen with the lowest supplying gateway slot, and writes a seal that records its closing version once a comparison adds nothing. A neighbour that has sealed supplies its last version on the strength of its seal. The reader computes no distance. Each home record, version and seal is one event. Under credited reports a version links to its own previous version and to each neighbour version named as a supplier; under all consultations a record links to every neighbour record it read, the neighbour's seal where that neighbour closed before it.
+
+The verifier checks that every dispatch order and a full scan of each neighbour's version write the same records. It also checks that observer 0's records equal the archived journals of the v4 campaign on the complete spheres of Levels 1 to 4. On Level 202 they must equal the camera of run r13952. Every journal must equal the shortest-route compilation that the specification proves to be its normal form. The registered Level 2 preparation makes 7,540 productive updates and 320 seals. On the versioned records the order is the one the v3 reader gives, link by link and pair by pair, because v4 keeps the journal of v3. The v4 reader adds the seals, which the specification protects: one per owner, one comparison after its last version. No version reads a seal. Only a seal reads the seals of neighbours that closed before it. On the Level 2 sphere the chart scores are taken against this order. On the slice nothing seals within 16 versions.
+
+A release replay has a *Causal set* view of the records on its copy: each of A, H and B appends a release record, then one record per local count, a comparison that reads both participants' previous records or a wait that reads only its own. The window shows the last 16 counts. The counts run from release, are no clock and extend no sealed home journal.
+
 ## Release replays
 
 [Open the player](https://ldc.floatingpragma.ai/?law=reciprocal_seam_v4&home=1358981654&field=0&step=3) · [Source data](data/reciprocal_seam_v4/long_13952.json) · [Browser calculation](v4-player-kernel.js) · [Offline verifier](v4-player-test.mjs)
