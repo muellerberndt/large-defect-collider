@@ -1,4 +1,5 @@
-import {assetBase,element,mountHeader,localLink,level,searchMatches} from './player-shell.js';
+import {assetBase,element,mountHeader,localLink,level,searchMatches,currentLaw,lawHasPage} from './player-shell.js';
+import {entryLaw,lawById} from './laws.js';
 import {experiments,runExperiment,setups,groups,pages} from './player-experiments.js';
 import {loadCamera,fitCamera,catalogueCamera,arrivals,repairs} from './player-camera.js';
 import {loadKernel} from './electric-kernel.js';
@@ -11,7 +12,8 @@ import {archiveRoot} from './electric-archive.js';
 
 mountHeader('Player');
 const by=id=>document.getElementById(id);
-const choices=[...experiments,...setups];
+// The finder offers the entries recorded under the selected law.
+const choices=[...experiments,...setups].filter(e=>entryLaw(e)===currentLaw?.id);
 const number=new Intl.NumberFormat('en-US');
 const recordsURL=new URL('level202-r3000/manifest.json',archiveRoot).href;
 let screen,volume,current,job,study,pointer,causal,wide,track,drawnScreen,progress=0,playing=false,last=0,loop,visible,view='volume';
@@ -221,7 +223,7 @@ function fromURL(){
   if(pages[id])return {id,href:pages[id]};
   if(id)return choices.find(e=>e.id===id);
   if(p.has('id')||p.has('station')||p.has('source'))return {id:'custom-record',board:p.get('board'),title:p.has('id')?'Footprint '+p.get('id'):'Station '+(p.get('station')??p.get('source')),category:'Catalogue wiring',summary:'Registered catalogue origin and reciprocal native wiring.'};
-  return setups[0];
+  return setups.find(e=>choices.includes(e))??choices[0];
 }
 // The screen needs the stage of each comparison and of each owner's strict service.
 function sequenceComparisons(s,source){
@@ -238,6 +240,7 @@ function studyFrames(e,stages){
   });
 }
 async function open(e){
+  if(!lawHasPage)return;
   job?.abort();const own=job=new AbortController();const signal=own.signal;
   stop();screen=volume=pointer=study=causal=track=wide=drawnScreen=null;progress=0;visible=null;screenView.setContext(null);
   by('right-causal').hidden=true;by('causal-scope').hidden=true;by('causal-clear').hidden=true;by('causal-selection').hidden=true;by('causal-reading').textContent='';
@@ -266,7 +269,7 @@ async function open(e){
     heading.textContent=staged?'Readings':'Observer view';
     heading.dataset.help=staged?'This pane lists the readings of the current stage, each with the observers or the instrument that took it. A count over every owner of the cut is a census of the replay, which no single observer holds.'
       :'This pane shows what an observer can infer from its available records. The journal can contain a reading before it can assign a spatial position.';
-  }by('level').textContent=[level(e.board),e.category].filter(Boolean).join(' / ');
+  }by('level').textContent=[lawById(entryLaw(e))?.label,level(e.board),e.category].filter(Boolean).join(' / ');
   // The record behind the replay: its journal entry, its section of the engine reference or its research record.
   by('notes').href=e.id==='custom-record'?localLink('catalogue.html',Object.fromEntries(query)):
     !e.notes?recordsURL:/^https:/.test(e.notes)?e.notes:localLink(e.notes.split('#')[0])+'#'+e.notes.split('#')[1];
@@ -317,7 +320,7 @@ async function open(e){
       const dest=element('a','Inspect native record');dest.href=localLink('native-inspection.html',Object.fromEntries(query));by('related-replays').append(dest);
     }else{
       const stages=await runExperiment(e,await loadKernel(),{...opts,camera:all});if(signal.aborted)return;
-      const sd={program:e.program,journal:e.journal??/^journal\.html#(.+)$/.exec(e.notes??'')?.[1]??e.id,status:e.status??(e.evidence?'Observer measurement record':e.archive?'Level 202 archive and detector controls':e.openwave?(e.board==='L2'?'Journal reconstruction on the complete Level 2 wiring':'Reciprocal Seam comparison on a registered camera'):'Electric seam replay'),scope:e.scope,receiptURL:e.receiptURL,
+      const sd={law:entryLaw(e),program:e.program,journal:e.journal??/^journal\.html#(.+)$/.exec(e.notes??'')?.[1]??e.id,status:e.status??(e.evidence?'Observer measurement record':e.archive?'Level 202 archive and detector controls':e.openwave?(e.board==='L2'?'Journal reconstruction on the complete Level 2 wiring':'Reciprocal Seam comparison on a registered camera'):'Electric seam replay'),scope:e.scope,receiptURL:e.receiptURL,
         receipt:stages.find(s=>s.receipt)?.receipt??null,
         frames:stages.map(s=>({title:s.title,caption:s.description,phase:e.category,rows:s.rows.map(([label,value])=>({label,value}))}))};
       study=sd;studyView.start(sd);by('state-unavailable').hidden=true;

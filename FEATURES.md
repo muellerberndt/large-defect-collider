@@ -160,6 +160,16 @@ hashes with `python3 tools/build-evidence-catalogue.py`.
 - The browser resolution and navigation controls are display features. Dependencies, scheduled ranks and versions order records. Only a calibrated named clock makes a duration.
 - A stage of an experiment that reads another cut, such as the radius-7,904 archive, says so on the screen pane, which keeps the cut of the entry.
 
+### Repair law
+
+Each page and tool reads one repair law at a time. [Reciprocal Seam (v3)](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam) is the default and the law of every published replay, catalogue and particle candidate. [Reciprocal Seam v4](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam_v4) is in development: the collider has no kernel and no runs for it.
+
+- **Browser.** The masthead of every page has a law switch. It sets `?law=NAME`, and every link to another page of the collider keeps it. Without the parameter a page shows v3, so earlier links open as before. A page whose data the chosen law lacks shows a notice in place of its content and no reading of another law. The player names the law in the replay header and the record panel, and its export adds the law beside any pin the record carries.
+- **Command line.** `node tools/laws.mjs` lists the laws, their RER source, pinned revision, release and data (`--json` for the register). Every Node tool that reads options, as well as `tools/slice.mjs` and `tools/consensus-atlas.mjs`, accepts `--law NAME` and exits with status 2 on a law without a kernel. `./target/release/lss --law reciprocal_seam …` runs the native kernel and refuses any other law.
+- **Register.** [`docs/LSS/laws.js`](docs/LSS/laws.js) names each law, its kernel and release, the data recorded under it and the data each page shows. A player entry names its law in `law`; an entry without one belongs to v3. [`tools/verify-laws.mjs`](tools/verify-laws.mjs) checks the register against the shipped kernel, every page, every replay and the `--law` option of the Node tools and the native runner.
+
+When v4 is final, its runs repeat the v3 programme: complete settlement of the smaller spheres, a large slice of the Level 202 sphere for the excitation catalogue, then the Standard Model candidates. Each product is registered under the law that produced it, and the pages show it under that law only.
+
 ### Address parameters
 
 | Page | Parameters |
@@ -170,6 +180,7 @@ hashes with `python3 tools/build-evidence-catalogue.py`.
 | Substrate inspection | `id`, `station`, `source`, `offset`, `observer`, `pair`, `encounter`, `stage`, `radius`, `x` and `y`. |
 | Moving defect | `board`, `protocol`, `holds`, `radius`, `step`, `arm` and `survey`. |
 | Every page that reads data | `dataBase` names a compatible mirror of the data folder. The mirror supplies the same schemas, digests and receipts. |
+| Every page | `law` selects the repair law. `reciprocal_seam` (v3) is the default; `reciprocal_seam_v4` shows only what is recorded under v4. |
 
 A value outside its range is clamped or ignored. An entry id that the player does not know shows a notice. A cut that has not been released shows a notice, and the page reads the default cut.
 

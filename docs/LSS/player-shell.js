@@ -1,5 +1,7 @@
 import {dataDirectory} from './asset-directory.js';
 import {mountHelp} from './player-help.js';
+import {currentLaw,lawHasPage} from './law-context.js';
+export {currentLaw,lawHasPage};
 
 const params = new URLSearchParams(location.search);
 export const assetBase = dataDirectory(params.get('dataBase'));
@@ -9,6 +11,7 @@ export function localLink(page, values = {}) {
   const url = new URL(page, location.href);
   for (const [key, value] of Object.entries(values)) if (value != null) url.searchParams.set(key, value);
   if (params.has('dataBase')) url.searchParams.set('dataBase', assetBase.href);
+  if (params.has('law') && !url.searchParams.has('law')) url.searchParams.set('law', params.get('law'));
   if (!url.searchParams.has('run') && /^level202-r[1-9]\d*$/.test(params.get('run')) && /(?:catalogue|standard-model|face-defect|native-inspection|slices)\.html$/.test(url.pathname)) url.searchParams.set('run',params.get('run'));
   return url.href;
 }

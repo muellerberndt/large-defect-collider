@@ -74,6 +74,7 @@ for(const [label,script] of [
   ['rulers from records against exact chain weights and the engine’s links','verify-rulers'],
   ['pinned readings with every sine, tangent and logarithm moved in its last place','verify-rounding'],
   ['player register and the journal replay','verify-player-register'],
+  ['repair laws: register, page switch, replay laws and the --law option','verify-laws'],
   ['weighing player, station counts and guided controls','verify-weighing-player'],
   ['particle table against its ranking data','verify-particle-table'],
   ['Reading to preparation and free signals','verify-reading-index'],

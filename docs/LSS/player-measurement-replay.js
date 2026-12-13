@@ -1,5 +1,12 @@
 import {element,localLink} from './player-shell.js';
 import {weighingControls} from './weighing-controls.js';
+import {DEFAULT_LAW,lawById} from './laws.js';
+
+// An exported record names the repair law it was recorded under, beside any pin it already carries.
+function withLaw(receipt,id){
+  const law=lawById(id??DEFAULT_LAW);
+  return law?{...receipt,law:{id:law.id,title:law.title,...(law.rer.pin?{pin:law.rer.pin}:{}),...receipt.law}}:receipt;
+}
 
 export function createMeasurementReplay(panel,adjacent) {
   const by=id=>panel.querySelector('[id="'+id+'"]');
@@ -10,7 +17,7 @@ export function createMeasurementReplay(panel,adjacent) {
   previous.onclick=()=>adjacent(index-1);
   download.onclick=()=>{
     if(!study?.receipt)return;
-    const blob=new Blob([JSON.stringify(study.receipt,null,2)+'\n'],{type:'application/json'});
+    const blob=new Blob([JSON.stringify(withLaw(study.receipt,study.law),null,2)+'\n'],{type:'application/json'});
     const url=URL.createObjectURL(blob),link=document.createElement('a');
     link.href=url;link.download=study.receipt.experiment?'ldc-'+study.receipt.experiment+'.json':'ldc-unified-instrument.json';link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -23,7 +30,7 @@ export function createMeasurementReplay(panel,adjacent) {
     if(!data)return;
     if(['quark-weighing','candidate-mass-balance','source-clock'].includes(data.receipt?.experiment))
       by('study-records').after(weighingControls(data.receipt));
-    by('study-status').textContent=data.status;
+    by('study-status').textContent=[lawById(data.law??DEFAULT_LAW)?.label,data.status].filter(Boolean).join(' · ');
     by('study-scope').textContent=data.scope;
     by('study-receipt').href=data.receiptURL;
     by('study-program').href=data.program?localLink(data.program):localLink('journal.html')+'#'+data.journal;

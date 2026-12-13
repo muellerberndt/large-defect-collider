@@ -17,6 +17,7 @@ use std::{
 const HELP: &str = "lss --board l13|l202 --protocol travel|park|sustain|split|fuse|decay|gas|tracer|plasma
     [--steps N] [--holds N] [--region-offset native_offset] [--radius N]
     [--seed U32] [--pairs N] [--inverse-temperature BETA] [--fixture path] [--closed-edge-index I ...]
+    [--law reciprocal_seam]
 
 Writes one JSON observer snapshot per model step (including step zero).
 The parity sector uses patch-cut readers. The ensemble sector advances seeded
@@ -37,7 +38,37 @@ struct Options {
     inverse_temperature: Option<f64>,
 }
 
-fn options() -> Result<Options, String> {
+// The repair laws this binary runs. node tools/laws.mjs lists every law the collider names.
+const LAWS: [&str; 1] = ["reciprocal_seam"];
+
+// Removes --law NAME or --law=NAME from the arguments and refuses a law without a kernel here.
+fn take_law(args: &mut Vec<String>) -> Result<&'static str, String> {
+    let mut name: Option<String> = None;
+    let mut i = 0;
+    while i < args.len() {
+        let value = if args[i] == "--law" {
+            let value = args.get(i + 1).cloned().ok_or("missing value for --law")?;
+            args.drain(i..i + 2);
+            value
+        } else if let Some(value) = args[i].strip_prefix("--law=") {
+            let value = value.to_string();
+            args.remove(i);
+            value
+        } else {
+            i += 1;
+            continue;
+        };
+        if name.replace(value).is_some() {
+            return Err("--law is given twice".into());
+        }
+    }
+    let name = name.unwrap_or_else(|| LAWS[0].into());
+    LAWS.iter().copied().find(|law| *law == name).ok_or_else(|| {
+        format!("this build runs no kernel of the law {name}; it runs {}", LAWS.join(", "))
+    })
+}
+
+fn options(arguments: &[String]) -> Result<Options, String> {
     let mut config = Options {
         board: "l13".into(),
         protocol: "travel".into(),
@@ -51,7 +82,7 @@ fn options() -> Result<Options, String> {
         closed_edges: Vec::new(),
         inverse_temperature: None,
     };
-    let mut args = env::args().skip(1);
+    let mut args = arguments.iter().cloned();
     while let Some(arg) = args.next() {
         let value = args
             .next()
@@ -298,15 +329,16 @@ fn ensemble_run(out: &mut impl Write, p: &Fixture, c: &Options) -> Result<(), St
     Ok(())
 }
 fn execute() -> Result<(), String> {
-    let args: Vec<String> = env::args().skip(1).collect();
+    let mut args: Vec<String> = env::args().skip(1).collect();
+    take_law(&mut args)?;
     if matches!(args.first().map(String::as_str), Some("repair" | "exchange" | "withhold")) {
         return electric_cli::run(&args);
     }
-    if env::args().skip(1).any(|a| a == "--help" || a == "-h") {
+    if args.iter().any(|a| a == "--help" || a == "-h") {
         println!("{HELP}\n\nlss repair|exchange|withhold LEFT_STOCK RIGHT_STOCK [INITIAL_FLUX_THIRDS]");
         return Ok(());
     }
-    let c = options()?;
+    let c = options(&args)?;
     let raw = match &c.fixture {
         Some(file) => fs::read_to_string(file).map_err(|x| x.to_string())?,
         None => {
@@ -333,5 +365,38 @@ fn main() -> ExitCode {
             eprintln!("lss: {e}");
             ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod law_tests {
+    use super::take_law;
+
+    fn args(list: &[&str]) -> Vec<String> {
+        list.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn the_default_law_needs_no_option() {
+        let mut a = args(&["--board", "l13"]);
+        assert_eq!(take_law(&mut a), Ok("reciprocal_seam"));
+        assert_eq!(a, args(&["--board", "l13"]));
+    }
+
+    #[test]
+    fn the_option_is_removed_in_both_spellings() {
+        let mut a = args(&["repair", "--law", "reciprocal_seam", "1", "0"]);
+        assert_eq!(take_law(&mut a), Ok("reciprocal_seam"));
+        assert_eq!(a, args(&["repair", "1", "0"]));
+        let mut b = args(&["--law=reciprocal_seam", "--board", "l202"]);
+        assert_eq!(take_law(&mut b), Ok("reciprocal_seam"));
+        assert_eq!(b, args(&["--board", "l202"]));
+    }
+
+    #[test]
+    fn a_law_without_a_kernel_here_is_refused() {
+        assert!(take_law(&mut args(&["--law", "reciprocal_seam_v4"])).is_err());
+        assert!(take_law(&mut args(&["--law"])).is_err());
+        assert!(take_law(&mut args(&["--law", "reciprocal_seam", "--law=reciprocal_seam"])).is_err());
     }
 }

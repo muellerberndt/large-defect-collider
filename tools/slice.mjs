@@ -5,6 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {generateNativeSlice} from '../docs/LSS/native-slice.js';
+import {takeLaw} from './laws.mjs';
 
 const usage=`node tools/slice.mjs --board l13|l202 --station OFFSET | --footprint ID | --address FULL_FACE
   --mode archive|geometry    Archive uses actual local records. Geometry accepts any full address on the sphere.
@@ -13,11 +14,13 @@ const usage=`node tools/slice.mjs --board l13|l202 --station OFFSET | --footprin
   --output FILE              Write complete node/edge/path/geometry JSON
   --fixture FILE             Emit exact-address native Rust CLI fixture
   --assets DIRECTORY         Read local static data (defaults to docs/LSS/data).
+  --law NAME                 Repair law (default reciprocal_seam). node tools/laws.mjs lists them.
 Name the centre. --station takes a chart offset and reads the wiring shipped with the checkout.
 --address takes a full face address and builds fresh geometry anywhere on the sphere, with no archived
 load or enrollment readings. --footprint takes a formation of the catalogue and needs the screen-replay
 products of its cut, which the checkout does not ship: download them and pass their folder with --assets.`;
 if(process.argv.includes('--help')){console.log(usage);process.exit(0);}
+takeLaw();
 const keyMap={board:'board',station:'station_offset',footprint:'component_id',address:'address',mode:'mode',
               radius:'radius',budget:'budget',output:'output',fixture:'fixture',assets:'assets'};
 async function main(argv) {

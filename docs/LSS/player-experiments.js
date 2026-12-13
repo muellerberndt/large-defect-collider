@@ -1,6 +1,7 @@
 import {row9Followup,row30Followup} from './row-wave-followup.js';
 import {release} from './electric-archive.js';
 import {openWaveReplays,FACE} from './openwave-replays.js';
+import {DEFAULT_LAW} from './laws.js';
 const records='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/';
 // The OpenWave rows in row order, then the other experiments.
 export const experiments=[
@@ -120,6 +121,8 @@ export const setups=[
 
 // The order of the groups in the finder and in the index under the player.
 export const groups=['Unified instrument','Settled records','OpenWave rows','Experiments','Detector','Causal set'];
+// Each entry was recorded under one repair law. An entry that names none belongs to the default law.
+for(const e of [...experiments,...setups])e.law??=DEFAULT_LAW;
 // Every entry above plays in the player. These earlier entries opened separate pages. Their links still resolve.
 export const pages={'observer-volume':'./?setup=observer-journal','complete-spheres':'spheres.html','electric-instruments':'instruments.html',
   'work-meter':'instruments.html#work-meter','native-slices':'slices.html','ensembles':'ensembles.html','propagation':'propagation.html'};
