@@ -49,18 +49,19 @@ function drawPorts(wiring, offset, activePeer, onSelect) {
     const svg = vector('svg', {viewBox:'0 0 260 165', role:'group', 'aria-label':'This observer’s native gateway slots and material ports'});
     lastPortMap = svg;
     const cx = 130, cy = 82;
-    const marks = [];
+    const marks = [], bearings = [];
     for (const port of station.neighbors) {
       if (!Number.isFinite(port.x) || !Number.isFinite(port.y)) continue;
       const dy = port.y - station.y;
       const x = cx + 27 * (port.x - station.x + .5 * dy);
       const y = cy - 27 * Math.sqrt(3) / 2 * dy;
       svg.append(vector('line', {x1:cx, y1:cy, x2:x, y2:y, 'data-peer':port.offset}));
+      bearings.push(Math.atan2(y-cy, x-cx));
       const group = vector('g', {'data-peer':port.offset});
       group.append(vector('circle', {cx:x, cy:y, r:4}));
       const labelY = y > cy ? y + 17 : y - 8;
       group.append(vector('text', {x, y:labelY, 'text-anchor':'middle'}, 'Gate '+port.slot));
-      const materialY = labelY+(y>cy?12:-12);
+      const materialY = labelY+(y>cy?13:-13);
       group.append(vector('text', {x,y:materialY,'text-anchor':'middle','data-material-slot':port.slot,class:'material-slot'}));
       if (wiring.byOffset.has(port.offset)) {
         group.setAttribute('role', 'button');
@@ -75,8 +76,15 @@ function drawPorts(wiring, offset, activePeer, onSelect) {
       }
       marks.push(group);
     }
+    // "Here" goes on the side of the centre farthest from every gateway line: above, below, left or right.
+    const clearance = ([dx,dy]) => Math.min(Math.PI, ...bearings.map(b => {
+      const d = Math.abs(Math.atan2(dy,dx)-b) % (2*Math.PI);
+      return Math.min(d, 2*Math.PI-d);
+    }));
+    const [dx,dy] = [[0,-1],[0,1],[-1,0],[1,0]].reduce((best,side) => clearance(side) > clearance(best) ? side : best);
     const center = vector('g', {class:'local-port-center'});
-    center.append(vector('circle', {cx,cy,r:5}), vector('text', {x:cx, y:cy+17,'text-anchor':'middle'}, 'Here'));
+    center.append(vector('circle', {cx,cy,r:5}), vector('text', {x:cx+11*dx, y:cy+11*dy+(dy>0?9:dy<0?0:4),
+      'text-anchor':dx>0?'start':dx<0?'end':'middle'}, 'Here'));
     svg.append(...marks,center);
     box.replaceChildren(svg);
     labelMaterialPorts(wiring.board,station,svg);

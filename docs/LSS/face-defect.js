@@ -34,7 +34,20 @@ function pause(){
 function draw(){
   const W=canvas.width,H=canvas.height,N=record.forward.steps.length;
   const angle=i=>-Math.PI/2+2*Math.PI*i/N;
-  const points=new Map(record.forward.steps.map((s,i)=>[s.row,{x:W/2+W*.31*Math.cos(angle(i)),y:H/2+H*.34*Math.sin(angle(i))}]));
+  // The labels keep a readable size where the canvas is shown narrower than its pixel width, as on a phone.
+  const shown=canvas.getBoundingClientRect().width,k=shown>0?Math.max(1,W/shown):1;
+  const nodeFont=Math.round(13*k),valueFont=Math.round(15*k),node=11,gap=node+8,margin=14;
+  ctx.font=nodeFont+'px ui-monospace,monospace';
+  const labelWidth=Math.max(...record.forward.steps.map(s=>ctx.measureText(String(s.offset)).width));
+  // Each offset is written outside its node, away from the centre. The polygon shrinks until every label
+  // fits inside the canvas with a margin.
+  let rx=W*.31,ry=H*.34;
+  for(let i=0;i<N;i++){
+    const c=Math.abs(Math.cos(angle(i))),n=Math.abs(Math.sin(angle(i)));
+    if(c>1e-6)rx=Math.min(rx,(W/2-margin-(c>.3?labelWidth:labelWidth/2))/c-gap);
+    if(n>1e-6)ry=Math.min(ry,(H/2-margin-(n>.8?nodeFont:nodeFont/2))/n-gap);
+  }
+  const points=new Map(record.forward.steps.map((s,i)=>[s.row,{x:W/2+rx*Math.cos(angle(i)),y:H/2+ry*Math.sin(angle(i))}]));
   ctx.fillStyle='#06100a';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';
   centres=[];
   for(const [i,s] of route.steps.entries()){
@@ -46,15 +59,18 @@ function draw(){
     const d=Math.hypot(b.x-a.x,b.y-a.y),vx=(b.x-a.x)/d,vy=(b.y-a.y)/d;
     ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x+14*vx,y+14*vy);
     ctx.lineTo(x+3*vx-4*vy,y+3*vy+4*vx);ctx.lineTo(x+3*vx+4*vy,y+3*vy-4*vx);ctx.closePath();ctx.fill();
-    ctx.font='15px ui-monospace,monospace';ctx.fillStyle='#d4edd9';ctx.fillText(value==null?'?':field==='rank'?String(value):fmt(value),x-17*vy,y+17*vx);
+    const off=9+.55*valueFont;
+    ctx.font=valueFont+'px ui-monospace,monospace';ctx.fillStyle='#d4edd9';ctx.fillText(value==null?'?':field==='rank'?String(value):fmt(value),x-off*vy,y+off*vx);
     centres.push({x,y});
   }
   for(const [i,s] of record.forward.steps.entries()){
     const a=points.get(s.row),active=route.steps[position].row===s.row;
     ctx.fillStyle=active?'#193c23':'#0d2116';ctx.strokeStyle=active?'#b7ff9b':'#6aac80';ctx.lineWidth=2;
-    ctx.beginPath();ctx.arc(a.x,a.y,11,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.font='13px ui-monospace,monospace';ctx.fillStyle='#b7d2bc';
-    ctx.fillText(String(s.offset),a.x+26*Math.cos(angle(i)),a.y+24*Math.sin(angle(i)));
+    ctx.beginPath();ctx.arc(a.x,a.y,node,0,Math.PI*2);ctx.fill();ctx.stroke();
+    const c=Math.cos(angle(i)),n=Math.sin(angle(i));
+    ctx.font=nodeFont+'px ui-monospace,monospace';ctx.fillStyle='#b7d2bc';
+    ctx.textAlign=c>.3?'left':c<-.3?'right':'center';ctx.textBaseline=n>.8?'top':n<-.8?'bottom':'middle';
+    ctx.fillText(String(s.offset),a.x+gap*c,a.y+gap*n);
   }
 }
 function paint(){
@@ -98,6 +114,7 @@ canvas.onclick=e=>{
 };
 canvas.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(position+(e.key==='ArrowRight'?1:-1));}};
 window.addEventListener('pagehide',pause);
+new ResizeObserver(()=>{if(route)draw();}).observe(canvas);
 try{
   product=await window.catalogueRequest('/api/bench-faces');
   for(const [i,face] of product.faces.entries()){verify(face);by('arm').append(option(i,face.label+' · '+face.face_id));}

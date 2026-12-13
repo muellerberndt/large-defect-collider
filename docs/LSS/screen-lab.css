@@ -121,11 +121,11 @@ body.lab-page .atlas-masthead,.selection,.mining-card,.encounter-panel,.instrume
 .observer-select-label {display:block;margin:.8rem 0 .24rem;font:.8rem var(--mono);color:var(--muted);}
 #observer-select {width:100%;font:500 .82rem/1.35 var(--mono);}
 .observer-ports {margin:.45rem 0 .15rem;background:#040a05;}
-.observer-ports svg {width:100%;height:8rem;display:block;}
+.observer-ports svg {width:100%;height:10.5rem;display:block;}
 .observer-ports line,.observer-ports circle {stroke:#598864;stroke-width:1.5;}
 .observer-ports circle {fill:#245532;}
-.observer-ports text {font:500 10px var(--mono);fill:#acbcae;}
-.observer-ports .material-slot {fill:#a6b4a9;font-size:9px;}
+.observer-ports text {font:500 12px var(--mono);fill:#acbcae;}
+.observer-ports .material-slot {fill:#a6b4a9;font-size:11px;}
 .observer-ports .port-hit {stroke:none;fill:transparent;}
 .observer-ports g[role=button] {cursor:pointer;}
 .observer-ports g[role=button]:is(:hover,:focus) circle:not(.port-hit) {stroke:#effff0;fill:#eaffeb;}
