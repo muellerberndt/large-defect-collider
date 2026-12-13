@@ -32,6 +32,9 @@ class Writer:
         blob = gzip.compress(
             delta.view("u1").reshape(-1, 4).T.tobytes(), compresslevel=1, mtime=0
         )
+        # Match the deposited macOS gzip header. Python 3.13 otherwise writes
+        # 255 here, changing every page digest even for identical records.
+        blob = blob[:9] + b"\x13" + blob[10:]
         self.pages[label].append(
             [self.stream.tell(), len(blob), len(chunk), sha256(blob).hexdigest()]
         )

@@ -2,6 +2,12 @@
 
 [Catalogue](https://ldc.floatingpragma.ai/catalogue.html?law=reciprocal_seam_v4) · [Journal](https://ldc.floatingpragma.ai/journal.html?law=reciprocal_seam_v4) · [Atlas](https://floatingpragma.ai/experiments/lss202-data.html?law=v4) · [Local copy of the selected records](../../docs/LSS/data/reciprocal_seam_v4/long_13952.json)
 
+## 13 December 2026 · Audit of the extended cut
+
+[Rebuild and controls](MARKERS.md) · [Current source fingerprints](../../docs/LSS/data/reciprocal_seam_v4/observer-audit.json) · [Candidate guide](../../docs/LSS/v4-particles.md)
+
+Use the current fingerprints for radius 13,952. Eleven examples in the original history keep their radius 7,904 fingerprints. The new receipt preserves those references separately. All 39 examples match in native offsets, formation signs and booked records. Of the 493,776 distinct homes in the eligible triples, 12,113 had no receipt at observer 0 by this cut. The new comparisons distinguish the archived readings, predictions on fresh copies and supplied probes.
+
 ## 13 December 2026 · Seven receivers and a separate v4 release
 
 The [Level 202 run](https://github.com/FloatingPragma/observer-patch-holography/blob/9a0e23ae978a2a8d97ef9876e77bd321e3e07c64/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/README.md) reached 13,952 productive comparisons on observer 0’s clock and reproduced the whole next batch of 23,110 arrivals predicted from the earlier cut. An [order comparison](https://github.com/FloatingPragma/observer-patch-holography/blob/9a0e23ae978a2a8d97ef9876e77bd321e3e07c64/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/ranges_relax.md) fixes the minimum number of extra causal relations in a stationary flat chart on the seven histories and two selected homes. The three-dimensional chart needs one. The plane needs two.
@@ -65,6 +71,7 @@ cmp "$WORK/eligible.bin" docs/LSS/data/reciprocal_seam_v4/eligible.bin
 cmp "$ow/rest_reference/beat.json" docs/LSS/data/reciprocal_seam_v4/beat.json
 "$PY" -B "$src/census_test.py"
 node docs/LSS/v4-catalogue-test.mjs "$WORK"
+node "$src/verify_sources.mjs" "$SOURCE" "$WORK"
 node docs/LSS/v4-player-test.mjs
 node docs/LSS/v4-particles-test.mjs
 ~~~

@@ -52,6 +52,11 @@ export async function show(root, page, node, carryLaw, filename = location.pathn
   const player=(home,field=0)=>carryLaw('./?law=reciprocal_seam_v4&home='+home+'&field='+field+'&step=3');
   if (page==='catalogue') {
     await catalogue(root,carryLaw);
+    root.append(node('h2','What can a second receiver distinguish?'));
+    root.append(p('The transfer and field tests use two windows of this cut. Each experiment separates the archived source from follow-up readings on matched copies.'));
+    const tests=node('nav',null,{'aria-label':'Level 202 comparisons'});
+    tests.append(local('A positive third','particles-quarks.html#v4-single-transfer'),local('A silent booking','particles-leptons.html#v4-probe'),local('A distant field reading','particles-bosons.html#v4-remote-field'),link('Source audit (JSON)',new URL('observer-audit.json',files).href));
+    root.append(tests);
     root.append(node('h2','What reached observer 0?'));
     root.append(p('Observer 0 heard opposite initial loads from 15,317,396 enrolled pairs. In 3,128,194 cases the neighbours’ own comparison was quiet. At least one neighbour’s load had changed by the time they met. A report sent from home cannot tell us the result of a later meeting.'));
     root.append(p('12,189,202 comparisons were strict. Of those, 6,092,292 wrote a nonzero electric transfer on the matched electric trial. All 2,193,949 pairs comparing first at both ends were strict.'));
@@ -136,7 +141,7 @@ export async function show(root, page, node, carryLaw, filename = location.pathn
         item.append(node('summary', 'A '+ex.owners[0]+' · '+groups[ex.group]));
         for (const [i,home] of ex.owners.entries()) {
           const [tick,slot,load] = ex.arrival[i];
-          const row = p('AHB'[i]+' · '+home+' · initial load '+load+' · port '+slot+' · ');
+          const row = p('AHB'[i]+' · '+home+' · initial load '+load+' · incoming slot at observer 0 · '+slot+' · ');
           row.append(link('tick '+tick.toLocaleString('en-US'),archive+'&tick='+tick+'#notebook'));
           item.append(row);
         }
@@ -164,6 +169,12 @@ export async function show(root, page, node, carryLaw, filename = location.pathn
   } else if (page === 'journal' || page === 'evidence') {
     root.append(node('h2','13 December 2026'));
     const route='https://github.com/FloatingPragma/observer-patch-holography/blob/e6fc51467d67b4af51a95116e3d1652b271af96c/model/candidate_laws/reciprocal_seam_v4/openwave/';
+    const markerStudy = 'https://github.com/muellerberndt/large-defect-collider/blob/main/science/reciprocal_seam_v4/MARKERS.md';
+    note('Where did the 39 preparations come from?', 'An independent read matched 164,592 local triples to observer 0’s journal, including 12,113 missing home reports. Eleven earlier bookmarks retain their radius 7,904 fingerprints alongside the new row numbers and fingerprints for radius 13,952. The signs and selected arrivals agree.', 'Check the two audits',markerStudy+'#two-checks-on-the-catalogue');
+    note('Can a separate receiver detect the field change?', 'Across two Level 202 windows, 818 pairs have a measured circulation difference and 844 have a strict opening with zero change. On matched copies one field step predicts opposite changes of magnitude e/9 at the separate receiver pair in every nonzero case. A classical field also gives this response.', 'Open the field test',carryLaw('particles-bosons.html#v4-remote-field'));
+    note('Who received a positive third?', 'On 2,048 bookings to vacancies, receivers recorded 1,239 transfers of +e/3. Both ends and every inverse agree. A detector calibrated only for charge leaves the three down-type antiquark flavours tied with other carriers of the same charge.', 'Inspect the measured pairs',carryLaw('particles-quarks.html#v4-single-transfer'));
+    note('Can the receiver tell a silent booking from a vacancy?', 'In 19 electrically silent cases and 19 negative controls a separate probe distinguishes a booked arrival from an empty destination on matched copies. One charged case lacks a spare gateway. A delayed charge comparison can also reveal a neutral neighbour, but swapping that neighbour with the vacancy gives the same charge readings.', 'Compare the probes and controls',carryLaw('particles-leptons.html#v4-probe'));
+    note('Does a contact phase weigh the particles?', 'The latest comparison uses a calibrated two-stock phase to predict a later four-charge return on a Level 202 guide. Common prices for each conserved stock cancel. The observed phase comparison leaves absolute rest energies open.', 'Compare the two preparations','https://github.com/FloatingPragma/observer-patch-holography/blob/3be1e78ac7d1c7a31e7f2327803d860e1b74f941/model/candidate_laws/reciprocal_seam_v4/openwave/charged_bound/cross_phase.md');
     note('Can the energy balance after four visits?', 'On a Level 1 test of a proposed extension, holders 10, 11 and 13 compare two opposite incoming pulses. They get the same address and exchange readings during four visits, while the field gains differ by 0.0000307 in phase units. A fixed energy for each matter configuration cannot make both totals balance. The pulses become distinguishable at the contacts on the fifth count.', 'Compare the two launches',route+'local_energy/SCHEDULE.md');
     note('Can one distant reading test the energy balance?', 'In a proposed extension on Level 1, a lower charge moves from 10 to 11 on about half the first visits. At 6–20 the signed electric mean follows free propagation for every possible launch. On this chart those two facts rule out conserving the original field energy plus any fixed price on the three address alternatives. The proof uses an identity for every preparation. A few quiet measurements alone could miss a change.', 'Read the one-receiver proof',route+'local_energy/REMOTE.md');
     note('Can a wider interaction pay for a hop?', 'In a separate experiment the charge at 10 can give one quantum to a field and take it back at either contact. The total stays fixed through any change of partner. But trapping that quantum removes a pulse at 6–20. On the original randomized launch fewer than 25.9% return to 10 after four visits, compared with 32.43% for the earlier proposal. This trial changes the field rule and remains experimental.', 'Compare both actions and the lost pulse',route+'local_energy/ISOLATE.md');

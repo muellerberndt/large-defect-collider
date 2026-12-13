@@ -16,6 +16,11 @@ import {
   tests,
 } from './v4-particles-data.js';
 
+const raw = (name) => new URL('./data/reciprocal_seam_v4/' + name + '.json', import.meta.url).href;
+const methods =
+  'https://github.com/muellerberndt/large-defect-collider/blob/main/science/reciprocal_seam_v4/MARKERS.md';
+const pairLink = (edge, text) =>
+  link('catalogue.html?offset=' + edge.offsets[0] + '&amp;slot=' + edge.slots[0] + '#v4-find', text);
 const pages = [
   ['standard-model.html', 'Standard Model candidates', 'All particles'],
   ['particle-guide.html', 'Particle guide', 'Guide'],
@@ -30,7 +35,8 @@ const scoreFor = (id, ranks = standings()) => ranks.find((r) => r.id === id);
 const familyURL = (g) => url('particles-' + g.family.toLowerCase() + '.html', 'v4-' + g.experiment);
 const guide = (g) => url('particle-guide.html', g.id);
 const source = (path, text) => link(study + path, text);
-const explore = (a, label = 'Excitation catalogue') => link(url('catalogue.html', '', a), label);
+const explore = (a, label = 'Excitation catalogue', slot) =>
+  link(url('catalogue.html', '', a) + (a ? '&amp;offset=' + a + '&amp;slot=' + slot + '#v4-find' : ''), label);
 const replay = (a) => link(url('./', '', a) + '&amp;detector=occupied&amp;field=0&amp;step=4', 'Open in player');
 const band = (links) => '<div class="vp-links">' + links.join('') + '</div>';
 const number = (x) => (x > 0 ? '+' : '') + String(x).replace('-', '−');
@@ -63,16 +69,20 @@ function meter(g) {
 
 function rubric() {
   const subset = groups.filter((g) => scoreFor(g.id).score > 0);
-  const rows = [['All designs', ''], ...designs.map((d) => ['Without ' + d.name.toLowerCase(), d.name])];
+  const rows = [
+    ['All designs', ''],
+    ['Archive only', 'archive'],
+    ...designs.map((d) => ['Without ' + d.name.toLowerCase(), d.name]),
+  ];
   return (
     '<details class="vp-rubric"><summary>How evidence is counted <span>Five questions per group</span></summary>' +
     note(
       'One point each for a candidate source, a different receiver, a controlled response, spin or a defining field response, and a test separating species. One design can earn at most one point. Ties share rank. Repeating the same test adds no points.',
     ) +
     note(
-      'This v4 assessment uses the selected Level 202 records. The primary repair identifies charged and neutral partners. A separate booked transfer delivers a measured negative unit. Neutral delivery needs an occupancy check. Prepared releases and unrelated probes are kept separate.',
+      'This v4 assessment uses the selected Level 202 records. The archive supplies the primary readings and booked transfers. The field step and occupancy probe give controlled responses on matched copies. Archive only excludes both. A silent electric booking earns no receiver point.',
     ) +
-    '<table class="vp-sensitivity"><thead><tr><th>Score · rank</th>' +
+    '<div style="overflow-x:auto"><table class="vp-sensitivity"><thead><tr><th>Score · rank</th>' +
     subset.map((g) => '<th>' + g.name + '</th>').join('') +
     '<th>Others</th></tr></thead><tbody>' +
     rows
@@ -92,7 +102,7 @@ function rubric() {
         );
       })
       .join('') +
-    '</tbody></table>' +
+    '</tbody></table></div>' +
     note(
       'Dropping a design removes its evidence alone. All assignments still share a run and its assumptions. No score is a probability. ' +
         link(
@@ -229,6 +239,7 @@ function example(data, ex) {
   const [a, h, b] = ex.owners;
   const [pa, pb] = ex.booked;
   const panel = data.panels[ex.panels[0]];
+  const probe = data.probe.cases.find((c) => c.owners[0] === a).auxiliary;
   const readings = panel.stops[data.stops.indexOf(4)];
   const rows = [
     ['Free comparison', readings[3]],
@@ -275,6 +286,20 @@ function example(data, ex) {
     note(
       'The linked counts date the initial home reports on observer 0’s own clock. The charge reports stayed local.',
     ) +
+    (ex.reference
+      ? note(
+          'The earlier bookmark came from radius 7,904. The download gives both sets of row numbers and hashes for these same three offsets.',
+        )
+      : '') +
+    label('Separate occupancy probe after booking') +
+    (probe
+      ? note(
+          'On a fresh copy B tests a double supplied at ' +
+            probe.offsets[1] +
+            '. B reports a strict repair only when the booking is withheld, replaced by quiet repair or reversed. ' +
+            pairLink(probe, 'Inspect the spare gateway'),
+        )
+      : note('No eligible spare gateway at B. No occupancy result for this booking.')) +
     label('Calculated v4 release · occupancy at B') +
     '<div class="vp-bars">' +
     rows
@@ -294,7 +319,7 @@ function example(data, ex) {
       'At four continuing counts from release, B checks whether it is occupied. Fresh matched copies start with the measured signs, zero field before repair and the exterior held fixed. The control records each position between visits. Neither trial uses the booking above.',
     ) +
     band([
-      explore(a, 'Inspect this source'),
+      explore(a, 'Inspect this source', ex.birth[1]),
       replay(a),
       link(archive + '&amp;home=' + a + '&amp;field=0#exchange', 'Compare settings ↗'),
     ]) +
@@ -312,12 +337,63 @@ function experiments(root, family, data) {
   const charged = pick(true, 1442341204),
     neutral = pick(false, 1358976341);
   const n = data.examples.filter((e) => e.booked[0] === 3).length;
+  const [low, high] = data.markers.windows;
+  const sample = low.bookings.first['1'];
+  const field = low.field.first.signal;
+  const remote = field.faces[0][0];
+  const sourceEdge = field.faces.flat().find((x) => x.decision === 1);
+  const totals = (key) => fmt(low.bookings.by_charge[key] + high.bookings.by_charge[key]);
+  const recordLinks = (section, name = 'markers') =>
+    band([
+      link(raw(name), 'Readings and controls (JSON)'),
+      link(methods + '#' + section, 'Method and independent check ↗'),
+    ]);
   const notes = {
     Leptons: [
-      detail('comparison-gap','Does a stationary frequency identify the electron?',
+      detail(
+        'probe',
+        'Did the silent booking leave B occupied?',
+        'An added detector distinguishes delivery from a report sent to an empty receiver.',
+        note(
+          'All 19 silent bookings and 19 of the 20 charged controls have a spare quiet gateway. On separate copies B meets a double after each intervention. A vacancy triggers a strict repair with certainty. A single never does. The full exchange gives no strict repair. Withholding, ordinary repair and a round trip each restore the vacancy response.',
+        ) +
+          note(
+            'B at 1360016499 has no qualifying spare gateway. The probe cannot tell an arriving single from an identical replacement. The archive records the original link readings. The added detector earns one controlled response point per group, with no new receiver point.',
+          ) +
+          band([
+            pairLink(
+              data.probe.cases.find((t) => t.branch === 'neutral' && t.auxiliary).auxiliary,
+              'Silent case · inspect the original B–X link',
+            ),
+            pairLink(
+              data.probe.cases.find((t) => t.branch === 'negative' && t.auxiliary).auxiliary,
+              'Charged control · inspect B–X',
+            ),
+          ]) +
+          recordLinks('a-probe-for-the-silent-booking', 'probe'),
+      ),
+      detail(
+        'silent-partner',
+        'Can charge alone reveal a neutral neighbour?',
+        'At one supplied field setting, a delayed charge reading separates the paired launch from a vacancy control.',
+        note(
+          'On fresh copies of each of the 39 recorded triples, keep the negative partner and replace the neutral one with a vacancy. B measures negative charge after eight matched counts from release. At field −1 the probability changes by at least 2.45 percentage points across the six preparations. At field zero two preparations show no difference through count eight.',
+        ) +
+          note(
+            'The setting and stop were selected after comparing the results. Copying every position erases the contrast. Swapping the neutral partner and the vacancy leaves the charge test unchanged. The reading cannot locate the neutral partner, prove a booked arrival, or identify a neutrino.',
+          ) +
+          band([link(url('./', '', 1442341204) + '&amp;field=-1&amp;step=8', 'Replay the paired launch')]) +
+          recordLinks('a-silent-partner', 'contrast'),
+      ),
+      detail(
+        'comparison-gap',
+        'Does a stationary frequency identify the electron?',
         'The first triple resolves a gap, with no absolute electron mass.',
-        note('At home 1442341207 compare vacancy with neutral occupancy. The line at 0.86217157 radians per sweep on the zero-field launch occurs in two disjoint time windows of the same calculation. A common price per upper cancels. The response is shared across possible species.')+
-        band([source('openwave/rest_reference/README.md','Relative line and controls ↗'),replay(1442341204)])),
+        note(
+          'At home 1442341207 compare vacancy with neutral occupancy. The line at 0.86217157 radians per sweep on the zero-field launch occurs in two disjoint time windows of the same calculation. A common price per upper cancels. The response is shared across possible species.',
+        ) +
+          band([source('openwave/rest_reference/README.md', 'Relative line and controls ↗'), replay(1442341204)]),
+      ),
       detail(
         'charged',
         'Where did the negative charge go?',
@@ -329,6 +405,7 @@ function experiments(root, family, data) {
         ) +
           example(data, charged) +
           band([
+            link('#v4-probe', 'Check the occupancy control'),
             source('openwave/slice202/follow.md', 'Sharp readings and controls ↗'),
             source('openwave/slice202/long_13952.md', 'Extended cut ↗'),
           ]),
@@ -340,13 +417,14 @@ function experiments(root, family, data) {
         note(
           'The other ' +
             (39 - n) +
-            ' bookings give zero electric change. A and H identify a neutral single by settled load and charge. B still needs a separate occupancy report for the booked delivery. A spinless neutral signal could also pass this check.',
+            ' bookings give zero electric change. A and H identify a neutral single by settled load and charge. B has no archived occupancy report after the booking. The separate probe tests this on a fresh copy. A spinless neutral signal could also pass this check.',
         ) +
           example(data, neutral) +
           note(
             'The predicted occupancy contrast exceeds 24.2 percentage points at both tested field settings. Errors below 12 points per probability would preserve the sign. This distinguishes copying the route from leaving it unresolved on these preparations.',
           ) +
           band([
+            link('#v4-probe', 'Check the occupancy control'),
             source('openwave/slice202/follow_test.py', 'Independent calculation ↗'),
             source('openwave/slice202/long_13952.md', 'All 39 trials ↗'),
           ]),
@@ -361,10 +439,51 @@ function experiments(root, family, data) {
       ),
     ],
     Quarks: [
-      detail('charge-cut','Did a positive group stay together?',
+      detail(
+        'single-transfer',
+        'Can a vacant neighbour receive +e/3?',
+        'Both ends confirm a fractional transfer and its return.',
+        note(
+          'On the first and last 65,536 rows of this cut, 2,048 bookings link a settled single to a vacant receiver. B gained +e/3 in ' +
+            totals('1') +
+            ' cases and −e in ' +
+            totals('-3') +
+            '. The remaining ' +
+            totals('0') +
+            ' were electrically silent. Every inverse restored the primary link.',
+        ) +
+          note(
+            'At ' +
+              sample.offsets.join(' and ') +
+              ' the quiet pair read zero. On the booked copy A read −1 and B read +1 in thirds of e. A single charge can give this signal without any antiquark identity. No colour rotation, confinement or flavour has been measured here.',
+          ) +
+          band([
+            pairLink(sample, 'Read the first pair'),
+            pairLink(high.bookings.first['1'], 'Repeat on the other window'),
+            pairLink(low.bookings.first['0'], 'Zero control'),
+          ]) +
+          recordLinks('a-third-at-the-receiver'),
+      ),
+      detail(
+        'field-reversal',
+        'Can the same gate distinguish three charges?',
+        'Reversing a supplied electric field changes the two charged responses in opposite directions.',
+        note(
+          'On isolated copies of the bookmarked pairs, B checks occupancy after two continuing counts. For starting fields +18 and −18 in thirds of e, the +e/3 branch gives 95.81% and 95.33%. The negative unit gives 60.34% and 70.10%. A neutral single arrives with certainty in both calculations. Parking the exchange leaves B empty.',
+        ) +
+          note(
+            'A common rest price leaves these probabilities unchanged. The field settings and isolation are supplied. These predicted responses add no archive points.',
+          ) +
+          recordLinks('reversing-the-field', 'contrast'),
+      ),
+      detail(
+        'charge-cut',
+        'Did a positive group stay together?',
         'Requiring net charge removes the gain in retention.',
-        note('At count 84 on a prepared guide, three positive reports fit inside seven sites with probability 0.773564. A net +1 reading occurs with probability 0.161244. Moving the negative return far away gives 0.161334 on the same charge test.')+
-        band([source('openwave/charged_bound/README.md','Charged guide and controls ↗')])),
+        note(
+          'At count 84 on a prepared guide, three positive reports fit inside seven sites with probability 0.773564. A net +1 reading occurs with probability 0.161244. Moving the negative return far away gives 0.161334 on the same charge test.',
+        ) + band([source('openwave/charged_bound/README.md', 'Charged guide and controls ↗')]),
+      ),
       detail(
         'fraction',
         'Can one meter distinguish the fractions?',
@@ -413,10 +532,39 @@ function experiments(root, family, data) {
       ),
     ],
     Bosons: [
-      detail('price-test','Does the interaction strength vary with frequency?',
+      detail(
+        'remote-field',
+        'Can another pair detect the measured circulation?',
+        'One field step predicts opposite electric readings at two separate receivers.',
+        note(
+          'The first source pair, ' +
+            sourceEdge.offsets.join(' and ') +
+            ', recorded a strict transfer. The two complete contours at the quiet receiver pair ' +
+            remote.offsets.join(' and ') +
+            ' have signed sums 0 and +e. Those changes are archived. The next reading is a calculation on a matched copy.',
+        ) +
+          note(
+            'Keep the matter fixed and match the initial magnetic readings. After one inherited field step, the receivers read differences of +e/9 and −e/9. Reversing the input reverses the signs. Holding the field still or withholding the input gives zero.',
+          ) +
+          note(
+            'Both calculations agree on 818 signal comparisons and 844 strict zero controls across two windows. One point comes from the measured source, one from the controlled field response. A classical field passes too. Polarization and quantized delivery remain open.',
+          ) +
+          band([
+            pairLink(sourceEdge, 'Read the source'),
+            pairLink(remote, 'Read the quiet receiver'),
+            pairLink(high.field.first.signal.faces[0][0], 'Opposite sign'),
+            pairLink(low.field.first.strict_zero.faces[0][0], 'Zero control'),
+          ]) +
+          recordLinks('a-remote-electric-reading'),
+      ),
+      detail(
+        'price-test',
+        'Does the interaction strength vary with frequency?',
         'The motion varies at a fixed electric coefficient.',
-        note('On four prepared holders the direct signal varies nearly 39-fold. The simultaneous exchange-sign comparison returns 1/108 across nine tests. This calibration identifies no mediator.')+
-        band([source('openwave/threshold_readout/inverse.md','Price and transfer controls ↗')])),
+        note(
+          'On four prepared holders the direct signal varies nearly 39-fold. The simultaneous exchange-sign comparison returns 1/108 across nine tests. This calibration identifies no mediator.',
+        ) + band([source('openwave/threshold_readout/inverse.md', 'Price and transfer controls ↗')]),
+      ),
       detail(
         'field',
         'Can a distant receiver sense charge motion?',
@@ -467,7 +615,9 @@ function catalogue(root, data) {
         fmt(census.strict_pairs) +
         ' strict pairs with both ends inside. The separate booked instrument recorded ' +
         fmt(census.third_copies) +
-        ' copies with all three homes inside. Of these, 164,592 admit a prepared release to a vacant B. '+link(url('catalogue.html','v4-releases'),'Explore every eligible triple')+' · ' +
+        ' copies with all three homes inside. Of these, 164,592 admit a prepared release to a vacant B. ' +
+        link(url('catalogue.html', 'v4-releases'), 'Explore every eligible triple') +
+        ' · ' +
         link(census.source, 'Core census ↗'),
     ) +
       note(

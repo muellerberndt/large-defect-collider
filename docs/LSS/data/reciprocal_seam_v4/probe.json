@@ -1,0 +1,1161 @@
+{
+  "run": "level202-r13952",
+  "seed": 2026120202,
+  "shot": 0,
+  "manifest_sha256": "da2481fb5502cd5e7dfe3a99d7962a596a7ad33af50034299f46ba4a97ee5c07",
+  "audit_sha256": "3946b11decdbc79cb7e805efe147ad1756c32625ac95b1d5ef3f47b0103261cb",
+  "native_columns": "161baf823dbdb809627b254cf5c2020964460dc2",
+  "kernel_sha256": "000560947db08f7aaa06d698092c4b775c3e9f0c7b138b739610e3193c139c28",
+  "scope": "Separate terminal tests on fresh copies. B meets an added double at X after each A\u2013B arm. AB is in thirds of e. The strict collar at B\u2013X detects vacancy. Null auxiliary means no test.",
+  "strict_probability_by_label": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "panels": {
+    "neutral": {
+      "booked": {
+        "AB": [
+          0,
+          0
+        ],
+        "strict_BX": 0
+      },
+      "ordinary": {
+        "AB": [
+          0,
+          0
+        ],
+        "strict_BX": 1
+      },
+      "withheld": {
+        "AB": [
+          0,
+          0
+        ],
+        "strict_BX": 1
+      },
+      "returned": {
+        "AB": [
+          0,
+          0
+        ],
+        "strict_BX": 1
+      }
+    },
+    "negative": {
+      "booked": {
+        "AB": [
+          3,
+          -3
+        ],
+        "strict_BX": 0
+      },
+      "ordinary": {
+        "AB": [
+          0,
+          0
+        ],
+        "strict_BX": 1
+      },
+      "withheld": {
+        "AB": [
+          0,
+          0
+        ],
+        "strict_BX": 1
+      },
+      "returned": {
+        "AB": [
+          0,
+          0
+        ],
+        "strict_BX": 1
+      }
+    }
+  },
+  "coverage": {
+    "negative": 19,
+    "neutral": 19,
+    "missing_negative": 1
+  },
+  "cases": [
+    {
+      "owners": [
+        1442341204,
+        1442341236,
+        1442341207
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          71659801,
+          71659799
+        ],
+        "offsets": [
+          1442341207,
+          1442341205
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          10,
+          8
+        ],
+        "rank": 35,
+        "source_sha256": "d5f473dea5af5922cb789598db5c04a60dc10cc19f79f96e308505a77b2bada7"
+      }
+    },
+    {
+      "owners": [
+        1454645032,
+        1454645220,
+        1454645035
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          83963629,
+          83963627
+        ],
+        "offsets": [
+          1454645035,
+          1454645033
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          2,
+          1
+        ],
+        "rank": 27,
+        "source_sha256": "001dff005dec8276a98b4a9d75aa23333c13494a6f044a55c968844a9f133c39"
+      }
+    },
+    {
+      "owners": [
+        1472864929,
+        1472865106,
+        1472864931
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          102183525,
+          102183522
+        ],
+        "offsets": [
+          1472864931,
+          1472864928
+        ],
+        "slots": [
+          2,
+          1
+        ],
+        "ports": [
+          3,
+          0
+        ],
+        "rank": 43,
+        "source_sha256": "497733ba4ad383c54afddbe170a76df5ebff3a62c6fe953a06a0def8824062d9"
+      }
+    },
+    {
+      "owners": [
+        1474168501,
+        1474168509,
+        1474168503
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          103487097,
+          103487096
+        ],
+        "offsets": [
+          1474168503,
+          1474168502
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          3,
+          0
+        ],
+        "rank": 34,
+        "source_sha256": "f29e9eb0b8e395b5c11d9df98fef551b361052537ab3bb0fd5d35739f4039367"
+      }
+    },
+    {
+      "owners": [
+        1519445894,
+        1519445900,
+        1519445895
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          131430732,
+          131430730
+        ],
+        "offsets": [
+          1519445895,
+          1519445893
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "rank": 10,
+        "source_sha256": "4ecf7f01674db2e98d2bd0b5bfa274f6d98fd942f1c081b9227d9700d148c9c6"
+      }
+    },
+    {
+      "owners": [
+        1521598825,
+        1521598918,
+        1521598827
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          133583664,
+          133583663
+        ],
+        "offsets": [
+          1521598827,
+          1521598826
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          10,
+          8
+        ],
+        "rank": 25,
+        "source_sha256": "bf8224b1b1eb5a52e7d456675c5e4fe406339aa085efba4c42a6c3cdd1ccbce2"
+      }
+    },
+    {
+      "owners": [
+        1559614104,
+        1559614128,
+        1559614107
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          167904417,
+          167904415
+        ],
+        "offsets": [
+          1559614107,
+          1559614105
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          10,
+          8
+        ],
+        "rank": 31,
+        "source_sha256": "22e199f989f65162f4396bbea6e248601320478507584915cc798dcd3a030653"
+      }
+    },
+    {
+      "owners": [
+        1563436676,
+        1563438152,
+        1563436679
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          171726989,
+          171726988
+        ],
+        "offsets": [
+          1563436679,
+          1563436678
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "rank": 13,
+        "source_sha256": "8629d8197186f8dfe720ab171cd168eda1361d6ad9d6d97b983b0728c33c681a"
+      }
+    },
+    {
+      "owners": [
+        1565594273,
+        1565594284,
+        1565594275
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          173884585,
+          173884584
+        ],
+        "offsets": [
+          1565594275,
+          1565594274
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          2,
+          1
+        ],
+        "rank": 28,
+        "source_sha256": "4b4efb29b12293f84255da650d7b563f3088fae3268537e058b268429acfbc4b"
+      }
+    },
+    {
+      "owners": [
+        1574450101,
+        1574450109,
+        1574450103
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          182740413,
+          182740412
+        ],
+        "offsets": [
+          1574450103,
+          1574450102
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          8,
+          10
+        ],
+        "rank": 16,
+        "source_sha256": "a46293dd741538bb7fb8ef8c4f4d5cda9163b1f138914e6bd59134bd3c0b0ffb"
+      }
+    },
+    {
+      "owners": [
+        1603193554,
+        1603193566,
+        1603193555
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          211483683,
+          211483681
+        ],
+        "offsets": [
+          1603193555,
+          1603193553
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          0,
+          3
+        ],
+        "rank": 20,
+        "source_sha256": "420d73f6815642a42c347e27a20520bc9b67d84ae1e27858b41debd7b962f708"
+      }
+    },
+    {
+      "owners": [
+        1360007505,
+        1360007516,
+        1360007507
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          1053011,
+          1053008
+        ],
+        "offsets": [
+          1360007507,
+          1360007504
+        ],
+        "slots": [
+          2,
+          1
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "rank": 27,
+        "source_sha256": "8fc1631b9846155e4680cd9a59d9608bb3f92129322cbd9b8adb77e64eaf167b"
+      }
+    },
+    {
+      "owners": [
+        1360013105,
+        1360013116,
+        1360013107
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          1058611,
+          1058610
+        ],
+        "offsets": [
+          1360013107,
+          1360013106
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          3,
+          0
+        ],
+        "rank": 21,
+        "source_sha256": "6fba155b69905bc7e384ce4bb4587c9b4ea1feadc78fc483372af9277ae46f29"
+      }
+    },
+    {
+      "owners": [
+        1360016498,
+        1360016510,
+        1360016499
+      ],
+      "branch": "negative",
+      "auxiliary": null
+    },
+    {
+      "owners": [
+        1360017077,
+        1360017085,
+        1360017079
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          1062583,
+          1062582
+        ],
+        "offsets": [
+          1360017079,
+          1360017078
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          3,
+          0
+        ],
+        "rank": 20,
+        "source_sha256": "9f29654bd6e6eda1faeaa1790d8be07762b58f06aba6c903a46555fee14721dd"
+      }
+    },
+    {
+      "owners": [
+        1360019456,
+        1360199680,
+        1360019459
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          1064963,
+          1064961
+        ],
+        "offsets": [
+          1360019459,
+          1360019457
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          10,
+          8
+        ],
+        "rank": 18,
+        "source_sha256": "8284f2411f06ec8ff06488ba6ba04beb55a5d1f8b2c772d93bfdfca6552a212e"
+      }
+    },
+    {
+      "owners": [
+        1360020137,
+        1360020142,
+        1360020139
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          1065643,
+          1065642
+        ],
+        "offsets": [
+          1360020139,
+          1360020138
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          10,
+          8
+        ],
+        "rank": 16,
+        "source_sha256": "cfc945b5f9d38d11457baab56223b8445c64f4a4473c55f7629f33a7e10216a7"
+      }
+    },
+    {
+      "owners": [
+        1360022034,
+        1360034081,
+        1360022035
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          1067539,
+          1067537
+        ],
+        "offsets": [
+          1360022035,
+          1360022033
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "rank": 14,
+        "source_sha256": "be0af73b383b6e9db6844e1197ac06dddfe31bcbf4970e91d6fef5f675cb9012"
+      }
+    },
+    {
+      "owners": [
+        1360025334,
+        1360025340,
+        1360025335
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          1070839,
+          1070837
+        ],
+        "offsets": [
+          1360025335,
+          1360025333
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          10,
+          8
+        ],
+        "rank": 41,
+        "source_sha256": "60559d1a5c45b01fa83eead32bacadc3b3a21fa804a0cb0e693372905dc1c02a"
+      }
+    },
+    {
+      "owners": [
+        1358976341,
+        1358976349,
+        1358976343
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          21847,
+          21846
+        ],
+        "offsets": [
+          1358976343,
+          1358976342
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          10,
+          8
+        ],
+        "rank": 23,
+        "source_sha256": "0e76073160f44ad4565ad2e8fba9539e3c93a641ebd9819cfae5ccdfb9c6099f"
+      }
+    },
+    {
+      "owners": [
+        1358977285,
+        1358977293,
+        1358977287
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          22791,
+          22790
+        ],
+        "offsets": [
+          1358977287,
+          1358977286
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "rank": 20,
+        "source_sha256": "ad8c9406bfc3e8bbbfe97fb62ba92a8d2d39cbdb8999d505dee023435967efbe"
+      }
+    },
+    {
+      "owners": [
+        1358978070,
+        1358978076,
+        1358978071
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          23575,
+          23573
+        ],
+        "offsets": [
+          1358978071,
+          1358978069
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          0,
+          3
+        ],
+        "rank": 38,
+        "source_sha256": "e0790a3ea84b278f982b64e5fdd27f1072fae1abb63fe9d5ea50e0f5a8005bed"
+      }
+    },
+    {
+      "owners": [
+        1358978576,
+        1358978752,
+        1358978579
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          24083,
+          24081
+        ],
+        "offsets": [
+          1358978579,
+          1358978577
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          2,
+          1
+        ],
+        "rank": 45,
+        "source_sha256": "2d8d47645add86eb75a2b48dda82225e119ebdc8645bb33420821a621adbe2d0"
+      }
+    },
+    {
+      "owners": [
+        1358979489,
+        1358979858,
+        1358979491
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          24995,
+          24994
+        ],
+        "offsets": [
+          1358979491,
+          1358979490
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          3,
+          0
+        ],
+        "rank": 35,
+        "source_sha256": "165c746112d8e1ddee43ec6e6bb1adfbfbae6a8354d6a486db2c00ca0c614172"
+      }
+    },
+    {
+      "owners": [
+        1358981654,
+        1358981660,
+        1358981655
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          27159,
+          27157
+        ],
+        "offsets": [
+          1358981655,
+          1358981653
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          3,
+          0
+        ],
+        "rank": 2,
+        "source_sha256": "55f19cbb5f213ac67b1825635a57fe1e3efd3e6808b2ef8e5e669435e54013ca"
+      }
+    },
+    {
+      "owners": [
+        1358982994,
+        1358983006,
+        1358982995
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          28499,
+          28497
+        ],
+        "offsets": [
+          1358982995,
+          1358982993
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          3,
+          0
+        ],
+        "rank": 28,
+        "source_sha256": "6b0cd485bd5f199dc8107adb3a3c21234dfa5b1cbfc0c5fdd331527be2859e3a"
+      }
+    },
+    {
+      "owners": [
+        1358984260,
+        1358984304,
+        1358984263
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          29767,
+          29765
+        ],
+        "offsets": [
+          1358984263,
+          1358984261
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          0,
+          3
+        ],
+        "rank": 37,
+        "source_sha256": "8fbca70216d6690d4a3da6abc9d06b9e002b8786031b25b0b7a66689625c5c02"
+      }
+    },
+    {
+      "owners": [
+        1358954856,
+        1358954868,
+        1358954859
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          363,
+          361
+        ],
+        "offsets": [
+          1358954859,
+          1358954857
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          3,
+          0
+        ],
+        "rank": 25,
+        "source_sha256": "0cc344d42591d1dc4cc02894c7e83a88000f94c4b47b5feae6b108a36f19f374"
+      }
+    },
+    {
+      "owners": [
+        1358955158,
+        1358955241,
+        1358955159
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          663,
+          660
+        ],
+        "offsets": [
+          1358955159,
+          1358955156
+        ],
+        "slots": [
+          2,
+          1
+        ],
+        "ports": [
+          10,
+          8
+        ],
+        "rank": 20,
+        "source_sha256": "a2002243324e1b6ccdf7cae22681a8f0652143ab30457595c2cc4a99671db69c"
+      }
+    },
+    {
+      "owners": [
+        1358955817,
+        1358956006,
+        1358955819
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          1323,
+          1322
+        ],
+        "offsets": [
+          1358955819,
+          1358955818
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "rank": 8,
+        "source_sha256": "f6a719bdf25e34c1b320525fa63146798ad19204b562c82006bcc031644988d5"
+      }
+    },
+    {
+      "owners": [
+        1358956292,
+        1358956336,
+        1358956295
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          1799,
+          1797
+        ],
+        "offsets": [
+          1358956295,
+          1358956293
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          2,
+          1
+        ],
+        "rank": 34,
+        "source_sha256": "ed1afeae95ee6262cabf4b8594c2bad46ca2c31d321194beea5acc976020eaf6"
+      }
+    },
+    {
+      "owners": [
+        1358956962,
+        1358956974,
+        1358956963
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          2467,
+          2465
+        ],
+        "offsets": [
+          1358956963,
+          1358956961
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "rank": 34,
+        "source_sha256": "e09ef9d0e17a39f2d43a0cb853ba7530cc831888cf242cf9e04b4e89eeeb7dd4"
+      }
+    },
+    {
+      "owners": [
+        1358957377,
+        1358957388,
+        1358957379
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          2883,
+          2882
+        ],
+        "offsets": [
+          1358957379,
+          1358957378
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          0,
+          3
+        ],
+        "rank": 14,
+        "source_sha256": "1d79c4c2fa8bac8e2dead025418959f1ff38269e3d9d37331fc42871e6aea5b2"
+      }
+    },
+    {
+      "owners": [
+        1358958105,
+        1358958110,
+        1358958107
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          3611,
+          3610
+        ],
+        "offsets": [
+          1358958107,
+          1358958106
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          8,
+          10
+        ],
+        "rank": 10,
+        "source_sha256": "200593364616c8543901b3471c07b253018362ae199c7b493f52ad121879fdc1"
+      }
+    },
+    {
+      "owners": [
+        1358961833,
+        1358961838,
+        1358961835
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          7339,
+          7338
+        ],
+        "offsets": [
+          1358961835,
+          1358961834
+        ],
+        "slots": [
+          1,
+          1
+        ],
+        "ports": [
+          2,
+          1
+        ],
+        "rank": 21,
+        "source_sha256": "242b3af6033e220b6bbbb5b811d9d5e3c45a06d1c88931def8893fa5b3b1583a"
+      }
+    },
+    {
+      "owners": [
+        1358970264,
+        1358970288,
+        1358970267
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          15771,
+          15769
+        ],
+        "offsets": [
+          1358970267,
+          1358970265
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "rank": 29,
+        "source_sha256": "7869af09ef43197cfeb1b4cd7a7f7eee1842cadf15501167ae0ffba8cb45ab6c"
+      }
+    },
+    {
+      "owners": [
+        1358970402,
+        1358970414,
+        1358970403
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          15907,
+          15905
+        ],
+        "offsets": [
+          1358970403,
+          1358970401
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          10,
+          8
+        ],
+        "rank": 5,
+        "source_sha256": "b4963c4635bfec53a979934f32cecb5fb4e9c86a49019c9594c68ba458f30ece"
+      }
+    },
+    {
+      "owners": [
+        1358972454,
+        1358973977,
+        1358972455
+      ],
+      "branch": "negative",
+      "auxiliary": {
+        "rows": [
+          17959,
+          17957
+        ],
+        "offsets": [
+          1358972455,
+          1358972453
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          1,
+          2
+        ],
+        "rank": 29,
+        "source_sha256": "5f9c4a0177a317225ad6222ad30ad75bebf3bd53e48939c3dad382a7a73db494"
+      }
+    },
+    {
+      "owners": [
+        1358973430,
+        1358973436,
+        1358973431
+      ],
+      "branch": "neutral",
+      "auxiliary": {
+        "rows": [
+          18935,
+          18933
+        ],
+        "offsets": [
+          1358973431,
+          1358973429
+        ],
+        "slots": [
+          0,
+          1
+        ],
+        "ports": [
+          3,
+          0
+        ],
+        "rank": 46,
+        "source_sha256": "25f80f187e0c7e965a8fdb62e0cfd11d17d4fe39b29d566847224b551c1ba0bd"
+      }
+    }
+  ]
+}

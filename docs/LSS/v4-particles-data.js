@@ -1,4 +1,5 @@
 // The names follow the collider's 30-entry register. The evidence is specific to this cut.
+import { auditDigest, receipt } from './v4-receipts.js';
 import { decodeHistory, historyURL as recordURL, historyDigest as digest } from './v4-player-kernel.js';
 export { recordURL, digest };
 
@@ -61,7 +62,7 @@ export const groups = [
       ['muon', 'Muon', 'μ⁻', 'II'],
       ['tau', 'Tau', 'τ⁻', 'III'],
     ],
-    'A negative partner reaches a vacant neighbour on a booked exchange.',
+    'A booked transfer carries −e to a vacant neighbour, and a replay probe confirms occupancy.',
     'Its mass, spin and flavour remain open.',
     'Which negative partner did the receiver get?',
     'An electron, muon and tau carry the same charge. A spinless signal could also pass this detector. Compare the same signal under rotation and in a calibrated decay or mass test.',
@@ -72,10 +73,10 @@ export const groups = [
     'neutrinos',
     'Neutrinos and antineutrinos',
     neutrinos,
-    'A neutral partner forms beside the negative one.',
-    'Charge alone cannot show that it arrived.',
+    'A probe on a matched copy distinguishes a neutral delivery from a vacancy.',
+    'Charge alone leaves the delivery open.',
     'Does a silent charge detector mean the receiver is empty?',
-    'An empty destination and a neutral arrival both read zero. First measure occupancy independently. Then compare handedness and flavour in a reaction that distinguishes neutrinos from their antiparticles.',
+    'An empty destination and a neutral arrival both read zero. The added probe checks occupancy on a fresh copy. Compare handedness and flavour in a reaction that distinguishes neutrinos from their antiparticles.',
     'neutral',
   ),
   group(
@@ -131,22 +132,22 @@ export const groups = [
     'anti-down-type',
     'Down-type antiquarks',
     quarks(down, true),
-    'A single colour reading has the candidate charge +e/3.',
+    'A settled single transfers +e/3 to a vacant receiver on a booking.',
     'A colour and flavour test must identify the carrier.',
     'Does one fractional reading distinguish an antiquark?',
-    'The charge label alone permits all three flavours. Compare how the same excitation responds to a colour rotation and to a reaction that distinguishes those flavours.',
-    'constituents',
+    'A positive third fits all three antiquark flavours and a generic stock of that charge. Compare how the same excitation responds to a colour rotation and to a reaction that distinguishes those flavours.',
+    'single-transfer',
   ),
   group(
     2,
     'photon',
     'Photon',
     [['photon', 'Photon', 'γ']],
-    'A remote electric reading can respond to a transfer.',
+    'A measured circulation predicts a remote response on a field replay.',
     'Two polarizations and a single quantum remain open.',
     'What would make the electric response a photon?',
     'A classical wave can transmit an electric change. Test two transverse polarizations and delivery in single energy quanta on the same signal.',
-    'field',
+    'remote-field',
   ),
   group(
     2,
@@ -219,6 +220,12 @@ export function checkRecords(data) {
     const [a, h, b] = ex.owners;
     const [a0, h0, b0] = ex.arrival.map((r) => r[2]);
     if (
+      !ex.rows ||
+      ex.rows.length !== 3 ||
+      new Set(ex.rows).size !== 3 ||
+      ex.priority[0] === ex.priority[1] ||
+      ex.birth[1] === ex.gate[1] ||
+      ex.arrival.some(([tick, slot]) => tick < 1 || tick > 13952 || slot < 0 || slot > 2) ||
       ex.birth[0] !== a ||
       ex.birth[3] !== h ||
       ex.gate[0] !== a ||
@@ -245,21 +252,71 @@ export function checkRecords(data) {
   return data;
 }
 
+export const probeDigest = '7061cab720afeed4faf00f673a987ccf6087c10f2f6673fd8751e8a26c2ec456';
+export const markerDigest = 'b042e4f1814e08890ed108fbdbe31ec308889702bf0d0991ee7306896e092018';
+export const contrastDigest = '4b22cba1cd7f396c1f3e6e6c8ed0e5aae2c050f9d3f87e61ea6d4bce43ac8f7f';
+
+export async function evidence() {
+  const [probe, markers, contrast] = await Promise.all([
+    receipt('probe.json', probeDigest),
+    receipt('markers.json', markerDigest),
+    receipt('contrast.json', contrastDigest),
+  ]);
+  if (
+    probe.audit_sha256 !== auditDigest ||
+    [markers, contrast, probe].some(
+      (r) => r.manifest_sha256 !== manifest || r.run !== run || r.seed !== 2026120202 || r.shot !== 0,
+    ) ||
+    markers.observer_audit_sha256 !== auditDigest ||
+    contrast.history_sha256 !== digest ||
+    contrast.markers_sha256 !== markerDigest
+  )
+    throw Error('Evidence belongs to another preparation.');
+  return { markers, contrast, probe };
+}
+
 export async function loadRecords() {
   const response = await fetch(recordURL);
   if (!response.ok) throw Error('Unavailable v4 source.');
-  return checkRecords(await decodeHistory(await response.arrayBuffer()));
+  const data = checkRecords(await decodeHistory(await response.arrayBuffer()));
+  return Object.assign(data, await evidence());
 }
 
 // One design per question in this assessment. Repeated preparations never increase a score.
 export const designs = [
-  { name: 'Primary repair', question: 0, leads: ['charged-leptons', 'neutrinos'] },
-  { name: 'Booked charge transfer', question: 1, leads: ['charged-leptons'] },
+  {
+    name: 'Primary settlement',
+    question: 0,
+    leads: ['charged-leptons', 'neutrinos', 'anti-down-type', 'photon'],
+    scope: 'Archived local readings',
+  },
+  {
+    name: 'Booked charge transfer',
+    question: 1,
+    leads: ['charged-leptons', 'anti-down-type'],
+    scope: 'Archived sharp idle comparison and inverse',
+  },
+  {
+    name: 'Occupancy probe',
+    question: 2,
+    leads: ['charged-leptons', 'neutrinos'],
+    replay: true,
+    scope: 'Calculated at B with an added double on a spare gateway',
+  },
+  {
+    name: 'Field step',
+    replay: true,
+    question: 2,
+    leads: ['photon'],
+    scope: 'Calculated on the measured difference with matched magnetic inputs',
+  },
 ];
 
 export function standings(omit = '') {
   const rows = groups.map((g) => {
-    const evidence = designs.filter((d) => d.name !== omit && d.leads.includes(g.id));
+    const evidence = designs.filter(
+      (d) => d.name !== omit && !(omit === 'archive' && d.replay) && d.leads.includes(g.id),
+    );
     const passed = tests.filter((_, i) => evidence.some((d) => d.question === i));
     return { id: g.id, passed, score: passed.length };
   });
@@ -268,7 +325,11 @@ export function standings(omit = '') {
 }
 
 export function report(data) {
-  const trials = data.examples.map((e) => {
+  if (!data.markers || !data.contrast || !data.probe) throw Error('Missing marker receipts.');
+  const trials = data.examples.map((e, i) => {
+    const trial = data.probe.cases[i];
+    if (trial.owners.join() !== e.owners.join() || trial.branch !== (e.booked[1] ? 'negative' : 'neutral'))
+      throw Error('Wrong probe source.');
     const [a, h, b] = e.owners;
     const panel = data.panels[e.panels[0]];
     return {
@@ -278,7 +339,14 @@ export function report(data) {
       negative: panel.charge_A ? a : h,
       neutral: panel.charge_A ? h : a,
       booked_thirds: e.booked,
+      probe_available: trial.auxiliary !== null,
+      rows: e.rows,
       preparation: e.source_sha256,
+      reference: e.reference ?? null,
+      strict_contact: e.birth,
+      quiet_contact: e.gate,
+      service_ranks: e.priority,
+      home_arrivals_at_observer_0: e.arrival,
       panels: e.panels,
       selection: e.group,
     };
@@ -290,10 +358,19 @@ export function report(data) {
     seed: data.seed,
     shot: 0,
     digest,
+    source_audit_sha256: auditDigest,
+    source_audit: '/LSS/data/reciprocal_seam_v4/observer-audit.json',
+    marker_sha256: markerDigest,
+    contrast_sha256: contrastDigest,
+    markers: data.markers,
+    contrast: data.contrast,
+    probe_sha256: probeDigest,
+    probe: data.probe,
+    archiveOnly: standings('archive'),
     census,
     recordURL: '/LSS/data/reciprocal_seam_v4/long_13952.json',
     scope:
-      'Selected preparations. The archive supplies the settled charge and booked comparison. Released motion is calculated on fresh copies. No species identified.',
+      '39 strict triples and two bounded windows. Local primary and booked readings are archived. The field step and occupancy probe are calculated on matched copies. Other prepared motion earns no point. No species identified.',
     tests,
     designs,
     groups,

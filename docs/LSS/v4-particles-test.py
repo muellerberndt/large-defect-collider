@@ -9,6 +9,13 @@ from playwright.sync_api import expect, sync_playwright
 
 
 class Quiet(SimpleHTTPRequestHandler):
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            # Chromium cancels image requests when navigating between views.
+            pass
+
     def log_message(self, *_args):
         pass
 
@@ -57,7 +64,11 @@ def run(browser, base, width):
     )
     assert len(data["groups"]) == 13 and len(data["trials"]) == 39
     assert sum(len(g["particles"]) for g in data["groups"]) == 30
-    assert len(data["omission"]) == len(data["designs"])
+    assert len(data["omission"]) == len(data["designs"]) == 4
+    assert sum(t["reference"] is not None for t in data["trials"]) == 11
+    assert "3/5" in root.locator("#v4-electron").inner_text()
+    for particle in ("photon", "anti-down", "electron-neutrino"):
+        assert "2/5" in root.locator("#v4-" + particle).inner_text()
     for name, n in [("Leptons", 12), ("Quarks", 12), ("Bosons", 6), ("All", 30)]:
         root.get_by_role("button", name=name, exact=True).click()
         assert rows.count() == n
@@ -84,6 +95,16 @@ def run(browser, base, width):
         if family == "leptons":
             assert "87.10%" in root.inner_text()
             assert "1358976341" in root.inner_text()
+    visit("particles-leptons", "#v4-probe")
+    assert root.locator("#v4-probe a[href*='offset=']").count() == 2
+    visit("particles-bosons", "#v4-remote-field")
+    assert root.locator("#v4-remote-field").evaluate("x => x.open")
+    assert "offset=1358954566&slot=2" in root.locator(
+        "#v4-remote-field a[href*='offset=']"
+    ).first.get_attribute("href")
+    assert "818" in root.locator("#v4-remote-field").inner_text()
+    visit("particles-quarks", "#v4-single-transfer")
+    assert "1,239" in root.locator("#v4-single-transfer").inner_text()
     visit("reciprocal-seam-particle-catalogue", "&home=1358976341")
     assert root.locator(".experiment").count() == 39
     assert root.locator("#v4-home-1358976341").evaluate("x=>x.open")

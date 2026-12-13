@@ -1,5 +1,6 @@
 // Registered Reciprocal Seam v4. Six possible local words on A,H,B.
 // This browser kernel is scoped to the sharp preparations in slice202/long.py.
+import {bindSources} from './v4-receipts.js';
 import {sha256} from './digest.js';
 
 export const historyURL = new URL('./data/reciprocal_seam_v4/long_13952.json', import.meta.url);
@@ -15,7 +16,7 @@ export async function decodeHistory(bytes) {
   const data = JSON.parse(new TextDecoder().decode(bytes));
   requireRecord(data.manifest_sha256 === manifest && data.columns.join() === columns.join()
     && data.local_horizon === 13952 && data.examples.length === 39);
-  return data;
+  return bindSources(data,historyDigest);
 }
 
 export function selectPanel(data, example, field) {
