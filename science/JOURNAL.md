@@ -3686,6 +3686,8 @@ A test signal changed other seams immediately but stayed hidden from both pairs 
 
 [Reproduce the listener test](https://github.com/FloatingPragma/observer-patch-holography/blob/bc438c3e5b346791cec469347b0a062b7a70055c/model/candidate_laws/reciprocal_seam/particles/observer_census/free_modes/photon/README.md#can-two-listening-pairs-recover-every-changing-signal)
 
+<a id="singlet-impulse"></a>
+
 ## Can a positive centre tell us which group is heavier?
 
 12 December 2026 · Reciprocal Seam · OW-14 · Level 202 · Radius 7,904

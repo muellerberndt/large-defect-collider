@@ -1,0 +1,995 @@
+{
+ "constants": {
+  "alpha_inverse_thomson": 137.035999177,
+  "alpha_inverse_unified": 24.3166,
+  "alpha_inverse_unified_electric": 64.84426666666667,
+  "charge_unit_thirds": 3,
+  "h": 0.3333333333333333,
+  "kappa_declared": 18.0,
+  "min_angle": 0.1,
+  "sample": 300,
+  "windows": [
+   [
+    0.1,
+    0.5
+   ],
+   [
+    0.3,
+    1.2
+   ]
+  ]
+ },
+ "large_screens": [
+  {
+   "alpha_inverse_at_declared_kappa": 59.02276228406843,
+   "alpha_inverse_per_kappa": 3.2790423491149125,
+   "cell_area_light_ticks2": 1.631861015,
+   "kappa_alpha": 0.3049670890252218,
+   "kappa_at_thomson": 41.791469760672385,
+   "kappa_at_unified": 7.4157627169907085,
+   "kappa_at_unified_electric": 19.775367245308555,
+   "screen": "registered, Level 8"
+  },
+  {
+   "alpha_inverse_at_declared_kappa": 58.98427440204527,
+   "alpha_inverse_per_kappa": 3.2769041334469593,
+   "cell_area_light_ticks2": 1.633991324,
+   "kappa_alpha": 0.30516608337519624,
+   "kappa_at_thomson": 41.81873915025171,
+   "kappa_at_unified": 7.4206015830012975,
+   "kappa_at_unified_electric": 19.78827088800346,
+   "screen": "registered, limit of the light study"
+  },
+  {
+   "alpha_inverse_at_declared_kappa": 46.75443266651022,
+   "alpha_inverse_per_kappa": 2.5974684814727897,
+   "cell_area_light_ticks2": 2.600618489,
+   "kappa_alpha": 0.38499023458139914,
+   "kappa_at_thomson": 52.75752146924965,
+   "kappa_at_unified": 9.36165353822205,
+   "kappa_at_unified_electric": 24.9644094352588,
+   "screen": "every gateway, Level 8"
+  }
+ ],
+ "levels": [
+  {
+   "component": 1278,
+   "conversion": {
+    "alpha_inverse_at_declared_kappa": 59.909353335134945,
+    "alpha_inverse_per_kappa": 3.3282974075074967,
+    "kappa_alpha": 0.3004539190951936,
+    "kappa_at_thomson": 41.17300300985538,
+    "kappa_at_unified": 7.306017769070185,
+    "kappa_at_unified_electric": 19.482714050853826
+   },
+   "coulomb": {
+    "coulomb_sky": {
+     "c0": -0.07318083231739389,
+     "g": 2.843537731875535,
+     "g_jackknife_se": 0.017479030539028256,
+     "owner_pairs": 50882,
+     "rms_residual": 0.0350462916349311
+    },
+    "coulomb_sky_eigenvalues": [
+     0.006032128014453284,
+     0.006736135342257627,
+     0.007179717661382369
+    ],
+    "coulomb_sky_residual": 1.8195622959737978e-16,
+    "g_over_light_speed2": 0.9573328541386971,
+    "g_spectral": 2.957544680051821,
+    "light_sky": {
+     "c0": -0.06915046328394044,
+     "g": 2.7189614117850565,
+     "g_jackknife_se": 0.03159071541065416,
+     "owner_pairs": 50907,
+     "rms_residual": 0.08098680181707808
+    }
+   },
+   "enrollment": "registered",
+   "faces": 395,
+   "h": 0.3333333333333333,
+   "level": 3,
+   "light": {
+    "cell_area_light_ticks2": 1.5839189880822184,
+    "cell_lengths_per_step_time": 2.383717430181413,
+    "cell_lengths_per_tick": 0.7945724767271376,
+    "radius_ticks": 12.701837005042014,
+    "speed2_hexagon_units": 2.8401421721092808,
+    "triplet_spread": 0.12427712216022492
+   },
+   "link_reading": {
+    "kappa_alpha": 0.3004539190951936,
+    "phase_kappa_per_cell_crossing": 1.8878076499434444,
+    "phase_kappa_per_record": 1.5
+   },
+   "owners": 1280,
+   "pairs": {
+    "coulomb_norm2_mean": 7.02064042511573,
+    "coulomb_sky": {
+     "correlation": 0.9390737182371744,
+     "g_from_pairs": 3.0431919341188323,
+     "pairs_of_pairs": 1275,
+     "relative_rms_deviation": 0.3440606196451941
+    },
+    "identity_abs_max": 5.773159728050814e-15,
+    "light_sky": {
+     "correlation": 0.46765410268283775,
+     "g_from_pairs": 0.7092471440097291,
+     "pairs_of_pairs": 1273,
+     "relative_rms_deviation": 0.8841241565129816
+    },
+    "link_phase_kappa_first_record": {
+     "abs_deviation_max": 5.551115123125783e-15,
+     "expected": 1.5
+    },
+    "pairs": 61,
+    "pairs_on_a_bridge": 4,
+    "poisson_residual": 1.1102230246251565e-14
+   },
+   "range_reading": {
+    "alpha_s_kappa_closed_surface": 1.29820844628513,
+    "alpha_s_kappa_closed_surface_se": 0.015083455540244772,
+    "coulomb_sky_windows": [
+     {
+      "alpha_s_kappa": 1.2899427777679373,
+      "alpha_s_kappa_se": 0.016624515663424367,
+      "owner_pairs": 3045,
+      "range_ticks": [
+       1.2777826951460944,
+       6.35061404279618
+      ],
+      "rms_residual": 0.3346123224375647,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 1.32867067665498,
+      "alpha_s_kappa_se": 0.003448457652133273,
+      "owner_pairs": 14881,
+      "range_ticks": [
+       3.811689645365088,
+       15.241707548278699
+      ],
+      "rms_residual": 0.13827756431762123,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ],
+    "light_sky_windows": [
+     {
+      "alpha_s_kappa": 1.0775651653524276,
+      "alpha_s_kappa_se": 0.03145313292349522,
+      "owner_pairs": 2948,
+      "range_ticks": [
+       1.2736427739584595,
+       6.350459983783659
+      ],
+      "rms_residual": 0.6419524882806396,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 1.2566656277527801,
+      "alpha_s_kappa_se": 0.008542827664640188,
+      "owner_pairs": 14889,
+      "range_ticks": [
+       3.8127281159008026,
+       15.24178087278016
+      ],
+      "rms_residual": 0.33992826579355573,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ]
+   },
+   "seams": 1671
+  },
+  {
+   "component": 1280,
+   "conversion": {
+    "alpha_inverse_at_declared_kappa": 46.68744587033988,
+    "alpha_inverse_per_kappa": 2.59374699279666,
+    "kappa_alpha": 0.3855426156742329,
+    "kappa_at_thomson": 52.83321756423261,
+    "kappa_at_unified": 9.375085568304053,
+    "kappa_at_unified_electric": 25.00022818214414
+   },
+   "coulomb": {
+    "coulomb_sky": {
+     "c0": -0.042490550507900154,
+     "g": 1.7308405787800074,
+     "g_jackknife_se": 0.00011346306259053702,
+     "owner_pairs": 50740,
+     "rms_residual": 0.0011392700666018384
+    },
+    "coulomb_sky_eigenvalues": [
+     0.011322048008490532,
+     0.011322048008490546,
+     0.011322048008490564
+    ],
+    "coulomb_sky_residual": 1.2315452477262845e-15,
+    "g_over_light_speed2": 1.0041993044024837,
+    "g_spectral": 1.7342228252531435,
+    "light_sky": {
+     "c0": -0.042497817498837256,
+     "g": 1.7315616163095024,
+     "g_jackknife_se": 0.0005064831486713667,
+     "owner_pairs": 50800,
+     "rms_residual": 0.0012397183009839456
+    }
+   },
+   "enrollment": "every gateway",
+   "faces": 642,
+   "h": 0.3333333333333333,
+   "level": 3,
+   "light": {
+    "cell_area_light_ticks2": 2.608086538404221,
+    "cell_lengths_per_step_time": 1.8576344476499718,
+    "cell_lengths_per_tick": 0.6192114825499906,
+    "radius_ticks": 16.299003446315844,
+    "speed2_hexagon_units": 1.7243206689331578,
+    "triplet_spread": 2.1314525181602797e-14
+   },
+   "link_reading": {
+    "kappa_alpha": 0.3855426156742329,
+    "phase_kappa_per_cell_crossing": 2.4224356980959265,
+    "phase_kappa_per_record": 1.5
+   },
+   "owners": 1280,
+   "pairs": {
+    "coulomb_norm2_mean": 5.994504423980759,
+    "coulomb_sky": {
+     "correlation": 0.9998415893825864,
+     "g_from_pairs": 1.7326897956654033,
+     "pairs_of_pairs": 1464,
+     "relative_rms_deviation": 0.017800885865682656
+    },
+    "identity_abs_max": 2.1871393585115584e-14,
+    "light_sky": {
+     "correlation": 0.9996847717311436,
+     "g_from_pairs": 1.7294654863486556,
+     "pairs_of_pairs": 1464,
+     "relative_rms_deviation": 0.025109534888028005
+    },
+    "link_phase_kappa_first_record": {
+     "abs_deviation_max": 1.4210854715202004e-14,
+     "expected": 1.5
+    },
+    "pairs": 61,
+    "pairs_on_a_bridge": 0,
+    "poisson_residual": 3.8191672047105385e-14
+   },
+   "range_reading": {
+    "alpha_s_kappa_closed_surface": 0.8267597715115474,
+    "alpha_s_kappa_closed_surface_se": 0.000241827890111386,
+    "coulomb_sky_windows": [
+     {
+      "alpha_s_kappa": 0.8266341352381766,
+      "alpha_s_kappa_se": 0.0005611277966919451,
+      "owner_pairs": 2450,
+      "range_ticks": [
+       2.560640085798725,
+       8.127566502052698
+      ],
+      "rms_residual": 0.009775710938629271,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 0.8278685912666922,
+      "alpha_s_kappa_se": 8.798892129093994e-05,
+      "owner_pairs": 15710,
+      "range_ticks": [
+       4.961497590373562,
+       19.535705846758574
+      ],
+      "rms_residual": 0.003446582614250395,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ],
+    "light_sky_windows": [
+     {
+      "alpha_s_kappa": 0.8319366009350934,
+      "alpha_s_kappa_se": 0.0005879977999280254,
+      "owner_pairs": 2390,
+      "range_ticks": [
+       1.782966704340717,
+       8.111764957659942
+      ],
+      "rms_residual": 0.011166033118942464,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 0.82761681425585,
+      "alpha_s_kappa_se": 9.320267120635354e-05,
+      "owner_pairs": 15710,
+      "range_ticks": [
+       5.056614415294242,
+       19.528557024809253
+      ],
+      "rms_residual": 0.003651879448612185,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ]
+   },
+   "seams": 1920
+  },
+  {
+   "component": 5113,
+   "conversion": {
+    "alpha_inverse_at_declared_kappa": 58.74216169446583,
+    "alpha_inverse_per_kappa": 3.2634534274703237,
+    "kappa_alpha": 0.3064238611718609,
+    "kappa_at_thomson": 41.99109998736029,
+    "kappa_at_unified": 7.451186462571672,
+    "kappa_at_unified_electric": 19.869830566857793
+   },
+   "coulomb": {
+    "coulomb_sky": {
+     "c0": -0.06789151681457736,
+     "g": 2.7193997521948563,
+     "g_jackknife_se": 0.007461259261353826,
+     "owner_pairs": 45070,
+     "rms_residual": 0.015513721623252416
+    },
+    "coulomb_sky_eigenvalues": [
+     0.0017298012302153082,
+     0.0017411117568398291,
+     0.0018498403056899635
+    ],
+    "coulomb_sky_residual": 1.622034212674095e-15,
+    "g_over_light_speed2": 0.9858605223256447,
+    "g_spectral": 2.771482873600182,
+    "light_sky": {
+     "c0": -0.06645779303342267,
+     "g": 2.692452827504542,
+     "g_jackknife_se": 0.009763606037541627,
+     "owner_pairs": 45081,
+     "rms_residual": 0.04508496994034861
+    }
+   },
+   "enrollment": "registered",
+   "faces": 1678,
+   "h": 0.3333333333333333,
+   "level": 4,
+   "light": {
+    "cell_area_light_ticks2": 1.6474884554916958,
+    "cell_lengths_per_step_time": 2.337276350394406,
+    "cell_lengths_per_tick": 0.7790921167981353,
+    "radius_ticks": 25.908438477232444,
+    "speed2_hexagon_units": 2.7310687125933866,
+    "triplet_spread": 0.052603601309213
+   },
+   "link_reading": {
+    "kappa_alpha": 0.3064238611718609,
+    "phase_kappa_per_cell_crossing": 1.9253179022842732,
+    "phase_kappa_per_record": 1.5
+   },
+   "owners": 5120,
+   "pairs": {
+    "coulomb_norm2_mean": 6.766070334222807,
+    "coulomb_sky": {
+     "correlation": 0.9832704553028615,
+     "g_from_pairs": 2.801733072268327,
+     "pairs_of_pairs": 17553,
+     "relative_rms_deviation": 0.18215291758445526
+    },
+    "identity_abs_max": 5.861977570020827e-14,
+    "light_sky": {
+     "correlation": 0.5579701019622163,
+     "g_from_pairs": 0.8870861460194517,
+     "pairs_of_pairs": 17555,
+     "relative_rms_deviation": 0.8298703980595599
+    },
+    "link_phase_kappa_first_record": {
+     "abs_deviation_max": 2.930988785010413e-14,
+     "expected": 1.5
+    },
+    "pairs": 218,
+    "pairs_on_a_bridge": 8,
+    "poisson_residual": 7.860379014346108e-14
+   },
+   "range_reading": {
+    "alpha_s_kappa_closed_surface": 1.2855515296172941,
+    "alpha_s_kappa_closed_surface_se": 0.00466177848982987,
+    "coulomb_sky_windows": [
+     {
+      "alpha_s_kappa": 1.2446890811006497,
+      "alpha_s_kappa_se": 0.00800613955978685,
+      "owner_pairs": 2639,
+      "range_ticks": [
+       2.592418187431789,
+       12.953167519067241
+      ],
+      "rms_residual": 0.14809697824248566,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 1.2924708902934885,
+      "alpha_s_kappa_se": 0.0016253915275207217,
+      "owner_pairs": 13398,
+      "range_ticks": [
+       7.776448473948085,
+       31.089173472598503
+      ],
+      "rms_residual": 0.06181877941681647,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ],
+    "light_sky_windows": [
+     {
+      "alpha_s_kappa": 1.1544242613765068,
+      "alpha_s_kappa_se": 0.020602468544125212,
+      "owner_pairs": 2606,
+      "range_ticks": [
+       2.5912155967253154,
+       12.95395209288742
+      ],
+      "rms_residual": 0.36924745294690414,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 1.2796468278647666,
+      "alpha_s_kappa_se": 0.005127153823675076,
+      "owner_pairs": 13323,
+      "range_ticks": [
+       7.775144243389793,
+       31.0893247944319
+      ],
+      "rms_residual": 0.1926340194739778,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ]
+   },
+   "seams": 6789
+  },
+  {
+   "component": 5120,
+   "conversion": {
+    "alpha_inverse_at_declared_kappa": 46.73866744390323,
+    "alpha_inverse_per_kappa": 2.5965926357724016,
+    "kappa_alpha": 0.3851200940121794,
+    "kappa_at_thomson": 52.77531688609918,
+    "kappa_at_unified": 9.364811278056562,
+    "kappa_at_unified_electric": 24.972830074817498
+   },
+   "coulomb": {
+    "coulomb_sky": {
+     "c0": -0.04235723431366499,
+     "g": 1.7310708524743788,
+     "g_jackknife_se": 0.00030008183926118047,
+     "owner_pairs": 45397,
+     "rms_residual": 0.0010147875241861262
+    },
+    "coulomb_sky_eigenvalues": [
+     0.0028309867789869745,
+     0.0028309867789869797,
+     0.002830986778986984
+    ],
+    "coulomb_sky_residual": 3.731647694842077e-15,
+    "g_over_light_speed2": 1.001291474118065,
+    "g_spectral": 1.7339319835999234,
+    "light_sky": {
+     "c0": -0.04235764214772643,
+     "g": 1.7311519472302914,
+     "g_jackknife_se": 0.000268575025440761,
+     "owner_pairs": 45397,
+     "rms_residual": 0.0009788362407898209
+    }
+   },
+   "enrollment": "every gateway",
+   "faces": 2562,
+   "h": 0.3333333333333333,
+   "level": 4,
+   "light": {
+    "cell_area_light_ticks2": 2.6023731921737485,
+    "cell_lengths_per_step_time": 1.8596724893063599,
+    "cell_lengths_per_tick": 0.6198908297687866,
+    "radius_ticks": 32.56228227104136,
+    "speed2_hexagon_units": 1.728919092969493,
+    "triplet_spread": 2.305657457875009e-13
+   },
+   "link_reading": {
+    "kappa_alpha": 0.3851200940121794,
+    "phase_kappa_per_cell_crossing": 2.4197809161969466,
+    "phase_kappa_per_record": 1.5
+   },
+   "owners": 5120,
+   "pairs": {
+    "coulomb_norm2_mean": 5.997707724721845,
+    "coulomb_sky": {
+     "correlation": 0.9998760237742608,
+     "g_from_pairs": 1.7300910283057336,
+     "pairs_of_pairs": 18922,
+     "relative_rms_deviation": 0.015746248076468943
+    },
+    "identity_abs_max": 7.760458942129844e-14,
+    "light_sky": {
+     "correlation": 0.9998494799867272,
+     "g_from_pairs": 1.7287136788328445,
+     "pairs_of_pairs": 18922,
+     "relative_rms_deviation": 0.01735048646291247
+    },
+    "link_phase_kappa_first_record": {
+     "abs_deviation_max": 4.6629367034256575e-14,
+     "expected": 1.5
+    },
+    "pairs": 218,
+    "pairs_on_a_bridge": 0,
+    "poisson_residual": 1.4566126083082054e-13
+   },
+   "range_reading": {
+    "alpha_s_kappa_closed_surface": 0.8265641689345824,
+    "alpha_s_kappa_closed_surface_se": 0.000128235128669786,
+    "coulomb_sky_windows": [
+     {
+      "alpha_s_kappa": 0.8243783238752012,
+      "alpha_s_kappa_se": 0.0004642617892367958,
+      "owner_pairs": 2611,
+      "range_ticks": [
+       3.473463887088044,
+       16.273508320024757
+      ],
+      "rms_residual": 0.008111166655912914,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 0.8266166507183594,
+      "alpha_s_kappa_se": 9.705148637253902e-05,
+      "owner_pairs": 13508,
+      "range_ticks": [
+       9.769867567853948,
+       39.07444677984535
+      ],
+      "rms_residual": 0.003675870059556847,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ],
+    "light_sky_windows": [
+     {
+      "alpha_s_kappa": 0.8246915620293684,
+      "alpha_s_kappa_se": 0.0004379580180290059,
+      "owner_pairs": 2612,
+      "range_ticks": [
+       3.479550066963615,
+       16.280428524816113
+      ],
+      "rms_residual": 0.0076510744295748626,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 0.8266618889272888,
+      "alpha_s_kappa_se": 9.276249147745681e-05,
+      "owner_pairs": 13503,
+      "range_ticks": [
+       9.778793168953847,
+       39.07376149008879
+      ],
+      "rms_residual": 0.0035104998938569327,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ]
+   },
+   "seams": 7680
+  },
+  {
+   "component": 20430,
+   "conversion": {
+    "alpha_inverse_at_declared_kappa": 58.6819916851389,
+    "alpha_inverse_per_kappa": 3.260110649174383,
+    "kappa_alpha": 0.30673805511884944,
+    "kappa_at_thomson": 42.03415586882124,
+    "kappa_at_unified": 7.458826591103015,
+    "kappa_at_unified_electric": 19.890204242941373
+   },
+   "coulomb": {
+    "coulomb_sky": {
+     "c0": -0.066843776634031,
+     "g": 2.7300638519057414,
+     "g_jackknife_se": 0.0025485977136824813,
+     "owner_pairs": 45091,
+     "rms_residual": 0.005898151426471521
+    },
+    "coulomb_sky_eigenvalues": [
+     0.0004458499474614653,
+     0.0004485590358337267,
+     0.00045362727769461504
+    ],
+    "coulomb_sky_residual": 1.9786363540175763e-15,
+    "g_over_light_speed2": 0.9963758605966471,
+    "g_spectral": 2.7377335194015426,
+    "light_sky": {
+     "c0": -0.06649952501069661,
+     "g": 2.7158201396512003,
+     "g_jackknife_se": 0.005326941240625978,
+     "owner_pairs": 45101,
+     "rms_residual": 0.023244701001718396
+    }
+   },
+   "enrollment": "registered",
+   "faces": 6594,
+   "h": 0.3333333333333333,
+   "level": 5,
+   "light": {
+    "cell_area_light_ticks2": 1.6508687162637066,
+    "cell_lengths_per_step_time": 2.3348822617918397,
+    "cell_lengths_per_tick": 0.7782940872639464,
+    "radius_ticks": 51.87000776819683,
+    "speed2_hexagon_units": 2.725698450808433,
+    "triplet_spread": 0.01617560512515305
+   },
+   "link_reading": {
+    "kappa_alpha": 0.30673805511884944,
+    "phase_kappa_per_cell_crossing": 1.9272920410755965,
+    "phase_kappa_per_record": 1.5
+   },
+   "owners": 20480,
+   "pairs": {
+    "coulomb_norm2_mean": 6.856000626847458,
+    "coulomb_sky": {
+     "correlation": 0.9968444303056975,
+     "g_from_pairs": 2.730635944275583,
+     "pairs_of_pairs": 277240,
+     "relative_rms_deviation": 0.07937998361069602
+    },
+    "identity_abs_max": 3.862882236305154e-14,
+    "light_sky": {
+     "correlation": 0.5528676201993711,
+     "g_from_pairs": 0.8904037915283481,
+     "pairs_of_pairs": 277232,
+     "relative_rms_deviation": 0.8332690294233178
+    },
+    "link_phase_kappa_first_record": {
+     "abs_deviation_max": 2.708944180085382e-14,
+     "expected": 1.5
+    },
+    "pairs": 877,
+    "pairs_on_a_bridge": 44,
+    "poisson_residual": 1.3844481117075702e-13
+   },
+   "range_reading": {
+    "alpha_s_kappa_closed_surface": 1.29670859932203,
+    "alpha_s_kappa_closed_surface_se": 0.0025434270900170936,
+    "coulomb_sky_windows": [
+     {
+      "alpha_s_kappa": 1.2985400624812204,
+      "alpha_s_kappa_se": 0.0036314076276204527,
+      "owner_pairs": 2597,
+      "range_ticks": [
+       5.211401539943281,
+       25.925644295152228
+      ],
+      "rms_residual": 0.0634315381653231,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 1.3033189974351087,
+      "alpha_s_kappa_se": 0.0005507588482044796,
+      "owner_pairs": 13452,
+      "range_ticks": [
+       15.566834645231163,
+       62.23432595072244
+      ],
+      "rms_residual": 0.02101918171590903,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ],
+    "light_sky_windows": [
+     {
+      "alpha_s_kappa": 1.2435419132594334,
+      "alpha_s_kappa_se": 0.011899845337105072,
+      "owner_pairs": 2588,
+      "range_ticks": [
+       5.190268433954303,
+       25.929755999955013
+      ],
+      "rms_residual": 0.21287815446136307,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 1.2977162783268947,
+      "alpha_s_kappa_se": 0.0025298070260162293,
+      "owner_pairs": 13394,
+      "range_ticks": [
+       15.561524557013083,
+       62.2422952203074
+      ],
+      "rms_residual": 0.09564228034402603,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ]
+   },
+   "seams": 27022
+  },
+  {
+   "component": 20480,
+   "conversion": {
+    "alpha_inverse_at_declared_kappa": 46.75071046178198,
+    "alpha_inverse_per_kappa": 2.597261692321221,
+    "kappa_alpha": 0.38502088678876306,
+    "kappa_at_thomson": 52.761721925112745,
+    "kappa_at_unified": 9.362398895687637,
+    "kappa_at_unified_electric": 24.96639705516703
+   },
+   "coulomb": {
+    "coulomb_sky": {
+     "c0": -0.04234741775640778,
+     "g": 1.7312598961143875,
+     "g_jackknife_se": 0.00030304911806034655,
+     "owner_pairs": 45392,
+     "rms_residual": 0.0010037929200549828
+    },
+    "coulomb_sky_eigenvalues": [
+     0.0007077995606774763,
+     0.0007077995606774874,
+     0.0007077995606774881
+    ],
+    "coulomb_sky_residual": 9.59723904622907e-15,
+    "g_over_light_speed2": 1.0007410244126942,
+    "g_spectral": 1.7338024752853614,
+    "light_sky": {
+     "c0": -0.04234765420085599,
+     "g": 1.7312960715353316,
+     "g_jackknife_se": 0.0002913123626524813,
+     "owner_pairs": 45391,
+     "rms_residual": 0.0009946196879048374
+    }
+   },
+   "enrollment": "every gateway",
+   "faces": 10242,
+   "h": 0.3333333333333333,
+   "level": 5,
+   "light": {
+    "cell_area_light_ticks2": 2.601032618312418,
+    "cell_lengths_per_step_time": 1.8601516657626465,
+    "cell_lengths_per_tick": 0.6200505552542155,
+    "radius_ticks": 65.10778840569081,
+    "speed2_hexagon_units": 1.7300140888611806,
+    "triplet_spread": 2.1211696113384334e-12
+   },
+   "link_reading": {
+    "kappa_alpha": 0.38502088678876306,
+    "phase_kappa_per_cell_crossing": 2.419157578828411,
+    "phase_kappa_per_record": 1.5
+   },
+   "owners": 20480,
+   "pairs": {
+    "coulomb_norm2_mean": 5.999644883220894,
+    "coulomb_sky": {
+     "correlation": 0.999883268298611,
+     "g_from_pairs": 1.730069466590047,
+     "pairs_of_pairs": 307300,
+     "relative_rms_deviation": 0.015279061497773982
+    },
+    "identity_abs_max": 7.721601136267964e-14,
+    "light_sky": {
+     "correlation": 0.9998798148714956,
+     "g_from_pairs": 1.7299761591026062,
+     "pairs_of_pairs": 307300,
+     "relative_rms_deviation": 0.015503411086403428
+    },
+    "link_phase_kappa_first_record": {
+     "abs_deviation_max": 8.171241461241152e-14,
+     "expected": 1.5
+    },
+    "pairs": 877,
+    "pairs_on_a_bridge": 0,
+    "poisson_residual": 4.41591208044656e-13
+   },
+   "range_reading": {
+    "alpha_s_kappa_closed_surface": 0.826632983221283,
+    "alpha_s_kappa_closed_surface_se": 0.0001390914074997637,
+    "coulomb_sky_windows": [
+     {
+      "alpha_s_kappa": 0.8244999320861627,
+      "alpha_s_kappa_se": 0.00045163874729404726,
+      "owner_pairs": 2591,
+      "range_ticks": [
+       6.5147341696220415,
+       32.55254754161241
+      ],
+      "rms_residual": 0.007939099283113737,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 0.8266351333714939,
+      "alpha_s_kappa_se": 9.705395769555691e-05,
+      "owner_pairs": 13512,
+      "range_ticks": [
+       19.532844860870256,
+       78.12904862814206
+      ],
+      "rms_residual": 0.0036729751294576063,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ],
+    "light_sky_windows": [
+     {
+      "alpha_s_kappa": 0.8246749359606673,
+      "alpha_s_kappa_se": 0.0004459415657744001,
+      "owner_pairs": 2589,
+      "range_ticks": [
+       6.515113878306867,
+       32.550790933808166
+      ],
+      "rms_residual": 0.007817919460222405,
+      "window": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "alpha_s_kappa": 0.8266743672441936,
+      "alpha_s_kappa_se": 9.613946623668589e-05,
+      "owner_pairs": 13509,
+      "range_ticks": [
+       19.546726674195174,
+       78.12840993428718
+      ],
+      "rms_residual": 0.0036340769286769647,
+      "window": [
+       0.3,
+       1.2
+      ]
+     }
+    ]
+   },
+   "seams": 30720
+  }
+ ],
+ "light_study": {
+  "asymptote": {
+   "cell_area_seen_by_the_l1_triplet": 1.633991324,
+   "cell_area_seen_by_the_l1_triplet_at_nominal_cut_probability": 1.633900089,
+   "flat_cell_area": 1.632397878,
+   "flat_cell_area_at_nominal_cut_probability": 1.632306732,
+   "flat_cell_area_at_nominal_cut_probability_standard_error": 6.631319304e-05,
+   "flat_cell_area_standard_error": 0.0001346389312,
+   "note": "flat value (3 sqrt 3 / 2) sigma at h = 1/3; the l = 1 triplet of the icosahedral screen reads it divided by the regular-screen limit",
+   "sigma": 0.6283102362,
+   "sigma_at_nominal_cut_probability": 0.6282751539,
+   "sigma_at_nominal_cut_probability_standard_error": 2.55239599e-05,
+   "sigma_standard_error": 5.182254878e-05
+  },
+  "stored": {
+   "full": {
+    "1": {
+     "cell_area": 2.745056978,
+     "radius_ticks": 4.180379826
+    },
+    "2": {
+     "cell_area": 2.632926965,
+     "radius_ticks": 8.188219256
+    },
+    "3": {
+     "cell_area": 2.608086538,
+     "radius_ticks": 16.29900345
+    },
+    "4": {
+     "cell_area": 2.602373192,
+     "radius_ticks": 32.56228227
+    },
+    "5": {
+     "cell_area": 2.601032619,
+     "radius_ticks": 65.10778842
+    },
+    "6": {
+     "cell_area": 2.600713737,
+     "radius_ticks": 130.2075945
+    },
+    "7": {
+     "cell_area": 2.600637075,
+     "radius_ticks": 260.4113508
+    },
+    "8": {
+     "cell_area": 2.600618489,
+     "radius_ticks": 520.8208405
+    }
+   },
+   "registered": {
+    "1": {
+     "cell_area": 1.886415704,
+     "radius_ticks": 3.465443025
+    },
+    "2": {
+     "cell_area": 1.531038594,
+     "radius_ticks": 6.244003335
+    },
+    "3": {
+     "cell_area": 1.583918988,
+     "radius_ticks": 12.701837
+    },
+    "4": {
+     "cell_area": 1.647488455,
+     "radius_ticks": 25.90843848
+    },
+    "5": {
+     "cell_area": 1.650868716,
+     "radius_ticks": 51.87000777
+    },
+    "6": {
+     "cell_area": 1.64275239,
+     "radius_ticks": 103.4846878
+    },
+    "7": {
+     "cell_area": 1.635020854,
+     "radius_ticks": 206.4817554
+    },
+    "8": {
+     "cell_area": 1.631861015,
+     "radius_ticks": 412.5642714
+    }
+   }
+  }
+ },
+ "schema": "ldc.pair-coupling.v1",
+ "seed": "2026120113",
+ "statements": {
+  "derived": "alpha_s kappa = 9 g h / (2 pi); phase of one charged link per cell crossing of light 9 / (2 kappa c_lat)",
+  "measured": "light radius, cell area, Coulomb slope g, the static coupling of every pair of strict pairs",
+  "not_measured": "the identification of the seam coupling with the Thomson coupling; screening by charged matter; a potential that falls as 1/r; a third direction of space",
+  "premise": "4 pi alpha = 9 / (kappa c_lat): the electric normalization of a link in the fine-structure paper, read on the seam"
+ }
+}

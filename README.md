@@ -18,6 +18,7 @@ Large Defect Collider is a Pragma Research simulator for finite experiments on O
 | Finite evidence | The calculations of [E12](https://ldc.floatingpragma.ai/evidence.html#E12), [E13](https://ldc.floatingpragma.ai/evidence.html#E13) and [E15](https://ldc.floatingpragma.ai/evidence.html#E15) on the evidence page, and the portable bundles of E14–E22 | [`science/finite_evidence`](science/finite_evidence/README.md), `docs/data/evidence/checks` | `python3 tools/verify-causal-evidence.py` · `python3 tools/verify-evidence-extensions.py` · `python3 tools/verify-evidence-replays.py` |
 | Field on a complete sphere | Repository only | [`science/sphere_field`](science/sphere_field/NOTES.md), `tools/sphere-field.mjs`, `tools/verify-sphere-field.mjs`, `docs/LSS/sphere-field.js` | `node tools/sphere-field.mjs --level 2` |
 | Light, vacuum and strict pairs on complete spheres | Repository only | [`science/sphere_light`](science/sphere_light/NOTES.md), [`science/sphere_vacuum`](science/sphere_vacuum/NOTES.md), [`science/pair_field`](science/pair_field/NOTES.md) | `python3 science/sphere_light/verify.py`, and `verify.py` in the other two folders. They need NumPy, SciPy and Node. |
+| Coupling against the action unit | Repository only | [`science/pair_coupling`](science/pair_coupling/NOTES.md) | `python3 science/pair_coupling/verify.py`. Needs NumPy, SciPy and Node. |
 | Bay census | Repository only | [`science/bay_census`](science/bay_census/NOTES.md), `tools/bay-census.mjs`, `tools/verify-bay-census.mjs`, `docs/LSS/bay-census.js` | `node tools/bay-census.mjs --level 1-4` · `node tools/verify-bay-census.mjs` |
 | Data and archives | The site serves the shipped data under `LSS/data/`. Pages read the electric release `20261203-electric-seams-v1` over HTTPS. [Public data and API](https://floatingpragma.ai/experiments/lss202-data.html) | `docs/LSS/data` with its [receipts](docs/LSS/data/receipts.json), `docs/data`, `fixtures`, the saved readings of the studies in `science/` | `node tools/data-receipts.mjs` · `node tools/test.mjs --online` |
 
@@ -170,12 +171,13 @@ node tools/observe.mjs --prep plus --reader local --trials 8
 node tools/slice.mjs --help
 ~~~
 
-Three instruments in `science/` read light, the vacuum and strict pairs in the field of a complete sphere. Each verifier recomputes its saved readings and runs its controls. They need NumPy, SciPy and Node and stay out of the test command. Their notes give the commands that write the readings.
+Three instruments in `science/` read light, the vacuum and strict pairs in the field of a complete sphere, and a fourth study reads how the action unit of that field enters the records of observers. Each verifier recomputes its saved readings and runs its controls. They need NumPy, SciPy and Node and stay out of the test command. Their notes give the commands that write the readings.
 
 ~~~sh
 python3 science/sphere_light/verify.py
 python3 science/sphere_vacuum/verify.py
 python3 science/pair_field/verify.py
+python3 science/pair_coupling/verify.py
 ~~~
 
 The examples write into `target/`, the build folder, which git ignores. A tool answers a mistyped option, a missing value or a value outside its range with one line and exit status 2, and a refused reading with one line and exit status 1.

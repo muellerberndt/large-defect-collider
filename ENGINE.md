@@ -293,6 +293,23 @@ python3 science/pair_field/verify.py
 
 `run.py` writes the readings. `verify.py` reruns the validation, recomputes every table of Levels 1, 3 and 4 and requires six negative controls to fail: 2,608 checks. `--quick` recomputes less of Level 4 and serves development. Both need NumPy and SciPy, and Node for the wiring export.
 
+## Coupling against the action unit
+
+The coupling study reads how the action unit κ of the declared construction of the pair instrument enters the records of observers, on the complete spheres of Levels 3, 4 and 5 of the registered seed and on their fully enrolled screens. It is written in Python and stays out of the test command. [Notes](science/pair_coupling/NOTES.md) · [Readings](science/pair_coupling/results.json) · [Verification](science/pair_coupling/verify.py)
+
+**What the observers read.** The reading owner of a strict pair reads the phase of its pair after its first record, `Θ(1) = 9h/2κ`, the phase of a seam that carries one charge unit. Two reading owners at equal record counts read a static phase rate that is the second difference of the Green function of the Coulomb operator between their four owners. Against their light range in ticks two charge units gain `α_s = 9gh/2πκ` radians per tick for each e-fold of range, with g the slope of the Coulomb law: `α_s κ` is 0.827 on the regular screen and 1.30 on the registered Level 5 screen. Four estimates of g, from the light sky, the Coulomb sky, the spectrum of the Coulomb operator and the strict pairs, agree within 0.3 percent on the regular screen and within 0.9 percent on the registered Level 5 screen.
+
+**Conversion under a premise.** The fine-structure paper gives a link in sector R the electric energy `(g²/2) C₂(R)` at unit distance, with `g² = 4πα`. If the electric factor of the seam is that energy at a link length of one cell length, then `κ α = 9h√a/4π` with a the cell area per owner in `(c·tick)²` that light reads. The product belongs to the wiring and is the same for every declared step. With the cell area of the light study it is 0.305 on the registered screen: κ = 18 corresponds to 1/α = 59.0 and 1/α = 137.036 to κ = 41.8. The premise is the same-cell map of the paper, and the study measures none of it.
+
+**Declared and outside the study.** The construction, its step and its schedule are those of the pair instrument. The pairs are static and nothing scatters, so the study holds no screening and one κ serves every range. The observers of the screen read a logarithm in two directions and no potential that falls as 1/r. The study converts between κ and α and fixes no value of either. Charts, skies, Green functions and fitted constants are diagnostics of the computation.
+
+```sh
+python3 science/pair_coupling/coupling.py --data DIR
+python3 science/pair_coupling/verify.py
+```
+
+`coupling.py` writes the readings. `verify.py` recomputes Levels 3 and 4 with 558 checks, and Level 5 with `--deep` and 786 checks, compares the light radius and the cell area with the light study and g with the pair instrument, checks the identities of the conversion and requires three negative controls to fail. Both need NumPy and SciPy, and Node for the wiring export.
+
 ## Audits
 
 `node tools/test.mjs` runs every check named here and prints one line per check. [Test tiers](README.md#test)
