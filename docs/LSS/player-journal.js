@@ -42,15 +42,21 @@ function renderNotes(anchor){
   notes.hidden=!shown.length;
   noteCount.textContent=shown.length+' note'+(shown.length===1?'':'s')+(words.length?(shown.length===1?' matches':' match')+' the search':'')+
     (pages>1?' · '+(notePage*notePageSize+1)+'–'+(notePage*notePageSize+visible.size)+' shown':'');
-  for(const nav of notePagers){
-    nav.hidden=pages===1;nav.replaceChildren();
-    if(nav.hidden)continue;
-    const select=element('select');select.setAttribute('aria-label','Research note page');
-    for(let i=0;i<pages;i++)select.append(element('option',`Notes page ${i+1} of ${pages}`));
-    select.selectedIndex=notePage;
-    select.onchange=()=>{notePage=select.selectedIndex;renderNotes();notes.scrollIntoView({block:'start'});};
-    nav.append(select);
-  }
+  for(const nav of notePagers)pageSelect(nav,pages,notePage,'Research note page','Notes page',i=>{notePage=i;renderNotes();notes.scrollIntoView({block:'start'});});
+}
+// One page selector. It is kept from one render to the next, so a keyboard keeps its focus.
+function pageSelect(nav,pages,current,label,name,choose){
+  nav.hidden=pages===1;
+  if(nav.hidden)return;
+  let select=nav.querySelector('select');
+  if(!select){select=element('select');select.setAttribute('aria-label',label);nav.append(select);}
+  if(select.options.length!==pages)select.replaceChildren(...Array.from({length:pages},(_,i)=>element('option',`${name} ${i+1} of ${pages}`)));
+  select.selectedIndex=current;
+  select.onchange=()=>choose(select.selectedIndex);
+}
+// The id in the address, or nothing when the hash is not valid percent-encoding.
+function linkedId(){
+  try{return decodeURIComponent(location.hash.slice(1));}catch{return '';}
 }
 // The note that holds an element, if any.
 const noteOf=node=>noteItems.find(n=>n.article.contains(node));
@@ -59,15 +65,7 @@ function render(anchor){
   const pages=Math.max(1,Math.ceil(selected.length/pageSize));
   const anchored=selected.findIndex(e=>e.id===anchor);
   page=anchored>=0?Math.floor(anchored/pageSize):Math.min(page,pages-1);
-  for(const nav of document.querySelectorAll('.journal-pages')){
-    nav.hidden=pages===1;nav.replaceChildren();
-    if(nav.hidden)continue;
-    const select=element('select');select.setAttribute('aria-label','Journal page');
-    for(let i=0;i<pages;i++)select.append(element('option',`Page ${i+1} of ${pages}`));
-    select.selectedIndex=page;
-    select.onchange=()=>{page=select.selectedIndex;render();by('entries').scrollIntoView({block:'start'});};
-    nav.append(select);
-  }
+  for(const nav of document.querySelectorAll('.journal-pages'))pageSelect(nav,pages,page,'Journal page','Page',i=>{page=i;render();by('entries').scrollIntoView({block:'start'});});
   const box=by('entries');box.replaceChildren();
   for(const e of selected.slice(page*pageSize,(page+1)*pageSize)){
     const node=element('article',null,'entry');node.id=e.id;
@@ -104,10 +102,12 @@ by('journal-download').onclick=()=>{
 filter.addEventListener('input',()=>{page=0;notePage=0;render();});
 // A link to a note opens it on its page. A link to an experiment shows the page of experiments that holds it.
 function showLinkedEntry(){
-  const anchor=decodeURIComponent(location.hash.slice(1));
-  const target=anchor&&document.getElementById(anchor),note=target&&noteOf(target);
-  if(records.length)render(anchor);else renderNotes(note?.article);
+  const anchor=linkedId(),before=anchor&&document.getElementById(anchor);
+  if(records.length)render(anchor);else renderNotes(before&&noteOf(before)?.article);
+  // render rebuilds the experiments, so the target is looked up after it.
+  const target=anchor&&document.getElementById(anchor);
   if(!target)return;
+  const note=noteOf(target);
   if(note)note.fold.open=true;
   target.scrollIntoView();
 }
@@ -134,5 +134,7 @@ try{
       return {...e,source,frames:[],error:error.message};
     }
   }));
-  showLinkedEntry();by('journal-download').disabled=false;
+  // A linked experiment can be shown now. A linked note was shown before the replays, and the reader may have moved on.
+  if(records.some(e=>e.id===linkedId()))showLinkedEntry();else render();
+  by('journal-download').disabled=false;
 }catch(error){by('count').textContent=error.message;}

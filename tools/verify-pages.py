@@ -63,6 +63,17 @@ def watch(page, problems, offline=args.offline):
 READY = "document.getElementById('timeline') && !document.getElementById('timeline').disabled"
 text = lambda page, ident: page.evaluate(f"document.getElementById('{ident}')?.textContent ?? ''")
 
+# A script error that a page catches and prints raises no console error: read the page for it.
+# Every masthead also carries its ? toggle.
+SHOWN_ERROR = r"""() => (document.body.innerText.match(/[^\n]*(?:could not be loaded|Cannot (?:set|read) properties|is not a function|is not defined)[^\n]*/) || [''])[0]"""
+def shown_errors(page):
+    found = []
+    shown = page.evaluate(SHOWN_ERROR)
+    if shown: found.append("page shows an error: " + shown[:160])
+    if page.evaluate("!!document.querySelector('header.mast') && !document.querySelector('.mast .help-toggle')"):
+        found.append("masthead without its ? toggle")
+    return found
+
 def wanted(name):
     return not args.only or args.only in name
 
@@ -90,11 +101,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(2500)
         if not page.title(): problems.append("no title")
         if not page.evaluate("!!document.querySelector('h1')"): problems.append("no heading")
-        # A script error that a page catches and prints raises no console error: read the page for it.
-        shown = page.evaluate(r"""() => (document.body.innerText.match(/[^\n]*(?:could not be loaded|Cannot (?:set|read) properties|is not a function|is not defined)[^\n]*/) || [''])[0]""")
-        if shown: problems.append("page shows an error: " + shown[:160])
-        if page.evaluate("!!document.querySelector('header.mast') && !document.querySelector('.mast .help-toggle')"):
-            problems.append("masthead without its ? toggle")
+        problems += shown_errors(page)
         if path.name == 'standard-model.html':
             page.wait_for_selector('#guess-table.enhanced')
             rows = page.locator('#guess-table tbody:visible')
@@ -1350,6 +1357,7 @@ with sync_playwright() as p:
             if not state["frame"]: problems.append("the page has no static frame")
             if state["failed"]: problems.append("the view failed: " + "; ".join(state["failed"]))
             if state["text"] < 300: problems.append(f"the view holds {state['text']} characters")
+            problems += shown_errors(page)
             v3 = "/" + (path.name if (docs / path.name).exists() and path.name != "index.html" else "")
             if state["v3"] != v3: problems.append(f"the law switch leads to {state['v3']}, not {v3}")
             if path.name == "index.html" and state["now"] in (None, "Loading replay…", "Replay unavailable"): problems.append(f"the replay did not load: {state['now']}")

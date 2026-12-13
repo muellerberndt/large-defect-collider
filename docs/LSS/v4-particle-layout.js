@@ -360,6 +360,7 @@ function experiments() {
 // The first sentence leads to the table; the rest of the introduction folds, as on the v3 family pages.
 function introduction(family) {
   const text = intro[family], cut = text.indexOf('. ') + 1;
+  if (!cut) return '<p class="candidate-intro">' + text + '</p>';
   return '<p class="candidate-intro">' + text.slice(0, cut) + '</p>' +
     '<details class="candidate-intro intro-more"><summary>More about ' + family.toLowerCase() + '</summary><p>' + text.slice(cut + 1) + '</p></details>';
 }

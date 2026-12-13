@@ -1,7 +1,8 @@
 // The v4 report pages. Their content is the static frame of v4-report-layout.js; this
 // view adds the journal search, pages and download, and opens a linked entry.
 function showLinked(root, reveal) {
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   const target = id && root.querySelector('[id="' + CSS.escape(id) + '"]');
   if (!target) return;
   // The journal first shows the page that holds the entry; a research note opens its fold.
@@ -12,18 +13,22 @@ function showLinked(root, reveal) {
   target.scrollIntoView({block: 'start'});
 }
 
-// One page selector per list, above and below it, as on the v3 journal.
+// One page selector per list, above and below it, as on the v3 journal. A selector is kept
+// from one render to the next, so a keyboard keeps its focus.
 function pagers(navs, pages, current, name, choose) {
   for (const nav of navs) {
     nav.hidden = pages === 1;
-    nav.replaceChildren();
     if (nav.hidden) continue;
-    const select = document.createElement('select');
-    select.setAttribute('aria-label', name === 'Page' ? 'Journal page' : 'Research note page');
-    for (let i = 0; i < pages; i++) select.append(new Option(name + ' ' + (i + 1) + ' of ' + pages));
+    let select = nav.querySelector('select');
+    if (!select) {
+      select = document.createElement('select');
+      select.setAttribute('aria-label', name === 'Page' ? 'Journal page' : 'Research note page');
+      nav.append(select);
+    }
+    if (select.options.length !== pages)
+      select.replaceChildren(...Array.from({length: pages}, (_, i) => new Option(name + ' ' + (i + 1) + ' of ' + pages)));
     select.selectedIndex = current;
     select.onchange = () => choose(select.selectedIndex);
-    nav.append(select);
   }
 }
 

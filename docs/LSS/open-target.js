@@ -1,6 +1,7 @@
 // A link to a paragraph inside a folded account opens the fold and shows the paragraph.
 function reveal() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   const target = id && document.getElementById(id);
   if (!target) return;
   let opened = false;
