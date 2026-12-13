@@ -1434,6 +1434,13 @@ with sync_playwright() as p:
         page.click('#experiment-index a[data-id="8-122"]'); page.wait_for_timeout(600)
         label = page.evaluate("document.getElementById('v4-screen-meta').textContent")
         if not label.startswith("A, H and B"): problems.append(f"the release shows the screen label {label!r}")
+        # Three cells support no spatial reconstruction: the volume of a release stays empty and says so.
+        page.click('#v4-right-volume'); page.wait_for_timeout(300)
+        volume = page.evaluate("() => ({meta: document.getElementById('v4-volume-meta').textContent, empty: !document.getElementById('v4-volume-empty').hidden})")
+        if not volume["empty"] or not volume["meta"].startswith("No spatial reconstruction"): problems.append(f"the release volume shows {volume}")
+        page.click('#experiment-index a[data-id="sphere-journal-3"]')
+        page.wait_for_function("(document.getElementById('v4-volume-meta')?.textContent ?? '') === 'Receipt shells'", timeout=90000)
+        if not page.evaluate("document.getElementById('v4-volume-empty').hidden"): problems.append("a settled journal keeps the empty notice of a release")
         problems += shown_errors(page)
         checked += 1
         failures += [f"v4 player navigation: {x}" for x in problems]

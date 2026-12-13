@@ -51,24 +51,12 @@ function makeScene(entry,chart) {
   return {center,cells,gateways,board:'l'+entry.level,geometry,frames:[null]};
 }
 
-// The versions at which observer 0's journal first holds the initial report of A, H and B. As in the journal
-// replays, the radius is the version over the latest one shown.
-function tripleVolume(entry) {
-  const ex=entry.ex;
-  const heard=ex.owners.map((owner,i)=>ex.arrival?.[i]&&{name:'AHB'[i],version:ex.arrival[i][0],load:ex.arrival[i][2]}).filter(Boolean).sort((x,y)=>x.version-y.version);
-  const latest=Math.max(1,...heard.map(h=>h.version)),shells=[];
-  for (const h of heard) {
-    const loads=[0,1,2].map(k=>Number(k===h.load));
-    if (shells.at(-1)?.version===h.version) {shells.at(-1).count++;loads.forEach((v,k)=>{shells.at(-1).loads[k]+=v;});}
-    else shells.push({version:h.version,radius:h.version/latest,count:1,loads});
-  }
-  const loads=[0,1,2].map(k=>heard.filter(h=>h.load===k).length);
-  const where=entry.level===202?'the Level 202 slice, whose journal the run certifies through version 13,952':'the complete Level '+entry.level+' sphere, whose journal seals at version '+fmt(entry.seal);
-  return {label:heard.length?'Receipt shells of A, H and B':'No volume reading',
-    description:'Each shell marks the version of observer 0’s journal at which the initial report of A, H or B first arrived, on '+where+'. The radius is that version over the latest of the three. The local counts of the release start on fresh copies and are no versions of this journal.',
-    frames:[{label:'Observer 0’s journal',reading:heard.length?heard.map(h=>h.name+' at version '+fmt(h.version)).join(' · '):'No initial report of the three reached observer 0 by version 13,952.',
-      shells,count:heard.length,centralPulse:0,loads,retainedShell:true}]};
-}
+// A release involves three cells. Their records give observer 0 no spatial effective description, so the
+// volume stays empty, as for the experiments of the reference player. The versions at which observer 0 first
+// holds the initial reports of A, H and B stand in the stage readings.
+const releaseVolume={label:'No volume reading',
+  description:'A release involves three cells: A, H and B. Their records support no spatial effective description at observer 0. Such a description needs the records of many observers. The settled journals of the large spheres and of the Level 202 slice show them.',
+  frames:[{label:'',reading:'',marks:[]}]};
 
 function plot(canvas,at,n,total,column) {
   const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -247,7 +235,7 @@ function setupPlayer(root,data,complete,chart,lines) {
     };
     const sync=()=>{if (location.href!==link()) history.replaceState(history.state,'',link());};
     const drawChart=()=>{plotStart=plot(el('chart'),at,n,total,detector);};
-    const volume=tripleVolume(entry);
+    const volume=releaseVolume;
     function paint() {
       const row=at(n), contact=n===0?null:((n%2===1)===panel.birth_first?ex.birth:ex.gate);
       const pair=contact===ex.birth?'A–H':'A–B';
@@ -358,8 +346,8 @@ function setupPlayer(root,data,complete,chart,lines) {
         return b;
       }));
       timeline.min=0;timeline.max=step.max=total;timeline.step=1;
-      paneMeta(volume.label==='No volume reading'?'Observer 0 heard none of the three':volume.label,volume.description);
-      el('volume-empty').hidden=volume.label!=='No volume reading';
+      paneMeta('No spatial reconstruction from three cells',volume.description);
+      el('volume-empty').hidden=false;
       screen.resetCamera();
       paint();
     }
@@ -392,7 +380,7 @@ function setupPlayer(root,data,complete,chart,lines) {
         playing=false;cancelAnimationFrame(timer);
         el('play').dataset.playing='false';el('play').setAttribute('aria-label','Play replay');
       },
-      meta(){paneMeta(volume.label==='No volume reading'?'Observer 0 heard none of the three':volume.label,volume.description);},
+      meta(){paneMeta('No spatial reconstruction from three cells',volume.description);},
       receipt(){
         return {law,run:data.run??'level'+entry.level,seed:data.seed,shot:0,
           ...(sphere?{level:entry.level,primary_records_sha256:data.primary_sha256,detector_readings_sha256:data.clock_sha256,source_sha256:ex.source_sha256}:{manifest_sha256:data.manifest_sha256,history_sha256:historyDigest}),
