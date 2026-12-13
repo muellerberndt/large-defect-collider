@@ -1,0 +1,304 @@
+// The names follow the collider's 30-entry register. The evidence is specific to this cut.
+import { decodeHistory, historyURL as recordURL, historyDigest as digest } from './v4-player-kernel.js';
+export { recordURL, digest };
+
+export const run = 'level202-r13952';
+export const manifest = 'da2481fb5502cd5e7dfe3a99d7962a596a7ad33af50034299f46ba4a97ee5c07';
+export const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
+export const study =
+  'https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v4/';
+export const law = 'reciprocal_seam_v4';
+export const families = ['Leptons', 'Quarks', 'Bosons'];
+export const tests = ['Source', 'Receiver', 'Controlled response', 'Spin or field representation', 'Species'];
+
+// Counts refer to the complete reporting core. A comparison with a third receiver
+// is a separate booked test. Neither number counts identified particles.
+export const census = {
+  strict_pairs: 12501370,
+  third_copies: 1605211,
+  source: study + 'openwave/slice202/census_13952.json',
+};
+const generations = ['I', 'II', 'III'];
+const neutrinos = ['Electron', 'Muon', 'Tau'].flatMap((name, i) =>
+  ['neutrino', 'antineutrino'].map((kind) => [
+    name.toLowerCase() + '-' + kind,
+    name + ' ' + kind,
+    (kind === 'neutrino' ? 'ν' : 'ν̅') + ['ₑ', 'μ', 'τ'][i],
+    generations[i],
+  ]),
+);
+const quarks = (names, anti = false) =>
+  names.map((name, i) => [
+    (anti ? 'anti-' : '') + name.toLowerCase(),
+    name + (anti ? ' antiquark' : ' quark'),
+    name[0].toLowerCase() + (anti ? '̅' : ''),
+    generations[i],
+  ]);
+const up = ['Up', 'Charm', 'Top'],
+  down = ['Down', 'Strange', 'Bottom'];
+
+function group(family, id, name, particles, reading, gap, question, alternative, experiment) {
+  return {
+    family: families[family],
+    id,
+    name,
+    reading,
+    gap,
+    question,
+    alternative,
+    experiment,
+    particles: particles.map(([id, name, symbol, generation = null]) => ({ id, name, symbol, generation })),
+  };
+}
+
+export const groups = [
+  group(
+    0,
+    'charged-leptons',
+    'Negative charged leptons',
+    [
+      ['electron', 'Electron', 'e⁻', 'I'],
+      ['muon', 'Muon', 'μ⁻', 'II'],
+      ['tau', 'Tau', 'τ⁻', 'III'],
+    ],
+    'A negative partner reaches a vacant neighbour on a booked exchange.',
+    'Its mass, spin and flavour remain open.',
+    'Which negative partner did the receiver get?',
+    'An electron, muon and tau carry the same charge. A spinless signal could also pass this detector. Compare the same signal under rotation and in a calibrated decay or mass test.',
+    'charged',
+  ),
+  group(
+    0,
+    'neutrinos',
+    'Neutrinos and antineutrinos',
+    neutrinos,
+    'A neutral partner forms beside the negative one.',
+    'Charge alone cannot show that it arrived.',
+    'Does a silent charge detector mean the receiver is empty?',
+    'An empty destination and a neutral arrival both read zero. First measure occupancy independently. Then compare handedness and flavour in a reaction that distinguishes neutrinos from their antiparticles.',
+    'neutral',
+  ),
+  group(
+    0,
+    'charged-antileptons',
+    'Positive charged leptons',
+    [
+      ['positron', 'Positron', 'e⁺', 'I'],
+      ['antimuon', 'Antimuon', 'μ⁺', 'II'],
+      ['antitau', 'Antitau', 'τ⁺', 'III'],
+    ],
+    'One transfer gives opposite readings at its two ends.',
+    'A separate positive partner has yet to be identified.',
+    'If one end reads positive, has it found a positron?',
+    'Losing negative charge also gives a positive change. Look for a positive excitation on the same reference and test a conjugate reaction with a negative partner.',
+    'charged',
+  ),
+  group(
+    1,
+    'up-type',
+    'Up-type quarks',
+    quarks(up),
+    'Two prepared colour readings can sum to +2e/3.',
+    'Common motion and flavour are open.',
+    'Do the two contributions stay together?',
+    'Two independent contributions can add to the same charge. Track the whole group after release and compare its colour response and breakup energy with a separated control.',
+    'constituents',
+  ),
+  group(
+    1,
+    'down-type',
+    'Down-type quarks',
+    quarks(down),
+    'Two prepared colour readings and a negative one give −e/3.',
+    'The three signals need a joint identity.',
+    'Can an observer recover the same trio after the partners move?',
+    'A fresh set of partners can have the same total. Test correlations across the group and look for a flavour-specific reaction on the recovered signal.',
+    'constituents',
+  ),
+  group(
+    1,
+    'anti-up-type',
+    'Up-type antiquarks',
+    quarks(up, true),
+    'A +e/3 contribution and a negative one would give −2e/3.',
+    'A joint carrier is open.',
+    'Is the pair the conjugate of an up-type signal?',
+    'Separate contributions give the same arithmetic. Compare their joint colour response with that of the positive group and test whether the pair annihilates in a matched reaction.',
+    'constituents',
+  ),
+  group(
+    1,
+    'anti-down-type',
+    'Down-type antiquarks',
+    quarks(down, true),
+    'A single colour reading has the candidate charge +e/3.',
+    'A colour and flavour test must identify the carrier.',
+    'Does one fractional reading distinguish an antiquark?',
+    'The charge label alone permits all three flavours. Compare how the same excitation responds to a colour rotation and to a reaction that distinguishes those flavours.',
+    'constituents',
+  ),
+  group(
+    2,
+    'photon',
+    'Photon',
+    [['photon', 'Photon', 'γ']],
+    'A remote electric reading can respond to a transfer.',
+    'Two polarizations and a single quantum remain open.',
+    'What would make the electric response a photon?',
+    'A classical wave can transmit an electric change. Test two transverse polarizations and delivery in single energy quanta on the same signal.',
+    'field',
+  ),
+  group(
+    2,
+    'gluon',
+    'Gluon',
+    [['gluon', 'Gluon', 'g']],
+    'Colour comparisons are possible at the receiver.',
+    'A propagating colour exchange remains open.',
+    'Who carries the change of colour?',
+    'A local probe can change colour directly. Compare exchange between separate sources after removing the drive and resolve the eight colour directions.',
+    'ports',
+  ),
+  group(
+    2,
+    'w-plus',
+    'W⁺ boson',
+    [['w-plus', 'W⁺ boson', 'W⁺']],
+    'A positive link change can accompany a negative departure.',
+    'A positive mediator needs its own reaction.',
+    'Did a positive mediator cross the link?',
+    'A negative departure accounts for the sign. Seek a positive charged-current transition and a spin-one resonance at the same energy across reactions.',
+    'current',
+  ),
+  group(
+    2,
+    'w-minus',
+    'W⁻ boson',
+    [['w-minus', 'W⁻ boson', 'W⁻']],
+    'A receiver can gain one negative unit by transfer.',
+    'That alone leaves the mediator open.',
+    'What distinguishes a negative mediator from delivered charge?',
+    'Delivery of a charged partner accounts for this sign. A charged-current reaction and a common spin-one resonance would supply different evidence.',
+    'current',
+  ),
+  group(
+    2,
+    'z-boson',
+    'Z boson',
+    [['z-boson', 'Z boson', 'Z⁰']],
+    'The two weak alternatives can give different probe answers.',
+    'A neutral weak resonance is open.',
+    'Is a Z reading a Z boson?',
+    'Z also names an axis on an instrument. Resolve a repeatable neutral-current resonance and its angular response with the same calibrated source.',
+    'ports',
+  ),
+  group(
+    2,
+    'higgs',
+    'Higgs boson',
+    [['higgs', 'Higgs boson', 'H']],
+    'A neutral reading leaves many possible explanations.',
+    'A scalar resonance and its couplings remain open.',
+    'How could a neutral scalar be identified?',
+    'Vacancies and neutral partners can both give a silent electric reading. Resolve a spin-zero resonance with matching energy and characteristic coupling strengths across several decay channels.',
+    'ports',
+  ),
+];
+
+export function checkRecords(data) {
+  if (
+    data.run !== run ||
+    data.manifest_sha256 !== manifest ||
+    data.seed !== 2026120202 ||
+    data.examples.length !== 39 ||
+    new Set(data.examples.flatMap((e) => e.owners)).size !== 117
+  ) {
+    throw Error('The v4 source selection changed.');
+  }
+  for (const ex of data.examples) {
+    const [a, h, b] = ex.owners;
+    const [a0, h0, b0] = ex.arrival.map((r) => r[2]);
+    if (
+      ex.birth[0] !== a ||
+      ex.birth[3] !== h ||
+      ex.gate[0] !== a ||
+      ex.gate[3] !== b ||
+      ![0, 2].includes(a0) ||
+      a0 + h0 !== 2 ||
+      b0 !== 0 ||
+      ex.panels.length !== 2
+    )
+      throw Error('Unmatched source.');
+    for (const [i, key] of ex.panels.entries()) {
+      const p = data.panels[key];
+      if (
+        p.gate_reference !== -i ||
+        p.write_AH !== p.charge_A + (a0 === 2 ? 3 : 0) ||
+        ![-3, 0].includes(p.charge_A) ||
+        ex.booked[0] !== -p.charge_A ||
+        ex.booked[1] !== p.charge_A ||
+        p.birth_first !== ex.priority[0] < ex.priority[1]
+      )
+        throw Error('Unmatched trial.');
+    }
+  }
+  return data;
+}
+
+export async function loadRecords() {
+  const response = await fetch(recordURL);
+  if (!response.ok) throw Error('Unavailable v4 source.');
+  return checkRecords(await decodeHistory(await response.arrayBuffer()));
+}
+
+// One design per question in this assessment. Repeated preparations never increase a score.
+export const designs = [
+  { name: 'Primary repair', question: 0, leads: ['charged-leptons', 'neutrinos'] },
+  { name: 'Booked charge transfer', question: 1, leads: ['charged-leptons'] },
+];
+
+export function standings(omit = '') {
+  const rows = groups.map((g) => {
+    const evidence = designs.filter((d) => d.name !== omit && d.leads.includes(g.id));
+    const passed = tests.filter((_, i) => evidence.some((d) => d.question === i));
+    return { id: g.id, passed, score: passed.length };
+  });
+  const scores = [...new Set(rows.map((x) => x.score))].sort((a, b) => b - a);
+  return rows.map((row) => ({ ...row, rank: scores.indexOf(row.score) + 1 }));
+}
+
+export function report(data) {
+  const trials = data.examples.map((e) => {
+    const [a, h, b] = e.owners;
+    const panel = data.panels[e.panels[0]];
+    return {
+      source: a,
+      partner: h,
+      receiver: b,
+      negative: panel.charge_A ? a : h,
+      neutral: panel.charge_A ? h : a,
+      booked_thirds: e.booked,
+      preparation: e.source_sha256,
+      panels: e.panels,
+      selection: e.group,
+    };
+  });
+  return {
+    law,
+    run,
+    manifest,
+    seed: data.seed,
+    shot: 0,
+    digest,
+    census,
+    recordURL: '/LSS/data/reciprocal_seam_v4/long_13952.json',
+    scope:
+      'Selected preparations. The archive supplies the settled charge and booked comparison. Released motion is calculated on fresh copies. No species identified.',
+    tests,
+    designs,
+    groups,
+    trials,
+    standings: standings(),
+    omission: designs.map(({ name }) => ({ omitted: name, standings: standings(name) })),
+  };
+}

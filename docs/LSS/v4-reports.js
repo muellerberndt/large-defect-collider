@@ -1,10 +1,13 @@
-// Static records from the registered v4 experiments. No browser simulation is invoked.
+import {lineText,loadGaps,beatURL} from './v4-gap.js';
+import {decodeHistory} from './v4-player-kernel.js';
+import {catalogue} from './v4-catalogue.js';
+import {files,root as cdn,pin} from './v4-archive.js';
 const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
-const research = 'https://github.com/FloatingPragma/observer-patch-holography/blob/undefined/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
+const research = 'https://github.com/FloatingPragma/observer-patch-holography/blob/9a0e23ae978a2a8d97ef9876e77bd321e3e07c64/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
 const records = new URL('./data/reciprocal_seam_v4/long_13952.json', import.meta.url);
 const groups = {catalogue: 'Earlier examples', interior: 'Earlier journal search', beyond: 'Extended journal search', prefix: 'First eligible rows'};
 const titles = {
-  catalogue: 'Which neighbours actually exchanged a signal?',
+  catalogue: 'Level 202 excitation catalogue',
   journal: 'Seven notebooks and a moving triple',
   spheres: 'Complete settlements through Level 13',
   slice: 'What observer 0 heard in 13,952 ticks',
@@ -14,7 +17,19 @@ const titles = {
   evidence: 'The evidence for each comparison'
 };
 
-export async function show(root, page, node, carryLaw) {
+export async function show(root, page, node, carryLaw, filename = location.pathname.split('/').pop()) {
+  // Legacy ?law links can use this renderer while the static shells roll out.
+  const legacy=root.closest('.law-empty');
+  if(legacy){
+    legacy.classList.remove('law-empty');
+    legacy.removeAttribute('role');
+    legacy.removeAttribute('aria-live');
+    legacy.replaceChildren(root);
+    if(page==='replays'||page==='particles'){
+      const {mount}=await import('./v4-views.js');
+      return mount(root,{section:page,page:filename});
+    }
+  }
   const p = text => node('p', text);
   const link = (text,href) => node('a', text, {href});
   const note = (title, description, text, href) => {
@@ -22,21 +37,22 @@ export async function show(root, page, node, carryLaw) {
     details.append(node('summary', title), p(description), link(text, href));
     root.append(details);
   };
-  root.replaceChildren(node('h1', titles[page] || 'Observer records'));
-  root.append(node('style', `
-    .v4-reports{overflow-wrap:anywhere;min-width:0}
-    .v4-reports summary{cursor:pointer;font-weight:600;color:#f2c66d;line-height:1.45}
-    .v4-reports details{border-top:1px solid #5d4b29;padding:.75rem 0}
-    .v4-reports details p{font-size:.95rem;margin:.45rem 0}
-    .v4-reports nav{display:flex;flex-wrap:wrap;gap:.5em 1.15em;margin:1.25rem 0}
-    .v4-reports select{font:inherit;max-width:100%;color:inherit;background:#17130b;border:1px solid #a7884b;border-radius:.25rem;padding:.2em}
-    .v4-reports strong{color:#ffce77}
-    .v4-reports + a{display:inline-block;margin-top:1.2rem}
-  `));
-  if (page === 'replays' || page === 'instruments') root.append(p('The v4 trials are available as recorded histories. The browser player has no v4 simulation kernel or interactive replays yet.'));
-  if (page === 'particles') root.append(p('The prepared signals yield relative phases and charge readings. No v4 trial here identifies a Standard Model particle or measures an absolute rest mass.'));
-  if (page === 'spheres') root.append(p('Levels 1–4 contain every journal. Levels 8, 10 and 13 contain the complete settlement, component census and observer 0’s journal. Its final seals are at 1,536, 6,144 and 49,152 respectively.'));
-  if (page === 'catalogue') {
+  document.head.append(node('link', null, {rel:'stylesheet',href:new URL('./v4-reports.css',import.meta.url)}));
+  const title=({
+    'native-inspection.html':'Read two neighbouring observers',
+    'observer-records.html':'Seven local histories',
+    'face-defect.html':'Repair footprints on shared faces',
+    'propagation.html':'When did a signal arrive?',
+    'ensembles.html':'Repeat the comparison on fresh copies'
+  })[filename] || titles[page];
+  document.title=title+' · Reciprocal Seam v4 · Large Defect Collider';
+  root.replaceChildren(node('h1', title));
+  const fmt=n=>n.toLocaleString('en-US');
+  const local=(label,path)=>link(label,carryLaw(path));
+  const player=(home,field=0)=>carryLaw('./?law=reciprocal_seam_v4&home='+home+'&field='+field+'&step=3');
+  if (page==='catalogue') {
+    await catalogue(root,carryLaw);
+    root.append(node('h2','What reached observer 0?'));
     root.append(p('Observer 0 heard opposite initial loads from 15,317,396 enrolled pairs. In 3,128,194 cases the neighbours’ own comparison was quiet. At least one neighbour’s load had changed by the time they met. A report sent from home cannot tell us the result of a later meeting.'));
     root.append(p('12,189,202 comparisons were strict. Of those, 6,092,292 wrote a nonzero electric transfer on the matched electric trial. All 2,193,949 pairs comparing first at both ends were strict.'));
     root.append(link('See the census, local witnesses and quiet controls', research+'census.md'));
@@ -44,17 +60,63 @@ export async function show(root, page, node, carryLaw) {
     root.append(p('The common primary repair gives observer 0 reports from 284,099,809 homes including its own. On the Level 202 cut the notebook remains open. A tick adds a batch of reports to one receiver’s history.'));
   }
   const nav = node('nav',null,{'aria-label':'v4 results'});
-  if (page !== 'catalogue') nav.append(link('39 selected triples',carryLaw('catalogue.html')));
+  if (page !== 'catalogue') nav.append(local('All comparisons','catalogue.html'));
   if (page !== 'journal') nav.append(link('Experiment journal',carryLaw('journal.html')));
   nav.append(link('Seven histories',archive+'#notebook'),link('Compare releases',archive+'#exchange'),link('Downloads',archive+'#v4-files'));
+  nav.append(local('Replay a triple','./'),local('Particle candidates','standard-model.html'));
   root.append(nav);
+  if(['instruments','slice','spheres','journal','evidence'].includes(page)){
+    const tools=node('nav',null,{'aria-label':'Other readings'});
+    for(const [key,label] of Object.entries({'spheres':'Spheres','slices':'Slice','observer-records':'Local histories','native-inspection':'Inspect a home','face-defect':'Shared faces','ensembles':'Fresh copies','propagation':'Arrival order','evidence':'Evidence'}))
+      tools.append(local(label, key+'.html'));
+    root.append(tools);
+  }
+  const runs=await (await fetch(new URL('runs.json',files))).json();
+  if(runs.manifest_sha256!==pin)throw Error('Wrong campaign');
+  if (page==='spheres') {
+    root.append(node('h2','Finished sphere histories'));
+    for(const r of runs.spheres){
+      note('Level '+r.level+' · '+fmt(r.owners)+' observers',r.scope==='all'
+        ?'Every observer’s journal is available. The minimum, median and maximum productive local updates were '+r.ticks.map(fmt).join(', ')+'. The primary record includes '+fmt(r.strict)+' strict repairs.'
+        :'The settlement and component census cover the sphere. Observer 0 received reports from '+fmt(r.origins)+' homes in '+fmt(r.ticks)+' productive updates. Its next check at '+fmt(r.seal)+' sealed the journal.',
+        r.scope==='all'?'Download all journals':'View the run manifest',cdn+r.path);
+    }
+  }
+  if(page==='slice'||filename==='propagation.html') {
+    if(filename==='native-inspection.html'||filename==='face-defect.html') {
+      const f=filename==='face-defect.html';
+      root.append(p(f?'Trace repairs across their shared native faces. Choose a class and a footprint, then open the anchor pair and follow its three slots.':'Read a pair at a native home offset. Compare the two ports, the decision, the opening loads and the electric changes.'),
+        local(f?'Explore all 104 classes':'Read both ends of a recorded comparison','catalogue.html'+(f?'#v4-shapes':'?offset=1358981654&slot=0#v4-find')));
+    }
+    root.append(node('h2','Whose clock is this?'),p('The first home entry is tick zero for that receiver. Each productive update adds a batch of initial reports. Later arrivals extend this history. They do not date a repair at another home. Select a receiver to inspect the last certified batch.'));
+    for(const r of runs.histories){
+      const title=r.receiver===1597151118?'Observer 0 · '+r.receiver:'Home '+r.receiver;
+      note(title+' · '+fmt(r.productive_ticks)+' updates',fmt(r.origins)+' origins including home. The largest batch held '+fmt(r.peak)+' reports. The final batch held '+fmt(r.last_arrivals)+'.','Open this history',archive+'&receiver='+r.receiver+'&tick='+r.productive_ticks+'#notebook');
+    }
+    root.append(link('How to compare the arrival order',research+'ranges_relax.md'));
+  }
+  if(page==='instruments'){
+    root.append(p('Playback uses the same exchange rule at every prepared visit. A visitor can choose the history, field, count and detector. One count is one local comparison opportunity. Two consecutive counts form a sweep.'));
+    root.append(node('h2','Choose a comparison'),p('On identical copies, change one detector or one preparation. The player computes terminal probabilities from the registered exchange. The marked control keeps a record of the placement after each visit.'));
+    const a=1358981654;
+    note('Electric change','Compare a source with its neighbour and check that the inverse returns the primary value. A nonzero change can cancel a previous reading.','Inspect a local pair',carryLaw('catalogue.html#v4-find'));
+    note('Negative charge at B','In a prepared copy with the gate at zero, B reports the negative charge with probability 62.12% at count three.','Measure charge',player(a));
+    note('Presence at B','An occupied neutral destination and an empty one can both report zero charge. Ask for occupancy on a separate copy.','Measure occupancy',player(a)+'&detector=occupied');
+    note('Exchange sign','At count two the odd probability on A–B is 46.88%. Compare the same count with the marked control.','Compare the signs',player(a).replace('step=3','step=2')+'&detector=odd');
+    note('Sensitivity to the starting field','Change the A–B starting link from zero to −1 while keeping the recorded opening. Compare the two curves at the same count.','Try the second field',player(a,-1));
+    note('Rest energy','Measure motion from a sequence of displacements and compare phase on identical launches. A common offset per conserved constituent cancels from this comparison. The catalogue leaves absolute rest energy unresolved.','Read the two-speed comparison',research+'../transfer/action.md');
+    root.append(local('Compare all 39 experimental preparations','catalogue.html#v4-sample'));
+  }
   if (page === 'catalogue') {
     const response = await fetch(records);
     if (!response.ok) throw new Error('Missing archive');
-    const data = await response.json();
-    root.append(node('h2','Find a local comparison'));
+    const data = await decodeHistory(await response.arrayBuffer());
+    const lines = await loadGaps();
+    root.append(node('h2','39 prepared experiments',{id:'v4-sample'}));
     root.append(p('These 39 examples use 117 distinct homes from the common settlement. Twenty triples lie entirely beyond the earlier cut. The selection is deliberate. Its proportions do not estimate particle frequencies.'));
     root.append(p('Open an example to compare three initial readings with later local evidence. A and H repair a disagreement. A and B have a quiet contact. Each linked tick opens the whole batch observer 0 received. The two release histories are predictions on fresh copies with supplied gate settings.'));
+    root.append(p('Receiver B compares the probability of a vacancy with the probability of a neutral upper. Subtract twice the occupied reading from one plus the negative reading. Across the 12 distinct histories, the predicted relative frequency is visible in two separate windows of 1,024 sweeps each. An extra price per conserved upper remains invisible.'),
+      link('Download the stationary lines and controls',beatURL.href));
     const select = node('select',null,{id:'v4-selection'});
     select.append(node('option','All 39 triples',{value:'all'}));
     for (const [key,label] of Object.entries(groups)) select.append(node('option',label,{value:key}));
@@ -80,9 +142,16 @@ export async function show(root, page, node, carryLaw) {
         const choices = p('Compare the prepared release · ');
         for (const [i, title] of ['setting 0','setting −1'].entries()) {
           if (i) choices.append(' · ');
-          choices.append(link(title,archive+'&home='+ex.owners[0]+'&field='+(-i)+'#exchange'));
+          choices.append(link(title,player(ex.owners[0],-i)));
         }
-        item.append(choices, p('Stored histories · '+ex.panels.join(' and ')));
+        item.append(choices);
+        for(const name of ex.panels){
+          const line=lines[name], [early,late]=line.readings;
+          item.append(p('Setting '+line.f+' · '+lineText(line)+'. Early and late amplitudes '+early.amplitude.toFixed(5)+' and '+late.amplitude.toFixed(5)+'.'));
+        }
+        item.append(local('Read A and H directly','catalogue.html?offset='+ex.owners[0]+'&slot='+ex.birth[1]+'#v4-find'),p('Stored histories · '+ex.panels.join(' and ')));
+        item.dataset.home=ex.owners[0];
+        if(ex.owners.includes(Number(new URL(location.href).searchParams.get('home'))))item.open=true;
         list.append(item);
       }
       result.textContent = list.childElementCount+' examples · native offsets';
@@ -92,6 +161,16 @@ export async function show(root, page, node, carryLaw) {
     root.append(link('Download the records, preparations and controls (JSON)',records.href));
   } else if (page === 'journal' || page === 'evidence') {
     root.append(node('h2','13 December 2026'));
+    const route='https://github.com/FloatingPragma/observer-patch-holography/blob/90e81e03a9b3fc3693dd084833b5bf912df5e9ae/model/candidate_laws/reciprocal_seam_v4/openwave/';
+    note('Can we predict a line for every eligible triple?', 'All 164,592 verified openings with the vacant third receiver fall into six classes. Two starting fields per class give twelve conditional histories. The contact order also follows from the load at the quiet comparison.', 'Read the classification and native checks',route+'rest_reference/eligible.md');
+    note('Can B resolve a stationary line?', 'For A 1442341204 at zero starting field the line is 0.86217157 radians per two counts. A second field splits a coincident transition. An additive price per upper is invisible in these measurements.', 'Inspect the two windows',route+'rest_reference/README.md');
+    note('Does inertia set the measured phase?', 'One velocity and one clock phase predict a stationary comparison on four neutral preparations. Treating the square-root energy as the action generator fails a separate phase test.', 'Check the phase and the velocity',route+'transfer/shell.md');
+    note('Does the compact group carry a positive charge?', 'The seven-holder aperture catches all three positive contributions with probability 0.773564. Requiring a unit net charge leaves 0.161244, within 0.001 of the separated control. The full compact group is neutral.', 'Read the charge control',route+'charged_bound/README.md');
+    note('How soon can the signs be separated?', 'The sharp charge reports on a prepared quartet agree for a complete sweep. The first difference appears at count eight. Its charged links also break the simpler neutral velocity rule.', 'Check the first difference',route+'charged_bound/parity.md');
+    note('Does a larger response mean stronger coupling?', 'A four-holder path gives a nearly 39-fold change in transfer. Correcting with the signs of the same exchanges returns 1/108 throughout nine comparisons. The detector catches a planted 25% change.', 'Read the two-meter comparison',route+'threshold_readout/inverse.md');
+    note('What would a charge-only search miss?', 'Among 12,501,370 strict repairs, the electric reading is zero on 6,253,198. Separate fresh bookings show another blind spot. The outward reading vanishes in 980,605 cases with a real change relative to the primary value. The inverse and two endpoint copies agree.', 'Inspect the records and controls',carryLaw('catalogue.html#v4-charge'));
+    note('Do all transfers involve a newly formed pair?', 'No. Both ends lack a formation station in 49,131,475 bookings. Of these, 30,386,232 change the electric reading. A formation-only directory misses all of them.', 'Open the full census',new URL('census.json',files).href);
+    note('Can a short replay separate electric charge and occupancy?', 'Compare both tests on independent copies of a three-home release. The neutral partner contributes to occupied outcomes and is absent from the negative reading. The control marks all placements after each visit.', 'Play the experiment',player(1358981654));
     note('Could the old cut predict the next batch?', 'All 981 missing partners and all 23,110 reports at tick 7,905 agreed with predictions using the earlier cut’s records of neighbours and contacts. The centre learns the home load and which neighbour brought it.', 'Check the prediction',research+'census.md');
     note('How close is one flat map?', 'On seven histories and two selected home events, a stationary flat map can keep every dependency in three spatial dimensions if one extra signal is possible a tick early. This tests an exact order assumption. It leaves physical dimension and curvature open.', 'Compare the two maps',research+'ranges_relax.md');
     note('Can separate launches imitate the triple?', 'A phase comparison alone can agree. After 14 local counts the probability of at least one odd sign is 13.89% for a prepared neutral triple and exceeds 98.23% for both controls.', 'Check the detector and alternative launches',research+'guide_alias.md');
@@ -103,4 +182,7 @@ export async function show(root, page, node, carryLaw) {
   const source = p('13 December 2026 · Radius 13,952 · ');
   source.append(link('Source, controls and checksums', research+'README.md'));
   root.append(source);
+  const anchor=location.hash&&root.querySelector('[id="'+CSS.escape(location.hash.slice(1))+'"]');
+  const focus=anchor||root.querySelector('#v4-triples details[open]');
+  if(focus)requestAnimationFrame(()=>focus.scrollIntoView());
 }

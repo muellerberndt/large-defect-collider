@@ -10,7 +10,11 @@
 #include <unordered_map>
 #include <vector>
 
+#ifdef V4_COMPACT
+#include "../reciprocal_seam_v4/projection.hpp"
+#else
 using Row = std::array<uint8_t,48>;
+#endif
 using Electric = std::array<int8_t,8>;
 using Slots = std::array<uint8_t,3>;
 using Neighbors = std::array<uint32_t,3>;
@@ -49,6 +53,20 @@ struct Union {
 int main(int argc,char** argv) try {
     check(argc==3,"Expected MATERIAL OUTPUT");
     const std::string path=std::string(argv[1])+"/";
+#ifdef V4_COMPACT
+    verify_projection(path);
+    const Mapping<uint32_t> keys(path+"keys.u32",296040529);
+    const size_t n=keys.size();
+    const Mapping<Neighbors> graph(path+"neighbors.u32",n);
+    const Mapping<Slots> reverse(path+"reverse.u8",n);
+    const Mapping<uint8_t> core(path+"core-mask.u8",n);
+    const Mapping<Row> rows(path+"compact.u8",n);
+    const Mapping<Electric> flux(path+"electric.i8",n);
+    auto rank=[&](uint32_t i,unsigned s) {
+        check((rows[i][4+s]>>4)==1, "Rank requested on non-strict receipt");
+        return unsigned(rows[i][8])+(unsigned(rows[i][9])<<8);
+    };
+#else
     const auto keys=read<uint64_t>(path+"keys.u64");
     const size_t n=keys.size();
     check(n<missing,"Dense native owner exceeds uint32");
@@ -58,18 +76,19 @@ int main(int argc,char** argv) try {
     const auto rows=read<Row>(path+"rows.u8",n);
     const auto flux=read<Electric>(path+"electric.i8",n);
     auto rank=[&](uint32_t i,unsigned s) {return unsigned(rows[i][8+2*s])+(unsigned(rows[i][9+2*s])<<8);};
+#endif
     auto face=[&](uint32_t start,unsigned port) {
         uint32_t a=start;unsigned s=port;
-        Face f{3*keys[a]+s,0,0,true};
+        Face f{uint64_t(3)*keys[a]+s,0,0,true};
         bool measured=true;
         for(unsigned step=1;step<=6;++step) {
             uint32_t b=graph[a][s];
-            if(b==missing) return Face{(uint64_t(1)<<63)|(3*keys[start]+port),0,unread,false};
+            if(b==missing) return Face{(uint64_t(1)<<63)|(uint64_t(3)*keys[start]+port),0,unread,false};
             const unsigned t=reverse[a][s];
             check(b<n && t<3 && graph[b][t]==a && reverse[b][t]==s,"Nonreciprocal face");
             const unsigned v=rows[a][4+s],w=rows[b][4+t];
             check((v>>4)==(w>>4) && (v&3)==((w>>2)&3) && ((v>>2)&3)==(w&3),"Local face receipts disagree");
-            f.key=std::min(f.key,3*keys[a]+s);f.core &= core[a] && core[b];
+            f.key=std::min(f.key,uint64_t(3)*keys[a]+s);f.core &= core[a] && core[b];
             if((v>>4)==1) f.curl+=int(v&3)-1;
             if(flux[a][s]==unread) measured=false;
             else {check(flux[b][t]==-flux[a][s],"Measured face flux disagrees");f.field+=flux[a][s];}
@@ -99,7 +118,7 @@ int main(int argc,char** argv) try {
     uint64_t total_strict=0,zero=0,positive=0,negative=0,quiet_reported=0,abstained_reported=0;
     for(uint32_t a=0;a<n;++a) {
         check(a==0 || keys[a]>keys[a-1],"Native addresses not increasing");
-        check(keys[a]<static_cast<uint64_t>(1)<<48,"Unexpected native address offset");
+        check(uint64_t(keys[a])<static_cast<uint64_t>(1)<<48,"Unexpected native address offset");
         for(unsigned s=0;s<3;++s) {
             uint32_t b=graph[a][s]; if(b==missing || b<a) continue;
             check(b>a && b<n,"Invalid native peer");
@@ -141,7 +160,7 @@ int main(int argc,char** argv) try {
     std::vector<bool> complete(edges.size(),true); std::vector<uint64_t> ids(edges.size(),UINT64_MAX);
     for(uint32_t i=0;i<edges.size();++i){
         auto root=components.root(i); const Edge& e=edges[i];
-        ids[root]=std::min(ids[root],3*keys[e.first]+uint64_t(e.first_slot));
+        ids[root]=std::min(ids[root],uint64_t(3)*keys[e.first]+uint64_t(e.first_slot));
         if(!e.complete)complete[root]=false;
     }
     for(uint32_t i=0;i<edges.size();++i){
