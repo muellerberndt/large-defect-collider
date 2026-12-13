@@ -15,3 +15,9 @@
 .note-count{margin:.45rem 0 .2rem}
 .note-pages{margin:.8rem 0}.note-pages:last-child{margin-top:1.2rem}
 .note-pages select{font:.78rem var(--mono);color:var(--bright);border:1px solid #476c50;border-radius:3px;background:#0b130e;padding:.32rem .5rem}
+
+/* Observer records: the heading, the answer and the data stay open. The full account folds below the data. */
+.records details.account{margin:.9rem 0 1rem;border-left:2px solid #2f5139;padding:.15rem 0 .15rem .9rem}
+.records details.account>summary{font:.84rem/1.5 var(--mono);color:var(--bright);padding:.2rem 0}
+.records details.account[open]>summary{margin-bottom:.35rem}
+.records details.account>p:first-of-type{margin-top:.4rem}
