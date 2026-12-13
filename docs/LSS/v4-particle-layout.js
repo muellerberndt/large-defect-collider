@@ -76,6 +76,9 @@ function experiments() {
   const delayed = data.delayed.windows[0].first;
   const bosonLinks = (...links) => band([...links, link(raw('bosons'), 'All four comparisons (JSON)'),
     link(methods.replace('MARKERS.md', 'BOSONS.md'), 'Method and controls ↗')]);
+  const weakLinks = (...items) => band([...items, link(raw('weak'), 'All patterns and controls (JSON)'),
+    link(methods.replace('MARKERS.md', 'WEAK.md'), 'Method and independent checks ↗')]);
+  const exampleOf = (code) => data.weak.examples.find((e) => e.arm === 1 && e.result === code && e.vacant);
   const [pair] = data.bosons.pairs;
   const birthLink = pairLink({offsets: pair.owners, slots: [data.examples[0].birth[1]]}, 'Inspect A–H');
   const regions = data.regions.windows;
@@ -311,6 +314,29 @@ function experiments() {
       ),
     ],
     Bosons: [
+      detail('weak-survey', 'W⁺ and W⁻ · Do the remaining contacts show either charge change?',
+        'Both signs occur beyond the 39 selected sources. Every such change in this test followed a pulse.',
+        note('A and H start with one lower (−e) and one upper (0) reading between them. On a fresh copy, A books a comparison with a different receiver B. Check the corrected readings against B’s copy and H’s own record. Both lower means one unit less than the starting sum. Both upper means one unit more.') +
+        note('Of 178,273 comparable trials on the two Z axes, 6,385 gave −1 and 6,320 gave +1. Excluding the 39 selected sources leaves 6,385 and 6,318. No change appeared in 1,103 idle trials. One pulse gave 1,212 changes and two pulses gave 11,493. The prescribed turns of the material labels predict about 1,216 and 11,678.') +
+        note('On the separate electric copies, exchange of the recorded charges accounts for every one of the 52,699,118 internal bookings. The two tests leave a separate charged carrier unresolved. A repeatable charged-current resonance with a spin-one angular response would give a new comparison.') +
+        note('The links show the booked contacts for two initially vacant receivers. The terminal records are in the download, under examples. The other eight axis pairs on these distinct contacts cannot resolve a final diagonal phase. An unchanged sum alone cannot identify a Z boson.') +
+        weakLinks(pairLink(exampleOf(0).booking, 'Negative example'), pairLink(exampleOf(3).booking, 'Positive example'),
+          link('#v4-quiet-bridges', 'Search across repairs'), link('#v4-weak-pair', 'The original 39 pairs'))),
+      detail('neutral-regions', 'Z · Do nearby positive charges complete a neutral region?',
+        'Yes. A control that shifts the neighbouring charges produces almost the same totals.',
+        note('One strict pair gives −e. With three nearby singles and a vacancy, 249,610 of 1,158,323 regions add to zero. Shifting the held charges by one position gives 249,913. With two linked repairs and six nearby singles, 5,018 of 105,760 regions add to zero. The shifted control gives 4,985.') +
+        note('Every neutral example needs all three or all six neighbours to report +e/3. The totals alone leave independent contributions, a bound group and a weak carrier indistinguishable. Look for a neutral-current response across the same preparations, then check its energy and angular dependence.') +
+        band([link('catalogue.html#neutral/1/0','One repair'), link('catalogue.html#neutral/2/0','Two repairs'),
+          link('#v4-quiet-bridges','Separate release test'), link(raw('weak-sums'),'Contacts and controls (JSON)'),
+          link(methods.replace('MARKERS.md','WEAK.md'),'Method and checks ↗')])),
+      detail('quiet-bridges', 'Composite search · Can two separate entries give a joint signal?',
+        'Yes. Two repairs linked by a quiet contact can affect each other. The four occupants can also separate.',
+        note('The catalogue groups strict repairs through shared faces. Across 453,432 quiet links each repair stands alone in that catalogue. In 48,145 cases the two inner observers record equal and opposite changes. The four settled charges still add to −2e. A balanced change alone gives no neutral particle.') +
+        note('On fresh four-home copies, compare the two outer observers after nine matched comparisons. In pattern 14 both report the lower label together with probability 3.28%. Independent answers would give 24.98%. Keeping the middle exchange off removes the difference in all 56 patterns.') +
+        note('Of these links, 4,641 have a vacant neighbour at each end. On six-home copies of pattern 25, comparison 11 puts all four occupants one site to the left or right with probability 25.36%. Recording each intermediate placement gives 11.78%. With the middle exchange parked a shift is impossible. Even with it active a gap appears in 59.53% of the final readings.') +
+        note('These are selected predictions on small preparations. The same final occupancy can follow separate exchanges. Testing a bound carrier would require persistence and transport under wider release. A Z assignment would also require a neutral-current response distinguishable from ordinary exchange, with a repeatable resonance and angular signature.') +
+        weakLinks(link('catalogue.html#bridges/14', 'Compare the outer readings'), link('catalogue.html#bridges/25/11', 'Open both exits'),
+          link('#v4-weak-survey', 'Full charged survey'))),
       detail('photon-modes', 'Photon · Can the same pulse keep one receiver silent?',
         'Yes. On the ten selected faces, one receiver stays silent at every step while a separate trial gives a delayed signal.',
         note('Take the first signal, cancellation and zero control in each of the two windows. Hold the exterior fixed. On a fresh copy of the signal case, the receiver pair first reads zero, then opposite changes of e/81 and then 11e/243 in magnitude. Reversing the source reverses the signs.') +
@@ -630,7 +656,7 @@ export function sourcesLayout() {
   const read = (key) => link('catalogue.html#lookup/' + key, 'Read the first');
   const reader = (key) => key.includes('_to_') ? 'Issuer and receiver' : 'Two neighbours';
   const order = Object.keys(directory.groups).sort((a, b) => Number(reader(a) !== 'Two neighbours') - Number(reader(b) !== 'Two neighbours'));
-  const files = ['census.json', 'directory.json', 'eligible.json', 'long_13952.json', 'regions.json', 'bosons.json'];
+  const files = ['census.json', 'directory.json', 'eligible.json', 'long_13952.json', 'regions.json', 'bosons.json', 'weak.json', 'weak-sums.json'];
   return (
     '<nav class="catalogue-path" aria-label="Related views">' + link('./', 'Large Defect Collider') + link('catalogue.html', 'Excitation catalogue') +
     link('standard-model.html', 'Standard Model candidates') + '</nav>' +

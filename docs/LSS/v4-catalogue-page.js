@@ -10,7 +10,7 @@ import {loadEnergy,energyPanel,sweepTable,interval,probability,guide} from './v4
 import {loadGaps,lineText,beatURL} from './v4-gap.js';
 import {receiptDigest} from './v4-arrivals.js';
 import {decodeHistory,historyURL,selectPanel,simulate} from './v4-player-kernel.js';
-import {groups as particleGroups,regionDigest,standings,tests as particleTests} from './v4-particles-data.js';
+import {groups as particleGroups,regionDigest,weakDigest,sumsDigest,standings,tests as particleTests} from './v4-particles-data.js';
 
 const informationDigest = '598fb0bbad3be41ee1ae1facff2b87babd3e952cc1a70a8b2a04e51755505adc';
 const eligibleDigest = '47e2ad1880d9ad02844b761a89a9951e41159c99b4591e516d841ede081353a9';
@@ -89,6 +89,8 @@ function get(name) {
     census: () => census(),
     eligible: () => json('eligible.json', eligibleDigest),
     arrivals: () => json('arrivals.json', receiptDigest),
+    sums: () => json('weak-sums.json', sumsDigest),
+    weak: () => json('weak.json', weakDigest),
     regions: () => json('regions.json', regionDigest),
     lines: () => loadGaps(),
     energy: () => loadEnergy(),
@@ -305,6 +307,119 @@ function rest(c, data) {
   readings.setAttribute('aria-label', 'Relative energy in radians per sweep and predicted returns by release and field');
 }
 
+// Four-home preparations and their six-home extensions have distinct witnesses.
+// The first example of each is linked to the archived contacts, never to an
+// inferred history. The lookup identifies only a preparation in this finite set.
+function bridges(w, [which = '14', stop = '9', ...extra]) {
+  if (w.manifest_sha256 !== pin || w.run !== run || w.seed !== 2026120202 || w.shot !== 0)
+    throw Error('Wrong linked repairs');
+  const list = w.patterns.filter((p) => p.isolated_footprints);
+  const index = (value, max) => /^[1-9]\d*$/.test(value) && Number(value) <= max;
+  if (!index(which, list.length) || !index(stop, 12) || extra.length) return noMatch('bridges');
+  const p = list[which - 1];
+  const [dl, dr, qa, qc, left, right] = p.pattern;
+  const [h, d, both] = p.observations[stop - 1];
+  const out = p.outlets;
+  const [home, shift, gap, , , apart, , marked] = out.observations[stop - 1];
+  const percent = (x) => (100 * x).toFixed(2) + '%';
+  const pp = (x) => (x > 0 ? '+' : '') + (100 * x).toFixed(2);
+  const address = (label, e) =>
+    '<a href="?offset=' + e.offsets[0] + '&amp;slot=' + e.slots[0] + '#lookup">' + label + '</a>';
+  const contacts = (f) => [
+    ...(f.left_end ? [address('H–X', f.left_end)] : []),
+    address('A–H', f.left), address('A–C', f.middle), address('C–D', f.right),
+    ...(f.right_end ? [address('D–Y', f.right_end)] : []),
+  ].join(' · ');
+  const signature = (q) => [5, 8].flatMap((k) => q.observations[k].slice(0, 2));
+  const labels = ['H at 6', 'D at 6', 'H at 9', 'D at 9'];
+  const after = (flag) => flag ? 'before' : 'after';
+  el('reading-body').innerHTML =
+    heading(tag('Linked repairs', 'Archive and new copies'), 'Can two separate repairs act together?',
+      'H and A repair one contact. C and D repair another. The quiet contact A–C links them across two separate catalogue entries. The archive contains 453,432 such links. Choose a pattern to compare two experiments on new copies.') +
+    controls(select('bridge-choice', 'Pattern · changes at A and C in e', list.map((q, i) =>
+      [i + 1, (i + 1) + ' · ' + q.pattern.slice(0, 2).map(signed).join(', ') + ' · ' + fmt(q.count) + ' links']), which),
+      select('bridge-stop', 'Matched comparisons', p.observations.map((_, i) => [i+1, i+1]), stop)) +
+    '<p><strong>Archived pattern ' + which + '.</strong> A records ' + signed(dl) + ' and C records ' + signed(dr) +
+    ' in units of e. Their settled charges are ' + signed(qa) + ' and ' + signed(qc) + '. A repairs ' + after(left) +
+    ' the quiet meeting and C repairs ' + after(right) + ' it. Each comparison below stops a fresh copy with the other contacts held fixed.</p>' +
+    '<h3>Are the outer readings independent?</h3>' +
+    '<p>On H–A–C–D, H reports the lower label with probability ' + percent(h) + ' and D with ' + percent(d) +
+    '. Independent outcomes would give both lower with probability ' + percent(h*d) + '.</p>' +
+    stats([[percent(both), 'both lower'], [pp(both-h*d), 'difference in percentage points'],
+      [fmt(p.count), 'links with this pattern']]) +
+    '<p>Inspect the archived contacts for the first example · ' + contacts(p.first) + '</p>' +
+    more('All twelve comparisons with controls', '<p>Each difference is the joint probability minus the product of the two individual probabilities, in percentage points. Parking turns off exchange at A–C. Marking records every intermediate placement.</p>' +
+      table(['Count','Both lower','Difference','Parked','Marked'], p.observations.map((r,i) => [i+1,percent(r[2]),...r.slice(3).map(pp)]))) +
+    '<h3>What happens with room to move?</h3>' +
+    '<p>In ' + fmt(out.count) + ' of those links, H and D each met an empty neighbour after their repair. Open those two contacts as well, giving X–H–A–C–D–Y. All six observers compare which four sites are occupied at the end.</p>' +
+    stats([[percent(home), 'original four sites'], [percent(shift), 'four together one site over'], [percent(gap), 'a gap between occupants']]) +
+    '<p>Marking intermediate placements gives ' + percent(marked) + ' shifted. Parking the middle exchange makes a shift impossible and leaves ' +
+      percent(apart) + ' with a gap. A shifted final reading can also arise through separate exchanges. It does not establish binding.</p>' +
+    '<p>Inspect the first example with both exits · ' + contacts(out.first) + '</p>' +
+    more('All twelve comparisons with both exits', table(['Count','Shifted','Marked shift','Gap','Gap with middle off'],
+      out.observations.map((r,i) => [i+1,...[1,7,2,5].map((k)=>percent(r[k]))]))) +
+    '<p>Try <a href="#bridges/14/9">pattern 14 at nine</a> for the outer readings or <a href="#bridges/25/11">pattern 25 at eleven</a> for the largest shift. Both examples were selected after comparing the predictions.</p>' +
+    more('Identify a four-home pattern from four readings',
+      '<p>Enter the percentage of lower readings at each end on fresh four-home copies. The 56 predictions differ by at least 5.19 percentage points in at least one entry for each pair. This check allows 2.5 points of error per entry. It assumes the same preparation and calibration. It cannot identify a particle.</p>' +
+      controls(...signature(p).map((x,i) => '<label>' + labels[i] + ' (%)<input id="linked-' + i + '" type="number" min="0" max="100" step="any" value="' + (100*x).toFixed(3) + '"></label>')) +
+      '<p role="status" id="linked-answer"></p>') +
+    '<p>These counts specify local comparisons in the release calculation. The archive records the starting contacts. It supplies no elapsed time for this follow-up.</p>' +
+    '<p><a href="particles-bosons.html#v4-quiet-bridges">Composite test</a> · <a href="#neutral">Neutral regions</a> · <a href="particles-bosons.html#v4-weak-survey">Full W and Z survey</a></p>' +
+    sources(builders + '/WEAK.md', ['Linked repairs and charge survey', dataURL('weak.json')]);
+  const match = () => {
+    const observed = labels.map((_,i) => el('linked-' + i).valueAsNumber);
+    const valid = observed.every((x) => x >= 0 && x <= 100);
+    const hits = list.filter((q) => signature(q).every((x,i) => Math.abs(100*x-observed[i]) <= 2.5));
+    el('linked-answer').textContent = !valid ? 'Enter four percentages from 0 to 100.' :
+      hits.length === 1 ? 'Consistent with pattern ' + (list.indexOf(hits[0])+1) + '.' :
+      hits.length ? 'Several patterns fit.' : 'No pattern fits within 2.5 percentage points.';
+  };
+  labels.forEach((_,i) => el('linked-' + i).oninput = match);
+  match();
+  for (const id of ['bridge-choice', 'bridge-stop']) on(id, () => {
+    const args = [el('bridge-choice').value, el('bridge-stop').value];
+    route('bridges', ...args);
+    bridges(w, args);
+    focus(id);
+  });
+}
+
+// Preserve the complete path, each outward address and the comparison with
+// shifted charge labels. These regions use all eligible quiet contacts.
+function neutral(sums, [size = '2', target = '0', ...rest]) {
+  if (sums.run !== run || sums.manifest_sha256 !== pin || sums.weak_sha256 !== weakDigest ||
+      sums.seed !== 2026120202 || sums.shot !== 0) throw Error('Wrong regional charge survey');
+  if (!['1','2'].includes(size) || !['0','-3'].includes(target) || rest.length) return noMatch('neutral');
+  const r = sums.regions[size-1];
+  const first = r.first[target];
+  const count = Object.values(r.observed).reduce((x,y) => x+y, 0);
+  const edges = first.path.concat(first.outward);
+  const sum = (values) => values.map(signed).join(', ');
+  el('reading-body').innerHTML =
+    heading(tag('Complete regions'), 'Can nearby charges make the whole region neutral?',
+      'Each strict repair contributes −e. Three neighbours at +e/3 each can balance it. Choose a region and compare the recorded charges with a control that shifts the charges by one held single in reporting order.') +
+    controls(select('neutral-size','Region',[['1','One repair, three singles and a vacancy'],['2','Two repairs and six singles']],size),
+      select('neutral-target','Total',[['0','Neutral'],['-3','One negative unit']],target)) +
+    stats([[fmt(count),'regions checked'], [fmt(r.observed[target]),'recorded matches'], [fmt(r.shifted[target]),'matches after shifting']]) +
+    '<p>Every outward contact is quiet. The control keeps the same geometry and changes who supplies each neighbouring charge. Similar counts occur even with this reassignment. The regions can overlap.</p>' +
+    '<h3>First recorded match</h3><p>In thirds of e, the homes along the central path give ' + sum(first.central_thirds) +
+    '. The outside neighbours give ' + sum(first.outer_thirds) + ', in the order of the outward contacts below. A vacancy contributes zero.</p>' +
+    table(['Contact','Observers','Slots','Ports'],edges.map((e,i)=>[
+      '<a href="?offset=' + e.offsets[0] + '&amp;slot=' + e.slots[0] + '#lookup">' + (i<first.path.length?'Path':'Outward') + '</a>',
+      e.offsets.join(' ↔ '),e.slots.join(' ↔ '),e.ports.join(' ↔ ')])) +
+    more('All regional charges',table(['Thirds of e','Recorded','Shifted'],Object.keys(r.observed)
+      .sort((a,b)=>Number(a)-Number(b)).map((x)=>[x,fmt(r.observed[x]),fmt(r.shifted[x])]))) +
+    '<p>These are sums at settlement. The <a href="#bridges/25/11">release test</a> uses different preparations. To identify a neutral weak carrier, the same region would need a distinctive response in another measurement.</p>' +
+    '<p><a href="particles-bosons.html#v4-neutral-regions">Compare W and Z interpretations</a></p>' +
+    sources(builders + '/WEAK.md', ['Neighbourhoods and controls', dataURL('weak-sums.json')]);
+  for (const id of ['neutral-size','neutral-target']) on(id, () => {
+    const args = [el('neutral-size').value, el('neutral-target').value];
+    route('neutral', ...args);
+    neutral(sums,args);
+    focus(id);
+  });
+}
+
 function species(regions) {
   if (regions.manifest_sha256 !== pin || regions.run !== run) throw Error('Wrong regional readings');
   const ranks = standings();
@@ -317,7 +432,7 @@ function species(regions) {
       g.name, g.particles.map((p) => p.symbol).join(' '), score(g).score + ' / 5', g.reading])) +
     '<p><a href="standard-model.html">Open the Standard Model table</a> · <a href="particle-guide.html">Identification guide</a></p>' +
     '<p>Regional charge sums earn source credit only. Compare the <a href="particles-quarks.html#v4-regional-charges">fractional sums</a> and the <a href="particles-leptons.html#v4-positive-region">positive unit</a> with shifted readings.</p>' +
-    '<p>See what the <a href="particles-bosons.html#v4-photon-modes">photon</a>, <a href="particles-bosons.html#v4-colour-transfer">gluon</a>, <a href="particles-bosons.html#v4-marked-bond">Higgs</a> and <a href="particles-bosons.html#v4-weak-pair">W and Z</a> tests can distinguish.</p>' +
+    '<p>See what the <a href="particles-bosons.html#v4-photon-modes">photon</a>, <a href="particles-bosons.html#v4-colour-transfer">gluon</a>, <a href="particles-bosons.html#v4-marked-bond">Higgs</a> and <a href="particles-bosons.html#v4-weak-survey">W and Z</a> tests can distinguish. <a href="#bridges/25/11">Explore linked repairs</a>.</p>' +
     sources(builders + '/REGIONS.md', ['Regional readings and controls', dataURL('regions.json')]);
 }
 
@@ -392,6 +507,8 @@ async function show() {
       booked: [info, (d) => information(key, d, args)],
       arrival: [info, (d) => information(key, d, args)],
       routes: [['census'], routes],
+      neutral: [['sums'], (s) => neutral(s, args)],
+      bridges: [['weak'], (w) => bridges(w, args)],
       formations: [['census', 'directory'], (c, d) => formations(c, d, args)],
       lookup: [[], () => lookupView(args)],
       releases: [['census', 'eligible', 'lines', 'history'], releases],

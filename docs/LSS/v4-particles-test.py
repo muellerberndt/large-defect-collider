@@ -137,6 +137,9 @@ def run(browser, base, width):
         ("bosons", "colour-transfer", "eight"),
         ("bosons", "marked-bond", "0.618034"),
         ("bosons", "weak-pair", "99.72%"),
+        ("bosons", "weak-survey", "6,318"),
+        ("bosons", "neutral-regions", "249,913"),
+        ("bosons", "quiet-bridges", "25.36%"),
     ]:
         visit("particles-" + family, "#v4-" + test)
         assert result in root.locator("#v4-" + test + "[open]").inner_text()
@@ -183,6 +186,45 @@ def run(browser, base, width):
         expect(cells.nth(2)).to_have_text(str(row["score"]) + " / 5")
     listing.locator('a[href*="#v4-regional-charges"]').click()
     page.locator("#v4-regional-charges[open]").wait_for()
+    fits()
+    page.goto(base + "v4/catalogue.html#bridges/14")
+    panel = page.locator('#reading-body[data-ready="bridges"]')
+    panel.wait_for()
+    expect(panel).to_contain_text("3.28%")
+    assert panel.locator("#bridge-choice option").count() == 56
+    assert panel.locator('a[href*="offset="]').count() == 8
+    panel.locator("summary").last.click()
+    answer = panel.locator("#linked-answer")
+    expect(answer).to_have_text("Consistent with pattern 14.")
+    for j in range(4):
+        panel.locator(f"#linked-{j}").fill("0")
+    expect(answer).to_contain_text("No pattern fits")
+    panel.locator("#linked-0").fill("")
+    expect(answer).to_contain_text("Enter four percentages")
+    fits()
+    panel.locator("#bridge-choice").select_option("25")
+    panel.locator("#bridge-stop").select_option("11")
+    assert page.url.endswith("#bridges/25/11")
+    expect(panel).to_contain_text("25.36%")
+    expect(panel).to_contain_text("11.78%")
+    expect(panel).to_contain_text("59.53%")
+    for s in panel.locator("summary").all():
+        s.click()
+        fits()
+    page.goto(base + "v4/catalogue.html#bridges/57")
+    page.locator("#missing-reading").wait_for()
+    page.goto(base + "v4/catalogue.html#bridges/14/0")
+    page.locator("#missing-reading").wait_for()
+    page.goto(base + "v4/catalogue.html#neutral")
+    regions = page.locator('#reading-body[data-ready="neutral"]')
+    expect(regions).to_contain_text("4,985")
+    assert regions.locator('a[href*="offset="]').count() == 9
+    regions.locator("#neutral-size").select_option("1")
+    expect(regions).to_contain_text("249,610")
+    regions.locator("#neutral-target").select_option("-3")
+    expect(regions).to_contain_text("9,199")
+    assert page.url.endswith("#neutral/1/-3")
+    regions.locator("summary").click()
     fits()
     assert not errors, errors
     page.close()

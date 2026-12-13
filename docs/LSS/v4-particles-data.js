@@ -169,7 +169,7 @@ export const groups = [
     'A positive mediator needs its own reaction.',
     'Did a positive mediator cross the link?',
     'A negative departure accounts for the sign. Seek a positive charged-current transition and a spin-one resonance at the same energy across reactions.',
-    'weak-pair',
+    'weak-survey',
   ),
   group(
     2,
@@ -180,7 +180,7 @@ export const groups = [
     'That alone leaves the mediator open.',
     'What distinguishes a negative mediator from delivered charge?',
     'Delivery of a charged partner accounts for this sign. A charged-current reaction and a common spin-one resonance would supply different evidence.',
-    'weak-pair',
+    'weak-survey',
   ),
   group(
     2,
@@ -191,7 +191,7 @@ export const groups = [
     'A neutral weak resonance is open.',
     'Is a Z reading a Z boson?',
     'Z also names an axis on an instrument. Resolve a repeatable neutral-current resonance and its angular response with the same calibrated source.',
-    'weak-pair',
+    'neutral-regions',
   ),
   group(
     2,
@@ -257,12 +257,14 @@ export const markerDigest = 'b042e4f1814e08890ed108fbdbe31ec308889702bf0d0991ee7
 export const contrastDigest = '4b22cba1cd7f396c1f3e6e6c8ed0e5aae2c050f9d3f87e61ea6d4bce43ac8f7f';
 
 export const bosonDigest = '086181e86d26100ffcce4f90082a3c05168d9156cb304eeba025ccd1ac75db38';
+export const sumsDigest = 'efe9b2fe814db286e0e4101d671b1fc4650940bc664f4c99c389ce70b96d7c8d';
+export const weakDigest = 'd69f8c31a8d60f14aef8c7d9550d665b8b9c2b019014ea9bc61339b51c585b2a';
 export const regionDigest = 'cca79c84ffdc102000f5d7f44d696bebbed381952f487bc75372cedafdce1b16';
 export const encounterDigest = '57dbb77fad3bdf208db4ef79562bd74c7dfdabc3f13e3f201012a7df26432ab7';
 export const delayedDigest = 'f52b0bfcb798d99d57c96d47f42e5b82a86948606072d5b350e8339a4adfe9a1';
 
 export async function evidence() {
-  const [probe, markers, contrast, encounter, delayed, regions, bosons] = await Promise.all([
+  const [probe, markers, contrast, encounter, delayed, regions, bosons, weak, sums] = await Promise.all([
     receipt('probe.json', probeDigest),
     receipt('markers.json', markerDigest),
     receipt('contrast.json', contrastDigest),
@@ -270,6 +272,8 @@ export async function evidence() {
     receipt('delayed.json', delayedDigest),
     receipt('regions.json', regionDigest),
     receipt('bosons.json', bosonDigest),
+    receipt('weak.json', weakDigest),
+    receipt('weak-sums.json', sumsDigest),
   ]);
   if (
     probe.audit_sha256 !== auditDigest ||
@@ -283,12 +287,16 @@ export async function evidence() {
     bosons.inputs['long_13952.json'] !== digest ||
     bosons.inputs['observer-audit.json'] !== auditDigest ||
     bosons.pairs.length !== 39 ||
+    sums.weak_sha256 !== weakDigest ||
+    weak.inputs['observer-audit.json'] !== auditDigest ||
+    weak.inputs['census.json'] !== 'bfe296ce5df2dce8ae805242cc3c267fb09baa9ba4fac5b541c16d941eaa7434' ||
+    weak.patterns.filter((p) => p.isolated_footprints && p.outlets).length !== 56 ||
     regions.markers_sha256 !== markerDigest ||
     regions.windows.length !== markers.windows.length ||
     regions.windows.some((w, i) => w.first_row !== markers.windows[i].first_row ||
       w.rows !== markers.windows[i].rows || w.observed.lower < 1 || w.observed.upper < 1 ||
       w.observed.positive < 1 || !w.first.pair_blank || !w.first.triple_blank) ||
-    [markers, contrast, probe, encounter, delayed, regions, bosons].some(
+    [markers, contrast, probe, encounter, delayed, regions, bosons, weak, sums].some(
       (r) => r.manifest_sha256 !== manifest || r.run !== run || r.seed !== 2026120202 || r.shot !== 0,
     ) ||
     markers.observer_audit_sha256 !== auditDigest ||
@@ -296,7 +304,7 @@ export async function evidence() {
     contrast.markers_sha256 !== markerDigest
   )
     throw Error('Evidence belongs to another preparation.');
-  return { markers, contrast, probe, encounter, delayed, regions, bosons };
+  return { markers, contrast, probe, encounter, delayed, regions, bosons, weak, sums };
 }
 
 export async function loadRecords() {
@@ -350,7 +358,7 @@ export function standings(omit = '') {
 }
 
 export function report(data) {
-  if (!data.markers || !data.contrast || !data.probe || !data.encounter || !data.delayed || !data.regions || !data.bosons)
+  if (!data.markers || !data.contrast || !data.probe || !data.encounter || !data.delayed || !data.regions || !data.bosons || !data.weak || !data.sums)
     throw Error('Missing marker receipts.');
   const trials = data.examples.map((e, i) => {
     const pair = data.bosons.pairs[i];
@@ -403,11 +411,15 @@ export function report(data) {
     regions: data.regions,
     bosons_sha256: bosonDigest,
     bosons: data.bosons,
+    weak_sha256: weakDigest,
+    weak: data.weak,
+    sums_sha256: sumsDigest,
+    sums: data.sums,
     archiveOnly: standings('archive'),
     census,
     recordURL: '/LSS/data/reciprocal_seam_v4/long_13952.json',
     scope:
-      '39 strict triples and two bounded windows. Local primary and booked readings are archived. Regional charge totals earn source credit only. Overlapping paths and independent contributions can give the same totals. The field steps, occupancy probe and equal-charge encounters are calculated on matched copies. Only the first field step and the occupancy probe earn controlled response credit. No species identified.',
+      '39 strict triples, two bounded windows and a full reporting-core survey of bookings and linked repairs. The four- and six-home releases are predictions on new copies. Local primary and booked readings are archived. Regional charge totals earn source credit only. Overlapping paths and independent contributions can give the same totals. The field steps, occupancy probe and equal-charge encounters are calculated on matched copies. Only the first field step and the occupancy probe earn controlled response credit. No species identified.',
     tests,
     designs,
     groups,

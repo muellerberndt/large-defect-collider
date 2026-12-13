@@ -37,6 +37,7 @@ const note = ([heading, description, text, href], meta) =>
 
 // Notes without an explicit date belong to the first v4 report.
 const notes = [
+  ['Do separate catalogue entries ever act together?', 'The same 56 local patterns occur in the four- and six-home tests. On copies of two linked repairs, the outer readings are correlated. Opening both ends can give a shifted group or a gap. The full charge survey also finds both signs under a drive.', 'Compare the releases and controls', 'catalogue.html#bridges/25/11', '14 December 2026'],
   ['Which boson signals need a separate carrier?', 'A delayed electric signal and a silent receiver both follow from the same field rule. The eight colour directions and the weak signs can travel with the matter. A repeatable line in the added bond experiment survives a change in coupling.', 'Photon, gluon, Higgs and weak comparisons', 'particles-bosons.html#v4-photon-modes', '14 December 2026'],
   ['Which quark charges occur in the archive?', 'Two independent readers agree on the regional charges after repair. Shortening the same path gives different fractional sums. Shifting the neighbours’ readings still produces these sums, leaving common motion and flavour open.', 'Compare the regions and controls', 'particles-quarks.html#v4-regional-charges', '14 December 2026'],
   ['Can one charge reading distinguish two phases?', 'On fresh copies of release 1 at field 0, both individual contacts give the same initial price for two opposite phases. Ten counts later, A finds the negative charge with predicted probabilities of 55.62% and 37.97%. The difference comes from the order of the two exchanges. The price applies to the whole release.', 'Compare the quarter turns', 'catalogue.html#rest'],
@@ -188,6 +189,8 @@ const evidence = () =>
     ['information', 'Information tables', 'Entropy and mutual information of every local comparison of the catalogue, counted over the whole archive by the ' + link('information reader ↗', 'https://github.com/muellerberndt/large-defect-collider/tree/main/science/reciprocal_seam_v4/information') + '.', 'catalogue.html#primary'],
     ['census', 'Pair census', 'Primary, booked and footprint totals of the radius-13,952 cut, with witnesses and controls.', 'catalogue.html#routes'],
     ['directory', 'Pair directory', 'Pages of native offsets for every comparison group and footprint class, used by the pair lookup.', 'catalogue.html#lookup'],
+    ['weak', 'Linked repairs and charge changes', 'The full booking comparison, the quiet links between separate repairs and the release predictions with and without vacant neighbours.', 'catalogue.html#bridges/25/11'],
+    ['weak-sums', 'Neutral regions', 'All eligible neighbourhoods of one or two repairs, with the same totals recalculated after shifting the neighbouring charges.', 'catalogue.html#neutral'],
     ['eligible', 'Eligible triples', 'The 164,592 openings with a vacant third receiver in six preparation classes.', 'catalogue.html#releases'],
     ['arrivals', 'Arrivals at observer 0', 'Which of the three home reports of each eligible triple observer 0 received by entry 13,952.', 'catalogue.html#heard'],
     ['beat', 'Stationary lines', 'The relative line of each of the twelve release histories in two windows of 1,024 sweeps.', 'catalogue.html#modes'],

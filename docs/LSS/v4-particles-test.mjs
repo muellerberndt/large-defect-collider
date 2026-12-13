@@ -13,6 +13,89 @@ assert.throws(() => report(data), /Missing marker/);
 Object.assign(data, await evidence());
 const result = report(data);
 const [low, high] = result.markers.windows;
+// Full reporting core, distinct original partner and receiver. The sharp and
+// terminal panels refer to different copies, so never join their outcomes.
+const w = result.weak;
+assert.equal(w.inputs['observer-audit.json'], result.source_audit_sha256);
+assert.throws(() => report({...data, weak:null}), /Missing marker/);
+assert.equal(w.coverage.booked,52699118);
+assert.equal(w.coverage.quiet+w.coverage.strict+w.coverage.abstained,437981184);
+const total = (arr) => arr.flat(Infinity).reduce((a,b)=>a+b,0);
+assert.deepEqual(w.axes.map(total),[1605211,1962373]);
+assert.equal(total(w.axes)+w.coverage.missing_partner+w.coverage.held_bookings,w.coverage.booked);
+assert.equal(total(w.trials),178273);
+assert.deepEqual(w.charged.map((arm) => arm.labels),[[0,538,565,0],[630,12979,12960,582],[5755,69295,69231,5738]]);
+for(const [k,arm] of w.charged.entries()){
+  for(const [j,n] of arm.labels.entries()){
+    assert.equal(total(w.axes[0][k].map((r)=>r[8][j])),n);
+    assert.equal(total(w.trials.map((t)=>t.slice(arm.first,arm.last+1).map((r)=>r[j]))),n);
+  }
+  assert.ok(Math.abs(arm.labels[0]+arm.labels[3]-arm.predicted_equal)<2*arm.model_sd);
+}
+assert.deepEqual([0,1,2,3].map((j)=>total(w.examples.filter((e)=>e.result===j).map((e)=>e.outside_count))),
+  [6385,82811,82754,6318]);
+for (const e of w.examples) {
+  assert.equal(e.birth.offsets[0],e.booking.offsets[0]);
+  assert.equal(e.corrected, (e.receiver_copy & 1)+(e.held_copy & 2));
+  assert.equal(e.corrected,e.result);
+  assert.ok(!result.trials.some((r)=>r.source===e.birth.offsets[0]));
+}
+assert.equal(result.sums.weak_sha256,result.weak_sha256);
+for(const [i,r] of result.sums.regions.entries()){
+  const counts=[total(Object.values(r.observed)),r.observed[0],r.shifted[0],r.observed[-3],r.shifted[-3]];
+  assert.deepEqual(counts,[[1158323,249610,249913,9199,9261],[105760,5018,4985,3658,3670]][i]);
+  assert.equal(total(Object.values(r.shifted)),counts[0]);
+  for(const [target,f] of Object.entries(r.first)){
+    assert.equal(total(f.central_thirds),-3*(i+1));
+    assert.equal(total(f.central_thirds)+total(f.outer_thirds),Number(target));
+    assert.equal(new Set([...f.path,...f.outward].flatMap((e)=>e.offsets)).size,6+4*i);
+    assert.equal(f.outer_loads.filter((x)=>x===0).length,1-i);
+    assert.ok(f.outward.every((e)=>e.primary===0));
+  }
+}
+const sets=w.patterns.filter((p)=>p.isolated_footprints);
+assert.equal(sets.length,56);
+assert.equal(total(w.patterns.map((p)=>p.count)),1220408);
+assert.equal(total(sets.map((p)=>p.count)),453432);
+assert.equal(total(sets.filter((p)=>p.pattern[0]*p.pattern[1]===-1).map((p)=>p.count)),48145);
+assert.equal(total(sets.map((p)=>p.outlets.count)),4641);
+const signature = (p) => [5,8].flatMap((n)=>p.observations[n].slice(0,2));
+let separation=Infinity;
+for(const [i,p] of sets.entries()){
+  const out=p.outlets;
+  assert.ok(out.count>0 && out.count<=p.count);
+  for(const [f,n] of [[p.first,4],[out.first,6]]){
+    assert.equal(new Set(Object.values(f).flatMap((e)=>e.offsets??[])).size,n);
+    assert.deepEqual(f.middle.offsets,[f.left.offsets[0],f.right.offsets[0]]);
+    if(n===6){
+      assert.equal(f.left.offsets[1],f.left_end.offsets[0]);
+      assert.equal(f.right.offsets[1],f.right_end.offsets[0]);
+    }
+  }
+  for (const q of sets.slice(0,i)) {
+    const a=signature(p), b=signature(q);
+    separation=Math.min(separation,Math.max(...a.map((x,j)=>Math.abs(x-b[j]))));
+  }
+  assert.equal(p.observations.length,12);
+  assert.equal(out.observations.length,12);
+  for (const [h,d,b,c,off] of p.observations) {
+    assert.ok(Math.abs(b-h*d-c)<2e-12 && Math.abs(off)<1e-12);
+  }
+  assert.ok(Math.abs(p.observations[8][3])>0.01252);
+  assert.ok(Math.abs(p.observations[8][3]-p.observations[8][5])>0.02017);
+  for(const row of out.observations){
+    const [home,shift,gap,ends,closed]=row;
+    assert.ok(row.every((x)=>x>=0 && x<=1));
+    assert.ok(Math.abs(home+shift+gap-1)<2e-12 && ends<=gap && closed===1);
+  }
+  assert.ok(out.observations[5][2]>0.9095);
+}
+assert.equal(separation.toFixed(8),'0.05190049');
+assert.equal(sets[13].observations[8][2].toFixed(4),'0.0328');
+assert.equal(sets[24].outlets.observations[10][1],Math.max(...sets.flatMap((p)=>p.outlets.observations.map((a)=>a[1]))));
+assert.deepEqual([1,7,2].map((k)=>sets[24].outlets.observations[10][k].toFixed(4)),['0.2536','0.1178','0.5953']);
+console.log('Verified the full charge survey, 56 four- and six-home releases and 1,540 pairwise comparisons.');
+
 const bosons = result.bosons;
 const mismatched = structuredClone(data);
 mismatched.bosons.pairs[0].source_sha256 = bosons.pairs[1].source_sha256;
