@@ -38,6 +38,9 @@ Use release `20261203-electric-seams-v1`, new campaign `20261213-v4-r13952-01`, 
 * Only a matching sharp preparation qualifies for the follow-up. Of 1,605,211 all-core third bookings, 164,592 have a vacant receiver. [All issuer groups](../../docs/LSS/data/reciprocal_seam_v4/eligible.json) · [Native validation](https://github.com/FloatingPragma/observer-patch-holography/blob/90e81e03a9b3fc3693dd084833b5bf912df5e9ae/model/candidate_laws/reciprocal_seam_v4/openwave/rest_reference/eligible.md). Both settings are supplied independently of the absolute field. The catalogue shows the conditional [stationary comparison](../../docs/LSS/data/reciprocal_seam_v4/beat.json). An entry whose preparation differs carries no such prediction. Every rest energy remains unresolved.
 * The player measures terminal probabilities on copies. The detector at B distinguishes an upper from a vacancy using occupancy together with charge. Controls include an altered frequency, recorded placements, a change to the odd sign alone and a common price per upper. The common price is invisible at every stop. A relative line cannot set the absolute energy of an individual excitation.
 
+* [Observer 0's directory](../../docs/LSS/data/reciprocal_seam_v4/arrivals.json) associates each eligible entry with the original three reports when available. Of 164,592 triples, 160,542 have all three, 24 have one or two and 4,026 have none by entry 13,952. [Record format and controls](https://github.com/FloatingPragma/observer-patch-holography/blob/d23a8bd69c5283604787e2d02173c96e9e5ecdae/model/candidate_laws/reciprocal_seam_v4/openwave/rest_reference/arrivals.md). A missing report is distinct from a recorded vacancy.
+* [Neutral occupancy at B](../../docs/LSS/v4-player.md#can-b-tell-the-preparations-apart) separates the twelve histories at count twenty with a fixed preparation repeated on fresh copies. Mixtures can imitate individual histories. These counts start at release, independently of observer 0’s arrival journal.
+
 ### Using the files
 
 Use a fresh scratch directory with at least 16 GB free. Set SOURCE to the mounted level202-r13952 directory, WORK to scratch, RER to the research checkout and PY to a Python interpreter with NumPy. The projection reads the large arrays sequentially. Its single stored rank is used only on strict records. The original gateway audit covers all native slots and the full third-receiver scan checks the extra held material bits. The compact census checks booking exclusivity and issuer and receiver copies. Work in the Collider root.
@@ -56,6 +59,8 @@ c++ -std=c++17 -O3 "$src/census.cpp" -o "$WORK/census"
 m=model.candidate_laws.reciprocal_seam_v4.openwave.rest_reference
 (cd "$RER" && "$PY" -B -m "$m.eligible" "$WORK" --export "$WORK/eligible.bin")
 (cd "$RER" && "$PY" -B -m "$m.eligible_native" "$WORK" "$WORK/eligible.bin")
+(cd "$RER" && "$PY" -B -m "$m.arrivals" "$WORK" "$SOURCE/level202-central-journal.npz")
+cmp "$ow/rest_reference/arrivals.json" docs/LSS/data/reciprocal_seam_v4/arrivals.json
 cmp "$WORK/eligible.bin" docs/LSS/data/reciprocal_seam_v4/eligible.bin
 cmp "$ow/rest_reference/beat.json" docs/LSS/data/reciprocal_seam_v4/beat.json
 "$PY" -B "$src/census_test.py"

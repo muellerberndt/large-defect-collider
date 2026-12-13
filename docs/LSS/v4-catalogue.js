@@ -1,3 +1,4 @@
+import {arrivals,receiptDigest} from './v4-arrivals.js';
 import {loadGaps,lineText} from './v4-gap.js';
 import {files,root as cdn,run,pin,openIndex,selectRecord,locate,pair,checked,read,releaseFrom} from './v4-archive.js';
 
@@ -59,7 +60,7 @@ export async function catalogue(host,carry) {
     <h2 id="v4-releases">Which openings can we replay?</h2>
     <p>Of 1,605,211 bookings with all three observers inside, 164,592 pair a strict repair with a quiet route to a vacant third home. The order, charges and link changes select six preparations. The player isolates those three homes on a fresh copy. It supplies two possible starting fields. Each predicts a relative gap in radians per two local counts.</p>
     <div id="v4-classes"></div>
-    <p>Each count opens the corresponding list. Enter an ordinal above to replay any member. Only the 39 selected examples further down have their journal arrivals attached here.</p>
+    <p>Each count opens the corresponding list. Enter an ordinal above to replay any member. Observer 0 received all three initial reports for 160,542 triples, one or two for 24, and none for 4,026 through entry 13,952. A report can still be on its way. The player links each arrival to the receiver’s journal.</p>
     <h2 id="v4-charge">What changed at the meeting?</h2>
     <p>${fmt(c.reporting)} reporting observers give ${fmt(3*c.reporting)} ends. The ${choose("boundary",fmt(w.primary_slots))} ends facing the buffer include ${fmt(w.strict_slots)} strict readings. We retain those separately. An abstention has no electric reading.</p>
     ${table(["Primary","Pairs","Transfer","Zero"],rows.map(r=>r.map(v=>v===null?"—":fmt(v))))}
@@ -141,7 +142,10 @@ export async function catalogue(host,carry) {
       }
       const note=document.createElement('p');
       note.textContent='Prepared H–A–B follow-up at '+[ex.owners[1],ex.owners[0],ex.owners[2]].join(' · ')+'. These relative lines compare occupancy and negative readings at B.';
-      receipt.append(note,n);
+      const times=document.createElement('p');
+      times.textContent='Initial reports to observer 0 · '+ex.arrival.map((entry,i)=>
+        'AHB'[i]+' '+(entry?'at entry '+fmt(entry[0]):'absent through entry 13,952')).join(' · ')+'.';
+      receipt.append(note,times,n);
     }
     for(const btn of receipt.querySelectorAll('[data-slot]'))btn.onclick=()=>inspect({row:a.row,slot:+btn.dataset.slot});
     const other=receipt.querySelector('[data-peer]');
@@ -167,7 +171,7 @@ export async function catalogue(host,carry) {
       const a=record.a.issuer?record.a:record.b.issuer?record.b:null;
       if(a?.formed && (record.route==='formed_to_third'||record.group.startsWith('strict/'))){
         const ex=await releaseFrom(a,a===record.a?record.b:record.a,signal);
-        if(ex)record.preparation={...ex,scope:'conditional release on fresh copies',relativeGaps:ex.panels.map(k=>lines[k].gap),unit:'radians per two local counts'};
+        if(ex)record.preparation={...ex,arrival:await arrivals(ex),arrival_receipt_sha256:receiptDigest,scope:'conditional release on fresh copies',relativeGaps:ex.panels.map(k=>lines[k].gap),unit:'radians per two local counts'};
       }
       if(signal.aborted)return;
       if(selected&&selected.panels[0]!==record.preparation?.panels[0])throw Error('Unexpected release family');

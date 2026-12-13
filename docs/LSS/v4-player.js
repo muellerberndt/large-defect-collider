@@ -1,3 +1,4 @@
+import {arrivals,receiptDigest} from './v4-arrivals.js';
 import {read,releaseFrom} from './v4-archive.js';
 import {lineText,loadGaps,result} from './v4-gap.js';
 // Use the native camera and the same twelve-port frame as the reference player.
@@ -14,10 +15,16 @@ const groups = {catalogue:'Catalogue',interior:'Inner cut',beyond:'Beyond 7,904'
 const fmt = n=>n.toLocaleString('en-US');
 const pct = p=>(p*100).toFixed(2)+'%';
 const signed = x=>x<0?'−'+(-x):x>0?'+'+x:'0';
+const detectorKeys=['negative','occupied','odd','upper'];
+function reading(row, detector, marked=false){
+  const i=marked?3:0;
+  return detector===3 ? row[i+3]-row[i+2] : row[i+2+detector];
+}
 const detectors = [
   ['Negative at B','B reports the negative charge.'],
   ['B occupied','B reports either of the two singles.'],
-  ['Odd A–B','A and B test the odd sign of a full exchange, including the electric transfer.']
+  ['Odd A–B','A and B test the odd sign of a full exchange, including the electric transfer.'],
+  ['Upper at B','Subtract the negative reading from occupancy to isolate the neutral upper at B. Count 20 distinguishes the twelve ideal templates.']
 ];
 
 function makeScene(ex,chart) {
@@ -60,11 +67,11 @@ function plot(canvas,at,n,total,column) {
     ctx.strokeStyle=color;
     ctx.setLineDash(col===column?[]:[5,4]);
     ctx.beginPath();
-    for(let i=start;i<=start+32;i++) ctx.lineTo(x(i),y(at(i)[col]));
+    for(let i=start;i<=start+32;i++) ctx.lineTo(x(i),y(reading(at(i),column,col!==column)));
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle=color;
-    ctx.beginPath();ctx.arc(x(n),y(at(n)[col]),col===column?5:3,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x(n),y(reading(at(n),column,col!==column)),col===column?5:3,0,Math.PI*2);ctx.fill();
   }
   return start;
 }
@@ -167,7 +174,7 @@ function setupPlayer(root,data,chart,lines) {
   }
   timeline.max=step.max=total;
   let n=Math.min(total,Math.max(0,Math.floor(Number(params.get('step'))||0)));
-  let detector=Math.max(0,['negative','occupied','odd'].indexOf(params.get('detector')));
+  let detector=Math.max(0,detectorKeys.indexOf(params.get('detector')));
   let at,ex,panel,id,scene,playing=false,timer,plotStart;
   const traces=new Map();
   const screen=createScreenView(el('screen'),{onZoom:z=>{el('reset').textContent=Number(z.toFixed(2))+'×';}});
@@ -176,7 +183,7 @@ function setupPlayer(root,data,chart,lines) {
   el('reset').onclick=()=>screen.resetCamera();
   const link=()=>{
     const url=new URL(location.href);
-    for (const [key,value] of Object.entries({law,home:home.value,field:field.value,step:n,detector:['negative','occupied','odd'][detector]})) url.searchParams.set(key,value);
+    for (const [key,value] of Object.entries({law,home:home.value,field:field.value,step:n,detector:detectorKeys[detector]})) url.searchParams.set(key,value);
     if(ex.group==='archive')url.searchParams.set('sourceRow',ex.rows[0]);
     else url.searchParams.delete('sourceRow');
     return url.href;
@@ -185,7 +192,7 @@ function setupPlayer(root,data,chart,lines) {
     if (location.href!==link()) history.replaceState(history.state,'',link());
   }
   function drawChart() {
-    plotStart=plot(el('chart'),at,n,total,detector+2);
+    plotStart=plot(el('chart'),at,n,total,detector);
   }
   function paint() {
     const row=at(n), contact=n===0?null:((n%2===1)===panel.birth_first?ex.birth:ex.gate);
@@ -200,10 +207,10 @@ function setupPlayer(root,data,chart,lines) {
     screen.draw(scene);
     el('now').textContent=status;
     el('ports').textContent=contact?pair+' · ports '+contact[2]+' ↔ '+contact[5]:'A–H opening · B vacant';
-    el('live').textContent=pct(row[detector+2]);
+    el('live').textContent=pct(reading(row,detector));
     el('energy-line').textContent='Relative gap · '+lineText(lines[id])+'. At this stop, vacancy minus upper at B = '+(1+row[2]-2*row[3]).toFixed(5)+'.';
-    el('control').textContent=pct(row[detector+5]);
-    const change=Math.round((row[detector+2]-row[detector+5])*1e4)/100;
+    el('control').textContent=pct(reading(row,detector,true));
+    const change=Math.round((reading(row,detector)-reading(row,detector,true))*1e4)/100;
     el('diff').textContent=(change>0?'+':'')+change.toFixed(2)+' pp';
     timeline.value=n;
     if (document.activeElement!==step) step.value=n;
@@ -265,8 +272,8 @@ function setupPlayer(root,data,chart,lines) {
     root.querySelector('.v4-homes').replaceChildren(...ex.owners.map((owner,i)=>{
       const tag=document.createElement('div');
       tag.className='v4-home';
-      if(!ex.arrival){
-        tag.innerHTML='<span>'+'AHB'[i]+' · '+owner+'</span><strong></strong><div></div><span>Initial load '+ex.loads[i]+' · local receipt</span>';
+      if(!ex.arrival?.[i]){
+        tag.innerHTML='<span>'+'AHB'[i]+' · '+owner+'</span><strong></strong><div></div><span>Initial load '+ex.loads[i]+' · no arrival through entry 13,952 at observer 0</span>';
         return tag;
       }
       const [tick,slot,load]=ex.arrival[i];
@@ -277,9 +284,9 @@ function setupPlayer(root,data,chart,lines) {
     el('wiring').textContent=[ex.birth,ex.gate].map((g,i)=>'A–'+'HB'[i]+' uses gateway slots '+g[1]+' and '+g[4]+', ports '+g[2]+' and '+g[5]+', priority '+ex.priority[i]+'.').join(' ')+' Each native cell has slots 0–2 and material ports 0–11.';
     el('source').textContent='Level 202 · shot 0 · seed '+data.seed+' · '+id+' · Manifest SHA-256 '+data.manifest_sha256;
     el('archive').href=archive+'&home='+home.value+'&field='+field.value+'#exchange';
-    el('archive').hidden=!ex.arrival;
+    el('archive').hidden=ex.group==='archive';
     el('records').href=historyURL;
-    el('records').textContent=ex.arrival?'Source records (JSON)':'Reference templates (JSON)';
+    el('records').textContent=ex.group!=='archive'?'Source records (JSON)':'Reference templates (JSON)';
     el('read-pair').href='catalogue.html?law='+law+'&offset='+ex.owners[0]+'&slot='+ex.birth[1]+'#v4-find';
     paint();
   }
@@ -327,6 +334,7 @@ function setupPlayer(root,data,chart,lines) {
       history_sha256:historyDigest,example:ex,panel:id,field:panel.gate_reference,
       local_count:n,source:'Calculated v4 terminal probabilities on separate sharp releases. The marked control records the complete word after every visit.',
       stationary_comparison:result(lines[id],at(n)),
+      detector:detectorKeys[detector],upper_at_B:reading(at(n),3),marked_upper_at_B:reading(at(n),3,true),
       probabilities:Object.fromEntries(columns.map((k,i)=>[k,at(n)[i]])),url:link()};
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)+'\n'],{type:'application/json'}));
@@ -355,7 +363,11 @@ export async function showPlayer(root) {
     if(params.has('sourceRow')){
       const ex=await releaseFrom(await read(Number(params.get('sourceRow'))));
       if(!ex||String(ex.owners[0])!==params.get('home'))throw Error('Archive source does not match the request.');
-      if(!data.examples.some(x=>x.owners[0]===ex.owners[0]))data.examples.push(ex);
+      const saved=data.examples.find(x=>x.owners[0]===ex.owners[0]);
+      ex.arrival=await arrivals(ex);
+      ex.arrival_receipt_sha256=receiptDigest;
+      if(!saved)data.examples.push(ex);
+      else if(JSON.stringify(saved.arrival)!==JSON.stringify(ex.arrival))throw Error('Source arrivals disagree.');
     }
     setupPlayer(root,data,chart,lines);
   } catch (error) {

@@ -3,7 +3,7 @@ import {decodeHistory} from './v4-player-kernel.js';
 import {catalogue} from './v4-catalogue.js';
 import {files,root as cdn,pin} from './v4-archive.js';
 const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
-const research = 'https://github.com/FloatingPragma/observer-patch-holography/blob/9a0e23ae978a2a8d97ef9876e77bd321e3e07c64/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
+const research = 'https://github.com/FloatingPragma/observer-patch-holography/blob/d23a8bd69c5283604787e2d02173c96e9e5ecdae/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
 const records = new URL('./data/reciprocal_seam_v4/long_13952.json', import.meta.url);
 const groups = {catalogue: 'Earlier examples', interior: 'Earlier journal search', beyond: 'Extended journal search', prefix: 'First eligible rows'};
 const titles = {
@@ -102,6 +102,7 @@ export async function show(root, page, node, carryLaw, filename = location.pathn
     note('Electric change','Compare a source with its neighbour and check that the inverse returns the primary value. A nonzero change can cancel a previous reading.','Inspect a local pair',carryLaw('catalogue.html#v4-find'));
     note('Negative charge at B','In a prepared copy with the gate at zero, B reports the negative charge with probability 62.12% at count three.','Measure charge',player(a));
     note('Presence at B','An occupied neutral destination and an empty one can both report zero charge. Ask for occupancy on a separate copy.','Measure occupancy',player(a)+'&detector=occupied');
+    note('Neutral occupancy at B','At count twenty, subtract negative probability from occupancy. With the same release clock the twelve possible histories differ by more than 2.379 percentage points. This needs repeated trials.','Compare the neutral reading',player(1442341204).replace('step=3','step=20')+'&detector=upper');
     note('Exchange sign','At count two the odd probability on A–B is 46.88%. Compare the same count with the marked control.','Compare the signs',player(a).replace('step=3','step=2')+'&detector=odd');
     note('Sensitivity to the starting field','Change the A–B starting link from zero to −1 while keeping the recorded opening. Compare the two curves at the same count.','Try the second field',player(a,-1));
     note('Rest energy','Measure motion from a sequence of displacements and compare phase on identical launches. A common offset per conserved constituent cancels from this comparison. The catalogue leaves absolute rest energy unresolved.','Read the two-speed comparison',research+'../transfer/action.md');
@@ -161,7 +162,11 @@ export async function show(root, page, node, carryLaw, filename = location.pathn
     root.append(link('Download the records, preparations and controls (JSON)',records.href));
   } else if (page === 'journal' || page === 'evidence') {
     root.append(node('h2','13 December 2026'));
-    const route='https://github.com/FloatingPragma/observer-patch-holography/blob/90e81e03a9b3fc3693dd084833b5bf912df5e9ae/model/candidate_laws/reciprocal_seam_v4/openwave/';
+    const route='https://github.com/FloatingPragma/observer-patch-holography/blob/d23a8bd69c5283604787e2d02173c96e9e5ecdae/model/candidate_laws/reciprocal_seam_v4/openwave/';
+    note('Which initial reports reached observer 0?', 'Of 164,592 eligible triples, 160,542 have all three loads in this journal. Another 24 have one or two. An absent report can still arrive after the last recorded update. The subsequent release counts belong to separate experiments.', 'Check the arrival directory',route+'rest_reference/arrivals.md');
+    note('Can B tell all twelve preparations apart?', 'Several preparations share a frequency. At count twenty, the chance of a neutral upper at B distinguishes all twelve with a margin of 1.1 percentage points on each estimate. Recording every position erases the distinction for four pairs.', 'Check the probabilities',route+'rest_reference/discrimination.md');
+    note('Can the first visits predict a later frequency?', 'On all 39 selected triples the charge and exchange sign probabilities from two informative visits predict the stationary line at both settings. The calculation uses the short rotation branch and the same exchange during later visits. A common energy offset remains invisible.', 'Reproduce the calibration',route+'threshold_readout/origin.md');
+    note('Can electric readings restore the neutral motion formula?', 'Two preparations give identical electric distributions but require different corrections to the motion formula. Adding the same function of electric and charge readings fails this comparison. A joint sign and electric measurement is still open.', 'Check the exact contrast',route+'charged_bound/moment.md');
     note('Can we predict a line for every eligible triple?', 'All 164,592 verified openings with the vacant third receiver fall into six classes. Two starting fields per class give twelve conditional histories. The contact order also follows from the load at the quiet comparison.', 'Read the classification and native checks',route+'rest_reference/eligible.md');
     note('Can B resolve a stationary line?', 'For A 1442341204 at zero starting field the line is 0.86217157 radians per two counts. A second field splits a coincident transition. An additive price per upper is invisible in these measurements.', 'Inspect the two windows',route+'rest_reference/README.md');
     note('Does inertia set the measured phase?', 'One velocity and one clock phase predict a stationary comparison on four neutral preparations. Treating the square-root energy as the action generator fails a separate phase test.', 'Check the phase and the velocity',route+'transfer/shell.md');

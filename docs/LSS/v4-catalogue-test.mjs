@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
+import {receiptDigest,lookup} from './v4-arrivals.js';
 import {files,pin} from './v4-archive.js';
 import {beatURL,loadGaps} from './v4-gap.js';
 import {historyURL,decodeHistory,simulate} from './v4-player-kernel.js';
@@ -56,6 +57,42 @@ for(const g of eligible.issuer_index.groups){
   for(const id of g.panels)assert.ok(lines[id]);
 }
 assert.equal(owners.size,164592);
+const receipt=await load('arrivals.json'), arrivals=JSON.parse(receipt);
+const directory=await load('arrivals.bin');
+assert.equal(hash(receipt),receiptDigest);
+assert.equal(hash(directory),arrivals.binary_sha256);
+assert.equal(hash(issuers),arrivals.issuer_index_sha256);
+const words=new Int32Array(directory.buffer,directory.byteOffset,directory.length/4);
+const rows=new Uint32Array(issuers.buffer,issuers.byteOffset,issuers.length/4);
+assert.equal(words.length,3*owners.size);
+const coverage=[0,0,0,0];
+let early=0,late=0;
+for(let i=0;i<rows.length;i++){
+  const ticks=[0,1,2].map(j=>words[3*i+j]>>4);
+  const heard=ticks.filter(t=>t>=0);
+  coverage[heard.length]++;
+  if(heard.length===3&&Math.max(...heard)<=7904)early++;
+  if(Math.min(...ticks)>7904)late++;
+  for(const j of [1,2]){
+    if(ticks[0]>=0&&ticks[j]>=0)assert.ok(Math.abs(ticks[0]-ticks[j])<=1);
+    else if(ticks[0]!==ticks[j])assert.equal(Math.max(ticks[0],ticks[j]),13952);
+  }
+}
+assert.deepEqual(coverage,[4026,11,13,160542]);
+assert.deepEqual(coverage,arrivals.covered.homes_per_triple);
+assert.equal(early,arrivals.covered.all_early);
+assert.equal(late,arrivals.covered.all_late);
+assert.equal(sum(coverage.map((c,i)=>c*i)),arrivals.covered.origins);
+const ex={rows:[rows[0]],loads:[...words.slice(0,3)].map(x=>x&3)};
+assert.deepEqual(lookup(arrivals,rows,words,ex).map(a=>a?16*a[0]+4*a[1]+a[2]:-1),[...words.slice(0,3)]);
+assert.throws(()=>lookup(arrivals,rows,words,{...ex,rows:[-1]}));
+const upper=Object.values(data.panels).map(panel=>{
+  const r=simulate(data,panel)(20);
+  return r[3]-r[2];
+}).sort((a,b)=>a-b);
+assert.equal(upper.length,12);
+assert.ok(upper.slice(1).every((p,i)=>p-upper[i]>.02379));
+console.log('Verified observer 0 arrival counts and all twelve neutral occupancy predictions.');
 const work=process.argv[2];
 if(work)for(const kind of ['contacts','footprints']){
   const bytes=await readFile(join(work,kind+'.bin'));
