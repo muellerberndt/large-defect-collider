@@ -194,6 +194,10 @@ for(const law of LAWS.filter(law=>law.kernel&&law.id!==DEFAULT_LAW)){
   }
   const replay=JSON.parse(tool('tools/v4.mjs','replay','1358981654','--count','20','--json').stdout);
   assert.equal(replay.replay,25);assert.deepEqual(replay.readings.map(r=>r.count),[20]);
+  // Several counts: a comma list or a repeated option, in any order; bare numbers are refused with the form to use.
+  for(const args of [['replay','1','--count','0,8,20'],['--count=0','replay','--count','8,20','1']])
+    assert.deepEqual(JSON.parse(tool('tools/v4.mjs',...args,'--json').stdout).readings.map(r=>r.count),[0,8,20],args.join(' '));
+  {const r=tool('tools/v4.mjs','replay','1','--count','0','8');assert.equal(r.status,2);assert.ok(r.stderr.includes('--count 0,8,20'));}
   const census=JSON.parse(tool('tools/v4.mjs','census','--json').stdout);
   assert.equal(census.reporting,292008385);
   const info=JSON.parse(tool('tools/v4.mjs','information','--json').stdout);

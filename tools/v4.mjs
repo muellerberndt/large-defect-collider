@@ -31,10 +31,11 @@ Reciprocal Seam v4 · run ${archive.run} · campaign 20261213-v4-r13952-01
 release 20261203-electric-seams-v1 · manifest ${archive.pin}
 
 Commands
-  census                      The observer census of shot 0: primary decisions, booked
-                              transfers and footprints, as the v4 catalogue shows them.
+  census                      The observer census of the Level 202 slice: primary
+                              decisions, booked transfers and footprints, as the v4
+                              catalogue shows them.
   replays                     The 39 prepared releases: homes, booked transfer, arrivals.
-  replay N|HOME [--field 0|-1] [--count C ...]
+  replay N|HOME [--field 0|-1] [--count C,C,...]
                               Runs prepared release N (1-39) or the release that holds
                               native offset HOME in the v4 kernel and prints the detector
                               readings at the recorded counts, or at the counts given.
@@ -45,7 +46,15 @@ Commands
   pair OFFSET [--slot S]      Reads the two observer records of one seam from the archive
                               (network) and prints their comparison and its group.
 
-The other tools in tools/ and target/release/lss run Reciprocal Seam (v3).
+Examples
+  node tools/v4.mjs census
+  node tools/v4.mjs replay 1 --count 0,8,20
+  node tools/v4.mjs replay 1442341204 --field -1 --json
+  node tools/v4.mjs information load_repair
+  node tools/v4.mjs pair 1358954518 --slot 1
+
+The other tools in tools/ and target/release/lss run Reciprocal Seam (v3). Choose the
+law of any tool with --law v3|v4 or LDC_LAW; node tools/laws.mjs lists both.
 The web pages of this law are docs/v4/ (open them with ?law=v4 from any page).`;
 
 const stop = why => { console.error(/ Run node /.test(why) ? why : why + ' Use --help.'); process.exit(2); };
@@ -56,7 +65,8 @@ const integer = (text, what) => {
 const fmt = n => n == null ? '—' : n.toLocaleString('en-US');
 const pct = (x, n) => (100 * x / n).toFixed(2) + ' %';
 
-// Options in any order, as --name VALUE or --name=VALUE; --count may repeat. The rest are
+// Options in any order, as --name VALUE or --name=VALUE; --count may repeat or list
+// several counts with commas. The rest are
 // the command and its operands, checked before the command runs.
 const VALUED = ['--field', '--count', '--slot'], FLAGS = ['--json', '--help', '-h'];
 const options = {count: []}, operands = [];
@@ -66,7 +76,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (VALUED.includes(name)) {
     const value = inline ?? argv[++i];
     if (value == null || value === '' || (inline === undefined && /^--/.test(value))) stop(`${name} needs a value.`);
-    if (name === '--count') options.count.push(value); else if (name.slice(2) in options) stop(`${name} is given twice.`); else options[name.slice(2)] = value;
+    if (name === '--count') options.count.push(...value.split(',')); else if (name.slice(2) in options) stop(`${name} is given twice.`); else options[name.slice(2)] = value;
   } else if (/^--?[a-z]/i.test(argv[i]) && !/^-\d/.test(argv[i])) stop(`Unknown option ${argv[i]}.`);
   else operands.push(argv[i]);
 }
@@ -78,7 +88,8 @@ const SHAPE = {census: [0, 0, []], replays: [0, 0, []], replay: [1, 1, ['field',
 if (!Object.hasOwn(SHAPE, command)) stop(`Unknown command ${command}.`);
 {
   const [most, least, allowed] = SHAPE[command];
-  if (operands.length > most) stop(`Unexpected ${operands.slice(most).join(' ')}.`);
+  const extra = operands.slice(most);
+  if (extra.length) stop(`Unexpected ${extra.join(' ')}.${command === 'replay' && extra.every(x => /^\d+$/.test(x)) ? ' Give several counts as --count 0,8,20.' : ''}`);
   if (operands.length < least) stop(`${command} needs ${command === 'replay' ? 'N (1-39) or a native offset' : command === 'pair' ? 'a native offset' : 'an operand'}.`);
   for (const name of ['field', 'slot']) if (name in options && !allowed.includes(name)) stop(`--${name} applies to ${name === 'field' ? 'replay' : 'pair'} only.`);
   if (options.count.length && !allowed.includes('count')) stop('--count applies to replay only.');
