@@ -7,7 +7,9 @@ import {experiments,setups,pages} from '../docs/LSS/player-experiments.js';
 
 const root=new URL('../',import.meta.url),docs=new URL('docs/',root);
 const entries=new Set([...experiments,...setups].map(e=>e.id).concat(Object.keys(pages)));
-const html=readdirSync(docs).filter(name=>name.endsWith('.html'));
+// The pages of a law with its own folder, such as v4/, are checked with the top-level pages.
+const html=readdirSync(docs).filter(name=>name.endsWith('.html'))
+  .concat(readdirSync(new URL('v4/',docs)).filter(name=>name.endsWith('.html')).map(name=>'v4/'+name));
 const problems=[];
 function pageIds(name,text){
   const ids=new Set();
@@ -38,7 +40,8 @@ function local(from,target,context){
   if(hash&&page&&idsOf.has(page)&&!idsOf.get(page).has(hash)&&!dynamic.has(page))problems.push(context+': missing anchor #'+hash+' in '+page);
 }
 // Pages whose anchors are rendered by their scripts.
-const dynamic=new Set(['journal.html','catalogue.html','standard-model.html','particles-leptons.html','particles-quarks.html','particles-bosons.html','reciprocal-seam-particle-catalogue.html','instruments.html']);
+// In v4/ the catalogue routes its hash and the player reads its query at run time.
+const dynamic=new Set(['v4/catalogue.html','v4/index.html','journal.html','catalogue.html','standard-model.html','particles-leptons.html','particles-quarks.html','particles-bosons.html','reciprocal-seam-particle-catalogue.html','instruments.html']);
 for(const name of html){
   const text=readFileSync(new URL(name,docs),'utf8'),from=new URL(name,docs);
   for(const [,target] of text.matchAll(/\s(?:href|src)="([^"]+)"/g))local(from,target.replaceAll('&amp;','&'),'docs/'+name);

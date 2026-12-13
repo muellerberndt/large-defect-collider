@@ -13,6 +13,8 @@ assert.equal(new Set(r.examples.flatMap(x=>x.owners)).size,117);
 assert.equal(Object.keys(r.panels).length,12);
 assert.equal(r.examples.filter(x=>x.arrival.every(([t])=>t>7904)).length,20);
 assert.equal(r.examples.filter(x=>x.arrival[0][2]===2).length,10);
+// docs/LSS/v4-particle-layout.js states that 20 of the 39 booked readings deliver −e to B.
+assert.equal(r.examples.filter(x=>x.booked[0]===3).length,20);
 for(const x of r.examples){
   const [a,h,b] = x.owners;
   assert.deepEqual([x.birth[0],x.birth[3],x.gate[0],x.gate[3]],[a,h,a,b]);

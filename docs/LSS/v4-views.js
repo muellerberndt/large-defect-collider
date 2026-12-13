@@ -1,10 +1,5 @@
-// The v4 shell owns navigation. These views only load the new observation campaign.
-function node(tag, text, attrs = {}) {
-  const el = document.createElement(tag);
-  if (text != null) el.textContent = text;
-  for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
-  return el;
-}
+// The v4 views. Every v4 page carries its static frame (docs/LSS/v4-frames.js); the view
+// of its section fills that frame with the v4 records.
 export async function mount(root, {section, page}) {
   // The masthead may group several instruments under the same navigation tab.
   const sections = {'spheres.html':'spheres','observer-records.html':'slice','slices.html':'slice',
@@ -27,9 +22,7 @@ export async function mount(root, {section, page}) {
     const {showParticles} = await import('./v4-particles.js');
     return showParticles(root, page);
   }
-  const child = node('div');
-  root.replaceChildren(child);
-  child.className = 'v4-reports';
-  const {show} = await import('./v4-reports.js');
-  return show(child, section, node, href=>new URL(href, location.href).href, page);
+  // Every other page carries its frame from docs/LSS/v4-report-layout.js.
+  const {showReport} = await import('./v4-reports.js');
+  return showReport(root, page);
 }

@@ -1,0 +1,200 @@
+// The static frames of the v4 report pages (journal, evidence, instruments, spheres,
+// observer records and the lab benches) in the markup of their v3 counterparts: the
+// ledger title, the journal entries and the lab tabs. tools/site-pages.mjs writes them
+// into docs/v4/. Every number and link belongs to the v4 run at radius 13,952 or to a
+// v4 research note. A bench that runs only the v3 kernel says so and offers the v4
+// reading that answers the same question. Only the page generator imports this module.
+import history from './data/reciprocal_seam_v4/long_13952.json' with {type: 'json'};
+import beat from './data/reciprocal_seam_v4/beat.json' with {type: 'json'};
+import runs from './data/reciprocal_seam_v4/runs.json' with {type: 'json'};
+
+const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
+const cdn = 'https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261213-v4-r13952-01/observations/';
+const research = 'https://github.com/FloatingPragma/observer-patch-holography/blob/1cf30cde26ec10b74989bfb8c8936a90a51951cb/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
+const route = 'https://github.com/FloatingPragma/observer-patch-holography/blob/e6fc51467d67b4af51a95116e3d1652b271af96c/model/candidate_laws/reciprocal_seam_v4/openwave/';
+const scope = 'Reciprocal Seam v4 &nbsp; / &nbsp; Level 202 · radius 13,952';
+const release = '20261203-electric-seams-v1';
+const fmt = (n) => n.toLocaleString('en-US');
+const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+const link = (text, href) => '<a href="' + href + '">' + text + '</a>';
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const carryLaw = (href) => href;
+const player = (home, field = 0) => './?home=' + home + '&field=' + field + '&step=3';
+const search = (id, label) =>
+  '<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg>' +
+  '<input type="search" id="' + id + '" aria-label="' + label + '" placeholder="' + label + '" autocomplete="off" spellcheck="false"></label>';
+const title = (h1, aside = '') => '<div class="ledger-title"><div><p class="technical">' + scope + '</p><h1>' + h1 + '</h1></div>' + aside + '</div>';
+// One journal entry as on the v3 journal: the scope and question on the left, the
+// observation and its links on the right.
+const entry = (id, meta, heading, observations, links) =>
+  '<article class="entry" id="' + id + '"><div><span class="technical">' + meta + '</span><h3>' + heading + '</h3></div><div>' +
+  observations.map((t, i) => '<p' + (i ? '' : ' class="observation"') + '>' + t + '</p>').join('') +
+  '<div class="sources">' + links.map(([t, h]) => link(t, h)).join('') + '</div></div></article>';
+const note = ([heading, description, text, href], meta) => entry(slug(heading), meta, heading, [description], [[text, href]]);
+
+// The research notes of 13 December 2026, as the v4 reports gave them.
+const notes = [
+  ['Can the energy balance after four visits?', 'On a Level 1 test of a proposed extension, holders 10, 11 and 13 compare two opposite incoming pulses. They get the same address and exchange readings during four visits, while the field gains differ by 0.0000307 in phase units. A fixed energy for each matter configuration cannot make both totals balance. The pulses become distinguishable at the contacts on the fifth count.', 'Compare the two launches',route+'local_energy/SCHEDULE.md'],
+  ['Can one distant reading test the energy balance?', 'In a proposed extension on Level 1, a lower charge moves from 10 to 11 on about half the first visits. At 6–20 the signed electric mean follows free propagation for every possible launch. On this chart those two facts rule out conserving the original field energy plus any fixed price on the three address alternatives. The proof uses an identity for every preparation. A few quiet measurements alone could miss a change.', 'Read the one-receiver proof',route+'local_energy/REMOTE.md'],
+  ['Can a wider interaction pay for a hop?', 'In a separate experiment the charge at 10 can give one quantum to a field and take it back at either contact. The total stays fixed through any change of partner. But trapping that quantum removes a pulse at 6–20. On the original randomized launch fewer than 25.9% return to 10 after four visits, compared with 32.43% for the earlier proposal. This trial changes the field rule and remains experimental.', 'Compare both actions and the lost pulse',route+'local_energy/ISOLATE.md'],
+  ['Does a delivered signal keep all twelve responses?', 'In two versions of that wider experiment, about one in three launches reaches 11 after four contacts. With a calibrated reference the original detector resolves all twelve directions, counting unsuccessful launches too. Leaving a copy of the input label reduces the count to six. This tests delivery to an existing instrument.', 'Check the arrival and reference controls',route+'local_energy/PORT.md'],
+  ['Why does the measured cost rise before anything escapes?', 'On a prepared Level 202 guide, observers check whether four charges fit inside seven neighbouring sites. They compare the average cost of seven possible contact settings. At launch it is lower than for any preparation in which the four can never fit. The measured cost rises on the very first count, before any charge can leave the launch interval. Most of the rise comes from changes in neighbouring exchange signs. This comparison cannot supply a conserved breakup energy or a mass for a catalogue entry.', 'Follow the changes at each contact',route+'charged_bound/pump.md'],
+  ['Why keep two possible routes coherent?', 'On the three-holder release, electric readings alone allow two colours to exchange places completely. Suppose one conserved comparison costs more when the marked colour starts in the middle than when it starts at either end. Within the tested class of independent local exchanges, both contacts must then preserve a coherent mixture of staying and moving if there is any motion. The extra price condition still needs an independent test.', 'See which exchanges the records exclude',route+'onset/choice.md'],
+  ['Can a probe miss the first resonance?', 'On the four-holder guide one probe sees the first resonance and another misses it. A control preserves the frequencies and all histories starting at one definite position. Start with a coherent spread instead and holder 5 detects the negative charge on 22% of the first sweeps under v4, compared with 45% for the control. A change in the response of this prepared guide does not establish a change in the fundamental coupling.', 'Compare the three delays and the control',route+'threshold_readout/spectral.md'],
+  ['How can we check the starting field?', 'On fresh Level 1 copies, two different preparations give identical electric readings at the first two stops. At the third, the mean squared difference from the reference at 10–11 is 5.279 for one and 6.331 for the other. Combining the signed readings from all 105 links at three stops tests whether the preparation has the minimum allowed fluctuations. Two contact responses then predict how much interference survives on that preparation.', 'Check the three readings and motion error',route+'influence/ELECTRIC.md'],
+  ['What does a charge leave behind when it comes home?', 'Observer 10 compares three fresh trials. The charge stays home, travels out and back, or makes that same trip one count later. With a coherent comparison, the delay measures the work left in the field. For 81 schedules the result, including the starting field, agrees with the local electric readings. A rest price paid equally on every trial cancels.', 'Replay the delayed trip',route+'influence/README.md'],
+  ['Can two contacts predict later motion?', 'In a proposed extension, the field changes where a charge goes next. Two contacts predict a return to holder 10 on 32.43% of trials after four visits for a uniform starting mixture. Ignoring the response gives one third. The extension gains field energy on a separate first visit with no compensating change in the exchange reading. We kept the registered rule unchanged.', 'Inspect the action and energy test',route+'influence/ACTION.md'],
+  ['Do the same four charges fit in a short stretch?', 'On fresh copies of a neutral group prepared on the Level 202 guide, observers compare exchange signs and charges at both ends. The chance that all four fit in seven consecutive places stays above 71% at each of 84 stops. At the last stop it is 76.51%. Changing the colour symmetry gives 3.97%. This measures a group at chosen stops and leaves its breakup energy unknown.', 'Compare all 84 stops',route+'charged_bound/joint.md'],
+  ['What distinguishes a quiet visit from a release?', 'On thirteen Level 8 pairs the same initial charge readings allow two different follow-ups. A controller needs one distinguishable choice to keep the pair still or let it move. The release record can carry that choice. The initial report alone leaves the starting time open.', 'Check the release test',route+'onset/switch.md'],
+  ['Can two separate probes affect one another?', 'The two loops share no edge. A prepared charge on the path between them shifts their joint signal by −0.028204 radians per sweep relative to the mean of four lines. This response depends on the preparation. It leaves open whether the coupling itself changes with scale.', 'Check the two probes',route+'threshold_readout/induced.md'],
+  ['Which initial reports reached observer 0?', 'Of 164,592 eligible triples, 160,542 have all three loads in this journal. Another 24 have one or two. An absent report can still arrive after the last recorded update. The subsequent release counts belong to separate experiments.', 'Check the arrival directory',route+'rest_reference/arrivals.md'],
+  ['Can B tell all twelve preparations apart?', 'Several preparations share a frequency. At count twenty, the chance of a neutral upper at B on identical copies distinguishes all twelve with a margin of 1.1 percentage points on each estimate. Recording every position erases the distinction for four pairs.', 'Check the probabilities',route+'rest_reference/discrimination.md'],
+  ['Can the first visits predict a later frequency?', 'On all 39 selected triples the charge and exchange sign probabilities from two informative visits predict the stationary line at both settings. The calculation uses the short rotation branch and the same exchange during later visits. A common energy offset remains invisible.', 'Reproduce the calibration',route+'threshold_readout/origin.md'],
+  ['Could the observers miss a longer rotation?', 'At field zero a longer exposure reproduces all four early probabilities and fails the third visit. With the other field, the two contacts give different price magnitudes. Their four probabilities constrain the exchange to 0.78527–0.78552 radians per local count on all six preparations, allowing 0.0001 error per probability and testing up to 1,200 radians. No conversion to seconds follows.', 'Check the exposure test',route+'threshold_readout/branches.md'],
+  ['Can electric readings restore the neutral motion formula?', 'Two preparations give identical electric distributions but require different corrections to the motion formula. Adding the same function of electric and charge readings fails this comparison. The joint compactness test answers a separate question about how often the group fits in a window.', 'Check the exact contrast',route+'charged_bound/moment.md'],
+  ['Can we predict a line for every eligible triple?', 'All 164,592 verified openings with the vacant third receiver fall into six classes. Two starting fields per class give twelve conditional histories. The contact order also follows from the load at the quiet comparison.', 'Read the classification and native checks',route+'rest_reference/eligible.md'],
+  ['Can B resolve a stationary line?', 'For A 1442341204 at zero starting field the line is 0.86217157 radians per two counts. A second field splits a coincident transition. An additive price per upper is invisible in these measurements.', 'Inspect the two windows',route+'rest_reference/README.md'],
+  ['Does inertia set the measured phase?', 'One velocity and one clock phase predict a stationary comparison on four neutral preparations. Treating the square-root energy as the action generator fails a separate phase test.', 'Check the phase and the velocity',route+'transfer/shell.md'],
+  ['Does the compact group carry a positive charge?', 'The seven-holder aperture catches all three positive contributions with probability 0.773564. Requiring a unit net charge leaves 0.161244, within 0.001 of the separated control. The full compact group is neutral.', 'Read the charge control',route+'charged_bound/README.md'],
+  ['How soon can the signs be separated?', 'The sharp charge reports on a prepared quartet agree for a complete sweep. The first difference appears at count eight. Its charged links also break the simpler neutral velocity rule.', 'Check the first difference',route+'charged_bound/parity.md'],
+  ['Does a larger response mean stronger coupling?', 'A four-holder path gives a nearly 39-fold change in transfer. Correcting with the signs of the same exchanges returns 1/108 throughout nine comparisons. The detector catches a planted 25% change.', 'Read the two-meter comparison',route+'threshold_readout/inverse.md'],
+  ['What would a charge-only search miss?', 'Among 12,501,370 strict repairs, the electric reading is zero on 6,253,198. Separate fresh bookings show another blind spot. The outward reading vanishes in 980,605 cases with a real change relative to the primary value. The inverse and two endpoint copies agree.', 'Inspect the records and controls',carryLaw('catalogue.html#primary')],
+  ['Do all transfers involve a newly formed pair?', 'No. Both ends lack a formation station in 49,131,475 bookings. Of these, 30,386,232 change the electric reading. A formation-only directory misses all of them.', 'Open the full census','../LSS/data/reciprocal_seam_v4/census.json'],
+  ['Can a short replay separate electric charge and occupancy?', 'Compare both tests on independent copies of a three-home release. The neutral partner contributes to occupied outcomes and is absent from the negative reading. The control marks all placements after each visit.', 'Play the experiment',player(1358981654)],
+  ['Could the old cut predict the next batch?', 'All 981 missing partners and all 23,110 reports at tick 7,905 agreed with predictions using the earlier cut’s records of neighbours and contacts. The centre learns the home load and which neighbour brought it.', 'Check the prediction',research+'census.md'],
+  ['How close is one flat map?', 'On seven histories and two selected home events, a stationary flat map can keep every dependency in three spatial dimensions if one extra signal is possible a tick early. This tests an exact order assumption. It leaves physical dimension and curvature open.', 'Compare the two maps',research+'ranges_relax.md'],
+  ['Can separate launches imitate the triple?', 'A phase comparison alone can agree. After 14 local counts the probability of at least one odd sign is 13.89% for a prepared neutral triple and exceeds 98.23% for both controls.', 'Check the detector and alternative launches',research+'guide_alias.md'],
+  ['What survives rearrangement?', 'A single exchange flips the interference contrast in 10 of 39 examples. A charge-only calibration predicts a separate held probability of 0.54414. A changed price rule gives 0.56169.', 'Follow the local charges',research+'intrinsic.md'],
+  ['Can two holders separate the launches?', 'In the compact preparation, two neighbouring sites at the start of the aperture both answer upper with probability 0.01225. In the specified three separate blocks, only one can. This distinguishes the launches at the beginning. Persistence needs a later comparison.', 'Check the occupancy test', research+'occupancy.md'],
+  ['Did the receivers miss a turn?', 'A much faster rotation can mimic six charge probabilities at three settings to within 0.00005. At a reversed setting, the sharp transfer probabilities differ by more than 0.006. This excludes that specific alternative on matched copies.', 'Test the reversed setting',research+'turns.md'],
+  ['Can the receivers compare an action?', 'Two moving groups compare their phase with a single compact group. Their relative phase predicts a reading at a second speed. Any common rest energy per constituent cancels.', 'Check the two speeds',research+'../transfer/action.md'],
+];
+
+const a = 1358981654;
+const instrumentNotes = [
+  ['Electric change','Compare a source with its neighbour and check that the inverse returns the primary value. A nonzero change can cancel a previous reading.','Inspect a local pair',carryLaw('catalogue.html#lookup')],
+  ['Negative charge at B','In a prepared copy with the gate at zero, B reports the negative charge with probability 62.12% at count three.','Measure charge',player(a)],
+  ['Presence at B','An occupied neutral destination and an empty one can both report zero charge. Ask for occupancy on a separate copy.','Measure occupancy',player(a)+'&detector=occupied'],
+  ['Neutral occupancy at B','At count twenty, subtract negative probability from occupancy. With the same release clock the twelve possible histories differ by more than 2.379 percentage points. This needs repeated trials.','Compare the neutral reading',player(1442341204).replace('step=3','step=20')+'&detector=upper'],
+  ['Exchange sign','At count two the odd probability on A–B is 46.88%. Compare the same count with the marked control.','Compare the signs',player(a).replace('step=3','step=2')+'&detector=odd'],
+  ['Timing check','On A 1442341204 at field zero the first two visits admit an exposure 2.99438 times as long. At count three that rival predicts 58.51% odd on A–B. The registered rule gives 46.24%. The marked control in the player tests a separate question.','Check the registered value',player(1442341204)+'&detector=odd'],
+  ['Sensitivity to the starting field','Change the A–B starting link from zero to −1 while keeping the recorded opening. Compare the two curves at the same count.','Try the second field',player(a,-1)],
+  ['Rest energy','Measure motion from a sequence of displacements and compare phase on identical launches. A common offset per conserved constituent cancels from this comparison. The catalogue leaves absolute rest energy unresolved.','Read the two-speed comparison',research+'../transfer/action.md'],
+];
+
+const groupNames = {catalogue: 'Earlier examples', interior: 'Earlier journal search', beyond: 'Extended journal search', prefix: 'First eligible rows'};
+function replays() {
+  return history.examples.map((ex, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    const panel = history.panels[ex.panels[0]];
+    const lines = ex.panels.map((k) => beat.panels[k]);
+    const [A, H, B] = ex.owners;
+    return entry(
+      'replay-' + n,
+      'Level 202 · ' + groupNames[ex.group],
+      'Replay ' + n + ' · A ' + A,
+      [
+        (panel.birth_first ? 'A and H met first.' : 'A and B met first.') + ' A and H repaired a double beside a vacancy and A settled with charge ' + signed(panel.charge_A) +
+          ' thirds of e. On the booked A–B comparison the electric changes were ' + ex.booked.map(signed).join(' and ') + ' thirds. H ' + H + ' · B ' + B + '.',
+        'Fresh copy of A, H and B. Lines ' + lines.map((l) => 'field ' + signed(l.f) + ' ' + l.gap.toFixed(8)).join(' · ') + ' radians per two local counts.',
+      ],
+      [
+        ['Play experiment', './?home=' + A],
+        ['Read A and H in the archive', 'catalogue.html?offset=' + A + '&slot=' + ex.birth[1] + '#lookup'],
+        ['Method and controls', research + 'long_13952.md'],
+      ],
+    );
+  }).join('\n');
+}
+
+const journal = () =>
+  title('Experimental journal', search('filter', 'Search observations')) +
+  '<div class="index-line journal-index"><p id="count" role="status">39 experiments · ' + notes.length + ' research notes · ' + release + '</p>' +
+  '<div class="journal-actions">' + link('Run register', archive + '#v4-files').replace('<a ', '<a id="receipts" ') +
+  '<button type="button" id="journal-download">Download journal JSON</button></div></div>' +
+  '<div id="entries">\n' + replays() + '\n</div>' +
+  '<section id="research-notes" class="journal-notes"><h2>Research notes</h2>\n' +
+  notes.map((x) => note(x, '13 December 2026 · Reciprocal Seam v4')).join('\n') + '\n</section>';
+
+const instruments = () =>
+  title('Electric instruments', link('Open the player', './')) +
+  '<p class="definition">Playback uses the same exchange rule at every prepared visit. A visitor can choose the history, field, count and detector. One count is one local comparison opportunity. Two consecutive counts form a sweep.</p>' +
+  '<section class="journal-notes"><h2>Choose a comparison</h2><p class="definition">On identical copies, change one detector or one preparation. The player computes terminal probabilities from the registered exchange. The marked control keeps a record of the placement after each visit.</p>\n' +
+  instrumentNotes.map((x) => note(x, 'Prepared copy · player')).join('\n') +
+  '</section><p class="definition">' + link('Compare all 39 experimental preparations', 'catalogue.html#releases') + ' · ' + link('Electric readings in the catalogue', 'catalogue.html#primary') + '</p>';
+
+const spheres = () =>
+  title('Complete spheres', link('Run manifest ↗', archive + '#v4-files')) +
+  '<p class="definition">Seven settlements of the v4 campaign, from 80 to ' + fmt(Math.max(...runs.spheres.map((r) => r.owners))) + ' observers, settled from the registered seed. On the four smallest spheres every observer’s journal is available. On the larger ones the settlement and component census cover the sphere and observer 0’s journal seals at its next check. A version counts one observer’s own records and is no shared clock.</p>' +
+  '<section class="journal-notes"><h2>Finished sphere histories</h2>\n' +
+  runs.spheres.map((r) => entry('level-' + r.level, 'Level ' + r.level, fmt(r.owners) + ' observers',
+    [r.scope === 'all'
+      ? 'Every observer’s journal is available. The minimum, median and maximum productive local updates were ' + r.ticks.map(fmt).join(', ') + '. The primary record includes ' + fmt(r.strict) + ' strict repairs.'
+      : 'The settlement and component census cover the sphere. Observer 0 received reports from ' + fmt(r.origins) + ' homes in ' + fmt(r.ticks) + ' productive updates. Its next check at ' + fmt(r.seal) + ' sealed the journal.'],
+    [[r.scope === 'all' ? 'Download all journals' : 'View the run manifest', cdn + r.path]])).join('\n') +
+  '</section>';
+
+const historyEntries = () =>
+  '<section class="journal-notes" id="histories"><h2>Whose clock is this?</h2><p class="definition">The first home entry is tick zero for that receiver. Each productive update adds a batch of initial reports. Later arrivals extend this history. They do not date a repair at another home. Select a receiver to inspect the last certified batch.</p>\n' +
+  runs.histories.map((r) => entry('receiver-' + r.receiver, r.receiver === 1597151118 ? 'Observer 0' : 'Home near the centre',
+    (r.receiver === 1597151118 ? 'Observer 0 · ' : 'Home ') + r.receiver + ' · ' + fmt(r.productive_ticks) + ' updates',
+    [fmt(r.origins) + ' origins including home. The largest batch held ' + fmt(r.peak) + ' reports. The final batch held ' + fmt(r.last_arrivals) + '.'],
+    [['Open this history', archive + '&receiver=' + r.receiver + '&tick=' + r.productive_ticks + '#notebook']])).join('\n') +
+  '<p class="definition">' + link('How to compare the arrival order', research + 'ranges_relax.md') + '</p></section>';
+
+const records = () =>
+  title('Observer records', link('Read a pair ↗', 'catalogue.html#lookup')) +
+  '<p class="intro">Read a local record, then see when observer 0 first heard the initial load. The two observers have different records. A journal version belongs to its receiver.</p>' +
+  '<div class="counts"><div><b>292,008,385</b>Reporting observers · radius 13,952</div><div><b>284,099,809</b>Origins in observer 0’s journal</div><div><b>7,908,576</b>Without an arrival through version 13,952</div></div>' +
+  historyEntries();
+
+// A lab bench that runs the v3 kernel only. The page keeps the v3 heading and tabs.
+const tabs = (current) =>
+  '<nav class="lab-tabs" aria-label="Benches">' +
+  [['native-inspection.html', 'Substrate inspection'], ['slices.html', 'Slice builder'], ['propagation.html', 'Moving defect'], ['ensembles.html', 'Gas &amp; plasma'], ['observer-records.html', 'Observer records']]
+    .map(([href, text]) => '<a href="' + href + '"' + (href === current ? ' aria-current="page"' : '') + '>' + text + '</a>').join('') + '</nav>';
+const bench = (page, h1, lede, instead) =>
+  '<header class="lab-heading"><h1>' + h1 + '</h1><p>' + lede + '</p></header>' + tabs(page) +
+  '<section class="v4-bench"><p class="technical">' + scope + '</p><h2>Not yet built on v4</h2>' +
+  '<p>This bench runs the v3 kernel on v3 cuts. Its v4 version is not built yet, so this page runs nothing rather than show v3 results under the v4 name. These v4 readings answer the nearest questions:</p>' +
+  '<ul>' + instead.map(([t, h, d]) => '<li>' + link(t, h) + ' · ' + d + '</li>').join('') + '</ul>' +
+  '<p>' + link('Open the same bench on v3', '../' + page) + '</p></section>';
+
+const evidence = () =>
+  title('Finite experiments and reproducible evidence', link('Journal', 'journal.html')) +
+  '<p class="definition">Each entry names a v4 measurement table, the archive it came from and how to check it. Every table is pinned by its SHA-256 in docs/LSS/data/receipts.json and checked again in the browser before it is shown.</p>' +
+  '<div class="index-line"><p>Campaign 20261213-v4-r13952-01 · run level202-r13952 · release ' + release + '</p><div class="journal-actions">' + link('Run register', archive + '#v4-files') + '</div></div>' +
+  '<section class="journal-notes"><h2>Measurement tables</h2>\n' +
+  [
+    ['information', 'Information tables', 'Entropy and mutual information of every local comparison of the catalogue, counted over the whole archive by science/reciprocal_seam_v4/information.', 'catalogue.html#primary'],
+    ['census', 'Pair census', 'Primary, booked and footprint totals of the radius-13,952 cut, with witnesses and controls.', 'catalogue.html#routes'],
+    ['directory', 'Pair directory', 'Pages of native offsets for every comparison group and footprint class, used by the pair lookup.', 'catalogue.html#lookup'],
+    ['eligible', 'Eligible triples', 'The 164,592 openings with a vacant third receiver in six preparation classes.', 'catalogue.html#releases'],
+    ['arrivals', 'Arrivals at observer 0', 'Which of the three home reports of each eligible triple observer 0 received by entry 13,952.', 'catalogue.html#heard'],
+    ['beat', 'Stationary lines', 'The relative line of each of the twelve release histories in two windows of 1,024 sweeps.', 'catalogue.html#modes'],
+    ['long_13952', 'Release histories', 'The 39 prepared triples and twelve histories that the player replays.', './'],
+  ].map(([file, heading, text, href]) => entry('table-' + file, file + '.json', heading, [text],
+    [['Read it in the collider', href], ['Download ' + file + '.json', '../LSS/data/reciprocal_seam_v4/' + file + '.json']])).join('\n') +
+  '</section><section class="journal-notes"><h2>Research notes</h2><p class="definition">' + notes.length + ' notes of 13 December 2026 with their calculations and controls. ' + link('Read them in the journal', 'journal.html#research-notes') + '.</p></section>';
+
+export const reports = Object.freeze({
+  'journal.html': journal,
+  'evidence.html': evidence,
+  'instruments.html': instruments,
+  'spheres.html': spheres,
+  'observer-records.html': records,
+  'face-defect.html': () =>
+    title('Face defect replay', link('Footprint classes ↗', 'catalogue.html#formations')) +
+    '<p class="face-intro">Trace repairs across their shared native faces. Choose a class and a footprint in the catalogue, then open the anchor pair and follow its three slots.</p>' +
+    '<section class="v4-bench"><h2>Not yet built on v4</h2><p>The face replay steps through v3 face records. Its v4 version is not built yet. The catalogue lists all 104 v4 footprint classes and reads the lowest-address seam of each.</p><ul><li>' +
+    link('Explore all 104 classes', 'catalogue.html#formations') + '</li><li>' + link('Read both ends of a recorded comparison', 'catalogue.html?offset=1358981654&slot=0#lookup') + '</li></ul>' +
+    '<p>' + link('Open the face replay on v3', '../face-defect.html') + '</p></section>',
+  'slices.html': () => bench('slices.html', '3D slice builder', 'Choose a formation or native station. Grow a connected region along its reciprocal ports, inspect its location on the sphere, and launch a measured or controlled preparation.',
+    [['Read a pair', 'catalogue.html#lookup', 'any home offset and slot of the radius-13,952 archive'], ['Footprint classes', 'catalogue.html#formations', 'repairs joined along shared faces'], ['Prepared triples', './', 'replay A, H and B on fresh copies']]),
+  'native-inspection.html': () => bench('native-inspection.html', 'Substrate inspection', 'Every station on the holographic screen is a native observer. Follow one excitation through the records those observers can compare.',
+    [['Read a pair', 'catalogue.html?offset=1358981654&slot=0#lookup', 'both ends of a recorded comparison with loads, charges and bookings'], ['Observer records', 'observer-records.html', 'seven receivers and their own clocks']]),
+  'propagation.html': () => bench('propagation.html', 'Moving defect experiment', 'Flip a bond to create two endpoints. Move one around the native screen graph and compare what a fixed enclosure reads when that endpoint arrives or stays at its source.',
+    [['Prepared triples', './', 'follow a negative partner to a vacant receiver after release'], ['Booking routes', 'catalogue.html#routes', 'which bookings moved charge between neighbours'], ['Arrival order', 'observer-records.html#histories', 'when observer 0 heard each home']]),
+  'ensembles.html': () => bench('ensembles.html', 'Gas &amp; plasma', 'Prepare two clouds on the same native screen. Compare their motion through the same reciprocal gates under the same seeded sequence of proposals.',
+    [['Fresh copies in the player', './?detector=occupied', 'repeat one preparation and read occupancy, charge or the odd sign'], ['Twelve histories', 'catalogue.html#witness', 'compare the same detector across preparations']]),
+});

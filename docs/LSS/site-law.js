@@ -6,12 +6,11 @@
 //   mount(root, {section, page})
 // with section the data the page shows, as PAGES in laws.js names it ('replays',
 // 'spheres', 'slice', 'catalogue', 'particles', 'instruments', 'journal' or 'evidence'),
-// and page the file name, such as 'particles-leptons.html'. The view renders no global
-// nav. Until a law has a view module, the shell shows its registered reports.
+// and page the file name, such as 'particles-leptons.html'. The page already holds the
+// static frame of its layout; the view fills it in. The view renders no global nav.
 import {mountHelp} from './player-help.js';
 
 const VIEWS = {reciprocal_seam_v4: () => import('./v4-views.js')};
-const REPORTS = {reciprocal_seam_v4: () => import('./v4-reports.js')};
 
 const root = document.getElementById('law-main');
 const {law, section, page} = root.dataset;
@@ -23,30 +22,19 @@ function node(tag, text, attrs = {}) {
   return el;
 }
 
+// A view that fails keeps the static frame and says which records are missing.
 function failed(error) {
   console.error(error);
-  root.replaceChildren(
-    node('h1', 'This view did not load'),
-    node('p', 'The records of this page could not be shown. Reload the page, or open the archive and its downloads directly.'),
-    node('a', 'Open the v4 archive', {href: 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4'}),
-  );
-}
-
-async function view() {
-  try {
-    return await VIEWS[law]();
-  } catch (error) {
-    // No view module yet: show the registered reports of the law.
-    console.info('No view module for', law, '; showing its reports.', error);
-    const reports = await REPORTS[law]();
-    return {mount: (target, {section}) => reports.show(target, section, node, href => new URL(href, location.href).href)};
-  }
+  const notice = node('p', 'Some records of this page could not be loaded. Reload the page, or open the archive and its downloads directly. ', {role: 'alert', class: 'feedback law-failed'});
+  notice.append(node('a', 'Open the v4 archive', {href: 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4'}));
+  if (root.querySelector('.law-loading') || !root.firstElementChild) root.replaceChildren(node('h1', 'This view did not load'), notice);
+  else root.prepend(notice);
 }
 
 document.documentElement.removeAttribute('data-law-pending');
 mountHelp();
 try {
-  const {mount} = await view();
+  const {mount} = await VIEWS[law]();
   await mount(root, {section, page});
 } catch (error) {
   failed(error);

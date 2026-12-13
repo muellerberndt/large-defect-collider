@@ -1,0 +1,13 @@
+/* The v4 report pages use the journal and ledger styles of player.css. These rules
+   cover the notice of a bench that is not built on v4 yet and the lab heading on a
+   ledger page. */
+.v4-bench{margin:1.6rem 0 3rem;padding:1.1rem 1.3rem;border:1px solid #4d3f1d;border-radius:6px;background:#100e08;max-width:78ch}
+.v4-bench h2{margin:.3rem 0 .6rem;font-size:1.15rem}
+.v4-bench p,.v4-bench li{color:#cbc2a9;line-height:1.6}
+.v4-bench ul{margin:.6rem 0 .8rem 1.1rem}
+.v4-bench a{color:#f2c66d}
+.law-frame.v4-lab .lab-tabs{display:flex;flex-wrap:wrap}
+.law-frame .journal-notes>h2{margin:2.2rem 0 .4rem}
+.law-frame .journal-notes>.definition{max-width:78ch;color:#b9c7bc}
+.law-frame>.definition,.law-frame>.face-intro{max-width:78ch;color:#c4d2c8;line-height:1.6;margin:.4rem 0 1.2rem}
+.law-frame .entry .sources{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
