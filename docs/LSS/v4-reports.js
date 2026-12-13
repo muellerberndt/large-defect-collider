@@ -1,9 +1,30 @@
 // The v4 report pages. Their content is the static frame of v4-report-layout.js; this
-// view adds the journal search and download and opens a linked entry.
-function showLinked(root) {
+// view adds the journal search, pages and download, and opens a linked entry.
+function showLinked(root, reveal) {
   const id = decodeURIComponent(location.hash.slice(1));
   const target = id && root.querySelector('[id="' + CSS.escape(id) + '"]');
-  if (target) target.scrollIntoView({block: 'start'});
+  if (!target) return;
+  // The journal first shows the page that holds the entry; a research note opens its fold.
+  const article = target.closest('article.entry');
+  if (reveal && article) reveal(article);
+  article?.querySelector(':scope > details')?.setAttribute('open', '');
+  for (let node = target; node && node !== root; node = node.parentElement) if (node.tagName === 'DETAILS') node.open = true;
+  target.scrollIntoView({block: 'start'});
+}
+
+// One page selector per list, above and below it, as on the v3 journal.
+function pagers(navs, pages, current, name, choose) {
+  for (const nav of navs) {
+    nav.hidden = pages === 1;
+    nav.replaceChildren();
+    if (nav.hidden) continue;
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', name === 'Page' ? 'Journal page' : 'Research note page');
+    for (let i = 0; i < pages; i++) select.append(new Option(name + ' ' + (i + 1) + ' of ' + pages));
+    select.selectedIndex = current;
+    select.onchange = () => choose(select.selectedIndex);
+    nav.append(select);
+  }
 }
 
 function journal(root) {
@@ -11,17 +32,29 @@ function journal(root) {
   const entries = [...root.querySelectorAll('#entries article.entry')];
   const notes = [...root.querySelectorAll('#research-notes article.entry')];
   const count = root.querySelector('#count');
+  const noteCount = root.querySelector('.note-count');
   const base = count.textContent.split(' · ').pop();
-  const render = () => {
+  const pageSize = 8, notePageSize = 25;
+  let page = 0, notePage = 0;
+  const render = (anchor) => {
     const terms = filter.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const keep = (a) => terms.every((t) => a.textContent.toLowerCase().includes(t));
-    let replays = 0, kept = 0;
-    for (const a of entries) replays += Number(!(a.hidden = !keep(a)));
-    for (const a of notes) kept += Number(!(a.hidden = !keep(a)));
-    root.querySelector('#research-notes').hidden = !kept;
-    count.textContent = replays + ' experiment' + (replays === 1 ? '' : 's') + ' · ' + kept + ' research note' + (kept === 1 ? '' : 's') + ' · ' + base;
+    const keep = (a) => a === anchor || terms.every((t) => a.textContent.toLowerCase().includes(t));
+    const shown = entries.filter(keep), shownNotes = notes.filter(keep);
+    const pages = Math.max(1, Math.ceil(shown.length / pageSize));
+    const notePages = Math.max(1, Math.ceil(shownNotes.length / notePageSize));
+    page = shown.includes(anchor) ? Math.floor(shown.indexOf(anchor) / pageSize) : Math.min(page, pages - 1);
+    notePage = shownNotes.includes(anchor) ? Math.floor(shownNotes.indexOf(anchor) / notePageSize) : Math.min(notePage, notePages - 1);
+    const visible = new Set([...shown.slice(page * pageSize, (page + 1) * pageSize), ...shownNotes.slice(notePage * notePageSize, (notePage + 1) * notePageSize)]);
+    for (const a of [...entries, ...notes]) a.hidden = !visible.has(a);
+    root.querySelector('#research-notes').hidden = !shownNotes.length;
+    count.textContent = shown.length + ' experiment' + (shown.length === 1 ? '' : 's') + ' · ' + shownNotes.length + ' research note' + (shownNotes.length === 1 ? '' : 's') + ' · ' + base;
+    const first = notePage * notePageSize;
+    noteCount.textContent = shownNotes.length + ' note' + (shownNotes.length === 1 ? '' : 's') + (terms.length ? (shownNotes.length === 1 ? ' matches' : ' match') + ' the search' : '') +
+      (notePages > 1 ? ' · ' + (first + 1) + '–' + Math.min(first + notePageSize, shownNotes.length) + ' shown' : '');
+    pagers(root.querySelectorAll('.journal-pages'), pages, page, 'Page', (i) => { page = i; render(); root.querySelector('#entries').scrollIntoView({block: 'start'}); });
+    pagers(root.querySelectorAll('.note-pages'), notePages, notePage, 'Notes page', (i) => { notePage = i; render(); root.querySelector('#research-notes').scrollIntoView({block: 'start'}); });
   };
-  filter.addEventListener('input', render);
+  filter.addEventListener('input', () => { page = 0; notePage = 0; render(); });
   root.querySelector('#journal-download').onclick = () => {
     const read = (a) => ({
       id: a.id,
@@ -38,10 +71,11 @@ function journal(root) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   render();
+  return render;
 }
 
 export function showReport(root, page) {
-  if (page === 'journal.html') journal(root);
-  addEventListener('hashchange', () => showLinked(root));
-  showLinked(root);
+  const reveal = page === 'journal.html' ? journal(root) : null;
+  addEventListener('hashchange', () => showLinked(root, reveal));
+  showLinked(root, reveal);
 }

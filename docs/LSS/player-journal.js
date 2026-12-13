@@ -40,7 +40,7 @@ function renderNotes(anchor){
   const visible=new Set(shown.slice(notePage*notePageSize,(notePage+1)*notePageSize));
   for(const n of noteItems)n.article.hidden=!visible.has(n);
   notes.hidden=!shown.length;
-  noteCount.textContent=shown.length+' note'+(shown.length===1?'':'s')+(words.length?' match the search':'')+
+  noteCount.textContent=shown.length+' note'+(shown.length===1?'':'s')+(words.length?(shown.length===1?' matches':' match')+' the search':'')+
     (pages>1?' · '+(notePage*notePageSize+1)+'–'+(notePage*notePageSize+visible.size)+' shown':'');
   for(const nav of notePagers){
     nav.hidden=pages===1;nav.replaceChildren();

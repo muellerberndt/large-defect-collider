@@ -30,7 +30,10 @@ const entry = (id, meta, heading, observations, links) =>
   '<article class="entry" id="' + id + '"><div><span class="technical">' + meta + '</span><h3>' + heading + '</h3></div><div>' +
   observations.map((t, i) => '<p' + (i ? '' : ' class="observation"') + '>' + t + '</p>').join('') +
   '<div class="sources">' + links.map(([t, h]) => link(t, h)).join('') + '</div></div></article>';
-const note = ([heading, description, text, href], meta) => entry(slug(heading), meta, heading, [description], [[text, href]]);
+// A research note folds to its date and question, as the v3 journal folds its notes.
+const note = ([heading, description, text, href], meta) =>
+  '<article class="entry note-entry" id="' + slug(heading) + '"><details><summary><span class="technical">' + meta + '</span><h3>' + heading + '</h3></summary>' +
+  '<div class="note-body"><div><p class="observation">' + description + '</p><div class="sources">' + link(text, href) + '</div></div></div></details></article>';
 
 // The research notes of 13 December 2026, as the v4 reports gave them.
 const notes = [
@@ -120,9 +123,13 @@ const journal = () =>
   '<div class="index-line journal-index"><p id="count" role="status">39 experiments · ' + notes.length + ' research notes · ' + release + '</p>' +
   '<div class="journal-actions">' + link('Research notes ↓', '#research-notes') + link('Run register', archive + '#v4-files').replace('<a ', '<a id="receipts" ') +
   '<button type="button" id="journal-download">Download journal JSON</button></div></div>' +
+  '<nav class="journal-pages paging" aria-label="Journal pages" hidden></nav>' +
   '<div id="entries">\n' + replays() + '\n</div>' +
-  '<section id="research-notes" class="journal-notes"><h2>Research notes</h2>\n' +
-  notes.map((x) => note(x, '13 December 2026 · Reciprocal Seam v4')).join('\n') + '\n</section>';
+  '<nav class="journal-pages paging" aria-label="Journal pages at end" hidden></nav>' +
+  '<section id="research-notes" class="journal-notes"><h2>Research notes</h2>' +
+  '<p class="technical note-count" role="status"></p><nav class="paging note-pages" aria-label="Research note pages" hidden></nav>\n' +
+  notes.map((x) => note(x, '13 December 2026 · Reciprocal Seam v4')).join('\n') +
+  '\n<nav class="paging note-pages" aria-label="Research note pages at end" hidden></nav></section>';
 
 const instruments = () =>
   title('Electric instruments', link('Open the player', './')) +

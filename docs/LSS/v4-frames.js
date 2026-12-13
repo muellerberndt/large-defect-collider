@@ -10,8 +10,8 @@ import {reports} from './v4-report-layout.js';
 // body adds classes to <body>; layout replaces the ledger or player class of <main>.
 const frame = (html, css, className = '', {body = '', layout = null} = {}) =>
   Object.freeze({html, css: Object.freeze(css), className, body, layout});
-const particles = ['standard-model.css', 'particle-index.css', 'LSS/v4-particle-pages.css'];
-const report = ['LSS/v4-report-pages.css'];
+const particles = ['standard-model.css', 'particle-index.css', 'LSS/v4-particle-pages.css', 'LSS/reading-folds.css'];
+const report = ['LSS/v4-report-pages.css', 'LSS/reading-folds.css'];
 const lab = ['atlas-theme.css', 'LSS/screen-lab.css', 'LSS/v4-report-pages.css'];
 const bench = {body: 'atlas-page lab-page', layout: ''};
 

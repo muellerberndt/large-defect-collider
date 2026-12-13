@@ -357,10 +357,17 @@ function experiments() {
   };
 }
 
+// The first sentence leads to the table; the rest of the introduction folds, as on the v3 family pages.
+function introduction(family) {
+  const text = intro[family], cut = text.indexOf('. ') + 1;
+  return '<p class="candidate-intro">' + text.slice(0, cut) + '</p>' +
+    '<details class="candidate-intro intro-more"><summary>More about ' + family.toLowerCase() + '</summary><p>' + text.slice(cut + 1) + '</p></details>';
+}
+
 function head(title, family) {
   return (
     '<div class="ledger-title"><div><p class="technical">' + scope + '</p><h1>' + title + '</h1></div></div>' +
-    (family ? '<p class="candidate-intro">' + intro[family] + '</p>' : '') +
+    (family ? introduction(family) : '') +
     '<p class="candidate-intro">' +
     link('reciprocal-seam-particle-catalogue.html', 'Detailed excitation catalogue') + ' · ' +
     link(archive + '#v4-files', 'Run receipt') + ' · ' +
