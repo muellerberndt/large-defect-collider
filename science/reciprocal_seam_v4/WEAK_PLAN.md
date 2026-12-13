@@ -62,3 +62,24 @@ exchange parked. Require an independent reproduction of the predictions.
 Report every eligible pattern, including a missing comparison if any. A gap
 inside the four occupants tests strict contiguity only. It cannot decide
 whether a less rigid group stays within a finite radius on a larger domain.
+
+## Follow-up on net charge after the release tests
+
+A complete strict pair carries −e on the sharp copy. For a neutral total
+without splitting the repair, its smallest completion with held positive
+thirds takes three. Test two compact neighbourhoods on the same connected
+records. Keep all outward contacts, require distinct reporting owners,
+and select by material before reading electric signs.
+
+* One strict repair with four quiet neighbours, three held singles and one
+  persistent vacancy. A neutral total requires three positive thirds.
+* Two strict repairs joined by a quiet contact, with all six other contacts
+  quiet and leading to held singles. A neutral total requires six positive
+  thirds. Include all such bridges, irrespective of face grouping.
+
+Count neutral and negative-unit totals. Check that every sharp sum equals
+the separate contributions. Compare charge labels cyclically shifted by
+one held single in reporting order. A signal that persists under shifting
+remains a regional lead. This tests charge compatibility only. It measures
+neither binding nor a resonance. Retain the first representative at each
+target sum with its slots, ports and addresses. Test both ends independently.

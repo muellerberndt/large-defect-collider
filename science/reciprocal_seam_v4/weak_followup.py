@@ -10,7 +10,7 @@ import sys
 import numpy as np
 
 from audit_sources import WEB, MANIFEST, N, check, digest
-from weak_release import release
+from weak_release import release, openings
 
 TABLE = "7537d4f64fd7e4e39cc2ed1dc9587b0639efaa67f6c8f4ee206e61fcf82be13a"
 
@@ -73,12 +73,18 @@ def load(run, work):
             settled_thirds=el[[i, j], 6].tolist(),
         )
 
-    return sample, bridge
+    def extended(i, s, l, r):
+        path = bridge(i, s)
+        j = int(g[i, s])
+        path.update(left_end=edge(g[i, m[i, 3]], l), right_end=edge(g[j, m[j, 3]], r))
+        return path
+
+    return sample, bridge, extended
 
 
 def main(rer, run, work, binary, output):
     sys.path.insert(0, str(rer.resolve()))
-    sample, bridge = load(run, work)
+    sample, bridge, extended = load(run, work)
     census = json.loads((WEB / "census.json").read_bytes())
     old = json.loads((WEB / "observer-audit.json").read_bytes())
     ids = [str(r["owners"][0]) for r in old["records"]]
@@ -89,6 +95,7 @@ def main(rer, run, work, binary, output):
     trials = np.zeros((2, 157, 4), dtype=int)
     samples = []
     patterns = []
+    extended_rows = {}
     total = {}
     for line in lines.splitlines():
         name, *items = line.split()
@@ -145,6 +152,11 @@ def main(rer, run, work, binary, output):
                     **sample(i, s)
                 )
             )
+        elif name == "open":
+            check(x[0] == 1, "isolated pair")
+            extended_rows[tuple(x[1:7])] = dict(
+                count=x[7], first=extended(*x[8:]), **openings(x[1:7])
+            )
         elif name == "bridge":
             separate, *rest = x
             pattern, count, i, s = rest[:6], *rest[6:]
@@ -156,6 +168,8 @@ def main(rer, run, work, binary, output):
             )
             if separate:
                 row.update(release(pattern))
+                if tuple(pattern) in extended_rows:
+                    row["outlets"] = extended_rows[tuple(pattern)]
             patterns.append(row)
         else:
             raise ValueError(name)
@@ -213,6 +227,7 @@ def main(rer, run, work, binary, output):
         examples=samples,
         pattern_order="writes into A,C then settled A,C in e, then strict before bridge at A,C (1=yes)",
         columns="fresh copies counts 1..12: lower at H, lower at D, both, joint minus product, parked joint minus product, marked joint minus product",
+        outlet_columns="counts 1..12: original four, shifted contiguous, split, both ends occupied, original with outlets parked, split with centre parked, both ends with centre parked, shifted when marked, split when marked",
         patterns=patterns,
     )
     output.write_text(json.dumps(result, separators=(",", ":")) + "\n")

@@ -64,13 +64,24 @@ int main(int argc,char** argv) {
         }
         return true;
     };
+    // Load 1 at a repaired home and 0 at its neighbour on this quiet visit.
+    auto vacancy=[&](Id a) {
+        for (int s=0;s<3;++s) {
+            if(m[a][4+s]!=1) continue;
+            Id b=links[a][s];
+            if(!core[b] || m[b][0]!=0 || m[b][1]!=0) continue;
+            require(m[b][4+back[a][s]]==4 && el[a][s]==0,a);
+            return s;
+        }
+        return -1;
+    };
     uint64_t reported=0,cut=0,cutBooked=0,missingH=0,held=0,moving=0;
     uint64_t primary[4]={}, booking[9]={};
     // axis arm, sequence class, parity, outcome. Codes 0/3 are LL/UU.
     uint64_t readings[2][3][2][9][4]={};
     uint64_t trials[2][157][4]={};
     Group examples[3][4][2];
-    std::map<std::array<int,7>,Group> groups;
+    std::map<std::array<int,7>,Group> groups, openings;
     for(Id i=0;i<N;++i) {
         if(!core[i]) continue;
         ++reported;
@@ -104,7 +115,12 @@ int main(int argc,char** argv) {
             // The load at this quiet visit gives the relative order on each side.
             int dl=p[a[3]],dr=q[b[3]];
             require(dl%3==0 && dr%3==0,i);
-            groups[{alone(i)&&alone(j),dl/3,dr/3,p[6]/3,q[6]/3,left==1,right==1}].add(i,s);
+            std::array<int,7> key={alone(i)&&alone(j),dl/3,dr/3,p[6]/3,q[6]/3,left==1,right==1};
+            groups[key].add(i,s);
+            if (key[0] && vacancy(h)>=0 && vacancy(d)>=0) {
+                require(links[h][vacancy(h)]!=links[d][vacancy(d)],i);
+                openings[key].add(i,s);
+            }
         }
         if(a[8]!=1) continue;
         int s=a[9]; require(s<3,i);
@@ -153,6 +169,14 @@ int main(int argc,char** argv) {
         if(z.count) std::cout<<"sample "<<g<<" "<<o<<" "<<v<<" "<<z.count<<" "<<z.first<<" "<<z.slot<<"\n";
     }
     for(auto &[key,z]:groups) {
+        auto &o=openings[key];
+        if(o.count) {
+            Id i=o.first,j=links[i][o.slot];
+            std::cout<<"open";
+            for(int value:key) std::cout<<" "<<value;
+            std::cout<<" "<<o.count<<" "<<i<<" "<<o.slot<<" "<<vacancy(links[i][m[i][3]])
+                     <<" "<<vacancy(links[j][m[j][3]])<<"\n";
+        }
         std::cout<<"bridge";
         for(int value:key) std::cout<<" "<<value;
         std::cout<<" "<<z.count<<" "<<z.first<<" "<<z.slot<<"\n";

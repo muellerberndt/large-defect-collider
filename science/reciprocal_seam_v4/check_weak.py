@@ -23,6 +23,19 @@ def audit(work, receipt):
     e = read("electric.i8", "i1", 8)
     axes = np.zeros((2, 3, 2, 9, 4), dtype="i8")
     counts = Counter()
+    outlets = Counter()
+
+    def open_end(tip):
+        end = g[tip, m[tip, 3]]
+        # Test the reversed record at the vacant neighbour.
+        peer = g[end]
+        return np.any(
+            (core[peer] == 1)
+            & (m[peer, 0] == 0)
+            & (m[peer, 1] == 0)
+            & (m[peer, 4 + v[end]] == 4),
+            axis=1,
+        )
 
     def alone(tip):
         partner = g[tip, m[tip, 3]]
@@ -91,6 +104,11 @@ def audit(work, receipt):
                 np.column_stack(columns).astype(int), axis=0, return_counts=True
             )
             counts.update({tuple(t): int(k) for t, k in zip(vals, n)})
+            ok = columns[0] & open_end(i) & open_end(j)
+            vals, n = np.unique(
+                np.column_stack(columns[1:])[ok].astype(int), axis=0, return_counts=True
+            )
+            outlets.update({tuple(t): int(k) for t, k in zip(vals, n)})
     actual = json.loads(receipt.read_bytes())
     require(np.array_equal(axes, actual["axes"]), "receiver-first counts differ")
     require(
@@ -103,6 +121,18 @@ def audit(work, receipt):
         ),
         "bridge counts differ",
     )
+    require(
+        outlets
+        == Counter(
+            {
+                tuple(x["pattern"]): x["outlets"]["count"]
+                for x in actual["patterns"]
+                if "outlets" in x
+            }
+        ),
+        "outlet counts differ",
+    )
+    print("Two outlets", sum(outlets.values()), len(outlets))
     print(
         "Independent checks passed",
         axes.sum(),
