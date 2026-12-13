@@ -1,0 +1,45 @@
+# Can the catalogue miss a collective weak signal?
+
+14 December 2026 · Set before examining the new panels.
+
+Use the entire reporting core of the [same cut](MARKERS.md) at radius 13,952.
+Keep the [five questions](../electric_catalogue/RANKING.md). A screening hit
+nominates a test address. A prescribed drive, an analyzer called Z, a sum of
+changes or two correlated measurements cannot by themselves identify a new
+carrier. Test the matter explanation before considering new credit.
+
+1. Reconcile every internal primary comparison and booking with the census.
+   For signed exchanges compare both sides after subtracting the primary
+   reading, and require the inverse. Test for change beyond swapped material.
+   Keep refused and one-sided comparisons separate.
+2. On booked weak pairs check A, the passive original partner H and the
+   distinct receiver B. Compare the terminal chart-corrected Z/Z results
+   on idle, single-pulse and two-pulse trials. The starting weak pair is one
+   upper and one lower. Equal upper readings (+1 relative to that total)
+   and equal lower readings (−1) are conjugate charged leads. Compare all
+   other axes and check the zero-drive control. Keep the sector with the
+   original partner as receiver separate. No inference joins the sharp
+   charge on one copy to a weak outcome on another. Preserve parity of
+   the source row as a repeat split. Prefer examples outside the 39
+   selected triples, with a distinct, initially vacant receiver.
+3. Search the entire core for two different strict repairs H–A and C–D
+   linked by an enrolled quiet contact A–C. Count each bridge once.
+   Separately certify the subset whose two repairs each have two complete
+   faces with no other strict repair on them. Such sources are necessarily
+   in different single-seam footprints. Record every pair of primary writes
+   into A and C, including two zeros, one nonzero (±1), opposed nonzero
+   (balanced), and like signs (±2). Keep the settled charges separately.
+4. On every observed local pattern of these separate footprints, simulate
+   the registered free comparison H–A–C–D. Read H and D on fresh copies
+   through twelve matched counts. Compare their joint lower-label frequency
+   with the product of the two marginals. Compare a parked bridge and a
+   marked-position mixture. Test the coherent result against an independent
+   two-site calculation on the same contacts. Tabulate all stops. First
+   resolve a connected response of magnitude above 0.01 in exact model
+   probabilities. Report the largest separation, including zeros, without
+   treating a selected stop as a blind prediction.
+5. Keep a reproducible witness for every local pattern, signed lead and
+   control. Distinguish evidence of a joint response across a catalogue
+   boundary from persistence, binding, propagation of the whole group,
+   calibrated mass, spin or a weak resonance. Preserve other possible
+   assignments that give the same readings.
