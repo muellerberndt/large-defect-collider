@@ -18,6 +18,8 @@ globalThis.fetch=async url=>{
   return new Response(bytes);
 };
 await assert.rejects(loadEnergy(),/Digest mismatch/);
+corrupt='three_way.json';
+await assert.rejects(loadEnergy(),/Digest mismatch/);
 corrupt='energy_index.json';
 await assert.rejects(loadEnergy(),/Digest mismatch/);
 corrupt='';
@@ -83,6 +85,15 @@ for(const [i,family] of eligible.groups.entries()){
     assert.equal(g.write_AH,h.write_AH);
     assert.deepEqual(p.minimum_mean_interval,s.lift_minimum);
     assert.deepEqual(p.conserved_duration_excess_interval,s.excess_per_sweep);
+    const a=p.bounded_sweep;
+    assert.deepEqual(Object.keys(a),['sharp','plus','minus']);
+    for (const [name,w] of Object.entries(a)){
+      assert.ok(Math.abs(w.lower_at_A_count_10-w.observed_fraction)<w.frequency_radius);
+      const estimate=data.action.panels[id][name].source_excess;
+      assert.ok(w.excess_interval[0]<estimate && estimate<w.excess_interval[1]);
+    }
+    close(a.sharp.lower_at_A_count_10,simulate(history,h)(10)[0]);
+    assert.ok(Math.abs(a.plus.lower_at_A_count_10-a.minus.lower_at_A_count_10)>.028);
     const r=p.return_probability;
     const home=simulate(history,h)(2)[h.charge_A===-3?0:1];
     assert.ok(Math.abs(home-r.lower_home_count_2)<=r.lower_home_radius);
@@ -159,6 +170,8 @@ assert.equal(result.isolated.launch,'UL');
 assert.deepEqual(result.isolated.order,[ex.owners[1],ex.owners[0]]);
 assert.deepEqual(result.isolated.settings.map(s=>s.excess.toFixed(6)),['0.828169','0.799410']);
 assert.deepEqual(Object.keys(result.two_link),ex.panels);
+assert.match(energyReading(result),/55\.62%/);
+assert.match(energyReading(result),/37\.97%/);
 assert.match(energyReading(result),/35\.59%/);
 await assert.rejects(compareEnergy({...release,group:'quiet',b:owner(2)},request,c));
 console.log('Verified all 104 footprint classes, 164592 release links, 12 panels and isolated comparisons.');

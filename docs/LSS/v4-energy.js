@@ -2,13 +2,14 @@
 import {checked, files, pin} from './v4-archive.js';
 import {beatDigest} from './v4-gap.js';
 import {receiptDigest} from './v4-arrivals.js';
-import {table} from './catalogue-readings.js';
+import {more, table} from './catalogue-readings.js';
 
 const hashes = {
+  action: '79462698ff233b9b87841ae9d6c3215a2839272efdd18ea348eb07f0c0b74b77',
   index: 'f03216855d00dced0e2d637e95d991e4eb291bc70132589d116fdcbc8f301eef',
   study: 'ecc1a29162387a7330aec060055aeeb60d207bacccd8fb48ebb801b9f159ee9d'
 };
-const guide = 'https://github.com/FloatingPragma/observer-patch-holography/blob/a2a9bcc345fa2f6f314402f3f4d54835873f2a77/model/candidate_laws/reciprocal_seam_v4/openwave/rest_reference/energy_index.md';
+const guide = 'https://github.com/FloatingPragma/observer-patch-holography/blob/fc085f07d5b4ac7c0c0f4adf4e438a97999e6bd1/model/candidate_laws/reciprocal_seam_v4/openwave/rest_reference/energy_index.md';
 const check = (ok) => { if (!ok) throw Error('Mismatched v4 energy comparison'); };
 async function json(name, hash) {
   const bytes = await checked(await fetch(new URL(name, files)), hash);
@@ -17,19 +18,29 @@ async function json(name, hash) {
 let bank, bits;
 export async function loadEnergy() {
   if (bank) return bank;
-  const [index, study] = await Promise.all([json('energy_index.json', hashes.index), json('lapse.json', hashes.study)]);
+  const [index, study, action] = await Promise.all([
+    json('energy_index.json', hashes.index), json('lapse.json', hashes.study), json('three_way.json', hashes.action)
+  ]);
   check(index.manifest_sha256 === pin && study.level_202_manifest === pin &&
     index.files['beat.json'] === beatDigest && index.files['arrivals.json'] === receiptDigest &&
     study.inputs['energy_index.json'] === hashes.index);
-  return bank = {index, study};
+  check(action.manifest_sha256 === pin && action.inputs['lapse.json'] === hashes.study &&
+    action.matched_counts_per_sweep === 2 && action.issuers === index.statistics.releases &&
+    action.absolute_rest_energy === null);
+  return bank = {index, study, action};
 }
 
-export function energyPanel({index, study}, id) {
+export function energyPanel({index, study, action}, id) {
   const s = study.panels[id];
   const p = index.groups['release/' + Math.floor(Number(id.slice(6))/2)]?.panels[id];
   check(s && p && s.lift_minimum.every((x,i) => x === p.minimum_mean_interval[i]));
-  const c = s.closure;
-  return {...p, conserved_duration_excess_interval: s.excess_per_sweep,
+  const c = s.closure, bounded_sweep = {};
+  for (const label of ['sharp', 'plus', 'minus']) {
+    const trial = action.panels[id][label];
+    bounded_sweep[label] = {excess_interval: trial.sweep_excess, lower_at_A_count_10: trial.lower_A_10,
+      observed_fraction: trial.yes_A_10 / action.trials, frequency_radius: action.frequency_radius};
+  }
+  return {...p, bounded_sweep, conserved_duration_excess_interval: s.excess_per_sweep,
     sweep_generator_distance_lower: s.any_log_distance_lower,
     return_probability: {lower_home_count_2: c.home, lower_home_radius: c.home_radius,
       full_arrangement_count_18: c.sharp_9, full_arrangement_radius: c.sharp_9_radius}};
@@ -103,6 +114,17 @@ export async function compareEnergy(record, request, census) {
 const fixed = x => x.toFixed(6);
 const interval = ([a,b]) => (Math.floor(a*1e6)/1e6).toFixed(6)+' – '+(Math.ceil(b*1e6)/1e6).toFixed(6);
 const probability = (p,r) => (100*p).toFixed(2)+'% ± '+(Math.ceil(10000*r+0.5)/100).toFixed(2)+' pp';
+export function sweepTable(rows) {
+  return more('What changes when the same three labels are combined with different phases?',
+    '<p>On a fresh copy, keep the original arrangement (sharp) or combine it with a rotation of all three labels. Move B’s label to A, A’s to H and H’s to B. Add the rotated alternative with a positive or negative quarter turn. The individual contacts give identical prices for these two signs at launch. After ten counts, A can distinguish them by asking whether it holds the negative charge.</p>' +
+    '<p>The price interval uses the whole sweep and the range allowed by the two calibrated visit prices, in radians per two counts above the lowest mode. The last column gives a separate simulated frequency with its sampling allowance in percentage points. The 99% sampling budget covers this experiment under the stated calibration.</p>' +
+    table(['Release','A–B field','Preparation','Sweep excess','Lower at A · prediction','Lower at A · 10 counts'],
+      rows.flatMap(([name,p]) => Object.entries(p.bounded_sweep).map(([label,w]) =>
+        [name, String(p.gate_reference), label, interval(w.excess_interval),
+          (100*w.lower_at_A_count_10).toFixed(2)+'%', probability(w.observed_fraction,w.frequency_radius)]))) +
+    '<p>These comparisons price the whole preparation. An absolute mass still needs a physical reference. <a href="'+
+    guide.replace('rest_reference/energy_index.md', 'consensus/three_way.md')+'">See how the holders compare the two signs</a>.</p>');
+}
 export function energyReading(e) {
   const pair = e.isolated;
   let html = '<h3>What the same launch predicts</h3><p>Simulated follow-ups on fresh, isolated copies. Energy is measured above the lowest accessible mode.</p>';
@@ -123,7 +145,8 @@ export function energyReading(e) {
         const r = p.return_probability;
         return [String(p.gate_reference),interval(p.conserved_duration_excess_interval),interval(p.minimum_mean_interval),
           probability(r.lower_home_count_2,r.lower_home_radius),probability(r.full_arrangement_count_18,r.full_arrangement_radius)];
-      }))+'<p class="note">The two return tests include the calibrated phase of each visit. Allowances in percentage points (pp) cover simulation sampling and filtering under that calibration. The two sampling budgets give at least 98% joint coverage.</p>';
+      }))+'<p class="note">The two return tests include the calibrated phase of each visit. Allowances in percentage points (pp) cover simulation sampling and filtering under that calibration. The two sampling budgets give at least 98% joint coverage.</p>' +
+      sweepTable(Object.values(e.two_link).map(p => ['Selected',p]));
   }
   return html+'<p><a href="#rest">Compare all settings</a> · <a href="'+guide+'">Assumptions and controls</a></p>';
 }

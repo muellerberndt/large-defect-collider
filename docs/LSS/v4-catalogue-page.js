@@ -6,7 +6,7 @@ import {fmt,bits,pct,heading,stats,more,table,bars,select,controls,methods,missi
 import {entropy} from './reading-model.js';
 import {checked,files,pin,root as cdn,run,openIndex} from './v4-archive.js';
 import {census,mountLookup,names,signed} from './v4-catalogue.js';
-import {loadEnergy,energyPanel,interval,probability,guide} from './v4-energy.js';
+import {loadEnergy,energyPanel,sweepTable,interval,probability,guide} from './v4-energy.js';
 import {loadGaps,lineText,beatURL} from './v4-gap.js';
 import {receiptDigest} from './v4-arrivals.js';
 import {decodeHistory,historyURL,selectPanel,simulate} from './v4-player-kernel.js';
@@ -294,9 +294,10 @@ function rest(c, data) {
     '<p class="note">Return probabilities include the phase of each calibrated visit. The ± allowances in percentage points (pp) cover simulated sampling and filtering under that calibration. The two sampling budgets give at least 98% joint coverage.</p>' +
     '<h3>Why do the two energy readings differ?</h3>' +
     '<p>The conserved response leaves out part of the phase that determines the return. For <a href="#lookup/release/0">release 1</a> at field 0, using that response alone predicts a ' + pct(first.home_from_duration_only) + ' chance of the lower returning home. Including the two visit phases predicts ' + pct(first.closure.home) + '. A separate simulated charge reading gives ' + pct(first.home_record) + '.</p>' +
+    sweepTable(Object.keys(study.panels).sort().map((id,i) => [String(1+Math.floor(i/2)),energyPanel(data,id)])) +
     more('Why is the rest mass still unknown?', '<p>These comparisons describe the whole release. Adding the same energy per conserved label leaves both returns and all relative lines unchanged. An individual rest mass needs an independent rest reference and a calibrated energy comparison for that same excitation.</p>') +
     '<p><a href="#releases">Prepared openings</a> · <a href="#modes">Compare the twelve lines</a> · <a href="instruments.html">Energy and occupancy tests</a> · <a href="journal.html">Journal</a></p>' +
-    sources(guide, ['energy_index.json', dataURL('energy_index.json')], ['lapse.json', dataURL('lapse.json')], ['energy_index.bin', dataURL('energy_index.bin')]) +
+    sources(guide, ['energy_index.json', dataURL('energy_index.json')], ['lapse.json', dataURL('lapse.json')], ['three_way.json', dataURL('three_way.json')], ['energy_index.bin', dataURL('energy_index.bin')]) +
     '<p class="note"><a href="' + research + 'rest_reference/README.md">Frequency method and controls ↗</a> · <a download href="' + dataURL('census.json') + '">census.json ↓</a></p>';
   const readings = body.querySelector('[role="table"]');
   readings.tabIndex = 0;
