@@ -420,7 +420,9 @@ function experiments() {
       ),
       detail('price-test','Does the interaction strength vary with frequency?',
         'The motion varies at a fixed electric coefficient.',
-        note('On four prepared holders the direct signal varies nearly 39-fold. The simultaneous exchange-sign comparison returns 1/108 across nine tests. This calibration identifies no mediator.')+
+        note('On four prepared holders the direct signal varies nearly 39-fold. Combining charge and exchange-sign readings on matched copies gives 1/108 in all nine tests. This calibration identifies no mediator.')+
+        note('A further test on ten prepared holders at radius 7,904 cycles through three possible charges at the end. Changing the sign of the end exchange leaves all six tour probabilities unchanged. A coherent comparison with a reference schedule detects the sign. This tests how the charge moves and leaves the identity of any carrier open.')+
+        band([link('journal.html#can-observers-read-the-exchange-sign','Compare the three charges')])+
         band([source('openwave/threshold_readout/inverse.md','Price and transfer controls ↗')])),
       detail(
         'field',
