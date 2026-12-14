@@ -1,5 +1,7 @@
 # Large Defect Collider
 
+[Collider manual for v3](https://ldc.floatingpragma.ai/help.html) · [Collider manual for v4](https://ldc.floatingpragma.ai/v4/help.html) · [Feature and evidence guide](FEATURES.md)
+
 Large Defect Collider is a Pragma Research simulator for finite experiments on OPH holographic screens. It replays what named observers on the screen record, compare and agree on. The browser and the native runner execute the same Rust simulation rules. [Open the collider](https://ldc.floatingpragma.ai/) · [Release notes](CHANGELOG.md)
 
 ## Where to find what

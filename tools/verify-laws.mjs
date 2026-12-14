@@ -64,6 +64,12 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
   for(const [law,page,url] of listed){
     const html=readFileSync(url,'utf8');
     assert.equal(html,expected(law,page,html),SITE[law.id].folder+page+' is out of date: run node tools/site-pages.mjs');
+    if(page==='help.html'){
+      for(const id of ['substrate','fields','spacetime']){
+        assert.ok(html.includes('href="#'+id+'"')&&html.includes('<section id="'+id+'">'),law.id+' missing manual section '+id);
+      }
+      assert.match(html,/objective reality/i);
+    }
     assert.equal((html.match(/<header class="mast" data-site="masthead">/g)||[]).length,1,page+' has no single masthead');
     assert.ok(html.includes(`<meta name="ldc-law" content="${law.id}"`),page+' does not name its law');
     for(const other of LAWS.filter(other=>other!==law)){

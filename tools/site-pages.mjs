@@ -5,6 +5,7 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync} from 'node
 import {pathToFileURL} from 'node:url';
 import {LAWS,SITE,lawPages} from '../docs/LSS/laws.js';
 import {headBlock,lawPage,masthead,banner} from '../docs/LSS/site-masthead.js';
+import {manual} from '../docs/LSS/manual.js';
 
 // The static page frames of each law that has its own folder, keyed by law id.
 const FRAMES = {reciprocal_seam_v4: (await import('../docs/LSS/v4-frames.js')).frames};
@@ -26,6 +27,18 @@ const BAR = /\n?<div class="law-bar" data-site="law-bar"[\s\S]*?<\/div>/;
 // The page as the register writes it.
 export function expected(law, page, current) {
   if (SITE[law.id].folder) return lawPage(law, page, FRAMES[law.id]?.[page] ?? null);
+  if (page === 'help.html') return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060a08"><title>Manual · ${law.label} · Large Defect Collider</title>
+<link rel="canonical" href="https://ldc.floatingpragma.ai/help.html"><link rel="icon" href="favicon.svg?v=8" type="image/svg+xml">
+<link rel="stylesheet" href="LSS/player.css"><link rel="stylesheet" href="LSS/manual.css">
+${headBlock(law, page)}
+<script type="module" src="LSS/law-context.js"></script>
+</head><body>
+${masthead(law, page)}
+<main class="manual">${manual}</main>
+</body></html>
+`;
   if (!HEAD.test(current)) throw new Error(`${page} has no <!-- site:head --> block`);
   if (!MAST.test(current)) throw new Error(`${page} has no <header class="mast" data-site="masthead">`);
   const bar = banner(law, page);
@@ -46,7 +59,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
   const stale = [];
   for (const [law, page, url] of sitePages()) {
     const current = existsSync(url) ? readFileSync(url, 'utf8') : '';
-    if (!current && !SITE[law.id].folder) throw new Error(`the register names a missing page ${page}`);
+    if (!current && !SITE[law.id].folder && page !== 'help.html') throw new Error(`the register names a missing page ${page}`);
     const html = expected(law, page, current);
     if (html === current) continue;
     stale.push(SITE[law.id].folder + page);

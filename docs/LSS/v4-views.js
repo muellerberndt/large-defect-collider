@@ -1,6 +1,7 @@
 // The v4 views. Every v4 page carries its static frame (docs/LSS/v4-frames.js); the view
 // of its section fills that frame with the v4 records.
 export async function mount(root, {section, page}) {
+  if (page === 'help.html') return; // The complete manual is in the static frame.
   // The masthead may group several instruments under the same navigation tab.
   const sections = {'spheres.html':'spheres','observer-records.html':'slice','slices.html':'slice',
     'native-inspection.html':'slice','face-defect.html':'slice','evidence.html':'evidence',

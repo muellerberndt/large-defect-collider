@@ -51,6 +51,13 @@ export function mountHelp(){
   bubble.id='ldc-tooltip';bubble.setAttribute('role','tooltip');bubble.hidden=true;
   document.body.append(bubble);
   for(const host of document.querySelectorAll('.mast .mast-tools, dialog .detail-head')){
+    if(host.matches('.mast-tools')){
+      const guide=document.createElement('a');
+      guide.className='manual-link';guide.href='help.html';guide.textContent='Help';
+      guide.setAttribute('aria-label','Help · Collider manual');
+      if(location.pathname.endsWith('/help.html'))guide.setAttribute('aria-current','page');
+      host.append(guide);
+    }
     const b=document.createElement('button');
     b.type='button';b.className='help-toggle';b.textContent='?';
     b.dataset.help='Read the display. Hover or focus a label for its meaning. On a touchscreen, turn on ? and tap a mark or control. Tap ? again to resume normal controls.';

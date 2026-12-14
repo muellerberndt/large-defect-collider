@@ -1,0 +1,15 @@
+.manual{--accent:var(--green);max-width:54rem;margin:0 auto;padding:clamp(2rem,5vw,4.5rem) clamp(1.15rem,4vw,2.5rem);line-height:1.64;font-size:1.04rem}
+html[data-law=reciprocal_seam_v4] .manual{--accent:#f2c66d}
+.manual .manual-kicker{margin:0 0 .7rem;color:var(--accent);font:600 .78rem/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.manual h1{max-width:18ch;font-size:clamp(2.2rem,6vw,3.8rem)}
+.manual h2{font-size:clamp(1.35rem,4vw,1.88rem);font-weight:550;letter-spacing:-.034em;line-height:1.22}
+.manual p{margin:.85rem 0 0;color:#c4d4c7}
+.manual .intro,.manual aside p:last-child{font-size:1.14rem;line-height:1.52;color:var(--mast-ink,#e1e9e3)}
+.manual nav{display:flex;gap:.4rem 1.4rem;flex-wrap:wrap;margin-top:1.5rem;font:.87rem/1.6 var(--mono)}
+.manual a{color:var(--accent);text-decoration-thickness:1px}
+.manual a:hover{color:white}
+.manual section,.manual footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:2rem;scroll-margin-top:1rem}
+.manual aside{margin-top:2.25rem;padding:1.25rem 1.5rem;background:var(--panel);border-left:3px solid var(--accent)}
+.manual aside+section{margin-top:0;border:0}
+.manual footer{font-size:.95rem;color:#a6baaa}
+.manual footer a{display:block;margin-top:.8rem}

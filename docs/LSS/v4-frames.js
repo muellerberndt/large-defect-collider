@@ -6,6 +6,7 @@ import {playerLayout} from './v4-player-layout.js';
 import {catalogueLayout} from './v4-catalogue-layout.js';
 import {familyLayout, guideLayout, mapLayout, sourcesLayout} from './v4-particle-layout.js';
 import {reports} from './v4-report-layout.js';
+import {manual} from './manual.js';
 
 // body adds classes to <body>; layout replaces the ledger or player class of <main>.
 const frame = (html, css, className = '', {body = '', layout = null} = {}) =>
@@ -19,6 +20,7 @@ const bench = {body: 'atlas-page lab-page', layout: ''};
 // style sheets the frame needs at first paint (paths below docs/) and classes for <main>
 // and <body>. The benches take the atlas layout of the v3 benches.
 export const frames = Object.freeze({
+  'help.html': frame(manual, ['LSS/manual.css'], 'manual', {layout: ''}),
   'index.html': frame(playerLayout, ['LSS/v4-player.css']),
   'catalogue.html': frame(catalogueLayout, ['LSS/reading-index.css', 'LSS/v4-catalogue.css']),
   'standard-model.html': frame(mapLayout(), particles, 'particle-map'),

@@ -2,6 +2,21 @@
 
 **IT'S NEVER ABOUT THE STATE, IT'S ALWAYS ABOUT WHAT OBSERVERS MEASURE, COMPARE AND RECORD AS SHARED AGREED-ON CONSENSUS FACTS.**
 
+## What an experiment tests
+
+Name every question the result answers. One experiment can cover any combination. Use the same labels in the plan, evidence and handoff.
+
+**1 · Substrate.** Which defect or record survives which repair, perturbation or change of schedule? Specify the invariant, allowed operations, duration and a control that could break it. Protection of a journal alone says nothing about the persistence of a particle.
+
+**2 · Observer perspective.** Start from what named observers can distinguish and record. Separate two questions about those records.
+
+- **2a · Observer measurements and effective quantum fields.** Give the preparation, detector, local clock, outcomes, uncertainties and a discriminating control. State what the field description predicts and which parts of a 3+1D interpretation are established or supplied.
+- **2b · Emergent consensus universe (“objective reality”).** Identify the observers, matching events and the causal order they agree on. State separately how their clocks, ranges, signals or volumes constrain a 3+1D spacetime. Agreement on order alone supplies neither elapsed time nor curvature. Call a geometric prediction shared when it agrees across the reconstructions compatible with the records, within the stated errors.
+
+For each link between questions cite the measured premise and the implication on the same law and domain. A complete finite chain earns the predicted reading even below detector resolution. If a link is open, name the missing comparison and the alternatives still compatible with the records. Keep the source of evidence (archive, follow-up, proof or supplied apparatus) separate from the question it answers.
+
+In the Collider, record the law, run, preparation and receiver alongside the scope. Keep screen addresses, catalogue signals and reconstructed geometry distinct in replays, journal entries and exports. Test the same excitation through each claimed link. [Collider manual for v3](docs/help.html) · [Collider manual for v4](docs/v4/help.html) · [Research definitions](https://github.com/FloatingPragma/observer-patch-holography/blob/main/docs/INTERPRETATION_AND_TERMS.md#what-an-experiment-tests)
+
 Start with the [measurement guide](science/electric_catalogue/READINGS.md). For a charge transfer check the quiet receivers and the assumptions needed on that address. For a proposed bound group compare [both layouts and both replies](https://ldc.floatingpragma.ai/catalogue.html#groups). A joint signal can survive a split. Preserve the distinction between an average field price and the peak on each path.
 
 Before using an excitation, [audit its exact preparation](science/electric_catalogue/READINGS.md#checking-a-reading-before-using-it). Keep the face pair, local index, shot, receiver and run together. Check each candidate’s `research.preparations` in its download. The header identifies the ranking run only. Use the pinned quiet-meter check for calculated replies and the bounded archive check for the source. Never replace an unavailable reading with a nearby hit.

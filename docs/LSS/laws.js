@@ -27,6 +27,7 @@ export const PAGES = Object.freeze({
   'particles-quarks.html': 'particles', 'particles-bosons.html': 'particles', 'reciprocal-seam-particle-catalogue.html': 'particles',
   'instruments.html': 'instruments', 'propagation.html': 'instruments', 'ensembles.html': 'instruments',
   'journal.html': 'journal',
+  'help.html': 'evidence',
   'evidence.html': 'evidence',
 });
 
@@ -131,6 +132,7 @@ export const SITE = Object.freeze({
       'propagation.html': 'Moving defect',
       'ensembles.html': 'Gas and plasma',
       'journal.html': 'Journal',
+      'help.html': 'Manual',
       'evidence.html': 'Evidence',
     }),
     banner: 'Every reading here comes from v4 runs. No v3 value fills a gap.',
