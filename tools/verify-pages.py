@@ -1446,6 +1446,84 @@ with sync_playwright() as p:
         failures += [f"v4 player navigation: {x}" for x in problems]
         page.close()
 
+    # Groups of linked repairs on the v4 cut: the catalogue section and its filters, a ring of three read from the
+    # archive, a member offset that finds its group, and the replay of the group in the player with an empty volume.
+    if wanted("v4/collective"):
+        page, problems = fresh()
+        page.goto(base + "v4/catalogue.html#collective", wait_until="load", timeout=60000)
+        try: page.wait_for_selector('#reading-body[data-ready="collective"]', timeout=60000)
+        except Exception: problems.append("the overview did not load")
+        else:
+            if "139,530" not in page.locator("#reading-body .stats").inner_text(): problems.append("the overview lacks the 139,530 groups")
+            page.select_option("#collective-repairs", "4")
+            if not page.locator("#collective-found").inner_text().startswith("17,213 groups"): problems.append("the size filter does not find 17,213 groups")
+        page.goto(base + "v4/catalogue.html#collective/4/1/1", wait_until="load", timeout=60000)
+        try:
+            page.wait_for_selector("#collective-read", timeout=60000)
+            if not args.offline:
+                page.click("#collective-read")
+                page.wait_for_function("(document.getElementById('collective-archive')?.innerText ?? '').startsWith('The archive agrees')", timeout=90000)
+                with page.expect_download() as event: page.click("#collective-download")
+                record = json.loads(event.value.path().read_text())
+                contacts = [x for home in record["homes"] for x in home["contacts"]]
+                if record["schema"] != "ldc.collective-preparation.v1" or record["group"] != 4108910905 or len(contacts) != 18 \
+                        or any(x["peer_offset"] is None for x in contacts) or record["evidence"] != "connected":
+                    problems.append("the preparation record of the ring of three is incomplete")
+        except Exception: problems.append("the ring of three did not read from the archive")
+        if not args.offline:
+            # A group at the edge of the reporting core: its unread readings stay unread on the page, in the archive
+            # check and as null in the record.
+            page.goto(base + "v4/catalogue.html#collective/group/11029665819", wait_until="load", timeout=60000)
+            try:
+                page.wait_for_selector("#collective-read", timeout=60000)
+                if page.locator("#collective-example-body [role=table]").first.inner_text().count("unread") != 5:
+                    problems.append("the group at the edge does not show its five unread readings")
+                page.click("#collective-read")
+                page.wait_for_function("(document.getElementById('collective-archive')?.innerText ?? '').startsWith('The archive agrees')", timeout=90000)
+                with page.expect_download() as event: page.click("#collective-download")
+                record = json.loads(event.value.path().read_text())
+                unread = ["neighbourhood_charge_thirds", "vacant", "held", "abstained", "footprints"]
+                if record["group"] != 11029665819 or record["unread"] != unread or any(record["readings"][k] is not None for k in unread):
+                    problems.append("the preparation record of the group at the edge gives unread readings as numbers")
+            except Exception: problems.append("the group at the edge did not read from the archive")
+        page.goto(base + "v4/catalogue.html#collective/home/1369636970", wait_until="load", timeout=60000)
+        try: page.wait_for_function("location.hash === '#collective/4/1/1'", timeout=60000)
+        except Exception: problems.append("a member offset did not find its group")
+        if not args.offline:
+            # The pair lookup names the group of a member and links to it.
+            page.goto(base + "v4/catalogue.html?offset=1369636970&slot=0#lookup", wait_until="load", timeout=60000)
+            try:
+                page.wait_for_selector('#v4-receipt [data-group="4108910905"] a', timeout=90000)
+                page.click('#v4-receipt [data-group="4108910905"] a')
+                page.wait_for_function("location.hash === '#collective/4/1/1'", timeout=60000)
+            except Exception: problems.append("the pair lookup does not link a member to its group")
+        problems += shown_errors(page)
+        checked += 1
+        failures += [f"v4 collective catalogue: {x}" for x in problems]
+        page.close()
+    # The player reads the homes of a group from the public archive.
+    if wanted("v4/collective") and not args.offline:
+        page, problems = fresh()
+        page.goto(base + "v4/?replay=collective&group=4108910905", wait_until="load", timeout=60000)
+        try: page.wait_for_function("(document.getElementById('v4-volume-meta')?.textContent ?? '').length > 0", timeout=90000)
+        except Exception: problems.append("the group did not open")
+        state = page.evaluate("""() => ({view: document.getElementById('v4-observer').dataset.view, status: document.getElementById('v4-status').textContent,
+          meta: document.getElementById('v4-screen-meta').textContent, search: location.search})""")
+        if state["status"]: problems.append("status: " + state["status"][:120])
+        if state["view"] != "state" or "observers in view" not in state["meta"] or "group=4108910905" not in state["search"]: problems.append(f"the group replay shows {state}")
+        page.click('#v4-right-volume'); page.wait_for_timeout(300)
+        volume = page.evaluate("() => ({meta: document.getElementById('v4-volume-meta').textContent, empty: !document.getElementById('v4-volume-empty').hidden})")
+        if not volume["empty"] or volume["meta"] != "No volume reading": problems.append(f"the group volume shows {volume}")
+        problems += shown_errors(page)
+        page.goto(base + "v4/?replay=collective&group=12", wait_until="load", timeout=60000)
+        try: page.wait_for_function("(document.getElementById('v4-status')?.textContent ?? '').includes('No group')", timeout=90000)
+        except Exception: problems.append("an unknown group shows no notice")
+        # The player reports the refused group in its status and on the console.
+        problems[:] = [x for x in problems if "No group of three or more repairs has the id 12" not in x]
+        checked += 1
+        failures += [f"v4 collective replay: {x}" for x in problems]
+        page.close()
+
     if wanted("links"):
         for ident, target in register["pages"].items():
             page, problems = fresh()

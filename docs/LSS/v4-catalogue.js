@@ -31,7 +31,7 @@ export const releaseSlot=source=>source.contacts.find(k=>k.status===1).slot;
 // The pair lookup of the catalogue. host receives the forms and the result. The group
 // list covers the primary classes, the booked routes, the footprint classes and the six
 // prepared releases. Returns pick(group) to read the first entry of a group.
-export async function mountLookup(host,{carry=href=>href}={}) {
+export async function mountLookup(host,{carry=href=>href,after}={}) {
   const c=await census();
   const eligible=JSON.parse(new TextDecoder().decode(await checked(await fetch(new URL('eligible.json',files)),
     '47e2ad1880d9ad02844b761a89a9951e41159c99b4591e516d841ede081353a9')));
@@ -111,6 +111,7 @@ export async function mountLookup(host,{carry=href=>href}={}) {
     for(const btn of receipt.querySelectorAll('[data-slot]'))btn.onclick=()=>inspect({row:a.row,slot:+btn.dataset.slot});
     const other=receipt.querySelector('[data-peer]');
     if(other)other.onclick=()=>inspect({row:b.row,slot:x.back});
+    after?.(r,receipt);
   }
   async function inspect(request){
     active?.abort();

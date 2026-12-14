@@ -443,7 +443,7 @@ function setupPlayer(root,data,complete,chart,lines) {
     const link=()=>{
       const url=linkBase();
       url.searchParams.set('replay',entry.id);
-      for (const key of ['tip','scope','rule']) if (query.has(key)) url.searchParams.set(key,query.get(key));
+      for (const key of ['tip','scope','rule','group']) if (query.has(key)) url.searchParams.set(key,query.get(key));
       return withView(url);
     };
     function causalLegend() {
@@ -536,7 +536,7 @@ function setupPlayer(root,data,complete,chart,lines) {
         el('right-causal').hidden=!causal;
         if (chosenView==='causal'&&!causal) chosenView=null;
         changeView(chosenView??built.view);
-        studyView.start({status:study.status,scope:study.scope,receiptURL:new URL(files+(entry.level?'spheres.json':'journal.json'),assetBase).href,
+        studyView.start({status:study.status,scope:study.scope,receiptURL:built.receiptURL??new URL(files+(entry.level?'spheres.json':'journal.json'),assetBase).href,
           program:'https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v4/SPEC.md',frames:study.frames});
         el('settled-title').textContent=built.context.title;
         el('settled-text').textContent=built.context.text;
@@ -544,6 +544,7 @@ function setupPlayer(root,data,complete,chart,lines) {
         el('settled-scope').textContent=built.context.scope;
         el('settled-sources').innerHTML=built.context.sources;
         el('seam-legend').hidden=!screenData.serviceSequence;
+        el('volume-empty').hidden=!volume.empty;
         duration=screenData.serviceSequence?screenData.frames.length*1100:Math.min(60000,Math.max(9500,screenData.frames.length*900));
         screen.setContext(null);
         screen.draw(screenData,0,1);

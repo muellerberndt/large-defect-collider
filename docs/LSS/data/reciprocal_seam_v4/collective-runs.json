@@ -1,0 +1,163 @@
+{
+ "schema": "ldc.collective-runs.v1",
+ "seed": 2026120202,
+ "release": "20261203-electric-seams-v1",
+ "large": {
+  "run": "level202-r13952",
+  "manifest_sha256": "da2481fb5502cd5e7dfe3a99d7962a596a7ad33af50034299f46ba4a97ee5c07",
+  "owners": 296040529,
+  "repairs": 12501370,
+  "bridges": 1220408,
+  "groups": 1052048
+ },
+ "rule": "A group of a smaller cut is closed when no member contact leaves its reporting core and no quiet contact of a member reaches a strict contact with one reporting end. A group of the larger cut lies inside a smaller cut when its homes and all their neighbours report there. Groups are compared by id, repairs, bridges and flags; records by native offset.",
+ "cuts": [
+  {
+   "run": "level202-r2582",
+   "manifest_sha256": "51ae4864b4f0fc8c6ad85a5cbd39d03dea83904c1167f4027500914d001621f1",
+   "owners": 10761544,
+   "repairs": 427976,
+   "bridges": 41727,
+   "records": {
+    "reporting_homes": 10003960,
+    "rows": 0,
+    "electric": 0,
+    "ports": 0,
+    "reverse": 0,
+    "ranks": 0,
+    "neighbours": 0,
+    "reporting": 0,
+    "first_differing_offsets": []
+   },
+   "closed": {
+    "groups": 35963,
+    "closed": 35930,
+    "missing_in_large": 0,
+    "different": 0,
+    "examples": [],
+    "sizes_from_2": [
+     31123,
+     4133,
+     573,
+     87,
+     9,
+     4,
+     1
+    ]
+   },
+   "interior": {
+    "groups": 35930,
+    "missing_in_small": 0,
+    "different": 0,
+    "examples": [],
+    "sizes_from_2": [
+     31123,
+     4133,
+     573,
+     87,
+     9,
+     4,
+     1
+    ]
+   }
+  },
+  {
+   "run": "level202-r3000",
+   "manifest_sha256": "4c394867bb29e6f11a783817708eb7e04e65405d9b2185c72eda04bb01a3bb47",
+   "owners": 14382469,
+   "repairs": 577724,
+   "bridges": 56099,
+   "records": {
+    "reporting_homes": 13504501,
+    "rows": 0,
+    "electric": 0,
+    "ports": 0,
+    "reverse": 0,
+    "ranks": 0,
+    "neighbours": 0,
+    "reporting": 0,
+    "first_differing_offsets": []
+   },
+   "closed": {
+    "groups": 48350,
+    "closed": 48308,
+    "missing_in_large": 0,
+    "different": 0,
+    "examples": [],
+    "sizes_from_2": [
+     41841,
+     5558,
+     781,
+     108,
+     15,
+     4,
+     1
+    ]
+   },
+   "interior": {
+    "groups": 48308,
+    "missing_in_small": 0,
+    "different": 0,
+    "examples": [],
+    "sizes_from_2": [
+     41841,
+     5558,
+     781,
+     108,
+     15,
+     4,
+     1
+    ]
+   }
+  },
+  {
+   "run": "level202-r7904",
+   "manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+   "owners": 96012001,
+   "repairs": 4009450,
+   "bridges": 390356,
+   "records": {
+    "reporting_homes": 93721681,
+    "rows": 0,
+    "electric": 0,
+    "ports": 0,
+    "reverse": 0,
+    "ranks": 0,
+    "neighbours": 0,
+    "reporting": 0,
+    "first_differing_offsets": []
+   },
+   "closed": {
+    "groups": 336558,
+    "closed": 336470,
+    "missing_in_large": 0,
+    "different": 0,
+    "examples": [],
+    "sizes_from_2": [
+     291958,
+     37934,
+     5568,
+     852,
+     128,
+     25,
+     5
+    ]
+   },
+   "interior": {
+    "groups": 336470,
+    "missing_in_small": 0,
+    "different": 0,
+    "examples": [],
+    "sizes_from_2": [
+     291958,
+     37934,
+     5568,
+     852,
+     128,
+     25,
+     5
+    ]
+   }
+  }
+ ]
+}

@@ -154,6 +154,7 @@ function formations(c, directory, [shape = 'any', size = 'any']) {
     table(['Class', 'Seams each', 'Footprints', 'Transfers', 'Third receipts'], chosen.map((d) =>
       ['<button type="button" class="text" data-pick="shape/' + d.id + '">' + (names[d.shape] ?? d.shape) + ' · ' + d.id + '</button>', d.size, fmt(d.count), fmt(d.moving), fmt(d.third)])) +
     '<p>All ' + fmt(f.complete_components) + ' complete footprints contain ' + fmt(f.complete_seams) + ' repairs in ' + directory.classes.length + ' classes, the largest with ' + f.max_size + ' seams. The ' + fmt(f.boundary_components) + ' incomplete footprints touch the buffer and stay separate. Third receivers read a lower Z on ' + fmt(f.z_lower) + ' deliveries and an upper Z on ' + fmt(f.z_upper) + '.</p>' +
+    '<p>Footprints join repairs along shared faces. Enrolled quiet contacts join repairs into groups, the candidates listed under <a href="#collective">Collective excitations</a>.</p>' +
     sources(research + 'slice202/CATALOGUE.md', ['directory.json', dataURL('directory.json')]);
   on('shape', (v) => { route('formations', v, size); show(); focus('shape'); });
   on('size', (v) => { route('formations', shape, v); show(); focus('size'); });
@@ -364,7 +365,7 @@ function bridges(w, [which = '14', stop = '9', ...extra]) {
       controls(...signature(p).map((x,i) => '<label>' + labels[i] + ' (%)<input id="linked-' + i + '" type="number" min="0" max="100" step="any" value="' + (100*x).toFixed(3) + '"></label>')) +
       '<p role="status" id="linked-answer"></p>') +
     '<p>These counts specify local comparisons in the release calculation. The archive records the starting contacts. It supplies no elapsed time for this follow-up.</p>' +
-    '<p><a href="particles-bosons.html#v4-quiet-bridges">Composite test</a> · <a href="#neutral">Neutral regions</a> · <a href="particles-bosons.html#v4-weak-survey">Full W and Z survey</a></p>' +
+    '<p><a href="particles-bosons.html#v4-quiet-bridges">Composite test</a> · <a href="#neutral">Neutral regions</a> · <a href="particles-bosons.html#v4-weak-survey">Full W and Z survey</a> · <a href="#collective">Groups of three or more repairs</a></p>' +
     sources(builders + '/WEAK.md', ['Linked repairs and charge survey', dataURL('weak.json')]);
   const match = () => {
     const observed = labels.map((_,i) => el('linked-' + i).valueAsNumber);
@@ -469,9 +470,34 @@ async function lookupView(args = []) {
     '<div id="v4-lookup"></div>' +
     more('Scope and machine-readable records', '<p>Level 202 · radius 13,952 · 96 buffer rings · seed 2026120202 · shot 0 · release 20261203-electric-seams-v1. The primary settlement is shared by v3 and v4. Only the prepared releases test the extra v4 exchange.</p><p>Manifest SHA-256 <code>' + pin + '</code></p>') +
     sources(builders, ['manifest.json', cdn + run + '/manifest.json'], ['directory.json', dataURL('directory.json')]);
-  lookup = mountLookup(el('v4-lookup'));
+  lookup = mountLookup(el('v4-lookup'), {after: groupNote});
   const reader = await lookup;
   if (args.length) reader?.pick(args.join('/'));
+}
+
+// A pair whose homes belong to a group of three or more linked repairs names that group.
+let noted = 0;
+async function groupNote(r, receipt) {
+  // The note belongs to this rendering of the pair only: a later lookup replaces the heading.
+  const mine = ++noted, head = receipt.firstElementChild, current = () => mine === noted && head?.isConnected;
+  try {
+    const {loadCollective, groupOfHome} = await import('./v4-collective.js');
+    const c = await loadCollective();
+    const found = new Map();
+    for (const owner of [r.a, r.b]) {
+      const g = await groupOfHome(c, owner.offset);
+      if (g && !found.has(g.id)) found.set(g.id, {g, offset: owner.offset});
+    }
+    if (!current()) return;
+    for (const {g, offset} of found.values()) {
+      const t = c.topologies.find((x) => x.id === g.topology), shape = c.shapes.find((x) => x.id === t.shape);
+      receipt.insertAdjacentHTML('beforeend', '<p class="note" data-group="' + g.id + '">Home ' + fmt(offset) + ' belongs to group ' + fmt(g.id) +
+        ': ' + g.repairs + ' strict repairs joined by ' + g.bridges + (g.bridges === 1 ? ' bridge' : ' bridges') + ', topology T' + t.id + ' · ' + shape.name +
+        '. <a href="#collective/group/' + g.id + '">Open the group in Collective excitations</a></p>');
+    }
+  } catch (e) {
+    if (current()) receipt.insertAdjacentHTML('beforeend', '<p class="note">Could not check the collective catalogue for this pair.</p>');
+  }
 }
 
 const legacy = {'v4-find': 'lookup', 'v4-shapes': 'formations', 'v4-sample': 'releases', 'v4-releases': 'releases', 'v4-charge': 'primary', 'v4-energy': 'rest'};
@@ -485,8 +511,8 @@ async function show() {
   const args = parts.slice(1).filter((x) => x !== '');
   const links = [...document.querySelectorAll('#instruments a')];
   const selected = links.find((a) => a.hash === '#' + key);
-  const tabs = {readings: el('show-readings'), formations: el('show-formations'), lookup: el('show-lookup')};
-  const tab = key === 'formations' || key === 'lookup' ? key : 'readings';
+  const tabs = {readings: el('show-readings'), formations: el('show-formations'), collective: el('show-collective'), lookup: el('show-lookup')};
+  const tab = ['formations', 'collective', 'lookup'].includes(key) ? key : 'readings';
   for (const a of links) a.toggleAttribute('aria-current', a === selected);
   for (const [k, a] of Object.entries(tabs)) if (k === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   const body = el('reading-body');
@@ -509,6 +535,7 @@ async function show() {
       routes: [['census'], routes],
       neutral: [['sums'], (s) => neutral(s, args)],
       bridges: [['weak'], (w) => bridges(w, args)],
+      collective: [[], async () => (await import('./v4-collective.js')).showCollective(el('reading-body'), args, {route, noMatch})],
       formations: [['census', 'directory'], (c, d) => formations(c, d, args)],
       lookup: [[], () => lookupView(args)],
       releases: [['census', 'eligible', 'lines', 'history'], releases],

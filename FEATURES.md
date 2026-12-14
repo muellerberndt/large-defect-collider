@@ -184,6 +184,20 @@ The [RER study](https://github.com/FloatingPragma/observer-patch-holography/blob
 
 The three-home reading includes `bounded_sweep` for the original launch and two coherent alternatives. Holder A asks whether the lower is present at count ten. The exercise compares changes in the whole preparation under the same calibrated contacts. It gives no absolute rest mass.
 
+### Groups of linked repairs in the v4 catalogue
+
+Open [Collective excitations](https://ldc.floatingpragma.ai/v4/catalogue.html#collective) for every group of three or more strict repairs that enrolled quiet contacts join on the Level 202 slice of run r13952. Filter the topologies by repairs, shape, rings, the slice boundary, neighbourhood charge and evidence level, or enter a group id or a home offset. A topology opens with its drawing, its patterns of loads, settled charges and service order, its groups and their readings. **Read the homes and their neighbours from the archive** checks one group against the records of run r13952: both ends of every repair and bridge, that no member has another bridge, the labels, the service order, the boundary flags and every reading except those of the footprints. **Download the preparation record** saves it as `ldc.collective-preparation.v1`. **Open in the player** opens `?replay=collective&group=ID` in the v4 player.
+
+| Address | Opens |
+| --- | --- |
+| `#collective` | The census, the topology table and the evidence levels |
+| `#collective/find/REPAIRS/SHAPE/RINGS/BOUNDARY/CHARGE/LEVEL` | The topology table under a filter |
+| `#collective/TOPOLOGY/PATTERN/N` | The Nth group of a pattern of a topology |
+| `#collective/group/ID` | The group with this id: three times its lowest home offset plus that home's strict slot |
+| `#collective/home/OFFSET` | The group of the home at this native offset |
+
+The data are [`collective.json`](docs/LSS/data/reciprocal_seam_v4/collective.json), [`collective-patterns.json`](docs/LSS/data/reciprocal_seam_v4/collective-patterns.json) and the index files in [`collective/`](docs/LSS/data/reciprocal_seam_v4/collective), each with its receipt. `node tools/verify-collective.mjs` checks them offline and `--online` reads five groups and two cameras from the archive. Regenerating them needs the projection of the cut; [the method note](science/collective/README.md) gives the commands. [`collective-runs.json`](docs/LSS/data/reciprocal_seam_v4/collective-runs.json) compares the same enumeration on the three v3 cuts of the seed with this cut. A group is connected and no more: correlation, persistence, motion, binding and identity are untested.
+
 ### Address parameters
 
 | Page | Parameters |

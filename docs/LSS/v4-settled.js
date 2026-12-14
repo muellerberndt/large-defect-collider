@@ -36,6 +36,8 @@ export const settledEntries=[
     summary:'At each native service rank of run r13952, compare the two load words, the shared electric transfer and the later quiet contacts.'},
   {id:'slice-growth',group:sliceGroup,kind:'slice-growth',category:'Causal set',title:'Grow observer 0’s causal set',
     summary:'Step through the versions of observer 0 on run r13952. Each step adds the records that reach it, joined to the records they built on.'},
+  {id:'collective',group:sliceGroup,kind:'collective',category:'Collective preparation',title:'A group of linked repairs on Level 202',
+    summary:'Follow the services of three or more strict repairs that enrolled quiet contacts join, with every observer within two gateways read from the archive of run r13952. The catalogue lists all 139,530 groups.'},
 ];
 for(const e of settledEntries)Object.assign(e,{settled:true,board:e.level?'L'+e.level:'L202'});
 
@@ -161,6 +163,7 @@ export async function buildSettled(entry,{query,signal}){
       context:{...context,text:shared+' Observer 0 hears '+fmt(sphere.journal.origins)+' of the '+fmt(sphere.owners)+' observers. The others lie in '+fmt(record.components-1)+' smaller components that no enrolled gateway joins to it. The screen holds the '+fmt(camera.cells.length)+' observers within 24 gateways of observer 0. The deepest origin, '+fmt(record.deepest[0])+', reports at version '+fmt(last)+'. The Level 10 and Level 13 runs of the same campaign seal at versions 6,144 and 49,152.'},
       meta:fmt(sphere.journal.origins)+' origins · seal at version '+fmt(record.seal)};
   }
+  if(entry.kind==='collective')return (await import('./v4-collective-replay.js')).collectiveReplay(query,{signal});
   const wide=await loadSlice();
   if(signal?.aborted)return null;
   const sources='Run <a href="'+archive+'level202-r13952/manifest.json">level202-r13952</a> (manifest SHA-256 '+short(wide.sources.manifest_sha256)+') · central journal SHA-256 '+short(wide.sources.journal_sha256)+' · <a href="'+research+'README.md">What seven receivers can agree on</a>';

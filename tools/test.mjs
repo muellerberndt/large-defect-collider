@@ -70,6 +70,7 @@ node('v4 player and marked controls','docs/LSS/v4-player-test.mjs');
 node('v4 settled spheres, the Level 202 camera and releases on complete spheres','tools/verify-v4-player-data.mjs');
 node('v4 causal set reader: transactions, seals, the archived journals and the v3 order on versions','tools/verify-v4-causal-set.mjs');
 node('v4 particle sources, controlled responses and sensitivity to omitted designs','docs/LSS/v4-particles-test.mjs');
+node('v4 groups of linked repairs: census, baseline, index, patterns and evidence','tools/verify-collective.mjs');
 for(const [label,script] of [
   ['archive reader and its corruption controls','verify-electric-archive'],
   ['shipped cameras, altered packets and the decoder with each refusal removed','verify-player-cameras'],
@@ -176,6 +177,7 @@ if(v.online||v.all){
   node('online: observer 0, the OW-01 vacancy receivers and five detector pairs from their archive rows','tools/verify-observer-records.mjs','--online');
   node('online: both ends of the five detector pairs from their archive rows','tools/verify-observer-census.mjs','--online');
   node('online: both ends of one Reciprocal Seam v4 pair from the archive','tools/v4.mjs','pair','1358954518','--slot','1');
+  node('online: five v4 groups of linked repairs, two forged groups and two cameras from the archive','tools/verify-collective.mjs','--online');
 }
 if(v.browser||v.all)run('browser: every page, every replay and the earlier links',python,['tools/verify-pages.py']);
 
