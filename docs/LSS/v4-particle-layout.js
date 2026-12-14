@@ -27,8 +27,11 @@ const band = (links) => '<p class="experiment-links">' + links.join(' · ') + '<
 const note = (txt) => '<p>' + txt + '</p>';
 // A collapsed experiment entry as on the v3 family pages: the question, the short answer,
 // then the preparation, the numbers and the links.
-const detail = (id, title, answer, body) =>
+// tests names the questions of the manual the entry answers (1 substrate, 2a field
+// measurements, 2b consensus spacetime) and who reads the result.
+const detail = (id, title, answer, body, tests = '') =>
   '<details class="experiment" id="v4-' + id + '"><summary><strong>' + title + '</strong></summary>' +
+  (tests ? '<p class="scope">' + tests + '</p>' : '') +
   '<p><strong>' + answer + '</strong></p>' + body + '</details>';
 // Filled by v4-particles.js from the verified source records.
 const example = (kind) => '<div class="v4-example" data-example="' + kind + '"><p class="candidate-status">Verifying the source records…</p></div>';
@@ -39,7 +42,100 @@ const familyPage = (family) => 'particles-' + family.toLowerCase() + '.html';
 // Of the 39 pinned source records (long_13952.json), 20 booked readings deliver −e to B.
 const charged = 20;
 const raw = (name) => '../LSS/data/reciprocal_seam_v4/' + name + '.json';
+// The family experiments of 14 December: method, audit corrections and every reading.
+const familyLinks = (name, ...extra) => band([...extra,
+  link(methods.replace('MARKERS.md', 'families/' + name + '/NOTE.md'), 'Method, controls and audit corrections ↗'),
+  link(methods.replace('MARKERS.md', 'families/' + name + '/' + name + '.json'), 'All readings (JSON) ↗')]);
 const methods = 'https://github.com/muellerberndt/large-defect-collider/blob/main/science/reciprocal_seam_v4/MARKERS.md';
+// The census of 14 December (families/sm_sort): which Standard Model groups each catalogued class
+// can still join. The table is built from the census JSON when the pages are written, so it shows
+// the census values themselves. A weight a | b gives the sharp and the connected weak account.
+const sortCensus = JSON.parse(await readFile(new URL('../../science/reciprocal_seam_v4/families/sm_sort/sm_sort.json', import.meta.url), 'utf8'));
+const sortGroups = {
+  Leptons: [['charged leptons', 'Charged leptons'], ['charged antileptons', 'Charged antileptons'], ['neutrinos', 'Neutrinos']],
+  Quarks: [['up', 'Up'], ['anti-up', 'Anti-up'], ['down', 'Down'], ['anti-down', 'Anti-down']],
+  Bosons: [['photon', 'Photon'], ['gluon', 'Gluon'], ['W+', 'W⁺'], ['W-', 'W⁻'], ['Z', 'Z'], ['Higgs', 'Higgs']],
+};
+const sortSymbol = {e_L: 'e<sub>L</sub>', e_R: 'e<sub>R</sub>', u_L: 'u<sub>L</sub>', u_R: 'u<sub>R</sub>', d_L: 'd<sub>L</sub>',
+  d_R: 'd<sub>R</sub>', 'e^c': 'e<sup>c</sup>', 'u^c': 'u<sup>c</sup>', 'd^c': 'd<sup>c</sup>', ebar: 'ē', ubar: 'ū', dbar: 'd̄',
+  nu: 'ν', nubar: 'ν̄', H: 'H', 'H+': 'H⁺', 'H-': 'H⁻', Hconj: 'H̃', W3: 'W³', B: 'B', '(8,0,0)': 'octet'};
+const sortUnit = {'5 regional groups': ' subset readings', '6a neighbourhoods of one repair': ' regions',
+  '6b neighbourhoods of two linked repairs': ' regions', '6c group neighbourhoods': ' regions', '8 booked pairs': ' pairs',
+  '9 sharp triples': ' triples'};
+// The routes of a booking as the catalogue names them, from the issuer's formed flag and the receiver's load.
+const sortRoute = {formed_to_partner: 'repair home to its partner', formed_to_third: 'repair home to a third home',
+  held_to_held: 'held single to held single', held_to_nonsingle: 'held single to a vacancy or double'};
+// A short name for a class: neighbourhoods by their repairs and neighbours, regional groups by their homes.
+function sortLabel(c) {
+  if (c.family === '1 stocks') return c.name + ' stocks';
+  if (c.family === '2 strict repairs') return 'strict repairs';
+  if (c.family === '7 field lead') return 'face-field lead';
+  if (c.family === '8 booked pairs') return 'booked ' + (c.pairs ?? c.name) + ', ' + (sortRoute[c.route] ?? c.route);
+  if (c.family === '9 sharp triples') return 'sharp triples ' + c.name.replace('H-A-B, ', 'H–A–B with ');
+  let m = c.name.match(/^(\d+) repairs \+ neighbours, Q=-?\d+: (\d+) colour, (\d+) upper/);
+  if (m) return m[1] + ' linked repairs with ' + m[2] + ' colour' + (+m[3] ? ' and ' + m[3] + ' upper' : '') + ' neighbours';
+  m = c.name.match(/^(\d+) repair\(s\), Q=-?\d+: (\d+) colour singles held/);
+  if (m) return (m[1] === '1' ? 'one repair' : m[1] + ' linked repairs') + ' with ' + m[2] + ' colour neighbours';
+  return c.name.replace(/^([A-D,]+): /, '$1: ');
+}
+function sortLines(target) {
+  // One line per class label and set of matched multiplets; classes that differ only in their number
+  // of vacant neighbours share a label and add their counts. The route of a booking is part of its
+  // label, so bookings on different routes keep separate lines. A cell that the catalogue tables
+  // leave mixed is listed as possible, with the count of the whole cell.
+  const lines = new Map();
+  const count = (x) => (x.range ? fmt(x.range[0]) + '–' + fmt(x.range[1]) : fmt(x.count)) + (sortUnit[x.family] ?? '');
+  for (const c of sortCensus.classes) {
+    const possible = !c.survivors.includes(target) && (c.possible_survivors ?? []).includes(target);
+    if (!c.survivors.includes(target) && !possible) continue;
+    const matched = possible ? 'possible: the cell mixes ' + c.contents_possible.length + ' contents' :
+      (sortCensus.contents[c.content_id].C2.matched?.[target] ?? []).map((m) => sortSymbol[m.multiplet.split(' ')[0]] +
+        (m.w_sharp === null ? '' : ' ' + (m.w_sharp === m.w_connected ? m.w_sharp : m.w_sharp + ' | ' + m.w_connected))).join(', ');
+    const key = sortLabel(c) + '\u0000' + matched;
+    const line = lines.get(key) ?? {label: sortLabel(c), family: c.family, matched, count: 0};
+    line.count += c.count ?? 0;
+    if (c.count_range) line.range = line.range ? line.range.map((v, i) => v + c.count_range[i]) : [...c.count_range];
+    lines.set(key, line);
+  }
+  const sources = sortCensus.per_target[target].field_sources;
+  return [...lines.values()].map((x) => '<span>' + x.label + ' · ' +
+    (x.family === '7 field lead' ? fmt(sources) + ' source repairs' : count(x)) + ' · ' + x.matched + '</span>').join('');
+}
+// W± match no catalogued class; the smallest content with their numbers is named instead.
+const sortMissing = {'W+': 'an archived aperture of five named homes with three colour singles and two uppers, which no catalogued aperture holds · 1 · several observers, the five homes',
+  'W-': 'an archived aperture of five named homes with three colour singles and two lowers, which no catalogued aperture holds · 1 · several observers, the five homes'};
+function sortNext(target) {
+  const seen = new Map();
+  for (const c of sortCensus.classes.filter((x) => x.survivors.includes(target)))
+    for (const n of sortCensus.contents[c.content_id].next) seen.set(n.reading, n);
+  return [...seen.values()].map((n) => '<span>' + n.reading.replace(/ \((colour_symmetry|weak_currents|photon_field)[^)]*\)/, '') +
+    ' · ' + n.level + ' · ' + n.scope + '</span>').join('');
+}
+function sortTies(target) {
+  // Other groups that stay on the same classes, named by class when they share only one or two.
+  const own = sortCensus.classes.filter((x) => x.survivors.includes(target)), names = Object.values(sortGroups).flat();
+  const labels = new Set(own.map(sortLabel)), shared = new Map();
+  for (const c of own) for (const t of c.survivors) if (t !== target) shared.set(t, (shared.get(t) ?? new Set()).add(sortLabel(c)));
+  return [...shared].map(([t, on]) => '<span>' + names.find(([id]) => id === t)[1] + ' on ' +
+      (on.size === labels.size ? 'every class' : on.size <= 2 ? [...on].join(' and ') : on.size + ' of ' + labels.size + ' classes') + '</span>').join('') +
+    (sortCensus.targets[target].statistics === 'fermion' && own.length ? '<span>exchange flag: the declared exchange of identical labels is symmetric</span>' : '');
+}
+const sortTable = (family) => '<div class="sort-scroll"><table class="v4-sort" aria-label="' + family +
+  ': catalogued classes by Standard Model group"><thead><tr><th>Group</th><th>Compatible classes · count · multiplet and weight</th>' +
+  '<th>Still open</th><th>Next separating reading · question · who reads</th></tr></thead><tbody>' +
+  sortGroups[family].map(([id, name]) => '<tr><th scope="row">' + name + '</th><td>' +
+    (sortLines(id) || '<span>none</span>') + '</td><td>' + (sortTies(id) || '<span>—</span>') + '</td><td>' +
+    (sortNext(id) || '<span>' + sortMissing[id] + '</span>') + '</td></tr>').join('') +
+  '</tbody></table></div>';
+// One census entry per family page: the table, then how the stages, weights and flags are read.
+const sortEntry = (family, answer) => detail('census-' + family.toLowerCase(),
+  family + ' · Which catalogued classes can each group still match?', answer,
+  sortTable(family) +
+  note('Each class is one aperture on the archived records, from the stock of one home to booked pairs, sharp triples and the neighbourhood of a group of repairs. Its charge and label content are read through the declared five-level code. A group stays when its charge matches, its colour channel has weight above zero under the declared preparation, and the weak sign and hypercharge of the declared code fit one of its multiplets. On the face-field lead a gapped boson also leaves, because both declared readers read the field gapless. Every stage acts on every class, so the order does not change what stays.') +
+  note('The colour weight assumes each colour single is maximally mixed and independent of the others. Where two weights are given, the first reads every weak label as its charge record, the weight a matter-only reader assigns, and the second reads each strict pair with its link as the declared singlet. Where its cells can tell the two apart, the archive follows the producer’s declared singlet table, so neither weight is an outcome of the process. Regional counts are subset readings of overlapping paths. Where the catalogue tables leave a booked cell mixed, the table lists its groups as possible.') +
+  note('The exchange flag removes no match. The declared exchange of identical labels is symmetric, but spin and statistics belong to the observers’ effective field description, and a substrate exchange sign does not fix them. Every count is our tally of each home’s own records and of the records two homes share; no observer made it.') +
+  familyLinks('sm_sort'),
+  'Tests 1 · single-home records and records two homes share, sorted through the declared code · no class is named at 2a');
 const pairLink = (edge, text) => link('catalogue.html?offset=' + edge.offsets[0] + '&amp;slot=' + edge.slots[0] + '#lookup', text);
 const recordLinks = (section, name = 'markers') =>
   band([link(raw(name), 'Readings and controls (JSON)'), link(methods + '#' + section, 'Method and independent check ↗')]);
@@ -91,6 +187,7 @@ function experiments() {
   ]);
   return {
     Leptons: [
+      sortEntry('Leptons', 'Lower stocks match e<sub>L</sub>, doubles, strict repairs and booked upper–lower pairs match e<sub>R</sub>, and upper stocks match ν in the lepton doublet. Lowers and uppers also carry the quantum numbers of a Higgs component, so the next separating reading is an exchange and rotation comparison of identical copies by observers (2a).'),
       detail('positive-region', 'Does any region hold a positive unit after repair?',
         'Yes. Three adjacent positive thirds give the same sum as one positive lepton.',
         note('Starting from a repaired pair H–A, follow quiet links to three homes B, C and D that each kept one occupant. On ' +
@@ -196,8 +293,16 @@ function experiments() {
           'On fresh coherent copies, B compares the negative charge probability with and without a mark of which partner formed where. In the ten examples where A began with a double, inserting a whole A–B exchange before release reverses this contrast at count three. A sign cannot identify a species independently of that operation.',
         ) + band([source('openwave/slice202/intrinsic.md', 'Sources and controls ↗')]),
       ),
+      detail('weak-representation', 'Leptons and anti-down · Which representation does a delivered single read?',
+        'The one the declared code assigns. A delivered −e or neutral single reads as the weak doublet of the declared code, and a prepared sharp +e/3 colour as its colour triplet; the archive records no colour. Which frame of the cell, if either, observers would rotate as space is open, so no spin follows.',
+        note('Each archived booking is a record that A and B share: 20 weak lowers and 19 weak uppers from the 39 strict triples, and 1,239 +e/3 deliveries. For an upper, B’s own record matches no delivery; the arrival rests on A’s branch and the occupancy probe. Every recomputed chart equals the archived one. On a fresh copy B reads its twelve port currents. A weak single gives a dipole of ½ along its charge axis and a sharp colour a quadrupole; a colour mixture reads a flat 1/3 at every port, like a colourless stock. A weak analyzer has two outcomes per axis, a colour analyzer three.') +
+        note('The twelve vertex turns generate the binary icosahedral group. Against a supplied coherent charge reference, the closed word whose matrix is its centre element reads −1 on the weak pair and +1 on colours; recording the charge after each turn removes most of the contrast. The word is chosen because its matrix is that centre, so the −1 restates the declared code; with the code’s charges it matches the sign of the weak isospin centre. A full turn of the port frame reads +1. If the slow frame is space, colour has lowest j = 1 and the weak pair lowest j = 7/2. If the fast frame is space, the weak pair has lowest j = ½ and colour lowest j = 3. Each premise is open.') +
+        note('On two identical weak lowers the registered exchange differs from a hopping rival by up to 0.722 in B’s vacancy reading, and on two identical uppers the two tie exactly. That rival equals hard-core bosons without a contact term, so this reader separates a contact energy, not bosons from fermions. Every reading follows from the declared code on a label that the archived charge already fixes, so no point follows. A particle reading needs a link to what observers measure.') +
+        familyLinks('current_response', link('#v4-charged', 'The charged lepton source')),
+        'Tests 1 · bookings from the archive, recorded by A and B together; B alone reads prepared copies with supplied meters, ancilla and charge reference; the group and its characters are declared code'),
     ],
     Quarks: [
+      sortEntry('Quarks', 'Colour singles match the anti-down d<sup>c</sup> with weight 1. Up matches 13,381,195 colour-to-colour bookings and regional groups of two colour singles, alone or with an upper, always with colour weight 1/3, and anti-up also matches booked pairs with weight 1. Down matches only regional groups and one neighbourhood class.'),
       detail('regional-charges', 'Which fractional charges occur without preparing the group?',
         'The same path gives three quark-compatible sums. Each earns source credit only.',
         note('In the first and last 65,536 rows of the Level 202 cut, start at a repaired pair H–A. Follow two quiet contacts to B and C. Select the paths before reading charge. In ' +
@@ -209,6 +314,20 @@ function experiments() {
         regionLinks('lower') +
         band([pairLink(regions[0].first.upper.contacts[1], 'Neutral A control'), pairLink(regions[0].first.pair_blank.contacts[2], 'Failed pair control'),
           link('#v4-quiet-energy', 'Compare the energy readings'), link('particles-leptons.html#v4-positive-region', 'Extend to a positive unit')])),
+      detail('group-release', 'Up, down, anti-up and positive groups · Does a released group arrive at a receiver as one charge?',
+        'No, on this reader. In counts 2 to 8 members block each other, so a closed cut is predicted to see the whole charge less often than independent members would give. On supplied rings the exchange alone keeps about 0.38 of an adjacent identical pair launched at rest bound, and 0.19 of a distinct pair.',
+        note('Take the first eligible archived group of each lead from the regional paths: up (two +e/3), down (−e with two +e/3), anti-up (−e with +e/3) and positive (three +e/3). Release a fresh copy under the registered v4 exchange with the exterior held fixed. Homes on a closed cut around initially vacant homes read the charge that crossed it. Averaged over counts 2 to 8, the whole charge arrives with probability .0918 against .1834 for independent members (up), .0003 against .0117 (down), .0840 against .1624 (anti-up) and .0003 against .0210 (positive).') +
+        note('With the electric price switched off the deficit stays (−.0960, −.0142, −.0960, −.0211). It comes from exclusion: one contact per count lets one member block the other. A supplied rigid carrier passes the same reader on every lead, by +.121 to +.273. A supplied attraction still gives a deficit, so this reader cannot detect a slow bound group. Later counts can turn positive: two up placements reach +.077 and +.133 from count 10, and 12 of 68 groups in an extended sample exceed +.05, up to +.237 for anti-up; with the electric price omitted these late values lie between +.080 and +.207.') +
+        note('With the exchange term alone on supplied rings of 40 to 80 homes, an adjacent pair launched at rest keeps about 0.38 of its weight on bound levels for identical labels and 0.19 for distinct labels; on a 120-home ring it stays within three homes with probability .37 and .21. The share depends little on the margin. The electric string from each charge back to its launch home is a construction of the supplied fixed exterior, not an outcome of the reading. No receiver or controlled point: on this reader and for these preparations a whole carrier moving at about a single member’s pace is excluded, while independent members that exclude each other, a bound part with a free remainder and every colour assignment tie.') +
+        familyLinks('group_release', link('#v4-regional-charges', 'The archived regional sums')),
+        'Tests 1 and 2a · several observers on a closed cut, predicted on prepared copies'),
+      detail('colour-channels', 'Quarks · Do the groups carry the colour their names require?',
+        'Only with the weights of the declared preparation, in which each single is maximally mixed and independent: 1/3 of a pair and 1/27 of three sit in the required channel, and the release keeps every channel weight. The archive records no colour, so a bound composite in the archived run is neither shown nor excluded.',
+        note('The archive reads +e/3 for all three colour labels, so colour is unread. On the declared preparation each single is maximally mixed in colour and independent of the others. An up-type pair then puts 1/3 of its weight into the antisymmetric channel that the name requires, and three singles put 1/27 into the colour singlet. Over 20 trees at zero field, 7 supplied field settings and counts 0 to 12 of the registered release, no channel weight changes by more than 3.1·10⁻¹⁵. A supplied colour turn moves a bound weight by up to .060.') +
+        note('A one-step comparison of two routes, the released copy against a supplied untreated copy, reads 2/3 − i/3 at count 1 on the declared state of the archived pair, −i on a bound pair and 1 on a symmetric pair. At zero supplied link field and from count 7, a reader of the weak stock separates the bound account from the independent one by up to .292; the contrast depends on the supplied fields and vanishes for the down trio at fields (−2, −2). This neither shows nor excludes a bound composite in the archived run.') +
+        note('Anti-down: on a supplied alphabet of twelve colours the booked +e/3 delivery transmits the declared three-level code with fidelity F = (1 + 2p)/3, where p is the charge arrival. F is 1 on the booked exchange and .99998 two counts after release; at counts 0, 4, 8 and 12 the law’s own release returns the stock to A and F reads 1/3. Closed-form comparators give 1/3 for an omitted link and 1/2 for dephasing. Routing the whole stock gives the same channel, and p already earns the receiver point, so no point follows.') +
+        familyLinks('colour_symmetry', link('#v4-group-release', 'The release of the same groups'), link('particles-leptons.html#v4-weak-representation', 'The anti-down colour reading')),
+        'Tests 1 · declared code and prepared copies with supplied readers; the two-route, swap and transmission comparisons join several homes, and the weak-stock reader is one home'),
       detail('quiet-energy', 'Can the catalogue energy decide which quark this is?',
         'The two positive neighbours still allow two different energy readings.',
         note('Isolate B and C on a fresh copy. Equal colour labels give zero excess above the minimum. Distinct labels in a sharp preparation give π/4 radians above the minimum. Both cases have the same measured charges. The catalogue keeps both answers.') +
@@ -319,6 +438,7 @@ function experiments() {
       ),
     ],
     Bosons: [
+      sortEntry('Bosons', 'No catalogued class carries the quantum numbers of W⁺ or W⁻: the smallest such content has five members, three colour singles and two weak labels of one kind, and no catalogued aperture holds one. Photon, Z and gluon tie on neighbourhoods of one or two repairs. The gapless face field keeps the photon and not the Z, without separating a classical wave or a one-polarization field, and the Higgs ties with a lepton or antilepton on every class that keeps it.'),
       detail('weak-survey', 'W⁺ and W⁻ · Do the remaining contacts show either charge change?',
         'Both signs occur beyond the 39 selected sources. Every such change in this test followed a pulse.',
         note('A and H start with one lower (−e) and one upper (0) reading between them. On a fresh copy, A books a comparison with a different receiver B. Check the corrected readings against B’s copy and H’s own record. Both lower means one unit less than the starting sum. Both upper means one unit more.') +
@@ -348,35 +468,67 @@ function experiments() {
         'Yes. Two repairs linked by a quiet contact can affect each other. The four occupants can also separate.',
         note('The catalogue groups strict repairs through shared faces. Across 453,432 quiet links each repair stands alone in that catalogue. In 48,145 cases the two inner observers record equal and opposite changes. The four settled charges still add to −2e. A balanced change alone gives no neutral particle.') +
         note('On fresh four-home copies, compare the two outer observers after nine matched comparisons. In pattern 14 both report the lower label together with probability 3.28%. Independent answers would give 24.98%. Keeping the middle exchange off removes the difference in all 56 patterns.') +
-        note('Of these links, 4,641 have a vacant neighbour at each end. On six-home copies of pattern 25, comparison 11 puts all four occupants one site to the left or right with probability 25.36%. Recording each intermediate placement gives 11.78%. With the middle exchange parked a shift is impossible. Even with it active a gap appears in 59.53% of the final readings.') +
+        note('Of these links, 4,641 have a vacant neighbour at each end. On six-home copies of pattern 25, comparison 11 puts all four occupants one site to the left or right with probability 25.36%. Recording each intermediate placement gives 11.78%. With the middle exchange parked a shift has probability zero. Even with it active a gap appears in 59.53% of the final readings.') +
         note('These are selected predictions on small preparations. The same final occupancy can follow separate exchanges. Testing a bound carrier would require persistence and transport under wider release. A Z assignment would also require a neutral-current response distinguishable from ordinary exchange, with a repeatable resonance and angular signature.') +
         weakLinks(link('catalogue.html#bridges/14', 'Compare the outer readings'), link('catalogue.html#bridges/25/11', 'Open both exits'),
           link('#v4-weak-survey', 'Full charged survey'))),
       detail('photon-modes', 'Photon · Can the same pulse keep one receiver silent?',
-        'Yes. On the ten selected faces, one receiver stays silent at every step while a separate trial gives a delayed signal.',
-        note('Take the first signal, cancellation and zero control in each of the two windows. Hold the exterior fixed. On a fresh copy of the signal case, the receiver pair first reads zero, then opposite changes of e/81 and then 11e/243 in magnitude. Reversing the source reverses the signs.') +
-        note('In both cancellation cases the source also changes, but the paths cancel at that receiver. Ten exact comparisons of the face geometry prove this for any number of steps on that patch. Adding more faces changes the test.') +
-        note('One signed circulation per face reproduces all twelve tested steps. The three frequencies visible in the signal trace describe this finite patch. The receiver still needs a test for two transverse polarizations and single quanta.') +
+        'For two counts in window 0 and three in window 1. A separate trial gives a delayed signal while the cancellation receiver stays silent. On the ten selected faces that silence lasts, but on the full declared chart the receiver responds at count 3 (window 0) or 4 (window 1).',
+        note('Take the first signal, cancellation and zero control in each of the two windows. Hold the exterior fixed. On a fresh copy of the signal case, the receiver pair first reads zero, then opposite changes of e/81 and then 11e/243 in magnitude on the ten faces, or 32e/729 (window 0) and 7e/162 (window 1) on the full declared chart. Reversing the source reverses the signs.') +
+        note('In both cancellation cases the source also changes, but the paths cancel at that receiver. On the ten faces, ten exact comparisons of the face geometry prove the cancellation for any number of counts. The measured source seam lies on the edge of that patch, so the face across it is held at zero. On the full declared chart the window 0 receiver reads −e/1458 at count 3, which restoring that face alone reproduces, and the window 1 receiver reads −e/26244 at count 4, which comes from other faces two rings out. Counts 1 and 2 are the same on both charts.') +
+        note('On the ten faces one signed circulation per face reproduces all twelve tested counts, and the three frequencies visible in the signal trace describe that patch. The receiver still needs a test for two transverse polarizations and single quanta.') +
         bosonLinks(pairLink(delayed.signal.receiver, 'Signal receiver'), pairLink(delayed.cancel.receiver, 'Silent receiver'), link('#v4-delayed-field', 'Full second-step sample'))),
+      detail('quantum-light', 'Photon · Can a receiver tell a quantum field from a classical one?',
+        'Yes, in a prepared two-route test on the ten published faces. The archived sharp write alone passes the classical test.',
+        note('On the ten published faces of each window, supply two coherent routes for the same source exchange: the direct swap of the source pair, and the five other links of its hexagon in the order 0,1,2,3,4,3,2,1,0. Both routes leave the same matter. Their net writes differ by one circulation. A detector at the source heralds the difference with probability .060071 and .070043. Given that herald, the receiver pair reads W = −.00068723 and −.00220415, at free count 2, chosen after inspecting the stops. Every mixture of classical displaced fields gives W ≥ 0. The other output reads +.00000281 and +.00001250.') +
+        note('The routes, the calibrated vacuum, the herald and the phase correction are supplied. The source is prepared separately from the archived write, so the photon keeps 2/5. The sharp write alone excites a mean of .0245 quanta, and its delayed mean also follows from a classical field step. A quantized field with one polarization passes every comparison here. Two transverse polarizations remain open. The receivers are read up to twenty counts deep on the ten faces, which hold the face across the source seam at zero and differ from the full declared chart from count 3 on. The same test on the full chart is open.') +
+        band([link('https://github.com/FloatingPragma/observer-patch-holography/blob/1ccf2706e98dff287aeae236ef2bd1bbfc7eb797/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/bosons/light.md', 'Routes, receivers and bounds ↗'), link('https://github.com/FloatingPragma/observer-patch-holography/blob/1ccf2706e98dff287aeae236ef2bd1bbfc7eb797/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/bosons/light.json', 'Probabilities (JSON) ↗'), link('#v4-photon-modes', 'The original delayed signal')]),
+        'Tests 2a · several observers: a herald at the source and a receiver pair, on prepared copies · no 3+1D calibration'),
+      detail('photon-channels', 'Photon · How many transverse channels does the face field carry, and how fast are they?',
+        'One per wavevector, with no gap out to a patch radius of 117 faces. On the archived chart long waves travel 0.513 to 0.522 faces per matched count. A fully linked chart gives the declared 0.408.',
+        note('On the ideal lattice each of 2,304 wavevectors carries one oscillating pair and two static modes, with long-wave speed 0.408248. On three archived patches of 1,713, 1,854 and 46,439 faces there is one oscillator per face, and the divergence reading never changes. The archived chart merges faces across the 12.3% of abstaining contacts, and a merged face acts as a rigid link, so long waves run faster. The eigenvalues and an effective-medium estimate give 0.513 to 0.522 faces per matched count, and quench readers 0.499 to 0.547. Whether the speed depends on direction depends on which reader is used.') +
+        note('At 114 listeners around two sources the first nonzero reading comes at count ring + 1 or later, and exactly at ring + 1 on 104 of them. The predeclared main-pulse slope fails on one source. One substrate channel per wavevector excludes nothing about two photon polarizations, which need a 3+1D comparison that no reading here establishes. No point: the channel count is fixed by the declared step, and the listeners record the same field-step intervention as the delayed-signal design.') +
+        familyLinks('photon_field', link('#v4-photon-modes', 'The ten-face patch and its limits'), link('#v4-delayed-field', 'The delayed-signal design')),
+        'Tests 1 · channel count, gap and speed of the declared face step, read by no observer · and 2a · each listener reads its own seams on prepared copies; no 3+1D comparison is established'),
       detail('colour-transfer', 'Gluon · Can colour travel while charge stays still?',
         'All eight colour directions reach a second home in a prepared test. Matter exchange alone gives every answer.',
         note('Start with B and C from each window’s first negative A and two positive neighbours. Both B and C hold +e/3. Supply nine colour preparations at B on fresh copies, and let C compare each with nine local colour settings. The archive supplies the charges and contacts. The colour settings are added.') +
         note('C distinguishes zero directions before release and eight after either one or two matched counts. Both homes remain occupied. Their electric link records no change. After two counts C receives the full colour label by exchange of the occupants.') +
         note('To distinguish a gluon, hold the matter transfer fixed and look for a colour response at a further receiver that the same exchanges cannot explain.') +
         bosonLinks(pairLink(regions[0].first.lower.contacts[2], 'Inspect B–C'), link('particles-quarks.html#v4-regional-charges', 'Source selection'), link('#v4-ports','How the probes work'))),
+      detail('colour-relay', 'Gluon · Can two contacts carry an unknown colour?',
+        'Yes. After four or five counts B matches D’s colour with probability 7/8. Matter exchange alone predicts every reading.',
+        note('Take D, C and B from the first all-positive extension in each window. Each holds +e/3. D starts with one of twelve colours drawn from four mutually unbiased bases. C and B start with random sharp colours. B tests the matching colour after the visits C–D, then B–C. The match rate rises from 1/3 to 7/8 at counts four and five, chosen after inspecting all thirteen stops. A relay with at most two coherent dimensions in total per classical branch and no shared entanglement stays at or below 3/4; the dimension of a single contact stays open. Measuring and resending stays at or below 1/2. Omitting either link leaves 1/3.') +
+        note('A joint reading of B and C before the next visit, chosen after the fidelity test, separates coherent exchange from random routing of whole stocks. At count 3 the two ordered comparisons read .159224 and .062999, while every random permutation gives 1/9 for each. The colour bases, references and detectors are supplied. The occupied matter accounts for the source and the transfer, so the gluon stays at 0/5. A further mediator that gives the same readings is not excluded.') +
+        band([link('https://github.com/FloatingPragma/observer-patch-holography/blob/1ccf2706e98dff287aeae236ef2bd1bbfc7eb797/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/bosons/colour.md', 'Bases, bounds and the joint reading ↗'), link('https://github.com/FloatingPragma/observer-patch-holography/blob/1ccf2706e98dff287aeae236ef2bd1bbfc7eb797/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/bosons/colour.json', 'Probabilities (JSON) ↗'), link('#v4-colour-transfer', 'The earlier eight-direction test')]),
+        'Tests 1 and 2a · B alone, then B and C together, on prepared copies with supplied colour bases and detectors; no archived record holds colour'),
       detail('marked-bond', 'Higgs · Does the earlier line return at the v4 addresses?',
         'Yes, in the added bond experiment. A uniform drive leaves the partner silent.',
         note('At each of the 39 repaired pairs, keep the recorded ports and add the same two-cell exchange instrument used to investigate the v3 lead. Pulse one of the five bonds at the source opening. At every address, three bonds give a partner line at ' +
           data.bosons.auxiliary_exchange_gap.toFixed(6) + ' in the instrument’s exchange units. The other two, the idle control and the uniform pulse stay dark.') +
         note('Reducing the coupling to a quarter changes the time trace but leaves that line unchanged. Disconnecting the pair removes it. The local exchange geometry predicts the line. The archive itself records the repair, with no such pulse.') +
-        note('The free v4 comparison uses a different clock. Neither experiment establishes a neutral spin-zero resonance or a change in another particle’s mass gap.') +
+        note('The free v4 comparison uses a different clock. Neither experiment establishes a neutral spin-zero resonance or a change in another particle’s gap.') +
         bosonLinks(birthLink, link('../particles-bosons.html#marked-bond', 'Earlier v3 experiment'), link('#v4-weak-pair', 'Free v4 comparison'))),
+      detail('scalar-line', 'Higgs · Can a detector blind to direction see the marked-bond line?',
+        'Not as an amplitude. The line reverses sign at the opposite port, so a linear reading that weights all twelve ports equally gives zero. Adding the twelve line powers keeps a positive signal but loses the beat at the gap.',
+        note('At each of the 39 repaired pairs, mark each of the five bonds at the source opening in turn and read the partner cell against a coherent reference. All 117 bright marks of the 195 give the line .618034 apparatus units above the starting frequency at the facing port, and with the opposite sign at the opposite port. Any linear reading unchanged by the proper rotations of the cell weights the ports equally and cancels the line. Adding the twelve line powers gives a positive signal, but that detector loses the beat at the gap.') +
+        note('The marked bond, its exchange and the reference are supplied, and the exchange geometry of the cell predicts every reading. The native pair gap of 1.573005259 radians per matched count belongs to a different comparison, and no calibration relates the two clocks. A directional response of the apparatus explains the line, so the Higgs stays at 0/5.') +
+        band([link('https://github.com/FloatingPragma/observer-patch-holography/blob/1ccf2706e98dff287aeae236ef2bd1bbfc7eb797/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/bosons/scalar.md', 'Ports, projectors and checks ↗'), link('https://github.com/FloatingPragma/observer-patch-holography/blob/1ccf2706e98dff287aeae236ef2bd1bbfc7eb797/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/bosons/scalar.json', 'Addressed results (JSON) ↗'), link('#v4-marked-bond', 'The marked-bond line')]),
+        'Tests 2a · one partner cell per copy, against a supplied reference'),
       detail('weak-pair', 'W⁺, W⁻ and Z · Do the two signs need another carrier?',
         'The same exchange of a negative and a neutral occupant explains both signs and the neutral label reading.',
         note('On fresh copies of the 39 repairs, isolate A and H with their recorded electric write. After two matched counts the predicted chance of exchanging the labels is ' +
           (100 * pair.native.flip[1]).toFixed(2) + '% on every pair. A gains a unit on exchange for 20 preparations and loses one for 19. H gives the opposite answer.') +
         note('The charge and the upper or lower reading at A always agree about the swap. Two identical neutral inputs give no change. The oscillation of this pair therefore leaves the W and Z assignments open. A separate charged or neutral current with a common spin-one resonance would distinguish them.') +
         bosonLinks(birthLink, link('#v4-current', 'Compare the booked trial'), link('#v4-ports', 'Weak probe calibration'))),
+      detail('weak-currents', 'W⁺, W⁻ and Z · Do the weak exchanges carry a mediator?',
+        'Not on these readers. The weak swap is a contact that acts only on the isospin singlet, and its line has one peak at zero detuning.',
+        note('On two weak singles the registered swap equals (I + σ⃗·σ⃗)/2; under a supplied dictionary that reads the labels as a weak doublet, it is a contact between two weak currents. Its exchange generator g(I − S) has eigenvalue 0 on the three triplet states and 2g = π/2 on the singlet, so only the singlet channel exchanges. A charged swap that moves −e from A to B reads from B as +e moving to A. Both readings belong to one record, so W⁺ and W⁻ stay tied.') +
+        note('Isolate each of the 39 archived strict pairs on a fresh copy and scan a supplied detuning d. Every pair gives one line centred at d = 0, with half-width 1.048 g over counts 1 to 12 and g on the long-count line. A supplied mediator level at 2.0 shows a side line at d = −2.139, so the reader would see a third level. The isolated pair has only two words, so a line at finite detuning cannot appear. That exclusion is declared.') +
+        note('A supplied analyzer that reads the pair with its link reads the singlet (−1, −1, −1), fixed by the declared phase of the strict write; a write with the other phase reads the triplet. Among 3,567,887 active formed halves on core homes in the archive, the analyzer cells that can tell the states apart follow the producer’s declared singlet table on the formation route, κ = 1.0008 ± 0.0024 over 434,888 reads on the raw arm (1.0042 ± 0.0042 corrected). On the other route they read the producer’s zeros. No archived cell reads an isospin-one state.') +
+        note('On trees a swap reaches one link per count, by the declared layer rule. Over several counts the lower itself moves. In a supplied medium of uppers a moving lower carries, under the dictionary, the quantum numbers of a W⁻ relative to that medium, and observers could describe it as an effective mediator; archived regions of uppers were not read. No point: every reading is set by declared pieces.') +
+        familyLinks('weak_currents', link('#v4-weak-pair', 'The original 39 pairs'), link('#v4-census-bosons', 'The census of W contents')),
+        'Tests 1 · A, H and their link on prepared copies, and our tally of their archived analyzer records, whose values the producer’s declared table sets · the W and Z reading is a description under a supplied dictionary'),
       detail(
         'delayed-field',
         'Can a distant source be silent at the first comparison?',
@@ -454,7 +606,7 @@ function experiments() {
           'A prepared five-level signal undergoes two free comparisons and a booked detector test. Raw and corrected probe settings jointly distinguish twelve independent directions. Leaving an extra copy of the input label reduces this to six with the same filter.',
         ) +
           note(
-            'The result tests access to colour and weak responses. Identifying a travelling gluon, a neutral massive mediator or a scalar resonance would require separate measurements.',
+            'The result tests access to colour and weak responses. Identifying a travelling gluon, a gapped neutral mediator or a scalar resonance would require separate measurements.',
           ) +
           band([source('GAUGE.md', 'Port measurements and calibration ↗')]),
       ),

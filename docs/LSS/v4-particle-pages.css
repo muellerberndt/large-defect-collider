@@ -17,6 +17,16 @@
 .v4-bars b{font:500 .8rem var(--mono);text-align:right}
 .v4-sensitivity{border-collapse:collapse;margin:.6rem 0;font-size:.82rem}
 .v4-sensitivity th,.v4-sensitivity td{padding:.35rem .6rem;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+/* The census of the family experiments: groups, compatible classes and the next separating reading. */
+.sort-scroll{overflow-x:auto;margin:.6rem 0 .6rem 1rem}
+.v4-sort{border-collapse:collapse;width:100%;min-width:44rem;table-layout:fixed}
+.v4-sort th,.v4-sort td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:normal;
+  font:400 .82rem/1.5 var(--sans);color:#becfc2;overflow-wrap:anywhere}
+.v4-sort thead th{color:var(--muted);font-size:.76rem}
+.v4-sort thead th:nth-child(1){width:7.5rem}.v4-sort thead th:nth-child(2){width:38%}.v4-sort thead th:nth-child(3){width:19%}
+.v4-sort tbody th{color:var(--bright)}
+.v4-sort td span{display:block;margin-bottom:.2rem}
+@media(max-width:640px){.sort-scroll{margin-left:0}.v4-sort{min-width:36rem}.v4-sort thead th:nth-child(1){width:5rem}}
 .source-filter{display:inline-flex;gap:.5rem;align-items:center;color:var(--soft);font:.8rem var(--mono)}
 .source-filter select{font:.8rem var(--mono);color:var(--bright);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.4rem .5rem}
 .candidate-ledger .lead-score{display:block}
