@@ -169,18 +169,32 @@ other and against `weak.json` and `directory.json`. Its online tier
 reads five groups from the archive and requires two forged groups to
 be refused.
 
-## What a group does not show
+## What the observers can test
 
-Each level of evidence needs its own comparison. A group is
-**connected** in the archive. **Correlated**, **persistent**,
-**mobile**, **bound** and **identified** need experiments on new
-copies: release the complete group, park chosen bridges, mark every
-visit, release the constituents separately, open the vacant
-neighbours and enlarge the region. Motion and binding are separate
-questions. None of these experiments has run on a group of three or
-more repairs. A net charge of zero would not make a group neutral to
-every detector, and no experiment has compared the readings of a group
-with the sum of those of its constituents.
+The group preparation download retains the archived connection. Its `follow_up` lists the measured first report on observer 0’s own clock for each member, separately from a calculation on fresh copies with the exterior fixed. On each copy visit the retained contacts once in their agreed order without an intermediate mark. Compare the resulting charges with a release of the constituent repairs separately. Test the two specified incoming field settings, 0 and −1.
+
+* [Count the negative singles on each original repair](https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/member_correlation.md). On 134,242 of 134,809 closed trees the terminal counts cannot be independent. On the remaining 567 the first sweep gives independent counts. A classical exchange model gives the same first-sweep probabilities. Neither binding nor coherence follows.
+* [Ask every original negative holder whether it holds a negative single again](https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/group_return.md). The probability of all yes answers changes with the bridges in 103,742 of those trees. A change is absent in 30,500 further cases where the first test detects a correlation. One probability gives a sharp lower bound on the mean excitation above the lowest mode in radians per sweep. [Neutral vacancy controls](https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/neutral_control.md) show why a price per particle remains unidentified.
+* Isolate only the reported fragment on the 23 open trees. For 4,698 groups with loops, report the extremes over connected tree cuts retaining all strict contacts. The full group correlation is null on both of these classes, meaning untested. The registered release requires a tree.
+* [Member dates](https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/collective_index.md) constrain a proposed static clock ratio separately at each hypothetical centre. Unheard dates remain null. Exact optical interpretation of every dependency and miss can [fail with two more home reports](https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam_v4/openwave/row_27/shell_ray.md). The dates cannot weigh these groups. The [volume and clock test](https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/lapse_volume.md) requires additional independent measurements.
+
+Run the builder from the Collider root with the adjacent research repository at `f631a791cd8f2e81352e6febd675ab7f4b7f97ae`. The verifier checks every member position and date against the combined digest, recounts the charge and correlation tables, enumerates the tree cuts and checks each return panel. The versioned files are [the measurement table](../../docs/LSS/data/reciprocal_seam_v4/collective-measures.json) and its compact pages.
+
+~~~sh
+python3 -B science/collective/measurements.py ../reverse-engineering-reality
+node tools/data-receipts.mjs --write
+node tools/verify-collective-measures.mjs
+~~~
+
+## Charge of the immediate neighbourhood
+
+Take n strict repairs, c independent cycles and every distinct immediate neighbour. The 2n homes each have three ports. At least n strict and n−1+c quiet internal links use two ports apiece. At most 2n+2−2c distinct exterior neighbours remain. The [charge table](https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam/electric.py) and the [archive checks](../../docs/LSS/v4-archive.js) give −3 thirds per strict repair and at most +1 third per neighbouring home. Thus in thirds of e
+
+    Q ≤ −3n + 2n + 2 − 2c = 2 − n − 2c.
+
+For n≥3 this is strictly negative. A −e answer requires n+2c≤5. The 139,507 known totals include 2,565 such readings for three repairs without a cycle, 42 for three with one cycle and 24 for four without a cycle. The other 23 groups have unread neighbours. Of those 2,631 regions at −e, 2,578 have a correlated interior on the separate charge test. Those neighbours are held outside the release. The experiment cannot say they move with the group. The count excludes a neutral or positive sum on this particular aperture. It establishes no particle assignment, and leaves wider charge comparisons open.
+
+Persistence, unconfined motion, the cost of separation and particle identity need their own comparisons. Holding or opening more neighbours and following the same excitation on the named clocks would address different questions.
 
 Not yet built: links through an intermediate observer (extended
 groups).

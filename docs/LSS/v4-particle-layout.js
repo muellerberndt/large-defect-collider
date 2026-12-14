@@ -131,6 +131,11 @@ function experiments() {
           ]) +
           recordLinks('a-probe-for-the-silent-booking', 'probe'),
       ),
+      detail('neutral-substitution', 'Neutral singles · Can a charge reader miss every neutral occupant?',
+        'Yes. Removing one specific neutral single can be easier to detect than removing them all.',
+        note('On fresh copies of group 4085446856, use zero incoming field, the recorded strict writes and three matched counts. Home 5 in the catalogue drawing reports a negative single on 62.57% of intact trials. Replacing the neutral single there with a vacancy raises the rate to 65.50%.') +
+        note('Replacing all neutral singles, or spreading one vacancy symmetrically across the neutral positions, restores 62.57%. Occupancy can distinguish these alternatives. A silent charge signal alone therefore cannot identify a neutrino or weigh one.') +
+        band([link('catalogue.html#collective/group/4085446856','Open the six homes'),link('https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/neutral_control.md','Calculation with homes numbered from zero')])),
       detail(
         'silent-partner',
         'Can charge alone reveal a neutral neighbour?',
@@ -329,6 +334,16 @@ function experiments() {
         band([link('catalogue.html#neutral/1/0','One repair'), link('catalogue.html#neutral/2/0','Two repairs'),
           link('#v4-quiet-bridges','Separate release test'), link(raw('weak-sums'),'Contacts and controls (JSON)'),
           link(methods.replace('MARKERS.md','WEAK.md'),'Method and checks ↗')])),
+      detail('group-charge', 'W, Z and Higgs · Which larger groups pass a charge comparison?',
+        'Counting the members and all distinct immediate neighbours gives −e in 2,631 cases. Every readable total is negative.',
+        note('On the Level 202 slice, 2,565 of those readings come from three repairs without a ring, 42 from three repairs with a ring and 24 from four repairs. Another 23 groups have incomplete neighbourhoods. The strict repairs alone each contribute −e. Three or more repairs leave too few neighbour slots for +e/3 contributions to cancel them.') +
+        note('This choice of region gives no neutral Z or Higgs reading and no positive W reading. In 2,578 of the −e cases, the inner repairs also give correlated charge counts in a separate release. That test holds the surrounding neighbours fixed. It leaves open whether the entire charge travels together or exhibits a weak resonance. Wider neutral regions remain separate candidates.') +
+        band([link('catalogue.html#collective/find/any/any/any/any/-3/connected','Regions at −e'),link('catalogue.html#collective/find/any/any/any/any/-3/correlated','Correlated interiors'),link('#v4-neutral-regions','Other neutral regions'),link('https://github.com/muellerberndt/large-defect-collider/blob/main/science/collective/README.md#charge-of-the-immediate-neighbourhood','Charge bound')])),
+      detail('whole-return', 'Composite search · Do the two outer readings show the whole group returning?',
+        'In pattern 14 the outer homes alone count twice as many returns as the full charge comparison.',
+        note('After one sweep of two counts at zero incoming field, H and D regain their original charges in 25.03% of attempts. Ask both original negative holders A and D instead. Their two yes answers recover the entire charge placement in 12.52%. These are separate trials from the nine-count comparison below.') +
+        note('Each strict repair adds −e across its two homes. The members of a larger linked group alone cannot supply a neutral Z or Higgs reading on this charge test. A surrounding region with additional positive charges remains a separate preparation. The joint return provides no spin or resonance measurement.') +
+        band([link('catalogue.html#bridges/14/2','Pattern 14 at two counts'),link('catalogue.html#collective','Larger groups'),link('https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/pair_return.md','Pair controls')])),
       detail('quiet-bridges', 'Composite search · Can two separate entries give a joint signal?',
         'Yes. Two repairs linked by a quiet contact can affect each other. The four occupants can also separate.',
         note('The catalogue groups strict repairs through shared faces. Across 453,432 quiet links each repair stands alone in that catalogue. In 48,145 cases the two inner observers record equal and opposite changes. The four settled charges still add to −2e. A balanced change alone gives no neutral particle.') +

@@ -71,6 +71,7 @@ node('v4 settled spheres, the Level 202 camera and releases on complete spheres'
 node('v4 causal set reader: transactions, seals, the archived journals and the v3 order on versions','tools/verify-v4-causal-set.mjs');
 node('v4 particle sources, controlled responses and sensitivity to omitted designs','docs/LSS/v4-particles-test.mjs');
 node('v4 groups of linked repairs: census, baseline, index, patterns and evidence','tools/verify-collective.mjs');
+node('v4 member dates, charge bounds and group returns','tools/verify-collective-measures.mjs');
 for(const [label,script] of [
   ['archive reader and its corruption controls','verify-electric-archive'],
   ['shipped cameras, altered packets and the decoder with each refusal removed','verify-player-cameras'],

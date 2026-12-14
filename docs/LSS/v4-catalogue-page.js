@@ -351,6 +351,7 @@ function bridges(w, [which = '14', stop = '9', ...extra]) {
     '<p>Inspect the archived contacts for the first example · ' + contacts(p.first) + '</p>' +
     more('All twelve comparisons with controls', '<p>Each difference is the joint probability minus the product of the two individual probabilities, in percentage points. Parking turns off exchange at A–C. Marking records every intermediate placement.</p>' +
       table(['Count','Both lower','Difference','Parked','Marked'], p.observations.map((r,i) => [i+1,percent(r[2]),...r.slice(3).map(pp)]))) +
+    '<div id="pair-return"></div>' +
     '<h3>What happens with room to move?</h3>' +
     '<p>In ' + fmt(out.count) + ' of those links, H and D each met an empty neighbour after their repair. Open those two contacts as well, giving X–H–A–C–D–Y. All six observers compare which four sites are occupied at the end.</p>' +
     stats([[percent(home), 'original four sites'], [percent(shift), 'four together one site over'], [percent(gap), 'a gap between occupants']]) +
@@ -367,6 +368,22 @@ function bridges(w, [which = '14', stop = '9', ...extra]) {
     '<p>These counts specify local comparisons in the release calculation. The archive records the starting contacts. It supplies no elapsed time for this follow-up.</p>' +
     '<p><a href="particles-bosons.html#v4-quiet-bridges">Composite test</a> · <a href="#neutral">Neutral regions</a> · <a href="particles-bosons.html#v4-weak-survey">Full W and Z survey</a> · <a href="#collective">Groups of three or more repairs</a></p>' +
     sources(builders + '/WEAK.md', ['Linked repairs and charge survey', dataURL('weak.json')]);
+  const panel = el('pair-return');
+  Promise.all([import('./v4-collective.js'),import('./v4-collective-measures.js')])
+    .then(async ([{loadCollective},{loadMeasures}]) => {
+      const m = await loadMeasures(await loadCollective());
+      if (!panel.isConnected) return;
+      const n = qa === qc ? 2 : 3;
+      const holders = [qa === -1 ? 'A' : 'H', qc === -1 ? 'C' : 'D'];
+      const rows = ['0','-1'].map((f) => {
+        const {probability,lower} = m.by_field_and_unlike[f][n];
+        return [f === '0' ? '0' : '−1', percent(probability), percent(m.by_field_and_unlike[f][2].probability), '≥ ' + (Math.floor(1e5*lower)/1e5).toFixed(5)];
+      });
+      panel.innerHTML = '<h3>Did both negative charges return?</h3>' +
+        '<p>In a separate one-sweep trial, ' + holders.join(' and ') + ' ask whether they still hold both negative singles after ' + (left===right?2:3) + ' matched counts. Compare these four homes with the middle bridge active and held still. The trial isolates these two repairs even when they belong to a larger group.</p>' +
+        table(['Incoming field','Both return','Bridge held','Excess energy'],rows) +
+        '<p class="note">The last column bounds the mean excitation above the lowest mode in radians per sweep with the bridge active. The absolute rest energy is unknown. <a href="https://github.com/FloatingPragma/observer-patch-holography/blob/f631a791cd8f2e81352e6febd675ab7f4b7f97ae/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/pair_return.md">Field settings and controls ↗</a></p>';
+    }).catch((e) => { if (panel.isConnected) panel.textContent='The one-sweep comparison could not be verified. '+e.message; });
   const match = () => {
     const observed = labels.map((_,i) => el('linked-' + i).valueAsNumber);
     const valid = observed.every((x) => x >= 0 && x <= 100);
