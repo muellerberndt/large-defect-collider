@@ -1,0 +1,20 @@
+PASS provenance: METHOD hash, script, module and collector digests, pinned commit
+PASS tree_closed_form: max |U_E K - expm(-i H_M)| = 2.5e-16 on the registered v4 path
+PASS tree_reading: P(lower at 12) after count 3 = 0.249880716 (published .249880716)
+PASS write_shift: a write of 3 shifts Q_e by 3 (P_T)_ee, error 2.2e-15
+PASS free_step_phase: one-quantum phase of a free count is -phi_j, error 3.0e-11
+PASS normal_ordered_count: truncated count against brute force at cutoff 36: 3.5e-10
+PASS withheld_step_local: U_M only, local reader, position grid: largest dependence of B on A over 12 counts 4.1e-14 (rim weight 3e-10)
+PASS face_step_signals: with the face step the same reader depends on A: 2.6356e-03 on the grid, 2.6356e-03 in a Fock space of cutoff 26
+PASS bare_reader_caught: bare coherence reader depends on A even with the face step withheld: 8.7e-03
+PASS band_identity_L1: 3 corners - 2 C^T C = N^T N exactly; w_max 8.4074 <= 9, phi_max 1.0087 < pi/3
+PASS band_identity_L3: 3 corners - 2 C^T C = N^T N exactly; w_max 8.6581 <= 9, phi_max 1.0251 < pi/3
+PASS cone_L1: first count from the (E, B) step equals the (E, A) result and r + 2: main 5, det 5, trio_C 4, near 3
+PASS cone_L3: first count from the (E, B) step equals the (E, A) result and r + 2: main 5, det 5, trio_C 5, far 12
+PASS independent_dynamics: A and B level and position readings, Level 1, two quanta, 20 counts, both preparations: max diff 1.8e-14
+PASS charge_bookkeeping: every station's position populations sum to the norm (5.8e-14); Gauss's law per word and G^T C = 0 (8.2e-14)
+PASS two_home_split_L1: no two-home line in the band: 101 stations, split 1.5707236 to 1.5711198, phi_max 1.0087, closed-form bound 1.5818 < 2 pi - phi_max; C1.2 as written (split >= pi/2) fails by 7.3e-05 because the frozen-field reference keeps only the longitudinal part of the write
+PASS two_home_split_L3: no two-home line in the band: 1595 stations, split 1.5707260 to 1.5715835, phi_max 1.0251, closed-form bound 1.5839 < 2 pi - phi_max; C1.2 as written (split >= pi/2) fails by 7.0e-05 because the frozen-field reference keeps only the longitudinal part of the write
+PASS sharp_write_bound: P(exactly one) of a sharp write on any station seam <= 0.0374 (<= 1/e for any mixture)
+PASS criteria_recorded: criteria failed in one_quantum.json: C1.2_two_home_split, C2.1_transition_L1_N2, C2.2_one_quantum_L1_N2, C2.1_transition_L1_N3, C2.2_one_quantum_L1_N3, C2.1_transition_L3_N2, C2.2_one_quantum_L3_N2, C3.3_transfer_L3, C3.9_planted_law, C4.1_coincidence_L3, C5_two_home_L1_N2, C5_two_home_L1_N3, C5_two_home_L3_N2, C6_truncation
+ALL CHECKS PASSED

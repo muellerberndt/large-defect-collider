@@ -1,0 +1,21 @@
+PASS  S0_signal, declared: the covariance is unchanged by the step and J^2 = -1
+PASS  S0_signal, declared: mean quanta of a write of 1: 0.004537686
+PASS  S0_signal, with a supplied rest frequency: the covariance is unchanged by the step and J^2 = -1
+PASS  S0_signal, with a supplied rest frequency: mean quanta of a write of 1: 0.003811096
+PASS  S1_signal, declared: the covariance is unchanged by the step and J^2 = -1
+PASS  S1_signal, declared: mean quanta of a write of 1: 0.004404891
+PASS  S1_signal, with a supplied rest frequency: the covariance is unchanged by the step and J^2 = -1
+PASS  S1_signal, with a supplied rest frequency: mean quanta of a write of 1: 0.003517422
+PASS  vacuum entropy of every contact: largest difference from the stored values 4.1e-13
+PASS  pulse of known sign: no change of the entropy: largest difference from the stored values 6.4e-15
+PASS  pulse of unknown sign: change of the entropy: largest difference from the stored values 2.1e-13
+PASS  one quantum: largest change of the entropy: largest difference from the stored values 2.6e-13
+PASS  modular charge of the pulse (relative): largest difference from the stored values 2.6e-14
+largest changes found here: one quantum 0.3395, unknown sign 0.3763
+PASS  three faces, count 0: the one-quantum wave function has norm 1.00000
+PASS  three faces, count 0: exact wave functions 0.542615, characteristic function 0.542615
+PASS  three faces, count 3: the one-quantum wave function has norm 1.00000
+PASS  three faces, count 3: exact wave functions 0.560862, characteristic function 0.560862
+PASS  three faces, count 7: the one-quantum wave function has norm 1.00000
+PASS  three faces, count 7: exact wave functions 0.601114, characteristic function 0.601114
+all checks passed

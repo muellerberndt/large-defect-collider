@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {decodeHistory} from '../docs/LSS/v4-player-kernel.js';
 import {correlatedTotal} from '../docs/LSS/v4-collective.js';
-import {census as leads, designs, groups, standings} from '../docs/LSS/v4-particles-data.js';
+import {census as leads, designs, groups, lightMarks, standings} from '../docs/LSS/v4-particles-data.js';
 
 const read = (name) => readFileSync(new URL('../docs/LSS/' + name, import.meta.url), 'utf8');
 const page = read('v4-catalogue-page.js'), layout = read('v4-catalogue-layout.js'), lookup = read('v4-catalogue.js'),
@@ -327,5 +327,67 @@ for (const [text, name] of [[particles, 'the table key'], [markers, 'MARKERS.md'
 // The sign of two whole groups is +1 only for equal pure states that were prepared independently.
 assert.ok(!particles.includes('of any make') && [...particles.matchAll(/equal groups in one pure state/g)].length >= 3);
 
-console.log('v4 catalogue statements: ' + removed.length + ' corrected phrases absent, ' + used.length + ' headings carry their kind, 12 terms defined, ' + quoted + ' quoted numbers of the last two sections equal the tables, ' +
+// 14. The photon entries, the marks of light and the journal print what the three stored results of 15 December hold.
+const stored = (name) => JSON.parse(readFileSync(root('science/reciprocal_seam_v4/families/' + name + '/' + name + '.json'), 'utf8'));
+const quantum = stored('one_quantum'), limit = stored('signal_limit'), entropy = stored('light_entropy'), light = 'the photon entries';
+const dot = (x, n) => x.toFixed(n).replace(/^0/, '');
+const shown = lightMarks.map((x) => x[1]).join('\n'), cells = (name, ...values) => printed(particles, "['" + [name, ...values].join("', '") + "']", light);
+const given = [quantum.emission.L1_N3.intended, quantum.emission.L3_N2.intended], taken = [quantum.flight.L1_N3_main, quantum.flight.L3_N2_main];
+assert.deepEqual([quantum.census.L1.selection.main_ring, quantum.census.L3.selection.main_ring], [3, 3]);          // three face rings apart
+cells('Field holds exactly one quantum', ...given.map((x) => dot(x.P1_u, 3) + ' at count ' + x.n));
+cells('Two or more quanta, above the unexcited source', ...given.map((x) => dot(x.dP2plus, 4)));
+cells('Largest rise of the receiver’s upper level', ...taken.map((x) => dot(x.max_S, 3) + ' at count ' + x.n_peak));
+cells('First count at which the receiver can depend on the source', ...['L1', 'L3'].map((x) => quantum.cone[x].main.n_first));
+cells('Receiver with no level difference in the band', dot(quantum.flight.L1_N3_det.max_S, 4), dot(quantum.flight.L3_N2_det.max_S, 5));
+cells('Roles of the two groups exchanged', dot(quantum.flight.L1_N3_swap.max_S, 3), dot(quantum.flight.L3_N2_swap.max_S, 3));
+cells('Two receivers excited together, against independent chance', dot(quantum.coincidence.L1_N3.g, 2), dot(quantum.coincidence.L3_N2.g, 2));
+cells('The same for a coherent field with a mean of one quantum', quantum.coincidence.classical_L1_N4.g.toFixed(2), 'not run');
+printed(particles, 'Level 1 has only ' + quantum.census.L1.modes + ' field modes', light);
+printed(particles, dot(taken[1].max_S, 3) + ' against .02 for the rise at the receiver and ' + dot(quantum.coincidence.L3_N2.g, 2) + ' against .5 for the two receivers', light);
+printed(shown, 'holds exactly one quantum from a prepared group of homes with probability ' + dot(given[0].P1_u, 2) + ', and a second group takes up to ' + dot(taken[0].max_S, 2) + ' of it', 'the marks of light');
+// The independent audit returns the Level 1 numbers, and most of the quantum sits in one mode.
+const second = JSON.parse(readFileSync(root('science/reciprocal_seam_v4/families/one_quantum/audit/audit.json'), 'utf8')), close = (a, b, d) => assert.ok(Math.abs(a - b) < d, a + ' against ' + b);
+close(second.emission_count_54.exactly_one_quantum, given[0].P1_u, 1e-4); close(second.transfer.largest_rise, taken[0].max_S, 6e-4); assert.equal(second.transfer.count, taken[0].n_peak);
+close(second.two_receivers.three_quanta.at(-1).g, quantum.coincidence.L1_N3.g, 5e-4); close(second.roles_exchanged, quantum.flight.L1_N3_swap.max_S, 1e-3);
+close(second.emitted_quantum.share_of_the_mode_at_395, .8, .02);
+const all3 = limit.allpairs_L3, pairs3 = all3.tallies, [near, far] = ['S0', 'S1'].map((x) => limit.receiver[x]), both = ' pairs of a contact and a home';
+const reached3 = pairs3.field_first + pairs3.tied + pairs3.journal_first, never3 = pairs3.never_reached + pairs3.bridge_as_source;
+assert.equal(reached3 + never3, all3.pairs);
+assert.equal(all3.bridges, limit.fronts_L3.registered.owners_with_only_bridges_or_abstentions);
+printed(shown, fmt(pairs3.field_first) + ' of ' + fmt(all3.pairs) + both, 'the marks of light');
+printed(particles, 'The field comes first at ' + fmt(pairs3.field_first) + ' of ' + fmt(all3.pairs) + ' pairs, ties with the journal at ' + fmt(pairs3.tied) + ' and comes later at ' + pairs3.journal_first +
+  '. It never arrives at ' + fmt(never3), light);
+printed(particles, 'comes before the journal at ' + (100 * pairs3.field_first / reached3).toFixed(1) + '% of the pairs that both reach', light);
+printed(particles, 'the field is first at ' + fmt(near.tallies.field_strictly_first) + ' of ' + fmt(near.tallies.listeners) + ' homes within ten rings of faces, and around the second at ' +
+  fmt(far.tallies.field_strictly_first) + ' of ' + fmt(far.tallies.listeners) + '. The others tie or have bridges only', light);
+for (const source of [near, far]) {
+  const t = source.tallies, middle = source.first_change_of_source_change.median;
+  assert.ok(t.journal_before_field === 0 && t.field_never === source.homes_with_three_bridges && t.field_strictly_first + t.field_tied_with_journal + t.field_never === t.listeners);
+  assert.ok(middle > 1e-9 && middle < 1e-8, 'the first change is no longer a few parts in a billion');
+}
+// A finite resolution is quoted for the first source only: around the second the exact counts end before most homes are decided.
+const coarse = near.resolution_order.field_at_1e2_against_journal, fine = near.resolution_order.field_at_1e3_against_journal;
+assert.equal(coarse.undecided + fine.undecided, 0);
+assert.ok(far.resolution_order.field_at_1e2_against_journal.undecided > far.tallies.listeners / 2 && coarse.journal_first > near.tallies.listeners / 2);
+printed(particles, 'Around the first source a supplied detector of 1% reads the journal first at ' + coarse.journal_first + ' homes, and one of .1% reads the field first at ' + fmt(fine.field_first), light);
+const stock = limit.packets.geometry.rows[0], layer = limit.packets.geometry.rows[1], lines = ['L3-full', 'L4-full'].map((x) => limit.marks.C2[x]);
+printed(shown, 'moves at ' + dot(stock.armchair_over_c, 2) + ' or ' + dot(stock.zigzag_over_c, 2) + ' of the speed of long waves', 'the marks of light');
+printed(particles, 'runs one contact per count, ' + layer.zigzag_over_c.toFixed(2) + ' times the speed of long waves', light);
+const smooth = (faces) => 24 * Math.PI / Math.sqrt(3) * faces / (faces - 2);                                         // a sphere with the area of the chart
+printed(particles, 'is ' + lines.map((x) => (x.declared.lambda1_median * x.faces).toFixed(2)).join(' on Level 3 and ') + ' on Level 4. Waves without a gap on a smooth sphere of the same area give ' +
+  lines.map((x) => smooth(x.faces).toFixed(2)).join(' and '), light);
+assert.ok(Math.abs(limit.marks.C2.two_size_extrapolation_post_hoc.full_face_psi.mu_median / .01 - 1) < .001);
+assert.ok(['S0', 'S1'].every((x) => limit.marks['C1_' + x].declared.listener_counts_with_nonzero_sum === 0 && limit.marks['C3_' + x].identity_CT_of_a_is_zero && limit.marks['C3_' + x].c_circulation_one_face.seam_share === 1));
+const readers = (field) => entropy.sources.flatMap((x) => x.fields[field].listeners), largestOf = (field, key) => Math.max(...readers(field).map((x) => Math.abs(x[key])));
+const twice = (key) => ['declared', 'with a supplied rest frequency'].map((field) => dot(largestOf(field, key), 2));
+cells('Pulse of unknown sign, 18 writes of e/3', ...twice('unknown_sign_18_dS_max'));
+cells('One quantum', ...twice('quantum_dS_max'));
+for (const key of ['pulse_dS_max', 'pulse_18_dS', 'resting_charge_dS']) for (const field of ['declared', 'with a supplied rest frequency']) assert.ok(largestOf(field, key) < 1e-14, key);
+for (const text of ['holds exactly one with probability ' + dot(given[0].P1_u, 3) + ' at count ' + given[0].n, 'takes up to ' + dot(taken[0].max_S, 3) + ' of it by count ' + taken[0].n_peak,
+  fmt(pairs3.field_first) + ' of ' + fmt(all3.pairs) + both + ', ties at ' + fmt(pairs3.tied) + ', comes later at ' + pairs3.journal_first + ' and never arrives at ' + fmt(never3), 'reads the journal first at ' + coarse.journal_first + ' of ' + fmt(near.tallies.listeners) + ' homes',
+  'a single quantum changes it by up to ' + twice('quantum_dS_max')[0] + ' nats', 'so that joint step is supplied and the photon keeps 2/5']) printed(journal, text, 'the journal');
+// The calculated exchange earns no point while its joint step is supplied.
+assert.ok(!designs.some((d) => d.leads.includes('photon') && d.question === 1) && particles.includes('The one-quantum calculation earns no receiver point'));
+
+console.log('v4 catalogue statements: ' + removed.length + ' corrected phrases absent, ' + used.length + ' headings carry their kind, 12 terms defined, ' + quoted + ' quoted numbers of the last three sections equal the tables, ' +
   pages + ' built pages print no missing value, ' + groups.length + ' table rows of one sentence each, ' + linked + ' linked files present');

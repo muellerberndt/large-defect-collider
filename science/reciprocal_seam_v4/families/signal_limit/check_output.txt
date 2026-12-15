@@ -1,0 +1,58 @@
+PASS  L1 registered: seams by dart walk = main  105 vs 105
+PASS  L1 registered: largest face corners = main  29 vs 29
+PASS  L1 registered: bridges (zero rows) = main  4 vs 4
+PASS  L1 full: seams by dart walk = main  120 vs 120
+PASS  L1 full: largest face corners = main  6 vs 6
+PASS  L1 full: bridges (zero rows) = main  0 vs 0
+PASS  L3 registered: seams by dart walk = main  1671 vs 1671
+PASS  L3 registered: largest face corners = main  71 vs 71
+PASS  L3 registered: bridges (zero rows) = main  76 vs 76
+PASS  L3 full: seams by dart walk = main  1920 vs 1920
+PASS  L3 full: largest face corners = main  6 vs 6
+PASS  L3 full: bridges (zero rows) = main  0 vs 0
+PASS  L1 registered: exact field vs journal tallies = main  {'pairs': 7474, 'journal_first': 0, 'tied': 562, 'field_first': 6912} vs {'pairs': 7474, 'journal_first': 0, 'tied': 562, 'field_first': 6912}
+PASS  L1 journal version = enrolled distance (own BFS)  6400/6400
+PASS  L1 full: exact field vs journal tallies = main  {'pairs': 9360, 'journal_first': 0, 'tied': 1020, 'field_first': 8340} vs {'pairs': 9360, 'journal_first': 0, 'tied': 1020, 'field_first': 8340}
+PASS  ring of 512: largest group speed for g=0.7854 within 1e-3 of sin g  0.707098 vs 0.707107
+PASS  ring of 512: largest group speed for g=0.5236 within 1e-3 of sin g  0.499991 vs 0.500000
+PASS  ring of 512: largest group speed for g=1.0472 within 1e-3 of sin g  0.866020 vs 0.866025
+PASS  dense response: permutation basis = swap-axes code (14 homes)  max difference 1.7e-15
+PASS  light-cone edge response, 14 vs 22 homes (end-free)  ['5.000e-01', '2.500e-01', '1.250e-01', '1.094e-01', '7.031e-02', '2.783e-02']
+PASS  C2 L3-full: observer 0's lowest line is an eigenvalue of the face operator (within 2 bins)  0.067714 vs eigenvalue 1 = 0.067714 (0.00 bins)
+PASS  C2 L4-full: observer 0's lowest line is an eigenvalue of the face operator (within 2 bins)  0.016974 vs eigenvalue 1 = 0.016974 (0.00 bins)
+PASS  C2 L3-registered: observer 0's lowest line is an eigenvalue of the face operator (within 2 bins)  0.108551 vs eigenvalue 2 = 0.108686 (0.09 bins)
+PASS  C2 L4-registered: observer 0's lowest line is an eigenvalue of the face operator (within 2 bins)  0.027420 vs eigenvalue 3 = 0.027491 (0.09 bins)
+PASS  C2 L3-full: observer 0 reads the lowest eigenvalue to 1e-4  0.0677139 vs 0.0677139
+PASS  C2 L4-full: observer 0 reads the lowest eigenvalue to 1e-4  0.0169736 vs 0.0169736
+PASS  C2 control on the reader: the first (Hann) reader is caught off the eigenvalue  0.014992 vs 0.016974
+PASS  C3(a): equal outward writes at observer 0 have zero circulation on every face (exact)  
+PASS  C3(c): a face circulation writes no charge at any home (exact)  
+PASS  S0: no field reading before its face-ring support  0 of 1228
+PASS  S0: no exchange passage before the contact distance  0 of 1228
+PASS  S0: homes decided at 1% and .1% within the exact counts  {'listeners': 1228, 'window_counts': 68, 'field_at_1e2_against_journal': {'field_first': 195, 'tied': 95, 'journal_first': 938, 'undecided': 0}, 'field_at_1e3_against_journal': {'field_first': 1205, 'tied': 11, 'journal_first': 12, 'undecided': 0}, 'stock_1e3_before_field_1e3': 0}
+PASS  S0: planted relay read above 2.5 contacts per count  2.9980155120136533
+PASS  S1: no field reading before its face-ring support  0 of 1362
+PASS  S1: no exchange passage before the contact distance  0 of 1362
+PASS  S1: homes decided at 1% and .1% within the exact counts  {'listeners': 1362, 'window_counts': 22, 'field_at_1e2_against_journal': {'field_first': 307, 'tied': 42, 'journal_first': 149, 'undecided': 864}, 'field_at_1e3_against_journal': {'field_first': 934, 'tied': 7, 'journal_first': 2, 'undecided': 419}, 'stock_1e3_before_field_1e3': 0}
+PASS  S1: planted relay read above 2.5 contacts per count  3.0046069751676217
+PASS  L1: all pairs of a contact and a home are counted once  {'field_first': 6912, 'tied': 562, 'journal_first': 0, 'never_reached': 404, 'bridge_as_source': 312} of 8190
+PASS  L1: exact fractions confirm every pair with the journal first  0
+PASS  L1: the audit counts the same pairs  {'pairs_both': 7474, 'field_first': 6912, 'tied': 562, 'journal_first': 0, 'field_never': 404}
+PASS  L1: the run by batches gives the same pairs  
+PASS  L3: all pairs of a contact and a home are counted once  {'field_first': 1904394, 'tied': 9569, 'journal_first': 37, 'never_reached': 121220, 'bridge_as_source': 96976} of 2132196
+PASS  L3: exact fractions confirm every pair with the journal first  37
+PASS  L3: the audit counts the same pairs  {'pairs_both': 1914000, 'field_first': 1904394, 'tied': 9569, 'journal_first': 37, 'field_never': 121220}
+PASS  L3: the run by batches gives the same pairs  
+PASS  L4: all pairs of a contact and a home are counted once  {'field_first': 31596441, 'tied': 41414, 'journal_first': 193, 'never_reached': 1716338, 'bridge_as_source': 1344193} of 34698579
+PASS  L4: exact fractions confirm every pair with the journal first  193
+PASS  L4: the audit counts the same pairs  {'pairs_both': 31638048, 'field_first': 31596441, 'tied': 41414, 'journal_first': 193, 'field_never': 1716338}
+PASS  S0: the audit reads the same homes  1228 homes
+PASS  S1: the audit reads the same homes  1362 homes
+PASS  L1-registered: the audit finds the same lowest line and DC = 0  32.1907
+PASS  L1-full: the audit finds the same lowest line and DC = 0  42.8494
+PASS  L3-registered: the audit finds the same lowest line and DC = 0  41.8799
+PASS  L3-full: the audit finds the same lowest line and DC = 0  43.4723
+PASS  L4-registered: the audit finds the same lowest line and DC = 0  43.7636
+PASS  L4-full: the audit finds the same lowest line and DC = 0  43.4864
+PASS  Part D: no density response before the support  0
+all checks passed

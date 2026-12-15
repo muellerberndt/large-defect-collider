@@ -153,12 +153,12 @@ export const groups = [
     'photon',
     'Photon',
     [['photon', 'Photon', 'γ']],
-    'A field step calculated on matched copies turns archived changes into delayed signals at a separate receiver pair, and a cancellation on ten selected faces ends by count 4 on the full declared chart.',
-    'The declared face step carries one gapless channel per wavevector, and two polarizations need three surveyed space directions, which no record supplies yet; single quanta are open.',
+    'A field step calculated on matched copies turns archived changes into delayed signals at a separate receiver pair, and on calculated copies of a complete Level 1 sphere a prepared group of homes passes a single quantum to the field and a second group takes up to .71 of it.',
+    'That exchange runs matter and field in one count, which is supplied, and two polarizations need three surveyed space directions, which no record supplies yet.',
     'What would make the electric response a photon?',
-    'A classical wave can transmit an electric change. Test two transverse polarizations and delivery in single energy quanta on the same signal.',
-    'photon-modes',
-    '2a · receiver pairs, calculated on matched copies of archived sources at radius 13,952',
+    'A classical wave of fixed amplitude can transmit an electric change too, and it excites two receivers together exactly as often as chance, where the calculated exchange does so .12 times as often. Test two transverse polarizations on the same signal, and repeat the exchange under a registered joint step of matter and field.',
+    'photon-light',
+    '2a · receiver pairs, calculated on matched copies of archived sources at radius 13,952 · two groups of homes, calculated on Level 1 copies',
   ),
   group(
     2,
@@ -331,6 +331,17 @@ export async function loadRecords() {
 }
 
 // One design per question in this assessment. Repeated preparations never increase a score.
+// The marks of light: what the calculations on copies show for each, and on what each one rests. The Bosons page and
+// the photon guide print this list. tools/verify-v4-catalogue-text.mjs compares its numbers with the stored results.
+export const lightMarks = [
+  ['Brings no charge and answers to currents', 'The three outward readings of a home change and their sum stays the same. Three equal outward writes leave the field silent, and a loop that returns every charge is read.', 'Calculated on copies · one identity of the declared step'],
+  ['Has no rest frequency', 'With every contact linked, the lowest squared frequency a home reads falls as one over the number of faces from Level 3 to Level 4.', 'Calculated on copies · full wiring supplied'],
+  ['Arrives first', 'With one field step per count, its first change comes before the journal at 1,904,394 of 2,132,196 pairs of a contact and a home on the complete Level 3 sphere. No record resolves a change that small.', 'Calculated on copies · schedule declared'],
+  ['Comes one quantum at a time', 'On Level 1 the field holds exactly one quantum from a prepared group of homes with probability .92, and a second group takes up to .71 of it.', 'Calculated on copies · joint step and readers supplied'],
+  ['Has two transverse polarizations', 'The face field carries one channel per wavevector. Two need three surveyed space directions.', 'Open'],
+  ['Sets one speed limit for every signal', 'A stock released along a line of a fully linked sheet moves at .75 or .87 of the speed of long waves, by direction. No clock comparison fixes the schedule that relates the two.', 'Open'],
+];
+
 export const designs = [
   {
     name: 'Primary settlement',

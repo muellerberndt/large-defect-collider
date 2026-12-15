@@ -1,0 +1,134 @@
+{
+ "question": "Independent audit of one_quantum: the numbers below come from programs written before the study scripts were opened. Level 1 only; the Level 3 numbers were compared with the stored file and not recomputed.",
+ "chart": {
+  "homes": 80,
+  "contacts": 105,
+  "faces": 27,
+  "bridges": 4,
+  "modes": 26
+ },
+ "one_count": {
+  "no_closed_face_probability_at_count_3": 0.2498807155,
+  "split_against_matrix_exponential": 3.1e-16,
+  "two_faces_number_basis_against_position_grid": 2.8e-11
+ },
+ "emission_count_54": {
+  "source_lower_population": 0.895407,
+  "exactly_one_quantum": 0.920801,
+  "excess_of_one_quantum": 0.915725,
+  "two_or_more_quanta": 0.00640807,
+  "excess_of_two_or_more": 0.00133499
+ },
+ "transfer": {
+  "largest_rise": 0.712514,
+  "count": 93,
+  "count_of_half": 56,
+  "receiver_homes_chance_to_hold_the_lower_source_upper": [
+   0.4235,
+   0.1456,
+   0.4264
+  ],
+  "receiver_homes_chance_to_hold_the_lower_source_lower": [
+   0.339,
+   0.3312,
+   0.3292
+  ],
+  "largest_difference_of_these_chances_over_the_run": 0.1977
+ },
+ "roles_exchanged": 0.717636,
+ "receiver_on_one_contact_active_every_count": 0.000521391,
+ "same_receiver_active_every_second_count_two_quanta": 0.0107029,
+ "two_receivers": {
+  "three_quanta": [
+   {
+    "count": 83,
+    "g": 0.147322
+   },
+   {
+    "count": 88,
+    "g": 0.126663
+   },
+   {
+    "count": 93,
+    "g": 0.117165
+   }
+  ],
+  "two_quanta": [
+   {
+    "count": 83,
+    "g": 0.139935
+   },
+   {
+    "count": 88,
+    "g": 0.131016
+   },
+   {
+    "count": 93,
+    "g": 0.12038
+   }
+  ]
+ },
+ "coherent_field_mean_one_quantum": {
+  "g_at_count_93": 1.21777,
+  "g_at_count_69": 1.18311
+ },
+ "emitted_quantum": {
+  "share_of_the_mode_at_395": 0.807,
+  "share_of_the_mode_at_366": 0.104,
+  "line_of_the_source_alone": 0.42079
+ },
+ "lines_in_the_run_with_two_groups": {
+  "source": 0.421307,
+  "receiver": 0.426394
+ },
+ "phase_per_count_held_at_count_93": {
+  "source": 0.0214,
+  "field": 0.0867,
+  "receiver": 0.302,
+  "total": 0.41,
+  "total_at_start": 0.425
+ },
+ "field_with_fewer_modes_two_quanta": {
+  "one (.395)": {
+   "source_lower_population": 0.532,
+   "receiver_rise": 0.409
+  },
+  "two (.395,.366)": {
+   "source_lower_population": 0.529,
+   "receiver_rise": 0.409
+  },
+  "three lowest+.463": {
+   "source_lower_population": 0.534,
+   "receiver_rise": 0.404
+  },
+  "all 26": {
+   "source_lower_population": 0.904,
+   "receiver_rise": 0.706
+  }
+ },
+ "first_possible_count_exact": {
+  "output": [
+   "B main k* = 4 -> n_first = 5 from E 1 values ['-21911/217435185', '-1602169/7827666660']",
+   "C k* = 3 -> n_first = 4 from E 1 values ['-1708/3953367', '1708/3953367']",
+   "near k* = 2 -> n_first = 3 from E 1 values ['1/783', '1/783']"
+  ]
+ },
+ "programs_sha256": {
+  "achart.py": "102c5f66a5a17db2d7201ef5f9b72a8bf79e2725dba8b1565267c06c9cff2732",
+  "afock.py": "58a9fabef00bd41f93b1f68e61bfc367e898955592f6957d4c1a23ec7b0273a7",
+  "arun.py": "38fb792287100b6f553772d55308b2cf3d274a9cc038cb90d46c437cb4f2cbdf",
+  "astation.py": "58c5b00b3e3738945b1642243551e7ed1ebacceefb9a2146ade339c5526c3932",
+  "classical.py": "f02dec763f92a7ff680ad346ff7f32d2e1f7b7c48713fd4d17ccc63b32fcd47c",
+  "cone_exact.py": "36fca43db02ddc5339eb62124c4dce52f47bc3222ab8960063e1e28b11cc28a9",
+  "emit_test.py": "9a83a266270bda0510f924e146963bb987a7778c50bacda065d14b26173c54d2",
+  "energy.py": "dc81229422cf38289894f53df14b37535a8367f1ee4282da8275478e49cede71",
+  "fewmodes.py": "c97231709897e6366c2800784add3cd05e8bf3343ab9f618cb44952741633d20",
+  "modeweights.py": "04c5925e06e043b9318f2b98a4d2d481092efd6c33a7c19529fc9b3eb6a9be50",
+  "pair_test.py": "09525a6e76e5ad0a0800a783805841158b69079f09246c394fb068d03ee5b8df",
+  "runs2.py": "b2bd1e6b0c9d5f86103aeefebea57f47c3187c7902d96afeb1a61354437623e8",
+  "runs2_helpers.py": "b40effa37f39f46aace6ee4541e742fc151b352b94544beafa1dbfeabcc547f3",
+  "selectB.py": "61ae425d61e1fd6e1bd8ef614f1fad2699f87e67e33e720234f0df0907446954",
+  "tiny.py": "7c896e2228fd718a5d24bebb6c7f0aea0e45bdea459d022b27420276d05547ee",
+  "twohome.py": "3f90c44046fd94c755e64006e3639121cbf63ba6d1dfde07b5fc1ee9c8596667"
+ }
+}

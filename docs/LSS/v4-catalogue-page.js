@@ -487,7 +487,7 @@ function species(regions) {
       g.name, g.particles.map((p) => p.symbol).join(' '), score(g).score + ' / 5', g.reading])) +
     '<p><a href="standard-model.html">Open the Standard Model table</a> · <a href="particle-guide.html">Identification guide</a></p>' +
     '<p>Regional charge sums earn source credit only. Compare the <a href="particles-quarks.html#v4-regional-charges">fractional sums</a> and the <a href="particles-leptons.html#v4-positive-region">positive unit</a> with shifted readings.</p>' +
-    '<p>See what the <a href="particles-bosons.html#v4-photon-modes">photon</a>, <a href="particles-bosons.html#v4-colour-relay">gluon</a>, <a href="particles-bosons.html#v4-scalar-line">Higgs</a>, <a href="particles-bosons.html#v4-boson-census">W</a> and <a href="particles-bosons.html#v4-boson-decays">Z</a> tests can distinguish. <a href="#bridges/25/11">Explore linked repairs</a>.</p>' +
+    '<p>See what the <a href="particles-bosons.html#v4-photon-light">photon</a>, <a href="particles-bosons.html#v4-colour-relay">gluon</a>, <a href="particles-bosons.html#v4-scalar-line">Higgs</a>, <a href="particles-bosons.html#v4-boson-census">W</a> and <a href="particles-bosons.html#v4-boson-decays">Z</a> tests can distinguish. <a href="#bridges/25/11">Explore linked repairs</a>.</p>' +
     '<p><a href="' + builders.replace('/tree/', '/blob/') + '/MARKERS.md#what-earns-a-point">How a point is earned ↗</a></p>' +
     sources(builders + '/REGIONS.md', ['Regional readings and controls', dataURL('regions.json')]).replace('Method and controls ↗', 'Regional sums: method and controls ↗');
 }
