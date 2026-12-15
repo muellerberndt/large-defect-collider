@@ -1,0 +1,952 @@
+{
+ "first_test": {
+  "sample_of_homes_second_region": {
+   "seed": 7,
+   "n": 40,
+   "mismatches": 0,
+   "faces": 51550,
+   "sample_keys": [
+    1358955355,
+    1358963596,
+    1358995260,
+    1359005907,
+    1442847704,
+    1442852580,
+    1442856466,
+    1442877513,
+    1442892743,
+    1442893392,
+    1543505108,
+    1543505193,
+    1543541904,
+    1543556089,
+    1543561794,
+    1543565610,
+    1543566609,
+    1543567427,
+    3523220599,
+    3523224633,
+    3523225357,
+    3523240040,
+    3523240532,
+    3523280586,
+    3640658390,
+    3640661554,
+    3640670749,
+    3640705495,
+    3640707141,
+    3640709009,
+    3640714521,
+    3640715561,
+    3640719930,
+    3724547953,
+    3724551838,
+    3724554343,
+    3724591288,
+    3724604834,
+    3724605586,
+    3724606418
+   ]
+  },
+  "signal_against_the_second_program": {
+   "first_region": {
+    "receiver 0": {
+     "distance": 8.1854,
+     "counts": [
+      0,
+      180
+     ],
+     "lines_audit": [
+      0.47603,
+      0.48627
+     ],
+     "patterns": 141,
+     "disc_faces": 6231,
+     "maxX_study": 0.096655,
+     "at_study": 152,
+     "maxS_audit": 0.096656,
+     "at_audit": 140,
+     "largest_difference": 0.00026527,
+     "share": 0.0027445,
+     "largest_source_upper_difference": 0.00020919,
+     "before_light_S_audit": 9.8975e-05,
+     "before_light_S_study": 2.4151e-05,
+     "before_light_X_study": 1.5933e-06,
+     "table": [
+      {
+       "n": 0,
+       "X_study": 2.8042e-07,
+       "S_study": 1.289e-07,
+       "S_audit": -1.2469e-07
+      },
+      {
+       "n": 20,
+       "X_study": 7.1193e-05,
+       "S_study": 9.2584e-05,
+       "S_audit": -5.6067e-05
+      },
+      {
+       "n": 40,
+       "X_study": 0.0044346,
+       "S_study": 0.004477,
+       "S_audit": 0.0042479
+      },
+      {
+       "n": 60,
+       "X_study": 0.019284,
+       "S_study": 0.019329,
+       "S_audit": 0.01926
+      },
+      {
+       "n": 80,
+       "X_study": 0.043414,
+       "S_study": 0.043335,
+       "S_audit": 0.04316
+      },
+      {
+       "n": 100,
+       "X_study": 0.068405,
+       "S_study": 0.068442,
+       "S_audit": 0.068367
+      },
+      {
+       "n": 120,
+       "X_study": 0.086926,
+       "S_study": 0.086956,
+       "S_audit": 0.086805
+      },
+      {
+       "n": 140,
+       "X_study": 0.096654,
+       "S_study": 0.096781,
+       "S_audit": 0.096656
+      },
+      {
+       "n": 160,
+       "X_study": 0.094279,
+       "S_study": 0.094232,
+       "S_audit": 0.094118
+      },
+      {
+       "n": 180,
+       "X_study": 0.091447,
+       "S_study": 0.091632,
+       "S_audit": 0.091487
+      }
+     ]
+    },
+    "receiver 2": {
+     "distance": 15.1,
+     "counts": [
+      0,
+      180
+     ],
+     "lines_audit": [
+      0.47603,
+      0.48134
+     ],
+     "patterns": 143,
+     "disc_faces": 6231,
+     "maxX_study": 0.028495,
+     "at_study": 180,
+     "maxS_audit": 0.028199,
+     "at_audit": 180,
+     "largest_difference": 0.00075807,
+     "share": 0.026603,
+     "largest_source_upper_difference": 0.0041183,
+     "before_light_S_audit": 0.0002283,
+     "before_light_S_study": 5.438e-05,
+     "before_light_X_study": 1.6298e-06,
+     "table": [
+      {
+       "n": 0,
+       "X_study": 1.2448e-07,
+       "S_study": -2.0562e-08,
+       "S_audit": -1.8936e-07
+      },
+      {
+       "n": 20,
+       "X_study": -1.0174e-06,
+       "S_study": 4.879e-05,
+       "S_audit": -0.00012281
+      },
+      {
+       "n": 40,
+       "X_study": -1.1065e-05,
+       "S_study": 0.00010189,
+       "S_audit": -0.0003966
+      },
+      {
+       "n": 60,
+       "X_study": 0.0020843,
+       "S_study": 0.0019717,
+       "S_audit": 0.0016166
+      },
+      {
+       "n": 80,
+       "X_study": 0.0050977,
+       "S_study": 0.0048304,
+       "S_audit": 0.0043396
+      },
+      {
+       "n": 100,
+       "X_study": 0.010574,
+       "S_study": 0.01046,
+       "S_audit": 0.010037
+      },
+      {
+       "n": 120,
+       "X_study": 0.017212,
+       "S_study": 0.017142,
+       "S_audit": 0.016827
+      },
+      {
+       "n": 140,
+       "X_study": 0.021342,
+       "S_study": 0.021172,
+       "S_audit": 0.020889
+      },
+      {
+       "n": 160,
+       "X_study": 0.025402,
+       "S_study": 0.025219,
+       "S_audit": 0.024938
+      },
+      {
+       "n": 180,
+       "X_study": 0.028495,
+       "S_study": 0.02832,
+       "S_audit": 0.028199
+      }
+     ]
+    }
+   },
+   "second_region": {
+    "receiver 0": {
+     "distance": 8.5049,
+     "counts": [
+      0,
+      180
+     ],
+     "lines_audit": [
+      0.55894,
+      0.51036
+     ],
+     "patterns": 142,
+     "disc_faces": 6294,
+     "maxX_study": 0.003091,
+     "at_study": 72,
+     "maxS_audit": 0.003176,
+     "at_audit": 72,
+     "largest_difference": 0.00013565,
+     "share": 0.043885,
+     "largest_source_upper_difference": 0.0036601,
+     "before_light_S_audit": 7.867e-05,
+     "before_light_S_study": 7.6422e-05,
+     "before_light_X_study": 7.9578e-07,
+     "table": [
+      {
+       "n": 0,
+       "X_study": 7.9578e-07,
+       "S_study": 3.8029e-06,
+       "S_audit": -1.1623e-06
+      },
+      {
+       "n": 20,
+       "X_study": 2.4685e-05,
+       "S_study": 4.2833e-05,
+       "S_audit": 2.0492e-05
+      },
+      {
+       "n": 40,
+       "X_study": 0.00094552,
+       "S_study": 0.0010723,
+       "S_audit": 0.00097806
+      },
+      {
+       "n": 60,
+       "X_study": 0.0023933,
+       "S_study": 0.0025452,
+       "S_audit": 0.0024137
+      },
+      {
+       "n": 80,
+       "X_study": 0.0027088,
+       "S_study": 0.0028801,
+       "S_audit": 0.0027823
+      },
+      {
+       "n": 100,
+       "X_study": 0.0020269,
+       "S_study": 0.0019737,
+       "S_audit": 0.0019308
+      },
+      {
+       "n": 120,
+       "X_study": 0.0019826,
+       "S_study": 0.0022287,
+       "S_audit": 0.0021078
+      },
+      {
+       "n": 140,
+       "X_study": 0.0025624,
+       "S_study": 0.0027163,
+       "S_audit": 0.0026028
+      },
+      {
+       "n": 160,
+       "X_study": 0.0026666,
+       "S_study": 0.0028423,
+       "S_audit": 0.0027219
+      },
+      {
+       "n": 180,
+       "X_study": 0.0015019,
+       "S_study": 0.0015844,
+       "S_audit": 0.0014997
+      }
+     ]
+    }
+   }
+  },
+  "raw_difference_at_receiver_2_by_count": {
+   "8": 1.6254e-05,
+   "12": -0.00011462,
+   "16": -0.00011234,
+   "20": -0.00012281,
+   "28": -0.00021643,
+   "40": -0.0003966,
+   "patterns": 68
+  },
+  "limits": {
+   "first_region": {
+    "1 emission": {
+     "left": 0.0048734,
+     "one": 0.9905,
+     "lower": 0.016996,
+     "holds": true
+    },
+    "2 reception": {
+     "heard": 10,
+     "of": 10
+    },
+    "3 not before light": {
+     "largest": 3.7482e-06
+    },
+    "4 rank": 0.87879,
+    "6 static": 0.0014565,
+    "7 cutoff (S, N3 vs N2)": {
+     "0": 0.043393,
+     "2": 0.043347
+    },
+    "8 one or the other trio_u_N2_T300_r0_r2.json": {
+     "n": 220,
+     "first": 0.09392,
+     "second": 0.040583,
+     "both": 0.00056441,
+     "ratio": 0.14808,
+     "cut_departure": 0.0011736
+    }
+   },
+   "first_region_receivers": [
+    {
+     "receiver": 0,
+     "distance": 8.1854,
+     "largest": 0.096655,
+     "at": 152,
+     "cut_largest": 0.00018519,
+     "start": 49.063,
+     "before_light": 1.5933e-06,
+     "heard": true,
+     "static_share": 0.00039334
+    },
+    {
+     "receiver": 1,
+     "distance": 7.5056,
+     "largest": 0.02338,
+     "at": 156,
+     "cut_largest": 0.00049702,
+     "start": 64.439,
+     "before_light": 6.5777e-07,
+     "heard": true,
+     "static_share": 0.0014565
+    },
+    {
+     "receiver": 2,
+     "distance": 15.1,
+     "largest": 0.040862,
+     "at": 228,
+     "cut_largest": 0.00035001,
+     "start": 72.316,
+     "before_light": 1.6298e-06,
+     "heard": true,
+     "static_share": 0.00037154
+    },
+    {
+     "receiver": 3,
+     "distance": 15.885,
+     "largest": 0.0099771,
+     "at": 184,
+     "cut_largest": 0.00076126,
+     "start": 108.54,
+     "before_light": 2.292e-06,
+     "heard": true,
+     "static_share": 0.00030224
+    },
+    {
+     "receiver": 4,
+     "distance": 24.576,
+     "largest": 0.0065915,
+     "at": 340,
+     "cut_largest": 0.00050349,
+     "start": 119.01,
+     "before_light": 3.7482e-06,
+     "heard": true,
+     "static_share": 0.0002527
+    },
+    {
+     "receiver": 5,
+     "distance": 24.249,
+     "largest": 0.0071389,
+     "at": 184,
+     "cut_largest": 0.00048561,
+     "start": 82.043,
+     "before_light": 2.0581e-06,
+     "heard": true,
+     "static_share": 0.0008229
+    },
+    {
+     "receiver": 6,
+     "distance": 32.578,
+     "largest": 0.0045144,
+     "at": 272,
+     "cut_largest": 0.00063789,
+     "start": 108.88,
+     "before_light": 7.6765e-07,
+     "heard": true,
+     "static_share": 0.00035426
+    },
+    {
+     "receiver": 7,
+     "distance": 32.187,
+     "largest": 0.010713,
+     "at": 360,
+     "cut_largest": 0.00064358,
+     "start": 215.87,
+     "before_light": 5.1688e-07,
+     "heard": true,
+     "static_share": 0.00030988
+    },
+    {
+     "receiver": 8,
+     "distance": 39.119,
+     "largest": 0.0079957,
+     "at": 192,
+     "cut_largest": 0.00035702,
+     "start": 118.58,
+     "before_light": 1.7114e-06,
+     "heard": true,
+     "static_share": 0.0002361
+    },
+    {
+     "receiver": 9,
+     "distance": 39.501,
+     "largest": 0.0098478,
+     "at": 360,
+     "cut_largest": 0.00083086,
+     "start": 281.95,
+     "before_light": 8.568e-07,
+     "heard": true,
+     "static_share": 0.0001677
+    }
+   ],
+   "second_region": {
+    "1 emission": {
+     "left": 0.04752,
+     "one": 0.94752,
+     "lower": 0.019557,
+     "holds": true
+    },
+    "receivers": [
+     {
+      "receiver": 0,
+      "distance": 8.5049,
+      "largest": 0.0059357,
+      "at": 260,
+      "cut_largest": 0.00025721,
+      "start": 37.166,
+      "before_light": 7.9578e-07,
+      "heard": true,
+      "static_share": 0.0031829
+     },
+     {
+      "receiver": 1,
+      "distance": 7.0,
+      "largest": 0.0042124,
+      "at": 216,
+      "cut_largest": 0.00031881,
+      "start": 134.11,
+      "before_light": 5.1676e-06,
+      "heard": true,
+      "static_share": 0.01269
+     },
+     {
+      "receiver": 2,
+      "distance": 7.5498,
+      "largest": 0.00074039,
+      "at": 64,
+      "cut_largest": 0.00013773,
+      "start": 13.689,
+      "before_light": 1.8872e-05,
+      "heard": false,
+      "static_share": 0.092495
+     },
+     {
+      "receiver": 3,
+      "distance": 15.395,
+      "largest": 0.0065165,
+      "at": 360,
+      "cut_largest": 0.0003702,
+      "start": 88.647,
+      "before_light": 2.4129e-06,
+      "heard": true,
+      "static_share": 0.0005945
+     },
+     {
+      "receiver": 4,
+      "distance": 16.823,
+      "largest": 0.010471,
+      "at": 252,
+      "cut_largest": 0.00031574,
+      "start": 96.665,
+      "before_light": 2.7e-05,
+      "heard": true,
+      "static_share": 0.00045532
+     },
+     {
+      "receiver": 5,
+      "distance": 15.588,
+      "largest": 0.0075596,
+      "at": 276,
+      "cut_largest": 0.00026166,
+      "start": 97.383,
+      "before_light": 5.7638e-07,
+      "heard": true,
+      "static_share": 0.00079137
+     },
+     {
+      "receiver": 6,
+      "distance": 24.09,
+      "largest": 0.0044271,
+      "at": 280,
+      "cut_largest": 0.00017009,
+      "start": 124.65,
+      "before_light": 4.9288e-07,
+      "heard": true,
+      "static_share": 0.00051328
+     },
+     {
+      "receiver": 7,
+      "distance": 24.846,
+      "largest": 0.0028241,
+      "at": 228,
+      "cut_largest": 0.00024482,
+      "start": 136.69,
+      "before_light": 1.5431e-06,
+      "heard": false,
+      "static_share": 0.0015785
+     },
+     {
+      "receiver": 8,
+      "distance": 24.556,
+      "largest": 0.0044781,
+      "at": 360,
+      "cut_largest": 0.00013596,
+      "start": 150.47,
+      "before_light": 1.8601e-06,
+      "heard": true,
+      "static_share": 0.0010406
+     },
+     {
+      "receiver": 9,
+      "distance": 32.747,
+      "largest": 0.0035476,
+      "at": 300,
+      "cut_largest": 0.00010583,
+      "start": 204.47,
+      "before_light": 5.9364e-07,
+      "heard": true,
+      "static_share": 0.00036518
+     },
+     {
+      "receiver": 10,
+      "distance": 32.005,
+      "largest": 0.003507,
+      "at": 256,
+      "cut_largest": 0.00014575,
+      "start": 165.78,
+      "before_light": 1.2598e-06,
+      "heard": true,
+      "static_share": 0.000606
+     },
+     {
+      "receiver": 11,
+      "distance": 31.048,
+      "largest": 0.0050581,
+      "at": 360,
+      "cut_largest": 0.00025844,
+      "start": 191.33,
+      "before_light": 5.666e-07,
+      "heard": true,
+      "static_share": 0.00031448
+     },
+     {
+      "receiver": 12,
+      "distance": 39.526,
+      "largest": 0.0022746,
+      "at": 360,
+      "cut_largest": 0.0001367,
+      "start": 291.24,
+      "before_light": 1.5411e-07,
+      "heard": false,
+      "static_share": 0.00032348
+     },
+     {
+      "receiver": 13,
+      "distance": 39.627,
+      "largest": 0.0022079,
+      "at": 360,
+      "cut_largest": 0.00012284,
+      "start": 278.05,
+      "before_light": 9.474e-07,
+      "heard": false,
+      "static_share": 0.0003531
+     },
+     {
+      "receiver": 14,
+      "distance": 40.731,
+      "largest": 0.0018978,
+      "at": 360,
+      "cut_largest": 0.0001505,
+      "start": 222.06,
+      "before_light": 7.8624e-07,
+      "heard": false,
+      "static_share": 0.00039398
+     }
+    ],
+    "2 reception": {
+     "heard": 10,
+     "of": 15
+    },
+    "3 not before light": {
+     "largest": 2.7e-05
+    },
+    "4 rank": 0.9,
+    "6 static": 0.092495,
+    "7 cutoff (S, N3 vs N2)": {
+     "0": 0.16813,
+     "3": 0.44347
+    },
+    "8 one or the other trio_u_N2_T300_r0_r3.json": {
+     "n": 20,
+     "first": 0.010526,
+     "second": 0.0058861,
+     "both": 6.9169e-05,
+     "ratio": 1.1164,
+     "cut_departure": 0.11326
+    }
+   }
+  },
+  "two_receivers_together": {
+   "n": 220,
+   "baseline": [
+    0.004488,
+    0.00459
+   ],
+   "signal": [
+    0.08943,
+    0.03599
+   ],
+   "both": 0.000564,
+   "exclusive_prediction": 0.000593,
+   "product": 0.003812
+  }
+ },
+ "second_test": {
+  "field_at_rest_against_the_second_program": {
+   "first_region": {
+    "receiver": 0,
+    "distance": 8.1854,
+    "record rel full, largest difference": 0.00038678,
+    "record rel static, largest difference": 0.00032993,
+    "record held full, largest difference": 4.4117e-05,
+    "record held static, largest difference": 4.4118e-05,
+    "audit held full minus static": 4.2791e-09,
+    "largest_L_study": 0.052163,
+    "largest_L_audit": 0.052137,
+    "largest_difference": 0.00018159,
+    "share": 0.0034812,
+    "before_light_audit": 0.00027632,
+    "before_light_study": 0.00027544
+   },
+   "second_region": {
+    "receiver": 0,
+    "distance": 7.5498,
+    "record rel full, largest difference": 0.00025848,
+    "record rel static, largest difference": 0.00026645,
+    "record held full, largest difference": 0.00020581,
+    "record held static, largest difference": 0.00020581,
+    "record rel none, largest difference": 0.0041247,
+    "record held none, largest difference": 0.0036783,
+    "audit held full minus static": 5.056e-09,
+    "largest_L_study": 0.028552,
+    "largest_L_audit": 0.028554,
+    "largest_difference": 6.3307e-05,
+    "share": 0.0022173,
+    "before_light_audit": 0.001022,
+    "before_light_study": 0.0010175,
+    "audit C (none at settled homes)": 0.00309,
+    "audit zero": 0.032752
+   }
+  },
+  "first_program_against_the_second_program": {
+   "receiver 0": {
+    "counts": 180,
+    "largest_L_study": 0.050987,
+    "largest_L_audit": 0.050975,
+    "largest_difference": 0.00018047,
+    "at": [
+     171,
+     2
+    ],
+    "share": 0.0035395,
+    "L_before_light_audit": 0.0002809,
+    "L_before_light_study": 0.00027979,
+    "record_full_largest_difference": 0.00040062
+   },
+   "receiver 2": {
+    "counts": 180,
+    "largest_L_study": 0.01186,
+    "largest_L_audit": 0.011857,
+    "largest_difference": 0.00011402,
+    "at": [
+     173,
+     2
+    ],
+    "share": 0.0096134,
+    "L_before_light_audit": 0.00016167,
+    "L_before_light_study": 0.00016424,
+    "record_full_largest_difference": 0.00069085
+   },
+   "held arms full minus static, r0": 3.9124e-09,
+   "zero r0": {
+    "audit": 0.039334,
+    "study": 0.039091,
+    "audit_before_light": 0.00042089,
+    "study_before_light": 0.00042707,
+    "C_audit": 0.0020443
+   },
+   "unreachable r10": {
+    "distance": 48.125,
+    "counts": 92,
+    "cone": 92,
+    "largest_L": 7.3353e-06
+   }
+  },
+  "receiver_beyond_reach": {
+   "counts": 92,
+   "zero": 0.042828,
+   "L": 7.3353e-06
+  },
+  "before_long_waves_second_region_receiver_0": {
+   "L_plus_C_max_counts_1_5": 1.74e-06,
+   "L_and_C_counts_3_5": 0.00011,
+   "L_plus_C_max_to_14": 0.000868,
+   "L_count13_N2": 0.00102,
+   "L_count13_N3": 0.00104,
+   "cut_probability_count13": {
+    "N2": 0.0045,
+    "N3": 0.0004
+   },
+   "verdict": "counterpart of C plus forerunner; not truncation"
+  },
+  "limits_with_three_quanta": {
+   "first_region": {
+    "receivers": [
+     {
+      "receiver": 0,
+      "distance": 8.1854,
+      "cone": 15,
+      "held_full_minus_static_N2": 5.3346e-10,
+      "L2": 0.069608,
+      "C": 0.0020357,
+      "zero": 0.038169,
+      "L3": 0.053007,
+      "L3_released_only": 0.053007,
+      "before_light": 0.00027662,
+      "change_2_3": 0.023304,
+      "start_all_homes": 45,
+      "start_top_home": 46
+     },
+     {
+      "receiver": 2,
+      "distance": 15.1,
+      "cone": 28,
+      "held_full_minus_static_N2": 4.8493e-10,
+      "L2": 0.017045,
+      "C": 0.00087278,
+      "zero": 0.064922,
+      "L3": 0.014873,
+      "L3_released_only": 0.014873,
+      "before_light": 0.00016714,
+      "change_2_3": 0.0037768,
+      "start_all_homes": 51,
+      "start_top_home": 62
+     },
+     {
+      "receiver": 4,
+      "distance": 24.576,
+      "cone": 47,
+      "held_full_minus_static_N2": 1.6425e-10,
+      "L2": 0.0092365,
+      "C": 0.00011695,
+      "zero": 0.041898,
+      "L3": 0.0085221,
+      "L3_released_only": 0.0085221,
+      "before_light": 6.1453e-05,
+      "change_2_3": 0.0014974,
+      "start_all_homes": 75,
+      "start_top_home": 76
+     },
+     {
+      "receiver": 6,
+      "distance": 32.578,
+      "cone": 62,
+      "held_full_minus_static_N2": 1.7271e-10,
+      "L2": 0.011199,
+      "C": 7.0237e-05,
+      "zero": 0.040035,
+      "L3": 0.010364,
+      "L3_released_only": 0.010364,
+      "before_light": 4.0421e-05,
+      "change_2_3": 0.0012419,
+      "start_all_homes": 86,
+      "start_top_home": 86
+     }
+    ],
+    "1 the record answers": {
+     "heard": 4,
+     "holds": true
+    },
+    "2 it comes with the field": {
+     "least_ratio": 17.041,
+     "holds": true
+    },
+    "3 not before light": {
+     "largest": 0.00027662,
+     "holds": true
+    },
+    "4 later when farther (start_all_homes)": {
+     "rank": 1.0,
+     "holds": true
+    },
+    "4 later when farther (start_top_home)": {
+     "rank": 1.0,
+     "holds": true
+    },
+    "5 cutoff": {
+     "largest_share": 0.43964,
+     "holds": true
+    }
+   },
+   "second_region": {
+    "receivers": [
+     {
+      "receiver": 0,
+      "distance": 7.5498,
+      "cone": 14,
+      "held_full_minus_static_N2": 6.3849e-10,
+      "L2": 0.028552,
+      "C": 0.0031639,
+      "zero": 0.032757,
+      "L3": 0.027399,
+      "L3_released_only": 0.027399,
+      "before_light": 0.0010359,
+      "change_2_3": 0.0079274,
+      "start_all_homes": 24,
+      "start_top_home": 27
+     },
+     {
+      "receiver": 1,
+      "distance": 15.524,
+      "cone": 29,
+      "held_full_minus_static_N2": 6.9618e-10,
+      "L2": 0.013659,
+      "C": 0.00019275,
+      "zero": 0.039218,
+      "L3": 0.015779,
+      "L3_released_only": 0.015779,
+      "before_light": 9.6728e-05,
+      "change_2_3": 0.0055562,
+      "start_all_homes": 44,
+      "start_top_home": 45
+     },
+     {
+      "receiver": 2,
+      "distance": 24.021,
+      "cone": 46,
+      "held_full_minus_static_N2": 2.753e-10,
+      "L2": 0.025479,
+      "C": 0.00014067,
+      "zero": 0.041401,
+      "L3": 0.020867,
+      "L3_released_only": 0.020867,
+      "before_light": 0.00024155,
+      "change_2_3": 0.0046116,
+      "start_all_homes": 99,
+      "start_top_home": 100
+     },
+     {
+      "receiver": 3,
+      "distance": 31.005,
+      "cone": 59,
+      "held_full_minus_static_N2": 5.4874e-10,
+      "L2": 0.0093353,
+      "C": 0.00010094,
+      "zero": 0.044149,
+      "L3": 0.0087206,
+      "L3_released_only": 0.0087206,
+      "before_light": 3.8025e-05,
+      "change_2_3": 0.0015826,
+      "start_all_homes": 77,
+      "start_top_home": 77
+     }
+    ],
+    "1 the record answers": {
+     "heard": 4,
+     "holds": true
+    },
+    "2 it comes with the field": {
+     "least_ratio": 8.6599,
+     "holds": true
+    },
+    "3 not before light": {
+     "largest": 0.0010359,
+     "holds": false
+    },
+    "4 later when farther (start_all_homes)": {
+     "rank": 0.8,
+     "holds": true
+    },
+    "4 later when farther (start_top_home)": {
+     "rank": 0.8,
+     "holds": true
+    },
+    "5 cutoff": {
+     "largest_share": 0.35212,
+     "holds": true
+    }
+   }
+  }
+ }
+}

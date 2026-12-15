@@ -1,0 +1,353 @@
+{
+ "note": "Second program, written from the definitions. Three pairs of Level 1, cutoffs two to five.",
+ "pairs": [
+  {
+   "cutoff": 2,
+   "pair": [
+    0,
+    3
+   ],
+   "group": 0,
+   "largest_difference_of_the_two_programs": 3.419486915845482e-14,
+   "largest_change_second_program": -0.2189,
+   "count": 191,
+   "home": 4,
+   "first_count_of_01": 13,
+   "before_first_possible": 3.339078648012528e-05,
+   "copies_three_sigma": 86
+  },
+  {
+   "cutoff": 2,
+   "pair": [
+    0,
+    3
+   ],
+   "group": 3,
+   "largest_difference_of_the_two_programs": 2.786659791809143e-14,
+   "largest_change_second_program": -0.127,
+   "count": 120,
+   "home": 35,
+   "first_count_of_01": 18,
+   "before_first_possible": 2.9218185714913192e-05,
+   "copies_three_sigma": 262
+  },
+  {
+   "cutoff": 2,
+   "pair": [
+    2,
+    5
+   ],
+   "group": 2,
+   "largest_difference_of_the_two_programs": 0.0012141189426709276,
+   "largest_change_second_program": -0.4338,
+   "count": 198,
+   "home": 10,
+   "first_count_of_01": 12,
+   "before_first_possible": 7.379468981716375e-06,
+   "copies_three_sigma": 18
+  },
+  {
+   "cutoff": 2,
+   "pair": [
+    2,
+    5
+   ],
+   "group": 5,
+   "largest_difference_of_the_two_programs": 0.0012629131174930197,
+   "largest_change_second_program": -0.3522,
+   "count": 176,
+   "home": 67,
+   "first_count_of_01": 15,
+   "before_first_possible": 2.2499606673553885e-05,
+   "copies_three_sigma": 29
+  },
+  {
+   "cutoff": 2,
+   "pair": [
+    4,
+    5
+   ],
+   "group": 4,
+   "largest_difference_of_the_two_programs": 0.001058783812391606,
+   "largest_change_second_program": -0.3464,
+   "count": 154,
+   "home": 26,
+   "first_count_of_01": 8,
+   "before_first_possible": 0.0,
+   "copies_three_sigma": 33
+  },
+  {
+   "cutoff": 2,
+   "pair": [
+    4,
+    5
+   ],
+   "group": 5,
+   "largest_difference_of_the_two_programs": 0.0013451468312654091,
+   "largest_change_second_program": -0.2594,
+   "count": 199,
+   "home": 25,
+   "first_count_of_01": 8,
+   "before_first_possible": 0.0,
+   "copies_three_sigma": 57
+  },
+  {
+   "cutoff": 3,
+   "pair": [
+    0,
+    3
+   ],
+   "group": 0,
+   "largest_difference_of_the_two_programs": 4.196643033083092e-14,
+   "largest_change_second_program": -0.1582,
+   "count": 191,
+   "home": 4,
+   "first_count_of_01": 13,
+   "before_first_possible": 1.11238714942119e-06,
+   "copies_three_sigma": 157
+  },
+  {
+   "cutoff": 3,
+   "pair": [
+    0,
+    3
+   ],
+   "group": 3,
+   "largest_difference_of_the_two_programs": 3.291811268013589e-14,
+   "largest_change_second_program": -0.1113,
+   "count": 174,
+   "home": 35,
+   "first_count_of_01": 22,
+   "before_first_possible": 1.0450342134149526e-06,
+   "copies_three_sigma": 318
+  },
+  {
+   "cutoff": 3,
+   "pair": [
+    2,
+    5
+   ],
+   "group": 2,
+   "largest_difference_of_the_two_programs": 0.00035184722376102595,
+   "largest_change_second_program": -0.4124,
+   "count": 198,
+   "home": 10,
+   "first_count_of_01": 12,
+   "before_first_possible": 2.329671139333911e-07,
+   "copies_three_sigma": 21
+  },
+  {
+   "cutoff": 3,
+   "pair": [
+    2,
+    5
+   ],
+   "group": 5,
+   "largest_difference_of_the_two_programs": 0.0003356010954562172,
+   "largest_change_second_program": -0.3039,
+   "count": 176,
+   "home": 67,
+   "first_count_of_01": 11,
+   "before_first_possible": 5.41561130107393e-07,
+   "copies_three_sigma": 44
+  },
+  {
+   "cutoff": 3,
+   "pair": [
+    4,
+    5
+   ],
+   "group": 4,
+   "largest_difference_of_the_two_programs": 0.0003086658936757303,
+   "largest_change_second_program": -0.2463,
+   "count": 154,
+   "home": 26,
+   "first_count_of_01": 8,
+   "before_first_possible": 0.0,
+   "copies_three_sigma": 69
+  },
+  {
+   "cutoff": 3,
+   "pair": [
+    4,
+    5
+   ],
+   "group": 5,
+   "largest_difference_of_the_two_programs": 0.0005214642081700638,
+   "largest_change_second_program": -0.1892,
+   "count": 138,
+   "home": 67,
+   "first_count_of_01": 8,
+   "before_first_possible": 0.0,
+   "copies_three_sigma": 121
+  },
+  {
+   "cutoff": 4,
+   "pair": [
+    0,
+    3
+   ],
+   "group": 0,
+   "largest_difference_of_the_two_programs": 4.2299497238218464e-14,
+   "largest_change_second_program": -0.1331,
+   "count": 191,
+   "home": 4,
+   "first_count_of_01": 13,
+   "before_first_possible": 2.7461533852468634e-08,
+   "copies_three_sigma": 220
+  },
+  {
+   "cutoff": 4,
+   "pair": [
+    0,
+    3
+   ],
+   "group": 3,
+   "largest_difference_of_the_two_programs": 3.5083047578154947e-14,
+   "largest_change_second_program": -0.1061,
+   "count": 149,
+   "home": 33,
+   "first_count_of_01": 22,
+   "before_first_possible": 2.73812664763895e-08,
+   "copies_three_sigma": 389
+  },
+  {
+   "cutoff": 4,
+   "pair": [
+    2,
+    5
+   ],
+   "group": 2,
+   "largest_difference_of_the_two_programs": 8.823172557229086e-05,
+   "largest_change_second_program": -0.3648,
+   "count": 182,
+   "home": 10,
+   "first_count_of_01": 12,
+   "before_first_possible": 5.443972467267244e-09,
+   "copies_three_sigma": 29
+  },
+  {
+   "cutoff": 4,
+   "pair": [
+    2,
+    5
+   ],
+   "group": 5,
+   "largest_difference_of_the_two_programs": 9.766059878091315e-05,
+   "largest_change_second_program": -0.2548,
+   "count": 176,
+   "home": 67,
+   "first_count_of_01": 11,
+   "before_first_possible": 1.0082442269965242e-08,
+   "copies_three_sigma": 65
+  },
+  {
+   "cutoff": 4,
+   "pair": [
+    4,
+    5
+   ],
+   "group": 4,
+   "largest_difference_of_the_two_programs": 5.4527095598333464e-05,
+   "largest_change_second_program": -0.1968,
+   "count": 154,
+   "home": 26,
+   "first_count_of_01": 8,
+   "before_first_possible": 0.0,
+   "copies_three_sigma": 110
+  },
+  {
+   "cutoff": 4,
+   "pair": [
+    4,
+    5
+   ],
+   "group": 5,
+   "largest_difference_of_the_two_programs": 7.669707911839296e-05,
+   "largest_change_second_program": -0.1498,
+   "count": 138,
+   "home": 67,
+   "first_count_of_01": 8,
+   "before_first_possible": 0.0,
+   "copies_three_sigma": 196
+  }
+ ],
+ "joint_step": {
+  "text": "Alternatives that meet both registered limits: largest change of a home's record over the same counts.",
+  "neighbouring_flux_phase_05": 0.06942127084877081,
+  "per_home_term_3": 0.3546350359792384,
+  "faces_first": 0.05879877676973098
+ },
+ "polarization": {
+  "text": "Power along the wavevector over power across it, in a plane cut of a three-dimensional wave with two polarizations (sheet) and for a conserved current in two space dimensions (current). Both give 1 - (ck/w)^2, so the ratio does not tell them apart.",
+  "sheet": [
+   {
+    "ck_over_w": 0.625095466604667,
+    "along_over_across": 0.6092556576302937,
+    "predicted": 0.6092556576302937
+   },
+   {
+    "ck_over_w": 0.8972138009695755,
+    "along_over_across": 0.19500739534972697,
+    "predicted": 0.195007395349727
+   },
+   {
+    "ck_over_w": 0.7756856902451935,
+    "along_over_across": 0.39831170994883774,
+    "predicted": 0.3983117099488377
+   },
+   {
+    "ck_over_w": 0.22520718999059186,
+    "along_over_across": 0.9492817215765414,
+    "predicted": 0.9492817215765414
+   },
+   {
+    "ck_over_w": 0.30016628491122543,
+    "along_over_across": 0.9099002014025931,
+    "predicted": 0.909900201402593
+   }
+  ],
+  "current": [
+   {
+    "ck_over_w": 0.8735534453962619,
+    "rho_over_jT": 3.2211123673142446,
+    "predicted_rho_over_jT": 3.2211123673142446,
+    "jT_over_jL": 0.23690437803632014,
+    "EL_over_ET": 0.23690437803632014,
+    "one_minus": 0.23690437803632014
+   },
+   {
+    "ck_over_w": 0.005265304565574724,
+    "rho_over_jT": 2.7724200778280355e-05,
+    "predicted_rho_over_jT": 2.7724200778261734e-05,
+    "jT_over_jL": 0.9999722765678317,
+    "EL_over_ET": 0.9999722765685034,
+    "one_minus": 0.9999722765678317
+   },
+   {
+    "ck_over_w": 0.8212284183827663,
+    "rho_over_jT": 2.0714050865563127,
+    "predicted_rho_over_jT": 2.0714050865563127,
+    "jT_over_jL": 0.32558388484054024,
+    "EL_over_ET": 0.32558388484054024,
+    "one_minus": 0.32558388484054024
+   },
+   {
+    "ck_over_w": 0.7970694287520462,
+    "rho_over_jT": 1.7421276372572525,
+    "predicted_rho_over_jT": 1.7421276372572525,
+    "jT_over_jL": 0.36468032574888676,
+    "EL_over_ET": 0.3646803257488867,
+    "one_minus": 0.36468032574888676
+   },
+   {
+    "ck_over_w": 0.4679349528437208,
+    "rho_over_jT": 0.2803492712391342,
+    "predicted_rho_over_jT": 0.28034927123913417,
+    "jT_over_jL": 0.7810368799071448,
+    "EL_over_ET": 0.781036879907145,
+    "one_minus": 0.7810368799071448
+   }
+  ]
+ }
+}

@@ -44,7 +44,8 @@ Neither the number of frequencies nor the two signs measures polarization.
 No single-quantum detection is implied.
 
 Later studies take the signal off this patch: [first arrival and the marks one home reads](families/signal_limit/NOTE.md),
-[a single quantum between two groups](families/one_quantum/NOTE.md) and [the entropy of a contact](families/light_entropy/NOTE.md).
+[a single quantum between two groups](families/one_quantum/NOTE.md), [light across the slice](families/quantum_flight/NOTE.md),
+[a home's own record on a small sphere](families/light_record/NOTE.md) and [the entropy of a contact](families/light_entropy/NOTE.md).
 
 ## Gluon
 

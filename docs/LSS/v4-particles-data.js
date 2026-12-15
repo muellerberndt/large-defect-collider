@@ -153,12 +153,12 @@ export const groups = [
     'photon',
     'Photon',
     [['photon', 'Photon', 'γ']],
-    'A field step calculated on matched copies turns archived changes into delayed signals at a separate receiver pair, and on calculated copies of a complete Level 1 sphere a prepared group of homes passes a single quantum to the field and a second group takes up to .71 of it.',
-    'That exchange runs matter and field in one count, which is supplied, and two polarizations need three surveyed space directions, which no record supplies yet.',
+    'A field step calculated on matched copies turns archived changes into delayed signals at a separate receiver pair, and in calculations with a supplied joint step a prepared group of homes passes a single quantum to another and a released archived group changes the record of a home up to 33 face spacings away.',
+    'Those calculations run matter and field in one count, which is supplied, and two polarizations need three surveyed space directions, which no record supplies yet.',
     'What would make the electric response a photon?',
     'A classical wave of fixed amplitude can transmit an electric change too, and it excites two receivers together exactly as often as chance, where the calculated exchange does so .12 times as often. Test two transverse polarizations on the same signal, and repeat the exchange under a registered joint step of matter and field.',
     'photon-light',
-    '2a · receiver pairs, calculated on matched copies of archived sources at radius 13,952 · two groups of homes, calculated on Level 1 copies',
+    '2a · receiver pairs, calculated on matched copies of archived sources at radius 13,952 · two groups of homes, calculated on copies of a Level 1 sphere and of two regions at radius 13,952',
   ),
   group(
     2,
@@ -338,8 +338,9 @@ export const lightMarks = [
   ['Has no rest frequency', 'With every contact linked, the lowest squared frequency a home reads falls as one over the number of faces from Level 3 to Level 4.', 'Calculated on copies · full wiring supplied'],
   ['Arrives first', 'With one field step per count, its first change comes before the journal at 1,904,394 of 2,132,196 pairs of a contact and a home on the complete Level 3 sphere. No record resolves a change that small.', 'Calculated on copies · schedule declared'],
   ['Comes one quantum at a time', 'On Level 1 the field holds exactly one quantum from a prepared group of homes with probability .92, and a second group takes up to .71 of it.', 'Calculated on copies · joint step and readers supplied'],
-  ['Has two transverse polarizations', 'The face field carries one channel per wavevector. Two need three surveyed space directions.', 'Open'],
-  ['Sets one speed limit for every signal', 'A stock released along a line of a fully linked sheet moves at .75 or .87 of the speed of long waves, by direction. No clock comparison fixes the schedule that relates the two.', 'Open'],
+  ['Arrives later the farther it goes', 'One quantum from a prepared group reaches other groups later on average the farther away they are, with rank correlations of .88 and .90 over ten and fifteen groups. When a group as the archive left it is released, the record of a home 8 to 33 face spacings away changes.', 'Calculated on copies · joint step supplied, and readers of levels in the first test'],
+  ['Has two transverse polarizations', 'With matter at rest the face field carries one transverse channel per mode. Two need three surveyed space directions.', 'Open'],
+  ['Sets one speed limit for every signal', 'Echoes of the field give six homes one clock rate if travel times are steady and each mirror answers in one write. Their times count contacts on the surface, which is no distance in space yet. A stock released along a line of a fully linked sheet moves at .75 or .87 of the speed of long waves, by direction.', 'Open'],
 ];
 
 export const designs = [

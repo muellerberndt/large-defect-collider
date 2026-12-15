@@ -386,6 +386,40 @@ for (const key of ['pulse_dS_max', 'pulse_18_dS', 'resting_charge_dS']) for (con
 for (const text of ['holds exactly one with probability ' + dot(given[0].P1_u, 3) + ' at count ' + given[0].n, 'takes up to ' + dot(taken[0].max_S, 3) + ' of it by count ' + taken[0].n_peak,
   fmt(pairs3.field_first) + ' of ' + fmt(all3.pairs) + both + ', ties at ' + fmt(pairs3.tied) + ', comes later at ' + pairs3.journal_first + ' and never arrives at ' + fmt(never3), 'reads the journal first at ' + coarse.journal_first + ' of ' + fmt(near.tallies.listeners) + ' homes',
   'a single quantum changes it by up to ' + twice('quantum_dS_max')[0] + ' nats', 'so that joint step is supplied and the photon keeps 2/5']) printed(journal, text, 'the journal');
+// The flight across the slice: both tables print the stored readings, and the limits fail where the text says so.
+const flight = stored('quantum_flight'), [one, two] = ['first_region', 'second_region'].map((x) => flight.prepared[x]), [near1, near2] = ['first_region', 'second_region'].map((x) => flight.settled[x]);
+const each = (f) => [one, two].map(f), span = (xs, n) => dot(Math.min(...xs), n) + ' to ' + dot(Math.max(...xs), n), tens = (x) => Number(x.toExponential(0).split('e')[0]) + ' × 10⁻' + '⁰¹²³⁴⁵⁶⁷⁸⁹'[-Number(x.toExponential(0).split('e')[1])];
+cells('Faces in the calculation', ...each((x) => fmt(x.faces)));
+cells('Half of the quantum has left the source', ...each((x) => 'count ' + Math.round(x.emission.half_time)));
+cells('Field holds exactly one quantum after 360 counts', ...each((x) => dot(x.emission.one_quantum, 3)));
+cells('Mean distance of the quantum after 360 counts', ...each((x) => Math.round(x.emission.mean_distance.at(-1)) + ' face spacings'));
+cells('Start of the answer, rank correlation with distance', dot(one.criteria['4 later when farther'].rank_correlation, 2) + ', ten groups', dot(two.criteria['4 later when farther'].rank_correlation, 2).padEnd(3, '0') + ', fifteen groups');
+assert.deepEqual([one.receivers.length, two.receivers.length, one.map.groups, two.map.groups], [10, 15, 1190, 1190]);
+cells('Counts per face spacing, 1,190 groups each, at first order', ...each((x) => x.map.counts_per_spacing.toFixed(1)));
+cells('Largest signal at a group 8 to 40 spacings away', span(one.receivers.map((x) => x.largest), 4).replace('.0967', '.097'), span(two.receivers.map((x) => x.largest), 4));
+cells('Largest signal before long waves could arrive', ...each((x) => tens(x.criteria['3 not before light'].largest)));
+cells('Largest difference with the field between the groups cut', ...each((x) => dot(Math.max(...x.receivers.map((y) => y.cut_largest)), 4)));
+assert.deepEqual(each((x) => Object.values(x.criteria).filter((y) => y.holds).length), [8, 4]);
+assert.deepEqual(Object.entries(two.criteria).filter(([, y]) => !y.holds).map(([k]) => k[0]), ['2', '6', '7', '8']);
+// Both groups as the archive left them: the table prints the readings with three quanta, and one limit of the second region fails.
+for (const [name, region] of [['First region', near1], ['Second region', near2]]) for (const g of region.receivers) cells(name + ', ' + g.distance.toFixed(1), dot(g.three_quanta.light, 4), dot(g.three_quanta.largest_change, 4), dot(g.static, 4), 'count ' + Math.round(g.three_quanta.start));
+assert.deepEqual([near1, near2].map((x) => Object.entries(x.criteria).filter(([, y]) => !y.holds).map(([k]) => k[0]).join()), ['', '3']);
+assert.ok([near1, near2].every((x) => x.receivers.length === 4 && x.receivers.every((g) => g.static / g.three_quanta.light < .12)));
+printed(particles, 'the part of the change that comes with the field reaches ' + dot(near2.criteria['3 not before light'].largest, 5) + ', where .001 was allowed', light);
+const arrival = Object.values(flight.after_the_runs.settled_first_possible_count).flat();
+assert.ok(arrival.length === 8 && arrival.every((x) => x.before_it.record < 2e-5 && x.first_possible_count === x.face_rings + 2));
+printed(particles, 'Before the first count at which anything can arrive, the record changes by less than 2 × 10⁻⁵.', light);
+printed(journal, 'a resting charge explains at most .12 of the change', 'the journal');
+printed(shown, 'with rank correlations of ' + each((x) => x.criteria['4 later when farther'].rank_correlation.toFixed(2).replace(/^0/, '')).join(' and ') + ' over ten and fifteen groups', 'the marks of light');
+const fourth = ['first', 'second'].map((x) => flight.after_the_runs.settled_more_quanta[x].filter((y) => y.four).map((y) => dot(y.four, 4)));
+printed(particles, 'the two nearest changes become ' + fourth[0].join(' and ') + ' in the first region and ' + fourth[1].join(' and ') + ' in the second, and they start at the same counts', light);
+assert.ok(['first', 'second'].every((x) => flight.after_the_runs.settled_more_quanta[x].every((y) => !y.four || Math.round(y.start4) === Math.round(y.start))));
+const [light1, light2] = [near1, near2].map((x) => x.receivers.map((g) => g.three_quanta.light));
+printed(journal, 'by ' + dot(Math.max(...light1), 3) + ' to ' + dot(Math.min(...light1), 4) + ' in the first region and by ' + dot(Math.max(...light2), 3) + ' to ' + dot(Math.min(...light2), 3) + ' in the second', 'the journal');
+// On the complete Level 1 sphere the record of a home answers to a resting charge too.
+const small = stored('light_record'), released = small.level1.archive[5].map((x) => x.largest), resting = small.resting_charge.rows.map((x) => x.largest);
+printed(journal, 'by ' + span(released, 3) + ' when another group is released than when that group is held, at all ' + released.length + ' pairs', 'the journal');
+printed(journal, 'changes by ' + span(resting, 3) + ', between 3% and 88% of that', 'the journal');
 // The calculated exchange earns no point while its joint step is supplied.
 assert.ok(!designs.some((d) => d.leads.includes('photon') && d.question === 1) && particles.includes('The one-quantum calculation earns no receiver point'));
 
