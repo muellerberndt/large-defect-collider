@@ -19,13 +19,13 @@ function example(data, ex) {
   const panel = data.panels[ex.panels[0]];
   const readings = panel.stops[data.stops.indexOf(4)];
   const bars = [
-    ['Free comparison', readings[3]],
-    ['Copy positions', readings[6]],
+    ['Occupied, free release', readings[3]],
+    ['Occupied, every position copied between visits', readings[6]],
   ];
   const slot = (edge, j) => 'slot ' + edge[j + 1] + ' · port ' + edge[j + 2];
   const endpoint = (role, i, desc) =>
-    '<div><span>' + role + '</span><strong>' + ex.owners[i] + '</strong><span>' + desc + '</span><small>Home load ' + ex.arrival[i][2] +
-    ' · received at ' + link(archive + '&amp;tick=' + ex.arrival[i][0] + '#notebook', 'entry ' + fmt(ex.arrival[i][0])) + '</small></div>';
+    '<div><span>' + role + '</span><strong>' + ex.owners[i] + '</strong><span>' + desc + '</span><small>Prepared load ' + ex.arrival[i][2] + (ex.arrival[i][2] === 2 ? ' (a double)' : ex.arrival[i][2] ? ' (a single)' : ' (a vacancy)') +
+    ' · reached observer 0 at ' + link(archive + '&amp;tick=' + ex.arrival[i][0] + '#notebook', 'entry ' + fmt(ex.arrival[i][0])) + '</small></div>';
   return (
     label('Archived comparisons · native offsets') +
     '<div class="v4-route">' +
@@ -34,7 +34,7 @@ function example(data, ex) {
     endpoint('B · receiver', 2, 'Vacant before booking') +
     '</div>' +
     '<p>A and H recorded a strict repair. On a separate booked exchange between A and B, they read ' + number(pa) + ' and ' + number(pb) +
-    ' in thirds of e. The return restored the starting link. ' + (pa ? 'B received one negative unit.' : 'Zero flux change at B also fits no delivery.') + '</p>' +
+    ' in thirds of e. The booked rule writes the return equal to the starting link. ' + (pa ? 'B received one negative unit.' : 'Zero change at B also fits no delivery.') + '</p>' +
     '<p class="v4-slots">A–H · ' + slot(ex.birth, 0) + ' ↔ ' + slot(ex.birth, 3) + '<br>A–B · ' + slot(ex.gate, 0) + ' ↔ ' + slot(ex.gate, 3) + '</p>' +
     '<p>The linked entries date the initial home reports on observer 0’s own clock. The charge reports stayed local.</p>' +
     (ex.reference ? '<p>The earlier bookmark came from radius 7,904. The download gives both sets of row numbers and hashes for these same three offsets.</p>' : '') +
@@ -46,7 +46,7 @@ function example(data, ex) {
     '<div class="v4-bars">' +
     bars.map(([name, value]) => '<div><span>' + name + '</span><span><i style="width:' + 100 * value + '%"></i></span><b>' + (100 * value).toFixed(2) + '%</b></div>').join('') +
     '</div>' +
-    '<p>At four continuing counts from release, B checks whether it is occupied. Fresh matched copies start with the measured signs, zero field before repair and the exterior held fixed. The control records each position between visits. Neither trial uses the booking above.</p>' +
+    '<p>At four continuing counts from release, B checks whether it is occupied. Fresh matched copies start with the archived signs, zero field before repair and the exterior held fixed. We supply the isolation of the three homes and repeat the two contacts in their archived order. The control copies each position between visits. Neither trial uses the booking above. In the six preparations that the 39 entries share, three with a lower and three with an upper at A, the free release leaves B occupied with probability 86.70% to 87.91%, so the bars do not tell which single arrived.</p>' +
     '<p class="experiment-links">' +
     [
       link('catalogue.html?offset=' + a + '&amp;slot=' + ex.birth[1] + '#lookup', 'Inspect this source'),

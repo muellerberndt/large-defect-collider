@@ -73,7 +73,7 @@ ${study}
 <p>After release each neighbour counts continuing records, including waits, starting together by agreement. The contacts alternate in priority order. The number of counts is a chosen test length. Observer 0’s journal runs on a separate clock. Playback speed only sets how fast the display changes.</p>
 <p>The unmarked trial preserves indistinguishable alternatives. The control marks all three positions after every visit and averages over the marks. The chart compares terminal probabilities on separate copies at each count. Its lines connect samples. The native screen shows wiring. These reports give no calibrated spatial range or bearing.</p>
 <p id="v4-energy-line"></p>
-<p id="v4-gap-note">At B, subtract the probability of an upper from that of a vacancy. This equals one plus the negative reading minus twice the occupied reading. Each sweep uses two local counts. The frequency compares stationary modes on the prepared triple. Its absolute rest energy is unresolved. <a id="v4-read-pair">Inspect the original pair</a></p>
+<p id="v4-gap-note">At B, subtract the probability of an upper from that of a vacancy. This equals one plus the negative reading minus twice the occupied reading. Each sweep uses two local counts. The frequency compares stationary modes on the prepared triple. <a id="v4-read-pair">Inspect the original pair</a></p>
 <p id="v4-source"></p>
 <p><a id="v4-archive">Open this preparation in the Atlas</a> · <a id="v4-records">Source records (JSON)</a> · <a href="catalogue.html#releases">Excitations</a></p>
 </details>

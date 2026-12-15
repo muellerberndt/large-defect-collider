@@ -15,9 +15,11 @@ const UNREAD=-128, NONE=4294967295;
 const UNREAD8=255;   // a count nobody could read: a member contact leaves the reporting core
 export const tally=(x)=>x===UNREAD8?'unread':fmt(x);
 const orNull=(x)=>x===UNREAD8?null:x;   // the same count in a downloaded record
+// Closed trees whose calculated release leaves the charge counts of the repairs dependent on each other, from the measures file.
+export const correlatedTotal=(m)=>Object.values(m.correlated).reduce((n,h)=>n+Object.values(h).reduce((a,b)=>a+b,0),0);
 const require=(ok,why)=>{if(!ok)throw Error(why);};
 const el=(id)=>document.getElementById(id);
-const tag=(kind='Archived')=>'Collective preparations · Radius 13,952 · '+kind;
+const tag=(kind='Archived groups (Tests 1, tallied by us) · releases calculated on copies (Tests 2a)')=>'Linked groups, candidates for collective excitations · Radius 13,952 · '+kind;
 // Charges in thirds of e, written in units of e.
 export const charge=(x)=>{
   if(x===UNREAD)return 'unread';
@@ -51,7 +53,7 @@ export function loadRuns(c){
   }).catch((e)=>{runsFile=null;throw e;});
   return runsFile;
 }
-const runsTable=(r)=>'<p>The same enumeration on the three v3 cuts of seed '+r.seed+', separate archived runs at radius 2,582, 3,000 and 7,904, finds the same groups. Every reporting home of a v3 cut has the same projected records as in '+r.large.run+'. Every closed group of a v3 cut is the group with the same id here, with the same repairs, bridges and flags, and every group here whose homes and their neighbours report in the v3 cut is a closed group there.</p>'+
+const runsTable=(r)=>'<p>The same enumeration on the three v3 cuts of seed '+r.seed+', archived at radius 2,582, 3,000 and 7,904, finds the same groups. These are nested cuts of one seeded preparation: the agreement checks coverage and is no independent repetition. Every reporting home of a v3 cut has the same projected records as in '+r.large.run+'. Every closed group of a v3 cut is the group with the same id here, with the same repairs, bridges and flags, and every group here whose homes and their neighbours report in the v3 cut is a closed group there.</p>'+
   table(['Cut','Reporting homes','Groups of two or more','Closed','Closed, three or more','Groups of '+r.large.run+' inside','Differences'],r.cuts.map((x)=>{
     const diff=Object.entries(x.records).filter(([k])=>k!=='reporting_homes'&&k!=='first_differing_offsets').reduce((n,[,v])=>n+v,0)+
       x.closed.missing_in_large+x.closed.different+x.interior.missing_in_small+x.interior.different;
@@ -224,7 +226,7 @@ export function drawing(t,q,{width=Math.min(660,330+42*t.repairs),height=Math.mi
 const shapeOf=(c,t)=>c.shapes.find((s)=>s.id===t.shape);
 const evidence=[
   ['connected','Connected','Enrolled quiet contacts join the repairs in the settled archive.'],
-  ['correlated','Correlated','After one sweep on an isolated closed tree the negative charge counts on the repairs do not factor into independent readings.'],
+  ['correlated','Correlated in the calculated release','On fresh copies of an isolated closed tree the registered release predicts negative charge counts on the repairs that do not factor into independent readings after one sweep.'],
   ['persistent','Persistent','Named observers recognize the same group in later comparisons on their own clocks.'],
   ['mobile','Mobile','Observers record the group at another place while it stays recognizable.'],
   ['bound','Bound','Separating the members changes a reading that separate repairs leave unchanged.'],
@@ -256,12 +258,12 @@ const terminalStatus=(key,t,g)=>{
   return g.flags&3?'reported fragment only':'calculated';
 };
 const overviewStudy=(m)=>'<h3>Do the repairs act together?</h3>'+
-  '<p>In <strong>134,242 of '+fmt(m.counts.closed_tree)+' closed groups without a ring</strong>, the charges left on the repairs after one sweep are correlated. Each repair starts with one negative charge. When a bridge transfers it, one repair can gain what another loses. Hold the bridges still and every repair keeps exactly one.</p>'+
-  '<p>Try <a href="#collective/group/4078970365">a changed return rate</a>, <a href="#collective/group/4078072624">a correlation the return rate misses</a> or <a href="#collective/group/4077605815">an independent first sweep</a>. Each group has a clock table and an energy bound. The experiment uses fresh copies of the recorded loads.</p>'+
+  '<p>On fresh copies of <strong>'+fmt(correlatedTotal(m))+' of the '+fmt(m.counts.closed_tree)+' closed groups without a ring</strong>, the registered release predicts that the charge counts of the repairs after one sweep depend on each other. The archive supplies the starting labels and the order of the contacts, and no terminal frequency. Each repair starts with one negative charge. When a bridge transfers it, one repair can gain what another loses. Hold the bridges still and every repair keeps exactly one.</p>'+
+  '<p>Try <a href="#collective/group/4078970365">a changed return probability</a>, <a href="#collective/group/4078072624">a correlation the return probability misses</a> or <a href="#collective/group/4077605815">an independent first sweep</a>. Each group has a clock table and an energy bound. The experiment uses fresh copies of the recorded loads.</p>'+
   more('Which charges can this group show?', '<p>Count every distinct immediate neighbour as well as the members. All 139,507 readable regions have negative total charge. Another 23 have incomplete coverage. Of the readable ones, <a href="#collective/find/any/any/any/any/-3/connected">2,631 give −e</a>. The <a href="#collective/find/any/any/any/any/-3/correlated">2,578 with a correlated interior</a> pass two different tests. The neighbours stay outside the release, so we have no evidence that they travel with the group.</p>'+
-    '<p>Each repair contributes −e. Even if every available neighbouring home contributes +e/3, a connected group of three or more still has a negative sum. A different detector or a wider region is a separate test. <a href="particles-bosons.html#v4-group-charge">Particle implications</a></p>')+
-  more('What can we weigh?', '<p>Compare a preparation to the lowest mode of the same experiment. One return rate bounds this energy difference. Replacing all neutral singles with vacancies can leave the rate unchanged. The rest energy of one particle is still unknown.</p>'+
-  '<p>Observer 0 records when each member’s first report arrived. An assumed static geometry turns those dates into limits on clock rates. The same records can fit different masses. A separate volume measurement and an independently calibrated light signal are needed to test gravity.</p>'+
+    '<p>The two homes of each repair hold −e together. Even if every available neighbouring home contributes +e/3, a connected group of three or more still has a negative sum. A different detector or a wider region is a separate test. <a href="particles-bosons.html#v4-group-charge">Particle implications</a></p>')+
+  more('What do the energy and clock readings compare?', '<p>Compare a preparation to the lowest mode of the same experiment. One return probability bounds this energy difference. Replacing all uppers (0) with vacancies can leave it unchanged.</p>'+
+  '<p>Observer 0 records the entry of its journal at which each member’s first report arrived. An assumed static geometry turns those entries into limits on clock rates. The same records fit sources of different strength. A separate volume measurement and an independently calibrated light signal are needed to test gravity.</p>'+
   '<p>'+paper('group_return','Energy calculation')+' · '+paper('member_correlation','Correlation test')+' · '+paper('lapse_volume','Gravity and clocks')+' · '+paper('clock_source','Radial pressure test')+'</p>');
 const roundDown=(v)=> (Math.floor(v*100000)/100000).toFixed(5);
 const roundedUpper=(v)=> (Math.ceil(v*1e7)/1e7).toFixed(7);
@@ -270,21 +272,21 @@ export function measuredPanel(t,q,g,m){
   const {correlated,unlike}=evidenceFor(t,q,g);
   const [lo,hi]=m.unlike_bridges_min_max;
   const claim=correlated===null?(t.cycles?'This group contains a ring. Hold enough bridges still to leave a connected tree. The table gives the two extremes across those cuts, one row when they agree.':'The group touches the reporting boundary. Only the known fragment was isolated for this test.'):
-    correlated?(unlike?'The return rate falls when the bridges are active. The charges on the repairs are correlated.':'The return rate is unchanged. The charge counts still reveal a correlation because a strict pair can move a charge before its bridge acts.'):
-    'At this stop the repairs act independently. All bridges meet matching charges before either repair can change them.';
+    correlated?(unlike?'In the calculation the return probability falls when the bridges are active, and the charge counts of the repairs depend on each other.':'In the calculation the return probability is unchanged. The charge counts still depend on each other because a strict pair can move a charge before its bridge acts.'):
+    'In the calculation the repairs act independently at this stop. All bridges meet matching charges before either repair can change them.';
   const rows=['0','-1'].flatMap((f)=>Object.entries(m.return_test[f]).map(([n,a])=>[
     f==='0'?'0':'−1',String(n),a.probability.toPrecision(6),m.separate_return_test[f].toPrecision(6),'≥ '+roundDown(a.lower)]));
   return '<h3>What returns after one sweep?</h3><p><strong>'+claim+'</strong></p>'+
-    '<p>On fresh copies, the '+g.repairs+' homes that began with a negative single each ask whether they hold one again. A return needs every answer to be yes. '+(lo===hi?plural(lo,'bridge starts','bridges start'):lo+' to '+hi+' bridges start')+' with unlike charges in the tested release.</p>'+
-    table(['Incoming field','Unlike contacts','Return with bridges','Return separately','Excess energy¹'],rows)+
-    '<p class="note">¹ Lower bound in radians per sweep above this preparation’s lowest mode. Each retained contact acts once. Sweep lengths can differ. This does not measure rest mass or binding.</p>'+
-    more('What does correlation establish?', '<p>On a closed tree each repair starts with one negative single. After one sweep, compare the numbers on opposite sides of a bridge. If one side gains or loses charge, the other side must change too. A classical exchange model with a shared transfer can reproduce this comparison. No observation of binding or collective motion follows.</p>'+
-      '<p>When correlation is present, at least one bridge separates the measured joint and independent predictions by more than 0.375 percentage points under both field settings. '+paper('member_correlation','Derivation and controls')+'</p>')+
+    '<p>On fresh copies, the '+g.repairs+' homes that began with a lower (−e) each ask whether they hold one again. A return needs every answer to be yes. '+(lo===hi?plural(lo,'bridge starts','bridges start'):lo+' to '+hi+' bridges start')+' with unlike charges in the tested release.</p>'+
+    table(['Incoming field','Unlike contacts (repairs + bridges)','Return with bridges','Return separately','Excess energy¹'],rows)+
+    '<p class="note">¹ Lower bound in radians per sweep above this preparation’s lowest mode. Each retained contact acts once. Sweep lengths can differ. It is no measurement of binding.</p>'+
+    more('What does correlation establish?', '<p>On a closed tree each repair starts with one lower (−e). After one sweep, compare the numbers on opposite sides of a bridge. If one side gains or loses charge, the other side must change too. A classical exchange model with a shared transfer can reproduce this comparison. No observation of binding or collective motion follows.</p>'+
+      '<p>When correlation is present, at least one bridge separates the calculated joint probability from the product of the two calculated single probabilities by more than 0.375 percentage points under both field settings. '+paper('member_correlation','Derivation and controls')+'</p>')+
     more('Preparation and controls','<p>Use the settled labels with a fixed exterior. Supply the incoming field on each strict contact from former double to vacancy. Keep its recorded write. On an unlike quiet contact orient the supplied field from negative to neutral. Release each repair separately for the comparison. A single change of charge across a tree edge prevents full return.</p>'+
-      '<p>Replacing every neutral single with a vacancy can leave the charge, exchange and electric comparisons unchanged. Occupancy distinguishes those preparations. '+paper('neutral_control','Neutral control')+' · '+paper('group_return','Energy bound')+' · '+paper('member_correlation','Joint charge test')+'</p>')+
-    more('When did observer 0 hear each member?', '<p>These are counts on observer 0’s clock at the first receipt of each home’s initial report. Each row tests that member separately as the possible centre of a stationary source.</p>'+
+      '<p>Replacing every upper with a vacancy can leave the charge, exchange and electric comparisons unchanged. Occupancy distinguishes those preparations. '+paper('neutral_control','Neutral control')+' · '+paper('group_return','Energy bound')+' · '+paper('member_correlation','Joint charge test')+'</p>')+
+    more('At which entry did observer 0 hear each member?', '<p>These are entries of observer 0’s journal at the first receipt of each home’s initial report. Each row tests that member separately as the possible centre of a stationary source.</p>'+
       table(['Home','Native offset','First receipt','Clock ratio ceiling'],m.centres.map((x,i)=>[String(i+1),fmt(x.home),x.observer_zero_receipt==null?'unheard':fmt(x.observer_zero_receipt),x.lapse_upper==null?'unresolved':'&lt; '+roundedUpper(x.lapse_upper)]))+
-      '<p>The ceiling applies to the lapse at observer 0 divided by the lapse at the named centre. It assumes equal proper ticks and that every missing report means a signal could not arrive. A final-count arrival leaves no interval to test. The rows are alternative centres and give no individual weight. '+paper('collective_index','Clock assumptions')+' · '+paper('../row_27/shell_ray','A failed geometry test')+'</p>')+
+      '<p>The ceiling applies to the lapse at observer 0 divided by the lapse at the named centre. It assumes equal proper ticks and that every missing report means a signal could not arrive. A final-count arrival leaves no interval to test. The rows are alternative centres, and a ceiling ranks no entry. '+paper('collective_index','Clock assumptions')+' · '+paper('../row_27/shell_ray','A geometry test and its outcome')+'</p>')+
     more('Which experiments are complete?',table(['Comparison','Status','What to compare'],experiments.map(([name,what],i)=>[name,terminalStatus(i,t,g),what])));
 }
 
@@ -423,17 +425,17 @@ function overview(c,body,args,{route,noMatch,meta}){
     '<form id="collective-find" class="choices"><label>Group id or home offset<input id="collective-number" inputmode="numeric" pattern="[0-9, ]*" autocomplete="off" placeholder="e.g. '+fmt(c.topologies[0].representative.group).replace(/,/g,'')+'"></label><button type="submit">Find</button></form>'+
     '<p class="note">A group id is three times the lowest native offset of its homes plus the slot of that home’s strict contact. Any home offset of a member finds its group.</p>'+
     '<h3 id="collective-evidence">Evidence</h3>'+
-    table(['Level','Groups','What it needs'],evidence.map(([k,name,need])=>[name,k==='correlated'?fmt(134242):c.evidence[k]==null?'not established':fmt(c.evidence[k]),need]))+
-    '<p class="note">The correlation test covers 134,809 closed trees. In 567 the first sweep gives independent charges. Another 23 groups touch the reporting boundary and 4,698 contain rings. Their partial tests are listed separately. A correlation alone cannot establish a bound particle.</p>'+
-    more('Groups of three: chains, forks and rings',
-      '<p>Count every set of three repairs joined by two or three bridges. A chain runs through the middle repair from one home to the other. A fork joins both bridges at the same home. A ring closes all three.</p>'+
-      table(['Triple','Whole group of three','Inside a larger group'],[['Chain through a repair','through'],['Fork at one home','fork'],['Ring','ring']].map(([name,k])=>[name,fmt(tr[k+'_whole']??0),fmt(tr[k+'_inside']??0)])))+
+    table(['Level','Groups','What it needs'],evidence.map(([k,name,need])=>[name,k==='correlated'?fmt(correlatedTotal(meta)):c.evidence[k]==null?'not established':fmt(c.evidence[k]),need]))+
+    '<p class="note">The first level counts archived records. The second is a calculation on prepared copies of the recorded patterns. Its counts are in the measures file, and the catalogue file leaves this level empty because it records the settled archive alone. The correlation calculation covers '+fmt(meta.counts.closed_tree)+' closed trees. In '+fmt(meta.counts.closed_tree-correlatedTotal(meta))+' the first sweep gives independent charges. Another '+fmt(meta.counts.open_tree)+' groups touch the reporting boundary and '+fmt(meta.counts.cut)+' contain rings. Their partial tests are listed separately. A correlation alone cannot establish a bound particle.</p>'+
+    more('Groups of three: crossed, forked and ring',
+      '<p>Count every set of three repairs joined by two or three bridges. In a crossed triple the bridges meet different homes of the middle repair, so the connection runs through that repair. In a fork both bridges meet the same home. A ring closes all three. The shape “chain of 3” in the table above covers the crossed and the forked triples.</p>'+
+      table(['Triple','Whole group of three','Inside a larger group'],[['Crossed, through the middle repair','through'],['Fork at one home','fork'],['Ring','ring']].map(([name,k])=>[name,fmt(tr[k+'_whole']??0),fmt(tr[k+'_inside']??0)])))+
     more('What returns on the two-repair groups?',
-      '<p>All 912,518 four-home groups have a separate trial. Both original negative holders check their own charge after one sweep. At zero starting field the joint return is 25.03% for 456,107 groups with matching bridge charges and 12.52% for 456,411 with unlike charges. This includes 167 isolated fragments at the boundary. '+paper('pair_return','Comparison and field controls')+'</p>')+
+      '<p>A separate calculation covers the 912,518 four-home groups by pattern: 56 patterns, two fields, isolation supplied. Both original negative holders check their own charge after one sweep. At zero starting field it predicts a joint return of 25.03% for the 456,107 groups with matching bridge charges and 12.52% for the 456,411 with unlike charges. This includes 167 isolated fragments at the boundary. '+paper('pair_return','Comparison and field controls')+'</p>')+
     more('Linked pairs inside larger groups',
       '<p>The release test of <a href="#bridges">linked repairs</a> uses the '+fmt(isolated)+' bridges between two single-seam footprints. '+fmt(isolated-isolatedLarger)+' of them form a group of two. In the other '+fmt(isolatedLarger)+', the two repairs belong to a larger group whose other members stay fixed in that test. Of all '+fmt(c.baseline.bridges)+' bridges, '+fmt(bridgesLarger)+' lie inside groups of three or more.</p>'+
       table(['Pattern of the release test','Bridges','In a group of two','In a larger group'],pairRows.filter((p)=>p.view).sort((a,b)=>a.view-b.view).map((p)=>[
-        '<a href="#bridges/'+p.view+'">'+p.view+'</a> · '+p.pattern.slice(0,2).map((x)=>x>0?'+'+x:String(x)).join(', '),fmt(p.links),fmt(p.in_pairs),fmt(p.in_larger)])))+
+        '<a href="#bridges/'+p.view+'">'+p.view+'</a> · '+p.pattern.slice(0,2).map((x)=>x>0?'+'+x:String(x).replace('-','−')).join(', '),fmt(p.links),fmt(p.in_pairs),fmt(p.in_larger)])))+
     more('Footprint classes of the members',
       '<p>Each repair also belongs to one <a href="#formations">footprint</a>: seams that share closed native faces. Of the '+fmt(inLarger)+' repairs in groups of three or more, '+fmt(single.in_larger)+' are single-seam footprints, '+fmt(incomplete.in_larger)+' have a footprint that leaves the reporting core and '+fmt(inLarger-single.in_larger-incomplete.in_larger)+' share a footprint with another seam. The group and the footprint are different readings: bridges are quiet contacts, footprints follow shared faces.</p>')+
     more('How were the groups found?',
@@ -441,7 +443,7 @@ function overview(c,body,args,{route,noMatch,meta}){
       '<p>An independent counter in Python reads the same records with SciPy and finds the same repairs, bridges, groups, sizes, rings, degrees, partition and, group by group, the same boundary flags. Every bridge is enrolled at both ends, and the two ends of every bridge, and of every repair in a group, agree on its service rank. A rank orders services; it is no time on any observer’s clock.</p>'+
       '<p>A topology is the graph of the homes, strict contacts and bridges up to relabelling. A pattern adds, per home, the load before settlement and the settled charge, and per bridge end whether that home had repaired before the bridge was served. Topologies are numbered by size and then by count, patterns by count. The group id does not depend on these numbers.</p>'+
       '<div id="collective-runs"></div>')+
-    '<div class="sources note"><a href="'+science+'/README.md">Method and controls ↗</a> &nbsp; <a download href="'+new URL(folder+'collective.json',base).href+'">collective.json ↓</a></div>';
+    '<div class="sources note"><a href="'+science+'/README.md">Method and controls ↗</a> &nbsp; <a download href="'+new URL(folder+'collective.json',base).href+'">collective.json ↓</a> &nbsp; <a download href="'+new URL(folder+'collective-measures.json',base).href+'">collective-measures.json ↓</a></div>';
   loadRuns(c).then((r)=>{const box=el('collective-runs');if(box)box.innerHTML=runsTable(r);})
     .catch((e)=>{const box=el('collective-runs');if(box)box.textContent='The comparison with the v3 cuts could not be verified against its receipt.';console.error(e);});
   if(found)el('collective-list').onclick=()=>{
@@ -506,7 +508,7 @@ async function entry(c,body,[tid,pid='1',nth='1',...extra],{route,noMatch,job,kn
       '<h4>Distinct footprints among the members</h4>'+hist(t.footprints,(k)=>tally(Number(k)))+
       '<p class="note">At '+fmt(t.bridges_after_both)+' bridges both homes had already repaired when the bridge was served, at '+fmt(t.bridges_before_both)+' neither had. '+fmt(t.cross_footprint_bridges)+' bridges join different footprints. '+fmt(t.booked_changes)+' booked comparisons that members issued across the boundary changed the reading.</p>')+
     '<p><a href="#collective">All topologies</a>'+(shape.topologies.length>1?' · Same shape: '+shape.topologies.filter((x)=>x!==t.id).slice(0,12).map((x)=>'<a href="#collective/'+x+'">T'+x+'</a>').join(' '):'')+'</p>'+
-    '<div class="sources note"><a href="'+science+'/README.md">Method and controls ↗</a> &nbsp; <a download href="'+new URL(folder+'collective.json',base).href+'">collective.json ↓</a></div>';
+    '<div class="sources note"><a href="'+science+'/README.md">Method and controls ↗</a> &nbsp; <a download href="'+new URL(folder+'collective.json',base).href+'">collective.json ↓</a> &nbsp; <a download href="'+new URL(folder+'collective-measures.json',base).href+'">collective-measures.json ↓</a></div>';
   const go=(p,k)=>{route('collective',String(t.id),String(p),String(k));entry(c,body,[String(t.id),String(p),String(k)],{route,noMatch,job});};
   el('collective-pattern').onchange=()=>{go(el('collective-pattern').value,1);el('collective-pattern')?.focus({preventScroll:true});};
   el('collective-example').onchange=()=>{
@@ -684,8 +686,8 @@ async function preparation(c,t,q,g,v,m){
       detector:'Terminal lower counts per strict repair, and joint recovery of all original lower holders after one sweep. All attempts count.',
       controls:'Fresh sharp copies, fixed exterior. Supply f from double to vacancy before strict repair and from lower to upper on unlike quiet contacts. Compare with all bridges held.',
       clock:'Observer 0 first receipt of each initial report. Each ceiling assumes one alternative centre, stationary equal proper ticks and exact optical accessibility.',
-      interpretation:'The energy lower bound is relative to the lowest mode. A correlation alone leaves binding, identity and rest mass open.',
+      interpretation:'The energy lower bound is relative to the lowest mode. A correlation alone leaves binding and identity open.',
       calculation:research+'group_return.md',correlation_test:research+'member_correlation.md',clock_test:research+'collective_index.md'},
-    scope:'Archived settlement of shot 0. A null reading, listed under unread, is one this cut cannot give: a member contact or a member footprint leaves the reporting core. A rank orders services and is no time on any observer’s clock. No elapsed time, rest energy or particle assignment follows from this record.',
+    scope:'Archived settlement of shot 0. A null reading, listed under unread, is one this cut cannot give: a member contact or a member footprint leaves the reporting core. A rank orders services and is no time on any observer’s clock. No elapsed time or particle assignment follows from this record.',
     source:location.href};
 }

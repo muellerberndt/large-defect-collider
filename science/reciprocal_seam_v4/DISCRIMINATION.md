@@ -31,7 +31,7 @@ Write q in thirds of e. With initial readings u from A to B and v from B to X, t
 | +1 | +18 | .356252–.387549 | .187884–.203150 | .373529–.374293 |
 | +1 | −18 | .018679–.019397 | .195344–.211286 | .373389–.374193 |
 
-The charged predictions with and without a distinguishing tag separate even with ±.01 absolute probability error on each reading. For negative inputs the tag is a rival calculation. Only one negative single is available in the registered code. A separate apparatus can carry a tag. Neither the difference nor its sign fixes physical spin, a flavour or a rest mass. A common price per conserved stock multiplies every path to a given stop by the same phase.
+The charged predictions with and without a distinguishing tag separate even with ±.01 absolute probability error on each reading. For negative inputs the tag is a rival calculation. Only one negative single is available in the registered code. A separate apparatus can carry a tag. Neither the difference nor its sign fixes physical spin or a flavour. A common price per conserved stock multiplies every path to a given stop by the same phase.
 
 ## Equal positive thirds
 

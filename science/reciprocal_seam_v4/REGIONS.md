@@ -45,8 +45,8 @@ positive composite. There is no weak current or spin measurement on it.
 For the +e/3,+e/3 pair, the [isolated comparison](../../docs/LSS/v4-energy.js)
 allows either zero or π/4 radians above its minimum depending on the colour
 preparation. These readings do not select either alternative. The 164,592
-release triples have a vacancy where this comparison needs a held single.
-Their relative energies and return rates cannot assign these regions a mass.
+release triples have a vacancy where this comparison needs a held single,
+so their relative energies and return rates belong to another preparation.
 
 ## Reproduction
 

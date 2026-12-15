@@ -2,7 +2,7 @@
 
 13 December 2026 · [Plan](MARKERS_PLAN.md) · [Candidate register](https://ldc.floatingpragma.ai/v4/standard-model.html) · [Journal](https://ldc.floatingpragma.ai/v4/journal.html) · [Source audit](../../docs/LSS/data/reciprocal_seam_v4/observer-audit.json) · [Transfers and field](../../docs/LSS/data/reciprocal_seam_v4/markers.json) · [Release comparisons](../../docs/LSS/data/reciprocal_seam_v4/contrast.json) · [Occupancy probe](../../docs/LSS/data/reciprocal_seam_v4/probe.json)
 
-**A separate pair can detect the electric change from a strict repair on a matched field replay. A vacant receiver also records a positive third on the booked instrument. An added detector can distinguish a neutral delivery from an empty receiver on fresh copies.** None of these comparisons separates flavours, measures physical spin or resolves an absolute rest mass.
+**A separate pair can detect the electric change from a strict repair on a matched field replay. A vacant receiver also records a positive third on the booked instrument. An added detector can distinguish a neutral delivery from an empty receiver on fresh copies.** None of these comparisons separates flavours or measures physical spin.
 
 Use Level 202, radius 13,952, seed 2026120202, sharp electric shot zero, release `20261203-electric-seams-v1`, campaign `20261213-v4-r13952-01`. The [manifest](https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261213-v4-r13952-01/observations/level202-r13952/manifest.json) SHA-256 is `da2481fb5502cd5e7dfe3a99d7962a596a7ad33af50034299f46ba4a97ee5c07`. All addresses below are native offsets. Electric integers in the downloads count thirds of e. The [v4 rule](https://github.com/FloatingPragma/observer-patch-holography/blob/3be1e78ac7d1c7a31e7f2327803d860e1b74f941/model/candidate_laws/reciprocal_seam_v4/SPEC.md) inherits the primary and booked operations. The terminal material trial and the sharp idle electric trial use separate copies. A material receipt checks the route. Its sign cannot substitute for the sharp charge.
 
@@ -54,7 +54,7 @@ Isolate the six bookmarked single–vacancy pairs. On each copy use one oriented
 | −3 | .997189 | .603430 | .701048 |
 | 0 | 1 | 1 | 1 |
 
-Parking the exchange leaves B empty. At ±.001 per probability the reversal resolves both charged contrasts. All three positive labels agree. The absolute fields, compensation and release are supplied. [Independent exponentiation](contrast.py) checks the pair and triple calculations to 2 × 10⁻¹². As in the [recoil experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/3be1e78ac7d1c7a31e7f2327803d860e1b74f941/model/candidate_laws/reciprocal_seam_v4/openwave/consensus/RECOIL.md), a common price per conserved stock multiplies every amplitude at fixed count by the same phase. The numerical offset controls confirm the cancellation. Neither a response difference nor a relative phase measures a rest energy here.
+Parking the exchange leaves B empty. At ±.001 per probability the reversal resolves both charged contrasts. All three positive labels agree. The absolute fields, compensation and release are supplied. [Independent exponentiation](contrast.py) checks the pair and triple calculations to 2 × 10⁻¹². As in the [recoil experiment](https://github.com/FloatingPragma/observer-patch-holography/blob/3be1e78ac7d1c7a31e7f2327803d860e1b74f941/model/candidate_laws/reciprocal_seam_v4/openwave/consensus/RECOIL.md), a common price per conserved stock multiplies every amplitude at fixed count by the same phase. The numerical offset controls confirm the cancellation.
 
 ## A probe for the silent booking
 
@@ -64,7 +64,7 @@ On 19 neutral and 19 negative preparations the strict probabilities in the four 
 
 ## What earns a point?
 
-These scores describe the first study. [The follow-up](DISCRIMINATION.md) extends the same occupancy test to 1,182 fractional bookings. The current register gives the down-type antiquark group three points with that control and two for archived measurements alone.
+The table gives the scores of the [current register](https://ldc.floatingpragma.ai/v4/standard-model.html). The occupancy design covers the 19 neutral and 19 negative preparations of this study and, through [the follow-up](DISCRIMINATION.md), 1,182 fractional bookings. The [regional charge sums](REGIONS.md) earn four further groups a source point under the primary design. These sums occur at the rate of independent draws of the declared sampler, so the point marks a site for a follow-up and no carrier. The [census of W and Z contents](families/boson_census/NOTE.md#scoring-rule) fixed beforehand that a count of sites needs a recorded isospin-one signature, and those contents, which occur at the rate of independent labels with the strict pairs kept (null S of the census), earn no source point.
 
 Apply the [five questions](../electric_catalogue/RANKING.md) and count each design once per group. The primary and booked records give the archive column. The matched field comparison uses the measured difference. The independently calibrated occupancy design uses the measured launch and an additional detector. Each earns controlled response only. The isolated tree with additional absolute fields is a prediction under extra settings, kept separate. The scores order follow-ups. They have no probability calibration.
 
@@ -72,9 +72,10 @@ Apply the [five questions](../electric_catalogue/RANKING.md) and count each desi
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Negative charged leptons | 2 | 3 | 2 | 2 | 2 | 3 |
 | Neutral leptons and antiparticles | 1 | 2 | 1 | 2 | 1 | 2 |
-| Down-type antiquarks | 2 | 2 | 1 | 1 | 2 | 2 |
+| Down-type antiquarks | 2 | 3 | 2 | 2 | 2 | 3 |
 | Photon-compatible field | 1 | 2 | 1 | 2 | 2 | 1 |
-| Other nine groups | 0 | 0 | 0 | 0 | 0 | 0 |
+| Positive charged leptons, up-type quarks, down-type quarks and up-type antiquarks, each | 1 | 1 | 0 | 1 | 1 | 1 |
+| Gluon, W⁺, W⁻, Z and Higgs, each | 0 | 0 | 0 | 0 | 0 | 0 |
 
 The download recomputes dense ranks for every omission. Removing one design removes that evidence alone. All share a law, and replay preparations have dependencies on the measured sources. No spin, defining field representation or species point is awarded. A response on this instrument cannot exclude an alternative that gives the same records.
 

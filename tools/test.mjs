@@ -65,6 +65,8 @@ run('cross-runtime parity on the shipped module and its receipt',process.execPat
 run('electric kernel in the native runner and the browser module',process.execPath,['tools/verify-electric.mjs'],{skip:native()});
 node('v4 source digests and local history controls','tools/verify-v4-reports.mjs');
 node('v4 catalogue, footprints, arrival counts and release comparisons','docs/LSS/v4-catalogue-test.mjs');
+node('v4 catalogue statements: kinds of reading, defined terms and quoted numbers','tools/verify-v4-catalogue-text.mjs');
+node('v4 base tables against a second count of every archived row','tools/verify-v4-recount.mjs');
 node('v4 relative energy, duration and return comparisons','docs/LSS/v4-energy-test.mjs');
 node('v4 player and marked controls','docs/LSS/v4-player-test.mjs');
 node('v4 settled spheres, the Level 202 camera and releases on complete spheres','tools/verify-v4-player-data.mjs');

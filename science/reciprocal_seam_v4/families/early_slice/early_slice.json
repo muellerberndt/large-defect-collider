@@ -1,0 +1,1328 @@
+{
+ "schema": "oph.early-slice.v2",
+ "run": "level202-r13952",
+ "release": "20261203-electric-seams-v1",
+ "manifest_sha256": "da2481fb5502cd5e7dfe3a99d7962a596a7ad33af50034299f46ba4a97ee5c07",
+ "inputs_sha256": {
+  "census.json": "bfe296ce5df2dce8ae805242cc3c267fb09baa9ba4fac5b541c16d941eaa7434",
+  "runs.json": "7d831e5563dcb8e5b08b85e4b18c055735ee35188af2054daa2400b17ad542ee",
+  "beat.json": "1a09cd8d2f88929e5b31022abcd88d96da328c0c34c984feef9454d5b9a37f0e",
+  "information.json": "598fb0bbad3be41ee1ae1facff2b87babd3e952cc1a70a8b2a04e51755505adc",
+  "eligible.json": "47e2ad1880d9ad02844b761a89a9951e41159c99b4591e516d841ede081353a9"
+ },
+ "method_sha256": "9d502a0c61199f64bc39da1ec04ba949f26b544a25ce7a147c2bf96e9549084b",
+ "E1_extent": {
+  "stored_receivers": 7,
+  "records_per_stored_receiver": [
+   10237,
+   10238,
+   10239,
+   13951,
+   13951,
+   13951,
+   13952
+  ],
+  "records_observer_0": 13952,
+  "bracket_window_intervals": 2781,
+  "bracket_window_consecutive_records": 2782,
+  "owners_in_cut": 296040529,
+  "reporting_owners": 292008385,
+  "homes_within_13952_links_on_the_flat_tiling": 292008385,
+  "reporting_equals_that_ball": true,
+  "journal_of_observer_0": {
+   "initial_readings": 284099809,
+   "share_of_the_reporting_homes": 0.9729166133362916,
+   "reporting_homes_not_arrived": 7908576
+  },
+  "owners_on_level_202_sphere": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+  "owners_on_level_202_sphere_float": 8.263199609878107e+122,
+  "cut_share_of_sphere": 3.5826379971034846e-115,
+  "counting_bound": {
+   "premise": "a journal of r records holds at most 1 + 3r(r+1)/2 homes, the flat count",
+   "least_records_for_every_home_of_level_202": "23470832409436905875798299996636805555054605812606000030470045",
+   "least_records_float": 2.3470832409436907e+61,
+   "least_records_in_units_of_2_to_the_202": 3.6514837167011076,
+   "records_of_observer_0_as_a_share_of_that": 5.9443993108613935e-58,
+   "share_of_the_homes_held_by_the_sealed_journals": {
+    "8": 0.9973686218261719,
+    "10": 0.9973670482635498,
+    "13": 0.9973623588681221
+   },
+   "least_records_for_the_smallest_of_these_shares_float": 2.3439858154727496e+61
+  },
+  "seals_of_one_journal_at_a_vertex_home": {
+   "8": 1536,
+   "10": 6144,
+   "13": 49152
+  },
+  "seal_level_202_extrapolated_not_run": {
+   "in_units_of_2_to_the_202": {
+    "smallest_by_position": 5.0,
+    "largest_by_position": 6.0,
+    "at_the_position_of_observer_0": 5.4
+   },
+   "records": {
+    "smallest_by_position": 3.2138760885179806e+61,
+    "largest_by_position": 3.8566513062215767e+61,
+    "at_the_position_of_observer_0": 3.470986175599419e+61
+   },
+   "share_held_by_observer_0": {
+    "smallest_by_position": 4.3411754578359326e-58,
+    "largest_by_position": 3.617646214863277e-58,
+    "at_the_position_of_observer_0": 4.0196069054036415e-58
+   }
+  },
+  "under_c6_seconds": {
+   "observer_0": 7.5218678144e-40,
+   "bracket_window": 1.4993057907e-40
+  }
+ },
+ "E2_kind_of_record": {
+  "holders_at_an_end_of_a_booked_comparison": 105404798,
+  "share_of_the_reporting_holders": 0.3609649702353581
+ },
+ "E3_declared_preparation": {
+  "criterion_p_value": 0.001,
+  "tests": [
+   {
+    "test": "E3a abstained share of internal comparisons",
+    "kind": "share",
+    "hits": 53038830,
+    "total": 437981184,
+    "predicted_share": "31/256",
+    "observed_share": 0.12109842143355638,
+    "expected": 53036784.0,
+    "z": 0.299671721057518,
+    "p_value": 0.7644275711257851
+   },
+   {
+    "test": "E3b moving share of strict comparisons",
+    "kind": "share",
+    "hits": 6248172,
+    "total": 12501370,
+    "predicted_share": "1/2",
+    "observed_share": 0.49979898203156936,
+    "expected": 6250685.0,
+    "z": -1.4214895774028715,
+    "p_value": 0.15517448144922888
+   },
+   {
+    "test": "E3c transfers between two held singles",
+    "kind": "distribution",
+    "total": 37175427,
+    "predicted": [
+     "3/25",
+     "1/25",
+     "0",
+     "3/25",
+     "11/25",
+     "3/25",
+     "0",
+     "1/25",
+     "3/25"
+    ],
+    "cells": [
+     {
+      "observed": 4460763,
+      "expected": 4461051.24
+     },
+     {
+      "observed": 1487804,
+      "expected": 1487017.08
+     },
+     {
+      "observed": 0,
+      "expected": 0.0
+     },
+     {
+      "observed": 4462273,
+      "expected": 4461051.24
+     },
+     {
+      "observed": 16355237,
+      "expected": 16357187.88
+     },
+     {
+      "observed": 4458613,
+      "expected": 4461051.24
+     },
+     {
+      "observed": 0,
+      "expected": 0.0
+     },
+     {
+      "observed": 1488686,
+      "expected": 1487017.08
+     },
+     {
+      "observed": 4462051,
+      "expected": 4461051.24
+     }
+    ],
+    "chi_square": 4.432118330599011,
+    "dof": 6,
+    "p_value": 0.6184108048334627
+   },
+   {
+    "test": "E3d transfers between a held single and a home without a single",
+    "kind": "distribution",
+    "total": 11956048,
+    "predicted": [
+     "3/10",
+     "1/10",
+     "0",
+     "3/10",
+     "1/5",
+     "0",
+     "0",
+     "1/10",
+     "0"
+    ],
+    "cells": [
+     {
+      "observed": 3588683,
+      "expected": 3586814.4
+     },
+     {
+      "observed": 1196987,
+      "expected": 1195604.8
+     },
+     {
+      "observed": 0,
+      "expected": 0.0
+     },
+     {
+      "observed": 3585008,
+      "expected": 3586814.4
+     },
+     {
+      "observed": 2390006,
+      "expected": 2391209.6
+     },
+     {
+      "observed": 0,
+      "expected": 0.0
+     },
+     {
+      "observed": 0,
+      "expected": 0.0
+     },
+     {
+      "observed": 1195364,
+      "expected": 1195604.8
+     },
+     {
+      "observed": 0,
+      "expected": 0.0
+     }
+    ],
+    "chi_square": 4.135455350017561,
+    "dof": 4,
+    "p_value": 0.3879842401017026
+   },
+   {
+    "test": "E3e formed stock to its partner: share of -3",
+    "kind": "share",
+    "hits": 982162,
+    "total": 1962373,
+    "predicted_share": "1/2",
+    "observed_share": 0.5004971022328579,
+    "expected": 981186.5,
+    "z": 1.3927285854075857,
+    "p_value": 0.1637018810492738
+   },
+   {
+    "test": "E3f formed stock to a third home: share of +1 among +1 and +4",
+    "kind": "share",
+    "hits": 382277,
+    "total": 764466,
+    "predicted_share": "1/2",
+    "observed_share": 0.500057556516575,
+    "expected": 382233.0,
+    "z": 0.10064763741486675,
+    "p_value": 0.9198301794877265
+   },
+   {
+    "test": "E3f formed stock to a third home: share of -3 among -3 and +3",
+    "kind": "share",
+    "hits": 210222,
+    "total": 420028,
+    "predicted_share": "1/2",
+    "observed_share": 0.500495205081566,
+    "expected": 210014.0,
+    "z": 0.6418805401808847,
+    "p_value": 0.5209507502314523
+   },
+   {
+    "test": "E3g third receipts: share of the lower marker",
+    "kind": "share",
+    "hits": 268164,
+    "total": 535233,
+    "predicted_share": "1/2",
+    "observed_share": 0.501022918990421,
+    "expected": 267616.5,
+    "z": 1.4967272928031938,
+    "p_value": 0.13446423158200704
+   },
+   {
+    "test": "E3h the 157 trial settings",
+    "kind": "distribution",
+    "total": 52702896,
+    "predicted": [
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157",
+     "1/157"
+    ],
+    "cells": [
+     {
+      "observed": 335809,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335856,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336283,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335490,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335930,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336289,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336844,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335750,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335668,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335649,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336061,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335719,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335737,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335085,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334834,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335670,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336176,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335309,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335652,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336102,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336554,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334631,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336012,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335288,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335573,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335090,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334624,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336010,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335666,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335335,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336093,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335304,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335141,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335007,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335471,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334775,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335642,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335863,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335258,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335473,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336360,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335352,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335472,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335273,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335969,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335967,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335524,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335274,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335848,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335651,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335185,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335771,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335775,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335686,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335860,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336002,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336622,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335213,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336832,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335145,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334236,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336271,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335644,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335991,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335126,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336176,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335246,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334966,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335783,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335195,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335424,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335849,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336190,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335276,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335884,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336332,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336723,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 337777,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336364,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335423,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335813,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335200,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334853,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335457,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336055,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335789,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335506,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334693,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334828,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334271,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336151,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336230,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336408,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336463,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336405,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336222,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334987,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335582,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335899,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336390,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335234,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335917,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335763,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335509,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335474,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335749,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335941,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335645,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335957,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336786,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334713,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336767,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334545,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335465,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 337264,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335779,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335227,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335415,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335049,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335683,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334803,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336723,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335738,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336862,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335982,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336284,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335601,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335855,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335231,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335625,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335129,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335316,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336663,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335789,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336100,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335766,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335867,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336413,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334667,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336789,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335905,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335204,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334497,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335400,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334988,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336155,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335545,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336468,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335101,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336916,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 336224,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335426,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334368,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 334866,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335183,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335874,
+      "expected": 335687.2356687898
+     },
+     {
+      "observed": 335109,
+      "expected": 335687.2356687898
+     }
+    ],
+    "chi_square": 175.04845593304782,
+    "dof": 156,
+    "p_value": 0.14123634507410684
+   }
+  ],
+  "lowest_p_value": 0.13446423158200704,
+  "reading": "declared preparation within sampling error",
+  "added_after_the_audit": [
+   {
+    "test": "loads zero, one and two of the reporting holders",
+    "kind": "distribution",
+    "total": 292008385,
+    "predicted": [
+     "1/7",
+     "5/7",
+     "1/7"
+    ],
+    "cells": [
+     {
+      "observed": 41709912,
+      "expected": 41715483.571428575
+     },
+     {
+      "observed": 208579285,
+      "expected": 208577417.85714287
+     },
+     {
+      "observed": 41719188,
+      "expected": 41715483.571428575
+     }
+    ],
+    "chi_square": 1.0898218076855533,
+    "dof": 2,
+    "p_value": 0.5798934473160362
+   },
+   {
+    "test": "loads zero, one and two in the journal of observer 0",
+    "kind": "distribution",
+    "total": 284099809,
+    "predicted": [
+     "1/7",
+     "5/7",
+     "1/7"
+    ],
+    "cells": [
+     {
+      "observed": 40580404,
+      "expected": 40585687.0
+     },
+     {
+      "observed": 202929343,
+      "expected": 202928435.0
+     },
+     {
+      "observed": 40590062,
+      "expected": 40585687.0
+     }
+    ],
+    "chi_square": 1.1633561063041755,
+    "dof": 2,
+    "p_value": 0.5589596152041614
+   },
+   {
+    "test": "charges -3, 0 and +1 thirds of the prepared singles",
+    "kind": "distribution",
+    "total": 208579285,
+    "predicted": [
+     "1/5",
+     "1/5",
+     "3/5"
+    ],
+    "cells": [
+     {
+      "observed": 41717272,
+      "expected": 41715857.0
+     },
+     {
+      "observed": 41719583,
+      "expected": 41715857.0
+     },
+     {
+      "observed": 125142430,
+      "expected": 125147571.0
+     }
+    ],
+    "chi_square": 0.5919873906302184,
+    "dof": 2,
+    "p_value": 0.7437921173803215
+   },
+   {
+    "test": "third deliveries read on the Z axis",
+    "kind": "share",
+    "hits": 535233,
+    "total": 1605211,
+    "predicted_share": "1/3",
+    "observed_share": 0.3334346699592764,
+    "expected": 535070.3333333334,
+    "z": 0.27235713721199123,
+    "p_value": 0.7853474268640465
+   }
+  ],
+  "third_homes": {
+   "counted": {
+    "deliveries": 1605211,
+    "singles": 1275786,
+    "vacancies": 164592,
+    "doubles": 164833
+   },
+   "counted_shares": {
+    "singles": 0.7947777581887988,
+    "vacancies": 0.10253605289273497,
+    "doubles": 0.10268618891846618
+   },
+   "shares_inferred_from_the_transfer_classes": {
+    "singles": 0.7937044858497324,
+    "vacancies": 0.10265562802519201,
+    "doubles": 0.10317392089804206
+   }
+  }
+ },
+ "E4_asymmetry": {
+  "expected_asymmetry_of_every_pair": 0,
+  "pairs": [
+   {
+    "pair": "held to held, +4 against -4",
+    "plus": 4462051,
+    "minus": 4460763,
+    "asymmetry": 0.00014434908090653911,
+    "standard_error": 0.00033477196385686193,
+    "z": 0.4311862894476381,
+    "p_value": 0.6663329222382188
+   },
+   {
+    "pair": "held to held, +3 against -3",
+    "plus": 1488686,
+    "minus": 1487804,
+    "asymmetry": 0.0002963221781359924,
+    "standard_error": 0.0005796259038058972,
+    "z": 0.5112300471568013,
+    "p_value": 0.6091899811956933
+   },
+   {
+    "pair": "held to held, +1 against -1",
+    "plus": 4458613,
+    "minus": 4462273,
+    "asymmetry": -0.00041027314999877816,
+    "standard_error": 0.0003348081377008397,
+    "z": -1.2253977839850732,
+    "p_value": 0.22042538147412688
+   },
+   {
+    "pair": "held single to a home without a single, -1 against -4",
+    "plus": 3585008,
+    "minus": 3588683,
+    "asymmetry": -0.0005122885833805777,
+    "standard_error": 0.00037336075581280583,
+    "z": -1.372100777612061,
+    "p_value": 0.17003206744549348
+   },
+   {
+    "pair": "held single to a home without a single, +3 against -3",
+    "plus": 1195364,
+    "minus": 1196987,
+    "asymmetry": -0.0006784121560757598,
+    "standard_error": 0.0006465283163783997,
+    "z": -1.0493154574821426,
+    "p_value": 0.2940329540616295
+   },
+   {
+    "pair": "formed to partner, +3 against -3",
+    "plus": 980211,
+    "minus": 982162,
+    "asymmetry": -0.0009942044657157431,
+    "standard_error": 0.0007138537085636011,
+    "z": -1.3927285854075857,
+    "p_value": 0.1637018810492738
+   },
+   {
+    "pair": "formed to third, +3 against -3",
+    "plus": 209806,
+    "minus": 210222,
+    "asymmetry": -0.0009904101631319816,
+    "standard_error": 0.0015429820677425113,
+    "z": -0.6418805401808847,
+    "p_value": 0.5209507502314523
+   },
+   {
+    "pair": "formed to third, +4 against +1",
+    "plus": 382189,
+    "minus": 382277,
+    "asymmetry": -0.00011511303314993734,
+    "standard_error": 0.0011437231524416675,
+    "z": -0.10064763741486676,
+    "p_value": 0.9198301794877265
+   },
+   {
+    "pair": "third receipts, upper against lower marker",
+    "plus": 267069,
+    "minus": 268164,
+    "asymmetry": -0.0020458379808419884,
+    "standard_error": 0.0013668742400029168,
+    "z": -1.4967272928031936,
+    "p_value": 0.13446423158200704
+   }
+  ],
+  "added_after_the_audit": {
+   "pair": "vacancy against double as the receiver of a held single",
+   "plus": 4780372,
+   "minus": 4785670,
+   "asymmetry": -0.0005538340726499005,
+   "standard_error": 0.00032332095903880886,
+   "z": -1.7129544409876092,
+   "p_value": 0.08672092146750686
+  },
+  "largest_paired_count": 8922814,
+  "three_standard_errors_at_largest": 0.0010043158915705858,
+  "largest_z_in_size": 1.4967272928031936,
+  "resolved": [],
+  "for_scale": {
+   "baryons_per_photon": 6.1e-10,
+   "paired_records_for_an_asymmetry_of_that_size_at_three_standard_errors": 2.4187046492878262e+19
+  }
+ },
+ "E5_frequency": {
+  "resolution_rad_per_record": {
+   "13952_records": 0.0004503429835994543,
+   "2781_records": 0.002259325892549294
+  },
+  "published_lines_rad_per_two_counts": [
+   0.797652172964,
+   0.815914539203,
+   0.862171572143,
+   0.871464007706
+  ],
+  "published_lines_rad_per_count": [
+   0.398826086482,
+   0.4079572696015,
+   0.4310857860715,
+   0.435732003853
+  ],
+  "smallest_difference_of_two_lines_rad_per_two_counts": 0.009292435562999968,
+  "smallest_difference_of_two_lines_rad_per_count": 0.004646217781499984,
+  "two_pi_over_the_smallest_difference_in_counts": 1352.3225992973416,
+  "whole_counts_needed_for_the_smallest_difference": 1353,
+  "whole_sweeps_needed_for_the_smallest_difference": 677,
+  "sweeps_per_window_of_the_published_reading": 1024,
+  "lines_separable_in_13952_records": true,
+  "lines_separable_in_2781_records": true
+ },
+ "E6_declared_code": {
+  "charges_of_the_five_levels": [
+   "1/3",
+   "1/3",
+   "1/3",
+   "0",
+   "-1"
+  ],
+  "sum_of_charges": "0",
+  "weak_third_components": [
+   "0",
+   "0",
+   "0",
+   "1/2",
+   "-1/2"
+  ],
+  "ratio_sum_t3_squared_over_sum_q_squared": "3/8",
+  "three_colours_plus_one_lower": "0"
+ }
+}

@@ -63,7 +63,7 @@ async function page(c,table,j){
 function centre(home,row,anchor,stamp,t){
   const d=stamp===65535?null:stamp;
   require(d===null||d<=t,'Unknown member date');
-  const exclusion=d===null?'No receipt in the certified prefix':d===t?'Only the final tick':d===0?'Receiver itself':null;
+  const exclusion=d===null?'No receipt in the certified prefix':d===t?'Only the final entry of the journal':d===0?'Receiver itself':null;
   return {home,row,anchor:home===anchor,observer_zero_receipt:d,exclusion,
     lapse_upper:exclusion?null:1+1/(t-d),lapse_upper_exact:exclusion?null:(t-d+1)+'/'+(t-d)};
 }

@@ -4,7 +4,9 @@
 import { posterior, sum } from './reading-model.js';
 
 export const fmt = (x) => x.toLocaleString('en-US');
-export const bits = (x) => (x == null ? '—' : x === 0 ? '0' : x < 0.0001 ? x.toPrecision(3) : x.toFixed(4));
+// 8.8e-10 is printed as 8.80 × 10⁻¹⁰.
+const power = (x) => x.toExponential(2).replace(/e([+-])(\d+)$/, (_, sign, digits) => ' × 10' + (sign === '-' ? '⁻' : '') + [...digits].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''));
+export const bits = (x) => (x == null ? '—' : x === 0 ? '0' : x < 0.0001 ? power(x) : x.toFixed(4));
 export const pct = (x) =>
   x === 1 ? '100%' : x < 0.0001 ? '<0.01%' : x > 0.9999 ? '>99.99%' : (x * 100).toFixed(2) + '%';
 export const missing = 'No matches for this comparison.';
@@ -167,7 +169,7 @@ export function informationReading({ body, data, entry, key, args: [test, value]
       'All recorded outcomes',
       table(
         ['Reading', 'Records', 'Entropy (bits)'],
-        data.rows.map((r) => [r.reading + ' · ' + r.id, fmt(r.n), bits(r.bits)]),
+        data.rows.map((r) => [r.reading + ' · ' + r.observer, fmt(r.n), bits(r.bits)]),
       ),
     ) +
     sources;

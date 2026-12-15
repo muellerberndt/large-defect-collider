@@ -8,13 +8,13 @@ export const names={held_to_held:'Two held singles', held_to_nonsingle:'Held to 
   formed_to_third:'Formed to a third observer',formed_to_partner:'Original partners',
   quiet:'Quiet comparison',abstained:'Abstention',boundary:'One reporting end',
   single_seam_dipole:'Single seam',extended_balanced_path:'Balanced path',
-  path_with_internal_face_sum:'Path with interior signal',branched_component:'Branched footprint',
+  path_with_internal_face_sum:'Path with interior sum',branched_component:'Branched footprint',
   cyclic_component:'Cyclic footprint'};
 const fmt=x=>x.toLocaleString('en-US');
-export const signed=n=>n===null?'—':n>0?'+'+n:String(n);
+export const signed=n=>n===null?'—':n>0?'+'+n:String(n).replace('-','−');
 export const describe=key=>{
   const [k,d]=key.split('/');
-  return (k==='strict'?'Strict repair':names[k])+(d===undefined?'':' · '+signed(Number(d))+' thirds');
+  return (k==='strict'?'Strict repair':names[k])+(d===undefined?'':' · '+signed(Number(d))+(Math.abs(Number(d))===1?' third':' thirds'));
 };
 
 export async function census(){
@@ -84,9 +84,9 @@ export async function mountLookup(host,{carry=href=>href,after}={}) {
     const rank=x.status===3?'No charge report.':('Service rank '+x.rank+' · compared loads '+x.loads.join(' and ')+'. Rank orders this service on its route. It gives no arrival time at observer 0.');
     receipt.innerHTML='<h3>'+describe(r.group)+'</h3><p>'+rank+'</p>'+
       table(['Home offset','Scope','Slot','Port','Load','Charge','Primary','Out → back'],[data(a,x),data(b,y)])+
-      '<p>Charge and electric changes in thirds of e. Load and charge read from home to settlement.</p>'+
-      (r.route?'<p>'+names[r.route]+' · issuer '+(a.issuer?a.offset:b.offset)+' · booking change '+signed(r.issuerDelta)+' thirds · inverse verified.</p>':'<p>No booked comparison on this contact.</p>')+
-      '<p><b>Rest energy unresolved.</b> '+(x.primary===null?'The pair abstained.':x.primary===0?'No primary electric change.':'For starting link F at the first observer, the electric term changes by ('+(2*x.primary)+' F + '+x.primary**2+') / 108 in v4 generator units.')+'</p>'+
+      '<p>Charge and electric changes in thirds of e. Load and charge are shown as prepared value → settled value.</p>'+
+      (r.route?'<p>'+names[r.route]+' · issuer '+(a.issuer?a.offset:b.offset)+' · booking change '+signed(r.issuerDelta)+(Math.abs(r.issuerDelta)===1?' third':' thirds')+' · inverse consistent.</p>':'<p>No booked comparison on this contact.</p>')+
+      '<p>'+(x.primary===null?'The pair abstained.':x.primary===0?'No primary electric change.':'For starting link F at the first observer, the electric term changes by ('+(2*x.primary)+' F + '+x.primary**2+') / 108 radians of phase per count.')+'</p>'+
       '<nav>'+a.contacts.map(k=>'<button class="text" data-slot="'+k.slot+'">Slot '+k.slot+' · '+['quiet','repair','', 'abstain'][k.status]+'</button>').join('')+
       (b.core?'<button class="text" data-peer="1">Read from the other end</button>':'')+
       '<a href="'+link.href+'">Link to this pair</a><a download="v4-'+a.offset+'-'+s+'.json" href="'+download+'">Save reading</a></nav>';

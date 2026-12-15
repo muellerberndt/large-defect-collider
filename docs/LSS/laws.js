@@ -135,7 +135,7 @@ export const SITE = Object.freeze({
       'help.html': 'Manual',
       'evidence.html': 'Evidence',
     }),
-    banner: 'Every reading here comes from v4 runs. No v3 value fills a gap.',
+    banner: 'Every reading here comes from the v4 campaign: its archived settlement and releases calculated with the v4 exchange. No v3 follow-up fills a gap.',
   }),
 });
 

@@ -122,7 +122,7 @@ export function sweepTable(rows) {
       rows.flatMap(([name,p]) => Object.entries(p.bounded_sweep).map(([label,w]) =>
         [name, String(p.gate_reference), label, interval(w.excess_interval),
           (100*w.lower_at_A_count_10).toFixed(2)+'%', probability(w.observed_fraction,w.frequency_radius)]))) +
-    '<p>These comparisons price the whole preparation. An absolute mass still needs a physical reference. <a href="'+
+    '<p>These comparisons price the whole preparation. <a href="'+
     guide.replace('rest_reference/energy_index.md', 'consensus/three_way.md')+'">See how the holders compare the two signs</a>.</p>');
 }
 export function energyReading(e) {
@@ -141,7 +141,7 @@ export function energyReading(e) {
   }
   if (e.two_link) {
     html += '<h3>Three homes after release</h3><p>Both contacts act once per sweep of two local counts. The first interval measures the conserved response to longer visits. The second bounds the smallest mean excitation compatible with repeating the sweep under a constant generator. Both use radians per sweep.</p>'+
-      table(['A–B field','Duration excess','Minimum mean','Lower home · 2 counts','All home · 18 counts'],Object.values(e.two_link).map(p=>{
+      table(['A–B field','Stretch excess','Minimum mean','Lower home · 2 counts','All home · 18 counts'],Object.values(e.two_link).map(p=>{
         const r = p.return_probability;
         return [String(p.gate_reference),interval(p.conserved_duration_excess_interval),interval(p.minimum_mean_interval),
           probability(r.lower_home_count_2,r.lower_home_radius),probability(r.full_arrangement_count_18,r.full_arrangement_radius)];

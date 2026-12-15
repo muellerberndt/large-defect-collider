@@ -110,8 +110,7 @@ changes from zero link readings, and fixed exterior. [The v4 rule](https://githu
 visits the earliest permitted disjoint contacts together. Repeat the
 local schedule, stopping fresh copies after each of 1–12 comparisons.
 There is no intervening placement readout except in the marked control.
-These counts specify the experiment. There is no conversion here to
-elapsed time or rest energy.
+These counts specify the experiment. A count is no elapsed time.
 
 Compare H and D. Subtract the product of their separate lower-label
 probabilities from the probability that both report lower. Park the
@@ -151,7 +150,7 @@ one place to either side, or have a gap. At comparison six a gap has
 probability at least 90.95% for every pattern. Parking the two outer
 exchanges leaves the original sites occupied with certainty. Parking
 only the middle exchange keeps two occupants on each side, so the two
-shifted outcomes, which require a three-to-one split, are impossible.
+shifted outcomes, which require a three-to-one split, have probability zero.
 
 The largest shifted probability in the twelve stops is 25.36% in
 [pattern 25](https://ldc.floatingpragma.ai/v4/catalogue.html#bridges/25/11)
@@ -221,7 +220,6 @@ charged or neutral current through two independent reactions, and test
 whether they share a resonance and a spin-one angular response. For a
 collective interpretation, first compare transport and separation with
 a wider exterior and a matched set of independently released constituents.
-Any mass inference needs an independently calibrated energy measurement.
 
 ## Reproduce
 

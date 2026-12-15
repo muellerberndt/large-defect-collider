@@ -111,7 +111,7 @@ equal gateway amplitudes predicts the line independently of direct
 diagonalization. Direct matrix evolution checks each time trace as well.
 The line is explained by the local exchange spectrum. Its exposure is
 uncalibrated against the free pair clock. The comparison supplies no
-physical scalar spin, rest mass or shift of another gap.
+physical scalar spin and no shift of another gap.
 
 ## Scoring and reproduction
 
