@@ -241,7 +241,11 @@ const largest = (value) => isolated.flatMap((q, i) => q.observations.map((_, k) 
 assert.deepEqual([largest((q, k) => Math.abs(q.observations[k][3])), largest((q, k) => q.outlets.observations[k][1])], [[14, 9], [25, 11]]);
 for (const text of ['#bridges/14/9">pattern 14 at nine', '#bridges/25/11">pattern 25 at eleven']) printed(page, text, 'the bridge view');
 // The prepared releases.
-const beyond = history.examples.filter((e) => e.arrival.every(([entry]) => entry > 7904)).length;
+// Whether a home lies in the earlier cut is read from the addresses of that cut (recount/beyond_7904.py), since an arrival entry bounds the link distance from above only.
+const earlier = JSON.parse(readFileSync(root('science/reciprocal_seam_v4/recount/beyond_7904.json'), 'utf8'));
+assert.deepEqual(earlier.examples.map((e) => e.owners.join()).sort(), history.examples.map((e) => e.owners.join()).sort());
+const beyond = earlier.examples.filter((e) => e['in the cut at radius 7,904'].every((x) => x === 'outside')).length;
+assert.equal(history.examples.filter((e) => e.arrival.every(([entry]) => entry > 7904)).length, beyond);
 assert.deepEqual([history.examples.length, new Set(history.examples.flatMap((e) => e.owners)).size, beyond], [39, 117, 20]);
 printed(page, 'These 39 examples use 117 distinct homes from the common settlement. Twenty triples lie entirely beyond the earlier cut of the same preparation at radius 7,904.', 'the release view');
 assert.equal(leads.third_copies, eligible.counts.all_three_core);
@@ -319,7 +323,9 @@ const windows = data('regions.json').windows.map((x) => x.observed), pairs = sum
 printed(row('up-type').reading, (100 * pairs / sum(windows.map((x) => x.paths))).toFixed(1) + '% of ' + fmt(sum(windows.map((x) => x.paths))) + ' paths, against 36%', 'the up-type row');
 // The W and Z contents occur at the rate of independent labels only when the strict pairs are kept.
 for (const [text, name] of [[particles, 'the table key'], [markers, 'MARKERS.md'], [row('w-plus').reading + row('w-minus').reading, 'the W rows']])
-  for (const [phrase] of text.matchAll(/(?:W and Z contents|which|W[⁺⁻] content,) (?:occur )?at the rate of independent labels[^.,;]{0,40}/g)) assert.ok(phrase.includes('with the strict pairs kept'), name + ': ' + phrase);
+  for (const [phrase] of text.matchAll(/(?:W and Z contents|which|W[⁺⁻] content,|thousands,|page,|lead,)? ?(?:occur )?at the rates? of independent labels[^.,;]{0,48}/g)) assert.ok(/with the (?:declared )?strict pairs kept/.test(phrase), name + ': ' + phrase);
+// The sign of two whole groups is +1 only for equal pure states that were prepared independently.
+assert.ok(!particles.includes('of any make') && [...particles.matchAll(/equal groups in one pure state/g)].length >= 3);
 
 console.log('v4 catalogue statements: ' + removed.length + ' corrected phrases absent, ' + used.length + ' headings carry their kind, 12 terms defined, ' + quoted + ' quoted numbers of the last two sections equal the tables, ' +
   pages + ' built pages print no missing value, ' + groups.length + ' table rows of one sentence each, ' + linked + ' linked files present');

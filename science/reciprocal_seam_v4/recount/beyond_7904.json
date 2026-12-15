@@ -1,0 +1,478 @@
+{
+ "run": "level202-r7904",
+ "manifest_sha256": "c13ed79a95c83f92dfc2f181ffbe23c0950550cdb9551cc4770e94538aed1cac",
+ "owners_in_run": 96012001,
+ "script_sha256": "f5336fd5aeaa7c20836b2d13255fb1f6d21cd240f1314c2289793a3cc55119ff",
+ "examples": [
+  {
+   "owners": [
+    1442341204,
+    1442341236,
+    1442341207
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1454645032,
+    1454645220,
+    1454645035
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1472864929,
+    1472865106,
+    1472864931
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1474168501,
+    1474168509,
+    1474168503
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1519445894,
+    1519445900,
+    1519445895
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1521598825,
+    1521598918,
+    1521598827
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1559614104,
+    1559614128,
+    1559614107
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1563436676,
+    1563438152,
+    1563436679
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1565594273,
+    1565594284,
+    1565594275
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1574450101,
+    1574450109,
+    1574450103
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1603193554,
+    1603193566,
+    1603193555
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1360007505,
+    1360007516,
+    1360007507
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1360013105,
+    1360013116,
+    1360013107
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1360016498,
+    1360016510,
+    1360016499
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1360017077,
+    1360017085,
+    1360017079
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1360019456,
+    1360199680,
+    1360019459
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1360020137,
+    1360020142,
+    1360020139
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1360022034,
+    1360034081,
+    1360022035
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1360025334,
+    1360025340,
+    1360025335
+   ],
+   "in the cut at radius 7,904": [
+    "reporting",
+    "reporting",
+    "reporting"
+   ]
+  },
+  {
+   "owners": [
+    1358976341,
+    1358976349,
+    1358976343
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358977285,
+    1358977293,
+    1358977287
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358978070,
+    1358978076,
+    1358978071
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358978576,
+    1358978752,
+    1358978579
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358979489,
+    1358979858,
+    1358979491
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358981654,
+    1358981660,
+    1358981655
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358982994,
+    1358983006,
+    1358982995
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358984260,
+    1358984304,
+    1358984263
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358954856,
+    1358954868,
+    1358954859
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358955158,
+    1358955241,
+    1358955159
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358955817,
+    1358956006,
+    1358955819
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358956292,
+    1358956336,
+    1358956295
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358956962,
+    1358956974,
+    1358956963
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358957377,
+    1358957388,
+    1358957379
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358958105,
+    1358958110,
+    1358958107
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358961833,
+    1358961838,
+    1358961835
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358970264,
+    1358970288,
+    1358970267
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358970402,
+    1358970414,
+    1358970403
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358972454,
+    1358973977,
+    1358972455
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  },
+  {
+   "owners": [
+    1358973430,
+    1358973436,
+    1358973431
+   ],
+   "in the cut at radius 7,904": [
+    "outside",
+    "outside",
+    "outside"
+   ]
+  }
+ ],
+ "triples entirely outside": 20,
+ "triples entirely reporting there": 19
+}

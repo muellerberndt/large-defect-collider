@@ -39,7 +39,7 @@ const named = [
   ['A contact shows the prepared load', {'a contact shows the prepared load up to the strict repair of the home and a single after it': null}],
   ['Both ends of a contact record the same outcome', {'both ends record the same outcome': contacts, 'both ends record the same two loads': contacts, 'both ends record opposite changes': met}],
   ['An abstained contact holds no reading', {'a contact holds no reading exactly when it abstained': homes, 'a contact abstained exactly when it carries no rank': homes, 'both ends agree on the enrolment': contacts}],
-  ['The wiring names every contact', {'each contact of a reporting home has its far end in the archive': 3 * homes}],
+  ['Each contact of a reporting home has its far end in the archive, and the wiring names every contact from both ends', {'each contact of a reporting home has its far end in the archive': 3 * homes}],
   ['The enrolled contacts of a home carry different', {'the enrolled contacts of a home carry different ranks': homes, 'the strict and another booked contact of an issuer carry different ranks': null}],
   ['The transfer of a booking equals', {'the transfer is the charge of the receiver minus that of the issuer': census.booked.total, 'the receiver holds the same booking with the opposite sign': census.booked.total, 'the stored return equals the primary reading': census.booked.total}],
   ['An issuer names its contact', {'an issuer names its booked contact': n.issuers, 'no booking uses an abstained contact': null, 'a third booking leaves a home of a strict repair': census.booked.formed_third}],

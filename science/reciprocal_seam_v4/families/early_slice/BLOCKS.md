@@ -30,7 +30,7 @@ A block holds the 4^k homes that descend from one home of Level 202 − k, and i
 | B3 · the power approaches a constant as P − c·2^(−k), the form a correlation of finite range gives, over k = 3 … 10 | P = 1.716 ± .004, c = .888 ± .035, χ² = 7.71, 6 d.o.f., p = .26 | yes |
 | B4 · a part with equal contrast on every scale | variance per scale (1.9 ± 1.9) × 10⁻⁶ | not resolved; bound 5.8 × 10⁻⁶, a contrast of .0024 |
 
-The standard error of a power is the scatter of the parents' sums of squares divided by the mean count. On 150 further simulated Level 8 spheres it is 1.6 times too large at k = 1, 1.2 times at k = 2 and accurate from k = 3, so B2 is conservative at the two smallest scales.
+The standard error of a power is the scatter of the parents' sums of squares divided by the mean count. On 150 further simulated Level 8 spheres it is 1.6 times too large at k = 1, 1.2 times at k = 2 and right from k = 3 within the 6% that 150 spheres resolve ([bound_checks.json](bound_checks.json)), so B2 is conservative at the two smallest scales.
 
 The reading fixed for this outcome: **the strict repairs of the cut are scattered like independent local events at every block size read, as the registered rules give on independent draws, and no scale-invariant part is resolved.**
 
@@ -48,7 +48,7 @@ The power of the formed homes rises from 1.26 to 1.72 because a repair forms two
 
 The background radiation shows primordial fluctuations with nearly the same strength on every scale: a tilt of n_s = 0.965 ± 0.004 and an amplitude ln(10¹⁰ A_s) = 3.044 ± 0.014 (Planck Collaboration, Planck 2018 results VI. Cosmological parameters, Astron. Astrophys. 641, A6 (2020), doi:10.1051/0004-6361/201833910). The count of formed homes per patch has the opposite character. Beyond a few links it is white: its scatter falls with the square root of the number of homes, from 1.9 on 4 homes to .0044 on a million.
 
-- This excludes one reader, the number of homes formed by strict repairs per patch, as the carrier of a pattern with equal contrast on every scale above .0024, on patches of 64 to 1,048,576 homes of this cut, seed and shot. The bound is max(A, 0) + 2 standard errors. Of 200 simulated repetitions at the block structure of the cut, 3.5% left a planted part of 5.8 × 10⁻⁶ above the bound and 6% a part of 2 × 10⁻⁵; a bound with 97.7% coverage lies near .0026.
+- This excludes one reader, the number of homes formed by strict repairs per patch, as the carrier of a pattern with equal contrast on every scale above .0024, on patches of 64 to 1,048,576 homes of this cut, seed and shot. The bound is max(A, 0) + 2 standard errors. In 200 simulated repetitions at the block structure of the cut it fell below a planted part of 5.8 × 10⁻⁶ in 6% and below one of 2 × 10⁻⁵ in 8.5%. A bound with 97.7% coverage takes 2.9 standard errors and lies near .0027.
 - The bound lies far above the square root of the primordial amplitude, √A_s = 4.6 × 10⁻⁵, about fifty times smaller. No relation between that curvature amplitude and a contrast of the repair count is established; a part of that size would not show on this archive. The white scatter itself falls to that level only in patches of about 10¹⁰ homes, some 33 times the reporting homes of the cut.
 - Nothing here concerns a sky. No record links patches of the screen with directions that an observer reconstructs. With such a link, some other record than this count would have to carry a nearly scale-invariant pattern.
 - The prepared loads, the one map that observer 0's own journal holds, are white by declaration, and B1 reads them so.
@@ -62,6 +62,7 @@ python3 $F/blocks.py reference reference.json 120 8
 python3 $F/blocks.py read      archive.json reference.json blocks_rerun.json
 cmp blocks_rerun.json $F/blocks.json
 python3 $F/check_blocks.py "$OBSERVATIONS/level202-r13952"                       # 18 checks; 16 without the archive
+python3 $F/bound_checks.py bound_checks_rerun.json                               # the error estimate and the coverage of the bound, no archive
 ~~~
 
 `$OBSERVATIONS` is the observation directory of the release. [blocks.json](blocks.json) holds the exact integer sums of every scale, so each power, error and fit can be recomputed without the archive.
