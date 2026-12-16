@@ -2,6 +2,8 @@
 import {resolveLaw,lawSourceURL} from './laws.js';
 const law=resolveLaw('v5'), repo=lawSourceURL(law);
 const archive='https://floatingpragma.ai/experiments/lss202-data.html?law=v5';
+const research='https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/reciprocal_seam_v5';
+const reconstruction=research+'/research/holography';
 const link=(path,text)=>`<a href="${path}">${text} ↗</a>`;
 const frame=html=>Object.freeze({layout:'',className:'v5',css:['LSS/v5.css'],html});
 const heading=(eyebrow,title,intro='')=>`<div class="v5-title"><p class="v5-kicker">${eyebrow}</p><h1>${title}</h1>${intro?`<p>${intro}</p>`:''}</div>`;
@@ -76,7 +78,7 @@ const manual=`${heading('Collider manual · Reciprocal Seam v5','Reading a prima
 <p>Choose <a href="./?pass=sphere&amp;show=residual">Strict at end</a> to see a pair whose final loads differ by two. A later exchange at a neighbour can create such a pair after its one visit. The primary pass makes no second sweep. No settling, lifetime or persistent particle follows from one pass.</p></section>
 <section id="fields"><h2>2a · Observer measurements and effective fields</h2>
 <p>Read charge and outward flux in thirds of the chosen charge unit. The initial link is blank in the primary pass. Its signed transfer equals the left charge change and the negative of the right change. A tie can exchange equal charges with no current. Inspect both load records to see the difference.</p>
-<p>The <a href="instruments.html">contact instrument</a> takes a supplied pair of stock labels. The probabilities follow from squared branch amplitudes on a sharp read. The private mark belongs to the seam. The public load report alone gives no access to it. The work supply admits both arms. All quoted counts are exact for the displayed simulation or sample. One shot cannot estimate an unknown rate.</p>
+<p>The <a href="instruments.html">contact instrument</a> takes a supplied pair of stock labels. The probabilities follow from squared branch amplitudes on a sharp read. The seam keeps the placement mark private. Either endpoint can infer the choice by comparing its next incoming load with the two inputs. When both endpoints have finished, one final load closes the comparison. <a href="evidence.html#later-loads">Read the Level 202 test</a>. The work supply admits both arms. All quoted counts are exact for the displayed simulation or sample. One shot cannot estimate an unknown rate.</p>
 <p>The <a href="catalogue.html">catalogue</a> separates archived outcomes from the independent replay. A match tests the instrument and reconstruction on that preparation. A transfer alone does not identify a species or establish a continuum field.</p>
 <p>The <a href="propagation.html">prepared release</a> uses separate copies of two small Level 1 trees. Choose a stopping count and compare the predicted terminal outcome with a changed preparation. The unrecorded controls deliberately remove the private record. These predictions cannot be read off a sharp sample from the primary pass.</p>
 </section><section id="spacetime"><h2>2b · Shared records and objective reality</h2>
@@ -98,7 +100,10 @@ export const frames=Object.freeze({
     <form id="v5-run" class="v5-strip v5-toolbar">${level(false)}${seed()}${shot()}${action('Compare shots')}</form>${result}${downloads}`),
   'native-inspection.html':frame(`${tools}${archived('Inspect a native observer','Select any reporting key. The browser computes the earlier visits needed by this observer from the prepared wiring, seed and shot.')}
     <form id="v5-run" class="v5-strip v5-toolbar">${key()}${action('Rebuild visits')}</form>${result}${downloads}${archiveLink}`),
-  'observer-records.html':frame(`${tools}${archived('Observer 0','Compare the three gateways around the central home. Follow the recorded pair at each visit, then check the same readings from the prepared wiring.')}${result}${downloads}${archiveLink}`),
+  'observer-records.html':frame(`${tools}${archived('Observer 0','Compare the three gateways around the central home. Follow the recorded pair at each visit, then check the same readings from the prepared wiring.')}${result}${downloads}${archiveLink}
+    <article class="v5-prose"><h2>What seven observers can reconstruct</h2>
+    <p>Seven receivers share reports from 152,773,440 origins. On that overlap, each can keep one local version and three relative coordinates and recover all seven version counts. Different placements still give the same reports. These records alone leave physical distance and elapsed time undetermined.</p>
+    <p><a href="evidence.html#first-reports">See the replay and its controls</a> · ${link(reconstruction,'Inside-out coordinates and proofs')}</p></article>`),
   'catalogue.html':frame(catalogue),
   'propagation.html':frame(`${tools}${heading('Level 1 · separate prepared copies','Prepared release','Keep the registered gateways, choose a launch and hold the exterior fixed. Read only at the selected stop. These are computed probabilities on small trees.')}
     <div class="v5-strip v5-toolbar"><label>Preparation<select id="v5-prep"><option value="pair">Recorded tie · two owners</option><option value="triple">Strict birth · three owners</option></select></label>
@@ -122,6 +127,13 @@ export const frames=Object.freeze({
 node tools/v5.mjs sphere 1 --json
 node tools/verify-v5-views.mjs</pre>
     <p>${link(repo,'Research law')} · ${link(archive,'Archive and downloads')} · <a href="../LSS/data/reciprocal_seam_v5/catalogue.json" download>Sampled records</a> · <a href="../LSS/data/reciprocal_seam_v5/ports.json" download>Sphere wiring</a> · <a href="help.html">Manual</a></p>
+    <h2 id="first-reports">Reconstructing seven Level 202 histories</h2>
+    <p>Start with opening loads, matched services, the reporting cut and the seven receiver identities. Withhold the list of delivered origins and the last version at each receiver. The reconstructed histories matched all seven archived checksums across 1,594,628,602 entries.</p>
+    <p>On the shared set, adding five rings of contacts reproduced every first version and supplier slot. Four rings left four version errors. This identifies a minimum for this delivery rule and this run.</p>
+    <p>${link(reconstruction+'/receivers/PREFIX.md','Seven histories')} · ${link(reconstruction+'/receivers/SURFACE.md','Four-ring control')} · ${link(research+'/SCORECARD.md','Current scorecard')}</p>
+    <h2 id="later-loads">What the next load reveals</h2>
+    <p>Of 75,021,487 ties within the shared set, the next incoming load at one or both ends resolved 65,334,835 placements. For the remaining 9,686,652 ties, both ends had finished their visits. A final load at one end resolved each of those cases.</p>
+    <p>All readings agreed with the simulator draws. Using final loads too early gave 21,265,119 wrong placements and 2,688,094 readings consistent with neither input. ${link(reconstruction+'/receivers/LOADS.md','Detector and proof')}</p>
     <h2>Why a local replay works</h2><p>The inputs of a served pair depend only on its own initial labels and preceding services at either endpoint. Recursively including those services terminates because priority strictly increases. In descending priority order the first inputs agree with the full run. Every subsequent input then agrees by induction, since the key, seed and shot also fix the draw. Including all services of a named owner gives its terminal reading.</p>
     <p>A second check reconstructs schedule depth. Each visit reads the maximum rank on both ends and their neighbours, then writes one more on that support. Every interfering earlier visit has an endpoint at most two gateways away. Repeating the search in strict priority order gives the depth independently of the load and charge checks.</p></article>`),
 });
