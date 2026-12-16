@@ -9,8 +9,12 @@
 // and page the file name, such as 'particles-leptons.html'. The page already holds the
 // static frame of its layout; the view fills it in. The view renders no global nav.
 import {mountHelp} from './player-help.js';
+import {lawById, resolveLaw} from './laws.js';
 
-const VIEWS = {reciprocal_seam_v4: () => import('./v4-views.js')};
+const VIEWS = {
+  reciprocal_seam_v4: () => import('./v4-views.js'),
+  reciprocal_seam_v5: () => import('./v5-views.js'),
+};
 
 const root = document.getElementById('law-main');
 const {law, section, page} = root.dataset;
@@ -26,7 +30,8 @@ function node(tag, text, attrs = {}) {
 function failed(error) {
   console.error(error);
   const notice = node('p', 'Some records of this page could not be loaded. Reload the page, or open the archive and its downloads directly. ', {role: 'alert', class: 'feedback law-failed'});
-  notice.append(node('a', 'Open the v4 archive', {href: 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4'}));
+  const {version} = lawById(law);
+  notice.append(node('a', 'Open the ' + version + ' archive', {href: 'https://floatingpragma.ai/experiments/lss202-data.html?law=' + version}));
   if (root.querySelector('.law-loading') || !root.firstElementChild) root.replaceChildren(node('h1', 'This view did not load'), notice);
   else root.prepend(notice);
 }
@@ -34,8 +39,13 @@ function failed(error) {
 document.documentElement.removeAttribute('data-law-pending');
 mountHelp();
 try {
-  const {mount} = await VIEWS[law]();
-  await mount(root, {section, page});
+  const requested = new URLSearchParams(location.search).get('law');
+  if (requested && !resolveLaw(requested)) {
+    root.replaceChildren(node('h1', 'Unknown repair law'), node('p', 'Choose a law in the navigation to load its records.'));
+  } else {
+    const {mount} = await VIEWS[law]();
+    await mount(root, {section, page});
+  }
 } catch (error) {
   failed(error);
 } finally {

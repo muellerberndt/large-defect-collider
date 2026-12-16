@@ -42,7 +42,7 @@ export function masthead(law, page) {
   const here = PAGE_SECTION[page];
   const nav = SECTIONS.filter(section => site.sections.includes(section.id)).map(section => {
     const current = section.id === here ? (section.page === page ? ' aria-current="page"' : ' aria-current="true"') : '';
-    return `<a href="${pageHref(law, law, section.page)}" data-help="${esc(section.help)}"${current}>${section.label}</a>`;
+    return `<a href="${pageHref(law, law, section.page)}" data-help="${esc(site.help?.[section.id] ?? section.help)}"${current}>${section.label}</a>`;
   });
   return `<header class="mast" data-site="masthead"><a class="brand" href="${pageHref(law, law, 'index.html')}">${BRAND}<span>Pragma Research</span></a>`
     + lawSwitch(law, page)

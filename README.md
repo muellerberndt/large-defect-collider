@@ -1,6 +1,6 @@
 # Large Defect Collider
 
-[Collider manual for v3](https://ldc.floatingpragma.ai/help.html) · [Collider manual for v4](https://ldc.floatingpragma.ai/v4/help.html) · [Feature and evidence guide](FEATURES.md)
+[Collider manual for v3](https://ldc.floatingpragma.ai/help.html) · [Collider manual for v4](https://ldc.floatingpragma.ai/v4/help.html) · [Collider manual for v5](https://ldc.floatingpragma.ai/v5/help.html) · [Feature and evidence guide](FEATURES.md)
 
 Large Defect Collider is a Pragma Research simulator for finite experiments on OPH holographic screens. It replays what named observers on the screen record, compare and agree on. The browser and the native runner execute the same Rust simulation rules. [Open the collider](https://ldc.floatingpragma.ai/) · [Release notes](CHANGELOG.md)
 
@@ -135,10 +135,19 @@ The checks compare the browser module with the native runner step by step, the s
 
 ## Headless tools
 
-Every tool reads one repair law. Reciprocal Seam (v3) is the default and runs in the readers below and the native runner. Reciprocal Seam v4 has its own command line, which reads the same records as the [v4 pages](docs/v4/). Choose the law with `--law v3` or `--law v4`, or once for a shell with `export LDC_LAW=v4`; a tool refuses a law it cannot run and names the command that runs it.
+Every tool reads one repair law. Reciprocal Seam (v3) is the default and runs in the readers below and the native runner. The [v4 pages](docs/v4/) and [v5 pages](docs/v5/) have separate command lines. Choose `--law v3`, `--law v4` or `--law v5`. Set `export LDC_LAW=v5` for a shell. Each tool names the command for a law it cannot run.
+
+[Reciprocal Seam v5](science/reciprocal_seam_v5/KERNEL.md) is the research lead. The [catalogue](science/reciprocal_seam_v5/CATALOGUE.md) follows one primary pass on the Level 202 cut. A contact gives what both ends measured. Some strict pairs remain at the end of the pass.
 
 ~~~sh
 node tools/laws.mjs                       # the laws, their pinned source, release, data and command line
+node tools/v5.mjs sphere 2 --shot 0          # complete small sphere
+node tools/v5.mjs cone --json                # observer 0 on the Level 202 cut
+node tools/v5.mjs release triple --json     # prepared three-owner control
+node tools/v5.mjs formation 1               # one formation and its footprint, online
+node tools/v5.mjs census --json              # counts and file checksums
+node tools/v5.mjs receiver 1597151118       # observer 0 and its terminal appointment, online
+node tools/v5.mjs contact tie_exchange 1     # one archived bilateral record, online
 node tools/v4.mjs census                  # v4: the observer census of the radius-13,952 cut
 node tools/v4.mjs replays                 # v4: the 39 prepared releases
 node tools/v4.mjs replay 25 --count 8,20  # v4: detector readings of one release in the v4 kernel

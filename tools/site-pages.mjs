@@ -8,7 +8,10 @@ import {headBlock,lawPage,masthead,banner} from '../docs/LSS/site-masthead.js';
 import {manual} from '../docs/LSS/manual.js';
 
 // The static page frames of each law that has its own folder, keyed by law id.
-const FRAMES = {reciprocal_seam_v4: (await import('../docs/LSS/v4-frames.js')).frames};
+const FRAMES = {
+  reciprocal_seam_v4: (await import('../docs/LSS/v4-frames.js')).frames,
+  reciprocal_seam_v5: (await import('../docs/LSS/v5-frames.js')).frames,
+};
 
 const usage = `node tools/site-pages.mjs [--check]
 

@@ -297,3 +297,21 @@ Every JSON output names its format in `schema`. A reader refuses a format it doe
 
 For an added instrument, identify which native observer acquires each material or field reading, retain the reciprocal copy when required, and connect the archive geometry to an actual operation in the replay. Describe supplied controls and independently calibrated inputs explicitly. Preserve stochastic counts or exact finite probabilities according to how they were obtained. A missing native coupling or readout stays marked unmeasured even if a commissioned model can calculate an output. Add the browser and headless entry points, units, source and verification command here when a feature ships.
 
+
+## Reciprocal Seam v5
+
+[Player](docs/v5/index.html) · [Manual](docs/v5/help.html) · [Kernel checks](science/reciprocal_seam_v5/KERNEL.md)
+
+**1 · Substrate.** Run a complete sphere at Level 1–4. Choose a seed and shot. Play, step, scrub or jump to a visit. Filter for ties, exchanges, strict repairs, current or strict pairs left at the end. A later exchange can create a strict pair at a visited gateway. **Local order** lets you follow that change. **Pass totals** counts one pass. Drag the sphere, zoom or recenter, then select a dot to review its contacts. [Compare two shots](docs/v5/spheres.html) holds the home loads and wiring fixed. Both the single labels and branch outcomes are resampled.
+
+**2a · Field readings.** Toggle load, charge or signed flux and compare both endpoints by native key, slot and material port. [Excitations](docs/v5/catalogue.html) filters the local examples by comparison, panel, native key or #ID. Select a group and a one-based entry to read a single paired record from the full directory. [Inspect an owner](docs/v5/native-inspection.html) reconstructs the enrolled visits entering that observer and its neighbours, from the preparation and shot alone. [The contact instrument](docs/v5/instruments.html) compares a sharp input with all possible outputs at the chosen initial flux. A silent tie tests what one electrical reading leaves ambiguous. [Particle identification](docs/v5/standard-model.html) gives the limit of this test.
+
+**2b · Consensus.** [Observer 0](docs/v5/observer-records.html) compares the central Level 202 home with its enrolled neighbours. [Two journals](docs/v5/slices.html) matches versions of two named owners and compares their shared sources. Select the two stopping versions independently and choose credited deliveries or all consultations. A version measures local record order. The drawing shows surface wiring. Physical ranges and elapsed time require separate calibration.
+
+**Copy link** saves the active comparison in the URL. **Save JSON** exports the reading and its preparation. See the [experiment journal](docs/v5/journal.html) and [evidence](docs/v5/evidence.html) for the campaign and reproduction commands. Check the build with `node tools/site-pages.mjs --check`, `node tools/verify-laws.mjs`, `node tools/v5-ports.mjs --check`, `node tools/verify-v5-kernel.mjs`, `node tools/verify-v5-views.mjs` and `python3 -B tools/verify-v5-browser.py`.
+
+In the v5 catalogue, expand **Strict formations** for a histogram of complete groups by member count. Read a one-based entry, review both incident face signs and fields, and save the group as JSON. The [formation reader](docs/LSS/v5-formations.js) recovers native owner keys from the directed face circuits. It checks each complete group of up to 256 face owners by replaying those owners’ contacts. Rim groups and larger readings retain their stated coverage. Missing field readings stay unread. [Binary layouts](science/reciprocal_seam_v5/CATALOGUE.md)
+
+[Prepared release](docs/v5/propagation.html) uses the two registered Level 1 trees on separate copies. Choose a tie or strict birth, step to a terminal contact and compare the predicted probabilities with the phase or omitted-offer controls. The displayed launch and fixed exterior are supplied. This calculation keeps the private reports and electric links. It makes no release claim for the whole primary pass.
+
+The browser check is offline by default. Add `--local` to exercise the simulations independently of the Level 202 catalogue. Add `--online` instead to read one contact and one formation from the published directory using bounded range requests.

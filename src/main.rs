@@ -42,7 +42,10 @@ struct Options {
 // law the collider names and the command line that runs each.
 const LAWS: [(&str, &str); 1] = [("reciprocal_seam", "v3")];
 // Laws the collider runs elsewhere, with the command that runs them.
-const ELSEWHERE: [(&str, &str, &str); 1] = [("reciprocal_seam_v4", "v4", "node tools/v4.mjs")];
+const ELSEWHERE: [(&str, &str, &str); 2] = [
+    ("reciprocal_seam_v4", "v4", "node tools/v4.mjs"),
+    ("reciprocal_seam_v5", "v5", "node tools/v5.mjs"),
+];
 
 // Removes --law NAME or --law=NAME from the arguments and refuses a law without a kernel here.
 // Without the option the law comes from `fallback`, the variable LDC_LAW in main.
@@ -424,6 +427,11 @@ mod law_tests {
             let refused = take_law(&mut args(&["--law", name]), None).unwrap_err();
             assert!(refused.contains("no kernel of the law reciprocal_seam_v4"), "{refused}");
             assert!(refused.contains("node tools/v4.mjs"), "{refused}");
+        }
+        for name in ["reciprocal_seam_v5", "v5"] {
+            let refused = take_law(&mut args(&["--law", name]), None).unwrap_err();
+            assert!(refused.contains("no kernel of the law reciprocal_seam_v5"), "{refused}");
+            assert!(refused.contains("node tools/v5.mjs"), "{refused}");
         }
         assert!(take_law(&mut args(&["--law", "nope"]), None).is_err());
         assert!(take_law(&mut args(&["--law"]), None).is_err());

@@ -1,0 +1,127 @@
+// Static frames shared by tools/site-pages.mjs and the browser's first paint.
+import {resolveLaw,lawSourceURL} from './laws.js';
+const law=resolveLaw('v5'), repo=lawSourceURL(law);
+const archive='https://floatingpragma.ai/experiments/lss202-data.html?law=v5';
+const link=(path,text)=>`<a href="${path}">${text} ↗</a>`;
+const frame=html=>Object.freeze({layout:'',className:'v5',css:['LSS/v5.css'],html});
+const heading=(eyebrow,title,intro='')=>`<div class="v5-title"><p class="v5-kicker">${eyebrow}</p><h1>${title}</h1>${intro?`<p>${intro}</p>`:''}</div>`;
+const archived=(title,intro)=>heading('Level 202 · radius 13,952 · shot 0',title,intro);
+const input=(id,label,value,max=4294967295)=>`<label>${label}<input id="${id}" type="number" value="${value}" min="0" max="${max}" required step="1"></label>`;
+const key=()=>input('v5-key','Native key',1597151118);
+const action=(title='Run pass')=>`<button class="v5-primary" type="submit">${title}</button>`;
+const shot=()=>input('v5-shot','Shot',0,99999999);
+const level=compact=>`<label>Level<select id="v5-level">${[1,2,3,4].map(i=>`<option value="${i}">${i}${compact?'':' · '+20*4**i+' owners'}</option>`).join('')}</select></label>`;
+const seed=()=>input('v5-seed','Seed',2026120113);
+const alert=`<p id="v5-alert" role="alert" hidden></p>`;
+const result=`${alert}<div id="v5-results"></div>`;
+const downloads=`<div class="v5-strip"><button id="v5-export" type="button" disabled>Save JSON</button><button id="v5-share" type="button">Copy link</button><output id="v5-notice" role="status"></output></div>`;
+const archiveLink=`<p class="v5-note">${link(archive,'Full Level 202 archive')} · <a href="evidence.html">Campaign and checks</a></p>`;
+const tools=`<nav class="v5-strip v5-tools" aria-label="Instruments"><a href="instruments.html">Contact</a><a href="propagation.html">Prepared release</a><a href="spheres.html">Complete spheres</a><a href="native-inspection.html">Native owner</a><a href="observer-records.html">Observer 0</a><a href="slices.html">Two journals</a></nav>`;
+const filters=`<option value="all">All visits</option><option value="tie">Fair ties</option><option value="exchange">Tie exchanges</option><option value="strict">Strict at visit</option><option value="current">Nonzero flux</option><option value="residual">Strict at end</option>`;
+const player=`<div class="v5-head">
+  ${heading('Primary pass · sharp electric sample','Large Defect Collider')}
+  <form id="v5-run" class="v5-strip">
+  <label>Preparation<select id="v5-source"><option value="sphere">Complete sphere</option><option value="central">Level 202 · archive</option><option value="local">Level 202 · local replay</option></select></label>
+  ${level(true)}${key()}${seed()}${shot()}${action()}</form>
+</div>${alert}
+<div class="v5-stage">
+  <section class="v5-display">
+    <div class="v5-display-head"><h2>Native screen</h2><div class="v5-strip">
+      <label>View<select id="v5-view"><option value="load">Load</option><option value="charge">Charge</option><option value="flux">Link flux</option></select></label>
+      <button id="v5-reset" type="button">Recenter</button>
+    </div></div>
+    <div class="v5-canvas"><canvas id="v5-map" tabindex="0" aria-label="Native contact map. Drag to rotate a sphere. Use the contact controls below to inspect the same records."></canvas>
+      <p id="v5-map-label"></p><div class="v5-zoom"><button type="button" id="v5-plus" aria-label="Zoom in">+</button><button type="button" id="v5-minus" aria-label="Zoom out">−</button></div>
+      <div id="v5-legend"></div>
+    </div>
+    <div class="v5-transport">
+      <button id="v5-play" class="v5-primary" type="button">Play</button>
+      <button id="v5-prev" type="button" aria-label="Previous visit">‹</button>
+      <input id="v5-scrub" type="range" min="0" max="1" value="0" aria-label="Visit in replay order">
+      <button id="v5-next" type="button" aria-label="Next visit">›</button>
+      <output id="v5-count"></output>
+      <select id="v5-speed" aria-label="Replay speed"><option value="1200">½×</option><option value="600" selected>1×</option><option value="200">3×</option><option value="60">10×</option></select>
+    </div>
+  </section>
+  <section class="v5-detail" aria-label="Paired comparison">
+    <div class="v5-tabs"><button type="button" data-tab="pair" aria-pressed="true">Comparison</button><button type="button" data-tab="history" aria-pressed="false">Local order</button><button type="button" data-tab="total" aria-pressed="false">Pass totals</button></div>
+    <div id="v5-reading" aria-live="polite"></div>
+    <div class="v5-strip v5-bottom"><label>Show<select id="v5-filter">${filters}</select></label><label>Go to visit<input type="number" id="v5-jump" min="1" value="1"></label></div>
+  </section>
+</div>
+<div class="v5-foot"><p id="v5-source-note" class="v5-note">Service order is a replay index. Each observer counts its own records.</p>${downloads}</div>
+<div class="v5-choices">
+  <a href="./?pass=sphere&amp;level=1&amp;shot=0&amp;show=residual"><span>01 · Complete sphere</span><strong>Find a strict pair left over</strong>See how a later exchange changes a visited pair.</a>
+  <a href="./?pass=central"><span>02 · Archive</span><strong>Follow observer 0</strong>Compare the Level 202 receipts from the two ends.</a>
+  <a href="native-inspection.html"><span>03 · Independent check</span><strong>Rebuild one neighbourhood</strong>Replay just the visits needed for a local reading.</a>
+</div>
+<p class="v5-note">A private mark distinguishes the placement on a tie. The public report retains incoming loads. <a href="help.html">How to read the player</a></p>`;
+const catalogue=`${archived('Excitations','Compare both ends of a gateway. Totals count pairs inside the reporting core. Search the examples or open a single entry from the full archive.')}
+<div id="v5-metrics"></div>
+<form id="v5-remote" class="v5-strip v5-toolbar" hidden><label>Full archive<select id="v5-group"></select></label>
+<label>Entry<input type="number" id="v5-ordinal" min="1" required value="1"></label>${action('Read entry')}<output id="v5-limit"></output></form>
+<div id="v5-catalogue-extra"></div>
+<div id="v5-receiver-panel"></div>
+<div class="v5-strip v5-toolbar"><label>Example<select id="v5-filter">${filters}<option value="abstain">Unenrolled</option></select></label>
+<label>Selection<select id="v5-panel"><option value="all">All examples</option><option value="central">Central neighbourhood</option><option value="sample">Sample</option></select></label>
+<label>Find an endpoint<input id="v5-search" placeholder="Native key or #ID" type="search"></label>
+<button id="v5-clear" type="button">Clear</button>${downloads}</div>
+${result}${archiveLink}`;
+const manual=`${heading('Collider manual · Reciprocal Seam v5','Reading a primary pass')}
+<nav class="v5-strip"><a href="#substrate">1 · Substrate</a><a href="#fields">2a · Fields</a><a href="#spacetime">2b · Consensus</a></nav>
+<article class="v5-prose"><section id="substrate"><h2>1 · Substrate</h2>
+<p>Choose a complete sphere, a recorded neighbourhood or a local replay. Each native owner has three gateway slots, 0–2. The material port, 0–11, names a different part of the same cell. Two neighbours must both offer their common gateway. An unenrolled pair has no service or measured current on that edge.</p>
+<p>Every enrolled pair meets once. Both record the incoming loads. Equal loads stay. A strict pair has a double and a vacancy and becomes two singles. A tie has loads differing by one. The law gives equal probability to staying and exchanging and writes a private seam mark. The sharp electric sample resolves an outcome. A different shot draws new single labels and branch outcomes on the same wiring.</p>
+<p>Move the slider or use the arrow keys to inspect each contact. Select a filter to skip visits while keeping their effects. Drag a sphere to rotate it. Recenter returns to the selected pair. Zoom with + and −. Save JSON exports the preparation, replay scope and records.</p>
+<p>Choose <a href="./?pass=sphere&amp;show=residual">Strict at end</a> to see a pair whose final loads differ by two. A later exchange at a neighbour can create such a pair after its one visit. The primary pass makes no second sweep. No settling, lifetime or persistent particle follows from one pass.</p></section>
+<section id="fields"><h2>2a · Observer measurements and effective fields</h2>
+<p>Read charge and outward flux in thirds of the chosen charge unit. The initial link is blank in the primary pass. Its signed transfer equals the left charge change and the negative of the right change. A tie can exchange equal charges with no current. Inspect both load records to see the difference.</p>
+<p>The <a href="instruments.html">contact instrument</a> takes a supplied pair of stock labels. The probabilities follow from squared branch amplitudes on a sharp read. The private mark belongs to the seam. The public load report alone gives no access to it. The work supply admits both arms. All quoted counts are exact for the displayed simulation or sample. One shot cannot estimate an unknown rate.</p>
+<p>The <a href="catalogue.html">catalogue</a> separates archived outcomes from the independent replay. A match tests the instrument and reconstruction on that preparation. A transfer alone does not identify a species or establish a continuum field.</p>
+<p>The <a href="propagation.html">prepared release</a> uses separate copies of two small Level 1 trees. Choose a stopping count and compare the predicted terminal outcome with a changed preparation. The unrecorded controls deliberately remove the private record. These predictions cannot be read off a sharp sample from the primary pass.</p>
+</section><section id="spacetime"><h2>2b · Shared records and objective reality</h2>
+<p>In the Level 202 slice, observer 0 is the receiver at native key 1597151118. Its first home reading is zero on its own clock. The same comparison appears at both ends with reversed roles and opposite transfer. Compare the keys, slots and ports before identifying two reports as one event.</p>
+<p>Local order lists visits of one owner in the displayed selection. Priority depth records how the repair schedule orders overlapping supports. Neither depth nor playback speed measures elapsed time. The native screen shows wiring. Its drawing supplies no physical distances, bearings or three-dimensional geometry.</p>
+<p>For the <a href="native-inspection.html">local reconstruction</a>, start with all enrolled contacts of one selected owner. Include each higher-priority contact at either end, recursively. Replay the resulting list in priority order. The selected owner has a complete terminal record. A neighbour outside the selection may have other later contacts.</p></section></article>`;
+
+export const frames=Object.freeze({
+  'index.html':frame(player),
+  'slices.html':frame(`${tools}${heading('Protected home reports · causal order','Compare two journals','Choose a native pair and a separate stopping version for each observer. Match home reports by their origin and events by the owner and its version.')}
+    <form id="v5-run" class="v5-strip v5-toolbar"><label>Level<select id="v5-level"><option>202</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    ${seed()}${input('v5-a','Owner A',1597151118)}${input('v5-b','Owner B',1597151113)}
+    ${input('v5-ta','Version A',4,16)}${input('v5-tb','Version B',4,16)}
+    <label>Sources<select id="v5-rule"><option value="credited">Credited deliveries</option><option value="consultations">All consultations</option></select></label>
+    ${action('Compare')}</form>${result}${downloads}
+    <article class="v5-prose"><h2>What is shared?</h2><p>Home reports carry the origin’s initial load. A version credits the lowest gateway slot that supplies an unseen report. An alternative order links every consulted version. This projection leaves out the final seal. The exported JSON includes the two lists of events and their links.</p>
+    <p>Each version belongs to one observer. No global time, distance or volume is inferred. The wiring and initial loads determine this journal. Changing a later sharp outcome leaves these entries alone.</p></article>`),
+  'spheres.html':frame(`${tools}${heading('Browser simulation · fixed port geometry','Complete spheres','Run the same single pass on every enrolled gateway. Compare two shots of the same home loads and wiring.')}
+    <form id="v5-run" class="v5-strip v5-toolbar">${level(false)}${seed()}${shot()}${action('Compare shots')}</form>${result}${downloads}`),
+  'native-inspection.html':frame(`${tools}${archived('Inspect a native observer','Select any reporting key. The browser computes the earlier visits needed by this observer from the prepared wiring, seed and shot.')}
+    <form id="v5-run" class="v5-strip v5-toolbar">${key()}${action('Rebuild visits')}</form>${result}${downloads}${archiveLink}`),
+  'observer-records.html':frame(`${tools}${archived('Observer 0','Compare the three gateways around the central home. Follow the recorded pair at each visit, then check the same readings from the prepared wiring.')}${result}${downloads}${archiveLink}`),
+  'catalogue.html':frame(catalogue),
+  'propagation.html':frame(`${tools}${heading('Level 1 · separate prepared copies','Prepared release','Keep the registered gateways, choose a launch and hold the exterior fixed. Read only at the selected stop. These are computed probabilities on small trees.')}
+    <div class="v5-strip v5-toolbar"><label>Preparation<select id="v5-prep"><option value="pair">Recorded tie · two owners</option><option value="triple">Strict birth · three owners</option></select></label>
+    <label>Free contacts<input id="v5-stop" type="number" min="0" max="16" step="1" value="1" required></label>
+    <button id="v5-earlier">Previous</button><button id="v5-later">Next</button></div>
+    ${result}${downloads}
+    <p class="v5-note">Each stopping count uses a separate copy without intermediate readings. The count labels a matched sequence of contacts. The active link uses the registered exchange rate π/4 and every internal link contributes F²/108 to the phase generator. The release requires singles and vacancies on a prepared tree. No free release of the entire sphere is assumed.</p>`),
+  'standard-model.html':frame(`${archived('What a charge reading distinguishes','The v5 primary sample tests paired transfers. It supplies no particle scores.')}
+    ${result}<article class="v5-prose"><h2>What would identify a particle?</h2><p>A species assignment requires a calibrated preparation and detector, competing assignments, and another comparison that the alternatives predict differently. A single sharp exchange or strict birth cannot establish later propagation, rest mass or a Standard Model identity.</p>
+    <p><a href="instruments.html">Compare charge-degenerate labels</a> · <a href="catalogue.html">Inspect the recorded contacts</a></p></article>`),
+  'instruments.html':frame(`${tools}${heading('Supplied contact · exact branch probabilities','Contact instrument','Select two sharp stock labels and an initial outward flux. Compare the guarded load report with the charge transfer on each resolved arm.')}
+    <form id="v5-run" class="v5-strip v5-toolbar"><label>Left stock<select id="v5-left"></select></label><label>Right stock<select id="v5-right"></select></label>
+    <label>Initial flux · thirds<input id="v5-field" type="number" value="0" min="-12" max="12" required></label>${action('Compare')}</form>
+    ${result}${downloads}<p class="v5-note">Use <a href="spheres.html">two complete sphere shots</a> for a controlled change of sample, or <a href="native-inspection.html">inspect a Level 202 owner</a>.</p>`),
+  'journal.html':frame(`${archived('Experiment journal','Distinguish the registered pass from a browser reconstruction and a supplied contact.')}${result}${archiveLink}`),
+  'help.html':frame(manual),
+  'evidence.html':frame(`${heading('Provenance · Reciprocal Seam v5','Evidence','Reproduce a local comparison, inspect the campaign manifest or save the paired records.')}
+    ${result}<article class="v5-prose"><h2>Repeat a comparison</h2>
+    <p>Run the commands from the Collider checkout. The first enumerates an isolated contact. The second executes a complete primary pass. The last checks the browser replay and sampled records independently.</p>
+    <pre>node tools/v5.mjs repair 1 6 --json
+node tools/v5.mjs sphere 1 --json
+node tools/verify-v5-views.mjs</pre>
+    <p>${link(repo,'Research law')} · ${link(archive,'Archive and downloads')} · <a href="../LSS/data/reciprocal_seam_v5/catalogue.json" download>Sampled records</a> · <a href="../LSS/data/reciprocal_seam_v5/ports.json" download>Sphere wiring</a> · <a href="help.html">Manual</a></p>
+    <h2>Why a local replay works</h2><p>The inputs of a served pair depend only on its own initial labels and preceding services at either endpoint. Recursively including those services terminates because priority strictly increases. In descending priority order the first inputs agree with the full run. Every subsequent input then agrees by induction, since the key, seed and shot also fix the draw. Including all services of a named owner gives its terminal reading.</p>
+    <p>A second check reconstructs schedule depth. Each visit reads the maximum rank on both ends and their neighbours, then writes one more on that support. Every interfering earlier visit has an endpoint at most two gateways away. Repeating the search in strict priority order gives the depth independently of the load and charge checks.</p></article>`),
+});

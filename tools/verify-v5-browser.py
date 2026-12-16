@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Offline browser checks for all three law switches and the v5 instrument."""
+
+import json
+import os
+import sys
+from argparse import ArgumentParser
+from contextlib import contextmanager
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    print("Playwright is required for browser checks.", file=sys.stderr)
+    sys.exit(77)
+
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+LAW = "reciprocal_seam_v5"
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError):
+            pass  # A replay redirect can cancel a prefetched script.
+
+    def log_message(self, *args):
+        pass
+
+
+@contextmanager
+def local_site():
+    with ThreadingHTTPServer(
+        ("127.0.0.1", 0), partial(Handler, directory=str(DOCS))
+    ) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/"
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+def check(browser, site, local, online):
+    page = browser.new_page(viewport={"width": 1400, "height": 900})
+    page.set_default_timeout(8000)
+    failures = []
+    page.on("pageerror", lambda e: failures.append(str(e)))
+    page.on(
+        "response",
+        lambda r: (
+            failures.append(f"{r.status} · {r.url}")
+            if r.status >= 400 and r.url.startswith(site)
+            else None
+        ),
+    )
+    allowed = (
+        (site, "https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/")
+        if online
+        else (site,)
+    )
+    page.route(
+        "**/*",
+        lambda r: r.continue_() if r.request.url.startswith(allowed) else r.abort(),
+    )
+
+    def ready():
+        page.wait_for_selector("#law-main:not([aria-busy])")
+        assert not page.locator(".law-failed,.law-loading,#v5-alert:visible").count(), (
+            page.url
+        )
+        assert not failures, failures
+
+    def goto(path):
+        page.goto(site + path, wait_until="load")
+        ready()
+
+    pages = [
+        "index.html",
+        "instruments.html",
+        "slices.html",
+        "spheres.html",
+        "help.html",
+        "propagation.html",
+    ]
+    if not local:
+        pages = sorted(f.name for f in (DOCS / "v5").glob("*.html"))
+    for width, height in [(1400, 900), (390, 844), (320, 740)]:
+        page.set_viewport_size({"width": width, "height": height})
+        for name in pages:
+            goto("v5/" + name)
+            assert page.locator(".law-switch a").count() == 3
+            assert (
+                page.locator(".law-switch a[aria-current]").get_attribute("data-law")
+                == LAW
+            )
+            assert page.locator("main h1").count() == 1
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (
+                name,
+                width,
+            )
+            assert page.locator(".mast-tools .manual-link").count() == 1
+            assert len(page.locator("main").inner_text()) >= 250
+            if name == "index.html":
+                assert page.locator("#v5-count").inner_text() == "1 / 105"
+                assert page.locator("#v5-map").evaluate(
+                    "c=>c.width>200 && c.height>200"
+                )
+                if width == 1400:
+                    box = page.locator(".v5-transport").bounding_box()
+                    assert box["y"] + box["height"] <= height
+                page.locator("#v5-next").click()
+                assert "contact=2" in page.url
+                page.locator("#v5-view").select_option("charge")
+                page.locator("#v5-filter").select_option("residual")
+                assert page.locator("#v5-count").inner_text() == "1 / 3"
+                assert page.locator(".v5-warning").count() == 1
+                page.locator("[data-why]").click()
+                assert page.locator(".v5-order").count() == 2
+                link = page.url
+                page.reload(wait_until="load")
+                ready()
+                assert page.url == link and page.locator(".v5-order").count() == 2
+                with page.expect_download() as event:
+                    page.locator("#v5-export").click()
+                result = json.loads(event.value.path().read_text())
+                assert result["trial"]["law"] == LAW
+                assert result["trial"]["summary"]["residualStrict"] == 3
+            if name == "propagation.html":
+                assert "100.000%" in page.locator("#v5-results").inner_text()
+                page.locator("#v5-prep").select_option("triple")
+                assert "28.367%" in page.locator("#v5-results").inner_text()
+            if name == "slices.html":
+                assert page.locator(".v5-match").count() == 1
+                page.locator("#v5-ta").fill("0")
+                page.locator("#v5-tb").fill("0")
+                page.locator("#v5-run button").click()
+                assert "No shared events" in page.locator("#v5-results").inner_text()
+            if name == "instruments.html":
+                page.locator("#v5-left").select_option("4")
+                page.locator("#v5-run button").click()
+                assert (
+                    "same electric reading" in page.locator("#v5-results").inner_text()
+                )
+            if name == "catalogue.html":
+                if online and width == 1400:
+                    lookup = page.locator("#v5-receiver-panel")
+                    lookup.locator("summary").click()
+                    lookup.locator("button").click()
+                    lookup.locator(".v5-match").wait_for(state="visible", timeout=45000)
+                    assert "1597151118" in lookup.inner_text()
+                    assert lookup.locator("tbody tr").count() == 3
+                    lookup.locator("summary").click()
+                    page.locator("#formations summary").click()
+                    page.locator("#v5-form-lookup button").click()
+                    page.wait_for_selector("#v5-form-result td", timeout=30000)
+                    page.locator("#v5-remote button").click()
+                    page.wait_for_selector("#v5-back", timeout=30000)
+                    assert page.locator(".v5-browser .v5-match").count() == 1
+                    page.locator("#v5-back").click()
+                page.locator("#v5-search").fill("1597151118")
+                assert len(page.locator(".v5-list button").all()) == 3
+                page.locator(".v5-list button").nth(1).click()
+                assert (
+                    page.locator(".v5-browser .v5-match").count() == 1
+                    and "id=" in page.url
+                )
+                assert page.locator("#v5-ordinal").get_attribute("min") == "1"
+            if name == "native-inspection.html":
+                page.locator("#v5-key").fill("0")
+                page.locator("#v5-run button").click()
+                assert "reporting cut" in page.locator("#v5-alert").inner_text()
+
+    page.set_viewport_size({"width": 1135, "height": 820})
+    goto("?law=v5&pass=local&key=1597151118")
+    assert (
+        "v5/?pass=local" in page.url
+        and page.locator("#v5-count").inner_text() == "1 / 3"
+    )
+    if not local:
+        goto("v5/?pass=central")
+        assert "1597151118" in page.locator("#v5-reading").inner_text()
+        page.locator("#v5-reading a").first.click()
+        ready()
+        assert (
+            "catalogue.html?id=" in page.url and page.locator(".v5-match").count() == 1
+        )
+    # These pages are static and keep the same anchor on all three laws.
+    goto("v5/help.html#fields")
+    for law, path in [
+        ("reciprocal_seam", ""),
+        ("reciprocal_seam_v4", "v4/"),
+        (LAW, "v5/"),
+    ]:
+        page.locator(f'.law-switch a[data-law="{law}"]').click()
+        page.wait_for_url(site + path + "help.html#fields")
+        assert page.evaluate("document.documentElement.scrollWidth") <= 1136
+    goto("v4/?pass=sphere&level=2&shot=0")
+    assert "v5/?pass=sphere" in page.url
+    assert page.locator("#v5-count").inner_text() == "1 / 411"
+    assert not failures, failures
+    page.close()
+    print(
+        f"v5 browser · {len(pages)} pages at three widths, controls, exports and cross-law navigation passed"
+    )
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--local",
+        action="store_true",
+        help="Test browser simulations without the archive.",
+    )
+    modes.add_argument(
+        "--online",
+        action="store_true",
+        help="Also read one archived comparison and formation via CloudFront.",
+    )
+    args = parser.parse_args()
+    with local_site() as base, sync_playwright() as playwright:
+        b = playwright.chromium.launch(executable_path=os.environ.get("LDC_CHROMIUM"))
+        check(b, base, args.local, args.online)
+        b.close()

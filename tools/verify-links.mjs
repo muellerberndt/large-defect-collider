@@ -4,12 +4,14 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {experiments,setups,pages} from '../docs/LSS/player-experiments.js';
+import {SITE} from '../docs/LSS/laws.js';
 
 const root=new URL('../',import.meta.url),docs=new URL('docs/',root);
 const entries=new Set([...experiments,...setups].map(e=>e.id).concat(Object.keys(pages)));
 // The pages of a law with its own folder, such as v4/, are checked with the top-level pages.
 const html=readdirSync(docs).filter(name=>name.endsWith('.html'))
-  .concat(readdirSync(new URL('v4/',docs)).filter(name=>name.endsWith('.html')).map(name=>'v4/'+name));
+  .concat(Object.values(SITE).filter(site=>site.folder).flatMap(({folder})=>
+    readdirSync(new URL(folder,docs)).filter(name=>name.endsWith('.html')).map(name=>folder+name)));
 const problems=[];
 function pageIds(name,text){
   const ids=new Set();

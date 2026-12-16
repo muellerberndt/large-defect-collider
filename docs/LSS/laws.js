@@ -8,7 +8,7 @@ export const DEFAULT_LAW = 'reciprocal_seam';
 // Each kind of data a page can show. A law lists the kinds it has.
 export const DATASETS = Object.freeze({
   replays: 'replays for the player',
-  spheres: 'complete settlements of the smaller spheres',
+  spheres: 'runs on complete smaller spheres',
   slice: 'records of the Level 202 slice',
   catalogue: 'excitation catalogue of the Level 202 slice',
   particles: 'Standard Model candidates',
@@ -57,7 +57,7 @@ export const LAWS = Object.freeze([
     label: 'Reciprocal Seam v4',
     version: 'v4',
     status: 'development',
-    summary: 'The lead research candidate in RER: the v3 repair with a coherent exchange between settled neighbours.',
+    summary: 'The v3 repair with a coherent exchange between settled neighbours.',
     rer: Object.freeze({
       name: 'reciprocal_seam_v4',
       role: 'experimental',
@@ -72,6 +72,25 @@ export const LAWS = Object.freeze([
     kernel: 'v4-player-kernel.js',
     datasets: Object.freeze(['replays', 'spheres', 'slice', 'catalogue', 'particles', 'journal', 'evidence']),
     command: 'node tools/v4.mjs',
+  }),
+  Object.freeze({
+    id: 'reciprocal_seam_v5',
+    title: 'Reciprocal Seam v5',
+    label: 'Reciprocal Seam v5',
+    version: 'v5',
+    status: 'development',
+    summary: 'One primary pass. A private fair record resolves each tie between staying and exchanging.',
+    rer: Object.freeze({
+      name: 'reciprocal_seam_v5',
+      role: 'experimental',
+      source: 'model/candidate_laws/reciprocal_seam_v5/',
+      pin: 'd12df9b21a8ae3a76217a7d9336cfb73547bc762',
+    }),
+    release: '20261216-recorded-seam-v5',
+    campaign: '20261216-v5-r13952-02',
+    kernel: 'v5-kernel.js',
+    datasets: Object.freeze(['replays', 'spheres', 'slice', 'catalogue', 'instruments', 'journal', 'evidence']),
+    command: 'node tools/v5.mjs',
   }),
 ]);
 
@@ -137,10 +156,36 @@ export const SITE = Object.freeze({
     }),
     banner: 'Every reading here comes from the v4 campaign: its archived settlement and releases calculated with the v4 exchange. No v3 follow-up fills a gap.',
   }),
+  reciprocal_seam_v5: Object.freeze({
+    folder: 'v5/',
+    replays: Object.freeze(['pass', 'contact']),
+    sections: Object.freeze(SECTIONS.map(section => section.id)),
+    help: Object.freeze({
+      replays: 'Run one primary pass or inspect a recorded neighbourhood.',
+      catalogue: 'Find a paired load report and its measured transfer in the Level 202 sample.',
+      particles: 'See which labels one primary charge reading can distinguish.',
+      instruments: 'Compare the sharp outcomes at one contact, run two sphere shots or compare two home journals.',
+    }),
+    pages: Object.freeze({
+      'index.html': 'Player',
+      'spheres.html': 'Complete spheres',
+      'slices.html': 'Compare two journals',
+      'native-inspection.html': 'Inspect a native observer',
+      'observer-records.html': 'Observer 0',
+      'catalogue.html': 'Excitations',
+      'standard-model.html': 'Particle identification',
+      'instruments.html': 'Contact instrument',
+      'propagation.html': 'Prepared release',
+      'journal.html': 'Journal',
+      'help.html': 'Manual',
+      'evidence.html': 'Evidence',
+    }),
+    banner: 'One primary pass. A private fair record resolves each tie. Strict pairs can remain after the pass.',
+  }),
 });
 
 // Short names a link may use for a law.
-export const LAW_ALIASES = Object.freeze({v3: 'reciprocal_seam', v4: 'reciprocal_seam_v4'});
+export const LAW_ALIASES = Object.freeze({v3: 'reciprocal_seam', v4: 'reciprocal_seam_v4', v5: 'reciprocal_seam_v5'});
 
 // The runs a law needs before the collider shows its data. They repeat the
 // programme recorded for the reference law.

@@ -63,6 +63,9 @@ run('cross-runtime parity on the shipped module and its receipt',process.execPat
   else report(createHash('sha256').update(readFileSync(root+'/target/lss.wasm')).digest('hex')===receipt.sha256?'ok':'FAILED',label,0);
 }
 run('electric kernel in the native runner and the browser module',process.execPath,['tools/verify-electric.mjs'],{skip:native()});
+node('v5 shared angular inputs','tools/v5-ports.mjs','--check');
+node('v5 all sharp columns and native primary replay','tools/verify-v5-kernel.mjs');
+node('v5 paired records, sealed local reconstruction and home journals','tools/verify-v5-views.mjs');
 node('v4 source digests and local history controls','tools/verify-v4-reports.mjs');
 node('v4 catalogue, footprints, arrival counts and release comparisons','docs/LSS/v4-catalogue-test.mjs');
 node('v4 catalogue statements: kinds of reading, defined terms and quoted numbers','tools/verify-v4-catalogue-text.mjs');
@@ -88,7 +91,7 @@ for(const [label,script] of [
   ['pinned readings with every sine, tangent and logarithm moved in its last place','verify-rounding'],
   ['player register and the journal replay','verify-player-register'],
   ['repair laws: register, page switch, replay laws, the --law option and the v4 command line','verify-laws'],
-  ['generated v3 and v4 pages match the register and the frames','site-pages'],
+  ['generated pages of all three laws match the register and the frames','site-pages'],
   ['weighing player, station counts and guided controls','verify-weighing-player'],
   ['particle table against its ranking data','verify-particle-table'],
   ['Reading to preparation and free signals','verify-reading-index'],
@@ -151,7 +154,7 @@ run('Level 202 nested-cut audit: boundary components, persistence classes and br
   run('native terms against the pinned research law',python,['-B','tools/check-rer.py',research],{skip:native()??(existsSync(research)?null:'no research checkout beside this one')});
 }
 // The documented commands answer.
-for(const tool of ['causal-set','settle','sphere-study','consensus','rulers','work-meter','work-bay','bay-census','sphere-field','slice','observe','laws','v4'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
+for(const tool of ['causal-set','settle','sphere-study','consensus','rulers','work-meter','work-bay','bay-census','sphere-field','slice','observe','laws','v4','v5'])node('help of tools/'+tool+'.mjs','tools/'+tool+'.mjs','--help');
 node('documented example: causal growth on Level 202','tools/causal-set.mjs','growth','--level','202','--tip','16');
 node('documented example: four observers of the Level 1 sphere agree','tools/causal-set.mjs','check','--level','1','--observers','0,16,3,4','--tip','11');
 node('documented example: settlement census of Level 4','tools/settle.mjs','--level','4');
@@ -183,6 +186,7 @@ if(v.online||v.all){
   node('online: five v4 groups of linked repairs, two forged groups and two cameras from the archive','tools/verify-collective.mjs','--online');
 }
 if(v.browser||v.all)run('browser: every page, every replay and the earlier links',python,['tools/verify-pages.py']);
+if(v.browser||v.all)run('browser: v5 player, records, instruments and cross-law navigation',python,['tools/verify-v5-browser.py']);
 
 const failed=results.filter(s=>s==='FAILED').length,skipped=results.filter(s=>s==='skipped').length;
 console.log('\n'+results.filter(s=>s==='ok').length+' passed, '+failed+' failed, '+skipped+' skipped.');

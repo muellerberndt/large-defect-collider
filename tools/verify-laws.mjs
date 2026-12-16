@@ -91,6 +91,7 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
   // Every page of a folder has a namesake under the default law, so the switch returns to it.
   for(const law of folders)for(const page of lawPages(law))assert.equal(counterpart(page,reference),page);
   assert.equal(resolveLaw('v4'),lawById('reciprocal_seam_v4'));assert.equal(resolveLaw('v3'),reference);
+  assert.equal(resolveLaw('v5'),lawById('reciprocal_seam_v5'));
 }
 
 // The law gate sends a link with ?law= to the page of that law before the body is parsed,
@@ -117,6 +118,15 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
   };
   const page=name=>readFileSync(new URL(name,docs),'utf8');
   const site='https://ldc.floatingpragma.ai/';
+  for(const [href,name,end] of [
+    ['?law=v5&key=1','index.html','v5/?key=1'],
+    ['v4/?pass=sphere&contact=4','v4/index.html','v5/?pass=sphere&contact=4'],
+    ['v5/?home=48','v5/index.html','v4/?home=48'],
+    ['v5/?setup=central-journal','v5/index.html','?setup=central-journal'],
+    ['v4/catalogue.html?law=reciprocal_seam_v5&id=42','v4/catalogue.html','v5/catalogue.html?id=42'],
+    ['v5/catalogue.html?law=v4','v5/catalogue.html','v4/catalogue.html'],
+    ['v5/slices.html?law=v3','v5/slices.html','slices.html'],
+  ]) assert.equal(gate(site+href,page(name)).replaced,site+end);
   let r=gate(site+'?law=reciprocal_seam_v4&home=1358981654&field=0&step=3#notebook',page('index.html'));
   assert.equal(r.replaced,site+'v4/?home=1358981654&field=0&step=3#notebook');assert.ok(r.hidden);
   r=gate(site+'particles-leptons.html?law=v4',page('particles-leptons.html'));
