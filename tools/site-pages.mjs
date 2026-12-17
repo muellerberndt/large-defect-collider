@@ -3,7 +3,7 @@
 // register, and writes the pages of each law that has its own folder.
 import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {LAWS,SITE,lawPages} from '../docs/LSS/laws.js';
+import {LAWS,SITE,lawPages,pageHref} from '../docs/LSS/laws.js';
 import {headBlock,lawPage,masthead,banner} from '../docs/LSS/site-masthead.js';
 import {manual} from '../docs/LSS/manual.js';
 
@@ -39,7 +39,8 @@ ${headBlock(law, page)}
 <script type="module" src="LSS/law-context.js"></script>
 </head><body>
 ${masthead(law, page)}
-<main class="manual">${manual}</main>
+${banner(law, page)}
+<main class="manual">${manual.replaceAll('href="./"', `href="${pageHref(law, law, 'index.html')}"`)}</main>
 </body></html>
 `;
   if (!HEAD.test(current)) throw new Error(`${page} has no <!-- site:head --> block`);

@@ -19,7 +19,8 @@ header.mast .brand{display:flex;flex:none;align-items:center;gap:.7rem;color:var
 header.mast .brand svg{width:1.55rem;color:#78f799}
 header.mast .brand:hover{color:#fff}
 
-/* The law switch: one segment per law. The current law is filled, v3 green, v4 amber. */
+/* The law switch: the current law first, then the earlier laws. The law of the page is filled:
+   the reciprocal seam law cyan, v3 green, v4 amber. */
 header.mast .law-switch{display:inline-flex;flex:none;align-items:stretch;margin:0;border:1px solid var(--mast-line);border-radius:5px;overflow:hidden;font:.74rem/1 var(--mast-mono)}
 header.mast .law-switch-name{display:flex;align-items:center;padding:0 .65rem;border-right:1px solid var(--mast-line);color:var(--mast-soft);white-space:nowrap}
 header.mast .law-switch a{display:flex;align-items:center;gap:.4rem;padding:.45rem .7rem;border:0;background:none;color:var(--mast-soft);font:inherit;white-space:nowrap}
@@ -41,10 +42,11 @@ header.mast .mast-tools{display:flex;flex:none;align-items:center;gap:.6rem}
 header.mast .mast-tools:empty{display:none}
 header.mast .manual-link{display:grid;place-items:center;min-height:32px;color:var(--mast-soft);font:.8rem/1.3 var(--mast-mono)}
 header.mast .manual-link:hover,header.mast .manual-link[aria-current]{color:var(--mast-accent);text-decoration:underline;text-underline-offset:.3em}
-@media(max-width:405px){header.mast:has(.manual-link) .brand span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media(max-width:520px){header.mast:has(.manual-link) .brand span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 
-/* Below the full width the switch drops the law name; below a tablet the nav takes a second row. */
-@media (max-width:1320px){header.mast .law-switch-name{display:none}}
+/* Where the nav shares the row and below a tablet, the switch drops its "earlier" marks; the
+   title of each segment and the banner name the earlier laws. Below a tablet the nav takes a second row. */
+@media (min-width:1131px) and (max-width:1320px){header.mast .law-switch-status{display:none}}
 @media (max-width:1130px){
   header.mast{flex-wrap:wrap;min-height:0;padding-top:.55rem;row-gap:.35rem}
   header.mast .mast-tools{margin-left:auto}
@@ -62,13 +64,14 @@ header.mast .manual-link:hover,header.mast .manual-link[aria-current]{color:var(
   header.mast nav a{font-size:.76rem}
   header.mast .law-switch a{padding:.4rem .55rem}
 }
-@media (max-width:510px){header.mast .law-switch-status{display:none}}
+@media (max-width:680px){header.mast .law-switch-status{display:none}}
 @media (max-width:370px){header.mast .brand span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media (max-width:380px){header.mast .law-switch{font-size:.68rem}header.mast .law-switch a{padding:.4rem .42rem}}
 
 /* An unknown law keeps the page hidden until law-context.js shows its notice. */
 html[data-law-pending] body>:not(header.mast){visibility:hidden}
 
-/* The banner of a law in development. */
+/* The banner that names the law of a page: the current law or an earlier one. */
 .law-bar{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.4rem;margin:0;padding:.62rem clamp(1rem,3.2vw,3.8rem);
   border-bottom:1px solid #4d3f1d;background:linear-gradient(90deg,#1c1508,#0c0d09 72%);color:#e6dfcb;font:.86rem/1.45 Inter,"Helvetica Neue",Arial,sans-serif}
 .law-bar p{margin:0}

@@ -38,9 +38,9 @@ function trace(a,b,t,domain=1) {
   <circle cx="${X(t)}" cy="${Y(a[t])}" r="4" fill="#ffc679"/><text x="35" y="163">0</text><text x="290" y="163" text-anchor="middle">continuing records</text><text x="550" y="163">${a.length-1}</text></svg>`;
 }
 export async function world(root) {
-  root.innerHTML=`<nav class="world-switch" aria-label="v5 player mode"><a href="./">Native screen</a><a href="?mode=world" aria-current="page">Holographic world</a></nav>
+  root.innerHTML=`<nav class="world-switch" aria-label="Player mode"><a href="./?mode=world" aria-current="page">Holographic world</a><a href="./?mode=screen">Native screen</a></nav>
   <div id="w5">
-  <div class="v5-head"><div class="v5-title"><p class="v5-kicker" id="w5-scope">Reciprocal Seam v5 · Reading records</p><h1>Holographic world</h1></div>
+  <div class="v5-head"><div class="v5-title"><p class="v5-kicker" id="w5-scope">Reciprocal seam · Reading records</p><h1>Holographic world</h1></div>
   <div class="v5-strip"><button id="w5-save">Save readings</button><button id="w5-link">Copy link</button><output id="w5-msg" role="status"></output></div></div>
   <nav id="w5-tabs" class="ww-tabs" aria-label="Observation"></nav>
   <div class="ww-strip">${select('replay','Named replay')}${select('launch','Preparation')}${select('arm','Launch pair')}${select('from','Forecast from')}${select('run','Release')}${select('who','Observer')}${select('chart','Receipt chart')}${select('station','Detector')}${select('ref','Compare with')}
@@ -212,7 +212,7 @@ export async function world(root) {
     $('legend').innerHTML=legend([['#77eadb','Guide prediction'],['#c7acff','Measured lines'],['#ffc679','Selected mode']]);
     $('reading').innerHTML=stats([['Third line',fmt(d.seenThird,6)],['From first two',fmt(d.predictedThird,6)]])+
       hint('Fit ω² = a + b k² to the first two low lines. The held-out third line tests that fit. The guide relation sin(ω) = sin²(k) uses a folded wavenumber. Its spacing and period are apparatus units.')+
-      hint('A common additive energy cancels against this internal phase reference. No rest mass follows from the fitted intercept.');
+      hint('A common additive phase cancels against this internal phase reference.');
     $('inspect').innerHTML=stats([['Per cycle',fmt(l.omega,6)],['Per record',fmt(l.omega/s.period,6)]])+
       hint(s.period+' matched local records per cycle. Panel allowance ±'+l.error.toExponential(2)+' rad/cycle.')+
       table(['Mode','k','Panel A','Panel B'],s.lines.map((a,i)=>[button('line',i,a.mode),fmt(a.k),fmt(a.omega,6),fmt(a.other,6)]),mode)+
@@ -251,7 +251,7 @@ export async function world(root) {
     $('head').textContent='Withhold '+labels[who];
     $('fig').innerHTML='<div class="ww-body">'+stats([['Field preparations',panels.length-charge.blank],['Silent controls',charge.blank],['Chart comparisons',4]])+
       table(['Charge / e','Runs','Held bins','Max error','Allowance'],charge.responses.map(c=>[electric(c.thirds),c.runs,count(c.comparisons),fmt(c.maxError,6),fmt(c.bound,6)]))+
-      hint('Fresh simulated releases. Observer 0 measures intensity and electric changes on separate copies. Observer B checks the slope on later records in four charts. Units and polarity come from the supplied v5 electric convention.')+
+      hint('Fresh simulated releases. Observer 0 measures intensity and electric changes on separate copies. Observer B checks the slope on later records in four charts. Units and polarity come from the supplied electric convention of the law.')+
       '<a href="standard-model.html">Compare Standard Model targets →</a></div>';
     $('legend').innerHTML='<a href="holographic-evidence.json">Evidence index</a> · <a href="../LSS/data/reciprocal_seam_v5/world/charge/world.json">Charge test</a>';
     $('reading').innerHTML='<h2>Single archived pass</h2>'+stats([['First formation',count(z.two_more)],['Retained',count(z.throughout)],['Lost and returned',count(z.lost_replaced)]])+
@@ -292,11 +292,11 @@ export async function world(root) {
     const receipt=inSky()?'sky':local()?'tracks':'spectra';
     const src=new URL('world/'+receipt+'.json',dataURL);
     $('method').innerHTML=`<details><summary>How to read these records</summary>
-    <p>${inSky()?'Each observer counts its first home record as zero. Public delivery counts and slots constrain the chart. The archive keeps the origin name with each report. A position can represent more than one name.':'Every stop compares fresh copies on a registered v5 guide. The primary pass records the tie choice. The later comparison leaves the intermediate path unread unless a control explicitly records it.'}</p>
+    <p>${inSky()?'Each observer counts its first home record as zero. Public delivery counts and slots constrain the chart. The archive keeps the origin name with each report. A position can represent more than one name.':'Every stop compares fresh copies on a registered guide. The primary pass records the tie choice. The later comparison leaves the intermediate path unread unless a control explicitly records it.'}</p>
     <p>${local()?'A terminal detector reads occupancy on the selected station. Pooled measurements combine adjacent pairs and invert seven sums on separate copies. The recorded-each-step control also measures intervening positions. Sampling bounds are simultaneous at 99.9% for the declared experiment.':''}</p>
     <p>Three coordinate differences describe receipts. The changed quotient subtracts twice the first coordinate in the middle direction. The wide chart changes the placement while preserving all seven counts. No ruler, proper duration or expansion rate enters this replay. A de Sitter interpretation needs a separate comparison of ranges, clocks and free motion.</p>
     <p>Registration <code>${job}</code>. Level 202 manifest SHA-256 <code>${pin}</code>.</p>
-    <a href="${src.href}" download>Measurement data</a> · <a href="evidence.html#first-reports">v5 reconstruction</a> · <a href="catalogue.html">Excitations</a></details>`;
+    <a href="${src.href}" download>Measurement data</a> · <a href="evidence.html#first-reports">Seven reconstructed histories</a> · <a href="catalogue.html">Excitations</a></details>`;
   }
   function stop(){clearInterval(timer);timer=null;$('play').textContent='Play';}
   function switchObserver(i){

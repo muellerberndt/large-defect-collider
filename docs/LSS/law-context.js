@@ -23,10 +23,11 @@ export function lawLink(id, href = location.href) {
   return url.href;
 }
 
-// A link to another page of the collider keeps the selected law.
+// A link to another page of the collider keeps the selected law. The default law needs no
+// parameter, so ?law=v3 on its own pages leaves the brand and the links to the current law as they are.
 export function carryLaw(href) {
   const url = new URL(href, location.href);
-  if (requested && url.origin === location.origin && !url.searchParams.has('law') && /(?:\/|\.html)$/.test(url.pathname))
+  if (requested && currentLaw?.id !== DEFAULT_LAW && url.origin === location.origin && !url.searchParams.has('law') && /(?:\/|\.html)$/.test(url.pathname))
     url.searchParams.set('law', requested);
   return url.href;
 }

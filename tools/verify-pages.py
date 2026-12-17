@@ -13,6 +13,8 @@ Serves docs/ on a free local port and checks, with Playwright's Chromium:
   - a cut that has not been released shows a notice while the page works with the default cut,
   - every page of Reciprocal Seam v4 fills its frame under its own law on a laptop and a phone,
   - the law switch keeps the page, and a replay link opens under the law that recorded it,
+  - the bare root address and the masthead brand open Holographic world of the current law,
+    and the root player keeps its address with ?law=v3,
   - earlier links resolve, and a row without a replay shows its notice.
 Requests to other hosts are allowed. With --offline their failures are ignored.
 Needs Python 3 with the playwright package and its Chromium (python3 -m pip install playwright,
@@ -87,6 +89,8 @@ with sync_playwright() as p:
         if blocked: page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
         return page, problems
 
+    # The root player keeps its address with a query: the bare root address opens the landing.
+    address = lambda name: name + ("?law=v3" if name == "index.html" else "")
     for path in sorted(docs.glob("*.html")):
         if not wanted(path.name): continue
         page, problems = fresh()
@@ -97,8 +101,9 @@ with sync_playwright() as p:
         if path.name == "journal.html":
             page.on("request", lambda request: camera_reads.append(request.url.split("/")[-1])
                     if "/player-electric/" in request.url else None)
-        page.goto(base + path.name, wait_until="load", timeout=60000)
+        page.goto(base + address(path.name), wait_until="load", timeout=60000)
         page.wait_for_timeout(2500)
+        if path.name == "index.html" and not page.url.endswith("?law=v3"): problems.append(f"the root player moved to {page.url}")
         if not page.title(): problems.append("no title")
         if not page.evaluate("!!document.querySelector('h1')"): problems.append("no heading")
         problems += shown_errors(page)
@@ -1208,7 +1213,7 @@ with sync_playwright() as p:
         page.close()
         # A phone 390 pixels wide: nothing scrolls sideways.
         page, problems = fresh(390, 844)
-        page.goto(base + path.name, wait_until="load", timeout=60000)
+        page.goto(base + address(path.name), wait_until="load", timeout=60000)
         page.wait_for_timeout(1500)
         width = page.evaluate("document.documentElement.scrollWidth")
         if width > 391: problems.append(f"scrolls sideways at 390 pixels ({width})")
@@ -1216,7 +1221,7 @@ with sync_playwright() as p:
         page.close()
         # Every other host blocked: the page names the archive it needs and shows no bare browser error.
         page, problems = fresh(blocked=True)
-        page.goto(base + path.name, wait_until="load", timeout=60000)
+        page.goto(base + address(path.name), wait_until="load", timeout=60000)
         page.wait_for_timeout(2500)
         body = page.evaluate("document.body.innerText")
         if "Failed to fetch" in body or "NetworkError" in body: problems.append("shows a bare browser error")
@@ -1368,7 +1373,7 @@ with sync_playwright() as p:
     if wanted("v4/switch"):
         # The law switch keeps the page and its hash, and a replay opens under the law that recorded it.
         for start, law, expected in [("catalogue.html", "reciprocal_seam_v4", "v4/catalogue.html"), ("v4/catalogue.html", "reciprocal_seam", "catalogue.html"),
-                                     ("standard-model.html", "reciprocal_seam_v4", "v4/standard-model.html"), ("v4/", "reciprocal_seam", ""),
+                                     ("standard-model.html", "reciprocal_seam_v4", "v4/standard-model.html"), ("v4/", "reciprocal_seam", "?law=v3"),
                                      ("v4/standard-model.html#muon", "reciprocal_seam", "standard-model.html#muon")]:
             page, problems = fresh()
             page.goto(base + start, wait_until="load", timeout=60000)
@@ -1523,6 +1528,42 @@ with sync_playwright() as p:
         checked += 1
         failures += [f"v4 collective replay: {x}" for x in problems]
         page.close()
+
+    if wanted("landing"):
+        # The bare root address and the brand of every law open Holographic world of the current law.
+        for start in ("", "index.html", "?law=v3", "catalogue.html", "v4/catalogue.html", "v5/help.html"):
+            page, problems = fresh()
+            page.goto(base + start, wait_until="load", timeout=60000)
+            if start in ("", "index.html"):
+                if page.url != base + "v5/?mode=world" and not page.url.startswith(base + "v5/?mode=world&"): problems.append(f"the root address reached {page.url}")
+            else:
+                page.wait_for_load_state("networkidle", timeout=90000)
+                page.click("header.mast .brand")
+                try: page.wait_for_url(base + "v5/?mode=world**", timeout=30000)
+                except Exception: problems.append(f"the brand reached {page.url}")
+            try: page.wait_for_selector("#w5-tabs", timeout=60000)
+            except Exception: problems.append("Holographic world did not open")
+            state = page.evaluate("""() => ({current: document.querySelector('.law-switch a[aria-current]')?.dataset.law,
+              first: document.querySelector('.law-switch a')?.dataset.law, mode: document.querySelector('.world-switch a')?.textContent,
+              on: document.querySelector('.world-switch a[aria-current]')?.textContent})""")
+            if state["current"] != "reciprocal_seam_v5" or state["first"] != "reciprocal_seam_v5": problems.append(f"the law switch shows {state}")
+            if state["mode"] != "Holographic world" or state["on"] != "Holographic world": problems.append(f"the mode switch shows {state}")
+            problems += shown_errors(page)
+            checked += 1
+            failures += [f"landing from /{start}: {x}" for x in problems if "net::ERR_ABORTED" not in x]
+            page.close()
+        # The player of the current law opens Holographic world by default and the native screen on request.
+        for start, native in (("v5/", False), ("v5/?mode=screen", True), ("v5/?pass=central", True), ("v5/?pass=sphere&level=1&shot=0&show=residual", True)):
+            page, problems = fresh()
+            page.goto(base + start, wait_until="load", timeout=60000)
+            try: page.wait_for_function("!document.getElementById('law-main').hasAttribute('aria-busy')", timeout=90000)
+            except Exception: problems.append("the view did not finish loading")
+            shown = page.evaluate("[!!document.getElementById('w5-tabs'), !!document.getElementById('v5-map')]")
+            if shown != [not native, native]: problems.append(f"world and native screen shown: {shown}")
+            problems += shown_errors(page)
+            checked += 1
+            failures += [f"player mode {start}: {x}" for x in problems]
+            page.close()
 
     if wanted("links"):
         for ident, target in register["pages"].items():

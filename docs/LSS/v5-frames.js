@@ -21,7 +21,7 @@ const downloads=`<div class="v5-strip"><button id="v5-export" type="button" disa
 const archiveLink=`<p class="v5-note">${link(archive,'Full Level 202 archive')} · <a href="evidence.html">Campaign and checks</a></p>`;
 const tools=`<nav class="v5-strip v5-tools" aria-label="Instruments"><a href="instruments.html">Contact</a><a href="propagation.html">Prepared release</a><a href="spheres.html">Complete spheres</a><a href="native-inspection.html">Native owner</a><a href="observer-records.html">Observer 0</a><a href="slices.html">Two journals</a></nav>`;
 const filters=`<option value="all">All visits</option><option value="tie">Fair ties</option><option value="exchange">Tie exchanges</option><option value="strict">Strict at visit</option><option value="current">Nonzero flux</option><option value="residual">Strict at end</option>`;
-const player=`<nav class="world-switch" aria-label="v5 player mode"><a href="./" aria-current="page">Native screen</a><a href="?mode=world">Holographic world</a><a href="./?mode=world&amp;view=catalogue">Particle catalogue</a></nav>
+const player=`<nav class="world-switch" aria-label="Player mode"><a href="./?mode=world">Holographic world</a><a href="./?mode=screen" aria-current="page">Native screen</a><a href="./?mode=world&amp;view=catalogue">Particle catalogue</a></nav>
 <div class="v5-head">
   ${heading('Primary pass · sharp electric sample','Large Defect Collider')}
   <form id="v5-run" class="v5-strip">
@@ -73,7 +73,7 @@ const catalogue=`${archived('Excitations','Inspect field readings in the hologra
 <label>Find an endpoint<input id="v5-search" placeholder="Native key or #ID" type="search"></label>
 <button id="v5-clear" type="button">Clear</button>${downloads}</div>
 ${result}${archiveLink}`;
-const manual=`${heading('Collider manual · Reciprocal Seam v5','Reading a primary pass')}
+const manual=`${heading('Collider manual · Reciprocal seam','Reading a primary pass','The player opens on <a href="./?mode=world">Holographic world</a>, the 3+1D world that observers reconstruct from their records. Its views are described in the '+link('https://github.com/muellerberndt/large-defect-collider/blob/main/science/reciprocal_seam_v5/WORLD.md','World guide')+'. This manual reads the native screen: one primary pass of the repair.')}
 <nav class="v5-strip"><a href="#substrate">1 · Substrate</a><a href="#fields">2a · Fields</a><a href="#spacetime">2b · Consensus</a></nav>
 <article class="v5-prose"><section id="substrate"><h2>1 · Substrate</h2>
 <p>Choose a complete sphere, a recorded neighbourhood or a local replay. Each native owner has three gateway slots, 0–2. The material port, 0–11, names a different part of the same cell. Two neighbours must both offer their common gateway. An unenrolled pair has no service or measured current on that edge.</p>
@@ -106,7 +106,7 @@ export const frames=Object.freeze({
     <form id="v5-run" class="v5-strip v5-toolbar">${key()}${action('Rebuild visits')}</form>${result}${downloads}${archiveLink}`),
   'observer-records.html':frame(`${tools}${archived('Observer 0','Compare the three gateways around the central home. Follow the recorded pair at each visit, then check the same readings from the prepared wiring.')}${result}${downloads}${archiveLink}
     <article class="v5-prose"><h2>What seven observers can reconstruct</h2>
-    <p>Seven receivers share reports from 152,773,440 origins. On that overlap, each can keep one local version and three relative coordinates and recover all seven version counts. Different placements still give the same reports. These records alone leave physical distance and elapsed time undetermined.</p>
+    <p>Seven receivers share reports from 152,773,440 origins. On that overlap, each can keep one local version and three relative coordinates and recover all seven version counts. Different placements give the same reports. These records alone leave physical distance and elapsed time undetermined.</p>
     <p><a href="evidence.html#first-reports">See the replay and its controls</a> · ${link(reconstruction,'Inside-out coordinates and proofs')}</p></article>`),
   'catalogue.html':frame(catalogue),
   'propagation.html':frame(`${tools}${heading('Level 1 · separate prepared copies','Prepared release','Keep the registered gateways, choose a launch and hold the exterior fixed. Read only at the selected stop. These are computed probabilities on small trees.')}
@@ -125,7 +125,7 @@ export const frames=Object.freeze({
     ${result}${downloads}<p class="v5-note">Use <a href="spheres.html">two complete sphere shots</a> for a controlled change of sample, or <a href="native-inspection.html">inspect a Level 202 owner</a>.</p>`),
   'journal.html':frame(`${archived('Experiment journal','Distinguish the registered pass from a browser reconstruction and a supplied contact.')}${result}${archiveLink}`),
   'help.html':frame(manual),
-  'evidence.html':frame(`${heading('Provenance · Reciprocal Seam v5','Evidence','Reproduce a local comparison, inspect the campaign manifest or save the paired records.')}
+  'evidence.html':frame(`${heading('Provenance · Reciprocal seam','Evidence','Reproduce a local comparison, inspect the campaign manifest or save the paired records.')}
     ${result}<article class="v5-prose"><h2>Repeat a comparison</h2>
     <p>Run the commands from the Collider checkout. The first enumerates an isolated contact. The second executes a complete primary pass. The last checks the browser replay and sampled records independently.</p>
     <pre>node tools/v5.mjs repair 1 6 --json

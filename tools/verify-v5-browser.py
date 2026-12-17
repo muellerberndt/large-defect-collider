@@ -93,7 +93,8 @@ def check(browser, site, local, online):
     for width, height in [(1400, 900), (390, 844), (320, 740)]:
         page.set_viewport_size({"width": width, "height": height})
         for name in pages:
-            goto("v5/" + name)
+            # Holographic world is the default view of the player; ?mode=screen opens the native screen.
+            goto("v5/" + name + ("?mode=screen" if name == "index.html" else ""))
             assert page.locator(".law-switch a").count() == 3
             assert (
                 page.locator(".law-switch a[aria-current]").get_attribute("data-law")

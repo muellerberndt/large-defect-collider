@@ -23,9 +23,10 @@ export function element(tag, text, className) {
   return node;
 }
 // The masthead is written into the page from the law register by tools/site-pages.mjs. Its
-// links keep the data folder, the law and the run of this visit.
+// section links keep the data folder, the law and the run of this visit. The brand opens the
+// landing of the current law as written.
 export function mountHeader() {
-  for (const a of document.querySelectorAll('.mast .brand, .mast nav a')) a.href = localLink(a.getAttribute('href'));
+  for (const a of document.querySelectorAll('.mast nav a')) a.href = localLink(a.getAttribute('href'));
   mountHelp();
 }
 export function level(board) {

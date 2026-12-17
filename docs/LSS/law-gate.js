@@ -5,8 +5,11 @@
 // in <link rel="alternate" data-law>. Every other parameter and the hash are kept, so
 // /?law=reciprocal_seam_v4&home=1 opens /v4/?home=1. On a player the parameter of a
 // replay names its law, with or without ?law=. An unknown name keeps the page
-// hidden until law-context.js shows its notice. On a narrow screen, where the masthead
-// nav scrolls, the gate also brings the current section into view.
+// hidden until law-context.js shows its notice. The player at the root address names the
+// landing in data-landing: an address with no query, / or /index.html, opens the landing,
+// the Holographic world of the current law. The root player keeps its address with a query,
+// such as /?law=v3 or /?experiment=NAME. On a narrow screen, where the masthead nav
+// scrolls, the gate also brings the current section into view.
 (function () {
   var params = new URLSearchParams(location.search);
   var explicit = params.get('law');
@@ -14,6 +17,12 @@
   var own = document.querySelector('meta[name="ldc-law"]');
   var links = document.querySelectorAll('link[rel="alternate"][data-law]');
   var mine = function (law) { return own && (law === own.content || law === own.getAttribute('data-alias')); };
+  var landing = own && own.getAttribute('data-landing');
+  if (landing && !location.search) {
+    document.documentElement.style.visibility = 'hidden';
+    location.replace(new URL(landing, location.href).href);
+    return;
+  }
   document.addEventListener('DOMContentLoaded', function () {
     var current = document.querySelector('header.mast nav [aria-current]');
     var nav = current && current.parentNode;
@@ -47,7 +56,9 @@
     if (name !== link.getAttribute('data-law') && name !== link.getAttribute('data-alias')) continue;
     var target = new URL(link.href);
     params.delete('law');
-    target.search = params.toString();
+    // The link's own query stays when no other parameter remains: ../?law=v3 is the root player.
+    var query = params.toString();
+    if (query || !target.search) target.search = query;
     target.hash = location.hash;
     document.documentElement.style.visibility = 'hidden';
     location.replace(target.href);

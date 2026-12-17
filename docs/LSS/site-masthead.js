@@ -1,39 +1,45 @@
 // The masthead, the law switch, the law banner and the head block of every page, as HTML.
 // tools/site-pages.mjs writes them into the pages from the law register, so a page shows
 // its navigation and its law before any script runs. Pure functions: Node and browser.
-import {DEFAULT_LAW,LAWS,PAGES,SECTIONS,SITE,LAW_ALIASES,PAGE_SECTION,counterpart,lawById,pageHref} from './laws.js';
+import {CURRENT_LAW,LAWS,PAGES,SECTIONS,SITE,LAW_ALIASES,PAGE_SECTION,counterpart,landingHref,lawById,pageHref} from './laws.js';
 
 const esc = text => String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const aliasOf = law => Object.keys(LAW_ALIASES).find(alias => LAW_ALIASES[alias] === law.id) ?? '';
-const short = law => law.version ?? law.id;
+// The current law goes by its name, an earlier law by its version.
+const short = law => law.id === CURRENT_LAW ? law.title : law.version ?? law.id;
 
 const BRAND = '<svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg>';
 
 // The head block: the page's own law, a link to its counterpart under every other law,
 // the site stylesheet and the law gate. The gate reads the first two before the body exists.
 // On a player, data-replays names the parameters that open a replay of each law, so that
-// a replay link reaches the player of the law that recorded it.
+// a replay link reaches the player of the law that recorded it. The player at the root
+// address names the landing in data-landing: the gate opens it when the address has no query.
 export function headBlock(law, page) {
   const up = SITE[law.id].folder ? '../' : '';
   const player = (page || 'index.html') === 'index.html';
   const replays = other => player ? ` data-replays="${SITE[other.id].replays.join(' ')}"` : '';
+  const landing = player && !up && law.id !== CURRENT_LAW ? ` data-landing="${landingHref(law)}"` : '';
   const alternates = LAWS.filter(other => other !== law).map(other =>
     `<link rel="alternate" href="${pageHref(law, other, counterpart(page, other))}" data-law="${other.id}" data-alias="${aliasOf(other)}"${replays(other)} title="${esc(other.label)}">`);
   return '<!-- site:head -->'
-    + `<meta name="ldc-law" content="${law.id}" data-alias="${aliasOf(law)}"${replays(law)}>`
+    + `<meta name="ldc-law" content="${law.id}" data-alias="${aliasOf(law)}"${replays(law)}${landing}>`
     + alternates.join('')
     + `<link rel="stylesheet" href="${up}LSS/site.css"><script src="${up}LSS/law-gate.js"></script>`
     + '<!-- /site:head -->';
 }
 
+// The law switch: the current law first, then the earlier laws, each marked as earlier.
 function lawSwitch(law, page) {
-  const links = LAWS.map(other => {
+  const order = [lawById(CURRENT_LAW), ...LAWS.filter(other => other.id !== CURRENT_LAW)];
+  const links = order.map(other => {
     const current = other === law ? ' aria-current="true"' : '';
-    const status = other.status === 'development' ? '<span class="law-switch-status">dev</span>' : '';
-    const title = `${other.label}${other.status === 'development' ? ' · in development' : ''}. ${other.summary}`;
-    return `<a href="${pageHref(law, other, counterpart(page, other))}" data-law="${other.id}"${current} title="${esc(title)}">${short(other)}${status}</a>`;
+    const earlier = other.id !== CURRENT_LAW;
+    const status = earlier ? '<span class="law-switch-status">earlier</span>' : '';
+    const title = earlier ? `${other.label}: ${other.title}. ${other.summary}` : `The reciprocal seam law, the current law. ${other.summary}`;
+    return `<a href="${pageHref(law, other, counterpart(page, other))}" data-law="${other.id}"${current} title="${esc(title)}">${esc(short(other))}${status}</a>`;
   });
-  return `<div class="law-switch" role="group" aria-label="Repair law"><span class="law-switch-name">${esc(lawById(DEFAULT_LAW).title)}</span>${links.join('')}</div>`;
+  return `<div class="law-switch" role="group" aria-label="Repair law">${links.join('')}</div>`;
 }
 
 // The masthead of `page` under `law`: brand, the sections of that law and the law switch.
@@ -44,19 +50,23 @@ export function masthead(law, page) {
     const current = section.id === here ? (section.page === page ? ' aria-current="page"' : ' aria-current="true"') : '';
     return `<a href="${pageHref(law, law, section.page)}" data-help="${esc(site.help?.[section.id] ?? section.help)}"${current}>${section.label}</a>`;
   });
-  return `<header class="mast" data-site="masthead"><a class="brand" href="${pageHref(law, law, 'index.html')}">${BRAND}<span>Pragma Research</span></a>`
+  return `<header class="mast" data-site="masthead"><a class="brand" href="${landingHref(law)}">${BRAND}<span>Pragma Research</span></a>`
     + lawSwitch(law, page)
     + `<nav aria-label="Main navigation">${nav.join('')}</nav><div class="mast-tools"></div></header>`;
 }
 
-// The banner under the masthead of a law other than the default.
+// The banner under the masthead. On an earlier law it names the law and links the same
+// page under the current law. On the current law it states what Holographic world shows
+// and links it from every page other than the player, which has its own mode switch.
 export function banner(law, page) {
   const text = SITE[law.id].banner;
   if (!text) return '';
-  const reference = lawById(DEFAULT_LAW);
-  return `<div class="law-bar" data-site="law-bar" role="note"><p class="law-bar-name">${esc(law.label)} <span>${law.status === 'development' ? 'In development' : esc(law.status)}</span></p>`
-    + `<p class="law-bar-text">${esc(text)}</p>`
-    + `<a href="${pageHref(law, reference, counterpart(page, reference))}">Published ${short(reference)} results</a></div>`;
+  const current = lawById(CURRENT_LAW);
+  const link = law === current
+    ? (page === 'index.html' ? '' : `<a href="${landingHref(law)}">Holographic world</a>`)
+    : `<a href="${pageHref(law, current, counterpart(page, current))}">The reciprocal seam law</a>`;
+  return `<div class="law-bar" data-site="law-bar" role="note"><p class="law-bar-name">${esc(law.title)} <span>${law === current ? 'Current law' : 'Earlier law'}</span></p>`
+    + `<p class="law-bar-text">${esc(text)}</p>${link}</div>`;
 }
 
 // A complete page of a law that has its own folder. The shell mounts the law's view of
@@ -72,7 +82,7 @@ export function lawPage(law, page, frame = null) {
   return `<!doctype html>
 <html lang="en" data-law="${law.id}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#060a08"><title>${esc(title)} · ${esc(law.label)} · Large Defect Collider</title>
-<meta name="description" content="${esc(`${title} of the Large Defect Collider under ${law.label}, the repair law in development. ${SITE[law.id].banner}`)}">
+<meta name="description" content="${esc(`${title} of the Large Defect Collider under ${law.id === CURRENT_LAW ? 'the reciprocal seam law' : law.title + ', an earlier repair law'}. ${SITE[law.id].banner}`)}">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="../favicon.ico?v=8" sizes="16x16 32x32 48x48"><link rel="icon" href="../favicon.svg?v=8" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="../LSS/player.css">

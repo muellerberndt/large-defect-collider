@@ -32,7 +32,7 @@ export function clockPanel(r){
     <h3>${r.kind} · simulated follow-up</h3>
     <p>${sign(r.chargeThirds)} among ${sign(r.neighbourThirds)}. One return takes ${r.centreContacts} contacts at the centre.</p>
     <div class="ww-data"><span>Radians per return<strong>${r.phasePerReturn.toFixed(7)}</strong></span><span>Radians per tick<strong>${r.radiansPerTick.toFixed(7)}</strong></span></div>
-    <p><strong>Planck-time hypothesis</strong> · ${scientific(r.conditionalSeconds)} s per return gives ${scientific(r.conditionalEV)} eV for this confined response.</p>
-    <p class="v5-note">The duration assumes one Planck time per contact. The phase includes the surroundings. Individual rest energy remains unresolved.</p>
+    <p><strong>Planck-time hypothesis</strong> · ${scientific(r.conditionalSeconds)} s per return.</p>
+    <p class="v5-note">The duration assumes one Planck time per contact. The phase includes the surroundings.</p>
   </section>`;
 }

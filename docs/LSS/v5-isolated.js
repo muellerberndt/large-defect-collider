@@ -102,7 +102,7 @@ export function explorer({sky,summary,query,save,address}){
           <tbody>${hit.triples.map((r,j)=>`<tr class="${j===chart?'ww-on':''}"><td>${chartNames[j]}</td><td>(${r.join(', ')})</td></tr>`).join('')}</tbody></table></div>
           <div class="ww-table"><table><thead><tr><th>Local reading</th><th>Intensity</th><th>q / e</th></tr></thead>
           <tbody>${['Incoming 1','Incoming 2','Incoming 3','Terminal'].map(k=>`<tr><td>${k}</td><td>1</td><td>${label(group)}</td></tr>`).join('')}</tbody></table></div>
-          <p class="v5-note">Opening positions use observer records. The service readings stay with that registration. Charge is measured in the declared v5 convention.</p>${clockPanel(followUp)}`;
+          <p class="v5-note">Opening positions use observer records. The service readings stay with that registration. Charge is measured in the declared convention of the law.</p>${clockPanel(followUp)}`;
         $('back-field').disabled=offset===0;$('next-field').disabled=offset===ids.length-1;
         $('back-field').onclick=()=>{offset--;draw();};$('next-field').onclick=()=>{offset++;draw();};
         save({type:'archived-fields',level:202,selection:params(),matches:ids.length,hit,...(followUp?{followUp}:{}),chart:chartNames[chart],chartOrder:chartNames,scope:summary.scope,group});

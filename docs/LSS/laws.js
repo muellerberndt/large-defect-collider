@@ -5,6 +5,12 @@
 
 export const DEFAULT_LAW = 'reciprocal_seam';
 
+// The current law: the site opens on it. DEFAULT_LAW keeps the top-level pages and the
+// command-line default; the earlier laws stay available beside the current one.
+export const CURRENT_LAW = 'reciprocal_seam_v5';
+// Where a visitor lands: the bare root address and the masthead brand open this view.
+export const LANDING = Object.freeze({law: CURRENT_LAW, page: 'index.html', query: '?mode=world'});
+
 // Each kind of data a page can show. A law lists the kinds it has.
 export const DATASETS = Object.freeze({
   replays: 'replays for the player',
@@ -34,11 +40,11 @@ export const PAGES = Object.freeze({
 export const LAWS = Object.freeze([
   Object.freeze({
     id: 'reciprocal_seam',
-    title: 'Reciprocal Seam',
-    label: 'Reciprocal Seam (v3)',
+    title: 'Reciprocal Seam v3',
+    label: 'Earlier law v3',
     version: 'v3',
-    status: 'reference',
-    summary: 'The reference law of the published experiments, catalogue and particle candidates.',
+    status: 'earlier',
+    summary: 'The law of the electric-seam release, with its replays, catalogue and particle candidates.',
     rer: Object.freeze({
       name: 'reciprocal_seam',
       role: 'main',
@@ -54,9 +60,9 @@ export const LAWS = Object.freeze([
   Object.freeze({
     id: 'reciprocal_seam_v4',
     title: 'Reciprocal Seam v4',
-    label: 'Reciprocal Seam v4',
+    label: 'Earlier law v4',
     version: 'v4',
-    status: 'development',
+    status: 'earlier',
     summary: 'The v3 repair with a coherent exchange between settled neighbours.',
     rer: Object.freeze({
       name: 'reciprocal_seam_v4',
@@ -75,10 +81,10 @@ export const LAWS = Object.freeze([
   }),
   Object.freeze({
     id: 'reciprocal_seam_v5',
-    title: 'Reciprocal Seam v5',
-    label: 'Reciprocal Seam v5',
+    title: 'Reciprocal seam',
+    label: 'Reciprocal seam',
     version: 'v5',
-    status: 'development',
+    status: 'current',
     summary: 'One primary pass. A private fair record resolves each tie between staying and exchanging.',
     rer: Object.freeze({
       name: 'reciprocal_seam_v5',
@@ -125,7 +131,7 @@ export const SITE = Object.freeze({
     folder: '',
     sections: Object.freeze(SECTIONS.map(section => section.id)),
     pages: null,
-    banner: null,
+    banner: 'An earlier repair law. Its replays, catalogue and particle candidates are kept for reference.',
     // The parameters that name a replay of this law's player.
     replays: Object.freeze(['experiment', 'setup']),
   }),
@@ -161,7 +167,7 @@ export const SITE = Object.freeze({
     replays: Object.freeze(['pass', 'contact']),
     sections: Object.freeze(SECTIONS.map(section => section.id)),
     help: Object.freeze({
-      replays: 'Run one primary pass or inspect a recorded neighbourhood.',
+      replays: 'Open Holographic world, the 3+1D world observers reconstruct from their records, or run one primary pass on the native screen.',
       catalogue: 'Find a paired load report and its measured transfer in the Level 202 sample.',
       particles: 'Compare the Level 202 field readings with Standard Model targets.',
       instruments: 'Compare the sharp outcomes at one contact, run two sphere shots or compare two home journals.',
@@ -183,7 +189,7 @@ export const SITE = Object.freeze({
       'help.html': 'Manual',
       'evidence.html': 'Evidence',
     }),
-    banner: 'One primary pass. A private fair record resolves each tie. Strict pairs can remain after the pass.',
+    banner: 'One primary pass, with a private fair record for each tie. Holographic world shows the 3+1D world that observers reconstruct from their records on the screen.',
   }),
 });
 
@@ -223,11 +229,18 @@ export function counterpart(page, law) {
 }
 
 // A relative link from a page of law `from` to the page `page` of law `to`. The player
-// of a law is its folder.
+// of a law is its folder. The bare root address opens the landing, so a link to the player
+// of the law that owns the top-level pages names that law: ./?law=v3.
 export function pageHref(from, to, page) {
   const up = SITE[from.id].folder ? '../' : '';
   const path = (from === to ? '' : up + SITE[to.id].folder) + (page === 'index.html' ? '' : page);
-  return path || './';
+  const alias = Object.keys(LAW_ALIASES).find(name => LAW_ALIASES[name] === to.id) ?? to.id;
+  return (path || './') + (page === 'index.html' && !SITE[to.id].folder ? '?law=' + alias : '');
+}
+
+// A relative link from a page of law `from` to the landing.
+export function landingHref(from) {
+  return pageHref(from, lawById(LANDING.law), LANDING.page) + LANDING.query;
 }
 
 export function hasDataset(law, dataset) {

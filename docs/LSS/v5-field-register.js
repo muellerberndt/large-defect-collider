@@ -44,7 +44,7 @@ export function mountFields(host){
     <output id="vf-count" role="status"></output></div>
     <label>Registered positions<select id="vf-pick"></select></label>
     <div id="vf-detail"></div>
-    <p><a href="../LSS/data/reciprocal_seam_v5/world/field-register.json">Measurements JSON</a> · <a href="particles-leptons.html#field-inertia">Three-position energy test</a> · <a href="particles-leptons.html#sustained-energies">Stationary energies</a> · <a href="standard-model.html?charge=-3">−1 targets</a> · <a href="./?mode=world&amp;view=catalogue">Established identities</a></p></div></details>`;
+    <p><a href="../LSS/data/reciprocal_seam_v5/world/field-register.json">Measurements JSON</a> · <a href="particles-leptons.html#field-inertia">Three-position phase test</a> · <a href="particles-leptons.html#sustained-energies">Stationary phases</a> · <a href="standard-model.html?charge=-3">−1 targets</a> · <a href="./?mode=world&amp;view=catalogue">Established identities</a></p></div></details>`;
   const el=id=>host.querySelector('#vf-'+id),kind=el('kind'),q=el('q'),pick=el('pick'),key=el('key');
   const details=host.querySelector('details');
   const solo=data.one.rows.map(r=>({...r,...data.one.registration[r.index],charges:[-3,null]}));
@@ -59,12 +59,12 @@ export function mountFields(host){
       <h3>Stationary contribution · radians per visit</h3>
       <p>Transfer rates &nbsp; <strong>${value(r.base.sharp.low)}</strong><br>Electric and exchange readings &nbsp; <strong>${value(r.base.components.low)}</strong><br>Changed field (−1) &nbsp; ${value(r.changed.sharp.low)}</p>
       <p>Initial field from opposite launches · link units</p><p>Archived setting <strong>${value(calibrated(0))}</strong><br>Control <strong>${value(calibrated(-1))}</strong></p>
-      <p>This energy uses the v5 exchange and electric reference. A constant energy per charge cancels. <a href="particles-leptons.html#single-negative">How the two methods work</a></p>`:
+      <p>This phase uses the exchange and electric reference of the reciprocal seam law. A constant phase per charge cancels. <a href="particles-leptons.html#single-negative">How the two methods work</a></p>`:
       `<p>${r.continuous?'Both field readings persist.':'Only the first position passes the four-reading test.'} Each position is distinct in all four projections.</p>
       <h3>Pair gap · radians per visit</h3><p><strong>${value(r.gap)}</strong> from electric changes at visits 8 to 11. The opposite end confirmed all three forecasts.</p>
       <p><a href="particles-leptons.html?home=${a}#paired-lines">Compare two more detectors</a> · <a href="particles-leptons.html#resolved-fields">Field experiment</a></p>`;
     const pair=one?`${a} (−1) · ${b} (vacancy)`:r.homes.map((h,i)=>`${origin(h)} (${unit(r.charges[i])})`).join(' · ');
-    el('detail').innerHTML=`<p class="vf-result">${pair}</p>${more}<p class="v5-note">The positions come from the archive. The later readings use new simulated releases with the exterior fixed. One visit adds one comparison at each end. Individual rest energy remains open.</p>`;
+    el('detail').innerHTML=`<p class="vf-result">${pair}</p>${more}<p class="v5-note">The positions come from the archive. The later readings use simulated releases with the exterior fixed. One visit adds one comparison at each end.</p>`;
   }
   function filter(){
     const one=kind.value==='single';

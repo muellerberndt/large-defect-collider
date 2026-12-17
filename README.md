@@ -1,14 +1,14 @@
 # Large Defect Collider
 
-[Collider manual for v3](https://ldc.floatingpragma.ai/help.html) · [Collider manual for v4](https://ldc.floatingpragma.ai/v4/help.html) · [Collider manual for v5](https://ldc.floatingpragma.ai/v5/help.html) · [Feature and evidence guide](FEATURES.md)
+[Collider manual](https://ldc.floatingpragma.ai/v5/help.html) · Earlier laws: [manual for v3](https://ldc.floatingpragma.ai/help.html), [manual for v4](https://ldc.floatingpragma.ai/v4/help.html) · [Feature and evidence guide](FEATURES.md)
 
-Large Defect Collider is a Pragma Research simulator for finite experiments on OPH holographic screens. It replays what named observers on the screen record, compare and agree on. The browser and the native runner execute the same Rust simulation rules. [Open the collider](https://ldc.floatingpragma.ai/) · [Release notes](CHANGELOG.md)
+Large Defect Collider is a Pragma Research simulator for finite experiments on OPH holographic screens. It replays what named observers on the screen record, compare and agree on. The browser and the native runner execute the same Rust simulation rules. The site opens on Holographic world of the reciprocal seam law, the 3+1D world that observers reconstruct from their records on the screen. The earlier laws v3 and v4 stay available in the law switch. [Open the collider](https://ldc.floatingpragma.ai/) · [Release notes](CHANGELOG.md)
 
 ## Where to find what
 
 | Family | Web player or site | Repository | Command |
 | --- | --- | --- | --- |
-| Player replays | The [player](https://ldc.floatingpragma.ai/) in six groups. Each replay opens at `?experiment=` or `?setup=` and its id, [listed by group](#the-player). | `docs/index.html`, `docs/LSS/player.js`, the register `docs/LSS/player-experiments.js`, the row replays `docs/LSS/openwave-replays.js` | `node tools/verify-player-register.mjs` · `node tools/verify-openwave-replays.mjs` |
+| Player replays | The [v3 player](https://ldc.floatingpragma.ai/?law=v3) in six groups. Each replay opens at `?experiment=` or `?setup=` and its id, [listed by group](#the-player). | `docs/index.html`, `docs/LSS/player.js`, the register `docs/LSS/player-experiments.js`, the row replays `docs/LSS/openwave-replays.js` | `node tools/verify-player-register.mjs` · `node tools/verify-openwave-replays.mjs` |
 | Unified instrument | [`?experiment=work-bay`](https://ldc.floatingpragma.ai/?experiment=work-bay) on the complete Level 2 sphere | `docs/LSS/work-bay.js`, `docs/LSS/work-bay-runtime.js`, `tools/work-bay.mjs`, [`science/unified_instrument`](science/unified_instrument/REPORT.md) | `node tools/work-bay.mjs --level 4 --birth 0 --shots 256` |
 | Level 4 instrument | Repository only | [`science/level4_instrument`](science/level4_instrument/REPORT.md), `tools/work-bay-batch.mjs`, `docs/LSS/work-bay-session.js` | `node tools/work-bay-batch.mjs --input examples/level4-work-bay-batch.json` |
 | Causal sets and charts | The causal set replays, such as [`?setup=causal-growth`](https://ldc.floatingpragma.ai/?setup=causal-growth) and [`?setup=causal-consensus`](https://ldc.floatingpragma.ai/?setup=causal-consensus), and the [complete spheres](https://ldc.floatingpragma.ai/spheres.html) | `tools/causal-set.mjs`, `tools/sphere-study.mjs`, `tools/consensus.mjs`, [`science/causal_charts`](science/causal_charts) | `node tools/causal-set.mjs --help` |
@@ -137,7 +137,7 @@ The checks compare the browser module with the native runner step by step, the s
 
 Every tool reads one repair law. Reciprocal Seam (v3) is the default and runs in the readers below and the native runner. The [v4 pages](docs/v4/) and [v5 pages](docs/v5/) have separate command lines. Choose `--law v3`, `--law v4` or `--law v5`. Set `export LDC_LAW=v5` for a shell. Each tool names the command for a law it cannot run.
 
-[Reciprocal Seam v5](science/reciprocal_seam_v5/KERNEL.md) is the research lead. The [catalogue](science/reciprocal_seam_v5/CATALOGUE.md) follows one primary pass on the Level 202 cut. A contact gives what both ends measured. Some strict pairs remain at the end of the pass.
+[The reciprocal seam law](science/reciprocal_seam_v5/KERNEL.md) is the current law. The [catalogue](science/reciprocal_seam_v5/CATALOGUE.md) follows one primary pass on the Level 202 cut. A contact gives what both ends measured. Some strict pairs remain at the end of the pass.
 
 ~~~sh
 node tools/laws.mjs                       # the laws, their pinned source, release, data and command line

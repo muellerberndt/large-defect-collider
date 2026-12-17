@@ -246,7 +246,9 @@ export async function mount(root,{page}) {
   if (page==='help.html') return;
   if (page==='standard-model.html'||page.startsWith('particles-')) return (await import('./v5-sm-view.js')).candidates(root);
   if (page==='slices.html') return compareJournals();
-  if (page==='index.html' && params.get('mode')==='world') return (await import('./v5-world.js')).world(root);
+  // Holographic world is the default view of the player. ?mode=screen or a native replay link opens the native screen.
+  const native=params.get('mode')==='screen'||params.get('mode')!=='world'&&(['pass','contact','level','seed','shot','key','show','tab'].some(k=>params.has(k))||['load','charge','flux'].includes(params.get('view')));
+  if (page==='index.html' && !native) return (await import('./v5-world.js')).world(root);
   if (page==='index.html') return (await import('./v5-player.js')).player(root);
   if (page==='instruments.html') return register();
   if (page==='spheres.html') return spheres();
@@ -300,7 +302,7 @@ async function compareJournals() {
 async function propagation() {
   const {release}=await import('./v5-release.js');
   const prep=by('prep'),stop=by('stop');
-  const labels={recorded:'Recorded v5',unrecorded:'Unrecorded control',conjugate:'Conjugate control',marked:'Recorded control',omitted:'Second offer omitted'};
+  const labels={recorded:'Recorded law',unrecorded:'Unrecorded control',conjugate:'Conjugate control',marked:'Recorded control',omitted:'Second offer omitted'};
   const colours={recorded:'#7ae7ec',unrecorded:'#ffb568',conjugate:'#b39df6',omitted:'#ffb568'};
   const pct=x=>(100*x).toFixed(3)+'%';
   function paint() {
@@ -320,7 +322,7 @@ async function propagation() {
     const legend=shown.map(([k])=>`<span style="color:${colours[k]}">● ${labels[k]}</span>`).join('');
     const desc=prep.value==='pair'?
       `<p>On the Level 1 wiring, isolate 0 → 16. Give owner 0 a neutral upper single (label 4) and leave owner 16 vacant, with a blank link. Both sharp placements are equally likely. The private record keeps them distinguishable.</p>
-      <p>The unrecorded control instead combines amplitudes (1−i)/2 and (1+i)/2. Conjugate them to reverse the phase. If the control writes the intermediate placement, its curve coincides with recorded v5. One free contact distinguishes all three curves.</p>`:
+      <p>The unrecorded control instead combines amplitudes (1−i)/2 and (1+i)/2. Conjugate them to reverse the phase. If the control writes the intermediate placement, its curve coincides with the recorded law. One free contact distinguishes all three curves.</p>`:
       `<p>Prepare owners 0, 12 and 16 with labels 0, 6 and 0. Set outward links 16 → 12 and 0 → 16 to +3 thirds. Visit them in that order and repeat the same two links alternately for the free contacts. Preserve the strict formation’s relative sign and the private marks.</p>
       <p>The control omits the second primary visit. The free sequence is unchanged. At two contacts the response separates by 4.707 percentage points.</p>`;
     output().innerHTML=`<h2>Owner ${comparison.receiver} · probability of label ${comparison.label} after ${n} ${n===1?'contact':'contacts'}</h2>

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {DATASETS,DEFAULT_LAW,LAWS,LAW_ALIASES,PAGES,PROGRAMME,SITE,counterpart,entryLaw,hasDataset,lawById,lawPages,pageHref,resolveLaw} from '../docs/LSS/laws.js';
+import {CURRENT_LAW,DATASETS,DEFAULT_LAW,LANDING,LAWS,LAW_ALIASES,PAGES,PROGRAMME,SITE,counterpart,entryLaw,hasDataset,landingHref,lawById,lawPages,pageHref,resolveLaw} from '../docs/LSS/laws.js';
 import {experiments,setups} from '../docs/LSS/player-experiments.js';
 import {release} from '../docs/LSS/electric-archive.js';
 import {takeLaw} from './laws.mjs';
@@ -72,6 +72,15 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
     }
     assert.equal((html.match(/<header class="mast" data-site="masthead">/g)||[]).length,1,page+' has no single masthead');
     assert.ok(html.includes(`<meta name="ldc-law" content="${law.id}"`),page+' does not name its law');
+    // The brand opens the landing. Only the root player names it for the gate.
+    assert.ok(html.includes(`<a class="brand" href="${landingHref(law)}">`),SITE[law.id].folder+page+' does not link the landing');
+    assert.equal(html.includes('data-landing="'),!SITE[law.id].folder&&page==='index.html',SITE[law.id].folder+page+' names the landing');
+    // The law switch names the current law first and marks every other law as earlier.
+    const order=[...html.matchAll(/<div class="law-switch"[^]*?<\/div>/g)][0][0].match(/data-law="[a-z_0-9]+"/g).map(x=>x.slice(10,-1));
+    assert.deepEqual(order,[CURRENT_LAW,...LAWS.map(other=>other.id).filter(id=>id!==CURRENT_LAW)],page+' orders the law switch '+order);
+    assert.equal(html.match(/<div class="law-switch"[^]*?<\/div>/)[0].split('>earlier<').length-1,LAWS.length-1,page+' does not mark the earlier laws');
+    // Every page names its law in the banner: the current law or an earlier one.
+    assert.ok(html.includes(`<p class="law-bar-name">${law.title} <span>${law.id===CURRENT_LAW?'Current law':'Earlier law'}</span>`),SITE[law.id].folder+page+' has no law banner');
     for(const other of LAWS.filter(other=>other!==law)){
       const target=counterpart(page,other);
       assert.ok(lawPages(other).includes(target),page+' has no counterpart under '+other.id);
@@ -92,6 +101,14 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
   for(const law of folders)for(const page of lawPages(law))assert.equal(counterpart(page,reference),page);
   assert.equal(resolveLaw('v4'),lawById('reciprocal_seam_v4'));assert.equal(resolveLaw('v3'),reference);
   assert.equal(resolveLaw('v5'),lawById('reciprocal_seam_v5'));
+  // The landing is Holographic world of the current law. A link to the root player names its law,
+  // because the bare root address opens the landing.
+  const [v3,v4,v5]=['reciprocal_seam','reciprocal_seam_v4','reciprocal_seam_v5'].map(lawById);
+  assert.equal(CURRENT_LAW,v5.id);assert.equal(LANDING.law,CURRENT_LAW);
+  assert.deepEqual([v3,v4,v5].map(landingHref),['v5/?mode=world','../v5/?mode=world','./?mode=world']);
+  assert.deepEqual([v3,v4,v5].map(law=>pageHref(law,v3,'index.html')),['./?law=v3','../?law=v3','../?law=v3']);
+  assert.deepEqual([v3,v4,v5].map(law=>pageHref(law,v3,'catalogue.html')),['catalogue.html','../catalogue.html','../catalogue.html']);
+  assert.equal(pageHref(v3,v5,'index.html'),'v5/');assert.equal(pageHref(v5,v5,'index.html'),'./');
 }
 
 // The law gate sends a link with ?law= to the page of that law before the body is parsed,
@@ -137,6 +154,17 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
   assert.equal(r.replaced,site+'v4/evidence.html');
   r=gate(site+'v4/catalogue.html?law=reciprocal_seam&run=level202-r7904',page('v4/catalogue.html'));
   assert.equal(r.replaced,site+'catalogue.html?run=level202-r7904');
+  // The bare root address opens the landing before the body is parsed. Any query keeps the root player.
+  for(const href of [site,site+'index.html',site+'#top']){
+    r=gate(href,page('index.html'));
+    assert.equal(r.replaced,site+'v5/?mode=world',href+' did not open the landing');assert.ok(r.hidden);
+  }
+  for(const href of [site+'?law=v3',site+'?law=reciprocal_seam',site+'index.html?law=v3',site+'?experiment=row-04',site+'?setup=central-journal',site+'?station=1597151118'])
+    assert.deepEqual(gate(href,page('index.html')),{replaced:null,pending:false,hidden:false},href+' moved');
+  // ?law=v3 on another law's player reaches the root player with its parameter.
+  for(const name of ['v4/index.html','v5/index.html'])assert.equal(gate(site+name.replace('index.html','')+'?law=v3',page(name)).replaced,site+'?law=v3');
+  for(const name of ['v4/','v5/','v5/?mode=world','v5/?mode=screen'])
+    assert.deepEqual(gate(site+name,page(name.replace(/\?.*/,'')+'index.html')),{replaced:null,pending:false,hidden:false},name+' moved');
   // A replay link reaches the player of the law that recorded it, with no ?law=.
   r=gate(site+'?home=1358981654&step=3#notebook',page('index.html'));
   assert.equal(r.replaced,site+'v4/?home=1358981654&step=3#notebook');assert.ok(r.hidden);
