@@ -12,7 +12,16 @@
     "heldFields": "charge/later.json",
     "comparisons": "charge/comparisons.json",
     "firstReports": "sky.json",
-    "registeredForecasts": "holdout.json"
+    "registeredForecasts": "holdout.json",
+    "field-local": "field-local.json",
+    "field-check": "field-check.json",
+    "field-spectra": "field-spectra.json",
+    "field-tracks": "field-tracks.json"
   },
-  "contextWithOtherLevels": ["localization.json","tracks.json","spectra.json"]
+  "contextWithOtherLevels": [
+    "localization.json",
+    "tracks.json",
+    "spectra.json"
+  ],
+  "preselection": "./standard-model-candidates.json"
 }

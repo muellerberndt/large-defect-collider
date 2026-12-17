@@ -215,18 +215,11 @@ async function contacts(data) {
 }
 
 function reports(page,data) {
-  const {summary:s,records}=data;
+  const {summary:s}=data;
   if(page==='evidence.html') {
     output().innerHTML=`${archiveMetrics(s)}
     <dl class="v5-refs">${Object.entries(provenance(data)).map(([k,v])=>`<dt>${k.replaceAll('_',' ')}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
     <p class="v5-note">${number(s.owners)} owners including the halo. Pair totals count gateways with both ends in the core. Strict at end is a separate count on enrolled pairs after the pass.</p>`;
-  } else if(page==='standard-model.html') {
-    const swap=records.find(r=>r.kind==='tie' && r.incoming[0]!==r.outgoing[0] && r.flux===0);
-    const stay=records.find(r=>r.kind==='tie' && r.incoming[0]===r.outgoing[0] && r.flux===0);
-    output().innerHTML=`<h2>One electric reading, different outcomes</h2>
-      <p class="v5-note">Stock labels 1, 2 and 3 each carry one third. Charge alone cannot tell them apart. Even a zero flux can accompany an exchange if a neutral single meets a vacancy.</p>
-      ${swap&&stay?`<div class="v5-columns">${[swap,stay].map(r=>pair(r,'Example #'+r.id)).join('')}</div>
-      <p class="v5-note">These are different visits in the archived selection. The resolved loads tell the two outcomes apart. <a href="instruments.html?left=4&amp;right=0">Test the two branches on one preparation</a>.</p>`:''}`;
   } else {
     output().innerHTML=`<article class="v5-prose">
       <h2>Registered archive · one primary pass</h2>
@@ -243,6 +236,7 @@ function reports(page,data) {
 export async function mount(root,{page}) {
   for (const a of root.querySelectorAll('.v5-tools a')) if(a.getAttribute('href')===page) a.setAttribute('aria-current','page');
   if (page==='help.html') return;
+  if (page==='standard-model.html'||page.startsWith('particles-')) return (await import('./v5-sm-view.js')).candidates(root);
   if (page==='slices.html') return compareJournals();
   if (page==='index.html' && params.get('mode')==='world') return (await import('./v5-world.js')).world(root);
   if (page==='index.html') return (await import('./v5-player.js')).player(root);

@@ -1,3 +1,4 @@
+@import url('./v5-sm.css');
 @import url('./v5-world.css');
 /* Scoped to the recorded primary instrument. Keep the shared Collider masthead. */
 html[data-law=reciprocal_seam_v5] body{background:#050c0d;color:#e0eced}

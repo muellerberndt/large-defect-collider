@@ -199,6 +199,21 @@ def check(browser, site, local, online):
         page.reload()
         ready()
         assert page.locator("#w5-q").input_value() == "202"
+    goto("v5/standard-model.html?filter=1")
+    rows = page.locator("[data-target]:visible")
+    assert rows.count() == 17
+    page.locator("#sm-family").select_option("quarks")
+    assert rows.count() == 3
+    page.locator("#sm-query").fill("strange")
+    assert rows.count() == 1
+    page.reload()
+    ready()
+    assert rows.count() == 1
+    page.locator("#anti-strange a").click()
+    ready()
+    page.wait_for_selector("#anti-strange[open]")
+    page.locator("#anti-strange a[href='#charge-test']").click()
+    page.wait_for_selector("#charge-test[open]")
     goto("?law=v5&pass=local&key=1597151118")
     assert (
         "v5/?pass=local" in page.url

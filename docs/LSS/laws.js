@@ -163,7 +163,7 @@ export const SITE = Object.freeze({
     help: Object.freeze({
       replays: 'Run one primary pass or inspect a recorded neighbourhood.',
       catalogue: 'Find a paired load report and its measured transfer in the Level 202 sample.',
-      particles: 'See which labels one primary charge reading can distinguish.',
+      particles: 'Compare the Level 202 field readings with Standard Model targets.',
       instruments: 'Compare the sharp outcomes at one contact, run two sphere shots or compare two home journals.',
     }),
     pages: Object.freeze({
@@ -173,7 +173,10 @@ export const SITE = Object.freeze({
       'native-inspection.html': 'Inspect a native observer',
       'observer-records.html': 'Observer 0',
       'catalogue.html': 'Excitations',
-      'standard-model.html': 'Particle identification',
+      'standard-model.html': 'Standard Model candidates',
+      'particles-leptons.html': 'Leptons',
+      'particles-quarks.html': 'Quarks',
+      'particles-bosons.html': 'Bosons',
       'instruments.html': 'Contact instrument',
       'propagation.html': 'Prepared release',
       'journal.html': 'Journal',

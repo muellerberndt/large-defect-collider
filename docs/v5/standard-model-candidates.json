@@ -1,0 +1,643 @@
+{
+  "title": "Standard Model candidates",
+  "law": "reciprocal_seam_v5",
+  "level": 202,
+  "campaign": "20261216-v5-r13952-02",
+  "manifest": "e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a",
+  "updated": "2026-12-17",
+  "source": "../LSS/data/reciprocal_seam_v5/world/charge/world.json",
+  "targets": "https://pdg.lbl.gov/2026/tables/contents_tables.html",
+  "catalogue": "./holographic-particles.json",
+  "comparison": "One charge test in the supplied v5 polarity. Level 202 prepared field differences only. A compatible target is a hypothesis. An unmatched charge leaves the target open outside these preparations.",
+  "sensitivity": "Omitting the electric comparison leaves every target tied. No field test here resolves spin, lifetime or rest mass.",
+  "chargeClasses": [
+    {
+      "thirds": -3,
+      "runs": 14,
+      "targets": [
+        "electron",
+        "muon",
+        "tau",
+        "w-minus"
+      ]
+    },
+    {
+      "thirds": 0,
+      "runs": 14,
+      "targets": [
+        "electron-neutrino",
+        "electron-antineutrino",
+        "muon-neutrino",
+        "muon-antineutrino",
+        "tau-neutrino",
+        "tau-antineutrino",
+        "photon",
+        "gluon",
+        "z-boson",
+        "higgs"
+      ]
+    },
+    {
+      "thirds": 1,
+      "runs": 42,
+      "targets": [
+        "anti-down",
+        "anti-strange",
+        "anti-bottom"
+      ]
+    }
+  ],
+  "total": 30,
+  "preselected": 17,
+  "stableIdentifications": 0,
+  "candidates": [
+    {
+      "id": "electron",
+      "name": "Electron",
+      "symbol": "e⁻",
+      "family": "leptons",
+      "chargeThirds": -3,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Measure spin, a common-clock rest frequency and survival against replacement.",
+      "record": "particles-leptons.html#electron",
+      "tiedWith": [
+        "muon",
+        "tau",
+        "w-minus"
+      ]
+    },
+    {
+      "id": "positron",
+      "name": "Positron",
+      "symbol": "e⁺",
+      "family": "leptons",
+      "chargeThirds": 3,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Measure spin, a common-clock rest frequency and survival against replacement.",
+      "record": "particles-leptons.html#positron",
+      "tiedWith": [
+        "antimuon",
+        "antitau",
+        "w-plus"
+      ]
+    },
+    {
+      "id": "electron-neutrino",
+      "name": "Electron neutrino",
+      "symbol": "νₑ",
+      "family": "leptons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Compare flavour-sensitive reactions, helicity and propagation across preparations.",
+      "record": "particles-leptons.html#electron-neutrino",
+      "tiedWith": [
+        "electron-antineutrino",
+        "muon-neutrino",
+        "muon-antineutrino",
+        "tau-neutrino",
+        "tau-antineutrino",
+        "photon",
+        "gluon",
+        "z-boson",
+        "higgs"
+      ]
+    },
+    {
+      "id": "electron-antineutrino",
+      "name": "Electron antineutrino",
+      "symbol": "ν̅ₑ",
+      "family": "leptons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Compare flavour-sensitive reactions, helicity and propagation across preparations.",
+      "record": "particles-leptons.html#electron-antineutrino",
+      "tiedWith": [
+        "electron-neutrino",
+        "muon-neutrino",
+        "muon-antineutrino",
+        "tau-neutrino",
+        "tau-antineutrino",
+        "photon",
+        "gluon",
+        "z-boson",
+        "higgs"
+      ]
+    },
+    {
+      "id": "muon",
+      "name": "Muon",
+      "symbol": "μ⁻",
+      "family": "leptons",
+      "chargeThirds": -3,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Measure spin, a common-clock rest frequency and survival against replacement.",
+      "record": "particles-leptons.html#muon",
+      "tiedWith": [
+        "electron",
+        "tau",
+        "w-minus"
+      ]
+    },
+    {
+      "id": "antimuon",
+      "name": "Antimuon",
+      "symbol": "μ⁺",
+      "family": "leptons",
+      "chargeThirds": 3,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Measure spin, a common-clock rest frequency and survival against replacement.",
+      "record": "particles-leptons.html#antimuon",
+      "tiedWith": [
+        "positron",
+        "antitau",
+        "w-plus"
+      ]
+    },
+    {
+      "id": "muon-neutrino",
+      "name": "Muon neutrino",
+      "symbol": "νμ",
+      "family": "leptons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Compare flavour-sensitive reactions, helicity and propagation across preparations.",
+      "record": "particles-leptons.html#muon-neutrino",
+      "tiedWith": [
+        "electron-neutrino",
+        "electron-antineutrino",
+        "muon-antineutrino",
+        "tau-neutrino",
+        "tau-antineutrino",
+        "photon",
+        "gluon",
+        "z-boson",
+        "higgs"
+      ]
+    },
+    {
+      "id": "muon-antineutrino",
+      "name": "Muon antineutrino",
+      "symbol": "ν̅μ",
+      "family": "leptons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Compare flavour-sensitive reactions, helicity and propagation across preparations.",
+      "record": "particles-leptons.html#muon-antineutrino",
+      "tiedWith": [
+        "electron-neutrino",
+        "electron-antineutrino",
+        "muon-neutrino",
+        "tau-neutrino",
+        "tau-antineutrino",
+        "photon",
+        "gluon",
+        "z-boson",
+        "higgs"
+      ]
+    },
+    {
+      "id": "tau",
+      "name": "Tau",
+      "symbol": "τ⁻",
+      "family": "leptons",
+      "chargeThirds": -3,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Measure spin, a common-clock rest frequency and survival against replacement.",
+      "record": "particles-leptons.html#tau",
+      "tiedWith": [
+        "electron",
+        "muon",
+        "w-minus"
+      ]
+    },
+    {
+      "id": "antitau",
+      "name": "Antitau",
+      "symbol": "τ⁺",
+      "family": "leptons",
+      "chargeThirds": 3,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Measure spin, a common-clock rest frequency and survival against replacement.",
+      "record": "particles-leptons.html#antitau",
+      "tiedWith": [
+        "positron",
+        "antimuon",
+        "w-plus"
+      ]
+    },
+    {
+      "id": "tau-neutrino",
+      "name": "Tau neutrino",
+      "symbol": "ντ",
+      "family": "leptons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Compare flavour-sensitive reactions, helicity and propagation across preparations.",
+      "record": "particles-leptons.html#tau-neutrino",
+      "tiedWith": [
+        "electron-neutrino",
+        "electron-antineutrino",
+        "muon-neutrino",
+        "muon-antineutrino",
+        "tau-antineutrino",
+        "photon",
+        "gluon",
+        "z-boson",
+        "higgs"
+      ]
+    },
+    {
+      "id": "tau-antineutrino",
+      "name": "Tau antineutrino",
+      "symbol": "ν̅τ",
+      "family": "leptons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Compare flavour-sensitive reactions, helicity and propagation across preparations.",
+      "record": "particles-leptons.html#tau-antineutrino",
+      "tiedWith": [
+        "electron-neutrino",
+        "electron-antineutrino",
+        "muon-neutrino",
+        "muon-antineutrino",
+        "tau-neutrino",
+        "photon",
+        "gluon",
+        "z-boson",
+        "higgs"
+      ]
+    },
+    {
+      "id": "up",
+      "name": "Up quark",
+      "symbol": "u",
+      "family": "quarks",
+      "chargeThirds": 2,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#up",
+      "tiedWith": [
+        "charm",
+        "top"
+      ]
+    },
+    {
+      "id": "anti-up",
+      "name": "Up antiquark",
+      "symbol": "u̅",
+      "family": "quarks",
+      "chargeThirds": -2,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#anti-up",
+      "tiedWith": [
+        "anti-charm",
+        "anti-top"
+      ]
+    },
+    {
+      "id": "down",
+      "name": "Down quark",
+      "symbol": "d",
+      "family": "quarks",
+      "chargeThirds": -1,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#down",
+      "tiedWith": [
+        "strange",
+        "bottom"
+      ]
+    },
+    {
+      "id": "anti-down",
+      "name": "Down antiquark",
+      "symbol": "d̅",
+      "family": "quarks",
+      "chargeThirds": 1,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#anti-down",
+      "tiedWith": [
+        "anti-strange",
+        "anti-bottom"
+      ]
+    },
+    {
+      "id": "charm",
+      "name": "Charm quark",
+      "symbol": "c",
+      "family": "quarks",
+      "chargeThirds": 2,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#charm",
+      "tiedWith": [
+        "up",
+        "top"
+      ]
+    },
+    {
+      "id": "anti-charm",
+      "name": "Charm antiquark",
+      "symbol": "c̅",
+      "family": "quarks",
+      "chargeThirds": -2,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#anti-charm",
+      "tiedWith": [
+        "anti-up",
+        "anti-top"
+      ]
+    },
+    {
+      "id": "strange",
+      "name": "Strange quark",
+      "symbol": "s",
+      "family": "quarks",
+      "chargeThirds": -1,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#strange",
+      "tiedWith": [
+        "down",
+        "bottom"
+      ]
+    },
+    {
+      "id": "anti-strange",
+      "name": "Strange antiquark",
+      "symbol": "s̅",
+      "family": "quarks",
+      "chargeThirds": 1,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#anti-strange",
+      "tiedWith": [
+        "anti-down",
+        "anti-bottom"
+      ]
+    },
+    {
+      "id": "top",
+      "name": "Top quark",
+      "symbol": "t",
+      "family": "quarks",
+      "chargeThirds": 2,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#top",
+      "tiedWith": [
+        "up",
+        "charm"
+      ]
+    },
+    {
+      "id": "anti-top",
+      "name": "Top antiquark",
+      "symbol": "t̅",
+      "family": "quarks",
+      "chargeThirds": -2,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#anti-top",
+      "tiedWith": [
+        "anti-up",
+        "anti-charm"
+      ]
+    },
+    {
+      "id": "bottom",
+      "name": "Bottom quark",
+      "symbol": "b",
+      "family": "quarks",
+      "chargeThirds": -1,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#bottom",
+      "tiedWith": [
+        "down",
+        "strange"
+      ]
+    },
+    {
+      "id": "anti-bottom",
+      "name": "Bottom antiquark",
+      "symbol": "b̅",
+      "family": "quarks",
+      "chargeThirds": 1,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve colour-sensitive response and flavour in a composite with independently measured charge.",
+      "record": "particles-quarks.html#anti-bottom",
+      "tiedWith": [
+        "anti-down",
+        "anti-strange"
+      ]
+    },
+    {
+      "id": "photon",
+      "name": "Photon",
+      "symbol": "γ",
+      "family": "bosons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Test transverse polarization and gapless propagation with an independent light range.",
+      "record": "particles-bosons.html#photon",
+      "tiedWith": [
+        "electron-neutrino",
+        "electron-antineutrino",
+        "muon-neutrino",
+        "muon-antineutrino",
+        "tau-neutrino",
+        "tau-antineutrino",
+        "gluon",
+        "z-boson",
+        "higgs"
+      ]
+    },
+    {
+      "id": "gluon",
+      "name": "Gluon",
+      "symbol": "g",
+      "family": "bosons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Test colour response and a vector interaction in a composite.",
+      "record": "particles-bosons.html#gluon",
+      "tiedWith": [
+        "electron-neutrino",
+        "electron-antineutrino",
+        "muon-neutrino",
+        "muon-antineutrino",
+        "tau-neutrino",
+        "tau-antineutrino",
+        "photon",
+        "z-boson",
+        "higgs"
+      ]
+    },
+    {
+      "id": "w-plus",
+      "name": "W⁺ boson",
+      "symbol": "W⁺",
+      "family": "bosons",
+      "chargeThirds": 3,
+      "chargeCompatible": false,
+      "status": "no-match-in-preparations",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve a charged weak transition, spin and a resonance.",
+      "record": "particles-bosons.html#w-plus",
+      "tiedWith": [
+        "positron",
+        "antimuon",
+        "antitau"
+      ]
+    },
+    {
+      "id": "w-minus",
+      "name": "W⁻ boson",
+      "symbol": "W⁻",
+      "family": "bosons",
+      "chargeThirds": -3,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Resolve a charged weak transition, spin and a resonance.",
+      "record": "particles-bosons.html#w-minus",
+      "tiedWith": [
+        "electron",
+        "muon",
+        "tau"
+      ]
+    },
+    {
+      "id": "z-boson",
+      "name": "Z boson",
+      "symbol": "Z",
+      "family": "bosons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Measure a neutral weak transition and a vector resonance.",
+      "record": "particles-bosons.html#z-boson",
+      "tiedWith": [
+        "electron-neutrino",
+        "electron-antineutrino",
+        "muon-neutrino",
+        "muon-antineutrino",
+        "tau-neutrino",
+        "tau-antineutrino",
+        "photon",
+        "gluon",
+        "higgs"
+      ]
+    },
+    {
+      "id": "higgs",
+      "name": "Higgs boson",
+      "symbol": "H",
+      "family": "bosons",
+      "chargeThirds": 0,
+      "chargeCompatible": true,
+      "status": "charge-compatible",
+      "stability": "unmeasured",
+      "species": "unresolved",
+      "nextComparison": "Test spin zero and coupling ratios in independent decay channels.",
+      "record": "particles-bosons.html#higgs",
+      "tiedWith": [
+        "electron-neutrino",
+        "electron-antineutrino",
+        "muon-neutrino",
+        "muon-antineutrino",
+        "tau-neutrino",
+        "tau-antineutrino",
+        "photon",
+        "gluon",
+        "z-boson"
+      ]
+    }
+  ]
+}

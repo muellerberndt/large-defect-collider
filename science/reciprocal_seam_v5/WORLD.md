@@ -39,3 +39,7 @@ The opening comparison selects 3,180 endpoints by service reports from two windo
 ## Search the catalogue
 
 Use [Particle catalogue](https://ldc.floatingpragma.ai/v5/?mode=world&view=catalogue), [JSON](../../docs/v5/holographic-particles.json) or `node tools/v5-particles.mjs [words]`. Search matches all terms against identifiers, names, tags, observers, preparation, level, clock, domain and distinguishing observations. The registry accepts only established Level 202 entries. A separate comparison page handles Standard Model hypotheses. The [agent guide](../../docs/v5/llms.txt) links the schema and data.
+
+## 2a and 2b · Standard Model candidates
+
+[Compare all targets](https://ldc.floatingpragma.ai/v5/standard-model.html). The family and compatibility filters intersect with Search. Each target links to its alternatives, the observation needed to separate them and the experiments. The measurements use Level 202 only. The charge screen is one simulated design with repeated settings. The archived field comparison, the phase interventions and the calendar change are separate tests. They identify no shared individual between experiments and add no species scores. The [JSON export](../../docs/v5/standard-model-candidates.json) carries the charge assumption and explicit ties. Run `node tools/v5-candidates.mjs` to verify, or use `--write` and then `node tools/site-pages.mjs` to rebuild after a data change. `python3 tools/verify-v5-browser.py` checks filters, links, family pages and exports.

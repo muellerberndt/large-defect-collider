@@ -1,3 +1,4 @@
+import {overview,family} from './v5-sm-layout.js';
 // Static frames shared by tools/site-pages.mjs and the browser's first paint.
 import {resolveLaw,lawSourceURL} from './laws.js';
 const law=resolveLaw('v5'), repo=lawSourceURL(law);
@@ -113,9 +114,10 @@ export const frames=Object.freeze({
     <button id="v5-earlier">Previous</button><button id="v5-later">Next</button></div>
     ${result}${downloads}
     <p class="v5-note">Each stopping count uses a separate copy without intermediate readings. The count labels a matched sequence of contacts. The active link uses the registered exchange rate π/4 and every internal link contributes F²/108 to the phase generator. The release requires singles and vacancies on a prepared tree. No free release of the entire sphere is assumed.</p>`),
-  'standard-model.html':frame(`${archived('What a charge reading distinguishes','The v5 primary sample tests paired transfers. It supplies no particle scores.')}
-    ${result}<article class="v5-prose"><h2>What would identify a particle?</h2><p>A species assignment requires a calibrated preparation and detector, competing assignments, and another comparison that the alternatives predict differently. A single sharp exchange or strict birth cannot establish later propagation, rest mass or a Standard Model identity.</p>
-    <p><a href="instruments.html">Compare charge-degenerate labels</a> · <a href="catalogue.html">Inspect the recorded contacts</a></p></article>`),
+  'standard-model.html':frame(overview),
+  'particles-leptons.html':frame(family('leptons')),
+  'particles-quarks.html':frame(family('quarks')),
+  'particles-bosons.html':frame(family('bosons')),
   'instruments.html':frame(`${tools}${heading('Supplied contact · exact branch probabilities','Contact instrument','Select two sharp stock labels and an initial outward flux. Compare the guarded load report with the charge transfer on each resolved arm.')}
     <form id="v5-run" class="v5-strip v5-toolbar"><label>Left stock<select id="v5-left"></select></label><label>Right stock<select id="v5-right"></select></label>
     <label>Initial flux · thirds<input id="v5-field" type="number" value="0" min="-12" max="12" required></label>${action('Compare')}</form>
