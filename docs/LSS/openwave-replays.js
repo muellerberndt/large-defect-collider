@@ -1406,7 +1406,7 @@ function row31(kernel,{camera}){
 }
 
 // ---------- Register ----------
-const solution=n=>'https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/solutions/row_'+String(n).padStart(2,'0')+'.md';
+const solution=n=>'https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam/openwave/solutions/row_'+String(n).padStart(2,'0')+'.md';
 const scopes={
   face:'Fresh copies of named owners of the face cut, 10,210 owners of the radius-3,000 run of the electric release, the native material terms of the shipped kernel and the declared face step of a field chart. The archived births are read from the cut’s reciprocal receipts. A face step is no clock reading, and a field budget is no calibrated energy.',
   'birth-level2':'The enrolled gateways of the complete Level 2 sphere of the electric release, read by observer 0 and named stations on their own journal versions. A version counts records and is no elapsed time.'};
