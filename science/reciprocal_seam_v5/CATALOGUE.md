@@ -1,4 +1,4 @@
-# Reading a Reciprocal Seam v5 catalogue
+# Reading the catalogue of one primary pass
 
 Two enrolled owners can compare their incoming loads, their outgoing labels on sharp detector copies and the opposite signs of their charge changes. A visit is strict when a double meets a vacancy. A strict visit can give zero electric transfer. An abstention gives no shared transfer reading. The archive distinguishes all three cases.
 
@@ -94,7 +94,7 @@ The size histogram, unread field, all-retained and cycle counts apply to complet
 
 ## Reading by native key or by formation
 
-Use [the v5 catalogue](https://ldc.floatingpragma.ai/v5/catalogue.html) or run these commands in the Collider checkout. The census and examples read a local audit sample. The three address commands make bounded requests to the published archive.
+Use [the catalogue](https://ldc.floatingpragma.ai/v5/catalogue.html) or run these commands in the Collider checkout. The census and examples read a local audit sample. The three address commands make bounded requests to the published archive.
 
 ```sh
 node tools/v5.mjs census --json

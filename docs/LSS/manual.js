@@ -39,4 +39,4 @@ export const manual = `
   <p>Suppose a mark survives repair <strong>(1)</strong> and a receiver measures a change in field energy <strong>(2a)</strong>. To infer weight <strong>(2b)</strong>, show how that same source changes the clock, range or motion records other observers would compare. A finite theorem can make this prediction even when the pull is too weak to resolve. Check every premise, including the calibration and the region it covers.</p>
   <p>In the <a href="journal.html">Journal</a>, check which of these steps the experiment tested. Use <a href="evidence.html">Evidence</a> to separate archived readings, prepared follow-ups and predictions. Record the result for each question and what remains open between them.</p>
 </section>
-<footer>Choose a law at the top to keep its runs and readings together. Use <strong>?</strong> to inspect a control or a mark. Tap it again to return to the controls. <a href="./">Open the player →</a></footer>`;
+<footer>Use <strong>?</strong> to inspect a control or a mark. Tap it again to return to the controls. <a href="./">Open the player →</a></footer>`;

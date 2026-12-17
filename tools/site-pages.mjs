@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Writes the masthead, the law switch and the head block into every page from the law
-// register, and writes the pages of each law that has its own folder.
+// Writes the masthead, the bar under it and the head block into every page from the law
+// register, writes the pages of each law that has its own folder, and writes the entry page
+// at the root address.
 import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {LAWS,SITE,lawPages,pageHref} from '../docs/LSS/laws.js';
-import {headBlock,lawPage,masthead,banner} from '../docs/LSS/site-masthead.js';
+import {LAWS,SITE,lawPages,pageFile,pageHref} from '../docs/LSS/laws.js';
+import {headBlock,lawPage,masthead,banner,entryPage} from '../docs/LSS/site-masthead.js';
 import {manual} from '../docs/LSS/manual.js';
 
 // The static page frames of each law that has its own folder, keyed by law id.
@@ -15,11 +16,12 @@ const FRAMES = {
 
 const usage = `node tools/site-pages.mjs [--check]
 
-Writes the masthead, the law switch and the head block of every page from docs/LSS/laws.js.
-The default law's pages are the top-level docs/*.html: the tool replaces their
-<!-- site:head --> block and their <header class="mast" data-site="masthead">. Every other
-law's pages are written whole into its folder, such as docs/v4/, with the static frame
-that the law registers for the page (docs/LSS/v4-frames.js).
+Writes the masthead, the bar under it and the head block of every page from docs/LSS/laws.js.
+The pages of the reciprocal seam law are written whole into docs/v5/, with the static frames
+of docs/LSS/v5-frames.js, and docs/index.html is the entry page that opens the landing. The
+archived pages are the other top-level docs/*.html, where the tool replaces the
+<!-- site:head --> block, the <header class="mast" data-site="masthead"> and the bar, and
+docs/v4/, which it writes whole with docs/LSS/v4-frames.js.
   --check   Write nothing. Exit 1 and name each page that differs.`;
 
 const docs = new URL('../docs/', import.meta.url);
@@ -27,8 +29,9 @@ const HEAD = /<!-- site:head -->[\s\S]*?<!-- \/site:head -->/;
 const MAST = /<header class="mast" data-site="masthead">[\s\S]*?<\/header>/;
 const BAR = /\n?<div class="law-bar" data-site="law-bar"[\s\S]*?<\/div>/;
 
-// The page as the register writes it.
+// The page as the register writes it. A page without a law is the entry page.
 export function expected(law, page, current) {
+  if (!law) return entryPage();
   if (SITE[law.id].folder) return lawPage(law, page, FRAMES[law.id]?.[page] ?? null);
   if (page === 'help.html') return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -51,9 +54,10 @@ ${banner(law, page)}
   return html;
 }
 
-// Every page of every law: [law, file name, URL].
+// Every page of every law and the entry page, which has none: [law, page name, URL].
 export function sitePages() {
-  return LAWS.flatMap(law => lawPages(law).map(page => [law, page, new URL(SITE[law.id].folder + page, docs)]));
+  return [[null, 'index.html', new URL('index.html', docs)]].concat(
+    LAWS.flatMap(law => lawPages(law).map(page => [law, page, new URL(SITE[law.id].folder + pageFile(law, page), docs)])));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
@@ -63,10 +67,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
   const stale = [];
   for (const [law, page, url] of sitePages()) {
     const current = existsSync(url) ? readFileSync(url, 'utf8') : '';
-    if (!current && !SITE[law.id].folder && page !== 'help.html') throw new Error(`the register names a missing page ${page}`);
+    if (!current && law && !SITE[law.id].folder && page !== 'help.html') throw new Error(`the register names a missing page ${page}`);
     const html = expected(law, page, current);
     if (html === current) continue;
-    stale.push(SITE[law.id].folder + page);
+    stale.push(url.pathname.slice(docs.pathname.length));
     if (!check) { mkdirSync(new URL('.', url), {recursive: true}); writeFileSync(url, html); }
   }
   const total = sitePages().length;

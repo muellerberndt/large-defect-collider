@@ -16,20 +16,10 @@ header.mast *,header.mast *::before,header.mast *::after{box-sizing:border-box}
 header.mast a{text-decoration:none;text-shadow:none}
 
 header.mast .brand{display:flex;flex:none;align-items:center;gap:.7rem;color:var(--mast-ink);font:600 .86rem var(--mast-mono);letter-spacing:.01em}
-header.mast .brand svg{width:1.55rem;color:#78f799}
+header.mast .brand svg{flex:none;width:1.55rem;color:#78f799}
+header.mast .brand-maker{color:var(--mast-soft);font-weight:400}
+header.mast .brand-maker::after{content:"/";margin-left:.7rem;color:var(--mast-line)}
 header.mast .brand:hover{color:#fff}
-
-/* The law switch: the current law first, then the earlier laws. The law of the page is filled:
-   the reciprocal seam law cyan, v3 green, v4 amber. */
-header.mast .law-switch{display:inline-flex;flex:none;align-items:stretch;margin:0;border:1px solid var(--mast-line);border-radius:5px;overflow:hidden;font:.74rem/1 var(--mast-mono)}
-header.mast .law-switch-name{display:flex;align-items:center;padding:0 .65rem;border-right:1px solid var(--mast-line);color:var(--mast-soft);white-space:nowrap}
-header.mast .law-switch a{display:flex;align-items:center;gap:.4rem;padding:.45rem .7rem;border:0;background:none;color:var(--mast-soft);font:inherit;white-space:nowrap}
-header.mast .law-switch a+a{border-left:1px solid var(--mast-line)}
-header.mast .law-switch a:hover{background:#101b14;color:var(--mast-ink)}
-header.mast .law-switch a[aria-current]{background:#78f799;color:#062012;font-weight:600}
-header.mast .law-switch a[data-law=reciprocal_seam_v4][aria-current]{background:#f2c66d;color:#271b04}
-header.mast .law-switch a[data-law=reciprocal_seam_v5][aria-current]{background:#73e3eb;color:#021d22}
-header.mast .law-switch-status{padding:.12rem .3rem;border:1px solid currentColor;border-radius:3px;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 
 header.mast nav{display:flex;flex:0 1 auto;flex-wrap:nowrap;align-self:stretch;align-items:stretch;gap:clamp(1rem,2.2vw,2.6rem);
   margin:0 0 0 auto;padding:0;border:0;background:none;font:inherit}
@@ -42,16 +32,12 @@ header.mast .mast-tools{display:flex;flex:none;align-items:center;gap:.6rem}
 header.mast .mast-tools:empty{display:none}
 header.mast .manual-link{display:grid;place-items:center;min-height:32px;color:var(--mast-soft);font:.8rem/1.3 var(--mast-mono)}
 header.mast .manual-link:hover,header.mast .manual-link[aria-current]{color:var(--mast-accent);text-decoration:underline;text-underline-offset:.3em}
-@media(max-width:520px){header.mast:has(.manual-link) .brand span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media(max-width:560px){header.mast .brand-maker{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 
-/* Where the nav shares the row and below a tablet, the switch drops its "earlier" marks; the
-   title of each segment and the banner name the earlier laws. Below a tablet the nav takes a second row. */
-@media (min-width:1131px) and (max-width:1320px){header.mast .law-switch-status{display:none}}
+/* Below a tablet the nav takes a second row. */
 @media (max-width:1130px){
   header.mast{flex-wrap:wrap;min-height:0;padding-top:.55rem;row-gap:.35rem}
   header.mast .mast-tools{margin-left:auto}
-  header.mast .law-switch{margin-left:auto}
-  header.mast .law-switch~.mast-tools{margin-left:0}
   header.mast nav{order:3;flex:1 0 100%;min-height:42px;margin:0;padding-right:2.2rem;gap:1.5rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
     -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent)}
   header.mast nav::-webkit-scrollbar{display:none}
@@ -62,29 +48,21 @@ header.mast .manual-link:hover,header.mast .manual-link[aria-current]{color:var(
   header.mast .brand svg{width:1.1rem}
   header.mast nav{gap:1.1rem}
   header.mast nav a{font-size:.76rem}
-  header.mast .law-switch a{padding:.4rem .55rem}
 }
-@media (max-width:680px){header.mast .law-switch-status{display:none}}
-@media (max-width:370px){header.mast .brand span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
-@media (max-width:380px){header.mast .law-switch{font-size:.68rem}header.mast .law-switch a{padding:.4rem .42rem}}
+@media (max-width:330px){header.mast .brand-name{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 
 /* An unknown law keeps the page hidden until law-context.js shows its notice. */
 html[data-law-pending] body>:not(header.mast){visibility:hidden}
 
-/* The banner that names the law of a page: the current law or an earlier one. */
-.law-bar{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.4rem;margin:0;padding:.62rem clamp(1rem,3.2vw,3.8rem);
-  border-bottom:1px solid #4d3f1d;background:linear-gradient(90deg,#1c1508,#0c0d09 72%);color:#e6dfcb;font:.86rem/1.45 Inter,"Helvetica Neue",Arial,sans-serif}
+/* One line under the masthead: the archive notice (amber) or the story with its panel (cyan). */
+.law-bar{box-sizing:border-box;margin:0;padding:.6rem clamp(1rem,3.2vw,3.8rem);
+  border-bottom:1px solid #4d3f1d;background:linear-gradient(90deg,#1c1508,#0c0d09 72%);color:#cbc2a9;font:.86rem/1.45 Inter,"Helvetica Neue",Arial,sans-serif}
 .law-bar p{margin:0}
-.law-bar-name{display:flex;align-items:center;gap:.6rem;color:#f2c66d;font:600 .74rem "IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
-.law-bar-name span{padding:.12rem .38rem;border:1px solid #8a6f33;border-radius:3px;color:#d9b467;font-weight:500;font-size:.64rem}
-.law-bar-text{flex:1 1 32ch;color:#cbc2a9}
-.law-bar a{margin-left:auto;color:#f2c66d;font:.78rem "IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;text-underline-offset:.22em;white-space:nowrap}
-.law-bar a::after{content:" →"}
-html[data-law=reciprocal_seam_v5] .law-bar{background:#0b1d20;border-color:#204348}
-html[data-law=reciprocal_seam_v5] .law-bar :is(.law-bar-name,.law-bar-name span,a){color:#83dfe7;border-color:#386b72}
-html[data-law=reciprocal_seam_v5] .law-bar-text{color:#b9ced0}
-@media (max-width:640px){.law-bar{padding:.45rem 1rem;gap:.3rem 1rem}.law-bar-text{display:none}.law-bar a{margin-left:auto}}
-/* Under the banner of an earlier law the v3 player starts its title closer to the banner, so
+.law-bar a{color:#f2c66d;text-underline-offset:.22em}
+html[data-law=reciprocal_seam_v5] .law-bar{background:#0b1d20;border-color:#204348;color:#b9ced0}
+html[data-law=reciprocal_seam_v5] .law-bar a{color:#83dfe7;white-space:nowrap}
+@media (max-width:640px){.law-bar{padding:.45rem 1rem;font-size:.8rem}}
+/* Under the archive notice the archived player starts its title closer to the banner, so
    that the transport bar of a two-line replay title stays on a laptop screen. */
 .law-bar+main.player:not(.law-main)>.titlebar{padding-top:.7rem}
 

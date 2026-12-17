@@ -1,6 +1,5 @@
 // The repair law of this visit. Each law has its own pages: law-gate.js sends a link with
-// ?law=NAME to that law's page before the body is parsed, and tools/site-pages.mjs writes the
-// law switch into every masthead. A page that still sees a law it has no data for, such as
+// ?law=NAME to that law's page before the body is parsed. A page that still sees a law it has no data for, such as
 // an unknown name, shows a notice in place of its content and no reading of another law.
 import {DATASETS,DEFAULT_LAW,LAWS,PAGES,PROGRAMME,hasDataset,lawById,lawSourceURL,resolveLaw} from './laws.js';
 import {mountHelp} from './player-help.js';
@@ -92,7 +91,7 @@ function replaceContent(header) {
 
 function propagate(event) {
   const anchor = event.target.closest?.('a[href]');
-  if (anchor && !anchor.closest('.law-switch, .law-empty')) anchor.href = carryLaw(anchor.href);
+  if (anchor && !anchor.closest('.law-empty')) anchor.href = carryLaw(anchor.href);
 }
 
 if (typeof document !== 'undefined') {

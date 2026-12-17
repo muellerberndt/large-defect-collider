@@ -126,34 +126,26 @@
   "shot": 0,
   "input": "mass-motion.json",
   "sha256": "aa0d27cc908dd4a0dd31bdad0f461f9c5253769a0d25ecc92ca74b3a38b7681f",
-  "status": "Optional Planck-time hypothesis. No measured conversion to seconds or particle identification.",
+  "status": "Planck-time hypothesis for the duration of a contact. The phases are measured in radians per contact.",
   "assumption": "One active contact at the continuing central detector takes one Planck time. A paired visit takes one tick. Use the actual number of centre contacts per return.",
-  "reference": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
   "codata2022": {
-    "hJs": 6.62607015e-34,
-    "eC": 1.602176634e-19,
-    "hbarEVs": 6.582119569509066e-16,
     "planckSeconds": 5.391247e-44,
     "uPlanckSeconds": 6e-49
   },
   "secondsPerTick": 5.391247e-44,
-  "eVPerRadianPerTick": 1.2208900036501882e+28,
   "relativeStandardUncertainty": 0.000011129150639916886,
   "returns": [
     {
       "ticks": 1,
-      "seconds": 5.391247e-44,
-      "eVPerRadianPerReturn": 1.2208900036501882e+28
+      "seconds": 5.391247e-44
     },
     {
       "ticks": 2,
-      "seconds": 1.0782494e-43,
-      "eVPerRadianPerReturn": 6.104450018250941e+27
+      "seconds": 1.0782494e-43
     },
     {
       "ticks": 3,
-      "seconds": 1.6173741e-43,
-      "eVPerRadianPerReturn": 4.0696333455006276e+27
+      "seconds": 1.6173741e-43
     }
   ],
   "case10": {
@@ -164,9 +156,8 @@
     ],
     "ticks": 2,
     "phasePerReturn": 0.10847051681781276,
-    "radiansPerTick": 0.05423525840890638,
-    "conditionalEV": 6.621528483681861e+26,
-    "samplingAllowanceEV": 3.203768540578557e+23
+    "samplingAllowance": 0.000052482509169540335,
+    "radiansPerTick": 0.05423525840890638
   },
-  "scope": "Local detector convention only. It neither retimes the archived opening counts nor assigns an absolute energy zero. The raw phase and all same-clock ratios are independent of this hypothesis."
+  "scope": "Local detector convention only. It leaves the archived opening counts and the common phase reference as they are. The raw phase and all same-clock ratios are independent of this hypothesis."
 }

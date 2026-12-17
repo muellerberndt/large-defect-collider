@@ -81,15 +81,15 @@ const results=guides.map(g=>{
     fitWithFreeSpeed:free,freeFitThirdResidualSquared:prior.residualSquared,pooledDifferences};
 });
 const result={law:'reciprocal_seam_v5',campaign:job,manifest:pin,level:202,
-  question:'Do the first three neutral principal lines share one rest offset on the guide ruler?',
+  question:'Do the first three neutral principal lines share one phase offset on the guide ruler?',
   selection:'Simulated terminal occupation panels on six guides. Retrospective comparison of previously measured lines.',
   clock:'One complete return. No conversion to proper seconds.',
-  assumptions:'The neutral uniform reference represents k=0. Physical momentum is proportional to the measured guide wave number. The slope of the envelope near the other carrier supplies a trial speed. Test the finite measured slope and the exact guide limiting slope separately.',
+  assumptions:'The neutral uniform reference represents k=0. The slope of the envelope near the other carrier supplies a trial speed. Test the finite measured slope and the exact guide limiting slope separately.',
   equation:'omega^2 + 2 R omega = c^2 k^2',trialSpeedSquared:speedSquared,
   range:'Envelope of the two phase panels with reported errors, conditional on the guide preparation, branch, reference and clock. Numerical margin 1e-10. No physical systematic errors included.',
-  control:'Synthetic kinetic differences with R=1 pass all six tests. The guide relation sin(omega)=sin(k)^2 describes every tested line.',
-  results,restEnergy:null,
-  interpretation:'The quadratic coefficient gives a conditional scale only. No common relativistic offset fits these lines. No identification with a charged or archived signal.'};
+  control:'Synthetic differences of the same form with R=1 pass all six tests. The guide relation sin(omega)=sin(k)^2 describes every tested line.',
+  results,
+  interpretation:'No common offset R of this form fits these lines. The lines belong to prepared guides and have no counterpart in the archive.'};
 const path=new URL('rest-test.json',root);
 if(process.argv.includes('--write'))writeFileSync(path,JSON.stringify(result,null,2)+'\n');
 else {

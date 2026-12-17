@@ -18,7 +18,8 @@ for(const z of [a,clock,m,r,p,reg,f])assert.deepEqual([z.campaign,z.manifest,z.l
 const near=(x,y,t=1e-8)=>assert(Math.abs(x-y)<=t,`${x} vs ${y}`);
 const sum=x=>x.reduce((u,v)=>u+v,0);
 const G=reg.one.calibration.g[0],C=reg.one.calibration.chi[0];
-const scale=clock.eVPerRadianPerTick;
+// One factor relates the stored column to radians per contact on every row.
+const scale=3*a.stars[0].energyEV/a.stars[0].radians;
 const strict=new Map(a.allFour.map(x=>[x.home,x]));
 const pending=new Set();
 const input=new Map();
@@ -104,4 +105,4 @@ for(const group of f.response)for(const line of csv('fields/'+group.csv,group.sh
 assert.equal(scanned,896813);
 assert.equal(pending.size,0);
 assert.equal(a.intrinsicRestEnergies.length,0);
-console.log('896,813 archive reports, 13,231 energy estimates, 727 four-position matches, 24 smaller comparisons');
+console.log('896,813 archive reports, 13,231 phase estimates, 727 four-position matches, 24 smaller comparisons');

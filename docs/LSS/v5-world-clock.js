@@ -23,8 +23,8 @@ export function clockReading(row){
   const r=clock.examples.find(v=>v.registration.every((x,i)=>row[i]===x));
   if(!r)return null;
   const n=r.centreContacts,rate=r.phasePerReturn/n;
-  return {...r,radiansPerTick:rate,conditionalSeconds:n*clock.secondsPerTick,conditionalEV:rate*clock.eVPerRadianPerTick,
-    assumption:clock.assumption,scope:clock.scope,source:'Isolated simulated continuation',intrinsicRestEnergy:null};
+  return {...r,radiansPerTick:rate,conditionalSeconds:n*clock.secondsPerTick,
+    assumption:clock.assumption,scope:clock.scope,source:'Isolated simulated continuation'};
 }
 export function clockPanel(r){
   if(!r)return '';

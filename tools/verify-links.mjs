@@ -31,10 +31,12 @@ function local(from,target,context){
   const inside=fileURLToPath(from).startsWith(fileURLToPath(docs));
   const resolved=file===''?(query!=null&&inside?new URL('index.html',docs):from):file.startsWith('/')?new URL(file.slice(1)||'index.html',docs):new URL(file,from);
   let name=fileURLToPath(resolved);
-  if(resolved.pathname.endsWith('/'))name=fileURLToPath(new URL('index.html',resolved));
+  // The site serves the index of a folder. A document of the repository can name a folder itself.
+  if(resolved.pathname.endsWith('/')&&(inside||existsSync(fileURLToPath(new URL('index.html',resolved)))))name=fileURLToPath(new URL('index.html',resolved));
   if(!existsSync(name)){problems.push(context+': missing '+target);return;}
   const page=name.endsWith('.html')&&name.startsWith(fileURLToPath(docs))?name.slice(fileURLToPath(docs).length):null;
-  if(query&&page==='index.html'){
+  // Replays of the archived player, at its own address or through the entry page.
+  if(query&&(page==='index.html'||page==='archived-player.html')){
     const id=new URLSearchParams(query).get('setup')??new URLSearchParams(query).get('experiment');
     if(id&&!entries.has(id)&&!/^row-\d+$/.test(id))problems.push(context+': unknown player entry '+id);
   }
@@ -43,12 +45,12 @@ function local(from,target,context){
 }
 // Pages whose anchors are rendered by their scripts.
 // In v4/ the catalogue routes its hash and the player reads its query at run time.
-const dynamic=new Set(['v4/catalogue.html','v4/index.html','journal.html','catalogue.html','standard-model.html','particles-leptons.html','particles-quarks.html','particles-bosons.html','reciprocal-seam-particle-catalogue.html','instruments.html']);
+const dynamic=new Set(['archived-player.html','v4/catalogue.html','v4/index.html','journal.html','catalogue.html','standard-model.html','particles-leptons.html','particles-quarks.html','particles-bosons.html','reciprocal-seam-particle-catalogue.html','instruments.html']);
 for(const name of html){
   const text=readFileSync(new URL(name,docs),'utf8'),from=new URL(name,docs);
   for(const [,target] of text.matchAll(/\s(?:href|src)="([^"]+)"/g))local(from,target.replaceAll('&amp;','&'),'docs/'+name);
 }
-for(const name of ['README.md','FEATURES.md','ENGINE.md','AGENTS.md','CHANGELOG.md','science/JOURNAL.md','science/electric_catalogue/README.md','science/electric_catalogue/RANKING.md','science/electric_catalogue/IDENTIFICATION.md']){
+for(const name of ['README.md','FEATURES.md','ARCHIVE.md','ENGINE.md','AGENTS.md','CHANGELOG.md','science/README.md','science/reciprocal_seam_v5/WORLD.md','science/JOURNAL.md','science/electric_catalogue/README.md','science/electric_catalogue/RANKING.md','science/electric_catalogue/IDENTIFICATION.md']){
   const file=new URL(name,root);
   if(!existsSync(fileURLToPath(file)))continue;
   const text=readFileSync(file,'utf8');

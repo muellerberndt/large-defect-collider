@@ -46,7 +46,7 @@ for(const [id,target] of Object.entries(pages)){
   else assert.ok(existsSync(fileURLToPath(new URL(target.split('#')[0],docs))),target);
 }
 // The index of the page lists the benches and reports that have their own pages. Each of them exists.
-const page=readFileSync(new URL('index.html',docs),'utf8');
+const page=readFileSync(new URL('archived-player.html',docs),'utf8');
 for(const [,href] of page.matchAll(/<a href="([a-z-]+\.html)(?:#[a-z-]+)?"/g))assert.ok(existsSync(fileURLToPath(new URL(href,docs))),href);
 assert.match(page,/id="experiment-index"/);
 
@@ -93,6 +93,6 @@ assert.match(page,/id="experiment-index"/);
   assert.ok(text('README.md').includes('This is version '+version+'.'));
   assert.ok(text('CHANGELOG.md').includes('\n## '+version+'\n'));
   const release=(await import('../docs/LSS/electric-archive.js')).release;
-  for(const name of ['README.md','CHANGELOG.md','docs/index.html'])assert.ok(text(name).includes(release),name+' names another release');
+  for(const name of ['ARCHIVE.md','CHANGELOG.md','docs/archived-player.html'])assert.ok(text(name).includes(release),name+' names another release');
 }
 console.log('Verified the player register: '+entries.length+' entries in '+groups.length+' groups, '+Object.keys(pages).length+' earlier page links, and the journal replay of observer 0.');

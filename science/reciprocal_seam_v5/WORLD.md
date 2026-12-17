@@ -1,6 +1,8 @@
-# Holographic world in Reciprocal Seam v5
+# Holographic world
 
-[Open the player](https://ldc.floatingpragma.ai/v5/?mode=world) or choose **Holographic world** on the v5 player. Save readings exports the selected instrument, run, local count and numerical comparison. Copy link restores the controls. The browser uses [public projections](../../docs/LSS/data/reciprocal_seam_v5/world/) only. The native player is a separate instrument.
+Native observers run one fixed repair rule, the reciprocal seam law, on the screen. Each patch of the settled sphere holds an observer's history, and from these records observers reconstruct a ball of space and one shared spacetime. This guide describes the views of that reconstruction and the simulated follow-ups on it. [What am I looking at?](https://ldc.floatingpragma.ai/v5/?mode=world#about)
+
+[Open the player](https://ldc.floatingpragma.ai/v5/?mode=world) or choose **Holographic world** in the player. Save readings exports the selected instrument, run, local count and numerical comparison. Copy link restores the controls. The browser uses [public projections](../../docs/LSS/data/reciprocal_seam_v5/world/) only. The native player is a separate instrument.
 
 ## 2a and 2b · Named replays
 
@@ -13,7 +15,7 @@ Choose **Holographic world → Replays**. Each [named experiment](https://ldc.fl
 
 The [twelve records](../../docs/LSS/data/reciprocal_seam_v5/world/replays.json) use the same Level 202 run as the opening viewer. The separate [selection and full release study](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/openwave/row_04/FIELD.md) gives the evidence for persistence. Seven paths span a plane and five span a line in the four charts. Activation, repeated access and phase preparation are supplied. The records establish neither Standard Model identity nor motion along three independent directions.
 
-Run `node tools/verify-v5-replays.mjs` for the World solver and the held readings. Run `node tools/import-v5-replays.mjs /path/to/reverse-engineering-reality` to check the source digests and reconstruct the public file byte for byte. Add `--write` to regenerate it. The browser regression is `python3 tools/verify-v5-browser.py --local`.
+Run `node tools/verify-v5-replays.mjs` for the World solver and the held readings. Run `node tools/import-v5-replays.mjs /path/to/observer-patch-holography` to check the source digests and reconstruct the public file byte for byte. Add `--write` to regenerate it. The browser regression is `python3 tools/verify-v5-browser.py --local`.
 
 **Separate preparation.** [Three directions at observer 0](https://ldc.floatingpragma.ai/v5/?mode=world&view=replays&study=three-directions) uses three recorded neighbours with a supplied four-position preparation. Select **Sharp centre** to start a negative signal at observer 0. Switch between positive and negative phases to reverse all three transfers, or copy the launch position to remove the current. The absolute determinant is 8 or 12 across all observer and chart choices. Some names coincide with others outside this aperture. The central archive has a double. This trial measures three movements of the distribution on a selected apparatus.
 
@@ -31,19 +33,19 @@ For a selected report subtract the receiver anchor from its four coordinates. Th
 
 ## 2a · Run a prepared comparison
 
-Tracking and Scattering use fresh simulated releases on four seven-station guides, with a fixed exterior. The prepared loads undergo one ordered v5 primary pass. The default later comparison leaves the intermediate positions unread. Select a guide, observer, detector, comparison and release count from 0 through 64. Each stop uses independent copies. The opening reports refer to the initial journal. The subsequent horizontal axis counts matched continuing records. The complete-sphere trials have station readings only.
+Tracking and Scattering use fresh simulated releases on four seven-station guides, with a fixed exterior. The prepared loads undergo one ordered primary pass. The default later comparison leaves the intermediate positions unread. Select a guide, observer, detector, comparison and release count from 0 through 64. Each stop uses independent copies. The opening reports refer to the initial journal. The subsequent horizontal axis counts matched continuing records. The complete-sphere trials have station readings only.
 
 * Direct terminal occupancy and an independent inversion of seven adjacent pair sums estimate the same probability. Other comparisons measure every intervening position, predict the response from the registered process or launch at the opposite end. Each stop uses 33,554,432 simulated trials. The conditional 99.9% simultaneous allowances are in probability units. Add the two radii when comparing estimates. A trail joins intensity centres, averaged over fresh releases.
 * The upper triangle gives the joint frequencies for opposite-end launches. The lower triangle uses independent single launches conditioned on distinct final detections. Choose two different detectors or a cell. The controls distinguish the coincidence distributions. They leave the identity of an individual after a collision open.
-* Spectroscopy compares two phase panels on 24 prepared guides. Pick a guide and a line. The wavenumber uses the guide spacing and the frequency uses one complete period. Divide by the number of matched records per period for a per-record rate. The observed relation sin(ω) = sin²(k) is specific to the guide. The uniform neutral reference cancels a common additive energy. A rest mass would require an independently calibrated dispersion and clock for the same identified mode.
+* Spectroscopy compares two phase panels on 24 prepared guides. Pick a guide and a line. The wavenumber uses the guide spacing and the frequency uses one complete period. Divide by the number of matched records per period for a per-record rate. The observed relation sin(ω) = sin²(k) is specific to the guide. The uniform neutral reference cancels a common phase.
 
-Run `node tools/verify-v5-world.mjs` from the Collider root for every sampled chart inversion and the detector and spectral checks. Use `python3 tools/verify-v5-browser.py` to check the native player and law switching.
+Run `node tools/verify-v5-world.mjs` from the Collider root for every sampled chart inversion and the detector and spectral checks. Use `python3 tools/verify-v5-browser.py` to check the native player and the archived pages.
 
 ## 2a · Field charge comparison, Level 202 only
 
 Open [Search evidence](https://ldc.floatingpragma.ai/v5/?mode=world&view=search). [Read the public projections](../../docs/v5/holographic-evidence.json). In each of 202-A and 202-B, independently launch each of five permitted single inputs at each of seven positions, with a blank control. Use fixed exteriors and initially zero internal electric fields. Apply the recorded primary pass, then release without reading intermediate positions. Each stop measures occupancy and outward electric imbalance on separate sets of 33,554,432 simulated copies. Combine each reading at equal reconstructed triples before inference. The stored arrays are sums over copies.
 
-Compare changes ΔI in occupancy to changes ΔF in outward electric imbalance. An internal contact cancels between its two ends. With the v5 electric table, a single transported charge q in integer thirds gives ΔF = q ΔI in expectation. The field test asks which q the readings distinguish. A common absolute field and the value of the initial charge drop out. The input to [the reader](field_charge.py) contains no launch labels, origin names or charge table. The scale, sign, integer resolution and allowed range −3 to 3 are supplied.
+Compare changes ΔI in occupancy to changes ΔF in outward electric imbalance. An internal contact cancels between its two ends. With the charge table of the law, a single transported charge q in integer thirds gives ΔF = q ΔI in expectation. The field test asks which q the readings distinguish. A common absolute field and the value of the initial charge drop out. The input to [the reader](field_charge.py) contains no launch labels, origin names or charge table. The scale, sign, integer resolution and allowed range −3 to 3 are supplied.
 
 On observer 0's original chart compare stops 1–16 to zero. Keep every integer q satisfying |ΔF − q ΔI| ≤ 2(6 + |q|)r in every bin. With N copies, set r = √(log(2 × 72 × 49 × 7 × 2 / 0.001) / (2N)). The two bounded detector ranges have widths 1 and at most 6. Hoeffding and a union bound cover all source settings, stops, charts, bins and meters at 99.9% conditional on independent copies within each setting. Freeze the selected slopes. Observer B compares 32, 47, 64, 97, 128, 193 and 256 to stop 23 in each of four charts on new copies. These are guided release counts. The observer change translates the chart and uses fresh trials. It does not create an independently calibrated ruler.
 
@@ -75,20 +77,20 @@ The field list contains 179,437 negative, 178,689 neutral and 538,687 positive r
 
 Run `node tools/verify-v5-isolated.mjs` to check all three digests, the decompressed coordinates and the example in the seven receiver frames. A query for charge 1 in thirds, count 4 and position (4, 4, 2) has one result.
 
-## 2a · Can the phase imply a rest energy?
+## 2a · Do the neutral lines share one phase offset?
 
 [Neutral guide comparison](../../docs/v5/particles-leptons.html#rest-test) · [Regional phase meter](../../docs/v5/particles-leptons.html#phase-meter) · [Input and result index](../../docs/v5/holographic-evidence.json)
 
-Use only the six Level 202 panels from the v5 spectroscopy comparison. These are simulated releases with a supplied uniform neutral reference. For a relative frequency w, a rest frequency R in radians per return, and a guide phase gradient k, test the hypothesis
+Use only the six Level 202 panels from the spectroscopy comparison. These are simulated releases with a supplied uniform neutral reference. For a relative frequency w, a common offset R in radians per return, and a guide phase gradient k, test the quadratic form
 
     (R + w)² = R² + c² k²
     R = (c² k² − w²) / (2w).
 
 A measured beat between the two branches at k = π/2 − p, divided by their unfolded separation 2p, supplies a trial speed. This uses modes 3 and 4, 6 and 8 or 10 and 11 according to length. Only the first two low modes are used for the overlap test, since on seven stations the third low mode also enters the speed estimate. For each line use the envelope of both measured phase panels and their sampling allowances. R increases with speed and decreases with positive w. On L202-4 the intervals for the first two modes are [0.995339, 0.995387] and [0.984614, 0.984641] in radians per complete return, rounded outwards. The six first-versus-second comparisons all disagree. The estimate uses one time unit for both speed and frequency within a guide. A constant rescaling of that unit cannot restore equality.
 
-An independent check follows directly from the guide relation sin w = sin² k. Near π/2 the split about that carrier is 2Ω with Ω = 2 asin(sin |p| / √2). The limiting slope is √2. Use that exact conditional speed on the low branch and solve for R on the first line, then test the next two. Both predictions miss on all six guides. If speed is freely fitted with R on the first two, the third still misses. A synthetic known-offset dispersion passes. The observed low branch expands as w = k² − k⁴/3 + O(k⁶). Matching the first term at speed √2 suggests R = 1. The relativistic formula would then require −k⁴/2. The leading match is a kinetic coefficient under the guide assumptions. It cannot establish a rest energy. A different physical ruler, branch or long-distance theory remains open. Run `node tools/v5-rest-test.mjs` to reproduce, with `--write` to regenerate the [comparison](../../docs/LSS/data/reciprocal_seam_v5/world/rest-test.json).
+An independent check follows directly from the guide relation sin w = sin² k. Near π/2 the split about that carrier is 2Ω with Ω = 2 asin(sin |p| / √2). The limiting slope is √2. Use that exact conditional speed on the low branch and solve for R on the first line, then test the next two. Both predictions miss on all six guides. If speed is freely fitted with R on the first two, the third still misses. A synthetic known-offset dispersion passes. The observed low branch expands as w = k² − k⁴/3 + O(k⁶). Matching the first term at speed √2 suggests R = 1. The quadratic form would then require −k⁴/2. The leading match fixes a curvature of the guide and leaves no common offset. A different ruler, branch or long-distance description remains open. Run `node tools/v5-rest-test.mjs` to reproduce, with `--write` to regenerate the [comparison](../../docs/LSS/data/reciprocal_seam_v5/world/rest-test.json).
 
-### Test the detector independently of the mass hypothesis
+### Test the detector on imposed phases
 
 Use fresh copies of the same two Level 202 seven-station guides, the registered primary pass and one unit initially at either end. Test the three electric classes with zero initial internal fields and a fixed exterior. Use each of the four charts about observer 0. Count matched continuing records after release. At record 16 apply a supplied phase to occupancy in the region of positive third coordinate. Read terminal occupancy anywhere in the region of negative third coordinate at additional counts 8, 16, 24, 32, 48, 64, 96 and 128. All these settings use fresh copies. The 48 panels share guides and calibrations.
 
@@ -100,9 +102,9 @@ Pick the largest baseline |Z|. Compare the argument at that same delay to the ba
 
 The 7,680 aggregate binomial frequencies use 2³² copies per setting. With δ = √(log(2 × 7680 / 0.001)/(2 × 2³²)) + 10⁻¹⁰, a simultaneous conditional error bound for each Z is ε = 2√2 δ. The radius on the phase difference is the sum of asin(ε/|Z|) for the two measurements. The bound accounts for selection among delays. The maximum radius is 0.004082 radian. All 96 regional shifts agree and exclude zero, all 48 common controls agree with zero. Every fringe after recording is below ε. Run `node tools/verify-v5-phase-meter.mjs` for a second decoder of the [raw counts](../../docs/LSS/data/reciprocal_seam_v5/world/phase-meter/fields.json).
 
-### 2b · The missing comparison
+### 2b · The comparison that would time a phase
 
-A possible future test uses two coherent histories that meet again in the same internal state. On separate matched trials compare independently calibrated clocks on both paths. Change their proper-time difference while keeping the phase of every manipulation fixed or independently measured. In a local description with a free action −E₀τ, the slope of corrected unwrapped phase versus proper-time difference gives −E₀/ℏ. A clock that reveals the path can erase interference. A variable phase from the apparatus proportional to the time difference is exactly confounded with this slope. Reversal removes a fixed offset only. A physical test needs a control for such a variable phase and a held-out geometry. [Loriani et al. on proper time and pulse contributions](https://pmc.ncbi.nlm.nih.gov/articles/PMC6777965/) describe the distinction for matter-wave interferometry. Here only the phase readout is calibrated. No two-path proper-time difference has been measured on these v5 releases.
+A phase per record becomes a rate on an observer's clock when two histories that meet again in the same internal state carry independently calibrated clocks. Change the difference of their clock readings while every manipulation keeps its measured phase, then read the slope of the corrected phase against that difference. A clock that reveals the path can erase interference, and a phase of the apparatus that grows with the time difference is confounded with the slope. Reversal removes a fixed offset only, so the test needs a control for the variable phase and a held-out geometry. [Loriani et al. on proper time and pulse contributions](https://pmc.ncbi.nlm.nih.gov/articles/PMC6777965/) describe the distinction for matter-wave interferometry. Here the phase readout is calibrated, and the clock difference between two paths is unmeasured.
 
 ## 2a · Charged waves and recoil
 
@@ -114,25 +116,25 @@ On the 12- and 72-seat routes the terminal sensors are 1597150790 and 1597172488
 
 Let q be the background charge minus the tag charge in declared thirds. The background/tag labels for q = 0,1,3,4 are respectively 1/2, 1/4, 4/5 and 1/5. A tag at the first end gives alternating rightward fields f and −q−f. Moving right adds q on each crossed link. On the 12-seat charged path the first field is 3+4f to balance parked chords outside the sensor cone. Its colour pilot starts with fields 1 to 11. Hold the exterior fixed within each configuration. A charge measurement distinguishes the tag for nonzero contrast. The pilot uses a colour readout.
 
-The interior electric price alternates by 2d = q(2f+q)/108. Use g = π/4, u² = g²+d², a = cos u + i d sin(u)/u and p = (g sin(u)/u)². In each pair prepare the same two entries multiplied by exp(i(π+k)j) in cell j, and the additional phases (0,d,d,0) repeated along the guide. After removing a common phase the transfer has determinant one and half its trace is
+The interior electric phase alternates by 2d = q(2f+q)/108. Use g = π/4, u² = g²+d², a = cos u + i d sin(u)/u and p = (g sin(u)/u)². In each pair prepare the same two entries multiplied by exp(i(π+k)j) in cell j, and the additional phases (0,d,d,0) repeated along the guide. After removing a common phase the transfer has determinant one and half its trace is
 
     cos ω = h + p cos k,    h = Re(a² exp(i d)),    δ = acos(h+p).
 
-The quoted gap is the half splitting δ on the short frequency branch in radians per three matched records. A common price per stock changes neither the currents nor the relative phases. A clock in seconds, a three-dimensional momentum and a free particle at rest remain open.
+The quoted gap is the half splitting δ on the short frequency branch in radians per three matched records. A common phase per stock changes neither the currents nor the relative phases. A clock in seconds and a momentum in three directions remain open.
 
 **Independent comparisons.** The first two sharp return probabilities are R=(1−p)² and T=(1−p²)²−8p(1−p)h². Invert on the positive h branch. For a moving launch prepare the eigenvector of the two-component transfer with eigenvalue exp(−iω). The velocity is the change in even-site occupancy across B multiplied by the number of cells. It equals p sin k / sin ω. On separate copies mix the moving ray with the zero-pitch ray. With the reference multiplied by exp(iθ), read the joint plus and tag event at θ = 0, π/2, π, 3π/2. The phase advance of the four-rate difference gives Δ = ω − δ. Thus δ = asin[p(1−cos k)/(2 sin(Δ/2))] − Δ/2 on this branch. The reference is supplied. At a degenerate zero it is the first seat. An arm record erases the fringe.
 
 For this experiment each binomial count represents 2⁴⁸ shots drawn directly as a count. The allowance √[log(2N/0.001)/(2×2⁴⁸)] + 10⁻¹⁰ per rate covers the original N = 11,395 comparisons including other levels. The published 13 Level 202 panels contain 1,053 later rates through return 2 or 17. In two cases the early single-branch phase increment does not exclude zero at this allowance. The 96 field-reversal rates have their own allowance with N = 96. These bounds cover conditional sampling only.
 
-**Field reversal.** Allow a fixed alternating price ±b. Reverse f to −q−f so the two half differences become D = b ± d. The magnitude of each half-gap is twice the absolute arcsine of cos(u) sin(D/2) + D sinc(u) cos(D/2), using u² = g²+D² and sinc(u) = sin(u)/u. Invert separately on |D| ≤ 0.12 and use opposite signs under |b| ≤ 0.005 and |d| > 0.005. The mean gives b. The 16 pairs recover ±0.0001 injections. With b=0 the inferred interval lies inside ±0.00000397 in each test, including a common addition of 0.25. This bound applies only to that alternating price. For the independent ninth record use X=4h²+2p²−1, Y=h(4p²−2) and predict X²(1−p)²+2XYh+Y². All 32 checks pass.
+**Field reversal.** Allow a fixed alternating phase ±b. Reverse f to −q−f so the two half differences become D = b ± d. The magnitude of each half-gap is twice the absolute arcsine of cos(u) sin(D/2) + D sinc(u) cos(D/2), using u² = g²+D² and sinc(u) = sin(u)/u. Invert separately on |D| ≤ 0.12 and use opposite signs under |b| ≤ 0.005 and |d| > 0.005. The mean gives b. The 16 pairs recover ±0.0001 injections. With b=0 the inferred interval lies inside ±0.00000397 in each test, including a common addition of 0.25. This bound applies only to that alternating phase. For the independent ninth record use X=4h²+2p²−1, Y=h(4p²−2) and predict X²(1−p)²+2XYh+Y². All 32 checks pass.
 
 ### Two moving settings and recoil
 
-Mario's two-stop phase comparison uses the stationary launch and its kicked copy. Take the complex difference G from the two complementary real and imaginary outputs summed over the central cell and normalized by the number of cells. For a stationary eigenray and the same phase origin on both arms, half the argument of G₁²−G₂ gives δ when the kicked ray has support on both branches. An added moving-arm delay of 0.005 radian per return shifts the result by 0.005. The controls retain a common phase or copy the arm.
+The two-stop phase comparison uses the stationary launch and its kicked copy. Take the complex difference G from the two complementary real and imaginary outputs summed over the central cell and normalized by the number of cells. For a stationary eigenray and the same phase origin on both arms, half the argument of G₁²−G₂ gives δ when the kicked ray has support on both branches. An added moving-arm delay of 0.005 radian per return shifts the result by 0.005. The controls retain a common phase or copy the arm.
 
 A second method starts with the odd seat in each cell and uses just the even detector. For probabilities B₁,B₂ after one and two returns the determinant-one recurrence gives cos ω = √(B₂/(4B₁)) on the short branch. Fit h and p using k=0.2 and 0.4. Both are measured without fixing a speed or using the zero-pitch ray. The held k=0.8 check passes on eight Level 202 panels. These are simulated counts with 2⁵¹ draws per frequency. The verifier allows √[log(2×512/0.001)/2⁵¹] per square root of frequency plus a rounding allowance on the squared limits.
 
-For the imposed kick use six opposite input axes at each of two carriers and take all three signed current differences at each of sixteen stops. The distance from zero to their plane gives |v|. At +0.1 the two carriers determine A,B from (sin k/v)²+cos² k = A−B cos k, with the cosine sign reversed at the other carrier. Predict velocities at both signs of 0.025, 0.05, 0.2 and 0.4. All 160 held Level 202 velocities agree. The slope at zero gives the inverse curvature √(A−B−1) = sin δ/p for a gapped branch. Multiplying this by the neutral speed squared 1/2 gives 0.034824 and 0.104336 for q=3 at f=−1,0. The measured gaps are 0.034829 and 0.104463. Their small difference follows from the discrete equation. The tested exact continuum relation does not follow from the leading curvature.
+For the imposed kick use six opposite input axes at each of two carriers and take all three signed current differences at each of sixteen stops. The distance from zero to their plane gives |v|. At +0.1 the two carriers determine A,B from (sin k/v)²+cos² k = A−B cos k, with the cosine sign reversed at the other carrier. Predict velocities at both signs of 0.025, 0.05, 0.2 and 0.4. All 160 held Level 202 velocities agree. The slope at zero gives the inverse curvature √(A−B−1) = sin δ/p for a gapped branch. Multiplying this by the neutral speed squared 1/2 gives 0.034824 and 0.104336 for q=3 at f=−1,0. The measured gaps are 0.034829 and 0.104463. Their small difference follows from the discrete equation. The leading curvature alone leaves the discrete corrections open.
 
 **Two-body control.** In a separate equal-charge experiment, labels 2 and 3 propagate among 1s with blank links. At the first A stop the two packets are five cells apart with compact cosine envelopes of radius two, pitches 2.4 and 0. Compare their separate launches with the joint launch after twelve returns and repeat in reflection. Sum over both seats at each output of the supplied Fourier comparison. Reversing the launch reverses the target current change. The histogram of the phase sum modulo a full turn is unchanged to 10⁻¹⁰ in total variation. A blocked intervening contact breaks that equality. Taking the phase interval to begin at −π, −π/2 or 0 changes the first 128-bin impulse-to-current ratio to 3.67, 6.38 or 1.58. The probability that the two tags still occupy the same or neighbouring cells is 0.152. The comparison does not select an ordinary linear momentum or prove that the packets have separated.
 
@@ -140,7 +142,7 @@ For the imposed kick use six opposite input axes at each of two carriers and tak
 
 The sensors are isolated on the selected guides. Across the full overlap the four projections give bin sizes (2,1,2,1) and (149,1,149,1). Adding the sensor's opening count on observer 0's journal resolves each case. Include this count only in a comparison that addresses a named record.
 
-The 896,813 accepted field histories all have zero electric change on each of their three services. Around each centre test two distinct two-link arms with four different other homes, all in the shared records. Require terminal load one and a common background charge distinct from the centre. The first outward link is blank, so the second must have field −q for the alternating price. Fifteen pairs meet these tests. Ten have both inner links earlier than their corresponding outer links or both later, as required by the three-layer pattern. Six seven-seat continuations at four centres keep the electric conditions. Two require a four-record period. None continues the same electric conditions on both arms by two further links.
+The 896,813 accepted field histories all have zero electric change on each of their three services. Around each centre test two distinct two-link arms with four different other homes, all in the shared records. Require terminal load one and a common background charge distinct from the centre. The first outward link is blank, so the second must have field −q for the alternating phase. Fifteen pairs meet these tests. Ten have both inner links earlier than their corresponding outer links or both later, as required by the three-layer pattern. Six seven-seat continuations at four centres keep the electric conditions. Two require a four-record period. None continues the same electric conditions on both arms by two further links.
 
 An isolated sharp release with the four positive neighbours permits 81 sharp label choices. On each of the ten routes only the three uniform ones match the interior prediction through two returns. The ends matter at the third. With six neighbours only three of 729 choices match through three returns and the ends matter at the fourth. For four layers the interior comparison uses h = Re(a² exp(2i d)). This test spans sharp assignments, leaving arbitrary coherent preparations open.
 
@@ -158,26 +160,26 @@ Since B is positive, the weight w outside the symmetric background satisfies
 
     (C − mean B)/C ≤ w ≤ (C − mean B)/γ.
 
-Use a separate copy at each stop. With 2³² simulated attempts per rate, add and subtract 0.000039524 to the observed weighted mean for a simultaneous 99.9% sampling allowance over 336 rates. Four controls use identical positives, a symmetric superposition containing another positive label, a single changed label, or the equal mixture of all sharp assignments. The last four stops 21,34,55,64 check subsequent centre readings on the same preparations. This procedure tests one premise of the single-tag analysis. An energy common to all positions, the existence of a repeatable natural preparation and the conversion from local records to proper duration remain unresolved.
+Use a separate copy at each stop. With 2³² simulated attempts per rate, add and subtract 0.000039524 to the observed weighted mean for a simultaneous 99.9% sampling allowance over 336 rates. Four controls use identical positives, a symmetric superposition containing another positive label, a single changed label, or the equal mixture of all sharp assignments. The last four stops 21,34,55,64 check subsequent centre readings on the same preparations. This procedure tests one premise of the single-tag analysis. A phase common to all positions, the existence of a repeatable natural preparation and the conversion from local records to proper duration remain unresolved.
 
 ### 2a · Reading a nonuniform background
 
-[Ten named routes, detector counts and weights](../../docs/LSS/data/reciprocal_seam_v5/world/mass-central.json) · [Independent phase comparison](../../docs/LSS/data/reciprocal_seam_v5/world/mass-controlled.json). Use v5 job `20261216-v5-r13952-02`, Level 202 shot zero, manifest SHA-256 `e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a`. These are fresh isolated follow-ups. The matched opening counts locate each home. The continuing release is timed by that home's matched contact lists, including waits.
+[Ten named routes, detector counts and weights](../../docs/LSS/data/reciprocal_seam_v5/world/mass-central.json) · [Independent phase comparison](../../docs/LSS/data/reciprocal_seam_v5/world/mass-controlled.json). Use job `20261216-v5-r13952-02`, Level 202 shot zero, manifest SHA-256 `e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a`. These are fresh isolated follow-ups. The matched opening counts locate each home. The continuing release is timed by that home's matched contact lists, including waits.
 
 The separate terminal sharp records supply the labels on the ten five-site paths and six extensions. None has identical positive labels throughout. A second preparation uses independent maximally entangled originals, selects using colour-blind records and traces the references. Positive singles descend from distinct originals because strict births only supply 4 and 5, and a tie moves the entire stock. Conditional on these assumptions the four neighbours are maximally mixed on 81 words. Uniform individual marginals alone would also permit correlated colours.
 
-On each five-site path place one sharp tag at the centre. Repeat on identical copies with no intermediate measurement. At t = 1 through 96 complete lists of three contacts, count the central returns. Each binary frequency uses 2³⁴ simulated copies. The reader receives only those counts, the denominator and the contact order. It fits exchange angle g, active electric half-price d and idle half-price e. An active tag pair has relative diagonal energies 0 and 2d. An unpaired tag costs 2e on an odd step from the centre, zero on an even one. Unknown positive labels undergo the same exchanges as the tag with zero electric contrast.
+On each five-site path place one sharp tag at the centre. Repeat on identical copies with no intermediate measurement. At t = 1 through 96 complete lists of three contacts, count the central returns. Each binary frequency uses 2³⁴ simulated copies. The reader receives only those counts, the denominator and the contact order. It fits exchange angle g, active electric half-phase d and idle half-phase e. An active tag pair has relative diagonal phases 0 and 2d. An unpaired tag acquires 2e on an odd step from the centre, zero on an even one. Unknown positive labels undergo the same exchanges as the tag with zero electric contrast.
 
-For an input order of 1,1,2,3 take all 12 permutations. E(t) is the central effect obtained by evolving all 12 columns and taking the Gram matrix of the central rows. Flatten its real and imaginary parts. The 96 rows have numerical rank 23 at the calibration. For each proposed setting project the measured frequencies onto their column space, allowing even unphysical coefficients in the linear fit. Start g near asin √(1−√R₁), correct for the active price, scan d=e from −0.01 to 0.10 in steps of 0.005, then minimize the residual over all three parameters separately. On this short branch the fitted periodic half-gap is
+For an input order of 1,1,2,3 take all 12 permutations. E(t) is the central effect obtained by evolving all 12 columns and taking the Gram matrix of the central rows. Flatten its real and imaginary parts. The 96 rows have numerical rank 23 at the calibration. For each proposed setting project the measured frequencies onto their column space, allowing even unphysical coefficients in the linear fit. Start g near asin √(1−√R₁), correct for the active phase, scan d=e from −0.01 to 0.10 in steps of 0.005, then minimize the residual over all three parameters separately. On this short branch the fitted periodic half-gap is
 
     u² = g²+d²,   a = cos u + i d sinc u,   p = (g sinc u)²
     δ = acos(p + Re(a² exp(i e))).
 
-The 20 baseline fits and five controls predicted all five terminal rates at returns 97, 101, 113, 127 and 151 to within 0.00001334. The controls include altered contacts, waits, coherent colours and a uniform shift. Largest half-gap error against the settings was 0.00000109. Even the smallest residual norm with zero prices, zero wait price or both signs reversed at fixed other fitted values exceeded 0.037. The fitted norms stayed below 0.000031. This is an empirical test of the chosen branch. It proves neither global uniqueness nor a natural periodic continuation of those five stations.
+The 20 baseline fits and five controls predicted all five terminal rates at returns 97, 101, 113, 127 and 151 to within 0.00001334. The controls include altered contacts, waits, coherent colours and a uniform shift. Largest half-gap error against the settings was 0.00000109. Even the smallest residual norm with zero phases, zero wait phase or both signs reversed at fixed other fitted values exceeded 0.037. The fitted norms stayed below 0.000031. This is an empirical test of the chosen branch. It proves neither global uniqueness nor a natural periodic continuation of those five stations.
 
 A separate linear check fixes the gates at the registered calibration. Solve for weights combining the 96 central effects into the symmetric projector and each later terminal effect. Check the identities on the four inventories up to relabelling, of sizes 1, 4, 6 and 12, directly with the full release generator. Inventory counts are conserved and the tag detector does not mix them. Maximum Frobenius residual was below 6.2 × 10⁻¹⁴. This includes arbitrary coherences within each inventory. For weights w the comparison radius is √[(‖w‖² + b) log(2 × 520 / 0.001)/(2 × 2³⁴)] + 10⁻¹⁰ where b is 0 for the known projector expectation and 1 for a fresh held rate. All 520 checks passed. The numerical allowance is separate from the conditional simultaneous sampling bound.
 
-**Controlled phase measurement.** On each of the 16 windows take a sharp first hop p and four joint plus-flag and centre frequencies |a + z i√p|²/4 with z = 1, −1, −i, i. The signed differences recover the imaginary and real parts of a times √p. A second apparatus compares staying at the centre with swapping the tag into a neighbour before a list. Condition on return in each arm, coherently undo the unrelated positive exchanges and reunite the arms. Only a path that never moves can return within a list on a tree. For L matched records the relative phase is 2β with β = 2 arg a + (L−2)d, modulo π. The inferred periodic coefficient satisfies cos δ = p + (1−p) cos β. With 2⁴⁸ simulated copies per rate, 528 held rates agreed including phase and recording controls. On longer runs cancelling exchanges between positives after each contact gives 512 of 512 central predictions. Omitting this intervention on the recorded sharp words misses 495. Centre 1898759388 changes from 0.185611 per three records to 0.237742 per four. Adding the same energy on every placement multiplies the amplitudes by a common phase, which none of these instruments can measure.
+**Controlled phase measurement.** On each of the 16 windows take a sharp first hop p and four joint plus-flag and centre frequencies |a + z i√p|²/4 with z = 1, −1, −i, i. The signed differences recover the imaginary and real parts of a times √p. A second apparatus compares staying at the centre with swapping the tag into a neighbour before a list. Condition on return in each arm, coherently undo the unrelated positive exchanges and reunite the arms. Only a path that never moves can return within a list on a tree. For L matched records the relative phase is 2β with β = 2 arg a + (L−2)d, modulo π. The inferred periodic coefficient satisfies cos δ = p + (1−p) cos β. With 2⁴⁸ simulated copies per rate, 528 held rates agreed including phase and recording controls. On longer runs cancelling exchanges between positives after each contact gives 512 of 512 central predictions. Omitting this intervention on the recorded sharp words misses 495. Centre 1898759388 changes from 0.185611 per three records to 0.237742 per four. The same phase added on every placement is common to all amplitudes, and none of these instruments can measure it.
 
 ### 2a and 2b · Measuring displacement in three directions
 
@@ -187,13 +189,13 @@ A separate linear check fixes the gates at the registered calibration. Solve for
 
 **Stationary preparation.** On fresh copies supply the pure eigenvector of the full contact list with greatest overlap with the uniform vector. Test its undisturbed probabilities at 0, 1, 2 and 4 lists of two or three continuing records. At a separate launch multiply the amplitude for placement x by exp(i k·x). For coordinate j subtract the mean terminal position at kⱼ = −π/2 from that at +π/2 and divide by two. Each coordinate takes only the values 0 and 1, so the difference is exactly the derivative at zero. The resulting columns form R(t). For the withheld direction whose phases on successive homes alternate 0, 1, 0, 1 in the same units up to a constant, the same rule gives R(t) times that direction. All 216 components agreed to within 0.000022. Each rate uses 2³² simulated copies. A simultaneous 99.9% Hoeffding radius for individual probabilities and coordinate means is 0.00004342, using 24 × 28 × 8 comparisons. A mixed prediction uses at most four such radii.
 
-The least singular value of R(1) exceeds 0.0222 before the three-radius matrix error allowance. In every setting at least one pair of transposed entries differs by more than 0.198, and R(2)/2 differs from R(1) by at least 0.1874 in one component. An invertible change of spatial coordinates A with the corresponding dual change of gradient gives A R Aᵀ. It cannot remove a nonzero antisymmetric part. This excludes reading that single-list response as one scalar inverse inertia in these conjugate variables. The test can respond in three directions even though the motion is restricted to one finite ordered path.
+The least singular value of R(1) exceeds 0.0222 before the three-radius matrix error allowance. In every setting at least one pair of transposed entries differs by more than 0.198, and R(2)/2 differs from R(1) by at least 0.1874 in one component. An invertible change of spatial coordinates A with the corresponding dual change of gradient gives A R Aᵀ. It cannot remove a nonzero antisymmetric part. This excludes reading that single-list response as one scalar coefficient in these conjugate variables. The test can respond in three directions even though the motion is restricted to one finite ordered path.
 
 **Contact check.** Each cut is crossed once per list. Stationarity implies zero net transfer across each cut and hence unchanged individual probabilities at every layer before the impulse. Let u and v be the two incident probabilities, p the sharp transfer rate on that contact and J the diagonal derivative along its step. Before the contact a kick across the cut shifts the relative phase by φ. Subsequent contacts stay within their respective sides. The change in far-side probability is
 
     p(u−v)(1−cos φ) + J sin φ,      J² = 4puv − p²(u+v)².
 
-Indeed the two interfering amplitudes have magnitudes √(pu) and √((1−p)v). At zero kick their output probability is v. Squaring the remaining quadrature gives the identity above. Measured J² differs from this prediction by at most 0.000008. On 2³⁸ simulated copies all 72 held π responses agree with 2p(u−v) within 0.000022. Recording the pre-kick position erases the effect and a common added phase leaves it unchanged. A π response alone cannot recover p when u = v. This accounts for a direct contact contribution without introducing a species mass.
+Indeed the two interfering amplitudes have magnitudes √(pu) and √((1−p)v). At zero kick their output probability is v. Squaring the remaining quadrature gives the identity above. Measured J² differs from this prediction by at most 0.000008. On 2³⁸ simulated copies all 72 held π responses agree with 2p(u−v) within 0.000022. Recording the pre-kick position erases the effect and a common added phase leaves it unchanged. A π response alone cannot recover p when u = v. This accounts for a direct contact contribution.
 
 Run `node tools/verify-v5-gap.mjs` to check the public rates and controls.
 
@@ -202,32 +204,32 @@ Run `node tools/verify-v5-gap.mjs` to check the public rates and controls.
 [Phase counts, currents and intervals](../../docs/LSS/data/reciprocal_seam_v5/world/mass-velocity.json). Use the same 13 Level 202 preparations, two sensor homes and three continuing records per return as the guide-gap measurement. A local branch of the measured discrete equation satisfies
 
     cos ω = cos δ − p(1−cos k),       v = p sin k / sin ω.
-    E = 2 sin(ω/2),       P = 2 sin(k/2),       M = 2 sin(δ/2).
-    E² = M² + p P².
+    W = 2 sin(ω/2),       P = 2 sin(k/2),       D = 2 sin(δ/2).
+    W² = D² + p P².
 
-This algebra alone does not calibrate E and P as the generators of the measured time and distance. The derivative of this E with respect to this P is v cos(ω/2) / cos(k/2). Test whether the same measured speed v could satisfy any exact free relativistic dispersion relation at fixed c and rest energy R. Require v = dE/dP in the chosen units. Then
+This algebra alone does not calibrate W and P on the measured clock and ruler. The derivative of this W with respect to this P is v cos(ω/2) / cos(k/2). Test whether the measured speed v could follow from any exact quadratic form W² = R² + c² P² with fixed c and R. Require v = dW/dP in the chosen units. Then
 
     1/v² = 1/c² + (R²/c⁴) / P².
 
 This gives a test without specifying either constant. For each sign and each preparation compare the middle point with the line through the two outer ones. Do this for both P = k and P = 2 sin(k/2). For the sine case an exact check follows by writing x = P² and y = x/v². The measured discrete relation gives
 
-    y = (M² + p x)(1 − (M² + p x)/4) / (p²(1 − x/4)).
+    y = (D² + p x)(1 − (D² + p x)/4) / (p²(1 − x/4)).
 
-On 0 < x < 4 this is strictly convex whenever 0 < M² + 4p < 4 and p > 0. Polynomial division leaves a linear part and a positive multiple of 1/(1−x/4). An exact straight line fails on every three distinct interior pitches. The measured test below does not assume this discrete relation.
+On 0 < x < 4 this is strictly convex whenever 0 < D² + 4p < 4 and p > 0. Polynomial division leaves a linear part and a positive multiple of 1/(1−x/4). An exact straight line fails on every three distinct interior pitches. The measured test below does not assume this discrete relation.
 
-On reanalysis of the original 0.025, 0.1 and 0.4 pitches, 24 of 26 signed comparisons exclude a common line for either momentum with observed phase errors. Both signs at contrast 3 and initial field 2 remain inconclusive. On fresh copies use the wider 0.125, 0.35 and 0.65 settings. The extra 0.2 reading checks the wave formula. Keep the measured phase intervals from the pitch experiment and the measured current intervals as above. Each scalar rate uses 2⁴⁸ simulated copies. Allow a simultaneous risk of 0.001 over at most 5,000 rates. The intermediate value of 1/v² must be a weighted average of the endpoint values. Bound that average by checking the eight interval corners in 1/P² and the appropriate upper or lower speed bounds. The weights are monotone in each ordered abscissa. An independent calculation instead bounds the secant of x/v² against x.
+On reanalysis of the original 0.025, 0.1 and 0.4 pitches, 24 of 26 signed comparisons exclude a common line for either choice of P with observed phase errors. Both signs at contrast 3 and initial field 2 remain inconclusive. On fresh copies use the wider 0.125, 0.35 and 0.65 settings. The extra 0.2 reading checks the wave formula. Keep the measured phase intervals from the pitch experiment and the measured current intervals as above. Each scalar rate uses 2⁴⁸ simulated copies. Allow a simultaneous risk of 0.001 over at most 5,000 rates. The intermediate value of 1/v² must be a weighted average of the endpoint values. Bound that average by checking the eight interval corners in 1/P² and the appropriate upper or lower speed bounds. The weights are monotone in each ordered abscissa. An independent calculation instead bounds the secant of x/v² against x.
 
-All 26 signed comparisons exclude the line at the initial and final stops for both momenta. This counts the same 13 preparations twice by direction. A synthetic relativistic velocity curve at rest energy 0.113 and c² = 0.5 passes every control. The exclusion concerns these exact laws on finite guides with a particular measured velocity. It leaves the limiting theory and other independently calibrated rulers open.
+All 26 signed comparisons exclude the line at the initial and final stops for both choices of P. This counts the same 13 preparations twice by direction. A synthetic velocity curve of the quadratic form at R = 0.113 and c² = 0.5 passes every control. The exclusion concerns these exact laws on finite guides with a particular measured velocity. It leaves the limiting theory and other independently calibrated rulers open.
 
 **Positive measurement.** Let b = ω−δ be the observed beat. Eliminating p gives
 
     ω = atan2(1−cos b, sin b − v tan(k/2)),       δ = ω−b.
 
-Use positive magnitudes on the short branch. At pitch 0.65 this agrees with the calibrated periodic coefficient within 0.000011 radians per return in all signed trials at both stops. This is an observed discrepancy. Propagating the simultaneous errors gives intervals of width up to 0.01220. At small b cancellation can leave the entire prior interval open. The formula does not measure a common energy offset.
+Use positive magnitudes on the short branch. At pitch 0.65 this agrees with the calibrated periodic coefficient within 0.000011 radians per return in all signed trials at both stops. This is an observed discrepancy. Propagating the simultaneous errors gives intervals of width up to 0.01220. At small b cancellation can leave the entire prior interval open. The formula does not measure a common phase offset.
 
 ## 2a and 2b · Recover spacings from a single receiver
 
-Open [Local returns](../../docs/v5/particles-leptons.html#return-reader) on any v5 family page. Choose a simulated centre or edit the two hit counts. For a preset the link takes you to its opening field record. [Data index](../../docs/v5/holographic-evidence.json) lists centralReturns, returnExamples and relativePhases. Run `node tools/verify-v5-returns.mjs` to check all registered counts, interference examples, forecasts and stationary controls. The browser check also exercises a rejected input and the field link.
+Open [Local returns](../../docs/v5/particles-leptons.html#return-reader) on any family page. Choose a simulated centre or edit the two hit counts. For a preset the link takes you to its opening field record. [Data index](../../docs/v5/holographic-evidence.json) lists centralReturns, returnExamples and relativePhases. Run `node tools/verify-v5-returns.mjs` to check all registered counts, interference examples, forecasts and stationary controls. The browser check also exercises a rejected input and the field link.
 
 **2b · Registration.** Use the Level 202 campaign and SHA-256 above. Of 896,813 sustained, isolated, four-chart single histories, 46,966 centres have three single neighbours of one common charge different from the centre. Verify the terminal sharp labels, three blank links and recorded order. The compressed table gives the centre, three neighbours in that order, the first receipt count for observer 0, all four coordinate lifts, charge, terminal labels, simulated counts and measured numerical rank. The four projections agree on the registration. Independent spatial directions at these centres remain open.
 
@@ -235,7 +237,7 @@ Open [Local returns](../../docs/v5/particles-leptons.html#return-reader) on any 
 
 * **Two stops.** Use the 11 possible response patterns on these preparations. Each gives the absolute charge contrast in thirds and for each leaf the number of other leaves with a different label. The pair 24 and 30 maximizes the minimum Euclidean separation d among all pairs from returns 1 to 32. Its value is 0.03359856. Use 35,377 independent binomial exposures per stop. For an exact template, beating the correct one requires a fluctuation of at least half their separation in the direction of the competitor. The Hoeffding bound over all 46,966 × 10 comparisons is at most 0.001 with N = ceil(2 log(46966 × 10 / 0.001)/(d − 10⁻¹⁰)²). This bounds wrong assignments within the library. The browser also abstains outside the closed discs of radius d/2 or on a tie. All 46,966 new trials landed in the correct disc. Counts alone cannot validate the library on a different launch.
 * **Independent spectrum.** Take the first 32 centre return rates R on new copies. Set R(0) = 1. The matrix R(|i−j|) for 0 ≤ i,j ≤ 32 has rank at most 13 on any fixed four-position unitary with a sharp start and sharp return. Expanding the squared amplitude gives a constant and at most six pairs of complex conjugate terms. For 2³⁶ exposures at each stop, the simultaneous 0.001 error budget over 37 rates per centre gives a matrix norm radius of 0.00041723. At 13,231 centres the 14th singular value stays below 0.000043 and the 13th exceeds 0.1529. At every other centre the 14th exceeds 0.1469. This excludes the four-position description there. For the first group solve V[:-1] X ≈ V[1:] by least squares on the leading 13 eigenvectors V. Positive eigenangles of X determine the cosine basis. Fit its weights and constant, then predict returns 33, 41, 55, 64 and 101. The largest of 66,155 observed errors is 0.00002136 in probability. This is an observed error on held readings, with no nonlinear confidence claim.
-* **Interference check.** Write P for the first four position rates. For leaf j in contact order, pⱼ = Pⱼ/(1 − Σᵢ<ⱼ Pᵢ), summing only earlier leaves. Between two returns apply phases a and b at centre and leaf, in steps of 2π/3. Average the second leaf rate times exp(i(b−a)) over the nine pairs to obtain Cⱼ. Only the two histories through centre and leaf contribute to this Fourier component. In a scalar model Cⱼ = Pⱼ U₀₀ conjugate(Uⱼⱼ). Its visibility |Cⱼ|/(Pⱼ √(P₀ (1−pⱼ))) is one. With different labels each of the mⱼ unequal other leaves has to stay unchanged in the interfering history. The v5 exchange gives visibility cos(g)^mⱼ with g = π/4. The measured intervals distinguish mⱼ = 0,1,2 in every case before reading the labels.
+* **Interference check.** Write P for the first four position rates. For leaf j in contact order, pⱼ = Pⱼ/(1 − Σᵢ<ⱼ Pᵢ), summing only earlier leaves. Between two returns apply phases a and b at centre and leaf, in steps of 2π/3. Average the second leaf rate times exp(i(b−a)) over the nine pairs to obtain Cⱼ. Only the two histories through centre and leaf contribute to this Fourier component. In a scalar model Cⱼ = Pⱼ U₀₀ conjugate(Uⱼⱼ). Its visibility |Cⱼ|/(Pⱼ √(P₀ (1−pⱼ))) is one. With different labels each of the mⱼ unequal other leaves has to stay unchanged in the interfering history. The exchange of the law gives visibility cos(g)^mⱼ with g = π/4. The measured intervals distinguish mⱼ = 0,1,2 in every case before reading the labels.
 * **Predicting motion.** In a rephased tree basis use stay √(1−pⱼ) and transfer i√pⱼ on contacts involving the tag. On a mixed preparation estimate g by averaging arccos(visibility^(1/mⱼ)). Use exp(−ig)(cos g I + i sin g swap) on untagged pairs. Multiply the leaf rows after the list by exp(i(g mⱼ − arg Cⱼ)). The scalar model sets g mⱼ to zero and ignores label exchange. It misses all 539,760 later probabilities on mixed preparations. The exchange extension covers all 751,456 site rates at returns 3, 5, 8 and 13. The extension was specified before inspecting the later rates and implemented after their generation. With 2³⁶ simulated exposures, the simultaneous sampling radius over 47 rates per centre is 0.000012712 at risk 0.001. Propagate intervals through the three arcsine hop angles, the largest phase error and up to eight times the g error. Multiply this operator bound by the return number and add the terminal sampling radius.
 
 **What remains tied.** On the uniform backgrounds the smallest spacings are 0.39272, 0.38437 and 0.37805 radians per return at charge contrasts ⅓, 1 and 4/3. The interference and single-receiver spacings agree within 0.000018. Changing the surroundings at fixed central charge changes the lines. Interchanging centre and uniform neighbour charges reverses the signed field difference, leaving its square and these position readings unchanged. Every frequency here is a difference modulo 2π.
@@ -244,7 +246,7 @@ Open [Local returns](../../docs/v5/particles-leptons.html#return-reader) on any 
 
 [Stationary measurements](../../docs/v5/particles-leptons.html#stationary-phases) use 24 prepared waves with nonzero weight on four sites. A return takes the two or three continuing records listed in relativePhases.keys. The apparatus supplies a pure stationary ray and a single contact on each cut per return. Thus the probability across each cut is unchanged by its contact. Choose phases at each stage to make the ray positive. For measured neighbouring populations u,v the contact fixes (√u,√v). On the orthogonal direction it acts by exp(iβ), with cos β = 1 − p(u+v)²/(2uv) for measured isolated transfer p. The sign of β is opposite to the odd cut response to a ±π/2 pulse on the far side. Multiplication in recorded order reconstructs the list up to rephasing and a common phase.
 
-A second reader pulses one site j at a time. The minus hit rate less the plus rate divided by four times the initial weight equals the imaginary part of the return amplitude in the stationary frame. Summing over sites gives three signed sine modes. Recover them from stops 1–32 and test 33–64. The spacings agree with the contact prediction to 0.00000033 radians per list. Use 2⁴⁸ simulated exposures per setting, risk 0.001 across up to 50,000 scalar rates, interval propagation through the projectors and eigenangles, and initial error plus t times operator error plus sampling error at stop t. All 12,288 returns and 864 driven probabilities fit. Adding 0.25 radians per layer to all energies is invisible. Changing one relative phase by 0.02 per list breaks 854 of 864 driven predictions, at least one for every preparation. This checks sensitivity to relative motion. A freely propagating identity with an independently calibrated mass relation remains open.
+A second reader pulses one site j at a time. The minus hit rate less the plus rate divided by four times the initial weight equals the imaginary part of the return amplitude in the stationary frame. Summing over sites gives three signed sine modes. Recover them from stops 1–32 and test 33–64. The spacings agree with the contact prediction to 0.00000033 radians per list. Use 2⁴⁸ simulated exposures per setting, risk 0.001 across up to 50,000 scalar rates, interval propagation through the projectors and eigenangles, and initial error plus t times operator error plus sampling error at stop t. All 12,288 returns and 864 driven probabilities fit. Adding 0.25 radians per layer to every position is invisible. Changing one relative phase by 0.02 per list breaks 854 of 864 driven predictions, at least one for every preparation. This checks sensitivity to relative motion.
 
 ## 2a and 2b · Transfer a calibration from one contact
 
@@ -252,32 +254,32 @@ A second reader pulses one site j at a time. The minus hit rate less the plus ra
 
 **2a.** On a fresh copy of the first path opening, isolate the blank link between observer 0 (1118) and 1119. The launch has sharp labels 5 and 1 and charge contrast q = 4 in thirds. Read the transfer to 1119 after one continuing comparison (p), or after two with a ±π/2 pulse on 1119 in between (P±). Each setting uses 2⁵⁰ simulated exposures. The frequencies are 0.49904625, 0.59371416 and 0.40628224.
 
-Assume the v5 exchange form g(I−swap) and squared field coefficient χ, in radians per continuing layer. After removing a common phase the contact has diagonal amplitudes a ± ib and transfer ic. With d = χ q²/2, r = √(g²+d²), we have a = cos r, b = d sin(r)/r, c = g sin(r)/r. Thus p = c² and P± = 2p(a ± b)². On the short branch with a > |b| and positive g, use
+Assume the exchange form g(I−swap) and the squared field coefficient χ of the law, in radians per continuing layer. After removing a common phase the contact has diagonal amplitudes a ± ib and transfer ic. With d = χ q²/2, r = √(g²+d²), we have a = cos r, b = d sin(r)/r, c = g sin(r)/r. Thus p = c² and P± = 2p(a ± b)². On the short branch with a > |b| and positive g, use
 
     u = √(P+/(2p)),  v = √(P−/(2p)),  r = acos((u+v)/2)
     g = √p r/sin r,  χ = (u−v) r/(q² sin r).
 
-The estimates are g = 0.785398142 ± 0.000000117 and χ = 0.009259258 ± 0.000000020. Use the same parameters without refitting on 62 distinct sharp words across the 46,966 stars and 24 new sharp launches on the six echo paths. Given initial link reading f and signed background minus centre charge q, each outward crossing changes the relative diagonal energy by χ((f+q)²−f²). Apply that price at the current position on every layer, with exchange on each active link. Retain the exchange phase relative to inactive positions. Opening charges, label equalities, priorities and the form of the law are inputs. No catalogue label or observed rest mass enters.
+The estimates are g = 0.785398142 ± 0.000000117 and χ = 0.009259258 ± 0.000000020. Use the same parameters without refitting on 62 distinct sharp words across the 46,966 stars and 24 new sharp launches on the six echo paths. Given initial link reading f and signed background minus centre charge q, each outward crossing changes the relative diagonal phase by χ((f+q)²−f²). Apply that phase at the current position on every layer, with exchange on each active link. Retain the exchange phase relative to inactive positions. Opening charges, label equalities, priorities and the form of the law are inputs. No catalogue label enters.
 
 **2b.** Each stop uses the same central receiver after 4, 11 or 29 returns. The path version starts at its first home. These clocks count two or three continuing comparisons per return as registered. The isolated follow-ups hold the remaining environment fixed. Transfer of the two rates is tested on these records. Neither proper time nor the distance of free motion is inferred.
 
 Each forecast faces 2⁴⁰ fresh simulated exposures per setting. At risk 0.001 over up to 440,000 scalar rates, use ε(N) = √(log(880000/0.001)/(2N)) + 10⁻¹⁰. Bound u and v by taking opposite numerator and denominator extremes. Propagate through the displayed formulas using monotonic r/sin r. Bound each layer's operator error by twice the g error per contact plus the χ error times the largest absolute change in the sum of squared fields from the launch. Sum over the layers elapsed and add the terminal ε. All 140,970 readings fit. The maximum absolute residual is 0.000002363. Adding 0.25 to every position shifts none of the probabilities. Adding 0.001 only at the first home breaks 132,421 bounds, covering all 46,990 preparations.
 
-**Earlier spectrometers.** This comparison uses existing measurements. At the 13,231 uniform stars the largest disagreement was 0.00001010 radians per return. Six balanced paths admit two stationary references with the same populations. The measured direction of the response to the first cut pulse separates the two in all six. On all 24 paths the independent sine estimates agree with the predicted signed angles within 0.000000131 radians per return. These are observed discrepancies. A spatially uniform energy per conserved load would cancel in the entire test.
+**Two spectrometers.** This comparison uses the measurements above. At the 13,231 uniform stars the largest disagreement was 0.00001010 radians per return. Six balanced paths admit two stationary references with the same populations. The measured direction of the response to the first cut pulse separates the two in all six. On all 24 paths the independent sine estimates agree with the predicted signed angles within 0.000000131 radians per return. These are observed discrepancies. A spatially uniform phase per conserved load would cancel in the entire test.
 
 ## 2a and 2b · Paired spectra in the field archive
 
-Open [Paired lines](../../docs/v5/particles-leptons.html#paired-lines) on any v5 family page. Filter by either home or by charge contrast, select a pair and follow its first home to the registered field. [Data](../../docs/LSS/data/reciprocal_seam_v5/world/mass-pairs.json) · [Source](../../docs/LSS/data/reciprocal_seam_v5/world/mass-source.json) · [Neutral controls](../../docs/LSS/data/reciprocal_seam_v5/world/mass-fork.json). Run `node tools/verify-v5-pairs.mjs` for the independent frequency, response and entropy calculations. The browser test checks filtering, a missing home and the field link.
+Open [Paired lines](../../docs/v5/particles-leptons.html#paired-lines) on any family page. Filter by either home or by charge contrast, select a pair and follow its first home to the registered field. [Data](../../docs/LSS/data/reciprocal_seam_v5/world/mass-pairs.json) · [Source](../../docs/LSS/data/reciprocal_seam_v5/world/mass-source.json) · [Neutral controls](../../docs/LSS/data/reciprocal_seam_v5/world/mass-fork.json). Run `node tools/verify-v5-pairs.mjs` for the independent frequency, response and entropy calculations. The browser test checks filtering, a missing home and the field link.
 
-**2b · Archive.** Use Level 202 shot zero of 20261216-v5-r13952-02, SHA-256 `e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a`. From 896,813 sustained four-chart centres take every enrolled contact with a shared final single of a different charge. The common electric reading is zero. Require every other enrolled neighbour of either end to have a shared terminal double. Of 1,302,367 directed starts, 1,302,001 have another available exit and one lacks a witness. The remaining 365 yield 352 distinct pairs. In 13 pairs either home qualifies as a starting centre. Both ends are distinct in all four projections. The registration includes seven first-receipt counts per home. A separate pass verified both charges, the link and the blocking neighbours directly against the production files. The v5 release prescription allows vacancies and singles with the exterior fixed. In that prescription these two sites make a whole local component. The condition does not establish indefinite settlement under further primary passes.
+**2b · Archive.** Use Level 202 shot zero of 20261216-v5-r13952-02, SHA-256 `e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a`. From 896,813 sustained four-chart centres take every enrolled contact with a shared final single of a different charge. The common electric reading is zero. Require every other enrolled neighbour of either end to have a shared terminal double. Of 1,302,367 directed starts, 1,302,001 have another available exit and one lacks a witness. The remaining 365 yield 352 distinct pairs. In 13 pairs either home qualifies as a starting centre. Both ends are distinct in all four projections. The registration includes seven first-receipt counts per home. A separate pass verified both charges, the link and the blocking neighbours directly against the production files. The release prescription allows vacancies and singles with the exterior fixed. In that prescription these two sites make a whole local component. The condition does not establish indefinite settlement under further primary passes.
 
-**2a · Later comparisons.** From the sharp terminal charge arrangement, let pₙ be the probability of the reversed arrangement after n additional contacts between the two homes. Only these contacts count as visits. Each stop uses a fresh simulated copy with no intermediate position measurement. On a two-level release let g be the exchange coefficient, 2d the increase in electric energy upon reversal, and r² = g²+d². A common offset cancels. On the short branch with 0 < r < π/2 and positive g,
+**2a · Later comparisons.** From the sharp terminal charge arrangement, let pₙ be the probability of the reversed arrangement after n additional contacts between the two homes. Only these contacts count as visits. Each stop uses a fresh simulated copy with no intermediate position measurement. On a two-level release let g be the exchange coefficient, 2d the increase of the electric phase upon reversal, and r² = g²+d². A common offset cancels. On the short branch with 0 < r < π/2 and positive g,
 
     pₙ = (g sin(nr)/r)²
     ω = 2r = 2 acos √(p₂/(4p₁))
-    E above lower mode = r − d,   d = r √(1−p₁/sin²r).
+    E = r − d,   d = r √(1−p₁/sin²r).
 
-The last sign comes from the initially blank link and the positive squared-field term. The first home uses only p₁ and p₂. The second home estimates its own p₁ and the two pulse readings from the one-contact experiment. That inversion determines the sign without an input electric price. Both estimates of ω and E are in radians per paired visit. The gap is the energy to promote the lower stationary mode to the upper. E is the mean excess energy of the sharp launch. Neither is an isolated constituent mass.
+The last sign comes from the initially blank link and the positive squared-field term. The first home uses only p₁ and p₂. The second home estimates its own p₁ and the two pulse readings from the one-contact experiment. That inversion determines the sign without an input electric phase. Both estimates of ω and E are in radians per paired visit. The gap ω is the phase between the two stationary modes. E is the mean phase of the sharp launch above the lower mode. Both belong to the pair.
 
 Each home uses 2⁴⁸ simulated exposures per setting. For m scalar rates use ε = √(log(2m/0.001)/(2N)) + 10⁻¹⁰. Use m = 10,000 for this comparison. Take the interval extremes of the positive ratios and inverse cosines, then of p₁/sin²r and the square root. For the second method use the phase-pulse intervals above. The transfer error at n is bounded by the error in g²/r² plus n times the r error plus terminal ε. At visits 103 and 257 all 1,408 forecasts pass. Recording the position after the first visit breaks all 704 predictions at 257. At six other stops, with 2⁴⁰ trials per rate, predictions based on the three source pairs below pass 4,224 checks. Assigning either alternative charge contrast misses all six stops in every case. Estimates from separate preparations have separate error budgets.
 
@@ -289,7 +291,7 @@ The [entropy comparison](../../docs/v5/particles-leptons.html#entropy-source) us
 
 **The 53-contact completion.** Use the [entrance conditions, changed histories and probability changes](../../docs/LSS/data/reciprocal_seam_v5/world/mass-source.json) of the 15-home study. Under G, including the +3 transfer at 790–1113, require the observed entrances at 787, 1104, 338, 1161 and 788. G has probability 35/4096. Additionally conditioning on the incoming double at 799 as in shot zero gives 35/16384. The sharp archive is a single history, field 340. The changes in weights are comparisons on simulated copies. In field 346 move t/12 from the two-single encounter at 7 to that at 11, for |t| ≤ 1/512. This is the shield comparison. The fixed comparison moves t/12 from 9 to 7 and another t/12 from 9 to 11. At 799 either condition on the incoming double, use the unaltered 3/4 single and 1/4 double mix, or apply the change within each entrance only to the unchanged outcomes. The reference probabilities of unequal stay, unequal move and two singles at 790–796 are 3/8, 3/8 and 1/4. The derivative of the joint input-load and transfer entropy is ln(3/2)/12.
 
-Keep the later 796–799 encounter. On a matched double entrance the chance of a releasable 4,5 at 790–796 increases by t/24. Its other enrolled neighbours 1113, 785 and 799 are doubles in the changed field-346 branch. Conditional on that pair, the measured gap is 1.573005 and the sharp excess E₄₅ is 0.744836. At 785–787 the corresponding E₅₁ is 0.714809. For each preparation include refusals in the denominator, scoring zero released energy on that detector when the pair is unavailable. This convention does not set the energy of an unavailable stock to zero.
+Keep the later 796–799 encounter. On a matched double entrance the chance of a releasable 4,5 at 790–796 increases by t/24. Its other enrolled neighbours 1113, 785 and 799 are doubles in the changed field-346 branch. Conditional on that pair, the measured gap is 1.573005 and the mean phase E₄₅ of the sharp launch is 0.744836. At 785–787 the corresponding E₅₁ is 0.714809. For each preparation include refusals in the denominator, scoring zero phase on that detector when the pair is unavailable. This convention leaves the phase of an unavailable stock undefined.
 
 | Preparation for 796–799 | Response at 790–796 per unit t | Radians per paired visit per unit t |
 |---|---|---:|
@@ -305,7 +307,7 @@ For the 125 archived C or D starts, two histories reach the same outer home on i
 
 ## 2a and 2b · One negative charge and an independent field calibration
 
-[Catalogue](../../docs/v5/catalogue.html?fields=single#field-pairs) · [Charged leptons](../../docs/v5/standard-model.html?family=leptons&charge=-3) · [Data](../../docs/LSS/data/reciprocal_seam_v5/world/field-register.json). Run `node tools/verify-v5-field-register.mjs`. All numbers below concern v5 Level 202 shot zero of `20261216-v5-r13952-02`, manifest SHA-256 `e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a`. The clocks are first receipts on the seven home journals for registration and additional local contact counts for the fresh simulated releases. The two uses of counts are separate.
+[Catalogue](../../docs/v5/catalogue.html?fields=single#field-pairs) · [Charged leptons](../../docs/v5/standard-model.html?family=leptons&charge=-3) · [Data](../../docs/LSS/data/reciprocal_seam_v5/world/field-register.json). Run `node tools/verify-v5-field-register.mjs`. All numbers below concern Level 202 shot zero of `20261216-v5-r13952-02`, manifest SHA-256 `e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a`. The clocks are first receipts on the seven home journals for registration and additional local contact counts for the fresh simulated releases. The two uses of counts are separate.
 
 **2b · Registration.** For each first report take its receiver-relative triple in each of the four charts. Count all origins occupying the same triple among the 152,773,440 shared reports. Count again including the first receipt count. Translation by the receiver anchor preserves spatial coincidences. The counted triple together with the first count recovers the corresponding lift, so the latter coincidence check agrees at all seven receivers too. Repeated projections reuse the same records. No physical metric is assumed. The catalogue joins 63 of its 120 gateway examples at both ends and two more at one end. Each link opens the exact receipt in the hologram. Later field reports are local comparisons of the participants, joined by origin and service. The seven journals alone carry initial loads.
 
@@ -315,7 +317,7 @@ For [example 4791452355](../../docs/v5/catalogue.html?id=4791452355), observer 0
 
 **Where the field comes from.** Each primary electric change is the change of local charge in integer thirds, recorded from the run's zero link reference. The other end gets its negative. The release starts with those link readings. All five active links have f = 0. The field on other links need not vanish. The boundary term is held fixed on each release. Preparing another f at fixed stocks requires a corresponding boundary change. It is a control, never a fit of the archive. These are link units without an SI electric field calibration.
 
-**Two calibrations.** Use the three rates in the one-contact comparison above, with u and v from the two opposite phase pulses. Use r = acos((u+v)/2) and signed d = (u−v)r/(2 sin r). On the short branch with positive mixing and cos r larger than the absolute detuning amplitude, d is half the difference of the two diagonal costs. For the negative launch the oriented change is +3. In the first method use χ from the separate 1118–1119 pulse experiment. In the second, prepare the opposite launch with the *same* directed link reading f before transfer. Simply reversing observer names or returning after the first hop would change the comparison. With the v5 squared electric term,
+**Two calibrations.** Use the three rates in the one-contact comparison above, with u and v from the two opposite phase pulses. Use r = acos((u+v)/2) and signed d = (u−v)r/(2 sin r). On the short branch with positive mixing and cos r larger than the absolute detuning amplitude, d is half the difference of the two diagonal phases. For the negative launch the oriented change is +3. In the first method use χ from the separate 1118–1119 pulse experiment. In the second, prepare the opposite launch with the *same* directed link reading f before transfer. Simply reversing observer names or returning after the first hop would change the comparison. With the squared electric term of the law,
 
     2d₊ = χ(9 + 6f)                 2d₋ = χ(9 − 6f)
     f = (2d₊/χ − 9)/6             χ = (d₊ + d₋)/9
@@ -323,11 +325,11 @@ For [example 4791452355](../../docs/v5/catalogue.html?id=4791452355), observer 0
 
 Read 25 shuffled pairs of count triples, across five registrations and integer settings −2 through 2. Each inversion recovers all settings. Maximum absolute errors are 0.00000159 and 0.00000127 respectively. Simultaneous allowances are at most 0.00001759 and 0.00001318. The first method also predicts all 25 reversed first-contact transfer readings. The second assumes the same coupling on both launches. Without a calibrated χ or another comparison, one detuning alone gives only the product. A physical unit conversion is a separate question.
 
-**The stationary comparison.** In the two-position model write the generator relative to the initial electric energy as g(I−swap) + diag(0,2d). In this convention the lower stationary interaction energy is g + d − r with r² = g² + d². Estimate the three quantities from the first contact and the two pulses. On separate copies prepare the lower real stationary wave. The occupancy of the second position p remains stationary at visits 0, 1, 61 and 257 within sampling bounds. Pulse that position by ±π/2 immediately before the contact and measure its final occupancy P±. With the separate g and χ calibration, the swap expectation is (P₊−P₋)r/(g sin(2r)). Then add g(1−⟨swap⟩) and 2dp. Both methods give about 0.040562 radians per visit at f = 0 and 0.013766 at f = −1 after subtracting that control's own initial electric energy. A zero initial link can store energy when charge moves.
+**The stationary comparison.** In the two-position model write the generator relative to the initial electric phase as g(I−swap) + diag(0,2d). In this convention the lower stationary phase is g + d − r with r² = g² + d². Estimate the three quantities from the first contact and the two pulses. On separate copies prepare the lower real stationary wave. The occupancy of the second position p remains stationary at visits 0, 1, 61 and 257 within sampling bounds. Pulse that position by ±π/2 immediately before the contact and measure its final occupancy P±. With the separate g and χ calibration, the swap expectation is (P₊−P₋)r/(g sin(2r)). Then add g(1−⟨swap⟩) and 2dp. Both methods give about 0.040562 radians per visit at f = 0 and 0.013766 at f = −1 after subtracting that control's own initial electric phase. A zero initial link acquires a phase when charge moves.
 
-These results are relative to a specified exchange and electric zero. Adding a constant per negative charge shifts the entire one-charge Hamiltonian by a multiple of the identity. Every probability, including those with local pulses, stays fixed. A common shift of 0.25 and a change of 0.001 confined to the second position check both predictions. Replacing the vacancy by a neutral single preserves the electric response under this generator but changes the intensity reading. Resolving a rest energy would require an independent reference sensitive to that common contribution, or a measured dispersion with calibrated momentum and speed for the same free identity. Neither experiment identifies a lepton species.
+These results are relative to a specified exchange and electric zero. Adding a constant per negative charge shifts the entire one-charge generator by a multiple of the identity. Every probability, including those with local pulses, stays fixed. A common shift of 0.25 and a change of 0.001 confined to the second position check both predictions. Replacing the vacancy by a neutral single preserves the electric response under this generator but changes the intensity reading. Reading that common phase takes an independent reference that responds to it. The charge leaves the electron, the muon and the tau tied.
 
-**Paired field comparison.** Of 352 two-charge preparations, 156 resolve both positions in every projection. Of these, 13 have three ordered unit intensity inputs and a final unit reading with unchanged charge on both ends. Six include a negative charge. For one spatial bin let F(n) be the mean electric change after n paired visits. On a single frequency branch F(n) = A(1−cos(nω)). Its successive differences D(n) obey D(10)+D(8)=2 cos(ω) D(9). This determines the short-branch gap from stops 8–11 without a pulse or a charge scale. The opposite bin reads −F(n). All 468 forecasts at 31, 67 and 127 agree. The largest discrepancy with the earlier pulse or return gap is 0.000000236 radians per paired visit. The sum of the two electric changes vanishes. All 418 compatible assignments of the single labels across these 156 cases give the same electric comparison within each case. No information from which of the three +⅓ labels was used enters the inference.
+**Paired field comparison.** Of 352 two-charge preparations, 156 resolve both positions in every projection. Of these, 13 have three ordered unit intensity inputs and a final unit reading with unchanged charge on both ends. Six include a negative charge. For one spatial bin let F(n) be the mean electric change after n paired visits. On a single frequency branch F(n) = A(1−cos(nω)). Its successive differences D(n) obey D(10)+D(8)=2 cos(ω) D(9). This determines the short-branch gap from stops 8–11 without a pulse or a charge scale. The opposite bin reads −F(n). All 468 forecasts at 31, 67 and 127 agree. The largest discrepancy with the pulse or return gap is 0.000000236 radians per paired visit. The sum of the two electric changes vanishes. All 418 compatible assignments of the single labels across these 156 cases give the same electric comparison within each case. No information from which of the three +⅓ labels was used enters the inference.
 
 **Uncertainty.** Use 2⁴⁸ simulated trials per rate. In each series take ε = sqrt(log(2m/0.001)/(2N)) + 10⁻¹⁰ with m = 10,000. For the pulse reader bound u and v by placing their numerators and denominators at opposite extremes, propagate through decreasing acos and increasing r/sin r, and use all endpoints for signed products and ratios. For the stationary reader let q = g sin(2r)/r. An entry of a contact rotation changes by at most δg + δd after removing the common phase. The error in the product q is bounded by 4(δg + δd). For the field recurrence each F has radius 4ε. Bound the cosine error by 8ε(1+|cos ω|)/(|D(9)|−8ε) and propagate through acos. Use |A| ≤ 4 and |Δcos(nω)| ≤ n δω. Allowances cover counting on the tested model. They do not cover the physical reference, stationarity premise or choice of law.
 
@@ -339,7 +341,7 @@ These results are relative to a specified exchange and electric zero. Adding a c
 
 ### 2b · Positions and clocks
 
-Reciprocal Seam v5, Level 202, 20261216-v5-r13952-02 shot 0, manifest SHA-256
+Level 202, job 20261216-v5-r13952-02, shot 0, manifest SHA-256
 `e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a`.
 The registration covers twelve closed paths. The seven receivers C (observer 0),
 A₀, A₁, A₂, B, B⁻ and B⁺ can distinguish the positions in each of the four
@@ -351,7 +353,7 @@ The initial signed internal fields are zero. The two exits end on doubles.
 The continued experiment is simulated. On each fresh copy hold the exterior
 fixed and activate each contact once in its recorded order. One such list
 gives the centre two visits, first to one leaf then to the other. Each leaf
-has one visit. Set this duration to one, one path edge to one and ℏ to one.
+has one visit. Count one list as one return and one path edge as one step.
 Contact order and the opening counts supply no physical clock rate.
 
 ### 2a · Four readings on Case 10
@@ -369,20 +371,18 @@ Contact order and the opening counts supply no physical clock rate.
    a turn give the derivative at zero of the observed mean position, since
    the largest position difference is two. The first four stops determine
    a two-frequency sine sum. The remaining twenty confirm it. Both spacings
-   agree with spectroscopy. The derivative at time zero of this interpolation
-   gives inverse inertia 1.362686. Its reciprocal is 0.733845 with sampling
-   interval [0.73319,0.73450] from spectroscopy. Adding one turn to the lower
-   frequency changes the inferred inertia to 0.119808 at identical list
-   readings. The response per list changes sign by list four.
+   agree with spectroscopy. The response per list changes sign by list four.
+   Its derivative at list zero depends on the number of whole turns assigned
+   to each spacing, which the list readings leave open.
 3. **Unequal encounters.** In two lists compare a stay at the centre with
    excursions via either leaf. All return to the same charge and links.
    Reversing both incoming fields by f ↦ −3−f on new matched preparations
    cancels the signed electric detuning in the average of paired phases.
-   With the exchange angle g from first-leaf counts, the residual cost η
-   per active encounter is −0.00000017 ± 0.00000860. Injected costs +0.0125
+   With the exchange angle g from first-leaf counts, the residual phase η
+   per active encounter is −0.00000017 ± 0.00000860. Injected phases +0.0125
    and −0.027 are recovered. A charge present even while waiting acquires
    a common phase invisible to the comparison.
-4. **Mean energy and entropy.** At each stationary mode measure the centre
+4. **Mean phase and entropy.** At each stationary mode measure the centre
    probability x. On separate copies mark the second leaf at release,
    retaining both outcomes, then measure the first leaf probability y on
    list two. The contact calibration on these stationary mixtures gives
@@ -393,58 +393,47 @@ Contact order and the opening counts supply no physical clock rate.
    use probabilities. Applying the local entropy derivative to a large
    change would be incorrect.
 
-**What fixes the zero?** Set the cost of symmetric exchange and the cost
-at zero field to zero. Assume no other cost for carrying the negative
-through the list. Let d be half the price of an excited link. Each contact
+**What fixes the zero?** Set the phase of symmetric exchange and the phase
+at zero field to zero. Assume no other phase for carrying the negative
+through the list. Let d be half the phase of an excited link. Each contact
 has exchange trace 2g, active trace 2η and two leaf alternatives at electric
-cost 2d each. The two traces sum to T = 4(g+η) + 8d = 3.474926.
+phase 2d each. The two traces sum to T = 4(g+η) + 8d = 3.474926.
 The determinant of the ordered product fixes the sum of stationary phases
 modulo a turn. Choose zero extra turns. Completeness gives the same sum for
-the three mean energies. For either set of gaps the lowest value is
+the three mean phases. For either set of gaps the lowest value is
 (T − gap₁ − gap₂)/3.
 
 | Reading per list | Conditional estimate | Sampling allowance |
 |---|---:|---:|
 | Stationary phase, radians | 0.108471 | ±0.000053 |
-| Mean energy, ℏ per list | 0.108553 | ±0.000022 |
-| Mean minus phase in these units | 0.0000823 | ±0.0000424 |
+| Mean phase, radians | 0.108553 | ±0.000022 |
+| Mean minus stationary phase | 0.0000823 | ±0.0000424 |
 
-The source candidate and return phase differ because the contact generators
+The mean and the return phase differ because the contact generators
 switch. Their difference cancels T. These are complementary readings of one
-preparation, so averaging them would lose information. At a flat time-symmetric
-slice, assigning all varying stress to contact midpoints in the proposed
-linearized constraint predicts a fixed-volume area variation ratio of 14/9
-at radii 3 and 2. The detector has measured neither these areas nor the
-stress distribution. This calculation supplies no independent energy zero.
+preparation, so averaging them would lose information.
 
 ### What transfers
 
 The forecast bank covers seven launches at 5, 12, 37 and 101 lists on each
 of twelve paths. All 1,064 scalar probabilities pass. Copying the location
-after each layer fails 1,018 checks. A 0.0125 cost at the original position
+after each layer fails 1,018 checks. A phase of 0.0125 at the original position
 fails 998. Adding 0.25 to all positions per layer fails none. It shifts
 both Case 10 estimates by 0.50. Changing the two opening fields to −1
 with the corresponding boundary adjustment gives 0.073785 ± 0.000052 for
 the stationary phase and 0.036748 ± 0.000053 after subtracting the initial
-electric cost throughout both contacts. Only (0,0) was the archived setting.
-
-One positive third among neutral singles gives effective inertia 0.732291
-on three positions and 0.499714 on five. Unit-speed relativistic dispersion
-fails on every path for both p = πj/n and p = 2 sin(πj/(2n)). On the
-five-position path even fitting speed and rest energy on the first two gaps
-misses the fourth. These are limited tests of two supplied momentum rules.
-Neither a lepton identity nor an intrinsic rest energy follows.
+electric phase throughout both contacts. Only (0,0) was the archived setting.
 
 Use `node tools/verify-v5-motion.mjs` from the repository root. The JSON
 orders the cases from 0 to 11. The simulated rate banks use multinomial or
 binomial draws. The main bank uses 2^46 trials per setting and a simultaneous
 Hoeffding allowance over up to 200,000 rates at risk 0.001. The separate
 interference bank uses 2^44 and up to 8,192 rates at the same risk. The
-joint bounds add the two risks. Exact probability recoil and earlier,
-lower-count entropy runs serve as cross-checks. These sampling bounds
+joint bounds add the two risks. Exact probability recoil and lower-count
+entropy runs serve as cross-checks. These sampling bounds
 exclude errors in the supplied preparation, response calibration, clock,
-winding and reference. An arbitrary additional cost for the negative charge
-remains compatible with the records.
+winding and reference. An additional phase common to every position of the
+negative charge remains compatible with the records.
 
 ### 2b · Planck-time hypothesis
 
@@ -452,20 +441,17 @@ remains compatible with the records.
 
 Keep the stored counts of observer 0 and the other receivers unchanged.
 As a separate hypothesis take one continuing central contact to span
-one [Planck time](https://physics.nist.gov/cuu/Constants/Table/allascii.txt)
-tₚ = 5.391247 × 10⁻⁴⁴ s, with standard uncertainty 0.000060 × 10⁻⁴⁴ s
-on the external constant. A list of n contacts at the centre then lasts
+one Planck time tₚ = 5.391247 × 10⁻⁴⁴ s, with standard uncertainty
+0.000060 × 10⁻⁴⁴ s on the external constant. A list of n contacts at the centre then lasts
 n tₚ. This convention supplies no universal tick or physical clock proof.
 
 **2a.** Keep the measured phase θ per return. Report θ/n in radians per
-central tick. Conditional on this hypothesis E = ℏθ/(n tₚ). Case 10 gives
-0.0542353 radians per tick and 6.622 × 10²⁶ eV for the stationary response.
-This conversion does not establish a particle identity or fix the unknown
-energy zero. A comparison of ratios on one instrument cancels the scale.
-Run `node tools/v5-planck-clock.mjs` to verify the input digest, readings and
-conversion. Use `--write` after a reviewed change to the measurements.
+central tick. Case 10 gives 0.0542353 radians per tick for the stationary
+response. A comparison of ratios on one instrument cancels the clock.
+Run `node tools/v5-planck-clock.mjs` to verify the input digest and the
+readings. Use `--write` after a reviewed change to the measurements.
 
-## Stationary energies at sustained Level 202 openings
+## Stationary phases at sustained Level 202 openings
 
 [Group readings and controls](../../docs/LSS/data/reciprocal_seam_v5/world/stationary-openings.json) · [Individual estimates](../../docs/LSS/data/reciprocal_seam_v5/world/stationary-openings.csv.gz) · [Replay](../../tools/verify-v5-openings.mjs)
 
@@ -479,12 +465,12 @@ the timing and motion. Use the observed exchange angle at 1118–1119 and
 count each ordered contact at the centre as one local tick. Each four-position release takes three such layers at the centre.
 The physical duration is hypothetical.
 
-**2a · Energy inversion.** Use the first 32 centre return probabilities
+**2a · Phase inversion.** Use the first 32 centre return probabilities
 on the [single-receiver test](#2a-and-2b--recover-spacings-from-a-single-receiver).
 Keep the 13,231 cases giving six positive spacings compatible with a
 four-position unitary. They passed 66,155 reserved comparisons. An
-additional 33,735 cases exceed the rank bound. Do not assign them an
-energy through this inversion.
+additional 33,735 cases exceed the rank bound. The inversion assigns them
+no phase.
 
 Let q be the absolute difference in thirds. The calibrated generator at
 each contact gives trace 2g from exchange and 3χq² from the three
@@ -493,9 +479,8 @@ winding choices as Case 10, the sum of the four phases is 6g + 9χq².
 For each of q = 1, 3, 4 the contact calibration orders the six ascending
 spacings with the second, third and sixth measured from the low mode.
 An unlabelled return spectrum alone has a reflection ambiguity. Subtract
-those three spacings and divide by four. Divide by three centre contacts,
-then multiply by ℏ/tₚ only for the hypothetical conversion to eV. The CSV reports
-this estimate per opening. The four-site transfer prediction separately
+those three spacings and divide by four. Divide by three centre contacts.
+The CSV reports this estimate per opening in radians per centre contact. The four-site transfer prediction separately
 uses the low eigenphase of the three ordered contacts, without any
 measured spacing. The largest spacing discrepancy is below 0.000022 rad.
 The calibration bound propagates an operator change of at most
@@ -513,8 +498,8 @@ On reversing the charges the median estimates agree within 1.1 × 10⁻⁸ radia
 each pair. Equal neighbouring labels in the four-position description
 make this symmetry explicit. Only the squared difference enters the
 electric term. The measured frequencies confirm the dependence. Varying
-the neighbours of a fixed charge changes the energy. Treating the three
-values as three intrinsic species would fail both comparisons.
+the neighbours of a fixed charge changes the phase. The three values follow
+the charge contrast of the group.
 
 **Closure control.** Among all 46,966 centres, 3,199 have independent
 four-reading matches at all four positions. Of these, 727 pass the
@@ -523,8 +508,8 @@ double in each case. A negative external load in the JSON denotes a
 missing witness. Keep the isolation assumption on every such release.
 The 13 separate closed, resolved pairs with four matching readings at
 each end have a different schedule. Using one layer per visit, their
-lower energy is the measured exchange angle minus the sharp launch
-excess. The same three contrasts give 0.004616, 0.040562 and 0.070589 rad/tick.
+lower phase is the measured exchange angle minus the mean phase of the
+sharp launch. The same three contrasts give 0.004616, 0.040562 and 0.070589 rad/tick.
 The five sustained negative openings with a vacancy also give 0.040562 rad/tick.
 Of the twelve closed paths, six distinct charges match the four-reading
 register, and only Case 0 passes at every position. Its +⅓ against two
@@ -534,13 +519,13 @@ the particle catalogue.
 
 Run `node tools/verify-v5-openings.mjs` for the archive joins, three
 orientation reversals, phase arithmetic and smaller controls. Use
-`node tools/verify-v5-returns.mjs` for the earlier detector checks.
+`node tools/verify-v5-returns.mjs` for the detector checks on the returns.
 
-## Matched field reversals and the charged lepton ratio
+## Matched field reversals
 
 [Readings](../../docs/LSS/data/reciprocal_seam_v5/world/field-reversal.json) · [Numerical checks](../../tools/verify-v5-reversal.mjs)
 
-**2b · Registration.** On the same v5 Level 202 shot and manifest as
+**2b · Registration.** On the same Level 202 shot and manifest as
 the stationary openings, use one previously registered example per
 ordered charge pair. The seven first counts for each of the four positions
 are in `meta.times`. On fresh isolated copies keep each set of positions,
@@ -553,26 +538,24 @@ all the same records remains possible.
 calibration gives 1 ∶ 8.83791 ∶ 15.44490, the medians of the 727 groups
 with four sustained positions give 1 ∶ 8.83794 ∶ 15.44495, and the 13
 closed pairs give 1 ∶ 8.78737 ∶ 15.29230. In each comparison the common
-duration cancels. For energies a < b < c, (c−a)/(b−a) also cancels
-a common additive offset. Its value 1.84295 on the four-position release
-disagrees with 16.89391 for the [NIST charged lepton masses](https://physics.nist.gov/cuu/Constants/Table/allascii.txt).
-The ratio ranges use extrema of input intervals. For the NIST comparison
-the interval endpoints are one quoted standard uncertainty on each ratio.
+duration cancels. For phases a < b < c, (c−a)/(b−a) also cancels
+a common additive offset. Its value is 1.84295 on the four-position release.
+The ratio ranges use extrema of input intervals.
 
 **Matched field test.** Let d be neighbour minus centre charge in thirds,
 f the common signed starting field, and D = d² + 2fd. The electric
 increment of one displaced link in a layer is χD. Replacing f by −d−f
-negates it. To distinguish a centre energy κ relative to a leaf, measure
+negates it. To distinguish a centre phase κ relative to a leaf, measure
 first-leaf arrival p from the centre and a,b from the equal and opposite
 coherent combinations of centre and first leaf. No other contact in that
 list changes the first leaf occupancy. On the small exchange branch let
 z = (b−a)/(2p) and g = asin(√(p(1+z²)))/√(1+z²). Then 2gz = χD−κ.
 Negating the mean of this reading and its mirror recovers κ. This
-distinguishes a cost at the centre from one following the charge everywhere.
+distinguishes a phase at the centre from one following the charge everywhere.
 
 Independently reconstruct the four-mode phase gaps from one- and two-list
-readings as above. Remove the initial field cost on each setting. With
-zero common price and the original phase branch, the sum of the phases
+readings as above. Remove the initial field phase on each setting. With
+zero common phase and the original phase branch, the sum of the phases
 is 6g + 9χD. At D = 3 the two smaller bands give the same lowest phase,
 0.062090 ± 0.000090 radians per return in either charge orientation.
 At D = 0 the highest band gives zero within the same allowance. These
@@ -589,21 +572,14 @@ with `node tools/verify-v5-reversal.mjs`.
 Use the six openings and clocks above. For each common field triple in
 {−4,…,4}³ allow either sign for each charge difference separately. These
 limits span the preceding controlled fields. Other external preparations
-remain possible. Order the lowest phases a ≤ b ≤ c from the three
-responses. Give a fit the freedom to change both scale and common origin.
-For the reference spacing ratio R test (c−a) − R(b−a) = 0. Sorting
-changes no component by more than the maximum input error e. Thus with
-the quoted reference radius δR the allowance is 2(R+δR)e + δR(b−a).
-No combination passes. Even the best case has absolute residual 0.00027043
-against allowance 0.00009247. This is a finite calibration test. The
-choice closest to the target uses the target itself and has no predictive
-standing.
+remain possible. The [detector readings](../../docs/LSS/data/reciprocal_seam_v5/world/field-environment.json)
+give the lowest phase on each setting.
 
 **2a · Reproduction.** For centre 0 and three leaves i set
 Dᵢ = d² + 2d fᵢ, for signed contrast d in thirds. Each of the three
 successive generators is the common diagonal χ(0,D₁,D₂,D₃) plus
 g times the outer product of the centre minus active leaf unit vectors.
-The diagonal removes the common opening electric cost. Multiply the three
+The diagonal removes the common opening electric phase. Multiply the three
 exp(−iH) matrices in time order and use the lowest phase on the branch
 continued from symmetric exchange. With zero electric term the phases
 span 0 to 2.921 radians. Turning on the electric term moves any phase
@@ -629,5 +605,4 @@ L = √((a−b)²+X²+Y²). The entropy of the regional detector uses
 probabilities 1−N and (N±L)/2. The change is −0.11337 nats within
 0.00003. Adding a common generator offset changes neither that entropy
 nor the held probability, as the evolution acquires only a common phase.
-This test does not supply a calibrated area response or identify the
-detector entropy with the entire gravitational source.
+The test supplies no calibrated area response.

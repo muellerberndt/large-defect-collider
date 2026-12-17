@@ -1,4 +1,5 @@
 import {overview,family} from './v5-sm-layout.js';
+import {storyHead,modes} from './v5-story.js';
 // Static frames shared by tools/site-pages.mjs and the browser's first paint.
 import {resolveLaw,lawSourceURL} from './laws.js';
 const law=resolveLaw('v5'), repo=lawSourceURL(law);
@@ -21,9 +22,12 @@ const downloads=`<div class="v5-strip"><button id="v5-export" type="button" disa
 const archiveLink=`<p class="v5-note">${link(archive,'Full Level 202 archive')} · <a href="evidence.html">Campaign and checks</a></p>`;
 const tools=`<nav class="v5-strip v5-tools" aria-label="Instruments"><a href="instruments.html">Contact</a><a href="propagation.html">Prepared release</a><a href="spheres.html">Complete spheres</a><a href="native-inspection.html">Native owner</a><a href="observer-records.html">Observer 0</a><a href="slices.html">Two journals</a></nav>`;
 const filters=`<option value="all">All visits</option><option value="tie">Fair ties</option><option value="exchange">Tie exchanges</option><option value="strict">Strict at visit</option><option value="current">Nonzero flux</option><option value="residual">Strict at end</option>`;
-const player=`<nav class="world-switch" aria-label="Player mode"><a href="./?mode=world">Holographic world</a><a href="./?mode=screen" aria-current="page">Native screen</a><a href="./?mode=world&amp;view=catalogue">Particle catalogue</a></nav>
+// The player opens on Holographic world. v5-views.js puts the native screen in its place on request.
+const world=`${storyHead}
+<div id="w5"><p class="law-loading" role="status">Loading the records…</p></div>`;
+export const nativeScreen=`${modes(true)}
 <div class="v5-head">
-  ${heading('Primary pass · sharp electric sample','Large Defect Collider')}
+  ${heading('Layer 1 · one pass of the repair rule','Native screen','Neighbouring cells meet at their shared ports and even out what they hold. Play the visits in order, or pick one to see both records.')}
   <form id="v5-run" class="v5-strip">
   <label>Preparation<select id="v5-source"><option value="sphere">Complete sphere</option><option value="central">Level 202 · archive</option><option value="local">Level 202 · local replay</option></select></label>
   ${level(true)}${key()}${seed()}${shot()}${action()}</form>
@@ -73,7 +77,7 @@ const catalogue=`${archived('Excitations','Inspect field readings in the hologra
 <label>Find an endpoint<input id="v5-search" placeholder="Native key or #ID" type="search"></label>
 <button id="v5-clear" type="button">Clear</button>${downloads}</div>
 ${result}${archiveLink}`;
-const manual=`${heading('Collider manual · Reciprocal seam','Reading a primary pass','The player opens on <a href="./?mode=world">Holographic world</a>, the 3+1D world that observers reconstruct from their records. Its views are described in the '+link('https://github.com/muellerberndt/large-defect-collider/blob/main/science/reciprocal_seam_v5/WORLD.md','World guide')+'. This manual reads the native screen: one primary pass of the repair.')}
+const manual=`${heading('Collider manual','Reading a primary pass','The player opens on <a href="./?mode=world">Holographic world</a>, the 3+1D world that observers reconstruct from their records. <a href="./?mode=world#about">What am I looking at?</a> gives the story in five parts. The views are described in the '+link('https://github.com/muellerberndt/large-defect-collider/blob/main/science/reciprocal_seam_v5/WORLD.md','World guide')+'. This manual reads the native screen: one primary pass of the repair.')}
 <nav class="v5-strip"><a href="#substrate">1 · Substrate</a><a href="#fields">2a · Fields</a><a href="#spacetime">2b · Consensus</a></nav>
 <article class="v5-prose"><section id="substrate"><h2>1 · Substrate</h2>
 <p>Choose a complete sphere, a recorded neighbourhood or a local replay. Each native owner has three gateway slots, 0–2. The material port, 0–11, names a different part of the same cell. Two neighbours must both offer their common gateway. An unenrolled pair has no service or measured current on that edge.</p>
@@ -91,7 +95,7 @@ const manual=`${heading('Collider manual · Reciprocal seam','Reading a primary 
 <p>For the <a href="native-inspection.html">local reconstruction</a>, start with all enrolled contacts of one selected owner. Include each higher-priority contact at either end, recursively. Replay the resulting list in priority order. The selected owner has a complete terminal record. A neighbour outside the selection may have other later contacts.</p></section></article>`;
 
 export const frames=Object.freeze({
-  'index.html':frame(player),
+  'index.html':frame(world),
   'slices.html':frame(`${tools}${heading('Protected home reports · causal order','Compare two journals','Choose a native pair and a separate stopping version for each observer. Match home reports by their origin and events by the owner and its version.')}
     <form id="v5-run" class="v5-strip v5-toolbar"><label>Level<select id="v5-level"><option>202</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
     ${seed()}${input('v5-a','Owner A',1597151118)}${input('v5-b','Owner B',1597151113)}
@@ -125,13 +129,13 @@ export const frames=Object.freeze({
     ${result}${downloads}<p class="v5-note">Use <a href="spheres.html">two complete sphere shots</a> for a controlled change of sample, or <a href="native-inspection.html">inspect a Level 202 owner</a>.</p>`),
   'journal.html':frame(`${archived('Experiment journal','Distinguish the registered pass from a browser reconstruction and a supplied contact.')}${result}${archiveLink}`),
   'help.html':frame(manual),
-  'evidence.html':frame(`${heading('Provenance · Reciprocal seam','Evidence','Reproduce a local comparison, inspect the campaign manifest or save the paired records.')}
+  'evidence.html':frame(`${heading('Provenance','Evidence','Reproduce a local comparison, inspect the campaign manifest or save the paired records.')}
     ${result}<article class="v5-prose"><h2>Repeat a comparison</h2>
     <p>Run the commands from the Collider checkout. The first enumerates an isolated contact. The second executes a complete primary pass. The last checks the browser replay and sampled records independently.</p>
     <pre>node tools/v5.mjs repair 1 6 --json
 node tools/v5.mjs sphere 1 --json
 node tools/verify-v5-views.mjs</pre>
-    <p>${link(repo,'Research law')} · ${link(archive,'Archive and downloads')} · <a href="../LSS/data/reciprocal_seam_v5/catalogue.json" download>Sampled records</a> · <a href="../LSS/data/reciprocal_seam_v5/ports.json" download>Sphere wiring</a> · <a href="help.html">Manual</a></p>
+    <p>${link(repo,'The reciprocal seam law')} · ${link(archive,'Archive and downloads')} · <a href="../LSS/data/reciprocal_seam_v5/catalogue.json" download>Sampled records</a> · <a href="../LSS/data/reciprocal_seam_v5/ports.json" download>Sphere wiring</a> · <a href="help.html">Manual</a></p>
     <h2 id="first-reports">Reconstructing seven Level 202 histories</h2>
     <p>Start with opening loads, matched services, the reporting cut and the seven receiver identities. Withhold the list of delivered origins and the last version at each receiver. The reconstructed histories matched all seven archived checksums across 1,594,628,602 entries.</p>
     <p>On the shared set, adding five rings of contacts reproduced every first version and supplier slot. Four rings left four version errors. This identifies a minimum for this delivery rule and this run.</p>

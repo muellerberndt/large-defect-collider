@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline browser checks for all three law switches and the v5 instrument."""
+"""Offline browser checks of every page of the reciprocal seam law."""
 
 import json
 import os
@@ -95,11 +95,10 @@ def check(browser, site, local, online):
         for name in pages:
             # Holographic world is the default view of the player; ?mode=screen opens the native screen.
             goto("v5/" + name + ("?mode=screen" if name == "index.html" else ""))
-            assert page.locator(".law-switch a").count() == 3
-            assert (
-                page.locator(".law-switch a[aria-current]").get_attribute("data-law")
-                == LAW
-            )
+            assert page.evaluate("document.documentElement.dataset.law") == LAW
+            assert page.locator(".law-switch").count() == 0
+            # The player holds the story itself. Every other page links it from the bar.
+            assert page.locator(".law-bar a").count() == (name != "index.html")
             assert page.locator("main h1").count() == 1
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (
                 name,
@@ -369,23 +368,18 @@ def check(browser, site, local, online):
         assert (
             "catalogue.html?id=" in page.url and page.locator(".v5-match").count() == 1
         )
-    # These pages are static and keep the same anchor on all three laws.
-    goto("v5/help.html#fields")
-    for law, path in [
-        ("reciprocal_seam", ""),
-        ("reciprocal_seam_v4", "v4/"),
-        (LAW, "v5/"),
-    ]:
-        page.locator(f'.law-switch a[data-law="{law}"]').click()
-        page.wait_for_url(site + path + "help.html#fields")
-        assert page.evaluate("document.documentElement.scrollWidth") <= 1136
+    # A manual of the archive keeps the anchor it was published with.
+    for path in ["help.html#fields", "v4/help.html#fields"]:
+        page.goto(site + path, wait_until="load")
+        assert "Archived page" in page.locator(".law-bar").inner_text()
+        assert page.locator(".law-bar a").get_attribute("href").endswith("v5/?mode=world")
     goto("v4/?pass=sphere&level=2&shot=0")
     assert "v5/?pass=sphere" in page.url
     assert page.locator("#v5-count").inner_text() == "1 / 411"
     assert not failures, failures
     page.close()
     print(
-        f"v5 browser · {len(pages)} pages at three widths, controls, exports and cross-law navigation passed"
+        f"v5 browser · {len(pages)} pages at three widths, controls, exports and published links passed"
     )
 
 

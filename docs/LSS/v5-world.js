@@ -5,6 +5,7 @@ import {readPanels} from './v5-field-charge.js';
 import {explorer} from './v5-isolated.js';
 import {replays} from './v5-world-replays.js';
 import {scene} from './v5-world-plot.js';
+import {storyHead,openAbout,viewNotes} from './v5-story.js';
 const dataURL=new URL('./data/reciprocal_seam_v5/',import.meta.url);
 
 const $=id=>document.getElementById('w5-'+id);
@@ -38,11 +39,13 @@ function trace(a,b,t,domain=1) {
   <circle cx="${X(t)}" cy="${Y(a[t])}" r="4" fill="#ffc679"/><text x="35" y="163">0</text><text x="290" y="163" text-anchor="middle">continuing records</text><text x="550" y="163">${a.length-1}</text></svg>`;
 }
 export async function world(root) {
-  root.innerHTML=`<nav class="world-switch" aria-label="Player mode"><a href="./?mode=world" aria-current="page">Holographic world</a><a href="./?mode=screen">Native screen</a></nav>
-  <div id="w5">
-  <div class="v5-head"><div class="v5-title"><p class="v5-kicker" id="w5-scope">Reciprocal seam · Reading records</p><h1>Holographic world</h1></div>
-  <div class="v5-strip"><button id="w5-save">Save readings</button><button id="w5-link">Copy link</button><output id="w5-msg" role="status"></output></div></div>
+  // The page frame holds the head with the story. The records mount below it.
+  if(!root.querySelector('#w5'))root.innerHTML=storyHead+'<div id="w5"></div>';
+  openAbout();
+  root.querySelector('#w5').innerHTML=`
   <nav id="w5-tabs" class="ww-tabs" aria-label="Observation"></nav>
+  <div class="ww-lead"><div><p class="v5-kicker" id="w5-scope">Reading records</p><p id="w5-note" class="ww-note"></p></div>
+  <div class="v5-strip"><button id="w5-save">Save readings</button><button id="w5-link">Copy link</button><output id="w5-msg" role="status"></output></div></div>
   <div class="ww-strip">${select('replay','Named replay')}${select('launch','Preparation')}${select('arm','Launch pair')}${select('from','Forecast from')}${select('run','Release')}${select('who','Observer')}${select('chart','Receipt chart')}${select('station','Detector')}${select('ref','Compare with')}
   <label>Origin in sample<input type="number" id="w5-key"></label><button id="w5-find">Find receipt</button></div>
   <div class="ww-grid">
@@ -59,7 +62,7 @@ export async function world(root) {
     <div class="ww-body" id="w5-reading"></div></div>
     <div class="ww-pane"><header id="w5-head">Receiver</header><div class="ww-body" id="w5-inspect"></div></div>
   </div>
-  <div id="w5-method"></div></div>`;
+  <div id="w5-method"></div>`;
   const [sky,tracks,spectra,localization,holdout,charge,early,late,summary,bank,pairBank,registry]=await Promise.all([
     ...['sky','tracks','spectra','localization','holdout','charge/world','charge/opening','charge/later','fields/results','replays','mass-pairs'].map(fetchView),
     fetch(new URL('../v5/holographic-particles.json',import.meta.url)).then(r=>r.json()).then(checkRegistry)
@@ -118,6 +121,7 @@ export async function world(root) {
     if(isReplay) replay.configure();
     $('key').value=sky.rows[key][0];
     for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.page===page));
+    $('note').textContent=viewNotes[page];
   }
   let reference=num(q.get('compare'),3);
   function archive() {

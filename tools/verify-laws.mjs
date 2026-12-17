@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // The register of repair laws agrees with the shipped kernel, every page names its data and
-// loads the law switch, every replay names a law with replays, and the command line refuses a
-// law without a kernel: the Node readers, the shared option reader and the native runner.
+// carries its shell, the pages of the current law link no archived page, published addresses of
+// archived pages keep working, every replay names a law with replays, and the command line
+// refuses a law without a kernel: the Node readers, the shared option reader and the native runner.
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {CURRENT_LAW,DATASETS,DEFAULT_LAW,LANDING,LAWS,LAW_ALIASES,PAGES,PROGRAMME,SITE,counterpart,entryLaw,hasDataset,landingHref,lawById,lawPages,pageHref,resolveLaw} from '../docs/LSS/laws.js';
+import {CURRENT_LAW,DATASETS,DEFAULT_LAW,LANDING,LAWS,LAW_ALIASES,PAGES,PROGRAMME,SITE,counterpart,entryLaw,hasDataset,landingHref,lawById,lawPages,pageFile,pageHref,resolveLaw} from '../docs/LSS/laws.js';
 import {experiments,setups} from '../docs/LSS/player-experiments.js';
 import {release} from '../docs/LSS/electric-archive.js';
 import {takeLaw} from './laws.mjs';
@@ -43,7 +44,7 @@ for(const law of LAWS){
   assert.equal(reference.release,release,'the register and the archive name different releases');
 }
 
-// Every page of the collider names its data and loads the law switch.
+// Every page of the collider names its data and carries the shell.
 const pages=readdirSync(docs).filter(name=>name.endsWith('.html'));
 for(const name of pages){
   const html=readFileSync(new URL(name,docs),'utf8');
@@ -52,39 +53,52 @@ for(const name of pages){
   assert.ok(name in PAGES,name+' names no data in the register');
   assert.ok(DATASETS[PAGES[name]],name+' names unknown data');
   const shell=/<header class="mast"/.test(html),direct=html.includes('<script type="module" src="LSS/law-context.js"></script>');
-  assert.ok(shell||direct,name+' does not load the law switch');
+  assert.ok(shell||direct,name+' has no shell');
 }
 for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'the register names a missing page '+name);
 
 // Each law has its own pages, written from the register: the masthead with the sections of
-// the law and the law switch, the head block and, for a law with a folder, the whole page.
+// the law, the bar under it, the head block and, for a law with a folder, the whole page.
+// The entry page at the root address is written with them.
+const archivedPage=html=>html.includes('<meta name="robots" content="noindex">');
 {
   const {sitePages,expected}=await import('./site-pages.mjs');
   const listed=sitePages();
+  assert.equal(listed.filter(([law])=>!law).length,1,'the root address has no single entry page');
+  // Addresses of archived pages, as a page of docs/v5/ could link them.
+  const oldAddress=/^(?:https:\/\/ldc\.floatingpragma\.ai)?\/?(?:\.\.\/)?(?:v4\/|(?!v5\/)[a-z0-9-]+\.html|\?(?:law|experiment|setup|home|replay)=)/;
   for(const [law,page,url] of listed){
     const html=readFileSync(url,'utf8');
-    assert.equal(html,expected(law,page,html),SITE[law.id].folder+page+' is out of date: run node tools/site-pages.mjs');
+    assert.equal(html,expected(law,page,html),(law?SITE[law.id].folder:'')+page+' is out of date: run node tools/site-pages.mjs');
+    if(!law)continue;
+    const name=SITE[law.id].folder+pageFile(law,page),current=law.id===CURRENT_LAW;
     if(page==='help.html'){
       for(const id of ['substrate','fields','spacetime']){
         assert.ok(html.includes('href="#'+id+'"')&&html.includes('<section id="'+id+'">'),law.id+' missing manual section '+id);
       }
       assert.match(html,/objective reality/i);
     }
-    assert.equal((html.match(/<header class="mast" data-site="masthead">/g)||[]).length,1,page+' has no single masthead');
-    assert.ok(html.includes(`<meta name="ldc-law" content="${law.id}"`),page+' does not name its law');
-    // The brand opens the landing. Only the root player names it for the gate.
-    assert.ok(html.includes(`<a class="brand" href="${landingHref(law)}">`),SITE[law.id].folder+page+' does not link the landing');
-    assert.equal(html.includes('data-landing="'),!SITE[law.id].folder&&page==='index.html',SITE[law.id].folder+page+' names the landing');
-    // The law switch names the current law first and marks every other law as earlier.
-    const order=[...html.matchAll(/<div class="law-switch"[^]*?<\/div>/g)][0][0].match(/data-law="[a-z_0-9]+"/g).map(x=>x.slice(10,-1));
-    assert.deepEqual(order,[CURRENT_LAW,...LAWS.map(other=>other.id).filter(id=>id!==CURRENT_LAW)],page+' orders the law switch '+order);
-    assert.equal(html.match(/<div class="law-switch"[^]*?<\/div>/)[0].split('>earlier<').length-1,LAWS.length-1,page+' does not mark the earlier laws');
-    // Every page names its law in the banner: the current law or an earlier one.
-    assert.ok(html.includes(`<p class="law-bar-name">${law.title} <span>${law.id===CURRENT_LAW?'Current law':'Earlier law'}</span>`),SITE[law.id].folder+page+' has no law banner');
-    for(const other of LAWS.filter(other=>other!==law)){
+    assert.equal((html.match(/<header class="mast" data-site="masthead">/g)||[]).length,1,name+' has no single masthead');
+    assert.ok(html.includes(`<meta name="ldc-law" content="${law.id}"`),name+' does not name its law');
+    assert.ok(html.includes(`<a class="brand" href="${landingHref(law)}">`),name+' does not link the landing');
+    assert.ok(!html.includes('law-switch'),name+' has a law switch');
+    // An archived page is out of the index and says in one line where the Collider is.
+    assert.equal(archivedPage(html),!current,name+(current?' is out of the index':' is in the index'));
+    const line=`Archived page of an earlier experiment. The current Collider is <a href="${landingHref(law)}">here</a>.`;
+    assert.equal(html.split(line).length-1,current?0:1,name+' carries the archive line wrongly');
+    // A page of the current law links the story, and nothing on it leads to an archived page.
+    if(current){
+      assert.equal(html.includes('>What am I looking at?<'),true,name+' does not link the story');
+      assert.ok(!html.includes('rel="alternate"'),name+' names an archived page in its head');
+      for(const [,href] of html.matchAll(/href="([^"]+)"/g)){
+        if(/^(?:\.\.\/(?:LSS\/|favicon)|#|\.\/|\?)/.test(href))continue;
+        if(/^https:/.test(href)?!/^https:\/\/ldc\.floatingpragma\.ai\//.test(href):!href.startsWith('../'))continue;
+        assert.ok(!oldAddress.test(href),name+' links the archived page '+href);
+      }
+    }else for(const other of LAWS.filter(other=>other!==law)){
       const target=counterpart(page,other);
       assert.ok(lawPages(other).includes(target),page+' has no counterpart under '+other.id);
-      assert.ok(existsSync(new URL(SITE[other.id].folder+target,docs)),'missing counterpart '+SITE[other.id].folder+target);
+      assert.ok(existsSync(new URL(SITE[other.id].folder+pageFile(other,target),docs)),'missing counterpart '+SITE[other.id].folder+target);
       assert.ok(html.includes(`<link rel="alternate" href="${pageHref(law,other,target)}" data-law="${other.id}"`),page+' does not link its '+other.id+' page');
     }
     if(SITE[law.id].folder){
@@ -97,24 +111,54 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
   const folders=LAWS.filter(law=>SITE[law.id].folder);
   for(const law of folders)for(const name of readdirSync(new URL(SITE[law.id].folder,docs)))
     assert.ok(!name.endsWith('.html')||lawPages(law).includes(name),SITE[law.id].folder+name+' is not in the register');
-  // Every page of a folder has a namesake under the default law, so the switch returns to it.
   for(const law of folders)for(const page of lawPages(law))assert.equal(counterpart(page,reference),page);
   assert.equal(resolveLaw('v4'),lawById('reciprocal_seam_v4'));assert.equal(resolveLaw('v3'),reference);
   assert.equal(resolveLaw('v5'),lawById('reciprocal_seam_v5'));
-  // The landing is Holographic world of the current law. A link to the root player names its law,
-  // because the bare root address opens the landing.
+  // The landing is Holographic world of the current law.
   const [v3,v4,v5]=['reciprocal_seam','reciprocal_seam_v4','reciprocal_seam_v5'].map(lawById);
   assert.equal(CURRENT_LAW,v5.id);assert.equal(LANDING.law,CURRENT_LAW);
-  assert.deepEqual([v3,v4,v5].map(landingHref),['v5/?mode=world','../v5/?mode=world','./?mode=world']);
-  assert.deepEqual([v3,v4,v5].map(law=>pageHref(law,v3,'index.html')),['./?law=v3','../?law=v3','../?law=v3']);
+  assert.deepEqual([null,v3,v4,v5].map(landingHref),['v5/?mode=world','v5/?mode=world','../v5/?mode=world','./?mode=world']);
+  assert.deepEqual([v3,v4,v5].map(law=>pageHref(law,v3,'index.html')),['archived-player.html','../archived-player.html','../archived-player.html']);
   assert.deepEqual([v3,v4,v5].map(law=>pageHref(law,v3,'catalogue.html')),['catalogue.html','../catalogue.html','../catalogue.html']);
   assert.equal(pageHref(v3,v5,'index.html'),'v5/');assert.equal(pageHref(v5,v5,'index.html'),'./');
+  // Nothing else in the folders that the current pages load names an archived page.
+  for(const name of readdirSync(new URL('LSS/',docs)).filter(name=>/^v5-.*\.js$/.test(name))){
+    const text=read('docs/LSS/'+name);
+    for(const [,href] of text.matchAll(/['"`](\.\.\/[a-z0-9-]+\.html[^'"`]*|\.\.\/v4\/[^'"`]*)['"`]/g))assert.fail(name+' links the archived page '+href);
+  }
+  assert.doesNotMatch(read('docs/v5/llms.txt'),/ldc\.floatingpragma\.ai\/(?!v5\/|LSS\/data\/reciprocal_seam_v5\/)/);
 }
 
-// The law gate sends a link with ?law= to the page of that law before the body is parsed,
-// with every other parameter and the hash.
+// The entry page at the root address opens the landing without loading a player. An address
+// published for an archived replay, or with ?law=, goes to the page that holds it.
+const {runInNewContext}=await import('node:vm');
+const site='https://ldc.floatingpragma.ai/';
 {
-  const {runInNewContext}=await import('node:vm');
+  const html=read('docs/index.html');
+  assert.equal((html.match(/<script/g)||[]).length,1);assert.ok(!/<script[^>]*src=|<link[^>]*stylesheet|import /.test(html),'the entry page loads a file');
+  assert.ok(html.length<6000,'the entry page has grown');
+  const script=/<script>([^]*?)<\/script>/.exec(html)[1];
+  const enter=address=>{
+    let opened=null;
+    const url=new URL(address,site);
+    runInNewContext(script,{location:{href:url.href,search:url.search,hash:url.hash,replace:to=>{opened=to;}},URL,URLSearchParams});
+    assert.ok(opened?.startsWith(site),address+' opened nothing');
+    return opened.slice(site.length);
+  };
+  for(const [address,end] of [
+    ['','v5/?mode=world'],['index.html','v5/?mode=world'],['#top','v5/?mode=world'],['?utm_source=x','v5/?mode=world'],['?law=v5','v5/?mode=world'],['?law=nope','v5/?mode=world'],
+    ['?law=v5&key=1','v5/?key=1'],['?mode=screen','v5/?mode=screen'],['?pass=sphere&contact=4#x','v5/?pass=sphere&contact=4#x'],
+    ['?experiment=row-04','archived-player.html?experiment=row-04'],['?setup=central-journal&wide=1','archived-player.html?setup=central-journal&wide=1'],
+    ['?law=v3','archived-player.html'],['?law=reciprocal_seam&experiment=row-4#a','archived-player.html?experiment=row-4#a'],
+    ['?station=1597151118&run=level202-r7904','archived-player.html?station=1597151118&run=level202-r7904'],
+    ['?law=v4','v4/'],['?law=reciprocal_seam_v4&home=1358981654&field=0&step=3#notebook','v4/?home=1358981654&field=0&step=3#notebook'],
+    ['?home=1&step=3#notebook','v4/?home=1&step=3#notebook'],['?replay=slice-journal','v4/?replay=slice-journal'],['?law=v3&home=1','v4/?home=1'],
+  ])assert.equal(enter(address),end,address);
+}
+
+// The law gate sends a link with ?law= on an archived page to the page of that law before the
+// body is parsed, with every other parameter and the hash. A page of the current law drops it.
+{
   const source=read('docs/LSS/law-gate.js');
   const gate=(href,head)=>{
     const attrs=html=>Object.fromEntries([...html.matchAll(/([a-z-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
@@ -133,65 +177,41 @@ for(const name of Object.keys(PAGES))assert.ok(name===''||pages.includes(name),'
     runInNewContext(source,{location,history,document,URL,URLSearchParams,setTimeout:()=>{}});
     return rewritten===null?{replaced,pending,hidden}:{replaced,pending,hidden,rewritten};
   };
-  const page=name=>readFileSync(new URL(name,docs),'utf8');
-  const site='https://ldc.floatingpragma.ai/';
+  const page=name=>readFileSync(new URL(name,docs),'utf8'),stays={replaced:null,pending:false,hidden:false};
   for(const [href,name,end] of [
-    ['?law=v5&key=1','index.html','v5/?key=1'],
+    ['archived-player.html?law=v4&step=1','archived-player.html','v4/?step=1'],
+    ['archived-player.html?home=1358981654&step=3#notebook','archived-player.html','v4/?home=1358981654&step=3#notebook'],
     ['v4/?pass=sphere&contact=4','v4/index.html','v5/?pass=sphere&contact=4'],
-    ['v5/?home=48','v5/index.html','v4/?home=48'],
-    ['v5/?setup=central-journal','v5/index.html','?setup=central-journal'],
+    ['v4/?experiment=row-04','v4/index.html','archived-player.html?experiment=row-04'],
+    ['v4/?setup=central-journal&run=level202-r7904','v4/index.html','archived-player.html?setup=central-journal&run=level202-r7904'],
+    ['v4/?law=v3','v4/index.html','archived-player.html'],
     ['v4/catalogue.html?law=reciprocal_seam_v5&id=42','v4/catalogue.html','v5/catalogue.html?id=42'],
-    ['v5/catalogue.html?law=v4','v5/catalogue.html','v4/catalogue.html'],
-    ['v5/slices.html?law=v3','v5/slices.html','slices.html'],
-  ]) assert.equal(gate(site+href,page(name)).replaced,site+end);
-  let r=gate(site+'?law=reciprocal_seam_v4&home=1358981654&field=0&step=3#notebook',page('index.html'));
-  assert.equal(r.replaced,site+'v4/?home=1358981654&field=0&step=3#notebook');assert.ok(r.hidden);
-  r=gate(site+'particles-leptons.html?law=v4',page('particles-leptons.html'));
-  assert.equal(r.replaced,site+'v4/particles-leptons.html');
-  r=gate(site+'slices.html?law=reciprocal_seam_v4&dataBase=x&id=7#tab',page('slices.html'));
-  assert.equal(r.replaced,site+'v4/slices.html?dataBase=x&id=7#tab');
-  r=gate(site+'evidence.html?law=reciprocal_seam_v4',page('evidence.html'));
-  assert.equal(r.replaced,site+'v4/evidence.html');
-  r=gate(site+'v4/catalogue.html?law=reciprocal_seam&run=level202-r7904',page('v4/catalogue.html'));
-  assert.equal(r.replaced,site+'catalogue.html?run=level202-r7904');
-  // The bare root address opens the landing before the body is parsed. Any query keeps the root player.
-  for(const href of [site,site+'index.html',site+'#top']){
-    r=gate(href,page('index.html'));
-    assert.equal(r.replaced,site+'v5/?mode=world',href+' did not open the landing');assert.ok(r.hidden);
+    ['v4/catalogue.html?law=reciprocal_seam&run=level202-r7904','v4/catalogue.html','catalogue.html?run=level202-r7904'],
+    ['particles-leptons.html?law=v4','particles-leptons.html','v4/particles-leptons.html'],
+    ['slices.html?law=reciprocal_seam_v4&dataBase=x&id=7#tab','slices.html','v4/slices.html?dataBase=x&id=7#tab'],
+    ['evidence.html?law=reciprocal_seam_v4','evidence.html','v4/evidence.html'],
+    // The replay decides over ?law=, in one step.
+    ['archived-player.html?law=v3&home=1','archived-player.html','v4/?home=1'],
+  ]){
+    const r=gate(site+href,page(name));
+    assert.equal(r.replaced,site+end);assert.ok(r.hidden);
   }
-  for(const href of [site+'?law=v3',site+'?law=reciprocal_seam',site+'index.html?law=v3',site+'?experiment=row-04',site+'?setup=central-journal',site+'?station=1597151118'])
-    assert.deepEqual(gate(href,page('index.html')),{replaced:null,pending:false,hidden:false},href+' moved');
-  // ?law=v3 on another law's player reaches the root player with its parameter.
-  for(const name of ['v4/index.html','v5/index.html'])assert.equal(gate(site+name.replace('index.html','')+'?law=v3',page(name)).replaced,site+'?law=v3');
-  for(const name of ['v4/','v5/','v5/?mode=world','v5/?mode=screen'])
-    assert.deepEqual(gate(site+name,page(name.replace(/\?.*/,'')+'index.html')),{replaced:null,pending:false,hidden:false},name+' moved');
-  // A replay link reaches the player of the law that recorded it, with no ?law=.
-  r=gate(site+'?home=1358981654&step=3#notebook',page('index.html'));
-  assert.equal(r.replaced,site+'v4/?home=1358981654&step=3#notebook');assert.ok(r.hidden);
-  r=gate(site+'v4/?experiment=row-04',page('v4/index.html'));
-  assert.equal(r.replaced,site+'?experiment=row-04');
-  r=gate(site+'v4/?setup=central-journal&run=level202-r7904',page('v4/index.html'));
-  assert.equal(r.replaced,site+'?setup=central-journal&run=level202-r7904');
-  // The replay decides over ?law=, in one step.
-  r=gate(site+'?law=v3&home=1',page('index.html'));
-  assert.equal(r.replaced,site+'v4/?home=1');
   // A replay of the page's own law under another ?law= stays and drops the parameter.
-  r=gate(site+'v4/?home=1&law=v3#x',page('v4/index.html'));
-  assert.equal(r.replaced,null);assert.equal(r.rewritten,'/v4/?home=1#x');
-  r=gate(site+'?law=v4&experiment=row-4',page('index.html'));
-  assert.equal(r.replaced,null);assert.equal(r.rewritten,'/?experiment=row-4');
-  // Its own replay and a page that is no player keep the page.
-  for(const [href,name] of [[site+'v4/?home=1&experiment=row-04','v4/index.html'],[site+'?experiment=row-04&home=1','index.html'],
-    [site+'catalogue.html?home=1','catalogue.html'],[site+'v4/catalogue.html?experiment=row-04','v4/catalogue.html']])
-    assert.deepEqual(gate(href,page(name)),{replaced:null,pending:false,hidden:false},href+' moved');
-  for(const [href,name] of [[site+'catalogue.html',  'catalogue.html'],[site+'catalogue.html?law=reciprocal_seam','catalogue.html'],[site+'catalogue.html?law=v3','catalogue.html'],
-    [site+'v4/catalogue.html?law=reciprocal_seam_v4&home=1','v4/catalogue.html'],[site+'v4/?law=v4','v4/index.html']])
-    assert.deepEqual(gate(href,page(name)),{replaced:null,pending:false,hidden:false},href+' moved');
-  r=gate(site+'catalogue.html?law=nope',page('catalogue.html'));
+  for(const [href,name,end] of [['v4/?home=1&law=v3#x','v4/index.html','/v4/?home=1#x'],['archived-player.html?law=v4&experiment=row-4','archived-player.html','/archived-player.html?experiment=row-4'],
+    // A page of the current law shows its own records under any ?law=.
+    ['v5/catalogue.html?law=v4&id=2#y','v5/catalogue.html','/v5/catalogue.html?id=2#y'],['v5/?law=v3','v5/index.html','/v5/'],['v5/slices.html?law=nope','v5/slices.html','/v5/slices.html'],['v5/?home=48&law=v5','v5/index.html','/v5/?home=48']])
+    assert.deepEqual(gate(site+href,page(name)),{...stays,rewritten:end},href);
+  // Every other address keeps its page.
+  for(const [href,name] of [['v4/','v4/index.html'],['v5/','v5/index.html'],['v5/?mode=world','v5/index.html'],['v5/?mode=screen','v5/index.html'],['archived-player.html','archived-player.html'],
+    ['v4/?home=1&experiment=row-04','v4/index.html'],['archived-player.html?experiment=row-04&home=1','archived-player.html'],['archived-player.html?station=1597151118','archived-player.html'],
+    ['catalogue.html?home=1','catalogue.html'],['v4/catalogue.html?experiment=row-04','v4/catalogue.html'],['catalogue.html','catalogue.html'],['catalogue.html?law=reciprocal_seam','catalogue.html'],
+    ['catalogue.html?law=v3','catalogue.html'],['v4/catalogue.html?law=reciprocal_seam_v4&home=1','v4/catalogue.html'],['v4/?law=v4','v4/index.html']])
+    assert.deepEqual(gate(site+href,page(name)),stays,href+' moved');
+  const r=gate(site+'catalogue.html?law=nope',page('catalogue.html'));
   assert.equal(r.replaced,null);assert.ok(r.pending,'an unknown law shows the page before its notice');
 }
 assert.equal(PAGES[''],PAGES['index.html']);
-// The masthead pages load the switch through the shell.
+// The archived pages load the law context through the shell.
 assert.match(read('docs/LSS/player-shell.js'),/from '\.\/law-context\.js'/);
 
 // Every replay names a law that has replays.

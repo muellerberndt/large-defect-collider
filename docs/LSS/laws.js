@@ -5,10 +5,11 @@
 
 export const DEFAULT_LAW = 'reciprocal_seam';
 
-// The current law: the site opens on it. DEFAULT_LAW keeps the top-level pages and the
-// command-line default; the earlier laws stay available beside the current one.
+// The law of the site. DEFAULT_LAW is the command-line default of the archived readers. The
+// pages of every other law are an archive: they keep their addresses, carry noindex and one
+// line that leads here, and no page of the current law links them.
 export const CURRENT_LAW = 'reciprocal_seam_v5';
-// Where a visitor lands: the bare root address and the masthead brand open this view.
+// Where a visitor lands: the root address and the masthead brand open this view.
 export const LANDING = Object.freeze({law: CURRENT_LAW, page: 'index.html', query: '?mode=world'});
 
 // Each kind of data a page can show. A law lists the kinds it has.
@@ -25,7 +26,7 @@ export const DATASETS = Object.freeze({
 
 // The data each page shows. A page missing here needs no law-specific data.
 export const PAGES = Object.freeze({
-  '': 'replays', 'index.html': 'replays',
+  '': 'replays', 'index.html': 'replays', 'archived-player.html': 'replays',
   'spheres.html': 'spheres',
   'native-inspection.html': 'slice', 'slices.html': 'slice', 'face-defect.html': 'slice', 'observer-records.html': 'slice',
   'catalogue.html': 'catalogue',
@@ -41,9 +42,9 @@ export const LAWS = Object.freeze([
   Object.freeze({
     id: 'reciprocal_seam',
     title: 'Reciprocal Seam v3',
-    label: 'Earlier law v3',
+    label: 'Archived experiments (v3)',
     version: 'v3',
-    status: 'earlier',
+    status: 'archived',
     summary: 'The law of the electric-seam release, with its replays, catalogue and particle candidates.',
     rer: Object.freeze({
       name: 'reciprocal_seam',
@@ -60,9 +61,9 @@ export const LAWS = Object.freeze([
   Object.freeze({
     id: 'reciprocal_seam_v4',
     title: 'Reciprocal Seam v4',
-    label: 'Earlier law v4',
+    label: 'Archived experiments (v4)',
     version: 'v4',
-    status: 'earlier',
+    status: 'archived',
     summary: 'The v3 repair with a coherent exchange between settled neighbours.',
     rer: Object.freeze({
       name: 'reciprocal_seam_v4',
@@ -81,11 +82,11 @@ export const LAWS = Object.freeze([
   }),
   Object.freeze({
     id: 'reciprocal_seam_v5',
-    title: 'Reciprocal seam',
-    label: 'Reciprocal seam',
+    title: 'The reciprocal seam law',
+    label: 'The reciprocal seam law',
     version: 'v5',
     status: 'current',
-    summary: 'One primary pass. A private fair record resolves each tie between staying and exchanging.',
+    summary: 'A full cell that meets an empty neighbour ends with one unit each. Two neighbours that differ by one unit let a fair record in their seam decide who holds it.',
     rer: Object.freeze({
       name: 'reciprocal_seam_v5',
       role: 'experimental',
@@ -122,18 +123,20 @@ export const PAGE_SECTION = Object.freeze({
   'evidence.html': 'evidence',
 });
 
-// Where each law's pages live on the site. The default law owns the top-level pages.
-// Every other law has its own folder of pages with the file names of the default law,
-// and a page shows records of its own law only. `pages` gives each page's title; a page
-// shows the data that PAGES names for its file name.
+// Where each law's pages live on the site. Each law has a folder of pages, and the archived
+// default law owns the top-level pages. A page shows records of its own law only. `pages`
+// gives each page's title; a page shows the data that PAGES names for its file name.
+// `player` names the file of a player that is not the index of its folder: the root address
+// is the entry of the site, which tools/site-pages.mjs writes from this register.
 export const SITE = Object.freeze({
   reciprocal_seam: Object.freeze({
     folder: '',
     sections: Object.freeze(SECTIONS.map(section => section.id)),
     pages: null,
-    banner: 'An earlier repair law. Its replays, catalogue and particle candidates are kept for reference.',
-    // The parameters that name a replay of this law's player.
+    player: 'archived-player.html',
+    // The parameters that name a replay of this law's player, and those that aim its camera.
     replays: Object.freeze(['experiment', 'setup']),
+    camera: Object.freeze(['station', 'source', 'row', 'partner', 'id', 'board', 'run', 'dataBase']),
   }),
   reciprocal_seam_v4: Object.freeze({
     folder: 'v4/',
@@ -160,20 +163,19 @@ export const SITE = Object.freeze({
       'help.html': 'Manual',
       'evidence.html': 'Evidence',
     }),
-    banner: 'Every reading here comes from the v4 campaign: its archived settlement and releases calculated with the v4 exchange. No v3 follow-up fills a gap.',
   }),
   reciprocal_seam_v5: Object.freeze({
     folder: 'v5/',
-    replays: Object.freeze(['pass', 'contact']),
+    replays: Object.freeze(['pass', 'contact', 'mode']),
     sections: Object.freeze(SECTIONS.map(section => section.id)),
     help: Object.freeze({
-      replays: 'Open Holographic world, the 3+1D world observers reconstruct from their records, or run one primary pass on the native screen.',
+      replays: 'Open Holographic world, the world observers reconstruct from their records, or run the repair rule on the native screen.',
       catalogue: 'Find a paired load report and its measured transfer in the Level 202 sample.',
       particles: 'Compare the Level 202 field readings with Standard Model targets.',
       instruments: 'Compare the sharp outcomes at one contact, run two sphere shots or compare two home journals.',
     }),
     pages: Object.freeze({
-      'index.html': 'Player',
+      'index.html': 'Holographic world',
       'spheres.html': 'Complete spheres',
       'slices.html': 'Compare two journals',
       'native-inspection.html': 'Inspect a native observer',
@@ -189,7 +191,7 @@ export const SITE = Object.freeze({
       'help.html': 'Manual',
       'evidence.html': 'Evidence',
     }),
-    banner: 'One primary pass, with a private fair record for each tie. Holographic world shows the 3+1D world that observers reconstruct from their records on the screen.',
+    banner: 'Native observers run one fixed repair rule, the reciprocal seam law. From their records on the screen, observers reconstruct a ball of space and one shared spacetime.',
   }),
 });
 
@@ -218,7 +220,13 @@ export function resolveLaw(id) {
 // The file names of the pages a law serves.
 export function lawPages(law) {
   const pages = SITE[law.id].pages;
-  return pages ? Object.keys(pages) : Object.keys(PAGES).filter(page => page !== '');
+  return pages ? Object.keys(pages) : Object.keys(PAGES).filter(page => page !== '' && page !== SITE[law.id].player);
+}
+
+// The file of a page of `law` in its folder. The player of a law is its index.html, except
+// where the register names another file.
+export function pageFile(law, page) {
+  return page === 'index.html' ? SITE[law.id].player ?? page : page;
 }
 
 // The page of `law` that stands for `page` of another law: the same file name when the
@@ -229,18 +237,17 @@ export function counterpart(page, law) {
 }
 
 // A relative link from a page of law `from` to the page `page` of law `to`. The player
-// of a law is its folder. The bare root address opens the landing, so a link to the player
-// of the law that owns the top-level pages names that law: ./?law=v3.
+// of a law is its folder, or the file that the register names for it.
 export function pageHref(from, to, page) {
   const up = SITE[from.id].folder ? '../' : '';
-  const path = (from === to ? '' : up + SITE[to.id].folder) + (page === 'index.html' ? '' : page);
-  const alias = Object.keys(LAW_ALIASES).find(name => LAW_ALIASES[name] === to.id) ?? to.id;
-  return (path || './') + (page === 'index.html' && !SITE[to.id].folder ? '?law=' + alias : '');
+  const file = pageFile(to, page);
+  return ((from === to ? '' : up + SITE[to.id].folder) + (file === 'index.html' ? '' : file)) || './';
 }
 
-// A relative link from a page of law `from` to the landing.
+// A relative link from a page of law `from`, or from the root address when `from` is null,
+// to the landing.
 export function landingHref(from) {
-  return pageHref(from, lawById(LANDING.law), LANDING.page) + LANDING.query;
+  return (from ? pageHref(from, lawById(LANDING.law), LANDING.page) : SITE[LANDING.law].folder) + LANDING.query;
 }
 
 export function hasDataset(law, dataset) {

@@ -249,7 +249,10 @@ export async function mount(root,{page}) {
   // Holographic world is the default view of the player. ?mode=screen or a native replay link opens the native screen.
   const native=params.get('mode')==='screen'||params.get('mode')!=='world'&&(['pass','contact','level','seed','shot','key','show','tab'].some(k=>params.has(k))||['load','charge','flux'].includes(params.get('view')));
   if (page==='index.html' && !native) return (await import('./v5-world.js')).world(root);
-  if (page==='index.html') return (await import('./v5-player.js')).player(root);
+  if (page==='index.html') {
+    root.innerHTML=(await import('./v5-frames.js')).nativeScreen;
+    return (await import('./v5-player.js')).player(root);
+  }
   if (page==='instruments.html') return register();
   if (page==='spheres.html') return spheres();
   if (page==='propagation.html') return propagation();

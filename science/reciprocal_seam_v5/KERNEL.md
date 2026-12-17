@@ -1,4 +1,4 @@
-# Reciprocal Seam v5 on an ordered primary pass
+# The reciprocal seam law on an ordered primary pass
 
 The simulator records what two mutually enrolled owners report before a visit, how their material loads change, and what signed charge transfer their electric meters could agree on. This is one pass through the sealed offers. Another pass, a free exchange after the pass and a field propagation are different experiments. A nonzero number of remaining strict opportunities is an allowed result.
 
@@ -6,13 +6,13 @@ The simulator records what two mutually enrolled owners report before a visit, h
 
 ## What was tested
 
-**1 · Substrate.** The same native geometry, initial load draw, enrollment masks, ballots and appointment apparatus can be reused to compare rules. The v5 simulator computes every primary outcome from scratch. Each gateway occurs once in descending order of its larger ballot and then its smaller ballot. A mutual visit writes the incoming loads and one dependency rank to both ends. The rank is one plus the largest earlier rank on the two endpoints and their neighbours. A rank specifies a dependence constraint. It measures no observer's elapsed time.
+**1 · Substrate.** The same native geometry, initial load draw, enrollment masks, ballots and appointment apparatus can be reused to compare rules. The simulator computes every primary outcome from scratch. Each gateway occurs once in descending order of its larger ballot and then its smaller ballot. A mutual visit writes the incoming loads and one dependency rank to both ends. The rank is one plus the largest earlier rank on the two endpoints and their neighbours. A rank specifies a dependence constraint. It measures no observer's elapsed time.
 
 Equal loads stay put. A double facing a vacancy produces two singles. For odd total load $t$, the oriented left end receives $\lfloor t/2\rfloor+c$ for a fair bit $c$, and the right end gets the remainder. The native rule implements the resulting placement by identity or whole exchange. The private work seam retains $(c,x-y)$ with $x,y$ the two input loads. The core guard reads loads alone. A private mark adds no publicly shared single label.
 
 **2a · Observer readings.** A sharp measurement on matched copies gives a seven-label material history and signed link readings. Labels 0 to 6 denote a vacancy, three colours, two weak singles and the double. Their loads are $(0,1,1,1,1,1,2)$ and their charges in thirds are $(0,1,1,1,0,-3,-3)$. The left end records $\Delta Q_{\rm left}$ and the right end its negative. The terminal change in each owner's charge equals the sum of its signed primary transfers. Total load and total charge stay fixed. The sum of squared loads falls by exactly twice the strict count. All four identities are checked during production. The electric term on initially zero seams rises by the sum of squared transfers divided by 18 in the declared convention. No work reservoir is inferred. No price veto or extra transport is applied.
 
-**2b · Shared records.** Initial reports and the enrolled graph determine the protected home journal. A v5 primary file is compatible with that journal reader because the first enrolled input at every owner equals its original load. The present executable writes material receipts, not the central journal. The receiver's own first home report is its time zero. The sharp and prepared detector instruments do not measure an independent range or metric.
+**2b · Shared records.** Initial reports and the enrolled graph determine the protected home journal. A primary file is compatible with that journal reader because the first enrolled input at every owner equals its original load. The present executable writes material receipts, not the central journal. The receiver's own first home report is its time zero. The sharp and prepared detector instruments do not measure an independent range or metric.
 
 ## Addressed draws
 

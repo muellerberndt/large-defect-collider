@@ -1,4 +1,4 @@
-// Optional unit conversion. A continuing centre contact is one tick in this hypothesis.
+// Clock hypothesis. One continuing centre contact is one tick of one Planck time.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -9,9 +9,7 @@ const bytes=readFileSync(new URL('mass-motion.json',root));
 const {campaign,manifest,paths,case10}=JSON.parse(bytes);
 assert.deepEqual([campaign,manifest],[job,pin]);
 assert.deepEqual(paths[10].contacts,[[[0,1]],[[0,2]]]);
-const h=6.62607015e-34,e=1.602176634e-19,hbar=h/(2*Math.PI*e);
 const planckSeconds=5.391247e-44,uPlanckSeconds=.000060e-44;
-const factor=hbar/planckSeconds;
 const [phase,radius]=case10.phase;
 // Complete coordinates in all four charts prevent assigning a phase by charge alone.
 const reading=(u,n,q,b,phase,kind)=>({
@@ -42,30 +40,25 @@ for(const [home,a] of openings){
 const result={examples,
   campaign,manifest,level:202,shot:0,
   input:'mass-motion.json',sha256:createHash('sha256').update(bytes).digest('hex'),
-  status:'Optional Planck-time hypothesis. No measured conversion to seconds or particle identification.',
+  status:'Planck-time hypothesis for the duration of a contact. The phases are measured in radians per contact.',
   assumption:'One active contact at the continuing central detector takes one Planck time. A paired visit takes one tick. Use the actual number of centre contacts per return.',
-  reference:'https://physics.nist.gov/cuu/Constants/Table/allascii.txt',
-  codata2022:{hJs:h,eC:e,hbarEVs:hbar,planckSeconds,uPlanckSeconds},
+  codata2022:{planckSeconds,uPlanckSeconds},
   secondsPerTick:planckSeconds,
-  eVPerRadianPerTick:factor,
   relativeStandardUncertainty:uPlanckSeconds/planckSeconds,
-  returns:[1,2,3].map(ticks=>({ticks,seconds:ticks*planckSeconds,eVPerRadianPerReturn:factor/ticks})),
-  case10:{keys:paths[10].keys,ticks:2,phasePerReturn:phase,radiansPerTick:phase/2,conditionalEV:phase*factor/2,samplingAllowanceEV:radius*factor/2},
-  scope:'Local detector convention only. It neither retimes the archived opening counts nor assigns an absolute energy zero. The raw phase and all same-clock ratios are independent of this hypothesis.'
+  returns:[1,2,3].map(ticks=>({ticks,seconds:ticks*planckSeconds})),
+  case10:{keys:paths[10].keys,ticks:2,phasePerReturn:phase,samplingAllowance:radius,radiansPerTick:phase/2},
+  scope:'Local detector convention only. It leaves the archived opening counts and the common phase reference as they are. The raw phase and all same-clock ratios are independent of this hypothesis.'
 };
 const file=new URL('planck-clock.json',root);
 if(process.argv.includes('--write'))writeFileSync(file,JSON.stringify(result,null,2)+'\n');
 assert.deepEqual(JSON.parse(readFileSync(file)),result);
-assert(Math.abs(result.case10.conditionalEV*2*planckSeconds/hbar-phase)<1e-15);
-console.log('Planck time per continuing centre contact (hypothesis)',planckSeconds,'s. eV per radian per tick',factor);
+console.log('Planck time per continuing centre contact (hypothesis)',planckSeconds,'s');
 // Check each exact join and reject a changed opening count even at equal charge.
 const {clockReading,clockLink}=await import('../docs/LSS/v5-world-clock.js');
 for(const sample of examples){
   const hit=clockReading(sample.registration);
-  assert.equal(hit.intrinsicRestEnergy,null);
   assert.equal(hit.conditionalSeconds,sample.centreContacts*planckSeconds);
   assert.equal(hit.radiansPerTick,sample.phasePerReturn/sample.centreContacts);
-  assert.equal(hit.conditionalEV,hit.radiansPerTick*factor);
   assert(clockLink(sample).startsWith('./?mode=world&view=fields&'));
   const wrong=sample.registration.slice();wrong[0]++;
   assert.equal(clockReading(wrong),null);

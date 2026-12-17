@@ -7,7 +7,7 @@ import {sphere,cone,centre,sphereSeed,siteSeed,checkCampaign} from '../docs/LSS/
 
 const argv=process.argv.slice(2);
 takeLaw(argv,{runs:[law],tool:'node tools/v5.mjs'});
-const HELP='Reciprocal Seam v5 · one ordered pass\n'+
+const HELP='The reciprocal seam law · one ordered pass\n'+
 '  node tools/v5.mjs repair LEFT RIGHT [FIELD]\n'+
 '  node tools/v5.mjs simulate INPUT.json\n'+
 '  node tools/v5.mjs census\n'+
