@@ -426,3 +426,29 @@ lower-count entropy runs serve as cross-checks. These sampling bounds
 exclude errors in the supplied preparation, response calibration, clock,
 winding and reference. An arbitrary additional cost for the negative charge
 remains compatible with the records.
+
+### 2b · Conditional electron clock
+
+[Calibration](../../docs/LSS/data/reciprocal_seam_v5/world/electron-clock.json) · [Calculator](../../tools/v5-electron-clock.mjs)
+
+For a user-selected reference assign the Case 10 stationary return phase θ
+on the (0,0) opening to the electron. Use the [NIST constants](https://physics.nist.gov/cuu/Constants/Table/allascii.txt)
+for ℏ in eV s, the electron mass energy equivalent and the Planck time.
+Then T = ℏθ/(mₑc²) gives (1.39720 ± 0.00068) × 10⁻²² s per complete list.
+This is the average of 6.9860 × 10⁻²³ s per centre contact. Equal durations
+for the individual contacts would be an additional hypothesis. The phase
+allowance gives the stated bound. The standard uncertainty from the
+external electron energy alone is 4.4 × 10⁻³² s. A change of reference,
+winding or preparation is outside these uncertainties.
+
+**2a.** Hold this calibration fixed when comparing energies on the same
+clock. For a phase φ per list the assigned energy is φ mₑc²/θ. On the
+(−1,−1) control this gives 347.6 keV, with the conservative sampling range
+347.18 to 348.01 keV. The response includes the field. The clock assumes
+the identity and cannot establish it. A Planck time per centre contact
+would require about 4.19 × 10⁻²³ radians per contact for the electron,
+whereas the measured stationary phase averages 0.054235 radians per contact
+on the chosen branch and reference.
+
+Run `node tools/v5-electron-clock.mjs` to check the conversions and input
+digest. Use `--write` to rebuild the calibration after a reviewed input change.
