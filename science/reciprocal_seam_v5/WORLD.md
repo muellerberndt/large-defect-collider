@@ -469,3 +469,76 @@ on the chosen branch and reference.
 
 Run `node tools/v5-electron-clock.mjs` to check the conversions and input
 digest. Use `--write` to rebuild the calibration after a reviewed input change.
+
+## Stationary energies at sustained Level 202 openings
+
+[Group readings and controls](../../docs/LSS/data/reciprocal_seam_v5/world/stationary-openings.json) · [Individual estimates](../../docs/LSS/data/reciprocal_seam_v5/world/stationary-openings.csv.gz) · [Replay](../../tools/verify-v5-openings.mjs)
+
+**2b · Natural openings.** Use the same Level 202 campaign, manifest and
+seven receivers as the three-position experiment. Match the first count at
+observer 0, the coordinates in all four charts and the signed charge to the
+four-reading archive. Of 896,813 sustained centres, 46,966 have three
+distinct contacts with neighbours of one common charge different from that
+of the centre. The subsequent isolated release on fresh copies supplies
+the timing and motion. Use the observed exchange angle at 1118–1119 and
+transfer the Case 10 calibration by equal duration per ordered contact
+layer. Each four-position release takes three such layers at the centre.
+The duration transfer is a hypothesis. The JSON also gives the value
+under equal duration per whole list.
+
+**2a · Energy inversion.** Use the first 32 centre return probabilities
+on the [single-receiver test](#2a-and-2b--recover-spacings-from-a-single-receiver).
+Keep the 13,231 cases giving six positive spacings compatible with a
+four-position unitary. They passed 66,155 reserved comparisons. An
+additional 33,735 cases exceed the rank bound. Do not assign them an
+energy through this inversion.
+
+Let q be the absolute difference in thirds. The calibrated generator at
+each contact gives trace 2g from exchange and 3χq² from the three
+displaced positions with one excited link. With the same zero and
+winding choices as Case 10, the sum of the four phases is 6g + 9χq².
+For each of q = 1, 3, 4 the contact calibration orders the six ascending
+spacings with the second, third and sixth measured from the low mode.
+An unlabelled return spectrum alone has a reflection ambiguity. Subtract
+those three spacings and divide by four. Multiply by two thirds of
+the Case 10 eV factor to account for the list duration. The CSV reports
+this estimate per opening. The four-site transfer prediction separately
+uses the low eigenphase of the three ordered contacts, without any
+measured spacing. The largest spacing discrepancy is below 0.000022 rad.
+The calibration bound propagates an operator change of at most
+6δg + 3q²δχ through the ordered product and the electron clock interval.
+It excludes the choice of reference, timing model and release. The JSON
+reports the empirical spread of the per-opening inversion separately.
+
+| Centre and surrounding charge, either order | All spectra | Four sustained positions | Predicted stationary response in keV |
+|---|---:|---:|---:|
+| 0 and +⅓ | 5,522 | 307 | 65.29 ± 0.04 |
+| 0 and −1 | 2,313 | 111 | 577.01 ± 0.29 |
+| −1 and +⅓ | 5,396 | 309 | 1,008.37 ± 0.50 |
+
+On reversing the charges the median estimates agree within 0.1 eV for
+each pair. Equal neighbouring labels in the four-position description
+make this symmetry explicit. Only the squared difference enters the
+electric term. The measured frequencies confirm the dependence. Varying
+the neighbours of a fixed charge changes the energy. Treating the three
+values as three intrinsic species would fail both comparisons.
+
+**Closure control.** Among all 46,966 centres, 3,199 have independent
+four-reading matches at all four positions. Of these, 727 pass the
+spectral test, with at least two exterior contacts lacking a witnessed
+double in each case. A negative external load in the JSON denotes a
+missing witness. Keep the isolation assumption on every such release.
+The 13 separate closed, resolved pairs with four matching readings at
+each end have a different schedule. Using one layer per visit, their
+lower energy is the measured exchange angle minus the sharp launch
+excess. The same three contrasts give 43.49, 382.17 and 665.08 keV.
+The five sustained negative openings with a vacancy also give 382.17 keV.
+Of the twelve closed paths, six distinct charges match the four-reading
+register, and only Case 0 passes at every position. Its +⅓ against two
+neutrals gives 86.03 keV. No record satisfies the seven particle
+identification tests. The conditional response files stay separate from
+the particle catalogue.
+
+Run `node tools/verify-v5-openings.mjs` for the archive joins, three
+orientation reversals, phase arithmetic and smaller controls. Use
+`node tools/verify-v5-returns.mjs` for the earlier detector checks.

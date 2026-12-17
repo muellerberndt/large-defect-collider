@@ -44,7 +44,7 @@ export function mountFields(host){
     <output id="vf-count" role="status"></output></div>
     <label>Registered positions<select id="vf-pick"></select></label>
     <div id="vf-detail"></div>
-    <p><a href="../LSS/data/reciprocal_seam_v5/world/field-register.json">Measurements JSON</a> · <a href="particles-leptons.html#field-inertia">Three-position energy test</a> · <a href="standard-model.html?charge=-3">−1 targets</a> · <a href="./?mode=world&amp;view=catalogue">Established identities</a></p></div></details>`;
+    <p><a href="../LSS/data/reciprocal_seam_v5/world/field-register.json">Measurements JSON</a> · <a href="particles-leptons.html#field-inertia">Three-position energy test</a> · <a href="particles-leptons.html#sustained-energies">Stationary energies</a> · <a href="standard-model.html?charge=-3">−1 targets</a> · <a href="./?mode=world&amp;view=catalogue">Established identities</a></p></div></details>`;
   const el=id=>host.querySelector('#vf-'+id),kind=el('kind'),q=el('q'),pick=el('pick'),key=el('key');
   const details=host.querySelector('details');
   const solo=data.one.rows.map(r=>({...r,...data.one.registration[r.index],charges:[-3,null]}));
