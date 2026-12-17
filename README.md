@@ -8,7 +8,8 @@ Large Defect Collider is a Pragma Research simulator for finite experiments on O
 
 | Family | Web player or site | Repository | Command |
 | --- | --- | --- | --- |
-| Player replays | The [v3 player](https://ldc.floatingpragma.ai/?law=v3) in six groups. Each replay opens at `?experiment=` or `?setup=` and its id, [listed by group](#the-player). | `docs/index.html`, `docs/LSS/player.js`, the register `docs/LSS/player-experiments.js`, the row replays `docs/LSS/openwave-replays.js` | `node tools/verify-player-register.mjs` · `node tools/verify-openwave-replays.mjs` |
+| Holographic world | [Holographic world](https://ldc.floatingpragma.ai/v5/?mode=world) of the reciprocal seam law, the landing view, [described below](#holographic-world) | `docs/LSS/v5-world.js` with its replay, field and catalogue modules, [`science/reciprocal_seam_v5/WORLD.md`](science/reciprocal_seam_v5/WORLD.md), `docs/LSS/data/reciprocal_seam_v5/world` | `node tools/verify-v5-world.mjs` · `python3 -B tools/verify-v5-browser.py` |
+| Player replays | The [v3 player](https://ldc.floatingpragma.ai/?law=v3) in six groups. Each replay opens at `?experiment=` or `?setup=` and its id, [listed by group](#the-v3-player). | `docs/index.html`, `docs/LSS/player.js`, the register `docs/LSS/player-experiments.js`, the row replays `docs/LSS/openwave-replays.js` | `node tools/verify-player-register.mjs` · `node tools/verify-openwave-replays.mjs` |
 | Unified instrument | [`?experiment=work-bay`](https://ldc.floatingpragma.ai/?experiment=work-bay) on the complete Level 2 sphere | `docs/LSS/work-bay.js`, `docs/LSS/work-bay-runtime.js`, `tools/work-bay.mjs`, [`science/unified_instrument`](science/unified_instrument/REPORT.md) | `node tools/work-bay.mjs --level 4 --birth 0 --shots 256` |
 | Level 4 instrument | Repository only | [`science/level4_instrument`](science/level4_instrument/REPORT.md), `tools/work-bay-batch.mjs`, `docs/LSS/work-bay-session.js` | `node tools/work-bay-batch.mjs --input examples/level4-work-bay-batch.json` |
 | Causal sets and charts | The causal set replays, such as [`?setup=causal-growth`](https://ldc.floatingpragma.ai/?setup=causal-growth) and [`?setup=causal-consensus`](https://ldc.floatingpragma.ai/?setup=causal-consensus), and the [complete spheres](https://ldc.floatingpragma.ai/spheres.html) | `tools/causal-set.mjs`, `tools/sphere-study.mjs`, `tools/consensus.mjs`, [`science/causal_charts`](science/causal_charts) | `node tools/causal-set.mjs --help` |
@@ -22,13 +23,26 @@ Large Defect Collider is a Pragma Research simulator for finite experiments on O
 | Light, vacuum and strict pairs on complete spheres | Repository only | [`science/sphere_light`](science/sphere_light/NOTES.md), [`science/sphere_vacuum`](science/sphere_vacuum/NOTES.md), [`science/pair_field`](science/pair_field/NOTES.md) | `python3 science/sphere_light/verify.py`, and `verify.py` in the other two folders. They need NumPy, SciPy and Node. |
 | Coupling against the action unit | Repository only | [`science/pair_coupling`](science/pair_coupling/NOTES.md) | `python3 science/pair_coupling/verify.py`. Needs NumPy, SciPy and Node. |
 | Bay census | Repository only | [`science/bay_census`](science/bay_census/NOTES.md), `tools/bay-census.mjs`, `tools/verify-bay-census.mjs`, `docs/LSS/bay-census.js` | `node tools/bay-census.mjs --level 1-4` · `node tools/verify-bay-census.mjs` |
-| Data and archives | The site serves the shipped data under `LSS/data/`. Pages read the electric release `20261203-electric-seams-v1` over HTTPS. [Public data and API](https://floatingpragma.ai/experiments/lss202-data.html) | `docs/LSS/data` with its [receipts](docs/LSS/data/receipts.json), `docs/data`, `fixtures`, the saved readings of the studies in `science/` | `node tools/data-receipts.mjs` · `node tools/test.mjs --online` |
+| Data and archives | The site serves the shipped data under `LSS/data/`. The pages of the reciprocal seam law read campaign `20261216-v5-r13952-02` of release `20261216-recorded-seam-v5`, and the v3 pages read the electric release `20261203-electric-seams-v1`, each over HTTPS. [Public data and API](https://floatingpragma.ai/experiments/lss202-data.html) | `docs/LSS/data` with its [receipts](docs/LSS/data/receipts.json), `docs/data`, `fixtures`, the saved readings of the studies in `science/` | `node tools/data-receipts.mjs` · `node tools/test.mjs --online` |
 
 The site at [ldc.floatingpragma.ai](https://ldc.floatingpragma.ai/) serves every file of the `docs/` folder of `main`. A family marked repository only runs from a checkout with the command in its row. The modules `docs/LSS/sphere-field.js`, `docs/LSS/record-rulers.js`, `docs/LSS/work-bay-session.js` and `docs/LSS/bay-census.js` belong to headless tools, and no page imports them. The verifiers of light, the vacuum and strict pairs are not part of `node tools/test.mjs`.
 
 The [feature and evidence guide](FEATURES.md) repeats this table in its [map](FEATURES.md#map) and ties the browser pages, headless instruments, data exports and verification commands to the records they use. The [engine reference](ENGINE.md) states the implemented operations, units and checks. The [research rules](AGENTS.md) state how a result is worded.
 
-## The player
+## Holographic world
+
+The site opens on [Holographic world](https://ldc.floatingpragma.ai/v5/?mode=world), the player of the reciprocal seam law on the Level 202 cut of campaign `20261216-v5-r13952-02`, shot 0. Seven named receivers, observer 0 among them, each count versions of their own journal from their own home record. A receiver's journal at version k holds exactly the origins within k contacts of it ([Lean proof](https://github.com/FloatingPragma/observer-patch-holography/blob/main/Lean/Geometry/ObserverReceiptShells.lean)). From service comparisons on the surface alone the seven receivers recover all seven journals, 1,594,628,602 entries, and their 152,773,440 shared origins. Each keeps its own count and three relative coordinates, and an exact change of observer returns all 1,069,414,080 counts ([inside-out map and proofs](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/research/holography/receivers/README.md)). The World draws those three coordinate differences in four charts.
+
+| Views | Source |
+| --- | --- |
+| Hologram, Causal set | The archived first receipts of the seven receivers and the order of their events. |
+| Field responses | Archived field readings at positions unique in all four charts, with simulated follow-ups of stationary phases. |
+| Replays, Tracking, Scattering, Spectroscopy | Simulated releases on fresh copies of registered preparations. Activation and the exterior are supplied. |
+| Search evidence, Particle catalogue | The tests with withheld first reports and the field charge test, and the register of established identities. No identity has passed all seven admission tests. |
+
+The World draws receipts. It computes no radius or angle and supplies no ruler or proper duration: the same seven counts allow a separation of C and B anywhere from 2 to 837. The static de Sitter patch about one observer holds for follow-up surveys on the same registration under three stated calibrations of slice, distance and clock ([survey](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v5/research/holography/common/settled/sky/METRIC.md)). The comparison of lapse and light time at two radii that would select it over flat space is open. Charges follow the declared table of the law in thirds of e, and phases read in radians per local visit or return. [World guide](science/reciprocal_seam_v5/WORLD.md) · [Collider manual](https://ldc.floatingpragma.ai/v5/help.html)
+
+## The v3 player
 
 The player puts a rotatable cut of the native repair network next to the selected observer’s readout. Every entry replays in these two panes: the screen substrate on the left and the observer’s view on the right. Choose a replay in the finder or in the grouped list under the player. Drag to orbit, scroll or pinch to zoom, and shift-drag to pan. Play a replay or move through its stages with the timeline, the step buttons or the arrow keys, and open the record behind it with the record icon. The screen pane states how many observers the current stage lights. [Player](docs/index.html) · [Experimental journal](docs/journal.html)
 
@@ -43,7 +57,7 @@ The player puts a rotatable cut of the native repair network next to the selecte
 
 The causal replays draw every record of every observer as one event. A line joins a record to its owner’s previous record and to each neighbour record that gave it a new report. A second reading links every neighbour record that was read. Select a record to see what lies below and above it. [Causal set engine](ENGINE.md#causal-set-of-an-observers-records) · [Complete spheres](docs/spheres.html)
 
-## The other pages
+## The other v3 pages
 
 The excitation catalogue searches each registered Level 202 reporting cut by formation, native station and measurement. The signed run selector preserves the acquisition through the catalogue, face bench and 3D camera. Select a station to inspect its reciprocal wiring. The Standard Model table records the particle candidates and the measurements behind each assignment. [Excitation catalogue](docs/catalogue.html) · [Detailed catalogue](docs/reciprocal-seam-particle-catalogue.html) · [Standard Model table](docs/standard-model.html)
 
@@ -53,7 +67,7 @@ In the 3D slice builder, select a formation or enter an exact sphere address, gr
 
 The evidence page lists finite results under stable IDs, each with its source revisions, links and export instructions. Entries E12, E13 and E15 run their finite calculations in the browser and export the result, and E14–E22 carry portable replay bundles. E17–E22 replay pinned Collider sources: the observer protocol on every strict pair, the native field cohort, journal order intervals, signed field pulses, a declared source-dependent phase protocol and the archived Level 2 charge camera. [Evidence catalogue](docs/evidence.html) · [Finite evidence](science/finite_evidence/README.md)
 
-The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md) · [Collider research journal](science/JOURNAL.md)
+The collider reads reciprocal electric records on the native OPH screen. Two neighbouring observers report opposite outward flux at their common gateway. The native Rust comparison calculates the material term and its transferred charge together. The browser uses the same compiled kernel, keeps the signed field on the seam, and compares both copies of an archived read. [Reciprocal Seam v3 law](https://github.com/FloatingPragma/observer-patch-holography/blob/161baf823dbdb809627b254cf5c2020964460dc2/model/candidate_laws/reciprocal_seam/SPEC.md#electric-seams) · [Collider implementation](ENGINE.md) · [Collider research journal](science/JOURNAL.md)
 
 ## How to read a result
 
@@ -212,4 +226,4 @@ python3 tools/verify-level202-wiring.py
 
 ## Version
 
-This is version 1.0.0. It reads the electric release `20261203-electric-seams-v1` of the Reciprocal Seam law. The [release notes](CHANGELOG.md) list what the version ships and what it leaves out.
+This is version 1.0.0. It reads the electric release `20261203-electric-seams-v1` of Reciprocal Seam v3. The unreleased changes on `main` add the reciprocal seam law with campaign `20261216-v5-r13952-02`. The [release notes](CHANGELOG.md) list what each version ships and what it leaves out.

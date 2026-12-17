@@ -129,7 +129,7 @@ export function replays({$,sky,bank,pairBank,q,plot,table,stats,legend,refresh,s
     $('legend').innerHTML=legend([['#72e5d3',starPhases.get(launch)],['#b99bff',starPhases.get(alt)],['#ffce85','Selected detector']]);
     $('reading').innerHTML=stats([['Centre visit',tick],['Selected',name(focus)],
       ['Charge −3',rate(history[tick][focus])]])+
-      table(['Detector','Position','Start','Now'],points.map(p=>[
+      table(['Detector','Position','Start','At this visit'],points.map(p=>[
         `<button data-pick="${p.i}">D${p.i}</button>`,coord(p),rate(history[0][p.i]),rate(history[tick][p.i])]),focus)+
       note(`Home ${selected.home} · opening at ${labels[who]} record ${selected.opening}. The trails show the mean of the distribution on fresh copies. Each neighbour has one active visit. The centre meets D1, D2 and D3 in order.`);
     $('inspect').innerHTML=stats([['Independent directions',3],['|Determinant|',Math.abs(determinant)]])+
@@ -198,9 +198,9 @@ export function replays({$,sky,bank,pairBank,q,plot,table,stats,legend,refresh,s
       unit:labels[who]+' · '+chartNames[chart]});
     $('legend').innerHTML=legend([['#72e5d3',pairArms.get(launch)],['#b99bff',marked?'Free release':'Copy at visit 1'],['#ffce85','Selected home']]);
     $('reading').innerHTML=stats([['Local visit',tick],['Reversal at D0',rate(odds[tick])],['Other arm',rate(reference[tick])]])+
-      table(['Home','Position','Start charge','Now'],points.map((p,i)=>[
+      table(['Home','Position','Start charge','At this visit'],points.map((p,i)=>[
         `<button data-pick="${i}">D${i}</button>`,coord(p),charge(p.charge),rate(value(i))]),focus)+
-      note(`Now shows the predicted chance of finding D0’s starting charge (${charge(r.charges[0])} in thirds) at each home. The dots mark mean positions on fresh copies. Both homes remain occupied.`)+
+      note(`The last column gives the predicted chance of finding D0’s starting charge (${charge(r.charges[0])} in thirds) at each home. The dots mark mean positions on fresh copies. Both homes remain occupied.`)+
       note(`${labels[who]} received the opening of ${name(focus)} (${selected.home}) at count ${selected.opening}. After activation, each further contact adds one visit to both local clocks.`)+
       '<details><summary>Which gateway stays active?</summary>'+
       table(['Home','Slot','Neighbour','Final load'],points.flatMap((p,i)=>r.adjacent[i].map((peer,k)=>

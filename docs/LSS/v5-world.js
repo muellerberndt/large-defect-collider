@@ -157,7 +157,7 @@ export async function world(root) {
       const i=Math.min(station,ref),j=Math.max(station,ref);
       $('fig').innerHTML='<div class="ww-matrix">'+s.sites.map((h,x)=>s.sites.map((k,y)=>x===y?`<button disabled>D${x}</button>`:`<button data-cell="${x},${y}" aria-label="D${x} with D${y}" aria-pressed="${i===Math.min(x,y)&&j===Math.max(x,y)}" style="background:rgba(${x<y?'50,180,165':'143,109,200'},${.08+.86*Math.sqrt(x<y?f.pair[x][y]:f.independent[y][x])})">${fmt(100*(x<y?f.pair[x][y]:f.independent[y][x]),1)}</button>`).join('')).join('')+'</div>';
       $('legend').innerHTML=legend([['#77eadb','Upper · joint %'],['#bfb1ff','Lower · independent %']]);
-      $('reading').innerHTML=stats([['Total variation',fmt(f.scatter)],['Allowance','±'+fmt(f.scatterRadius,5)]])+hint('Choose two stations. The lower triangle uses independent launches conditioned on distinct detections. The difference tests this particular control. It does not isolate an interaction energy.');
+      $('reading').innerHTML=stats([['Total variation',fmt(f.scatter)],['Allowance','±'+fmt(f.scatterRadius,5)]])+hint('Choose two stations. The lower triangle uses independent launches conditioned on distinct detections. The difference tests this particular control and isolates no interaction term.');
       $('inspect').innerHTML=`<h2>D${i} + D${j}</h2>`+stats([['Joint',pct(f.pair[i][j])],['Independent',pct(f.independent[i][j])]])+
         hint('At '+s.receivers[who]+', the opening reports from D'+i+' and D'+j+' arrived at local counts '+s.versions[i][who]+' and '+s.versions[j][who]+'. The stop below counts subsequent release records.')+
         hint('Launch at both ends before the recorded primary pass. Count all unordered terminal pairs. Each stop uses fresh copies.')+
