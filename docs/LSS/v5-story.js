@@ -21,7 +21,7 @@ const parts=[
     'On stable laws lasting patterns build up: stars, planets, plants, animals, humans, each a patch of very many cells that acts as one observer. That they form on this sphere is our hypothesis, and the Collider shows where it starts: pairs of unlike charges that an observer can tell apart at arbitrarily late visits.',
     [['particles-leptons.html#paired-lines','352 pairs of charges'],['standard-model.html','Standard Model candidates']]],
   ['The universe reads itself into existence',
-    'The basic equation is self-reference, T(U) = U: recover the rules of a universe from its own records, run them, and the same universe comes out, builders included. Every consistent solution is a valid universe, and ours is the sphere split 202 times, built by advanced layer 2 observers, future humans from where we stand: the cell, the law and the size of the sphere are what observers recover, and they work.',
+    'The basic equation is self-reference, T(U) = U: recover the rules of a universe from its own records, run them, and the same universe comes out, builders included. Every consistent solution is a valid universe. The hypothesis is that ours is the sphere split 202 times, built by advanced layer 2 observers, future humans from where we stand: the cell, the law and the size of the sphere are what observers recover, and they work. OPH does not prove that we live in that sphere; it shows that the holographic world emerging there would be indistinguishable, to its observers, from ours.',
     [[THEORY+'#the-story','The whole story ↗']]],
 ];
 
