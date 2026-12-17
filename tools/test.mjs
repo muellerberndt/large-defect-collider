@@ -70,6 +70,7 @@ node('v5 Level 202 candidate preselection','tools/v5-candidates.mjs');
 node('v5 Level 202 relative lines and rest offsets','tools/v5-rest-test.mjs');
 node('v5 Level 202 phase meter','tools/verify-v5-phase-meter.mjs');
 node('v5 field gaps, motion and archive windows','tools/verify-v5-gap.mjs');
+node('v5 local returns and stationary phase controls','tools/verify-v5-returns.mjs');
 node('v5 isolated archived fields','tools/verify-v5-isolated.mjs');
 node('v5 blind Level 202 field inversion','tools/verify-v5-fields.mjs');
 node('v5 receipt charts, detector comparisons and spectral lines','tools/verify-v5-world.mjs');

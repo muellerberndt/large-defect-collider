@@ -1,3 +1,5 @@
+import {returnReader} from './v5-return.js';
+import returns from './data/reciprocal_seam_v5/world/mass-returns.json' with {type:'json'};
 export function candidates(root){
   const el=k=>root.querySelector('#sm-'+k);
   function reveal(){
@@ -5,6 +7,7 @@ export function candidates(root){
     if(row?.matches('details.experiment')){row.open=true;row.scrollIntoView({block:'start'});}
   }
   if(!el('query')){
+    returnReader(root,returns);
     window.addEventListener('hashchange',reveal);reveal();return;
   }
   const q=new URL(location.href),rows=Array.from(root.querySelectorAll('[data-target]'));

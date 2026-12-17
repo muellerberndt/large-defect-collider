@@ -31,7 +31,10 @@
     "centralResponse": "mass-central.json",
     "controlledReturn": "mass-controlled.json",
     "directionalResponse": "mass-directions.json",
-    "velocityShell": "mass-velocity.json"
+    "velocityShell": "mass-velocity.json",
+    "centralReturns": "mass-returns.json",
+    "returnExamples": "mass-samples.json",
+    "relativePhases": "mass-stationary.json"
   },
   "contextWithOtherLevels": [
     "localization.json",

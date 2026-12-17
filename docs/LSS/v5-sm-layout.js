@@ -1,3 +1,4 @@
+import returns from './data/reciprocal_seam_v5/world/mass-returns.json' with {type:'json'};
 // Static first paint and links for readers without JavaScript.
 import result from '../v5/standard-model-candidates.json' with {type:'json'};
 import study from './data/reciprocal_seam_v5/world/charge/world.json' with {type:'json'};
@@ -94,7 +95,21 @@ const directions=collapse('directional-response','Does a stationary signal recoi
 const velocity=collapse('velocity-shell','Can a new momentum scale turn the gap into a mass? Two choices fail the velocity check.',`
 <p>The discrete wave equation can be written in the familiar energy–momentum form by taking a sine of each half-angle. If those quantities gave the energy and momentum for the measured motion, two speeds would predict a third even with the mass and limiting speed left free.</p>
 <p>We repeated the measurement on 13 preparations, moving in both directions. All 26 comparisons missed at the intermediate setting, both with the original phase and with the sine conversion. Each test used the observed phase uncertainty. This rules out those exact formulas on the tested guides and clocks. The long-distance limit remains open. ${receipt('mass-velocity','Velocity data and checks')}</p>`);
+const tagRead=collapse('return-reader','Can a single home read the spectrum? Two return counts select a calibrated pattern.',`
+<p>We tested fresh copies of 46,966 Level 202 openings. At each centre the neighbours had a common electric charge different from the centre’s. One return takes three matched continuing records. Each copy is read only once, with no phase pulse.</p>
+<p>Try one of the simulated examples or enter your own two centre counts out of 35,377 trials at each stop. The reader checks 11 response patterns. It predicts the frequencies from that calibration. The match must lie within half the smallest distance between patterns. A separate measurement at 32 stops tests whether six frequencies suffice.</p>
+<div class="sm-filter sm-return">
+<label>Simulated centre<select id="sm-example">${returns.examples.map((x,j)=>`<option value="${j}">${x.home}</option>`).join('')}<option value="">Enter counts</option></select></label>
+${returns.pair.stops.map(t=>`<label>Hits after ${t} returns<input id="sm-hit${t}" type="number" inputmode="numeric" min="0" max="35377" step="1"></label>`).join('')}
+</div>
+<output id="sm-reading" class="sm-response" role="status"></output>
+<p><a id="sm-origin" hidden></a></p>
+<p>At 13,231 centres, six frequency differences predicted 66,155 later return rates within 0.000022 in probability. The other 33,735 needed information about the surrounding labels. Interchanging the central and background charges on uniform preparations leaves the frequencies unchanged. These readings alone cannot assign a rest mass to the centre.</p>
+<p>${receipt('mass-returns','Methods and calibration')} · ${receipt('mass-samples','Detailed examples')} · ${href('../LSS/data/reciprocal_seam_v5/world/mass-returns.csv.gz','All 46,966 locations and counts (CSV.gz)')}</p>`);
+const relative=collapse('stationary-phases','Does the recoil leave an extra frequency? The measured contacts account for the signal.',`
+<p>On six paths with measured echo distances, we used the measured occupancies, transfer probabilities and directions of the first response to predict later motion. A second detector independently recovered three frequency differences. Their largest disagreement was 0.00000033 radians per full return.</p>
+<p>The predictions covered all 12,288 return probabilities. Adding a phase of 0.02 radians to one mode was detected in all 24 preparations. Giving every mode the same shift had no visible effect. ${receipt('mass-stationary','Measurements, controls and forecasts')}</p>`);
 export function family(name){
   return header(families[name])+'<p class="v5-note">Charge is the first filter. Open a target to compare its alternatives and the measurement still needed.</p>'+
-    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+census+archived+tests+phase+spectrum+rest+clock+gap+collision+windows+symmetric+central+controlled+directions+velocity+foot;
+    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+census+archived+tests+phase+spectrum+rest+clock+gap+collision+windows+symmetric+central+controlled+directions+velocity+relative+tagRead+foot;
 }

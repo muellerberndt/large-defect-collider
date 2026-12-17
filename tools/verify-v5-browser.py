@@ -227,6 +227,20 @@ def check(browser, site, local, online):
     page.wait_for_selector("#anti-strange[open]")
     page.locator("#anti-strange a[href='#charge-test']").click()
     page.wait_for_selector("#charge-test[open]")
+    goto("v5/particles-leptons.html#return-reader")
+    page.wait_for_selector("#return-reader[open]")
+    assert "Six predicted" in page.locator("#sm-reading").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth") <= 321
+    page.locator("#sm-example").select_option("1")
+    assert "different labels" in page.locator("#sm-reading").inner_text()
+    page.locator("#sm-hit24").fill("0")
+    assert "No calibrated" in page.locator("#sm-reading").inner_text()
+    assert not page.locator("#sm-origin").is_visible()
+    page.locator("#sm-example").select_option("0")
+    page.locator("#sm-origin").click()
+    ready()
+    page.wait_for_selector("#w5-next-field")
+    assert "1 of 1 matching" in page.locator("#w5-fstatus").inner_text()
     goto("?law=v5&pass=local&key=1597151118")
     assert (
         "v5/?pass=local" in page.url
