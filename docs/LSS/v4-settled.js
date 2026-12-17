@@ -13,7 +13,7 @@ const assetBase=dataDirectory(new URLSearchParams(globalThis.location?.search??'
 const number=new Intl.NumberFormat('en-US'),fmt=n=>number.format(n);
 const files='reciprocal_seam_v4/player/';
 const archive='https://dovybzrnzxfo1.cloudfront.net/local-replays/joined-law/20261213-v4-r13952-01/observations/';
-const research='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
+const research='https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam_v4/openwave/slice202/';
 const shared='v4 keeps the primary repair, the bookings and the versioned home journal of v3, so these records are the ones v3 holds for the same seed. v4 adds a release: on copies of a chosen preparation, the existing full exchange of two neighbours contributes to each later comparison, U = exp(−iH) with H = ΣE²/108 + (π/4)Σ(I − S). The release replays in the index run it.';
 
 const sphereGroup='Complete spheres',sliceGroup='Level 202 slice';

@@ -25,7 +25,7 @@ const stateView=createObserverStateView(by('observer-state'),{onSettings:resetPo
   onRead:()=>stepTo(2),onShare:()=>stepTo(3)});
 const studyView=createMeasurementReplay(by('observer-study'),stepTo);
 const causalView=createCausalView(by('causal'),{onSelect:describeSelection});
-const causalRecord='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/observer_tests/causality/ORDER.md';
+const causalRecord='https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam/observer_tests/causality/ORDER.md';
 const detectorRecord='https://github.com/muellerberndt/large-defect-collider/blob/main/ENGINE.md#native-readout-checks-and-webassembly';
 const legends={one:[['first','This observer’s own records'],['fresh','Records added at this version'],['event','Earlier records']],
   two:[['event','In both histories'],['first','Only in the first observer’s'],['second','Only in the second observer’s']],

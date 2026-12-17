@@ -537,7 +537,7 @@ function setupPlayer(root,data,complete,chart,lines) {
         if (chosenView==='causal'&&!causal) chosenView=null;
         changeView(chosenView??built.view);
         studyView.start({status:study.status,scope:study.scope,receiptURL:built.receiptURL??new URL(files+(entry.level?'spheres.json':'journal.json'),assetBase).href,
-          program:'https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v4/SPEC.md',frames:study.frames});
+          program:'https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam_v4/SPEC.md',frames:study.frames});
         el('settled-title').textContent=built.context.title;
         el('settled-text').textContent=built.context.text;
         el('settled-check').textContent=built.context.check;

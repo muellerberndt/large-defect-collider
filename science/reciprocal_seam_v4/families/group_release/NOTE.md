@@ -436,14 +436,14 @@ So an adjacent launch at rest stays bound with about .38 of its weight for ident
 - **No observer record (2a).** The cut readings are predictions for the R homes on fresh copies. The archive contains no release.
 - **No velocity (2b).** Cone slopes are in homes per matched count on a supplied path.
 - **No test of slow bound groups.** The reader returns a deficit for a supplied attraction that localizes the group. The law's own exchange keeps about .38 of an adjacent launch at rest bound for identical labels, and .19 for distinct labels. This reader does not separate such binding from exclusion. A bound part is present but not identified as a carrier.
-- **No momentum-phased launch.** A launch with a supplied momentum phase was not tested. [transfer/pair_floor.md](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v4/openwave/transfer/pair_floor.md) finds a gap at matched nonzero momentum for two neutral uppers.
+- **No momentum-phased launch.** A launch with a supplied momentum phase was not tested. [transfer/pair_floor.md](https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam_v4/openwave/transfer/pair_floor.md) finds a gap at matched nonzero momentum for two neutral uppers.
 - **Supplied pieces.** The absolute field, the isolation, the fixed exterior, the path and the ring are supplied. Another supplied exterior would change the link prices. The magnitudes of Δ depend on the reading of the layering rule (m4).
 - **Groups with rings are untested.** Groups whose tree has a cycle were not released.
 
 **Relation to the earlier group tests.**
-- **charge-cut** ([charged_bound](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v4/openwave/charged_bound/README.md)): requiring net charge removed the gain in retention there too.
+- **charge-cut** ([charged_bound](https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam_v4/openwave/charged_bound/README.md)): requiring net charge removed the gain in retention there too.
 - **quiet-bridges**: pattern 14 put both outer lowers together in 3.28% of cases, against 24.98% for independent answers. That is a deficit of the same sign, on strict pairs.
-- **whole-return** ([group_return.md](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/group_return.md)) bounds excitation from returns of the original placement. It asks a different question.
+- **whole-return** ([group_return.md](https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam_v4/openwave/row_26/group_return.md)) bounds excitation from returns of the original placement. It asks a different question.
 - **constituents** and **triple** test compactness of prepared groups.
 
 None of them released the archived Regions groups into their own vacant branches against the independent-member product. This experiment does.

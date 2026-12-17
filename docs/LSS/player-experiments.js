@@ -2,7 +2,7 @@ import {row9Followup,row30Followup} from './row-wave-followup.js';
 import {release} from './electric-archive.js';
 import {openWaveReplays,FACE} from './openwave-replays.js';
 import {DEFAULT_LAW} from './laws.js';
-const records='https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/';
+const records='https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam/openwave/';
 // The OpenWave rows in row order, then the other experiments.
 export const experiments=[
   {id:'row-9',row:9,title:'Row 9 · Follow the daughter in the Level 202 archive',

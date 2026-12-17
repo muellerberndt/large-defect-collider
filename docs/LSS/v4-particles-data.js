@@ -7,7 +7,7 @@ export const run = 'level202-r13952';
 export const manifest = 'da2481fb5502cd5e7dfe3a99d7962a596a7ad33af50034299f46ba4a97ee5c07';
 export const archive = 'https://floatingpragma.ai/experiments/lss202-data.html?law=v4';
 export const study =
-  'https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam_v4/';
+  'https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam_v4/';
 export const law = 'reciprocal_seam_v4';
 export const families = ['Leptons', 'Quarks', 'Bosons'];
 export const tests = ['Source', 'Receiver', 'Controlled response', 'Spin or field representation', 'Species'];

@@ -2,7 +2,7 @@
 
 At station B, prepare two equally strong signals travelling in opposite directions. The surrounding receivers compare their local wave energies at three successive counts. Initially the centre of the combined readings is at rest. Does its next change measure the pull of the source A?
 
-This is a **propagation control**. It supplies the spatial continuation of the [local response measured with cold receivers](https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/medium/autonomous/NOTE.md). It uses no Level 202 archive or native source run. It tests the predicted motion using wave energy alone. The two packets are free to separate.
+This is a **propagation control**. It supplies the spatial continuation of the [local response measured with cold receivers](https://github.com/FloatingPragma/observer-patch-holography/blob/archive-2026-12-17/model/candidate_laws/reciprocal_seam/openwave/row_27/phase_source/stationary/medium/autonomous/NOTE.md). It uses no Level 202 archive or native source run. It tests the predicted motion using wave energy alone. The two packets are free to separate.
 
 [Stepper](packet.py) · [Readings](readings.json) · [Tests](test_energy_motion.py)
 
