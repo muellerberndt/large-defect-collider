@@ -4,7 +4,7 @@ import study from './data/reciprocal_seam_v5/world/charge/world.json' with {type
 const families={leptons:'Leptons',quarks:'Quarks',bosons:'Bosons'};
 const charge=q=>['−1','−⅔','−⅓','0','+⅓','+⅔','+1'][q+3];
 const href=(page,title)=>`<a href="${page}">${title}</a>`;
-const menu=`<nav class="sm-menu" aria-label="Particle comparisons">${href('standard-model.html','All targets')}${Object.entries(families).map(([k,v])=>href('particles-'+k+'.html',v)).join('')}${href('./?mode=world&amp;view=catalogue','Holographic particle catalogue')}${href('./?mode=world&amp;view=search','Search evidence')}</nav>`;
+const menu=`<nav class="sm-menu" aria-label="Particle comparisons">${href('standard-model.html','All targets')}${Object.entries(families).map(([k,v])=>href('particles-'+k+'.html',v)).join('')}${href('./?mode=world&amp;view=catalogue','Holographic particle catalogue')}${href('./?mode=world&amp;view=search','Search evidence')}${href('./?mode=world&amp;view=fields','Field responses')}</nav>`;
 const header=title=>`<div class="v5-title"><p class="v5-kicker">Holographic world · Level 202 only · Reciprocal Seam v5</p><h1>${title}</h1></div>${menu}`;
 const counts=`<div class="sm-counts">${[[result.total,'Targets'],[result.preselected,'Charge compatible'],[result.chargeClasses.length,'Field responses'],[result.stableIdentifications,'Stable identifications']].map(([n,k])=>`<div><strong>${n}</strong>${k}</div>`).join('')}</div>`;
 const status=t=>t.chargeCompatible?'Charge compatible':'No match in this test';
@@ -30,7 +30,8 @@ function dossier(t){
   const ties=t.tiedWith.map(id=>href(byId(id).record,byId(id).name)).join(', ');
   return collapse(t.id,t.symbol+' · '+t.name+' · '+status(t),`
   <p>Target charge ${charge(t.chargeThirds)} e. ${c?'The Level 202 reader recovered this response in '+c.runs+' prepared releases. The held electric relation agreed on '+c.comparisons.toLocaleString('en-US')+' bin differences.':'The prepared field trials returned no slope at this charge. Opposite polarity, other preparations and composites require separate comparisons.'}</p>
-  ${ties?'<p>Same charge target · '+ties+'</p>':''}
+${c?`<p>${t.archivedResponses.toLocaleString('en-US')} spatially isolated reports also retained this charge and unit intensity in the archive. The tests share a charge convention. They have no individual identification in common. ${href(t.fieldSearch.replaceAll('&','&amp;'),'Find these fields')} · ${href(t.archiveFile,'Download CSV.gz')}</p>`:''}
+${ties?'<p>Same charge target · '+ties+'</p>':''}
   <p>${t.nextComparison} Stability and species remain unresolved.</p>
   <p>${href('#charge-test','Open the charge experiment')} · ${href('standard-model.html#'+t.id,'Return to table')}</p>`);
 }
@@ -41,6 +42,11 @@ ${study.responses.map(c=>`<p><b>${charge(c.thirds)} e</b> · ${c.runs} trials ac
 <p>Every compatible target has the same standing within its charge class. Omitting this one comparison leaves every target tied. The experiment measures no generation, spin, colour, lifetime or rest mass. The available preparations do not cover every charge and the usual charge orientation is assumed.</p>
 <p>${href(result.source,'Measured responses')} · ${href('./?mode=world&amp;view=search','Holographic world')}</p>`);
 const receipt=(tag,words)=>href('../LSS/data/reciprocal_seam_v5/world/'+tag+'.json',words);
+const census=collapse('field-census','Which fields persist across the entire overlap? 896,813 positions pass the four-reading test.',`
+<p>Use all 152,773,440 shared opening reports. A position must be unique among them in each of the four tested charts, with no time coordinate used to separate coincident positions. Of 2,486,794 spatially isolated reports, 1,865,244 have three complete services. The first three intensity and electric readings selected 1,020,412 terminal forecasts. All four readings matched at 179,437 negative, 178,689 neutral and 538,687 positive positions.</p>
+<p>Of 1,020,373 predictions with another position at the same opening count, 896,777 agreed. Shifting the terminal reading to the next position gave 337,631 matches. Matching endpoints hid 69,915 interruptions. A replacement retaining every measured property could pass.</p>
+<p>The preselection requires the same charge class in both the archive and the separate guide trials. Either design alone leaves the same 17 charge-compatible targets. Both depend on the supplied electric convention. No experiment here measures an individual moving from the archived pass into a guide.</p>
+<p>${href('./?mode=world&amp;view=fields','Explore the archive')} · ${href(result.archive,'Counts and downloads')}</p>`);
 const archived=collapse('archived-field','What stays visible across local services? One isolated example in the opening window.',`
 <p>In the seven-way overlap, take observer 0’s records 0 through 2,048 and pool equal reconstructed triples before reading intensity and electric response. Of 6,107,011 reports, 4,159,123 have all three local services. Four of these are spatially isolated under all four chart choices in the window.</p>
 <p>Only the field at (4, 4, 2) predicts and preserves one unit and +⅓ e across the three incoming readings and terminal comparison. The first reports reach C, A₀, A₁, A₂, B, B⁻ and B⁺ at 4, 5, 5, 3, 3,728, 3,727 and 3,729 on their own journals. A second count across all 152,773,440 shared records confirms that this triple remains unique in the four tested charts.</p>
@@ -54,5 +60,5 @@ const spectrum=collapse('beats','Do the frequencies survive a change of clock? O
 <p>These are prepared fields. A physical rest frequency and an independent relation between the two calendars remain open. ${receipt('field-spectra','Beat frequencies and controls')}</p>`);
 export function family(name){
   return header(families[name])+'<p class="v5-note">Charge is the first filter. Open a target to compare its alternatives and the measurement still needed.</p>'+
-    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+archived+tests+phase+spectrum+foot;
+    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+census+archived+tests+phase+spectrum+foot;
 }

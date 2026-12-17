@@ -7,10 +7,16 @@ const load=file=>JSON.parse(readFileSync(new URL('../docs/LSS/data/reciprocal_se
 const panels=readPanels(load('opening'),load('later'),load('world'));
 const classes=new Map();
 for(const p of panels)if(p.early)classes.set(p.early.q,(classes.get(p.early.q)??0)+1);
+const archive=JSON.parse(readFileSync(new URL('../docs/LSS/data/reciprocal_seam_v5/world/fields/results.json',import.meta.url)));
+assert.equal(archive.manifest,pin);
 const list=[];
 function target(family,id,name,symbol,thirds,test){
-  const matches=classes.has(thirds);
+  const response=archive.response.find(a=>a.thirds===thirds);
+  const matches=classes.has(thirds)&&!!response?.confirmed;
   list.push({id,name,symbol,family,chargeThirds:thirds,chargeCompatible:matches,
+    archivedResponses:response?.confirmed??0,
+    archiveFile:response?'../LSS/data/reciprocal_seam_v5/world/fields/'+response.csv:null,
+    fieldSearch:response?'./?mode=world&view=fields&charge='+thirds:null,
     status:matches?'charge-compatible':'no-match-in-preparations',
     stability:'unmeasured',species:'unresolved',nextComparison:test,
     record:'particles-'+family+'.html#'+id});
@@ -39,10 +45,10 @@ for(const [id,name,sym,q,test] of [
 ]) target('bosons',id,name,sym,q,test);
 for(const t of list)t.tiedWith=list.filter(s=>s!==t&&s.chargeThirds===t.chargeThirds).map(s=>s.id);
 const result={title:'Standard Model candidates',law:'reciprocal_seam_v5',level:202,campaign:job,manifest:pin,
-  updated:'2026-12-17',source:'../LSS/data/reciprocal_seam_v5/world/charge/world.json',
+  updated:'2026-12-17',archive:'../LSS/data/reciprocal_seam_v5/world/fields/results.json',source:'../LSS/data/reciprocal_seam_v5/world/charge/world.json',
   targets:'https://pdg.lbl.gov/2026/tables/contents_tables.html',catalogue:'./holographic-particles.json',
-  comparison:'One charge test in the supplied v5 polarity. Level 202 prepared field differences only. A compatible target is a hypothesis. An unmatched charge leaves the target open outside these preparations.',
-  sensitivity:'Omitting the electric comparison leaves every target tied. No field test here resolves spin, lifetime or rest mass.',
+  comparison:'One charge test in the supplied v5 polarity. A charge class must occur both among spatially isolated Level 202 archive responses and in the independent prepared Level 202 field comparison. There is no individual match between the two designs. A compatible target is a hypothesis. An unmatched charge leaves the target open outside these preparations.',
+  sensitivity:'Each design alone yields the same three classes. Omitting the electric comparison leaves every target tied. No field test here resolves spin, lifetime or rest mass.',
   chargeClasses:[...classes].sort(([a],[b])=>a-b).map(([thirds,runs])=>({thirds,runs,targets:list.filter(t=>t.chargeThirds===thirds).map(t=>t.id)})),
   total:list.length,preselected:list.filter(t=>t.chargeCompatible).length,stableIdentifications:0,candidates:list};
 assert.equal(new Set(list.map(t=>t.id)).size,30);

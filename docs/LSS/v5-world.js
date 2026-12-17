@@ -2,6 +2,7 @@
 import {labels,chartNames,position,validate,causal,pin,job} from './v5-world-model.js';
 import {checkRegistry,searchRegistry} from './v5-world-catalogue.js';
 import {readPanels} from './v5-field-charge.js';
+import {explorer} from './v5-isolated.js';
 import {scene} from './v5-world-plot.js';
 const dataURL=new URL('./data/reciprocal_seam_v5/',import.meta.url);
 
@@ -12,7 +13,7 @@ const tuple=v=>'('+v.map(x=>Number.isInteger(x)?x:fmt(x,3)).join(', ')+')';
 const count=n=>n.toLocaleString('en-US');
 const sub=(a,b)=>a.map((v,j)=>v-b[j]);
 const num=(n,max,fallback=0)=>Number.isInteger(Number(n))&&+n>=0&&+n<=max?Number(n):fallback;
-const tabNames={sky:'Hologram',order:'Causal set',track:'Tracking',pair:'Scattering',spectrum:'Spectroscopy',search:'Search evidence',catalogue:'Particle catalogue'};
+const tabNames={sky:'Hologram',order:'Causal set',track:'Tracking',pair:'Scattering',spectrum:'Spectroscopy',fields:'Field responses',search:'Search evidence',catalogue:'Particle catalogue'};
 const stats=rows=>'<div class="ww-data">'+rows.map(([k,v])=>`<span>${k}<strong>${v}</strong></span>`).join('')+'</div>';
 const table=(titles,rows,focus=-1)=>`<div class="ww-table"><table><thead><tr>${titles.map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===focus?'ww-on':''}">${r.map(x=>'<td>'+x+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
 const hint=t=>`<p class="v5-note">${t}</p>`;
@@ -58,8 +59,8 @@ export async function world(root) {
     <div class="ww-pane"><header id="w5-head">Receiver</header><div class="ww-body" id="w5-inspect"></div></div>
   </div>
   <div id="w5-method"></div></div>`;
-  const [sky,tracks,spectra,localization,holdout,charge,early,late,registry]=await Promise.all([
-    ...['sky','tracks','spectra','localization','holdout','charge/world','charge/opening','charge/later'].map(fetchView),
+  const [sky,tracks,spectra,localization,holdout,charge,early,late,summary,registry]=await Promise.all([
+    ...['sky','tracks','spectra','localization','holdout','charge/world','charge/opening','charge/later','fields/results'].map(fetchView),
     fetch(new URL('../v5/holographic-particles.json',import.meta.url)).then(r=>r.json()).then(checkRegistry)
   ]);
   const panels=readPanels(early,late,charge);
@@ -76,6 +77,7 @@ export async function world(root) {
   if(key<0)key=sky.rows.findIndex(x=>x[0]===1510014976);
   let version=num(q.get('version')??sky.rows[key][2][who],sky.stops[who]);
   let tick=num(q.get('tick')??8,64,8),timer,payload;
+  const archiveFields=explorer({sky,summary,query:q,save:value=>{payload=value;},address});
   const inSky=()=>page==='sky'||page==='order';
   const local=()=>page==='track'||page==='pair';
   const current=()=>tracks.levels[run];
@@ -89,7 +91,7 @@ export async function world(root) {
   const show=(id,v)=>{$(id).hidden=!v;};
   function configure(){
     const isSky=inSky(),isTrack=local(),level=current();
-    for(const [id,v] of Object.entries({run:isTrack||page==='spectrum',who:isSky||isTrack||page==='search',chart:page==='search'||page==='sky'||(page==='track'&&level.level===202),station:isTrack,ref:isTrack,key:isSky}))$(id).closest('label').hidden=!v;
+    for(const [id,v] of Object.entries({run:isTrack||page==='spectrum',who:isSky||isTrack||page==='fields'||page==='search',chart:page==='fields'||page==='search'||page==='sky'||(page==='track'&&level.level===202),station:isTrack,ref:isTrack,key:isSky}))$(id).closest('label').hidden=!v;
     $('who').closest('.ww-strip').hidden=page==='catalogue';
     show('find',isSky);
     show('tools',page==='track'&&level.level===202||page==='sky');
@@ -213,7 +215,7 @@ export async function world(root) {
     $('fig').innerHTML='<div class="ww-body"><label>Search by name, ID, observer or field property<input type="search" id="w5-q" placeholder="Search established identities"></label><div id="w5-matches"></div></div>';
     $('legend').innerHTML='<a href="holographic-particles.json">Catalogue JSON</a> · <a href="holographic-particles.schema.json">Schema</a> · <a href="llms.txt">Agent guide</a>';
     $('reading').innerHTML=hint('The register covers only the sampled Level 202 world. A repeatable pattern can be produced by different individuals. An empty register leaves the existence of particles open.')+
-      button('page','search','Review the search')+' <a href="standard-model.html">Standard Model candidates →</a>';
+      button('page','fields','Inspect archived fields')+' '+button('page','search','Review the search')+' <a href="standard-model.html">Standard Model candidates →</a>';
     $('inspect').innerHTML=Object.entries(registry.admission).map(([k,v])=>hint('<strong>'+k[0].toUpperCase()+k.slice(1)+'</strong> · '+v)).join('');
     function apply(){
       query=$('q').value;
@@ -259,17 +261,17 @@ export async function world(root) {
     for(const id of ['t','val']){$(id).max=max;$(id).value=t;}
     $('prev').disabled=t===0;$('next').disabled=t===max;
     $('time').textContent='/ '+count(max)+(inSky()?' first records':' release steps');
-    if(inSky()) archive(); else if(local())track();else if(page==='spectrum')spectrum();else if(page==='catalogue')register();else evidence();
+    if(inSky()) archive(); else if(local())track();else if(page==='spectrum')spectrum();else if(page==='fields')archiveFields.show(who,chart);else if(page==='catalogue')register();else evidence();
     address();
   }
   function address(){
     const opts={mode:'world',view:page,chart,who,run,station,ref,tick,version,origin:sky.rows[key][0],compare:reference,spectrum:spectral,line:mode};
-    const compact=page==='catalogue'?{mode:'world',view:page,...(query?{q:query}:{})}:page==='search'?{mode:'world',view:page,who,chart}:opts;
+    const compact=page==='fields'?{mode:'world',view:page,who,chart,...archiveFields.params()}:page==='catalogue'?{mode:'world',view:page,...(query?{q:query}:{})}:page==='search'?{mode:'world',view:page,who,chart}:opts;
     history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(compact));
   }
   function refresh(){
     configure();paint();
-    if(page==='catalogue'||page==='search'){
+    if(page==='catalogue'||page==='search'||page==='fields'){
       $('method').innerHTML='<details><summary>Data and filters</summary><p>Level 202 · '+job+' · <code>'+pin+'</code></p><a href="holographic-evidence.json">Machine-readable measurements</a> · <a href="holographic-particles.json">Accepted identities</a></details>';
       return;
     }

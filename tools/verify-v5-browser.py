@@ -199,6 +199,19 @@ def check(browser, site, local, online):
         page.reload()
         ready()
         assert page.locator("#w5-q").input_value() == "202"
+    goto("v5/?mode=world&view=fields&charge=1&C=4")
+    page.wait_for_selector("#w5-next-field")
+    assert "1 of 1 matching" in page.locator("#w5-fstatus").inner_text()
+    page.locator("#w5-who").select_option("4")
+    page.wait_for_selector("#w5-next-field")
+    assert "3,728" in page.locator("#w5-inspect").inner_text()
+    page.locator("#w5-clear-fields").click()
+    page.locator("#w5-next-field").click()
+    assert "2 of 538,687" in page.locator("#w5-fstatus").inner_text()
+    page.locator("#w5-sign").select_option("0")
+    page.wait_for_selector("#w5-next-field")
+    assert "1 of 179,437" in page.locator("#w5-fstatus").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth") <= 321
     goto("v5/standard-model.html?filter=1")
     rows = page.locator("[data-target]:visible")
     assert rows.count() == 17
