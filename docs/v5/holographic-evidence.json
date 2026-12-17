@@ -17,7 +17,12 @@
     "field-check": "field-check.json",
     "field-spectra": "field-spectra.json",
     "field-tracks": "field-tracks.json",
-    "isolated": "fields/results.json"
+    "isolated": "fields/results.json",
+    "neutralDispersion": "rest-test.json",
+    "phaseMeter": "phase-meter/result.json",
+    "phaseData": "phase-meter/fields.json",
+    "phaseSettings": "phase-meter/settings.json",
+    "phaseEstimates": "phase-meter/blind.json"
   },
   "contextWithOtherLevels": [
     "localization.json",

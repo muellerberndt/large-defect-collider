@@ -55,3 +55,32 @@ Use intensity one and the same signed electric reading at all three incoming com
 The field list contains 179,437 negative, 178,689 neutral and 538,687 positive responses. The test holds the opening registration fixed through the local services. A count specifies the first delivery, with no proper-time calibration for the service sequence. A history compatible with all sampled readings can still change in between. The comparison with prepared releases matches charge classes alone. Using either design by itself keeps the same 17 targets. Neither design establishes a stable particle.
 
 Run `node tools/verify-v5-isolated.mjs` to check all three digests, the decompressed coordinates and the example in the seven receiver frames. A query for charge 1 in thirds, count 4 and position (4, 4, 2) has one result.
+
+## 2a · Can the phase imply a rest energy?
+
+[Neutral guide comparison](../../docs/v5/particles-leptons.html#rest-test) · [Regional phase meter](../../docs/v5/particles-leptons.html#phase-meter) · [Input and result index](../../docs/v5/holographic-evidence.json)
+
+Use only the six Level 202 panels from the v5 spectroscopy comparison. These are simulated releases with a supplied uniform neutral reference. For a relative frequency w, a rest frequency R in radians per return, and a guide phase gradient k, test the hypothesis
+
+    (R + w)² = R² + c² k²
+    R = (c² k² − w²) / (2w).
+
+A measured beat between the two branches at k = π/2 − p, divided by their unfolded separation 2p, supplies a trial speed. This uses modes 3 and 4, 6 and 8 or 10 and 11 according to length. Only the first two low modes are used for the overlap test, since on seven stations the third low mode also enters the speed estimate. For each line use the envelope of both measured phase panels and their sampling allowances. R increases with speed and decreases with positive w. On L202-4 the intervals for the first two modes are [0.995339, 0.995387] and [0.984614, 0.984641] in radians per complete return, rounded outwards. The six first-versus-second comparisons all disagree. The estimate uses one time unit for both speed and frequency within a guide. A constant rescaling of that unit cannot restore equality.
+
+An independent check follows directly from the guide relation sin w = sin² k. Near π/2 the split about that carrier is 2Ω with Ω = 2 asin(sin |p| / √2). The limiting slope is √2. Use that exact conditional speed on the low branch and solve for R on the first line, then test the next two. Both predictions miss on all six guides. If speed is freely fitted with R on the first two, the third still misses. A synthetic known-offset dispersion passes. The observed low branch expands as w = k² − k⁴/3 + O(k⁶). Matching the first term at speed √2 suggests R = 1. The relativistic formula would then require −k⁴/2. The leading match is a kinetic coefficient under the guide assumptions. It cannot establish a rest energy. A different physical ruler, branch or long-distance theory remains open. Run `node tools/v5-rest-test.mjs` to reproduce, with `--write` to regenerate the [comparison](../../docs/LSS/data/reciprocal_seam_v5/world/rest-test.json).
+
+### Test the detector independently of the mass hypothesis
+
+Use fresh copies of the same two Level 202 seven-station guides, the registered primary pass and one unit initially at either end. Test the three electric classes with zero initial internal fields and a fixed exterior. Use each of the four charts about observer 0. Count matched continuing records after release. At record 16 apply a supplied phase to occupancy in the region of positive third coordinate. Read terminal occupancy anywhere in the region of negative third coordinate at additional counts 8, 16, 24, 32, 48, 64, 96 and 128. All these settings use fresh copies. The 48 panels share guides and calibrations.
+
+With unit occupancy the terminal probability is a constant plus a sine and cosine of the regional phase. At each delay use the four settings 0, π/2, π and 3π/2 to form
+
+    Z = (P₀ − Pπ) + i (P₃π/₂ − Pπ/₂).
+
+Pick the largest baseline |Z|. Compare the argument at that same delay to the baseline, modulo 2π, in three shuffled control settings. They impose +0.10 and −0.10 radian regional increments or a +0.10 radian common phase. The common phase multiplies the whole one-unit amplitude by one scalar of modulus one. It cancels before the terminal probabilities are sampled. A fourth control records regional occupancy first, keeping every result. This removes the fringe.
+
+The 7,680 aggregate binomial frequencies use 2³² copies per setting. With δ = √(log(2 × 7680 / 0.001)/(2 × 2³²)) + 10⁻¹⁰, a simultaneous conditional error bound for each Z is ε = 2√2 δ. The radius on the phase difference is the sum of asin(ε/|Z|) for the two measurements. The bound accounts for selection among delays. The maximum radius is 0.004082 radian. All 96 regional shifts agree and exclude zero, all 48 common controls agree with zero. Every fringe after recording is below ε. Run `node tools/verify-v5-phase-meter.mjs` for a second decoder of the [raw counts](../../docs/LSS/data/reciprocal_seam_v5/world/phase-meter/fields.json).
+
+### 2b · The missing comparison
+
+A possible future test uses two coherent histories that meet again in the same internal state. On separate matched trials compare independently calibrated clocks on both paths. Change their proper-time difference while keeping the phase of every manipulation fixed or independently measured. In a local description with a free action −E₀τ, the slope of corrected unwrapped phase versus proper-time difference gives −E₀/ℏ. A clock that reveals the path can erase interference. A variable phase from the apparatus proportional to the time difference is exactly confounded with this slope. Reversal removes a fixed offset only. A physical test needs a control for such a variable phase and a held-out geometry. [Loriani et al. on proper time and pulse contributions](https://pmc.ncbi.nlm.nih.gov/articles/PMC6777965/) describe the distinction for matter-wave interferometry. Here only the phase readout is calibrated. No two-path proper-time difference has been measured on these v5 releases.

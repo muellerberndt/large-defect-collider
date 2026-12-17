@@ -67,6 +67,8 @@ node('v5 shared angular inputs','tools/v5-ports.mjs','--check');
 node('v5 all sharp columns and native primary replay','tools/verify-v5-kernel.mjs');
 node('v5 paired records, sealed local reconstruction and home journals','tools/verify-v5-views.mjs');
 node('v5 Level 202 candidate preselection','tools/v5-candidates.mjs');
+node('v5 Level 202 relative lines and rest offsets','tools/v5-rest-test.mjs');
+node('v5 Level 202 phase meter','tools/verify-v5-phase-meter.mjs');
 node('v5 isolated archived fields','tools/verify-v5-isolated.mjs');
 node('v5 blind Level 202 field inversion','tools/verify-v5-fields.mjs');
 node('v5 receipt charts, detector comparisons and spectral lines','tools/verify-v5-world.mjs');
