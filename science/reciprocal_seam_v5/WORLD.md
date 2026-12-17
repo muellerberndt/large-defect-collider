@@ -588,3 +588,55 @@ and a simultaneous sampling risk of 0.001 for at most 200,000 rates.
 The previously measured exchange and field calibration has its own
 allowance. Check the 936 held probabilities at returns 5, 12 and 37
 with `node tools/verify-v5-reversal.mjs`.
+
+### Common external fields and regional entropy
+
+[Field grid and held detector readings](../../docs/LSS/data/reciprocal_seam_v5/world/field-environment.json)
+
+Use the six openings and clocks above. For each common field triple in
+{−4,…,4}³ allow either sign for each charge difference separately. These
+limits span the preceding controlled fields. Other external preparations
+remain possible. Order the lowest phases a ≤ b ≤ c from the three
+responses. Give a fit the freedom to change both scale and common origin.
+For the reference spacing ratio R test (c−a) − R(b−a) = 0. Sorting
+changes no component by more than the maximum input error e. Thus with
+the quoted reference radius δR the allowance is 2(R+δR)e + δR(b−a).
+No combination passes. Even the best case has absolute residual 0.00027043
+against allowance 0.00009247. This is a finite calibration test. The
+choice closest to the target uses the target itself and has no predictive
+standing.
+
+**2a · Reproduction.** For centre 0 and three leaves i set
+Dᵢ = d² + 2d fᵢ, for signed contrast d in thirds. Each of the three
+successive generators is the common diagonal χ(0,D₁,D₂,D₃) plus
+g times the outer product of the centre minus active leaf unit vectors.
+The diagonal removes the common opening electric cost. Multiply the three
+exp(−iH) matrices in time order and use the lowest phase on the branch
+continued from symmetric exchange. With zero electric term the phases
+span 0 to 2.921 radians. Turning on the electric term moves any phase
+by at most 3χ max|Dᵢ| ≤ 1.334 radians, so the cut at −1.6 is safe.
+The bound follows by integrating the generator variation, at most the
+sum of the three operator norms. For calibration errors the product
+distance is bounded by 6δg + 3 max|Dᵢ| δχ. Convert chord to angle by
+twice the arcsine of half that bound. Direct native propagation confirms
+all 4,374 signed settings. With the original electron scale even the
+muon phase modulo one turn lies above this low branch. Additional full
+turns alone cannot repair the comparison.
+
+**2a and 2b · Regional control.** Use the same sites at zero opening
+field. Prepare populations (.35,.25,.20,.20) in centre and contact order,
+with only the centre and first leaf coherent. Set their off-diagonal
+entry to (X−iY)/2, X=.20, with Y=.05 or .35 on separate copies.
+The first-contact generator is real. Its mean and all initial populations
+agree between these mixtures. On other copies rotate the first leaf by
+π/2 or π and measure its charge after the list. With u the first-leaf
+row of the first contact, the rate minus the diagonal prediction is
+Re(u₀ conjugate(u₁) exp(−i angle) (X−iY)). The two readings determine
+X and Y and predict the held zero-rotation rate. All twelve pass.
+For centre and leaf populations a,b let N = a+b and
+L = √((a−b)²+X²+Y²). The entropy of the regional detector uses
+probabilities 1−N and (N±L)/2. The change is −0.11337 nats within
+0.00003. Adding a common generator offset changes neither that entropy
+nor the held probability, as the evolution acquires only a common phase.
+This test does not supply a calibrated area response or identify the
+detector entropy with the entire gravitational source.
