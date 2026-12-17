@@ -313,3 +313,116 @@ These results are relative to a specified exchange and electric zero. Adding a c
 **Uncertainty.** Use 2⁴⁸ simulated trials per rate. In each series take ε = sqrt(log(2m/0.001)/(2N)) + 10⁻¹⁰ with m = 10,000. For the pulse reader bound u and v by placing their numerators and denominators at opposite extremes, propagate through decreasing acos and increasing r/sin r, and use all endpoints for signed products and ratios. For the stationary reader let q = g sin(2r)/r. An entry of a contact rotation changes by at most δg + δd after removing the common phase. The error in the product q is bounded by 4(δg + δd). For the field recurrence each F has radius 4ε. Bound the cosine error by 8ε(1+|cos ω|)/(|D(9)|−8ε) and propagate through acos. Use |A| ≤ 4 and |Δcos(nω)| ≤ n δω. Allowances cover counting on the tested model. They do not cover the physical reference, stationarity premise or choice of law.
 
 **Neutral control.** On the 249 four-home neutral follow-ups, read the outer intensity D, the inner B just before BD, and the outer intensity P after a positive quarter turn on B and the balanced contact. For a pure stationary wave relative to the uniform ray, the outer amplitude after one list is its old amplitude times exp(−iω). With a = (1−i)/2 and b = (1+i)/2 its new value is a times the old outer amplitude plus b times the inner one. Eliminating their ratio gives cos ω = 1−P/(2D) and sin ω = (D+P−B)/(2D). For a stationary mixture the resulting point is an outer-intensity-weighted circular mean. Its radius drops below one for distinct visible phases. All 1,992 pure readings fit and all 3,984 mixtures fail the single-line test. Independent temporal interference agrees on 1,494 nonuniform checks. [Counts](../../docs/LSS/data/reciprocal_seam_v5/world/field-phases.csv.gz) use 2⁴⁰ simulated trials per setting, m = 100,000 and separate fresh copies. Although 96 forks separate the four sites from each other, none has four unique spatial bins against the entire archive. These are method checks only.
+
+## Stationary negative charge on three positions
+
+[Lepton comparison](https://ldc.floatingpragma.ai/v5/particles-leptons.html#field-inertia) · [Measurements](../../docs/LSS/data/reciprocal_seam_v5/world/mass-motion.json) · [Numerical checks](../../tools/verify-v5-motion.mjs)
+
+### 2b · Positions and clocks
+
+Reciprocal Seam v5, Level 202, 20261216-v5-r13952-02 shot 0, manifest SHA-256
+`e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a`.
+The registration covers twelve closed paths. The seven receivers C (observer 0),
+A₀, A₁, A₂, B, B⁻ and B⁺ can distinguish the positions in each of the four
+charts. Case 10 has one negative charge among neutral neighbours. Call
+1576626790 the centre and 1576626791 and 1576629657 the first and second
+leaves. C first registers them at counts 4626, 4627 and 4625 respectively.
+The initial signed internal fields are zero. The two exits end on doubles.
+
+The continued experiment is simulated. On each fresh copy hold the exterior
+fixed and activate each contact once in its recorded order. One such list
+gives the centre two visits, first to one leaf then to the other. Each leaf
+has one visit. Set this duration to one, one path edge to one and ℏ to one.
+Contact order and the opening counts supply no physical clock rate.
+
+### 2a · Four readings on Case 10
+
+1. **Charge spectroscopy.** At one and two lists record the position of the
+   distinct charge. Use sharp launches and each pair in equal proportions
+   at four relative quarter turns, with no intermediate reading. For each
+   position projector P the two sets of probabilities determine the matrices
+   A = U†PU and B = U†AU. Solve PU = UA and AU = UB simultaneously for all
+   positions. Use the smallest right singular vector and its unitary polar
+   factor. A common phase remains arbitrary. On the shortest arc the two
+   spacings are 0.901375 and 2.248140 radians per list.
+2. **Recoil.** Prepare the stationary mode with largest uniform overlap.
+   Multiply by exp(iqx), using x = (0,1,−1). Five equally spaced kicks over
+   a turn give the derivative at zero of the observed mean position, since
+   the largest position difference is two. The first four stops determine
+   a two-frequency sine sum. The remaining twenty confirm it. Both spacings
+   agree with spectroscopy. The derivative at time zero of this interpolation
+   gives inverse inertia 1.362686. Its reciprocal is 0.733845 with sampling
+   interval [0.73319,0.73450] from spectroscopy. Adding one turn to the lower
+   frequency changes the inferred inertia to 0.119808 at identical list
+   readings. The response per list changes sign by list four.
+3. **Unequal encounters.** In two lists compare a stay at the centre with
+   excursions via either leaf. All return to the same charge and links.
+   Reversing both incoming fields by f ↦ −3−f on new matched preparations
+   cancels the signed electric detuning in the average of paired phases.
+   With the exchange angle g from first-leaf counts, the residual cost η
+   per active encounter is −0.00000017 ± 0.00000860. Injected costs +0.0125
+   and −0.027 are recovered. A charge present even while waiting acquires
+   a common phase invisible to the comparison.
+4. **Mean energy and entropy.** At each stationary mode measure the centre
+   probability x. On separate copies mark the second leaf at release,
+   retaining both outcomes, then measure the first leaf probability y on
+   list two. The contact calibration on these stationary mixtures gives
+   differences of integrated generator expectation
+   ΔK = 3.042607 Δx − 8.036933 Δy. Around the equal mixture both rates
+   are 1/3. Their binary entropies in nats obey δS = ln(2) δp there.
+   This gives δK = 4.389554 δS₁ − 11.594844 δS₂. The finite differences
+   use probabilities. Applying the local entropy derivative to a large
+   change would be incorrect.
+
+**What fixes the zero?** Set the cost of symmetric exchange and the cost
+at zero field to zero. Assume no other cost for carrying the negative
+through the list. Let d be half the price of an excited link. Each contact
+has exchange trace 2g, active trace 2η and two leaf alternatives at electric
+cost 2d each. The two traces sum to T = 4(g+η) + 8d = 3.474926.
+The determinant of the ordered product fixes the sum of stationary phases
+modulo a turn. Choose zero extra turns. Completeness gives the same sum for
+the three mean energies. For either set of gaps the lowest value is
+(T − gap₁ − gap₂)/3.
+
+| Reading per list | Conditional estimate | Sampling allowance |
+|---|---:|---:|
+| Stationary phase, radians | 0.108471 | ±0.000053 |
+| Mean energy, ℏ per list | 0.108553 | ±0.000022 |
+| Mean minus phase in these units | 0.0000823 | ±0.0000424 |
+
+The source candidate and return phase differ because the contact generators
+switch. Their difference cancels T. These are complementary readings of one
+preparation, so averaging them would lose information. At a flat time-symmetric
+slice, assigning all varying stress to contact midpoints in the proposed
+linearized constraint predicts a fixed-volume area variation ratio of 14/9
+at radii 3 and 2. The detector has measured neither these areas nor the
+stress distribution. This calculation supplies no independent energy zero.
+
+### What transfers
+
+The forecast bank covers seven launches at 5, 12, 37 and 101 lists on each
+of twelve paths. All 1,064 scalar probabilities pass. Copying the location
+after each layer fails 1,018 checks. A 0.0125 cost at the original position
+fails 998. Adding 0.25 to all positions per layer fails none. It shifts
+both Case 10 estimates by 0.50. Changing the two opening fields to −1
+with the corresponding boundary adjustment gives 0.073785 ± 0.000052 for
+the stationary phase and 0.036748 ± 0.000053 after subtracting the initial
+electric cost throughout both contacts. Only (0,0) was the archived setting.
+
+One positive third among neutral singles gives effective inertia 0.732291
+on three positions and 0.499714 on five. Unit-speed relativistic dispersion
+fails on every path for both p = πj/n and p = 2 sin(πj/(2n)). On the
+five-position path even fitting speed and rest energy on the first two gaps
+misses the fourth. These are limited tests of two supplied momentum rules.
+Neither a lepton identity nor an intrinsic rest energy follows.
+
+Use `node tools/verify-v5-motion.mjs` from the repository root. The JSON
+orders the cases from 0 to 11. The simulated rate banks use multinomial or
+binomial draws. The main bank uses 2^46 trials per setting and a simultaneous
+Hoeffding allowance over up to 200,000 rates at risk 0.001. The separate
+interference bank uses 2^44 and up to 8,192 rates at the same risk. The
+joint bounds add the two risks. Exact probability recoil and earlier,
+lower-count entropy runs serve as cross-checks. These sampling bounds
+exclude errors in the supplied preparation, response calibration, clock,
+winding and reference. An arbitrary additional cost for the negative charge
+remains compatible with the records.

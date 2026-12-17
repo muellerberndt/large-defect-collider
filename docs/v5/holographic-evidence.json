@@ -39,6 +39,7 @@
     "pairedSpectra": "mass-pairs.json",
     "entropyComparison": "mass-source.json",
     "neutralForks": "mass-fork.json",
+    "stationaryMotion": "mass-motion.json",
     "fieldRegister": "field-register.json",
     "sidePhaseCounts": "field-phases.csv.gz"
   },
