@@ -177,3 +177,31 @@ The least singular value of R(1) exceeds 0.0222 before the three-radius matrix e
 Indeed the two interfering amplitudes have magnitudes √(pu) and √((1−p)v). At zero kick their output probability is v. Squaring the remaining quadrature gives the identity above. Measured J² differs from this prediction by at most 0.000008. On 2³⁸ simulated copies all 72 held π responses agree with 2p(u−v) within 0.000022. Recording the pre-kick position erases the effect and a common added phase leaves it unchanged. A π response alone cannot recover p when u = v. This accounts for a direct contact contribution without introducing a species mass.
 
 Run `node tools/verify-v5-gap.mjs` to check the public rates and controls.
+
+### 2a · A velocity test without a fitted limiting speed
+
+[Phase counts, currents and intervals](../../docs/LSS/data/reciprocal_seam_v5/world/mass-velocity.json). Use the same 13 Level 202 preparations, two sensor homes and three continuing records per return as the guide-gap measurement. A local branch of the measured discrete equation satisfies
+
+    cos ω = cos δ − p(1−cos k),       v = p sin k / sin ω.
+    E = 2 sin(ω/2),       P = 2 sin(k/2),       M = 2 sin(δ/2).
+    E² = M² + p P².
+
+This algebra alone does not calibrate E and P as the generators of the measured time and distance. The derivative of this E with respect to this P is v cos(ω/2) / cos(k/2). Test whether the same measured speed v could satisfy any exact free relativistic dispersion relation at fixed c and rest energy R. Require v = dE/dP in the chosen units. Then
+
+    1/v² = 1/c² + (R²/c⁴) / P².
+
+This gives a test without specifying either constant. For each sign and each preparation compare the middle point with the line through the two outer ones. Do this for both P = k and P = 2 sin(k/2). For the sine case an exact check follows by writing x = P² and y = x/v². The measured discrete relation gives
+
+    y = (M² + p x)(1 − (M² + p x)/4) / (p²(1 − x/4)).
+
+On 0 < x < 4 this is strictly convex whenever 0 < M² + 4p < 4 and p > 0. Polynomial division leaves a linear part and a positive multiple of 1/(1−x/4). An exact straight line fails on every three distinct interior pitches. The measured test below does not assume this discrete relation.
+
+On reanalysis of the original 0.025, 0.1 and 0.4 pitches, 24 of 26 signed comparisons exclude a common line for either momentum with observed phase errors. Both signs at contrast 3 and initial field 2 remain inconclusive. On fresh copies use the wider 0.125, 0.35 and 0.65 settings. The extra 0.2 reading checks the wave formula. Keep the measured phase intervals from the pitch experiment and the measured current intervals as above. Each scalar rate uses 2⁴⁸ simulated copies. Allow a simultaneous risk of 0.001 over at most 5,000 rates. The intermediate value of 1/v² must be a weighted average of the endpoint values. Bound that average by checking the eight interval corners in 1/P² and the appropriate upper or lower speed bounds. The weights are monotone in each ordered abscissa. An independent calculation instead bounds the secant of x/v² against x.
+
+All 26 signed comparisons exclude the line at the initial and final stops for both momenta. This counts the same 13 preparations twice by direction. A synthetic relativistic velocity curve at rest energy 0.113 and c² = 0.5 passes every control. The exclusion concerns these exact laws on finite guides with a particular measured velocity. It leaves the limiting theory and other independently calibrated rulers open.
+
+**Positive measurement.** Let b = ω−δ be the observed beat. Eliminating p gives
+
+    ω = atan2(1−cos b, sin b − v tan(k/2)),       δ = ω−b.
+
+Use positive magnitudes on the short branch. At pitch 0.65 this agrees with the calibrated periodic coefficient within 0.000011 radians per return in all signed trials at both stops. This is an observed discrepancy. Propagating the simultaneous errors gives intervals of width up to 0.01220. At small b cancellation can leave the entire prior interval open. The formula does not measure a common energy offset.

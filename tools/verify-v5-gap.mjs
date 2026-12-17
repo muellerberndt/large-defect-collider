@@ -351,3 +351,69 @@ console.log('v5 background symmetry · 336 simulated readings and later checks')
   assert.equal(times,144);assert.equal(readings,216);assert.equal(contacts,72);
   console.log('v5 directional response · 144 echoes, 216 mixed components and 72 phase reversals');
 }
+
+// Test the velocity in the same cells and return clock even when both c and E0 are unknown.
+// For any candidate momentum P, a relativistic shell requires 1/v² affine in 1/P².
+{
+  const a=receipt('velocity');
+  assert.equal(a.manifest,pin);assert.equal(a.shots,data.shots);
+  assert.deepEqual(a.guide,data.guide);
+  const radius=tolerance(5000);
+  const inverseSpeed=(rows,sine,synthetic=false)=>{
+    const x=k=>1/(sine?2*sin(k/2):k)**2;
+    const bands=rows.map(({k,err,v,dv})=>{
+      const y=synthetic?2+4*.113**2*x(k):0;
+      return {p:[x(k+err),x(k-err)],low:synthetic?y:1/(v+dv)**2,high:synthetic?y:1/(v-dv)**2};
+    });
+    let min=Infinity,max=-Infinity;
+    const [u,b,c]=bands;
+    for(const x0 of u.p)for(const x1 of b.p)for(const x2 of c.p){
+      assert(x0>x1&&x1>x2);
+      const r=(x1-x2)/(x0-x2);
+      min=Math.min(min,b.low-r*u.high-(1-r)*c.high);
+      max=Math.max(max,b.high-r*u.low-(1-r)*c.low);
+    }
+    return [min-1e-11,max+1e-11];
+  };
+  let combos=0;
+  for(const panel of a.rows){
+    const {early:e,late:l,contrast:q,field:f}=panel;
+    const g=a.guide.find(x=>x.id===panel.id),n=g.homes.length;
+    const {gap,p}=spectrum(q*(2*f+q)/216);
+    const pitch=pair=>{
+      const x=n*rate(pair[1])-1,y=1-n*rate(pair[0]);
+      return [atan2(y,x),asin(n*sqrt(2)*radius/hypot(x,y))];
+    };
+    const [k0,e0]=pitch(e.origin);
+    for(const sign of [1,-1])for(const last of [false,true]){
+      const rows=a.pitches.flatMap((nominal,i)=>{
+        if(nominal*sign<=0)return [];
+        const r=e.runs[i],[u,d]=pitch(r.pitch);
+        const k=abs(atan2(sin(u-k0),cos(u-k0))),err=d+e0;
+        near(k,abs(nominal),err);
+        const pair=(last?l.runs[i]:r.start).current;
+        const v=n*abs(rate(pair[1])-rate(pair[0]))/2,dv=n*radius;
+        const W=acos(cos(gap)-p*(1-cos(nominal)));
+        near(v,abs(p*sin(nominal)/sin(W)),dv);
+        if(abs(nominal)===.65){
+          const theta=z=>atan2(z[3]-z[1],z[0]-z[2]);
+          const raw=theta(r.next.beat)-theta(r.start.beat);
+          const b=abs(atan2(sin(raw),cos(raw)));
+          const omega=atan2(2*sin(b/2)**2,sin(b)-v*Math.tan(k/2));
+          near(omega-b,gap,.000011);
+        }
+        return [{k,err,v,dv}];
+      });
+      assert.equal(rows.length,4);
+      for(const sine of [false,true]){
+        const points=[rows[0],rows[2],rows[3]];
+        const control=inverseSpeed(points,sine,true);
+        assert(control[0]<=0&&control[1]>=0);
+        assert(inverseSpeed(points,sine)[1]<0);
+      }
+      combos++;
+    }
+  }
+  assert.equal(combos,52);
+  console.log('v5 velocity · 26 signed settings at two stops, two momentum tests and planted controls');
+}

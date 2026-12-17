@@ -30,7 +30,8 @@
     "backgroundSymmetry": "mass-symmetry.json",
     "centralResponse": "mass-central.json",
     "controlledReturn": "mass-controlled.json",
-    "directionalResponse": "mass-directions.json"
+    "directionalResponse": "mass-directions.json",
+    "velocityShell": "mass-velocity.json"
   },
   "contextWithOtherLevels": [
     "localization.json",
