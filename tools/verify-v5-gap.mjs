@@ -232,3 +232,122 @@ for(const x of records){
 }
 assert.equal(total,336);
 console.log('v5 background symmetry · 336 simulated readings and later checks');
+
+// The fit never sees the label words. A separate linear estimator assumes the calibrated release.
+{
+  const a=receipt('central');
+  assert.equal(a.manifest,pin);
+  assert.equal(a.routes.length,10);
+  let held=0,bounded=0;
+  for(const r of a.routes){
+    assert(new Set(r.labels.filter((x,i)=>i!==2)).size>1);
+    assert(endpoints.forecasts.some(t=>t.names.join()===r.names.join()&&t.schedule.join()===r.schedule.join()));
+  }
+  for(const [i,o] of a.early.entries()){
+    const f=a.forecast[i],r=a.summary.rows[i],l=a.late[i];
+    assert.equal(o.n,2**34);assert.equal(l.n,o.n);
+    assert.equal(o.hits.length,96);
+    assert.deepEqual(o.s,a.routes[r.route].schedule);
+    const [g,d,e]=f.x,u=hypot(g,d);
+    const gap=2*asin(abs(cos(u)*sin(e/2)+d*sin(u)/u*cos(e/2)));
+    near(gap,f.delta,1e-10);
+    near(gap,r.target,1.1e-6);
+    assert(f.norm<.000031&&Math.min(...f.alternates)>.037);
+    const y=o.hits.map(x=>x/o.n),z=l.hits.flat().map(x=>x/o.n);
+    for(const [j,v] of f.forecast.flat().entries()){
+      near(v,z[j],.000014);held++;
+    }
+    if(!r.linear)continue;
+    const C=a.calibrated[r.route];
+    assert.equal(C.rank,23);
+    assert.deepEqual(C.checks.map(b=>b.dim),[1,4,6,12]);
+    for(const b of C.checks)assert(b.residual<1e-10);
+    const labels=a.routes[r.route].labels;
+    const permutations=labels.reduce((n,x,j)=>n*labels.slice(0,j+1).filter(t=>x===t).length,1);
+    const w=r.mode==='mixed'?15/81:permutations/24;
+    near(w,r.expectedSym,1e-12);
+    for(const [j,row] of C.weights.entries()){
+      const rad=sqrt((dot(row,row)+(j?1:0))*Math.log(2*520/.001)/(2*o.n))+1e-10;
+      near(dot(row,y),j?z[j-1]:w,rad);
+      bounded++;
+    }
+  }
+  assert.equal(held,625);assert.equal(bounded,520);
+  console.log('v5 centre receiver · 625 withheld predictions, 520 calibrated comparisons');
+}
+{
+  const a=receipt('controlled');
+  assert.equal(a.manifest,pin);
+  let seen=0,hits=0,missed=0;
+  for(const [i,t] of a.results.rows.entries()){
+    const l=a.held.counts[i].counts,v=a.pred.rows[i],h=a.echo.results[i],b=a.future[i],s=a.realized[i];
+    assert.deepEqual(s.homes,t.homes);
+    assert.equal(h.home,b.home);
+    assert.equal(b.home,s.homes[(s.homes.length-1)/2]);
+    for(const [j,[lo,hi]] of v.rates.entries()){
+      const x=l[j]/a.held.N;
+      assert(lo-a.pred.eps<=x&&x<=hi+a.pred.eps);seen++;
+    }
+    for(const [j,x] of h.raw.entries()){
+      const rad=(j+1)*b.alpha+a.echo.eps;
+      near(x/a.train.N,b.p[j],rad);hits++;
+      if(abs(s.raw[j]-b.p[j])>rad)missed++;
+    }
+  }
+  assert.equal(seen,528);assert.equal(hits,512);assert.equal(missed,495);
+  console.log('v5 controlled returns · 528 phase rates, 512 predictions, 495 misses without reversal');
+}
+{
+  const a=receipt('directions'),n=a.copies;
+  assert.equal(a.manifest,pin);
+  assert.equal(a.train.length,24);
+  assert.equal(n,2**32);
+  assert.deepEqual(a.planes.rankCounts,[0,8761,888052,0]);
+  const sub=(u,v)=>diff(u,v);
+  const col=(z,k)=>z.map(row=>row[k]);
+  const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+  const mean=(pair,X)=>[0,1,2].map(j=>dot(sub(...pair),col(X,j))/(2*n));
+  const lin=(w,m)=>[0,1,2].map(j=>dot(w,col(m,j)));
+  const maxAbs=v=>Math.max(...v.flat(Infinity).map(abs));
+  let times=0,readings=0,contacts=0;
+  for(const [i,t] of a.train.entries()){
+    const Z=t.coords, h=a.test[i], p=a.predict[i], b=a.derived[i];
+    const E=Z.slice(1).map((x,j)=>sub(x,Z[j]));
+    assert.deepEqual(E.map(x=>dot(x,h.dir)),[1,-1,1]);
+    assert.equal(abs(dot(E[0],cross(E[1],E[2]))),1);
+    for(const e of t.echo){
+      const k=t.names.indexOf(e.sender),l=t.names.indexOf(e.mirror);
+      assert(k>=0&&l>=0&&k!==l);
+      const distance=sub(Z[k],Z[l]).map(abs).reduce((a,b)=>a+b);
+      assert.equal(e.returnAt-e.first,t.period*distance);
+      assert(abs(e.contrast)>.01);times++;
+    }
+    for(const row of t.still){
+      for(const [j,value] of row.entries())near(value/n,t.real[j]**2+t.imag[j]**2,.000022);
+    }
+    const columns=t.pairs.map((panel,k)=>{
+      const m=panel.map(pair=>mean(pair,Z));
+      const mixed=lin(h.dir,m);
+      for(const [j,x] of mean(h.pairs[k],Z).entries()){
+        near(x,mixed[j],.000022);near(mixed[j],p.hold[k][j],1e-12);readings++;
+      }
+      return m;
+    });
+    const [C,B]=columns;
+    const det=dot(C[0],cross(C[1],C[2]));
+    assert(abs(det)>.00093);
+    assert(maxAbs(C.map((v,j)=>sub(v,col(C,j))))>.198);
+    assert(maxAbs(C.map((v,j)=>sub(v,B[j].map(x=>x/2))))>.1874);
+    const first=b.first/b.N;
+    for(const [j,v] of E.entries()){
+      const J=dot(v,lin(v,C)),u=t.still[0][j]/n,w=t.still[0][j+1]/n;
+      near(J*J,4*first*u*w-first**2*(u+w)**2,.0000081);
+      const s=a.work.rows[i].samples[j],N=a.work.n;
+      near((s.initial[1]-s.initial[0])/N,2*first*(u-w),.000022);
+      near(s.recorded[0]/N,s.recorded[1]/N,2*a.work.bound);
+      assert(maxAbs(sub(s.initial,s.offset))/N<2*a.work.bound);contacts++;
+    }
+  }
+  assert.equal(times,144);assert.equal(readings,216);assert.equal(contacts,72);
+  console.log('v5 directional response · 144 echoes, 216 mixed components and 72 phase reversals');
+}

@@ -27,7 +27,10 @@
     "recoilAndPhase": "mass-methods.json",
     "localMassTests": "mass-windows.json",
     "twoTagRecoil": "mass-collision.json",
-    "backgroundSymmetry": "mass-symmetry.json"
+    "backgroundSymmetry": "mass-symmetry.json",
+    "centralResponse": "mass-central.json",
+    "controlledReturn": "mass-controlled.json",
+    "directionalResponse": "mass-directions.json"
   },
   "contextWithOtherLevels": [
     "localization.json",
