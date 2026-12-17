@@ -34,7 +34,8 @@
     "velocityShell": "mass-velocity.json",
     "centralReturns": "mass-returns.json",
     "returnExamples": "mass-samples.json",
-    "relativePhases": "mass-stationary.json"
+    "relativePhases": "mass-stationary.json",
+    "oneContact": "mass-transfer.json"
   },
   "contextWithOtherLevels": [
     "localization.json",

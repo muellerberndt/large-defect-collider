@@ -109,7 +109,12 @@ ${returns.pair.stops.map(t=>`<label>Hits after ${t} returns<input id="sm-hit${t}
 const relative=collapse('stationary-phases','Does the recoil leave an extra frequency? The measured contacts account for the signal.',`
 <p>On six paths with measured echo distances, we used the measured occupancies, transfer probabilities and directions of the first response to predict later motion. A second detector independently recovered three frequency differences. Their largest disagreement was 0.00000033 radians per full return.</p>
 <p>The predictions covered all 12,288 return probabilities. Adding a phase of 0.02 radians to one mode was detected in all 24 preparations. Giving every mode the same shift had no visible effect. ${receipt('mass-stationary','Measurements, controls and forecasts')}</p>`);
+const contactTest=collapse('one-contact','How much can one contact explain? Three rates predicted 140,970 later readings.',`
+<p>We isolated the first link from observer 0 to home 1119 in a prepared copy. One transfer measurement and two more with opposite phase pulses set the exchange rate and the cost of changing the electric field. The calculation assumes the v5 form of these two interactions.</p>
+<p>Keeping both coefficients fixed, we predicted how often the signal would return after 4, 11 and 29 cycles at each of 46,966 centres and in 24 path experiments. Every measured rate fell within its sampling allowance. The largest difference was 0.00000237 in probability.</p>
+<p>Adding 0.001 radians per step at the starting position broke at least one prediction in every preparation. Adding 0.25 everywhere left every prediction intact. The receiver can detect an energy difference between positions. A contribution shared by every position remains undetermined.</p>
+<p>${receipt('mass-transfer','Calibration, predictions and controls')} · ${href('../LSS/data/reciprocal_seam_v5/world/mass-transfer.csv.gz','All trial counts (CSV.gz)')}</p>`);
 export function family(name){
   return header(families[name])+'<p class="v5-note">Charge is the first filter. Open a target to compare its alternatives and the measurement still needed.</p>'+
-    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+census+archived+tests+phase+spectrum+rest+clock+gap+collision+windows+symmetric+central+controlled+directions+velocity+relative+tagRead+foot;
+    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+census+archived+tests+phase+spectrum+rest+clock+gap+collision+windows+symmetric+central+controlled+directions+velocity+relative+tagRead+contactTest+foot;
 }

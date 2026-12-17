@@ -124,3 +124,93 @@ for(const [i,f] of stationary.forecast.entries()){
 }
 assert.equal(checks,12288);assert.equal(drives,1728);assert.equal(mismatches,854);
 console.log('Level 202 returns verified across 46,966 centres, 62 label words and 24 stationary preparations.');
+
+// Independent two-position rotations, without the release engine or eigensolver.
+const transfer=JSON.parse(read('mass-transfer.json'));
+assert.equal(transfer.campaign,job);assert.equal(transfer.manifest,pin);assert.equal(transfer.level,202);
+const trials=read(transfer.releases);
+assert.equal(createHash('sha256').update(trials).digest('hex'),transfer.sha256);
+const [names,...records]=gunzipSync(trials).toString().trim().split('\n');
+assert.equal(names,transfer.columns.join());assert.equal(records.length,46990);
+const [p,plus,minus]=transfer.contact.counts.map(x=>x/transfer.contact.N);
+const u=Math.sqrt(plus/(2*p)),v=Math.sqrt(minus/(2*p)),r=Math.acos((u+v)/2);
+const g=Math.sqrt(p)*r/Math.sin(r),chi=(u-v)*r/Math.sin(r)/transfer.contact.contrast**2;
+near(g,transfer.calibration.g[0],1e-13);near(chi,transfer.calibration.chi[0],1e-13);
+function repeat(key){
+  const {kind,order,period,field,contrast,equality}=key;
+  const star=kind==='star';
+  const schedule=period===3?order.map(j=>[j]):(order[0]===1?[[1],[0,2]]:[[0,2],[1]]);
+  const pitch=chi*contrast*(contrast+2*field);
+  let state=new Map([[equality.join(''),[1,0]]]);
+  const output=[];
+  for(let t=1;t<=29;t++){
+    for(const layer of schedule){
+      const after=new Map();
+      for(const [word,[re,im]] of state){
+        const j=word.indexOf('0');
+        const energy=(star?Number(j!==0):j)*pitch;
+        const i=layer.find(h=>j===(star?0:h)||j===h+1);
+        const k=i??layer[0],a=star?0:k,b=k+1;
+        const d=i===undefined?0:(j===a?pitch:-pitch)/2;
+        const angle=Math.hypot(d,g),phase=-g-energy-d;
+        const x=re*Math.cos(phase)-im*Math.sin(phase),y=im*Math.cos(phase)+re*Math.sin(phase);
+        const add=(name,c,s)=>{
+          const [a,b]=after.get(name)??[0,0];
+          after.set(name,[a+x*c-y*s,b+y*c+x*s]);
+        };
+        const w=[...word];
+        [w[a],w[b]]=[w[b],w[a]];
+        add(word,Math.cos(angle),d*Math.sin(angle)/angle);
+        add(w.join(''),0,g*Math.sin(angle)/angle);
+      }
+      state=after;
+    }
+    if(transfer.stops.includes(t)){
+      let result=0;
+      for(const [word,[x,y]] of state)if(word[0]==='0')result+=x*x+y*y;
+      output.push(result);
+    }
+  }
+  return output;
+}
+const number=Array(86).fill(0);
+for(const [k,key] of transfer.preparations.entries()){
+  const measured=transfer.panels[k];
+  assert.deepEqual(key.equality,key.word.map(x=>key.word.indexOf(x)));
+  assert.equal(key.contrast,Q[key.word[1]]-Q[key.word[0]]);
+  repeat(key).forEach((x,j)=>near(x,measured.prediction[j],1e-11));
+  if(k>=62){
+    assert.deepEqual(key.example,stationary.keys[k-62].names);
+    const cut=stationary.local.rows[k-62].cuts[0];
+    const pred=measured.spectrum.filter(z=>z.delta*(cut[1]-cut[2])>0);
+    assert.equal(pred.length,1);
+    pred[0].phases.forEach((x,j)=>near(x,stationary.spectral[k-62].phases[j],1.31e-7));
+  }
+}
+let changed=0;
+for(const [i,line] of records.entries()){
+  const [home,k,...hits]=line.split(',').map(Number);
+  const key=transfer.preparations[k],panel=transfer.panels[k];
+  if(i<rows.length){
+    const reg=observed.get(home);
+    assert.equal(home,Number(rows[i].split(',')[0]));
+    assert.deepEqual(reg.slice(13,17),key.word);
+  }else{
+    assert.equal(k,i-rows.length+62);
+    assert.equal(home,key.example[0]+1597150000);
+  }
+  number[k]++;
+  assert.equal(hits.length,9);
+  let failed=false;
+  for(const [j,value] of hits.entries()){
+    assert(Number.isSafeInteger(value)&&value>=0&&value<=transfer.N);
+    const delta=Math.abs(value/transfer.N-panel.prediction[j%3]);
+    const tol=panel.allowance[j%3];
+    if(j<6)assert(delta<=tol);
+    else if(delta>tol){changed++;failed=true;}
+  }
+  assert(failed);
+}
+assert.equal(changed,132421);
+assert.deepEqual(number,transfer.preparations.map(x=>x.n));
+console.log('One-contact calibration · 140,970 predictions, uniform and local controls, all path phase comparisons passed.');
