@@ -73,7 +73,7 @@ node('v5 field gaps, motion and archive windows','tools/verify-v5-gap.mjs');
 node('v5 local returns and stationary phase controls','tools/verify-v5-returns.mjs');
 node('v5 matched field reversals','tools/verify-v5-reversal.mjs');
 node('v5 sustained field openings','tools/verify-v5-openings.mjs');
-node('v5 conditional electron clock','tools/v5-electron-clock.mjs');
+node('v5 Planck-time hypothesis','tools/v5-planck-clock.mjs');
 node('v5 stationary field energy','tools/verify-v5-motion.mjs');
 node('v5 observer field comparisons','tools/verify-v5-field-register.mjs');
 node('v5 paired spectra and entropy comparisons','tools/verify-v5-pairs.mjs');

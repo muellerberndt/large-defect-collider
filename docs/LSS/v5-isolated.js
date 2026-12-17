@@ -1,3 +1,4 @@
+import {clockReading,clockOptions,clockPanel} from './v5-world-clock.js';
 // Archived signed fields, one spatial bin per row, no native key.
 import {position,recover,lift,chartNames,pin,job} from './v5-world-model.js';
 const head='C_count,x,y_original,y_changed,y_wide,y_wide_changed,z,q_thirds';
@@ -74,6 +75,7 @@ export function explorer({sky,summary,query,save,address}){
     $('reading').innerHTML=`<h2>How these readings were selected</h2><p>Each position belongs to one opening report in each of four charts across the entire overlap. The first three incoming intensity and electric readings predict the terminal pair. These ${num(group.confirmed)} positions kept both readings.</p>
       <p class="v5-note">Of ${num(group.controls)} predictions with a control in this charge class, ${num(group.confirmedWithControl)} matched the terminal fields. Shifting the destination at the same opening count leaves ${num(group.shifted)} matches. Reading only the endpoints hides ${num(group.interrupted)} interruptions.</p>
       <p class="v5-note">Three services order local comparisons. The four fields do not time a lifetime. An equal-field replacement is indistinguishable. These positions are outside the particle catalogue.</p>
+      ${clockOptions()}
       <a href="standard-model.html?filter=1">Compare charge targets →</a>`;
     save({type:'archived-fields',scope:summary.scope,group});
     const reset=()=>{offset=0;show(who,chart);address();};
@@ -92,6 +94,7 @@ export function explorer({sky,summary,query,save,address}){
       if(!ids.length){$('fstatus').textContent='No matching response in this class.';return;}
       const draw=()=>{
         const hit=viewRow(rows,ids[offset],sky,who);
+        const followUp=clockReading(rows.subarray(ids[offset],ids[offset]+8));
         $('fstatus').textContent=num(offset+1)+' of '+num(ids.length)+' matching responses';
         $('inspect').innerHTML=`<div class="ww-strip"><button id="w5-back-field">Previous</button><button id="w5-next-field">Next</button></div>
           <div class="ww-data"><span>Observer 0 count<strong>${num(hit.count)}</strong></span><span>First at ${hit.observer}<strong>${num(hit.first)}</strong></span></div>
@@ -99,10 +102,10 @@ export function explorer({sky,summary,query,save,address}){
           <tbody>${hit.triples.map((r,j)=>`<tr class="${j===chart?'ww-on':''}"><td>${chartNames[j]}</td><td>(${r.join(', ')})</td></tr>`).join('')}</tbody></table></div>
           <div class="ww-table"><table><thead><tr><th>Local reading</th><th>Intensity</th><th>q / e</th></tr></thead>
           <tbody>${['Incoming 1','Incoming 2','Incoming 3','Terminal'].map(k=>`<tr><td>${k}</td><td>1</td><td>${label(group)}</td></tr>`).join('')}</tbody></table></div>
-          <p class="v5-note">Opening positions use observer records. The service readings stay with that registration. Charge is measured in the declared v5 convention.</p>`;
+          <p class="v5-note">Opening positions use observer records. The service readings stay with that registration. Charge is measured in the declared v5 convention.</p>${clockPanel(followUp)}`;
         $('back-field').disabled=offset===0;$('next-field').disabled=offset===ids.length-1;
         $('back-field').onclick=()=>{offset--;draw();};$('next-field').onclick=()=>{offset++;draw();};
-        save({type:'archived-fields',level:202,selection:params(),matches:ids.length,hit,chart:chartNames[chart],chartOrder:chartNames,scope:summary.scope,group});
+        save({type:'archived-fields',level:202,selection:params(),matches:ids.length,hit,...(followUp?{followUp}:{}),chart:chartNames[chart],chartOrder:chartNames,scope:summary.scope,group});
         address();
       };
       draw();

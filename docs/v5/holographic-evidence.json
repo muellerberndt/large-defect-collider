@@ -43,7 +43,7 @@
     "matchedFieldReversals": "field-reversal.json",
     "sustainedEnergies": "stationary-openings.json",
     "sustainedEnergyRows": "stationary-openings.csv.gz",
-    "electronClock": "electron-clock.json",
+    "planckClock": "planck-clock.json",
     "stationaryMotion": "mass-motion.json",
     "fieldRegister": "field-register.json",
     "sidePhaseCounts": "field-phases.csv.gz"

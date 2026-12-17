@@ -91,8 +91,7 @@ assert.equal(tested,5832);
 const closest=E.shared.closestRatio;
 near(best,abs(closest.spanRatio-target));
 near(1+closest.spanRatio*(r.ratios.leptons.ratios[1]-1),closest.highIfLowerTwoFitted);
-assert(E.alias.maximumLowPhase<E.alias.absolutePhaseBound);
-assert(E.alias.absolutePhaseBound<E.alias.muonAfterFiveTurns[0]);
+assert.equal(r.intrinsicRestMassRatio,null);
 // The first-leaf phase settings are π/2, π, then 0. The π reading reverses the fringe.
 for(const group of bank.regional){
   const d=charge.get(group.home);

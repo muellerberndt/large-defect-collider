@@ -446,31 +446,24 @@ exclude errors in the supplied preparation, response calibration, clock,
 winding and reference. An arbitrary additional cost for the negative charge
 remains compatible with the records.
 
-### 2b · Conditional electron clock
+### 2b · Planck-time hypothesis
 
-[Calibration](../../docs/LSS/data/reciprocal_seam_v5/world/electron-clock.json) · [Calculator](../../tools/v5-electron-clock.mjs)
+[World field readings](https://ldc.floatingpragma.ai/v5/?mode=world&view=fields&charge=-3&C=4626&x=-3261&y=-902&z=-902) · [Examples](../../docs/LSS/data/reciprocal_seam_v5/world/planck-clock.json) · [Calculator](../../tools/v5-planck-clock.mjs)
 
-For a user-selected reference assign the Case 10 stationary return phase θ
-on the (0,0) opening to the electron. Use the [NIST constants](https://physics.nist.gov/cuu/Constants/Table/allascii.txt)
-for ℏ in eV s, the electron mass energy equivalent and the Planck time.
-Then T = ℏθ/(mₑc²) gives (1.39720 ± 0.00068) × 10⁻²² s per complete list.
-This is the average of 6.9860 × 10⁻²³ s per centre contact. Equal durations
-for the individual contacts would be an additional hypothesis. The phase
-allowance gives the stated bound. The standard uncertainty from the
-external electron energy alone is 4.4 × 10⁻³² s. A change of reference,
-winding or preparation is outside these uncertainties.
+Keep the stored counts of observer 0 and the other receivers unchanged.
+As a separate hypothesis take one continuing central contact to span
+one [Planck time](https://physics.nist.gov/cuu/Constants/Table/allascii.txt)
+tₚ = 5.391247 × 10⁻⁴⁴ s, with standard uncertainty 0.000060 × 10⁻⁴⁴ s
+on the external constant. A list of n contacts at the centre then lasts
+n tₚ. This convention supplies no universal tick or physical clock proof.
 
-**2a.** Hold this calibration fixed when comparing energies on the same
-clock. For a phase φ per list the assigned energy is φ mₑc²/θ. On the
-(−1,−1) control this gives 347.6 keV, with the conservative sampling range
-347.18 to 348.01 keV. The response includes the field. The clock assumes
-the identity and cannot establish it. A Planck time per centre contact
-would require about 4.19 × 10⁻²³ radians per contact for the electron,
-whereas the measured stationary phase averages 0.054235 radians per contact
-on the chosen branch and reference.
-
-Run `node tools/v5-electron-clock.mjs` to check the conversions and input
-digest. Use `--write` to rebuild the calibration after a reviewed input change.
+**2a.** Keep the measured phase θ per return. Report θ/n in radians per
+central tick. Conditional on this hypothesis E = ℏθ/(n tₚ). Case 10 gives
+0.0542353 radians per tick and 6.622 × 10²⁶ eV for the stationary response.
+This conversion does not establish a particle identity or fix the unknown
+energy zero. A comparison of ratios on one instrument cancels the scale.
+Run `node tools/v5-planck-clock.mjs` to verify the input digest, readings and
+conversion. Use `--write` after a reviewed change to the measurements.
 
 ## Stationary energies at sustained Level 202 openings
 
@@ -483,10 +476,8 @@ four-reading archive. Of 896,813 sustained centres, 46,966 have three
 distinct contacts with neighbours of one common charge different from that
 of the centre. The subsequent isolated release on fresh copies supplies
 the timing and motion. Use the observed exchange angle at 1118–1119 and
-transfer the Case 10 calibration by equal duration per ordered contact
-layer. Each four-position release takes three such layers at the centre.
-The duration transfer is a hypothesis. The JSON also gives the value
-under equal duration per whole list.
+count each ordered contact at the centre as one local tick. Each four-position release takes three such layers at the centre.
+The physical duration is hypothetical.
 
 **2a · Energy inversion.** Use the first 32 centre return probabilities
 on the [single-receiver test](#2a-and-2b--recover-spacings-from-a-single-receiver).
@@ -502,23 +493,23 @@ winding choices as Case 10, the sum of the four phases is 6g + 9χq².
 For each of q = 1, 3, 4 the contact calibration orders the six ascending
 spacings with the second, third and sixth measured from the low mode.
 An unlabelled return spectrum alone has a reflection ambiguity. Subtract
-those three spacings and divide by four. Multiply by two thirds of
-the Case 10 eV factor to account for the list duration. The CSV reports
+those three spacings and divide by four. Divide by three centre contacts,
+then multiply by ℏ/tₚ only for the hypothetical conversion to eV. The CSV reports
 this estimate per opening. The four-site transfer prediction separately
 uses the low eigenphase of the three ordered contacts, without any
 measured spacing. The largest spacing discrepancy is below 0.000022 rad.
 The calibration bound propagates an operator change of at most
-6δg + 3q²δχ through the ordered product and the electron clock interval.
+6δg + 3q²δχ through the ordered product. The external time uncertainty is separate.
 It excludes the choice of reference, timing model and release. The JSON
 reports the empirical spread of the per-opening inversion separately.
 
-| Centre and surrounding charge, either order | All spectra | Four sustained positions | Predicted stationary response in keV |
+| Centre and surrounding charge, either order | All spectra | Four sustained positions | Stationary response in radians per centre tick |
 |---|---:|---:|---:|
-| 0 and +⅓ | 5,522 | 307 | 65.29 ± 0.04 |
-| 0 and −1 | 2,313 | 111 | 577.01 ± 0.29 |
-| −1 and +⅓ | 5,396 | 309 | 1,008.37 ± 0.50 |
+| 0 and +⅓ | 5,522 | 307 | 0.00692940 ± 0.00000026 |
+| 0 and −1 | 2,313 | 111 | 0.06124138 ± 0.00000041 |
+| −1 and +⅓ | 5,396 | 309 | 0.10702387 ± 0.00000055 |
 
-On reversing the charges the median estimates agree within 0.1 eV for
+On reversing the charges the median estimates agree within 1.1 × 10⁻⁸ radians per centre tick for
 each pair. Equal neighbouring labels in the four-position description
 make this symmetry explicit. Only the squared difference enters the
 electric term. The measured frequencies confirm the dependence. Varying
@@ -533,11 +524,11 @@ missing witness. Keep the isolation assumption on every such release.
 The 13 separate closed, resolved pairs with four matching readings at
 each end have a different schedule. Using one layer per visit, their
 lower energy is the measured exchange angle minus the sharp launch
-excess. The same three contrasts give 43.49, 382.17 and 665.08 keV.
-The five sustained negative openings with a vacancy also give 382.17 keV.
+excess. The same three contrasts give 0.004616, 0.040562 and 0.070589 rad/tick.
+The five sustained negative openings with a vacancy also give 0.040562 rad/tick.
 Of the twelve closed paths, six distinct charges match the four-reading
 register, and only Case 0 passes at every position. Its +⅓ against two
-neutrals gives 86.03 keV. No record satisfies the seven particle
+neutrals gives 0.009131 rad/tick. No record satisfies the seven particle
 identification tests. The conditional response files stay separate from
 the particle catalogue.
 
@@ -621,9 +612,7 @@ The bound follows by integrating the generator variation, at most the
 sum of the three operator norms. For calibration errors the product
 distance is bounded by 6δg + 3 max|Dᵢ| δχ. Convert chord to angle by
 twice the arcsine of half that bound. Direct native propagation confirms
-all 4,374 signed settings. With the original electron scale even the
-muon phase modulo one turn lies above this low branch. Additional full
-turns alone cannot repair the comparison.
+all 4,374 signed settings.
 
 **2a and 2b · Regional control.** Use the same sites at zero opening
 field. Prepare populations (.35,.25,.20,.20) in centre and contact order,

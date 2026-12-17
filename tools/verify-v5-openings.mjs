@@ -12,13 +12,13 @@ const csv=(s,digest)=>{
   assert.equal(createHash('sha256').update(data).digest('hex'),digest);
   return gunzipSync(data).toString().trim().split('\n').slice(1);
 };
-const a=json('stationary-openings'),clock=json('electron-clock'),f=json('fields/results');
+const a=json('stationary-openings'),clock=json('planck-clock'),f=json('fields/results');
 const m=json('mass-motion'),reg=json('field-register'),p=json('mass-pairs'),r=json('mass-returns');
 for(const z of [a,clock,m,r,p,reg,f])assert.deepEqual([z.campaign,z.manifest,z.level],[job,pin,202]);
 const near=(x,y,t=1e-8)=>assert(Math.abs(x-y)<=t,`${x} vs ${y}`);
 const sum=x=>x.reduce((u,v)=>u+v,0);
 const G=reg.one.calibration.g[0],C=reg.one.calibration.chi[0];
-const scale=clock.conversion.eVPerRadianPerReturn;
+const scale=clock.eVPerRadianPerTick;
 const strict=new Map(a.allFour.map(x=>[x.home,x]));
 const pending=new Set();
 const input=new Map();
@@ -42,7 +42,9 @@ for(const l of csv(a.observations,a.sha256)){
   near(T,group.trace);
   g.forEach((v,j)=>near(v,group.lines[j],.000022));
   const theta=(T-g[1]-g[2]-g[5])/4;
-  near(theta*2*scale/3,energy,.00001);
+  near(theta,x[9],1e-12);
+  near(theta/3,x[10],1e-12);
+  near(energy/scale,x[10],1e-14);
   assert.strictEqual(strict.has(home),n===4);
   if(n===4){
     const row=strict.get(home);
@@ -61,9 +63,10 @@ for(const [group,values] of matches){
   const v=values.map(x=>x[0]).sort((x,y)=>x-y),i=Math.floor(v.length/2);
   assert.equal(v.length,group.accepted);
   assert.equal(values.filter(x=>x[1]===4).length,group.allFour);
-  near((v[i]+v[v.length-1-i])/2,group.inferredEV[1],.00001);
+  near((v[i]+v[v.length-1-i])/(2*scale),group.inferredEV[1]/scale,1e-14);
+  near(group.energyEV/scale,group.radians/3,1e-14);
   const reverse=a.stars.find(s=>s.background===group.q&&s.q===group.background);
-  near(reverse.inferredEV[1],group.inferredEV[1],.1);
+  near(reverse.inferredEV[1]/scale,group.inferredEV[1]/scale,1.1e-8);
   near(reverse.energyEV,group.energyEV);
 }
 const tag=(t,x,q)=>[t[0],x[0][0],...x.map(c=>c[1]),x[0][2],q].join();
@@ -89,7 +92,7 @@ for(const v of a.controls){
     const w=(4*G+2*d*d*C*sum(row.x.map(Math.abs))-sum(m.reconstruction[j].estimate.gaps))/3;
     near(w,v.radians,v.allowance);
   }
-  near(v.radians*scale*2/v.layers,v.energyEV);
+  near(v.radians/v.layers,v.energyEV/scale,1e-14);
   accepted++;
 }
 assert.equal(accepted,24);
