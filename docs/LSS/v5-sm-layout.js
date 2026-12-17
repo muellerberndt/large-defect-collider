@@ -114,7 +114,33 @@ const contactTest=collapse('one-contact','How much can one contact explain? Thre
 <p>Keeping both coefficients fixed, we predicted how often the signal would return after 4, 11 and 29 cycles at each of 46,966 centres and in 24 path experiments. Every measured rate fell within its sampling allowance. The largest difference was 0.00000237 in probability.</p>
 <p>Adding 0.001 radians per step at the starting position broke at least one prediction in every preparation. Adding 0.25 everywhere left every prediction intact. The receiver can detect an energy difference between positions. A contribution shared by every position remains undetermined.</p>
 <p>${receipt('mass-transfer','Calibration, predictions and controls')} · ${href('../LSS/data/reciprocal_seam_v5/world/mass-transfer.csv.gz','All trial counts (CSV.gz)')}</p>`);
+const pairs=collapse('paired-lines','What can two homes measure together? 352 pairs resolve three energy gaps.',`
+<p>Of 896,813 sustained field openings, 352 distinct pairs had different charges, a blank link and no further neighbour eligible to join the release. All four spatial reconstructions distinguish the two ends. The archive supplies the openings. Each subsequent visit is one paired contact in a fresh simulated release with the exterior held fixed.</p>
+<div class="sm-gap-grid">
+<div><small>Contrast ⅓ · 146 pairs</small><strong>1.570824</strong></div>
+<div><small>Contrast 1 · 60 pairs</small><strong>1.573005</strong></div>
+<div><small>Contrast 4/3 · 146 pairs</small><strong>1.577767</strong></div>
+</div>
+<p>Each number is the mean energy gap in radians per visit at that charge contrast. The first home used two unpulsed readings. The second used opposite phase pulses. They agreed within 0.000000272 radians per visit. Both predicted the responses at visits 103 and 257.</p>
+<div id="sm-find-pair" hidden>
+<div class="sm-filter sm-return"><label>Either home<input id="sm-pair-home" type="search" placeholder="Home number" inputmode="numeric"></label>
+<label>Charge contrast<select id="sm-contrast"><option value="">All contrasts</option><option value="1">⅓</option><option value="3">1</option><option value="4">4/3</option></select></label>
+<button type="button" id="sm-pair-reset">Reset</button></div>
+<label class="sm-pair-select">Registered pair<select id="sm-pair"></select></label>
+</div>
+<p id="sm-pair-count" role="status"></p>
+<div id="sm-pair-lines" hidden>
+<div class="sm-gap-grid"><div><small id="sm-name-0"></small><strong id="sm-gap-0"></strong></div><div><small id="sm-name-1"></small><strong id="sm-gap-1"></strong></div></div>
+<p id="sm-pair-text"></p></div>
+<a id="sm-pair-field" hidden></a>
+<p>After correcting for the electric field, all three gaps agree with twice the independently measured exchange rate. Allowing a third home to participate changed the spectrum on both tested extensions. The measurements identify a pair response. An individual particle mass remains open.</p>
+<p>${receipt('mass-pairs','352 pairs, estimates and later readings')} · ${href('#one-contact','Independent calibration')}</p>`);
+const sources=collapse('entropy-source','Does local entropy predict the energy? It depends on the partner’s next encounter.',`
+<p>In a reconstruction of 53 primary contacts, homes 790 and 796 compared the incoming loads and the charge transfer. On fresh copies we varied how often both reported a single load. The entropy of that record rose at the same rate in three preparations.</p>
+<p>The mean energy above the lower stationary mode changed at three different rates. For the additional contact at 799, retaining its recorded incoming double gave 0.031035 radians per visit per unit of selection. Allowing both incoming loads gave 0.029912. Selecting unchanged outgoing stocks gave 0.062070. These rates include the probability of getting a pair that can be released.</p>
+<p>A second test used 249 neutral signals on four homes. The last home’s entropy response predicted all 5,976 isolated transfer rates with a separate exchange calibration. It could miss a change in motion when all four homes participated. A phase measurement on 125 of these signals identified the additional encounter. It left no resolved phase beyond the exchange contribution.</p>
+<p>These measurements test a possible source of gravity. A corresponding change of area at fixed proper volume remains unmeasured. ${receipt('mass-source','Source comparisons')} · ${receipt('mass-fork','Neutral signals and controls')} · ${href('../LSS/data/reciprocal_seam_v5/world/mass-fork-counts.csv.gz','Transfer counts (CSV.gz)')}</p>`);
 export function family(name){
   return header(families[name])+'<p class="v5-note">Charge is the first filter. Open a target to compare its alternatives and the measurement still needed.</p>'+
-    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+census+archived+tests+phase+spectrum+rest+clock+gap+collision+windows+symmetric+central+controlled+directions+velocity+relative+tagRead+contactTest+foot;
+    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+census+archived+tests+phase+spectrum+rest+clock+gap+collision+windows+symmetric+central+controlled+directions+velocity+relative+tagRead+contactTest+pairs+sources+foot;
 }

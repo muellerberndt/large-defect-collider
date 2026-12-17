@@ -35,7 +35,10 @@
     "centralReturns": "mass-returns.json",
     "returnExamples": "mass-samples.json",
     "relativePhases": "mass-stationary.json",
-    "oneContact": "mass-transfer.json"
+    "oneContact": "mass-transfer.json",
+    "pairedSpectra": "mass-pairs.json",
+    "entropyComparison": "mass-source.json",
+    "neutralForks": "mass-fork.json"
   },
   "contextWithOtherLevels": [
     "localization.json",

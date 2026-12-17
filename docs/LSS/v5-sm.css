@@ -42,3 +42,13 @@
 .v5 .sm-return label{display:grid;gap:.4rem;flex:1 1 145px;min-width:0}
 .v5 .sm-return :is(select,input){box-sizing:border-box;min-width:0;width:100%;font-family:var(--mono)}
 .v5 .sm-response{display:block;background:#112425;color:var(--ink);border-left:3px solid #75dbc2;padding:.85rem 1rem;line-height:1.65}
+.v5 .sm-gap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:1px;border:1px solid var(--line);background:var(--line);margin:1rem 0}
+.v5 .sm-gap-grid>div{background:#0a191b;padding:.85rem .95rem;min-width:0}
+.v5 .sm-gap-grid small,.v5 .sm-pair-select{display:block;color:var(--sub);font:400 .8rem/1.5 var(--mono)}
+.v5 .sm-gap-grid strong{display:block;color:#8bf0d2;font:500 1rem/1.65 var(--mono);font-variant-numeric:tabular-nums}
+.v5 .sm-pair-select select{display:block;max-width:100%;width:26em;background:#0a191b;color:var(--ink);border:1px solid var(--line);padding:.65rem .45rem;font:.9rem var(--mono);margin-top:.35rem}
+.v5 #paired-lines .v5-prose>.sm-gap-grid{grid-template-columns:repeat(3,1fr)}
+.v5 #paired-lines .v5-prose>.sm-gap-grid>div{padding:.8rem}
+@media(max-width:760px){
+  .v5 #paired-lines .v5-prose>.sm-gap-grid{grid-template-columns:1fr}
+}
