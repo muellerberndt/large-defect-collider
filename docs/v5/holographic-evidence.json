@@ -22,7 +22,11 @@
     "phaseMeter": "phase-meter/result.json",
     "phaseData": "phase-meter/fields.json",
     "phaseSettings": "phase-meter/settings.json",
-    "phaseEstimates": "phase-meter/blind.json"
+    "phaseEstimates": "phase-meter/blind.json",
+    "guideGap": "mass-gap.json",
+    "recoilAndPhase": "mass-methods.json",
+    "localMassTests": "mass-windows.json",
+    "twoTagRecoil": "mass-collision.json"
   },
   "contextWithOtherLevels": [
     "localization.json",
