@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "test": {
+      "type": "object",
+      "required": [
+        "reading",
+        "control",
+        "source"
+      ],
+      "properties": {
+        "reading": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "control": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "particle": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "level",
+        "name",
+        "preparation",
+        "clock",
+        "domain",
+        "discriminator",
+        "uncertainty",
+        "tags",
+        "observers",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^P(?!0+$)[0-9]{3,}$"
+        },
+        "status": {
+          "const": "established"
+        },
+        "level": {
+          "enum": [
+            202
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "preparation": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "clock": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "domain": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "discriminator": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "uncertainty": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "observers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "evidence": {
+          "type": "object",
+          "required": [
+            "detectability",
+            "identity",
+            "persistence",
+            "localization",
+            "propagation",
+            "independence",
+            "species"
+          ],
+          "properties": {
+            "detectability": {
+              "$ref": "#/$defs/test"
+            },
+            "identity": {
+              "$ref": "#/$defs/test"
+            },
+            "persistence": {
+              "$ref": "#/$defs/test"
+            },
+            "localization": {
+              "$ref": "#/$defs/test"
+            },
+            "propagation": {
+              "$ref": "#/$defs/test"
+            },
+            "independence": {
+              "$ref": "#/$defs/test"
+            },
+            "species": {
+              "$ref": "#/$defs/test"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "law",
+    "campaign",
+    "manifest",
+    "levels",
+    "title",
+    "updated",
+    "scope",
+    "links",
+    "admission",
+    "particles"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./holographic-particles.schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "law": {
+      "const": "reciprocal_seam_v5"
+    },
+    "campaign": {
+      "const": "20261216-v5-r13952-02"
+    },
+    "manifest": {
+      "const": "e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a"
+    },
+    "levels": {
+      "const": [
+        202
+      ]
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "links": {
+      "type": "object",
+      "required": [
+        "catalogue",
+        "study",
+        "measurements",
+        "guide"
+      ],
+      "properties": {
+        "catalogue": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "study": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "measurements": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "guide": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "admission": {
+      "type": "object",
+      "required": [
+        "detectability",
+        "identity",
+        "persistence",
+        "localization",
+        "propagation",
+        "independence",
+        "species"
+      ],
+      "properties": {
+        "detectability": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "identity": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "persistence": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "localization": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "propagation": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "independence": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "species": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "particles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/particle"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

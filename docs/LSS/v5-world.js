@@ -1,5 +1,7 @@
 // Observer-side v5 player. Only projected reports and public forecast tables enter here.
 import {labels,chartNames,position,validate,causal,pin,job} from './v5-world-model.js';
+import {checkRegistry,searchRegistry} from './v5-world-catalogue.js';
+import {readPanels} from './v5-field-charge.js';
 import {scene} from './v5-world-plot.js';
 const dataURL=new URL('./data/reciprocal_seam_v5/',import.meta.url);
 
@@ -10,7 +12,7 @@ const tuple=v=>'('+v.map(x=>Number.isInteger(x)?x:fmt(x,3)).join(', ')+')';
 const count=n=>n.toLocaleString('en-US');
 const sub=(a,b)=>a.map((v,j)=>v-b[j]);
 const num=(n,max,fallback=0)=>Number.isInteger(Number(n))&&+n>=0&&+n<=max?Number(n):fallback;
-const tabNames={sky:'Hologram',order:'Causal set',track:'Tracking',pair:'Scattering',spectrum:'Spectroscopy'};
+const tabNames={sky:'Hologram',order:'Causal set',track:'Tracking',pair:'Scattering',spectrum:'Spectroscopy',search:'Search evidence',catalogue:'Particle catalogue'};
 const stats=rows=>'<div class="ww-data">'+rows.map(([k,v])=>`<span>${k}<strong>${v}</strong></span>`).join('')+'</div>';
 const table=(titles,rows,focus=-1)=>`<div class="ww-table"><table><thead><tr>${titles.map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===focus?'ww-on':''}">${r.map(x=>'<td>'+x+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
 const hint=t=>`<p class="v5-note">${t}</p>`;
@@ -56,10 +58,16 @@ export async function world(root) {
     <div class="ww-pane"><header id="w5-head">Receiver</header><div class="ww-body" id="w5-inspect"></div></div>
   </div>
   <div id="w5-method"></div></div>`;
-  const [sky,tracks,spectra]=await Promise.all(['sky','tracks','spectra'].map(fetchView));
+  const [sky,tracks,spectra,localization,holdout,charge,early,late,registry]=await Promise.all([
+    ...['sky','tracks','spectra','localization','holdout','charge/world','charge/opening','charge/later'].map(fetchView),
+    fetch(new URL('../v5/holographic-particles.json',import.meta.url)).then(r=>r.json()).then(checkRegistry)
+  ]);
+  const panels=readPanels(early,late,charge);
+  if(localization.manifest!==pin||holdout.manifest!==pin||holdout.shared!==sky.shared)throw Error('Wrong archive');
   validate(sky);
   if(tracks.campaign!==job||[...tracks.levels,...spectra.results].some(r=>r.level===202&&r.manifest!==pin))throw Error('Mismatched release');
   const q=new URLSearchParams(location.search);
+  let query=q.get('q')||'';
   let page=Object.hasOwn(tabNames,q.get('view'))?q.get('view'):'track';
   let who=num(q.get('who'),6),chart=num(q.get('chart'),3),station=num(q.get('station')??4,6,4);
   let run=num(q.get('run')??2,tracks.levels.length-1,2),ref=num(q.get('ref')??5,6,5);
@@ -81,13 +89,14 @@ export async function world(root) {
   const show=(id,v)=>{$(id).hidden=!v;};
   function configure(){
     const isSky=inSky(),isTrack=local(),level=current();
-    for(const [id,v] of Object.entries({run:!isSky,who:page!=='spectrum',chart:page==='sky'||(page==='track'&&level.level===202),station:isTrack,ref:isTrack,key:isSky}))$(id).closest('label').hidden=!v;
+    for(const [id,v] of Object.entries({run:isTrack||page==='spectrum',who:isSky||isTrack||page==='search',chart:page==='search'||page==='sky'||(page==='track'&&level.level===202),station:isTrack,ref:isTrack,key:isSky}))$(id).closest('label').hidden=!v;
+    $('who').closest('.ww-strip').hidden=page==='catalogue';
     show('find',isSky);
     show('tools',page==='track'&&level.level===202||page==='sky');
     show('clock',isSky||isTrack);
     show('canvas',isSky||page==='track'&&level.level===202);
     show('fig',!$('canvas').hidden?false:true);
-    choices('who',isSky||level.level===202?labels:level.receivers.map(k=>'Home '+k),who);
+    choices('who',!isTrack||level.level===202?labels:level.receivers.map(k=>'Home '+k),who);
     choices('chart',chartNames,chart);
     choices('run',page==='spectrum'?spectra.results.map(a=>a.id+' · '+a.length+' stations'):tracks.levels.map(a=>'Level '+a.id),page==='spectrum'?spectral:run);
     choices('station',level.sites.map((v,j)=>'D'+j+' · '+v),station);
@@ -197,17 +206,73 @@ export async function world(root) {
       hint(s.heldout.comparisons+' later terminal bins. Largest prediction error '+s.heldout.maxError.toExponential(3)+'. The phase reference is a prepared uniform neutral signal.');
     payload={type:page,mode:l.mode,instrument:s};
   }
+  function register(){
+    $('scope').textContent='Level 202 · established identities only';
+    $('title').textContent='Holographic particle catalogue';
+    $('head').textContent='Admission tests';
+    $('fig').innerHTML='<div class="ww-body"><label>Search by name, ID, observer or field property<input type="search" id="w5-q" placeholder="Search established identities"></label><div id="w5-matches"></div></div>';
+    $('legend').innerHTML='<a href="holographic-particles.json">Catalogue JSON</a> · <a href="holographic-particles.schema.json">Schema</a> · <a href="llms.txt">Agent guide</a>';
+    $('reading').innerHTML=hint('The register covers only the sampled Level 202 world. A repeatable pattern can be produced by different individuals. An empty register leaves the existence of particles open.')+
+      button('page','search','Review the search')+' <a href="standard-model.html">Standard Model candidates →</a>';
+    $('inspect').innerHTML=Object.entries(registry.admission).map(([k,v])=>hint('<strong>'+k[0].toUpperCase()+k.slice(1)+'</strong> · '+v)).join('');
+    function apply(){
+      query=$('q').value;
+      const rows=searchRegistry(registry,query);
+      $('matches').innerHTML=stats([['Established identities',registry.particles.length],['Matching',rows.length]])+
+        (!registry.particles.length?hint('No identity has passed all seven tests.'):!rows.length?hint('No matching identity.'):'');
+      for(const p of rows){
+        const el=document.createElement('details'),title=document.createElement('summary'),info=document.createElement('p');
+        title.textContent=p.id+' · '+p.name;info.textContent=p.domain+' · '+p.discriminator+' · '+p.uncertainty;
+        el.append(title,info);$('matches').append(el);
+      }
+      payload={type:'established',query,results:rows,scope:registry.scope,admission:registry.admission};
+    }
+    $('q').value=query;
+    $('q').oninput=()=>{apply();address();};
+    apply();
+  }
+  function evidence(){
+    const r=holdout.folds[who],z=localization.sources.level202,k=localization.location[chart];
+    $('scope').textContent='Level 202 · archive and separate field trials';
+    $('title').textContent='Reconstructed field search';
+    $('head').textContent='Withhold '+labels[who];
+    $('fig').innerHTML='<div class="ww-body">'+stats([['Field preparations',panels.length-charge.blank],['Silent controls',charge.blank],['Chart comparisons',4]])+
+      table(['Charge / e','Runs','Held bins','Max error','Allowance'],charge.responses.map(c=>[electric(c.thirds),c.runs,count(c.comparisons),fmt(c.maxError,6),fmt(c.bound,6)]))+
+      hint('Fresh simulated releases. Observer 0 measures intensity and electric changes on separate copies. Observer B checks the slope on later records in four charts. Units and polarity come from the supplied v5 electric convention.')+
+      '<a href="standard-model.html">Compare Standard Model targets →</a></div>';
+    $('legend').innerHTML='<a href="holographic-evidence.json">Evidence index</a> · <a href="../LSS/data/reciprocal_seam_v5/world/charge/world.json">Charge test</a>';
+    $('reading').innerHTML='<h2>Single archived pass</h2>'+stats([['First formation',count(z.two_more)],['Retained',count(z.throughout)],['Lost and returned',count(z.lost_replaced)]])+
+      hint('Each endpoint has two later services. Among the retained readings, this chart has '+count(k.intact.distinct)+' distinct spatial triples. Up to '+count(k.intact.max_group)+' endpoints coincide.')+
+      table(['Chart','Positions','Largest group'],localization.location.map((a,i)=>[chartNames[i],count(a.intact.distinct),count(a.intact.max_group)]),chart)+
+      hint('All '+count(z.broken_grants)+' appointments after an interruption followed fresh formations. A terminal signal alone cannot establish persistence.');
+    $('inspect').innerHTML=stats([['Correct first reports',count(r.joint)+' / '+count(holdout.N)],['Shift control',count(r.shifted)]])+
+      hint('Each fold uses the other six journals and the public contact registration. Shifting predictions by one row checks the assignment. Counts, slots and initial loads were withheld together.')+
+      table(['Receiver','Count fixed¹','Registered'],holdout.folds.map((d,i)=>[button('receiver',i,labels[i].split(' ·')[0]),count(d.unique),count(d.joint)]),who)+
+      hint('¹ Counts fixed by the delay and slot bounds alone. Registered predictions also use the enrolled paths. The four chart positions follow from the reports themselves.')+
+      hint('The separate balance calculation recovered '+count(r.meter)+' first electric changes using later changes and terminal charge. All seven folds reuse those same meter records.')+
+      hint('These are first deliveries. Testing the later arrival of the same particle needs a separate detector.');
+    payload={type:'evidence',level:202,receiver:labels[who],holdout,chart:chartNames[chart],placement:k,occupancy:z,charge};
+  }
+  function electric(q){return q===-3?'−1':q===1?'+⅓':'0';}
   function paint(){
     const t=inSky()?version:tick,max=inSky()?sky.stops[who]:64;
     for(const id of ['t','val']){$(id).max=max;$(id).value=t;}
     $('prev').disabled=t===0;$('next').disabled=t===max;
     $('time').textContent='/ '+count(max)+(inSky()?' first records':' release steps');
-    if(inSky()) archive(); else if(local())track();else spectrum();
+    if(inSky()) archive(); else if(local())track();else if(page==='spectrum')spectrum();else if(page==='catalogue')register();else evidence();
+    address();
+  }
+  function address(){
     const opts={mode:'world',view:page,chart,who,run,station,ref,tick,version,origin:sky.rows[key][0],compare:reference,spectrum:spectral,line:mode};
-    history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(opts));
+    const compact=page==='catalogue'?{mode:'world',view:page,...(query?{q:query}:{})}:page==='search'?{mode:'world',view:page,who,chart}:opts;
+    history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(compact));
   }
   function refresh(){
     configure();paint();
+    if(page==='catalogue'||page==='search'){
+      $('method').innerHTML='<details><summary>Data and filters</summary><p>Level 202 · '+job+' · <code>'+pin+'</code></p><a href="holographic-evidence.json">Machine-readable measurements</a> · <a href="holographic-particles.json">Accepted identities</a></details>';
+      return;
+    }
     const receipt=inSky()?'sky':local()?'tracks':'spectra';
     const src=new URL('world/'+receipt+'.json',dataURL);
     $('method').innerHTML=`<details><summary>How to read these records</summary>

@@ -1,0 +1,29 @@
+{
+  "$schema": "./holographic-particles.schema.json",
+  "schemaVersion": 1,
+  "title": "Holographic particle catalogue",
+  "law": "reciprocal_seam_v5",
+  "campaign": "20261216-v5-r13952-02",
+  "manifest": "e19aabc637ba02465c032deec76563468ba489a48b94d65d6d530af503b7459a",
+  "updated": "2026-12-17",
+  "scope": "Level 202 slice only. An empty list means no identity has passed all seven tests on these finite v5 records.",
+  "levels": [
+    202
+  ],
+  "admission": {
+    "detectability": "Repeated measurements distinguish the signal from background.",
+    "identity": "Independent observers identify the same excitation or field mode and distinguish replacements.",
+    "persistence": "Later readings retain the distinguishing properties.",
+    "localization": "The reconstructed volume constrains a position or spatial field profile across compatible charts.",
+    "propagation": "Earlier measurements predict withheld later detections.",
+    "independence": "The identifying properties survive changes of apparatus.",
+    "species": "Independent preparations reproduce the intrinsic properties."
+  },
+  "links": {
+    "catalogue": "./?mode=world&view=catalogue",
+    "study": "./?mode=world&view=search",
+    "measurements": "./holographic-evidence.json",
+    "guide": "./llms.txt"
+  },
+  "particles": []
+}

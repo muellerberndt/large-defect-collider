@@ -20,7 +20,7 @@ const downloads=`<div class="v5-strip"><button id="v5-export" type="button" disa
 const archiveLink=`<p class="v5-note">${link(archive,'Full Level 202 archive')} · <a href="evidence.html">Campaign and checks</a></p>`;
 const tools=`<nav class="v5-strip v5-tools" aria-label="Instruments"><a href="instruments.html">Contact</a><a href="propagation.html">Prepared release</a><a href="spheres.html">Complete spheres</a><a href="native-inspection.html">Native owner</a><a href="observer-records.html">Observer 0</a><a href="slices.html">Two journals</a></nav>`;
 const filters=`<option value="all">All visits</option><option value="tie">Fair ties</option><option value="exchange">Tie exchanges</option><option value="strict">Strict at visit</option><option value="current">Nonzero flux</option><option value="residual">Strict at end</option>`;
-const player=`<nav class="world-switch" aria-label="v5 player mode"><a href="./" aria-current="page">Native screen</a><a href="?mode=world">Holographic world</a></nav>
+const player=`<nav class="world-switch" aria-label="v5 player mode"><a href="./" aria-current="page">Native screen</a><a href="?mode=world">Holographic world</a><a href="./?mode=world&amp;view=catalogue">Particle catalogue</a></nav>
 <div class="v5-head">
   ${heading('Primary pass · sharp electric sample','Large Defect Collider')}
   <form id="v5-run" class="v5-strip">
@@ -60,6 +60,7 @@ const player=`<nav class="world-switch" aria-label="v5 player mode"><a href="./"
 </div>
 <p class="v5-note">A private mark distinguishes the placement on a tie. The public report retains incoming loads. <a href="help.html">How to read the player</a></p>`;
 const catalogue=`${archived('Excitations','Compare both ends of a gateway. Totals count pairs inside the reporting core. Search the examples or open a single entry from the full archive.')}
+<p class="v5-note"><a href="./?mode=world&amp;view=catalogue">Holographic particle catalogue</a> · <a href="holographic-particles.json">Established identities (JSON)</a> · <a href="./?mode=world&amp;view=search">Search evidence</a></p>
 <div id="v5-metrics"></div>
 <form id="v5-remote" class="v5-strip v5-toolbar" hidden><label>Full archive<select id="v5-group"></select></label>
 <label>Entry<input type="number" id="v5-ordinal" min="1" required value="1"></label>${action('Read entry')}<output id="v5-limit"></output></form>

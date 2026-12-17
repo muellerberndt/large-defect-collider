@@ -177,6 +177,28 @@ def check(browser, site, local, online):
                 assert "reporting cut" in page.locator("#v5-alert").inner_text()
 
     page.set_viewport_size({"width": 1135, "height": 820})
+    for width in (1400,390,320):
+        page.set_viewport_size({"width":width, "height":900})
+        goto("v5/?mode=world")
+        for view in ["track", "pair", "sky", "order", "spectrum", "search", "catalogue"]:
+            page.locator(f'#w5-tabs [data-page="{view}"]').click()
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (width,view)
+            if view in ("sky", "order", "search", "track", "pair"):
+                page.locator("#w5-who").select_option("4")
+            if view == "track":
+                page.locator("#w5-next").click()
+                assert page.locator("#w5-val").input_value() == "9"
+                page.locator("#w5-chart").select_option("3")
+            if view == "search":
+                assert "3,180" in page.locator("#w5-inspect").inner_text()
+        page.locator("#w5-q").fill("202")
+        with page.expect_download() as event:
+            page.locator("#w5-save").click()
+        result = json.loads(event.value.path().read_text())
+        assert result["type"] == "established" and result["query"] == "202"
+        page.reload()
+        ready()
+        assert page.locator("#w5-q").input_value() == "202"
     goto("?law=v5&pass=local&key=1597151118")
     assert (
         "v5/?pass=local" in page.url

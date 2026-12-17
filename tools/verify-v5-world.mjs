@@ -41,3 +41,13 @@ for(const g of lines){
   }
 }
 console.log('v5 world · four chart inversions, seven receivers, terminal tracking and phase panels passed');
+const {checkRegistry,searchRegistry}=await import('../docs/LSS/v5-world-catalogue.js');
+const registry=checkRegistry(JSON.parse(readFileSync(new URL('../docs/v5/holographic-particles.json',import.meta.url))));
+assert.deepEqual(registry.levels,[202]);
+assert.throws(()=>checkRegistry({...registry,particles:[{id:'P001',status:'candidate'}]}));
+const sample={id:'P999',name:'Test signal',domain:'Test',preparation:'Test',clock:'Test',level:202,
+  tags:['test'],status:'established',discriminator:'Test',uncertainty:'Test',observers:['C','B'],
+  evidence:Object.fromEntries(Object.keys(registry.admission).map(k=>[k,{source:'Test',control:'Test',reading:'Test'}]))};
+assert.equal(searchRegistry({...registry,particles:[sample]},'202 P999 test').length,1);
+assert.throws(()=>checkRegistry({...registry,particles:[sample,sample]}));
+assert.throws(()=>checkRegistry({...registry,particles:[{...sample,level:4}]}));

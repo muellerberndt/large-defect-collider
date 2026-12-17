@@ -1,0 +1,6 @@
+# Large Defect Collider · Reciprocal Seam v5
+
+- [Holographic particle catalogue](https://ldc.floatingpragma.ai/v5/holographic-particles.json) is the authoritative list of established Level 202 identities. Read the particles array. Empty means no identity qualified in the tested records.
+- [JSON Schema](https://ldc.floatingpragma.ai/v5/holographic-particles.schema.json) defines IDs, search fields, observers, clocks, domains and evidence for every admission test.
+- [Interactive search](https://ldc.floatingpragma.ai/v5/?mode=world&view=catalogue) accepts a q parameter. Combine terms with spaces. Static JSON supports client-side filtering.
+- [Evidence index](https://ldc.floatingpragma.ai/v5/holographic-evidence.json) points to measurements and controls. Resolve root relative to this JSON file, then each data path against root. These records include trials and alternatives. They cannot supply an established identity by themselves.
