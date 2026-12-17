@@ -1,5 +1,7 @@
 # LDC feature and evidence guide
 
+[Named World replays](https://ldc.floatingpragma.ai/v5/?mode=world&view=replays&study=third-observer) let two detectors predict a third reading on twelve reconstructed regions. [Player controls and reproduction](science/reciprocal_seam_v5/WORLD.md#2a-and-2b--named-replays)
+
 [Holographic world · v5](science/reciprocal_seam_v5/WORLD.md) covers the journal and causal views, tracking, scattering, spectroscopy and their headless checks. The [three-position negative preparation](science/reciprocal_seam_v5/WORLD.md#stationary-negative-charge-on-three-positions) compares stationary phase, recoil, interference and entropy.
 
 **[Collider manual · v3](https://ldc.floatingpragma.ai/help.html) · [v4](https://ldc.floatingpragma.ai/v4/help.html)**. Choose **Help** beside **?**. The manual distinguishes protected substrate defects (1), measurements by one or more observers in the effective quantum field description (2a) and the shared history and spacetime geometry they can reconstruct (2b). Each experiment can cover several questions. The same source in [manual.js](docs/LSS/manual.js) generates both pages. Run `node tools/site-pages.mjs` after changes and verify with `node tools/site-pages.mjs --check` and `node tools/verify-laws.mjs`.

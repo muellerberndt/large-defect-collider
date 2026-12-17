@@ -180,6 +180,52 @@ def check(browser, site, local, online):
     for width in (1400,390,320):
         page.set_viewport_size({"width":width, "height":900})
         goto("v5/?mode=world")
+        page.locator('#w5-tabs [data-page="replays"]').click()
+        assert page.locator("#w5-replay option").count() == 14
+        assert "50.83%" in page.locator("#w5-inspect").inner_text()
+        assert "50.88%" in page.locator("#w5-inspect").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.locator("#w5-replay").select_option("three-directions")
+        assert page.locator("#w5-t").get_attribute("max") == "3"
+        assert "Independent directions" in page.locator("#w5-inspect").inner_text()
+        assert not page.locator("#w5-arm").is_visible()
+        page.locator("#w5-chart").select_option("3")
+        page.locator("#w5-launch").select_option("negative")
+        page.locator("#w5-prev").click()
+        assert page.locator("#w5-val").input_value() == "2"
+        page.locator("#w5-replay").select_option("timed-bend")
+        assert page.locator("#w5-t").get_attribute("max") == "2"
+        assert "205/262144" in page.locator("#w5-inspect").inner_text()
+        assert "59.51%" in page.locator("#w5-reading").inner_text()
+        assert "20.10%" in page.locator("#w5-reading").inner_text()
+        page.locator("#w5-launch").select_option("same")
+        assert "21.66%" in page.locator("#w5-reading").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.locator("#w5-launch").select_option("bit")
+        page.reload()
+        page.wait_for_selector("#w5-replay")
+        assert page.locator("#w5-launch").input_value() == "bit"
+        assert "37.50%" in page.locator("#w5-reading").inner_text()
+        page.locator("#w5-replay").select_option("five-positions")
+        page.locator("#w5-from").select_option("second")
+        page.locator("#w5-arm").select_option("1")
+        page.locator("#w5-launch").select_option("copied")
+        page.locator("#w5-who").select_option("6")
+        page.locator("#w5-chart").select_option("2")
+        page.locator("#w5-next").click()
+        assert "study=five-positions" in page.url
+        page.reload()
+        ready()
+        assert page.locator("#w5-val").input_value() == "6"
+        assert page.locator("#w5-from").input_value() == "second"
+        assert "alone" in page.locator("#w5-inspect").inner_text()
+        with page.expect_download() as result:
+            page.locator("#w5-save").click()
+        bank = json.loads(result.value.path().read_text())
+        assert bank["id"] == "five-positions" and bank["launch"] == "copied"
+        assert bank["recordsPerList"] == 3 and bank["arm"] == 1
+        assert bank["held"][0]["record"] == 15
+        goto("v5/?mode=world")
         for view in ["track", "pair", "sky", "order", "spectrum", "search", "catalogue"]:
             page.locator(f'#w5-tabs [data-page="{view}"]').click()
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (width,view)

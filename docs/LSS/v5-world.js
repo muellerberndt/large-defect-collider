@@ -3,6 +3,7 @@ import {labels,chartNames,position,validate,causal,pin,job} from './v5-world-mod
 import {checkRegistry,searchRegistry} from './v5-world-catalogue.js';
 import {readPanels} from './v5-field-charge.js';
 import {explorer} from './v5-isolated.js';
+import {replays} from './v5-world-replays.js';
 import {scene} from './v5-world-plot.js';
 const dataURL=new URL('./data/reciprocal_seam_v5/',import.meta.url);
 
@@ -13,7 +14,7 @@ const tuple=v=>'('+v.map(x=>Number.isInteger(x)?x:fmt(x,3)).join(', ')+')';
 const count=n=>n.toLocaleString('en-US');
 const sub=(a,b)=>a.map((v,j)=>v-b[j]);
 const num=(n,max,fallback=0)=>Number.isInteger(Number(n))&&+n>=0&&+n<=max?Number(n):fallback;
-const tabNames={sky:'Hologram',order:'Causal set',track:'Tracking',pair:'Scattering',spectrum:'Spectroscopy',fields:'Field responses',search:'Search evidence',catalogue:'Particle catalogue'};
+const tabNames={replays:'Replays',sky:'Hologram',order:'Causal set',track:'Tracking',pair:'Scattering',spectrum:'Spectroscopy',fields:'Field responses',search:'Search evidence',catalogue:'Particle catalogue'};
 const stats=rows=>'<div class="ww-data">'+rows.map(([k,v])=>`<span>${k}<strong>${v}</strong></span>`).join('')+'</div>';
 const table=(titles,rows,focus=-1)=>`<div class="ww-table"><table><thead><tr>${titles.map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===focus?'ww-on':''}">${r.map(x=>'<td>'+x+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
 const hint=t=>`<p class="v5-note">${t}</p>`;
@@ -42,7 +43,7 @@ export async function world(root) {
   <div class="v5-head"><div class="v5-title"><p class="v5-kicker" id="w5-scope">Reciprocal Seam v5 · Reading records</p><h1>Holographic world</h1></div>
   <div class="v5-strip"><button id="w5-save">Save readings</button><button id="w5-link">Copy link</button><output id="w5-msg" role="status"></output></div></div>
   <nav id="w5-tabs" class="ww-tabs" aria-label="Observation"></nav>
-  <div class="ww-strip">${select('run','Release')}${select('who','Observer')}${select('chart','Receipt chart')}${select('station','Detector')}${select('ref','Compare with')}
+  <div class="ww-strip">${select('replay','Named replay')}${select('launch','Preparation')}${select('arm','Launch pair')}${select('from','Forecast from')}${select('run','Release')}${select('who','Observer')}${select('chart','Receipt chart')}${select('station','Detector')}${select('ref','Compare with')}
   <label>Origin in sample<input type="number" id="w5-key"></label><button id="w5-find">Find receipt</button></div>
   <div class="ww-grid">
     <div class="ww-pane"><header><span id="w5-title"></span><div class="ww-tools" id="w5-tools">
@@ -59,8 +60,8 @@ export async function world(root) {
     <div class="ww-pane"><header id="w5-head">Receiver</header><div class="ww-body" id="w5-inspect"></div></div>
   </div>
   <div id="w5-method"></div></div>`;
-  const [sky,tracks,spectra,localization,holdout,charge,early,late,summary,registry]=await Promise.all([
-    ...['sky','tracks','spectra','localization','holdout','charge/world','charge/opening','charge/later','fields/results'].map(fetchView),
+  const [sky,tracks,spectra,localization,holdout,charge,early,late,summary,bank,registry]=await Promise.all([
+    ...['sky','tracks','spectra','localization','holdout','charge/world','charge/opening','charge/later','fields/results','replays'].map(fetchView),
     fetch(new URL('../v5/holographic-particles.json',import.meta.url)).then(r=>r.json()).then(checkRegistry)
   ]);
   const panels=readPanels(early,late,charge);
@@ -89,21 +90,23 @@ export async function world(root) {
   const local=()=>page==='track'||page==='pair';
   const current=()=>tracks.levels[run];
   const plot=scene($('canvas'),ids=>{
+    if(page==='replays'){stop();replay.pick(ids[0]);paint();return;}
     if(page==='order'){switchObserver(ids[0]);return;}
     if(page==='sky'){key=ids[(ids.indexOf(key)+1)%ids.length];}
     else station=ids[(ids.indexOf(station)+1)%ids.length];
     refresh();
   });
+  const replay=replays({$,sky,bank,q,plot,table,stats,legend,refresh,stop});
   $('tabs').innerHTML=Object.entries(tabNames).map(([key,v])=>button('page',key,v)).join('');
   const show=(id,v)=>{$(id).hidden=!v;};
   function configure(){
-    const isSky=inSky(),isTrack=local(),level=current();
-    for(const [id,v] of Object.entries({run:isTrack||page==='spectrum',who:isSky||isTrack||page==='fields'||page==='search',chart:page==='fields'||page==='search'||page==='sky'||(page==='track'&&level.level===202),station:isTrack,ref:isTrack,key:isSky}))$(id).closest('label').hidden=!v;
+    const isSky=inSky(),isTrack=local(),level=current(),isReplay=page==='replays';
+    for(const [id,v] of Object.entries({replay:isReplay,arm:isReplay,launch:isReplay,from:isReplay,run:isTrack||page==='spectrum',who:isReplay||isSky||isTrack||page==='fields'||page==='search',chart:isReplay||page==='fields'||page==='search'||page==='sky'||(page==='track'&&level.level===202),station:isTrack,ref:isTrack,key:isSky}))$(id).closest('label').hidden=!v;
     $('who').closest('.ww-strip').hidden=page==='catalogue';
     show('find',isSky);
-    show('tools',page==='track'&&level.level===202||page==='sky');
-    show('clock',isSky||isTrack);
-    show('canvas',isSky||page==='track'&&level.level===202);
+    show('tools',isReplay||page==='track'&&level.level===202||page==='sky');
+    show('clock',isReplay||isSky||isTrack);
+    show('canvas',isReplay||isSky||page==='track'&&level.level===202);
     show('fig',!$('canvas').hidden?false:true);
     choices('who',!isTrack||level.level===202?labels:level.receivers.map(k=>'Home '+k),who);
     choices('chart',chartNames,chart);
@@ -112,6 +115,7 @@ export async function world(root) {
     if(page==='pair'&&ref===station)ref=(station+1)%7;
     choices('ref',page==='pair'?level.sites.map((v,j)=>'D'+j+' · '+v):['Pooled detector','Early record','Forecast','Other launch'],page==='pair'?ref:reference);
     if(page==='pair')$('ref').options[station].disabled=true;
+    if(isReplay) replay.configure();
     $('key').value=sky.rows[key][0];
     for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.page===page));
   }
@@ -264,20 +268,23 @@ export async function world(root) {
   }
   function electric(q){return q===-3?'−1':q===1?'+⅓':'0';}
   function paint(){
-    const t=inSky()?version:tick,max=inSky()?sky.stops[who]:64;
+    const watch=page==='replays';
+    const t=watch?replay.tick:inSky()?version:tick,max=watch?replay.last:inSky()?sky.stops[who]:64;
     for(const id of ['t','val']){$(id).max=max;$(id).value=t;}
     $('prev').disabled=t===0;$('next').disabled=t===max;
-    $('time').textContent='/ '+count(max)+(inSky()?' first records':' release steps');
-    if(inSky()) archive(); else if(local())track();else if(page==='spectrum')spectrum();else if(page==='fields')archiveFields.show(who,chart);else if(page==='catalogue')register();else evidence();
+    $('time').textContent='/ '+count(max)+(watch?(replay.isStar()?' central visits':' matched lists'):inSky()?' first records':' release steps');
+    if(watch) payload=replay.paint(who,chart);
+    else if(inSky()) archive(); else if(local())track();else if(page==='spectrum')spectrum();else if(page==='fields')archiveFields.show(who,chart);else if(page==='catalogue')register();else evidence();
     address();
   }
   function address(){
     const opts={mode:'world',view:page,chart,who,run,station,ref,tick,version,origin:sky.rows[key][0],compare:reference,spectrum:spectral,line:mode};
-    const compact=page==='fields'?{mode:'world',view:page,who,chart,...archiveFields.params()}:page==='catalogue'?{mode:'world',view:page,...(query?{q:query}:{})}:page==='search'?{mode:'world',view:page,who,chart}:opts;
+    const compact=page==='replays'?{mode:'world',view:page,who,chart,...replay.params()}:page==='fields'?{mode:'world',view:page,who,chart,...archiveFields.params()}:page==='catalogue'?{mode:'world',view:page,...(query?{q:query}:{})}:page==='search'?{mode:'world',view:page,who,chart}:opts;
     history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(compact));
   }
   function refresh(){
     configure();paint();
+    if(page==='replays')return;
     if(page==='catalogue'||page==='search'||page==='fields'){
       $('method').innerHTML='<details><summary>Data and filters</summary><p>Level 202 · '+job+' · <code>'+pin+'</code></p><a href="holographic-evidence.json">Machine-readable measurements</a> · <a href="holographic-particles.json">Accepted identities</a></details>';
       return;
@@ -298,7 +305,8 @@ export async function world(root) {
     refresh();
   }
   function seek(t){
-    if(inSky())version=num(t,sky.stops[who],version);else tick=num(t,64,tick);
+    if(page==='replays')replay.seek(t);
+    else if(inSky())version=num(t,sky.stops[who],version);else tick=num(t,64,tick);
     paint();
   }
   function find(){
@@ -331,7 +339,7 @@ export async function world(root) {
   };
   $('save').onclick=()=>{
     const a=document.createElement('a');
-    a.download='v5-'+page+'.json';
+    a.download='v5-'+(page==='replays'?payload.id:page)+'.json';
     a.href=URL.createObjectURL(new Blob([JSON.stringify({campaign:job,registration:pin,url:location.href,...payload},null,2)],{type:'application/json'}));
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
@@ -340,12 +348,13 @@ export async function world(root) {
     catch{$('msg').textContent='Copy the browser address';}
   };
   root.addEventListener('click',e=>{
-    const b=e.target.closest('[data-page],[data-camera],[data-seek],[data-origin],[data-receiver],[data-sensor],[data-line],[data-cell]');
+    const b=e.target.closest('[data-pick],[data-page],[data-camera],[data-seek],[data-origin],[data-receiver],[data-sensor],[data-line],[data-cell]');
     if(!b||b===root)return;
     const d=b.dataset;
     if(d.camera){plot.view(d.camera);return;}
     stop();
     if(d.page){page=d.page;refresh();}
+    else if(d.pick!=null){replay.pick(+d.pick);paint();}
     else if(d.receiver!=null)switchObserver(+d.receiver);
     else if(d.seek!=null)seek(+d.seek);
     else if(d.origin!=null){key=(key+sky.rows.length+Number(d.origin))%sky.rows.length;switchObserver(who);}

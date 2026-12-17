@@ -54,3 +54,15 @@
 #w5 #w5-field-query input{width:6rem}
 #w5 #w5-field-query .ww-strip label{flex:0 0 auto}
 #w5 #w5-field-query{margin:0}
+
+/* Named releases inside Holographic world. */
+#w5 .ow-chart{display:block;width:100%;background:#061416;border-radius:6px}
+#w5 .ow-chart text{font:12px var(--mono);fill:#9eb8b9}
+#w5 .ow-index{margin:1.4rem 0}
+#w5 .ow-index nav{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
+#w5 .ow-index a{display:flex;align-items:center;gap:.7rem;padding:.76rem;border:1px solid #264449;border-radius:6px;background:#09191b;color:#d4e6e5;text-decoration:none;font:500 .9rem/1.45 var(--sans)}
+#w5 .ow-index small{font:.8rem var(--mono);color:#82bec0}
+#w5 .ow-index a:hover,#w5 .ow-index a[aria-current]{color:#b4ffeb;border-color:#65d9ca;background:#102f30}
+#w5 #w5-replay{max-width:min(22rem,100%)}
+#w5 .ww-strip label:has(#w5-replay){min-width:0;flex:0 1 auto}
+@media(max-width:560px){#w5 .ww-strip label:has(#w5-replay){flex:1 1 100%}#w5 .ww-strip select{max-width:100%}#w5 .ww-strip label{min-width:0}}

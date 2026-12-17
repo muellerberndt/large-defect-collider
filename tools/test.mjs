@@ -77,6 +77,7 @@ node('v5 observer field comparisons','tools/verify-v5-field-register.mjs');
 node('v5 paired spectra and entropy comparisons','tools/verify-v5-pairs.mjs');
 node('v5 isolated archived fields','tools/verify-v5-isolated.mjs');
 node('v5 blind Level 202 field inversion','tools/verify-v5-fields.mjs');
+node('v5 named holographic releases and third detector forecasts','tools/verify-v5-replays.mjs');
 node('v5 receipt charts, detector comparisons and spectral lines','tools/verify-v5-world.mjs');
 node('v4 source digests and local history controls','tools/verify-v4-reports.mjs');
 node('v4 catalogue, footprints, arrival counts and release comparisons','docs/LSS/v4-catalogue-test.mjs');

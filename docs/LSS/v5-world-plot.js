@@ -22,7 +22,7 @@ export function scene(canvas,onPick) {
   const text=(x,y,s,col=mist,align='left')=>{
     g.fillStyle=col;g.textAlign=align;g.fillText(s,x,y);
   };
-  function space({points,path=[],other=[],focus,field,unit='Chart coordinates'}){
+  function space({points,path=[],other=[],focus,field,unit='Chart coordinates',links}){
     size();
     if(!points.length)return;
     const low=[Infinity,Infinity,Infinity],hi=low.map(()=>-Infinity);
@@ -74,7 +74,8 @@ export function scene(canvas,onPick) {
       if(P.length)dot(xy(P.at(-1)),5,col);
     };
     if(field){
-      for(let i=1;i<points.length;i++)line(xy(points[i-1].xyz),xy(points[i].xyz),'#456c73',1.5);
+      const edges=links??points.slice(1).map((_,i)=>[i,i+1]);
+      for(const [a,b] of edges)line(xy(points[a].xyz),xy(points[b].xyz),'#456c73',1.5);
       g.setLineDash([3,4]);trail(other,lilac,3.8);g.setLineDash([]);trail(path,sea,1.7);
     }
     const groups=new Map();
