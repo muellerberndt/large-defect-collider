@@ -1,3 +1,4 @@
+@import url('./v5-world.css');
 /* Scoped to the recorded primary instrument. Keep the shared Collider masthead. */
 html[data-law=reciprocal_seam_v5] body{background:#050c0d;color:#e0eced}
 main.v5.law-frame{--accent:#80e7ee;--warm:#ffc57c;--line:#234146;--sub:#9ab4b5;--ink:#e2eff0;--panel:#0a1618;--green:var(--accent);
@@ -160,7 +161,7 @@ main.v5.law-frame{--accent:#80e7ee;--warm:#ffc57c;--line:#234146;--sub:#9ab4b5;-
 .v5[data-page="slices.html"] .v5-scroll{max-height:28rem;margin-bottom:1rem}
 .v5[data-page="slices.html"] thead{position:sticky;top:0;background:#0a1719}
 @media(min-width:891px){
-  .v5-stage{height:clamp(470px,calc(100svh - 255px),680px);grid-template-rows:minmax(0,1fr)}
+  .v5-stage{height:clamp(470px,calc(100svh - 322px),680px);grid-template-rows:minmax(0,1fr)}
   .v5-canvas{min-height:0}
   #v5-reading{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#38595b #102022}
 }

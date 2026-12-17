@@ -244,6 +244,7 @@ export async function mount(root,{page}) {
   for (const a of root.querySelectorAll('.v5-tools a')) if(a.getAttribute('href')===page) a.setAttribute('aria-current','page');
   if (page==='help.html') return;
   if (page==='slices.html') return compareJournals();
+  if (page==='index.html' && params.get('mode')==='world') return (await import('./v5-world.js')).world(root);
   if (page==='index.html') return (await import('./v5-player.js')).player(root);
   if (page==='instruments.html') return register();
   if (page==='spheres.html') return spheres();

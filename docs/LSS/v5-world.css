@@ -1,0 +1,53 @@
+.world-switch{display:inline-flex;flex-wrap:wrap;gap:.2rem;border:1px solid #315356;border-radius:7px;padding:4px;margin-bottom:1.25rem;background:#081415}
+.v5 .world-switch a{display:block;font:600 .82rem/1.4 var(--sans);letter-spacing:.01em;color:#aac4c5;text-decoration:none;padding:.48rem .85rem;border-radius:4px}
+.v5 .world-switch a[aria-current],.world-switch a:hover{background:#1f4143;color:#adfff4}
+#w5 [hidden]{display:none!important}
+#w5 .ww-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:1.25rem 0 1rem;border-bottom:1px solid var(--line)}
+#w5 .ww-tabs button{padding:.7rem .8rem;border:0;border-bottom:2px solid transparent;background:transparent;color:#a5bcbe;border-radius:0;font:550 .95rem var(--sans)}
+#w5 .ww-tabs button[aria-pressed=true]{border-color:#6ce2ce;color:#a7fff0}
+#w5 .ww-tabs button:hover{color:white;background:#102529}
+#w5 .ww-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr);gap:1rem;align-items:start}
+#w5 .ww-pane{border:1px solid var(--line);border-radius:8px;background:#09191b;min-width:0;overflow:hidden}
+#w5 .ww-pane>header,#w5 .ww-strip,#w5 .ww-sub{display:flex;gap:.68rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#w5 .ww-pane>header{padding:.72rem 1rem;border-bottom:1px solid var(--line);font:550 .82rem var(--mono);color:#cce8e6}
+#w5 .ww-strip{justify-content:flex-start;align-items:end;margin-bottom:.95rem}
+#w5 label{font-size:.76rem}
+#w5 .ww-strip label{max-width:100%}
+#w5 .ww-strip select{min-width:7rem}
+#w5 .ww-body,#w5 .ww-sub{padding:1rem}
+#w5 .ww-sub{justify-content:start;font:.78rem/1.5 var(--mono);color:var(--sub);padding:.62rem 1rem}
+#w5 .ww-sub i{width:.54rem;height:.54rem;border-radius:50%;background:var(--color);display:inline-block;margin-right:.36rem}
+#w5 canvas{display:block;width:100%;height:clamp(350px,45vh,580px);cursor:grab;touch-action:none}
+#w5 canvas[data-mode=order]{cursor:crosshair;touch-action:pan-y}
+#w5 .ww-tools{display:flex;gap:4px}
+#w5 .ww-tools button{min-height:30px;padding:.24rem .6rem}
+#w5 .ww-clock{border-top:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:.75rem;flex-wrap:wrap}
+#w5 .ww-clock input[type=range]{flex:1;min-width:90px}
+#w5 .ww-clock input[type=number]{width:6.2rem}
+#w5 .ww-data{display:flex;flex-wrap:wrap;gap:1.4rem;margin:.65rem 0 1rem}
+#w5 .ww-data span{display:grid;gap:.35rem;color:#9db6ba;font:.78rem var(--mono)}
+#w5 .ww-data strong{color:#d9f6ef;font:500 clamp(1.1rem,2vw,1.52rem) var(--mono)}
+#w5 .ww-data span:first-child strong{color:var(--accent)}
+#w5 p{line-height:1.55}
+#w5 .ww-matrix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:.75rem}
+#w5 .ww-matrix button{padding:.25rem;aspect-ratio:1;font-size:clamp(.66rem,1.05vw,.96rem)}
+#w5 button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#173739}
+#w5 .ww-matrix button[aria-pressed=true]{outline:2px solid #ffd098;color:white}
+#w5 .ww-table{overflow-x:auto}
+#w5 table{font:.8rem/1.55 var(--mono);border-collapse:collapse;width:100%}
+#w5 :is(td,th){text-align:right;border-bottom:1px solid #213c3e;padding:.42rem .35rem;white-space:nowrap}
+#w5 :is(td,th):first-child{text-align:left}
+#w5 th{color:#96b8b9;font-weight:500}
+#w5 tr.ww-on{background:#123235;color:#99f4e8}
+#w5 td button{font-size:.76rem;min-height:0;padding:.25rem .43rem}
+#w5 .ww-body>h2{margin-top:0}
+#w5 .ww-fig{background:#061114;min-height:150px}
+#w5 .ww-fig svg{width:100%;display:block}
+#w5 .ww-fig text{fill:#a5c2c1;font:13px var(--mono)}
+#w5 .ww-fig .ww-x{stroke:#214043;stroke-width:1}
+#w5 details{margin-top:1rem;border-top:1px solid var(--line);padding:1rem 0}
+#w5 summary{cursor:pointer;font:550 1rem var(--sans);color:#c9e9e6}
+#w5 code{overflow-wrap:anywhere;color:#97cbc7}
+#w5 output{font:.8rem/1.45 var(--mono);color:var(--accent)}
+@media(max-width:940px){#w5 .ww-grid{grid-template-columns:minmax(0,1fr)}#w5 .ww-matrix{max-width:600px;margin:auto}}
+@media(max-width:560px){#w5 .ww-tabs button{font-size:.87rem;padding:.6rem .4rem}#w5 .ww-strip{gap:.5rem}#w5 .ww-strip label{flex:1 1 40%}#w5 .ww-strip select{width:100%}#w5 .ww-body{padding:.8rem}#w5 .ww-clock input[type=range]{flex-basis:100%;order:-1}#w5 .ww-clock{justify-content:space-between}#w5 .ww-matrix{padding:.35rem}#w5 .ww-matrix button{padding:0;font-size:10px}#w5 .ww-fig text{font-size:17px}#w5 .ww-tools button{min-height:36px}}

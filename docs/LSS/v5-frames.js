@@ -20,7 +20,8 @@ const downloads=`<div class="v5-strip"><button id="v5-export" type="button" disa
 const archiveLink=`<p class="v5-note">${link(archive,'Full Level 202 archive')} · <a href="evidence.html">Campaign and checks</a></p>`;
 const tools=`<nav class="v5-strip v5-tools" aria-label="Instruments"><a href="instruments.html">Contact</a><a href="propagation.html">Prepared release</a><a href="spheres.html">Complete spheres</a><a href="native-inspection.html">Native owner</a><a href="observer-records.html">Observer 0</a><a href="slices.html">Two journals</a></nav>`;
 const filters=`<option value="all">All visits</option><option value="tie">Fair ties</option><option value="exchange">Tie exchanges</option><option value="strict">Strict at visit</option><option value="current">Nonzero flux</option><option value="residual">Strict at end</option>`;
-const player=`<div class="v5-head">
+const player=`<nav class="world-switch" aria-label="v5 player mode"><a href="./" aria-current="page">Native screen</a><a href="?mode=world">Holographic world</a></nav>
+<div class="v5-head">
   ${heading('Primary pass · sharp electric sample','Large Defect Collider')}
   <form id="v5-run" class="v5-strip">
   <label>Preparation<select id="v5-source"><option value="sphere">Complete sphere</option><option value="central">Level 202 · archive</option><option value="local">Level 202 · local replay</option></select></label>
