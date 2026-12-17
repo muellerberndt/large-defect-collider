@@ -15,6 +15,9 @@ function target(family,id,name,symbol,thirds,test){
   const matches=classes.has(thirds)&&!!response?.confirmed;
   list.push({id,name,symbol,family,chargeThirds:thirds,chargeCompatible:matches,
     archivedResponses:response?.confirmed??0,
+    fieldPairs:matches?'catalogue.html?fields=persistent&charge='+thirds+'#field-pairs':null,
+    oneNegative:thirds===-3?'catalogue.html?fields=single#field-pairs':null,
+    individualRestEnergy:null,
     archiveFile:response?'../LSS/data/reciprocal_seam_v5/world/fields/'+response.csv:null,
     fieldSearch:response?'./?mode=world&view=fields&charge='+thirds:null,
     status:matches?'charge-compatible':'no-match-in-preparations',

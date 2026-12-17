@@ -302,6 +302,8 @@ For an added instrument, identify which native observer acquires each material o
 
 ## Reciprocal Seam v5
 
+**2a and 2b · Level 202 field catalogue.** [Select a negative charge with a vacancy](docs/v5/catalogue.html?fields=single#field-pairs), two persistent field readings or both spatially resolved positions. Filter by charge in thirds or search either origin. Follow the measurement link to reopen the same case. In the gateway examples, change the receiver and projection to compare first counts, spatial coincidences and ordered field readings. Save JSON includes the matched first receipts. [Charged leptons](docs/v5/standard-model.html?family=leptons&charge=-3) filters the target table by measured charge class. [Equations](science/reciprocal_seam_v5/WORLD.md#2a-and-2b--one-negative-charge-and-an-independent-field-calibration) · [Measurements](docs/LSS/data/reciprocal_seam_v5/world/field-register.json) · Run `node tools/verify-v5-field-register.mjs` for the independent frequency, field reversal, stationary energy and mixture checks.
+
 [Player](docs/v5/index.html) · [Manual](docs/v5/help.html) · [Kernel checks](science/reciprocal_seam_v5/KERNEL.md)
 
 **1 · Substrate.** Run a complete sphere at Level 1–4. Choose a seed and shot. Play, step, scrub or jump to a visit. Filter for ties, exchanges, strict repairs, current or strict pairs left at the end. A later exchange can create a strict pair at a visited gateway. **Local order** lets you follow that change. **Pass totals** counts one pass. Drag the sphere, zoom or recenter, then select a dot to review its contacts. [Compare two shots](docs/v5/spheres.html) holds the home loads and wiring fixed. Both the single labels and branch outcomes are resampled.

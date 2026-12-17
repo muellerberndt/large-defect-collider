@@ -38,7 +38,9 @@
     "oneContact": "mass-transfer.json",
     "pairedSpectra": "mass-pairs.json",
     "entropyComparison": "mass-source.json",
-    "neutralForks": "mass-fork.json"
+    "neutralForks": "mass-fork.json",
+    "fieldRegister": "field-register.json",
+    "sidePhaseCounts": "field-phases.csv.gz"
   },
   "contextWithOtherLevels": [
     "localization.json",

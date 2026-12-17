@@ -12,13 +12,14 @@ export function candidates(root){
     window.addEventListener('hashchange',reveal);reveal();return;
   }
   const q=new URL(location.href),rows=Array.from(root.querySelectorAll('[data-target]'));
-  const keys=['query','family','filter'];
+  const keys=['query','family','filter','charge'];
   function apply(){
     const terms=el('query').value.trim().toLowerCase().split(/\s+/);
     let count=0;
     for(const row of rows){
       const d=row.dataset;
       row.hidden=!!((el('family').value&&el('family').value!==d.family)||
+        (el('charge').value&&el('charge').value!==d.charge)||
         (el('filter').value&&el('filter').value!==d.hit)||!terms.every(t=>d.terms.toLowerCase().includes(t)));
       if(!row.hidden)count++;
     }

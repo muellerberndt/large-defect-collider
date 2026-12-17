@@ -5,20 +5,21 @@ import study from './data/reciprocal_seam_v5/world/charge/world.json' with {type
 const families={leptons:'Leptons',quarks:'Quarks',bosons:'Bosons'};
 const charge=q=>['−1','−⅔','−⅓','0','+⅓','+⅔','+1'][q+3];
 const href=(page,title)=>`<a href="${page}">${title}</a>`;
-const menu=`<nav class="sm-menu" aria-label="Particle comparisons">${href('standard-model.html','All targets')}${Object.entries(families).map(([k,v])=>href('particles-'+k+'.html',v)).join('')}${href('./?mode=world&amp;view=catalogue','Holographic particle catalogue')}${href('./?mode=world&amp;view=search','Search evidence')}${href('./?mode=world&amp;view=fields','Field responses')}</nav>`;
+const menu=`<nav class="sm-menu" aria-label="Particle comparisons">${href('standard-model.html','All targets')}${href('standard-model.html?family=leptons&amp;charge=-3','Charged leptons')}${href('catalogue.html?fields=single#field-pairs','One-charge fields')}${href('catalogue.html?fields=persistent#field-pairs','Persistent pairs')}${Object.entries(families).map(([k,v])=>href('particles-'+k+'.html',v)).join('')}${href('./?mode=world&amp;view=catalogue','Holographic particle catalogue')}${href('./?mode=world&amp;view=search','Search evidence')}${href('./?mode=world&amp;view=fields','Field responses')}</nav>`;
 const header=title=>`<div class="v5-title"><p class="v5-kicker">Holographic world · Level 202 only · Reciprocal Seam v5</p><h1>${title}</h1></div>${menu}`;
 const counts=`<div class="sm-counts">${[[result.total,'Targets'],[result.preselected,'Charge compatible'],[result.chargeClasses.length,'Field responses'],[result.stableIdentifications,'Stable identifications']].map(([n,k])=>`<div><strong>${n}</strong>${k}</div>`).join('')}</div>`;
 const status=t=>t.chargeCompatible?'Charge compatible':'No match in this test';
 const foot=`<nav class="sm-menu" aria-label="Data">${href('standard-model-candidates.json','Preselection JSON')}${href('holographic-particles.json','Established identities JSON')}${href('holographic-evidence.json','Evidence index')}${href('llms.txt','Agent guide')}${href(result.targets,'PDG target tables ↗')}</nav>`;
 const sorted=[...result.candidates].sort((a,b)=>Number(b.chargeCompatible)-Number(a.chargeCompatible));
 const title=t=>`<span class="sm-symbol" aria-hidden="true">${t.symbol}</span><span>${t.name}<small>${families[t.family]}</small></span>`;
-const rows=sorted.map(t=>`<tr id="${t.id}" data-target data-family="${t.family}" data-hit="${Number(t.chargeCompatible)}" data-terms="${t.id} ${t.name} ${t.symbol} ${t.family} ${charge(t.chargeThirds)}">
+const rows=sorted.map(t=>`<tr id="${t.id}" data-target data-charge="${t.chargeThirds}" data-family="${t.family}" data-hit="${Number(t.chargeCompatible)}" data-terms="${t.id} ${t.name} ${t.symbol} ${t.family} ${charge(t.chargeThirds)}">
 <th scope="row"><a href="${t.record}">${title(t)}</a></th>
 <td>${charge(t.chargeThirds)}</td><td><span class="sm-badge">${status(t)}</span></td><td>${t.nextComparison}</td></tr>`).join('');
 export const overview=header('Standard Model candidates')+counts+`
 <div class="sm-filter">
 <label>Search targets<input id="sm-query" type="search" placeholder="Name, symbol or family"></label>
 <label>Family<select id="sm-family"><option value="">All families</option>${Object.entries(families).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+<label>Field charge / e<select id="sm-charge"><option value="">All charges</option>${[-3,0,1].map(q=>`<option value="${q}">${charge(q)}</option>`).join('')}</select></label>
 <label>Preselection<select id="sm-filter"><option value="">All targets</option><option value="1">Charge compatible</option><option value="0">Unmatched here</option></select></label>
 <button type="button" id="sm-clear">Reset</button><output id="sm-count" aria-live="polite">${result.total} targets</output></div>
 <div class="sm-list"><table aria-label="Standard Model charge preselection"><thead><tr><th>Target</th><th>q / e</th><th>Level 202 field test</th><th>What would distinguish it?</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -33,6 +34,8 @@ function dossier(t){
   <p>Target charge ${charge(t.chargeThirds)} e. ${c?'The Level 202 reader recovered this response in '+c.runs+' prepared releases. The held electric relation agreed on '+c.comparisons.toLocaleString('en-US')+' bin differences.':'The prepared field trials returned no slope at this charge. Opposite polarity, other preparations and composites require separate comparisons.'}</p>
 ${c?`<p>${t.archivedResponses.toLocaleString('en-US')} spatially isolated reports also retained this charge and unit intensity in the archive. The tests share a charge convention. They have no individual identification in common. ${href(t.fieldSearch.replaceAll('&','&amp;'),'Find these fields')} · ${href(t.archiveFile,'Download CSV.gz')}</p>`:''}
 ${ties?'<p>Same charge target · '+ties+'</p>':''}
+${t.chargeThirds===-3?'<p><a href="#single-negative">Single negative field test</a> · <a href="catalogue.html?fields=single#field-pairs">Five registered preparations</a></p>':''}
+${c?`<p><a href="catalogue.html?fields=persistent&amp;charge=${t.chargeThirds}#field-pairs">Persistent pairs with this charge</a></p>`:''}
   <p>${t.nextComparison} Stability and species remain unresolved.</p>
   <p>${href('#charge-test','Open the charge experiment')} · ${href('standard-model.html#'+t.id,'Return to table')}</p>`);
 }
@@ -140,7 +143,17 @@ const sources=collapse('entropy-source','Does local entropy predict the energy? 
 <p>The mean energy above the lower stationary mode changed at three different rates. For the additional contact at 799, retaining its recorded incoming double gave 0.031035 radians per visit per unit of selection. Allowing both incoming loads gave 0.029912. Selecting unchanged outgoing stocks gave 0.062070. These rates include the probability of getting a pair that can be released.</p>
 <p>A second test used 249 neutral signals on four homes. The last home’s entropy response predicted all 5,976 isolated transfer rates with a separate exchange calibration. It could miss a change in motion when all four homes participated. A phase measurement on 125 of these signals identified the additional encounter. It left no resolved phase beyond the exchange contribution.</p>
 <p>These measurements test a possible source of gravity. A corresponding change of area at fixed proper volume remains unmeasured. ${receipt('mass-source','Source comparisons')} · ${receipt('mass-fork','Neutral signals and controls')} · ${href('../LSS/data/reciprocal_seam_v5/world/mass-fork-counts.csv.gz','Transfer counts (CSV.gz)')}</p>`);
+const oneNegative=collapse('single-negative','Can we isolate one negative charge? Five fields have a vacant second position.',`
+<p>Of 179,437 sustained negative field readings, eight had one vacancy as their only available release partner and shared terminal reports on every other enrolled neighbour. Five have both positions unique in all four projections. All seven receivers agree on the opening reports. Each further visit compares the same two positions on a fresh simulated release with the exterior fixed.</p>
+<p>On each of the five, three transfer probabilities and a separate stationary field and exchange measurement give 0.040562 radians per visit in the v5 interaction convention. With a different initial field the contribution drops to 0.013766. The stationary distribution was checked through 257 visits. A 0.001 price on one position changes the readings. Adding 0.25 at both positions leaves them unchanged.</p>
+<p>The primary visit writes the signed charge change from a zero reference. Each of these five active links had zero change. Two independent calibration procedures recovered all 25 initial field settings from −2 through 2 on matched copies. Opposite launches at the same field separate the electric coefficient and signed background. The largest discrepancy was below 0.0000016 link units. Only zero is the archived setting here.</p>
+<p>The stationary contribution measures exchange and electric energy relative to the symmetric exchange zero and the initial electric field. The change of background changes that reference. The unknown common energy cancels from both detectors. The electron, muon, tau and W⁻ remain tied by charge. These tests assign no rest mass.</p>
+<p>${href('catalogue.html?fields=single#field-pairs','Inspect the five fields')} · ${receipt('field-register','Measurements and controls')}</p>`);
+const resolved=collapse('resolved-fields','What can we read from the electric field alone? A third frequency measurement on 156 pairs.',`
+<p>Of 352 pairs with different charges, 156 have two spatially unique positions in all four reconstructions. In 13 of those pairs, both positions keep the same charge and unit intensity through three local inputs and the terminal reading. Six include a −1 reading.</p>
+<p>On fresh releases the electric changes at one position at visits 8 through 11 predict all 468 measurements at the opposite position at visits 31, 67 and 127. Summing both positions erases the contrast. Replacing a +⅓ excitation by another of the same charge also escapes this test. Pair gaps do not identify the individual masses.</p>
+<p>${href('catalogue.html?fields=resolved#field-pairs','Inspect the measurements')} · ${receipt('field-register','Electric totals and held comparisons')}</p>`);
 export function family(name){
   return header(families[name])+'<p class="v5-note">Charge is the first filter. Open a target to compare its alternatives and the measurement still needed.</p>'+
-    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+census+archived+tests+phase+spectrum+rest+clock+gap+collision+windows+symmetric+central+controlled+directions+velocity+relative+tagRead+contactTest+pairs+sources+foot;
+    sorted.filter(t=>t.family===name).map(dossier).join('')+'<h2>Level 202 experiments</h2>'+oneNegative+resolved+census+archived+tests+phase+spectrum+rest+clock+gap+collision+windows+symmetric+central+controlled+directions+velocity+relative+tagRead+contactTest+pairs+sources+foot;
 }

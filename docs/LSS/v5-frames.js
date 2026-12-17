@@ -60,9 +60,10 @@ const player=`<nav class="world-switch" aria-label="v5 player mode"><a href="./"
   <a href="native-inspection.html"><span>03 · Independent check</span><strong>Rebuild one neighbourhood</strong>Replay just the visits needed for a local reading.</a>
 </div>
 <p class="v5-note">A private mark distinguishes the placement on a tie. The public report retains incoming loads. <a href="help.html">How to read the player</a></p>`;
-const catalogue=`${archived('Excitations','Compare both ends of a gateway. Totals count pairs inside the reporting core. Search the examples or open a single entry from the full archive.')}
+const catalogue=`${archived('Excitations','Inspect field readings in the holographic reconstruction, then compare the original gateway reports.')}
 <p class="v5-note"><a href="./?mode=world&amp;view=catalogue">Holographic particle catalogue</a> · <a href="holographic-particles.json">Established identities (JSON)</a> · <a href="./?mode=world&amp;view=search">Search evidence</a></p>
-<div id="v5-metrics"></div>
+<div id="field-pairs"><div id="v5-field-register"></div></div>
+<h2>Gateway reports</h2><div id="v5-metrics"></div>
 <form id="v5-remote" class="v5-strip v5-toolbar" hidden><label>Full archive<select id="v5-group"></select></label>
 <label>Entry<input type="number" id="v5-ordinal" min="1" required value="1"></label>${action('Read entry')}<output id="v5-limit"></output></form>
 <div id="v5-catalogue-extra"></div>

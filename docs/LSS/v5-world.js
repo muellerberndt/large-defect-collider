@@ -68,6 +68,13 @@ export async function world(root) {
   validate(sky);
   if(tracks.campaign!==job||[...tracks.levels,...spectra.results].some(r=>r.level===202&&r.manifest!==pin))throw Error('Mismatched release');
   const q=new URLSearchParams(location.search);
+  // Include the exact first report requested from a catalogue comparison, even off the display stride.
+  if(q.has('origin')&&!sky.rows.some(r=>r[0]===Number(q.get('origin')))){
+    const bank=await fetchView('field-register'),home=Number(q.get('origin'));
+    if(bank.manifest!==pin||bank.shared!==sky.shared)throw Error('Different field run');
+    const row=bank.examples[home]??bank.pairSites[home];
+    if(row){sky.rows.push([home,row.history[0][2],row.counts,row.slots,row.point]);validate(sky);}
+  }
   let query=q.get('q')||'';
   let page=Object.hasOwn(tabNames,q.get('view'))?q.get('view'):'track';
   let who=num(q.get('who'),6),chart=num(q.get('chart'),3),station=num(q.get('station')??4,6,4);
@@ -124,7 +131,7 @@ export async function world(root) {
     const visible=version>=v;
     $('reading').innerHTML=stats([['Sample received',count(number)+' / '+count(points.length)],['Local stop',count(sky.stops[who])]])+
       hint(order?'The white ring is the selected receiver event. A mark can precede it if the sender’s count plus the measured delivery delay fits within the selected count. Each lane has its own zero.':'Drag to rotate the received reports. The chart uses three differences from a four-number representation of the seven first counts. Changing the chart keeps every arrival fixed.')+
-      hint('One origin per 16,384 shared entries plus the seven observers and reference sites. This is a selection of the overlap, not a uniform sample of space.');
+      hint('One origin per 16,384 shared entries plus the seven observers, reference sites and any linked field report. This is a selection of the overlap, not a uniform sample of space.');
     $('inspect').innerHTML=`<h2>${labels[who]}</h2>`+
       stats([['First receipt',visible?count(v):'Pending'],['Opening load',visible?entry[1]:'—']])+
       (!order&&visible?hint('Position in this chart '+tuple(xyz)+' · '+count(peers.length)+' received sample origins at this position.'):'')+
@@ -215,7 +222,7 @@ export async function world(root) {
     $('fig').innerHTML='<div class="ww-body"><label>Search by name, ID, observer or field property<input type="search" id="w5-q" placeholder="Search established identities"></label><div id="w5-matches"></div></div>';
     $('legend').innerHTML='<a href="holographic-particles.json">Catalogue JSON</a> · <a href="holographic-particles.schema.json">Schema</a> · <a href="llms.txt">Agent guide</a>';
     $('reading').innerHTML=hint('The register covers only the sampled Level 202 world. A repeatable pattern can be produced by different individuals. An empty register leaves the existence of particles open.')+
-      button('page','fields','Inspect archived fields')+' '+button('page','search','Review the search')+' <a href="standard-model.html">Standard Model candidates →</a>';
+      button('page','fields','Inspect archived fields')+' '+button('page','search','Review the search')+' <a href="catalogue.html?fields=single#field-pairs">One-charge fields</a> · <a href="standard-model.html">Standard Model candidates →</a>';
     $('inspect').innerHTML=Object.entries(registry.admission).map(([k,v])=>hint('<strong>'+k[0].toUpperCase()+k.slice(1)+'</strong> · '+v)).join('');
     function apply(){
       query=$('q').value;

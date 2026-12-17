@@ -194,3 +194,19 @@ main.v5.law-frame{--accent:#80e7ee;--warm:#ffc57c;--line:#234146;--sub:#9ab4b5;-
 .v5-plot{display:block;width:100%;margin:.9rem 0;background:#0a1618;border-radius:4px}
 .v5-plot text{fill:var(--sub);font:12px var(--mono)}
 .v5-legend{font:.76rem/1.45 var(--mono);gap:.5rem 1rem}
+
+/* Level 202 first receipts and simulated field measurements. */
+.vf-history{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1rem}
+.vf-history h4,.vf-history p{margin:.4rem 0}
+.vf-history strong,.vf-result{color:var(--accent)}
+.vf-history #vf-readings>div{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.vf-history p,#v5-field-register p{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere}
+#v5-field-register .vf-result{color:var(--accent);font-family:var(--mono)}
+#v5-field-register label,.vf-history label{min-width:0;max-width:100%}
+#v5-field-register :is(select,input),.vf-history select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#vf-pick{display:block;margin-top:.45rem}
+#vf-detail strong{font-family:var(--mono);color:var(--text);white-space:normal}
+@media(max-width:640px){
+  #vf-detail strong{display:block;margin:.12rem 0 .6rem;font-size:.86rem}
+  #vf-detail strong+br{display:none}
+}

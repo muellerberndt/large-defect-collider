@@ -352,6 +352,8 @@
   "reciprocal_seam_v5/world/charge/world.json": "e456f40430a3331f862d2410341aae8066e93b888e67df7cab6c4304440fd095",
   "reciprocal_seam_v5/world/field-check.json": "b2af2e92a7d3fb4c21e9c0fba1ed42a59673dacc8e6db1ae5edd892f4d88f093",
   "reciprocal_seam_v5/world/field-local.json": "4b71657ffeeee03fea0a3575b756ac798e94b79341e9c0c16b34c8ee603b9c79",
+  "reciprocal_seam_v5/world/field-phases.csv.gz": "c451853ad184981f95e66bdae566f4abadf5f09b7a980a87a359d7d313eb54dd",
+  "reciprocal_seam_v5/world/field-register.json": "857fb22aa0a567d97ebcff35f990f1dfbf656cce8c6e5c8f4cbb1a9906459d7d",
   "reciprocal_seam_v5/world/field-spectra.json": "3942255fcad75e8089adf2f031673d2e032666ea7e34df881ab9a146dc7e7906",
   "reciprocal_seam_v5/world/field-tracks.json": "2194898662058f52e9f7c3d8be550bc03a70d63395b4e39d4fc0fb8929d4c50f",
   "reciprocal_seam_v5/world/fields/negative.csv.gz": "081565d1e8f02ef234cfa2f098d49cad3ff28fcb01cdccf0200b254996253500",

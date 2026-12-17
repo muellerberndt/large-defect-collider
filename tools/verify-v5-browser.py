@@ -212,6 +212,29 @@ def check(browser, site, local, online):
     page.wait_for_selector("#w5-next-field")
     assert "1 of 179,437" in page.locator("#w5-fstatus").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth") <= 321
+    goto("v5/catalogue.html?id=4791452355")
+    assert "10 at this position" in page.inner_text("#vf-readings")
+    page.select_option("#vf-chart", "1")
+    assert "10 at this position" not in page.inner_text("#vf-readings")
+    page.select_option("#vf-who", "4")
+    page.locator("#vf-readings a").first.click()
+    page.wait_for_selector('#w5-head:has-text("1597150785")')
+    goto("v5/catalogue.html?fields=single#field-pairs")
+    assert "0.040562" in page.inner_text("#vf-detail")
+    assert page.inner_text("#vf-count") == "5 records"
+    assert page.evaluate("document.documentElement.scrollWidth") <= 321
+    page.select_option("#vf-kind", "persistent")
+    assert page.inner_text("#vf-count") == "13 records"
+    page.select_option("#vf-q", "-3")
+    assert page.inner_text("#vf-count") == "6 records"
+    page.select_option("#vf-kind", "resolved")
+    assert page.inner_text("#vf-count") == "156 records"
+    page.fill("#vf-key", "1512722961")
+    assert page.inner_text("#vf-count") == "1 record"
+    page.locator("#vf-detail a").first.click()
+    page.wait_for_selector('#w5-head:has-text("1512722961")')
+    goto("v5/standard-model.html?charge=-3&family=leptons")
+    assert page.locator("[data-target]:visible").count() == 3
     goto("v5/standard-model.html?filter=1")
     rows = page.locator("[data-target]:visible")
     assert rows.count() == 17

@@ -113,6 +113,8 @@ async function inspect(archive) {
 }
 
 async function contacts(data) {
+  const {registration,contactFields,activateFields,mountFields}=await import('./v5-field-register.js');
+  mountFields(by('field-register'));
   const {mountFormations}=await import('./v5-formations.js');
   mountFormations(by('catalogue-extra'),data);
   const {mountOwner}=await import('./v5-owner.js');
@@ -145,7 +147,8 @@ async function contacts(data) {
       <span>${items.length?`${start+1}–${start+rows.length} of ${number(items.length)}`:'No match'}</span>
       <button data-step="1" ${start+size>=items.length?'disabled':''}>Next</button></div>
       ${list?`<div class="v5-list">${list}</div>`:'<p class="v5-note">Try another native key or clear the filters.</p>'}
-      </section>${chosen?`<section>${pair(chosen,'Example #'+chosen.id)}${check(chosen)}</section>`:''}</div>`;
+      </section>${chosen?`<section>${pair(chosen,'Example #'+chosen.id)}${check(chosen)}${contactFields(chosen)}</section>`:''}</div>`;
+    if(chosen)activateFields(chosen);
     state({formation,id:chosen?.id,show:filter.value==='all'?null:filter.value,panel:panel.value==='all'?null:panel.value,q});
     by('export').disabled=!chosen;
   }
@@ -168,8 +171,13 @@ async function contacts(data) {
     output().querySelector(b.dataset.row==null?'[data-step]:not(:disabled)':'[aria-current]')?.focus({preventScroll:true});
   };
 
-  downloads(()=>({...provenance(data),source:chosen?.directory?'Full directory':'Archive example',record:chosen}));
+  downloads(()=>({...provenance(data),source:chosen?.directory?'Full directory':'Archive example',record:chosen,firstReceipts:chosen?registration(chosen):[]}));
+  const firstLink=location.href;
   draw();
+  if(params.has('fields')){
+    history.replaceState(null,'',firstLink);
+    if(location.hash==='#field-pairs')by('field-register').scrollIntoView();
+  }
   if (matchId!=null && chosen?.id!==matchId) message('Requested example is outside this selection.');
   const groups=Object.entries(data.directory??{}).filter(([,g])=>Number.isSafeInteger(g.count)&&g.count>0);
   if (!groups.length) return;
