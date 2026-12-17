@@ -39,6 +39,7 @@
     "pairedSpectra": "mass-pairs.json",
     "entropyComparison": "mass-source.json",
     "neutralForks": "mass-fork.json",
+    "matchedFieldReversals": "field-reversal.json",
     "sustainedEnergies": "stationary-openings.json",
     "sustainedEnergyRows": "stationary-openings.csv.gz",
     "electronClock": "electron-clock.json",

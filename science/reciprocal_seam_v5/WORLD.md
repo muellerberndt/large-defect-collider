@@ -542,3 +542,49 @@ the particle catalogue.
 Run `node tools/verify-v5-openings.mjs` for the archive joins, three
 orientation reversals, phase arithmetic and smaller controls. Use
 `node tools/verify-v5-returns.mjs` for the earlier detector checks.
+
+## Matched field reversals and the charged lepton ratio
+
+[Readings](../../docs/LSS/data/reciprocal_seam_v5/world/field-reversal.json) · [Numerical checks](../../tools/verify-v5-reversal.mjs)
+
+**2b · Registration.** On the same v5 Level 202 shot and manifest as
+the stationary openings, use one previously registered example per
+ordered charge pair. The seven first counts for each of the four positions
+are in `meta.times`. On fresh isolated copies keep each set of positions,
+charge labels and contact order fixed. One return repeats three contacts
+at the centre and one at each leaf. Compensate each changed internal field
+at the boundary. This matches the preparation only. A replacement giving
+all the same records remains possible.
+
+**2a · Ratios.** Normalize the three responses to the smallest. The contact
+calibration gives 1 ∶ 8.83791 ∶ 15.44490, the medians of the 727 groups
+with four sustained positions give 1 ∶ 8.83794 ∶ 15.44495, and the 13
+closed pairs give 1 ∶ 8.78737 ∶ 15.29230. In each comparison the common
+duration cancels. For energies a < b < c, (c−a)/(b−a) also cancels
+a common additive offset. Its value 1.84295 on the four-position release
+disagrees with 16.89391 for the [NIST charged lepton masses](https://physics.nist.gov/cuu/Constants/Table/allascii.txt).
+The ratio ranges use extrema of input intervals. For the NIST comparison
+the interval endpoints are one quoted standard uncertainty on each ratio.
+
+**Matched field test.** Let d be neighbour minus centre charge in thirds,
+f the common signed starting field, and D = d² + 2fd. The electric
+increment of one displaced link in a layer is χD. Replacing f by −d−f
+negates it. To distinguish a centre energy κ relative to a leaf, measure
+first-leaf arrival p from the centre and a,b from the equal and opposite
+coherent combinations of centre and first leaf. No other contact in that
+list changes the first leaf occupancy. On the small exchange branch let
+z = (b−a)/(2p) and g = asin(√(p(1+z²)))/√(1+z²). Then 2gz = χD−κ.
+Negating the mean of this reading and its mirror recovers κ. This
+distinguishes a cost at the centre from one following the charge everywhere.
+
+Independently reconstruct the four-mode phase gaps from one- and two-list
+readings as above. Remove the initial field cost on each setting. With
+zero common price and the original phase branch, the sum of the phases
+is 6g + 9χD. At D = 3 the two smaller bands give the same lowest phase,
+0.062090 ± 0.000090 radians per return in either charge orientation.
+At D = 0 the highest band gives zero within the same allowance. These
+are simulated controls. The new rate bank uses 2^46 trials per setting
+and a simultaneous sampling risk of 0.001 for at most 200,000 rates.
+The previously measured exchange and field calibration has its own
+allowance. Check the 936 held probabilities at returns 5, 12 and 37
+with `node tools/verify-v5-reversal.mjs`.
