@@ -205,3 +205,30 @@ for(const {observed:o,report:r} of collision.records){
   }
 }
 console.log('v5 two-tag collision · reversed impulses, circular conservation and broken links');
+const symmetry=receipt('symmetry');
+assert.equal(symmetry.manifest,pin);
+const {records,summary}=symmetry.tests;
+const sampleError=sqrt(Math.log(2*336/.001)/(2*2**32))+1e-10;
+let total=0;
+for(const x of records){
+  const m=symmetry.estimates[x.code];
+  const margin=m.gap>.12 ? .12 : .0215;
+  const target=endpoints.forecasts.find(w=>w.names[(w.names.length-1)/2]===x.center && w.schedule.join('')===x.code.split('_')[1]);
+  assert(target);
+  for(const b of m.allBlocks)assert(b.residual<1e-10&&(b.dimension===1||b.margin>margin));
+  assert.equal(summary.copies,2**32);
+  for(const trial of x.tests){
+    total+=trial.frequencies.length;
+    const obs=trial.frequencies.map(t=>t/summary.copies);
+    const delta=m.cap-dot(m.weights,obs);
+    assert((delta-sampleError)/m.cap<=trial.actual&&trial.actual<=(delta+sampleError)/margin);
+    if(trial.actual===0){
+      assert((delta+sampleError)/margin<.00215);
+      for(const [j,value] of obs.slice(-4).entries()){
+        near(value,target.forecast[j+3][(target.names.length-1)/2],sampleError+1e-9);
+      }
+    }else assert((delta-sampleError)/m.cap>.236);
+  }
+}
+assert.equal(total,336);
+console.log('v5 background symmetry · 336 simulated readings and later checks');

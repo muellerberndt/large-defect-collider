@@ -26,7 +26,8 @@
     "guideGap": "mass-gap.json",
     "recoilAndPhase": "mass-methods.json",
     "localMassTests": "mass-windows.json",
-    "twoTagRecoil": "mass-collision.json"
+    "twoTagRecoil": "mass-collision.json",
+    "backgroundSymmetry": "mass-symmetry.json"
   },
   "contextWithOtherLevels": [
     "localization.json",
