@@ -84,6 +84,9 @@ html[data-law=reciprocal_seam_v5] .law-bar{background:#0b1d20;border-color:#2043
 html[data-law=reciprocal_seam_v5] .law-bar :is(.law-bar-name,.law-bar-name span,a){color:#83dfe7;border-color:#386b72}
 html[data-law=reciprocal_seam_v5] .law-bar-text{color:#b9ced0}
 @media (max-width:640px){.law-bar{padding:.45rem 1rem;gap:.3rem 1rem}.law-bar-text{display:none}.law-bar a{margin-left:auto}}
+/* Under the banner of an earlier law the v3 player starts its title closer to the banner, so
+   that the transport bar of a two-line replay title stays on a laptop screen. */
+.law-bar+main.player:not(.law-main)>.titlebar{padding-top:.7rem}
 
 /* The frame of a page in a law's folder. A view that wants its own look scopes its CSS
    under its own class; these rules only style plain content in the site theme. A page
