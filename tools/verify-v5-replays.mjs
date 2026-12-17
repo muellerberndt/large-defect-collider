@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {lift,recover} from '../docs/LSS/v5-world-model.js';
+import {pairedForecast,pairedRecords,pairedPoints,samples} from '../docs/LSS/v5-world-paired.js';
 import {checkArchive,forecast,phases,region,release,last,threeDirections,timedBend} from '../docs/LSS/v5-world-release.js';
 
 const load=name=>JSON.parse(readFileSync(new URL('../docs/LSS/data/reciprocal_seam_v5/world/'+name+'.json',import.meta.url)));
@@ -88,4 +91,49 @@ for(const damage of [d=>d.counts[3][6]++, d=>d.free[1][1]=1]){
   damage(broken.bend);
   assert.throws(()=>checkArchive(broken,sky));
 }
-console.log({cases,visits,worst,copied,spatialViews:28,bendViews:28});
+// The first home alone supplies every estimate. Rebuild the exact pair response
+// and all seven receiver counts independently for both named ends.
+const raw=readFileSync(new URL('../docs/LSS/data/reciprocal_seam_v5/world/mass-pairs.json',import.meta.url));
+assert.equal(createHash('sha256').update(raw).digest('hex'),'ffd874575516b24d321ec003f1a6e6b0f547b99af1cd0967c54b0c90a7f79522');
+const bank15=JSON.parse(raw), pairs=pairedRecords(bank15);
+let checks=0, worstFree=0, smallestSeparation=1;
+for(const r of pairs){
+  const f=pairedForecast(r), q=Math.abs(r.charges[0]-r.charges[1]);
+  for(let j=1;j<257;j++){
+    const delta=i=>Math.abs(f.free[i]-f.copied[i]);
+    assert.ok(Math.max(delta(j),delta(j+1))>.34);
+  }
+  const g=Math.PI/4, angle=Math.hypot(g,q*q/216);
+  const hit=n=>(g*Math.sin(n*angle)/angle)**2;
+  const expected=[hit(1),hit(2),hit(103),hit(257),hit(1)+(1-2*hit(1))*hit(256)];
+  assert.ok(f.counts.every((n,i)=>Math.abs(n/samples-expected[i])<f.epsilon));
+  assert.equal(f.free.length,258);
+  assert.equal(f.copied.length,258);
+  assert.ok(f.free.concat(f.copied).every(p=>p>=0&&p<=1));
+  for(const [i,c] of f.checks.entries()){
+    const err=Math.abs(c.observed-c.predicted);
+    assert.ok(err<c.allowance);
+    if(i<2)worstFree=Math.max(worstFree,err);
+    checks++;
+  }
+  assert.ok(Math.abs(f.checks[2].observed-f.free[257])>f.checks[1].allowance);
+  smallestSeparation=Math.min(smallestSeparation,Math.abs(f.checks[1].observed-f.checks[2].observed));
+  const masked={early:r.early.slice(0,2),late:[r.late[0]]};
+  assert.deepEqual(pairedForecast(masked),f);
+  assert.deepEqual(pairedForecast({...masked,late:[[0,0,0]]}).free,f.free);
+  for(let who=0;who<7;who++)for(let chart=0;chart<4;chart++){
+    const points=pairedPoints(r,sky,who,chart);
+    assert.notDeepEqual(points[0].xyz,points[1].xyz);
+    for(const p of points){
+      const a=lift(sky.anchors[who],chart);
+      const origin=recover(p.xyz,p.opening,who,chart).map((x,j)=>x+a[j]);
+      const times=sky.anchors.map(h=>Math.max(...lift(h,chart).map((x,j)=>Math.abs(origin[j]-x))));
+      assert.deepEqual(times,r.times[p.i]);
+    }
+  }
+}
+const corrupt=structuredClone(bank15);
+corrupt.records[0].terminalLoads[0][1]=1;
+assert.throws(()=>pairedRecords(corrupt));
+assert.equal(checks,1056);
+console.log({cases,visits,worst,copied,spatialViews:28,bendViews:28,pairs:pairs.length,checks,worstFree,smallestSeparation});

@@ -60,8 +60,8 @@ export async function world(root) {
     <div class="ww-pane"><header id="w5-head">Receiver</header><div class="ww-body" id="w5-inspect"></div></div>
   </div>
   <div id="w5-method"></div></div>`;
-  const [sky,tracks,spectra,localization,holdout,charge,early,late,summary,bank,registry]=await Promise.all([
-    ...['sky','tracks','spectra','localization','holdout','charge/world','charge/opening','charge/later','fields/results','replays'].map(fetchView),
+  const [sky,tracks,spectra,localization,holdout,charge,early,late,summary,bank,pairBank,registry]=await Promise.all([
+    ...['sky','tracks','spectra','localization','holdout','charge/world','charge/opening','charge/later','fields/results','replays','mass-pairs'].map(fetchView),
     fetch(new URL('../v5/holographic-particles.json',import.meta.url)).then(r=>r.json()).then(checkRegistry)
   ]);
   const panels=readPanels(early,late,charge);
@@ -96,7 +96,7 @@ export async function world(root) {
     else station=ids[(ids.indexOf(station)+1)%ids.length];
     refresh();
   });
-  const replay=replays({$,sky,bank,q,plot,table,stats,legend,refresh,stop});
+  const replay=replays({$,sky,bank,pairBank,q,plot,table,stats,legend,refresh,stop});
   $('tabs').innerHTML=Object.entries(tabNames).map(([key,v])=>button('page',key,v)).join('');
   const show=(id,v)=>{$(id).hidden=!v;};
   function configure(){
@@ -272,7 +272,7 @@ export async function world(root) {
     const t=watch?replay.tick:inSky()?version:tick,max=watch?replay.last:inSky()?sky.stops[who]:64;
     for(const id of ['t','val']){$(id).max=max;$(id).value=t;}
     $('prev').disabled=t===0;$('next').disabled=t===max;
-    $('time').textContent='/ '+count(max)+(watch?(replay.isStar()?' central visits':' matched lists'):inSky()?' first records':' release steps');
+    $('time').textContent='/ '+count(max)+(watch?(replay.isPair()?' paired visits':replay.isStar()?' central visits':' matched lists'):inSky()?' first records':' release steps');
     if(watch) payload=replay.paint(who,chart);
     else if(inSky()) archive(); else if(local())track();else if(page==='spectrum')spectrum();else if(page==='fields')archiveFields.show(who,chart);else if(page==='catalogue')register();else evidence();
     address();

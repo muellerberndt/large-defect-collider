@@ -181,7 +181,7 @@ def check(browser, site, local, online):
         page.set_viewport_size({"width":width, "height":900})
         goto("v5/?mode=world")
         page.locator('#w5-tabs [data-page="replays"]').click()
-        assert page.locator("#w5-replay option").count() == 14
+        assert page.locator("#w5-replay option").count() == 15
         assert "50.83%" in page.locator("#w5-inspect").inner_text()
         assert "50.88%" in page.locator("#w5-inspect").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
@@ -203,9 +203,38 @@ def check(browser, site, local, online):
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
         page.locator("#w5-launch").select_option("bit")
         page.reload()
-        page.wait_for_selector("#w5-replay")
+        page.wait_for_selector("#w5-replay option[value=paired-charge]", state="attached")
         assert page.locator("#w5-launch").input_value() == "bit"
         assert "37.50%" in page.locator("#w5-reading").inner_text()
+        page.locator("#w5-replay").select_option("paired-charge")
+        assert "study=paired-charge" in page.url
+        assert page.locator("#w5-arm option").count() == 352
+        assert page.locator("#w5-arm").input_value() == "0"
+        assert page.locator("#w5-val").input_value() == "257"
+        assert page.locator("#w5-t").get_attribute("max") == "257"
+        assert "76.67%" in page.locator("#w5-reading").inner_text()
+        assert "76.66874%" in page.locator("#w5-inspect").inner_text()
+        page.locator("#w5-launch").select_option("once")
+        assert "49.97%" in page.locator("#w5-reading").inner_text()
+        page.locator("#w5-inspect [data-seek='103']").click()
+        assert page.locator("#w5-val").input_value() == "103"
+        page.locator("#w5-arm").select_option("351")
+        page.locator("#w5-who").select_option("5")
+        page.locator("#w5-chart").select_option("1")
+        page.locator("#w5-reading [data-pick='1']").click()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.reload()
+        page.wait_for_selector("#w5-replay option[value=paired-charge]", state="attached")
+        assert page.locator("#w5-launch").input_value() == "once"
+        assert page.locator("#w5-arm").input_value() == "351"
+        assert page.locator("#w5-val").input_value() == "103"
+        with page.expect_download() as result:
+            page.locator("#w5-save").click()
+        saved = json.loads(result.value.path().read_text())
+        assert saved["id"] == "paired-charge" and saved["focus"] == 1
+        assert saved["pair"] == 352 and saved["detector"] == saved["homes"][0]
+        assert saved["observer"] == saved["receivers"][5]
+        assert len(saved["checks"]) == 3 and saved["checks"][-1]["arm"] == "copy once"
         page.locator("#w5-replay").select_option("five-positions")
         page.locator("#w5-from").select_option("second")
         page.locator("#w5-arm").select_option("1")

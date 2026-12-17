@@ -1,5 +1,6 @@
 // Named experiments live inside the regular World player and share its
 // observer, chart, camera, playback, copy-link and Save readings controls.
+import {pairedId,pairedRecords,pairedPoints,pairedForecast,lastVisit} from './v5-world-paired.js';
 import {labels,chartNames} from './v5-world-model.js';
 import {checkArchive,forecast,phases,region,release,last,threeDirections,timedBend} from './v5-world-release.js';
 
@@ -27,18 +28,22 @@ function curve(fit,confirm,held,values,control,t) {
   </svg>`;
 }
 
-export function replays({$,sky,bank,q,plot,table,stats,legend,refresh,stop}) {
+export function replays({$,sky,bank,pairBank,q,plot,table,stats,legend,refresh,stop}) {
   checkArchive(bank,sky);
-  const entries=[...bank.replays,bank.star,bank.bend];
+  const paired={id:pairedId,title:'Paired charge'}, pairs=pairedRecords(pairBank);
+  const entries=[...bank.replays,bank.star,bank.bend,paired];
+  const pairArms=new Map([['free','Free release'],['once','Copy at visit 1']]);
+  const isPair=()=>entry===paired;
+  let pairIndex=q.get('study')===pairedId && /^\d+$/.test(q.get('arm')) && pairs[+q.get('arm')]?+q.get('arm'):0;
   const bendLaunches=new Map([['free','Free release'],['bit','Copy first answer'],['same','Same colour']]);
   const starPhases=new Map([['sharp','Sharp centre'],['positive','Positive phases'],
     ['negative','Negative phases'],['mixed','Copy at launch']]);
   let entry=entries.find(r=>r.id===q.get('study'))||entries[0];
   const isStar=()=>entry===bank.star, isBend=()=>entry===bank.bend;
-  const max=()=>isStar()?3:isBend()?entry.free.length-1:last;
-  const choices=()=>isStar()?starPhases:isBend()?bendLaunches:launches;
+  const max=()=>isPair()?lastVisit:isStar()?3:isBend()?entry.free.length-1:last;
+  const choices=()=>isPair()?pairArms:isStar()?starPhases:isBend()?bendLaunches:launches;
   const startAt=()=>entry.banks?5:max();
-  const initial=()=>isStar()?'sharp':isBend()?'free':'+pi/2';
+  const initial=()=>isStar()?'sharp':(isBend()||isPair())?'free':'+pi/2';
   let launch=choices().has(q.get('launch'))?q.get('launch'):initial();
   let branch=entry.banks?.[Number(q.get('arm'))]||entry.banks?.[0];
   let tick=q.get('view')==='replays' && /^\d+$/.test(q.get('tick'))?Math.min(+q.get('tick'),max()):startAt();
@@ -49,7 +54,7 @@ export function replays({$,sky,bank,q,plot,table,stats,legend,refresh,stop}) {
     $(id).replaceChildren(...list.map(([k,v])=>new Option(v,k)));
     $(id).value=String(val);
   };
-  function valid(i){return entry.banks?entry.records[i]?.load===1:Number.isInteger(i)&&i>=0&&i<4;}
+  function valid(i){return entry.banks?entry.records[i]?.load===1:Number.isInteger(i)&&i>=0&&i<(isPair()?2:4);}
   function change(){stop();focus=branch?.detector??0;refresh();}
   $('replay').onchange=e=>{
     entry=entries.find(r=>r.id===e.target.value);
@@ -57,15 +62,24 @@ export function replays({$,sky,bank,q,plot,table,stats,legend,refresh,stop}) {
     if(!choices().has(launch))launch=initial();
     change();
   };
-  $('arm').onchange=e=>{branch=entry.banks[+e.target.value];change();};
+  $('arm').onchange=e=>{
+    if(isPair())pairIndex=+e.target.value;
+    else branch=entry.banks[+e.target.value];
+    change();
+  };
   $('launch').onchange=e=>{launch=e.target.value;change();};
   $('from').onchange=e=>{from=e.target.value;change();};
-  const params=()=>({study:entry.id,...(entry.banks?{from,arm:entry.banks.indexOf(branch)}:{}),launch,focus,tick});
+  const params=()=>({study:entry.id,...(isPair()?{arm:pairIndex}:entry.banks?{from,arm:entry.banks.indexOf(branch)}:{}),launch,focus,tick});
 
   function configure(){
     select('replay',entries.map((r,i)=>[r.id,String(i+1).padStart(2,'0')+' · '+r.title]),entry.id);
     select('launch',[...choices()],launch);
     for(const id of ['arm','from'])$(id).closest('label').hidden=!entry.banks;
+    if(isPair()){
+      $('arm').closest('label').hidden=false;
+      $('arm').disabled=false;
+      select('arm',pairs.map((r,i)=>[i,'#'+(i+1)+' · '+r.homes[0]+' ↔ '+r.homes[1]]),pairIndex);
+    }
     if(entry.banks){
     const start=entry.records.findIndex(r=>r.charge!==entry.records[branch.partner].charge);
     select('arm',entry.banks.map((b,j)=>[j, name(start)+' → '+name(b.partner)]),entry.banks.indexOf(branch));
@@ -165,7 +179,62 @@ export function replays({$,sky,bank,q,plot,table,stats,legend,refresh,stop}) {
     return {type:'conditional-four-home-forecast',id:entry.id,level:202,observer:bank.panel[who],
       chart:chartNames[chart],...params(),points,axes,determinant,record:entry,source:bank.source};
   }
+  function pairView(who,chart){
+    const r=pairs[pairIndex], points=pairedPoints(r,sky,who,chart);
+    const fit=pairedForecast(r), {free,copied,early,checks}=fit;
+    const marked=launch==='once', odds=marked?copied:free, reference=marked?free:copied;
+    const show=p=>(100*p).toFixed(5)+'%';
+    const pick=n=>`<button data-seek="${n}">${n}</button>`;
+    const selected=points[focus], value=i=>i?odds[tick]:1-odds[tick];
+    const start=Math.max(1,Math.min(tick,lastVisit-1));
+    const window=[start,start+1].map(n=>({n,delta:Math.abs(free[n]-copied[n])}));
+    const mean=p=>points[0].xyz.map((x,j)=>x+(points[1].xyz[j]-x)*p);
+    const gateways=r.adjacent.map((adj,i)=>adj.indexOf(r.homes[1-i]));
+    $('scope').textContent='Level 202 · OW-04 · archived pair and simulated visits';
+    $('title').textContent='Paired charge · #'+(pairIndex+1)+' of '+pairs.length;
+    $('head').textContent='Can two early rates predict visit 257?';
+    plot.draw('space',{points:points.map((p,i)=>({...p,value:value(i)})),field:true,focus,
+      links:[[0,1]],path:[mean(odds[tick])],other:[mean(reference[tick])],
+      unit:labels[who]+' · '+chartNames[chart]});
+    $('legend').innerHTML=legend([['#72e5d3',pairArms.get(launch)],['#b99bff',marked?'Free release':'Copy at visit 1'],['#ffce85','Selected home']]);
+    $('reading').innerHTML=stats([['Local visit',tick],['Reversal at D0',rate(odds[tick])],['Other arm',rate(reference[tick])]])+
+      table(['Home','Position','Start charge','Now'],points.map((p,i)=>[
+        `<button data-pick="${i}">D${i}</button>`,coord(p),charge(p.charge),rate(value(i))]),focus)+
+      note(`Now shows the predicted chance of finding D0’s starting charge (${charge(r.charges[0])} in thirds) at each home. The dots mark mean positions on fresh copies. Both homes remain occupied.`)+
+      note(`${labels[who]} received the opening of ${name(focus)} (${selected.home}) at count ${selected.opening}. After activation, each further contact adds one visit to both local clocks.`)+
+      '<details><summary>Which gateway stays active?</summary>'+
+      table(['Home','Slot','Neighbour','Final load'],points.flatMap((p,i)=>r.adjacent[i].map((peer,k)=>
+        [name(i),k,peer??'Abstain',r.terminalLoads[i][k]??'—'])))+
+      note('The sole single neighbour at either end is its partner. Every other enrolled neighbour ended double. Both readings of the shared link are zero at launch.')+'</details>';
+    $('inspect').innerHTML=note(`Only D0 (${r.homes[0]}) supplies the rates. A hit means its charge changed to ${charge(r.charges[1])} in thirds. Use visits 1 and 2 to predict the later answers.`)+
+      table(['Visit','Early hit rate'],early.map((p,i)=>[pick(i+1),show(p)]),tick-1)+
+      '<h3>Does the contrast persist?</h3>'+
+      note('Compare a free release with one unread copy of the order after visit one. In every two consecutive visits, at least one predicted difference exceeds 34 percentage points. Each stop uses fresh copies.')+
+      table(['Visit','Free','With copy','Gap in points'],window.map(({n,delta})=>[
+        pick(n),rate(free[n]),rate(copied[n]),(100*delta).toFixed(2)]),tick-start)+
+      '<h3>Check on separate trials</h3>'+
+      table(['Visit','Arm','Forecast','Trials'],checks.map(c=>[pick(c.visit),c.arm,show(c.predicted),show(c.observed)]),
+        checks.findIndex(c=>c.visit===tick&&(c.arm==='free')!==marked))+
+      note('Copy D0’s answer just after visit 1 and discard it. This preserves the first rate but changes the later forecast. Switch preparation or select a visit to compare.')+
+      '<details><summary>Calibration and uncertainty</summary>'+
+      note(`Each rate uses 2⁴⁸ simulated trials. With one common two-order response, the short-branch angle is ${fit.omega.toFixed(8)} radians per visit. The counts do not fix a unique continuous frequency.`)+
+      table(['Visit','Arm','Error','Allowance'],checks.map(c=>[c.visit,c.arm,Math.abs(c.predicted-c.observed).toExponential(2),c.allowance.toExponential(2)]))+
+      note('Absolute probability units. The simultaneous 99.9% counting bound covers 1,760 rates under independent trials. It excludes preparation errors and changes of apparatus.')+'</details>'+
+      note('D0 occupies a unique bin in all four charts. D1 is identified by its local gateway and terminal load. Only 156 of the 352 pairs have two globally unique bins. Activation and a fixed exterior are supplied.')+
+      `<a href="${method}PAIR_WINDOW.md">Derivation and checks</a> · <a href="${method}PAIR_SITES.md">Registration</a> · <a href="../LSS/data/reciprocal_seam_v5/world/mass-pairs.json" download>Raw counts</a>`;
+    return {type:'paired-charge-forecast',id:entry.id,level:202,observer:bank.panel[who],
+      chart:chartNames[chart],...params(),pair:pairIndex+1,points,gateways,homes:r.homes,
+      detector:r.homes[0],chargesInThirds:r.charges,openingCounts:r.times,receivers:sky.panel,
+      primary:{priority:r.priority,adjacent:r.adjacent,terminalLoads:r.terminalLoads,fields:r.fields},
+      source:'LSS/data/reciprocal_seam_v5/world/mass-pairs.json',
+      clock:'One further paired contact per visit at each home',
+      supplied:'Activation of the archived pair and a fixed exterior',
+      observation:'Charge reversal at first home on fresh simulated copies',
+      control:'One unread answer after visit 1 only',
+      twoVisitComparison:window,countOrder:['free 1','free 2','free 103','free 257','copied 257'],...fit};
+  }
   function paint(who,chart){
+    if(isPair())return pairView(who,chart);
     if(isBend())return bendView(who,chart);
     if(isStar())return starView(who,chart);
     const f=region(entry,sky,who,chart), {points,tag,neighbours}=f;
@@ -225,7 +294,7 @@ export function replays({$,sky,bank,q,plot,table,stats,legend,refresh,stop}) {
       free,copied,rawNorm:fit.magnitude,launchEstimate:fit.launch,held:bank.held.map((t,k)=>({
         list:t,record:t*f.layers.length,contactRecord:lastContact(detector,t),visit:schedule(f,detector,t),prediction:fit.prediction[t],observed:held[k]}))};
   }
-  return {configure,paint,params,isStar,get last(){return max();},get tick(){return tick;},
+  return {configure,paint,params,isStar,isPair,get last(){return max();},get tick(){return tick;},
     seek(t){if(Number.isInteger(t)&&t>=0&&t<=max())tick=t;},
     pick(i){if(valid(i))focus=i;}};
 }
