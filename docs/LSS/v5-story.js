@@ -9,7 +9,7 @@ const lede='The screen is a sphere of native observers, the echosahedra: icosahe
 // The five parts of the story, in the order of telling, each with the views that show it.
 const parts=[
   ['Layer 1 computes the laws',
-    'Native observers read, compare, repair and write, all by the same rule. They have no goals and no experience, and what their repairs leave standing are the laws of physics.',
+    'Native observers read, compare, repair and write, all by the same rule, with no goals and no experience. The sphere starts uniformly random, which is to say from nothing, and what their repairs leave standing are the laws of physics.',
     [['./?mode=screen','Watch the repairs'],['instruments.html','Try one contact']]],
   ['A patch is a history',
     'News travels one contact per round, so the journal of an observer fills the patch around it, and on a fine screen that history reads as a quantum field in two space dimensions and one time. Seven observers of the level 202 sphere recover all their journals from comparisons on the surface alone.',
@@ -21,7 +21,7 @@ const parts=[
     'On stable laws lasting patterns build up: stars, planets, plants, animals, humans, each a patch of very many cells that acts as one observer. That they form on this sphere is our hypothesis, and the Collider shows where it starts: pairs of unlike charges that an observer can tell apart at arbitrarily late visits.',
     [['particles-leptons.html#paired-lines','352 pairs of charges'],['standard-model.html','Standard Model candidates']]],
   ['The universe reads itself into existence',
-    'The basic equation is self-reference, T(U) = U: recover the rules of a universe from its own records, run them, and the same universe comes out, builders included. Our hypothesis is that ours is the sphere split 202 times, built by advanced layer 2 observers, future humans from where we stand, and the Collider reads a slice of it.',
+    'The basic equation is self-reference, T(U) = U: recover the rules of a universe from its own records, run them, and the same universe comes out, builders included. Every consistent solution is a valid universe, and ours is the sphere split 202 times, built by advanced layer 2 observers, future humans from where we stand: the cell, the law and the size of the sphere are what observers recover, and they work.',
     [[THEORY+'#the-story','The whole story ↗']]],
 ];
 
