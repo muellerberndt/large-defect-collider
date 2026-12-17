@@ -191,7 +191,7 @@ export const SITE = Object.freeze({
       'help.html': 'Manual',
       'evidence.html': 'Evidence',
     }),
-    banner: 'Native observers run one fixed repair rule, the reciprocal seam law. From their records on the screen, observers reconstruct a ball of space and one shared spacetime.',
+    banner: 'Native observers run one fixed repair rule, the reciprocal seam law. From their records on the screen, each observer reconstructs a growing ball of space, and together they share one spacetime with gravity.',
   }),
 });
 

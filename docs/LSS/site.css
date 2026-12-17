@@ -101,3 +101,7 @@ html[data-law=reciprocal_seam_v5] .law-bar a{color:#83dfe7;white-space:nowrap}
 #ldc-tooltip{position:fixed;z-index:50;width:max-content;max-width:min(38ch,calc(100vw - 16px));max-height:65vh;overflow-y:auto;padding:.62rem .82rem;background:#142019;border:1px solid #708d78;border-radius:4px;box-shadow:0 5px 18px #0009;color:#e1eee4;font:.84rem/1.5 var(--sans,Inter,"Helvetica Neue",Arial,sans-serif);white-space:normal;text-align:left;pointer-events:auto}
 #ldc-tooltip[hidden]{display:none}
 .inspecting-help [data-help]{cursor:help}
+.story-figure{margin:0 0 1rem;padding:0;border:1px solid var(--line,#26403d);border-radius:8px;overflow:hidden;background:#09191b}
+.story-figure img{display:block;width:100%;height:auto;background:#fff}
+.story-figure figcaption{padding:.75rem 1.1rem .9rem;color:#b9cecf;font:400 .9rem/1.55 var(--sans,system-ui,sans-serif)}
+.story-figure figcaption a{white-space:nowrap}
