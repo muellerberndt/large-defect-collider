@@ -1,6 +1,6 @@
 # Large Defect Collider
 
-**Unison Arc is the reference candidate for the repair law of Observer Patch Holography.** The Collider plays complete spheres that the law's own repair settled and shows what the native observers on them record. Its observers can describe their records as a quantum field in two space dimensions and one time, and the same records admit a conditional holographic reconstruction of de Sitter space. Other laws are under investigation. The final law, the one that unifies the theory and discharges all premises, has not been found.
+**Unison Arc is the reference candidate for the repair law of Observer Patch Holography.** The Collider plays complete spheres that the law's own repair settled and shows what the native observers on them record. Unison Arc is the reference member of the Unison family of repair laws, our leading candidate family. In these laws observers reconstruct a quantum field in two space dimensions and one time from their own records, and a reconstruction of de Sitter space with gravity has been shown only conditionally. Other laws are under investigation. The final law, the one that unifies the theory and discharges all premises, has not been found.
 
 [Open the Collider](https://ldc.floatingpragma.ai/) · [Experiments](https://ldc.floatingpragma.ai/experiments.html) · [Manual](https://ldc.floatingpragma.ai/help.html) · [The law](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen) · [The theory](https://github.com/FloatingPragma/observer-patch-holography)
 
