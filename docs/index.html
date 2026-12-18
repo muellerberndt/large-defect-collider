@@ -1,22 +1,37 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script>(function () {
-  var landing = "v5/?mode=world", routes = [{"names":["reciprocal_seam","v3"],"replays":["experiment","setup"],"camera":["station","source","row","partner","id","board","run","dataBase"],"to":"archived-player.html"},{"names":["reciprocal_seam_v4","v4"],"replays":["home","sourceRow","replay"],"camera":[],"to":"v4/"},{"names":["reciprocal_seam_v5","v5"],"replays":["pass","contact","mode"],"camera":[],"to":"v5/"}];
-  var params = new URLSearchParams(location.search), law = params.get('law');
-  function find(test) { for (var i = 0; i < routes.length; i++) if (test(routes[i])) return routes[i]; }
-  function has(key) { return params.has(key); }
-  var route = find(function (r) { return r.replays.some(has); })
-    || find(function (r) { return r.names.indexOf(law) >= 0; })
-    || find(function (r) { return r.camera.some(has); });
-  params.delete('law');
-  var query = params.toString(), target = landing;
-  if (route && (query || location.hash || landing.indexOf(route.to) !== 0)) target = route.to + (query ? '?' + query : '') + location.hash;
-  location.replace(new URL(target, location.href).href);
-})();</script>
-<meta name="theme-color" content="#060a08"><title>Large Defect Collider</title>
-<meta name="description" content="Native observers run one fixed repair rule, the reciprocal seam law. From their records on the screen, each observer reconstructs a growing ball of space, and together they share one spacetime with gravity.">
-<link rel="canonical" href="https://ldc.floatingpragma.ai/v5/">
-<link rel="icon" href="favicon.ico?v=8" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg?v=8" type="image/svg+xml" sizes="any">
-<noscript><meta http-equiv="refresh" content="0; url=v5/?mode=world"></noscript>
-<style>html{background:#060a08}body{margin:0;padding:12vh 8vw;color:#dee9e0;font:1.05rem/1.6 system-ui,sans-serif}a{color:#73e3eb}</style>
-</head><body><h1>Large Defect Collider</h1><p>Native observers run one fixed repair rule, the reciprocal seam law. From their records on the screen, each observer reconstructs a growing ball of space, and together they share one spacetime with gravity.</p><p><a href="v5/?mode=world">Open Holographic world</a></p></body></html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large Defect Collider · Unison Arc</title>
+<meta name="description" content="The Large Defect Collider runs one repair law, Unison Arc. Every sphere shown here was settled by the law's own repair, and every field reading comes from the records that named observers received.">
+<link rel="canonical" href="https://ldc.floatingpragma.ai/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="atlas-theme.css">
+<style>
+.ldc section p,.ldc section > ul,.ldc .lead { max-width:76ch; }
+.ldc .rule { border-left:3px solid var(--accent); padding:.25rem 0 .25rem 1rem; }
+.ldc figure { margin:1.5rem 0; }
+.ldc figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:6px; background:#fff; }
+.ldc figcaption { color:var(--muted); font-size:.92rem; margin-top:.4rem; }
+.ldc header.top { padding:2rem 0 .5rem; }
+.ldc header.top p { color:var(--muted); font:.95rem/1.5 var(--mono); margin:.3rem 0 0; }
+</style>
+</head>
+<body class="atlas-page ldc"><main>
+<header class="top"><h1>Large Defect Collider</h1><p>Unison Arc · one law, its settled spheres and what their observers record</p></header>
+<p class="lead">Homes on a sphere compare notes with their neighbours by one fixed rule, <strong>Unison Arc</strong>. Every home holds a load of 0, 1 or 2. At each seam the two neighbouring homes take two noisy readings of the same difference in a shared memory, balance their loads and give an odd spare to the higher reading. Each home writes one version of its history per pass and passes it on, one contact per version. The repair stops by itself when no vacancy and double remain.</p>
+<section aria-labelledby="rule-title">
+<h2 id="rule-title">What this site shows</h2>
+<p class="rule">Only runs in which the law's own repair settled the sphere, and in which every field reading is computed from the records that named homes received on that settled sphere. The simulator's internal state is kept for audit and is never read as a measurement.</p>
+<ul>
+<li><a href="https://floatingpragma.ai/experiments/lss202-data.html">Twenty settled spheres</a> on Levels 0 to 4, with the records of home 0 and the last home, their journals and the check that both received the same active history.</li>
+<li><a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen">The law, the runs and the analysis code</a> in the theory repository.</li>
+</ul>
+<p>The browser kernel of Unison Arc and its experiments open on this page once they reproduce the published runs record for record.</p>
+</section>
+<section aria-labelledby="view-title">
+<h2 id="view-title">What an observer makes of its records</h2>
+<p>A home's records admit an effective description as measurements on a 2+1D quantum field, its own patch of the sphere. Two channels of that field carry a third direction: from them the observer can reconstruct a ball that grows out of its own frame with its clock, and read it, under stated conditions on clock and range, as a static patch of de Sitter space whose horizon is the screen.</p>
+<figure><img src="assets/oph-schematic-1200.webp" srcset="assets/oph-schematic-1200.webp 1200w, assets/oph-schematic-2400.webp 2400w" sizes="(max-width: 74rem) 100vw, 74rem" alt="Observer patches on the screen, their overlap agreement and the inside-out ball an observer reconstructs from its own records"><figcaption>Conceptual schematic. Every tick belongs to one observer's own clock.</figcaption></figure>
+</section>
+</main></body></html>
