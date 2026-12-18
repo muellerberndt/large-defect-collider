@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050c0d"><title>Experiments · Large Defect Collider</title>
+<meta name="description" content="Every settled sphere of the Unison Arc law, with its files, checksums and the commands that repeat it.">
+<link rel="canonical" href="https://ldc.floatingpragma.ai/experiments.html">
+<link rel="icon" href="favicon.ico?v=9" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg?v=9" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="arc/site.css">
+<script type="module" src="arc/experiments.js"></script>
+</head><body>
+<header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Large Defect Collider</span></a><nav aria-label="Main navigation"><a href="./">Player</a><a href="experiments.html" aria-current="page">Experiments</a><a href="help.html">Manual</a></nav></header>
+<div class="law-bar"><p><b>Unison Arc is the reference candidate for the repair law of Observer Patch Holography.</b> Its observers can describe their records as a quantum field in two space dimensions and one time, and the same records admit a conditional holographic reconstruction of de Sitter space. Other laws are under investigation; the final law, the one that unifies the theory and discharges all premises, has not been found. <a href="help.html#reference-candidate">What this means</a></p></div>
+<main class="page">
+<p class="kicker">Settled by the law’s own repair</p><h1>Experiments</h1>
+<p class="lede">Twenty complete spheres of the Unison Arc law, four seeds at each size from 20 to 5,120 homes. Each run opens from a random load on every home, takes one recorded impulse of 2¹⁸ at the first corner of home 0 in its first active pass, and repairs until no vacancy and double remain together. Home 0 and the last home seal their inboxes and reconstruct the same active history.</p>
+<p class="status" id="release-check" style="margin:1rem 0">Reading the release manifest…</p>
+<div class="scroll"><table id="runs"></table></div>
+<p class="note">A line passes every check when its frequency lies in the open band, its training and held errors stay under 5%, both detectors agree and the phase span is long enough. Histories shorter than 72 writes take a smaller training window; those with fewer than 20 active writes are too short to fit.</p>
+
+<section class="band"><p class="kicker">Reference records</p><h2>Runs stored with the law</h2>
+<p class="lede">The law’s folder in the theory repository keeps six settled spheres of Levels 0 to 3 and one history on 1,280 homes with a quiet interval, an impulse at write 97 and five recorded round trips between home 0 and home 15. The Collider kernel reproduces these records byte for byte.</p>
+<div class="cards">
+<a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen/records"><span class="kicker">Levels 0 to 3</span><strong>Six settlements</strong>Seeds 1801 to 1804, 2804 and 3804. The Level 3 runs carry the recorded impulse.</a>
+<a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen/records/series"><span class="kicker">Level 3 · seed 4804</span><strong>Quiet interval, pulse, five round trips</strong>Home 0 sends five probes, home 15 answers each on receipt, and muting the fifth answer removes the fifth detection.</a>
+<a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen/RADAR.md"><span class="kicker">2b · conditional</span><strong>What the echoes test</strong>A de Sitter echo law on a logarithmic clock and a constant travel time fit the five trips. The records do not select the clock.</a>
+</div></section>
+
+<section class="band prose"><p class="kicker">Repeat a run</p><h2>From the theory repository</h2>
+<p>With Python 3.11 or later, NumPy and SciPy, from the root of a clone of the <a href="https://github.com/FloatingPragma/observer-patch-holography">theory repository</a>, put the four files of a run in a folder named after it and verify them, or settle a fresh sphere:</p>
+<pre>python3 -B -c 'from pathlib import Path; from model.candidate_laws.unison.round_screen.spectra.verify import check; print(check(Path("L3-1804"))[0]["receipts"])'
+python3 -B -m model.candidate_laws.unison.round_screen.spectra.campaign 3 1804 /tmp/arc-repeat</pre>
+<p>The release manifest lists every run with its SHA-256. The kernel commit of the release is <span class="hash">ffcc2590b73eaf3fc0d8cb3f7b0852180a7b5357</span>. One active write of a home is assigned one Planck time, 5.391247 × 10⁻⁴⁴ s, by convention; delivery and seals are excluded.</p>
+<p><a href="https://floatingpragma.ai/experiments/lss202-data.html">Data page</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen/spectra/README.md">Spectrum campaign</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen">The law</a></p></section>
+</main>
+<footer class="site">The reference law of Observer Patch Holography is the Unison Arc law. Other laws are under investigation; the final law, the one that unifies the theory and discharges all premises, has not been found. · <a href="https://github.com/FloatingPragma/observer-patch-holography">The theory</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen">The law</a> · <a href="https://floatingpragma.ai/experiments/lss202-data.html">Data</a> · <a href="https://github.com/muellerberndt/large-defect-collider">Source and command line</a></footer>
+</body></html>

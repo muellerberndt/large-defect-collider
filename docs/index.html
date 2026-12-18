@@ -1,37 +1,41 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Large Defect Collider · Unison Arc</title>
-<meta name="description" content="The Large Defect Collider runs one repair law, Unison Arc. Every sphere shown here was settled by the law's own repair, and every field reading comes from the records that named observers received.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050c0d"><title>Large Defect Collider · the Unison Arc law</title>
+<meta name="description" content="Watch complete spheres of native observers settle under the Unison Arc law, then see what one home has received and the field description its receivers fit from their packets.">
 <link rel="canonical" href="https://ldc.floatingpragma.ai/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="atlas-theme.css">
-<style>
-.ldc section p,.ldc section > ul,.ldc .lead { max-width:76ch; }
-.ldc .rule { border-left:3px solid var(--accent); padding:.25rem 0 .25rem 1rem; }
-.ldc figure { margin:1.5rem 0; }
-.ldc figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:6px; background:#fff; }
-.ldc figcaption { color:var(--muted); font-size:.92rem; margin-top:.4rem; }
-.ldc header.top { padding:2rem 0 .5rem; }
-.ldc header.top p { color:var(--muted); font:.95rem/1.5 var(--mono); margin:.3rem 0 0; }
-</style>
-</head>
-<body class="atlas-page ldc"><main>
-<header class="top"><h1>Large Defect Collider</h1><p>Unison Arc · one law, its settled spheres and what their observers record</p></header>
-<p class="lead">Homes on a sphere compare notes with their neighbours by one fixed rule, <strong>Unison Arc</strong>. Every home holds a load of 0, 1 or 2. At each seam the two neighbouring homes take two noisy readings of the same difference in a shared memory, balance their loads and give an odd spare to the higher reading. Each home writes one version of its history per pass and passes it on, one contact per version. The repair stops by itself when no vacancy and double remain.</p>
-<section aria-labelledby="rule-title">
-<h2 id="rule-title">What this site shows</h2>
-<p class="rule">Only runs in which the law's own repair settled the sphere, and in which every field reading is computed from the records that named homes received on that settled sphere. The simulator's internal state is kept for audit and is never read as a measurement.</p>
-<ul>
-<li><a href="https://floatingpragma.ai/experiments/lss202-data.html">Twenty settled spheres</a> on Levels 0 to 4, with the records of home 0 and the last home, their journals and the check that both received the same active history.</li>
-<li><a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen">The law, the runs and the analysis code</a> in the theory repository.</li>
-</ul>
-<p>The browser kernel of Unison Arc and its experiments open on this page once they reproduce the published runs record for record.</p>
+<link rel="icon" href="favicon.ico?v=9" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg?v=9" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="arc/site.css">
+<script type="module" src="arc/player.js"></script>
+</head><body>
+<header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Large Defect Collider</span></a><nav aria-label="Main navigation"><a href="./" aria-current="page">Player</a><a href="experiments.html">Experiments</a><a href="help.html">Manual</a></nav></header>
+<div class="law-bar"><p><b>Unison Arc is the reference candidate for the repair law of Observer Patch Holography.</b> Its observers can describe their records as a quantum field in two space dimensions and one time, and the same records admit a conditional holographic reconstruction of de Sitter space. Other laws are under investigation; the final law, the one that unifies the theory and discharges all premises, has not been found. <a href="help.html#reference-candidate">What this means</a></p></div>
+<main class="page" id="main">
+<div class="head"><div class="title"><p class="kicker">The reference candidate for the OPH repair law</p><h1>Unison Arc</h1>
+<p class="lede">Every triangle of the screen is a home, a native observer. Each pass, two neighbours compare their loads of zero, one or two units and even them out, and a fair coin made of two noisy readings settles an odd unit. The repair stops by itself when no vacancy and double remain together. Play the passes, then pick a home and play what it has received.</p></div>
+<div class="strip"><label>Run<select id="run" aria-label="Run"></select></label><label>Home<input id="home" type="number" min="0" value="0" aria-label="Observer home"></label><input id="local" type="file" multiple hidden accept=".json,.npz"></div></div>
+<p id="alert" class="alert" role="alert" hidden></p>
+<div class="strip" style="justify-content:space-between;margin:0 0 1rem"><div class="switch" id="modes" role="group" aria-label="View"><button type="button" data-mode="screen">Native screen</button><button type="button" data-mode="observer">Observer records</button></div><span class="status" id="release-check"></span></div>
+<div class="stage">
+<section class="panel" aria-label="Screen">
+<div class="panel-head"><h2>Screen</h2><div class="strip"><label>Colour<select id="color"><option value="loads">Loads</option><option value="rate">Rate readings</option></select></label><button type="button" id="recentre">Recentre</button></div></div>
+<div class="canvas" id="stage-canvas"><canvas id="sphere" aria-label="The sphere of homes. Drag to turn it, click a home to pick it."></canvas>
+<div class="overlay tl" id="stage-label">Reading the records…</div><div class="overlay bl" id="legend"></div>
+<div class="zoom"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button></div></div>
+<p class="status" id="color-note" style="margin:0;padding:0 1rem"></p>
+<div class="transport"><button type="button" class="primary" id="play">Play</button><button type="button" id="prev" aria-label="Previous">‹</button><input type="range" id="slider" min="0" max="0" value="0" aria-label="Pass or version"><button type="button" id="next" aria-label="Next">›</button><output id="frame">pass 0 / 0</output><select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
 </section>
-<section aria-labelledby="view-title">
-<h2 id="view-title">What an observer makes of its records</h2>
-<p>A home's records admit an effective description as measurements on a 2+1D quantum field, its own patch of the sphere. Two channels of that field carry a third direction: from them the observer can reconstruct a ball that grows out of its own frame with its clock, and read it, under stated conditions on clock and range, as a static patch of de Sitter space whose horizon is the screen.</p>
-<figure><img src="assets/oph-schematic-1200.webp" srcset="assets/oph-schematic-1200.webp 1200w, assets/oph-schematic-2400.webp 2400w" sizes="(max-width: 74rem) 100vw, 74rem" alt="Observer patches on the screen, their overlap agreement and the inside-out ball an observer reconstructs from its own records"><figcaption>Conceptual schematic. Every tick belongs to one observer's own clock.</figcaption></figure>
-</section>
-</main></body></html>
+<section class="panel" aria-label="Readings">
+<div class="tabs" id="tabs" role="group"><button type="button" data-tab="pass">Pass</button><button type="button" data-tab="observer">Observer</button><button type="button" data-tab="run">Run</button></div>
+<div class="detail" id="detail"></div>
+<div class="panel-foot"><span class="status" id="status"></span><a class="status" href="experiments.html">All runs →</a></div>
+</section></div>
+<details class="about" id="about"><summary>What am I looking at?</summary>
+<p><b>The law.</b> The screen is a sphere of triangles, the icosahedron split again and again. Each triangle is a home: one native observer with a load, a private clock and a journal of versions. Each corner holds a small shared memory with a position and a rate. In every pass of the repair each seam reads the same difference of its corner memories twice, with independent noise. The two homes even out their loads; the higher of the two readings keeps an odd unit, and since the two readings differ only by noise, that choice is a fair coin. The unit that moves kicks the memory it was measured on. Each home then commits one version: a SHA-256 root over its previous root, its neighbours’ roots, its exchanges and its readings.</p>
+<p><b>The stop.</b> The repair runs while a vacancy and a double both exist somewhere. The homes agree on that by flooding a flag from neighbour to neighbour, and they stop together at the first agreed minimum. No field readings are taken after the stop. Whatever order the independent repairs run in, the same records come out: every pass is checked under an early and a late legal schedule.</p>
+<p><b>Native screen and observer records.</b> The native screen shows every home at once after each pass. That is a census of the replay, and no single observer holds it. In <b>Observer records</b> the time axis is the chosen home’s own version count. A version of another home reaches it exactly as many versions later as there are contacts between them, so at each of its versions it holds a ball of homes around it, and the edge of that ball is its light cone. Two homes far apart receive the packets in different orders and still reconstruct one active history.</p>
+<p><b>The field.</b> The rate readings on the corners carry a wave from the recorded impulse at the first corner of home 0. Below the player, the receivers’ zonal profiles of those readings follow one frequency each, fitted on the first writes and checked on the rest. Each observer can describe its records as a quantum field in two space dimensions and one time; the same records admit a conditional holographic reconstruction of a de Sitter ball, and which clock its observers read is open.</p>
+<p><b>What is supplied.</b> The round metric of the screen, the pin coefficient, the instrument precision, the opening and the impulse are supplied. One active write is assigned one Planck time by convention. The Unison Arc law is the reference law of Observer Patch Holography. Other laws are under investigation, and the final law, the one that unifies the theory and discharges all premises, has not been found. <a href="help.html">Manual</a></p></details>
+<section class="band" id="field-section"></section>
+</main>
+<footer class="site">The reference law of Observer Patch Holography is the Unison Arc law. Other laws are under investigation; the final law, the one that unifies the theory and discharges all premises, has not been found. · <a href="https://github.com/FloatingPragma/observer-patch-holography">The theory</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen">The law</a> · <a href="https://floatingpragma.ai/experiments/lss202-data.html">Data</a> · <a href="https://github.com/muellerberndt/large-defect-collider">Source and command line</a></footer>
+</body></html>
