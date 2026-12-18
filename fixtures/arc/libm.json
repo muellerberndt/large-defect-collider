@@ -1,0 +1,1 @@
+{"exp":{"count":120000,"sha256":"ae35e096ffd6c48f76f86be68f1d2f251f60602f9d4e9a9212aede616d22c178"},"log1p":{"count":180000,"sha256":"e68742b89b226ab145ece10fb395c6d383152f7cf83dcef7d0251ae2a46ce7e3"},"meta":{"machine":"arm64","numpy":"2.3.5","python":"3.12.6","system":"Darwin"}}

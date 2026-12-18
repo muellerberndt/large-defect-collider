@@ -32,9 +32,26 @@ python3 -m http.server 8080 --directory docs
 
 Open `http://localhost:8080/`. The pages need no build step and read the runs from the public archive. A replay folder with `home.json` and `pass.npz` opens from your own computer through **Replay from this computer** in the run list.
 
+### Command line
+
+The kernel in `docs/arc/kernel/` also runs under Node, with no packages to install.
+
+~~~sh
+node tools/arc.mjs run 3 1804 --out runs/l3       # settle the Level 3 sphere of seed 1804 and write its records
+node tools/arc.mjs verify runs/l3                 # settle it again and compare every record byte for byte
+node tools/arc.mjs deliver runs/l3 --receiver 0   # the receipt of home 0: its last arrival and the digests of its records
+node tools/arc.mjs reference --rer ../observer-patch-holography
+node tools/verify-arc.mjs --rer ../observer-patch-holography
+~~~
+
+The folder that `run` writes opens in the player through **Replay from this computer**. `run` takes the level and the seed, `--pulse V,SITE,P` for a launch of momentum `P` at version `V` on corner `SITE` (`home` is the first corner of home 0) and `--series` for the Series meter. `reference` settles the seven records stored in the [theory repository](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen) again and compares them byte for byte. `verify-arc.mjs` adds the parity checks against NumPy in `fixtures/arc/`. Both find the theory repository through `--rer PATH`, the variable `OPH_RER` or a clone beside this one.
+
 ## Layout
 
 | Path | Contents |
 | --- | --- |
 | `docs/index.html`, `docs/experiments.html`, `docs/help.html` | The player, the list of runs and the manual |
 | `docs/arc/` | The browser modules: the screen geometry, the record readers, the sphere view, the player and the field plots |
+| `docs/arc/kernel/` | The law in JavaScript: the sphere, the random draws, the seam memories, the versions and the delivery to receivers. Its records equal those of the reference Python byte for byte |
+| `tools/arc.mjs`, `tools/verify-arc.mjs` | The command line and the parity checks |
+| `tools/arc-fixtures.py`, `fixtures/arc/` | The NumPy reference values that the parity checks compare with, and the script that writes them |
