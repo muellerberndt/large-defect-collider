@@ -67,6 +67,6 @@ The kernels reproduce NumPy on macOS arm64 with Accelerate, where the stored rec
 | `docs/player/` | The browser modules: the screen geometry, the archive reader, the replay reader, the sphere view, the instrument traces, the continuum and the player |
 | `docs/data/experiments.json`, `docs/data/replays/` | The list of experiments and their replays |
 | `tools/replay/export.py` | The exporter from run folders to replays |
-| `docs/arc/kernel/` | The law in JavaScript: the sphere, the random draws, the seam memories, the versions and the delivery to receivers. Its records equal those of the reference Python byte for byte |
-| `tools/arc.mjs`, `tools/verify-arc.mjs` | The command line and the parity checks |
-| `tools/arc-fixtures.py`, `fixtures/arc/` | The NumPy reference values that the parity checks compare with, and the script that writes them |
+| `docs/kernel/` | Both laws in JavaScript: the sphere, the random draws, the seam links and their field, the five-level hands of Spindle and Loom, the versions and the delivery to receivers. Their records equal those of the reference Python byte for byte |
+| `tools/unison.mjs`, `tools/verify-unison.mjs` | The command line (run, verify, deliver, compare) and the parity checks |
+| `tools/unison-fixtures.py`, `fixtures/unison/` | The NumPy reference values that the parity checks compare with, and the script that writes them |
