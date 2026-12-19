@@ -6,6 +6,8 @@ Replays of stored experiments of **Unison Spindle**, the reference repair law of
 
 The player shows the sphere on the left (loads, one home's records, or the effective 2+1D continuum fit) and the instruments of the chosen home on the right. Only runs that the law's own repair settled are listed.
 
+On any stored Level 2 sphere, **[Tracks](https://ldc.floatingpragma.ai/?run=spindle-L2-6093&view=tracks)** follows every charge present at close 5. Compare the electric field and arriving hand signs delivered to homes 0 and 319. [Results, controls and reproduction](PAIRS.md)
+
 ## Command-line walkthrough
 
 Node is enough for steps 1 and 2; no packages to install.

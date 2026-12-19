@@ -1,8 +1,9 @@
 // The Collider replay player. Left: the sphere of homes being settled, write by write,
 // or what one home has received by its own write, or the decoded 2+1D continuum. Right:
 // the instruments of the chosen home and a census of the sphere, with a moving cursor.
+import {tracksFor,chooseTrack,showTrack} from './paths.js';
 import {sphere,distances} from './geometry.js';
-import {createSphereView,LOAD_RGB,COLORS,divergingColor,COOL_CSS,WARM_CSS,MID_CSS} from './sphere-view.js';
+import {createSphereView,LOAD_RGB,COLORS,divergingColor,COOL_CSS,WARM_CSS,MID_CSS} from './sphere-view.js?v=2';
 import {registry,openStored,openLocal,label,LAWS,GROUPS} from './replay.js';
 import {instruments,SEAM_COLORS} from './plots.js';
 import {harmonics,evaluate,CHANNELS} from './continuum.js';
@@ -12,13 +13,18 @@ const fmt=n=>Number(n).toLocaleString('en-US');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pct=x=>(100*x).toLocaleString('en-US',{maximumFractionDigits:0})+'%';
 const params=new URLSearchParams(location.search);
-const VIEWS=['loads','records','continuum'];
+const VIEWS=['loads','records','continuum','tracks'];
 const S={list:[],R:null,view:VIEWS.includes(params.get('view'))?params.get('view'):'loads',home:0,t:0,
   playing:false,speed:1,channel:Math.min(3,Math.max(0,Number(params.get('ch'))||0)),dist:null,ecc:0,loading:0,cursor:null};
 const SKIN=sphere(4), basisCache=new Map();
 const skinValues=new Float64Array(SKIN.homes);
 
-const view=createSphereView(by('sphere'),{onPick:h=>setHome(h)});
+const view=createSphereView(by('sphere'),{onPick:h=>{
+  if(!tracking()) return setHome(h);
+  if(S.t!==S.panel.prefix) return;
+  const atStart=S.panel.run.tracks.find(x=>x.start===h);
+  if(atStart) pickPath(h);
+}});
 
 function message(text){const box=by('alert');box.hidden=!text;box.textContent=text||'';}
 function saveState(){
@@ -28,11 +34,25 @@ function saveState(){
   if(S.view!=='loads') q.set('view',S.view);
   if(S.home) q.set('home',S.home);
   if(S.channel) q.set('ch',S.channel);
+  if(tracking()){
+    q.set('track',S.track.start);
+    if(by('path-meter').value==='1') q.set('meter','1');
+  }
   if(S.t) q.set('t',S.t);
   history.replaceState(null,'',location.pathname+(q.size?'?'+q:''));
 }
 
-const lastFrame=()=>S.R?S.R.W:0;
+const tracking=()=>S.view==='tracks' && !!S.track;
+const firstFrame=()=>tracking()?S.panel.prefix:0;
+const lastFrame=()=>tracking()?S.track.until:S.R?S.R.W:0;
+function pickPath(start){
+  if(!S.panel) return;
+  stop();
+  S.track=chooseTrack(S.panel,start,t=>{stop();S.t=t;paint();});
+  S.t=S.panel.prefix;
+  view.face(S.R.geom.centres[S.track.start]);
+  paint();
+}
 
 function setHome(h){
   if(!S.R) return;
@@ -47,7 +67,14 @@ function setHome(h){
 
 function setView(v,repaint=true){
   if(v==='continuum'&&S.R&&!S.R.coef) v='loads';
+  if(v==='tracks'&&S.R&&!S.panel) v='loads';
+  if(S.view!==v && (S.view==='tracks'||v==='tracks')) stop();
   S.view=v;
+  const active=v==='tracks';
+  for(const id of ['path-controls','path-readings']) by(id).hidden=!active;
+  for(const id of ['home-box','single-instrument']) by(id).hidden=active;
+  if(!active) view.setTrail([]);
+  if(active&&S.track&&repaint){S.t=S.panel.prefix;view.face(S.R.geom.centres[S.track.start]);}
   for(const b of document.querySelectorAll('#views button')) b.setAttribute('aria-pressed',String(b.dataset.view===v));
   by('channel-box').hidden=v!=='continuum';
   if(repaint&&S.dist) paint();
@@ -61,9 +88,15 @@ function basis(ell){
 function paint(){
   const R=S.R;
   if(!R) return;
-  const {n,P,W,loads}=R, t=Math.min(S.t,W);
-  const slider=by('slider');slider.max=W;slider.value=t;
-  by('frame').textContent=`write ${fmt(t)} / ${fmt(W)}`;
+  const {n,P,W,loads}=R, end=lastFrame();
+  const t=S.t=Math.max(firstFrame(),Math.min(S.t,end));
+  const slider=by('slider');slider.min=firstFrame();slider.max=end;slider.value=t;
+  by('frame').textContent=`write ${fmt(t)} / ${fmt(end)}`;
+  if(tracking()){
+    showTrack(S.panel,S.track,t,Number(by('path-meter').value),view);
+    saveState();
+    return;
+  }
   let caption='', label='', legend='';
   const loadLegend=`<span><i style="background:rgb(${COLORS.vacant})"></i>vacancy</span><span><i style="background:rgb(${COLORS.single})"></i>single</span><span><i style="background:rgb(${COLORS.double})"></i>double</span>`;
   if(S.view==='continuum'){
@@ -141,6 +174,13 @@ async function open(source,{keep=false}={}){
   try{
     const R=await source(token);
     if(token!==S.loading) return;
+    const panel=await tracksFor(R.entry,S.list).catch(err=>{if(token===S.loading) message(err.message);return null;});
+    if(token!==S.loading) return;
+    const same=keep && S.R?.entry.seed===R.entry.seed && S.R?.entry.level===R.entry.level;
+    const start=same?S.track?.start:(!keep && params.has('track')?Number(params.get('track')):null);
+    S.panel=panel;
+    S.track=panel?chooseTrack(panel,start,t=>{stop();S.t=t;paint();}):null;
+    by('views').querySelector('[data-view=tracks]').hidden=!panel;
     S.R=R;
     view.setGeometry(R.geom);
     by('home').max=R.n-1;
@@ -149,6 +189,7 @@ async function open(source,{keep=false}={}){
     const t=keep?S.t:Number(params.get('t'));
     S.t=Number.isFinite(t)&&t>=0?Math.min(t,R.W):0;
     if(!R.geom.flat) view.face(R.geom.centres[h].map((x,i)=>x+(i===1?0.35:0)));
+    if(tracking()&&!same&&keep) S.t=S.panel.prefix;
     S.dist=null;
     setView(S.view,false);
     setHome(h);
@@ -182,7 +223,7 @@ function tick(now){
 by('play').addEventListener('click',()=>{
   if(!S.R) return;
   if(S.playing){stop();return;}
-  if(S.t>=lastFrame()) S.t=0;
+  if(S.t>=lastFrame()) S.t=firstFrame();
   S.playing=true;by('play').textContent='Pause';lastTick=performance.now();acc=0;raf=requestAnimationFrame(tick);
 });
 by('prev').addEventListener('click',()=>{stop();S.t=Math.max(0,S.t-1);paint();});
@@ -191,12 +232,15 @@ by('slider').addEventListener('input',e=>{stop();S.t=Number(e.target.value);pain
 by('speed').addEventListener('change',e=>{S.speed=Number(e.target.value);});
 by('zoom-in').addEventListener('click',()=>view.zoomIn());
 by('zoom-out').addEventListener('click',()=>view.zoomOut());
-by('recentre').addEventListener('click',()=>{view.reset();if(S.R&&!S.R.geom.flat) view.face(S.R.geom.centres[S.home]);});
+by('recentre').addEventListener('click',()=>{view.reset();if(tracking()) paint();else if(S.R&&!S.R.geom.flat) view.face(S.R.geom.centres[S.home]);});
+by('path-meter').value=params.get('meter')==='1'?'1':'0';
+by('path-meter').addEventListener('change',paint);
+by('path-choice').addEventListener('change',e=>pickPath(Number(e.target.value)));
 by('home').addEventListener('change',e=>setHome(Number(e.target.value)));
 by('channel').addEventListener('change',e=>{S.channel=Number(e.target.value);paint();});
 for(const b of document.querySelectorAll('#views button')) b.addEventListener('click',()=>setView(b.dataset.view));
 document.addEventListener('keydown',e=>{
-  if(e.target.closest('input,select,textarea')) return;
+  if(e.target.closest('input,select,textarea,summary') || (e.key===' '&&e.target.closest('button'))) return;
   if(e.key===' '){e.preventDefault();by('play').click();}
   if(e.key==='ArrowRight') by('next').click();
   if(e.key==='ArrowLeft') by('prev').click();

@@ -5,26 +5,31 @@
 <link rel="canonical" href="https://ldc.floatingpragma.ai/">
 <link rel="icon" href="favicon.ico?v=9" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg?v=9" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="player/site.css">
-<script type="module" src="player/player.js"></script>
+<link rel="stylesheet" href="player/paths.css">
+<script type="module" src="player/player.js?v=2"></script>
 </head><body>
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Large Defect Collider</span></a><nav aria-label="Main navigation"><a href="./" aria-current="page">Player</a><a href="experiments.html">Experiments</a><a href="https://github.com/muellerberndt/large-defect-collider">GitHub</a></nav></header>
 <main class="page" id="main">
 <div class="head player-head"><div class="title"><h1 id="law-title">Unison Spindle</h1>
 </div>
-<div class="strip"><label>Experiment<select id="run" aria-label="Experiment"></select></label><label>Home<input id="home" type="number" min="0" value="0" aria-label="Home"></label><input id="local" type="file" multiple hidden accept=".json,.npz"></div></div>
+<div class="strip"><label>Experiment<select id="run" aria-label="Experiment"></select></label><label id="home-box">Home<input id="home" type="number" min="0" value="0" aria-label="Home"></label><input id="local" type="file" multiple hidden accept=".json,.npz"></div></div>
 <p id="run-info" class="run-info"></p>
 <p id="alert" class="alert" role="alert" hidden></p>
 <div class="stage">
 <section class="panel" aria-label="Sphere">
-<div class="panel-head"><div class="switch" id="views" role="group" aria-label="View"><button type="button" data-view="loads">Loads</button><button type="button" data-view="records">Home's records</button><button type="button" data-view="continuum">Continuum 2+1D</button></div>
-<div class="strip"><label id="channel-box" hidden>Channel<select id="channel" aria-label="Loop report channel"></select></label><button type="button" id="recentre">Recentre</button></div></div>
+<div class="panel-head"><div class="switch" id="views" role="group" aria-label="View"><button type="button" data-view="loads">Loads</button><button type="button" data-view="records">Home's records</button><button type="button" data-view="continuum">Continuum 2+1D</button><button type="button" data-view="tracks" hidden>Tracks</button></div>
+<div class="strip"><label id="channel-box" hidden>Channel<select id="channel" aria-label="Loop report channel"></select></label><div id="path-controls" hidden>
+<label>Charge at 5<select id="path-choice"></select></label>
+<label>Electric field<select id="path-meter"><option value="0">0 · closing</option><option value="1">319 · next opening</option></select></label>
+</div><button type="button" id="recentre">Recentre</button></div></div>
 <div class="canvas" id="stage-canvas"><canvas id="sphere" aria-label="The sphere of homes. Drag to turn it, click a home to choose it."></canvas>
 <div class="overlay tl" id="stage-label">Reading the list of experiments…</div><div class="overlay bl" id="legend"></div>
 <div class="zoom"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button></div></div>
 <p class="caption" id="caption"></p>
 <div class="transport"><button type="button" class="primary" id="play">Play</button><button type="button" id="prev" aria-label="Previous write">‹</button><input type="range" id="slider" min="0" max="0" value="0" aria-label="Write"><button type="button" id="next" aria-label="Next write">›</button><output id="frame">write 0 / 0</output><select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
 </section>
-<section class="panel" aria-label="Instruments">
+<section class="panel" id="path-readings" aria-label="Paired readings" hidden></section>
+<section class="panel" id="single-instrument" aria-label="Instruments">
 <div class="panel-head"><h2 id="inst-title">Instruments of home 0</h2><span class="status" id="inst-write"></span></div>
 <div class="traces" id="traces"></div>
 </section></div>

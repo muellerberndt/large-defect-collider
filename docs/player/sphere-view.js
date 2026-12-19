@@ -14,7 +14,7 @@ export const COOL_CSS=`rgb(${COOL})`, WARM_CSS=`rgb(${WARM})`, MID_CSS=`rgb(${MI
 
 export function createSphereView(canvas,{onPick}={}){
   const ctx=canvas.getContext('2d');
-  let geom=null,skin=null,fill=null,dot=null,marks=[],zoom=1,raf=0,width=0,height=0,dpr=1,pan=[0,0];
+  let geom=null,skin=null,fill=null,dot=null,marks=[],trail=[],zoom=1,raf=0,width=0,height=0,dpr=1,pan=[0,0];
   let R=[1,0,0,0,1,0,0,0,1];
   const mul=(a,b)=>{const o=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)o[3*i+j]=a[3*i]*b[j]+a[3*i+1]*b[3+j]+a[3*i+2]*b[6+j];return o;};
   const rx=t=>{const c=Math.cos(t),s=Math.sin(t);return [1,0,0,0,c,-s,0,s,c];};
@@ -108,6 +108,18 @@ export function createSphereView(canvas,{onPick}={}){
         ctx.beginPath();ctx.arc(cx+r*p[0],cy-r*p[1],size*zoom**.35,0,2*Math.PI);ctx.fill();
       }
     }
+    if(trail.length>1){
+      // Centres are a drawing aid. Clip the line when it crosses the limb.
+      const route=trail.map(h=>turn(geom.centres[h]));
+      ctx.beginPath();
+      for(let i=1;i<route.length;i++){
+        const a=route[i-1], b=route[i];
+        if(a[2]<=0 || b[2]<=0) continue;
+        ctx.moveTo(cx+r*a[0],cy-r*a[1]);ctx.lineTo(cx+r*b[0],cy-r*b[1]);
+      }
+      ctx.save();ctx.lineCap='round';ctx.lineWidth=4;ctx.strokeStyle='rgba(5,15,20,.76)';ctx.stroke();
+      ctx.lineWidth=1.8;ctx.strokeStyle='#c5ffff';ctx.stroke();ctx.restore();
+    }
     for(const m of marks){
       const p=turn(geom.centres[m.home]);
       const x=cx+r*p[0], y=cy-r*p[1], front=flat()||p[2]>0;
@@ -161,8 +173,10 @@ export function createSphereView(canvas,{onPick}={}){
   }
   function setZoom(z){zoom=Math.min(9,Math.max(.6,z));request();}
   return {
-    setGeometry(g){geom=g;skin=null;fill=null;dot=null;marks=[];pan=[0,0];request();},
+    setGeometry(g){geom=g;skin=null;fill=null;dot=null;marks=[];trail=[];pan=[0,0];request();},
     setColors(f,d,s=null){fill=f;dot=d;skin=s;request();},
+    setTrail(homes){trail=homes;request();},
+    follow(home){if(turn(geom.centres[home])[2]<.6) face(geom.centres[home]);},
     setMarks(m){marks=m;request();},
     face, zoomIn:()=>setZoom(zoom*1.3), zoomOut:()=>setZoom(zoom/1.3),
     reset:()=>{zoom=1;pan=[0,0];R=[1,0,0,0,1,0,0,0,1];request();},
