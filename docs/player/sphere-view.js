@@ -3,7 +3,7 @@
 // The continuum is drawn on a finer skin of triangles over the same sphere. A flat
 // geometry (a slice: corners with z = 0 in a unit disk) is drawn face on and drags pan it.
 export const COLORS={vacant:[141,152,201],single:[63,209,177],double:[244,168,94],unknown:[17,36,40]};
-export const LOAD_RGB=[COLORS.vacant,COLORS.single,COLORS.double];
+export const LOAD_RGB=[COLORS.vacant,COLORS.single,COLORS.double,COLORS.unknown];
 // Diverging scale of the continuum: cool below the centre, warm above, neutral grey between.
 const COOL=[88,182,226], WARM=[240,160,80], MID=[52,62,64];
 export function divergingColor(v){
@@ -80,7 +80,9 @@ export function createSphereView(canvas,{onPick}={}){
         ctx.beginPath();ctx.moveTo(cx+inner*Math.cos(a),cy+inner*Math.sin(a));ctx.lineTo(cx+outer*Math.cos(a),cy+outer*Math.sin(a));ctx.stroke();
       }
     }
-    const lines=geom.level<=3?`rgba(150,225,230,${geom.level<=1?.32:geom.level===2?.22:.13})`:null;
+    // Outline and dot sizes follow the number of homes, so a slice draws like a sphere of its size.
+    const tier=geom.homes<=80?1:geom.homes<=320?2:geom.homes<=1280?3:4;
+    const lines=tier<=3?`rgba(150,225,230,${tier===1?.32:tier===2?.22:.13})`:null;
     const PG=P(geom);
     let order;
     if(skin){
@@ -95,8 +97,8 @@ export function createSphereView(canvas,{onPick}={}){
         }
       }
     }else order=drawFaces(geom,PG,fill,lines);
-    if(dot&&!skin&&geom.level<=3){
-      const size=geom.level<=1?4.2:geom.level===2?3:1.9;
+    if(dot&&!skin&&tier<=3){
+      const size=tier===1?4.2:tier===2?3:1.9;
       for(const i of order){
         const p=turn(geom.centres[i]);
         if(!flat()&&p[2]<0.08) continue;

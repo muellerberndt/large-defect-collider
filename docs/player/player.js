@@ -90,8 +90,8 @@ function paint(){
     for(let j=0;j<n;j++){
       let row=Math.min(t,P);
       if(S.view==='records'){const w=t-S.dist[j];if(w<0){f[j]=COLORS.unknown;d[j]=null;continue;}row=Math.min(w,P);reached++;}
-      const rgb=LOAD_RGB[loads[row*n+j]];
-      f[j]=[rgb[0]*.5,rgb[1]*.5,rgb[2]*.5];d[j]=rgb;
+      const v=loads[row*n+j], rgb=LOAD_RGB[v];
+      f[j]=v<3?[rgb[0]*.5,rgb[1]*.5,rgb[2]*.5]:rgb;d[j]=v<3?rgb:null;
     }
     view.setColors(f,d);
     if(S.view==='records'){
@@ -101,9 +101,15 @@ function paint(){
       caption=`At its own write <i>v</i>, home ${S.home} holds what every home within <i>v</i> contacts committed, up to as many writes earlier as there are contacts between them. The dark region has not reached it. It seals at write ${fmt(R.seal[S.home])}, when nothing new arrives.`;
     }else{
       const sealed=t>P?R.seal.reduce((k,s)=>k+(s<=t),0):0;
-      label=t<=P?`Level ${R.entry.level} · ${fmt(n)} homes · after write ${fmt(t)} of ${fmt(P)} · census of the replay`:`Delivery write ${fmt(t)} · loads settled · ${fmt(sealed)} of ${fmt(n)} homes sealed`;
-      legend=loadLegend;
-      caption=`The load of every home after each write: a census of the replay, which no single observer holds. Strict repairs turn a vacancy and a double into two singles. The repair stops by itself after write ${fmt(P)}; then the versions are delivered and each home seals.`;
+      if(R.entry.kind==='slice'){
+        label=`Level ${R.entry.level} slice · ${fmt(n)} homes · after write ${fmt(Math.min(t,P))} of ${fmt(P)}`;
+        legend=loadLegend+`<span><i style="background:rgb(${COLORS.unknown});outline:1px solid #34575b"></i>no record of this write</span>`;
+        caption=`A disk of homes around observer 0 on the Level ${R.entry.level} sphere, with the load of every home after each write that the slice holds. The slice is not settled.`;
+      }else{
+        label=t<=P?`Level ${R.entry.level} · ${fmt(n)} homes · after write ${fmt(t)} of ${fmt(P)} · census of the replay`:`Delivery write ${fmt(t)} · loads settled · ${fmt(sealed)} of ${fmt(n)} homes sealed`;
+        legend=loadLegend;
+        caption=`The load of every home after each write: a census of the replay, which no single observer holds. Strict repairs turn a vacancy and a double into two singles. The repair stops by itself after write ${fmt(P)}; then the versions are delivered and each home seals.`;
+      }
     }
   }
   by('stage-label').textContent=label;

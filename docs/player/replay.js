@@ -37,7 +37,7 @@ export function label(e){
 function assemble(entry,a,geom){
   const n=geom.homes, P=entry.writes;
   const loads=a.loads, census=new Int32Array((P+1)*3);
-  for(let t=0;t<=P;t++) for(let i=0;i<n;i++) census[t*3+loads[t*n+i]]++;
+  for(let t=0;t<=P;t++) for(let i=0;i<n;i++){const v=loads[t*n+i];if(v<3) census[t*3+v]++;}
   const done=new Int32Array(P+1);
   for(let t=1;t<=P;t++) done[t]=done[t-1]+a.strict[t];
   const map=(ids,size)=>{const m=new Int32Array(size).fill(-1);if(ids) ids.forEach((v,k)=>{m[v]=k;});else for(let k=0;k<size;k++) m[k]=k;return m;};
@@ -79,17 +79,20 @@ export async function openStored(entry,progress=()=>{}){
 
 // Slice hook. A slice replay (registry kind "slice", not settled) carries its own flat
 // geometry in the first archive: disk_xy (corners × 2, the disk around observer 0 scaled
-// into the unit disk), disk_faces (homes × 3, corner indices, counter-clockwise) and
-// disk_neighbors (homes × 3, the home across side s, -1 at the rim). Loads, readings and
-// hand signs then use the same arrays as a sphere; seams are numbered as on a sphere,
-// by corner pairs in lexicographic order. There is no continuum fit on a slice.
+// into the unit disk), disk_faces (homes × 3, local corner indices, counter-clockwise),
+// disk_neighbors (homes × 3, the home across side s, -1 beyond the slice) and optionally
+// disk_slots (homes × 3, the seam of side s; otherwise seams are the local corner pairs
+// in lexicographic order). Loads, readings and hand signs use the same arrays as a
+// sphere; a load of 3 marks a home whose record of that write the slice does not hold.
+// There is no continuum fit on a slice. tools/replay/export.py documents the adapter.
 function disk(z,entry){
   const xy=z.disk_xy.data, F=z.disk_faces.data, N=z.disk_neighbors.data, n=F.length/3;
   const verts=[];for(let k=0;k<xy.length;k+=2) verts.push([xy[k],xy[k+1],0]);
   const faces=[],neighbors=[];
   for(let i=0;i<n;i++){faces.push([F[3*i],F[3*i+1],F[3*i+2]]);neighbors.push([N[3*i],N[3*i+1],N[3*i+2]]);}
   const centres=faces.map(f=>[0,1].map(d=>(verts[f[0]][d]+verts[f[1]][d]+verts[f[2]][d])/3).concat(1));
-  const slots=seamSlots(faces);
+  const S=z.disk_slots?.data;
+  const slots=S?faces.map((_,i)=>[S[3*i],S[3*i+1],S[3*i+2]]):seamSlots(faces);
   return {flat:true,level:entry.level,faces,verts,neighbors,slots,centres,homes:n,corners:verts.length,seams:1+Math.max(...slots.flat())};
 }
 

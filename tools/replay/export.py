@@ -19,6 +19,16 @@ sets reuse a booking), --source-url (where the three source files are served),
 --observers (homes whose instruments are stored when the run is too large to
 store them all), --replay-url (base URL of the archives when they are served
 from the archive server instead of this repository).
+
+Slices. The player opens a registry line of kind "slice" with the flat geometry described
+in docs/player/replay.js (disk_xy, disk_faces, disk_neighbors, disk_slots, and a load of 3
+where the slice holds no record of that write). The Level 202 slice of Spindle is planned
+as observer 0's inbox: inbox/origins.npz (corners, sides, neighbors with -1 beyond the
+inbox, opening, distance, corner_offset) and inbox/passes/pNNNN.npz (codes, lo, hi, close,
+rate, hand for the origins and seams within the cone of pass N). Its adapter maps corners
+to disk_faces, sides to disk_slots, neighbors to disk_neighbors and corner_offset to
+disk_xy on the triangular lattice, and fills the loads of each pass from its codes. It is
+written once the release exists.
 """
 import argparse
 import base64

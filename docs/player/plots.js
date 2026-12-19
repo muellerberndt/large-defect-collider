@@ -82,9 +82,9 @@ export function instruments(host,R,h,{onScrub}){
   const section=(text,cls='')=>{const p=document.createElement('p');p.className='trace-section '+cls;p.innerHTML=text;host.append(p);};
 
   section(`Home ${h} · its own records`);
-  const load=t=>R.loads[Math.min(t,P)*R.n+h];
-  add({title:'Load',height:34,kind:'step',range:[-.2,2.2],series:[{get:load,from:0,to:W,color:CORNER_INK}],
-    readout:t=>['vacancy','single','double'][load(t)]});
+  const load=t=>R.loads[Math.min(t,P)*R.n+h], loadValue=t=>{const v=load(t);return v<3?v:NaN;};
+  add({title:'Load',height:34,kind:'step',range:[-.2,2.2],series:[{get:loadValue,from:0,to:W,color:CORNER_INK}],
+    readout:t=>['vacancy','single','double','not held'][load(t)]});
   if(!seamOk||!cornerOk||!handOk){
     section(`The instrument series of this large run are stored for homes ${R.observers.join(', ')}. Pick one of them to see its readings.`,'note');
   }
