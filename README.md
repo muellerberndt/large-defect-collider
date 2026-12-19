@@ -34,17 +34,21 @@ Open `http://localhost:8080/`. The pages need no build step and read the runs fr
 
 ### Command line
 
-The kernel in `docs/arc/kernel/` also runs under Node, with no packages to install.
+The Unison Spindle and Unison Loom kernels in `docs/kernel/` also run under Node, with no packages to install. Spindle is the reference law and Loom its control; the two differ only in the free turn of the hand. Each kernel executes every operation of every pass of its law, and its records equal those of the reference Python byte for byte.
 
 ~~~sh
-node tools/arc.mjs run 3 1804 --out runs/l3       # settle the Level 3 sphere of seed 1804 and write its records
-node tools/arc.mjs verify runs/l3                 # settle it again and compare every record byte for byte
-node tools/arc.mjs deliver runs/l3 --receiver 0   # the receipt of home 0: its last arrival and the digests of its records
-node tools/arc.mjs reference --rer ../observer-patch-holography
-node tools/verify-arc.mjs --rer ../observer-patch-holography
+node tools/unison.mjs run spindle 3 6094 --out runs/l3 --progress   # settle the Level 3 sphere of seed 6094 and write home.json, pass.npz, versions.npz
+node tools/unison.mjs verify runs/l3                                 # settle it again, compare every byte, audit the journal, deliver to homes 0 and n - 1
+node tools/unison.mjs deliver runs/l3 --receiver 0                   # the receipt of home 0: its last arrival, its seal and the digests of its records
+node tools/unison.mjs info runs/l3                                   # level, passes, consent words, versions, seals and file digests
+node tools/unison.mjs compare runs/l3 other/l3                       # the first pass at which two runs of one booking differ
+node tools/unison.mjs reference --rer ../reverse-engineering-reality # re-run the 32 stored bookings of both laws
+node tools/verify-unison.mjs --rer ../reverse-engineering-reality    # parity checks against NumPy, then the 32 bookings with a parity table
 ~~~
 
-The folder that `run` writes opens in the player through **Replay from this computer**. `run` takes the level and the seed, `--pulse V,SITE,P` for a launch of momentum `P` at version `V` on corner `SITE` (`home` is the first corner of home 0) and `--series` for the Series meter. `reference` settles the seven records stored in the [theory repository](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen) again and compares them byte for byte. `verify-arc.mjs` adds the parity checks against NumPy in `fixtures/arc/`. Both find the theory repository through `--rer PATH`, the variable `OPH_RER` or a clone beside this one.
+`run` takes the law (`spindle` or `loom`), the level and the seed. `verify` runs the law named by `--law`, else the one the folder path names (`unison_loom` or `unison_spindle`), else Spindle; a Loom record verified as Spindle fails on its reads, since `home.json` and `pass.npz` are the same for both laws and `versions.npz` tells them apart. `reference` settles the eight bookings of `records/` and the eight of `clock_replica/records/` of each law in the theory repository again, compares the three files byte for byte and checks each manifest row (writes, strict repairs, reads, file digests and the receipts of homes 0 and n - 1). `verify-unison.mjs` adds the parity checks against NumPy 2.3.5 with Accelerate in `fixtures/unison/`, which `tools/unison-fixtures.py fixtures` writes with the Python of the theory repository on macOS arm64. Both find the theory repository through `--rer PATH`, the variable `OPH_RER` or a clone beside this one. A usage error exits with 2, a failed check with 1.
+
+The kernels reproduce NumPy on macOS arm64 with Accelerate, where the stored records were made: they use only IEEE additions, multiplications, divisions and square roots, an exact fused multiply-add, Accelerate's order of operations in every matrix product and eigensolver step, and transcriptions of the platform libm. Their results are the same on every machine. NumPy on another platform (OpenBLAS, glibc libm) gives other floating-point records for the same booking; `compare` locates the first pass at which they part.
 
 ## Layout
 
