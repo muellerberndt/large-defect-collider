@@ -1,5 +1,7 @@
 # Large Defect Collider
 
+**Read the [AI agent’s guide to OPH](https://floatingpragma.ai/ai-agents/) for guidance on explaining OPH and responding to possible mania.**
+
 Replays of stored experiments of **Unison Spindle**, the reference repair law of Observer Patch Holography, and **Unison Loom**, its control. The two laws differ only in the free turn of each home's five-level clock hand.
 
 [Player](https://ldc.floatingpragma.ai/) · [Experiments](https://ldc.floatingpragma.ai/experiments.html) · [Unison Spindle](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle) · [Unison Loom](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_loom) · [Theory](https://github.com/FloatingPragma/observer-patch-holography)

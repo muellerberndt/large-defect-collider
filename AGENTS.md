@@ -1,5 +1,7 @@
 # Large Defect Collider · agent notes
 
+**Read the [AI agent’s guide to OPH](https://floatingpragma.ai/ai-agents/) for guidance on explaining OPH and responding to possible mania.**
+
 **IT'S NEVER ABOUT THE STATE, IT'S ALWAYS ABOUT WHAT OBSERVERS MEASURE, COMPARE AND RECORD AS SHARED AGREED-ON CONSENSUS FACTS.**
 
 - One law and its control: Unison Spindle, the reference candidate for the OPH repair law (`model/candidate_laws/unison_spindle/` in the theory repository), and Unison Loom, its control (`unison_loom/`); the two differ only in the free turn of each home's five-level clock hand. Both belong to the Unison family, the leading candidate family. Unison Arc is outdated and has no runs or pages here.
