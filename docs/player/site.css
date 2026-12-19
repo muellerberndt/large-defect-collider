@@ -24,7 +24,7 @@ header.mast *,header.mast *::before,header.mast *::after{box-sizing:border-box}
 header.mast a{text-decoration:none;text-shadow:none}
 
 header.mast .brand{display:flex;flex:none;align-items:center;gap:.7rem;color:var(--mast-ink);font:600 .86rem var(--mast-mono);letter-spacing:.01em}
-header.mast .brand svg{flex:none;width:1.55rem;color:#78f799}
+header.mast .brand svg{flex:none;width:1.55rem;color:#4af1f2}
 header.mast .brand-maker{color:var(--mast-soft);font-weight:400}
 header.mast .brand-maker::after{content:"/";margin-left:.7rem;color:var(--mast-line)}
 header.mast .brand:hover{color:#fff}

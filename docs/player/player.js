@@ -81,9 +81,8 @@ function paint(){
     label=t<1?'Opening · no loop reports yet':t>P?`Delivery write ${fmt(t)} · no loop reports after the stop · showing write ${fmt(P)}`:`Write ${fmt(t)} of ${fmt(P)} · ${CHANNELS[ch]}`;
     const c=R.centre[ch], s=R.spread[ch];
     legend=`<span><i style="background:${COOL_CSS}"></i>${(c-s).toFixed(2)} or less</span><span><i style="background:${MID_CSS}"></i>${c.toFixed(2)}</span><span><i style="background:${WARM_CSS}"></i>${(c+s).toFixed(2)} or more</span>`;
-    caption=`A fit of degree ≤ ${R.ell} to the loop reports of this write, which every receiver holds after delivery; an effective 2+1D description, not the state of the law.`+
-      (r2!=null?` It accounts for ${pct(r2)} of the spread of this write’s ${CHANNELS[ch]} over the ${fmt(R.geom.corners)} corners; independent noise alone would give about ${pct(R.r2noise)}.`:'')+
-      ` A 3+1D holographic decoding is not shown: it is not fully achieved under Spindle.`;
+    caption=`Effective 2+1D fit of degree ≤ ${R.ell} to the loop reports of this write.`+
+      (r2!=null?` It explains ${pct(r2)} of their spread; noise alone, about ${pct(R.r2noise)}.`:'');
   }else{
     const f=new Array(n), d=new Array(n);
     let reached=0;
@@ -98,17 +97,17 @@ function paint(){
       const sealed=t>=R.seal[S.home];
       label=`Home ${S.home} · own write ${fmt(t)} · holds records from ${fmt(reached)} of ${fmt(n)} homes${sealed?' · sealed':''}`;
       legend=loadLegend+`<span><i style="background:rgb(${COLORS.unknown});outline:1px solid #34575b"></i>not yet received</span>`;
-      caption=`At its own write <i>v</i>, home ${S.home} holds what every home within <i>v</i> contacts committed, up to as many writes earlier as there are contacts between them. The dark region has not reached it. It seals at write ${fmt(R.seal[S.home])}, when nothing new arrives.`;
+      caption=`What home ${S.home} holds at its own write. Dark homes have not reached it yet. It seals at write ${fmt(R.seal[S.home])}.`;
     }else{
       const sealed=t>P?R.seal.reduce((k,s)=>k+(s<=t),0):0;
       if(R.entry.kind==='slice'){
         label=`Level ${R.entry.level} slice · ${fmt(n)} homes · after write ${fmt(Math.min(t,P))} of ${fmt(P)}`;
         legend=loadLegend+`<span><i style="background:rgb(${COLORS.unknown});outline:1px solid #34575b"></i>no record of this write</span>`;
-        caption=`A disk of homes around observer 0 on the Level ${R.entry.level} sphere, with the load of every home after each write that the slice holds. The slice is not settled.`;
+        caption=`A disk of homes around observer 0 on the Level ${R.entry.level} sphere.`;
       }else{
         label=t<=P?`Level ${R.entry.level} · ${fmt(n)} homes · after write ${fmt(t)} of ${fmt(P)} · census of the replay`:`Delivery write ${fmt(t)} · loads settled · ${fmt(sealed)} of ${fmt(n)} homes sealed`;
         legend=loadLegend;
-        caption=`The load of every home after each write: a census of the replay, which no single observer holds. Strict repairs turn a vacancy and a double into two singles. The repair stops by itself after write ${fmt(P)}; then the versions are delivered and each home seals.`;
+        caption=`Census of every home's load, which no single home holds. The repair stops by itself after write ${fmt(P)}; delivery and seals follow.`;
       }
     }
   }
@@ -129,8 +128,8 @@ function runInfo(R){
   by('law-title').textContent=e.law?LAWS[e.law]:'A run from this computer';
   const twin=e.twin&&S.list.find(x=>x.id===e.twin);
   const files=e.source?.url?` · <a href="${esc(e.source.url)}">source files</a>`:'';
-  by('run-info').innerHTML=`<b>${esc(law)}</b>${e.law?` (${e.law==='spindle'?'reference':'control'})`:''} · Level ${e.level} · seed ${e.seed} · ${fmt(e.homes)} homes · ${fmt(e.writes)} active writes · ${fmt(e.strict)} strict repairs · ${e.settled?'settled':'not settled'} · every home sealed by write ${fmt(R.W)}${files}`+
-    (twin?`<br><span class="muted">The same booking under ${LAWS[twin.law]} has the same loads, readings and stop word, record for record; only the hand signs differ.</span> <a href="?run=${encodeURIComponent(twin.id)}" data-run="${esc(twin.id)}">Open it</a>`:'');
+  by('run-info').innerHTML=`${e.law?(e.law==='spindle'?'Reference law':'Control'):esc(law)} · Level ${e.level} · seed ${e.seed} · ${fmt(e.homes)} homes · ${fmt(e.writes)} active writes · ${fmt(e.strict)} strict repairs · ${e.settled?'settled':'not settled'}${files}`+
+    (twin?` · <a href="?run=${encodeURIComponent(twin.id)}" data-run="${esc(twin.id)}">same run under ${LAWS[twin.law]}</a>`:'');
   by('run-info').querySelector('[data-run]')?.addEventListener('click',ev=>{ev.preventDefault();choose(twin.id);});
   by('views').querySelector('[data-view=continuum]').disabled=!R.coef;
 }
