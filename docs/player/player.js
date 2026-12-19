@@ -28,7 +28,8 @@ const view=createSphereView(by('sphere'),{onPick:h=>{
 
 function message(text){const box=by('alert');box.hidden=!text;box.textContent=text||'';}
 function saveState(){
-  if(!S.R) return;
+  // Keep history off the playback loop. Browsers rate-limit URL changes.
+  if(!S.R||S.playing) return;
   const q=new URLSearchParams();
   if(!S.R.entry.local) q.set('run',S.R.entry.id);
   if(S.view!=='loads') q.set('view',S.view);
@@ -39,7 +40,13 @@ function saveState(){
     if(by('path-meter').value==='1') q.set('meter','1');
   }
   if(S.t) q.set('t',S.t);
-  history.replaceState(null,'',location.pathname+(q.size?'?'+q:''));
+  // A pathname beginning with // can be parsed as a different host.
+  const url=new URL(location.href);
+  url.pathname=url.pathname.replace(/^\/{2,}/,'/');
+  url.search=q.toString();
+  if(url.href===location.href) return;
+  try{history.replaceState(null,'',url);}
+  catch(e){if(e.name!=='SecurityError') throw e;}
 }
 
 const tracking=()=>S.view==='tracks' && !!S.track;
@@ -91,7 +98,8 @@ function paint(){
   const {n,P,W,loads}=R, end=lastFrame();
   const t=S.t=Math.max(firstFrame(),Math.min(S.t,end));
   const slider=by('slider');slider.min=firstFrame();slider.max=end;slider.value=t;
-  by('frame').textContent=`write ${fmt(t)} / ${fmt(end)}`;
+  by('frame').textContent=`${!tracking()&&t>P?'delivery':'write'} ${fmt(t)} / ${fmt(end)}`;
+  playLabel();
   if(tracking()){
     showTrack(S.panel,S.track,t,Number(by('path-meter').value),view);
     saveState();
@@ -186,7 +194,7 @@ async function open(source,{keep=false}={}){
     by('home').max=R.n-1;
     runInfo(R);
     const h=keep?S.home:Math.min(R.n-1,Math.max(0,Number(params.get('home'))||0));
-    const t=keep?S.t:Number(params.get('t'));
+    const t=keep?(same?S.t:0):Number(params.get('t'));
     S.t=Number.isFinite(t)&&t>=0?Math.min(t,R.W):0;
     if(!R.geom.flat) view.face(R.geom.centres[h].map((x,i)=>x+(i===1?0.35:0)));
     if(tracking()&&!same&&keep) S.t=S.panel.prefix;
@@ -208,7 +216,14 @@ function choose(id){
 
 // Transport
 let raf=0,lastTick=0,acc=0;
-function stop(){S.playing=false;by('play').textContent='Play';cancelAnimationFrame(raf);raf=0;}
+function playLabel(){
+  by('play').textContent=S.playing?'Pause':S.R&&S.t>=lastFrame()?'Replay':'Play';
+}
+function stop(){
+  const wasPlaying=S.playing;
+  S.playing=false;cancelAnimationFrame(raf);raf=0;playLabel();
+  if(wasPlaying) saveState();
+}
 function tick(now){
   if(!S.playing) return;
   acc+=Math.min(.25,(now-lastTick)/1000)*8*S.speed;lastTick=now;
@@ -223,8 +238,8 @@ function tick(now){
 by('play').addEventListener('click',()=>{
   if(!S.R) return;
   if(S.playing){stop();return;}
-  if(S.t>=lastFrame()) S.t=firstFrame();
-  S.playing=true;by('play').textContent='Pause';lastTick=performance.now();acc=0;raf=requestAnimationFrame(tick);
+  if(S.t>=lastFrame()){S.t=firstFrame();paint();}
+  S.playing=true;playLabel();lastTick=performance.now();acc=0;raf=requestAnimationFrame(tick);
 });
 by('prev').addEventListener('click',()=>{stop();S.t=Math.max(0,S.t-1);paint();});
 by('next').addEventListener('click',()=>{stop();S.t=Math.min(lastFrame(),S.t+1);paint();});

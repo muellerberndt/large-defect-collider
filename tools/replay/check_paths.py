@@ -32,6 +32,13 @@ def browser_check(browser, base, width):
     pairs = json.loads((ROOT / "data/charge-paths.json").read_text())["runs"]
     assert page.locator("#runs tbody tr").count() == len(entries)
     assert page.get_by_role("link", name="Tracks", exact=True).count() == 2 * len(pairs)
+    # Pasted links can end in two slashes. The first history update must
+    # keep the same origin and leave an ordinary, shareable player link.
+    page.goto(base + "/")
+    page.wait_for_function("()=>location.pathname==='/' && new URL(location.href).searchParams.has('run')")
+    assert page.url.startswith(base + "?run=") and page.locator("#alert").is_hidden()
+    page.click("#next")
+    assert "t=1" in page.url
     page.goto(base)
     page.locator("#run-info a").first.wait_for()
 
