@@ -1,41 +1,34 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050c0d"><title>Large Defect Collider · the Unison Arc law</title>
-<meta name="description" content="Watch complete spheres of native observers settle under the Unison Arc law, then see what one home has received and the field description its receivers fit from their packets.">
+<meta name="theme-color" content="#050c0d"><title>Large Defect Collider · replays of Unison Spindle and Unison Loom</title>
+<meta name="description" content="Replay stored experiments of the Unison Spindle repair law and its control, Unison Loom: the sphere of homes settling on the left, the instruments of one home on the right.">
 <link rel="canonical" href="https://ldc.floatingpragma.ai/">
 <link rel="icon" href="favicon.ico?v=9" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg?v=9" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="arc/site.css">
-<script type="module" src="arc/player.js"></script>
+<link rel="stylesheet" href="player/site.css">
+<script type="module" src="player/player.js"></script>
 </head><body>
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Large Defect Collider</span></a><nav aria-label="Main navigation"><a href="./" aria-current="page">Player</a><a href="experiments.html">Experiments</a><a href="help.html">Manual</a></nav></header>
-<div class="law-bar"><p><b>Unison Arc is the reference candidate for the repair law of Observer Patch Holography.</b> It belongs to the Unison family of repair laws, our leading candidate family: their observers reconstruct a quantum field in two space dimensions and one time from their own records, and a reconstruction of de Sitter space with gravity has been shown only conditionally. Other laws are under investigation; the final law, the one that unifies the theory and discharges all premises, has not been found. <a href="help.html#reference-candidate">What this means</a></p></div>
+<div class="law-bar"><p><b>Unison Spindle is the reference candidate for the repair law of Observer Patch Holography, and Unison Loom is its control;</b> the two differ only in the free turn of each home's five-level clock hand. Both belong to the Unison family, our leading candidate family. Other laws are under investigation; the final law, the one that unifies the theory and discharges all premises, has not been found. <a href="help.html#status">What this means</a></p></div>
 <main class="page" id="main">
-<div class="head"><div class="title"><p class="kicker">The reference candidate for the OPH repair law</p><h1>Unison Arc</h1>
-<p class="lede">Every triangle of the screen is a home, a native observer. Each pass, two neighbours compare their loads of zero, one or two units and even them out, and a fair coin made of two noisy readings settles an odd unit. The repair stops by itself when no vacancy and double remain together. Play the passes, then pick a home and play what it has received.</p></div>
-<div class="strip"><label>Run<select id="run" aria-label="Run"></select></label><label>Home<input id="home" type="number" min="0" value="0" aria-label="Observer home"></label><input id="local" type="file" multiple hidden accept=".json,.npz"></div></div>
+<div class="head player-head"><div class="title"><p class="kicker">Replay player · click a home to choose it</p><h1 id="law-title">Unison Spindle</h1>
+</div>
+<div class="strip"><label>Experiment<select id="run" aria-label="Experiment"></select></label><label>Home<input id="home" type="number" min="0" value="0" aria-label="Home"></label><input id="local" type="file" multiple hidden accept=".json,.npz"></div></div>
+<p id="run-info" class="run-info"></p>
 <p id="alert" class="alert" role="alert" hidden></p>
-<div class="strip" style="justify-content:space-between;margin:0 0 1rem"><div class="switch" id="modes" role="group" aria-label="View"><button type="button" data-mode="screen">Native screen</button><button type="button" data-mode="observer">Observer records</button></div><span class="status" id="release-check"></span></div>
 <div class="stage">
-<section class="panel" aria-label="Screen">
-<div class="panel-head"><h2>Screen</h2><div class="strip"><label>Colour<select id="color"><option value="loads">Loads</option><option value="rate">Rate readings</option></select></label><button type="button" id="recentre">Recentre</button></div></div>
-<div class="canvas" id="stage-canvas"><canvas id="sphere" aria-label="The sphere of homes. Drag to turn it, click a home to pick it."></canvas>
-<div class="overlay tl" id="stage-label">Reading the records…</div><div class="overlay bl" id="legend"></div>
+<section class="panel" aria-label="Sphere">
+<div class="panel-head"><div class="switch" id="views" role="group" aria-label="View"><button type="button" data-view="loads">Loads</button><button type="button" data-view="records">Home's records</button><button type="button" data-view="continuum">Continuum 2+1D</button></div>
+<div class="strip"><label id="channel-box" hidden>Channel<select id="channel" aria-label="Loop report channel"></select></label><button type="button" id="recentre">Recentre</button></div></div>
+<div class="canvas" id="stage-canvas"><canvas id="sphere" aria-label="The sphere of homes. Drag to turn it, click a home to choose it."></canvas>
+<div class="overlay tl" id="stage-label">Reading the list of experiments…</div><div class="overlay bl" id="legend"></div>
 <div class="zoom"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button></div></div>
-<p class="status" id="color-note" style="margin:0;padding:0 1rem"></p>
-<div class="transport"><button type="button" class="primary" id="play">Play</button><button type="button" id="prev" aria-label="Previous">‹</button><input type="range" id="slider" min="0" max="0" value="0" aria-label="Pass or version"><button type="button" id="next" aria-label="Next">›</button><output id="frame">pass 0 / 0</output><select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
+<p class="caption" id="caption"></p>
+<div class="transport"><button type="button" class="primary" id="play">Play</button><button type="button" id="prev" aria-label="Previous write">‹</button><input type="range" id="slider" min="0" max="0" value="0" aria-label="Write"><button type="button" id="next" aria-label="Next write">›</button><output id="frame">write 0 / 0</output><select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div>
 </section>
-<section class="panel" aria-label="Readings">
-<div class="tabs" id="tabs" role="group"><button type="button" data-tab="pass">Pass</button><button type="button" data-tab="observer">Observer</button><button type="button" data-tab="run">Run</button></div>
-<div class="detail" id="detail"></div>
-<div class="panel-foot"><span class="status" id="status"></span><a class="status" href="experiments.html">All runs →</a></div>
+<section class="panel" aria-label="Instruments">
+<div class="panel-head"><h2 id="inst-title">Instruments of home 0</h2><span class="status" id="inst-write"></span></div>
+<div class="traces" id="traces"></div>
 </section></div>
-<details class="about" id="about"><summary>What am I looking at?</summary>
-<p><b>The law.</b> The screen is a sphere of triangles, the icosahedron split again and again. Each triangle is a home: one native observer with a load, a private clock and a journal of versions. Each corner holds a small shared memory with a position and a rate. In every pass of the repair each seam reads the same difference of its corner memories twice, with independent noise. The two homes even out their loads; the higher of the two readings keeps an odd unit, and since the two readings differ only by noise, that choice is a fair coin. The unit that moves kicks the memory it was measured on. Each home then commits one version: a SHA-256 root over its previous root, its neighbours’ roots, its exchanges and its readings.</p>
-<p><b>The stop.</b> The repair runs while a vacancy and a double both exist somewhere. The homes agree on that by flooding a flag from neighbour to neighbour, and they stop together at the first agreed minimum. No field readings are taken after the stop. Whatever order the independent repairs run in, the same records come out: every pass is checked under an early and a late legal schedule.</p>
-<p><b>Native screen and observer records.</b> The native screen shows every home at once after each pass. That is a census of the replay, and no single observer holds it. In <b>Observer records</b> the time axis is the chosen home’s own version count. A version of another home reaches it exactly as many versions later as there are contacts between them, so at each of its versions it holds a ball of homes around it, and the edge of that ball is its light cone. Two homes far apart receive the packets in different orders and still reconstruct one active history.</p>
-<p><b>The field.</b> The rate readings on the corners carry a wave from the recorded impulse at the first corner of home 0. Below the player, the receivers’ zonal profiles of those readings follow one frequency each, fitted on the first writes and checked on the rest. Each observer can describe its records as a quantum field in two space dimensions and one time; the same records admit a conditional holographic reconstruction of a de Sitter ball, and which clock its observers read is open.</p>
-<p><b>What is supplied.</b> The round metric of the screen, the pin coefficient, the instrument precision, the opening and the impulse are supplied. One active write is assigned one Planck time by convention. The Unison Arc law is the reference law of Observer Patch Holography. Other laws are under investigation, and the final law, the one that unifies the theory and discharges all premises, has not been found. <a href="help.html">Manual</a></p></details>
-<section class="band" id="field-section"></section>
 </main>
-<footer class="site">The reference law of Observer Patch Holography is the Unison Arc law. Other laws are under investigation; the final law, the one that unifies the theory and discharges all premises, has not been found. · <a href="https://github.com/FloatingPragma/observer-patch-holography">The theory</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison/round_screen">The law</a> · <a href="https://floatingpragma.ai/experiments/lss202-data.html">Data</a> · <a href="https://github.com/muellerberndt/large-defect-collider">Source and command line</a></footer>
+<footer class="site">Unison Spindle is the reference candidate for the repair law of Observer Patch Holography, and Unison Loom is its control; the two differ only in the free turn of each home's five-level clock hand. Both belong to the Unison family, our leading candidate family. Other laws are under investigation; the final law, the one that unifies the theory and discharges all premises, has not been found. · <a href="https://github.com/FloatingPragma/observer-patch-holography">The theory</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle">Unison Spindle</a> · <a href="https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_loom">Unison Loom</a> · <a href="https://floatingpragma.ai/experiments/lss202-data.html">Data</a> · <a href="https://github.com/muellerberndt/large-defect-collider">Source and command line</a></footer>
 </body></html>

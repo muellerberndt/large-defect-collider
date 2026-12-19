@@ -1,7 +1,5 @@
-// Reading the records of a settled sphere: home.json (the comparison codes every home
-// committed), pass.npz (the meter readings on seams and corners) and the receivers'
-// result.json. Nothing here reads the simulator state: codes and readings are the
-// columns the homes wrote into their journals.
+// Readers for the files a run leaves: base64 and zlib streams of home.json, and
+// NumPy .npz archives (np.savez and np.savez_compressed, and the replay archives).
 
 export async function inflate(bytes,format='deflate'){
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format));
@@ -20,42 +18,6 @@ export async function sha256hex(bytes){
   return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 
-// Code of one comparison at one end: 27a + 9b + 3x + y, local end first.
-export const digits=c=>[Math.floor(c/27),Math.floor(c/9)%3,Math.floor(c/3)%3,c%3];
-
-export async function decodeHistory(home){
-  const n=home.faces.length, P=home.passes;
-  const codes=P?await inflate(base64(home.records)):new Uint8Array(0);
-  if(codes.length!==n*3*P) throw Error('The comparison stream has the wrong length.');
-  const digest=P?await sha256hex(codes):null;
-  if(P && digest!==home.records_sha256) throw Error('The comparison stream does not match its SHA-256.');
-  // loads[t*n+i]: the load of home i after pass t (t = 0 is the opening).
-  const loads=new Uint8Array((P+1)*n);
-  loads.set(home.initial_loads,0);
-  const strict=new Uint32Array(P+1), exchanges=new Uint32Array(P+1);
-  for(let i=0;i<n;i++){
-    const row=codes.subarray(i*3*P,(i+1)*3*P);
-    for(let t=1;t<=P;t++){
-      loads[t*n+i]=Math.floor(row[3*t-1]/3)%3;
-      for(let s=0;s<3;s++){
-        const [a,b,x]=digits(row[3*(t-1)+s]);
-        if(a===2&&b===0) strict[t]++;
-        if(x!==a) exchanges[t]++;
-      }
-    }
-  }
-  const census=[];
-  for(let t=0;t<=P;t++){
-    const c=[0,0,0];
-    for(let i=0;i<n;i++) c[loads[t*n+i]]++;
-    census.push(c);
-  }
-  // Every strict repair and every exchange is recorded at both ends.
-  for(let t=1;t<=P;t++){exchanges[t]/=2;}
-  return {codes,loads,census,strict,exchanges,digest,n,P};
-}
-
-// A minimal reader of NumPy .npz archives (np.savez and np.savez_compressed).
 export async function readNpz(buffer){
   const bytes=new Uint8Array(buffer);
   const view=new DataView(buffer);
