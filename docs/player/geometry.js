@@ -1,6 +1,7 @@
-// The screen of the Unison Arc law: the icosahedron split `level` times, faces numbered
-// exactly as model/candidate_laws/chime/sphere.py numbers them. Positions are for drawing
-// only: the law's own round chart is a supplied table of the kernel.
+// The screen of the Unison laws: the icosahedron split `level` times, homes and corners
+// numbered exactly as model/candidate_laws/chime/sphere.py numbers them. Positions are the
+// drawing chart: each new corner is the normalised midpoint of its two parents. The
+// exporter (tools/replay/export.py) fits the continuum on the same positions.
 const T=(1+Math.sqrt(5))/2;
 const BASE_V=[[-1,T,0],[1,T,0],[-1,-T,0],[1,-T,0],[0,-1,T],[0,1,T],[0,-1,-T],[0,1,-T],[T,0,-1],[T,0,1],[-T,0,-1],[-T,0,1]];
 const BASE_F=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
@@ -37,8 +38,9 @@ export function sphere(level){
     faces=out;
   }
   const neighbors=adjacency(faces);
+  const slots=seamSlots(faces);
   const centres=faces.map(([a,b,c])=>unit([verts[a][0]+verts[b][0]+verts[c][0],verts[a][1]+verts[b][1]+verts[c][1],verts[a][2]+verts[b][2]+verts[c][2]]));
-  const result={level,faces,verts,neighbors,centres,homes:faces.length,corners:verts.length,seams:faces.length*3/2};
+  const result={level,faces,verts,neighbors,slots,centres,homes:faces.length,corners:verts.length,seams:faces.length*3/2};
   cache.set(level,result);
   return result;
 }
@@ -49,6 +51,16 @@ export function adjacency(faces){
   return faces.map(f=>[0,1,2].map(s=>sides.get(f[(s+1)%3]*4194304+f[s])));
 }
 
+// Seam of each side of each home: seams are the corner pairs in lexicographic order, as
+// model/candidate_laws/chime/memory.py numbers them. Side s of home i joins corners
+// faces[i][s] and faces[i][s+1] and faces neighbors[i][s].
+export function seamSlots(faces){
+  const keys=new Set();
+  for(const f of faces) for(let s=0;s<3;s++){const a=f[s],b=f[(s+1)%3];keys.add(Math.min(a,b)*4194304+Math.max(a,b));}
+  const index=new Map([...keys].sort((x,y)=>x-y).map((k,i)=>[k,i]));
+  return faces.map(f=>[0,1,2].map(s=>{const a=f[s],b=f[(s+1)%3];return index.get(Math.min(a,b)*4194304+Math.max(a,b));}));
+}
+
 // Contacts from one home: the number of versions a record needs to reach it.
 export function distances(neighbors,from){
   const d=new Int32Array(neighbors.length).fill(-1);
@@ -56,7 +68,7 @@ export function distances(neighbors,from){
   const queue=[from];
   for(let q=0;q<queue.length;q++){
     const i=queue[q];
-    for(const j of neighbors[i]) if(d[j]<0){d[j]=d[i]+1;queue.push(j);}
+    for(const j of neighbors[i]) if(j>=0&&d[j]<0){d[j]=d[i]+1;queue.push(j);}
   }
   return d;
 }
