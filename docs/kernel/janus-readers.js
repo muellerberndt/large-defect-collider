@@ -29,6 +29,11 @@
 //                                   of two authors under every setting of their poles: the words, the
 //                                   exact mass of every word, and the scalar curvature of the family of
 //                                   distributions that the two later replies give, with its certificates
+//   returns    modular/collect.py, reader.py   three pages of one author whose first and last
+//                                   requests are fixed, under every second request and every setting
+//                                   of the two later poles: the words, how many of the pages each
+//                                   home holds at each version, and the entropy derivatives of the
+//                                   record beside what two repeated questions predict for them
 //   python     the arithmetic of Python that those records depend on (sum, round, log, atanh, Fraction)
 //   law        law.py, network.py   the opening and a settled run, here made by the Collider's kernel;
 //                                   the modular parameter of a version (network.hand); one service
@@ -4586,5 +4591,466 @@ export const survey = (() => {
     interval: { Poly, rational: interval_rational, certificate: interval_certificate },
     ceiling: { H, LO, HI, Z, product_poly, remove_endpoint, axial, small_gain, denominator, interpolate, transverse, example, certificate: ceiling_certificate },
     preparations, place, start, word: wordOf, pages: pagesOf, masks: masksOf, masses, direct, shown, held, score, study, receipt_text, text,
+  };
+})();
+
+// --- modular/collect.py, reader.py ---------------------------------------------------------------------
+// "Exhaust all second requests and both private poles on each terminal request."
+// "Forecast a full-record entropy differential using independent endpoint returns."
+//
+// On 20 homes with seed 321 and schedule 2, home 0 writes three pages whose first and last
+// requests an experimenter fixes. A menu names the two: 10 asks 1 first and 0 last. Home 0
+// opens on the first request e and is asked e with the pole e, so its first page is "+++".
+// For its second reply the experimenter runs through the twelve requests q and the twelve
+// poles u, and for its third reply, to the last request f, through the twelve poles v:
+// 12³ = 1,728 preparations per menu. Every other input stays as the seed draws it. The word
+// of a run is the nine signs "xyw xyw xyw" of the three pages.
+//
+// `collect` and `reader` are the two files of the law and keep their function names. Where
+// reader.py reads a record, the function here takes the document from its caller: `load` the
+// document of a menu, `analyze` the documents of the five. A number a + b·√5 is a pair, of
+// integers or of Fractions as in Python. A float is made only where Python makes one, by the
+// same operations in the same order.
+export const returns = (() => {
+  const MENUS = ['00', '11', '55', '10', '15'];
+  const PORTS = MODULAR_PORTS;
+  const ORDER_OF_INPUTS = 'second request, second pole, third pole, 0..11 last fastest';
+  const COLUMNS = 'x y w in each slot';
+  // How many pages of home 0 the seals of each home carry at its versions 4 to 9, as the five
+  // records name them (prefix_lengths). collect.run finds the table on every screen it settles;
+  // only the route that settles no screen takes it from here.
+  const PREFIX_LENGTHS = [
+    [3, 3, 3, 3, 3, 3], [1, 3, 3, 3, 3, 3], [3, 3, 3, 3, 3, 3], [0, 1, 3, 3, 3, 3], [0, 3, 3, 3, 3, 3],
+    [2, 3, 3, 3, 3, 3], [0, 1, 3, 3, 3, 3], [0, 2, 3, 3, 3, 3], [0, 3, 3, 3, 3, 3], [0, 2, 3, 3, 3, 3],
+    [0, 0, 1, 3, 3, 3], [0, 0, 1, 3, 3, 3], [0, 0, 3, 3, 3, 3], [0, 0, 3, 3, 3, 3], [0, 0, 2, 3, 3, 3],
+    [0, 0, 2, 3, 3, 3], [0, 0, 0, 3, 3, 3], [0, 0, 0, 2, 3, 3], [0, 0, 0, 3, 3, 3], [0, 0, 0, 0, 3, 3],
+  ];
+  const { times, plus } = entropy;
+  const F = fraction, ZERO = [0, 0];
+  const sameValue = (a, b) => dumps(sortedKeys(a)) === dumps(sortedKeys(b));
+
+  // ---- collect.py
+
+  const registered = (first, last) => {
+    if (!(Number.isInteger(first) && Number.isInteger(last) && MENUS.includes(`${first}${last}`))) throw new ValueError('Use enabled assertions and a registered last request');
+  };
+  // The contacts of the screen of 20 homes: the experimenter's side, as collect.py takes them.
+  let near20 = null;
+  const contacts = () => {
+    if (near20 === null) {
+      const { across } = kernelScreen(false, 0);
+      near20 = range(20).map((h) => [across[3 * h], across[3 * h + 1], across[3 * h + 2]]);
+    }
+    return near20;
+  };
+  // read(seals, contacts): "Only delivered, addressed prefixes of home 0. Require all copies to agree."
+  // `seals` is a book, origin -> seal. The seal of home 0 holds its three pages. The seal of a
+  // contact of home 0 holds, as one of its receipts, the start of the replies of home 0 up to
+  // its reply to that contact. Returns the longest start found, [] where the book holds none.
+  function read(seals, contacts) {
+    const found = [];
+    if (seals.has(0)) found.push(seals.get(0)[0]);
+    for (const [origin, [, heard]] of seals) {
+      assert(contacts[origin].length === heard.length, 'one receipt per contact');
+      contacts[origin].forEach((peer, k) => {
+        if (peer === 0) found.push(heard[k]);
+      });
+    }
+    let longest = [];
+    for (const row of found) if (row.length > longest.length) longest = row;
+    assert(found.every((row) => same(row, longest.slice(0, row.length))), 'every copy of the replies of home 0 holds the same pages');
+    return longest;
+  }
+  const head = (first, last) => ({ size: 20, seed: 321, order: 2, author: 0, first: [first, first, first], last, order_of_inputs: ORDER_OF_INPUTS, columns: COLUMNS, versions: range(4, 10) });
+  // The private input of every home in the preparation [q, u, v] of a menu: home 0 opens on
+  // the first request and is asked it with that pole; it is then asked q with the pole u and
+  // the last request with the pole v. Every other input is as seed 321 draws it.
+  function start(first, last, [q, u, v], seeded = law.opening(20, 321)) {
+    registered(first, last);
+    const out = seeded.slice();
+    out[0] = [first, [[first, first], [q, u], [last, v]]];
+    return out;
+  }
+  // The index of a preparation in the order of the record: the second request, its pole and
+  // the pole of the third reply, the last fastest.
+  const place = ([q, u, v]) => (q * 12 + u) * 12 + v;
+  const wordOf = (pages) => pages.map(([x, , y, w]) => [x, y, w].map((s) => (s === 1 ? '+' : '-')).join('')).join('');
+
+  // collect.run(last, first): the 1,728 settlements of one menu. On each, every home has the
+  // versions 1 to 9 and every last book holds the same 20 seals. The three pages of home 0 are
+  // read from the last book of home 19, and again from the book of every home at each of its
+  // versions 4 to 9: what a book holds is a start of those three pages, and its length is the
+  // same in every preparation. Returns the document of records/modular/menu<first><last>.json.
+  // `each(preparation, run, start, pages)` is called with every settled screen and its input.
+  // With `direct`, beyond the law's file, no screen is settled: the pages follow from the
+  // input of home 0 by the law's own response (law.replies), and prefix_lengths is the table
+  // the records name.
+  function run(last, first = 1, { direct = false, each = null } = {}) {
+    registered(first, last);
+    const seeded = law.opening(20, 321), near = contacts(), words = [];
+    let views = direct ? PREFIX_LENGTHS.map((row) => row.slice()) : null;
+    for (const q of PORTS) for (const u of PORTS) for (const v of PORTS) {
+      const begin = start(first, last, [q, u, v], seeded);
+      let pages;
+      if (direct) pages = law.replies(begin[0]);
+      else {
+        const settled = law.run(0, begin, 2);
+        const final = bookOf(settled, 19, -1);
+        assert(final.size === 20 && settled.books.every((_, h) => sameBook(bookOf(settled, h, -1), final)), 'every last book holds the same 20 seals');
+        pages = read(final, near);
+        assert(same(pages.map((p) => p[1]), [first, q, last]), 'the requests of home 0 are the first request, the second request and the last request');
+        assert(pages.every(([x, , y, w]) => w === x * y && Math.abs(x) === 1 && Math.abs(y) === 1), 'two signs and their product');
+        assert(settled.clocks.every((c) => same(c, range(1, 10))), 'every home has the versions 1 to 9');
+        const masks = settled.books.map((log, h) => log.map((_, r) => {
+          const prefix = read(bookOf(settled, h, r), near);
+          assert(same(pages.slice(0, prefix.length), prefix), 'what a book holds of home 0 is a start of its three pages');
+          return prefix.length;
+        }));
+        if (views === null) views = masks;
+        assert(same(views, masks), 'every home holds as many pages of home 0 at each of its versions in every preparation');
+        if (each) each([q, u, v], settled, begin, pages);
+      }
+      words.push(wordOf(pages));
+    }
+    return { ...head(first, last), prefix_lengths: views, words };
+  }
+  // Beyond the law's file: the document of a menu without settling a screen.
+  const direct = (menu) => run(Number(menu[1]), Number(menu[0]), { direct: true });
+  // The text of records/modular/menu<first><last>.json from the document of a menu.
+  const receipt_text = (doc) => dumps(doc) + '\n';
+
+  // ---- reader.py
+
+  const R5 = Math.sqrt(5);
+  const A = (1 + 1 / R5) / 2;
+  const B = 1 - A;
+  // math.log, the double nearest to the logarithm (python.log), kept per argument.
+  const LOGS = new Map();
+  const log = (x) => {
+    if (!LOGS.has(x)) LOGS.set(x, ln(x));
+    return LOGS.get(x);
+  };
+  const H = -A * log(A) - B * log(B);
+  // Beyond the law's file: every argument at which a logarithm has been taken so far, in order.
+  const logarithms = () => [...LOGS.keys()].sort((x, y) => x - y);
+  const number = (c) => (c instanceof Fraction ? c.float() : c);
+  // real(m): the float of a + b·√5.
+  const real = (m) => number(m[0]) + number(m[1]) * R5;
+  // math.isclose(x, y, rel_tol=rel, abs_tol=abs)
+  const within = (x, y, rel, abs) => x === y || (Number.isFinite(x) && Number.isFinite(y) && (Math.abs(y - x) <= Math.abs(rel * y) || Math.abs(y - x) <= Math.abs(rel * x) || Math.abs(y - x) <= abs));
+  function close(x, y) {
+    assert(within(x, y, 2e-13, 2e-13), `${x} is close to ${y}`);
+  }
+  const oblique = (p, q) => q !== p && q !== OPP[p];
+  // times and plus of entropy/check.py where a coefficient is a Fraction.
+  const timesQ = ([a, b], [c, d]) => [F(a).mul(c).add(F(b).mul(d).mul(5)), F(a).mul(d).add(F(b).mul(c))];
+  const plusQ = (...xs) => [0, 1].map((i) => xs.reduce((s, x) => s.add(x[i]), F(0)));
+  const isZero = ([a, b]) => F(a).eq(0) && F(b).eq(0);
+
+  // load(menu, doc): the checks of reader.load on the document of a menu, and what it returns:
+  // `tables`, per second request q the mass of every outcome of the two later pages, as the
+  // coefficients of 1 and √5 over 1600, under the law's weights for the two poles (an outcome
+  // is kept with its mass, in the order in which the preparations give it); the prefix
+  // lengths; the digest of the record's text; and per q the share of the 144 pairs of poles
+  // that give a negative last decision, which is its probability with poles of equal weight.
+  function load(menu, doc) {
+    const [e, f] = [...menu].map(Number);
+    const { words, prefix_lengths: views, ...rest } = doc;
+    assert(sameValue(rest, head(e, f)), 'the head of the document');
+    assert(Array.isArray(views) && views.length === 20 && views.every((row) => row.length === 6 && same(row, sorted(row)) && at(row, -1) === 3), 'twenty homes, six versions each: a home keeps what it holds and ends with all three pages');
+    assert(same(views[5].slice(0, 2), [2, 3]) && same(views[19], [0, 0, 0, 0, 3, 3]), 'home 5 holds two pages at its version 4 and three at 5, home 19 none before its version 8');
+    assert(Array.isArray(words) && words.length === 12 ** 3, 'one word per preparation');
+    const tables = PORTS.map(() => new Map()), flat = PORTS.map(() => 0);
+    let i = 0;
+    for (const q of PORTS) for (const u of PORTS) for (const v of PORTS) {
+      const w = words[i++];
+      assert(typeof w === 'string' && w.length === 9 && w.startsWith('+++') && /^[+-]*$/.test(w), 'nine signs, and the first page is +++');
+      const [x, y, b, r, s, c] = [...w.slice(3)].map((t) => (t === '+' ? 1 : -1));
+      assert(x * y === b && r * s === c, 'the third sign of a page is the product of its two signs');
+      const outcome = [[x, q, y, b], [r, f, s, c]], key = String(outcome);
+      const m = times(law.weight(q, u), law.weight(f, v));
+      tables[q].set(key, [outcome, plus(tables[q].get(key)?.[1] ?? ZERO, m)]);
+      if (c < 0) flat[q]++;
+    }
+    return [tables, views, sha256Text(receipt_text(doc)), flat.map((count) => count / 144)];
+  }
+
+  // profile(e, tables, length): the record of the first `length` pages, with the first page
+  // fixed. "Each conditional table has denominator 1600. The complete word includes q." A
+  // word is named by its turns from the direction e (S, A or B per later page), its sector.
+  // `scores`: three rows of twelve numbers, one per second request q: the sum over its words
+  // of probability times −ln of the probability of the word, times −ln of the probability of
+  // its sector, and times ln of the number of words of its sector. "Score of the recorded
+  // word, score of its sector, and log cardinality are read separately."
+  function profile(e, tables, length) {
+    const entries = [], sector_mass = new Map(), dims = new Map();
+    tables.forEach((table, q) => {
+      const distinct = new Map();
+      for (const [outcome, m] of table.values()) {
+        const rows = outcome.slice(0, length - 1), key = String(rows);
+        distinct.set(key, [rows, plus(distinct.get(key)?.[1] ?? ZERO, m)]);
+      }
+      assert(same(plus(...[...distinct.values()].map(([, m]) => m)), [1600, 0]), 'the masses of the words of one second request add up to one');
+      for (const [rows, m] of distinct.values()) {
+        const name = turns([[1, e, 1, 1], ...rows]);
+        const check = times(MASS[name[0]], length === 3 ? MASS[name[1]] : [40, 0]);
+        if (!sector_mass.has(name)) sector_mass.set(name, m);
+        assert(same(m, check) && same(sector_mass.get(name), m), 'the mass of a word follows from its turns');
+        dims.set(name, (dims.get(name) ?? 0) + 1);
+        entries.push([q, name, m]);
+      }
+    });
+    const slopes = range(3).map(() => PORTS.map(() => 0));
+    for (const [q, name, m] of entries) {
+      const cond = real(m) / 1600;
+      const word = cond / 12;
+      const sector = real(sector_mass.get(name)) * dims.get(name) / (12 * 1600);
+      [-log(word), -log(sector), log(dims.get(name))].forEach((cost, i) => {
+        slopes[i][q] += cond * cost;
+      });
+    }
+    for (const q of PORTS) close(slopes[0][q], slopes[1][q] + slopes[2][q]);
+    return { dims, count: entries.length, scores: slopes };
+  }
+
+  // mismatch(table): the probability that the last decision is negative, the first being
+  // positive, as a pair of Fractions.
+  function mismatch(table) {
+    const [a, b] = plus(ZERO, ...[...table.values()].filter(([[, last]]) => at(last, -1) < 0).map(([, m]) => m));
+    return [F(a, 1600), F(b, 1600)];
+  }
+
+  // contrast(row, e): the mean of twelve numbers over the ten second requests oblique to e,
+  // less their mean over the two on the axis of e.
+  function contrast(row, e) {
+    const yes = row.filter((_, q) => oblique(e, q)), no = row.filter((_, q) => !oblique(e, q));
+    return floatSum(yes) / yes.length - floatSum(no) / no.length;
+  }
+
+  // The transfer of blind_test, beyond the law's result: the three second requests whose
+  // probabilities change, and the rate of each of the twelve.
+  function transfer(e, f) {
+    assert(NEAR[e].includes(f) && f !== e, 'the last request is a near port of the first');
+    const extra = PORTS.filter((q) => oblique(e, q) && oblique(f, q));
+    const pos = extra.filter((q) => NEAR[e].includes(q) === NEAR[f].includes(q));
+    const neg = extra.filter((q) => !pos.includes(q));
+    assert(pos.length === 4 && neg.length === 4, 'four second requests of either kind');
+    const shift = PORTS.map(() => ZERO);
+    shift[e] = [-1, 0];
+    shift[pos[0]] = [F(1, 2), F(1, 2)];
+    shift[neg[0]] = [F(1, 2), F(-1, 2)];
+    return { ports: [e, pos[0], neg[0]], shift };
+  }
+  // blind_test(e, f, ms, full): "Unit transfer from the first axis to a signed mixture of the
+  // other four." The rates add up to zero and leave the probability of a negative last
+  // decision unchanged, exactly; the three scores of the three-page record change all the same.
+  function blind_test(e, f, ms, full) {
+    const { ports, shift } = transfer(e, f);
+    assert(isZero(plusQ(...shift)) && isZero(plusQ(...shift.map((x, q) => timesQ(x, ms[q])))), 'the rates add up to zero and leave the mismatch of the first and last decision unchanged');
+    assert(shift.every((x) => Math.abs(real(x)) / 24 < 1 / 12), 'every probability stays positive up to the parameter 1/24');
+    const response = full.scores.map((row) => floatSum(shift.map((x, q) => real(x) * row[q])));
+    close(response[0], H);
+    close(response[2], log(4));
+    return { ports, final_mismatch: 0, derivatives: response.map(float) };
+  }
+
+  // relocation(e, f, tables, short, full): "Move probability from the first request to the
+  // last. All four endpoint signs, not only the mean mismatch, keep their distribution."
+  function relocation(e, f, tables, short, full) {
+    const project = (q) => {
+      const dist = new Map();
+      for (const [[, last], m] of tables[q].values()) dist.set(String(last), plus(dist.get(String(last)) ?? ZERO, m));
+      return dist;
+    };
+    const one = project(e), other = project(f);
+    assert(one.size === other.size && [...one].every(([key, m]) => other.has(key) && same(m, other.get(key))), 'the last page has the same distribution after either second request');
+    const [before, after] = [short, full].map((r) => r.scores.map((row) => row[f] - row[e]));
+    [H, H - log(5), log(5)].forEach((b, i) => close(before[i], b));
+    for (const x of after) close(x, 0);
+    // "Both zero and nonzero changes of one-turn entropy can give the same full-book
+    // derivative, although the middle-page distribution changes."
+    return {
+      short: before.map(float),
+      full: after.map(float),
+      full_record_double_radius_error_min: float(H / 3),
+      reverse_angular_double_radius_error_min: float((log(5) - H) / 3),
+    };
+  }
+
+  // analyze(docs): the result of reader.py. `docs`: menu -> its document. The digest of a
+  // menu is taken over the text of its record.
+  function analyze(docs) {
+    const results = new Map(), rates = new Map();
+    let masks = null;
+    for (const name of MENUS) {
+      const [e, f] = [...name].map(Number);
+      const [tables, views, digest, flat] = load(name, docs.get(name));
+      if (masks === null) masks = views;
+      assert(same(masks, views), 'the five records name the same prefix lengths');
+      // "Receiver projection uses only the final sign and the fixed first sign."
+      const ms = tables.map(mismatch);
+      if (e === f) {
+        assert(ms.every(([a, b], q) => a.eq(oblique(e, q) ? F(2, 5) : 0) && b.eq(0)), 'a return reverses with probability 2/5 after an oblique second request and never after one on its axis');
+        close(contrast(flat, e), 4 / 9);
+        rates.set(e, ms.map(real));
+      }
+      const short = profile(e, tables, 2);
+      const full = profile(e, tables, 3);
+      assert(short.dims.size === 3 && short.dims.get('S') === 4 && short.dims.get('A') === 20 && short.dims.get('B') === 20, 'the two-page sectors have 4, 20 and 20 words');
+      // "Held-out calculation. Each vector comparison includes eleven independent transfers
+      // relative to the first port. No coefficient is fitted to them."
+      const small = rates.get(e).map((x) => 2.5 * x);
+      const both = rates.get(e).map((x, q) => 2.5 * (x + rates.get(f)[q]));
+      for (const [data, gain, edge_unit] of [[short, small, log(5)], [full, both, e === f ? log(5) / 2 : log(4)]]) {
+        for (const q of range(1, 12)) {
+          const dn = gain[q] - gain[0];
+          [H, H - edge_unit, edge_unit].forEach((factor, i) => close(data.scores[i][q] - data.scores[i][0], dn * factor));
+        }
+      }
+      const result = {
+        receipt_sha256: digest,
+        runs: 1728,
+        short: short.dims,
+        full: full.dims,
+        signed_mismatch: ms.map((m) => float(real(m))),
+        mismatch_contrast: float(contrast(ms.map(real), e)),
+        uniform_poles_contrast: float(contrast(flat, e)),
+        short_response: short.scores.map((s) => float(contrast(s, e))),
+        full_response: full.scores.map((s) => float(contrast(s, e))),
+        directions: 11,
+      };
+      if (e !== f) {
+        close(result.mismatch_contrast.value, 2 / (5 * R5));
+        result.blind_transfer = blind_test(e, f, ms, full);
+        result.relocation = relocation(e, f, tables, short, full);
+      }
+      results.set(name, result);
+    }
+    return {
+      menus: results,
+      H: float(H),
+      complete_runs: sum([...results.values()].map((d) => d.runs)),
+      derivative_columns: 'full record, angular sector, log multiplicity',
+      home5: masks[5],
+      home19: masks[19],
+      plateau_two_radius_lower: float(2 * H / 3),
+    };
+  }
+  // The text of records/modular/results.json is text(analyze(docs)).
+  const text = (value) => dumps(sortedKeys(value), { indent: 2 }) + '\n';
+
+  // ---- beyond the law's files: what the Collider's view of this study shows
+
+  // The returns counted in the law's five books with every input as the seed draws it
+  // (records/modular/views.json, ordinary_returns, which the export `modular` reproduces):
+  // returns after a second request on the axis of the first, which all came back as they left,
+  // and returns after another second request, reversed (miss) or not (match). The view names
+  // them beside the exact probabilities of the prepared runs; the check holds them against
+  // that record.
+  const ORDINARY = Object.freeze({ aligned_match: 15, oblique_miss: 22, oblique_match: 21 });
+  // shown(menu): the one preparation of a menu that the player settles on its screen. Home 0
+  // opens on the first request and is asked it with that pole, as in every preparation. Its
+  // second request, the pole of that reply and the pole of its third reply stay as seed 321
+  // draws them: 9, 9 and 6. `tape` is that input as a prepared tape of the kernel on seed 321,
+  // `preparation` its [q, u, v] and `place` its index among the 1,728 of the menu.
+  function shown(menu) {
+    const [first, last] = [...menu].map(Number);
+    registered(first, last);
+    const [, [, [q, u], [, v]]] = law.opening(20, 321)[0];
+    return { menu, first, last, preparation: [q, u, v], place: place([q, u, v]),
+      tape: { 0: { opening: first, requests: [first, null, last], poles: [first, null, null] } } };
+  }
+  // held(run, h, version): the pages of home 0 in the records of home h at its version, in
+  // their order, [] where they hold none. Up to version 3 a home holds the replies it has
+  // written itself; from version 4 on, what `read` finds in the seals of its collection.
+  function held(run, h, version) {
+    if (version < 4) return h === 0 ? run.seals[0][0].slice(0, version) : [];
+    return read(bookOf(run, h, Math.min(version, at(run.clocks[h], -1)) - 4), contacts());
+  }
+  // (p + q·√5) for Fractions or integers p and q as [a, b, d]: (a + b·√5)/d in lowest terms.
+  const over = ([p, q]) => {
+    p = F(p);
+    q = F(q);
+    const d = (p.d * q.d) / gcdOf(p.d, q.d);
+    return [Number(p.n * (d / p.d)), Number(q.n * (d / q.d)), Number(d)];
+  };
+  // contrast(row, e) for twelve pairs of Fractions, exactly.
+  const contrastQ = (rows, e) => {
+    const mean = (list) => plusQ(...list).map((c) => c.div(list.length));
+    const yes = mean(rows.filter((_, q) => oblique(e, q))), no = mean(rows.filter((_, q) => !oblique(e, q)));
+    return [yes[0].sub(no[0]), yes[1].sub(no[1])];
+  };
+  // study(docs): everything in that view that does not depend on the run on the screen.
+  // `docs` (menu -> its document) defaults to the direct computation, which settles no screen.
+  // A number (a + b·√5)/d is written [a, b, d].
+  //   runs, h, a, b   the number of preparations; h = −a ln a − b ln b with a = (1 + 1/√5)/2
+  //   lengths    how many pages of home 0 each home holds at its versions 4 to 9, as the records name it
+  //   menus      per menu, in the order of the law:
+  //     differ        per second request q, the probability that the last decision differs from the
+  //                   first (reader.mismatch), under the law's weights for the two poles
+  //     equal_weight  per q, how many of its 144 pairs of poles give a negative last decision
+  //     contrast, equal_weight_contrast   the mean of those probabilities over the ten q oblique to
+  //                   the first request less the mean over the two on its axis, exactly
+  //     moved         the same difference for the rate M_e of the menu (e, e), which enters the
+  //                   two-page record, and for M_e + M_f, which enters the three-page record
+  //     short, full   the two-page and the three-page record: the number of words per sector;
+  //                   `measured`, the three derivatives of the result (short_response,
+  //                   full_response); `predicted`, what the two returns give for them:
+  //                   contrast(gain, e) times h, h − edge and edge, with the gain and the edge of
+  //                   reader.analyze (5/2 times the rates; ln 5, ln 5/2 for a repeat, ln 4 mixed)
+  //     blind         mixed menus: the three second requests of blind_test with their rates and
+  //                   their probabilities `differ`; `returns`, the sum M_e + M_f of the two return
+  //                   probabilities at each of them, and `moved`, the change of that sum at
+  //                   those rates; the three derivatives of the result
+  //     relocation    mixed menus: the derivatives of the two records when probability moves
+  //                   from the second request e to the second request f; `moved`, the change of
+  //                   M_e, which enters the two-page record, and of M_e + M_f under that move
+  //   bounds     the two numbers of `relocation` that the law's note derives under stated hypotheses
+  //   ordinary   the returns counted in the law's five books with every input as the seed draws it
+  function study(docs = new Map(MENUS.map((m) => [m, direct(m)]))) {
+    const result = analyze(docs);
+    const differ = new Map(MENUS.map((m) => [m, load(m, docs.get(m))[0].map(mismatch)]));
+    const repeat = (e) => differ.get(`${e}${e}`);
+    const menus = MENUS.map((name) => {
+      const [e, f] = [...name].map(Number), d = result.menus.get(name), ms = differ.get(name), words = docs.get(name).words;
+      const counts = PORTS.map((q) => words.slice(144 * q, 144 * (q + 1)).filter((w) => w[8] === '-').length);
+      const me = repeat(e).map(real), mf = repeat(f).map(real);
+      const small = me.map((x) => 2.5 * x), both = me.map((x, q) => 2.5 * (x + mf[q]));
+      const predicted = (gain, edge) => {
+        const dn = contrast(gain, e);
+        return [H, H - edge, edge].map((factor) => dn * factor);
+      };
+      const values = (list) => list.map((x) => x.value);
+      const out = {
+        menu: name, first: e, last: f, runs: d.runs, transfers: d.directions,
+        differ: ms.map(over),
+        equal_weight: counts,
+        contrast: over(contrastQ(ms, e)),
+        equal_weight_contrast: over(contrastQ(counts.map((c) => [F(c, 144), 0]), e)),
+        moved: { short: over(contrastQ(repeat(e), e)), full: over(contrastQ(repeat(e).map((x, q) => plusQ(x, repeat(f)[q])), e)) },
+        short: { words: Object.fromEntries(d.short), measured: values(d.short_response), predicted: predicted(small, log(5)) },
+        full: { words: Object.fromEntries(d.full), measured: values(d.full_response), predicted: predicted(both, e === f ? log(5) / 2 : log(4)) },
+      };
+      if (e !== f) {
+        const { ports, shift } = transfer(e, f);
+        assert(same(ports, d.blind_transfer.ports), 'the second requests of the blind test');
+        const two = PORTS.map((q) => plusQ(repeat(e)[q], repeat(f)[q])), less = (x, y) => [F(x[0]).sub(y[0]), F(x[1]).sub(y[1])];
+        out.blind = { ports, rates: ports.map((q) => over(shift[q])), differ: ports.map((q) => over(ms[q])), returns: ports.map((q) => over(two[q])),
+          moved: over(plusQ(...shift.map((x, q) => timesQ(x, two[q])))), final_mismatch: d.blind_transfer.final_mismatch, derivatives: values(d.blind_transfer.derivatives) };
+        out.relocation = { short: values(d.relocation.short), full: values(d.relocation.full), moved: { short: over(less(repeat(e)[f], repeat(e)[e])), full: over(less(two[f], two[e])) } };
+      }
+      return out;
+    });
+    const mixed = result.menus.get('10').relocation;
+    return { runs: result.complete_runs, h: H, a: A, b: B, lengths: docs.get(MENUS[0]).prefix_lengths, menus,
+      bounds: { full_record: mixed.full_record_double_radius_error_min.value, angular: mixed.reverse_angular_double_radius_error_min.value },
+      ordinary: { ...ORDINARY } };
+  }
+
+  return {
+    MENUS, PORTS, PREFIX_LENGTHS, ORDINARY, A, B, H,
+    collect: { read, run },
+    reader: { MENUS, A, B, H, ZERO, real, close, oblique, load, profile, mismatch, contrast, blind_test, relocation, analyze },
+    contacts, head, start, place, word: wordOf, direct, transfer, logarithms, shown, held, study, receipt_text, text,
   };
 })();

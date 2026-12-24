@@ -1,0 +1,4174 @@
+{
+ "note": "20 homes, seed 321, schedule 2. A menu names the first and the last request of home 0: it opens on the first request and is asked it with that pole, then a second request q with the pole u, then the last request with the pole v. A preparation is [q, u, v]; place is its index in the order of the record, 144 q + 12 u + v. A word is the nine signs xyw of the three pages of home 0. settlements: the screens law.run settled; homes_compared and direct_differs: on each of them, the three pages of every home in the last book of home 19 against the pages worked out from that home's own input; books_compared and books_differ: on each of them, what the book of each home holds of the replies of home 0 at each of its versions 4 to 9 (collect.read, which requires every copy to agree) against the start of the pages worked out from the input of home 0; copies_compared and copies_differ: in each of those books, every copy of the replies of home 0, one by one (the pages under its own seal and the receipt in the seal of each of its contacts), against that start; digests_sha256: SHA-256 over the digests (network.digest) of those screens, one after another. prefix_lengths: per home, how many pages of home 0 its book holds at its versions 4 to 9. logarithms: every argument at which reader.py takes a logarithm, as compact JSON: [argument, the value this Python returned, the double nearest to the logarithm]; off: the arguments at which the two differ. study: the numbers of the Collider's view; a number (a + b sqrt(5))/d is [a, b, d]; differ: per second request, the probability that the last decision differs from the first (reader.mismatch); equal_weight: per second request, how many of its 144 pairs of poles give a negative last decision; contrast, equal_weight_contrast and moved: the mean over the ten second requests oblique to the first request less the mean over the two on its axis, with fractions; blind.returns: the sum of the two return probabilities at the three second requests of the blind test, and blind.moved its change at the rates of that test; relocation.moved: the change of the first return probability, and of the sum of the two, when probability moves from the second request equal to the first request to the one equal to the last; predicted: reader.contrast of the gain of reader.analyze times h, h - edge and edge. shown: per menu the screen of one preparation; held: per home, how many pages of home 0 its records hold at its versions 1 to 9 (up to version 3 the replies home 0 has written itself, from version 4 on what collect.read finds in a book).",
+ "menus": {
+  "00": {
+   "record": {
+    "file": "records/modular/menu00.json",
+    "sha256": "3f25f38212a9ef28233ff89c695e3de7791a669884abe2764575f5111d006f62",
+    "code_sha256": "3f25f38212a9ef28233ff89c695e3de7791a669884abe2764575f5111d006f62",
+    "equal": true,
+    "style": "compact"
+   },
+   "settlements": 1728,
+   "homes_compared": 34560,
+   "direct_differs": 0,
+   "direct_equal": true,
+   "books_compared": 207360,
+   "books_differ": 0,
+   "copies_compared": 483840,
+   "copies_differ": 0,
+   "digests_sha256": "c7ece7974de0bb655a4c5ee726a52ec3d1a77c5b4658dee31f726c3d784bf158",
+   "head": {
+    "size": 20,
+    "seed": 321,
+    "order": 2,
+    "author": 0,
+    "first": [
+     0,
+     0,
+     0
+    ],
+    "last": 0,
+    "order_of_inputs": "second request, second pole, third pole, 0..11 last fastest",
+    "columns": "x y w in each slot",
+    "versions": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prefix_lengths": [
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "different_words": 16,
+   "words_sha256": "46ede47df1506e1b4e3f407b027a54108ef19891a38f1f464916686f0b951b39"
+  },
+  "11": {
+   "record": {
+    "file": "records/modular/menu11.json",
+    "sha256": "b55f139ba3785836122282c2b60fa75b92c9ff77ce826036f355fc62bcca04ee",
+    "code_sha256": "b55f139ba3785836122282c2b60fa75b92c9ff77ce826036f355fc62bcca04ee",
+    "equal": true,
+    "style": "compact"
+   },
+   "settlements": 1728,
+   "homes_compared": 34560,
+   "direct_differs": 0,
+   "direct_equal": true,
+   "books_compared": 207360,
+   "books_differ": 0,
+   "copies_compared": 483840,
+   "copies_differ": 0,
+   "digests_sha256": "a1681afe0b7f5df9c69a2688b7bd02c3179d4c6b302c981b824ea7a696913f5e",
+   "head": {
+    "size": 20,
+    "seed": 321,
+    "order": 2,
+    "author": 0,
+    "first": [
+     1,
+     1,
+     1
+    ],
+    "last": 1,
+    "order_of_inputs": "second request, second pole, third pole, 0..11 last fastest",
+    "columns": "x y w in each slot",
+    "versions": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prefix_lengths": [
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "different_words": 16,
+   "words_sha256": "d4f6714f56fbd4903a67fcccec3574e41306d83d42a420f76e6eda0d4384a077"
+  },
+  "55": {
+   "record": {
+    "file": "records/modular/menu55.json",
+    "sha256": "b73a8509f8e24513e79e76561d709230b655403442120767d2c2aa61f031be49",
+    "code_sha256": "b73a8509f8e24513e79e76561d709230b655403442120767d2c2aa61f031be49",
+    "equal": true,
+    "style": "compact"
+   },
+   "settlements": 1728,
+   "homes_compared": 34560,
+   "direct_differs": 0,
+   "direct_equal": true,
+   "books_compared": 207360,
+   "books_differ": 0,
+   "copies_compared": 483840,
+   "copies_differ": 0,
+   "digests_sha256": "38e2cf6cf618ae9a2855078603b47c0b980bc9b14778850279a89a910cd2d809",
+   "head": {
+    "size": 20,
+    "seed": 321,
+    "order": 2,
+    "author": 0,
+    "first": [
+     5,
+     5,
+     5
+    ],
+    "last": 5,
+    "order_of_inputs": "second request, second pole, third pole, 0..11 last fastest",
+    "columns": "x y w in each slot",
+    "versions": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prefix_lengths": [
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "different_words": 16,
+   "words_sha256": "7dd37aec91a479e43b5869b02c2e98dbc12163ecd90a23f3546554cef78fe4ee"
+  },
+  "10": {
+   "record": {
+    "file": "records/modular/menu10.json",
+    "sha256": "3925b8f6f771c117d7d748de186ed320a8904929fbef9cd2aa960da6937f4868",
+    "code_sha256": "3925b8f6f771c117d7d748de186ed320a8904929fbef9cd2aa960da6937f4868",
+    "equal": true,
+    "style": "compact"
+   },
+   "settlements": 1728,
+   "homes_compared": 34560,
+   "direct_differs": 0,
+   "direct_equal": true,
+   "books_compared": 207360,
+   "books_differ": 0,
+   "copies_compared": 483840,
+   "copies_differ": 0,
+   "digests_sha256": "e3c9b507c3da6da4256104ba9cf13e9f13f9390e72a8ca50e57d5f4cebf58066",
+   "head": {
+    "size": 20,
+    "seed": 321,
+    "order": 2,
+    "author": 0,
+    "first": [
+     1,
+     1,
+     1
+    ],
+    "last": 0,
+    "order_of_inputs": "second request, second pole, third pole, 0..11 last fastest",
+    "columns": "x y w in each slot",
+    "versions": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prefix_lengths": [
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "different_words": 16,
+   "words_sha256": "dc22cc0739acc55071ce1790139dfa93d5000ba04c8c258dbb125566d09a415e"
+  },
+  "15": {
+   "record": {
+    "file": "records/modular/menu15.json",
+    "sha256": "f319cd481e1c8fbe1f7177b85be311db4b85b47d042b907acaec3ebc0b65c513",
+    "code_sha256": "f319cd481e1c8fbe1f7177b85be311db4b85b47d042b907acaec3ebc0b65c513",
+    "equal": true,
+    "style": "compact"
+   },
+   "settlements": 1728,
+   "homes_compared": 34560,
+   "direct_differs": 0,
+   "direct_equal": true,
+   "books_compared": 207360,
+   "books_differ": 0,
+   "copies_compared": 483840,
+   "copies_differ": 0,
+   "digests_sha256": "83b30a5b9f0a1ca705c673adc79b04c62493eca8d310d229abbb3b07f2ffb78d",
+   "head": {
+    "size": 20,
+    "seed": 321,
+    "order": 2,
+    "author": 0,
+    "first": [
+     1,
+     1,
+     1
+    ],
+    "last": 5,
+    "order_of_inputs": "second request, second pole, third pole, 0..11 last fastest",
+    "columns": "x y w in each slot",
+    "versions": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "prefix_lengths": [
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "different_words": 16,
+   "words_sha256": "9a8f110e9a5eef66ce83ce4a1aa84334daaa2e9cd347d2c4fb0c8935f9bea629"
+  }
+ },
+ "results": {
+  "record": {
+   "file": "records/modular/results.json",
+   "sha256": "dc5eb57560b6e689478c1e3d19292a07d31cce4780b271ace82df725acdc8334",
+   "code_sha256": "dc5eb57560b6e689478c1e3d19292a07d31cce4780b271ace82df725acdc8334",
+   "equal": true,
+   "style": "indent 2, keys in order"
+  },
+  "value": {
+   "menus": {
+    "00": {
+     "receipt_sha256": "3f25f38212a9ef28233ff89c695e3de7791a669884abe2764575f5111d006f62",
+     "runs": 1728,
+     "short": {
+      "S": 4,
+      "A": 20,
+      "B": 20
+     },
+     "full": {
+      "SS": 8,
+      "AA": 40,
+      "AB": 40,
+      "BA": 40,
+      "BB": 40
+     },
+     "signed_mismatch": [
+      0.0,
+      0.4,
+      0.4,
+      0.0,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "mismatch_contrast": 0.4,
+     "uniform_poles_contrast": 0.4444444444444445,
+     "short_response": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "full_response": [
+      1.1790289714700957,
+      -0.4304089409640044,
+      1.6094379124341005
+     ],
+     "directions": 11
+    },
+    "11": {
+     "receipt_sha256": "b55f139ba3785836122282c2b60fa75b92c9ff77ce826036f355fc62bcca04ee",
+     "runs": 1728,
+     "short": {
+      "A": 20,
+      "B": 20,
+      "S": 4
+     },
+     "full": {
+      "AA": 40,
+      "AB": 40,
+      "BA": 40,
+      "BB": 40,
+      "SS": 8
+     },
+     "signed_mismatch": [
+      0.4,
+      0.0,
+      0.0,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "mismatch_contrast": 0.4,
+     "uniform_poles_contrast": 0.4444444444444445,
+     "short_response": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "full_response": [
+      1.1790289714700957,
+      -0.4304089409640044,
+      1.6094379124341005
+     ],
+     "directions": 11
+    },
+    "55": {
+     "receipt_sha256": "b73a8509f8e24513e79e76561d709230b655403442120767d2c2aa61f031be49",
+     "runs": 1728,
+     "short": {
+      "A": 20,
+      "B": 20,
+      "S": 4
+     },
+     "full": {
+      "AA": 40,
+      "AB": 40,
+      "BA": 40,
+      "BB": 40,
+      "SS": 8
+     },
+     "signed_mismatch": [
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.0,
+      0.0,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "mismatch_contrast": 0.4,
+     "uniform_poles_contrast": 0.4444444444444445,
+     "short_response": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "full_response": [
+      1.1790289714700957,
+      -0.43040894096400417,
+      1.6094379124341005
+     ],
+     "directions": 11
+    },
+    "10": {
+     "receipt_sha256": "3925b8f6f771c117d7d748de186ed320a8904929fbef9cd2aa960da6937f4868",
+     "runs": 1728,
+     "short": {
+      "A": 20,
+      "B": 20,
+      "S": 4
+     },
+     "full": {
+      "AS": 8,
+      "BS": 8,
+      "SA": 8,
+      "SB": 8,
+      "AA": 32,
+      "AB": 32,
+      "BA": 32,
+      "BB": 32
+     },
+     "signed_mismatch": [
+      0.276393202250021,
+      0.276393202250021,
+      0.276393202250021,
+      0.276393202250021,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "mismatch_contrast": 0.17888543819998315,
+     "uniform_poles_contrast": 0.13333333333333336,
+     "short_response": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "full_response": [
+      0.4716115885880381,
+      -0.6374239003078739,
+      1.1090354888959122
+     ],
+     "directions": 11,
+     "blind_transfer": {
+      "ports": [
+       1,
+       4,
+       8
+      ],
+      "final_mismatch": 0,
+      "derivatives": [
+       0.5895144857350472,
+       -0.7967798753848427,
+       1.3862943611198904
+      ]
+     },
+     "relocation": {
+      "short": [
+       0.5895144857350476,
+       -1.0199234266990522,
+       1.6094379124340998
+      ],
+      "full": [
+       0.0,
+       -4.440892098500626e-16,
+       0.0
+      ],
+      "full_record_double_radius_error_min": 0.1965048285783494,
+      "reverse_angular_double_radius_error_min": 0.3399744755663507
+     }
+    },
+    "15": {
+     "receipt_sha256": "f319cd481e1c8fbe1f7177b85be311db4b85b47d042b907acaec3ebc0b65c513",
+     "runs": 1728,
+     "short": {
+      "A": 20,
+      "B": 20,
+      "S": 4
+     },
+     "full": {
+      "AA": 32,
+      "AB": 32,
+      "BA": 32,
+      "BB": 32,
+      "SA": 8,
+      "SB": 8,
+      "AS": 8,
+      "BS": 8
+     },
+     "signed_mismatch": [
+      0.4,
+      0.276393202250021,
+      0.276393202250021,
+      0.4,
+      0.6,
+      0.276393202250021,
+      0.276393202250021,
+      0.6,
+      0.6,
+      0.4,
+      0.4,
+      0.6
+     ],
+     "mismatch_contrast": 0.17888543819998315,
+     "uniform_poles_contrast": 0.13333333333333336,
+     "short_response": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "full_response": [
+      0.4716115885880381,
+      -0.6374239003078739,
+      1.1090354888959122
+     ],
+     "directions": 11,
+     "blind_transfer": {
+      "ports": [
+       1,
+       0,
+       4
+      ],
+      "final_mismatch": 0,
+      "derivatives": [
+       0.5895144857350476,
+       -0.7967798753848427,
+       1.3862943611198904
+      ]
+     },
+     "relocation": {
+      "short": [
+       0.5895144857350476,
+       -1.0199234266990522,
+       1.6094379124340998
+      ],
+      "full": [
+       0.0,
+       -4.440892098500626e-16,
+       0.0
+      ],
+      "full_record_double_radius_error_min": 0.1965048285783494,
+      "reverse_angular_double_radius_error_min": 0.3399744755663507
+     }
+    }
+   },
+   "H": 0.5895144857350482,
+   "complete_runs": 8640,
+   "derivative_columns": "full record, angular sector, log multiplicity",
+   "home5": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "home19": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3
+   ],
+   "plateau_two_radius_lower": 0.3930096571566988
+  }
+ },
+ "logarithms": {
+  "arguments": 27,
+  "log": "[[0.001591525046875438,-6.443062573461198,-6.443062573461198],[0.004166666666666667,-5.480638923341991,-5.480638923341991],[0.005758191713542104,-5.157131792184544,-5.157131792184544],[0.010908474953124562,-4.5182152732227845,-4.5182152732227845],[0.011516383427084208,-4.4639846116246,-4.4639846116246],[0.015075141619791227,-4.194708142065338,-4.194708142065338],[0.020833333333333332,-3.871201010907891,-3.871201010907891],[0.030150283239582455,-3.5015609615053926,-3.5015609615053926],[0.041666666666666664,-3.1780538303479458,-3.1780538303479458],[0.04606553370833684,-3.0776902505047086,-3.0776902505047086],[0.05092880150001401,-2.977326670661472,-2.977326670661472],[0.06366100187501751,-2.754183119347262,-2.754183119347262],[0.12060113295832982,-2.115266600385502,-2.115266600385502],[0.13333333333333333,-2.0149030205422647,-2.0149030205422647],[0.16666666666666666,-1.791759469228055,-1.791759469228055],[0.23032766854168418,-1.4682523380706083,-1.4682523380706083],[0.27639320225002106,-1.2859307812766536,-1.2859307812766536],[0.34907119849998597,-1.052479370423058,-1.052479370423058],[0.4363389981249825,-0.829335819108848,-0.829335819108848],[0.6030056647916491,-0.5058286879514015,-0.5058286879514015],[0.7236067977499789,-0.3235071311574468,-0.3235071311574468],[4.0,1.3862943611198906,1.3862943611198906],[5.0,1.6094379124341003,1.6094379124341003],[8.0,2.0794415416798357,2.0794415416798357],[20.0,2.995732273553991,2.995732273553991],[32.0,3.4657359027997265,3.4657359027997265],[40.0,3.6888794541139363,3.6888794541139363]]",
+  "off": []
+ },
+ "tests": {
+  "file": "test_modular.py",
+  "passed": [
+   "test_turn_surveys",
+   "test_direct_entropy_and_blind_prediction",
+   "test_receipts_other_schedules"
+  ],
+  "other_schedules": {
+   "settlements": 30,
+   "homes_compared": 600,
+   "direct_differs": 0,
+   "direct_equal": true,
+   "books_compared": 3600,
+   "books_differ": 0,
+   "copies_compared": 8400,
+   "copies_differ": 0,
+   "digests_sha256": "b498ded248f2b625c7ec9deda74ee58b1985c05626689a2786bc46661a19a5a9",
+   "orders": [
+    0,
+    1
+   ],
+   "note": "the word of each selected preparation, as the law's test finds it in schedules 0 and 1, in the order of its settlements",
+   "selection": [
+    {
+     "menu": "00",
+     "order": 0,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+--+"
+    },
+    {
+     "menu": "00",
+     "order": 0,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+++"
+    },
+    {
+     "menu": "00",
+     "order": 0,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++-+--+-"
+    },
+    {
+     "menu": "00",
+     "order": 1,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+--+"
+    },
+    {
+     "menu": "00",
+     "order": 1,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+++"
+    },
+    {
+     "menu": "00",
+     "order": 1,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++-+--+-"
+    },
+    {
+     "menu": "11",
+     "order": 0,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+--+"
+    },
+    {
+     "menu": "11",
+     "order": 0,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+--"
+    },
+    {
+     "menu": "11",
+     "order": 0,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++++++++"
+    },
+    {
+     "menu": "11",
+     "order": 1,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+--+"
+    },
+    {
+     "menu": "11",
+     "order": 1,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+--"
+    },
+    {
+     "menu": "11",
+     "order": 1,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++++++++"
+    },
+    {
+     "menu": "55",
+     "order": 0,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+-+-"
+    },
+    {
+     "menu": "55",
+     "order": 0,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+++"
+    },
+    {
+     "menu": "55",
+     "order": 0,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++-+--+-"
+    },
+    {
+     "menu": "55",
+     "order": 1,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+-+-"
+    },
+    {
+     "menu": "55",
+     "order": 1,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+++"
+    },
+    {
+     "menu": "55",
+     "order": 1,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++-+--+-"
+    },
+    {
+     "menu": "10",
+     "order": 0,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+--+"
+    },
+    {
+     "menu": "10",
+     "order": 0,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+++"
+    },
+    {
+     "menu": "10",
+     "order": 0,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++++++++"
+    },
+    {
+     "menu": "10",
+     "order": 1,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+--+"
+    },
+    {
+     "menu": "10",
+     "order": 1,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+++"
+    },
+    {
+     "menu": "10",
+     "order": 1,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++++++++"
+    },
+    {
+     "menu": "15",
+     "order": 0,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+-+-"
+    },
+    {
+     "menu": "15",
+     "order": 0,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+++"
+    },
+    {
+     "menu": "15",
+     "order": 0,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++++++++"
+    },
+    {
+     "menu": "15",
+     "order": 1,
+     "inputs": [
+      0,
+      2,
+      4
+     ],
+     "place": 28,
+     "word": "+++--+-+-"
+    },
+    {
+     "menu": "15",
+     "order": 1,
+     "inputs": [
+      7,
+      5,
+      11
+     ],
+     "place": 1079,
+     "word": "++++--+++"
+    },
+    {
+     "menu": "15",
+     "order": 1,
+     "inputs": [
+      1,
+      8,
+      0
+     ],
+     "place": 240,
+     "word": "+++++++++"
+    }
+   ]
+  }
+ },
+ "study": {
+  "runs": 8640,
+  "h": 0.5895144857350482,
+  "a": 0.7236067977499789,
+  "b": 0.27639320225002106,
+  "lengths": [
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    1,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    1,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    1,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    2,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    2,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    1,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    1,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    2,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    2,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    3,
+    3,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3
+   ]
+  ],
+  "menus": [
+   {
+    "menu": "00",
+    "first": 0,
+    "last": 0,
+    "runs": 1728,
+    "transfers": 11,
+    "differ": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ]
+    ],
+    "equal_weight": [
+     0,
+     64,
+     64,
+     0,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64
+    ],
+    "contrast": [
+     2,
+     0,
+     5
+    ],
+    "equal_weight_contrast": [
+     4,
+     0,
+     9
+    ],
+    "moved": {
+     "short": [
+      2,
+      0,
+      5
+     ],
+     "full": [
+      4,
+      0,
+      5
+     ]
+    },
+    "short": {
+     "words": {
+      "S": 4,
+      "A": 20,
+      "B": 20
+     },
+     "measured": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "predicted": [
+      0.5895144857350482,
+      -1.019923426699052,
+      1.6094379124341003
+     ]
+    },
+    "full": {
+     "words": {
+      "SS": 8,
+      "AA": 40,
+      "AB": 40,
+      "BA": 40,
+      "BB": 40
+     },
+     "measured": [
+      1.1790289714700957,
+      -0.4304089409640044,
+      1.6094379124341005
+     ],
+     "predicted": [
+      1.1790289714700963,
+      -0.43040894096400395,
+      1.6094379124341003
+     ]
+    }
+   },
+   {
+    "menu": "11",
+    "first": 1,
+    "last": 1,
+    "runs": 1728,
+    "transfers": 11,
+    "differ": [
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ]
+    ],
+    "equal_weight": [
+     64,
+     0,
+     0,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64
+    ],
+    "contrast": [
+     2,
+     0,
+     5
+    ],
+    "equal_weight_contrast": [
+     4,
+     0,
+     9
+    ],
+    "moved": {
+     "short": [
+      2,
+      0,
+      5
+     ],
+     "full": [
+      4,
+      0,
+      5
+     ]
+    },
+    "short": {
+     "words": {
+      "A": 20,
+      "B": 20,
+      "S": 4
+     },
+     "measured": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "predicted": [
+      0.5895144857350482,
+      -1.019923426699052,
+      1.6094379124341003
+     ]
+    },
+    "full": {
+     "words": {
+      "AA": 40,
+      "AB": 40,
+      "BA": 40,
+      "BB": 40,
+      "SS": 8
+     },
+     "measured": [
+      1.1790289714700957,
+      -0.4304089409640044,
+      1.6094379124341005
+     ],
+     "predicted": [
+      1.1790289714700963,
+      -0.43040894096400395,
+      1.6094379124341003
+     ]
+    }
+   },
+   {
+    "menu": "55",
+    "first": 5,
+    "last": 5,
+    "runs": 1728,
+    "transfers": 11,
+    "differ": [
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ]
+    ],
+    "equal_weight": [
+     64,
+     64,
+     64,
+     64,
+     64,
+     0,
+     0,
+     64,
+     64,
+     64,
+     64,
+     64
+    ],
+    "contrast": [
+     2,
+     0,
+     5
+    ],
+    "equal_weight_contrast": [
+     4,
+     0,
+     9
+    ],
+    "moved": {
+     "short": [
+      2,
+      0,
+      5
+     ],
+     "full": [
+      4,
+      0,
+      5
+     ]
+    },
+    "short": {
+     "words": {
+      "A": 20,
+      "B": 20,
+      "S": 4
+     },
+     "measured": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "predicted": [
+      0.5895144857350482,
+      -1.019923426699052,
+      1.6094379124341003
+     ]
+    },
+    "full": {
+     "words": {
+      "AA": 40,
+      "AB": 40,
+      "BA": 40,
+      "BB": 40,
+      "SS": 8
+     },
+     "measured": [
+      1.1790289714700957,
+      -0.43040894096400417,
+      1.6094379124341005
+     ],
+     "predicted": [
+      1.1790289714700963,
+      -0.43040894096400395,
+      1.6094379124341003
+     ]
+    }
+   },
+   {
+    "menu": "10",
+    "first": 1,
+    "last": 0,
+    "runs": 1728,
+    "transfers": 11,
+    "differ": [
+     [
+      5,
+      -1,
+      10
+     ],
+     [
+      5,
+      -1,
+      10
+     ],
+     [
+      5,
+      -1,
+      10
+     ],
+     [
+      5,
+      -1,
+      10
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ]
+    ],
+    "equal_weight": [
+     48,
+     48,
+     48,
+     48,
+     64,
+     64,
+     64,
+     64,
+     80,
+     80,
+     80,
+     80
+    ],
+    "contrast": [
+     0,
+     2,
+     25
+    ],
+    "equal_weight_contrast": [
+     2,
+     0,
+     15
+    ],
+    "moved": {
+     "short": [
+      2,
+      0,
+      5
+     ],
+     "full": [
+      8,
+      0,
+      25
+     ]
+    },
+    "short": {
+     "words": {
+      "A": 20,
+      "B": 20,
+      "S": 4
+     },
+     "measured": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "predicted": [
+      0.5895144857350482,
+      -1.019923426699052,
+      1.6094379124341003
+     ]
+    },
+    "full": {
+     "words": {
+      "AS": 8,
+      "BS": 8,
+      "SA": 8,
+      "SB": 8,
+      "AA": 32,
+      "AB": 32,
+      "BA": 32,
+      "BB": 32
+     },
+     "measured": [
+      0.4716115885880381,
+      -0.6374239003078739,
+      1.1090354888959122
+     ],
+     "predicted": [
+      0.47161158858803853,
+      -0.637423900307874,
+      1.1090354888959124
+     ]
+    },
+    "blind": {
+     "ports": [
+      1,
+      4,
+      8
+     ],
+     "rates": [
+      [
+       -1,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       1,
+       -1,
+       2
+      ]
+     ],
+     "differ": [
+      [
+       5,
+       -1,
+       10
+      ],
+      [
+       2,
+       0,
+       5
+      ],
+      [
+       3,
+       0,
+       5
+      ]
+     ],
+     "returns": [
+      [
+       2,
+       0,
+       5
+      ],
+      [
+       4,
+       0,
+       5
+      ],
+      [
+       4,
+       0,
+       5
+      ]
+     ],
+     "moved": [
+      2,
+      0,
+      5
+     ],
+     "final_mismatch": 0,
+     "derivatives": [
+      0.5895144857350472,
+      -0.7967798753848427,
+      1.3862943611198904
+     ]
+    },
+    "relocation": {
+     "short": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "full": [
+      0.0,
+      -4.440892098500626e-16,
+      0.0
+     ],
+     "moved": {
+      "short": [
+       2,
+       0,
+       5
+      ],
+      "full": [
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "menu": "15",
+    "first": 1,
+    "last": 5,
+    "runs": 1728,
+    "transfers": 11,
+    "differ": [
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      5,
+      -1,
+      10
+     ],
+     [
+      5,
+      -1,
+      10
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ],
+     [
+      5,
+      -1,
+      10
+     ],
+     [
+      5,
+      -1,
+      10
+     ],
+     [
+      3,
+      0,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      2,
+      0,
+      5
+     ],
+     [
+      3,
+      0,
+      5
+     ]
+    ],
+    "equal_weight": [
+     64,
+     48,
+     48,
+     64,
+     80,
+     48,
+     48,
+     80,
+     80,
+     64,
+     64,
+     80
+    ],
+    "contrast": [
+     0,
+     2,
+     25
+    ],
+    "equal_weight_contrast": [
+     2,
+     0,
+     15
+    ],
+    "moved": {
+     "short": [
+      2,
+      0,
+      5
+     ],
+     "full": [
+      8,
+      0,
+      25
+     ]
+    },
+    "short": {
+     "words": {
+      "A": 20,
+      "B": 20,
+      "S": 4
+     },
+     "measured": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "predicted": [
+      0.5895144857350482,
+      -1.019923426699052,
+      1.6094379124341003
+     ]
+    },
+    "full": {
+     "words": {
+      "AA": 32,
+      "AB": 32,
+      "BA": 32,
+      "BB": 32,
+      "SA": 8,
+      "SB": 8,
+      "AS": 8,
+      "BS": 8
+     },
+     "measured": [
+      0.4716115885880381,
+      -0.6374239003078739,
+      1.1090354888959122
+     ],
+     "predicted": [
+      0.47161158858803853,
+      -0.637423900307874,
+      1.1090354888959124
+     ]
+    },
+    "blind": {
+     "ports": [
+      1,
+      0,
+      4
+     ],
+     "rates": [
+      [
+       -1,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       1,
+       -1,
+       2
+      ]
+     ],
+     "differ": [
+      [
+       5,
+       -1,
+       10
+      ],
+      [
+       2,
+       0,
+       5
+      ],
+      [
+       3,
+       0,
+       5
+      ]
+     ],
+     "returns": [
+      [
+       2,
+       0,
+       5
+      ],
+      [
+       4,
+       0,
+       5
+      ],
+      [
+       4,
+       0,
+       5
+      ]
+     ],
+     "moved": [
+      2,
+      0,
+      5
+     ],
+     "final_mismatch": 0,
+     "derivatives": [
+      0.5895144857350476,
+      -0.7967798753848427,
+      1.3862943611198904
+     ]
+    },
+    "relocation": {
+     "short": [
+      0.5895144857350476,
+      -1.0199234266990522,
+      1.6094379124340998
+     ],
+     "full": [
+      0.0,
+      -4.440892098500626e-16,
+      0.0
+     ],
+     "moved": {
+      "short": [
+       2,
+       0,
+       5
+      ],
+      "full": [
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   }
+  ],
+  "bounds": {
+   "full_record": 0.1965048285783494,
+   "angular": 0.3399744755663507
+  }
+ },
+ "contacts": [
+  [
+   1,
+   5,
+   2
+  ],
+  [
+   3,
+   6,
+   0
+  ],
+  [
+   0,
+   8,
+   4
+  ],
+  [
+   4,
+   10,
+   1
+  ],
+  [
+   2,
+   12,
+   3
+  ],
+  [
+   7,
+   9,
+   0
+  ],
+  [
+   1,
+   11,
+   7
+  ],
+  [
+   6,
+   14,
+   5
+  ],
+  [
+   9,
+   13,
+   2
+  ],
+  [
+   5,
+   15,
+   8
+  ],
+  [
+   3,
+   16,
+   11
+  ],
+  [
+   10,
+   17,
+   6
+  ],
+  [
+   13,
+   16,
+   4
+  ],
+  [
+   8,
+   18,
+   12
+  ],
+  [
+   7,
+   17,
+   15
+  ],
+  [
+   14,
+   18,
+   9
+  ],
+  [
+   12,
+   19,
+   10
+  ],
+  [
+   11,
+   19,
+   14
+  ],
+  [
+   15,
+   19,
+   13
+  ],
+  [
+   16,
+   18,
+   17
+  ]
+ ],
+ "shown": {
+  "00": {
+   "preparation": [
+    9,
+    9,
+    6
+   ],
+   "place": 1410,
+   "word": "+++-+-+--",
+   "digest": "3b592b77b486127e5f6bb69beffaaa8d9814a164a252483a5996b5412e443105",
+   "pages": [
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     -1,
+     9,
+     1,
+     -1
+    ],
+    [
+     1,
+     0,
+     -1,
+     -1
+    ]
+   ],
+   "to": [
+    1,
+    5,
+    2
+   ],
+   "last_versions": [
+    9
+   ],
+   "held": [
+    [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "direct_equal": true
+  },
+  "11": {
+   "preparation": [
+    9,
+    9,
+    6
+   ],
+   "place": 1410,
+   "word": "++++++--+",
+   "digest": "cc4d5bcc4a06abaa18585aab5da15deb5d0f7f2f8fcdeb07c84b8dd203155846",
+   "pages": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     9,
+     1,
+     1
+    ],
+    [
+     -1,
+     1,
+     -1,
+     1
+    ]
+   ],
+   "to": [
+    1,
+    5,
+    2
+   ],
+   "last_versions": [
+    9
+   ],
+   "held": [
+    [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "direct_equal": true
+  },
+  "55": {
+   "preparation": [
+    9,
+    9,
+    6
+   ],
+   "place": 1410,
+   "word": "++++++--+",
+   "digest": "c20ac066c71655d764b0fe29279684886e226023e9e3e80729d19f57136c6c37",
+   "pages": [
+    [
+     1,
+     5,
+     1,
+     1
+    ],
+    [
+     1,
+     9,
+     1,
+     1
+    ],
+    [
+     -1,
+     5,
+     -1,
+     1
+    ]
+   ],
+   "to": [
+    1,
+    5,
+    2
+   ],
+   "last_versions": [
+    9
+   ],
+   "held": [
+    [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "direct_equal": true
+  },
+  "10": {
+   "preparation": [
+    9,
+    9,
+    6
+   ],
+   "place": 1410,
+   "word": "++++++--+",
+   "digest": "4996b6af098e98d39aa542a04aee5d34dfb0b7109c29c7b97ef1254da346efce",
+   "pages": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     9,
+     1,
+     1
+    ],
+    [
+     -1,
+     0,
+     -1,
+     1
+    ]
+   ],
+   "to": [
+    1,
+    5,
+    2
+   ],
+   "last_versions": [
+    9
+   ],
+   "held": [
+    [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "direct_equal": true
+  },
+  "15": {
+   "preparation": [
+    9,
+    9,
+    6
+   ],
+   "place": 1410,
+   "word": "++++++--+",
+   "digest": "5583c2ac5be8900a98bec2a5f73bc0282a3c0df5ca4048c251a20c136b3f7706",
+   "pages": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     9,
+     1,
+     1
+    ],
+    [
+     -1,
+     5,
+     -1,
+     1
+    ]
+   ],
+   "to": [
+    1,
+    5,
+    2
+   ],
+   "last_versions": [
+    9
+   ],
+   "held": [
+    [
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     3
+    ]
+   ],
+   "direct_equal": true
+  }
+ }
+}

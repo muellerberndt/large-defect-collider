@@ -81,21 +81,38 @@
 //       --direct takes the four pages from the inputs of the two authors by the law's own
 //       response and settles no screen. While the screens settle, one line per setting goes to
 //       the error stream: the line survey/collect.py prints.
+//   node tools/janus-readers.mjs returns   [--menu 00|11|55|10|15] [--direct] [--write FILE]
+//       three pages of one author between two fixed questions, on 20 homes with seed 321 and
+//       schedule 2 (modular/collect.py, reader.py). A menu names the first and the last question
+//       of home 0; its second question and the poles of its second and third reply run through
+//       all 12³ settings.
+//         --menu 10          the 1,728 screens of one menu, then the text of
+//                            records/modular/menu10.json (modular/collect.py)
+//         no option          all 8,640 screens, then the text of records/modular/results.json
+//                            (modular/reader.py)
+//       --direct takes the three pages from the input of home 0 by the law's own response and
+//       settles no screen. While the screens settle, one line per menu goes to the error
+//       stream: the line modular/collect.py prints.
 //   node tools/janus-readers.mjs check [--only PART] [--also FILE.json]
 //       runs every reader on fresh runs of the kernel and compares with fixtures/janus/readers/,
 //       which tools/janus-reader-fixtures.py wrote from the law's own Python. One line per
 //       comparison, then `N of N checks passed`. Exit code 1 if anything differs.
 //       --only PART runs one part (law, screen, books, readings, geometry, causal, pair, fields,
-//       control, stencil, hand, hierarchy, modular, entropy, angles, survey, corners, also). The part
-//       entropy settles all 8,640 screens of the law's entropy records and prints how long it took.
-//       The part angles settles the 6,912 screens of the records of hierarchy/triple.py and angles.py,
-//       holds the pages of every home on each of them against the pages worked out from that
-//       home's own input, and prints how long it took. The part survey does the same on the 9,216
-//       screens of the law's survey records and on 32 more in the two other schedules, and works
-//       out the audit of those records in exact arithmetic. The part corners counts the runs on
-//       1,280 homes (fixtures/janus/corner-runs.json) and reads every corner at every version a
-//       second time with the pair arithmetic of the law's folder. --also FILE.json adds the
-//       comparisons of a file of further expected values:
+//       control, stencil, hand, hierarchy, modular, entropy, angles, survey, returns, corners,
+//       also). The part entropy settles all 8,640 screens of the law's entropy records and prints
+//       how long it took. The part angles settles the 6,912 screens of the records of
+//       hierarchy/triple.py and angles.py, holds the pages of every home on each of them against
+//       the pages worked out from that home's own input, and prints how long it took. The part
+//       survey does the same on the 9,216 screens of the law's survey records and on 32 more in
+//       the two other schedules, and works out the audit of those records in exact arithmetic.
+//       The part returns does the same on the 8,640 screens of the five menu records of
+//       modular/collect.py and on 30 more in the two other schedules. On each of them it also
+//       holds every delivered copy of the replies of home 0, in the book of every home at each
+//       of its versions, against the pages worked out from the input of home 0. It then works
+//       out the result of modular/reader.py. The part corners counts the runs on 1,280 homes
+//       (fixtures/janus/corner-runs.json) and reads every corner at every version a second time
+//       with the pair arithmetic of the law's folder. --also FILE.json adds the comparisons of a
+//       file of further expected values:
 //       { "cases": [ { "seed", "n": 20|80, "change": [home, slot]|null, "digest",
 //         "rings": [[home, ...], ...], "ticks": [ { "v", "since_seal", "xy", "nonzero" } ] } ] }
 //       change turns the pole of that home in that slot (counted from 1) to its opposite.
@@ -112,7 +129,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, triple, angles, operators, encodings, modular, entropy, survey, python, dumps, plain, sha256Text, same, Float, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
+import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, triple, angles, operators, encodings, modular, entropy, survey, returns, python, dumps, plain, sha256Text, same, Float, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
 import { contactRows, neighbour, corners as cornersOf, reader, windings, entry, edgeTurn, turnRuns, turnFates, reseated, orderOf, TURN_CONTROL, cornerOf, cornerTurns, TICK,
   oddsOfPages, oddsByVersion, oddsCounts, oddsTable, oddsClass, ODDS_COLUMNS, ODDS_CLASSES, ODDS_TURNS, ODDS_WORDS, ODDS_LAW, ODDS_EQUAL } from '../docs/kernel/janus-fields.js';
 import { run as kernelRun, pageOf, wordsOf, journalVersions } from '../docs/kernel/janus.js';
@@ -402,6 +419,18 @@ if (command === 'causal') {
   const docOf = (s) => held(direct ? survey.direct(s) : survey.collect.run(s));
   if (setting !== undefined) put(survey.receipt_text(docOf(setting)));
   else put(survey.text(survey.audit.analyze(new Map(survey.SETTINGS.map((s) => [s, docOf(s)])))));
+} else if (command === 'returns') {
+  const menu = arg('menu'), direct = rest.includes('--direct'), fix = fixture('returns');
+  if (menu !== undefined && !returns.MENUS.includes(menu)) throw new Error('--menu 00, 11, 55, 10 or 15');
+  // The law's command holds a fresh run against the stored record of its menu.
+  const held = (m, doc) => {
+    if (sha256Text(returns.receipt_text(doc)) !== fix.menus[m].record.sha256) throw new AssertionError(`the words of the menu ${m} are those of records/modular/menu${m}.json`);
+    process.stderr.write(`${m[0]} ${m[1]} ${doc.words.length}${direct ? '  (no screen settled)' : ''}\n`);
+    return doc;
+  };
+  const docOf = (m) => held(m, direct ? returns.direct(m) : returns.collect.run(Number(m[1]), Number(m[0])));
+  if (menu !== undefined) put(returns.receipt_text(docOf(menu)));
+  else put(returns.text(returns.reader.analyze(new Map(returns.MENUS.map((m) => [m, docOf(m)])))));
 } else if (command === 'operators') {
   put(operators.text(operators.enumerate_lifts()));
 } else if (command === 'encodings') {
@@ -409,7 +438,7 @@ if (command === 'causal') {
 } else if (command === 'check') {
   check();
 } else {
-  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|turns|odds|corners|entropy|triple|angles|survey|operators|encodings|check  (see the head of this file)');
+  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|turns|odds|corners|entropy|triple|angles|survey|returns|operators|encodings|check  (see the head of this file)');
   process.exit(2);
 }
 
@@ -1259,6 +1288,237 @@ function check() {
     equal('survey: the interval of z of the local ceiling and the z of its example, each with the probability (1 + z)/2 that the two first verdicts agree, and (1 + z/5)/2 for two later verdicts to the request 0 at the example', view.limits, fix.study.limits);
     expect('survey: that interval and that z are the record\'s', same(view.limits.z, value.local_ceiling.z) && view.limits.example.z === told.z);
     say(`survey: ${total - before[0] - (failed - before[1])} of ${total - before[0]} comparisons equal · ${count(screens)} screens settled by the kernel · ${((performance.now() - began) / 1000).toFixed(1)} s`);
+  });
+
+  // ---- modular/collect.py, reader.py: every screen of the five menus, settled again
+  guarded('returns', () => {
+    const fix = fixture('returns'), began = performance.now(), before = [total, failed];
+    const count = (n) => n.toLocaleString('en-US'), F = python.fraction, near = returns.contacts();
+    // The book of a home as the law holds it, origin -> seal; r counts its collections, −1 is the last.
+    const bookAt = (run, h, r) => new Map(run.books[h].at(r).map((i) => [i, run.seals[i]]));
+    let screens = 0;
+    // Every settled screen: its digest; the three pages of every home in the last book of home
+    // 19 against the pages worked out from that home's own input; and, in the book of every
+    // home at each of its versions 4 to 9, what collect.read finds of the replies of home 0 and
+    // every copy of them, one by one, against the pages worked out from the input of home 0.
+    const watch = () => {
+      const seen = { screens: 0, homes: 0, differ: 0, books: 0, apart: 0, copies: 0, unlike: 0, first: '', digests: [] };
+      seen.each = (preparation, run, start) => {
+        seen.screens++;
+        seen.digests.push(run.digest);
+        const last = new Set(run.books[19].at(-1)), mine = law.replies(start[0]);
+        start.forEach((input, h) => {
+          seen.homes++;
+          if (last.has(h) && same(law.replies(input), run.seals[h][0])) return;
+          seen.differ++;
+          seen.first ||= `preparation ${preparation.join(', ')}, home ${h}`;
+        });
+        run.books.forEach((log, h) => log.forEach((origins, r) => {
+          const where = `preparation ${preparation.join(', ')}, home ${h} at its version ${4 + r}`;
+          const prefix = returns.collect.read(bookAt(run, h, r), near);
+          seen.books++;
+          if (!same(prefix, mine.slice(0, prefix.length))) {
+            seen.apart++;
+            seen.first ||= where;
+          }
+          for (const origin of origins) {
+            const [own, heard] = run.seals[origin];
+            for (const copy of [...(origin === 0 ? [own] : []), ...heard.filter((_, k) => near[origin][k] === 0)]) {
+              seen.copies++;
+              if (same(copy, mine.slice(0, copy.length))) continue;
+              seen.unlike++;
+              seen.first ||= `${where}, under the seal of home ${origin}`;
+            }
+          }
+        }));
+      };
+      return seen;
+    };
+    const direct = (who, seen, f) => expect(`${who}: the three pages of every home, worked out from its own input by the law's response (law.reports, law.compare, law.pole), are the pages under its seal in the last book of home 19 on all ${count(seen.screens)} screens (${count(seen.homes)} homes compared; the law's Python finds the same)`,
+      seen.differ === 0 && seen.homes === f.homes_compared && f.direct_differs === 0 && f.direct_equal === true, seen.first);
+    const copies = (who, seen, f) => expect(`${who}: on each of those screens, in the book of every home at each of its versions 4 to 9, every delivered copy of the replies of home 0 (the pages under its own seal and the receipt under the seal of each of its contacts) is a start of the three pages worked out from the input of home 0 alone, and so is what collect.read returns (${count(seen.copies)} copies in ${count(seen.books)} books; the law's Python finds the same)`,
+      seen.apart === 0 && seen.unlike === 0 && seen.books === f.books_compared && seen.copies === f.copies_compared && f.books_differ === 0 && f.copies_differ === 0, seen.first);
+    const digests = (who, seen, f) => expect(`${who}: each of them is the screen the law's Python settled: SHA-256 over the ${count(seen.screens)} digests of pages, seals and collections, one after another (network.digest)`,
+      seen.screens === f.settlements && sha256Text(seen.digests.join('')) === f.digests_sha256);
+
+    // collect.py: the three pages of home 0 in the 1,728 preparations of each menu
+    const docs = new Map();
+    for (const menu of returns.MENUS) {
+      const [first, last] = [...menu].map(Number), f = fix.menus[menu], who = `returns, questions ${first} first and ${last} last`;
+      const seen = watch(), doc = returns.collect.run(last, first, { each: seen.each });
+      const { words, prefix_lengths: lengths, ...head } = doc;
+      docs.set(menu, doc);
+      screens += seen.screens;
+      record(`${who}, the words`, returns.receipt_text(doc), f);
+      expect(`${who}: ${count(f.settlements)} screens settled by the kernel, one per second question of home 0, pole of its second reply and pole of its third; on each, every home has the versions 1 to 9, every last book holds the same 20 seals, the three pages of home 0 answer the questions ${first}, q and ${last}, and what a book holds of them is a start of the three (every check of collect.run)`,
+        seen.screens === f.settlements && words.length === f.settlements);
+      digests(who, seen, f);
+      equal(`${who}: screen, seed, schedule, author, first page, last question, the order of the preparations, the columns of a word and the versions as the record names them`, head, f.head);
+      equal(`${who}: how many pages of home 0 the book of each home holds at its versions 4 to 9, the same on every screen: home 5 ${lengths[5].join(', ')}; home 19 ${lengths[19].join(', ')} (prefix_lengths)`, lengths, f.prefix_lengths);
+      expect(`${who}: the route that settles no screen takes that same table (returns.PREFIX_LENGTHS)`, same(lengths, returns.PREFIX_LENGTHS));
+      expect(`${who}: ${f.different_words} different words of nine signs, and the word of every preparation in the order of the preparations`, new Set(words).size === f.different_words && sha256Text(words.join('')) === f.words_sha256);
+      direct(who, seen, f);
+      copies(who, seen, f);
+      expect(`${who}: the same record from the input of home 0 alone, with no screen settled (returns.direct)`, returns.receipt_text(returns.direct(menu)) === returns.receipt_text(doc));
+    }
+
+    // reader.py on the settled words
+    const result = returns.reader.analyze(docs), value = plain(result), sites = returns.logarithms();
+    record('returns, the result', returns.text(result), fix.results);
+    equal('returns: every number of reader.analyze: per menu the digest of its record, the number of words per sector of the two-page and of the three-page record, the probability per second question that the last decision differs from the first, its contrast with the law\'s pole weights and with equal weights, and the three derivatives of both records; for the two mixed menus the test with one final decision and the move of probability between the second questions that repeat the first and the last question', value, fix.results.value);
+
+    // test_turn_surveys, as it stands
+    const isclose = (a, b, rel, abs) => a === b || Math.abs(a - b) <= Math.max(rel * Math.max(Math.abs(a), Math.abs(b)), abs);
+    const alike = (a, b) => {
+      if (a instanceof Float) return typeof b === 'number' && isclose(a.value, b, 1e-12, 1e-12);
+      if (a instanceof Map) a = Object.fromEntries(a);
+      if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every((x, i) => alike(x, b[i]));
+      if (a !== null && typeof a === 'object') return b !== null && typeof b === 'object' && !Array.isArray(b) && same(Object.keys(a).sort(), Object.keys(b).sort()) && Object.keys(a).every((key) => alike(a[key], b[key]));
+      return a === b;
+    };
+    const menus = Object.entries(value.menus), mixed = menus.filter(([name]) => name[0] !== name[1]), repeats = menus.filter(([name]) => name[0] === name[1]);
+    expect('returns: the result against the record as the law\'s test compares them, every float within 1e-12 and everything else exactly; 8,640 complete runs; home 5 holds two pages and then three, home 19 ends with three and three; every menu has 1,728 runs and 11 transfers; in the two mixed menus the change of the final mismatch is 0, the derivative of the full record is above 0.58 and the three derivatives of the three-page record under that move of probability are below 1e-12; in the three repeats the contrast is 2/5 and with equal weights 4/9 (test_turn_surveys of test_modular.py)',
+      alike(result, fix.results.value) && value.complete_runs === 8640 && same(value.home5.slice(0, 2), [2, 3]) && same(value.home19.slice(-2), [3, 3])
+      && menus.length === 5 && menus.every(([, d]) => d.directions === 11 && d.runs === 1728)
+      && mixed.length === 2 && mixed.every(([, d]) => d.blind_transfer.final_mismatch === 0 && d.blind_transfer.derivatives[0] > 0.58 && Math.max(...d.relocation.full.map(Math.abs)) < 1e-12)
+      && repeats.length === 3 && repeats.every(([, d]) => python.isclose(d.mismatch_contrast, 2 / 5) && python.isclose(d.uniform_poles_contrast, 4 / 9))
+      && fix.tests.passed.includes('test_turn_surveys'));
+
+    // test_direct_entropy_and_blind_prediction, as it stands
+    let finite = true, largest = 0, gapAt = '';
+    {
+      const { real, load } = returns.reader, { log, sum } = python;
+      for (const name of ['10', '15']) {
+        const tables = load(name, docs.get(name))[0], back = [...name].map((q) => load(q + q, docs.get(q + q))[0]);
+        const entropyOf = (t) => -sum([...t.values()].map(([, m]) => real(m) / 1600).filter((v) => v > 0).map((v) => v * log(v)));
+        const miss = (t) => sum([...t.values()].filter(([[, last]]) => last.at(-1) < 0).map(([, m]) => real(m) / 1600));
+        const eps = 1 / 40, ref = 1 / 12;
+        const kl = sum([eps, -eps].map((s) => (ref + s) * log((ref + s) / ref)));
+        if (!(kl > 0)) finite = false;
+        for (let q = 0; q < 12; q++) {
+          const r = (q + 1) % 12;
+          const prediction = 2.5 * returns.reader.H * sum(back.map((a) => miss(a[r]) - miss(a[q])));
+          const flat = sum(tables.map((t) => ref * entropyOf(t) - ref * log(ref)));
+          let after = 0.0;
+          tables.forEach((t, k) => {
+            const weight = ref + eps * ((k === r) - (k === q));
+            after += weight * (entropyOf(t) - log(weight));
+          });
+          const gap = Math.abs(after - flat - eps * prediction + kl);
+          largest = Math.max(largest, gap);
+          if (!(gap < 1e-12)) {
+            finite = false;
+            gapAt ||= `menu ${name}, from the second question ${q} to ${r}: ${gap}`;
+          }
+        }
+      }
+    }
+    expect('returns: in the menus 10 and 15, moving the probability 1/40 of the second question from each port q to the next, starting from twelve equal probabilities: the entropy of the full record changes by 1/40 of 5h/2 times the change of the two return probabilities, less the relative entropy of the new distribution of the second question, within 1e-12 in all 24 moves and with no grouping by turns (test_direct_entropy_and_blind_prediction of test_modular.py)',
+      finite && fix.tests.passed.includes('test_direct_entropy_and_blind_prediction'), gapAt);
+
+    // the logarithms reader.py takes
+    const taken = JSON.parse(fix.logarithms.log), far = (list) => (list.length ? `${list.length} differ, the first at log(${list[0][0]})` : '');
+    expect(`returns: the reader takes a logarithm at the ${taken.length} arguments at which reader.py takes one, and at no other`, taken.length === fix.logarithms.arguments && same(sites, taken.map(([x]) => x)));
+    const mine = taken.filter(([x, , nearest]) => !Object.is(python.log(x), nearest));
+    expect('returns: at each of them the readers return the double nearest to the logarithm, worked out with integers (python.log)', !mine.length, far(mine));
+    const theirs = taken.filter(([, returned, nearest]) => returned !== nearest);
+    expect('returns: Python\'s math.log returned that same double at every one of them when the fixture was written', !theirs.length && !fix.logarithms.off.length, far(theirs));
+    const engine = taken.filter(([x, , nearest]) => Math.log(x) !== nearest);
+    say(`note     returns: Math.log of this JavaScript engine differs from the nearest double at ${engine.length} of those ${taken.length} arguments${engine.length ? ` (log of ${engine.map(([x]) => x).join(', ')})` : ''}; the readers do not use it`);
+
+    // test_receipts_other_schedules, as it stands
+    const t = fix.tests.other_schedules, other = watch();
+    let selected = 0, off = '';
+    for (const menu of returns.MENUS) for (const order of [0, 1]) for (const [q, u, v] of [[0, 2, 4], [7, 5, 11], [1, 8, 0]]) {
+      const [e, f] = [...menu].map(Number), start = returns.start(e, f, [q, u, v]), run = law.run(0, start, order), s = t.selection[selected++];
+      other.each([q, u, v], run, start);
+      const final = bookAt(run, 19, -1).get(0)[0], word = returns.word(final), idx = q * 144 + u * 12 + v;
+      const ok = same(returns.collect.read(bookAt(run, 5, 0), near), final.slice(0, 2)) && same(returns.collect.read(bookAt(run, 5, 1), near), final) && same(returns.collect.read(bookAt(run, 19, 4), near), final)
+        && same(final.map((p) => p[1]), [e, q, f]) && docs.get(menu).words[idx] === word
+        && s !== undefined && s.menu === menu && s.order === order && same(s.inputs, [q, u, v]) && s.place === idx && s.word === word;
+      if (!ok) off ||= `questions ${e} and ${f}, preparation ${q}, ${u}, ${v}, schedule ${order}: the word ${word} here`;
+    }
+    screens += other.screens;
+    const others = 'returns, the two other schedules';
+    expect(`${others}: ${count(other.screens)} further screens, three preparations of every menu in each of the schedules ${t.orders.join(' and ')}; on each, the book of home 5 holds the first two pages of home 0 at its version 4 and all three at its version 5, the book of home 19 holds all three at its version 8, the three pages answer the questions of the preparation, and the word is the record's word of schedule 2 (test_receipts_other_schedules of test_modular.py)`,
+      other.screens === t.settlements && selected === t.selection.length && !off && fix.tests.passed.includes('test_receipts_other_schedules'), off);
+    digests(others, other, t);
+    direct(others, other, t);
+    copies(others, other, t);
+
+    // the one preparation of each menu that the player settles on its screen
+    const onScreen = watch();
+    let contacts = null;
+    for (const menu of returns.MENUS) {
+      const s = fix.shown[menu], plan = returns.shown(menu), [q, u, v] = plan.preparation, who = `returns, questions ${plan.first} first and ${plan.last} last`;
+      const run = law.replay(settle(0, 321, { prepare: plan.tape }), 2), begin = returns.start(plan.first, plan.last, plan.preparation), again = law.run(0, begin, 2);
+      onScreen.each(plan.preparation, run, begin);
+      onScreen.each(plan.preparation, again, begin);
+      contacts = run.near.map((row) => [...row]);
+      expect(`${who}: the preparation the player shows, seed 321 with home 0 opening on ${plan.first} and asked ${plan.first} with the pole ${plan.first}, then ${q} with the pole ${u} as the seed draws them, then ${plan.last} with the pole ${v} of the seed, is the law's run at preparation ${count(plan.place + 1)} of ${count(docs.get(menu).words.length)} (digest ${s.digest.slice(0, 16)}…), as a prepared tape of the kernel and as an opening of law.run`,
+        same(plan.preparation, s.preparation) && plan.place === s.place && plan.place === returns.place(plan.preparation) && run.digest === s.digest && again.digest === s.digest && same((run.prepared ?? []).map((p) => p.home), [0]), run.digest);
+      const pages = returns.collect.read(bookAt(run, 19, -1), near);
+      equal(`${who}: its three pages, its word ${s.word}, the homes the three replies go to, version 9 as the last of every home, and the same three pages from the input of home 0 alone (law.replies)`,
+        [pages, returns.word(pages), docs.get(menu).words[plan.place], contacts[0], [...new Set(run.clocks.map((c) => c.at(-1)))], law.replies(begin[0])],
+        [s.pages, s.word, s.word, s.to, s.last_versions, s.pages]);
+      let whole = true;
+      const held = run.clocks.map((clock, h) => clock.map((version) => {
+        const items = returns.held(run, h, version);
+        whole &&= same(items, pages.slice(0, items.length));
+        return items.length;
+      }));
+      equal(`${who}: how many of the three pages the records of each of the 20 homes hold at each of its versions 1 to 9, its own replies up to version 3 and then what its seals carry (returns.held); home 0: ${held[0].join(' ')}; home 5: ${held[5].join(' ')}; home 19: ${held[19].join(' ')}; from version 4 on this is the table of the record`,
+        [held, whole, held.map((row) => row.slice(3))], [s.held, true, docs.get(menu).prefix_lengths]);
+    }
+    screens += onScreen.screens;
+    expect(`returns: on those ${count(onScreen.screens)} screens too, the pages of every home and every delivered copy of the replies of home 0 are the pages worked out from the inputs (${count(onScreen.homes)} homes, ${count(onScreen.copies)} copies in ${count(onScreen.books)} books)`,
+      onScreen.screens === 2 * returns.MENUS.length && onScreen.differ === 0 && onScreen.apart === 0 && onScreen.unlike === 0 && onScreen.homes === 20 * onScreen.screens && onScreen.books === 120 * onScreen.screens && onScreen.copies > 0, onScreen.first);
+    equal('returns: the contacts of the 20 homes, which the law\'s collector takes from the screen to find the receipts of the replies of home 0: from the settled run and from the table of the screen', [contacts, near], [fix.contacts, fix.contacts]);
+
+    // what the player's view shows, worked out without a screen
+    const view = returns.study(), settled = returns.study(docs);
+    const pick = (keys) => (m) => Object.fromEntries(keys.map((key) => [key, m[key]]));
+    const fine = (x, y) => isclose(x, y, 2e-13, 2e-13), six = (list) => list.map((x) => `${x < 0 ? '−' : '+'}${Math.abs(x).toFixed(6)}`).join(', ');
+    expect('returns: the numbers of the player\'s view are the same from the pages worked out without a screen and from the settled screens', JSON.stringify(view) === JSON.stringify(settled));
+    equal(`returns: the head of the view: ${count(view.runs)} preparations; h = −a ln a − b ln b = ${view.h.toFixed(6)} with a = (1 + 1/√5)/2, the doubles of the law's Python; and how many pages of home 0 each home holds at its versions 4 to 9`,
+      [view.runs, view.h, view.a, view.b, view.lengths, view.menus.map((m) => m.menu)], [fix.study.runs, fix.study.h, fix.study.a, fix.study.b, fix.study.lengths, returns.MENUS]);
+    const twoReturns = pick(['menu', 'first', 'last', 'runs', 'transfers', 'differ', 'equal_weight', 'contrast', 'equal_weight_contrast', 'moved']);
+    equal('returns: the view\'s table of the returns, in exact arithmetic here and with fractions in the fixture: per menu and second question the probability that the last decision of home 0 differs from its first, how many of the 144 pairs of poles give a negative last decision, and the difference of the means over the second questions off and on the axis of the first question',
+      view.menus.map(twoReturns), fix.study.menus.map(twoReturns));
+    const onAxis = (m, q) => !returns.reader.oblique(m.first, q), repeated = view.menus.filter((m) => m.first === m.last), crossed = view.menus.filter((m) => m.first !== m.last);
+    expect('returns: in the menus 00, 11 and 55 that probability is 0 after a second question on the axis of the first and 2/5 after each of the ten others; with poles of equal weight it is 0 and 64 of 144, a difference of 4/9 in place of 2/5',
+      repeated.length === 3 && repeated.every((m) => m.differ.every((x, q) => same(x, onAxis(m, q) ? [0, 0, 1] : [2, 0, 5])) && m.equal_weight.every((c, q) => c === (onAxis(m, q) ? 0 : 64))
+        && same(m.contrast, [2, 0, 5]) && same(m.equal_weight_contrast, [4, 0, 9]) && same([m.moved.short, m.moved.full], [[2, 0, 5], [4, 0, 5]])));
+    expect('returns: in the menus 10 and 15 the two returns differ by 2/5 for the two-page record and by 8/25 for the three-page record, and the single last decision differs from the first with a difference of 2√5/25',
+      crossed.length === 2 && crossed.every((m) => same([m.moved.short, m.moved.full], [[2, 0, 5], [8, 0, 25]]) && same(m.contrast, [0, 2, 25])));
+    const derivatives = pick(['menu', 'short', 'full']);
+    equal('returns: the three derivatives of the two-page and of the three-page record of every menu (short_response and full_response of the result: full record, angular sector, log multiplicity), the number of words per sector, and the three values the two returns give: 5/2 times the difference of the return probabilities, times h, h less the edge and the edge (edge ln 5 for two pages, ln 5/2 for three pages of a repeat, ln 4 for three pages of a mixed menu)',
+      view.menus.map(derivatives), fix.study.menus.map(derivatives));
+    const lines = [['two pages', view.menus[0].short], ['three pages of a repeat', view.menus[0].full], ['three pages of a mixed menu', crossed[0].full]];
+    expect(`returns: every measured derivative is within 2e-13 of the value the two returns give, in all five menus; to six digits those values are the note's: ${lines.map(([name, x]) => `${name} ${six(x.predicted)}`).join('; ')}`,
+      view.menus.every((m) => [m.short, m.full].every((x) => x.measured.every((y, i) => fine(y, x.predicted[i]))))
+      && same(lines.map(([, x]) => six(x.predicted)), ['+0.589514, −1.019923, +1.609438', '+1.179029, −0.430409, +1.609438', '+0.471612, −0.637424, +1.109035']));
+    equal('returns: the test with one final decision in the menus 10 and 15: the three second questions whose probabilities change, their rates −1, (1 + √5)/2 and (1 − √5)/2, the probability of a differing last decision after each of them, a change of that probability of 0, the sum of the two return probabilities at each of them with its change at those rates, and the three derivatives of the three-page record',
+      crossed.map((m) => [m.menu, m.blind]), fix.study.menus.filter((m) => m.blind).map((m) => [m.menu, m.blind]));
+    const cross = ([a, b, d], [p, q, e]) => [F(a * p + 5 * b * q, d * e), F(a * q + b * p, d * e)];
+    const nought = (pairs) => [0, 1].every((i) => pairs.reduce((s, x) => s.add(x[i]), F(0)).eq(0));
+    expect('returns: in both, the rates add up to zero and so do the rates times those probabilities, (5 − √5)/10, 2/5 and 3/5, in exact arithmetic; the derivative of the full record is h within 2e-13 all the same, and that of the log multiplicity ln 4',
+      crossed.every((m) => same(m.blind.rates, [[-1, 0, 1], [1, 1, 2], [1, -1, 2]]) && same(m.blind.differ, [[5, -1, 10], [2, 0, 5], [3, 0, 5]]) && m.blind.final_mismatch === 0
+        && nought(m.blind.rates.map((x) => cross(x, [1, 0, 1]))) && nought(m.blind.rates.map((x, i) => cross(x, m.blind.differ[i])))
+        && fine(m.blind.derivatives[0], view.h) && fine(m.blind.derivatives[2], python.log(4))));
+    const [gained] = [0, 1].map((i) => crossed.map((m) => m.blind.rates.map((x, k) => cross(x, m.blind.returns[k])).reduce((sum, x) => sum.add(x[i]), F(0))));
+    expect('returns: in both, the two return probabilities add up to 2/5, 4/5 and 4/5 at those three questions, and at those rates their sum changes by 2/5, in exact arithmetic: 5/2 of h times that change is h, the derivative of the full record',
+      crossed.every((m, i) => same(m.blind.returns, [[2, 0, 5], [4, 0, 5], [4, 0, 5]]) && same(m.blind.moved, [2, 0, 5]) && gained[i].eq(F(2, 5)) && fine(2.5 * (2 / 5) * view.h, m.blind.derivatives[0])));
+    equal('returns: in the menus 10 and 15, probability moved from the second question that repeats the first question to the one that repeats the last: the three derivatives of the two-page record and of the three-page record, and the change of the return probabilities under that move',
+      crossed.map((m) => [m.menu, m.relocation]), fix.study.menus.filter((m) => m.relocation).map((m) => [m.menu, m.relocation]));
+    expect(`returns: those derivatives are h, h − ln 5 and ln 5 for the two-page record (${six(crossed[0].relocation.short)}) and 0, 0 and 0 for the three-page record, each within 2e-13; under that move the first return probability changes by 2/5 and the sum of the two by 0`,
+      crossed.every((m) => [view.h, view.h - python.log(5), python.log(5)].every((x, i) => fine(m.relocation.short[i], x)) && m.relocation.full.every((x) => fine(x, 0))
+        && same(m.relocation.moved.short, [2, 0, 5]) && same(m.relocation.moved.full, [0, 0, 1])));
+    equal(`returns: the two numbers of the record that the note derives under stated hypotheses, h/3 and (ln 5 − h)/3: ${view.bounds.full_record.toFixed(6)} and ${view.bounds.angular.toFixed(6)}`,
+      [view.bounds, view.bounds.full_record, view.bounds.angular], [fix.study.bounds, view.h / 3, (python.log(5) - view.h) / 3]);
+    equal(`returns: the returns of the law's five books with every input as the seed draws it, which the view names beside the exact probabilities, are those of records/modular/views.json: ${view.ordinary.aligned_match} of ${view.ordinary.aligned_match} came back as they left after a second question on the axis of the first, ${view.ordinary.oblique_miss} of ${view.ordinary.oblique_miss + view.ordinary.oblique_match} came back reversed after another`,
+      [view.ordinary, { ...returns.ORDINARY }], [fixture('modular').ordinary_returns, fixture('modular').ordinary_returns]);
+    say(`returns: ${total - before[0] - (failed - before[1])} of ${total - before[0]} comparisons equal · ${count(screens)} screens settled by the kernel · ${((performance.now() - began) / 1000).toFixed(1)} s`);
   });
 
   // ---- how long a corner keeps its turn (the player's field reader on larger spheres)

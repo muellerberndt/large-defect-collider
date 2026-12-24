@@ -3,18 +3,20 @@
 // observer reconstructs from its book, the order witness on it, the growth of the region
 // it has surveyed, the bit words of the records before its record, the two loop readings
 // of the law's pair reader, the entropy and openness of a summary of three pages, the
-// angle between two questions as one mark per seal gives it, and the four pages of the law's
-// survey with the family of distributions of the two later ones.
+// angle between two questions as one mark per seal gives it, the four pages of the law's
+// survey with the family of distributions of the two later ones, and the three pages of one
+// author between two fixed questions with what two returns predict of their entropy.
 //
 // The kernel makes the law's moves on the seeded input, or on a prepared tape that replaces
 // the private input of named homes and nothing else. Every reading below is taken from the
 // seals the named observer holds; the contacts are found by matching receipts, never read
 // from the screen's table. The drawings add what they say they add: columns, a chart, a height.
-// The entropy, the angle and the survey experiment also count over every setting of private
-// poles, which an experimenter runs through and no home holds: their views say so. The survey
-// names the author of a reply that another seal carries by the screen's table of contacts, as
-// the law's collector does, and its view says that too.
-import {settle, law, causal, readings, pair, hierarchy, entropy, angles, survey, same} from '../kernel/janus-readers.js?v=13';
+// The entropy, the angle and the survey experiment and the experiment on two returns also
+// count over every setting of private poles, which an experimenter runs through and no home
+// holds: their views say so. The survey and the experiment on two returns name the author of a
+// reply that another seal carries by the screen's table of contacts, as the law's collectors
+// do, and their views say that too.
+import {settle, law, causal, readings, pair, hierarchy, entropy, angles, survey, returns, same} from '../kernel/janus-readers.js?v=14';
 
 const fmt=n=>Number(n).toLocaleString('en-US');
 const MONO='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';
@@ -22,20 +24,23 @@ const MONO='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';
 // ---- a run settled here
 // The inputs offered for a screen and seed: the seeded one, the prepared control of the law's
 // pair record, the preparation of the law's entropy records that the player shows, one
-// preparation of each block of the law's angle records, and one preparation of each setting
-// of the law's survey records.
+// preparation of each block of the law's angle records, one preparation of each setting of
+// the law's survey records, and one preparation of each menu of the law's records of returns.
 const BLOCK={angles0:0,angles1:1};
 const SETTING={survey00:'00',survey01:'01',survey10:'10',survey11:'11'};
+const MENU={returns00:'00',returns11:'11',returns55:'55',returns10:'10',returns15:'15'};
 export const inputs=(level,seed)=>[{name:'seed',text:'As the seed draws it'},
   ...(level===0&&String(seed)==='1044'?[{name:'pole',text:'Opposite pole at home 2, slot 3'}]:[]),
   ...(level===0&&String(seed)==='321'?[{name:'entropy',text:'Fixed questions at homes 0 and 1'},
     {name:'angles0',text:'Two questions per home, block 0'},{name:'angles1',text:'Two questions per home, block 1'},
-    ...Object.entries(SETTING).map(([name,s])=>({name,text:`Second replies asked ${s[0]} and ${s[1]}`}))]:[])];
+    ...Object.entries(SETTING).map(([name,s])=>({name,text:`Second replies asked ${s[0]} and ${s[1]}`})),
+    ...Object.entries(MENU).map(([name,m])=>({name,text:`Home 0 asked ${m[0]} first and ${m[1]} last`}))]:[])];
 function prepared(level,seed,input){
   if(level!==0) return null;
   if(input==='entropy') return String(seed)==='321'?entropy.shown().tape:null;
   if(Object.hasOwn(BLOCK,input)) return String(seed)==='321'?angles.shown(BLOCK[input]).tape:null;
   if(Object.hasOwn(SETTING,input)) return String(seed)==='321'?survey.shown(SETTING[input]).tape:null;
+  if(Object.hasOwn(MENU,input)) return String(seed)==='321'?returns.shown(MENU[input]).tape:null;
   if(input!=='pole') return null;
   const [,slots]=law.opening(20,seed)[2];
   return {2:{poles:[null,null,law.opp[slots[2][1]]]}};
@@ -277,6 +282,38 @@ export function surveyStudy(){
   if(SURVEY) return SURVEY;
   const s=survey.study();
   return SURVEY={...s,readers:survey.READERS,per:s.settings[0].trials};
+}
+
+// ---- an entropy change predicted from two returns (the menu records of the law's modular note)
+// The record is on 20 homes with seed 321. An experimenter gives home 0 one port e as the
+// direction it opens on, as its first question and as the pole of its first reply, and a port
+// f as its last question. A menu names e and f. The second question of home 0 and the poles
+// of its second and third reply run through all 12³ settings.
+// returnsRun(run, obs, input): the three pages of home 0 on the run on the screen, read as the
+// law's collector reads them from the last book of home 19 (returns.collect.read), and for
+// each version of home obs how many of them its records hold: its own replies up to its
+// version 3, then the start of the three that its seals carry (returns.held). Fails where the
+// run is not the preparation of that menu which the player shows: the pages of every home
+// have to be the pages its own input gives by the law's response.
+export function returnsRun(run,obs,input){
+  const menu=MENU[input], plan=returns.shown(menu), begin=returns.start(plan.first,plan.last,plan.preparation), R=law.replay(run,2);
+  const pages=run.n===20?returns.collect.read(new Map(R.books[19].at(-1).map(i=>[i,R.seals[i]])),returns.contacts()):null;
+  if(!pages||!begin.every((own,h)=>same(law.replies(own),run.own[h]))||!same(pages,run.own[0])) throw Error('The run on the screen is not the preparation of the record of two returns.');
+  const held=run.clocks[obs].map(v=>returns.held(R,obs,v).length), [q,u,v]=plan.preparation;
+  // oblique: the second question is neither the first nor the last question nor a port opposite to one of them
+  // to: which home a reply went to, from the contacts of the screen
+  return {menu,first:plan.first,last:plan.last,question:q,oblique:[plan.first,plan.last].every(p=>q!==p&&q!==law.opp[p]),poles:[plan.first,u,v],
+    place:plan.place,count:12**3,word:returns.word(pages),held,
+    pages:pages.map((page,k)=>({reply:k+1,to:run.near[0][k],page,since:held.findIndex(n=>n>k)+1}))};
+}
+// returnsStudy(): what does not depend on the run on the screen (returns.study). The three
+// pages of all 8,640 preparations of the five menus follow from the input of home 0 by the
+// law's response, and no screen is settled; the result of the law's reader is worked out from
+// those words here, in a fraction of a second. opposite: the port opposite to each port.
+let RETURNS=null;
+export function returnsStudy(){
+  if(RETURNS) return RETURNS;
+  return RETURNS={...returns.study(),per:12**3,opposite:[...law.opp]};
 }
 
 // ---- drawings

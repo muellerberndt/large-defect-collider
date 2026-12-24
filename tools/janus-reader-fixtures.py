@@ -9,8 +9,8 @@ From any other folder, give that root in PYTHONPATH. -B keeps Python from writin
 into the law's folders. Nothing is written there: the fixtures go to fixtures/janus/readers/
 of the Collider (or to --out DIR). Name parts to redo only those, for example
 `... janus-reader-fixtures.py pair control`. The part entropy settles 8,640 screens and takes
-about a minute; the part angles settles 6,912 and the part survey 9,216, with 32 more in the
-law's test of two other schedules.
+about a minute; the part angles settles 6,912, the part survey 9,216 with 32 more in the
+law's test of two other schedules, and the part returns 8,640 with 30 more in such a test.
 
 Four files of the law's hierarchy folder write a record when they run: triple.py, operators.py
 and encodings.py as commands, and angles.experiment in its last line. The part angles imports
@@ -22,6 +22,9 @@ survey/collect.py writes a record when it is run as a command with --save. The p
 imports the six files of survey/ and calls their functions, never a command. It also writes
 one file for the player: docs/data/janus/survey.json of the Collider (or --site DIR), the text
 of records/survey/results.json as the law's code returns it.
+
+modular/collect.py writes a record when it is run as a command with --save. The part returns
+imports collect.py and reader.py of modular/ and calls their functions, never a command.
 
 The script imports the readers of model/candidate_laws/janus unchanged and calls them as their
 own command lines do. For every record file of the law it compares what the code returns with
@@ -51,7 +54,7 @@ from model.candidate_laws.janus.fields import causal, collect, control, cores, g
 LAW = Path(law.__file__).resolve().parent
 ROOT = LAW.parents[2]  # the repository of the law: the folder that holds model/
 RECORDS = LAW / "records"
-PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy", "modular", "entropy", "angles", "survey")
+PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy", "modular", "entropy", "angles", "survey", "returns")
 COMPACT = dict(separators=(",", ":"))
 PRETTY = dict(indent=2)
 SORTED = dict(separators=(",", ":"), sort_keys=True)
@@ -1240,12 +1243,260 @@ def part_survey():
     )
 
 
+def part_returns():
+    """Three pages of one author between two fixed requests, and what two returns predict (modular/collect.py, reader.py).
+
+    collect.read, collect.run, reader.load, reader.analyze and everything it calls are the
+    law's, called unchanged. Neither file is run as a command, so the --save of collect.py
+    never applies, and neither writes anything when its functions are called. The three tests
+    of test_modular.py on these records are run as they stand; they read the records and write
+    nothing. Added here: law.run is watched while collect.run settles its 8,640 screens and
+    while the law's test settles 30 more in the two other schedules. On every screen the three
+    pages of every home in the last book of home 19 are compared with the pages worked out
+    from that home's own input by the law's response (law.reports, law.compare, network.pole);
+    and what the book of every home holds of the replies of home 0 at each of its versions 4
+    to 9, where collect.read requires every copy to agree, is compared with the pages worked
+    out from the input of home 0, as is every single copy in those books: the pages under the
+    seal of home 0 and the receipt in the seal of each of its contacts. Every argument at
+    which reader.py takes a logarithm, with the value Python returned and the double nearest
+    to the true value, worked out with decimal arithmetic; the numbers of the Collider's view;
+    and one preparation of each menu, which the player shows.
+    """
+    from decimal import Decimal, localcontext
+    from fractions import Fraction as F
+    from itertools import product
+    import math
+
+    from model.candidate_laws.janus import test_modular
+    from model.candidate_laws.janus.entropy.check import plus, times
+    from model.candidate_laws.janus.modular import collect as menus
+    from model.candidate_laws.janus.modular import reader
+
+    contacts = [[int(j) for j in row] for row in network.levels()[0][0].across]
+
+    def direct(entry):
+        """The three pages of a home from its own input: the opening direction and three (request, pole)."""
+        p, slots = entry
+        rows = []
+        for q, u in slots:
+            x, y = law.reports(p, q, u)
+            rows.append(law.Page(x, q, y, law.compare(x, y)))
+            p = network.pole(q, rows[-1].w)
+        return tuple(rows)
+
+    watch = {}
+    settle = law.run
+
+    def looked(level, start, order=0, half=None):
+        result = settle(level, start, order, half)
+        pages, books, _, _ = result
+        last = books[19][-1]
+        mine = direct(start[0])
+        watch["screens"] += 1
+        watch["homes"] += len(start)
+        watch["differ"] += sum(last[h][0] != direct(start[h]) for h in range(len(start)))
+        for log in books:
+            for seals in log:
+                prefix = tuple(menus.read(seals, contacts))
+                watch["books"] += 1
+                watch["books_differ"] += prefix != mine[: len(prefix)]
+                # every copy of the replies of home 0 in this book, one by one: its own seal and the receipts of its contacts
+                copies = [seals[0][0]] if 0 in seals else []
+                for origin, (_, heard) in seals.items():
+                    copies += [row for peer, row in zip(contacts[origin], heard, strict=True) if peer == 0]
+                watch["copies"] += len(copies)
+                watch["copies_differ"] += sum(tuple(row) != mine[: len(row)] for row in copies)
+        watch["digests"].update(network.digest(pages, books).encode())
+        return result
+
+    def watched(function, *arguments):
+        watch.update(screens=0, homes=0, differ=0, books=0, books_differ=0, copies=0, copies_differ=0, digests=hashlib.sha256())
+        law.run = looked
+        try:
+            value = function(*arguments)
+        finally:
+            law.run = settle
+        return value, dict(settlements=watch["screens"], homes_compared=watch["homes"], direct_differs=watch["differ"],
+                           direct_equal=watch["differ"] == 0, books_compared=watch["books"], books_differ=watch["books_differ"],
+                           copies_compared=watch["copies"], copies_differ=watch["copies_differ"],
+                           digests_sha256=watch["digests"].hexdigest())
+
+    def word_of(pages):
+        return "".join("+" if s == 1 else "-" for p in pages for s in (p.x, p.y, p.w))
+
+    # collect.py: the 1,728 preparations of each menu
+    docs, receipts = {}, {}
+    for name in reader.MENUS:
+        first, last = map(int, name)
+        t = time.process_time()
+        data, seen = watched(menus.run, last, first)
+        timed(f"menu {name}: 1,728 settlements", t)
+        docs[name] = data
+        receipts[name] = dict(
+            record=against_record(f"modular/menu{name}.json", data, COMPACT),
+            **seen,
+            head={key: item for key, item in data.items() if key not in ("words", "prefix_lengths")},
+            prefix_lengths=data["prefix_lengths"],
+            different_words=len(set(data["words"])),
+            words_sha256=sha("".join(data["words"])),
+        )
+
+    # reader.py, with a look at every logarithm it takes. The law's code is unchanged.
+    taken = {}
+
+    def looked_at(x):
+        y = math.log(x)
+        taken[float(x)] = y
+        return y
+
+    assert reader.log is math.log
+    reader.log = looked_at
+    try:
+        t = time.process_time()
+        results = reader.analyze()
+        timed("reader.analyze", t)
+    finally:
+        reader.log = math.log
+    for x in (reader.A, reader.B):  # the two logarithms of reader.H, taken when the file was imported
+        taken[x] = math.log(x)
+    assert reader.H == -reader.A * taken[reader.A] - reader.B * taken[reader.B]
+
+    def nearest(x):
+        exact = F(x)
+        with localcontext() as context:
+            context.prec = 150
+            return float(Decimal(exact.numerator).ln() - Decimal(exact.denominator).ln())
+
+    rows = sorted([x, y, nearest(x)] for x, y in taken.items())
+    off = [dict(function="log", argument=x, returned=y, nearest=z) for x, y, z in rows if y != z]
+
+    # The law's own tests: the result, the entropy of finite transfers, the two other schedules.
+    t = time.process_time()
+    tests = ["test_turn_surveys", "test_direct_entropy_and_blind_prediction", "test_receipts_other_schedules"]
+    test_modular.test_turn_surveys()
+    test_modular.test_direct_entropy_and_blind_prediction()
+    _, other = watched(test_modular.test_receipts_other_schedules)
+    timed("the three tests of test_modular.py", t)
+    selection = [dict(menu=name, order=order, inputs=[q, u, v], place=q * 144 + u * 12 + v, word=docs[name]["words"][q * 144 + u * 12 + v])
+                 for name, order, (q, u, v) in product(reader.MENUS, (0, 1), [(0, 2, 4), (7, 5, 11), (1, 8, 0)])]
+    assert other["settlements"] == len(selection)
+
+    # The numbers of the Collider's view, worked out here from the law's records with the law's functions and with fractions.
+    def over(pair):
+        p, q = F(pair[0]), F(pair[1])
+        d = math.lcm(p.denominator, q.denominator)
+        return [int(p * d), int(q * d), d]
+
+    def exact_contrast(table, e):
+        yes = [x for q, x in enumerate(table) if reader.oblique(e, q)]
+        no = [x for q, x in enumerate(table) if not reader.oblique(e, q)]
+        return tuple(sum(F(x[i]) for x in yes) / len(yes) - sum(F(x[i]) for x in no) / len(no) for i in (0, 1))
+
+    loaded = {name: reader.load(name) for name in reader.MENUS}
+    differ = {name: [reader.mismatch(table) for table in loaded[name][0]] for name in reader.MENUS}
+    study = []
+    for name in reader.MENUS:
+        e, f = map(int, name)
+        d, ms = results["menus"][name], differ[name]
+        words = json.loads(record(f"modular/menu{name}.json"))["words"]
+        counts = [sum(w[8] == "-" for w in words[144 * q: 144 * (q + 1)]) for q in reader.PORTS]
+        once, again = differ[f"{e}{e}"], differ[f"{f}{f}"]
+        me, mf = [reader.real(x) for x in once], [reader.real(x) for x in again]
+        small = [2.5 * x for x in me]
+        both = [2.5 * (x + y) for x, y in zip(me, mf, strict=True)]
+
+        def predicted(gain, edge):
+            dn = reader.contrast(gain, e)
+            return [dn * factor for factor in (reader.H, reader.H - edge, edge)]
+
+        row = dict(
+            menu=name, first=e, last=f, runs=d["runs"], transfers=d["directions"],
+            differ=[over(m) for m in ms],
+            equal_weight=counts,
+            contrast=over(exact_contrast(ms, e)),
+            equal_weight_contrast=over(exact_contrast([(F(c, 144), 0) for c in counts], e)),
+            moved=dict(short=over(exact_contrast(once, e)), full=over(exact_contrast([plus(x, y) for x, y in zip(once, again, strict=True)], e))),
+            short=dict(words=d["short"], measured=d["short_response"], predicted=predicted(small, math.log(5))),
+            full=dict(words=d["full"], measured=d["full_response"], predicted=predicted(both, math.log(5) / 2 if e == f else math.log(4))),
+        )
+        if e != f:
+            # The rates of reader.blind_test, written out again: -1 at the first request and (1 + sqrt 5)/2, (1 - sqrt 5)/2 at the two others.
+            blind = d["blind_transfer"]
+            rates = [(-1, 0), (F(1, 2), F(1, 2)), (F(1, 2), -F(1, 2))]
+            shift = [(0, 0)] * 12
+            for q, rate in zip(blind["ports"], rates, strict=True):
+                shift[q] = rate
+            scores = reader.profile(e, loaded[name][0], 3)["scores"]
+            assert plus(*shift) == (0, 0) and plus(*(times(x, m) for x, m in zip(shift, ms, strict=True))) == (0, 0)
+            assert [sum(reader.real(x) * value for x, value in zip(shift, line, strict=True)) for line in scores] == blind["derivatives"]
+            # The two returns at those rates, and under the move from the second request e to the second request f.
+            two = [plus(x, y) for x, y in zip(once, again, strict=True)]
+            turned = plus(*(times(x, m) for x, m in zip(shift, two, strict=True)))
+            less = lambda x, y: (F(x[0]) - F(y[0]), F(x[1]) - F(y[1]))
+            slid = dict(short=less(once[f], once[e]), full=less(two[f], two[e]))
+            reader.close(2.5 * reader.real(turned) * reader.H, blind["derivatives"][0])
+            reader.close(2.5 * reader.real(slid["short"]) * reader.H, d["relocation"]["short"][0])
+            reader.close(2.5 * reader.real(slid["full"]) * reader.H, d["relocation"]["full"][0])
+            row["blind"] = dict(ports=blind["ports"], rates=[over(rate) for rate in rates], differ=[over(ms[q]) for q in blind["ports"]],
+                                returns=[over(two[q]) for q in blind["ports"]], moved=over(turned),
+                                final_mismatch=blind["final_mismatch"], derivatives=blind["derivatives"])
+            row["relocation"] = dict(short=d["relocation"]["short"], full=d["relocation"]["full"], moved={key: over(value) for key, value in slid.items()})
+        study.append(row)
+    mixed = results["menus"]["10"]["relocation"]
+
+    # The preparation of each menu that the player shows: the second request, its pole and the
+    # pole of the third reply as seed 321 draws them for home 0.
+    seeded = law.opening(20, 321)
+    q, u, v = seeded[0][1][1][0], seeded[0][1][1][1], seeded[0][1][2][1]
+    index = q * 144 + u * 12 + v
+    shown = {}
+    for name in reader.MENUS:
+        e, f = map(int, name)
+        start = list(seeded)
+        start[0] = (e, ((e, e), (q, u), (f, v)))
+        pages, books, _, clocks = law.run(0, tuple(start), order=2)
+        final = books[19][-1]
+        three = tuple(menus.read(final, contacts))
+        assert docs[name]["words"][index] == word_of(three)
+        held = []
+        for h in range(20):
+            row = []
+            for version in clocks[h]:
+                if version < 4:
+                    prefix = tuple(final[0][0][:version]) if h == 0 else ()
+                else:
+                    prefix = tuple(menus.read(books[h][version - 4], contacts))
+                assert prefix == three[: len(prefix)]
+                row.append(len(prefix))
+            held.append(row)
+        assert [row[3:] for row in held] == docs[name]["prefix_lengths"]
+        shown[name] = dict(
+            preparation=[q, u, v], place=index, word=word_of(three), digest=network.digest(pages, books),
+            pages=[list(p) for p in three], to=contacts[0], last_versions=sorted({c[-1] for c in clocks}), held=held,
+            direct_equal=all(final[h][0] == direct(start[h]) for h in range(20)),
+        )
+
+    return dict(
+        note="20 homes, seed 321, schedule 2. A menu names the first and the last request of home 0: it opens on the first request and is asked it with that pole, then a second request q with the pole u, then the last request with the pole v. A preparation is [q, u, v]; place is its index in the order of the record, 144 q + 12 u + v. A word is the nine signs xyw of the three pages of home 0. settlements: the screens law.run settled; homes_compared and direct_differs: on each of them, the three pages of every home in the last book of home 19 against the pages worked out from that home's own input; books_compared and books_differ: on each of them, what the book of each home holds of the replies of home 0 at each of its versions 4 to 9 (collect.read, which requires every copy to agree) against the start of the pages worked out from the input of home 0; copies_compared and copies_differ: in each of those books, every copy of the replies of home 0, one by one (the pages under its own seal and the receipt in the seal of each of its contacts), against that start; digests_sha256: SHA-256 over the digests (network.digest) of those screens, one after another. prefix_lengths: per home, how many pages of home 0 its book holds at its versions 4 to 9. logarithms: every argument at which reader.py takes a logarithm, as compact JSON: [argument, the value this Python returned, the double nearest to the logarithm]; off: the arguments at which the two differ. study: the numbers of the Collider's view; a number (a + b sqrt(5))/d is [a, b, d]; differ: per second request, the probability that the last decision differs from the first (reader.mismatch); equal_weight: per second request, how many of its 144 pairs of poles give a negative last decision; contrast, equal_weight_contrast and moved: the mean over the ten second requests oblique to the first request less the mean over the two on its axis, with fractions; blind.returns: the sum of the two return probabilities at the three second requests of the blind test, and blind.moved its change at the rates of that test; relocation.moved: the change of the first return probability, and of the sum of the two, when probability moves from the second request equal to the first request to the one equal to the last; predicted: reader.contrast of the gain of reader.analyze times h, h - edge and edge. shown: per menu the screen of one preparation; held: per home, how many pages of home 0 its records hold at its versions 1 to 9 (up to version 3 the replies home 0 has written itself, from version 4 on what collect.read finds in a book).",
+        menus=receipts,
+        results=dict(record=against_record("modular/results.json", results, SORTED_PRETTY), value=plain(results)),
+        logarithms=dict(arguments=len(rows), log=canon(rows), off=off),
+        tests=dict(file="test_modular.py", passed=tests,
+                   other_schedules=dict(**other, orders=[0, 1], note="the word of each selected preparation, as the law's test finds it in schedules 0 and 1, in the order of its settlements", selection=selection)),
+        study=dict(runs=sum(len(doc["words"]) for doc in docs.values()), h=reader.H, a=reader.A, b=reader.B, lengths=docs["00"]["prefix_lengths"], menus=study,
+                   bounds=dict(full_record=mixed["full_record_double_radius_error_min"], angular=mixed["reverse_angular_double_radius_error_min"])),
+        contacts=contacts,
+        shown=shown,
+    )
+
+
 def sources():
     """Every module of the repository that the readers import, whichever parts ran."""
-    from model.candidate_laws.janus import test_entropy, test_hierarchy, test_survey  # noqa: F401
+    from model.candidate_laws.janus import test_entropy, test_hierarchy, test_modular, test_survey  # noqa: F401
     from model.candidate_laws.janus.entropy import check, gravity, run_stock, views  # noqa: F401
     from model.candidate_laws.janus.hierarchy import angles, causal_reader, encodings, operators, pasts, triple, verify  # noqa: F401
-    from model.candidate_laws.janus.modular import ordinary  # noqa: F401
+    from model.candidate_laws.janus.modular import ordinary, reader  # noqa: F401
+    from model.candidate_laws.janus.modular import collect as menus  # noqa: F401
     from model.candidate_laws.janus.survey import audit, ceiling, fisher, interval, tensor  # noqa: F401
     from model.candidate_laws.janus.survey import collect as replies  # noqa: F401
 
