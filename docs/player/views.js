@@ -1,24 +1,30 @@
 // The experiments of the player that need the law's own readers (kernel/janus-readers.js):
 // a screen of 20 or 80 homes settled in this page by the kernel, the causal set a named
 // observer reconstructs from its book, the order witness on it, the growth of the region
-// it has surveyed, the bit words of the records before its record, and the two loop readings
-// of the law's pair reader.
+// it has surveyed, the bit words of the records before its record, the two loop readings
+// of the law's pair reader, and the entropy and openness of a summary of three pages.
 //
 // The kernel makes the law's moves on the seeded input, or on a prepared tape that replaces
 // the private input of named homes and nothing else. Every reading below is taken from the
 // seals the named observer holds; the contacts are found by matching receipts, never read
 // from the screen's table. The drawings add what they say they add: columns, a chart, a height.
-import {settle, law, causal, readings, pair, hierarchy} from '../kernel/janus-readers.js?v=10';
+// The entropy experiment also counts over every setting of three private poles, which an
+// experimenter runs through and no home holds: its view says so.
+import {settle, law, causal, readings, pair, hierarchy, entropy} from '../kernel/janus-readers.js?v=11';
 
 const fmt=n=>Number(n).toLocaleString('en-US');
 const MONO='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';
 
 // ---- a run settled here
-// The inputs offered for a screen and seed: the seeded one, and the prepared control of the law's pair record.
+// The inputs offered for a screen and seed: the seeded one, the prepared control of the law's
+// pair record, and the preparation of the law's entropy records that the player shows.
 export const inputs=(level,seed)=>[{name:'seed',text:'As the seed draws it'},
-  ...(level===0&&String(seed)==='1044'?[{name:'pole',text:'Opposite pole at home 2, slot 3'}]:[])];
+  ...(level===0&&String(seed)==='1044'?[{name:'pole',text:'Opposite pole at home 2, slot 3'}]:[]),
+  ...(level===0&&String(seed)==='321'?[{name:'entropy',text:'Fixed questions at homes 0 and 1'}]:[])];
 function prepared(level,seed,input){
-  if(input!=='pole'||level!==0) return null;
+  if(level!==0) return null;
+  if(input==='entropy') return String(seed)==='321'?entropy.shown().tape:null;
+  if(input!=='pole') return null;
   const [,slots]=law.opening(20,seed)[2];
   return {2:{poles:[null,null,law.opp[slots[2][1]]]}};
 }
@@ -27,7 +33,10 @@ function prepared(level,seed,input){
 // the pages of every home, the observer's own sums).
 export function live({level,seed,observer,input='seed'}){
   const safe=Number.isSafeInteger(Number(seed));
-  const prepare=prepared(level,seed,input), run=settle(level,safe?Number(seed):BigInt(seed),{prepare}), n=run.n, obs=observer;
+  const prepare=prepared(level,seed,input);
+  // an input this screen and seed do not have is the seeded one
+  if(!prepare) input='seed';
+  const run=settle(level,safe?Number(seed):BigInt(seed),{prepare}), n=run.n, obs=observer;
   if(!(Number.isInteger(obs)&&obs>=0&&obs<n)) throw Error(`This screen has homes 0 to ${n-1}.`);
   const version=new Uint16Array(n), pages=new Uint8Array(3*n);
   run.arrivals[obs].forEach((batch,r)=>{for(const i of batch) version[i]=4+r;});
@@ -163,6 +172,36 @@ export function loopReadings(run){
     forecast=null;
   }
   return {loops:pair.LOOPS,homes:pair.PATCH,index,stops,forecast,last:T};
+}
+
+// ---- entropy and openness of a summary of three pages (the law's entropy records)
+// The record is on 20 homes with seed 321. A is the first reply of home 0; B and C are the
+// first and second replies of home 1. An experimenter fixes their questions, 1, 1 and 0, and
+// the opening directions of the two homes.
+// entropyRun(run): the three pages of the run on the screen, read as the law reads them, from
+// the seal of home 1 and from the last book of home 19, with the word of their nine signs.
+// Fails where the run is not the preparation of that record which the player shows.
+export function entropyRun(run){
+  const plan=entropy.shown(), pages=entropy.triple(law.replay(run,2)), word=entropy.word(pages);
+  if(run.n!==20||word!==entropy.direct(plan.arm).words[plan.setting]) throw Error('The run on the screen is not the preparation of the entropy record.');
+  // which home a reply went to: from the contacts of the screen
+  const to=[run.near[0][0],run.near[1][0],run.near[1][1]];
+  return {arm:plan.arm,poles:plan.poles,setting:plan.setting,word,signs:entropy.signs(word),k:entropy.k(word),
+    pages:[['A',0,1],['B',1,1],['C',1,2]].map(([name,home,reply],i)=>({name,home,reply,to:to[i],page:pages[i]}))};
+}
+// entropyStudy(): what does not depend on the run on the screen. The words of all 8,640
+// preparations are worked out from the inputs of the two authors with the law's response
+// and no screen is settled for them (entropy.study). For the labels, which of A, B and C the
+// record of each home fixes at each of its versions 1 to 9, the kernel settles 64 screens:
+// the first pole setting of each word of the openings 00 (entropy.books, entropy.labels).
+let STUDY=null;
+export function entropyStudy(){
+  if(STUDY) return STUDY;
+  const s=entropy.study(), masks=entropy.labels(entropy.books('00'));
+  const flat=m=>({labels:m.labels,H:m.H.value,openness:m.openness.value,H_slope:m.H_slope.value,openness_slope:m.openness_slope.value,
+    checks:m.checks.map(c=>({t:c.parameter.value,dH:c.dH.value,dOmega:c.dOmega.value,KL:c.KL.value}))});
+  return STUDY={runs:s.runs,a:entropy.A,b:entropy.B,groups:s.groups,pairs:s.pairs,masks,ceiling:s.ceiling,
+    three:{A:{...flat(s.triples.projections.A),...s.three.A},B:{...flat(s.triples.projections.B),...s.three.B}}};
 }
 
 // ---- drawings

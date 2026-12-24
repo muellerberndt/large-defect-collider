@@ -226,3 +226,42 @@ table.mini th{font-size:.68rem}
 /* Its tables keep every column in view on a narrow page. */
 @media(max-width:480px){table.mini.tight td,table.mini.tight th{padding-right:.55rem}}
 @media(max-width:340px){table.mini.tight td,table.mini.tight th{padding-right:.4rem}table.mini.tight td{font-size:.68rem}table.mini.tight th{font-size:.64rem}}
+
+/* Entropy and openness of a summary: no drawing of the screen on the right, so its caption opens the panel. */
+.canvas[hidden]+.caption{border-top:0}
+/* A chart of curves over a parameter: hairlines with their labels, one vertical axis, and the
+   values at the place the pointer or the arrow keys choose in the heading. */
+figure.trace.curves figcaption .v{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:0 .8rem;min-height:2.8em;white-space:normal}
+figure.trace.curves figcaption .v span{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+figure.trace.curves figcaption .v i{display:inline-block;width:.9rem;border-top:2px solid}
+figure.trace.curves .box{margin-left:2.1rem;cursor:crosshair;touch-action:pan-y}
+figure.trace.curves .curve{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+figure.trace.curves .grid{stroke:#14292c;stroke-width:1;vector-effect:non-scaling-stroke}
+figure.trace.curves .zero{stroke:#34575b}
+figure.trace.curves .ylab{position:absolute;left:-2.1rem;width:1.8rem;transform:translateY(-50%);text-align:right;font:.62rem/1 var(--mono);color:#7f9fa1;pointer-events:none}
+figure.trace.curves .xlabs{position:relative;height:.95rem;margin:.2rem 0 0 2.1rem;font:.62rem/1 var(--mono);color:#7f9fa1}
+figure.trace.curves .xlabs span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+figure.trace.curves .xlabs span.first{transform:none}
+figure.trace.curves .xlabs span.last{transform:translateX(-100%)}
+/* Two charts side by side where the panel is wide enough, each with its table. */
+.pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.2rem 1.4rem}
+.pair-grid>div{min-width:0}
+table.mini.snug{width:100%}
+table.mini.snug td,table.mini.snug th{padding-right:.6rem}
+table.mini.snug td:last-child,table.mini.snug th:last-child{padding-right:0}
+/* What the records of the observer fix: said for the version shown, and version by version in a strip to click. */
+table.mini td.on{color:var(--ink)}
+table.mini td.off{color:var(--sub)}
+@media(min-width:481px){table.mini.pages td[data-page]{white-space:nowrap}}
+table.mini.versions th,table.mini.versions td{padding:.3rem .45rem;text-align:center;white-space:nowrap}
+table.mini.versions th:first-child,table.mini.versions td:first-child{padding-left:0;text-align:left;color:var(--sub)}
+table.mini.versions [data-v]{cursor:pointer}
+table.mini.versions [data-v]:hover{background:#0d2427}
+table.mini.versions .now,table.mini.versions .now:hover{background:#123a3e;color:#e9fbfc}
+/* The reference: each probability with its exact value under it, the group with a bar, the group of the run marked. */
+table.mini.reference small{display:block;color:var(--sub);font-size:.92em}
+table.mini.reference .bar{display:block;height:3px;margin:.25rem 0 .05rem auto;border-radius:2px;background:#4af1f2}
+table.mini.reference td:first-child,table.mini.reference th:first-child{padding-left:.5rem}
+table.mini.reference tr.now td{background:#0e2926}
+table.mini.reference tr.now td:first-child{box-shadow:inset 2px 0 #4af1f2}
+@media(max-width:480px){table.mini.versions th,table.mini.versions td{padding:.3rem .22rem}}

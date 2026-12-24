@@ -5,9 +5,11 @@ in the model environment, with assertions on (no -O):
 
     PYTHONPATH=. python -B /path/to/large-defect-collider/tools/janus-reader-fixtures.py
 
--B keeps Python from writing byte code into the law's folders. Nothing is written there: the
-fixtures go to fixtures/janus/readers/ of the Collider (or to --out DIR). Name parts to redo
-only those, for example `... janus-reader-fixtures.py pair control`.
+From any other folder, give that root in PYTHONPATH. -B keeps Python from writing byte code
+into the law's folders. Nothing is written there: the fixtures go to fixtures/janus/readers/
+of the Collider (or to --out DIR). Name parts to redo only those, for example
+`... janus-reader-fixtures.py pair control`. The part entropy settles 8,640 screens and takes
+about a minute.
 
 The script imports the readers of model/candidate_laws/janus unchanged and calls them as their
 own command lines do. For every record file of the law it compares what the code returns with
@@ -34,13 +36,15 @@ if not __debug__:
 from model.candidate_laws.janus import law, network
 from model.candidate_laws.janus.fields import causal, collect, control, cores, geometry, pair, readings, stencil
 
-ROOT = Path.cwd().resolve()
 LAW = Path(law.__file__).resolve().parent
+ROOT = LAW.parents[2]  # the repository of the law: the folder that holds model/
 RECORDS = LAW / "records"
-PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy", "modular")
+PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy", "modular", "entropy")
 COMPACT = dict(separators=(",", ":"))
 PRETTY = dict(indent=2)
 SORTED = dict(separators=(",", ":"), sort_keys=True)
+SORTED_PRETTY = dict(indent=2, sort_keys=True)
+STYLES = ((COMPACT, "compact"), (SORTED, "compact, keys in order"), (PRETTY, "indent 2"), (SORTED_PRETTY, "indent 2, keys in order"))
 
 used_records = {}
 problems = []
@@ -97,7 +101,7 @@ def against_record(name, value, style):
     text = json.dumps(value, **style) + "\n"
     equal = text == stored
     out = dict(file=f"records/{name}", sha256=sha(stored), code_sha256=sha(text), equal=equal,
-               style="compact" if style is COMPACT else "compact, keys in order" if style is SORTED else "indent 2")
+               style=next(label for known, label in STYLES if style is known))
     if not equal:
         out["first_difference"] = first_difference(plain(value), json.loads(stored)) or "same values, other text"
         problems.append(f"records/{name}: {out['first_difference']}")
@@ -572,8 +576,142 @@ def part_modular():
     )
 
 
+def part_entropy():
+    """Three pages with fixed questions under every setting of their private poles (entropy/).
+
+    run_stock.run, views.labels, views.receipt, check.analyze, gravity.contrast and
+    gravity.comparison are the law's, called unchanged and never with --save; the three tests
+    of test_entropy.py are run as they stand. Added here: the same words from the inputs of
+    the two authors alone, by the law's own response (law.reports, law.compare, network.pole);
+    the run of one preparation that the Collider's player shows; and every argument at which
+    check.py and gravity.py take a logarithm, with the value math.log returned and the double
+    nearest to the logarithm, worked out with decimal arithmetic.
+    """
+    from collections import Counter
+    from decimal import Decimal, localcontext
+    from fractions import Fraction
+    from itertools import product
+    import math
+
+    from model.candidate_laws.janus import test_entropy
+    from model.candidate_laws.janus.entropy import check, gravity, run_stock, views
+
+    def word_of(pages):
+        return "".join("+" if s == 1 else "-" for p in pages for s in (p.x, p.y, p.w))
+
+    def page(p, q, u):
+        x, y = law.reports(p, q, u)
+        return law.Page(x, q, y, law.compare(x, y))
+
+    arms, stock = {}, {}
+    for arm in run_stock.ARMS:
+        t = time.process_time()
+        books = {}
+        data = run_stock.run(arm, books)
+        timed(f"arm {arm}: 1,728 settlements", t)
+        stock[arm] = data["words"]
+        # The same words without a screen: home 0 opens on its direction and is asked 1; home 1
+        # opens on its direction, is asked 1 and then, from the direction that reply left, 0.
+        direct = []
+        for u, v, z in product(range(12), repeat=3):
+            a, b = page(int(arm[0]), 1, u), page(int(arm[1]), 1, v)
+            direct.append(word_of([a, b, page(network.pole(b.q, b.w), 0, z)]))
+        value = dict(arm=arm, public=views.receipt(books))
+        if arm == "00":
+            value["masks"] = views.labels(books)
+            value["histogram"] = dict(Counter(label for row in value["masks"] for label in row))
+        timed(f"arm {arm}: with the receipts of its books", t)
+        first = {}
+        for i, w in enumerate(data["words"]):
+            first.setdefault(w, [i // 144, i // 12 % 12, i % 12])
+        arms[arm] = dict(
+            stock=against_record(f"entropy/{arm}.json", data, COMPACT),
+            views=against_record(f"entropy/views{arm}.json", value, SORTED_PRETTY),
+            head={key: item for key, item in data.items() if key != "words"},
+            settlements=len(data["words"]),
+            words=dict(sorted(Counter(data["words"]).items())),
+            words_sha256=sha("".join(data["words"])),
+            first=canon(first),
+            direct_equal=direct == data["words"],
+            public=value["public"],
+        )
+        if arm == "00":
+            arms[arm]["masks"] = [" ".join(row) for row in value["masks"]]
+            arms[arm]["histogram"] = value["histogram"]
+
+    # check.py and gravity.py, with a look at every logarithm they take. The law's code is unchanged.
+    seen = {}
+
+    def spy(name, function):
+        def looked(x):
+            y = function(x)
+            seen[name, float(x)] = y
+            return y
+        return looked
+
+    originals = check.log, gravity.log, gravity.log2
+    check.log, gravity.log, gravity.log2 = spy("log", math.log), spy("log", math.log), spy("log2", math.log2)
+    try:
+        t = time.process_time()
+        results = check.portable(check.analyze())
+        contrasts, external = gravity.contrast(), gravity.comparison()
+        timed("check.py and gravity.py", t)
+    finally:
+        check.log, gravity.log, gravity.log2 = originals
+    for name in ("books.json", "hierarchy/pasts.json"):
+        record(name)  # read by the law's code itself
+
+    def nearest(name, x):
+        with localcontext() as context:
+            context.prec = 150
+            value = Decimal(Fraction(x).numerator).ln() - Decimal(Fraction(x).denominator).ln()
+            return float(value / Decimal(2).ln() if name == "log2" else value)
+
+    rows = {name: sorted([x, y, nearest(name, x)] for (kind, x), y in seen.items() if kind == name) for name in ("log", "log2")}
+    off = [dict(function=name, argument=x, returned=y, nearest=z) for name, table in rows.items() for x, y, z in table if y != z]
+
+    # The law's own tests: the balances, the selection in two other schedules, the contrast.
+    t = time.process_time()
+    tests = ["test_measured_balances_and_controls", "test_replay_public_words_in_other_schedules", "test_full_observer_signal_and_external_control"]
+    for name in tests:
+        getattr(test_entropy, name)()
+    timed("the three tests of test_entropy.py", t)
+    selection = [dict(arm=arm, poles=[u, v, z], word=stock[arm][144 * u + 12 * v + z])
+                 for arm, (u, v, z) in product(run_stock.ARMS, [(0, 0, 0), (1, 3, 11), (11, 11, 11)])]
+
+    # The preparation the player shows: arm 00 with the three poles as seed 321 draws them.
+    start = list(law.opening(20, 321))
+    u, v, z = start[0][1][0][1], start[1][1][0][1], start[1][1][1][1]
+    start[0] = (0, ((1, u), *start[0][1][1:]))
+    start[1] = (0, ((1, v), (0, z), start[1][1][2]))
+    pages, books, _, clocks = law.run(0, tuple(start), order=2)
+    shown = dict(arm="00", poles=[u, v, z], word=stock["00"][144 * u + 12 * v + z], digest=network.digest(pages, books),
+                 pages=[list(p) for p in (pages[0, 1], pages[1, 3], pages[1, 6])], last_versions=sorted({c[-1] for c in clocks}))
+    assert word_of([law.Page(*p) for p in shown["pages"]]) == shown["word"]
+
+    return dict(
+        note="20 homes, seed 321, schedule 2. A is the first reply of home 0, to home 1; B and C are the first and second replies of home 1. An arm is the pair of opening directions of homes 0 and 1. A word is the nine signs xyw xyw xyw of A, B, C; words: word -> number of the 1,728 pole settings that give it; first: word -> the first setting [u, v, z] that gives it, as compact JSON; public: word -> SHA-256 of the books of that setting; masks: per home, which of A, B, C its record determines at its versions 1 to 9.",
+        arms=arms,
+        results=dict(record=against_record("entropy/results.json", results, SORTED_PRETTY), value=plain(results)),
+        gravity=dict(record=against_record("entropy/gravity.json", dict(janus=contrasts, external=external), SORTED_PRETTY),
+                     value=plain(dict(janus=contrasts, external=external))),
+        logarithms=dict(
+            note="every argument at which check.py and gravity.py take a logarithm, as compact JSON: [argument, the value this Python returned, the double nearest to the logarithm]. off: the arguments at which the two differ.",
+            arguments=sum(map(len, rows.values())),
+            log=canon(rows["log"]),
+            log2=canon(rows["log2"]),
+            off=off,
+        ),
+        tests=dict(file="test_entropy.py", passed=tests,
+                   other_schedules=dict(orders=[0, 1], note="the word of each selected setting, as the law's test finds it in schedules 0 and 1", selection=selection)),
+        shown=shown,
+    )
+
+
 def sources():
     """Every module of the repository that the readers import, whichever parts ran."""
+    from model.candidate_laws.janus import test_entropy  # noqa: F401
+    from model.candidate_laws.janus.entropy import check, gravity, run_stock, views  # noqa: F401
     from model.candidate_laws.janus.hierarchy import causal_reader, pasts, verify  # noqa: F401
     from model.candidate_laws.janus.modular import ordinary  # noqa: F401
 

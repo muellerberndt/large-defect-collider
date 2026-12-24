@@ -1,5 +1,7 @@
 // Small traces on one shared version axis. Click or drag a trace to move the playhead; the
-// value at the playhead appears in the heading of each trace.
+// value at the playhead appears in the heading of each trace. And a chart of curves over a
+// parameter of an experiment, which has no playhead: its heading shows the values at the
+// place the pointer or the arrow keys choose.
 const num=v=>Number.isFinite(v)?(v<0?'−':'')+(Number.isInteger(v)?Math.abs(v).toLocaleString('en-US'):Math.abs(v).toFixed(2)):'·';
 const NS='http://www.w3.org/2000/svg';
 const VB=1000;
@@ -9,6 +11,81 @@ function el(tag,attrs={},parent){
   for(const [k,v] of Object.entries(attrs)) e.setAttribute(k,v);
   if(parent) parent.append(e);
   return e;
+}
+
+// A chart of curves over a parameter, all on one vertical axis.
+//   x, y      [low, high] of the two axes
+//   xticks, yticks   [{at, text}]: a hairline with its label
+//   series    [{points: [[x, y], ...], color, width, dash, fill}]; fill shades from the curve to zero
+//   samples   the values of x the reading snaps to; readout(i) is the heading at samples[i] and
+//             rest the heading before any is chosen. The pointer chooses one, and so do the
+//             arrow keys while the chart has the focus.
+export function curves(host,{title,height=180,x:[x0,x1],y:[y0,y1],xticks=[],yticks=[],series=[],legend,samples=[],readout,rest='',hint=''}){
+  const fig=document.createElement('figure');fig.className='trace curves';
+  const cap=document.createElement('figcaption');
+  cap.innerHTML=`<span class="t">${title}</span><span class="v"></span>`;
+  fig.append(cap);
+  if(legend){const l=document.createElement('div');l.className='trace-legend';l.innerHTML=legend;fig.append(l);}
+  const box=document.createElement('div');box.className='box';fig.append(box);
+  const svg=el('svg',{viewBox:`0 0 ${VB} ${height}`,preserveAspectRatio:'none',height,role:'img','aria-label':title},box);
+  const top=8, bottom=height-8;
+  const X=v=>VB*(v-x0)/(x1-x0), Y=v=>top+(bottom-top)*(y1-v)/(y1-y0);
+  for(const k of xticks) el('line',{x1:X(k.at).toFixed(1),x2:X(k.at).toFixed(1),y1:0,y2:height,class:k.at===0?'zero':'grid'},svg);
+  for(const k of yticks) el('line',{x1:0,x2:VB,y1:Y(k.at).toFixed(1),y2:Y(k.at).toFixed(1),class:k.at===0?'zero':'grid'},svg);
+  for(const s of series){
+    const d=s.points.map(([px,py],i)=>`${i?'L':'M'}${X(px).toFixed(1)},${Y(py).toFixed(1)}`).join('');
+    if(s.fill) el('path',{d:`${d}L${X(s.points[s.points.length-1][0]).toFixed(1)},${Y(0).toFixed(1)}L${X(s.points[0][0]).toFixed(1)},${Y(0).toFixed(1)}Z`,fill:s.fill,class:'wash'},svg);
+    el('path',{d,stroke:s.color,'stroke-dasharray':s.dash||'',style:`stroke-width:${s.width||2}px`,class:'curve'},svg);
+  }
+  const cursor=el('line',{x1:0,x2:0,y1:0,y2:height,class:'cursor',visibility:'hidden'},svg);
+  // labels of the vertical axis to the left of the box, each at its line; those of the parameter under it
+  for(const k of yticks){
+    const s=document.createElement('span');
+    s.className='ylab';s.textContent=k.text;s.style.top=`${(100*Y(k.at)/height).toFixed(2)}%`;
+    box.append(s);
+  }
+  const axis=document.createElement('div');axis.className='xlabs';
+  xticks.forEach((k,i)=>{
+    const s=document.createElement('span'), at=100*X(k.at)/VB;
+    s.textContent=k.text;s.style.left=`${at.toFixed(2)}%`;
+    s.className=at<4?'first':at>96?'last':'';
+    axis.append(s);
+  });
+  fig.append(axis);
+  const v=cap.querySelector('.v');
+  v.innerHTML=rest;
+  let now=-1;
+  // the heading as one line of words, for a reader of the screen
+  const said=()=>[...v.children].map(e=>e.textContent).join(', ')||v.textContent;
+  const choose=i=>{
+    now=Math.max(0,Math.min(samples.length-1,i));
+    const at=X(samples[now]).toFixed(1);
+    cursor.setAttribute('x1',at);cursor.setAttribute('x2',at);cursor.setAttribute('visibility','visible');
+    v.innerHTML=readout(now);
+    box.setAttribute('aria-valuenow',samples[now]);box.setAttribute('aria-valuetext',said());
+  };
+  const nearest=e=>{
+    const r=box.getBoundingClientRect(), want=x0+(x1-x0)*(e.clientX-r.left)/r.width;
+    let best=0;
+    for(let i=1;i<samples.length;i++) if(Math.abs(samples[i]-want)<Math.abs(samples[best]-want)) best=i;
+    choose(best);
+  };
+  if(samples.length&&readout){
+    // the place of the reading is a slider along the parameter: it starts in the middle
+    box.tabIndex=0;
+    for(const [k,value] of Object.entries({role:'slider','aria-label':hint,'aria-valuemin':samples[0],'aria-valuemax':samples[samples.length-1],
+      'aria-valuenow':samples[samples.length>>1],'aria-valuetext':said()})) box.setAttribute(k,value);
+    box.addEventListener('pointermove',nearest);
+    box.addEventListener('pointerdown',nearest);
+    box.addEventListener('keydown',e=>{
+      const step=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!step) return;
+      e.preventDefault();e.stopPropagation();
+      choose(now<0?(samples.length>>1)+step:now+step*(e.shiftKey?10:1));
+    });
+  }
+  host.append(fig);
+  return fig;
 }
 
 // One trace. series: [{get(t), from, to, color, dash}], kind 'line' | 'step' | 'ticks'.

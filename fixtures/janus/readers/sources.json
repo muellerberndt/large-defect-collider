@@ -6,6 +6,9 @@
   "model/candidate_laws/janus/__init__.py": "ca23b0252b045707538073465a86ece1f2d985778fa4ce6badbe7a6573aa5426",
   "model/candidate_laws/janus/entropy/__init__.py": "964303c3bcd7ebcef2acb6cdc265a9873450d0b601d8bba760a03d975e6e697a",
   "model/candidate_laws/janus/entropy/check.py": "cee38727674bdc23aeef7911425fb99914c13a8115b9adaa8e5583a8f2470749",
+  "model/candidate_laws/janus/entropy/gravity.py": "bcefaf661ceefae1d4cdf838ec165bf2d942c20f597a8bc294660f1b11c2f49d",
+  "model/candidate_laws/janus/entropy/run_stock.py": "e5f66448e18095da51a807442b3d380fec7ec26bf5f36861e3e3b8e63ddd8e97",
+  "model/candidate_laws/janus/entropy/views.py": "dc3c5d1d8b71f46ea95d72c3796117a1f7d767f44175eca2bed9dd60128c95b3",
   "model/candidate_laws/janus/fields/__init__.py": "a9099478a018e4bff742e5834bc11da54ae2c72b193856987caa038ca862a3f7",
   "model/candidate_laws/janus/fields/causal.py": "8c2621107230bbe3d64ebadb57a4521fb63f795985c638c9a469d5376f523a5c",
   "model/candidate_laws/janus/fields/collect.py": "bfa00bfc603148e60f7924be2a6d42491490432be8d1d6331bd0cda869f5f2d2",
@@ -22,7 +25,8 @@
   "model/candidate_laws/janus/law.py": "0babce09997b167c334a293e02a3bc00594e2fda92fd2392b39dba114ecef04e",
   "model/candidate_laws/janus/modular/__init__.py": "b6cde136ffa7cbce49ba0c9b378c78e0d58534d49df1c2852eff6d92cf748c81",
   "model/candidate_laws/janus/modular/ordinary.py": "13665fd255a82ee023353753e0844f6f3a3fff21aca66fd77c8065b359bd3380",
-  "model/candidate_laws/janus/network.py": "38d1812aadce3491cc0e3a554ab9d4eb5892c6e804e614eccdcb838d06ac214f"
+  "model/candidate_laws/janus/network.py": "38d1812aadce3491cc0e3a554ab9d4eb5892c6e804e614eccdcb838d06ac214f",
+  "model/candidate_laws/janus/test_entropy.py": "c6bbdd6b6a5df1137749b7542d9713dcd0866fd9fa4aec1470a4f2831f2afa9c"
  },
  "imported_from_outside_the_folder": {
   "files": 23,
@@ -32,6 +36,18 @@
  "records": {
   "model/candidate_laws/janus/records/books.json": "4868279c5a0b15009f126096745040baedb04533dec25aea28e7580132b4f648",
   "model/candidate_laws/janus/records/control.json": "c3f2bbe5ab714aea7d1795b7d5a466fc9e3b78f00ef59b28753801800e28efc5",
+  "model/candidate_laws/janus/records/entropy/00.json": "2e1113f1206963c912cc26521be01d4b88e33f0bbf733d414e93da26ece7d47a",
+  "model/candidate_laws/janus/records/entropy/11.json": "6451746ebbbc451be4ec05886f4f1aa2b64ff7df99090c609bd8e657ee62ac2c",
+  "model/candidate_laws/janus/records/entropy/12.json": "d8d7dcd2eadb4fa2f3031401c239ee9d710c4b2bd59958bafce507288d62e915",
+  "model/candidate_laws/janus/records/entropy/21.json": "0cd9c4c12d59ac50a3897682d5edfc3efc96d1ce3dd6b7b249d37a947b4079dd",
+  "model/candidate_laws/janus/records/entropy/22.json": "c5942b40ceda26827faf8229b4a1a282d96753e7a050ab33ed2253abebaa3470",
+  "model/candidate_laws/janus/records/entropy/gravity.json": "4c0c69cf6a1624b7cf04307f4058b8ec5291d83ce22a757ceac3012729c36723",
+  "model/candidate_laws/janus/records/entropy/results.json": "31c4fa9e121cebdb26540bbeaa52f766069ca80018a778a5a05ebdb1af5d9b11",
+  "model/candidate_laws/janus/records/entropy/views00.json": "cc510b728bdae98ee2cb3c852f97af59f7ff9fc97d0c59526d4b251fa49cbc07",
+  "model/candidate_laws/janus/records/entropy/views11.json": "d4a54df1dcf78c56a9ecc3f2e11b9224c0530296ec5485962f5bf8fe21c7d4ee",
+  "model/candidate_laws/janus/records/entropy/views12.json": "1bce7ee2fdc9c3349483e377a63aaf4722b1eac6a8dc74eff114950db03ba9ec",
+  "model/candidate_laws/janus/records/entropy/views21.json": "1f8b1220bc611834ce7f29b33dea78c209a0eda5e08fa55db920391ef0bae335",
+  "model/candidate_laws/janus/records/entropy/views22.json": "a6ac7844b8c4030748a4fe777a7efaf44bae307063a72a44274c3532da311599",
   "model/candidate_laws/janus/records/geometry.json": "8c47050b0a6a9b38cfe21451c8a10f7dcc0250b09fadd80a422c0fe6a0c49489",
   "model/candidate_laws/janus/records/hierarchy/books/80-20261225.json": "99e7a07d126590fe773a05790a4a93f8dafbd023df37aaebd2c5885e99e6dc33",
   "model/candidate_laws/janus/records/hierarchy/books/80-20261226.json": "8d82ce9b305cad4f7721f70e97b2c0a5727afd0d8f54c8750e3b3140e2da722c",

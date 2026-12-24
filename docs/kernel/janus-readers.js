@@ -15,6 +15,10 @@
 //   hierarchy  hierarchy/causal_reader.py, verify.py, pasts.py   the bit words of causal pasts and their ranks
 //   modular    modular/ordinary.py  the turns of an author's direction: the table of single services
 //                                   and the turns in the pages every home holds, version by version
+//   entropy    entropy/run_stock.py, views.py, check.py, gravity.py   three pages with fixed questions
+//                                   under every setting of their private poles: the words, what each
+//                                   home's record determines of them, entropy and openness of a summary
+//   python     the arithmetic of Python that those records depend on (sum, round, log)
 //   law        law.py, network.py   the opening and a settled run, here made by the Collider's kernel;
 //                                   the modular parameter of a version (network.hand); one service
 //                                   and the weights of its poles
@@ -2274,3 +2278,771 @@ export const modular = { PORTS: MODULAR_PORTS, COUNT, MASS, times, plus: plusPai
   // The text of records/modular/views.json is text({ transition: transition_check(), books: check_views(cases) }).
   text: (value) => dumps(sortedKeys(value)) + '\n',
   starts, requestClass, tally, held: heldTallies, odds };
+
+// --- numbers as Python computes them -----------------------------------------------------------------
+// entropy/check.py and entropy/gravity.py compute with floating point. Their records are
+// reproduced byte for byte only where every operation returns the same double as in Python:
+//
+//   sum       sum() of Python 3.12 and later on floats: the first term is added to the integer
+//             0, the others with Neumaier's compensation, which is added at the end
+//   round     round(x, digits): the exact value of x, rounded to the nearest and half to even
+//   ratio     int / int: the double nearest to the quotient
+//   log, log2 math.log and math.log2. On the law's machine they return the double nearest to
+//             the logarithm at every argument its two scripts evaluate; the check holds this
+//             against the list in fixtures/janus/readers/entropy.json. Math.log of a
+//             JavaScript engine may lie one unit in the last place off (Math.log(3) of V8
+//             does), so the nearest double is worked out here with integers.
+
+const F64 = new DataView(new ArrayBuffer(8));
+// A finite positive double as m · 2^e with integers m and e.
+function exactOf(x) {
+  F64.setFloat64(0, x);
+  const high = F64.getUint32(0), biased = (high >>> 20) & 0x7ff;
+  const fraction = (BigInt(high & 0xfffff) << 32n) | BigInt(F64.getUint32(4));
+  return biased ? [fraction | (1n << 52n), biased - 1075] : [fraction, -1074];
+}
+// 2^k as a double, for a normal result.
+function pow2(k) {
+  if (!(Number.isInteger(k) && k >= -1022 && k <= 1023)) throw new Error(`2^${k} is no normal double`);
+  F64.setUint32(0, (k + 1023) << 20);
+  F64.setUint32(4, 0);
+  return F64.getFloat64(0);
+}
+// The double nearest to n / d for positive integers n and d, ties to even.
+function ratio(n, d) {
+  if (!(n > 0n && d > 0n)) throw new ValueError('Expected two positive integers');
+  const shift = Math.max(0, 55 + bitLength(d) - bitLength(n));
+  const scaled = n << BigInt(shift);
+  let q = scaled / d;
+  const inexact = scaled % d !== 0n;
+  const extra = bitLength(q) - 53; // at least 2
+  const rest = q & ((1n << BigInt(extra)) - 1n), half = 1n << BigInt(extra - 1);
+  q >>= BigInt(extra);
+  if (rest > half || (rest === half && (inexact || (q & 1n) === 1n))) q += 1n;
+  if (extra - shift > 970) throw new Error('A quotient beyond the doubles');
+  return Number(q) * pow2(extra - shift);
+}
+// atanh(a / b) · 2^P for integers 0 <= a < b / 2, by z + z³/3 + z⁵/5 + …; every step is
+// rounded down, so the result is low by less than three units per term.
+function atanhFixed(a, b, P) {
+  const bits = BigInt(P), z = (a << bits) / b, zz = (z * z) >> bits;
+  let term = z, total = z;
+  for (let k = 3n; term > 0n; k += 2n) {
+    term = (term * zz) >> bits;
+    total += term / k;
+  }
+  return total;
+}
+// ln(x) · 2^P to within LN_SLACK units: x = y · 2^E with 1 <= y < 2, and
+// ln x = E ln 2 + 2 atanh((y − 1)/(y + 1)), ln 2 = 2 atanh(1/3).
+const LN2_FIXED = new Map();
+const LN_SLACK = 1n << 24n;
+function lnFixed(x, P) {
+  const [m, e] = exactOf(x), bits = bitLength(m), top = 1n << BigInt(bits - 1);
+  if (!LN2_FIXED.has(P)) LN2_FIXED.set(P, 2n * atanhFixed(1n, 3n, P));
+  return BigInt(e + bits - 1) * LN2_FIXED.get(P) + 2n * atanhFixed(m - top, m + top, P);
+}
+const positive = (x) => {
+  if (typeof x !== 'number' || !(x > 0) || x === Infinity) throw new ValueError('expected a positive input');
+};
+// The double nearest to ln x. The precision doubles until both ends of the interval that
+// holds the logarithm round to the same double.
+function ln(x) {
+  positive(x);
+  if (x === 1) return 0;
+  for (let P = 192; ; P *= 2) {
+    const L = lnFixed(x, P), size = L < 0n ? -L : L, unit = 1n << BigInt(P);
+    if (size <= LN_SLACK) continue;
+    const low = ratio(size - LN_SLACK, unit), high = ratio(size + LN_SLACK, unit);
+    if (low === high) return L < 0n ? -low : low;
+  }
+}
+// The double nearest to log2 x: the exponent itself for a power of two.
+function log2(x) {
+  positive(x);
+  const [m, e] = exactOf(x), bits = bitLength(m);
+  if (m === 1n << BigInt(bits - 1)) return e + bits - 1;
+  for (let P = 192; ; P *= 2) {
+    const L = lnFixed(x, P), size = L < 0n ? -L : L, two = LN2_FIXED.get(P);
+    if (size <= LN_SLACK) continue;
+    const low = ratio(size - LN_SLACK, two + LN_SLACK), high = ratio(size + LN_SLACK, two - LN_SLACK);
+    if (low === high) return L < 0n ? -low : low;
+  }
+}
+// sum(values) of Python on floats.
+function floatSum(values) {
+  let total = 0, lost = 0, first = true;
+  for (const x of values) {
+    if (first) {
+      total = 0 + x;
+      first = false;
+      continue;
+    }
+    const t = total + x;
+    lost += Math.abs(total) >= Math.abs(x) ? (total - t) + x : (x - t) + total;
+    total = t;
+  }
+  if (lost !== 0 && Number.isFinite(lost)) total += lost;
+  return total;
+}
+// round(x, digits) of Python for digits >= 0: the decimal number nearest to the exact value of
+// x, half to even, and then the double nearest to that decimal number.
+function roundTo(x, digits) {
+  if (!Number.isFinite(x) || x === 0) return x;
+  const [m, e] = exactOf(Math.abs(x)), product = m * 10n ** BigInt(digits);
+  let n;
+  if (e >= 0) n = product << BigInt(e);
+  else {
+    const s = BigInt(-e), rest = product & ((1n << s) - 1n), half = 1n << (s - 1n);
+    n = product >> s;
+    if (rest > half || (rest === half && (n & 1n) === 1n)) n += 1n;
+  }
+  const text = n.toString().padStart(digits + 1, '0');
+  const value = Number(`${text.slice(0, text.length - digits)}.${text.slice(text.length - digits) || '0'}`);
+  return x < 0 ? -value : value;
+}
+// math.isclose(a, b) with its default tolerances.
+const isclose = (a, b) => a === b || (Number.isFinite(a) && Number.isFinite(b) && (Math.abs(b - a) <= Math.abs(1e-9 * b) || Math.abs(b - a) <= Math.abs(1e-9 * a)));
+
+export const python = { sum: floatSum, round: roundTo, ratio, log: ln, log2, isclose };
+
+// --- entropy/run_stock.py, views.py, check.py, gravity.py -----------------------------------------------
+// "Collect complete Janus settlements. Only public receipts enter the reading."
+//
+// On 20 homes with seed 321 and schedule 2, three pages have fixed questions: A is the first
+// reply of home 0, to home 1; B and C are the first and second replies of home 1. Their
+// requests are 1, 1 and 0. An arm is the pair of opening directions of homes 0 and 1: 00, 11,
+// 12, 21 or 22. For each arm the experimenter sets the three private poles of those replies to
+// each of the 12³ triples and settles the screen; every other input stays as the seed draws
+// it. The word of a run is the nine signs "xyw xyw xyw" of A, B and C.
+//
+// The functions keep the names of the law's four files. Where a file of the law reads a
+// record, the function here takes the value from its caller: `load` the document of an arm,
+// `overlaps` the archived books, `native_views` the receipts, `comparison` the pasts.
+export const entropy = (() => {
+  const ARMS = ['00', '11', '12', '21', '22'];
+  const D = 40 ** 3;
+  const R = Math.sqrt(5);
+  const A = (1 + 1 / R) / 2;
+  const B = 1 - A;
+
+  // An integer has no negative zero: a product with a zero factor is the integer 0.
+  const whole = (x) => x.map((c) => c + 0);
+  const mul = (x, y) => whole(times(x, y));
+  const plus = (...xs) => whole(plusPairs(...xs));
+  const scaled = (t, x) => x.map((c) => t * c + 0);
+  // collections.Counter of a list: value -> count, in the order of first occurrence.
+  const counter = (list) => {
+    const out = new Map();
+    for (const x of list) out.set(x, (out.get(x) ?? 0) + 1);
+    return out;
+  };
+  const sameCounts = (a, b) => a.size === b.size && [...a].every(([key, count]) => b.get(key) === count);
+  const sameValue = (a, b) => dumps(sortedKeys(a)) === dumps(sortedKeys(b));
+  const byText = ([a], [b]) => (a < b ? -1 : a > b ? 1 : 0);
+
+  // ---- run_stock.py
+
+  const head = (arm) => ({ arm, seed: 321, screen: 20, order: 2, readers: [[1, 4], [19, 9]], requests: [1, 1, 0], slots: [[0, 1], [1, 1], [1, 2]],
+    pole_order: 'lexicographic 0..11 triples, last varies fastest', columns: 'xyw xyw xyw' });
+  const registered = (arm) => {
+    if (!ARMS.includes(arm)) throw new ValueError('Use assertions and a registered pair of openings');
+  };
+  // The contacts of the screen of 20 homes: the experimenter's side, as run_stock.py takes them.
+  const peers = () => {
+    const { across } = kernelScreen(false, 0);
+    return range(20).map((h) => [across[3 * h], across[3 * h + 1], across[3 * h + 2]]);
+  };
+  // The receipt of home 1 that comes from home 0.
+  function slotOfA() {
+    const near = peers();
+    assert(near[0][0] === 1, 'the first contact of home 0 is home 1');
+    const slot = near[1].indexOf(0);
+    if (slot < 0) throw new ValueError('0 is not in list');
+    return slot;
+  }
+  // The private input of every home in one preparation: homes 0 and 1 open on the two
+  // directions of the arm; home 0 is asked 1 in its first slot, with the pole u; home 1 is
+  // asked 1 and then 0, with the poles v and z. Every other input is as seed 321 draws it.
+  function start(arm, u, v, z, seeded = law.opening(20, 321)) {
+    registered(arm);
+    const out = seeded.slice();
+    out[0] = [Number(arm[0]), [[1, u], ...seeded[0][1].slice(1)]];
+    out[1] = [Number(arm[1]), [[1, v], [0, z], seeded[1][1][2]]];
+    return out;
+  }
+  // The same preparation as a prepared tape of the kernel on seed 321.
+  function tape(arm, u, v, z) {
+    registered(arm);
+    return { 0: { opening: Number(arm[0]), requests: [1, null, null], poles: [u, null, null] }, 1: { opening: Number(arm[1]), requests: [1, 0, null], poles: [v, z, null] } };
+  }
+  const wordOf = (pages) => pages.map(([x, , y, w]) => [x, y, w].map((s) => (s === 1 ? '+' : '-')).join('')).join('');
+  // The seal of home i in the collection of home h at radius r, if h holds it there.
+  const sealIn = (settled, h, r, i) => (at(settled.books[h], r).includes(i) ? settled.seals[i] : undefined);
+
+  // The three pages of one settled run, read twice: from the seal of home 1 at its version 4
+  // and from the last book of home 19 at its version 9. The checks are those of run_stock.run.
+  function triple(settled, slot = slotOfA()) {
+    const { books, clocks } = settled;
+    assert(clocks[1][3] === 4 && at(clocks[19], -1) === 9 && at(books[19], -1).length === 20, 'home 1 seals at its version 4, home 19 ends at its version 9 with 20 seals');
+    const seal = sealIn(settled, 1, 0, 1);
+    assert(seal !== undefined, 'the first collection of home 1 is its own seal');
+    const [own, inbox] = seal;
+    assert(inbox[slot].length === 1, 'the receipt of home 1 from home 0 is one page');
+    const pages = [...inbox[slot], ...own.slice(0, 2)];
+    assert(same(pages, [...sealIn(settled, 19, -1, 0)[0].slice(0, 1), ...sealIn(settled, 19, -1, 1)[0].slice(0, 2)]), 'home 19 reads the same three pages from its last book');
+    assert(books.every((_, h) => same(sealIn(settled, h, -1, 1), seal)), 'every last book holds the same seal of home 1');
+    assert(same(pages.map((p) => p[1]), [1, 1, 0]), 'the requests are 1, 1 and 0');
+    assert(pages.every(([x, , y, w]) => w === x * y && Math.abs(x) === 1 && Math.abs(y) === 1), 'two signs and their product');
+    return pages;
+  }
+  // Two runs deliver the same collections: to every home at every version the same seals.
+  function sameBooks(a, b) {
+    if (a.books.length !== b.books.length) return false;
+    const origins = new Set();
+    for (let h = 0; h < a.books.length; h++) {
+      if (a.books[h].length !== b.books[h].length) return false;
+      for (let r = 0; r < a.books[h].length; r++) {
+        if (!same(sorted(a.books[h][r]), sorted(b.books[h][r]))) return false;
+        for (const i of a.books[h][r]) origins.add(i);
+      }
+    }
+    return [...origins].every((i) => same(a.seals[i], b.seals[i]));
+  }
+
+  // run_stock.run(arm, views): the 1,728 settlements of one arm and the word of each. `views`,
+  // a Map, keeps under each word the books of the first trial that gave it; every later trial
+  // with that word has to deliver the same collections to every home.
+  function run(arm, views = null) {
+    registered(arm);
+    const seeded = law.opening(20, 321), slot = slotOfA();
+    const words = [];
+    for (const u of range(12)) for (const v of range(12)) for (const z of range(12)) {
+      const settled = law.run(0, start(arm, u, v, z, seeded), 2);
+      const word = wordOf(triple(settled, slot));
+      words.push(word);
+      if (views !== null) {
+        // Verify every delivered collection for all trials with the same three replies.
+        if (!views.has(word)) views.set(word, settled);
+        assert(sameBooks(views.get(word), settled), 'the same three replies deliver the same collections to every home');
+      }
+    }
+    return { ...head(arm), words };
+  }
+
+  // Beyond the law's file: the same document without settling the screen. The three pages
+  // follow from the inputs of their two authors alone, by the law's own response (law.reports,
+  // law.compare, law.pole). Home 0 opens on its direction and is asked 1 with the pole u. Home
+  // 1 opens on its direction and is asked 1 with the pole v; its second reply, to the request 0
+  // with the pole z, starts from the direction its first reply left.
+  function direct(arm) {
+    registered(arm);
+    const page = (p, q, u) => {
+      const [x, y] = law.reports(p, q, u);
+      return [x, q, y, law.compare(x, y)];
+    };
+    const words = [];
+    for (const u of range(12)) for (const v of range(12)) for (const z of range(12)) {
+      const a = page(Number(arm[0]), 1, u), b = page(Number(arm[1]), 1, v);
+      words.push(wordOf([a, b, page(law.pole(b[1], b[3]), 0, z)]));
+    }
+    return { ...head(arm), words };
+  }
+  // Beyond the law's file: the first pole setting of each word of an arm, word -> [u, v, z],
+  // and the books of exactly those settings as the kernel settles them: what run(arm, views)
+  // keeps in `views`, without the other settlements.
+  function first(arm) {
+    const out = new Map();
+    direct(arm).words.forEach((word, i) => {
+      if (!out.has(word)) out.set(word, [Math.floor(i / 144), Math.floor(i / 12) % 12, i % 12]);
+    });
+    return out;
+  }
+  function books(arm) {
+    const seeded = law.opening(20, 321), slot = slotOfA(), views = new Map();
+    for (const [word, [u, v, z]] of first(arm)) {
+      const settled = law.run(0, start(arm, u, v, z, seeded), 2);
+      assert(wordOf(triple(settled, slot)) === word, 'the settled screen gives the word of the direct computation');
+      views.set(word, settled);
+    }
+    return views;
+  }
+
+  // ---- views.py
+  // "Check all local journal versions through settlement against A, B and C."
+
+  // What home h has made public by its version: its own replies up to version 3, then the
+  // collection it holds, origin -> seal.
+  function publicRecord(b, h, version) {
+    if (version <= 3) return sealIn(b, h, 0, h)[0].slice(0, version);
+    return new Map(sorted(b.books[h][version - 4]).map((i) => [i, b.seals[i]]));
+  }
+  // labels(views): for every home and each of its versions 1 to 9, which of A, B and C its
+  // public record determines over the words of the arm: the pages whose signs tell the same
+  // trials apart as the whole record does. "-" for none.
+  function labels(views) {
+    // Compare full public records, prior to digesting. The last collection includes all earlier ones by known schedule of radii.
+    const trials = [...views].sort(byText);
+    const masks = [];
+    for (const h of range(20)) {
+      const row = [];
+      for (const v of range(1, 10)) {
+        const ids = new Map(), classes = new Map();
+        for (const [w, b] of trials) {
+          assert(b.books[h].length === 6, 'six collections per home');
+          const reading = dumps(publicRecord(b, h, v));
+          if (!ids.has(reading)) ids.set(reading, ids.size);
+          classes.set(w, ids.get(reading));
+        }
+        let found = null;
+        for (const a of range(2)) {
+          for (const bc of range(3)) {
+            const joint = new Set([...classes].map(([w, id]) => `${id} ${w.slice(0, 3 * a) + w.slice(3, 3 + 3 * bc)}`));
+            if (found === null && joint.size === ids.size && ids.size === 4 ** (a + bc)) found = 'A'.repeat(a) + 'BC'.slice(0, bc) || '-';
+          }
+        }
+        if (found === null) throw new AssertionError(`(${h}, ${v})`);
+        row.push(found);
+      }
+      masks.push(row);
+    }
+    return masks;
+  }
+  // receipt(views): the SHA-256 of the books under every word, as Python serialises them:
+  // per home and version the collection as origin -> seal, the origins in order.
+  function receipt(views) {
+    return new Map([...views].sort(byText).map(([w, b]) => [w, sha256Text(dumps(b.books.map((log) => log.map((book) => new Map(sorted(book).map((i) => [i, b.seals[i]]))))))]));
+  }
+  // The command line of views.py for one arm. The text of records/entropy/views<arm>.json is
+  // text(views_main(arm)). The law's command also holds run(arm, views) against the stored
+  // document of the arm; here the result carries that document (`doc`) and the books
+  // (`views`) out of sight of `dumps`, and the check compares the text of the document.
+  function views_main(arm) {
+    registered(arm);
+    const views = new Map(), doc = run(arm, views);
+    const out = { arm, public: receipt(views) };
+    if (arm === '00') {
+      out.masks = labels(views);
+      out.histogram = counter(out.masks.flat());
+    }
+    Object.defineProperty(out, 'doc', { value: doc, enumerable: false });
+    Object.defineProperty(out, 'views', { value: views, enumerable: false });
+    return out;
+  }
+
+  // ---- check.py
+  // "Read delivered records. Compare exact Janus masses in Q(sqrt(5)) before taking logs."
+
+  function pole(q, u) {
+    // Requests 0 and 1 have antipodes 3 and 2 respectively.
+    assert(q === 0 || q === 1, 'a request 0 or 1');
+    return u === q || u === 3 - q ? [-5, 5] : [5, -1];
+  }
+  // load(arm, doc): the mass of every word of an arm as the coefficients of 1 and √5 over 40³,
+  // and the number of pole settings that give it. `doc` is the document of the arm.
+  function load(arm, doc) {
+    const { words, ...rest } = doc;
+    assert(sameValue(rest, head(arm)), 'the head of the document');
+    assert(Array.isArray(words) && words.length === 12 ** 3, 'one word per pole setting');
+    const weights = new Map();
+    let i = 0;
+    for (const u of range(12)) for (const v of range(12)) for (const z of range(12)) {
+      const w = words[i++];
+      assert(typeof w === 'string' && w.length === 9 && /^[+-]*$/.test(w), 'nine signs');
+      assert([0, 3, 6].every((j) => (w[j] === w[j + 1]) === (w[j + 2] === '+')), 'the third sign of a page is the product of its two signs');
+      const mass = mul(mul(pole(1, u), pole(1, v)), pole(0, z));
+      weights.set(w, plus(weights.get(w) ?? [0, 0], mass));
+    }
+    assert(same(plus(...weights.values()), [D, 0]), 'the masses add up to one');
+    return [weights, counter(words)];
+  }
+  const signs = (w) => [w[2], w[5], w[5] === w[8] ? '+' : '-'];
+  const k = (w) => signs(w).filter((s) => s === '-').length;
+  function parity(w) {
+    const typ = (s) => 2 * (s[0] === '-') + (s[1] === '-');
+    return Number(inside(typ(w), 2) ^ inside(typ(w.slice(3)), 2));
+  }
+  // A label is a number, a truth value or a text; a pair of them is written as one text.
+  function reduce_words(mass, label) {
+    const result = new Map();
+    for (const [w, m] of mass) result.set(label(w), plus(result.get(label(w)) ?? [0, 0], m));
+    return result;
+  }
+  const shannon = (ps) => -floatSum([...ps].filter((p) => p).map((p) => p * ln(p)));
+
+  // "Reference and tangent have the same denominator. Check both finite transfers."
+  // Beyond the law's result, `at(t)` gives the three changes at any parameter of the family,
+  // out of sight of `dumps`.
+  function measure(reference, velocity, denom, counts, slope, step) {
+    const value = (pair) => (pair[0] + R * pair[1]) / denom;
+    const p = new Map([...reference].map(([i, ri]) => [i, value(ri)]));
+    const v = new Map([...velocity].map(([i, vi]) => [i, value(vi)]));
+    const keys = [...p.keys()];
+    assert(keys.every((i) => v.has(i) && counts.has(i)), 'one velocity and one count per summary');
+    assert(keys.every((i) => p.get(i) > 0), 'every summary has a positive probability');
+    assert(isclose(floatSum(p.values()), 1) && Math.abs(floatSum(v.values())) < 1e-13, 'the probabilities add up to one and their velocities to zero');
+    const h = shannon(p.values());
+    const omega = floatSum(keys.map((i) => p.get(i) * ln(counts.get(i))));
+    const dh = -floatSum(keys.map((i) => v.get(i) * ln(p.get(i))));
+    const dOmega = floatSum(keys.map((i) => v.get(i) * ln(counts.get(i))));
+    assert(Math.abs(dh - slope) < 1e-12 && Math.abs(dOmega + slope) < 1e-12, 'the two slopes at the reference');
+    const at = (t) => {
+      const q = new Map(keys.map((i) => [i, p.get(i) + t * v.get(i)]));
+      assert(Math.min(...q.values()) > 0, 'every summary keeps a positive probability');
+      const kl = floatSum(keys.map((i) => q.get(i) * ln(q.get(i) / p.get(i))));
+      const change = shannon(q.values()) - h;
+      const delta = floatSum(keys.map((i) => (q.get(i) - p.get(i)) * ln(counts.get(i))));
+      return { dH: change, dOmega: delta, KL: kl };
+    };
+    const result = [];
+    for (const t of [-step, -0.01, 0.01, step]) {
+      const { dH: change, dOmega: delta, KL: kl } = at(t);
+      assert(kl > 0 && Math.abs(change + delta + kl) < 1e-12, 'the changes of entropy and openness add up to minus the divergence');
+      if (Math.abs(t) === 0.01) assert(change * delta < 0, 'entropy and openness change in opposite directions');
+      result.push({ parameter: float(t), dH: float(change), dOmega: float(delta), KL: float(kl) });
+    }
+    const out = { labels: p.size, H: float(h), openness: float(omega), H_slope: float(dh), openness_slope: float(dOmega), checks: result };
+    Object.defineProperty(out, 'at', { value: at, enumerable: false });
+    return out;
+  }
+
+  // The first lines of pair_test: the ordered pairs of A and B over the four openings 11, 12,
+  // 21 and 22, their masses and their velocities over 4·40³.
+  function pair_masses(m) {
+    // Later page C summed out. Four opening weights (1 +/- r)/4.
+    const rr = new Map(), vv = new Map();
+    for (const arm of ARMS.slice(1)) {
+      for (const [w, mass] of m.get(arm)) {
+        const pair = w.slice(0, 6);
+        rr.set(pair, plus(rr.get(pair) ?? [0, 0], mass));
+        vv.set(pair, plus(vv.get(pair) ?? [0, 0], scaled(arm[0] === arm[1] ? 1 : -1, mass)));
+      }
+    }
+    return [rr, vv];
+  }
+  // m: arm -> the masses of its words (load).
+  function pair_test(m) {
+    const [rr, vv] = pair_masses(m);
+    assert(rr.size === 16 && [...rr.values()].every((x) => same(x, [D / 4, 0])), 'sixteen pairs of equal mass');
+    for (const w of rr.keys()) {
+      assert(same(vv.get(w), scaled(w[2] === w[5] ? 1 : -1, rr.get(w))), 'the velocity of a pair has the sign of the product of its two verdicts');
+      assert((parity(w) === 0) === (w.slice(0, 2) === w.slice(3, 5)), 'the parity is zero where the two reports are equal');
+    }
+    // Home 1 already has B at v1. Retain it beside the parity, and every A is determined.
+    assert(new Set([...rr.keys()].map((w) => `${parity(w)} ${w.slice(3, 5)}`)).size === 16, 'the parity and B determine A');
+    assert([...reduce_words(vv, (w) => w.slice(3, 5)).values()].every((x) => same(x, [0, 0])), 'B alone does not change');
+    const results = {};
+    for (const [name, label, slope] of [['subset_parity', parity, -ln(2) / 4], ['equal_only', (w) => parity(w) === 0, ln(3) / 4]]) {
+      const counts = counter([...rr.keys()].map(label));
+      const expected = name === 'subset_parity' ? [2, 2, 2, 2, 2, 2, 4] : [4, 12];
+      assert(same(sorted([...counts.values()]), expected), 'the completions of each label');
+      const h = measure(reduce_words(rr, label), reduce_words(vv, label), 4 * D, counts, slope, 0.5);
+      assert(Math.abs(h.H.value + h.openness.value - ln(16)) < 1e-12, 'entropy and openness add up to ln 16');
+      results[name] = h;
+    }
+    return results;
+  }
+
+  // m: arm -> the masses of its words; n: arm -> the number of pole settings of each word.
+  function triple_test(m, n) {
+    const ref = m.get('00'), others = ARMS.slice(1);
+    assert(ref.size === 64, '64 words in arm 00');
+    assert(sameSet(new Set(others.flatMap((s) => [...m.get(s).keys()])), new Set(ref.keys())), 'the four other arms give the same words');
+    for (const s of others) {
+      assert(m.get(s).size === 16, '16 words per arm');
+      const fixed = [...s].map((x) => (x === '1' ? '+' : '-')).join('');
+      assert([...m.get(s).keys()].every((w) => signs(w).slice(0, 2).join('') === fixed), 'the opening fixes the first verdict of each home');
+    }
+    const sectors = counter([...ref.keys()].map(k));
+    assert(sameCounts(sectors, new Map([[0, 8], [1, 24], [2, 24], [3, 8]])), 'the four groups hold 8, 24, 24 and 8 words');
+    const derivative = new Map(), uniform = new Map();
+    const coeffs = [[3, 1], [2, 0], [2, 0], [3, -1]];
+    for (const [w, x] of ref) {
+      // a,b have numerator (5,+/-1) over 10. A further factor 1/8 for the three orientations.
+      let num = [8, 0];
+      for (const sign of signs(w)) num = mul(num, [5, sign === '+' ? 1 : -1]);
+      assert(same(num, x), 'the mass of a word follows from its three comparison signs');
+      const terms = others.map((s) => m.get(s).get(w) ?? [0, 0]);
+      assert(same(plus(...coeffs.map((c, j) => mul(c, terms[j]))), scaled(10, x)), 'the mixture of the four arms is arm 00, word for word');
+      derivative.set(w, plus(terms[2], scaled(-1, terms[1])));
+      // Independent control using equal probabilities for the 12 poles per slot.
+      assert(sum([4, 2, 2, 1].map((c, j) => c * (n.get(others[j]).get(w) ?? 0))) === 9 * (n.get('00').get(w) ?? 0), 'the same mixture with poles of equal weight');
+      uniform.set(w, (n.get('21').get(w) ?? 0) - (n.get('12').get(w) ?? 0));
+    }
+    assert([...reduce_words(derivative, k).values()].every((x) => same(x, [0, 0])), 'every group keeps its probability');
+    const last = [...ref.keys()].filter((w) => w[8] === '-');
+    assert(same(plus(...last.map((w) => ref.get(w))), [(2 * D) / 5, 0]), 'the verdict of C is minus with probability 2/5');
+    assert(same(plus(...last.map((w) => derivative.get(w))), [0, -D / 5]), 'and changes by −1/√5 per unit of the parameter');
+    assert(sum(last.map((w) => uniform.get(w))) === -(12 ** 3) / 3, 'by −1/3 with poles of equal weight');
+    const results = {};
+    for (const [site, index] of [['A', 0], ['B', 3]]) {
+      const label = (w) => `${k(w)} ${w.slice(index, index + 2)}`;
+      const counts = counter([...ref.keys()].map(label));
+      assert(same(sorted([...counts.values()]), [4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8]), 'eight labels with four completions and four with eight');
+      const p = reduce_words(ref, label), v = reduce_words(derivative, label);
+      assert(floatSum([...v.values()].map(([a, b]) => Math.abs(a + b * R))) === 2 * D, 'the velocities add up to 2 in absolute value');
+      for (const [w, x] of ref) {
+        const d = counts.get(label(w)), below = k(w) - (w[index + 2] === '-' ? 1 : 0);
+        assert(below >= 0 && d === 4 * ([1, 2, 1][below] ?? 0), 'the completions of a label');
+        assert((d === 8) === (signs(w)[1 - index / 3] !== signs(w)[2]), 'eight completions where the other two comparison signs differ');
+        if (site === 'A') assert((d === 8) === (w[8] === '-'), 'eight completions where the verdict of C is minus');
+        assert(same(p.get(label(w)), scaled(d, x)), 'the completions of a label have equal mass');
+      }
+      results[site] = measure(p, v, D, counts, (ln(2) / R) * (site === 'A' ? 1 : -1), 0.1);
+    }
+    const bare = reduce_words(ref, (w) => w.slice(0, 2));
+    assert([...bare.keys()].every((i) => [...ref.keys()].filter((w) => w.slice(0, 2) === i).length === 16), 'sixteen words per pair of signs of A');
+    assert(sameSet(new Set([...bare.values()].map(String)), new Set([String([D / 4, D / 20]), String([D / 4, -D / 20])])), 'the two masses of A alone');
+    const turned = reduce_words(derivative, (w) => w[2]);
+    assert(turned.size === 2 && same(turned.get('+'), [-D, 0]) && same(turned.get('-'), [D, 0]), 'the verdict of A changes by one per unit of the parameter');
+    return {
+      sector_sizes: new Map([...sectors].sort(([a], [b]) => a - b)),
+      projections: results,
+      unweighted_verdict_slope: float(-1 / 3),
+      no_count_slack: float(ln(2) - shannon([A, B])),
+      no_count_entropy_slope: float(ln(A / B)),
+    };
+  }
+
+  // overlaps(runs): for every home of the archived books, the reply slots its seal shares
+  // with the seals of the other homes. `runs` are the runs of records/books.json.
+  function overlaps(runs) {
+    const rows = [];
+    for (const one of runs) {
+      const seals = one.seals, graph = decode(seals), totals = [];
+      const id = (j, i) => 3 * j + i;
+      seals.forEach(([own, heard], h) => {
+        const shared = new Set(range(own.length).map((i) => id(h, i)));
+        assert(graph[h].length === heard.length, 'one receipt per contact');
+        graph[h].forEach((j, x) => {
+          const prefix = heard[x];
+          assert(same(seals[j][0].slice(0, prefix.length), prefix), 'a receipt is the start of the replies of its author');
+          for (const i of range(prefix.length)) shared.add(id(j, i));
+        });
+        const others = new Set();
+        seals.forEach(([, inbox], j) => {
+          if (j === h) return;
+          for (const i of range(3)) others.add(id(j, i));
+          assert(graph[j].length === inbox.length, 'one receipt per contact');
+          graph[j].forEach((source, x) => {
+            for (const i of range(inbox[x].length)) others.add(id(source, i));
+          });
+        });
+        assert([...shared].every((x) => others.has(x)), 'every slot of a seal is in another seal');
+        totals.push(shared.size);
+      });
+      rows.push({ n: seals.length, seed: one.seed, slots: totals.slice(0, 2), hist: new Map([...counter(totals)].sort(([a], [b]) => a - b)) });
+    }
+    return rows;
+  }
+
+  // analyze(docs, runs): the result of check.py. `docs`: arm -> its document; `runs`: the
+  // archived books. The digest of an arm is taken over the text of its record.
+  function analyze(docs, runs) {
+    const tables = new Map(), counts = new Map(), digests = new Map();
+    for (const arm of ARMS) {
+      const [weights, count] = load(arm, docs.get(arm));
+      tables.set(arm, weights);
+      counts.set(arm, count);
+      digests.set(arm, sha256Text(stock_text(docs.get(arm))));
+    }
+    const later = ln(24) + (5 / 6) * shannon([A, B]);
+    return {
+      sha256: digests,
+      complete_runs: sum([...counts.values()].map((x) => sum([...x.values()]))),
+      pairs: pair_test(tables),
+      triples: triple_test(tables, counts),
+      seals: overlaps(runs),
+      ordinary_later_entropy: float(later),
+      ordinary_later_slack: float(ln(44) - later),
+    };
+  }
+  // "Keep displayed nats insensitive to differences in math libraries."
+  function portable(x) {
+    if (x instanceof Float) return float(roundTo(x.value, 12));
+    if (Array.isArray(x)) return x.map(portable);
+    if (x instanceof Map) return new Map([...x].map(([key, v]) => [String(key), portable(v)]));
+    if (x !== null && typeof x === 'object') return new Map(Object.entries(x).map(([key, v]) => [key, portable(v)]));
+    return x;
+  }
+
+  // ---- gravity.py
+  // "Audit a shared entropy contrast and separately test the historical strength formula."
+
+  // native_views(receipts, tables): "Join digests of the second execution across opening
+  // arms." `receipts`: arm -> the result of views_main; `tables`: arm -> the masses of its words.
+  function native_views(receipts, tables) {
+    const ref = receipts.get('00');
+    assert(new Set(ref.public.values()).size === 64, '64 different books in arm 00');
+    for (const [arm, doc] of receipts) {
+      assert(doc.arm === arm, 'the arm of a receipt');
+      assert(sameSet(new Set(doc.public.keys()), new Set(tables.get(arm).keys())), 'a receipt for every word of the arm');
+      assert([...doc.public].every(([w, h]) => ref.public.get(w) === h), 'the books of a word are those of arm 00');
+    }
+    const rows = ref.masks;
+    assert(rows.length === 20 && rows.every((row) => row.length === 9), 'twenty homes, nine versions');
+    assert(sameCounts(counter(rows.flat()), ref.histogram), 'the histogram of the labels');
+    assert(same(rows[1].slice(0, 4), ['B', 'BC', 'BC', 'ABC']), 'home 1 holds B, then B and C, then all three from its seal');
+    const both = [];
+    rows.forEach((row, h) => row.forEach((s, v) => {
+      if (s === 'AB') both.push([h, v + 1]);
+    }));
+    assert(same(both, [[4, 5], [12, 6]]), 'A and B without C at two records only');
+    return rows;
+  }
+  // "Vary only the correlation of the first two verdicts by changing opening probabilities."
+  function contrast(receipts, tables) {
+    const arms = new Map(ARMS.slice(1).map((s) => [s, tables.get(s)]));
+    const base = new Map(), velocity = new Map();
+    for (const [s, table] of arms) {
+      for (const [w, p] of table) {
+        assert(!base.has(w), 'a word belongs to one arm');
+        // Denominator 8 * D. r = 1/2 - t. The equal-verdict arms each have weight 3/8 - t/4.
+        const equal = s[0] === s[1];
+        base.set(w, scaled(equal ? 3 : 1, p));
+        velocity.set(w, scaled(equal ? -2 : 2, p));
+      }
+    }
+    assert(base.size === 64 && same(plus(...base.values()), [8 * D, 0]), '64 words of total mass one');
+    const marginal = new Map();
+    for (const mask of [...new Set(native_views(receipts, tables).flat())].sort()) {
+      const label = (w) => ['A', 'B', 'C'].map((name, j) => (mask.includes(name) ? w.slice(3 * j, 3 * j + 3) : '')).join('');
+      const p = reduce_words(base, label), v = reduce_words(velocity, label);
+      const sizes = counter([...base.keys()].map(label));
+      assert(new Set(sizes.values()).size === 1, 'every label has the same number of words');
+      if (mask.includes('AB')) {
+        // For an arbitrary mixture, the arm is known from the verdicts.
+        // Every arm leaves exactly the same conditional entropy on this view.
+        const per_arm = [...arms.values()].map((table) => reduce_words(table, label));
+        const ordered = (x) => [...x.values()].sort(([a, b], [c, d]) => a - c || b - d);
+        assert(sum(per_arm.map((x) => x.size)) === p.size, 'the labels of the four arms are apart');
+        assert(per_arm.every((x) => same(ordered(x), ordered(per_arm[0]))), 'every arm has the same masses');
+        if (mask === 'AB') assert(per_arm[0].size === 4 && [...per_arm[0].values()].every((x) => same(x, [D / 4, 0])), 'four labels of equal mass per arm');
+      }
+      if (!mask.includes('A') || !mask.includes('B')) assert([...v.values()].every((x) => same(x, [0, 0])), 'no change without both A and B');
+      const real = (x) => (x[0] + R * x[1]) / (8 * D);
+      const slope = -floatSum([...p].map(([i, x]) => real(v.get(i)) * ln(real(x))));
+      const expected = mask.includes('AB') ? ln(3) / 2 : 0;
+      assert(Math.abs(slope - expected) < 1e-12, 'the slope of the entropy');
+      const initial = shannon([...p.values()].map(real));
+      const end = shannon([...p].map(([i, x]) => real(plus(scaled(2, x), v.get(i))) / 2));
+      const delta = end - initial;
+      assert(Math.abs(delta - (mask.includes('AB') ? 0.75 * ln(3) - ln(2) : 0)) < 1e-12, 'the change of the entropy');
+      marginal.set(mask, { words: p.size, completions_per_word: [...sizes.values()][0], entropy_slope: float(roundTo(slope, 12) || 0), entropy_change_to_zero_correlation: float(roundTo(delta, 12)) });
+    }
+    return marginal;
+  }
+  // "External comparator only. CODATA 2022 in SI units. No Janus mass or gravitational reading."
+  // `pasts` is the value of records/hierarchy/pasts.json (hierarchy.compare).
+  function comparison(pasts) {
+    const h = 6.62607015e-34, c = 299792458;
+    const mp = 1.67262192595e-27, ump = 0.00000000052e-27;
+    const g = 6.67430e-11, ug = 0.00015e-11;
+    const scale = (h * c) / (2 * Math.PI * (mp * mp));
+    const raw = 2n ** 127n + 136n;
+    const corrected = ratio(raw * 209n, 210n);
+    const obs = scale / g;
+    const pred = scale / corrected;
+    // Linear uncertainty sum is a conservative propagation even with unknown covariance.
+    const u = ug + (2 * pred * ump) / mp;
+    const counts = new Map(pasts.checks.map((r) => [r.home, r.rank_R3]));
+    assert(sameCounts(counts, new Map([[8, 127], [79, 124]])), 'the ranks of homes 8 and 79');
+    return {
+      CODATA_2022_inverse_coupling: float(obs),
+      observed_log2: float(log2(obs)),
+      historical_inverse_coupling: float(corrected),
+      G_raw_SI: float(scale / ratio(raw, 1n)),
+      G_corrected_SI: float(pred),
+      relative_difference_ppm: float((pred / g - 1) * 1e6),
+      absolute_difference_over_linear_uncertainty: float(Math.abs(pred - g) / u),
+      ratio_if_local_rank_sets_G79_over_G8: float(ratio(2n ** BigInt(counts.get(8)) + 136n, 2n ** BigInt(counts.get(79)) + 136n)),
+      area_per_bit_over_reduced_compton_squared: float((4 * ln(2)) / corrected),
+      shared_transfer_area_slope_over_reduced_compton_squared: float((-2 * ln(3)) / corrected),
+    };
+  }
+
+  // ---- beyond the law's files: what the Collider's view of this study shows
+  // shown(): the one preparation the player settles on its screen: the openings 00 with the
+  // three poles as seed 321 draws them. Its tape replaces the two opening directions and the
+  // three requests and nothing else. `setting` is its place among the 1,728 pole settings.
+  function shown() {
+    const seeded = law.opening(20, 321);
+    const poles = [seeded[0][1][0][1], seeded[1][1][0][1], seeded[1][1][1][1]];
+    return { arm: '00', poles, setting: 144 * poles[0] + 12 * poles[1] + poles[2],
+      tape: { 0: { opening: 0, requests: [1, null, null] }, 1: { opening: 0, requests: [1, 0, null] } } };
+  }
+  // study(docs): everything in that view that does not depend on the run on the screen.
+  // `docs` (arm -> its document) defaults to the direct computation, which settles no screen.
+  //   runs      the number of preparations
+  //   groups    the 64 words of opening 00 by k: how many, and the probability of one word and
+  //             of the whole group, as [a, b, c] for (a + b·√5)/c and as a number
+  //   pairs     two replies at r = 0, for the summaries subset_parity and equal_only (the
+  //             numbers pair_test measures) and parity_and_B: labels, the completions of every
+  //             label, entropy, openness and their two slopes
+  //   triples   triple_test as it stands
+  //   three     for the summaries A and B of three replies: the completions of every label, and
+  //             the changes of entropy and openness and the divergence at t = j/500, |j| < 100
+  //   ceiling   the largest H + Ω of a summary of three replies at the reference's mean of k
+  function study(docs = new Map(ARMS.map((arm) => [arm, direct(arm)]))) {
+    const tables = new Map(), counts = new Map();
+    for (const arm of ARMS) {
+      const [weights, count] = load(arm, docs.get(arm));
+      tables.set(arm, weights);
+      counts.set(arm, count);
+    }
+    const measured = pair_test(tables), triples = triple_test(tables, counts);
+    const ref = tables.get('00');
+    const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+    const lowest = ([a, b], d) => {
+      const g = gcd(gcd(a, b), d);
+      return [a / g, b / g, d / g];
+    };
+    const real = (x, d) => (x[0] + R * x[1]) / d;
+    const groups = range(4).map((count) => {
+      const words = [...ref.keys()].filter((w) => k(w) === count), each = ref.get(words[0]), group = scaled(words.length, each);
+      assert(words.every((w) => same(ref.get(w), each)), 'the words of a group have one mass');
+      return { k: count, words: words.length, each: lowest(each, D), group: lowest(group, D), each_value: real(each, D), group_value: real(group, D) };
+    });
+    const [rr, vv] = pair_masses(tables);
+    const pairs = {};
+    for (const [name, label] of [['subset_parity', parity], ['equal_only', (w) => parity(w) === 0], ['parity_and_B', (w) => `${parity(w)} ${w.slice(3, 5)}`]]) {
+      const completions = counter([...rr.keys()].map(label)), p = reduce_words(rr, label), v = reduce_words(vv, label), keys = [...p.keys()];
+      const share = (i) => real(p.get(i), 4 * D), speed = (i) => real(v.get(i), 4 * D);
+      pairs[name] = {
+        labels: p.size,
+        completions: sorted([...completions.values()]),
+        H: shannon(keys.map(share)),
+        openness: floatSum(keys.map((i) => share(i) * ln(completions.get(i)))),
+        H_slope: -floatSum(keys.map((i) => speed(i) * ln(share(i)))),
+        openness_slope: floatSum(keys.map((i) => speed(i) * ln(completions.get(i)))),
+      };
+      const m = measured[name];
+      if (m) assert(m.labels === p.size && ['H', 'openness', 'H_slope', 'openness_slope'].every((key) => pairs[name][key] === m[key].value), 'the numbers pair_test measures');
+    }
+    const three = {};
+    for (const [site, index] of [['A', 0], ['B', 3]]) {
+      const label = (w) => `${k(w)} ${w.slice(index, index + 2)}`;
+      three[site] = {
+        completions: sorted([...counter([...ref.keys()].map(label)).values()]),
+        curve: range(-99, 100).map((j) => ({ t: j / 500, ...triples.projections[site].at(j / 500) })),
+      };
+    }
+    // The ceiling of H + Ω at a fixed mean of k. For every distribution p over the values of a
+    // summary, H + Ω = ln(8/a³) + β·⟨k⟩ − KL(p ‖ reference), with β = ln(a/b): the reference
+    // reaches the ceiling at its own mean of k, 3b. ln 64 is what 64 words of equal probability give.
+    const beta = ln(A / B), mean = floatSum(groups.map((g) => g.k * g.group_value));
+    const ceiling = { beta, mean_k: mean, value: ln(8 / A ** 3) + beta * mean, uniform: ln(64) };
+    return { runs: sum([...counts.values()].map((x) => sum([...x.values()]))), groups, pairs, triples, three, ceiling };
+  }
+
+  // The text of the record of an arm (records/entropy/<arm>.json) from its document, and of
+  // the other records (views<arm>.json, results.json, gravity.json) from their values:
+  // text(views_main(arm)), text(portable(analyze(docs, runs))),
+  // text({ janus: contrast(receipts, tables), external: comparison(pasts) }).
+  const stock_text = (doc) => dumps(doc) + '\n';
+  const text = (value) => dumps(sortedKeys(value), { indent: 2 }) + '\n';
+
+  return { ARMS, D, R, A, B, head, start, tape, triple, word: wordOf, run, direct, first, books, public: publicRecord, labels, receipt, views_main,
+    times: mul, plus, scaled, pole, load, signs, k, parity, reduce_words, entropy: shannon, measure, pair_masses, pair_test, triple_test, overlaps, analyze, portable,
+    native_views, contrast, comparison, shown, study, stock_text, text };
+})();

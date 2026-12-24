@@ -32,12 +32,27 @@
 //       versions at which the projected detector of the player's field reader turns the same way
 //       around one corner, every home read at one version. --corner names a corner by the homes
 //       around it and adds its winding at every version. This reader is the player's, not a port.
+//   node tools/janus-readers.mjs entropy   [--arm 00|11|12|21|22] [--words] [--gravity] [--direct] [--write FILE]
+//       three pages with fixed questions under every setting of their private poles, on 20 homes
+//       with seed 321 and schedule 2 (entropy/). The kernel settles the screens, then the
+//       command prints what the law's command prints:
+//         no option          all 8,640 screens, then records/entropy/results.json (entropy/check.py)
+//         --gravity          all 8,640 screens, then records/entropy/gravity.json (entropy/gravity.py)
+//         --arm 00           the 1,728 screens of one pair of openings, then
+//                            records/entropy/views00.json (entropy/views.py)
+//         --arm 00 --words   the same screens, then the line of entropy/run_stock.py: 00 1728 64
+//       --write FILE writes the text of the record printed, and with --words that of
+//       records/entropy/<arm>.json. --direct takes the words from the inputs of the two authors
+//       by the law's own response and settles no screen (with no option, or with --arm and
+//       --words). While the screens settle, one line per pair of openings goes to the error stream.
 //   node tools/janus-readers.mjs check [--only PART] [--also FILE.json]
 //       runs every reader on fresh runs of the kernel and compares with fixtures/janus/readers/,
 //       which tools/janus-reader-fixtures.py wrote from the law's own Python. One line per
 //       comparison, then `N of N checks passed`. Exit code 1 if anything differs.
 //       --only PART runs one part (law, screen, books, readings, geometry, causal, pair, fields,
-//       control, stencil, hand, hierarchy, modular, corners, also). The part corners counts the runs on
+//       control, stencil, hand, hierarchy, modular, entropy, corners, also). The part entropy
+//       settles all 8,640 screens of the law's entropy records and prints how long it took. The
+//       part corners counts the runs on
 //       1,280 homes (fixtures/janus/corner-runs.json) and reads every corner at every version a
 //       second time with the pair arithmetic of the law's folder. --also FILE.json adds the
 //       comparisons of a file of further expected values:
@@ -57,7 +72,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, modular, dumps, plain, sha256Text, same, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
+import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, modular, entropy, python, dumps, plain, sha256Text, same, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
 import { contactRows, neighbour, corners as cornersOf, reader, windings, entry, edgeTurn, turnRuns, cornerOf, cornerTurns, TICK,
   oddsOfPages, oddsByVersion, oddsCounts, oddsTable, oddsClass, ODDS_COLUMNS, ODDS_CLASSES, ODDS_TURNS, ODDS_WORDS, ODDS_LAW, ODDS_EQUAL } from '../docs/kernel/janus-fields.js';
 import { run as kernelRun, pageOf, wordsOf, journalVersions } from '../docs/kernel/janus.js';
@@ -236,10 +251,47 @@ if (command === 'causal') {
     out.corner = { homes: got.C.rings[id].homes, number: id, ...cornerHistory(got.wind, id) };
   }
   say(dumps(out, { indent: 2 }));
+} else if (command === 'entropy') {
+  const arm = arg('arm'), has = (name) => rest.includes('--' + name), fix = fixture('entropy');
+  const note = (line) => process.stderr.write(line + '\n');
+  // The law's commands hold a fresh run against the stored record of its pair of openings.
+  const held = (doc) => {
+    if (sha256Text(entropy.stock_text(doc)) !== fix.arms[doc.arm].stock.sha256) throw new AssertionError(`the words of the openings ${doc.arm} are those of records/entropy/${doc.arm}.json`);
+    return doc;
+  };
+  const line = (doc) => `${doc.arm} ${doc.words.length} ${new Set(doc.words).size}`;
+  const put = (text, shown = text) => {
+    if (arg('write')) writeFileSync(arg('write'), text, { flag: 'wx' });
+    process.stdout.write(shown);
+  };
+  if (arm !== undefined) {
+    if (!entropy.ARMS.includes(arm) || has('gravity') || (has('direct') && !has('words'))) throw new Error('--arm 00, 11, 12, 21 or 22; not with --gravity; --direct only with --words');
+    if (has('words')) {
+      const doc = held(has('direct') ? entropy.direct(arm) : entropy.run(arm));
+      put(entropy.stock_text(doc), line(doc) + '\n');
+    } else {
+      const out = entropy.views_main(arm);
+      held(out.doc);
+      put(entropy.text(out));
+    }
+  } else {
+    if (has('direct') && has('gravity')) throw new Error('--gravity reads the books of the settled screens: not with --direct');
+    const docs = new Map(), receipts = new Map(), tables = new Map();
+    for (const a of entropy.ARMS) {
+      const out = has('gravity') ? entropy.views_main(a) : null;
+      const doc = held(out ? out.doc : has('direct') ? entropy.direct(a) : entropy.run(a));
+      docs.set(a, doc);
+      receipts.set(a, out);
+      tables.set(a, entropy.load(a, doc)[0]);
+      note(`${line(doc)}${has('direct') ? '  (no screen settled)' : ''}`);
+    }
+    put(has('gravity') ? entropy.text({ janus: entropy.contrast(receipts, tables), external: entropy.comparison(hierarchy.compare()) })
+      : entropy.text(entropy.portable(entropy.analyze(docs, archived()))));
+  }
 } else if (command === 'check') {
   check();
 } else {
-  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|turns|odds|corners|check  (see the head of this file)');
+  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|turns|odds|corners|entropy|check  (see the head of this file)');
   process.exit(2);
 }
 
@@ -652,6 +704,129 @@ function check() {
       const stored = oddsByVersion(contactRows(null, level, cells, cells.length), held, when, last);
       expect(`${who}: from the homes whose seals arrived alone, as a stored replay holds them, the count is the same up to version ${last - 1} and ends there`, stored.exact === last - 1 && same(rowsOf(stored), direct.slice(0, -1)));
     }
+  });
+
+  // ---- entropy/run_stock.py, views.py, check.py, gravity.py: every screen of the study, settled again
+  guarded('entropy', () => {
+    const fix = fixture('entropy'), began = performance.now(), before = [total, failed];
+    const count = (n) => n.toLocaleString('en-US'), root5 = Math.sqrt(5);
+    const docs = new Map(), receipts = new Map(), tables = new Map();
+    let screens = 0;
+    for (const arm of entropy.ARMS) {
+      const f = fix.arms[arm], who = `entropy, openings ${arm}`;
+      const out = entropy.views_main(arm);
+      const { words, ...head } = out.doc;
+      docs.set(arm, out.doc);
+      receipts.set(arm, out);
+      tables.set(arm, entropy.load(arm, out.doc)[0]);
+      screens += words.length;
+      record(`${who}, the words`, entropy.stock_text(out.doc), { record: f.stock });
+      expect(`${who}: ${count(f.settlements)} screens settled by the kernel, one per setting of the three poles; on each the seal of home 1 at its version 4 and the last book of home 19 at its version 9 give the same three pages (every check of run_stock.run)`, words.length === f.settlements);
+      equal(`${who}: screen, seed, schedule, readers, requests and slots as the record names them`, head, f.head);
+      const tally = {};
+      for (const w of words) tally[w] = (tally[w] ?? 0) + 1;
+      equal(`${who}: ${Object.keys(f.words).length} different words of nine signs, and how many settings give each`, tally, f.words);
+      expect(`${who}: the word of every setting, in the order of the settings`, sha256Text(words.join('')) === f.words_sha256);
+      record(`${who}, the books`, entropy.text(out), { record: f.views });
+      equal(`${who}: all settings with one word deliver the same collections to every home at every version; their SHA-256 by word (views.receipt)`, plain(out.public), f.public);
+      if (arm === '00') {
+        equal(`${who}: which of A, B and C the record of each of the 20 homes fixes at each of its versions 1 to 9 (views.labels)`, out.masks.map((row) => row.join(' ')), f.masks);
+        equal(`${who}: how many of those 180 records fix each set of pages`, plain(out.histogram), f.histogram);
+        const few = entropy.books(arm);
+        screens += few.size;
+        expect(`${who}: the same labels from the books of the first setting of each word alone, ${few.size} screens, which is how the player reads them`, same(entropy.labels(few), out.masks));
+      }
+      // the same words without a screen
+      const direct = entropy.direct(arm), off = direct.words.findIndex((w, i) => w !== words[i]);
+      expect(`${who}: the three pages worked out from the inputs of homes 0 and 1 alone, by the law's response (law.reports, law.compare, law.pole), are the pages of the settled screen on all ${count(words.length)} settings`,
+        direct.words.length === words.length && off < 0 && f.direct_equal === true, off < 0 ? '' : `setting ${off}: ${direct.words[off]} worked out, ${words[off]} settled`);
+      equal(`${who}: the first setting [u, v, z] that gives each word`, Object.fromEntries(entropy.first(arm)), JSON.parse(f.first));
+    }
+
+    // check.py on the settled words
+    const result = entropy.portable(entropy.analyze(docs, books ?? archived())), value = plain(result);
+    record('entropy, the result', entropy.text(result), fix.results);
+    equal('entropy: every number of check.analyze: two replies, three replies with their four recorded checks each, the shared slots of the five archived books', value, fix.results.value);
+    expect(`entropy: ${count(value.complete_runs)} complete runs; in each of the five archived books homes 0 and 1 share 10 and 8 reply slots with the other seals, and every home 8, 9 or 10 (test_entropy.py)`,
+      value.complete_runs === 8640 && [...docs.values()].reduce((sum, doc) => sum + doc.words.length, 0) === 8640 && value.seals.every((run) => {
+        const middle = run.n === 20 ? 12 : 40, outside = (run.n - middle) / 2;
+        return same(run.slots, [10, 8]) && Object.keys(run.hist).length === 3 && run.hist['8'] === outside && run.hist['9'] === middle && run.hist['10'] === outside;
+      }));
+    expect('entropy: two replies, the entropy slope is negative for the subset parities and positive for equality alone; three replies, it is ln 2/√5 for A and k and 2 ln((1 + √5)/2) for A alone (test_entropy.py)',
+      value.pairs.equal_only.H_slope > 0 && value.pairs.subset_parity.H_slope < 0 && Math.abs(value.triples.projections.A.H_slope - python.log(2) / root5) < 1e-11
+      && Math.abs(value.triples.no_count_entropy_slope - 2 * python.log((1 + root5) / 2)) < 1e-11);
+
+    // gravity.py on the receipts of the settled books
+    const other = { janus: entropy.contrast(receipts, tables), external: entropy.comparison(hierarchy.compare()) }, g = plain(other);
+    record('entropy, the contrast', entropy.text(other), fix.gravity);
+    equal('entropy: every number of entropy/gravity.py: the entropy of each kind of record against the correlation of the two openings (contrast), and its external comparison (comparison)', g, fix.gravity.value);
+    expect('entropy: that entropy changes only where a record fixes both A and B: slope 0 for A, B and BC, ln 3/2 for AB and ABC; with the other conditions of the law\'s test (test_entropy.py)',
+      ['A', 'B', 'BC'].every((key) => g.janus[key].entropy_slope === 0) && ['AB', 'ABC'].every((key) => Math.abs(g.janus[key].entropy_slope - python.log(3) / 2) < 1e-11)
+      && Object.entries(g.external).every(([key, x]) => Math.abs(x - fix.gravity.value.external[key]) < 1e-12 * Math.abs(x)) && g.external.relative_difference_ppm > -95 && g.external.relative_difference_ppm < -94);
+
+    // the logarithms the two scripts take
+    const logs = [...JSON.parse(fix.logarithms.log).map((row) => ['log', ...row]), ...JSON.parse(fix.logarithms.log2).map((row) => ['log2', ...row])];
+    const apart = (list) => list.length ? `${list.length} differ, the first at ${list[0][0]}(${list[0][1]})` : '';
+    const mine = logs.filter(([name, x, , nearest]) => !Object.is(python[name](x), nearest));
+    expect(`entropy: at each of the ${logs.length} arguments at which check.py and gravity.py take a logarithm, the readers return the double nearest to it, worked out with integers (python.log, python.log2)`, logs.length === fix.logarithms.arguments && !mine.length, apart(mine));
+    const theirs = logs.filter(([, , returned, nearest]) => returned !== nearest);
+    expect('entropy: Python\'s math.log and math.log2 returned that same double at every one of them when the fixture was written', !theirs.length && !fix.logarithms.off.length, apart(theirs));
+    const engine = logs.filter(([name, x, , nearest]) => Math[name](x) !== nearest);
+    say(`note     entropy: Math.log and Math.log2 of this JavaScript engine differ from the nearest double at ${engine.length} of those ${logs.length} arguments; the readers do not use them`);
+
+    // the selection of the law's test, in the two other schedules
+    const t = fix.tests.other_schedules;
+    let again = 0, firstOff = '';
+    for (const { arm, poles: [u, v, z], word } of t.selection) {
+      for (const order of t.orders) {
+        const got = entropy.word(entropy.triple(law.run(0, entropy.start(arm, u, v, z), order)));
+        again++;
+        if (!firstOff && (got !== word || docs.get(arm).words[144 * u + 12 * v + z] !== word)) firstOff = `openings ${arm}, poles ${u}, ${v}, ${z}, schedule ${order}: ${got} here, ${word} in the law`;
+      }
+    }
+    screens += again;
+    expect(`entropy: ${again} further screens, the settings ${[...new Set(t.selection.map((s) => `(${s.poles.join(', ')})`))].join(', ')} of every pair of openings in schedules ${t.orders.join(' and ')}, give the words of schedule 2 (test_entropy.py)`,
+      again === t.selection.length * t.orders.length && !firstOff && fix.tests.passed.length === 3, firstOff);
+
+    // the one preparation the player settles on its screen
+    const s = fix.shown, plan = entropy.shown();
+    const run = law.replay(settle(0, 321, { prepare: plan.tape }), 2), pages = entropy.triple(run);
+    screens++;
+    expect(`entropy: the preparation the player shows, seed 321 with homes 0 and 1 opening on 0 and asked 1, 1 and 0, is the law's run of the openings ${s.arm} with the three poles as the seed draws them (digest ${s.digest.slice(0, 16)}…)`,
+      plan.arm === s.arm && same(plan.poles, s.poles) && run.digest === s.digest, run.digest);
+    equal(`entropy: its pages A, B and C, its word ${s.word} at setting ${plan.setting + 1} of ${count(docs.get(s.arm).words.length)}, and version 9 as the last of every home`,
+      [pages, entropy.word(pages), docs.get(s.arm).words[plan.setting], [...new Set(run.clocks.map((c) => c.at(-1)))]], [s.pages, s.word, s.word, s.last_versions]);
+
+    // what the player's view shows, worked out without a screen
+    const view = entropy.study(), settled = entropy.study(docs), shownOf = (x) => JSON.stringify([x.runs, x.groups, x.pairs, x.three, x.ceiling, plain(entropy.portable(x.triples))]);
+    expect('entropy: the numbers of the player\'s view are the same from the words worked out without a screen and from the words of the settled screens', shownOf(view) === shownOf(settled));
+    equal('entropy: the view\'s three replies are the record\'s: the four groups, both summaries with entropy, openness, slopes and recorded checks', plain(entropy.portable(view.triples)), fix.results.value.triples);
+    equal('entropy: the view\'s two replies are the record\'s: subset parities and equality alone, with entropy, openness and slopes to 12 digits',
+      Object.fromEntries(['subset_parity', 'equal_only'].map((name) => [name, Object.fromEntries(['labels', 'H', 'openness', 'H_slope', 'openness_slope'].map((key) => [key, key === 'labels' ? view.pairs[name][key] : python.round(view.pairs[name][key], 12)]))])),
+      Object.fromEntries(['subset_parity', 'equal_only'].map((name) => [name, Object.fromEntries(['labels', 'H', 'openness', 'H_slope', 'openness_slope'].map((key) => [key, fix.results.value.pairs[name][key]]))])));
+    const both = view.pairs.parity_and_B;
+    expect('entropy: the view\'s third summary of two replies, the parities with B: 16 labels with one completion each, entropy ln 16, openness 0, both slopes 0; the completions of the other two are one 4 and six 2, and 4 and 12',
+      both.labels === 16 && both.completions.length === 16 && both.completions.every((d) => d === 1) && both.H === python.log(16) && both.openness === 0 && both.H_slope === 0 && both.openness_slope === 0
+      && same(view.pairs.subset_parity.completions, [2, 2, 2, 2, 2, 2, 4]) && same(view.pairs.equal_only.completions, [4, 12]));
+    const a = entropy.A, b = entropy.B;
+    equal('entropy: the view\'s reference, the 64 words of the openings 00 by k: 8, 24, 24, 8 words of probability (5 + 2√5)/200, (5 + √5)/400, (5 − √5)/400, (5 − 2√5)/200 each',
+      view.groups.map((x) => [x.k, x.words, x.each, x.group]), [[0, 8, [5, 2, 200], [5, 2, 25]], [1, 24, [5, 1, 400], [15, 3, 50]], [2, 24, [5, -1, 400], [15, -3, 50]], [3, 8, [5, -2, 200], [5, -2, 25]]]);
+    expect('entropy: those probabilities are a³⁻ᵏ bᵏ/8 with a = (1 + 1/√5)/2 and b = 1 − a, the groups hold a³, 3a²b, 3ab², b³, and their sizes are the record\'s',
+      view.groups.every((x) => Math.abs(x.each_value - a ** (3 - x.k) * b ** x.k / 8) < 1e-16 && Math.abs(x.group_value - [1, 3, 3, 1][x.k] * a ** (3 - x.k) * b ** x.k) < 1e-15 && fix.results.value.triples.sector_sizes[x.k] === x.words)
+      && Math.abs(view.groups.reduce((sum, x) => sum + x.group_value, 0) - 1) < 1e-15);
+    const top = view.ceiling;
+    expect(`entropy: at the reference both summaries of three replies have H + Ω = ln(8/a³) + β·⟨k⟩ = ${top.value.toFixed(6)}, with β = ln(a/b) and ⟨k⟩ = 3b: the ceiling at that mean of k, below ln 64 = ${top.uniform.toFixed(6)}; on the curves of both the two changes never add up to more than zero`,
+      ['A', 'B'].every((site) => Math.abs(view.triples.projections[site].H.value + view.triples.projections[site].openness.value - top.value) < 1e-12 && view.three[site].curve.every((c) => c.dH + c.dOmega <= 0))
+      && Math.abs(top.beta - python.log(a / b)) < 1e-15 && Math.abs(top.mean_k - 3 * b) < 1e-15 && top.value < top.uniform);
+    for (const site of ['A', 'B']) {
+      const curve = view.three[site].curve, recorded = fix.results.value.triples.projections[site].checks;
+      const at = (parameter) => curve.find((c) => c.t === parameter);
+      expect(`entropy: the view's curves of the summary ${site} and k: ${curve.length} values of t from ${curve[0].t} to ${curve.at(-1).t}; at the four recorded values they are the record's changes to 12 digits, and everywhere the two changes add up to minus the divergence`,
+        curve.length === 199 && curve.every((c) => Math.abs(c.dH + c.dOmega + c.KL) < 1e-12 && c.KL >= 0)
+        && recorded.every((c) => at(c.parameter) && python.round(at(c.parameter).dH, 12) === c.dH && python.round(at(c.parameter).dOmega, 12) === c.dOmega && python.round(at(c.parameter).KL, 12) === c.KL)
+        && same(view.three[site].completions, [4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 8, 8]));
+    }
+    say(`entropy: ${total - before[0] - (failed - before[1])} of ${total - before[0]} comparisons equal · ${count(screens)} screens settled by the kernel · ${((performance.now() - began) / 1000).toFixed(1)} s`);
   });
 
   // ---- how long a corner keeps its turn (the player's field reader on larger spheres)
