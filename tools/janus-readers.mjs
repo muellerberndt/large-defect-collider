@@ -70,16 +70,29 @@
 //       records/hierarchy/operators.json and records/hierarchy/encodings.json.
 //       --direct (triple, angles) takes the pages of every home from its own input by the law's
 //       response and settles no screen. --write FILE writes the text printed (angles: with --block).
+//   node tools/janus-readers.mjs survey    [--setting 00|01|10|11] [--direct] [--write FILE]
+//       four pages of two authors under every setting of their poles, on 20 homes with seed 321
+//       and schedule 2 (survey/): the first and the second reply of home 0 and of home 1. A
+//       setting names the requests of the two second replies.
+//         --setting 00       the 2,304 screens of one setting, then the text of
+//                            records/survey/00.json (survey/collect.py)
+//         no option          all 9,216 screens, then the text of records/survey/results.json
+//                            (survey/audit.py); its exact arithmetic takes some seconds more
+//       --direct takes the four pages from the inputs of the two authors by the law's own
+//       response and settles no screen. While the screens settle, one line per setting goes to
+//       the error stream: the line survey/collect.py prints.
 //   node tools/janus-readers.mjs check [--only PART] [--also FILE.json]
 //       runs every reader on fresh runs of the kernel and compares with fixtures/janus/readers/,
 //       which tools/janus-reader-fixtures.py wrote from the law's own Python. One line per
 //       comparison, then `N of N checks passed`. Exit code 1 if anything differs.
 //       --only PART runs one part (law, screen, books, readings, geometry, causal, pair, fields,
-//       control, stencil, hand, hierarchy, modular, entropy, angles, corners, also). The part entropy
-//       settles all 8,640 screens of the law's entropy records and prints how long it took. The
-//       part angles settles the 6,912 screens of the records of hierarchy/triple.py and angles.py,
+//       control, stencil, hand, hierarchy, modular, entropy, angles, survey, corners, also). The part
+//       entropy settles all 8,640 screens of the law's entropy records and prints how long it took.
+//       The part angles settles the 6,912 screens of the records of hierarchy/triple.py and angles.py,
 //       holds the pages of every home on each of them against the pages worked out from that
-//       home's own input, and prints how long it took. The part corners counts the runs on
+//       home's own input, and prints how long it took. The part survey does the same on the 9,216
+//       screens of the law's survey records and on 32 more in the two other schedules, and works
+//       out the audit of those records in exact arithmetic. The part corners counts the runs on
 //       1,280 homes (fixtures/janus/corner-runs.json) and reads every corner at every version a
 //       second time with the pair arithmetic of the law's folder. --also FILE.json adds the
 //       comparisons of a file of further expected values:
@@ -99,7 +112,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, triple, angles, operators, encodings, modular, entropy, python, dumps, plain, sha256Text, same, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
+import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, triple, angles, operators, encodings, modular, entropy, survey, python, dumps, plain, sha256Text, same, Float, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
 import { contactRows, neighbour, corners as cornersOf, reader, windings, entry, edgeTurn, turnRuns, turnFates, reseated, orderOf, TURN_CONTROL, cornerOf, cornerTurns, TICK,
   oddsOfPages, oddsByVersion, oddsCounts, oddsTable, oddsClass, ODDS_COLUMNS, ODDS_CLASSES, ODDS_TURNS, ODDS_WORDS, ODDS_LAW, ODDS_EQUAL } from '../docs/kernel/janus-fields.js';
 import { run as kernelRun, pageOf, wordsOf, journalVersions } from '../docs/kernel/janus.js';
@@ -377,6 +390,18 @@ if (command === 'causal') {
     if (arg('write')) throw new Error('--write needs --block 0 or 1: the two lines of the check are no record');
     say(angles.check([0, 1].flatMap((b) => angles.experiment(b, { direct }))).join('\n'));
   }
+} else if (command === 'survey') {
+  const setting = arg('setting'), direct = rest.includes('--direct'), fix = fixture('survey');
+  if (setting !== undefined && !survey.SETTINGS.includes(setting)) throw new Error('--setting 00, 01, 10 or 11');
+  // The law's command holds a fresh run against the stored record of its setting.
+  const held = (doc) => {
+    if (sha256Text(survey.receipt_text(doc)) !== fix.settings[doc.setting].record.sha256) throw new AssertionError(`the words of the setting ${doc.setting} are those of records/survey/${doc.setting}.json`);
+    process.stderr.write(`${doc.setting} ${doc.words.length} ${pyRepr(Object.fromEntries(doc.masks))}${direct ? '  (no screen settled)' : ''}\n`);
+    return doc;
+  };
+  const docOf = (s) => held(direct ? survey.direct(s) : survey.collect.run(s));
+  if (setting !== undefined) put(survey.receipt_text(docOf(setting)));
+  else put(survey.text(survey.audit.analyze(new Map(survey.SETTINGS.map((s) => [s, docOf(s)])))));
 } else if (command === 'operators') {
   put(operators.text(operators.enumerate_lifts()));
 } else if (command === 'encodings') {
@@ -384,7 +409,7 @@ if (command === 'causal') {
 } else if (command === 'check') {
   check();
 } else {
-  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|turns|odds|corners|entropy|triple|angles|operators|encodings|check  (see the head of this file)');
+  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|turns|odds|corners|entropy|triple|angles|survey|operators|encodings|check  (see the head of this file)');
   process.exit(2);
 }
 
@@ -1043,6 +1068,197 @@ function check() {
       && view.relations.every((r) => Math.abs(1 - 4 * r.probability_value - r.cosine_value) < 1e-15));
     equal(`angles: the view's prepared check of three pages of home 0: ${view.prepared.map((p) => `requests ${p.requests.join(', ')}: ${p.records} records, ${p.mixed} mixed tapes, ${p.marked} with the mark`).join('; ')}; probability (7 − √5)/20 and 0`, view.prepared, fix.study.prepared);
     say(`angles: ${total - before[0] - (failed - before[1])} of ${total - before[0]} comparisons equal · ${count(screens)} screens settled by the kernel · ${((performance.now() - began) / 1000).toFixed(1)} s`);
+  });
+
+  // ---- survey/collect.py, audit.py, fisher.py, tensor.py, interval.py, ceiling.py: every screen of the study, settled again
+  guarded('survey', () => {
+    const fix = fixture('survey'), began = performance.now(), before = [total, failed];
+    const count = (n) => n.toLocaleString('en-US'), F = python.fraction;
+    const parse = (text) => {
+      const [n, d = '1'] = text.split('/');
+      return F(BigInt(n), BigInt(d));
+    };
+    // The book of a home as the law holds it, origin -> seal; r counts its collections, −1 is the last.
+    const bookAt = (run, h, r) => new Map(run.books[h].at(r).map((i) => [i, run.seals[i]]));
+    let screens = 0;
+    // Every settled screen: its digest, and the three pages of every home in the last book of
+    // home 19 against the pages worked out from that home's own input.
+    const watch = () => {
+      const seen = { screens: 0, homes: 0, differ: 0, first: '', digests: [] };
+      seen.each = (preparation, run, start) => {
+        seen.screens++;
+        seen.digests.push(run.digest);
+        const last = new Set(run.books[19].at(-1));
+        start.forEach((input, h) => {
+          seen.homes++;
+          if (last.has(h) && same(law.replies(input), run.seals[h][0])) return;
+          seen.differ++;
+          seen.first ||= `preparation ${preparation.join(', ')}, home ${h}`;
+        });
+      };
+      return seen;
+    };
+    const direct = (who, seen, f) => expect(`${who}: the three pages of every home, worked out from its own input by the law's response (law.reports, law.compare, law.pole), are the pages under its seal in the last book of home 19 on all ${count(seen.screens)} screens (${count(seen.homes)} homes compared; the law's Python finds the same)`,
+      seen.differ === 0 && seen.homes === f.homes_compared && f.direct_differs === 0 && f.direct_equal === true, seen.first);
+    const digests = (who, seen, f) => expect(`${who}: each of them is the screen the law's Python settled: SHA-256 over the ${count(seen.screens)} digests of pages, seals and collections, one after another (network.digest)`,
+      seen.screens === f.settlements && sha256Text(seen.digests.join('')) === f.digests_sha256);
+
+    // collect.py: the first and the second reply of home 0 and of home 1
+    const docs = new Map();
+    for (const setting of survey.SETTINGS) {
+      const f = fix.settings[setting], who = `survey, second requests ${setting[0]} and ${setting[1]}`;
+      const seen = watch(), doc = survey.collect.run(setting, { each: seen.each });
+      const { words, masks, ...head } = doc;
+      docs.set(setting, doc);
+      screens += seen.screens;
+      record(`${who}, the words`, survey.receipt_text(doc), f);
+      expect(`${who}: ${count(f.settlements)} screens settled by the kernel, one per pair of openings, pair of first poles and pair of second poles; on each, every home has the versions 1 to 9, every last book holds the same 20 seals, and each page a reader holds at one of its versions read is the page of the last book (every check of collect.run)`,
+        seen.screens === f.settlements && words.length === f.settlements);
+      digests(who, seen, f);
+      equal(`${who}: screen, seed, schedule, the order of the preparations and the columns of a word as the record names them`, head, f.head);
+      equal(`${who}: which of A, B, U and V the seals of a reader carry, the same on every screen: home 4 ${masks.get('4.5')} at its version 5 and ${masks.get('4.6')} from 6 on, home 12 ${masks.get('12.6')} at its version 6 and ${masks.get('12.7')} from 7 on, home 19 ${masks.get('19.9')} at its version 9 (collect.delivered)`,
+        Object.fromEntries(masks), f.masks);
+      expect(`${who}: ${f.different_words} different words of twelve signs, and the word of every preparation in the order of the preparations`, new Set(words).size === f.different_words && sha256Text(words.join('')) === f.words_sha256);
+      direct(who, seen, f);
+      expect(`${who}: the same record from the inputs of homes 0 and 1 alone, with no screen settled (survey.direct)`, survey.receipt_text(survey.direct(setting)) === survey.receipt_text(doc));
+    }
+
+    // audit.py on the settled words, with fisher.py, tensor.py, interval.py and ceiling.py
+    const audited = performance.now(), result = survey.audit.analyze(docs), value = plain(result);
+    say(`note     survey: the exact arithmetic of audit.analyze took ${((performance.now() - audited) / 1000).toFixed(1)} s here; the player's view reads its result from a file and does not repeat it`);
+    record('survey, the result', survey.text(result), fix.results);
+    equal('survey: every number of audit.analyze: the four channels with the digests of their records, the two transfers at one reference, the four curvature checks, the coefficients of the interval proof and the local ceiling with its example', value, fix.results.value);
+    const site = readFileSync(join(root, fix.site.file), 'utf8');
+    expect(`survey: ${fix.site.file}, the file the player's view reads, holds that text`, site === survey.text(result) && sha256Text(site) === fix.site.sha256);
+
+    // test_survey_results, as it stands
+    const close = (a, b) => a === b || Math.abs(a - b) <= Math.max(1e-13 * Math.max(Math.abs(a), Math.abs(b)), 1e-13);
+    const alike = (a, b) => {
+      if (a instanceof Float) return typeof b === 'number' && close(a.value, b);
+      if (a instanceof Map) a = Object.fromEntries(a);
+      if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every((x, i) => alike(x, b[i]));
+      if (a !== null && typeof a === 'object') return b !== null && typeof b === 'object' && !Array.isArray(b) && same(Object.keys(a).sort(), Object.keys(b).sort()) && Object.keys(a).every((key) => alike(a[key], b[key]));
+      return a === b;
+    };
+    const branch = value.local_ceiling, comparison = value.single_reference, [unit, ref, balanced, rare] = value.curvature_checks;
+    expect('survey: the result against the record as the law\'s test compares them, every float within 1e-13 and everything else exactly; 9,216 complete runs; 18, 32 and 49 positive coefficients; 68 and 68 across the line; at the example every second derivative of the score is negative and the score is below that of the uniform preparation; the ratio of the two transfers is below 1 and the required ratio above it; the least common error is above 0.216; the area coefficient is negative at h = 1/6 and at h = 1/2 and positive at h = 1/100; the second derivative of the score is positive at z = 1/3 and above 3 at z = 1/2 (test_survey.py)',
+      alike(result, fix.results.value) && value.complete_runs === 9216 && same(value.interval_proof.positive_coefficients, [18, 32, 49]) && same(branch.transverse_coefficients, [68, 68])
+      && Math.max(...branch.example.score_hessian) < 0 && branch.example.score < branch.example.uniform_score && comparison.ratio < 1 && 1 < comparison.target && comparison.minimum_common_error > 0.216
+      && ref.area_coefficient < 0 && 0 < rare.area_coefficient && unit.objective_second > 0 && ref.objective_second > 3 && balanced.area_coefficient < 0 && fix.tests.passed.includes('test_survey_results'));
+
+    // test_tensor_and_symmetric_formula_agree, as it stands
+    let agree = true, where = '';
+    const hold = (ok, what) => {
+      if (ok) return;
+      agree = false;
+      where ||= what;
+    };
+    for (const h of [F(1, 6), F(1, 2), F(1, 100), F(1)]) for (const z of [F(1, 2), F(1, 3)]) {
+      const [r, dr, ddr] = survey.fisher.curvature(h, z), at = `h = ${h}, z = ${z}`;
+      const full = survey.tensor.full([0, 0, z], [0, 0, 1], h), quadratic = survey.tensor.quadratic([0, 0, z], [0, 0, 1], h);
+      hold(full.length === 2 && full[0].eq(r) && full[1].eq(dr), `tensor.full at ${at}`);
+      hold(quadratic.length === 3 && quadratic[0].eq(r) && quadratic[1].eq(dr) && quadratic[2].eq(ddr), `tensor.quadratic at ${at}`);
+      if (h.eq(1)) hold(r.eq(F(3, 2)) && dr.eq(0) && ddr.eq(0), `the constant scalar at ${at}`);
+    }
+    const origin = survey.fisher.curvature(F(1, 6), 0);
+    hold(origin[0].eq(F(3, 2)) && origin[1].eq(0) && origin[2].eq(F(-592, 1125)), 'fisher.curvature at z = 0');
+    for (const [point, axis] of [[[F(2, 5), 0, 0], [1, 0, 0]], [[0, F(1, 2), 0], [0, 1, 0]]]) {
+      const [r, dr] = survey.tensor.full(point, axis);
+      hold(r.eq(F(3, 2)) && dr.eq(0), `tensor.full at the point ${point.join(', ')}`);
+    }
+    expect('survey: at h = 1/6, 1/2, 1/100 and 1 and at z = 1/2 and 1/3, the contraction of the full tensor and its contraction through second order give the scalar and the derivatives of the symmetric formula, as Fractions; at h = 1 they are 3/2, 0 and 0; at h = 1/6 and z = 0 they are 3/2, 0 and −592/1125; off the line, along x at x = 2/5 and along y at y = 1/2, the scalar is 3/2 and its first derivative 0 (test_survey.py)',
+      agree && fix.tests.passed.includes('test_tensor_and_symmetric_formula_agree'), where);
+    const curved = fix.exact.curvature.map(({ h, z }) => {
+      const [r, dr, ddr, metric] = survey.fisher.curvature(parse(h), parse(z));
+      return { h, z, scalar: String(r), first: String(dr), second: String(ddr), metric: metric.map(String) };
+    });
+    equal(`survey: the scalar, its two derivatives along z and the three diagonal entries of the metric at ${curved.length} points of the symmetric line, as Fractions in lowest terms (fisher.curvature)`, curved, fix.exact.curvature);
+    const [numerator, denominator] = survey.interval.rational(survey.ceiling.H), clearing = survey.ceiling.denominator();
+    expect(`survey: the ${numerator.length} and ${denominator.length} coefficients of the two polynomials whose quotient is the scalar at h = 1/6 (interval.rational), and the ${clearing.length} of the polynomial that clears the denominators across the line (ceiling.denominator), as Fractions`,
+      JSON.stringify(numerator.c.map(String)) === fix.exact.rational.numerator && JSON.stringify(denominator.c.map(String)) === fix.exact.rational.denominator && JSON.stringify(clearing.c.map(String)) === fix.exact.denominator);
+
+    // the inverse hyperbolic tangents and the logarithms the files take
+    const taken = [...JSON.parse(fix.functions.atanh).map((row) => ['atanh', ...row]), ...JSON.parse(fix.functions.log).map((row) => ['log', ...row])];
+    const apart = (list) => (list.length ? `${list.length} differ, the first at ${list[0][0]}(${list[0][1]})` : '');
+    const mine = taken.filter(([name, x, , nearest]) => !Object.is(python[name](x), nearest));
+    expect(`survey: at each of the ${taken.length} arguments at which the files of survey/ take an inverse hyperbolic tangent or a logarithm, the readers return the double nearest to it, worked out with integers (python.atanh, python.log)`, taken.length === fix.functions.arguments && !mine.length, apart(mine));
+    const theirs = taken.filter(([, , returned, nearest]) => returned !== nearest);
+    expect('survey: Python\'s math.atanh and math.log returned that same double at every one of them when the fixture was written', !theirs.length && !fix.functions.off.length, apart(theirs));
+    const engine = taken.filter(([name, x, , nearest]) => Math[name](x) !== nearest);
+    say(`note     survey: Math.atanh and Math.log of this JavaScript engine differ from the nearest double at ${engine.length} of those ${taken.length} arguments${engine.length ? ` (${engine.map(([name, x]) => `${name} of ${x}`).join(', ')})` : ''}; the readers do not use them`);
+
+    // test_later_replies_in_other_schedules, as it stands
+    const t = fix.tests.other_schedules, other = watch();
+    let selected = 0, off = '';
+    for (const setting of survey.SETTINGS) {
+      const words = docs.get(setting).words, [q, r] = [...setting].map(Number);
+      survey.ARMS.forEach((arm, i) => {
+        for (const order of [0, 1]) {
+          const f = 1 + (i % 2), g = 1 + Math.floor(i / 2), [u, v] = order ? [11, 4] : [0, 1], preparation = [arm, f, g, u, v];
+          const start = survey.start(setting, preparation), run = law.run(0, start, order), s = t.selection[selected++];
+          other.each(preparation, run, start);
+          const final = bookAt(run, 19, -1);
+          const pages = [final.get(0)[0][0], final.get(1)[0][0], final.get(0)[0][1], final.get(1)[0][1]];
+          const word = survey.word(pages), idx = survey.place(preparation);
+          const ok = run.books.every((book) => book.at(-1).length === final.size && book.at(-1).every((j) => final.has(j))) && same(pages.map((p) => p[1]), [1, 1, q, r])
+            && [[4, 5], [12, 6]].every(([h, first]) => run.clocks[h][first - 1] === first && same(survey.collect.delivered(bookAt(run, h, first - 4)), [...pages.slice(0, 3), null]) && same(survey.collect.delivered(bookAt(run, h, first - 3)), pages))
+            && words[idx] === word
+            && s !== undefined && s.setting === setting && s.arm === arm && s.order === order && same(s.poles, [f, g, u, v]) && s.place === idx && s.word === word;
+          if (!ok) off ||= `second requests ${setting}, openings ${arm}, schedule ${order}: the word ${word} here`;
+        }
+      });
+    }
+    screens += other.screens;
+    const others = 'survey, the two other schedules';
+    expect(`${others}: ${count(other.screens)} further screens, one preparation of every setting and pair of openings in each of the schedules ${t.orders.join(' and ')}; on each, every last book is that of home 19, homes 4 and 12 hold A, B and U at their versions 5 and 6 and all four pages one version later, and the word is the record's word of schedule 2 (test_survey.py)`,
+      other.screens === t.settlements && selected === t.selection.length && !off && fix.tests.passed.includes('test_later_replies_in_other_schedules'), off);
+    digests(others, other, t);
+    direct(others, other, t);
+
+    // the one preparation of each setting that the player settles on its screen
+    let near = null;
+    for (const setting of survey.SETTINGS) {
+      const s = fix.shown[setting], plan = survey.shown(setting), who = `survey, second requests ${setting[0]} and ${setting[1]}`;
+      const run = law.replay(settle(0, 321, { prepare: plan.tape }), 2), begin = survey.start(setting, plan.preparation), again = law.run(0, begin, 2);
+      screens += 2;
+      near = run.near.map((row) => [...row]);
+      expect(`${who}: the preparation the player shows, seed 321 with homes 0 and 1 opening on 1 and 2, both asked 1 with the pole 1 and then ${setting[0]} and ${setting[1]} with the poles the seed draws, is the law's run at preparation ${count(plan.place + 1)} of ${count(docs.get(setting).words.length)} (digest ${s.digest.slice(0, 16)}…), as a prepared tape of the kernel and as an opening of law.run`,
+        same(plan.preparation, s.preparation) && plan.place === s.place && run.digest === s.digest && again.digest === s.digest && same((run.prepared ?? []).map((p) => p.home), [0, 1]), run.digest);
+      const pages = survey.collect.delivered(bookAt(run, 19, -1));
+      equal(`${who}: its pages A, B, U and V, its word ${s.word}, the homes the four replies go to, version 9 as the last of every home, and the same four pages from the inputs of homes 0 and 1 alone (survey.pages)`,
+        [pages, survey.word(pages), docs.get(setting).words[plan.place], [near[0][0], near[1][0], near[0][1], near[1][1]], [...new Set(run.clocks.map((c) => c.at(-1)))], survey.pages(begin)],
+        [s.pages, s.word, s.word, s.to, s.last_versions, s.pages]);
+      let whole = true;
+      const held = run.clocks.map((clock, h) => clock.map((version) => {
+        const items = survey.held(run, h, version);
+        whole &&= items.every((p, i) => p === null || same(p, pages[i]));
+        return items.map((p, i) => (p ? survey.NAMES[i] : '')).join('') || '-';
+      }).join(' '));
+      equal(`${who}: which of the four pages the records of each of the 20 homes hold at each of its versions 1 to 9, its own replies up to version 3 and then what its seals carry (survey.held); home 4: ${held[4]}`, [held, whole], [s.held, true]);
+    }
+    equal('survey: the contacts of the 20 homes, which the law\'s collector takes from the screen to name the author of a reply that another seal carries', near, fix.contacts);
+
+    // what the player's view shows, worked out without a screen
+    const view = survey.study(), settled = survey.study(docs), rowOf = (p) => [p.z, p.H, p.R, p.F];
+    expect('survey: the numbers of the player\'s view are the same from the pages worked out without a screen and from the settled screens', JSON.stringify(view) === JSON.stringify(settled));
+    equal(`survey: the view's table of the settings: ${view.settings.map((x) => `requests ${x.requests.join(' and ')}, ${x.words_per_arm} words per pair of openings`).join('; ')}; the mean of the product of a first verdict and the later verdict of its author, 1 at the request 1 and √5/5 at the request 0; the mean of the product of the four verdicts; and the means of u·v, of u and of v over matching and over mismatching openings`,
+      [view.runs, view.settings], [fix.study.runs, fix.study.settings]);
+    const oblique = view.settings[0], zero = [0, 0, 1];
+    expect('survey: at two requests 0 the mean of u·v is 1/5 over matching and −1/5 over mismatching openings, a difference of 2/5, and the means of u and of v alone are 0 in both',
+      same(oblique.requests, [0, 0]) && same(oblique.uv.match, [1, 0, 5]) && same(oblique.uv.mismatch, [-1, 0, 5]) && [oblique.u, oblique.v].every((x) => same(x.match, zero) && same(x.mismatch, zero)));
+    equal('survey: what the view says each reader holds is what the four records name', Object.fromEntries(view.masks), fix.settings['00'].masks);
+    const line = view.line, told = value.local_ceiling.example, coarse = JSON.parse(fix.study.line.coarse), points = JSON.parse(fix.study.line.points), peak = line.points.findIndex((p) => p.z === told.z);
+    const sameRows = (mine, theirs) => mine.length === theirs.length && mine.every((p, i) => same(rowOf(p), theirs[i]));
+    expect(`survey: the view's two charts of the leading model on the symmetric line at the gain of the record's example: ${line.coarse.length} values of z from ${line.coarse[0].z} to ${line.coarse.at(-1).z} and ${line.points.length} from ${line.points[0].z} to ${line.points.at(-1).z}, each with the entropy, the scalar and the score that the law's Python gives with fisher.curvature, bit for bit`,
+      line.gain === fix.study.line.gain && same(rowOf(line.uniform), fix.study.line.uniform) && same(rowOf(line.maximum), fix.study.line.maximum) && sameRows(line.coarse, coarse) && sameRows(line.points, points)
+      && same(rowOf(line.coarse[0]), rowOf(line.uniform)));
+    const elsewhere = [...line.coarse.slice(1), ...line.points].map((p) => p.F);
+    expect(`survey: on those charts the score at z = ${told.z} is the record's ${told.score}, above both of its neighbours; the score of the uniform preparation, at z = 0, is the record's ${told.uniform_score}, above every other value`,
+      line.gain === told.gain && line.maximum.F === told.score && line.uniform.F === told.uniform_score && peak > 0 && peak < line.points.length - 1 && line.points[peak].F === told.score
+      && line.points[peak].F > line.points[peak - 1].F && line.points[peak].F > line.points[peak + 1].F && line.uniform.F > Math.max(...elsewhere));
+    equal('survey: the interval of z of the local ceiling and the z of its example, each with the probability (1 + z)/2 that the two first verdicts agree, and (1 + z/5)/2 for two later verdicts to the request 0 at the example', view.limits, fix.study.limits);
+    expect('survey: that interval and that z are the record\'s', same(view.limits.z, value.local_ceiling.z) && view.limits.example.z === told.z);
+    say(`survey: ${total - before[0] - (failed - before[1])} of ${total - before[0]} comparisons equal · ${count(screens)} screens settled by the kernel · ${((performance.now() - began) / 1000).toFixed(1)} s`);
   });
 
   // ---- how long a corner keeps its turn (the player's field reader on larger spheres)

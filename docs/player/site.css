@@ -243,6 +243,9 @@ figure.trace.curves .xlabs{position:relative;height:.95rem;margin:.2rem 0 0 2.1r
 figure.trace.curves .xlabs span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
 figure.trace.curves .xlabs span.first{transform:none}
 figure.trace.curves .xlabs span.last{transform:translateX(-100%)}
+/* A chart on a fine scale: room for longer labels of its vertical axis. */
+figure.trace.curves.fine .box,figure.trace.curves.fine .xlabs{margin-left:2.9rem}
+figure.trace.curves.fine .ylab{left:-2.9rem;width:2.6rem}
 /* Two charts side by side where the panel is wide enough, each with its table. */
 .pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.2rem 1.4rem}
 .pair-grid>div{min-width:0}

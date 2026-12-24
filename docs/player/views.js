@@ -2,33 +2,40 @@
 // a screen of 20 or 80 homes settled in this page by the kernel, the causal set a named
 // observer reconstructs from its book, the order witness on it, the growth of the region
 // it has surveyed, the bit words of the records before its record, the two loop readings
-// of the law's pair reader, the entropy and openness of a summary of three pages, and the
-// angle between two questions as one mark per seal gives it.
+// of the law's pair reader, the entropy and openness of a summary of three pages, the
+// angle between two questions as one mark per seal gives it, and the four pages of the law's
+// survey with the family of distributions of the two later ones.
 //
 // The kernel makes the law's moves on the seeded input, or on a prepared tape that replaces
 // the private input of named homes and nothing else. Every reading below is taken from the
 // seals the named observer holds; the contacts are found by matching receipts, never read
 // from the screen's table. The drawings add what they say they add: columns, a chart, a height.
-// The entropy and the angle experiment also count over every setting of three private poles,
-// which an experimenter runs through and no home holds: their views say so.
-import {settle, law, causal, readings, pair, hierarchy, entropy, angles, same} from '../kernel/janus-readers.js?v=12';
+// The entropy, the angle and the survey experiment also count over every setting of private
+// poles, which an experimenter runs through and no home holds: their views say so. The survey
+// names the author of a reply that another seal carries by the screen's table of contacts, as
+// the law's collector does, and its view says that too.
+import {settle, law, causal, readings, pair, hierarchy, entropy, angles, survey, same} from '../kernel/janus-readers.js?v=13';
 
 const fmt=n=>Number(n).toLocaleString('en-US');
 const MONO='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';
 
 // ---- a run settled here
 // The inputs offered for a screen and seed: the seeded one, the prepared control of the law's
-// pair record, the preparation of the law's entropy records that the player shows, and one
-// preparation of each block of the law's angle records.
+// pair record, the preparation of the law's entropy records that the player shows, one
+// preparation of each block of the law's angle records, and one preparation of each setting
+// of the law's survey records.
 const BLOCK={angles0:0,angles1:1};
+const SETTING={survey00:'00',survey01:'01',survey10:'10',survey11:'11'};
 export const inputs=(level,seed)=>[{name:'seed',text:'As the seed draws it'},
   ...(level===0&&String(seed)==='1044'?[{name:'pole',text:'Opposite pole at home 2, slot 3'}]:[]),
   ...(level===0&&String(seed)==='321'?[{name:'entropy',text:'Fixed questions at homes 0 and 1'},
-    {name:'angles0',text:'Two questions per home, block 0'},{name:'angles1',text:'Two questions per home, block 1'}]:[])];
+    {name:'angles0',text:'Two questions per home, block 0'},{name:'angles1',text:'Two questions per home, block 1'},
+    ...Object.entries(SETTING).map(([name,s])=>({name,text:`Second replies asked ${s[0]} and ${s[1]}`}))]:[])];
 function prepared(level,seed,input){
   if(level!==0) return null;
   if(input==='entropy') return String(seed)==='321'?entropy.shown().tape:null;
   if(Object.hasOwn(BLOCK,input)) return String(seed)==='321'?angles.shown(BLOCK[input]).tape:null;
+  if(Object.hasOwn(SETTING,input)) return String(seed)==='321'?survey.shown(SETTING[input]).tape:null;
   if(input!=='pole') return null;
   const [,slots]=law.opening(20,seed)[2];
   return {2:{poles:[null,null,law.opp[slots[2][1]]]}};
@@ -234,6 +241,42 @@ export function anglesStudy(){
   if(ANGLES) return ANGLES;
   const s=angles.study();
   return ANGLES={...s,tapes:12**3,den:angles.DEN,screens:s.runs+s.prepared.reduce((n,p)=>n+p.runs,0)};
+}
+
+// ---- a statistical area from later replies (the law's survey records)
+// The record is on 20 homes with seed 321. A and B are the first replies of homes 0 and 1, U
+// and V their second replies. An experimenter fixes the directions the two homes open on, the
+// requests of the four pages and the poles of A and B, and runs through the poles of U and V.
+// A setting names the requests of U and V.
+// surveyRun(run, obs, input): the four pages of the run on the screen, read as the law's
+// collector reads them from the last book of home 19 (survey.collect.delivered), and for each
+// version of home obs which of them its records hold: its own replies up to its version 3,
+// then the pages its seals carry (survey.held). Fails where the run is not the preparation of
+// that setting which the player shows: the four pages have to be those the inputs of homes 0
+// and 1 give by the law's response.
+export function surveyRun(run,obs,input){
+  const setting=SETTING[input], plan=survey.shown(setting), R=law.replay(run,2);
+  const pages=run.n===20?survey.collect.delivered(new Map(R.books[19].at(-1).map(i=>[i,R.seals[i]]))):null;
+  if(!pages||!same(pages,survey.pages(survey.start(setting,plan.preparation)))) throw Error('The run on the screen is not the preparation of the survey record.');
+  // which home a reply went to: from the contacts of the screen
+  const to=[run.near[0][0],run.near[1][0],run.near[0][1],run.near[1][1]];
+  const held=run.clocks[obs].map(v=>survey.held(R,obs,v).map((p,i)=>p?survey.NAMES[i]:'').join(''));
+  const [arm,f,g,u,v]=plan.preparation;
+  return {setting,requests:[...setting].map(Number),arm,first:[f,g],second:[u,v],place:plan.place,count:survey.preparations().length,word:survey.word(pages),held,
+    pages:[['A',0,1],['B',1,1],['U',0,2],['V',1,2]].map(([name,home,reply],i)=>({name,home,reply,to:to[i],page:pages[i],since:held.findIndex(x=>x.includes(name))+1}))};
+}
+// surveyStudy(): what does not depend on the run on the screen and is worked out here
+// (survey.study). The four pages of all 9,216 preparations follow from the inputs of homes 0
+// and 1 by the law's response, and no screen is settled: per setting the different words of
+// a pair of openings and the exact means of the products of decisions. Then the leading model
+// on the symmetric line at the gain of the record's example, at 199 values of z. The audit of
+// the law, with its certificates, takes seconds of exact arithmetic; the player reads its
+// result from data/janus/survey.json, which the check of the readers holds against them.
+let SURVEY=null;
+export function surveyStudy(){
+  if(SURVEY) return SURVEY;
+  const s=survey.study();
+  return SURVEY={...s,readers:survey.READERS,per:s.settings[0].trials};
 }
 
 // ---- drawings

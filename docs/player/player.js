@@ -32,11 +32,16 @@
 //                 321: the mark the observer reads from each seal it holds, 1 where the author's
 //                 three pairs of signs are all different; over every setting of the three
 //                 private poles, the cosine of the two questions from the probability of the mark.
+//   survey        four pages of homes 0 and 1 on 20 homes with seed 321, their requests fixed by
+//                 an experimenter: their signs in the run shown and which of them the observer's
+//                 records hold at its version; over every preparation, the means of the products
+//                 of their decisions; and the law's audit of a family of distributions of the two
+//                 later replies: its Fisher metric, its scalar curvature and a local ceiling.
 //   records       the observer's own sums and counts, version by version.
 //
 // Screens of 20 and 80 homes are settled in this page by the kernel (kernel/janus.js), for
-// any seed, any observer and the prepared inputs of the law's pair, entropy and angle records. The
-// readers of the law (kernel/janus-readers.js, through views.js) work on that run. Larger
+// any seed, any observer and the prepared inputs of the law's pair, entropy, angle and survey
+// records. The readers of the law (kernel/janus-readers.js, through views.js) work on that run. Larger
 // screens are replays written by tools/replay/export_janus.py from run folders of the kernel.
 // The fields are computed here from the pages by kernel/janus-fields.js.
 import {readNpz} from './npz.js?v=10';
@@ -53,7 +58,7 @@ const net=v=>v>0?`+${v}`:v<0?`−${-v}`:'0';
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const params=new URLSearchParams(location.search);
 const pick=(key,list,fallback)=>list.includes(params.get(key))?params.get(key):fallback;
-const KINDS=['order','fit','projected','sums','decisions','growth','pair','odds','words','entropy','angles','records'], FIELDS=['projected','sums','decisions'], LAW_KINDS=['order','fit','growth','words'];
+const KINDS=['order','fit','projected','sums','decisions','growth','pair','odds','words','entropy','angles','survey','records'], FIELDS=['projected','sums','decisions'], LAW_KINDS=['order','fit','growth','words'];
 const SLICES=['arriving','version'], LEFT=['decisions','arrival','held'];
 // corner=h1,h2,...: the homes around one corner of the screen, in any order. [] where the text names no homes.
 function cornerAsked(){
@@ -64,7 +69,7 @@ function cornerAsked(){
 }
 const KIND_TEXT={order:'Causal set of the observer',fit:'Curved 3+1D fit to the causal set',projected:'Gauge-projected two-sign field',sums:'Two-sign field (X, Y)',decisions:'Decision field U',
   growth:'Region the observer has surveyed',pair:'Pair of windings in the field',odds:'Odds of a reply',words:'Bit words of the observer\'s past',
-  entropy:'Entropy and openness of a summary',angles:'Angle between two questions',records:'Records of the observer'};
+  entropy:'Entropy and openness of a summary',angles:'Angle between two questions',survey:'Statistical area from later replies',records:'Records of the observer'};
 const SLICE_TEXT={arriving:'As their seals arrive',version:'All at one version'};
 const LEFT_TEXT={decisions:'Decisions of each home',arrival:'Arrival at the observer',held:'Seals each home holds'};
 // want: the experiment asked for. view, field and pair: what the right panel shows for this replay.
@@ -186,9 +191,11 @@ const liveable=e=>e.kind==='sphere'&&e.settled&&e.mesh.complete&&e.mesh.shift===
 const LIVE_KEY={'sphere/0/all':0,'sphere/1/all':1};
 const LIVE_SEEDS=[[321,881,1044,20261224],[321,881,2012,20261224]];
 // the prepared inputs offered for a screen and seed (the same list as in views.js)
-const inputsOf=(level,seed)=>level===0&&String(seed)==='1044'?['seed','pole']:level===0&&String(seed)==='321'?['seed','entropy','angles0','angles1']:['seed'];
+const SURVEY_INPUTS=['survey00','survey01','survey10','survey11'];
+const inputsOf=(level,seed)=>level===0&&String(seed)==='1044'?['seed','pole']:level===0&&String(seed)==='321'?['seed','entropy','angles0','angles1',...SURVEY_INPUTS]:['seed'];
 const INPUT_TEXT={seed:'As the seed draws it',pole:'Opposite pole at home 2, slot 3',entropy:'Fixed questions at homes 0 and 1',
-  angles0:'Two questions per home, block 0',angles1:'Two questions per home, block 1'};
+  angles0:'Two questions per home, block 0',angles1:'Two questions per home, block 1',
+  ...Object.fromEntries(SURVEY_INPUTS.map(k=>[k,`Second replies asked ${k.at(-2)} and ${k.at(-1)}`]))};
 // The entropy experiment has one record: 20 homes with seed 321, where an experimenter fixes
 // the questions of three pages. isStudy: the run on the screen is that preparation.
 const isStudy=m=>!!m.live&&m.level===0&&String(m.seed)==='321'&&m.input==='entropy';
@@ -205,17 +212,27 @@ const isAngles=m=>!!m.live&&m.level===0&&String(m.seed)==='321'&&ANGLE_INPUTS.in
 // homes, or by home 19, whose last book the reader of the law takes
 const anglesCase=R=>({level:0,seed:'321',observer:R&&R.n===20&&R.meta.kind==='sphere'&&R.meta.mesh.complete?R.meta.observer.local:19,input:ANGLE_INPUTS[0]});
 const anglesLink=R=>`?screen=20&seed=321&obs=${anglesCase(R).observer}&view=angles`;
-// the input a screen and seed open with where the link or the chooser names none: the entropy
-// and the angle experiment open their own preparation, every other experiment the seeded input
+// The survey has one record too: the same screen and seed, where an experimenter fixes the
+// directions homes 0 and 1 open on, the requests of their first two replies and the poles of
+// the first. Its four settings, the requests of the two second replies, are prepared inputs.
+// isSurvey: the run on the screen is the preparation of a setting which the player shows.
+const isSurvey=m=>!!m.live&&m.level===0&&String(m.seed)==='321'&&SURVEY_INPUTS.includes(m.input);
+// where it opens from another screen: both second replies asked 0, read by the observer of a
+// whole screen of 20 homes, or by home 4, the first receiver of the law's record
+const surveyCase=R=>({level:0,seed:'321',observer:R&&R.n===20&&R.meta.kind==='sphere'&&R.meta.mesh.complete?R.meta.observer.local:4,input:SURVEY_INPUTS[0]});
+const surveyLink=R=>`?screen=20&seed=321&obs=${surveyCase(R).observer}&view=survey`;
+// the input a screen and seed open with where the link or the chooser names none: the entropy,
+// the angle and the survey experiment open their own preparation, every other experiment the seeded input
 const defaultInput=(level,seed,kind=S.want)=>kind==='entropy'&&inputsOf(level,seed).includes('entropy')?'entropy'
-  :kind==='angles'&&inputsOf(level,seed).includes(ANGLE_INPUTS[0])?ANGLE_INPUTS[0]:'seed';
+  :kind==='angles'&&inputsOf(level,seed).includes(ANGLE_INPUTS[0])?ANGLE_INPUTS[0]
+  :kind==='survey'&&inputsOf(level,seed).includes(SURVEY_INPUTS[0])?SURVEY_INPUTS[0]:'seed';
 // the named cases of the pair experiment
 const CASES=[{id:'80',text:'80 homes · seed 20261224',level:1,seed:'20261224',observer:79,input:'seed'},
   {id:'1044',text:'20 homes · seed 1044',level:0,seed:'1044',observer:0,input:'seed'},
   {id:'1044-pole',text:'20 homes · seed 1044 · control',level:0,seed:'1044',observer:0,input:'pole'}];
 const caseOf=m=>liveable(m)?CASES.find(c=>c.level===m.level&&c.seed===String(m.seed)&&c.input===(m.input||'seed')):undefined;
 let V=null, viewsLoading=null;
-const loadViews=()=>viewsLoading||(viewsLoading=import('./views.js?v=12').then(m=>{V=m;return m;}));
+const loadViews=()=>viewsLoading||(viewsLoading=import('./views.js?v=13').then(m=>{V=m;return m;}));
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 // The run of a whole small sphere. A stored replay has to equal the run the kernel makes here.
 function runOf(R){
@@ -314,6 +331,41 @@ function marksOf(R){
   }
   return R.angles;
 }
+
+// ---- a statistical area from later replies
+// What does not depend on the run on the screen. Worked out once for the page, from the inputs
+// of the two authors: the words of every preparation of the four settings and the means of the
+// products of their decisions, and the leading model along the symmetric line (views.js). Read
+// from a file: the result of the law's audit, which takes seconds of exact arithmetic. The
+// check of the readers holds that file against them (data/janus/survey.json).
+const SURVEY={state:'idle'};
+function surveyOf(){
+  if(SURVEY.state!=='idle') return SURVEY;
+  SURVEY.state='building';
+  (async()=>{
+    try{
+      const [audit]=await Promise.all([fetchOnce('data/janus/survey.json','json'),loadViews()]);
+      await pause(30);
+      Object.assign(SURVEY,V.surveyStudy(),{audit});
+      SURVEY.state='ready';
+    }catch(e){SURVEY.state='failed';SURVEY.error=e.message;}
+    const R=S.R;
+    if(!R||S.view!=='survey') return;
+    S.cursor=instruments(R);paintAll();
+  })();
+  return SURVEY;
+}
+// the four pages of the run on the screen, and which of them the records of the observer hold
+// at each of its versions, where the run is the preparation of the record
+function repliesOf(R){
+  if(R.survey===undefined){
+    try{R.survey=V.surveyRun(runOf(R),R.meta.observer.local,R.meta.input);}catch(e){R.survey={why:e.message};}
+  }
+  return R.survey;
+}
+// With no version asked for, the view opens at the first version at which the records of the
+// observer hold all four pages.
+const surveyStart=R=>{const P=repliesOf(R);return P.why?4:P.held.findIndex(x=>x.length===4)+1||R.W;};
 
 // ---- the field a named observer can work out from the seals it holds
 const FIELD_HOMES=5120, FIELD_REACH=80;
@@ -763,13 +815,15 @@ function homeColour(R,i,t){
 const pairMarks=R=>S.pair&&S.view==='field'&&fieldReady(R)&&S.t>=4;
 // the entropy experiment: homes 0 and 1, which write its three pages, in a dotted outline with the pages named
 const studyMarks=R=>S.view==='entropy'&&isStudy(R.meta);
-function authors(G){
+// the survey: the same two homes, which write its four pages
+const surveyMarks=R=>S.view==='survey'&&isSurvey(R.meta);
+function authors(G,pages=[[0,'A'],[1,'B · C']]){
   const ctx=G.ctx, tri=new Map(G.hit.map(q=>[q[8],q]));
   ctx.lineJoin='round';ctx.lineWidth=1.6;ctx.strokeStyle='#ffffff';ctx.setLineDash([2,3]);ctx.beginPath();
   for(const h of [0,1]){const q=tri.get(h);if(!q) continue;ctx.moveTo(q[2],q[3]);ctx.lineTo(q[4],q[5]);ctx.lineTo(q[6],q[7]);ctx.closePath();}
   ctx.stroke();ctx.setLineDash([]);
   ctx.font='600 11px "IBM Plex Mono",ui-monospace,Menlo,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
-  for(const [h,text] of [[0,'A'],[1,'B · C']]){
+  for(const [h,text] of pages){
     const q=tri.get(h);if(!q) continue;
     const x=(q[2]+q[4]+q[6])/3, y=(q[3]+q[5]+q[7])/3+19, w=ctx.measureText(text).width+10;
     ctx.fillStyle='rgba(6,16,18,.82)';ctx.fillRect(x-w/2,y-8,w,16);ctx.fillStyle='#ffffff';ctx.fillText(text,x,y+.5);
@@ -783,6 +837,7 @@ function drawScreen(G){
   if(pairMarks(R)){const marks=marksAt(R,S.t);outline(R,G,marks);drawMarks(R,G,place,marks);}
   drawMark(R,G,place,true);
   if(studyMarks(R)) authors(G);
+  else if(surveyMarks(R)) authors(G,[[0,'A · U'],[1,'B · V']]);
   tags(R,G);
 }
 
@@ -797,7 +852,7 @@ function room(G,key){
 function drawView(G){
   clear(G);
   const R=S.R;
-  if(!R||S.view==='records'||S.view==='entropy'||S.view==='angles') return;
+  if(!R||S.view==='records'||S.view==='entropy'||S.view==='angles'||S.view==='survey') return;
   if(S.view==='odds'){
     room(G,`odds|${R.meta.id}|${Math.round(G.width)}x${Math.round(G.height)}`);
     drawOdds(G,R,S.t);
@@ -916,7 +971,8 @@ function paintAll(){
   if(markOf(R)>=0) legend+=ringed('the marked corner')+stroke('#ffffff','the homes around it','dotted');
   caption=`Every home takes the same version at once: one legal order of the law's moves, and every legal order leaves the same records. A seal travels one contact per version. Bright: the seals ${esc(who)} holds.`+(R.every?'':` Each drawn cell stands for ${fmt(4**m.mesh.shift)} homes.`)
     +(pairMarks(R)?' Outlined: the homes around each corner marked on the right.':'')
-    +(studyMarks(R)?' Dotted outline: home 0 writes page A, home 1 writes B and C. Where they face away, drag the sphere to turn it.':'');
+    +(studyMarks(R)?' Dotted outline: home 0 writes page A, home 1 writes B and C. Where they face away, drag the sphere to turn it.':'')
+    +(surveyMarks(R)?' Dotted outline: home 0 writes pages A and U, home 1 writes B and V. Where they face away, drag the sphere to turn it.':'');
   if(S.pick>=0&&R.every){
     const i=S.pick, f=R.first[i], k=Math.min(t,3);
     caption=`${nameOf(R,i)} at its version ${fmt(t)} · ${k?sealText(R,i,k):'nothing written'}${t>=4?` · ${f&&f<=t?`${esc(who)} holds its seal since version ${fmt(f)}`:`${esc(who)} does not hold its seal`}`:''}`;
@@ -929,6 +985,7 @@ function paintAll(){
   by('view-title').textContent=S.view==='order'?`The causal set ${who} reconstructs`:S.view==='fit'?`A curved 3+1D fit to the order ${who} reconstructs`
     :S.view==='growth'?`The region ${who} has surveyed`:S.view==='words'?`The bit words of the records before ${who}`:S.view==='odds'?`The odds of a reply, counted by ${who}`
     :S.view==='entropy'?'Entropy and openness of a summary of three pages':S.view==='angles'?'The angle between two questions, read from one mark'
+    :S.view==='survey'?'A statistical area from later replies'
     :S.pair?'A pair of windings in the field':`What ${who} reads`;
   let vlabel='', vlegend='', vcaption='';
   const wait=law&&law.state!=='ready'?(law.state==='failed'?`The causal set could not be reconstructed: ${law.error}`:'Reconstructing the causal set from the seals…'):'';
@@ -1008,6 +1065,19 @@ function paintAll(){
       const line=own<4?`${Who} at its version ${own} · it holds no seal yet`
         :`${Who} at its version ${fmt(own)} · it holds ${got.length} of ${P.rows.length} seals · the mark D is 1 under ${marked} of them`;
       vcaption=`${esc(line)} <span class="status">Supplied by the experimenter: the questions of every home and the three private poles of its replies. The probabilities below are sums over every setting of those poles, run by run. A home holds the pages of one run.</span>`;
+    }
+  }else if(S.view==='survey'){
+    const Y=isSurvey(m)?surveyOf():null, P=Y?repliesOf(R):null;
+    if(!Y) vcaption=`The record of this experiment is the screen of 20 homes with seed 321, where an experimenter fixes the directions homes 0 and 1 open on and the requests of their first two replies: <a href="${esc(surveyLink(R))}">open it with home ${surveyCase(R).observer} as the observer</a>.`;
+    else if(P.why) vcaption=esc(P.why);
+    else if(Y.state==='failed') vcaption=`The numbers of this experiment could not be worked out: ${esc(Y.error)}`;
+    else{
+      // from the seals the observer holds: the pages in its records at this version, and the version from which they hold the others
+      const now=own<1?'':P.held[own-1], later=new Map();
+      for(const p of P.pages) if(p.since>own){if(!later.has(p.since)) later.set(p.since,[]);later.get(p.since).push(p.name);}
+      let line=own<1?`${Who} has written nothing yet`:`${Who} at its version ${fmt(own)} · its records hold ${now.length===4?'all four pages':now.length?`page${now.length>1?'s':''} ${listed([...now])}`:'none of the four pages'}`;
+      line+=[...later].sort((a,b)=>a[0]-b[0]).map(([s,list])=>` · ${listed(list)} from its version ${s}`).join('');
+      vcaption=`${esc(line)} <span class="status">Supplied by the experimenter: the directions homes 0 and 1 open on, the requests of the four pages and the poles of A and B. The means below are sums over every preparation, run by run. A home holds the pages of one run.</span>`;
     }
   }else if(S.view==='field'){
     const f=R.field, slice=sliceNow();
@@ -1327,6 +1397,142 @@ function instruments(R){
       +`<br>The table G: ${cmd('node tools/janus-readers.mjs angles')} · the record of this block: ${cmd(`node tools/janus-readers.mjs angles --block ${P.block}`)} · the prepared check: ${cmd('node tools/janus-readers.mjs triple --arm oblique')}`);
     return done();
   }
+  if(S.view==='survey'){
+    // on any other run the caption names the screen of the record, and nothing is drawn here
+    if(!isSurvey(m)) return ()=>{};
+    const Y=surveyOf(), P=repliesOf(R);
+    if(P.why||Y.state==='failed') return ()=>{};
+    const mark=v=>v>0?'+':'−', typed=s=>s.replaceAll('-','−'), minus=v=>v<0?'−':'';
+    // a number with d places and its thousands apart, and the same with its sign; one that rounds to nothing is written 0
+    const dec=(v,d=6)=>Math.abs(v)<.5/10**d?'0':minus(v)+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+    const signedDec=(v,d=6)=>(v>=.5/10**d?'+':'')+dec(v,d);
+    // (a + b·√5)/d in lowest terms, with 1/√5 written for √5/5 as the law's note writes it
+    const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+    const root5=([a,b,d])=>{
+      const g=gcd(gcd(a,b),d)||1;
+      a/=g;b/=g;d/=g;
+      if(!b) return `${minus(a)}${Math.abs(a)}${d===1?'':`/${d}`}`;
+      if(a%5||d%5) return `(${minus(a)}${Math.abs(a)} ${b<0?'−':'+'} ${Math.abs(b)===1?'':Math.abs(b)}√5)/${d}`;
+      const part=`${Math.abs(b)}/√5`, over=d===5?'':`/${d/5}`;
+      return a?`(${minus(a)}${Math.abs(a)/5} ${b<0?'−':'+'} ${part})${over}`:`${minus(b)}${over?`(${part})`:part}${over}`;
+    };
+    // a number (a + b·√5)/d to six places with its exact value under it; a whole number as it is
+    const both=x=>{const v=(x[0]+x[1]*Math.sqrt(5))/x[2];return Number.isInteger(v)?minus(v)+Math.abs(v):`${dec(v)}<small>${oneLine(root5(x))}</small>`;};
+    // a fraction of whole numbers of any size, 'p/q', as a decimal with d places, and as a number
+    const decimal=(text,d)=>{
+      const [p,q='1']=text.split('/'), neg=p.startsWith('-'), den=BigInt(q), r=(2n*BigInt(neg?p.slice(1):p)*10n**BigInt(d)+den)/(2n*den), digits=r.toString().padStart(d+1,'0');
+      return (neg&&r?'−':'')+digits.slice(0,-d)+'.'+digits.slice(-d);
+    };
+    const share=text=>{const [p,q='1']=text.split('/');return Number(p)/Number(q);};
+    const under=text=>`${share(text)}<small>${text}</small>`;
+    const key=(colour,text,cls)=>`<span><i${cls?` class="${cls}"`:''} style="border-color:${colour}"></i>${text}</span>`;
+    const spot=(colour,text)=>`<span><i style="width:.5rem;height:.5rem;border:0;border-radius:50%;background:${colour}"></i>${text}</span>`;
+    const head=list=>`<thead><tr>${list.map((c,i)=>`<th${i?' class="num"':''}>${c}</th>`).join('')}</tr></thead>`;
+    const rows=list=>list.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="num"':''}>${c}</td>`).join('')}</tr>`).join('');
+    const grid=(cls,top,list)=>scroll(make('table',`mini tight${cls?` ${cls}`:''}`,`${head(top)}<tbody>${rows(list)}</tbody>`));
+
+    section('Four pages · their requests fixed by the experimenter');
+    const pages=scroll(make('table','mini tight pages',`<thead><tr><th>page</th><th>written by</th><th class="num">port asked</th><th class="num">x</th><th class="num">y</th><th class="num">w</th><th>in the records of ${esc(who)}</th></tr></thead><tbody>`
+      +P.pages.map(p=>`<tr><td>${p.name}</td><td>home ${p.home}, ${['first','second','third'][p.reply-1]} reply, to home ${p.to}</td><td class="num">${p.page[1]}</td>`
+        +`<td class="num">${mark(p.page[0])}</td><td class="num">${mark(p.page[2])}</td><td class="num">${mark(p.page[3])}</td><td data-page="${p.name}"></td></tr>`).join('')+'</tbody>'));
+    const word=typed(P.word);
+    note(`The run on the screen: homes 0 and 1 open on ${P.arm[0]===P.arm[1]?`direction ${P.arm[0]}`:`directions ${P.arm[0]} and ${P.arm[1]}`}. A and B are asked port 1, with the private poles ${listed(P.first)}. U and V are asked ports ${listed(P.requests)}, with the poles ${listed(P.second)} that seed ${esc(m.seed)} draws.`
+      +` It is preparation ${fmt(P.place+1)} of the ${fmt(P.count)} of this setting. Its word, the twelve signs: <b>${oneLine([0,3,6,9].map(k=>word.slice(k,k+3)).join(' '))}</b>. w, the decision of a page, is the product of x and y.`);
+
+    section(`${who} · the pages its records hold, by its version`);
+    const strip=scroll(make('table','mini versions',`<thead><tr><th>its version</th>${P.held.map((_,i)=>`<th data-v="${i+1}">${i+1}</th>`).join('')}</tr></thead><tbody>`
+      +P.pages.map(p=>`<tr><td>page ${p.name}</td>${P.held.map((x,i)=>`<td data-v="${i+1}">${x.includes(p.name)?p.name:'·'}</td>`).join('')}</tr>`).join('')+'</tbody>'));
+    strip.addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(c) onScrub(Number(c.dataset.v));});
+    const cells=[...pages.querySelectorAll('td[data-page]')], marks=[...strip.querySelectorAll('[data-v]')], since=new Map(P.pages.map(p=>[p.name,p.since]));
+    cursors.push(t=>{
+      const v=Math.min(t,P.held.length);
+      for(const td of cells){const s=since.get(td.dataset.page), on=v>=s;td.className=on?'on':'off';td.textContent=on?`held since its version ${s}`:`not yet, from its version ${s}`;}
+      for(const c of marks) c.classList.toggle('now',Number(c.dataset.v)===v);
+    });
+    note(`Held: a page ${esc(who)} wrote itself, from the version at which it wrote it, and a page under a seal it holds. A seal holds the three replies of its author and, of each of the author's three contacts, the replies up to the one that contact gave to the author. So a second reply comes with the first reply of its author.`
+      +` The reader names the author of such a reply by the contacts of the screen, as the law's collector does.`);
+    if(Y.state!=='ready'){note('Working out the four pages of every preparation from the inputs of homes 0 and 1…');return done();}
+    const A=Y.audit, readers=new Map(), span=list=>!list.length?'·':list.length===1?String(list[0]):`${list[0]} to ${list[list.length-1]}`;
+    for(const [at,held] of Y.masks){const [h,t]=at.split('.').map(Number);if(!readers.has(h)) readers.set(h,[[],[]]);readers.get(h)[held.length===4?1:0].push(t);}
+    grid('',['receiver of the record','holds A, B and U at its version','holds all four at its versions'],[...readers].map(([h,[three,four]])=>[`home ${h}`,span(three),span(four)]));
+    note(`The law's record reads these three receivers at these versions, on every one of its ${fmt(Y.runs)} preparations. It reads home 19 at its last version only.`);
+
+    section('Every preparation · the decisions of the four pages');
+    const now=s=>s.setting===P.setting?' class="now"':'', apart=(p,q)=>[p[0]*q[2]-q[0]*p[2],p[1]*q[2]-q[1]*p[2],p[2]*q[2]];
+    scroll(make('table','mini tight reference',head(['U, V asked','words','⟨a·u⟩','⟨b·v⟩','⟨a·b·u·v⟩'])+'<tbody>'
+      +Y.settings.map(s=>`<tr${now(s)}><td>${s.requests.join(' and ')}</td><td class="num">${s.words_per_arm}</td><td class="num">${both(s.reliability[0])}</td><td class="num">${both(s.reliability[1])}</td><td class="num">${both(s.product)}</td></tr>`).join('')+'</tbody>'));
+    note(`a, b, u and v are the decisions of A, B, U and V. ⟨a·u⟩ is the mean of a·u over the ${fmt(Y.per)} preparations of a setting: the four pairs of openings 11, 12, 21 and 22 and the poles 1 and 2 of A and of B with equal weight, the twelve poles of U and of V with the weights the law gives them. Words: the different words of one pair of openings.`
+      +` A later decision follows the first decision of its author with the mean 1 where port 1 is asked and ${oneLine('1/√5')} where port 0 is asked. Marked: the setting of the run on the screen.`);
+    scroll(make('table','mini tight reference',head(['U, V asked','⟨u·v⟩, first decisions equal','⟨u·v⟩, first decisions opposite','difference'])+'<tbody>'
+      +Y.settings.map(s=>`<tr${now(s)}><td>${oneLine(s.requests.join(' and '))}</td><td class="num">${both(s.uv.match)}</td><td class="num">${both(s.uv.mismatch)}</td><td class="num">${both(apart(s.uv.match,s.uv.mismatch))}</td></tr>`).join('')+'</tbody>'));
+    const oblique=Y.settings.find(s=>s.requests[0]===0&&s.requests[1]===0), alone=Y.settings.every(s=>[s.u,s.v].every(x=>[x.match,x.mismatch].every(([a,b])=>!a&&!b)));
+    note(`The openings 11 and 22 give equal first decisions, 12 and 21 opposite ones. The two pairs of a class have equal weight. With port 0 asked twice the mean of u·v differs by ${root5(apart(oblique.uv.match,oblique.uv.mismatch))} between the two classes.`
+      +(alone?` The mean of u alone and of v alone is 0 in both classes of every setting, so neither later decision alone shows the difference.`:'')
+      +` These are exact expectations under the stated weights. They are no agreement frequencies of one run.`);
+
+    const ref=A.single_reference;
+    section('One reference, two transfers · the calibration test');
+    grid('exact',['transfer of probability','entropy derivative','scalar derivative'],[
+      ['from 11 to 12',`${Math.log(3).toFixed(6)}<small>ln 3</small>`,decimal(ref.d11_to_12,8)],['from 22 to 12',`${Math.log(2).toFixed(6)}<small>ln 2</small>`,decimal(ref.d22_to_12,8)],
+      ['ratio of the two',`${ref.target.toFixed(6)}<small>ln 3/ln 2</small>`,ref.ratio.toFixed(6)]]);
+    note(`The reference: the pairs of openings 11, 12, 21 and 22 with the probabilities ${oneLine('(3, 1, 1, 2)/7')}, at ${oneLine('h = 1/6')}, which the next table explains. A transfer moves probability to the pair 12 at unit rate. Entropy: ${oneLine('H = −Σ p ln p')} over the four pairs, in nats.`
+      +` Scalar: R, the scalar curvature of the Fisher metric on the family of distributions of the labelled later replies. At the reference ${oneLine(`R = ${ref.scalar.toFixed(6)}`)}.`
+      +`<br>In the leading model ${oneLine('F = H − λR')} one gain λ balances both transfers only if the scalar derivatives have the ratio of the entropy derivatives, ${ref.target.toFixed(6)}. They have ${ref.ratio.toFixed(6)}: the larger increase of the entropy comes with the smaller change of the scalar.`
+      +` Along the variation ${oneLine(`(${ref.transfer.map(x=>x==='0'?'0':(x.startsWith('-')?'':'+')+decimal(x,6)).join(', ')})`)} of the four probabilities the derivative of R is exactly zero, and the entropy changes by ${ref.minimum_common_error.toFixed(6)} nats per unit of the parameter. For every gain at least one of the two transfers misses by that much.`);
+
+    const checks=A.curvature_checks, half=checks.filter(c=>c.z==='1/2'), proof=A.interval_proof;
+    section('The scalar on the symmetric line · four checks');
+    grid('',['h','z','R','dR/dt','area coefficient'],checks.map(c=>[c.h,c.z,c.scalar.toFixed(6),signedDec(c.minus_dR_dz),signedDec(c.area_coefficient)]));
+    note(`The family of preparations: the four pairs of openings with the probabilities ${oneLine('(1 + a·x + b·y + a·b·z)/4')}, where x and y are the means of the first decisions a and b, and z is the mean of a·b. On the symmetric line ${oneLine('x = y = 0')}, and the first decisions agree with the probability ${oneLine('(1 + z)/2')}.`
+      +` h is the share of second requests that lie on the axis of the first request, the same for both authors. Of the twelve ports two have the reliability 1 and ten have ${oneLine('1/√5')}, so ports asked equally often give ${oneLine('h = 1/6')}. The record settles one port of each kind, and h weights them.`
+      +`<br>t lowers z from the value in the row. Area coefficient: the change per unit t of the boundary area of a ball of the fixed statistical volume ${oneLine('4πℓ³/3')} in the Fisher metric, to leading order and in units of ℓ⁴, ${oneLine('−(2π/15)·dR/dt')}.`
+      +` At ${oneLine('z = 1/2')} the slope dR/dt is ${listed(half.map(c=>`${signedDec(c.minus_dR_dz)} for ${oneLine(`h = ${c.h}`)}`))}: the request frequencies change even its sign.`);
+    grid('',['h','z','gain λ','F<sub>zz</sub>'],checks.map(c=>[c.h,c.z,dec(c.gain_for_negative_scalar),signedDec(c.objective_second)]));
+    note(`Gain: the λ at which the first derivative of ${oneLine('F = H − λR')} along z is zero, ${oneLine('λ = −atanh(z)/R<sub>z</sub>')}. F<sub>zz</sub> is the second derivative of F along z at that gain.`
+      +(checks.every(c=>c.objective_second>0)?` It is positive in all four checks: the stationary point is no maximum.`:'')
+      +(checks.some(c=>c.gain_for_negative_scalar<0)?` Where the slope dR/dt is negative, at ${listed(checks.filter(c=>c.gain_for_negative_scalar<0).map(c=>oneLine(`h = ${c.h}`)))}, that gain is negative.`:'')
+      +` For ${oneLine('h = 1/6')} the law's note proves a positive F<sub>zz</sub> for ${oneLine(`0 < z² ≤ ${proof.through_z_squared}`)}, and the audit finds the ${listed(proof.positive_coefficients)} positive coefficients of that proof.`);
+
+    const top=A.local_ceiling, ex=top.example, lim=Y.limits;
+    section('A local ceiling of the leading model');
+    grid('exact',['for every gain in an interval','from','to'],[['gain λ',...top.gain],['z at the stationary point',...top.z.map(under)],['probability that the first decisions agree',...lim.agreement.map(under)]]);
+    note(`For every fixed gain in that interval the leading model has exactly one stationary point on the symmetric line with z in the range shown, at ${oneLine('h = 1/6')}. There F has a strict local maximum in all three coordinates x, y and z.`
+      +` The proof is written in the law's note. The audit repeats its exact checks: ${listed(top.axial_coefficients)} positive coefficients along the line, ${listed(top.transverse_coefficients)} across it. The gain interval was found in the analysis. Its physical value is unknown.`);
+    grid('exact',[`the example, z = ${ex.z}`,''],[['gain λ',ex.gain.toFixed(11)],['scalar R',dec(ex.scalar)],['dR/dz',dec(ex.derivative)],['score F',ex.score.toFixed(6)],['score of the uniform preparation',ex.uniform_score.toFixed(6)],
+      ['probability that the first decisions agree',under(lim.example.agreement)],['probability that the later decisions agree, port 0 asked twice',under(lim.example.later_agreement)]]);
+    grid('',['second derivative along','of R','of F'],['(x\u00a0+\u00a0y)/√2','(x\u00a0−\u00a0y)/√2','z'].map((name,i)=>[name,dec(ex.scalar_hessian[i]),dec(ex.score_hessian[i])]));
+    const zOf=p=>share(p.z), all=[...Y.line.coarse,...Y.line.points].map(p=>({...p,at:zOf(p)})), near=all.filter(p=>p.at>=.99);
+    const flat={...Y.line.uniform,at:zOf(Y.line.uniform)}, peak={...Y.line.maximum,at:zOf(Y.line.maximum)}, low=.7741, high=.7755;
+    const reading=list=>i=>{const p=list[i];return `<span>z = ${p.at.toFixed(4)}</span><span>H ${p.H.toFixed(6)}</span><span>R ${dec(p.R)}</span>${key(ODDS_MARK,`F ${p.F.toFixed(6)}`)}`;};
+    const dotAt=(p,colour)=>({points:[[p.at,p.F],[p.at,p.F]],color:colour,width:8});
+    host.append(make('div','trace-legend',key(ODDS_MARK,`F = H − λR at the gain of the example`)+spot(ODDS_INK,'the uniform preparation, z = 0')+spot(warm,`the local maximum, z = ${share(ex.z)}`)+key(ODDS_SUB,'the range of z of the ceiling','dash')));
+    const two=make('div','pair-grid'), whole=make('div'), close=make('div');
+    host.append(two);two.append(whole,close);
+    curves(whole,{title:'The score along the symmetric line',height:190,x:[-.03,1.03],y:[.7,1.45],
+      xticks:[0,.25,.5,.75,1].map(at=>({at,text:at?String(at):'z = 0'})),yticks:[.8,1,1.2,1.4].map(at=>({at,text:at.toFixed(1)})),
+      series:[{points:all.map(p=>[p.at,p.F]),color:ODDS_MARK},dotAt(flat,ODDS_INK),dotAt(peak,warm)],samples:all.map(p=>p.at),readout:reading(all),
+      rest:`<span>z = 0: F ${flat.F.toFixed(6)}</span><span>z = ${peak.at}: F ${peak.F.toFixed(6)}</span>`,
+      hint:'The score F against z along the symmetric line. The arrow keys read the values.'});
+    curves(close,{title:'The same from z = 0.99 on',height:190,x:[.99,1],y:[low,high],
+      xticks:[.99,.9925,.995,.9975,1].map((at,i)=>({at,text:i%2?'':i?String(at):'z = 0.99'})),yticks:[.7742,.7746,.775,.7754].map(at=>({at,text:at.toFixed(4)})),
+      series:[...lim.z.map(x=>({points:[[share(x),low],[share(x),high]],color:ODDS_SUB,width:1.5,dash:'5 4'})),{points:near.map(p=>[p.at,p.F]),color:ODDS_MARK},dotAt(peak,warm)],samples:near.map(p=>p.at),readout:reading(near),
+      rest:`<span>z = ${peak.at}: F ${peak.F.toFixed(6)}</span><span>z = ${near[0].at}: F ${near[0].F.toFixed(6)}</span>`,
+      hint:'The score F against z from 0.99 on. The arrow keys read the values.'}).classList.add('fine');
+    note(`At this gain the three second derivatives of F at ${oneLine(`z = ${share(ex.z)}`)} are negative: a local maximum. The uniform preparation, with the four pairs of openings equally likely, has the larger score, ${ex.uniform_score.toFixed(6)} against ${ex.score.toFixed(6)}. The ceiling is local.`
+      +` With that mixture of openings, home 4 from its version 6 and home 12 from its version 7 would find the two later decisions equal with the probability ${share(lim.example.later_agreement)} where port 0 is asked twice. The prediction is conditional on the preparation, which the experimenter supplies.`);
+
+    section('What is supplied, and what the study does not give');
+    note(`The means of the decisions are sums over every preparation of a setting with the stated weights. The scalar and its derivatives are exact fractions, written here as decimals. None of them has a sampling error.`
+      +`<br>Supplied by the experimenter: the directions homes 0 and 1 open on and their mixture, the ports asked of the four pages, the poles 1 or 2 of A and B with equal weight, and how often a second request lies on the axis of the first. Supplied by the law: the weights of the poles of U and V.`
+      +` Supplied by the reader: the restriction to the later replies, which leaves out every copy of A and B; the Fisher metric of that family of distributions; the leading model ${oneLine('F = H − λR')}; and the gain λ.`
+      +`<br>Limits: this is a theorem about a statistical geometry. The curvature is that of a family of probability distributions. The preparation, the restriction to later replies and a physical area calibration remain open. Under the law's ordinary preparation, with both openings among the directions 1 and 2 and both first requests 1, the four pairs of openings are equally likely: ${oneLine('z = 0')}, and the first decisions and the later decisions each agree half the time. A balance at another z needs a reason for observers to select another mixture, and keeping only the agreements would impose it. A reader that keeps both first decisions and adds only data from a fixed conditional channel has the constant scalar 3/2: for balls inside the patch its area response at fixed volume is exactly zero.`
+      +` At the gain of the example the uniform preparation has the larger score, so the ceiling is local. No stress and no length unit is measured. Conditional memory alone explains the recorded replies so far.`
+      +`<br>This page works out the four pages of all ${fmt(Y.runs)} preparations from the inputs of homes 0 and 1 with the law's own response, and settles one screen. The check of the readers settles all ${fmt(Y.runs)} screens and finds the same pages.`
+      +` The numbers of the calibration test, of the four checks and of the ceiling are the result of the law's audit, which takes seconds of exact arithmetic. The page reads them from <a href="data/janus/survey.json">a file</a> that the check holds against the readers, and works out the two charts itself.`
+      +`<br>A version is a home's own count of its records. The same version of two homes is no common moment.`
+      +`<br>The same numbers: ${cmd('node tools/janus-readers.mjs survey')} · the record of this setting: ${cmd(`node tools/janus-readers.mjs survey --setting ${P.setting}`)}`);
+    return done();
+  }
   if(LAW_KINDS.includes(S.view)){
     const L=R.law;
     if(!lawReady(R)) return ()=>{};
@@ -1500,8 +1706,8 @@ function instruments(R){
   return done();
 }
 
-// The entropy and the angle experiment open on every run: where the run is not their preparation, the view names the screen of their record.
-const RECORDED=['entropy','angles'];
+// The entropy, the angle and the survey experiment open on every run: where the run is not their preparation, the view names the screen of their record.
+const RECORDED=['entropy','angles','survey'];
 const can=(R,kind)=>kind==='records'||RECORDED.includes(kind)||(LAW_KINDS.includes(kind)?liveable(R.meta):kind==='odds'?!oddsOf(R).why:kind==='pair'?fieldPlan(R)?.radius<0:!!fieldPlan(R));
 // the same from a line of the list, before the replay is read
 const lineCan=(e,kind)=>kind==='records'||RECORDED.includes(kind)||(LAW_KINDS.includes(kind)?liveable(e):kind==='pair'?e.kind==='sphere'&&e.settled&&e.mesh.complete&&e.mesh.shift===0&&e.screen_homes<=FIELD_HOMES:e.mesh.shift===0);
@@ -1588,6 +1794,8 @@ async function show(R,first){
   if(R.opening&&S.want==='entropy'&&isStudy(R.meta)) S.t=studyStart(R);
   // the angle experiment opens at the last version of the observer, where it holds every seal
   if(R.opening&&S.want==='angles'&&isAngles(R.meta)) S.t=R.W;
+  // the survey opens where the records of the observer hold its four pages
+  if(R.opening&&S.want==='survey'&&isSurvey(R.meta)) S.t=surveyStart(R);
   // a replay of about twenty seconds, whatever the length of the journal
   const speeds=[.25,.5,1,2,4,8,16,32], want=(plan?plan.last:R.W)/4/20;
   S.speed=speeds.find(s=>s>=want)||32;by('speed').value=String(S.speed);
@@ -1678,6 +1886,8 @@ by('experiment').addEventListener('change',e=>{
   if(R&&kind==='entropy'&&!isStudy(R.meta)) return openLive(studyCase(R));
   // and so has the angle experiment: it opens the first block of its record
   if(R&&kind==='angles'&&!isAngles(R.meta)) return openLive(anglesCase(R));
+  // and the survey: it opens the setting with both second replies asked 0
+  if(R&&kind==='survey'&&!isSurvey(R.meta)) return openLive(surveyCase(R));
   if(R&&!can(R,kind)){
     // a field needs every home drawn: the other drawing of the same journal has them
     const other=otherDrawing(R,kind);

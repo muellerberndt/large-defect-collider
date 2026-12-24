@@ -30,8 +30,16 @@
   "model/candidate_laws/janus/modular/__init__.py": "b6cde136ffa7cbce49ba0c9b378c78e0d58534d49df1c2852eff6d92cf748c81",
   "model/candidate_laws/janus/modular/ordinary.py": "13665fd255a82ee023353753e0844f6f3a3fff21aca66fd77c8065b359bd3380",
   "model/candidate_laws/janus/network.py": "38d1812aadce3491cc0e3a554ab9d4eb5892c6e804e614eccdcb838d06ac214f",
+  "model/candidate_laws/janus/survey/__init__.py": "22f0df1e1c39cd78409239885f63624070037cca94109ab56abde2577d66d4ee",
+  "model/candidate_laws/janus/survey/audit.py": "132f70f32ec62a9372fc1a1965b3bcbb0950035d6dde94b2f90ac23e8914d965",
+  "model/candidate_laws/janus/survey/ceiling.py": "69ae1f606db50ecf37efd691f6f431ceb376794bb1589197d33ac4375bf4c9e8",
+  "model/candidate_laws/janus/survey/collect.py": "8403e765ddbd9c08c05d74b949ebc491ce283ac11e49e26c2d544f3ad7b3636b",
+  "model/candidate_laws/janus/survey/fisher.py": "91a64473fd823b34f3a97953b41a15d2a7554fc98be24162a37c49bce0c2909c",
+  "model/candidate_laws/janus/survey/interval.py": "e0b3b62d3bc5648563652467fef268c2950d08a082ffe9465630018ac197e143",
+  "model/candidate_laws/janus/survey/tensor.py": "7fe9a0527f1e5c75ceee2836402e136eb1b62a76514c8e89ad68c3eb9cf51a5b",
   "model/candidate_laws/janus/test_entropy.py": "c6bbdd6b6a5df1137749b7542d9713dcd0866fd9fa4aec1470a4f2831f2afa9c",
-  "model/candidate_laws/janus/test_hierarchy.py": "106ccec2e4ba3658d84141aa5e296e2ba379883727a63a79719e3c19cd8fd851"
+  "model/candidate_laws/janus/test_hierarchy.py": "106ccec2e4ba3658d84141aa5e296e2ba379883727a63a79719e3c19cd8fd851",
+  "model/candidate_laws/janus/test_survey.py": "2a17477a76f5019b25caf1591676b62cb003c78ad9d57a7b1914f5c4858349f6"
  },
  "imported_from_outside_the_folder": {
   "files": 23,
@@ -71,6 +79,11 @@
   "model/candidate_laws/janus/records/pair.json": "3d318279e9dd596376c663cd1a0b895d30d2b9d46eca7900ffd54f0ee7f83cd1",
   "model/candidate_laws/janus/records/readings.json": "888aa0f996de97c1a8c2768bc93f534899c94b8495c9ae4dc04f67fe3de27f8a",
   "model/candidate_laws/janus/records/results.json": "1456b6a7c48686e19be2f4a6cfde5255822487979f4c78d517990be384592a01",
-  "model/candidate_laws/janus/records/stencil.json": "4914b387568b5dcec93244c25c9c34cc2a663f7f967b577c374c95f1e8b4568f"
+  "model/candidate_laws/janus/records/stencil.json": "4914b387568b5dcec93244c25c9c34cc2a663f7f967b577c374c95f1e8b4568f",
+  "model/candidate_laws/janus/records/survey/00.json": "10bd709dc4ab9caae546c78d00e54d91c1510326f6320ac396452d1890bb13b5",
+  "model/candidate_laws/janus/records/survey/01.json": "32828ce834b97ab40fbb8a0649f0ff491239fbebb434faa099a57cca482b165e",
+  "model/candidate_laws/janus/records/survey/10.json": "d4c7a13985bbdb99e0ea1cb7014d0646e93bcbe5d20373c318fd6570ad309191",
+  "model/candidate_laws/janus/records/survey/11.json": "5e9ffcaf5fa076f3ff8f75c4f937530d9c8c03bd7998f9b403964d1d004ee95e",
+  "model/candidate_laws/janus/records/survey/results.json": "89585d3d2630228fd6eb9ebbd2f327edc6b320c6f9cac69becb0cdf5ce122476"
  }
 }

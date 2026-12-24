@@ -9,13 +9,19 @@ From any other folder, give that root in PYTHONPATH. -B keeps Python from writin
 into the law's folders. Nothing is written there: the fixtures go to fixtures/janus/readers/
 of the Collider (or to --out DIR). Name parts to redo only those, for example
 `... janus-reader-fixtures.py pair control`. The part entropy settles 8,640 screens and takes
-about a minute; the part angles settles 6,912.
+about a minute; the part angles settles 6,912 and the part survey 9,216, with 32 more in the
+law's test of two other schedules.
 
 Four files of the law's hierarchy folder write a record when they run: triple.py, operators.py
 and encodings.py as commands, and angles.experiment in its last line. The part angles imports
 them and calls their functions, never the commands. While angles.experiment runs, angles.HERE
 names a folder outside the law's repository (--scratch DIR, or a temporary folder that is
 removed afterwards), and the file written there is compared with the law's record.
+
+survey/collect.py writes a record when it is run as a command with --save. The part survey
+imports the six files of survey/ and calls their functions, never a command. It also writes
+one file for the player: docs/data/janus/survey.json of the Collider (or --site DIR), the text
+of records/survey/results.json as the law's code returns it.
 
 The script imports the readers of model/candidate_laws/janus unchanged and calls them as their
 own command lines do. For every record file of the law it compares what the code returns with
@@ -45,7 +51,7 @@ from model.candidate_laws.janus.fields import causal, collect, control, cores, g
 LAW = Path(law.__file__).resolve().parent
 ROOT = LAW.parents[2]  # the repository of the law: the folder that holds model/
 RECORDS = LAW / "records"
-PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy", "modular", "entropy", "angles")
+PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy", "modular", "entropy", "angles", "survey")
 COMPACT = dict(separators=(",", ":"))
 PRETTY = dict(indent=2)
 SORTED = dict(separators=(",", ":"), sort_keys=True)
@@ -55,6 +61,7 @@ STYLES = ((COMPACT, "compact"), (SORTED, "compact, keys in order"), (PRETTY, "in
 used_records = {}
 problems = []
 scratch = None  # --scratch DIR: where angles.experiment writes its two files in the part angles
+site_data = Path(__file__).resolve().parent.parent / "docs" / "data" / "janus"  # --site DIR: where the part survey writes survey.json
 
 
 def sha(data):
@@ -979,12 +986,268 @@ def part_angles():
     )
 
 
+def part_survey():
+    """The later replies of two authors, and the geometry of a family of their distributions (survey/).
+
+    collect.run, collect.delivered, audit.analyze and everything it calls in fisher.py,
+    tensor.py, interval.py and ceiling.py are the law's, called unchanged. No file of survey/
+    is run as a command, so the --save of collect.py never applies, and none of them writes
+    anything when its functions are called. The three tests of test_survey.py are run as they
+    stand; they read the records and write nothing. Added here: law.run is watched while
+    collect.run settles its 9,216 screens and while the law's test settles 32 more in the two
+    other schedules, and on every screen the three pages of every home in the last book of
+    home 19 are compared with the pages worked out from that home's own input by the law's
+    response (law.reports, law.compare, network.pole); every argument at which the files take
+    an inverse hyperbolic tangent or a logarithm, with the value Python returned and the double
+    nearest to the true value, worked out with decimal arithmetic; exact values of the
+    curvature and of two polynomials, as text; the numbers of the Collider's view; one
+    preparation of each setting, which the player shows; and the text of
+    records/survey/results.json as the law's code returns it, written for the player's view.
+    """
+    from collections import defaultdict
+    from decimal import Decimal, localcontext
+    from fractions import Fraction as F
+    from itertools import product
+    import math
+
+    from model.candidate_laws.janus import test_survey
+    from model.candidate_laws.janus.entropy.check import plus, pole, scaled, times
+    from model.candidate_laws.janus.survey import audit, ceiling, fisher, interval, tensor
+    from model.candidate_laws.janus.survey import collect as replies
+
+    def direct(entry):
+        """The three pages of a home from its own input: the opening direction and three (request, pole)."""
+        p, slots = entry
+        rows = []
+        for q, u in slots:
+            x, y = law.reports(p, q, u)
+            rows.append(law.Page(x, q, y, law.compare(x, y)))
+            p = network.pole(q, rows[-1].w)
+        return tuple(rows)
+
+    watch = {}
+    settle = law.run
+
+    def looked(level, start, order=0, half=None):
+        result = settle(level, start, order, half)
+        pages, books, _, _ = result
+        last = books[19][-1]
+        watch["screens"] += 1
+        watch["homes"] += len(start)
+        watch["differ"] += sum(last[h][0] != direct(start[h]) for h in range(len(start)))
+        watch["digests"].update(network.digest(pages, books).encode())
+        return result
+
+    def watched(function, *arguments):
+        watch.update(screens=0, homes=0, differ=0, digests=hashlib.sha256())
+        law.run = looked
+        try:
+            value = function(*arguments)
+        finally:
+            law.run = settle
+        return value, dict(settlements=watch["screens"], homes_compared=watch["homes"], direct_differs=watch["differ"],
+                           direct_equal=watch["differ"] == 0, digests_sha256=watch["digests"].hexdigest())
+
+    def word_of(pages):
+        return "".join("+" if s == 1 else "-" for p in pages for s in (p.x, p.y, p.w))
+
+    def place(arm, f, g, u, v):
+        return (((replies.ARMS.index(arm) * 2 + f - 1) * 2 + g - 1) * 12 + u) * 12 + v
+
+    # collect.py: the 2,304 preparations of each pair of second requests
+    docs, settings = {}, {}
+    for setting in replies.SETTINGS:
+        t = time.process_time()
+        data, seen = watched(replies.run, setting)
+        timed(f"setting {setting}: 2,304 settlements", t)
+        docs[setting] = data
+        settings[setting] = dict(
+            record=against_record(f"survey/{setting}.json", data, COMPACT),
+            **seen,
+            head={key: item for key, item in data.items() if key not in ("words", "masks")},
+            masks=data["masks"],
+            different_words=len(set(data["words"])),
+            words_sha256=sha("".join(data["words"])),
+        )
+
+    # audit.py, with a look at every inverse hyperbolic tangent and logarithm. The law's code is unchanged.
+    taken = {}
+
+    def spy(name, function):
+        def looked_at(x):
+            y = function(x)
+            taken[name, float(x)] = y
+            return y
+        return looked_at
+
+    spied = [(fisher, "atanh", math.atanh), (ceiling, "atanh", math.atanh), (ceiling, "log", math.log), (tensor, "log", math.log), (audit, "log", math.log)]
+    assert all(getattr(module, name) is function for module, name, function in spied)
+    for module, name, function in spied:
+        setattr(module, name, spy(name, function))
+    try:
+        t = time.process_time()
+        results = audit.analyze()
+        timed("audit.analyze", t)
+    finally:
+        for module, name, function in spied:
+            setattr(module, name, function)
+
+    def nearest(name, x):
+        exact = F(x)
+        with localcontext() as context:
+            context.prec = 150
+
+            def ln(value):
+                return Decimal(value.numerator).ln() - Decimal(value.denominator).ln()
+
+            return float(ln(exact) if name == "log" else (ln(1 + exact) - ln(1 - exact)) / 2)
+
+    rows = {name: sorted([x, y, nearest(name, x)] for (kind, x), y in taken.items() if kind == name) for name in ("atanh", "log")}
+    off = [dict(function=name, argument=x, returned=y, nearest=z) for name, table in rows.items() for x, y, z in table if y != z]
+
+    # The law's own tests: the result, the two formulas of the curvature, the two other schedules.
+    t = time.process_time()
+    tests = ["test_survey_results", "test_tensor_and_symmetric_formula_agree", "test_later_replies_in_other_schedules"]
+    test_survey.test_survey_results()
+    test_survey.test_tensor_and_symmetric_formula_agree()
+    _, other = watched(test_survey.test_later_replies_in_other_schedules)
+    timed("the three tests of test_survey.py", t)
+    selection = []
+    for setting in replies.SETTINGS:
+        for (i, arm), order in product(enumerate(replies.ARMS), (0, 1)):
+            f, g = 1 + (i % 2), 1 + (i // 2)
+            u, v = (11, 4) if order else (0, 1)
+            selection.append(dict(setting=setting, arm=arm, order=order, poles=[f, g, u, v], place=place(arm, f, g, u, v),
+                                  word=docs[setting]["words"][place(arm, f, g, u, v)]))
+    assert other["settlements"] == len(selection)
+
+    # Exact values, as text: the curvature at the points of the law's test and of its certificates, and two polynomials.
+    def curved(h, z):
+        r, dr, ddr, metric = fisher.curvature(h, z)
+        return dict(h=str(h), z=str(z), scalar=str(r), first=str(dr), second=str(ddr), metric=[str(x) for x in metric])
+
+    points = list(product((F(1, 6), F(1, 2), F(1, 100), F(1)), (F(1, 2), F(1, 3))))
+    points += [(ceiling.H, z) for z in (F(0), F(9, 10), ceiling.LO, F(999, 1000), ceiling.HI)]
+    numerator, denominator = interval.rational(ceiling.H)
+    exact = dict(
+        curvature=[curved(h, z) for h, z in points],
+        rational=dict(numerator=canon([str(c) for c in numerator]), denominator=canon([str(c) for c in denominator])),
+        denominator=canon([str(c) for c in ceiling.denominator()]),
+    )
+
+    # The numbers of the Collider's view, worked out here from the law's records with the law's pair arithmetic.
+    def lowest(pair, den):
+        g = math.gcd(math.gcd(*pair), den)
+        return [pair[0] // g, pair[1] // g, den // g]
+
+    def sign(c):
+        return 1 if c == "+" else -1
+
+    study = []
+    for setting in replies.SETTINGS:
+        words = json.loads(record(f"survey/{setting}.json"))["words"]
+        q, r = map(int, setting)
+        groups = {s: defaultdict(lambda: (0, 0)) for s in replies.ARMS}
+        for (s, f, g, u, v), w in zip(product(replies.ARMS, (1, 2), (1, 2), range(12), range(12)), words, strict=True):
+            groups[s][w] = plus(groups[s][w], times(pole(q, u), pole(r, v)))
+
+        def mean(arms, reading):
+            return lowest(plus(*(scaled(reading(w), x) for s in arms for w, x in groups[s].items())), len(arms) * audit.DEN)
+
+        def classes(reading):
+            return dict(match=mean(("11", "22"), reading), mismatch=mean(("12", "21"), reading))
+
+        study.append(dict(
+            setting=setting, requests=[q, r], trials=len(words), words_per_arm=len(groups["11"]),
+            reliability=[mean(replies.ARMS, lambda w: sign(w[2]) * sign(w[8])), mean(replies.ARMS, lambda w: sign(w[5]) * sign(w[11]))],
+            product=lowest(results["channels"][setting]["signed_product_over_6400"], audit.DEN),
+            uv=classes(lambda w: sign(w[8]) * sign(w[11])), u=classes(lambda w: sign(w[8])), v=classes(lambda w: sign(w[11])),
+        ))
+
+    # The leading model on the symmetric line at the gain of the law's example, as ceiling.example works it out.
+    z0 = F(999, 1000)
+    gain = -math.atanh(float(z0)) / float(fisher.curvature(ceiling.H, z0)[1])
+
+    def score(z):
+        r = fisher.curvature(ceiling.H, z)[0]
+        per_match, per_miss = F(1 + z, 4), F(1 - z, 4)
+        h = -2 * per_match * math.log(per_match) - 2 * per_miss * math.log(per_miss)
+        return [str(z), h, float(r), h - gain * float(r)]
+
+    t = time.process_time()
+    line = dict(gain=gain, uniform=score(F(0)), maximum=score(z0), coarse=canon([score(F(k, 100)) for k in range(99)]),
+                points=canon([score(F(9900 + k, 10000)) for k in range(100)]))
+    timed("the score at 201 points of the symmetric line", t)
+    told = results["local_ceiling"]["example"]
+    assert (gain, line["maximum"][3], line["uniform"][3]) == (told["gain"], told["score"], told["uniform_score"])
+    limits = dict(z=[str(ceiling.LO), str(ceiling.HI)], agreement=[str((1 + z) / 2) for z in (ceiling.LO, ceiling.HI)],
+                  example=dict(z=str(z0), agreement=str((1 + z0) / 2), later_agreement=str((1 + z0 / 5) / 2)))
+
+    # The preparation of each setting that the player shows: the openings 1 and 2 as seed 321 draws
+    # them, the first poles 1 and 1, the second poles as the seed draws them.
+    seeded = law.opening(20, 321)
+    contacts = [[int(j) for j in row] for row in network.levels()[0][0].across]
+    shown = {}
+    for setting in replies.SETTINGS:
+        q, r = map(int, setting)
+        arm, f, g, u, v = "12", 1, 1, seeded[0][1][1][1], seeded[1][1][1][1]
+        assert (seeded[0][0], seeded[1][0]) == (1, 2)
+        start = list(seeded)
+        start[0] = (int(arm[0]), ((1, f), (q, u), start[0][1][2]))
+        start[1] = (int(arm[1]), ((1, g), (r, v), start[1][1][2]))
+        pages, books, _, clocks = law.run(0, tuple(start), order=2)
+        final = books[19][-1]
+        four = replies.delivered(final)
+        assert docs[setting]["words"][place(arm, f, g, u, v)] == word_of(four)
+        held = []
+        for h in range(20):
+            row = []
+            for version in clocks[h]:
+                if version < 4:
+                    items = [final[h][0][k] if author == h and k < version else None for author, k in ((0, 0), (1, 0), (0, 1), (1, 1))]
+                else:
+                    items = replies.delivered(books[h][version - 4])
+                assert all(a is None or a == b for a, b in zip(items, four, strict=True))
+                row.append("".join(s for s, p in zip("ABUV", items, strict=True) if p) or "-")
+            held.append(" ".join(row))
+        shown[setting] = dict(
+            preparation=[arm, f, g, u, v], place=place(arm, f, g, u, v), word=word_of(four), digest=network.digest(pages, books),
+            pages=[list(p) for p in four], to=[contacts[0][0], contacts[1][0], contacts[0][1], contacts[1][1]],
+            last_versions=sorted({c[-1] for c in clocks}), held=held,
+            direct_equal=all(final[h][0] == direct(start[h]) for h in range(20)),
+        )
+
+    # For the player's view: the text of the result as the law's code returns it.
+    text = json.dumps(results, **SORTED_PRETTY) + "\n"
+    folder = site_data.resolve()
+    if folder == ROOT or ROOT in folder.parents:
+        raise SystemExit("Refusing to write into the law's repository")
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "survey.json").write_text(text)
+
+    return dict(
+        note="20 homes, seed 321, schedule 2. A and B are the first replies of homes 0 and 1, to the request 1; U and V are their second replies, to the two requests of a setting. A preparation is [arm, f, g, u, v]: the opening directions of homes 0 and 1, the poles of A and B (1 or 2) and the poles of U and V; place is its index in the order of the record. A word is the twelve signs xyw of A, B, U, V. settlements: the screens law.run settled; homes_compared and direct_differs: on each of them, the three pages of every home in the last book of home 19 against the pages worked out from that home's own input; digests_sha256: SHA-256 over the digests (network.digest) of those screens, one after another. masks: the pages a reader holds at one of its versions, under home.version. functions: every argument at which the files of survey/ take an inverse hyperbolic tangent or a logarithm while audit.analyze runs, as compact JSON: [argument, the value this Python returned, the double nearest to the true value]; off: the arguments at which the two differ. exact: fisher.curvature at the points of the law's test and of its certificates, the coefficients of the two polynomials of interval.rational(1/6) and of ceiling.denominator(), constant term first, all as str(Fraction). study: the numbers of the Collider's view; a number (a + b sqrt(5))/d is [a, b, d]; the means are over the preparations of the named opening pairs with the law's weights for the poles of U and V; line: [z, H, R, H - gain R] on the symmetric line, with the gain and the formulas of ceiling.example; coarse at z = 0, 0.01, ..., 0.98 and points at z = 0.9900, 0.9901, ..., 0.9999. shown: per setting the screen of one preparation; held: per home, which of A, B, U, V its records hold at its versions 1 to 9 (up to version 3 its own replies, from version 4 on what collect.delivered finds in its book).",
+        settings=settings,
+        results=dict(record=against_record("survey/results.json", results, SORTED_PRETTY), value=plain(results)),
+        site=dict(file="docs/data/janus/survey.json", sha256=sha(text), note="the text of records/survey/results.json as the law's code returns it; the player's view reads this file"),
+        functions=dict(arguments=sum(map(len, rows.values())), atanh=canon(rows["atanh"]), log=canon(rows["log"]), off=off),
+        exact=exact,
+        tests=dict(file="test_survey.py", passed=tests,
+                   other_schedules=dict(**other, orders=[0, 1], note="the word of each selected preparation, as the law's test finds it in schedules 0 and 1, in the order of its settlements", selection=selection)),
+        study=dict(runs=sum(len(doc["words"]) for doc in docs.values()), settings=study, line=line, limits=limits),
+        contacts=contacts,
+        shown=shown,
+    )
+
+
 def sources():
     """Every module of the repository that the readers import, whichever parts ran."""
-    from model.candidate_laws.janus import test_entropy, test_hierarchy  # noqa: F401
+    from model.candidate_laws.janus import test_entropy, test_hierarchy, test_survey  # noqa: F401
     from model.candidate_laws.janus.entropy import check, gravity, run_stock, views  # noqa: F401
     from model.candidate_laws.janus.hierarchy import angles, causal_reader, encodings, operators, pasts, triple, verify  # noqa: F401
     from model.candidate_laws.janus.modular import ordinary  # noqa: F401
+    from model.candidate_laws.janus.survey import audit, ceiling, fisher, interval, tensor  # noqa: F401
+    from model.candidate_laws.janus.survey import collect as replies  # noqa: F401
 
     folder = str(LAW.relative_to(ROOT)) + "/"
     files = {}
@@ -1015,12 +1278,14 @@ def main():
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent.parent / "fixtures" / "janus" / "readers")
     parser.add_argument("--sources-only", action="store_true", help="rewrite sources.json from the imports; no part is run")
     parser.add_argument("--scratch", type=Path, help="part angles: the folder where angles.experiment writes angles0.json and angles1.json (default: a temporary folder, removed afterwards)")
+    parser.add_argument("--site", type=Path, help="part survey: the folder where the part writes survey.json for the player (default: docs/data/janus of the Collider)")
     args = parser.parse_args()
     target = args.out.resolve()
     if target == ROOT or ROOT in target.parents:
         raise SystemExit("Refusing to write into the law's repository")
-    global scratch
+    global scratch, site_data
     scratch = args.scratch
+    site_data = args.site or site_data
     args.out.mkdir(parents=True, exist_ok=True)
     parts = [] if args.sources_only else args.parts or list(PARTS)
     for name in parts:

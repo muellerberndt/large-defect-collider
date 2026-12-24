@@ -25,7 +25,11 @@
 //   entropy    entropy/run_stock.py, views.py, check.py, gravity.py   three pages with fixed questions
 //                                   under every setting of their private poles: the words, what each
 //                                   home's record determines of them, entropy and openness of a summary
-//   python     the arithmetic of Python that those records depend on (sum, round, log)
+//   survey     survey/collect.py, audit.py, fisher.py, tensor.py, interval.py, ceiling.py   four pages
+//                                   of two authors under every setting of their poles: the words, the
+//                                   exact mass of every word, and the scalar curvature of the family of
+//                                   distributions that the two later replies give, with its certificates
+//   python     the arithmetic of Python that those records depend on (sum, round, log, atanh, Fraction)
 //   law        law.py, network.py   the opening and a settled run, here made by the Collider's kernel;
 //                                   the modular parameter of a version (network.hand); one service
 //                                   and the weights of its poles
@@ -2992,7 +2996,161 @@ function roundTo(x, digits) {
 // math.isclose(a, b) with its default tolerances.
 const isclose = (a, b) => a === b || (Number.isFinite(a) && Number.isFinite(b) && (Math.abs(b - a) <= Math.abs(1e-9 * b) || Math.abs(b - a) <= Math.abs(1e-9 * a)));
 
-export const python = { sum: floatSum, round: roundTo, ratio, log: ln, log2, isclose };
+// survey/ computes with fractions.Fraction and takes math.atanh of three numbers.
+//
+//   atanh     math.atanh. On the law's machine it returns the double nearest to the inverse
+//             hyperbolic tangent at the three arguments of survey/; the check holds this
+//             against the list in fixtures/janus/readers/survey.json. Here the nearest double is
+//             worked out with integers, as for the logarithm.
+//   Fraction  a quotient of two integers in lowest terms with a positive denominator.
+//             str(): "3/7", and "5" for a whole number. float(): the double nearest to the
+//             quotient, which is what int / int of Python returns.
+
+// ln(m) · 2^P for a positive integer m, as lnFixed works it out for a double: low by less
+// than three units per term of its series, per bit of m.
+function lnWhole(m, P) {
+  const bits = bitLength(m), top = 1n << BigInt(bits - 1);
+  if (!LN2_FIXED.has(P)) LN2_FIXED.set(P, 2n * atanhFixed(1n, 3n, P));
+  return BigInt(bits - 1) * LN2_FIXED.get(P) + 2n * atanhFixed(m - top, m + top, P);
+}
+// The double nearest to atanh x for −1 < x < 1. With x = m · 2^−k exactly, atanh x is half of
+// ln(2^k + m) − ln(2^k − m). The precision doubles until both ends of the interval that holds
+// the value round to the same double.
+function atanh(x) {
+  if (typeof x !== 'number' || !(Math.abs(x) < 1)) throw new ValueError('math domain error');
+  if (x === 0) return x;
+  const [m, e] = exactOf(Math.abs(x)), one = 1n << BigInt(-e), a = one + m, b = one - m;
+  for (let P = 192; ; P *= 2) {
+    const twice = lnWhole(a, P) - lnWhole(b, P), slack = BigInt((4 * P + 64) * bitLength(a)), unit = 1n << BigInt(P + 1);
+    if (twice <= slack) continue;
+    const low = ratio(twice - slack, unit), high = ratio(twice + slack, unit);
+    if (low === high) return x < 0 ? -low : low;
+  }
+}
+
+const SAFE = BigInt(Number.MAX_SAFE_INTEGER);
+// math.gcd of two integers: the remainders are taken as doubles once both fit.
+function gcdOf(a, b) {
+  if (a < 0n) a = -a;
+  if (b < 0n) b = -b;
+  while (b !== 0n) {
+    if (a <= SAFE && b <= SAFE) {
+      let x = Number(a), y = Number(b);
+      while (y !== 0) {
+        const t = x % y;
+        x = y;
+        y = t;
+      }
+      return BigInt(x);
+    }
+    const t = a % b;
+    a = b;
+    b = t;
+  }
+  return a;
+}
+const wholeOf = (x) => {
+  if (typeof x === 'bigint') return x;
+  if (!Number.isSafeInteger(x)) throw new ValueError(`Expected an integer, got ${x}`);
+  return BigInt(x);
+};
+// A Fraction is made by fraction(n, d), which reduces it. The operations take a Fraction or an
+// integer and return a new Fraction; sums and products reduce as fractions.py does.
+export class Fraction {
+  constructor(n, d) {
+    this.n = n;
+    this.d = d;
+  }
+  add(other) {
+    const o = fraction(other), na = this.n, da = this.d, nb = o.n, db = o.d;
+    if (na === 0n) return o;
+    if (nb === 0n) return this;
+    if (da === 1n && db === 1n) return new Fraction(na + nb, 1n);
+    const g = gcdOf(da, db);
+    if (g === 1n) return new Fraction(na * db + da * nb, da * db);
+    const s = da / g, t = na * (db / g) + nb * s, g2 = gcdOf(t, g);
+    return g2 === 1n ? new Fraction(t, s * db) : new Fraction(t / g2, s * (db / g2));
+  }
+  neg() {
+    return this.n === 0n ? this : new Fraction(-this.n, this.d);
+  }
+  sub(other) {
+    return this.add(fraction(other).neg());
+  }
+  mul(other) {
+    const o = fraction(other);
+    let na = this.n, da = this.d, nb = o.n, db = o.d;
+    if (na === 0n || nb === 0n) return NOUGHT;
+    if (da === 1n && db === 1n) return new Fraction(na * nb, 1n);
+    const g1 = gcdOf(na, db);
+    if (g1 > 1n) {
+      na /= g1;
+      db /= g1;
+    }
+    const g2 = gcdOf(nb, da);
+    if (g2 > 1n) {
+      nb /= g2;
+      da /= g2;
+    }
+    return new Fraction(na * nb, db * da);
+  }
+  div(other) {
+    const o = fraction(other);
+    if (o.n === 0n) throw new RangeError('Fraction: division by zero');
+    return this.mul(o.n < 0n ? new Fraction(-o.d, -o.n) : new Fraction(o.d, o.n));
+  }
+  // x ** k for a whole number k >= 0.
+  pow(k) {
+    if (!(Number.isInteger(k) && k >= 0)) throw new ValueError('Expected a whole number as the exponent');
+    return new Fraction(this.n ** BigInt(k), this.d ** BigInt(k));
+  }
+  // −1, 0 or 1: the order of this number and another.
+  cmp(other) {
+    const o = fraction(other), a = this.n * o.d, b = o.n * this.d;
+    return a < b ? -1 : a > b ? 1 : 0;
+  }
+  eq(other) {
+    const o = fraction(other);
+    return this.n === o.n && this.d === o.d;
+  }
+  lt(other) {
+    return this.cmp(other) < 0;
+  }
+  gt(other) {
+    return this.cmp(other) > 0;
+  }
+  sign() {
+    return this.n > 0n ? 1 : this.n < 0n ? -1 : 0;
+  }
+  abs() {
+    return this.n < 0n ? new Fraction(-this.n, this.d) : this;
+  }
+  // float(x) of Python.
+  float() {
+    if (this.n === 0n) return 0;
+    return this.n < 0n ? -ratio(-this.n, this.d) : ratio(this.n, this.d);
+  }
+  // str(x) of Python.
+  toString() {
+    return this.d === 1n ? this.n.toString() : `${this.n}/${this.d}`;
+  }
+}
+const NOUGHT = new Fraction(0n, 1n);
+// fraction(n, d): Fraction(n, d) of Python for integers or Fractions; fraction(x) of a Fraction is itself.
+function fraction(n, d) {
+  if (d === undefined) return n instanceof Fraction ? n : new Fraction(wholeOf(n), 1n);
+  if (n instanceof Fraction || d instanceof Fraction) return fraction(n).div(d);
+  let top = wholeOf(n), bottom = wholeOf(d);
+  if (bottom === 0n) throw new RangeError('Fraction: division by zero');
+  if (bottom < 0n) {
+    top = -top;
+    bottom = -bottom;
+  }
+  const g = gcdOf(top, bottom);
+  return g === 1n ? new Fraction(top, bottom) : new Fraction(top / g, bottom / g);
+}
+
+export const python = { sum: floatSum, round: roundTo, ratio, log: ln, log2, isclose, atanh, Fraction, fraction };
 
 // --- entropy/run_stock.py, views.py, check.py, gravity.py -----------------------------------------------
 // "Collect complete Janus settlements. Only public receipts enter the reading."
@@ -3633,4 +3791,800 @@ export const entropy = (() => {
   return { ARMS, D, R, A, B, head, start, tape, triple, word: wordOf, run, direct, first, books, public: publicRecord, labels, receipt, views_main,
     times: mul, plus, scaled, pole, load, signs, k, parity, reduce_words, entropy: shannon, measure, pair_masses, pair_test, triple_test, overlaps, analyze, portable,
     native_views, contrast, comparison, shown, study, stock_text, text };
+})();
+
+// --- survey/collect.py, audit.py, fisher.py, tensor.py, interval.py, ceiling.py ---------------------------
+// "Collect the actual Janus replies before evaluating any geometric response."
+//
+// On 20 homes with seed 321 and schedule 2, four pages have fixed questions: A and B are the
+// first replies of homes 0 and 1, U and V their second replies. A and B answer the request 1.
+// A setting names the requests of U and V: 00, 01, 10 or 11. An arm is the pair of opening
+// directions of homes 0 and 1: 11, 12, 21 or 22. For each arm the experimenter gives each
+// first reply the pole 1 or 2 and each second reply each of the 12 poles, and settles the
+// screen: 4·4·12² = 2,304 preparations per setting. Every other input stays as the seed
+// draws it. The word of a run is the twelve signs "xyw xyw xyw xyw" of A, B, U and V.
+//
+// Each namespace of the result is one file of the law's folder survey/ and keeps its function
+// names. Where a file of the law reads a record, the function here takes the value from its
+// caller: `audit.channel` and `audit.analyze` the documents of the settings. A Fraction of
+// Python is a Fraction here, and a number a + b·√5 a pair. A float is made only where Python
+// makes one, by the same operations in the same order.
+export const survey = (() => {
+  const SETTINGS = ['00', '01', '10', '11'];
+  const ARMS = ['11', '12', '21', '22'];
+  const DEN = 4 * 40 ** 2;
+  const ORDERING = '11,12,21,22 openings then first poles 1..2 twice then second poles 0..11 twice, last varies fastest';
+  const COLUMNS = 'A B U V as xyw, requests 1,1 then setting';
+  // The three readers of the record, each with the first of its versions that is read.
+  const READERS = [[4, 5], [12, 6], [19, 9]];
+  // A, B, U and V as [author, reply].
+  const SLOTS = [[0, 0], [1, 0], [0, 1], [1, 1]];
+  const NAMES = 'ABUV';
+  const { times, plus, scaled, pole } = entropy;
+  const F = fraction, ZERO = F(0), ONE = F(1);
+  const total = (list) => list.reduce((s, x) => s.add(x), ZERO);
+  const sameValue = (a, b) => dumps(sortedKeys(a)) === dumps(sortedKeys(b));
+
+  // ---- collect.py
+
+  const registered = (setting) => {
+    if (!SETTINGS.includes(setting)) throw new ValueError('Use enabled assertions and a registered setting.');
+  };
+  // The contacts of the screen of 20 homes: the experimenter's side, as collect.py takes them.
+  let near20 = null;
+  const contacts = () => {
+    if (near20 === null) {
+      const { across } = kernelScreen(false, 0);
+      near20 = range(20).map((h) => [across[3 * h], across[3 * h + 1], across[3 * h + 2]]);
+    }
+    return near20;
+  };
+  // delivered(seals): "Recover addressed replies either from original seals or from a delivered prefix."
+  // `seals` is a book, origin -> seal. A seal holds the three pages of its author and, per
+  // contact, the start of that contact's replies up to its reply to the author. Returns the
+  // pages A, B, U and V, with null for a page that no seal of the book holds.
+  function delivered(seals) {
+    const near = contacts(), seen = new Map();
+    const add = (author, prefix) => {
+      if (author !== 0 && author !== 1) return;
+      prefix.slice(0, 2).forEach((p, k) => {
+        const key = 2 * k + author;
+        if (!seen.has(key)) seen.set(key, p);
+        assert(same(seen.get(key), p), 'every copy of a reply is the same page');
+      });
+    };
+    for (const [h, [own, heard]] of seals) {
+      add(h, own);
+      assert(near[h].length === heard.length, 'one receipt per contact');
+      near[h].forEach((j, k) => add(j, heard[k]));
+    }
+    return SLOTS.map(([author, k]) => seen.get(2 * k + author) ?? null);
+  }
+  // The preparations of a setting in the order of the record, each as [arm, f, g, u, v]: the
+  // opening pair, the poles of A and B, the poles of U and V. `place` is the index in that order.
+  function preparations() {
+    const out = [];
+    for (const arm of ARMS) for (const f of [1, 2]) for (const g of [1, 2]) for (const u of range(12)) for (const v of range(12)) out.push([arm, f, g, u, v]);
+    return out;
+  }
+  const place = ([arm, f, g, u, v]) => (((ARMS.indexOf(arm) * 2 + f - 1) * 2 + g - 1) * 12 + u) * 12 + v;
+  // The private input of every home in one preparation: homes 0 and 1 open on the two
+  // directions of the arm and are asked 1, with the poles f and g; their second requests are
+  // those of the setting, with the poles u and v. Every other input is as seed 321 draws it.
+  function start(setting, [arm, f, g, u, v], seeded = law.opening(20, 321)) {
+    registered(setting);
+    const [q, r] = [...setting].map(Number);
+    const out = seeded.slice();
+    out[0] = [Number(arm[0]), [[1, f], [q, u], seeded[0][1][2]]];
+    out[1] = [Number(arm[1]), [[1, g], [r, v], seeded[1][1][2]]];
+    return out;
+  }
+  const wordOf = (pages) => pages.map(([x, , y, w]) => [x, y, w].map((s) => (s === 1 ? '+' : '-')).join('')).join('');
+  // Beyond the law's file: the four pages from the inputs of their two authors alone, by the
+  // law's own response (law.replies). The second reply of a home starts from the direction
+  // its first reply left.
+  function pagesOf(begin) {
+    const a = law.replies(begin[0]), b = law.replies(begin[1]);
+    return [a[0], b[0], a[1], b[1]];
+  }
+  // What audit.channel requires of the masks of a record: home 4 holds A, B and U at its
+  // version 5 and home 12 at its version 6, each holds all four pages from its next version
+  // on, and home 19 holds all four at its version 9.
+  const masksOf = () => new Map(READERS.flatMap(([h, first]) => range(first, 10).map((t) => [`${h}.${t}`, h !== 19 && t === first ? 'ABU' : 'ABUV'])));
+
+  // collect.run(setting): the 2,304 settlements of one setting. On each, every home has the
+  // versions 1 to 9 and every last book holds the same 20 seals. The four pages are read from
+  // the last book of home 19, and again from the book of each reader at each of its versions
+  // read; `masks` names the pages a reader holds there, the same in every preparation.
+  // Returns the document of records/survey/<setting>.json.
+  // `each(preparation, run, start, pages)` is called with every settled screen and its input.
+  // With `direct`, beyond the law's file, no screen is settled: the pages follow from the
+  // inputs of homes 0 and 1, and `masks` is what audit.channel requires of a record.
+  function run(setting, { direct = false, each = null } = {}) {
+    registered(setting);
+    const seeded = law.opening(20, 321);
+    const [q, r] = [...setting].map(Number);
+    const masks = direct ? masksOf() : new Map(), words = [];
+    for (const preparation of preparations()) {
+      const begin = start(setting, preparation, seeded);
+      let pages;
+      if (direct) pages = pagesOf(begin);
+      else {
+        const settled = law.run(0, begin, 2);
+        assert(settled.clocks.every((c) => same(c, range(1, 10))), 'every home has the versions 1 to 9');
+        const final = bookOf(settled, 19, -1);
+        assert(final.size === 20 && settled.books.every((_, h) => sameBook(bookOf(settled, h, -1), final)), 'every last book holds the same 20 seals');
+        pages = delivered(final);
+        assert(pages.every((p) => p !== null) && same(pages.map((p) => p[1]), [1, 1, q, r]), 'the requests are 1, 1 and those of the setting');
+        assert(pages.every(([x, , y, w]) => w === x * y && Math.abs(x) === 1 && Math.abs(y) === 1), 'two signs and their product');
+        for (const [h, first] of READERS) {
+          for (const version of range(first, 10)) {
+            const items = delivered(bookOf(settled, h, version - 4));
+            const mask = [...NAMES].filter((_, i) => items[i]).join(''), key = `${h}.${version}`;
+            if (!masks.has(key)) masks.set(key, mask);
+            assert(masks.get(key) === mask, 'a reader holds the same pages in every preparation');
+            assert(items.every((a, i) => a === null || same(a, pages[i])), 'a delivered page is the page of the last book');
+          }
+        }
+        if (each) each(preparation, settled, begin, pages);
+      }
+      words.push(wordOf(pages));
+    }
+    return { setting, seed: 321, homes: 20, order: 2, words, ordering: ORDERING, columns: COLUMNS, masks };
+  }
+  // Beyond the law's file: the same document without settling a screen.
+  const direct = (setting) => run(setting, { direct: true });
+  // The text of records/survey/<setting>.json from the document of a setting.
+  const receipt_text = (doc) => dumps(doc) + '\n';
+
+  // ---- audit.py
+  // "Recover the two fresh channels from delivered pages, then test their survey geometry."
+
+  const sign = (c) => (c === '+' ? 1 : -1);
+  // "Numerator of 1 + prod * contrast, in tenths."
+  const factors = (s, prod) => (s === '1' ? [10 + 10 * prod, 0] : [10, 2 * prod]);
+  function projected(weighted, f) {
+    const result = new Map();
+    for (const [w, x] of weighted) result.set(f(w), plus(result.get(f(w)) ?? [0, 0], x));
+    return result;
+  }
+  const sameTable = (a, b) => a.size === b.size && [...a].every(([key, x]) => b.has(key) && same(x, b.get(key)));
+  // The first lines of channel: the head and the masks of a document, and per arm the mass of
+  // every word as the coefficients of 1 and √5 over 6400, under the law's weights for the
+  // poles of U and V and equal weight for the poles of A and B.
+  function masses(setting, doc) {
+    registered(setting);
+    const { words, masks, ...rest } = doc;
+    assert(sameValue(masks, masksOf()), 'the pages each reader holds at each of its versions read');
+    assert(sameValue(rest, { setting, seed: 321, homes: 20, order: 2, ordering: ORDERING, columns: COLUMNS }), 'the head of the document');
+    const groups = new Map(ARMS.map((s) => [s, new Map()]));
+    const [q, r] = [...setting].map(Number);
+    const all = preparations();
+    assert(Array.isArray(words) && words.length === all.length, 'one word per preparation');
+    all.forEach(([s, f, g, u, v], i) => {
+      const w = words[i];
+      assert(typeof w === 'string' && w.length === 12 && /^[+-]*$/.test(w), 'twelve signs');
+      assert([0, 3, 6, 9].every((k) => (w[k] === w[k + 1]) === (w[k + 2] === '+')), 'the third sign of a page is the product of its two signs');
+      assert((w[2] === '+') === (s[0] === '1') && (w[5] === '+') === (s[1] === '1'), 'the opening of a home fixes the verdict of its first reply');
+      assert((w[1] === '+') === (f === 1) && (w[4] === '+') === (g === 1), 'the pole of a first reply fixes its second sign');
+      const dist = groups.get(s);
+      dist.set(w, plus(dist.get(w) ?? [0, 0], times(pole(q, u), pole(r, v))));
+    });
+    return groups;
+  }
+  // channel(setting, doc): the checks of one setting on its document, and what the audit keeps.
+  function channel(setting, doc) {
+    const groups = masses(setting, doc);
+    const correlations = new Map();
+    for (const [s, dist] of groups) {
+      assert(same(plus(...dist.values()), [DEN, 0]), 'the masses of an arm add up to one');
+      assert(dist.size === 64 / 2 ** [...setting].filter((c) => c === '1').length, 'the number of different words of an arm');
+      for (const [w, x] of dist) {
+        assert(same(x, times(factors(setting[0], sign(w[2]) * sign(w[8])), factors(setting[1], sign(w[5]) * sign(w[11])))), 'the mass of a word follows from the two products of a first and a later verdict');
+      }
+      correlations.set(s, plus(...[...dist].map(([w, x]) => scaled(sign(w[2]) * sign(w[5]) * sign(w[8]) * sign(w[11]), x))));
+    }
+    assert(new Set([...correlations.values()].map(String)).size === 1, 'every arm has the same mean of the product of the four verdicts');
+    const expected = { '00': [DEN / 5, 0], '01': [0, DEN / 5], '10': [0, DEN / 5], '11': [DEN, 0] };
+    assert(same(correlations.get('11'), expected[setting]), 'the mean of the product of the four verdicts');
+    // "Average over the two possible sign orientations of each match class."
+    const both = (i, j, retain) => projected(new Map([i, j].flatMap((s) => [...groups.get(s)])), retain);
+    assert(sameTable(both('11', '22', (w) => w.slice(6, 9)), both('12', '21', (w) => w.slice(6, 9))), 'U alone is the same for matching and mismatching openings');
+    assert(sameTable(both('11', '22', (w) => w.slice(9)), both('12', '21', (w) => w.slice(9))), 'V alone is the same for matching and mismatching openings');
+    return {
+      trials: doc.words.length,
+      sha256: sha256Text(receipt_text(doc)),
+      available: doc.masks,
+      joint_words_per_arm: groups.get('11').size,
+      signed_product_over_6400: correlations.get('11'),
+    };
+  }
+  // analyze(docs): the result of audit.py. `docs`: setting -> its document. The digest of a
+  // setting is taken over the text of its record.
+  function analyze(docs) {
+    const settings = new Map(SETTINGS.map((s) => [s, channel(s, docs.get(s))]));
+    const ordinary = F(1, 6);
+    const [n, d] = interval_rational(ordinary);
+    for (const z of [F(0), F(1, 3), F(1, 2), F(9, 10)]) {
+      const [R, R1, R2] = curvature(ordinary, z);
+      const x = z.mul(z);
+      const b = n.mul(d.d()).sub(n.d().mul(d));
+      assert(n.at(x).div(d.at(x)).eq(R), 'the scalar as a quotient of two polynomials');
+      assert(F(-2).mul(z).mul(b.at(x)).div(d.at(x).pow(2)).eq(R1), 'its first derivative');
+      assert(F(-2).mul(b.at(x)).div(d.at(x).pow(2)).sub(F(4).mul(x).mul(b.d().mul(d).sub(b.mul(2).mul(d.d())).at(x)).div(d.at(x).pow(3))).eq(R2), 'its second derivative');
+    }
+    const ref = test_calibration(ordinary, F(1, 2));
+    const unit = test_calibration(ordinary, F(1, 3));
+    const slopes = ref.minus_dR_dz.value / unit.minus_dR_dz.value;
+    assert(slopes > ln(3) / ln(2), 'the ratio of the two slopes is above ln 3 / ln 2');
+    return {
+      complete_runs: sum([...settings.values()].map((m) => m.trials)),
+      channels: settings,
+      single_reference: transfer_test(),
+      local_ceiling: ceiling_certificate(),
+      curvature_checks: [unit, ref, test_calibration(F(1, 2), F(1, 2)), test_calibration(F(1, 100), F(1, 2))],
+      interval_proof: interval_certificate(),
+      area_slope_ratio: float(slopes),
+      target_ratio: float(ln(3) / ln(2)),
+      held_out_residual: float(ref.score_slope.value - slopes * unit.score_slope.value),
+    };
+  }
+  // The text of records/survey/results.json is text(analyze(docs)).
+  const text = (value) => dumps(sortedKeys(value), { indent: 2 }) + '\n';
+
+  // ---- fisher.py
+  // "Exact scalar curvature of the three-parameter labelled sign experiment."
+  // A Taylor series is the list of its first coefficients, each a Fraction.
+
+  const multiply = (x, y) => range(Math.min(x.length, y.length)).map((k) => total(range(k + 1).map((i) => x[i].mul(y[k - i]))));
+  // "Divide Taylor series at a regular point, including the constant term."
+  function quotient(x, y) {
+    const result = [];
+    for (const k of range(Math.min(x.length, y.length))) result.push(x[k].sub(total(range(1, k + 1).map((i) => result[k - i].mul(y[i])))).div(y[0]));
+    return result;
+  }
+  const slope = (x) => range(1, x.length).map((k) => x[k].mul(k));
+  // "Return scalar curvature, first and second z derivatives, and diagonal metric."
+  function curvature(h, z) {
+    h = F(h);
+    z = F(z);
+    const mix = [[ONE, h], [F(1, 5), ONE.sub(h)]];
+    const A = [ZERO, ZERO, ZERO, ZERO], C = [ZERO, ZERO, ZERO, ZERO];
+    for (const [i, p] of mix) {
+      for (const [j, q] of mix) {
+        // "i,j are squared reliabilities. Variable is delta z."
+        const ij = i.mul(j);
+        const den = [ONE.sub(ij.mul(z).mul(z)), F(-2).mul(ij).mul(z), ij.neg(), ZERO];
+        quotient([p.mul(q).mul(i), ZERO, ZERO, ZERO], den).forEach((u, k) => {
+          A[k] = A[k].add(u);
+          C[k] = C[k].add(j.mul(u));
+        });
+      }
+    }
+    const cross = multiply([z, ONE, ZERO, ZERO], C);
+    const low = A.map((x, k) => x.sub(cross[k])), high = A.map((x, k) => x.add(cross[k]));
+    const [alpha, beta, gamma] = [low, high, C].map((series) => quotient(slope(series), series));
+    const products = [multiply(alpha, alpha), multiply(beta, beta), multiply(alpha, beta), multiply(alpha, gamma), multiply(beta, gamma)];
+    assert(products.every((p) => p.length === products[0].length), 'series of one length');
+    const num = products[0].map((a, k) => a.add(products[1][k]).sub(products[2][k]).sub(products[3][k]).sub(products[4][k]));
+    const [r, dr, half] = quotient(num, C.map((c) => c.mul(2)));
+    return [r, dr, half.mul(2), [low[0], high[0], C[0]]];
+  }
+  function test_calibration(h, z) {
+    h = F(h);
+    z = F(z);
+    const [r, dr, ddr, metric] = curvature(h, z);
+    const ds = atanh(z.float());
+    assert(dr.n !== 0n, 'the scalar changes along z');
+    const gain = -ds / dr.float();
+    return {
+      h: h.toString(),
+      z: z.toString(),
+      scalar: float(r.float()),
+      minus_dR_dz: float(dr.neg().float()),
+      exact_minus_dR_dz: dr.neg().toString(),
+      second: float(ddr.float()),
+      metric: metric.map(String),
+      score_slope: float(ds),
+      area_coefficient: float(((2 * Math.PI) / 15) * dr.float()),
+      gain_for_negative_scalar: float(gain),
+      objective_second: float(-1 / ONE.sub(z.mul(z)).float() - gain * ddr.float()),
+    };
+  }
+
+  // ---- tensor.py
+  // "Full Fisher tensor and directional derivatives directly from the channel probabilities."
+  // A number a + b·√5 with rational a and b is the pair [a, b] of two Fractions. A tensor of
+  // rank two is the list of its 9 entries, (a, b) at 3a + b; one of rank three the list of
+  // its 27, (a, b, c) at 9a + 3b + c.
+
+  const DIMS = [0, 1, 2];
+  const qtimes = ([a, b], [c, d]) => [a.mul(c).add(b.mul(d).mul(5)), a.mul(d).add(b.mul(c))];
+  const qscaled = (t, x) => [x[0].mul(t), x[1].mul(t)];
+  const qplus = (...xs) => [total(xs.map((x) => x[0])), total(xs.map((x) => x[1]))];
+  const inverse = ([a, b]) => qscaled(ONE.div(a.mul(a).sub(b.mul(b).mul(5))), [a, b.neg()]);
+  function tensor_rational(z) {
+    assert(z[1].n === 0n, 'no part with √5');
+    return z[0];
+  }
+  function invert(g) {
+    const rows = DIMS.map((i) => [...DIMS.map((j) => g[3 * i + j]), ...DIMS.map((j) => (i === j ? ONE : ZERO))]);
+    for (const i of DIMS) {
+      const pivot = rows[i][i];
+      assert(pivot.sign() > 0, 'a positive pivot');
+      rows[i] = rows[i].map((v) => v.div(pivot));
+      for (const j of DIMS) {
+        if (i === j) continue;
+        const factor = rows[j][i];
+        rows[j] = rows[j].map((a, k) => a.sub(factor.mul(rows[i][k])));
+      }
+    }
+    return DIMS.flatMap((i) => DIMS.map((j) => rows[i][j + 3]));
+  }
+  // "Exact changes through second order of the metric and the symmetric cubic tensor."
+  function derivatives(point, direction, h) {
+    assert(point.length === 3 && direction.length === 3, 'three coordinates');
+    const here = point.map((c) => F(c)), along = direction.map((c) => F(c));
+    h = F(h);
+    const none = [ZERO, ZERO];
+    const g = new Array(9).fill(none), T = new Array(27).fill(none), dT = new Array(27).fill(none), ddT = new Array(27).fill(none);
+    const mix = [[[ONE, ZERO], h], [[ZERO, F(1, 5)], ONE.sub(h)]];
+    for (const [i, p] of mix) for (const [j, q] of mix) for (const u of [1, -1]) for (const v of [1, -1]) {
+      if (p.mul(q).n === 0n) continue;
+      const w = [qscaled(F(u), i), qscaled(F(v), j), qscaled(F(u * v), qtimes(i, j))];
+      const n = qplus([ONE, ZERO], ...here.map((c, k) => qscaled(c, w[k])));
+      const dn = qplus(...along.map((c, k) => qscaled(c, w[k])));
+      const rec = inverse(n);
+      const rate = qscaled(F(-2), qtimes(rec, dn));
+      const second = qscaled(F(3, 2), qtimes(rate, rate));
+      const share = p.mul(q).div(4);
+      for (const a of DIMS) for (const b of DIMS) {
+        const dyad = qscaled(share, qtimes(rec, qtimes(w[a], w[b])));
+        g[3 * a + b] = qplus(g[3 * a + b], dyad);
+        for (const c of DIMS) {
+          const cube = qscaled(F(-1), qtimes(dyad, qtimes(rec, w[c]))), key = 9 * a + 3 * b + c;
+          T[key] = qplus(T[key], cube);
+          dT[key] = qplus(dT[key], qtimes(rate, cube));
+          ddT[key] = qplus(ddT[key], qtimes(second, cube));
+        }
+      }
+    }
+    return [g, T, dT, ddT].map((tensor) => tensor.map(tensor_rational));
+  }
+  // "With inv = g inverse, R = (squared norm of T − squared norm of its trace)/4."
+  function full(point, direction, h = F(1, 6)) {
+    const along = direction.map((c) => F(c));
+    const [g, T, dT] = derivatives(point, direction, h);
+    const inv = invert(g);
+    const dg = range(9).map((ab) => total(DIMS.map((c) => T[3 * ab + c].mul(along[c]))));
+    const dinv = range(9).map((ab) => total(range(9).map((ij) => inv[3 * Math.floor(ab / 3) + Math.floor(ij / 3)].mul(dg[ij]).mul(inv[3 * (ij % 3) + (ab % 3)]))).neg());
+    let r = ZERO, dr = ZERO;
+    for (const abc of range(27)) {
+      for (const ijk of range(27)) {
+        const a = Math.floor(abc / 9), b = Math.floor(abc / 3) % 3, c = abc % 3, i = Math.floor(ijk / 9), j = Math.floor(ijk / 3) % 3, k = ijk % 3;
+        const s = 3 * a + i, t = 3 * b + j, w = 3 * c + k;
+        const height = inv[s].mul(inv[t]).mul(inv[w]);
+        const dh = dinv[s].mul(inv[t]).mul(inv[w]).add(inv[s].mul(dinv[t]).mul(inv[w])).add(inv[s].mul(inv[t]).mul(dinv[w]));
+        // a term with both factors zero adds nothing to either sum
+        if (height.n === 0n && dh.n === 0n) continue;
+        const aic = 9 * a + 3 * i + c, bjk = 9 * b + 3 * j + k;
+        const norm = T[abc].mul(T[ijk]).sub(T[aic].mul(T[bjk]));
+        const change = dT[abc].mul(T[ijk]).add(T[abc].mul(dT[ijk])).sub(dT[aic].mul(T[bjk])).sub(T[aic].mul(dT[bjk]));
+        r = r.add(height.mul(norm));
+        dr = dr.add(dh.mul(norm).add(height.mul(change)));
+      }
+    }
+    return [r.div(4), dr.div(4)];
+  }
+  function transfer_test() {
+    // "Coordinates of the 11,12,21,22 mixture (3,1,1,2)/7."
+    const point = [F(1, 7), F(1, 7), F(3, 7)];
+    const [base, a] = full(point, [0, -2, -2]); // "11 to 12"
+    const [other, b] = full(point, [2, 0, -2]); // "22 to 12"
+    assert(base.eq(other) && a.sign() > 0 && a.lt(b), 'one scalar at the reference, and the two slopes in order');
+    // "Exact cancellation of the area coefficient on a realizable two-sided transfer."
+    const v = [b.neg().div(a.add(b)), b.sub(a).div(a.add(b)), ZERO, a.div(a.add(b))];
+    assert(total(v).n === 0n, 'the transfer keeps the total');
+    const mixture = [F(3, 7), F(1, 7), F(1, 7), F(2, 7)];
+    assert(v.every((u, k) => mixture[k].gt(u.abs().div(4))), 'a quarter of the transfer leaves a mixture on both sides');
+    const dxyz = [[1, 1, -1, -1], [1, -1, 1, -1], [1, -1, -1, 1]].map((column) => total(column.map((si, k) => v[k].mul(si))));
+    const [again, change] = full(point, dxyz);
+    assert(again.eq(base) && change.n === 0n, 'the scalar does not change along the transfer');
+    const slopes = a.div(b).float();
+    return {
+      transfer: v.map(String),
+      scalar: float(base.float()),
+      d11_to_12: a.toString(),
+      d22_to_12: b.toString(),
+      ratio: float(slopes),
+      target: float(ln(3) / ln(2)),
+      residual_after_binary_calibration: float(ln(3) - slopes * ln(2)),
+      minimum_common_error: float((b.float() * ln(3) - a.float() * ln(2)) / a.add(b).float()),
+    };
+  }
+  // "Independently contract the raised cubic through second order along a line."
+  function quadratic(point, direction, h = F(1, 6)) {
+    const along = direction.map((c) => F(c));
+    const [g, t, dt, ddt] = derivatives(point, direction, h);
+    const dot = (a, b) => range(9).map((ij) => total(DIMS.map((k) => a[3 * Math.floor(ij / 3) + k].mul(b[3 * k + (ij % 3)]))));
+    const grad = (c) => range(9).map((ij) => total(DIMS.map((k) => c[3 * ij + k].mul(along[k]))));
+    // "Series coefficients include the factorial denominators."
+    const a = invert(g);
+    const left = dot(a, grad(t));
+    const b = dot(left, a).map((x) => x.neg());
+    const x = dot(left, b), y = dot(a, dot(grad(dt), a));
+    const c = range(9).map((k) => x[k].neg().sub(y[k].div(2)));
+    const ig = [a, b, c];
+    const cubic = [t, dt, ddt.map((v) => v.div(2))];
+    const raised = DIMS.map((n) => range(27).map((ijk) => total(range(n + 1).flatMap((r) => DIMS.map((m) => ig[r][3 * Math.floor(ijk / 9) + m].mul(cubic[n - r][9 * m + (ijk % 9)]))))));
+    const coefficient = (n) => {
+      let answer = ZERO;
+      for (const r of range(n + 1)) {
+        for (const s of range(n - r + 1)) {
+          const d = raised[s], e = raised[n - r - s];
+          for (const i of DIMS) for (const j of DIMS) for (const k of DIMS) for (const m of DIMS) {
+            answer = answer.add(ig[r][3 * j + k].mul(d[9 * i + 3 * j + m].mul(e[9 * m + 3 * k + i]).sub(d[12 * i + m].mul(e[9 * m + 3 * j + k]))));
+          }
+        }
+      }
+      return answer.div(4);
+    };
+    return [coefficient(0), coefficient(1), coefficient(2).mul(2)];
+  }
+
+  // ---- interval.py
+  // "Exact interval test for the sign and second variation of the labelled Fisher ruler."
+
+  const PASCAL = [[1n]];
+  // math.comb(n, k).
+  const comb = (n, k) => {
+    if (k < 0 || k > n) return 0n;
+    while (PASCAL.length <= n) {
+      const above = PASCAL[PASCAL.length - 1];
+      PASCAL.push(range(above.length + 1).map((i) => (above[i - 1] ?? 0n) + (above[i] ?? 0n)));
+    }
+    return PASCAL[n][k];
+  };
+  // "Polynomial in x = z squared, constant term first." The coefficients are Fractions; a zero
+  // at the end is dropped. Poly.of(2, -2) is Poly(2, -2) of Python.
+  class Poly {
+    constructor(values) {
+      let n = values.length;
+      while (n > 1 && values[n - 1].n === 0n) n--;
+      this.c = n === values.length ? values : values.slice(0, n);
+    }
+    static of(...values) {
+      return new Poly(values.map((v) => F(v)));
+    }
+    get length() {
+      return this.c.length;
+    }
+    add(other) {
+      const o = other instanceof Poly ? other : Poly.of(other);
+      return new Poly(range(Math.max(this.c.length, o.c.length)).map((i) => (this.c[i] ?? ZERO).add(o.c[i] ?? ZERO)));
+    }
+    mul(other) {
+      const o = other instanceof Poly ? other : Poly.of(other);
+      const out = new Array(this.c.length + o.c.length - 1).fill(ZERO);
+      this.c.forEach((a, i) => {
+        if (a.n !== 0n) o.c.forEach((b, j) => {
+          out[i + j] = out[i + j].add(a.mul(b));
+        });
+      });
+      return new Poly(out);
+    }
+    sub(other) {
+      return this.add((other instanceof Poly ? other : Poly.of(other)).mul(-1));
+    }
+    d() {
+      return this.c.length > 1 ? new Poly(this.c.slice(1).map((x, i) => x.mul(i + 1))) : Poly.of(0);
+    }
+    at(x) {
+      const point = F(x);
+      let power = ONE, value = ZERO;
+      for (const a of this.c) {
+        value = value.add(a.mul(power));
+        power = power.mul(point);
+      }
+      return value;
+    }
+    // "Check coefficients of (1+u)^degree f(limit*u/(1+u)), including the endpoint."
+    positive(limit) {
+      const n = this.c.length - 1, powers = [ONE];
+      for (const i of range(1, n + 1)) powers.push(powers[i - 1].mul(limit));
+      for (const j of range(n + 1)) assert(total(range(j + 1).map((i) => this.c[i].mul(powers[i]).mul(comb(n - i, j - i)))).sign() > 0, 'a positive coefficient');
+      return n + 1;
+    }
+  }
+  // "Return the scalar as a rational function of x using the two metric sums."
+  function interval_rational(h) {
+    h = F(h);
+    const x = Poly.of(0, 1);
+    const mix = [[ONE, h], [F(1, 5), ONE.sub(h)]];
+    const parts = [ONE, F(1, 5), F(1, 25)].map((r) => [r, Poly.of(1, r.neg())]);
+    const D = parts[0][1].mul(parts[1][1]).mul(parts[2][1]);
+    let P = Poly.of(0), Q = Poly.of(0);
+    for (const [i, p] of mix) {
+      for (const [j, q] of mix) {
+        let term = Poly.of(i.mul(p).mul(q));
+        for (const [k, fac] of parts) if (!k.eq(i.mul(j))) term = term.mul(fac);
+        P = P.add(term);
+        Q = Q.add(term.mul(j));
+      }
+    }
+    const S = P.mul(P).sub(x.mul(Q).mul(Q));
+    const L = S.d().mul(D).sub(S.mul(2).mul(D.d()));
+    const M = Q.d().mul(D).sub(Q.mul(D.d()));
+    const J = P.mul(Q.add(x.mul(2).mul(Q.d()))).sub(x.mul(2).mul(Q).mul(P.d()));
+    return [
+      x.mul(L).mul(L).mul(Q).add(J.mul(3).mul(J).mul(D).mul(D).mul(Q)).sub(x.mul(4).mul(L).mul(M).mul(S)),
+      Q.mul(2).mul(Q).mul(D).mul(S).mul(S),
+    ];
+  }
+  function interval_certificate() {
+    const [n, d] = interval_rational(F(1, 6));
+    // "f=-dR/dx = b/d². For c use 2(1-x) f' - f = c/d³."
+    const b = n.mul(d.d()).sub(n.d().mul(d));
+    const c = Poly.of(2, -2).mul(b.d().mul(d).sub(b.mul(2).mul(d.d()))).sub(b.mul(d));
+    const limit = F(9, 10);
+    return { through_z_squared: limit.toString(), positive_coefficients: [d, b, c].map((p) => p.positive(limit)) };
+  }
+
+  // ---- ceiling.py
+  // "Strict local ceiling for an interval of fixed gains on the masked survey."
+
+  const H = F(1, 6);
+  const LO = F(1997, 2000), HI = F(4999, 5000);
+  const Z = Poly.of(0, 1);
+  const factorial = (n) => range(1, n + 1).reduce((p, k) => p * BigInt(k), 1n);
+  function product_poly(items) {
+    let out = Poly.of(1);
+    for (const item of items) out = out.mul(item);
+    return out;
+  }
+  // "Divide by (1-x)^count, checking each remainder exactly."
+  function remove_endpoint(p, count) {
+    for (let step = 0; step < count; step++) {
+      assert(total(p.c).n === 0n, 'the polynomial vanishes at 1');
+      const sums = [];
+      let s = ZERO;
+      for (const a of p.c) sums.push(s = s.add(a));
+      p = new Poly(sums.slice(0, -1));
+    }
+    return p;
+  }
+  // The two polynomials that axial and small_gain start from: the numerator and the
+  // denominator of the scalar without their zeros at the endpoint, and from them b and c.
+  function axis() {
+    const [n, d] = interval_rational(H).map((p) => remove_endpoint(p, 3));
+    const b = n.d().mul(d).sub(n.mul(d.d()));
+    const c = b.mul(2).mul(d).add(Z.mul(4).mul(b.d().mul(d).sub(b.mul(2).mul(d.d()))));
+    return [d, c];
+  }
+  function axial() {
+    const [d, c] = axis();
+    // "d>0 and -971000 < Rzz < 0 on 0 ≤ z² ≤ 1."
+    const proof = [d, c.add(d.mul(971000).mul(d).mul(d)), c.mul(-1)].map((p) => p.positive(ONE));
+    assert(ONE.div(ONE.sub(LO.mul(LO))).gt(F(971000, 3500)), 'the entropy term is the larger one at the lower end');
+    // "atanh(LO) < 3.6 by a truncated lower bound on exp(7.2)."
+    assert(total(range(20).map((i) => F(36, 5).pow(i).div(factorial(i)))).gt(ONE.add(LO).div(ONE.sub(LO))), 'atanh at the lower end is below 3.6');
+    assert(curvature(H, LO)[1].neg().div(3800).gt(F(18, 5)), 'the first derivative is positive at the lower end for the smallest gain');
+    // "atanh(HI) > 13/3 since ln(2)=2 atanh(1/3)>2/3."
+    assert(ONE.add(HI).div(ONE.sub(HI)).gt(2 ** 13) && curvature(H, HI)[1].neg().div(3500).lt(F(13, 3)), 'the first derivative is negative at the upper end for the largest gain');
+    return proof;
+  }
+  function small_gain() {
+    // "At the largest gain 1/4000, B(z)=atanh(z)+R'(z)/4000 has B' of sign p(z²)."
+    const [d, c] = axis();
+    const p = d.mul(4000).mul(d).mul(d).add(Poly.of(1, -1).mul(c));
+    const signs = [];
+    for (const j of range(p.length)) {
+      const t = total(range(j + 1).map((i) => p.c[i].mul(comb(p.length - 1 - i, j - i))));
+      assert(t.n !== 0n, 'no coefficient is zero');
+      signs.push(t.n > 0n ? '+' : '-');
+    }
+    assert(signs.join('') === '+'.repeat(34) + '-'.repeat(8) + '+', 'the signs of the coefficients change twice');
+    const lo = F(9974, 10000), hi = F(9975, 10000);
+    assert(p.at(0).sign() > 0 && p.at(lo.mul(lo)).sign() < 0 && p.at(hi.mul(hi)).sign() > 0, 'the polynomial is positive, negative and positive again');
+    // "atanh(lo)>ln(768)/2=8 atanh(1/3)+atanh(1/2)."
+    assert(ONE.add(lo).div(ONE.sub(lo)).gt(768), 'atanh at the minimum is above ln(768)/2');
+    const lower = total([1, 3, 5, 7].map((i) => F(8).mul(F(1, 3).pow(i)).add(F(1, 2).pow(i)).div(i)));
+    assert(lower.gt(F(332, 100)) && F(332, 100).gt(F(326, 100)) && F(326, 100).gt(curvature(H, hi)[1].neg().div(4000)), 'no balance at the gain 1/4000');
+    return signs.join('');
+  }
+  // "On the z axis, D clears g and K=det(D g)."
+  function denominator() {
+    const mix = [[ONE, H], [F(1, 5), ONE.sub(H)]];
+    const parts = [ONE, F(1, 5), F(1, 25)].map((r) => [r, Poly.of(1, 0, r.neg())]);
+    const d = product_poly(parts.map(([, t]) => t));
+    let p = Poly.of(0), q = Poly.of(0);
+    for (const [i, w] of mix) {
+      for (const [j, v] of mix) {
+        const term = product_poly(parts.filter(([r]) => !r.eq(i.mul(j))).map(([, t]) => t)).mul(w.mul(v).mul(i));
+        p = p.add(term);
+        q = q.add(term.mul(j));
+      }
+    }
+    const k = q.mul(p.mul(p).sub(Z.mul(Z).mul(q).mul(q)));
+    return product_poly([k, k, k, k, d, d, d]);
+  }
+  // "Exact Newton divided differences, with distinct nodes."
+  function interpolate(nodes, values) {
+    let poly = Poly.of(0), base = Poly.of(1);
+    nodes.forEach((z, i) => {
+      poly = poly.add(base.mul(values[0]));
+      base = base.mul(Poly.of(z.neg(), 1));
+      values = values.slice(0, -1).map((a, k) => values[k + 1].sub(a).div(nodes[k + 1 + i].sub(nodes[k])));
+    });
+    return poly;
+  }
+  // "Recover a degree ≤75 polynomial by its values, with a reflected-axis check."
+  function transverse() {
+    const den = denominator();
+    const nodes = range(-38, 38).map((i) => F(i, 39));
+    const values = nodes.map((z) => {
+      const [r, dr, ddr] = quadratic([0, 0, z], [1, 1, 0]);
+      assert(dr.n === 0n && r.eq(curvature(H, z)[0]), 'no first derivative across the line, and the scalar of the symmetric formula');
+      return den.at(z).mul(ddr).div(2);
+    });
+    const poly = interpolate(nodes, values);
+    assert(poly.length <= 76, 'a polynomial of degree 75 at most');
+    for (const z of [LO, F(999, 1000), HI]) {
+      for (const s of [1, -1]) {
+        const ddr = quadratic([0, 0, z], [1, s, 0])[2];
+        assert(poly.at(z.mul(s)).eq(den.at(z).mul(ddr).div(2)), 'the polynomial gives the second derivative at a point that is no node');
+      }
+    }
+    // "R++ > -170 and R-- > -360000 over 0 ≤ z < 1."
+    const reflected = new Poly(poly.c.map((c, i) => (i % 2 ? c.neg() : c)));
+    assert(F(170, 3500).lt(F(1, 2)) && F(360000, 3500).lt(ONE.div(ONE.sub(LO))), 'the entropy terms are the larger ones');
+    return [den.mul(170).add(poly), den.mul(360000).add(reflected)].map((p) => remove_endpoint(p, 7).positive(ONE));
+  }
+  function example() {
+    const z = F(999, 1000);
+    const [r, dr, ddr] = curvature(H, z);
+    const gain = -atanh(z.float()) / dr.float();
+    assert(1 / 3800 < gain && gain < 1 / 3500, 'the gain of the example lies in the interval');
+    const slopes = [...[1, -1].map((s) => quadratic([0, 0, z], [1, s, 0])[2].div(2)), ddr];
+    const entropic = [F(-1).div(ONE.add(z)), F(-1).div(ONE.sub(z)), F(-1).div(ONE.sub(z.mul(z)))];
+    const per_match = ONE.add(z).div(4);
+    const per_miss = ONE.sub(z).div(4);
+    const score = per_match.mul(-2).float() * ln(per_match.float()) - per_miss.mul(2).float() * ln(per_miss.float()) - gain * r.float();
+    const uniform = ln(4) - 1.5 * gain;
+    assert(score < uniform, 'the uniform preparation has the larger score');
+    return {
+      z: z.toString(),
+      gain: float(gain),
+      scalar: float(r.float()),
+      derivative: float(dr.float()),
+      scalar_hessian: slopes.map((x) => float(x.float())),
+      score_hessian: entropic.map((a, i) => float(a.float() - gain * slopes[i].float())),
+      score: float(score),
+      uniform_score: float(uniform),
+    };
+  }
+  // The four entries are worked out in the order in which Python builds its dict.
+  function ceiling_certificate() {
+    return {
+      gain: ['1/3800', '1/3500'],
+      z: [LO.toString(), HI.toString()],
+      axial_coefficients: axial(),
+      cutoff_signs: small_gain(),
+      transverse_coefficients: transverse(),
+      example: example(),
+    };
+  }
+
+  // ---- beyond the law's files: what the Collider's view of this study shows
+
+  // shown(setting): the one preparation of a setting that the player settles on its screen.
+  // Homes 0 and 1 open on 1 and 2, as seed 321 draws them, and are asked 1 with the pole 1.
+  // Their second requests are those of the setting; the poles of the second replies stay as
+  // the seed draws them. `tape` is that input as a prepared tape of the kernel on seed 321,
+  // `preparation` its [arm, f, g, u, v] and `place` its index among the 2,304 of the setting.
+  function shown(setting) {
+    registered(setting);
+    const seeded = law.opening(20, 321), [q, r] = [...setting].map(Number);
+    const preparation = ['12', 1, 1, seeded[0][1][1][1], seeded[1][1][1][1]];
+    return { setting, preparation, place: place(preparation),
+      tape: { 0: { opening: 1, requests: [1, q, null], poles: [1, null, null] }, 1: { opening: 2, requests: [1, r, null], poles: [1, null, null] } } };
+  }
+  // held(run, h, version): the pages A, B, U and V in the records of home h at its version,
+  // null for a page they do not hold. Up to version 3 a home holds the replies it has written
+  // itself; from version 4 on, what `delivered` finds in the seals of its collection.
+  function held(run, h, version) {
+    if (version < 4) return SLOTS.map(([author, k]) => (author === h && k < version ? run.seals[h][0][k] : null));
+    return delivered(bookOf(run, h, Math.min(version, at(run.clocks[h], -1)) - 4));
+  }
+  // A polynomial at x = p/q as one quotient of two integers, [top, bottom]: with L a common
+  // denominator of its n + 1 coefficients c, the sum of (c·L)·p^i·q^(n−i) over L·q^n. No
+  // fraction is reduced on the way, which keeps many points fast.
+  const CLEARED = new WeakMap();
+  function wholeAt(poly, x) {
+    if (!CLEARED.has(poly)) {
+      let L = 1n;
+      for (const c of poly.c) L = (L * c.d) / gcdOf(L, c.d);
+      CLEARED.set(poly, [poly.c.map((c) => c.n * (L / c.d)), L]);
+    }
+    const [whole, L] = CLEARED.get(poly);
+    let top = 0n, power = 1n;
+    for (let i = whole.length - 1; i >= 0; i--) {
+      top = top * x.n + whole[i] * power;
+      if (i) power *= x.d;
+    }
+    return [top, L * power];
+  }
+  // score(gain, z): the leading model on the symmetric line x = y = 0 for 0 <= z < 1, as
+  // `example` works it out at z = 999/1000: the entropy H of the four opening pairs in nats,
+  // the scalar R of the labelled later replies under the uniform request law, and
+  // F = H − gain·R. z is a Fraction or an integer. R is the quotient of the two polynomials
+  // of interval.rational(1/6) at z², the identity that `analyze` asserts against
+  // fisher.curvature, and the float is the double nearest to that exact quotient, as
+  // float(Fraction) of Python is. `scalar` passes the two polynomials to a caller that asks
+  // for many points.
+  function score(gain, z, scalar = interval_rational(H)) {
+    z = F(z);
+    const x = z.mul(z), [above, below] = scalar.map((poly) => wholeAt(poly, x));
+    const num = above[0] * below[1], den = below[0] * above[1];
+    assert(den !== 0n, 'the scalar is defined at this point');
+    const size = (n) => (n < 0n ? -n : n);
+    const r = num === 0n ? 0 : ((num < 0n) === (den < 0n) ? 1 : -1) * ratio(size(num), size(den));
+    const per_match = ONE.add(z).div(4), per_miss = ONE.sub(z).div(4);
+    const h = per_match.mul(-2).float() * ln(per_match.float()) - per_miss.mul(2).float() * ln(per_miss.float());
+    return { z: z.toString(), H: h, R: r, F: h - gain * r };
+  }
+  // study(docs): everything in that view that does not depend on the run on the screen and
+  // is worked out in the page. `docs` (setting -> its document) defaults to the direct
+  // computation, which settles no screen. A number (a + b·√5)/d is written [a, b, d].
+  //   runs       the number of preparations
+  //   masks      what each reader holds at each of its versions read, as the record names it
+  //   settings   per setting: the requests of U and V; the different words of one opening pair;
+  //              `reliability`, the means of a·u and of b·v (a, b, u, v the verdicts of A, B, U
+  //              and V); `product`, the mean of a·b·u·v as the audit certifies it; and the means
+  //              of u·v, of u and of v over the matching openings 11 and 22 and over the
+  //              mismatching openings 12 and 21. The poles of U and V have the law's weights,
+  //              the opening pairs of a class and the poles of A and B equal weight.
+  //   line       the leading model on the symmetric line at the gain of ceiling.example:
+  //              `gain`, the score of the uniform preparation (z = 0), the score at the
+  //              example's z = 999/1000, `coarse`, the scores at z = 0, 0.01, …, 0.98, and
+  //              `points`, the scores at z = 0.9900, 0.9901, …, 0.9999
+  //   limits     the interval of z of ceiling.py and the example's z, each with the probability
+  //              (1 + z)/2 that the two first verdicts agree, and for the example the probability
+  //              (1 + z/5)/2 that two later verdicts to the request 0 agree, as Fractions in text
+  function study(docs = new Map(SETTINGS.map((s) => [s, direct(s)]))) {
+    const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+    const lowest = ([a, b], d) => {
+      const g = gcd(gcd(a, b), d);
+      return [a / g + 0, b / g + 0, d / g];
+    };
+    const a = (w) => sign(w[2]), b = (w) => sign(w[5]), u = (w) => sign(w[8]), v = (w) => sign(w[11]);
+    const settings = SETTINGS.map((setting) => {
+      const doc = docs.get(setting), groups = masses(setting, doc), kept = channel(setting, doc);
+      const mean = (arms, f) => lowest(plus(...arms.flatMap((s) => [...groups.get(s)].map(([w, x]) => scaled(f(w), x)))), arms.length * DEN);
+      const classes = (f) => ({ match: mean(['11', '22'], f), mismatch: mean(['12', '21'], f) });
+      const reliability = [mean(ARMS, (w) => a(w) * u(w)), mean(ARMS, (w) => b(w) * v(w))];
+      assert(ARMS.every((s) => same(mean([s], (w) => a(w) * u(w)), reliability[0]) && same(mean([s], (w) => b(w) * v(w)), reliability[1])), 'every opening pair has the same two reliabilities');
+      return { setting, requests: [...setting].map(Number), trials: kept.trials, words_per_arm: kept.joint_words_per_arm, reliability,
+        product: lowest(kept.signed_product_over_6400, DEN), uv: classes((w) => u(w) * v(w)), u: classes(u), v: classes(v) };
+    });
+    const z0 = F(999, 1000), scalar = interval_rational(H);
+    const gain = -atanh(z0.float()) / curvature(H, z0)[1].float();
+    const line = { gain, uniform: score(gain, 0, scalar), maximum: score(gain, z0, scalar),
+      coarse: range(99).map((k) => score(gain, F(k, 100), scalar)), points: range(100).map((k) => score(gain, F(9900 + k, 10000), scalar)) };
+    const agreement = (z) => ONE.add(z).div(2).toString();
+    const limits = { z: [LO, HI].map(String), agreement: [LO, HI].map(agreement),
+      example: { z: z0.toString(), agreement: agreement(z0), later_agreement: agreement(z0.div(5)) } };
+    return { runs: sum(settings.map((s) => s.trials)), masks: [...masksOf()], settings, line, limits };
+  }
+
+  return {
+    SETTINGS, ARMS, DEN, READERS, SLOTS, NAMES,
+    collect: { SETTINGS, ARMS, delivered, run },
+    audit: { SETTINGS, ARMS, DEN, sign, factors, projected, channel, analyze },
+    fisher: { multiply, quotient, slope, curvature, test_calibration },
+    tensor: { inverse, rational: tensor_rational, invert, derivatives, full, transfer_test, quadratic },
+    interval: { Poly, rational: interval_rational, certificate: interval_certificate },
+    ceiling: { H, LO, HI, Z, product_poly, remove_endpoint, axial, small_gain, denominator, interpolate, transverse, example, certificate: ceiling_certificate },
+    preparations, place, start, word: wordOf, pages: pagesOf, masks: masksOf, masses, direct, shown, held, score, study, receipt_text, text,
+  };
 })();
