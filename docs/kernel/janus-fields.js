@@ -376,6 +376,60 @@ export function cornerOf(C, homes) {
 // a home around the corner cannot be read.
 export const cornerTurns = (wind, id, name = 'projected') => wind.map(w => w[name].degree[id] ?? null);
 
+// ---- what becomes of a turn at the next version, and a control --------------------------------
+
+// wind[r] as for turnRuns. Every corner that turns at version 4 + r, for r from `from` to
+// `to` − 1, is followed to the next version. It stays where the same corner turns the same way.
+// It steps where it does not, and a corner across one of its sides turns that way and did not
+// before. Otherwise it ends. Returns the four counts.
+export function turnFates(wind, C, from = 0, to = wind.length - 1, name = 'projected') {
+  const across = C.rings.map(ring => [...new Set(ring.edges.map(e => C.owner[C.rev[e]]))].filter(c => c >= 0));
+  const out = {turning: 0, stays: 0, steps: 0, ends: 0};
+  for (let r = Math.max(0, from); r < Math.min(to, wind.length - 1); r++) {
+    const a = wind[r][name].degree, b = wind[r + 1][name].degree;
+    for (let id = 0; id < a.length; id++) {
+      const t = a[id];
+      if (!t) continue;
+      const same = x => Boolean(x) && (x > 0) === (t > 0);
+      out.turning++;
+      if (same(b[id])) out.stays++;
+      else if (across[id].some(c => same(b[c]) && !same(a[c]))) out.steps++;
+      else out.ends++;
+    }
+  }
+  return out;
+}
+
+// The same seals on the homes in another order: home h gets the three pages home order[h]
+// wrote. Every page is kept, and so is every disc of the screen. Which pages sit next to which
+// is redrawn. This is a control of a reading, and no run of the law.
+export function reseated(pages, order) {
+  const n = order.length, out = new Uint8Array(pages.length);
+  if (pages.length !== 3 * n) throw Error('One home of the order for every three pages.');
+  const seen = new Uint8Array(n);
+  for (let h = 0; h < n; h++) {
+    const g = order[h];
+    if (!(g >= 0 && g < n) || seen[g]) throw Error('The order is no permutation of the homes.');
+    seen[g] = 1;
+    for (let k = 0; k < 3; k++) out[3 * h + k] = pages[3 * g + k];
+  }
+  return out;
+}
+// A permutation of n homes from a 32-bit seed (mulberry32, Fisher-Yates): the same for the same seed.
+export function orderOf(n, seed) {
+  let s = seed >>> 0;
+  const next = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const order = Int32Array.from({length: n}, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)), x = order[i]; order[i] = order[j]; order[j] = x; }
+  return order;
+}
+// The control as run on 300 spheres of 1,280 homes, each against two random orders of its own
+// seals (node tools/janus-readers.mjs corners --homes 1280 --seeds 1-300 --orders 2). Of the
+// corners that turn at a version: [where the law wrote the seals, in a random order, the
+// difference, its standard error over the spheres].
+export const TURN_CONTROL = {homes: 1280, seeds: [1, 300], spheres: 300, orders: 2, versions: [8, 43],
+  stay: [0.1731, 0.1721, 0.001, 0.001], step: [0.3991, 0.3999, -0.0009, 0.0016], end: [0.4279, 0.428, -0.0001, 0.0015]};
+
 // From the seals alone: the contacts, found by matching each receipt with the replies of
 // its author. A seal is three own pages and three receipts; receipt k is the start of a
 // neighbour's replies, up to the reply it gave to this home. Returns the rows in slot order

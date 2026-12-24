@@ -13,6 +13,13 @@
 //   control    fields/control.py    a prepared failure of closure on four scalar histories
 //   stencil    fields/stencil.py    the six-direction equation as integer equality
 //   hierarchy  hierarchy/causal_reader.py, verify.py, pasts.py   the bit words of causal pasts and their ranks
+//   triple     hierarchy/triple.py  three pages of one author under every setting of its poles: the mark
+//                                   of three different pairs of signs and the exact mass of every outcome
+//   angles     hierarchy/angles.py  the same mark on the questions a, a, b of every home: the cosine
+//                                   between two questions and the table of the cosines of six questions
+//   operators  hierarchy/operators.py   invertible maps over the two-element field with a given fixed
+//                                   space, counted with and without a limit on what the second pair reads
+//   encodings  hierarchy/encodings.py   the recodings of three such maps that leave seven independent maps
 //   modular    modular/ordinary.py  the turns of an author's direction: the table of single services
 //                                   and the turns in the pages every home holds, version by version
 //   entropy    entropy/run_stock.py, views.py, check.py, gravity.py   three pages with fixed questions
@@ -393,6 +400,20 @@ export const law = {
   compare: (x, y) => (x === y ? 1 : -1),
   ports: range(12),
   opp: PORT_OPP,
+
+  // Beyond the law's file: replies(input), the three pages a home writes on its own input
+  // [opening direction, three [request, pole]], by the response above alone. The first reply
+  // starts from the opening direction, each later one from the direction the reply before it
+  // left (network.run). No screen is settled.
+  replies([p0, slots]) {
+    let p = p0;
+    return slots.map(([q, u]) => {
+      const [x, y] = law.reports(p, q, u);
+      const w = law.compare(x, y);
+      p = law.pole(q, w);
+      return [x, q, y, w];
+    });
+  },
 
   // weight(q, u): the weight with which the law draws the pole u for a request q, as the
   // coefficients [a, b] of (a + b·√5)/40. The two poles on the axis of the request weigh
@@ -2010,6 +2031,573 @@ function comparePasts() {
 
 export const hierarchy = { rank: hRank, ones, inside, lift, summary: hSummary, sequence, initial, closure, record_audit, grouped, first_rank, analyze, run: hierarchyRun,
   events: hEvents, histograms, compare: comparePasts };
+
+// --- hierarchy/triple.py ---------------------------------------------------------------------------
+// "Full Janus settlements. Count tapes and exact masses separately."
+//
+// On 20 homes with seed 321 the experimenter gives home 0 the opening direction 0 and three
+// requests: 1, 0, 1 in the arm `oblique`, 0, 0, 0 in the arm `aligned`. Its three private poles
+// are set to each of the 12³ triples. Every other input stays as the seed draws it. Each
+// preparation is settled, and home 19 reads the three pages of home 0 from the seal in its
+// last book, at its version 9. A tape is one pole triple. Its mass is the product of the law's
+// three pole weights, kept as the coefficients [a, b] of (a + b·√5)/40³.
+//
+// A pair of signs (x, y) has the type 2·[x < 0] + [y < 0]. `distinct` is 1 where the three
+// types of a tape are all different, `net` is the XOR of the three types.
+export const triple = (() => {
+  const DEN = 40 ** 3;
+  const REQUESTS = { oblique: [1, 0, 1], aligned: [0, 0, 0] };
+  const ARMS = Object.keys(REQUESTS);
+  const requestsOf = (arm) => {
+    // Python looks the arm up in a table and raises KeyError, which has no text of the law.
+    if (!ARMS.includes(arm)) throw new ValueError('Expected the arm oblique or aligned');
+    return REQUESTS[arm];
+  };
+  const bits = (x) => {
+    let n = 0;
+    for (; x; x &= x - 1) n++;
+    return n;
+  };
+  // The pole triples in the order of itertools.product(range(12), repeat=3): the last varies
+  // fastest. `place` is the position of a triple in that order.
+  const settings = () => range(12 ** 3).map((i) => [Math.floor(i / 144), Math.floor(i / 12) % 12, i % 12]);
+  const place = ([u, v, z]) => 144 * u + 12 * v + z;
+
+  // weight(offers): the product of the law's weights of three [request, pole].
+  function weight(offers) {
+    let a = 1, b = 0;
+    for (const [q, u] of offers) {
+      const [c, d] = law.weight(q, u);
+      [a, b] = [a * c + 5 * b * d, a * d + b * c];
+    }
+    return [a + 0, b + 0];
+  }
+  // The private input of every home in one preparation.
+  function start(arm, poles, seeded = law.opening(20, 321)) {
+    const q = requestsOf(arm);
+    return [[0, q.map((request, k) => [request, poles[k]])], ...seeded.slice(1)];
+  }
+
+  // experiment(arm): the 1,728 settlements of one arm. With `direct`, beyond the law's file,
+  // no screen is settled: the three pages of home 0 follow from its own input (law.replies).
+  // `each(poles, run, opening)` is called with every settled screen and its input.
+  function experiment(arm, { direct = false, each = null } = {}) {
+    const q = requestsOf(arm);
+    const seeded = law.opening(20, 321);
+    const table = new Map(), counts = new Map(), joint = new Map(), totals = new Map();
+    const add = (map, key, v) => map.set(key, (map.get(key) ?? 0) + v);
+    const moments = range(8).map(() => [0, 0]);
+    const all = settings();
+    for (const poles of all) {
+      const opening = start(arm, poles, seeded), offers = opening[0][1];
+      let own;
+      if (direct) own = law.replies(opening[0]);
+      else {
+        const run = law.run(0, opening, 2);
+        assert(at(run.clocks[19], -1) === 9 && at(run.books[19], -1).length === 20, 'home 19 ends at its version 9 with 20 seals');
+        const seal = bookOf(run, 19, -1).get(0);
+        assert(run.books.every((_, h) => same(bookOf(run, h, -1).get(0), seal)), 'every last book holds the same seal of home 0');
+        own = seal[0];
+        if (each) each(poles, run, opening);
+      }
+      assert(same(own.map((r) => r[1]), q) && own.every(([x, , y, w]) => x * y === w), 'the three requests, and the third sign of a page is the product of its two signs');
+      const types = own.map(([x, , y]) => 2 * Number(x < 0) + Number(y < 0));
+      const net = types[0] ^ types[1] ^ types[2];
+      const distinct = Number(new Set(types).size === 3);
+      const w = own.map((row) => (row[3] > 0 ? '+' : '-')).join('');
+      let value = 0, h = 0;
+      for (const t of types) {
+        value ^= sum(range(1, 4).filter((s) => t && (t & s) === t).map((s) => 1 << (s - 1)));
+        if (t) h ^= 1 << (t - 1);
+      }
+      const [a, b] = weight(offers);
+      moments.forEach((coeffs, mask) => {
+        const sign = 1 - 2 * (bits(mask & h) % 2);
+        coeffs[0] += sign * a;
+        coeffs[1] += sign * b;
+      });
+      const key = `${w}/${net}`;
+      add(counts, distinct, 1);
+      if (!joint.has(key)) joint.set(key, new Map());
+      for (const [c, v] of [['a', a], ['b', b]]) {
+        add(joint.get(key), c + distinct, v);
+        add(totals, c + distinct, v);
+      }
+      table.set(place(poles), [types, w, net, distinct, value, a, b]);
+    }
+    let paired = 0, example = null;
+    for (const [index, [types, w, z, d, value, a, b]] of table) {
+      const poles = all[index];
+      if (new Set(w).size === 1) {
+        assert(!d, 'a constant verdict word has no three different pairs');
+        continue;
+      }
+      const majority = [...w].filter((c) => c === '+').length === 2 ? '+' : '-';
+      const pair = [w.indexOf(majority), w.indexOf(majority === '-' ? '+' : '-')];
+      const other = poles.map((u, i) => (pair.includes(i) ? law.opp[u] : u));
+      const [t2, w2, z2, d2, v2, a2, b2] = table.get(place(other));
+      assert(w2 === w && z2 === z && d2 === 1 - d && a2 === a && b2 === b, 'two reversed poles keep the verdicts, the net type and the mass, and turn the mark');
+      assert((v2 ^ value) === 7, 'the two summaries are complements');
+      assert(types.every((t, i) => t2[i] === (t ^ (pair.includes(i) ? 3 : 0))), 'a reversed pole flips both signs of its page');
+      paired++;
+      if (example === null && !d) example = { poles: [poles, other], types: [types, t2], verdicts: w, net: z, summary: [value, v2], exact_mass_each: [a, b, DEN] };
+    }
+    const total = (name) => totals.get(name) ?? 0;
+    assert(total('a0') + total('a1') === DEN && total('b0') + total('b1') === 0, 'the masses add up to one');
+    assert(same([total('a1'), total('b1')], arm === 'oblique' ? [22400, -3200] : [0, 0]), 'the mass of three different pairs');
+    for (const [key, c] of joint) {
+      if (new Set(key.slice(0, 3)).size > 1) assert((c.get('a1') ?? 0) === (c.get('a0') ?? 0) && (c.get('b1') ?? 0) === (c.get('b0') ?? 0), 'at a mixed verdict word the mark is fair');
+    }
+    const relation = new Map([...table.values()].map((r) => [`${r[2]} ${r[3]} ${r[4]}`, [r[2], r[3], r[4]]]));
+    assert(relation.size === new Set([...relation.values()].map((r) => r[2])).size && relation.size === new Set([...relation.values()].map((r) => `${r[0]} ${r[1]}`)).size,
+      'the summary and the pair of net type and mark determine each other');
+    return {
+      seed: 321,
+      screen: 20,
+      author: 0,
+      receiver: 19,
+      version: 9,
+      opening: 0,
+      requests: q.slice(),
+      runs: table.size,
+      tapes_by_distinct: counts,
+      paired_tapes: paired,
+      different_journals: new Set([...table.values()].map((r) => r[0].join(' '))).size,
+      net_distinct_summary: [...relation.values()].sort((x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2]),
+      example,
+      histogram_moments: moments,
+      mass_format: '(a + b sqrt(5))/64000, suffix 1 means three distinct',
+      total: totals,
+      by_verdict_and_net: joint,
+    };
+  }
+
+  // The text of records/hierarchy/oblique.json and aligned.json is text(experiment(arm)).
+  const text = (value) => dumps(sortedKeys(value), { indent: 2 }) + '\n';
+
+  return { DEN, REQUESTS, ARMS, settings, place, weight, start, experiment, text };
+})();
+
+// --- hierarchy/angles.py ---------------------------------------------------------------------------
+// "Can a single relabeling-invariant bit on three delivered reports resolve the port Gram matrix?"
+//
+// On 20 homes with the openings of seed 321 the experimenter gives every home the three
+// requests a, a, b of one ordered pair of questions, and all homes the same pole triple, each
+// of the 12³ in turn. The 36 ordered pairs of the six questions 0, 1, 4, 5, 8, 9 and four
+// pairs of opposite questions make two blocks of 20 homes. Each preparation is settled. The
+// reader takes the two question labels of every author and one mark from the last book of home
+// 19: 1 where the author's three pairs of signs (x, y) are all different. A row of the record
+// is one ordered pair: the tapes with the mark, their mass [u, v] for (u + v·√5)/40³ under the
+// law's pole weights, and the reading 1 − 4·mass with the same denominator.
+export const angles = (() => {
+  const AXES = [0, 1, 4, 5, 8, 9];
+  const EXTRA = [[0, 3], [1, 2], [4, 7], [5, 6]];
+  const { DEN, weight } = triple;
+  const key = (a, b) => 12 * a + b;
+  const pairsOf = (block) => {
+    if (block !== 0 && block !== 1) throw new ValueError('Expected block 0 or 1');
+    return [...AXES.flatMap((a) => AXES.map((b) => [a, b])), ...EXTRA].slice(20 * block, 20 * (block + 1));
+  };
+
+  // read(seals): per seal the two questions of its author and the mark.
+  function read(seals) {
+    // No geometry, pole, verdict or opening here.
+    return seals.map(([own]) => {
+      assert(own.length === 3, 'three pages of an author');
+      const [a, c, b] = own.map((r) => r[1]);
+      assert(a === c, 'the first two questions of an author are the same');
+      return [a, b, Number(new Set(own.map(([x, , y]) => `${x} ${y}`)).size === 3)];
+    });
+  }
+  // The private input of every home in one preparation of a block.
+  function start(block, poles, initial = law.opening(20, 321)) {
+    return pairsOf(block).map(([a, b], i) => [initial[i][0], [[a, poles[0]], [a, poles[1]], [b, poles[2]]]]);
+  }
+
+  // experiment(block): the 1,728 settlements of one block, and the rows the law's file writes
+  // to records/hierarchy/angles<block>.json. With `direct`, beyond the law's file, no screen is
+  // settled: the pages of every home follow from its own input (law.replies).
+  // `each(poles, run, start)` is called with every settled screen and its input.
+  function experiment(block, { direct = false, each = null } = {}) {
+    const pairs = pairsOf(block);
+    const initial = law.opening(20, 321);
+    const hist = new Map();
+    for (const poles of triple.settings()) {
+      const begin = start(block, poles, initial);
+      let seals;
+      if (direct) seals = begin.map((input) => [law.replies(input), null]);
+      else {
+        const run = law.run(0, begin, 2);
+        const book = bookOf(run, 19, -1);
+        assert(at(run.clocks[19], -1) === 9 && run.books.every((_, h) => sameBook(bookOf(run, h, -1), book)), 'home 19 ends at its version 9, and every last book holds the same seals');
+        seals = range(20).map((h) => book.get(h));
+        assert(seals.every((seal) => seal !== undefined), 'the last book of home 19 holds the seal of every home');
+        if (each) each(poles, run, begin);
+      }
+      read(seals).forEach(([a, b, d], i) => {
+        assert(a === pairs[i][0] && b === pairs[i][1], 'the questions of a home are those of its pair');
+        const [u, v] = weight(begin[i][1]);
+        if (!hist.has(key(a, b))) hist.set(key(a, b), [a, b, [0, 0, 0, 0, 0]]);
+        const entry = hist.get(key(a, b))[2];
+        [d, d * u, d * v, u, v].forEach((k, j) => {
+          entry[j] += k;
+        });
+      });
+    }
+    const out = [];
+    for (const [a, b, [count, u, v, total, root]] of hist.values()) {
+      assert(total === DEN && root === 0, 'the masses of a pair add up to one');
+      out.push({ a, b, distinct_tapes: count, mass: [u, v], reading: [DEN - 4 * u, -4 * v + 0] });
+    }
+    return out;
+  }
+
+  const gram = (rows) => new Map(rows.map((r) => [key(r.a, r.b), r.reading]));
+  const unweighted = (rows) => new Map(rows.map((r) => [key(r.a, r.b), [1728 - 4 * r.distinct_tapes, 0]]));
+  // certificate(g, den): the table g over the six questions, with the denominator den, is
+  // symmetric with unit diagonal; the answer is whether its square is twice the table.
+  function certificate(g, den) {
+    for (const a of AXES) {
+      for (const b of AXES) {
+        assert(same(g.get(key(a, b)), g.get(key(b, a))), 'the table is symmetric');
+        if (a === b) assert(same(g.get(key(a, b)), [den, 0]), 'the diagonal of the table is one');
+        const products = AXES.map((i) => times(g.get(key(a, i)), g.get(key(i, b))));
+        if (!same(plusPairs(...products), g.get(key(a, b)).map((x) => 2 * den * x))) return false;
+      }
+    }
+    return true;
+  }
+  // check(rows): the checks of angles.py on the 40 rows of the two blocks, which the law's file
+  // reads from its two records. Returns the two lines the law's command prints.
+  function check(rows) {
+    assert(rows.length === 40, 'forty rows');
+    const g = gram(rows), u = unweighted(rows);
+    assert(certificate(g, DEN) && !certificate(u, 1728), 'the square of the table is twice the table at the exact weights, and not for equal tape counts');
+    // Chart check only after extracting both tables.
+    for (const { a, b } of rows) {
+      const s = law.side(a, b);
+      const parallel = a === b || EXTRA.some(([x, y]) => x === a && y === b);
+      assert(same(g.get(key(a, b)), parallel ? [DEN * s, 0] : [0, (DEN / 5) * s]), 'the reading is the cosine of the chart');
+      assert(same(u.get(key(a, b)), [s * (parallel ? 1728 : 576), 0]), 'the equal tape counts of the chart');
+    }
+    return [
+      '36 ordered pairs and 4 antipodes. G^2=2G at exact weights, fails for equal tape counts.',
+      JSON.stringify(AXES.map((a) => AXES.map((b) => g.get(key(a, b))))).replaceAll(',', ', '),
+    ];
+  }
+
+  // ---- beyond the law's file: what the Collider's view of this study shows
+
+  const R5 = Math.sqrt(5);
+  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+  // (a + b·√5)/d in lowest terms, as [a, b, d].
+  const lowest = ([a, b], d) => {
+    const g = gcd(gcd(a, b), d);
+    return [a / g + 0, b / g + 0, d / g];
+  };
+  // The sign of a + b·√5 for integers a and b.
+  const signOf = ([a, b]) => {
+    if (!a || !b || Math.sign(a) === Math.sign(b)) return Math.sign(a || b);
+    return a * a > 5 * b * b ? Math.sign(a) : Math.sign(b);
+  };
+  // The rank of a table of numbers [a, b] = a + b·√5, by elimination without division.
+  function rank(table) {
+    const rows = table.map((row) => row.map(([a, b]) => [BigInt(a), BigInt(b)]));
+    const mul = ([a, b], [c, d]) => [a * c + 5n * b * d, a * d + b * c];
+    const zero = ([a, b]) => a === 0n && b === 0n;
+    let found = 0;
+    for (let col = 0; col < rows[0].length && found < rows.length; col++) {
+      const pivot = rows.findIndex((row, i) => i >= found && !zero(row[col]));
+      if (pivot < 0) continue;
+      [rows[found], rows[pivot]] = [rows[pivot], rows[found]];
+      const top = rows[found];
+      for (let i = found + 1; i < rows.length; i++) {
+        const factor = rows[i][col];
+        if (zero(factor)) continue;
+        rows[i] = rows[i].map((x, j) => {
+          const p = mul(top[col], x), q = mul(factor, top[j]);
+          return [p[0] - q[0], p[1] - q[1]];
+        });
+      }
+      found++;
+    }
+    return found;
+  }
+
+  // shown(block): the one preparation of a block that the player settles on its screen. Every
+  // home is asked a, a, b of its pair, and all homes get the pole triple (3, 0, 11), the second
+  // triple of the worked example in the law's note. The openings stay as seed 321 draws them.
+  // `setting` is the place of the triple among the 1,728.
+  const SHOWN = [3, 0, 11];
+  function shown(block) {
+    const pairs = pairsOf(block);
+    return { block, poles: SHOWN.slice(), setting: triple.place(SHOWN), pairs,
+      tape: Object.fromEntries(pairs.map(([a, b], h) => [h, { requests: [a, a, b], poles: SHOWN.slice() }])) };
+  }
+  // held(run, h, version): what home h reads at its version from the seals it holds, in the
+  // order of their homes: per seal its author, the version of h at which it came, the two
+  // questions and the mark (`read`), and the three pairs of signs the mark compares.
+  function held(run, h, version) {
+    const out = [];
+    run.arrivals[h].slice(0, Math.max(0, version - 3)).forEach((batch, r) => {
+      read(batch.map((i) => run.seals[i])).forEach(([a, b, mark], k) => {
+        out.push({ author: batch[k], version: 4 + r, a, b, mark, pairs: run.seals[batch[k]][0].map(([x, , y]) => [x, y]) });
+      });
+    });
+    return out.sort((x, y) => x.author - y.author);
+  }
+
+  // study({ rows, arms }): everything in that view that does not depend on the run on the
+  // screen. `rows` are the 40 rows of the two blocks, `arms` the results of triple.experiment
+  // by arm; both default to the direct computation, which settles no screen.
+  //   relations   the ordered pairs by the relation of their two questions in the chart of the
+  //               ports (the same, near, far, opposite): how many pairs, the tapes with the
+  //               mark, and the probability of the mark, the cosine 1 − 4·probability and the
+  //               value with equal weight per tape, each exact and as a number
+  //   gram        the table of the cosines of the six questions, [a, b] for (a + b·√5)/40³;
+  //               `cosines` the same as numbers, `control` the table with equal weight per
+  //               tape over 1,728
+  //   checks      what holds of the two tables: the checks of `check`, the trace, the ranks,
+  //               the first diagonal entry of each square, the signs, and the control as
+  //               I + (√5/3)(G − I)
+  //   prepared    the two arms of triple.py: the different three-page records, the tapes with a
+  //               mixed verdict word, the tapes with the mark and its exact probability
+  function study({ rows = [0, 1].flatMap((block) => experiment(block, { direct: true })), arms = new Map(triple.ARMS.map((arm) => [arm, triple.experiment(arm, { direct: true })])) } = {}) {
+    const lines = check(rows);
+    const g = gram(rows), u = unweighted(rows);
+    const real = ([a, b], d) => (a + R5 * b) / d;
+    const relations = ['same', 'near', 'far', 'opposite'].map((relation) => {
+      const members = rows.filter((r) => requestClass(r.a, r.b) === relation), [first] = members;
+      assert(members.length > 0 && members.every((r) => r.distinct_tapes === first.distinct_tapes && same(r.mass, first.mass) && same(r.reading, first.reading)), 'one reading per relation of the two questions');
+      const equal = 1728 - 4 * first.distinct_tapes, e = gcd(equal, 1728);
+      return { relation, pairs: members.length, tapes: first.distinct_tapes,
+        probability: lowest(first.mass, DEN), cosine: lowest(first.reading, DEN), equal_weight: [equal / e, 1728 / e],
+        probability_value: real(first.mass, DEN), cosine_value: real(first.reading, DEN), equal_weight_value: equal / 1728 };
+    });
+    // The values of the law's note: 0, (1 − 1/√5)/4, (1 + 1/√5)/4, 1/2; 1, 1/√5, −1/√5, −1; 1, 1/3, −1/3, −1.
+    assert(same(relations.map((r) => [r.probability, r.cosine, r.equal_weight]), [
+      [[0, 0, 1], [1, 0, 1], [1, 1]],
+      [[5, -1, 20], [0, 1, 5], [1, 3]],
+      [[5, 1, 20], [0, -1, 5], [-1, 3]],
+      [[1, 0, 2], [-1, 0, 1], [-1, 1]],
+    ]), 'the four readings of the note');
+    const table = (of) => AXES.map((a) => AXES.map((b) => of.get(key(a, b))));
+    const G = table(g), U = table(u);
+    const trace = plusPairs(...AXES.map((a) => g.get(key(a, a))));
+    const corner = (of) => plusPairs(...AXES.map((i) => times(of.get(key(AXES[0], i)), of.get(key(i, AXES[0])))));
+    const checks = {
+      symmetric: AXES.every((a) => AXES.every((b) => same(g.get(key(a, b)), g.get(key(b, a))))),
+      unit_diagonal: AXES.every((a) => same(g.get(key(a, a)), [DEN, 0])),
+      square_is_twice: certificate(g, DEN),
+      trace: lowest(trace, DEN),
+      rank: rank(G),
+      square_corner: lowest(corner(g), DEN * DEN),
+      control_same_signs: AXES.every((a) => AXES.every((b) => signOf(g.get(key(a, b))) === signOf(u.get(key(a, b))))),
+      control_square_is_twice: certificate(u, 1728),
+      control_rank: rank(U),
+      control_square_corner: lowest(corner(u), 1728 * 1728),
+      // I + (√5/3)(G − I), entry by entry: c/1728 = (√5/3)·(y·√5)/40³ off the diagonal.
+      control_is_affine: AXES.every((a) => AXES.every((b) => {
+        const [x, y] = g.get(key(a, b)), [c] = u.get(key(a, b));
+        return a === b ? c === 1728 && x === DEN && y === 0 : x === 0 && 3 * DEN * c === 5 * 1728 * y;
+      })),
+    };
+    assert(checks.symmetric && checks.unit_diagonal && checks.square_is_twice && same(checks.trace, [6, 0, 1]) && checks.rank === 3 && same(checks.square_corner, [2, 0, 1]),
+      'the table of cosines: symmetric, unit diagonal, its square twice itself, trace 6, rank three');
+    assert(checks.control_same_signs && !checks.control_square_is_twice && checks.control_rank === 6 && same(checks.control_square_corner, [14, 0, 9]) && checks.control_is_affine,
+      'the control with equal weights: the same signs, rank six, its square not twice itself');
+    const prepared = triple.ARMS.map((arm) => {
+      const r = arms.get(arm);
+      const mass = [r.total.get('a1') ?? 0, r.total.get('b1') ?? 0];
+      return { arm, requests: r.requests, runs: r.runs, records: r.different_journals, mixed: r.paired_tapes, marked: r.tapes_by_distinct.get(1) ?? 0, probability: lowest(mass, DEN), probability_value: real(mass, DEN) };
+    });
+    assert(same(prepared.map((p) => [p.records, p.mixed, p.marked, p.probability]), [[64, 960, 480, [7, -1, 20]], [8, 0, 0, [0, 0, 1]]]), 'the prepared check of the note');
+    return { runs: 1728 * 2, pairs: rows.length, axes: AXES.slice(), relations, gram: G, cosines: G.map((row) => row.map((x) => real(x, DEN))), control: U.map((row) => row.map((x) => x[0])), checks, prepared, lines };
+  }
+
+  // The text of records/hierarchy/angles<block>.json is text(experiment(block)).
+  const text = (rows) => dumps(rows, { indent: 2 }) + '\n';
+
+  return { AXES, EXTRA, DEN, pairs: pairsOf, read, start, experiment, gram, unweighted, certificate, check, rank, shown, held, study, text };
+})();
+
+// --- hierarchy/operators.py ------------------------------------------------------------------------
+// "Finite GF(2) operator counts. This is algebra, not a Janus run."
+//
+// A vector over the two-element field is an integer, low bit first. A space is the Set of its
+// vectors; `code` names it by the bits of its members, which serves as the key of a table.
+export const operators = (() => {
+  const code = (space) => {
+    let m = 0;
+    for (const x of space) m |= 1 << x;
+    return m;
+  };
+  function span(xs) {
+    const out = new Set([0]);
+    for (const x of xs) for (const a of [...out]) out.add(a ^ x);
+    return out;
+  }
+  function subsets(xs) {
+    return range(1, 1 << xs.length).map((m) => span(xs.filter((_, j) => (m >> j) & 1)));
+  }
+  function outputs(cols) {
+    let out = [0];
+    for (const col of cols) out = out.concat(out.map((a) => a ^ col));
+    return out;
+  }
+  // matrices(n, targets): per target space the invertible n by n matrices whose fixed vectors
+  // are exactly that space, each as [matrix, causal, one_bit, verdict], in the order of
+  // itertools.product over the columns (the last column varies fastest).
+  function matrices(n, targets) {
+    // Low bit first within every vector. Low two bits of a 4-vector are the first row.
+    const found = new Map(targets.map((s) => [code(s), []]));
+    const size = 1 << n, choices = size - 1;
+    const cols = new Array(n).fill(1);
+    for (let index = 0; index < choices ** n; index++) {
+      let rest = index;
+      for (let j = n - 1; j >= 0; j--) {
+        cols[j] = 1 + (rest % choices);
+        rest = Math.floor(rest / choices);
+      }
+      const values = outputs(cols);
+      if (new Set(values).size !== size) continue;
+      const list = found.get(code(values.filter((y, x) => x === y)));
+      if (list === undefined) continue;
+      const rows = range(n).map((i) => sum(cols.map((c, j) => ((c >> i) & 1) << j)));
+      const m = sum(rows.map((r, i) => r << (n * i)));
+      // Classify constrained lifts with two successive paired inputs.
+      const causal = n === 4 && !((cols[2] | cols[3]) & 3);
+      const one_bit = causal && span([cols[0] >> 2, cols[1] >> 2]).size <= 2;
+      const verdict = one_bit && (cols[0] >> 2) === (cols[1] >> 2);
+      list.push([m, causal, one_bit, verdict]);
+    }
+    return targets.map((s) => found.get(code(s)));
+  }
+  function choose(families) {
+    const out = [];
+    const order = range(families.length).sort((i, j) => families[i].length - families[j].length);
+    for (const i of order) {
+      const used = span(out);
+      const pick = families[i].find((m) => !used.has(m));
+      assert(pick !== undefined, 'a matrix outside the span of the earlier choices');
+      out.push(pick);
+    }
+    assert(span(out).size === 1 << out.length, 'the chosen matrices are independent');
+    return range(order.length).map((j) => out[order.indexOf(j)]);
+  }
+  // itertools.permutations(items), in its order.
+  const permutations = (items) => (items.length <= 1 ? [items] : items.flatMap((x, i) => permutations([...items.slice(0, i), ...items.slice(i + 1)]).map((rest) => [x, ...rest])));
+  // The spaces of a list of triples, each once, with the matrices of every space.
+  function catalogue(triples) {
+    const spaces = new Map();
+    for (const t of triples) for (const s of subsets(t)) spaces.set(code(s), s);
+    const list = [...spaces.values()], found = matrices(4, list);
+    return new Map(list.map((s, i) => [code(s), found[i]]));
+  }
+
+  // "Permute the four matrix entries, then test a recoding that mixes entries."
+  function recoding_check(basis) {
+    const recode = (p) => basis.map((x) => sum(p.map((j, i) => ((x >> j) & 1) << i)));
+    const triples = permutations(range(4)).map(recode);
+    const mixed = [1, 3, 4];
+    const catalog = catalogue([...triples, mixed]);
+    const families = (t) => subsets(t).map((space) => catalog.get(code(space)).filter((row) => row[3]).map((row) => row[0]));
+    let impossible = 0, deficient = 0;
+    for (const t of triples) {
+      const choices = families(t);
+      if (!choices.every((c) => c.length)) {
+        impossible++;
+        continue;
+      }
+      const selected = [1, 2, 3, 5, 6, 7].flatMap((j) => choices[j - 1]);
+      assert(span(selected).size === 32, 'six targets span five dimensions');
+      deficient++;
+    }
+    assert(impossible === 20 && deficient === 4, '20 permutations miss a target, 4 leave five dimensions');
+    const witness = [51235, 51218, 19489, 35890, 35875, 36626, 35873];
+    const groups = families(mixed);
+    assert(witness.length === groups.length && witness.every((m, i) => groups[i].includes(m)), 'the witness holds a matrix of every target');
+    assert(span(witness).size === 128, 'the seven witness matrices are independent');
+    return { permutations_missing_target: impossible, permutations_six_targets_rank_five: deficient, mixed_basis: mixed, mixed_verdict_witness: witness };
+  }
+
+  function enumerate_lifts() {
+    const first = matrices(2, subsets([1, 2]));
+    assert(same(first.map((f) => f.length), [1, 1, 1]), 'one matrix per fixed space of the first step');
+    const basis = first.map((f) => f[0][0]);
+    assert(same(basis, [11, 13, 9]) && span(basis).size === 8, 'the three matrices of the first step are independent');
+    const second = matrices(4, subsets(basis));
+    const counts = second.map((f) => f.length);
+    assert(same(counts, [776, 776, 74, 776, 74, 74, 7]), 'the matrices of each of the seven targets');
+    const result = {
+      first_row_major_lsb: basis,
+      unrestricted: counts,
+      independent_family_lower_bound: sorted(counts).reduce((product, m, i) => product * (m - ((1 << i) - i - 1)), 1),
+    };
+    ['unrestricted', 'chronological', 'one_bit', 'verdict'].forEach((label, i) => {
+      const families = second.map((f) => f.filter((row) => i === 0 || row[i]).map((row) => row[0]));
+      result[label] = families.map((f) => f.length);
+      if (Math.min(...families.map((f) => f.length))) result[`${label}_witness`] = choose(families);
+    });
+    assert(result.one_bit[2] === 0 && result.verdict[0] === 0, 'one carried bit leaves a target without a matrix');
+    result.recoding = recoding_check(basis);
+    return result;
+  }
+
+  // The text of records/hierarchy/operators.json is text(enumerate_lifts()).
+  const text = (value) => dumps(value, { indent: 2 }) + '\n';
+
+  return { code, span, subsets, outputs, matrices, choose, permutations, catalogue, recoding_check, enumerate_lifts, text };
+})();
+
+// --- hierarchy/encodings.py ------------------------------------------------------------------------
+// "Count successful recodings of three operators in two successive binary pairs."
+export const encodings = (() => {
+  const { subsets, code, catalogue } = operators;
+
+  function feasible(families) {
+    // Exact backtracking. The occupied space contains at most 128 words.
+    const ordered = [...families].sort((a, b) => a.length - b.length);
+    const extend = (index, used) => {
+      if (index === 7) return true;
+      for (const m of ordered[index]) {
+        if (used.has(m)) continue;
+        const next = new Set(used);
+        for (const u of used) next.add(m ^ u);
+        if (extend(index + 1, next)) return true;
+      }
+      return false;
+    };
+    return extend(0, new Set([0]));
+  }
+
+  function count() {
+    // Reordering the three generators permutes the seven targets.
+    const triples = [];
+    for (let a = 1; a < 16; a++) for (let b = a + 1; b < 16; b++) for (let c = b + 1; c < 16; c++) if ((a ^ b) !== c) triples.push([a, b, c]);
+    assert(triples.length === 420, '420 independent triples');
+    const targets = triples.map(subsets);
+    const options = catalogue(triples);
+    const results = {};
+    ['chronological', 'one_bit', 'verdict'].forEach((kind, i) => {
+      let present = 0, independent = 0;
+      for (const groups of targets) {
+        const families = groups.map((s) => options.get(code(s)).filter((m) => m[i + 1]).map((m) => m[0]));
+        if (families.every((f) => f.length)) {
+          present++;
+          independent += Number(feasible(families));
+        }
+      }
+      results[kind] = { ordered: 6 * triples.length, each_target: 6 * present, jointly_independent: 6 * independent };
+    });
+    return results;
+  }
+
+  // The text of records/hierarchy/encodings.json is text(count()).
+  const text = (value) => dumps(value, { indent: 2 }) + '\n';
+
+  return { feasible, count, text };
+})();
 
 // --- modular/ordinary.py ---------------------------------------------------------------------------
 // "Certify the sector multiplicities from the actual transitions, then read native views."

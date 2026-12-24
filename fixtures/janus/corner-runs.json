@@ -56,7 +56,17 @@
      },
      "undefined": []
     }
-   ]
+   ],
+   "next_version": {
+    "versions": [
+     8,
+     43
+    ],
+    "turning": 963,
+    "stays": 166,
+    "steps": 410,
+    "ends": 387
+   }
   },
   {
    "homes": 1280,
@@ -97,7 +107,17 @@
      "from": 12,
      "to": 16
     }
-   ]
+   ],
+   "next_version": {
+    "versions": [
+     8,
+     43
+    ],
+    "turning": 1021,
+    "stays": 189,
+    "steps": 419,
+    "ends": 413
+   }
   },
   {
    "homes": 1280,
@@ -151,7 +171,18 @@
      "from": 11,
      "to": 15
     }
-   ]
+   ],
+   "next_version": {
+    "versions": [
+     8,
+     43
+    ],
+    "turning": 1108,
+    "stays": 231,
+    "steps": 397,
+    "ends": 480
+   }
   }
- ]
+ ],
+ "next_version": "What becomes of a turning corner at the next version, versions 8 to 42 followed to the next: it stays, a corner across one of its sides takes the turn, or it ends. Counted a second time by a separate script on the pages the kernel writes."
 }

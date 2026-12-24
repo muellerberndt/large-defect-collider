@@ -2,28 +2,33 @@
 // a screen of 20 or 80 homes settled in this page by the kernel, the causal set a named
 // observer reconstructs from its book, the order witness on it, the growth of the region
 // it has surveyed, the bit words of the records before its record, the two loop readings
-// of the law's pair reader, and the entropy and openness of a summary of three pages.
+// of the law's pair reader, the entropy and openness of a summary of three pages, and the
+// angle between two questions as one mark per seal gives it.
 //
 // The kernel makes the law's moves on the seeded input, or on a prepared tape that replaces
 // the private input of named homes and nothing else. Every reading below is taken from the
 // seals the named observer holds; the contacts are found by matching receipts, never read
 // from the screen's table. The drawings add what they say they add: columns, a chart, a height.
-// The entropy experiment also counts over every setting of three private poles, which an
-// experimenter runs through and no home holds: its view says so.
-import {settle, law, causal, readings, pair, hierarchy, entropy} from '../kernel/janus-readers.js?v=11';
+// The entropy and the angle experiment also count over every setting of three private poles,
+// which an experimenter runs through and no home holds: their views say so.
+import {settle, law, causal, readings, pair, hierarchy, entropy, angles, same} from '../kernel/janus-readers.js?v=12';
 
 const fmt=n=>Number(n).toLocaleString('en-US');
 const MONO='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';
 
 // ---- a run settled here
 // The inputs offered for a screen and seed: the seeded one, the prepared control of the law's
-// pair record, and the preparation of the law's entropy records that the player shows.
+// pair record, the preparation of the law's entropy records that the player shows, and one
+// preparation of each block of the law's angle records.
+const BLOCK={angles0:0,angles1:1};
 export const inputs=(level,seed)=>[{name:'seed',text:'As the seed draws it'},
   ...(level===0&&String(seed)==='1044'?[{name:'pole',text:'Opposite pole at home 2, slot 3'}]:[]),
-  ...(level===0&&String(seed)==='321'?[{name:'entropy',text:'Fixed questions at homes 0 and 1'}]:[])];
+  ...(level===0&&String(seed)==='321'?[{name:'entropy',text:'Fixed questions at homes 0 and 1'},
+    {name:'angles0',text:'Two questions per home, block 0'},{name:'angles1',text:'Two questions per home, block 1'}]:[])];
 function prepared(level,seed,input){
   if(level!==0) return null;
   if(input==='entropy') return String(seed)==='321'?entropy.shown().tape:null;
+  if(Object.hasOwn(BLOCK,input)) return String(seed)==='321'?angles.shown(BLOCK[input]).tape:null;
   if(input!=='pole') return null;
   const [,slots]=law.opening(20,seed)[2];
   return {2:{poles:[null,null,law.opp[slots[2][1]]]}};
@@ -202,6 +207,33 @@ export function entropyStudy(){
     checks:m.checks.map(c=>({t:c.parameter.value,dH:c.dH.value,dOmega:c.dOmega.value,KL:c.KL.value}))});
   return STUDY={runs:s.runs,a:entropy.A,b:entropy.B,groups:s.groups,pairs:s.pairs,masks,ceiling:s.ceiling,
     three:{A:{...flat(s.triples.projections.A),...s.three.A},B:{...flat(s.triples.projections.B),...s.three.B}}};
+}
+
+// ---- the angle between two questions, read from one mark (the law's angle records)
+// The record is on 20 homes with seed 321. An experimenter gives every home the three
+// questions a, a and b of one ordered pair, and all homes one setting of the three private
+// poles, each of the 12³ in turn. The 40 ordered pairs make two blocks of 20 homes.
+// anglesRun(run, obs, input): what home obs reads on the run on the screen from the seals it
+// holds at its last version, one row per author: the version of obs at which the seal came,
+// the two question labels, the three pairs of signs of the author's pages and the mark, 1
+// where those pairs are all different (angles.held, which reads as the law's reader does).
+// Fails where the run is not the preparation of that block which the player shows: the pages
+// of every home have to be the pages its own input gives by the law's response.
+export function anglesRun(run,obs,input){
+  const block=BLOCK[input], plan=angles.shown(block);
+  if(run.n!==20||!angles.start(block,plan.poles).every((own,h)=>same(law.replies(own),run.own[h]))) throw Error('The run on the screen is not the preparation of the angle record.');
+  return {block,poles:plan.poles,setting:plan.setting,rows:angles.held(run,obs,run.clocks[obs].at(-1))};
+}
+// anglesStudy(): what does not depend on the run on the screen (angles.study). The pages of
+// all 6,912 preparations of the law's two angle blocks and of its prepared check of one author
+// are worked out from each home's own input with the law's response, and no screen is settled.
+// tapes: the settings of three poles. den: the denominator of the table of cosines, whose
+// entries [a, b] stand for (a + b·√5)/den; the table with equal weight per tape is over `tapes`.
+let ANGLES=null;
+export function anglesStudy(){
+  if(ANGLES) return ANGLES;
+  const s=angles.study();
+  return ANGLES={...s,tapes:12**3,den:angles.DEN,screens:s.runs+s.prepared.reduce((n,p)=>n+p.runs,0)};
 }
 
 // ---- drawings

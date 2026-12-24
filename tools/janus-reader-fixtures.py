@@ -9,7 +9,13 @@ From any other folder, give that root in PYTHONPATH. -B keeps Python from writin
 into the law's folders. Nothing is written there: the fixtures go to fixtures/janus/readers/
 of the Collider (or to --out DIR). Name parts to redo only those, for example
 `... janus-reader-fixtures.py pair control`. The part entropy settles 8,640 screens and takes
-about a minute.
+about a minute; the part angles settles 6,912.
+
+Four files of the law's hierarchy folder write a record when they run: triple.py, operators.py
+and encodings.py as commands, and angles.experiment in its last line. The part angles imports
+them and calls their functions, never the commands. While angles.experiment runs, angles.HERE
+names a folder outside the law's repository (--scratch DIR, or a temporary folder that is
+removed afterwards), and the file written there is compared with the law's record.
 
 The script imports the readers of model/candidate_laws/janus unchanged and calls them as their
 own command lines do. For every record file of the law it compares what the code returns with
@@ -39,7 +45,7 @@ from model.candidate_laws.janus.fields import causal, collect, control, cores, g
 LAW = Path(law.__file__).resolve().parent
 ROOT = LAW.parents[2]  # the repository of the law: the folder that holds model/
 RECORDS = LAW / "records"
-PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy", "modular", "entropy")
+PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy", "modular", "entropy", "angles")
 COMPACT = dict(separators=(",", ":"))
 PRETTY = dict(indent=2)
 SORTED = dict(separators=(",", ":"), sort_keys=True)
@@ -48,6 +54,7 @@ STYLES = ((COMPACT, "compact"), (SORTED, "compact, keys in order"), (PRETTY, "in
 
 used_records = {}
 problems = []
+scratch = None  # --scratch DIR: where angles.experiment writes its two files in the part angles
 
 
 def sha(data):
@@ -104,6 +111,17 @@ def against_record(name, value, style):
                style=next(label for known, label in STYLES if style is known))
     if not equal:
         out["first_difference"] = first_difference(plain(value), json.loads(stored)) or "same values, other text"
+        problems.append(f"records/{name}: {out['first_difference']}")
+    return out
+
+
+def against_text(name, text, label):
+    """The same for a record that the law's own code wrote as a file: its text against the stored one."""
+    stored = record(name)
+    equal = text == stored
+    out = dict(file=f"records/{name}", sha256=sha(stored), code_sha256=sha(text), equal=equal, style=label)
+    if not equal:
+        out["first_difference"] = first_difference(json.loads(text), json.loads(stored)) or "same values, other text"
         problems.append(f"records/{name}: {out['first_difference']}")
     return out
 
@@ -708,11 +726,264 @@ def part_entropy():
     )
 
 
+def part_angles():
+    """One mark on three pages, and the angle between two questions that it gives (hierarchy/).
+
+    triple.experiment, angles.experiment, angles.check, operators.enumerate_lifts and
+    encodings.count are the law's, called unchanged; none of the four files is run as a command.
+    angles.experiment writes its rows itself: the two files it writes outside the law's
+    repository are compared with the law's records, and angles.check is run on them. The four
+    tests of test_hierarchy.py that read these records are run as they stand; they write
+    nothing. Added here: law.run is watched while the two experiments settle their 6,912
+    screens, and on every screen the three pages of every home in the last book of home 19 are
+    compared with the pages worked out from that home's own input by the law's response
+    (law.reports, law.compare, network.pole); the numbers of the Collider's view, in exact
+    arithmetic; and one preparation of each block, which the player shows.
+    """
+    from contextlib import redirect_stdout
+    from fractions import Fraction
+    import io
+    from itertools import product
+    import math
+    import tempfile
+
+    from model.candidate_laws.janus import test_hierarchy
+    from model.candidate_laws.janus.hierarchy import angles, encodings, operators, triple
+
+    def direct(entry):
+        """The three pages of a home from its own input: the opening direction and three (request, pole)."""
+        p, slots = entry
+        rows = []
+        for q, u in slots:
+            x, y = law.reports(p, q, u)
+            rows.append(law.Page(x, q, y, law.compare(x, y)))
+            p = network.pole(q, rows[-1].w)
+        return tuple(rows)
+
+    watch = {}
+    settle = law.run
+
+    def looked(level, start, order=0, half=None):
+        result = settle(level, start, order, half)
+        pages, books, _, _ = result
+        last = books[19][-1]
+        watch["screens"] += 1
+        watch["homes"] += len(start)
+        watch["differ"] += sum(last[h][0] != direct(start[h]) for h in range(len(start)))
+        watch["digests"].update(network.digest(pages, books).encode())
+        return result
+
+    def watched(function, argument):
+        watch.update(screens=0, homes=0, differ=0, digests=hashlib.sha256())
+        law.run = looked
+        try:
+            value = function(argument)
+        finally:
+            law.run = settle
+        return value, dict(settlements=watch["screens"], homes_compared=watch["homes"], direct_differs=watch["differ"],
+                           direct_equal=watch["differ"] == 0, digests_sha256=watch["digests"].hexdigest())
+
+    # triple.py: three pages of home 0
+    arms = {}
+    for arm in ("oblique", "aligned"):
+        t = time.process_time()
+        data, seen = watched(triple.experiment, arm)
+        timed(f"arm {arm}: 1,728 settlements", t)
+        arms[arm] = dict(record=against_record(f"hierarchy/{arm}.json", data, SORTED_PRETTY), **seen, value=plain(data))
+
+    # angles.py: the questions a, a, b of every home. Its two files go to a folder outside the law's repository.
+    blocks, here = {}, angles.HERE
+    holder = None if scratch else tempfile.TemporaryDirectory(prefix="janus-angles-")
+    folder = Path(scratch or holder.name).resolve()
+    if folder == ROOT or ROOT in folder.parents:
+        raise SystemExit("Refusing to let angles.py write into the law's repository")
+    folder.mkdir(parents=True, exist_ok=True)
+    angles.HERE = folder
+    try:
+        for block in (0, 1):
+            t = time.process_time()
+            _, seen = watched(angles.experiment, block)
+            timed(f"block {block}: 1,728 settlements", t)
+            written = (folder / f"angles{block}.json").read_text()
+            blocks[str(block)] = dict(record=against_text(f"hierarchy/angles{block}.json", written, "indent 2, written by angles.experiment"), **seen, rows=json.loads(written))
+        printed = io.StringIO()
+        with redirect_stdout(printed):
+            angles.check()  # on the two files just written
+    finally:
+        angles.HERE = here
+        if holder:
+            holder.cleanup()
+
+    # operators.py and encodings.py: algebra over the two-element field, no screen
+    t = time.process_time()
+    lifts = operators.enumerate_lifts()
+    timed("operators", t)
+    t = time.process_time()
+    recodings = encodings.count()
+    timed("encodings", t)
+
+    # The law's own tests on these records. angles.HERE is the law's folder again: they read and write nothing.
+    tests = ["test_distinct_bit_completes_xor_on_three_pages", "test_two_equal_parities_different_pairs_on_actual_books",
+             "test_measured_angles", "test_verdict_bound_and_mixed_encoding"]
+    t = time.process_time()
+    told = io.StringIO()
+    with redirect_stdout(told):
+        for name in tests:
+            getattr(test_hierarchy, name)()
+    timed("four tests of test_hierarchy.py", t)
+    assert told.getvalue() == printed.getvalue()
+
+    # The numbers of the Collider's view, worked out here with exact fractions.
+    den, root = triple.DEN, math.sqrt(5)
+    rows = blocks["0"]["rows"] + blocks["1"]["rows"]
+
+    class Q5:
+        """a + b sqrt(5) with rational a and b."""
+
+        def __init__(self, a, b=0):
+            self.a, self.b = Fraction(a), Fraction(b)
+
+        def __add__(self, other):
+            return Q5(self.a + other.a, self.b + other.b)
+
+        def __sub__(self, other):
+            return Q5(self.a - other.a, self.b - other.b)
+
+        def __mul__(self, other):
+            return Q5(self.a * other.a + 5 * self.b * other.b, self.a * other.b + self.b * other.a)
+
+        def __truediv__(self, other):
+            norm = other.a * other.a - 5 * other.b * other.b
+            return self * Q5(other.a / norm, -other.b / norm)
+
+        def __eq__(self, other):
+            return (self.a, self.b) == (other.a, other.b)
+
+        def __bool__(self):
+            return bool(self.a or self.b)
+
+        def sign(self):
+            a, b = self.a, self.b
+            if not a or not b or (a > 0) == (b > 0):
+                return (a > 0 or b > 0) - (a < 0 or b < 0)
+            return (1 if a > 0 else -1) if a * a > 5 * b * b else (1 if b > 0 else -1)
+
+        def lowest(self):
+            d = math.lcm(self.a.denominator, self.b.denominator)
+            return [int(self.a * d), int(self.b * d), d]
+
+    def rank(table):
+        table, found = [row[:] for row in table], 0
+        for col in range(len(table[0])):
+            pivot = next((i for i in range(found, len(table)) if table[i][col]), None)
+            if pivot is None:
+                continue
+            table[found], table[pivot] = table[pivot], table[found]
+            for i in range(found + 1, len(table)):
+                factor = table[i][col] / table[found][col]
+                table[i] = [x - factor * y for x, y in zip(table[i], table[found])]
+            found += 1
+        return found
+
+    def times(x, y):
+        return [[sum((x[i][k] * y[k][j] for k in range(len(y))), Q5(0)) for j in range(len(y[0]))] for i in range(len(x))]
+
+    def relation(a, b):
+        return "same" if a == b else "opposite" if b == network.opp[a] else "near" if network.side(a, b) == 1 else "far"
+
+    relations = []
+    for name in ("same", "near", "far", "opposite"):
+        members = [r for r in rows if relation(r["a"], r["b"]) == name]
+        first = members[0]
+        assert all((r["distinct_tapes"], r["mass"], r["reading"]) == (first["distinct_tapes"], first["mass"], first["reading"]) for r in members)
+        equal = Fraction(1728 - 4 * first["distinct_tapes"], 1728)
+        relations.append(dict(
+            relation=name, pairs=len(members), tapes=first["distinct_tapes"],
+            probability=Q5(Fraction(first["mass"][0], den), Fraction(first["mass"][1], den)).lowest(),
+            cosine=Q5(Fraction(first["reading"][0], den), Fraction(first["reading"][1], den)).lowest(),
+            equal_weight=[equal.numerator, equal.denominator],
+            probability_value=(first["mass"][0] + root * first["mass"][1]) / den,
+            cosine_value=(first["reading"][0] + root * first["reading"][1]) / den,
+            equal_weight_value=(1728 - 4 * first["distinct_tapes"]) / 1728,
+        ))
+    by_pair = {(r["a"], r["b"]): r for r in rows}
+    axes = list(angles.AXES)
+    gram = [[by_pair[a, b]["reading"] for b in axes] for a in axes]
+    control = [[1728 - 4 * by_pair[a, b]["distinct_tapes"] for b in axes] for a in axes]
+    g = [[Q5(Fraction(x, den), Fraction(y, den)) for x, y in row] for row in gram]
+    u = [[Q5(Fraction(c, 1728)) for c in row] for row in control]
+    six, one, two = range(6), Q5(1), Q5(2)
+    unit = [[Q5(int(i == j)) for j in six] for i in six]
+    twice = lambda table: [[two * x for x in row] for row in table]
+    checks = dict(
+        symmetric=all(g[i][j] == g[j][i] for i in six for j in six),
+        unit_diagonal=all(g[i][i] == one for i in six),
+        square_is_twice=times(g, g) == twice(g),
+        trace=sum((g[i][i] for i in six), Q5(0)).lowest(),
+        rank=rank(g),
+        square_corner=times(g, g)[0][0].lowest(),
+        control_same_signs=all(g[i][j].sign() == u[i][j].sign() for i in six for j in six),
+        control_square_is_twice=times(u, u) == twice(u),
+        control_rank=rank(u),
+        control_square_corner=times(u, u)[0][0].lowest(),
+        control_is_affine=all(u[i][j] == unit[i][j] + Q5(0, Fraction(1, 3)) * (g[i][j] - unit[i][j]) for i in six for j in six),
+    )
+    prepared = []
+    for arm in ("oblique", "aligned"):
+        value = arms[arm]["value"]
+        mass = [value["total"].get("a1", 0), value["total"].get("b1", 0)]
+        prepared.append(dict(arm=arm, requests=value["requests"], runs=value["runs"], records=value["different_journals"], mixed=value["paired_tapes"],
+                             marked=value["tapes_by_distinct"].get("1", 0), probability=Q5(Fraction(mass[0], den), Fraction(mass[1], den)).lowest(),
+                             probability_value=(mass[0] + root * mass[1]) / den))
+
+    # The preparation of each block that the player shows: every home with the pole triple (3, 0, 11).
+    poles = (3, 0, 11)
+    initial = law.opening(20, 321)
+    every = list(product(angles.AXES, repeat=2)) + angles.EXTRA
+    shown = {}
+    for block in (0, 1):
+        pairs = every[20 * block:20 * (block + 1)]
+        start = tuple((initial[i][0], tuple(zip((a, a, b), poles, strict=True))) for i, (a, b) in enumerate(pairs))
+        pages, books, _, clocks = law.run(0, start, order=2)
+        last = books[19][-1]
+        assert all(log[-1] == last for log in books)
+        marks = [d for _, _, d in angles.read([last[h] for h in range(20)])]
+        held = []
+        for h in range(20):
+            came = {}
+            for r, book in enumerate(books[h]):
+                for origin in book:
+                    came.setdefault(origin, 4 + r)
+            held.append([[[i, came[i], a, b, d] for i, (a, b, d) in zip(sorted(book), angles.read([book[i] for i in sorted(book)]))] for book in books[h]])
+        shown[str(block)] = dict(
+            poles=list(poles), setting=144 * poles[0] + 12 * poles[1] + poles[2], pairs=[list(p) for p in pairs],
+            digest=network.digest(pages, books), last_versions=sorted({c[-1] for c in clocks}),
+            marks="".join(map(str, marks)), marked=sum(marks),
+            pages=canon([[list(p) for p in last[h][0]] for h in range(20)]),
+            direct_equal=all(last[h][0] == direct(start[h]) for h in range(20)),
+            held_sha256=sha(canon(held)), held_by_19=canon(held[19]), held_by_7=canon(held[7]),
+        )
+
+    return dict(
+        note="20 homes, seed 321, schedule 2. arms: home 0 opens on 0 and is asked 1, 0, 1 (oblique) or 0, 0, 0 (aligned), with each of the 1,728 pole triples; value: what triple.experiment returns. blocks: every home is asked a, a, b of one ordered pair of questions and all homes get one pole triple, each of the 1,728; rows: what angles.experiment wrote. settlements: the screens law.run settled; homes_compared and direct_differs: on each of them, the three pages of every home in the last book of home 19 against the pages worked out from that home's own input; digests_sha256: SHA-256 over the digests (network.digest) of those screens, one after another. study: the numbers of the Collider's view, a number a + b sqrt(5) over d as [a, b, d]; gram: the cosines of the six questions over 64000; control: 1728 - 4 tapes with the mark. shown: per block the screen with the pole triple (3, 0, 11) for every home; marks: the mark of homes 0 to 19; pages: the pages of every home as compact JSON; held_sha256: over the compact JSON of [home][version - 4] rows [author, the version at which its seal came, a, b, mark], authors in order; held_by_19 and held_by_7: those rows for two homes.",
+        arms=arms,
+        blocks=blocks,
+        check=dict(lines=printed.getvalue().splitlines(), note="what angles.check prints on the two files angles.experiment wrote; test_measured_angles prints the same on the law's records"),
+        operators=dict(record=against_record("hierarchy/operators.json", lifts, PRETTY), value=plain(lifts)),
+        encodings=dict(record=against_record("hierarchy/encodings.json", recodings, PRETTY), value=plain(recodings)),
+        study=dict(runs=sum(b["settlements"] for b in blocks.values()), pairs=len(rows), axes=axes, relations=relations, gram=gram, control=control, checks=checks, prepared=prepared),
+        tests=dict(file="test_hierarchy.py", passed=tests,
+                   not_run=dict(names=["test_membership_rank_and_inclusive_order", "test_independent_record_reading", "test_rank_on_two_individual_pasts"],
+                                note="they concern causal_reader.py, verify.py and pasts.py, the files of the part hierarchy")),
+        shown=shown,
+    )
+
+
 def sources():
     """Every module of the repository that the readers import, whichever parts ran."""
-    from model.candidate_laws.janus import test_entropy  # noqa: F401
+    from model.candidate_laws.janus import test_entropy, test_hierarchy  # noqa: F401
     from model.candidate_laws.janus.entropy import check, gravity, run_stock, views  # noqa: F401
-    from model.candidate_laws.janus.hierarchy import causal_reader, pasts, verify  # noqa: F401
+    from model.candidate_laws.janus.hierarchy import angles, causal_reader, encodings, operators, pasts, triple, verify  # noqa: F401
     from model.candidate_laws.janus.modular import ordinary  # noqa: F401
 
     folder = str(LAW.relative_to(ROOT)) + "/"
@@ -743,10 +1014,13 @@ def main():
     parser.add_argument("parts", nargs="*", choices=[[], *PARTS], default=[])
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent.parent / "fixtures" / "janus" / "readers")
     parser.add_argument("--sources-only", action="store_true", help="rewrite sources.json from the imports; no part is run")
+    parser.add_argument("--scratch", type=Path, help="part angles: the folder where angles.experiment writes angles0.json and angles1.json (default: a temporary folder, removed afterwards)")
     args = parser.parse_args()
     target = args.out.resolve()
     if target == ROOT or ROOT in target.parents:
         raise SystemExit("Refusing to write into the law's repository")
+    global scratch
+    scratch = args.scratch
     args.out.mkdir(parents=True, exist_ok=True)
     parts = [] if args.sources_only else args.parts or list(PARTS)
     for name in parts:

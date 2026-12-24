@@ -32,6 +32,14 @@
 //       versions at which the projected detector of the player's field reader turns the same way
 //       around one corner, every home read at one version. --corner names a corner by the homes
 //       around it and adds its winding at every version. This reader is the player's, not a port.
+//   node tools/janus-readers.mjs corners   --homes N --seeds A[-B] --orders K [--each]
+//       a control of that reading: what becomes of a turning corner at the next version (it stays,
+//       a corner across one of its sides takes the turn, or it ends), where the law wrote the
+//       seals and with the same seals placed on the homes in K random orders. A seal keeps its
+//       three pages. Read from version 8 to two versions before the first home holds every seal.
+//       Every sphere stands against the mean of its own K orders: the shares, their difference
+//       and, over several spheres, its standard error. The orders are fixed by the seed.
+//       --each adds the counts of every sphere and of every order.
 //   node tools/janus-readers.mjs entropy   [--arm 00|11|12|21|22] [--words] [--gravity] [--direct] [--write FILE]
 //       three pages with fixed questions under every setting of their private poles, on 20 homes
 //       with seed 321 and schedule 2 (entropy/). The kernel settles the screens, then the
@@ -45,14 +53,33 @@
 //       records/entropy/<arm>.json. --direct takes the words from the inputs of the two authors
 //       by the law's own response and settles no screen (with no option, or with --arm and
 //       --words). While the screens settle, one line per pair of openings goes to the error stream.
+//   node tools/janus-readers.mjs triple    --arm oblique|aligned [--direct] [--write FILE]
+//       three pages of one author under every setting of its poles (hierarchy/triple.py): home 0
+//       of the 20 homes of seed 321 opens on 0 and is asked 1, 0, 1 (oblique) or 0, 0, 0 (aligned).
+//       The kernel settles the 1,728 screens; prints the text of records/hierarchy/<arm>.json.
+//   node tools/janus-readers.mjs angles    [--block 0|1] [--direct] [--write FILE]
+//       the angle between two questions, read from one mark (hierarchy/angles.py): every home is
+//       asked a, a, b of one ordered pair of questions, and all homes get one pole triple.
+//         --block 0          the 1,728 screens of one block of 20 pairs, then the text of
+//                            records/hierarchy/angles0.json
+//         no option          the 3,456 screens of both blocks, then the two lines that
+//                            `python -m model.candidate_laws.janus.hierarchy.angles check` prints
+//   node tools/janus-readers.mjs operators [--write FILE]   invertible maps with a given fixed space (hierarchy/operators.py)
+//   node tools/janus-readers.mjs encodings [--write FILE]   the recodings of three such maps (hierarchy/encodings.py)
+//       algebra over the two-element field, no screen: they print the text of
+//       records/hierarchy/operators.json and records/hierarchy/encodings.json.
+//       --direct (triple, angles) takes the pages of every home from its own input by the law's
+//       response and settles no screen. --write FILE writes the text printed (angles: with --block).
 //   node tools/janus-readers.mjs check [--only PART] [--also FILE.json]
 //       runs every reader on fresh runs of the kernel and compares with fixtures/janus/readers/,
 //       which tools/janus-reader-fixtures.py wrote from the law's own Python. One line per
 //       comparison, then `N of N checks passed`. Exit code 1 if anything differs.
 //       --only PART runs one part (law, screen, books, readings, geometry, causal, pair, fields,
-//       control, stencil, hand, hierarchy, modular, entropy, corners, also). The part entropy
+//       control, stencil, hand, hierarchy, modular, entropy, angles, corners, also). The part entropy
 //       settles all 8,640 screens of the law's entropy records and prints how long it took. The
-//       part corners counts the runs on
+//       part angles settles the 6,912 screens of the records of hierarchy/triple.py and angles.py,
+//       holds the pages of every home on each of them against the pages worked out from that
+//       home's own input, and prints how long it took. The part corners counts the runs on
 //       1,280 homes (fixtures/janus/corner-runs.json) and reads every corner at every version a
 //       second time with the pair arithmetic of the law's folder. --also FILE.json adds the
 //       comparisons of a file of further expected values:
@@ -72,8 +99,8 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, modular, entropy, python, dumps, plain, sha256Text, same, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
-import { contactRows, neighbour, corners as cornersOf, reader, windings, entry, edgeTurn, turnRuns, cornerOf, cornerTurns, TICK,
+import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, triple, angles, operators, encodings, modular, entropy, python, dumps, plain, sha256Text, same, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
+import { contactRows, neighbour, corners as cornersOf, reader, windings, entry, edgeTurn, turnRuns, turnFates, reseated, orderOf, TURN_CONTROL, cornerOf, cornerTurns, TICK,
   oddsOfPages, oddsByVersion, oddsCounts, oddsTable, oddsClass, ODDS_COLUMNS, ODDS_CLASSES, ODDS_TURNS, ODDS_WORDS, ODDS_LAW, ODDS_EQUAL } from '../docs/kernel/janus-fields.js';
 import { run as kernelRun, pageOf, wordsOf, journalVersions } from '../docs/kernel/janus.js';
 import { sha256Hex } from '../docs/kernel/sha256.js';
@@ -97,6 +124,11 @@ function emit(value, style) {
   }
   return text;
 }
+// The text of a record: written to --write FILE, which must not exist yet, and printed (or `shown` in its place).
+const put = (text, shown = text) => {
+  if (arg('write')) writeFileSync(arg('write'), text, { flag: 'wx' });
+  process.stdout.write(shown);
+};
 // A Python dict or list as print() shows it.
 const pyRepr = (v) => (v instanceof Map ? `{${[...v].map(([k, x]) => `${k}: ${pyRepr(x)}`).join(', ')}}` : Array.isArray(v) ? `[${v.map(pyRepr).join(', ')}]` : v !== null && typeof v === 'object' ? `{${Object.entries(v).map(([k, x]) => `'${k}': ${pyRepr(x)}`).join(', ')}}` : typeof v === 'string' ? `'${v}'` : String(v?.value ?? v));
 
@@ -124,6 +156,47 @@ function cornerRuns(homes, seed, prepare = null) {
   const rows = contactRows({ across: BASE_ACROSS, back: BASE_BACK }, level, null, homes), C = cornersOf(rows), F = reader(rows, pages);
   const wind = Array.from({ length: F.last + 1 }, (_, r) => windings(F, C, r));
   return { level, homes, seed: text, pages, rows, C, F, wind, runs: turnRuns(wind) };
+}
+// What becomes of a turning corner at the next version, on the versions 8 to two before the first home holds every
+// seal: where the law wrote the seals, and with the same seals on the homes in `orders` random orders.
+const orderSeed = (got, k) => parseInt(sha256Hex(new TextEncoder().encode(`${got.seed}:${got.homes}:${k}`)).slice(0, 8), 16);
+function cornerFates(got, orders) {
+  const from = 8, to = 4 + Math.min(...got.F.reach) - 2;
+  const read = (wind) => {
+    const f = turnFates(wind, got.C, from - 4, to - 4), runs = turnRuns(wind.slice(from - 4, to - 3));
+    return { ...f, runs_of_three_or_more: runs.byLength.slice(3).reduce((a, b) => a + b, 0) };
+  };
+  const random = [];
+  for (let k = 0; k < orders; k++) {
+    const F = reader(got.rows, reseated(got.pages, orderOf(got.homes, orderSeed(got, k))));
+    random.push(read(Array.from({ length: F.last + 1 }, (_, r) => windings(F, got.C, r))));
+  }
+  return { versions: [from, to], law: read(got.wind), random };
+}
+// The control over the spheres of the seeds first to last: every sphere against the mean of its own orders.
+function cornerControl(homes, first, last, orders, each = false, tick = () => {}) {
+  const keys = ['stays', 'steps', 'ends'], rows = [], spheres = [];
+  const share = (f, key) => (f.turning ? f[key] / f.turning : NaN);
+  let versions = null;
+  for (let seed = first; seed <= last; seed++) {
+    const f = cornerFates(cornerRuns(homes, seed), orders), mean = (get) => f.random.reduce((a, x) => a + get(x), 0) / f.random.length;
+    versions = f.versions;
+    rows.push({ law: [...keys.map((k) => share(f.law, k)), f.law.turning, f.law.runs_of_three_or_more], random: [...keys.map((k) => mean((x) => share(x, k))), mean((x) => x.turning), mean((x) => x.runs_of_three_or_more)] });
+    if (each) spheres.push({ seed, law: f.law, random_orders: f.random });
+    tick(seed - first + 1, last - first + 1);
+  }
+  const column = (j, digits) => {
+    const a = rows.map((r) => r.law[j]), b = rows.map((r) => r.random[j]), d = a.map((x, i) => x - b[i]), n = d.length;
+    const mean = (xs) => xs.reduce((x, y) => x + y, 0) / xs.length, m = mean(d);
+    const out = { law: Number(mean(a).toFixed(digits)), random_order: Number(mean(b).toFixed(digits)), difference: Number(m.toFixed(digits)) };
+    if (n > 1) out.standard_error = Number(Math.sqrt(d.reduce((x, y) => x + (y - m) ** 2, 0) / (n - 1) / n).toFixed(digits));
+    return out;
+  };
+  const out = { law: 'Janus v1', homes, seeds: [first, last], spheres: rows.length, orders_per_sphere: orders, detector: 'projected', versions,
+    of_the_turning_corner_readings: { stay: column(0, 4), step_to_a_corner_across_a_side: column(1, 4), end: column(2, 4) },
+    per_sphere: { turning_corner_readings: column(3, 1), runs_of_three_versions_or_more: column(4, 2) } };
+  if (each) out.each = spheres;
+  return out;
 }
 // The versions at which a corner shows each winding, and those at which it is undefined.
 function cornerHistory(wind, id) {
@@ -240,6 +313,13 @@ if (command === 'causal') {
   say(lines({ ...out, seed: typeof seed === 'bigint' ? seed.toString() : seed,
     versions: out.versions.map((v) => ({ version: v.version, seals: v.seals, authors: v.authors, pages: v.pages, complete: v.complete, replies: v.replies, turns: v.turns, returns: v.returns, words: v.words })),
     last: { version, seals, ...oddsTable(counts) } }));
+} else if (command === 'corners' && arg('seeds')) {
+  const [first, last = first] = arg('seeds').split('-').map(Number), orders = Number(arg('orders', 2)), homes = Number(arg('homes', 1280));
+  if (!(Number.isSafeInteger(first) && Number.isSafeInteger(last) && last >= first && Number.isInteger(orders) && orders >= 1)) throw new Error('--seeds A or A-B, --orders K');
+  const tty = process.stderr.isTTY;
+  const out = cornerControl(homes, first, last, orders, rest.includes('--each'), (done, all) => { if (tty) process.stderr.write(`\r${done} of ${all} spheres`); });
+  if (tty) process.stderr.write('\n');
+  say(JSON.stringify(out, null, 1));
 } else if (command === 'corners') {
   const got = cornerRuns(Number(arg('homes', 1280)), seedOf(arg('seed', '321')), arg('prepare') ? JSON.parse(readFileSync(arg('prepare'), 'utf8')) : null);
   const out = { law: 'Janus v1', homes: got.homes, seed: seedOf(got.seed), detector: 'projected', last_version: 4 + got.F.last, corners: got.C.rings.length, runs: got.runs.runs,
@@ -260,10 +340,6 @@ if (command === 'causal') {
     return doc;
   };
   const line = (doc) => `${doc.arm} ${doc.words.length} ${new Set(doc.words).size}`;
-  const put = (text, shown = text) => {
-    if (arg('write')) writeFileSync(arg('write'), text, { flag: 'wx' });
-    process.stdout.write(shown);
-  };
   if (arm !== undefined) {
     if (!entropy.ARMS.includes(arm) || has('gravity') || (has('direct') && !has('words'))) throw new Error('--arm 00, 11, 12, 21 or 22; not with --gravity; --direct only with --words');
     if (has('words')) {
@@ -288,10 +364,27 @@ if (command === 'causal') {
     put(has('gravity') ? entropy.text({ janus: entropy.contrast(receipts, tables), external: entropy.comparison(hierarchy.compare()) })
       : entropy.text(entropy.portable(entropy.analyze(docs, archived()))));
   }
+} else if (command === 'triple') {
+  const arm = arg('arm');
+  if (!triple.ARMS.includes(arm)) throw new Error('--arm oblique or aligned');
+  put(triple.text(triple.experiment(arm, { direct: rest.includes('--direct') })));
+} else if (command === 'angles') {
+  const block = arg('block'), direct = rest.includes('--direct');
+  if (block !== undefined) {
+    if (block !== '0' && block !== '1') throw new Error('--block 0 or 1');
+    put(angles.text(angles.experiment(Number(block), { direct })));
+  } else {
+    if (arg('write')) throw new Error('--write needs --block 0 or 1: the two lines of the check are no record');
+    say(angles.check([0, 1].flatMap((b) => angles.experiment(b, { direct }))).join('\n'));
+  }
+} else if (command === 'operators') {
+  put(operators.text(operators.enumerate_lifts()));
+} else if (command === 'encodings') {
+  put(encodings.text(encodings.count()));
 } else if (command === 'check') {
   check();
 } else {
-  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|turns|odds|corners|entropy|check  (see the head of this file)');
+  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|turns|odds|corners|entropy|triple|angles|operators|encodings|check  (see the head of this file)');
   process.exit(2);
 }
 
@@ -829,8 +922,139 @@ function check() {
     say(`entropy: ${total - before[0] - (failed - before[1])} of ${total - before[0]} comparisons equal · ${count(screens)} screens settled by the kernel · ${((performance.now() - began) / 1000).toFixed(1)} s`);
   });
 
+  // ---- hierarchy/triple.py, angles.py, operators.py, encodings.py: every screen of the two studies, settled again
+  guarded('angles', () => {
+    const fix = fixture('angles'), began = performance.now(), before = [total, failed];
+    const count = (n) => n.toLocaleString('en-US');
+    let screens = 0;
+    // Every settled screen of an experiment: its digest, and the three pages of every home in
+    // the last book of home 19 against the pages worked out from that home's own input.
+    const watch = () => {
+      const seen = { screens: 0, homes: 0, differ: 0, first: '', digests: [] };
+      seen.each = (poles, run, start) => {
+        seen.screens++;
+        seen.digests.push(run.digest);
+        const last = new Set(run.books[19].at(-1));
+        start.forEach((input, h) => {
+          seen.homes++;
+          if (last.has(h) && same(law.replies(input), run.seals[h][0])) return;
+          seen.differ++;
+          seen.first ||= `poles ${poles.join(', ')}, home ${h}`;
+        });
+      };
+      return seen;
+    };
+    const direct = (who, seen, f) => expect(`${who}: the three pages of every home, worked out from its own input by the law's response (law.reports, law.compare, law.pole), are the pages under its seal in the last book of home 19 on all ${count(seen.screens)} screens (${count(seen.homes)} homes compared; the law's Python finds the same)`,
+      seen.differ === 0 && seen.homes === f.homes_compared && f.direct_equal === true, seen.first);
+    const digests = (who, seen, f) => expect(`${who}: each of them is the screen the law's Python settled: SHA-256 over the ${count(seen.screens)} digests of pages, seals and collections, one after another (network.digest)`, sha256Text(seen.digests.join('')) === f.digests_sha256);
+
+    // triple.py: three pages of home 0
+    const arms = new Map();
+    for (const arm of triple.ARMS) {
+      const f = fix.arms[arm], who = `angles, home 0 asked ${triple.REQUESTS[arm].join(', ')}`;
+      const seen = watch(), out = triple.experiment(arm, { each: seen.each });
+      arms.set(arm, out);
+      screens += seen.screens;
+      record(who, triple.text(out), f);
+      expect(`${who}: ${count(f.settlements)} screens settled by the kernel, one per setting of its three poles; on each, home 19 ends at its version 9 with 20 seals and every last book holds the same seal of home 0 (every check of triple.experiment)`, seen.screens === f.settlements && out.runs === f.settlements);
+      digests(who, seen, f);
+      equal(`${who}: ${out.different_journals} different three-page records, ${out.paired_tapes} tapes with a mixed verdict word, ${out.tapes_by_distinct.get(1) ?? 0} tapes with three different pairs, their mass, the eight moments and the example, as triple.experiment returns them`, plain(out), f.value);
+      direct(who, seen, f);
+      expect(`${who}: the same record from those pages alone, with no screen settled`, triple.text(triple.experiment(arm, { direct: true })) === triple.text(out));
+    }
+
+    // angles.py: the questions a, a, b of every home
+    const rows = [];
+    for (const block of [0, 1]) {
+      const f = fix.blocks[block], who = `angles, block ${block}`;
+      const seen = watch(), out = angles.experiment(block, { each: seen.each });
+      rows.push(...out);
+      screens += seen.screens;
+      record(who, angles.text(out), f);
+      expect(`${who}: ${count(f.settlements)} screens settled by the kernel, one per pole triple, every home asked a, a, b of its pair; on each, home 19 ends at its version 9 and every last book holds the same 20 seals (every check of angles.experiment)`, seen.screens === f.settlements);
+      digests(who, seen, f);
+      equal(`${who}: per ordered pair of questions the tapes with the mark, their mass and the reading 1 − 4·mass, as angles.experiment writes them`, out, f.rows);
+      direct(who, seen, f);
+      expect(`${who}: the same rows from those pages alone, with no screen settled`, angles.text(angles.experiment(block, { direct: true })) === angles.text(out));
+    }
+    equal('angles: on the 40 rows the table of the six questions is symmetric with unit diagonal and its square is twice the table; with equal tape counts it is not; only then the chart of the ports gives the same cosines (every check of angles.check, and the two lines it prints)', angles.check(rows), fix.check.lines);
+
+    // operators.py and encodings.py: algebra, no screen
+    const lifts = operators.enumerate_lifts(), recodings = encodings.count();
+    record('angles, the operator counts', operators.text(lifts), fix.operators);
+    equal(`angles: the invertible maps of each of the seven fixed spaces, ${lifts.unrestricted.join(', ')}; those that read the first pair before the second, one bit of it, or its verdict alone; the witnesses; the 24 permutations of the entries (operators.enumerate_lifts)`, lifts, fix.operators.value);
+    record('angles, the recodings', encodings.text(recodings), fix.encodings);
+    equal(`angles: of 2,520 ordered triples, ${recodings.verdict.each_target} leave every target a map that reads the verdict alone and ${recodings.verdict.jointly_independent} leave seven independent ones (encodings.count)`, recodings, fix.encodings.value);
+
+    // the law's own tests of these records, made again on the settled screens
+    const oblique = arms.get('oblique'), aligned = arms.get('aligned');
+    const bySummary = new Map();
+    let agree = true;
+    for (const a of [0, 1, 2, 3]) for (const b of [0, 1, 2, 3]) for (const c of [0, 1, 2, 3]) {
+      const summary = Number(hierarchy.inside(a, 2) ^ hierarchy.inside(b, 2) ^ hierarchy.inside(c, 2)), reading = [a ^ b ^ c, Number(new Set([a, b, c]).size === 3)];
+      if (!bySummary.has(summary)) bySummary.set(summary, reading);
+      agree &&= same(bySummary.get(summary), reading);
+    }
+    expect('angles: over all 64 triples of pair types, the XOR of the three membership words fixes the net type and the mark and takes 8 values; these are the record\'s; the mass is (41600 + 3200√5)/64000 without the mark and (22400 − 3200√5)/64000 with it; at every mixed verdict word the mark is fair; with the requests 0, 0, 0 no tape has it (test_hierarchy.py)',
+      agree && bySummary.size === 8 && new Set([...bySummary.values()].map(String)).size === 8
+      && same([...bySummary].map(([s, [z, d]]) => [z, d, s]).sort((x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2]), oblique.net_distinct_summary)
+      && same(['a0', 'b0', 'a1', 'b1'].map((key) => oblique.total.get(key)), [41600, 3200, 22400, -3200]) && oblique.total.size === 4 && same(oblique.histogram_moments[3], [12800, 0])
+      && [...oblique.by_verdict_and_net].every(([key, mass]) => new Set(key.slice(0, 3)).size === 1 || (mass.get('a0') === mass.get('a1') && mass.get('b0') === mass.get('b1')))
+      && same([...aligned.total], [['a0', 64000], ['b0', 0]]));
+    const example = oblique.example;
+    let twice = example !== null && same(example.types.map((row) => new Set(row).size), [2, 3]);
+    for (const [k, poles] of (example?.poles ?? []).entries()) {
+      const run = law.run(0, triple.start('oblique', poles), 2), reports = run.seals[0][0];
+      screens++;
+      twice &&= run.clocks[19].at(-1) === 9 && run.books[19].at(-1).includes(0) && same(reports.map(([x, , y]) => 2 * (x < 0) + (y < 0)), example.types[k])
+        && reports.map((r) => (r[3] === 1 ? '+' : '-')).join('') === example.verdicts && example.types[k].reduce((a, b) => a ^ b) === example.net;
+    }
+    expect(`angles: the two pole triples of the record's example, (${(example?.poles ?? []).map((p) => p.join(', ')).join(') and (')}), settled once more: the same verdicts ${example?.verdicts} and the same net type, two different pairs in one and three in the other (test_hierarchy.py)`,
+      twice && fix.tests.passed.length === 4);
+
+    // the one preparation of each block that the player settles on its screen
+    for (const block of [0, 1]) {
+      const s = fix.shown[block], plan = angles.shown(block), who = `angles, block ${block}`;
+      const run = law.replay(settle(0, 321, { prepare: plan.tape }), 2), again = law.run(0, angles.start(block, plan.poles), 2);
+      screens += 2;
+      expect(`${who}: the preparation the player shows, seed 321 with every home asked a, a, b of its pair and the pole triple (${plan.poles.join(', ')}) for all, is the law's run of the block at setting ${plan.setting + 1} of 1,728 (digest ${s.digest.slice(0, 16)}…), as a prepared tape of the kernel and as an opening of law.run`,
+        same(plan.poles, s.poles) && plan.setting === s.setting && same(plan.pairs, s.pairs) && run.digest === s.digest && again.digest === s.digest && same((run.prepared ?? []).map((p) => p.home), run.seals.map((_, h) => h)), run.digest);
+      equal(`${who}: on it the pages of every home, version 9 as the last of every home, and those pages worked out from each home's own input`,
+        [run.seals.map((seal) => seal[0]), [...new Set(run.clocks.map((c) => c.at(-1)))], angles.start(block, plan.poles).map((input) => law.replies(input))], [JSON.parse(s.pages), s.last_versions, JSON.parse(s.pages)]);
+      const held = (h) => run.clocks[h].filter((v) => v >= 4).map((v) => angles.held(run, h, v).map((r) => [r.author, r.version, r.a, r.b, r.mark]));
+      expect(`${who}: what each of the 20 homes reads at each of its versions 4 to 9: per seal it holds the author, the version at which the seal came, the two questions and the mark (angles.read)`, sha(run.seals.map((_, h) => held(h))) === s.held_sha256);
+      equal(`${who}: those rows for home 19, which holds ${held(19).map((r) => r.length).join(', ')} seals at its versions 4 to 9, and for home 7`, [held(19), held(7)], [JSON.parse(s.held_by_19), JSON.parse(s.held_by_7)]);
+      const last = angles.held(run, 19, 9);
+      expect(`${who}: at its version 9 home 19 reads the mark of homes 0 to 19 as ${s.marks}: ${s.marked} of 20 authors have three different pairs, and the three pairs shown are those of the pages`,
+        last.map((r) => r.mark).join('') === s.marks && last.filter((r) => r.mark).length === s.marked && s.direct_equal === true
+        && last.every((r) => same(r.pairs, run.seals[r.author][0].map(([x, , y]) => [x, y])) && r.mark === Number(new Set(r.pairs.map(String)).size === 3)));
+    }
+
+    // what the player's view shows, worked out without a screen
+    const view = angles.study(), settled = angles.study({ rows, arms });
+    const shownOf = (x) => JSON.stringify([x.runs, x.pairs, x.axes, x.relations, x.gram, x.cosines, x.control, x.checks, x.prepared, x.lines]);
+    expect('angles: the numbers of the player\'s view are the same from the pages worked out without a screen and from the settled screens', shownOf(view) === shownOf(settled));
+    equal(`angles: the view's table by the relation of the two questions: ${view.relations.map((r) => `${r.pairs} pairs ${r.relation}`).join(', ')}; the probability of the mark 0, (5 − √5)/20, (5 + √5)/20, 1/2; the cosine 1, √5/5, −√5/5, −1; with equal weight per tape 1, 1/3, −1/3, −1`,
+      [view.runs, view.pairs, view.axes, view.relations], [fix.study.runs, fix.study.pairs, fix.study.axes, fix.study.relations]);
+    equal('angles: the view\'s table of the cosines of the six questions over 64000, and the table with equal weight per tape over 1728', [view.gram, view.control], [fix.study.gram, fix.study.control]);
+    equal(`angles: what the view says of the two tables, in exact arithmetic here and with fractions in the fixture: the cosines symmetric with unit diagonal, their square twice the table, trace ${view.checks.trace[0]}, rank ${view.checks.rank}; the control with the same signs, its square not twice the table (first entry ${view.checks.control_square_corner[0]}/${view.checks.control_square_corner[2]} against 2), rank ${view.checks.control_rank}, equal to I + (√5/3)(G − I)`,
+      view.checks, fix.study.checks);
+    expect('angles: the cosines the view writes as numbers are those values, and 1 − 4·probability in each row', view.cosines.every((row, i) => row.every((x, j) => x === (view.gram[i][j][0] + Math.sqrt(5) * view.gram[i][j][1]) / 64000))
+      && view.relations.every((r) => Math.abs(1 - 4 * r.probability_value - r.cosine_value) < 1e-15));
+    equal(`angles: the view's prepared check of three pages of home 0: ${view.prepared.map((p) => `requests ${p.requests.join(', ')}: ${p.records} records, ${p.mixed} mixed tapes, ${p.marked} with the mark`).join('; ')}; probability (7 − √5)/20 and 0`, view.prepared, fix.study.prepared);
+    say(`angles: ${total - before[0] - (failed - before[1])} of ${total - before[0]} comparisons equal · ${count(screens)} screens settled by the kernel · ${((performance.now() - began) / 1000).toFixed(1)} s`);
+  });
+
   // ---- how long a corner keeps its turn (the player's field reader on larger spheres)
   guarded('corners', () => {
+    {
+      const record = JSON.parse(readFileSync(join(root, 'fixtures/janus/corner-control.json'), 'utf8')), run = record.run, again = record.first_spheres;
+      const shown = { homes: run.homes, seeds: run.seeds, spheres: run.spheres, orders: run.orders_per_sphere, versions: run.versions,
+        ...Object.fromEntries([['stay', 'stay'], ['step', 'step_to_a_corner_across_a_side'], ['end', 'end']].map(([k, name]) => { const x = run.of_the_turning_corner_readings[name]; return [k, [x.law, x.random_order, x.difference, x.standard_error]]; })) };
+      equal(`corners: the control the player shows is the record of \`${record.command}\` (stay ${shown.stay[0]} and ${shown.stay[1]}, step ${shown.step[0]} and ${shown.step[1]}, end ${shown.end[0]} and ${shown.end[1]})`, TURN_CONTROL, shown);
+      const got = cornerControl(again.homes, again.seeds[0], again.seeds[1], again.orders_per_sphere, true);
+      equal(`corners: the first ${again.spheres} spheres of that control come out again, sphere by sphere and order by order`, got, again);
+    }
     const fix = JSON.parse(readFileSync(join(root, 'fixtures/janus/corner-runs.json'), 'utf8'));
     for (const c of fix.cases) {
       const who = `corners: ${c.homes} homes, seed ${c.seed}`;
@@ -842,6 +1066,16 @@ function check() {
       equal(`${who}: ${got.runs.runs} runs of one corner turning the same way, by their length in versions ${JSON.stringify(c.by_length)}`, got.runs.byLength.slice(1), c.by_length);
       equal(`${who}: the longest, ${c.longest.map((x) => `homes ${x.homes.join(', ')} ${x.sign > 0 ? '+' : '−'} at versions ${x.from} to ${x.to}`).join('; ')}`,
         got.runs.longest.map((x) => ({ homes: got.C.rings[x.corner].homes, sign: x.sign, from: x.from, to: x.to })), c.longest);
+      if (c.next_version) {
+        const f = cornerFates(got, 0);
+        equal(`${who}: of ${c.next_version.turning} turning corner readings at the versions ${f.versions.join(' to ')}, ${c.next_version.stays} stay, ${c.next_version.steps} step to a corner across a side and ${c.next_version.ends} end`,
+          { versions: f.versions, turning: f.law.turning, stays: f.law.stays, steps: f.law.steps, ends: f.law.ends }, c.next_version);
+        const moved = reseated(got.pages, orderOf(got.homes, orderSeed(got, 0)));
+        const seals = (pg) => Array.from({ length: got.homes }, (_, h) => (pg[3 * h] << 16) | (pg[3 * h + 1] << 8) | pg[3 * h + 2]).sort((x, y) => x - y).join(',');
+        let stayed = 0;
+        for (let h = 0; h < got.homes; h++) stayed += moved[3 * h] === got.pages[3 * h] && moved[3 * h + 1] === got.pages[3 * h + 1] && moved[3 * h + 2] === got.pages[3 * h + 2];
+        expect(`${who}: a random order holds the same ${got.homes} seals, each with its three pages, and moves them (pages equal to their own at ${stayed} of ${got.homes} homes)`, seals(moved) === seals(got.pages) && stayed < got.homes / 4);
+      }
       const end = got.wind.at(-1).projected;
       expect(`${who}: at version ${4 + got.F.last}, when every home holds every seal, no corner turns`, 4 + got.F.last === c.last_version && end.positive.length + end.negative.length + end.open.length === 0);
       for (const k of c.corners ?? []) {

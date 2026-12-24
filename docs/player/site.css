@@ -265,3 +265,19 @@ table.mini.reference td:first-child,table.mini.reference th:first-child{padding-
 table.mini.reference tr.now td{background:#0e2926}
 table.mini.reference tr.now td:first-child{box-shadow:inset 2px 0 #4af1f2}
 @media(max-width:480px){table.mini.versions th,table.mini.versions td{padding:.3rem .22rem}}
+/* The angle between two questions. One row per author: quiet until the observer holds its seal, a bar
+   at the seals that arrive at the version shown, the mark 1 in the brand colour. */
+table.mini.marks td:first-child,table.mini.marks th:first-child{padding-left:.5rem}
+table.mini.marks td:first-child,table.mini.marks td:nth-child(5){white-space:nowrap}
+table.mini.marks tr.off td{color:#5f7f81}
+table.mini.marks tr.new td:first-child{box-shadow:inset 2px 0 #4af1f2}
+table.mini.marks td.one{color:#4af1f2;font-weight:600}
+/* A number with its exact value under it. */
+table.mini.exact small{display:block;color:var(--sub);font-size:.92em}
+table.mini.exact td:last-child,table.mini.exact th:last-child{padding-right:0}
+/* Two small tables of cosines, each cell coloured by its value. */
+.heat-title{margin:.55rem 0 0}
+table.mini.heat{border-collapse:separate;border-spacing:2px;margin-top:.25rem}
+table.mini.heat th,table.mini.heat td{padding:.36rem .28rem;border:0;font-size:.7rem;text-align:center;white-space:nowrap}
+table.mini.heat tbody tr:hover{background:none}
+@media(max-width:360px){table.mini.exact td,table.mini.exact th{padding-right:.3rem}table.mini.exact small{font-size:.86em}table.mini.heat th,table.mini.heat td{padding:.36rem .16rem;font-size:.66rem}}

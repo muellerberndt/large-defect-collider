@@ -1,0 +1,157 @@
+{
+ "what": "A control of the reading \"how long a corner keeps its turn\": what becomes of a turning corner at the next version, where the law wrote the seals and with the same seals placed on the homes in random orders. A seal keeps its three pages. Every sphere stands against the mean of its own orders.",
+ "command": "node tools/janus-readers.mjs corners --homes 1280 --seeds 1-300 --orders 2",
+ "run": {
+  "law": "Janus v1",
+  "homes": 1280,
+  "seeds": [
+   1,
+   300
+  ],
+  "spheres": 300,
+  "orders_per_sphere": 2,
+  "detector": "projected",
+  "versions": [
+   8,
+   43
+  ],
+  "of_the_turning_corner_readings": {
+   "stay": {
+    "law": 0.1731,
+    "random_order": 0.1721,
+    "difference": 0.001,
+    "standard_error": 0.001
+   },
+   "step_to_a_corner_across_a_side": {
+    "law": 0.3991,
+    "random_order": 0.3999,
+    "difference": -0.0009,
+    "standard_error": 0.0016
+   },
+   "end": {
+    "law": 0.4279,
+    "random_order": 0.428,
+    "difference": -0.0001,
+    "standard_error": 0.0015
+   }
+  },
+  "per_sphere": {
+   "turning_corner_readings": {
+    "law": 911.8,
+    "random_order": 906.2,
+    "difference": 5.6,
+    "standard_error": 9.6
+   },
+   "runs_of_three_versions_or_more": {
+    "law": 21.45,
+    "random_order": 21.38,
+    "difference": 0.07,
+    "standard_error": 0.38
+   }
+  }
+ },
+ "first_spheres_command": "node tools/janus-readers.mjs corners --homes 1280 --seeds 1-2 --orders 2 --each",
+ "first_spheres": {
+  "law": "Janus v1",
+  "homes": 1280,
+  "seeds": [
+   1,
+   2
+  ],
+  "spheres": 2,
+  "orders_per_sphere": 2,
+  "detector": "projected",
+  "versions": [
+   8,
+   43
+  ],
+  "of_the_turning_corner_readings": {
+   "stay": {
+    "law": 0.1849,
+    "random_order": 0.1674,
+    "difference": 0.0175,
+    "standard_error": 0.003
+   },
+   "step_to_a_corner_across_a_side": {
+    "law": 0.4005,
+    "random_order": 0.391,
+    "difference": 0.0095,
+    "standard_error": 0.0034
+   },
+   "end": {
+    "law": 0.4147,
+    "random_order": 0.4416,
+    "difference": -0.027,
+    "standard_error": 0.0065
+   }
+  },
+  "per_sphere": {
+   "turning_corner_readings": {
+    "law": 784,
+    "random_order": 816.8,
+    "difference": -32.8,
+    "standard_error": 34.8
+   },
+   "runs_of_three_versions_or_more": {
+    "law": 16.5,
+    "random_order": 20.25,
+    "difference": -3.75,
+    "standard_error": 0.25
+   }
+  },
+  "each": [
+   {
+    "seed": 1,
+    "law": {
+     "turning": 772,
+     "stays": 138,
+     "steps": 308,
+     "ends": 326,
+     "runs_of_three_or_more": 13
+    },
+    "random_orders": [
+     {
+      "turning": 698,
+      "stays": 109,
+      "steps": 267,
+      "ends": 322,
+      "runs_of_three_or_more": 16
+     },
+     {
+      "turning": 842,
+      "stays": 135,
+      "steps": 328,
+      "ends": 379,
+      "runs_of_three_or_more": 18
+     }
+    ]
+   },
+   {
+    "seed": 2,
+    "law": {
+     "turning": 796,
+     "stays": 152,
+     "steps": 320,
+     "ends": 324,
+     "runs_of_three_or_more": 20
+    },
+    "random_orders": [
+     {
+      "turning": 803,
+      "stays": 134,
+      "steps": 323,
+      "ends": 346,
+      "runs_of_three_or_more": 23
+     },
+     {
+      "turning": 924,
+      "stays": 172,
+      "steps": 360,
+      "ends": 392,
+      "runs_of_three_or_more": 24
+     }
+    ]
+   }
+  ]
+ }
+}
