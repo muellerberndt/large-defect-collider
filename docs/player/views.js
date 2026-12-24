@@ -1,0 +1,240 @@
+// The experiments of the player that need the law's own readers (kernel/janus-readers.js):
+// a screen of 20 or 80 homes settled in this page by the kernel, the causal set a named
+// observer reconstructs from its book, the order witness on it, the growth of the region
+// it has surveyed, and the two loop readings of the law's pair reader.
+//
+// The kernel makes the law's moves on the seeded input, or on a prepared tape that replaces
+// the private input of named homes and nothing else. Every reading below is taken from the
+// seals the named observer holds; the contacts are found by matching receipts, never read
+// from the screen's table. The drawings add what they say they add: columns, a chart, a height.
+import {settle, law, causal, readings, pair} from '../kernel/janus-readers.js?v=7';
+
+const fmt=n=>Number(n).toLocaleString('en-US');
+const MONO='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';
+
+// ---- a run settled here
+// The inputs offered for a screen and seed: the seeded one, and the prepared control of the law's pair record.
+export const inputs=(level,seed)=>[{name:'seed',text:'As the seed draws it'},
+  ...(level===0&&String(seed)==='1044'?[{name:'pole',text:'Opposite pole at home 2, slot 3'}]:[])];
+function prepared(level,seed,input){
+  if(input!=='pole'||level!==0) return null;
+  const [,slots]=law.opening(20,seed)[2];
+  return {2:{poles:[null,null,law.opp[slots[2][1]]]}};
+}
+// live({level, seed, observer, input}): the kernel settles the sphere; the journal of the
+// observer becomes a replay like the stored ones (the version at which each seal arrived,
+// the pages of every home, the observer's own sums).
+export function live({level,seed,observer,input='seed'}){
+  const safe=Number.isSafeInteger(Number(seed));
+  const prepare=prepared(level,seed,input), run=settle(level,safe?Number(seed):BigInt(seed),{prepare}), n=run.n, obs=observer;
+  if(!(Number.isInteger(obs)&&obs>=0&&obs<n)) throw Error(`This screen has homes 0 to ${n-1}.`);
+  const version=new Uint16Array(n), pages=new Uint8Array(3*n);
+  run.arrivals[obs].forEach((batch,r)=>{for(const i of batch) version[i]=4+r;});
+  run.own.forEach((own,h)=>own.forEach(([x,q,y,w],k)=>{pages[3*h+k]=(x>0?1:0)|(y>0?2:0)|(w>0?4:0)|(q<<3);}));
+  // requests one after another: 0 the same port, 1 a neighbouring one, 2 a far one, 3 the opposite
+  const cls=(p,q)=>p===q?0:q===law.opp[p]?3:law.side(p,q)===1?1:2;
+  const seals=[], sum=[], dis=[], comparison=[], cum=[0,0,0,0];
+  for(const batch of run.arrivals[obs]){
+    let s=0,d=0;
+    for(const i of batch){
+      const own=run.own[i];
+      for(const page of own){s+=page[3];d+=page[3]<0?1:0;}
+      for(const k of [1,2]){
+        const c=cls(own[k-1][1],own[k][1]), changed=own[k-1][3]!==own[k][3];
+        if(c===1||c===2){cum[0]++;if((c===1&&!changed)||(c===2&&changed)) cum[1]++;}
+        else{cum[2]++;if((c===0&&!changed)||(c===3&&changed)) cum[3]++;}
+      }
+    }
+    seals.push(batch.length);sum.push(s);dis.push(d);comparison.push(cum.slice());
+  }
+  const last=run.clocks[obs].at(-1);
+  const meta={id:`live-L${level}-${seed}-${obs}-${input}`,live:true,input,law:'janus',kind:'sphere',level,depth:null,seed:safe?Number(seed):String(seed),homes:String(n),screen_homes:n,
+    observer:{name:String(obs),label:`home ${obs}`,home:String(obs),local:obs},delivery:'complete',radius:null,settled:true,last_version:last,seals_held:n,
+    own:run.own[obs],series:{first_version:4,seals,sum,disagreements:dis,comparison},predicted:{more_likely:(1+1/Math.sqrt(5))/2},
+    prepared:run.prepared,digest:run.digest,source:null,mesh:{level,shift:0,flat:false,cells:n,complete:true},view:'every home'};
+  return {meta,arrays:{version:{data:version},pages:{data:pages}},run};
+}
+
+// ---- the causal set of one observer
+// The law's reader gets the observer's final seals and its last version, nothing else. It
+// returns the arrows, their closure, the three scopes the law's command prints and the order
+// witness. Added here: at which of its versions each event enters the past of the observer's
+// record, the counts of that past version by version, and how the witness decided each pair.
+const SPANS=64;
+export function reconstruct(run,obs){
+  const T=run.clocks[obs].at(-1), n=run.n, size=n*T, code=new Uint8Array(size*size);
+  const data=causal.replayRun(law.replay(run,0),obs,{each(a,b,delta,span,ordered){
+    if(span>=SPANS) throw Error('A path is longer than this drawing holds.');
+    code[a*size+b]=1+2*span+(ordered?1:0);
+  }});
+  const past=data.past, e=(h,v)=>h*T+v-1, seen=new Uint8Array(size).fill(255), at=[{events:0,ordered:0,incomparable:0}];
+  for(let v=1;v<=T;v++){
+    const mask=past[e(obs,v)]|(1n<<BigInt(e(obs,v)));
+    at.push(causal.counts(past,mask));
+    let a=0;
+    for(let x=mask;x>0n;x>>=32n,a+=32){let w=Number(x&0xffffffffn);for(let b=0;w;b++,w>>>=1) if((w&1)&&seen[a+b]===255) seen[a+b]=v;}
+  }
+  const d=readings.distance(data.contacts)[obs], col=Array.from({length:n},(_,h)=>h).sort((a,b)=>d.get(a)-d.get(b)||a-b), colOf=new Int32Array(n);
+  col.forEach((h,j)=>{colOf[h]=j;});
+  return {data,T,n,size,obs,seen,at,code,dist:d,colOf,rings:Math.max(...d.values()),arcs:data.dependencies,scopes:data.scopes,witness:data.witness,
+    digest:data.digest,order:data.order_sha256,fit:null};
+}
+
+// The order witness on every pair, tallied by the gap of versions and the length of the
+// shortest path, and by the version of the observer at which both events lie in its past.
+// cells[t] counts the pairs inside the past of its record at version t; cells[T + 1] all pairs.
+export function fit(L){
+  if(L.fit) return L.fit;
+  const {T,size,seen,code}=L, per=T*SPANS*2, grid=new Int32Array((T+2)*per);
+  let widest=0;
+  for(let a=0;a<size;a++){
+    const u=a%T, first=seen[a];
+    for(let b=0;b<size;b++){
+      const c=code[a*size+b];
+      if(!c) continue;
+      const span=(c-1)>>1, enter=Math.min(T+1,Math.max(first,seen[b]));
+      grid[enter*per+((b%T-u)*SPANS+span)*2+((c-1)&1)]++;
+      if(span>widest) widest=span;
+    }
+  }
+  const cells=[];
+  let run=new Int32Array(per);
+  for(let v=0;v<=T+1;v++){
+    const next=run.slice();
+    for(let k=0;k<per;k++) next[k]+=grid[v*per+k];
+    cells.push(run=next);
+  }
+  const totals=cells.map(c=>{let o=0,u=0,low=Infinity;for(let d=0;d<T;d++) for(let s=0;s<SPANS;s++){const a=c[(d*SPANS+s)*2+1], b=c[(d*SPANS+s)*2];o+=a;u+=b;
+    if(a) low=Math.min(low,d*(T+2)-s*(T+1));if(b) low=Math.min(low,s*(T+1)-d*(T+2));}return {ordered:o,unrelated:u,gap:low};});
+  return L.fit={cells,totals,widest};
+}
+
+// ---- the law's pair reader on 20 homes
+// The net index of each of its two loops, read by the eight homes around them from the seals
+// each holds at its own version v, and their forecast for version 7 from the 59 pages they
+// hold at version 6. null where the reader stops, with its reason in stops.
+export function loopReadings(run){
+  if(run.n!==20) return null;
+  const T=run.clocks[0].at(-1), index=[], stops={};
+  for(let v=4;v<=T;v++){
+    try{index[v]=pair.indices(new Map(pair.PATCH.map(h=>[h,pair.held(run,h,v)])));}catch(e){index[v]=null;stops[v]=e.message;}
+  }
+  let forecast;
+  try{
+    const f=pair.forecast(new Map(pair.PATCH.map(h=>[h,new Map(run.books[h][2].map(i=>[i,run.seals[i]]))])));
+    forecast={predicted:f.predicted_v7,known:f.known_pages,legal:f.possible_pages.length,inputs:f.question_pole_count};
+  }catch(e){
+    forecast=null;
+  }
+  return {loops:pair.LOOPS,homes:pair.PATCH,index,stops,forecast,last:T};
+}
+
+// ---- drawings
+// G.pad, where the page sets it, is the room its label takes at the top and its legend at the bottom.
+const text=(ctx,s,x,y,align='left',colour='#9ab4b5')=>{ctx.font=MONO;ctx.fillStyle=colour;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y);};
+const room=G=>G.pad||{top:52,bottom:34};
+
+// Every event the observer reconstructs, one column per home (nearest first), one row per
+// version, with the arrows. Bright: its record at version t and what precedes it.
+export function drawCausal(G,L,t,who){
+  const ctx=G.ctx,width=G.width,height=G.height,{T,n,obs,seen,arcs,colOf,dist,rings}=L, Lm=46,Rt=14,T0=room(G).top+12,B=room(G).bottom+48;
+  const colW=(width-Lm-Rt)/n,rowH=(height-T0-B)/Math.max(1,T-1),rad=n<=20?4.2:2.4, now=Math.min(t,T);
+  const X=h=>Lm+(colOf[h]+.5)*colW,Y=v=>height-B-(v-1)*rowH, me=t>=1?obs*T+now-1:-1, mine=a=>t>=1&&seen[a]<=now;
+  ctx.lineWidth=1;
+  for(const bright of [false,true]){
+    ctx.strokeStyle=bright?'rgba(128,231,238,.5)':'rgba(128,160,170,.12)';
+    ctx.beginPath();
+    for(const [a,b] of arcs){if(mine(b)!==bright) continue;ctx.moveTo(X(Math.floor(a/T)),Y(a%T+1));ctx.lineTo(X(Math.floor(b/T)),Y(b%T+1));}
+    ctx.stroke();
+  }
+  for(let a=0;a<n*T;a++){
+    const h=Math.floor(a/T),v=a%T+1,own=mine(a);
+    ctx.fillStyle=a===me?'#ffffff':own?(v<=3?'#ffc57c':v===4?'#3fd1b1':'#80e7ee'):v<=t?'#3b6166':'#22393c';
+    ctx.beginPath();ctx.arc(X(h),Y(v),a===me?rad+2:rad,0,2*Math.PI);ctx.fill();
+  }
+  for(let v=1;v<=T;v++) if(T<=12||v%2===1||v===T) text(ctx,String(v),Lm-12,Y(v),'right');
+  ctx.save();ctx.translate(12,height/2);ctx.rotate(-Math.PI/2);text(ctx,'version of each home',0,0,'center');ctx.restore();
+  for(let d=0;d<=rings;d++){
+    const xs=[];for(let h=0;h<n;h++) if(dist.get(h)===d) xs.push(X(h));
+    const a=Math.min(...xs),b=Math.max(...xs);
+    ctx.strokeStyle='#34575b';ctx.beginPath();ctx.moveTo(a-colW*.35,height-B+12);ctx.lineTo(b+colW*.35,height-B+12);ctx.stroke();
+    text(ctx,String(d),(a+b)/2,height-B+23,'center');
+  }
+  text(ctx,`contacts from ${who}, found by matching receipts`,width-Rt,height-B+38,'right');
+}
+
+// The witness as a cone: every pair of events in the observer's past, by the gap of their
+// versions (upward) and the length of the shortest path between them (to the right).
+const WARM=[255,197,124], COOL=[128,231,238];
+export function drawFit(G,L,t){
+  const ctx=G.ctx,{T}=L,F=fit(L),now=Math.max(0,Math.min(t,T)),c=F.cells[now], Lm=62,Rt=20,T0=room(G).top+10,B=room(G).bottom+46;
+  const cols=F.widest+1,cw=(G.width-Lm-Rt)/cols,ch=(G.height-T0-B)/T, X=s=>Lm+s*cw,Y=d=>G.height-B-(d+1)*ch;
+  let top=1;
+  for(let k=0;k<c.length;k++) if(c[k]>top) top=c[k];
+  const numbers=cw>=30&&ch>=15;
+  for(let d=0;d<T;d++) for(let s=0;s<cols;s++){
+    const o=c[(d*SPANS+s)*2+1],u=c[(d*SPANS+s)*2],count=o+u;
+    ctx.fillStyle='rgba(52,87,91,.16)';ctx.fillRect(X(s)+.5,Y(d)+.5,cw-1,ch-1);
+    if(!count) continue;
+    const k=.22+.78*Math.log(1+count)/Math.log(1+top),rgb=o?WARM:COOL;
+    ctx.fillStyle=`rgba(${rgb[0]},${rgb[1]},${rgb[2]},${k.toFixed(3)})`;ctx.fillRect(X(s)+.5,Y(d)+.5,cw-1,ch-1);
+    if(numbers){ctx.font='9.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';ctx.fillStyle=k>.55?'#061012':'#d8ecec';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(count>=10000?`${Math.round(count/1000)}k`:String(count),X(s)+cw/2,Y(d)+ch/2+.5);}
+  }
+  // the edge of the cone: a path as long as the gap of versions, with tubes of length (T+1)/(T+2) per version;
+  // and the same edge with tubes a third as long, which would join pairs that have no order
+  const edge=(slope,colour,dash)=>{
+    const far=Math.min(cols-1,(T-1)*slope);
+    ctx.strokeStyle=colour;ctx.lineWidth=1.4;ctx.setLineDash(dash);ctx.beginPath();
+    ctx.moveTo(X(0)+cw/2,Y(0)+ch/2);ctx.lineTo(X(far)+cw/2,Y(far/slope)+ch/2);ctx.stroke();ctx.setLineDash([]);
+  };
+  edge(3,'rgba(255,197,124,.75)',[2,4]);
+  edge((T+2)/(T+1),'#ffffff',[5,4]);
+  for(let d=0;d<T;d++) if(T<=12||d%2===0||d===T-1) text(ctx,String(d),Lm-10,Y(d)+ch/2,'right');
+  const every=cols<=24?1:cols<=48?2:4;
+  for(let s=0;s<cols;s+=every) text(ctx,String(s),X(s)+cw/2,G.height-B+14,'center');
+  ctx.save();ctx.translate(14,(T0+G.height-B)/2);ctx.rotate(-Math.PI/2);text(ctx,'gap of versions between two events',0,0,'center');ctx.restore();
+  text(ctx,'shortest path between them along the tubes, in version steps',Lm+(G.width-Lm-Rt)/2,G.height-B+34,'center');
+}
+
+// The region the observer has surveyed: every home whose seal it holds, at its place on the
+// flat chart around the observer. A corner of the chart is raised to the version at which
+// the first seal around it arrived, so the homes held make one surface that rises outward.
+const EARLY=[63,209,177], LATE=[141,152,201];
+// the corners of the chart, each with the earliest arrival among the homes around it
+function chartCorners(R){
+  if(R.chart) return R.chart;
+  const n=R.n,P=R.P,id=new Int32Array(3*n),at=[],low=[];
+  for(let i=0;i<n;i++) for(let k=0;k<3;k++){
+    const o=9*i+3*k;
+    let j=0;
+    for(;j<at.length;j++) if(Math.abs(P[at[j]]-P[o])<1e-5&&Math.abs(P[at[j]+1]-P[o+1])<1e-5&&Math.abs(P[at[j]+2]-P[o+2])<1e-5) break;
+    if(j===at.length){at.push(o);low.push(Infinity);}
+    id[3*i+k]=j;
+    if(R.first[i]) low[j]=Math.min(low[j],R.first[i]);
+  }
+  return R.chart={id,low};
+}
+export function drawGrowth(G,R,t,cam){
+  const ctx=G.ctx,n=R.n,W=R.W,pad=room(G),free=Math.max(40,G.height-pad.top-pad.bottom),{id,low}=chartCorners(R);
+  const rr=Math.min(G.width/2.2,free/1.75)*cam.zoom,cx=G.width/2+cam.pan[0],oy=pad.top+free*.66+cam.pan[1];
+  const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch),H=1.25,span=Math.max(1,W-4);
+  const proj=(u,v,h)=>{const x=u*c+v*s,zz=-u*s+v*c,y=(h-.5)*H;return [cx+rr*x,oy-rr*(y*cp-zz*sp),y*sp+zz*cp];};
+  const lo=proj(0,0,0),hi=proj(0,0,1),tris=[],now=Math.min(t,W);
+  for(let i=0;i<n;i++){
+    const a=R.first[i];
+    if(!a||a>t||R.far[i]) continue;
+    const q=[0,1,2].map(k=>proj(R.Q[6*i+2*k],R.Q[6*i+2*k+1],(low[id[3*i+k]]-4)/span)),x=(a-4)/span;
+    tris.push([q[0][2]+q[1][2]+q[2][2],a===now&&a>4?[197,255,255]:[EARLY[0]+(LATE[0]-EARLY[0])*x,EARLY[1]+(LATE[1]-EARLY[1])*x,EARLY[2]+(LATE[2]-EARLY[2])*x],q[0],q[1],q[2]]);
+  }
+  tris.sort((a,b)=>a[0]-b[0]);
+  ctx.globalAlpha=.92;
+  for(const q of tris){
+    ctx.fillStyle=`rgb(${q[1][0]|0},${q[1][1]|0},${q[1][2]|0})`;ctx.strokeStyle='rgba(6,16,18,.6)';ctx.lineWidth=.8;
+    ctx.beginPath();ctx.moveTo(q[2][0],q[2][1]);ctx.lineTo(q[3][0],q[3][1]);ctx.lineTo(q[4][0],q[4][1]);ctx.closePath();ctx.fill();ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  // the versions of the observer, upward
+  ctx.strokeStyle='rgba(197,255,255,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(lo[0],lo[1]);ctx.lineTo(hi[0],hi[1]);ctx.stroke();
+  for(let v=4;v<=W;v++){const p=proj(0,0,(v-4)/span);ctx.fillStyle=v<=t?'#ffffff':'#4b7377';ctx.beginPath();ctx.arc(p[0],p[1],v===now?4:2,0,2*Math.PI);ctx.fill();}
+  text(ctx,`version ${fmt(W)}`,hi[0]+9,hi[1],'left','#d8ecec');text(ctx,'version 4',lo[0]+9,lo[1]+11,'left','#d8ecec');
+}

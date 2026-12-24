@@ -1,0 +1,843 @@
+{
+ "book_of_errors": {
+  "n": 20,
+  "seed": 321
+ },
+ "runs": [
+  {
+   "homes": 20,
+   "seed": 1044,
+   "receiver": 19,
+   "order": 0,
+   "summary": {
+    "law": "Janus v1",
+    "homes": 20,
+    "seed": 1044,
+    "schedule": 0,
+    "receiver": 19,
+    "last_version": 9,
+    "digest": "89bc5f41f0757bc5e8c0a0edf2171f8464143786009469d553f87152470a1f79",
+    "scopes": {
+     "common": {
+      "events": 80,
+      "ordered": 240,
+      "incomparable": 2920
+     },
+     "receiver": {
+      "events": 130,
+      "ordered": 3090,
+      "incomparable": 5295
+     },
+     "reconstructed": {
+      "events": 180,
+      "ordered": 8400,
+      "incomparable": 7710
+     }
+    },
+    "witness": {
+     "spatial_dimension": 3,
+     "time_coordinate": "v",
+     "tube_length_per_version": [
+      10,
+      11
+     ],
+     "chamber_diameter_bound": [
+      1,
+      198
+     ],
+     "graph_gap": [
+      1,
+      11
+     ],
+     "smooth_gap_lower_bound": [
+      1,
+      22
+     ],
+     "clock_scale_in_hand_steps": 11,
+     "short_tube_control": {
+      "path": [
+       171,
+       147,
+       146
+      ],
+      "scale": [
+       1,
+       3
+      ],
+      "time_gap": 2
+     }
+    },
+    "order_sha256": "eea866f006a006a9964544fa24218eb0d04162a0d7ace5571df54ec44cea8ad8",
+    "arcs": 520
+   },
+   "summary_sha256": "be84d679718b30c32824f0592a46f8babb5df0c8534c27a50437a31f9ffb5197",
+   "export_sha256": "8116e7a6a3bfbf19748d0a2affc89400203a7a957c3f3e99acc24ea8dea497bd",
+   "export_bytes": 8970,
+   "seals_sha256": "aaea5e8e1d1eadc9066e5146591c2448f08b60ad568ea71fc58492ec4703ffa0",
+   "arrivals_sha256": "58246d24944cb43b7067dd6806e4e6d69639998d62ec46e852772e491bb719df",
+   "past_sha256": "5e27526ba0f90816f3d7d2eab57e32c8072b04ef2e839a3ac62ff6d4ae02a3fd",
+   "pair_decisions": 16110,
+   "receiver_versions": [
+    {
+     "version": 1,
+     "events": 1,
+     "ordered": 0,
+     "incomparable": 0
+    },
+    {
+     "version": 2,
+     "events": 2,
+     "ordered": 1,
+     "incomparable": 0
+    },
+    {
+     "version": 3,
+     "events": 3,
+     "ordered": 3,
+     "incomparable": 0
+    },
+    {
+     "version": 4,
+     "events": 10,
+     "ordered": 15,
+     "incomparable": 30
+    },
+    {
+     "version": 5,
+     "events": 29,
+     "ordered": 82,
+     "incomparable": 324
+    },
+    {
+     "version": 6,
+     "events": 57,
+     "ordered": 294,
+     "incomparable": 1302
+    },
+    {
+     "version": 7,
+     "events": 86,
+     "ordered": 783,
+     "incomparable": 2872
+    },
+    {
+     "version": 8,
+     "events": 110,
+     "ordered": 1685,
+     "incomparable": 4310
+    },
+    {
+     "version": 9,
+     "events": 130,
+     "ordered": 3090,
+     "incomparable": 5295
+    }
+   ],
+   "last_record_of_every_home": [
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130
+   ],
+   "other_orders_equal_apart_from_schedule": [
+    1,
+    2
+   ]
+  },
+  {
+   "homes": 20,
+   "seed": 321,
+   "receiver": 7,
+   "order": 0,
+   "summary": {
+    "law": "Janus v1",
+    "homes": 20,
+    "seed": 321,
+    "schedule": 0,
+    "receiver": 7,
+    "last_version": 9,
+    "digest": "6fde84f873b0b25bf50ecc1ae8a7bcf9959184d9c0ab3a388e2cd3353bad8221",
+    "scopes": {
+     "common": {
+      "events": 80,
+      "ordered": 240,
+      "incomparable": 2920
+     },
+     "receiver": {
+      "events": 130,
+      "ordered": 3093,
+      "incomparable": 5292
+     },
+     "reconstructed": {
+      "events": 180,
+      "ordered": 8400,
+      "incomparable": 7710
+     }
+    },
+    "witness": {
+     "spatial_dimension": 3,
+     "time_coordinate": "v",
+     "tube_length_per_version": [
+      10,
+      11
+     ],
+     "chamber_diameter_bound": [
+      1,
+      198
+     ],
+     "graph_gap": [
+      1,
+      11
+     ],
+     "smooth_gap_lower_bound": [
+      1,
+      22
+     ],
+     "clock_scale_in_hand_steps": 11,
+     "short_tube_control": {
+      "path": [
+       63,
+       57,
+       56
+      ],
+      "scale": [
+       1,
+       3
+      ],
+      "time_gap": 2
+     }
+    },
+    "order_sha256": "eea866f006a006a9964544fa24218eb0d04162a0d7ace5571df54ec44cea8ad8",
+    "arcs": 520
+   },
+   "summary_sha256": "83852d821423aa53de6cf4880050818027eeb51aefebe173313e95a23ea04eff",
+   "export_sha256": "0cbc513baef5f4938da6e6058a3308f9fbbccf46ac403a1fcbf1b02119e13b0f",
+   "export_bytes": 8961,
+   "seals_sha256": "2328b2390b76c17b0d9e6c684cbf55a98e1126531c0f493ebe693de94655cc5d",
+   "arrivals_sha256": "58246d24944cb43b7067dd6806e4e6d69639998d62ec46e852772e491bb719df",
+   "past_sha256": "5e27526ba0f90816f3d7d2eab57e32c8072b04ef2e839a3ac62ff6d4ae02a3fd",
+   "pair_decisions": 16110,
+   "receiver_versions": [
+    {
+     "version": 1,
+     "events": 1,
+     "ordered": 0,
+     "incomparable": 0
+    },
+    {
+     "version": 2,
+     "events": 2,
+     "ordered": 1,
+     "incomparable": 0
+    },
+    {
+     "version": 3,
+     "events": 3,
+     "ordered": 3,
+     "incomparable": 0
+    },
+    {
+     "version": 4,
+     "events": 9,
+     "ordered": 14,
+     "incomparable": 22
+    },
+    {
+     "version": 5,
+     "events": 29,
+     "ordered": 83,
+     "incomparable": 323
+    },
+    {
+     "version": 6,
+     "events": 57,
+     "ordered": 295,
+     "incomparable": 1301
+    },
+    {
+     "version": 7,
+     "events": 87,
+     "ordered": 788,
+     "incomparable": 2953
+    },
+    {
+     "version": 8,
+     "events": 110,
+     "ordered": 1690,
+     "incomparable": 4305
+    },
+    {
+     "version": 9,
+     "events": 130,
+     "ordered": 3093,
+     "incomparable": 5292
+    }
+   ],
+   "last_record_of_every_home": [
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130
+   ],
+   "other_orders_equal_apart_from_schedule": [
+    1,
+    2
+   ]
+  },
+  {
+   "homes": 80,
+   "seed": 2012,
+   "receiver": 79,
+   "order": 0,
+   "summary": {
+    "law": "Janus v1",
+    "homes": 80,
+    "seed": 2012,
+    "schedule": 0,
+    "receiver": 79,
+    "last_version": 15,
+    "digest": "880f3dc88185128da57bf1840065fd5a041c29d7f3bc92e646aee6c09e51d05b",
+    "scopes": {
+     "common": {
+      "events": 320,
+      "ordered": 960,
+      "incomparable": 50080
+     },
+     "receiver": {
+      "events": 760,
+      "ordered": 82617,
+      "incomparable": 205803
+     },
+     "reconstructed": {
+      "events": 1200,
+      "ordered": 313620,
+      "incomparable": 405780
+     }
+    },
+    "witness": {
+     "spatial_dimension": 3,
+     "time_coordinate": "v",
+     "tube_length_per_version": [
+      16,
+      17
+     ],
+     "chamber_diameter_bound": [
+      1,
+      510
+     ],
+     "graph_gap": [
+      1,
+      17
+     ],
+     "smooth_gap_lower_bound": [
+      1,
+      34
+     ],
+     "clock_scale_in_hand_steps": 17,
+     "short_tube_control": {
+      "path": [
+       1185,
+       1158,
+       1157
+      ],
+      "scale": [
+       1,
+       3
+      ],
+      "time_gap": 2
+     }
+    },
+    "order_sha256": "b3fc376536603edb6b952002680d63c1bc82cbd3acb09c2607b456dc11b029ef",
+    "arcs": 4000
+   },
+   "summary_sha256": "d642c0ebb1beff12ec973fe9c3c215437fb19aa9ea41c6ea7278b3f8ef2015c4",
+   "export_sha256": "917c539ebf501412d0024ea982f091f5fe7c453bb626b49eb99a4383ccbb9849",
+   "export_bytes": 71157,
+   "seals_sha256": "f07ce26366cb327fbaaa56ef885103bd180f0f45577bd8839642e12a7f8a562e",
+   "arrivals_sha256": "0baae93bb38172eb1e642bb29bcb5fb174e6114353e4953610995baa8153d23d",
+   "past_sha256": "b5721f6eaa094e0a4580192d82a07b3eb8e174454298dccb8ae94b9d225bcae4",
+   "pair_decisions": 719400,
+   "receiver_versions": [
+    {
+     "version": 1,
+     "events": 1,
+     "ordered": 0,
+     "incomparable": 0
+    },
+    {
+     "version": 2,
+     "events": 2,
+     "ordered": 1,
+     "incomparable": 0
+    },
+    {
+     "version": 3,
+     "events": 3,
+     "ordered": 3,
+     "incomparable": 0
+    },
+    {
+     "version": 4,
+     "events": 10,
+     "ordered": 15,
+     "incomparable": 30
+    },
+    {
+     "version": 5,
+     "events": 29,
+     "ordered": 85,
+     "incomparable": 321
+    },
+    {
+     "version": 6,
+     "events": 63,
+     "ordered": 300,
+     "incomparable": 1653
+    },
+    {
+     "version": 7,
+     "events": 106,
+     "ordered": 849,
+     "incomparable": 4716
+    },
+    {
+     "version": 8,
+     "events": 173,
+     "ordered": 2077,
+     "incomparable": 12801
+    },
+    {
+     "version": 9,
+     "events": 246,
+     "ordered": 4430,
+     "incomparable": 25705
+    },
+    {
+     "version": 10,
+     "events": 331,
+     "ordered": 8516,
+     "incomparable": 46099
+    },
+    {
+     "version": 11,
+     "events": 414,
+     "ordered": 15013,
+     "incomparable": 70478
+    },
+    {
+     "version": 12,
+     "events": 510,
+     "ordered": 24914,
+     "incomparable": 104881
+    },
+    {
+     "version": 13,
+     "events": 598,
+     "ordered": 38992,
+     "incomparable": 139511
+    },
+    {
+     "version": 14,
+     "events": 680,
+     "ordered": 58017,
+     "incomparable": 172843
+    },
+    {
+     "version": 15,
+     "events": 760,
+     "ordered": 82617,
+     "incomparable": 205803
+    }
+   ],
+   "last_record_of_every_home": [
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760
+   ]
+  },
+  {
+   "homes": 80,
+   "seed": 20261224,
+   "receiver": 79,
+   "order": 0,
+   "summary": {
+    "law": "Janus v1",
+    "homes": 80,
+    "seed": 20261224,
+    "schedule": 0,
+    "receiver": 79,
+    "last_version": 15,
+    "digest": "1d5472db8abd2840628aa0b33c0cca6c444c3fba9babafd1a8468917e58b4c3c",
+    "scopes": {
+     "common": {
+      "events": 320,
+      "ordered": 960,
+      "incomparable": 50080
+     },
+     "receiver": {
+      "events": 760,
+      "ordered": 82617,
+      "incomparable": 205803
+     },
+     "reconstructed": {
+      "events": 1200,
+      "ordered": 313620,
+      "incomparable": 405780
+     }
+    },
+    "witness": {
+     "spatial_dimension": 3,
+     "time_coordinate": "v",
+     "tube_length_per_version": [
+      16,
+      17
+     ],
+     "chamber_diameter_bound": [
+      1,
+      510
+     ],
+     "graph_gap": [
+      1,
+      17
+     ],
+     "smooth_gap_lower_bound": [
+      1,
+      34
+     ],
+     "clock_scale_in_hand_steps": 17,
+     "short_tube_control": {
+      "path": [
+       1185,
+       1158,
+       1157
+      ],
+      "scale": [
+       1,
+       3
+      ],
+      "time_gap": 2
+     }
+    },
+    "order_sha256": "b3fc376536603edb6b952002680d63c1bc82cbd3acb09c2607b456dc11b029ef",
+    "arcs": 4000
+   },
+   "summary_sha256": "de1439351a45b97223f8d99939ab8f0c9a55d95b2e6b1fd7a4caca63fb663857",
+   "export_sha256": "53c8989ff4c3a4cb0f38452d0fe3f72409842b390a88365657d25f30312b7516",
+   "export_bytes": 71241,
+   "seals_sha256": "277da9558c299a6ba7fb8b7f33bc06ec64b1397a20b59719d3e1aa9f2eaa29ef",
+   "arrivals_sha256": "0baae93bb38172eb1e642bb29bcb5fb174e6114353e4953610995baa8153d23d",
+   "past_sha256": "b5721f6eaa094e0a4580192d82a07b3eb8e174454298dccb8ae94b9d225bcae4",
+   "pair_decisions": 719400,
+   "receiver_versions": [
+    {
+     "version": 1,
+     "events": 1,
+     "ordered": 0,
+     "incomparable": 0
+    },
+    {
+     "version": 2,
+     "events": 2,
+     "ordered": 1,
+     "incomparable": 0
+    },
+    {
+     "version": 3,
+     "events": 3,
+     "ordered": 3,
+     "incomparable": 0
+    },
+    {
+     "version": 4,
+     "events": 10,
+     "ordered": 15,
+     "incomparable": 30
+    },
+    {
+     "version": 5,
+     "events": 29,
+     "ordered": 85,
+     "incomparable": 321
+    },
+    {
+     "version": 6,
+     "events": 63,
+     "ordered": 300,
+     "incomparable": 1653
+    },
+    {
+     "version": 7,
+     "events": 106,
+     "ordered": 849,
+     "incomparable": 4716
+    },
+    {
+     "version": 8,
+     "events": 173,
+     "ordered": 2077,
+     "incomparable": 12801
+    },
+    {
+     "version": 9,
+     "events": 246,
+     "ordered": 4430,
+     "incomparable": 25705
+    },
+    {
+     "version": 10,
+     "events": 331,
+     "ordered": 8516,
+     "incomparable": 46099
+    },
+    {
+     "version": 11,
+     "events": 414,
+     "ordered": 15013,
+     "incomparable": 70478
+    },
+    {
+     "version": 12,
+     "events": 510,
+     "ordered": 24914,
+     "incomparable": 104881
+    },
+    {
+     "version": 13,
+     "events": 598,
+     "ordered": 38992,
+     "incomparable": 139511
+    },
+    {
+     "version": 14,
+     "events": 680,
+     "ordered": 58017,
+     "incomparable": 172843
+    },
+    {
+     "version": 15,
+     "events": 760,
+     "ordered": 82617,
+     "incomparable": 205803
+    }
+   ],
+   "last_record_of_every_home": [
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760,
+    760
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "change": "hand reading 8 for home 19",
+   "error": "ValueError",
+   "message": "Hand reading disagrees with the decoded final collection"
+  },
+  {
+   "change": "first receipt of home 0 emptied",
+   "error": "ValueError",
+   "message": "Incomplete seal or invalid prefix length"
+  },
+  {
+   "change": "decision of the first page of home 0 reversed",
+   "error": "ValueError",
+   "message": "Invalid signed page"
+  },
+  {
+   "change": "request 42 in the first receipt of home 0",
+   "error": "ValueError",
+   "message": "Missing, inconsistent or ambiguous reciprocal receipts"
+  },
+  {
+   "change": "two delivery records of home 0 exchanged",
+   "error": "AssertionError",
+   "message": ""
+  }
+ ]
+}

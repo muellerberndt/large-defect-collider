@@ -4,9 +4,20 @@
 
 A kernel and a player for **Janus v1**, the repair law of Observer Patch Holography.
 
-[Player](https://ldc.floatingpragma.ai/) · [Experiments](https://ldc.floatingpragma.ai/experiments.html) · [Law and analysis](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/janus) · [Simulation data](https://floatingpragma.ai/experiments/)
+[Player](https://ldc.floatingpragma.ai/) · [Experiments](https://ldc.floatingpragma.ai/experiments.html) · [Law and analysis](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/janus) · [Simulation data](https://floatingpragma.ai/experiments/) · [Records API](https://ka7e2gruk9.execute-api.us-east-1.amazonaws.com/janus)
 
-Every experiment has the same layout. The left panel shows the repair on the screen: the homes whose sealed replies have reached the chosen observer, version by version. The right panel shows what the experiment reads from those records: the gauge-projected two-sign field, the two-sign field (X, Y), the decision field U, the observer's own records, or the causal order of the events. Everything on the right is computed from the seals the observer holds at the version shown. The detector and the filling between homes are choices of the reader. A winding is a net index, no charge and no particle.
+Every experiment has the same layout. The left panel shows the repair on the screen: the homes whose sealed replies have reached the chosen observer, version by version. The right panel shows what the experiment reads from those records. Everything on the right is computed from the seals the observer holds at the version shown.
+
+| Experiment | The right panel |
+| --- | --- |
+| Pair of windings in the field | One + and one − corner of the gauge-projected two-sign field, where they sit version by version, and the homes around them outlined on the screen. Cases: 80 homes with seed 20261224, 20 homes with seed 1044, and its control with one private pole changed |
+| Gauge-projected two-sign field, two-sign field (X, Y), decision field U | The observer's effective 2+1D field, growing as seals arrive, on the sphere or as a flat chart |
+| Causal set of the observer | Every reply, seal and collection the observer reconstructs from its final book, with the arrows of dependence and the past of its record |
+| Curved 3+1D fit to the causal set | The law's order witness on all pairs of events: ordered pairs inside the cone, the others outside |
+| Region the observer has surveyed | The seals it holds by contact distance, against the counts of a flat screen |
+| Records of the observer | The pages under the seals it holds |
+
+The detector, the filling between homes and the chart of a drawing are choices of the reader, and each view says which. A winding is a net index, no charge and no particle. The order admits a curved 3+1D spacetime and selects no metric. The records hold no surveyed volume: the region grows as a surface. On 20 and 80 homes the page settles the screen with the kernel itself, for any seed and observer.
 
 ## What runs
 
@@ -38,6 +49,17 @@ node tools/janus.mjs verify                          # the kernel against the Py
 node tools/janus-fields.mjs check                    # the field reader against recorded readings
 ~~~
 
+**The law's readers.** `docs/kernel/janus-readers.js` holds the readers of the law's folder, function for function, and `tools/janus-readers.mjs` runs them on the kernel's records:
+
+~~~sh
+node tools/janus-readers.mjs causal --homes 80 --seed 20261224 --observer 79   # the causal set and the order witness
+node tools/janus-readers.mjs pair                    # two loops of the projected field, forecast and control
+node tools/janus-readers.mjs geometry                # all pairs, screen addresses, the refinement limit
+node tools/janus-readers.mjs check                   # every reader against the law's own records, byte for byte
+~~~
+
+`--prepare FILE.json` on `janus.mjs run`, `janus.mjs tape` and the readers replaces the private input of named homes, `{ "home": { "opening": p, "requests": [q1, q2, q3], "poles": [u1, u2, u3] } }` with `null` for a value to keep. Every move stays a move of the law on another input, and the run says that it is prepared.
+
 **3. The native kernel.** The released runs were made with the C kernel in `native/`. It takes the same flags and writes the same files byte for byte:
 
 ~~~sh
@@ -67,17 +89,17 @@ python3 -m http.server 8080 --directory docs   # then open http://localhost:8080
 
 ## Checks
 
-`node tools/janus.mjs verify` compares the JavaScript kernel with the law's Python reference (the tapes of single homes, also near home 4^202 of the Level 202 screen, and the reference digest of whole runs on 20, 80 and 320 homes) and with the C kernel, file for file. `native/audit/` holds the checks of the C kernel against the law's own Python: the records of the reference on 20 to 1,280 homes (`parity.py`), the contact table against the law's `Screen` class (`dump_screen.c`, `check_screen.py`) and every author's input and pages (`check_authors.py`). Their results for the released runs are in the release under `audit/`.
+`node tools/janus-readers.mjs check` compares every reader with the records of the law's folder, written by the law's own Python (`tools/janus-reader-fixtures.py`, `fixtures/janus/readers/`). `node tools/janus.mjs verify` compares the JavaScript kernel with the law's Python reference (the tapes of single homes, also near home 4^202 of the Level 202 screen, and the reference digest of whole runs on 20, 80 and 320 homes) and with the C kernel, file for file. `native/audit/` holds the checks of the C kernel against the law's own Python: the records of the reference on 20 to 1,280 homes (`parity.py`), the contact table against the law's `Screen` class (`dump_screen.c`, `check_screen.py`) and every author's input and pages (`check_authors.py`). Their results for the released runs are in the release under `audit/`.
 
 ## Files
 
 | Path | Contents |
 | --- | --- |
 | `docs/index.html`, `docs/experiments.html` | Player and experiment list |
-| `docs/player/` | Browser modules: player, experiment list, archive reader, traces |
-| `docs/kernel/` | The kernel and the field reader in JavaScript |
+| `docs/player/` | Browser modules: player, experiment views, experiment list, archive reader, traces |
+| `docs/kernel/` | The kernel, the field reader and the law's readers in JavaScript |
 | `docs/data/janus/` | `index.json`, the stored replays and the base screen |
-| `tools/janus.mjs`, `tools/janus-fields.mjs` | Command line of the kernel and of the field reader |
+| `tools/janus.mjs`, `tools/janus-fields.mjs`, `tools/janus-readers.mjs` | Command line of the kernel, of the field reader and of the law's readers |
 | `tools/replay/export_janus.py` | Exporter from run folders to replays |
 | `tools/janus-tables.mjs`, `tools/janus-fixtures.mjs`, `fixtures/janus/` | Tables of the kernel and reference values for the checks |
 | `native/` | C kernel, delivery check and the checks against the law's Python |

@@ -1,0 +1,61 @@
+{
+ "note": "across and corners as unsigned 32-bit words, least significant byte first, home by home",
+ "screens": [
+  {
+   "level": 0,
+   "homes": 20,
+   "corners": 12,
+   "across_sha256": "6ce4885228da15a7be8402c487e3a9b49471a74174618f2d526baaef4f452c6b",
+   "corners_of_homes_sha256": "a281ef1f7abdc699a72d3e39cbe704c2e1ca34829b07506a05071234ce045365"
+  },
+  {
+   "level": 1,
+   "homes": 80,
+   "corners": 42,
+   "across_sha256": "8b03f4c82cba1719508f972d094ecf1ab6c12b912681d7b156b2552578051d52",
+   "corners_of_homes_sha256": "e9eb09f8c717f9f322f18aeed8080658e514c0796f0987ae2b4e1d07e1690cad"
+  },
+  {
+   "level": 2,
+   "homes": 320,
+   "corners": 162,
+   "across_sha256": "c317c202817b6a6ab726273d33322b9fe0080e3c3182dd5cfcdbb1fe54c26e29",
+   "corners_of_homes_sha256": "18072b82eaf5516a308a4fcc5d16b7381c49f998aa0fd95e5a7d20a549fff187"
+  },
+  {
+   "level": 3,
+   "homes": 1280,
+   "corners": 642,
+   "across_sha256": "b69338dc4d55f8acff0a2bc0d0c824ef734f28b4e0ba5c215f808d76a392442c",
+   "corners_of_homes_sha256": "af65d224908ad9b7f65ff123bc4e49b8e664e09553c2efbb8efdf162d3eb41cc"
+  },
+  {
+   "level": 4,
+   "homes": 5120,
+   "corners": 2562,
+   "across_sha256": "f0e0301837cb294b289bd5123ae0af7cf2e6d8eb83105b78cdb7af8d4b1d6e98",
+   "corners_of_homes_sha256": "847fd3422f9785b981eb03ae051e831bef954b3afc4d83ad8618cc3baf5bf081"
+  },
+  {
+   "level": 5,
+   "homes": 20480,
+   "corners": 10242,
+   "across_sha256": "975c6d5a2ed6cdde66492a5d3199bcc9f11cb9a5ea19da8fa3021f16b3b3e1e6",
+   "corners_of_homes_sha256": "0ffdb47381606ba3845c31f02ef67bac829de82393608281757f46f65036ce62"
+  },
+  {
+   "level": 6,
+   "homes": 81920,
+   "corners": 40962,
+   "across_sha256": "dd9ba8da1abf6d5d2e4ae9111ca7a543439d6fafb14cdc27e98be81d3536b1de",
+   "corners_of_homes_sha256": "02f1a251420c5a312fde65d18a41343a4398e1575ef371e6695792a208d7ff76"
+  },
+  {
+   "level": 7,
+   "homes": 327680,
+   "corners": 163842,
+   "across_sha256": "7ac19132c4a7fe023b3ce27c73c5ead3388436b071e14a04788343c6683c4d1d",
+   "corners_of_homes_sha256": "fc81698453c3e5a5642fa01474530aa12e4d3f8fce725f8d62316b2c3e02d9ff"
+  }
+ ]
+}

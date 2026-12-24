@@ -7065,6 +7065,213 @@
 "run": "slice-L202-R2048",
 "url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R2048/"
 }
+},
+{
+"id": "janus-L202-R3072-321-observer0",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 321,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 67108864,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 67108863
+},
+"delivery": "to 3072 contacts",
+"radius": 3072,
+"settled": false,
+"last_version": 3076,
+"seals_held": 14160385,
+"view": "cells of 1,024 homes",
+"mesh": {
+"level": 8,
+"shift": 5,
+"flat": true,
+"cells": 14113,
+"complete": false
+},
+"bytes": 23919,
+"near": "janus-L202-R3072-321-observer0-near",
+"source": {
+"run": "slice-L202-R3072",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R3072/"
+}
+},
+{
+"id": "janus-L202-R3072-321-observer0-near",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 321,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 67108864,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 67108863
+},
+"delivery": "to 3072 contacts",
+"radius": 3072,
+"settled": false,
+"last_version": 3076,
+"seals_held": 14160385,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 13,
+"shift": 0,
+"flat": true,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37078,
+"whole": "janus-L202-R3072-321-observer0",
+"source": {
+"run": "slice-L202-R3072",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R3072/"
+}
+},
+{
+"id": "janus-L202-R3072-881-observer0",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 881,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 67108864,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 67108863
+},
+"delivery": "to 3072 contacts",
+"radius": 3072,
+"settled": false,
+"last_version": 3076,
+"seals_held": 14160385,
+"view": "cells of 1,024 homes",
+"mesh": {
+"level": 8,
+"shift": 5,
+"flat": true,
+"cells": 14113,
+"complete": false
+},
+"bytes": 23919,
+"near": "janus-L202-R3072-881-observer0-near",
+"source": {
+"run": "slice-L202-R3072",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R3072/"
+}
+},
+{
+"id": "janus-L202-R3072-881-observer0-near",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 881,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 67108864,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 67108863
+},
+"delivery": "to 3072 contacts",
+"radius": 3072,
+"settled": false,
+"last_version": 3076,
+"seals_held": 14160385,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 13,
+"shift": 0,
+"flat": true,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37079,
+"whole": "janus-L202-R3072-881-observer0",
+"source": {
+"run": "slice-L202-R3072",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R3072/"
+}
+},
+{
+"id": "janus-L202-R3072-20261224-observer0",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 20261224,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 67108864,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 67108863
+},
+"delivery": "to 3072 contacts",
+"radius": 3072,
+"settled": false,
+"last_version": 3076,
+"seals_held": 14160385,
+"view": "cells of 1,024 homes",
+"mesh": {
+"level": 8,
+"shift": 5,
+"flat": true,
+"cells": 14113,
+"complete": false
+},
+"bytes": 23919,
+"near": "janus-L202-R3072-20261224-observer0-near",
+"source": {
+"run": "slice-L202-R3072",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R3072/"
+}
+},
+{
+"id": "janus-L202-R3072-20261224-observer0-near",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 20261224,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 67108864,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 67108863
+},
+"delivery": "to 3072 contacts",
+"radius": 3072,
+"settled": false,
+"last_version": 3076,
+"seals_held": 14160385,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 13,
+"shift": 0,
+"flat": true,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37067,
+"whole": "janus-L202-R3072-20261224-observer0",
+"source": {
+"run": "slice-L202-R3072",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R3072/"
+}
 }
 ]
 }

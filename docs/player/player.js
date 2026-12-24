@@ -7,36 +7,49 @@
 //
 // Right: what one named observer reads from the seals that have reached it. The experiment
 // chooses the reading.
+//   causal set    every event the observer reconstructs from the seals it holds, with the
+//                 arrows; the part that precedes its record grows with its version.
+//   curved fit    the order witness of the law on that causal set: every pair of events by
+//                 its gap of versions and its distance along the tubes, on either side of the cone.
 //   a field       the reading of every home whose seal the observer holds: two vectors, two
 //                 sums or one sum, with the corners the reading turns around. A seal from d
 //                 contacts away is d versions old, so the field grows outward from the
 //                 observer and each home shows the newest version the observer can work out.
+//   growth        the seals the observer holds and the events in the past of its record.
+//   a pair        the projected field with every home at one version, opened where one + and
+//                 one − winding remain; on 20 homes with the two loops of the law's pair reader.
 //   records       the observer's own sums and counts, version by version.
-//   causal order  every event of a small sphere with its order.
 //
-// Replays are written by tools/replay/export_janus.py from run folders of the kernel. The
-// field is computed here from the stored pages by kernel/janus-fields.js. Nothing on this
-// page runs the law.
-import {readNpz} from './npz.js?v=6';
-import {trace} from './plots.js?v=6';
-import {contactRows, corners as screenCorners, readerSteps, windings, entry, vectors, TICK} from '../kernel/janus-fields.js?v=6';
+// Screens of 20 and 80 homes are settled in this page by the kernel (kernel/janus.js), for
+// any seed, any observer and the prepared input of the law's pair record. The readers of the
+// law (kernel/janus-readers.js, through views.js) work on that run. Larger screens are replays
+// written by tools/replay/export_janus.py from run folders of the kernel. The fields are
+// computed here from the pages by kernel/janus-fields.js.
+import {readNpz} from './npz.js?v=7';
+import {trace} from './plots.js?v=7';
+import {contactRows, corners as screenCorners, readerSteps, windings, entry, vectors, TICK} from '../kernel/janus-fields.js?v=7';
 
 const by=id=>document.getElementById(id);
 const fmt=n=>Number(n).toLocaleString('en-US');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const sign=v=>v>0?'+':'−';
 const signed=v=>(v<0?'−':'')+fmt(Math.abs(v));
+const net=v=>v>0?`+${v}`:v<0?`−${-v}`:'0';
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const params=new URLSearchParams(location.search);
 const pick=(key,list,fallback)=>list.includes(params.get(key))?params.get(key):fallback;
-const KINDS=['projected','sums','decisions','records','order'], FIELDS=['projected','sums','decisions'], SLICES=['arriving','version'], LEFT=['decisions','arrival','held'];
-const KIND_TEXT={projected:'Gauge-projected two-sign field',sums:'Two-sign field (X, Y)',decisions:'Decision field U',records:'Records of the observer',order:'Causal order of the events'};
+const KINDS=['order','fit','projected','sums','decisions','growth','pair','records'], FIELDS=['projected','sums','decisions'], LAW_KINDS=['order','fit','growth'];
+const SLICES=['arriving','version'], LEFT=['decisions','arrival','held'];
+const KIND_TEXT={order:'Causal set of the observer',fit:'Curved 3+1D fit to the causal set',projected:'Gauge-projected two-sign field',sums:'Two-sign field (X, Y)',decisions:'Decision field U',
+  growth:'Region the observer has surveyed',pair:'Pair of windings in the field',records:'Records of the observer'};
 const SLICE_TEXT={arriving:'As their seals arrive',version:'All at one version'};
 const LEFT_TEXT={decisions:'Decisions of each home',arrival:'Arrival at the observer',held:'Seals each home holds'};
-// want: the experiment asked for. view and field: what the right panel shows for this replay.
-const S={list:[],T:null,R:null,want:pick('view',KINDS,'projected'),view:'field',field:'projected',layout:pick('layout',['screen','history'],'screen'),
-  slice:pick('homes',SLICES,'arriving'),left:pick('left',LEFT,'decisions'),t:0,playing:false,speed:1,loading:0,cursor:null,pick:-1};
-const kindNow=()=>S.view==='field'?S.field:S.view;
+// want: the experiment asked for. view, field and pair: what the right panel shows for this replay.
+const S={list:[],T:null,R:null,want:pick('view',KINDS,'projected'),view:'field',field:'projected',pair:false,layout:pick('layout',['screen','history'],'screen'),
+  slice:pick('homes',SLICES,'arriving'),pairSlice:pick('homes',SLICES,'version'),left:pick('left',LEFT,'decisions'),t:0,playing:false,speed:1,loading:0,cursor:null,pick:-1};
+const kindNow=()=>S.view==='field'?(S.pair?'pair':S.field):S.view;
+// the pair is read with every home at one version unless the other slice is chosen
+const sliceNow=()=>S.pair?S.pairSlice:S.slice;
 const cam={rot:[1,0,0,0,1,0,0,0,1],yaw:-.55,pitch:.5,zoom:1,pan:[0,0]};
 
 const UNKNOWN=[17,36,40], FRESH=[197,255,255], PART=[60,120,128], EARLY=[63,209,177], LATE=[141,152,201], QUIET=[40,66,70];
@@ -88,9 +101,10 @@ function fetchOnce(url,kind){
   return cache.get(url);
 }
 
+// buf: the .npz of a stored replay, or the arrays of a run settled in this page
 async function openReplay(item,meta,buf){
   if(!meta) [meta,buf]=await Promise.all([fetchOnce(`data/janus/${item.id}.json`,'json'),fetchOnce(`data/janus/${item.id}.npz`)]);
-  const z=await readNpz(buf), T=S.T, m=meta.mesh, n=m.cells, flat=m.flat, W=meta.last_version;
+  const z=buf instanceof ArrayBuffer?await readNpz(buf):buf, T=S.T, m=meta.mesh, n=m.cells, flat=m.flat, W=meta.last_version;
   const cell=z.cell?z.cell.data:null, every=!!z.version;
   const first=every?z.version.data:z.first.data, last=every?z.version.data:z.last.data, pages=every?z.pages.data:null;
   // where the observer sits, from its own home at the full depth of the screen
@@ -139,7 +153,61 @@ async function openReplay(item,meta,buf){
     if(s.comparison[k][0]) likely[v]=s.comparison[k][1]/s.comparison[k][0];
     split[v]=dis/(3*h);
   }
-  return {item,meta,n,W,flat,every,cell,first,last,pages,P,Q,far,ownRow,here,held,ring,inc,total,likely,split,events:null,field:null};
+  return {item,meta,n,W,flat,every,cell,first,last,pages,P,Q,far,ownRow,here,held,ring,inc,total,likely,split,field:null,run:null,law:null,loops:undefined,opening:true};
+}
+
+// ---- screens the kernel settles in this page, and the readers of the law on them
+// A whole sphere of 20 or 80 homes: the law is specified there, and its readers apply.
+const liveable=e=>e.kind==='sphere'&&e.settled&&e.mesh.complete&&e.mesh.shift===0&&e.level<=1;
+const LIVE_KEY={'sphere/0/all':0,'sphere/1/all':1};
+const LIVE_SEEDS=[[321,881,1044,20261224],[321,881,2012,20261224]];
+// the prepared inputs offered for a screen and seed (the same list as in views.js)
+const inputsOf=(level,seed)=>level===0&&String(seed)==='1044'?['seed','pole']:['seed'];
+const INPUT_TEXT={seed:'As the seed draws it',pole:'Opposite pole at home 2, slot 3'};
+// the named cases of the pair experiment
+const CASES=[{id:'80',text:'80 homes · seed 20261224',level:1,seed:'20261224',observer:79,input:'seed'},
+  {id:'1044',text:'20 homes · seed 1044',level:0,seed:'1044',observer:0,input:'seed'},
+  {id:'1044-pole',text:'20 homes · seed 1044 · control',level:0,seed:'1044',observer:0,input:'pole'}];
+const caseOf=m=>liveable(m)?CASES.find(c=>c.level===m.level&&c.seed===String(m.seed)&&c.input===(m.input||'seed')):undefined;
+let V=null, viewsLoading=null;
+const loadViews=()=>viewsLoading||(viewsLoading=import('./views.js?v=7').then(m=>{V=m;return m;}));
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+// The run of a whole small sphere. A stored replay has to equal the run the kernel makes here.
+function runOf(R){
+  if(R.run) return R.run;
+  const m=R.meta, L=V.live({level:m.level,seed:m.seed,observer:m.observer.local,input:m.input||'seed'}), a=L.arrays;
+  let same=a.version.data.length===R.n;
+  for(let i=0;same&&i<R.n;i++) same=a.version.data[i]===R.first[i];
+  for(let i=0;same&&i<3*R.n;i++) same=a.pages.data[i]===R.pages[i];
+  if(!same) throw Error('The stored replay differs from the run the kernel makes here.');
+  return R.run=L.run;
+}
+// the causal set the observer reconstructs and the order witness on it, worked out once per replay
+function lawOf(R){
+  if(R.law) return R.law;
+  const L=R.law={state:'building'};
+  (async()=>{
+    try{
+      await loadViews();await pause(30);
+      Object.assign(L,V.reconstruct(runOf(R),R.meta.observer.local));
+      V.fit(L);
+      L.state='ready';
+    }catch(e){L.state='failed';L.error=e.message;}
+    if(S.R===R){S.cursor=instruments(R);paintAll();}
+  })();
+  return L;
+}
+const lawReady=R=>R.law?.state==='ready';
+// the two loops of the law's pair reader, on 20 homes
+function loopsOf(R){
+  if(R.loops!==undefined) return R.loops;
+  R.loops=null;
+  if(R.n!==20||!liveable(R.meta)) return null;
+  (async()=>{
+    try{await loadViews();R.loops=V.loopReadings(runOf(R));}catch(e){R.loops=null;}
+    if(S.R===R&&R.loops){S.cursor=instruments(R);paintAll();}
+  })();
+  return null;
 }
 
 // ---- the field a named observer can work out from the seals it holds
@@ -187,11 +255,11 @@ async function buildField(R){
       wind.forEach((w,r)=>{for(const [ids,sg] of [[w[name].positive,1],[w[name].negative,-1]]) for(const id of ids) list.push([id,r,sg,r+away[id]]);});
       events[name]=list.sort((a,b)=>a[3]-b[3]);
     }
-    Object.assign(f,{state:'ready',rows,C,F,wind,site,away,dist,events,W:plan.radius<0?4+F.last:plan.last,paint:null});
+    Object.assign(f,{state:'ready',rows,C,F,wind,site,away,dist,events,W:plan.radius<0?4+F.last:plan.last,paint:null,track:undefined});
   }catch(e){
     Object.assign(f,{state:'failed',error:e.message});
   }
-  if(S.R===R){S.cursor=instruments(R);paintAll();}
+  if(S.R===R){if(S.pair) openPair(R);S.cursor=instruments(R);paintAll();}
 }
 const fieldReady=R=>R.field?.state==='ready';
 const detector=()=>S.field==='decisions'?null:S.field;
@@ -199,13 +267,13 @@ const detector=()=>S.field==='decisions'?null:S.field;
 const reachAt=(R,t)=>Math.min(Math.min(t,R.W)-4,R.field.plan.radius<0?Infinity:R.field.plan.radius);
 // the radius of the reading shown for home i: the newest the observer can work out, or the slider's
 const radiusOf=(R,i,t)=>{
-  if(S.slice==='version') return t-4;
+  if(sliceNow()==='version') return t-4;
   const d=R.field.dist[i], reach=reachAt(R,t);
   return d<0||d>reach?-1:reach-d;
 };
 // the colour of every home for the chosen reading
 function fieldPaint(R,t){
-  const f=R.field, key=`${S.field}/${S.slice}/${S.slice==='version'?t:reachAt(R,t)}`;
+  const f=R.field, key=`${S.field}/${sliceNow()}/${sliceNow()==='version'?t:reachAt(R,t)}`;
   if(f.paint&&f.paint.key===key) return f.paint;
   const F=f.F, n=R.n, rgb=new Float32Array(3*n), rad=new Int32Array(n).fill(-1), v=new Float64Array(6), c=[0,0,0];
   for(let i=0;i<n;i++){
@@ -232,7 +300,7 @@ function fieldPaint(R,t){
 function marksAt(R,t){
   const f=R.field, name=detector();
   if(!name||t<4) return [];
-  if(S.slice==='version'){
+  if(sliceNow()==='version'){
     const w=f.wind[Math.max(0,Math.min(f.wind.length-1,t-4))][name];
     return [...w.positive.map(id=>[id,t-4,1]),...w.negative.map(id=>[id,t-4,-1])];
   }
@@ -245,42 +313,41 @@ function marksAt(R,t){
   return out;
 }
 
-// ---- the order of events on a small sphere
-function eventOrder(R){
-  if(R.events) return R.events;
-  const rows=contactRows(base(),R.meta.level,null,R.n), n=R.n, obs=R.meta.observer.local, ac=h=>[rows[3*h],rows[3*h+1],rows[3*h+2]];
-  const dist=distances(rows,obs), ecc=Array.from({length:n},(_,h)=>Math.max(...distances(rows,h)));
-  const col=Array.from({length:n},(_,h)=>h).sort((a,b)=>dist[a]-dist[b]||a-b), colOf=new Int32Array(n);
-  col.forEach((h,j)=>{colOf[h]=j;});
-  // events by version: replies 1..3, the seal 4, then one collection per contact of reach
-  const ev=[], id=new Map(), key=(h,v)=>h*4096+v;
-  for(let v=1;v<=R.W;v++) for(let h=0;h<n;h++) if(v<=4+ecc[h]){id.set(key(h,v),ev.length);ev.push({h,v,pre:[]});}
-  for(let h=0;h<n;h++){
-    for(let k=0;k<3;k++){
-      if(k) ev[id.get(key(h,k+1))].pre.push(id.get(key(h,k)));
-      ev[id.get(key(ac(h)[k],4))].pre.push(id.get(key(h,k+1)));      // a reply precedes its questioner's seal
-    }
-    ev[id.get(key(h,4))].pre.push(id.get(key(h,3)));
-    for(let r=1;r<=ecc[h];r++){
-      const e=ev[id.get(key(h,4+r))];
-      e.pre.push(id.get(key(h,3+r)));
-      for(const j of ac(h)) e.pre.push(id.get(key(j,4+Math.min(r-1,ecc[j]))));
-    }
-  }
-  const words=Math.ceil(ev.length/32), past=new Uint32Array(ev.length*words);
-  let ordered=0;
-  const bits=x=>{x-=(x>>>1)&0x55555555;x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24;};
-  ev.forEach((e,i)=>{
-    const row=past.subarray(i*words,(i+1)*words);
-    for(const p of e.pre){
-      const src=past.subarray(p*words,(p+1)*words);
-      for(let w=0;w<words;w++) row[w]|=src[w];
-      row[p>>>5]|=1<<(p&31);
-    }
-    for(let w=0;w<words;w++) ordered+=bits(row[w]);
-  });
-  const all=ev.length*(ev.length-1)/2;
-  return R.events={ev,id,key,past,words,ordered,unordered:all-ordered,dist,colOf,n,obs,rings:Math.max(...dist)};
+// ---- the last pair of windings of the projected field, every home at one version
+// The versions at whose end the field stops turning: as long as exactly one + and one −
+// corner are left. With each row, the contacts between the homes around the two corners.
+function apart(f,a,b){
+  const A=f.C.rings[a].homes, B=f.C.rings[b].homes, shared=A.filter(h=>B.includes(h));
+  if(shared.length) return {contacts:0,shared};
+  let best=Infinity;
+  for(const h of A){const d=distances(f.rows,h);for(const g of B) best=Math.min(best,d[g]);}
+  return {contacts:best,shared};
+}
+function pairTrack(R){
+  const f=R.field;
+  if(f.track!==undefined) return f.track;
+  const w=f.wind.map(x=>x.projected), any=r=>w[r].positive.length+w[r].negative.length+w[r].open.length>0;
+  const one=r=>w[r].positive.length===1&&w[r].negative.length===1&&!w[r].open.length;
+  let end=w.length-1;
+  while(end>=0&&!any(end)) end--;
+  if(end<0) return f.track=null;
+  let start=end;
+  if(one(end)) while(start>0&&one(start-1)) start--;
+  const rows=[];
+  for(let r=start;r<=end;r++) rows.push({version:4+r,plus:w[r].positive,minus:w[r].negative,apart:one(r)?apart(f,w[r].positive[0],w[r].negative[0]):null});
+  return f.track={start:4+start,end:4+end,clean:one(end),rows};
+}
+// The pair experiment opens on the first version of that pair, turned toward its corners.
+function openPair(R){
+  if(!R.opening||!fieldReady(R)||R.field.plan.radius>=0) return;
+  R.opening=false;
+  const track=pairTrack(R);
+  if(!track) return;
+  S.t=track.start;
+  const f=R.field, P=R.P, c=[0,0,0], first=track.rows[0];
+  for(const id of [...first.plus,...first.minus]){const o=9*f.site[2*id]+3*f.site[2*id+1];for(let k=0;k<3;k++) c[k]+=P[o+k];}
+  const m=Math.hypot(c[0],c[1],c[2]);
+  if(m>1e-9) facePoint([c[0]/m,c[1]/m+.15,c[2]/m]);
 }
 
 // ---- drawing: two surfaces, the screen on the left and the observer's reading on the right
@@ -299,12 +366,15 @@ const LEFT_G=surface('screen'), VIEW_G=surface('view');
 const mul=(a,b)=>{const o=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)o[3*i+j]=a[3*i]*b[j]+a[3*i+1]*b[3+j]+a[3*i+2]*b[6+j];return o;};
 const rx=t=>{const c=Math.cos(t),s=Math.sin(t);return [1,0,0,0,c,-s,0,s,c];};
 const ry=t=>{const c=Math.cos(t),s=Math.sin(t);return [c,0,s,0,1,0,-s,0,c];};
+function facePoint([x,y,z]){
+  cam.zoom=1;cam.pan=[0,0];
+  cam.rot=mul(rx(Math.atan2(y,Math.hypot(x,z))),ry(-Math.atan2(x,z)));
+}
 function faceObserver(){
   const R=S.R;
   cam.zoom=1;cam.pan=[0,0];cam.yaw=-.55;cam.pitch=.5;
   if(!R||R.flat){cam.rot=[1,0,0,0,1,0,0,0,1];return;}
-  const [x,y,z]=[R.here[0],R.here[1]+.3,R.here[2]];
-  cam.rot=mul(rx(Math.atan2(y,Math.hypot(x,z))),ry(-Math.atan2(x,z)));
+  facePoint([R.here[0],R.here[1]+.3,R.here[2]]);
 }
 function clear(G){G.ctx.setTransform(G.dpr,0,0,G.dpr,0,0);G.ctx.clearRect(0,0,G.width,G.height);G.hit=[];}
 // the place of a corner of a cell on a surface, with its depth toward the viewer
@@ -355,6 +425,33 @@ function tags(R,G){
     ctx.fillStyle='#80e7ee';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,ly+10);
   }
 }
+// the corners a reading turns around, each with its sign
+function drawMarks(R,G,place,marks){
+  const ctx=G.ctx, f=R.field;
+  ctx.font='700 12px "IBM Plex Mono",ui-monospace,Menlo,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const e of marks){
+    const o=9*f.site[2*e[0]], k=f.site[2*e[0]+1], p=place(o+3*k), q=place(o+3*((k+1)%3)), col=e[2]>0?PLUS:MINUS;
+    if(p[2]<.05) continue;
+    const size=Math.max(2.6,Math.min(8,.45*Math.hypot(p[0]-q[0],p[1]-q[1])));
+    if(size<6){ctx.fillStyle=col;ctx.strokeStyle='#061012';ctx.lineWidth=1;ctx.beginPath();ctx.arc(p[0],p[1],size,0,2*Math.PI);ctx.fill();ctx.stroke();continue;}
+    const sure=S.field==='projected'&&f.wind[e[1]].projected.certified.includes(e[0]);
+    ctx.fillStyle='rgba(6,16,18,.86)';ctx.strokeStyle=col;ctx.lineWidth=sure?2.6:1.4;
+    ctx.beginPath();ctx.arc(p[0],p[1],size,0,2*Math.PI);ctx.fill();ctx.stroke();
+    ctx.fillStyle=col;ctx.fillText(e[2]>0?'+':'−',p[0],p[1]+.5);
+  }
+}
+// the homes around each marked corner, outlined on the screen: whole line +, broken line −
+function outline(R,G,marks){
+  const ctx=G.ctx, f=R.field, tri=new Map(G.hit.map(q=>[q[8],q]));
+  ctx.lineJoin='round';ctx.lineWidth=2;
+  for(const e of marks){
+    ctx.strokeStyle=e[2]>0?PLUS:MINUS;ctx.setLineDash(e[2]>0?[]:[5,3]);
+    ctx.beginPath();
+    for(const h of f.C.rings[e[0]].homes){const q=tri.get(h);if(!q) continue;ctx.moveTo(q[2],q[3]);ctx.lineTo(q[4],q[5]);ctx.lineTo(q[6],q[7]);ctx.closePath();}
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+}
 
 function arrivalColour(v,W){
   const x=(v-4)/Math.max(1,W-4), band=1-.22*((v-4)%4===3);
@@ -386,21 +483,36 @@ function homeColour(R,i,t){
   }
   return held||S.left==='arrival'?c:mix(UNKNOWN,c,.3);
 }
+const pairMarks=R=>S.pair&&S.view==='field'&&fieldReady(R)&&S.t>=4;
 function drawScreen(G){
   clear(G);
   const R=S.R;
   if(!R) return;
-  cells(R,G,i=>homeColour(R,i,S.t));
+  const place=cells(R,G,i=>homeColour(R,i,S.t));
+  if(pairMarks(R)){const marks=marksAt(R,S.t);outline(R,G,marks);drawMarks(R,G,place,marks);}
   tags(R,G);
 }
 
+// The room the label and the legend of the right panel take, so that a drawing with axes stays
+// clear of both. It only grows while one view of one replay is shown, so the drawing does not jump.
+function room(G,key){
+  const box=G.canvas.getBoundingClientRect(), a=by('view-label'), b=by('view-legend');
+  const top=Math.max(52,a.hidden?0:a.getBoundingClientRect().bottom-box.top), bottom=Math.max(34,b.hidden?0:box.bottom-b.getBoundingClientRect().top);
+  G.pad=G.padKey===key?{top:Math.max(G.pad.top,top),bottom:Math.max(G.pad.bottom,bottom)}:{top,bottom};
+  G.padKey=key;
+}
 function drawView(G){
   clear(G);
   const R=S.R;
   if(!R||S.view==='records') return;
-  if(S.view==='order') return drawOrder(R,G);
+  if(LAW_KINDS.includes(S.view)){
+    room(G,`${S.view}|${R.meta.id}|${Math.round(G.width)}x${Math.round(G.height)}`);
+    if(S.view==='growth'){if(V) V.drawGrowth(G,R,S.t,cam);}
+    else if(lawReady(R)){if(S.view==='order') V.drawCausal(G,R.law,S.t,R.meta.observer.label);else V.drawFit(G,R.law,S.t);}
+    return;
+  }
   if(!fieldReady(R)) return;
-  const ctx=G.ctx, f=R.field, t=S.t, n=R.n, tone=t>=4?fieldPaint(R,t):null, marks=marksAt(R,t);
+  const ctx=G.ctx, f=R.field, t=S.t, n=R.n, tone=t>=4?fieldPaint(R,t):null, marks=marksAt(R,t), slice=sliceNow();
   const colourOf=i=>tone&&tone.rad[i]>=0?[tone.rgb[3*i],tone.rgb[3*i+1],tone.rgb[3*i+2]]:UNKNOWN;
   if(S.layout==='history'){
     // the place on the chart around the observer, and the version of each home as height
@@ -408,7 +520,7 @@ function drawView(G){
     const cy2=Math.cos(cam.yaw), sy=Math.sin(cam.yaw), cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch), H=1.25, span=Math.max(1,f.W-4);
     const rr=r*.82, oy=cy+rr*.12;
     const proj=(u,v,h)=>{const x=u*cy2+v*sy, zz=-u*sy+v*cy2, y=(h-.5)*H;return [cx+rr*x,oy-rr*(y*cp-zz*sp),y*sp+zz*cp];};
-    const own=S.slice==='arriving'?reachAt(R,t):Math.min(t,f.W)-4, lo=proj(0,0,0), hi=proj(0,0,1), now=proj(0,0,Math.max(0,Math.min(1,own/span))), tris=[];
+    const own=slice==='arriving'?reachAt(R,t):Math.min(t,f.W)-4, lo=proj(0,0,0), hi=proj(0,0,1), now=proj(0,0,Math.max(0,Math.min(1,own/span))), tris=[];
     if(tone) for(let i=0;i<n;i++){
       if(tone.rad[i]<0||R.far[i]) continue;
       const h=tone.rad[i]/span, a=proj(R.Q[6*i],R.Q[6*i+1],h), b=proj(R.Q[6*i+2],R.Q[6*i+3],h), c=proj(R.Q[6*i+4],R.Q[6*i+5],h);
@@ -417,7 +529,7 @@ function drawView(G){
     tris.sort((p,q)=>p[0]-q[0]);
     ctx.strokeStyle='rgba(128,231,238,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(lo[0],lo[1]);ctx.lineTo(hi[0],hi[1]);ctx.stroke();
     // every winding the observer can work out so far, at its place and version
-    const name=detector(), reach=t<4?-1:S.slice==='version'?Infinity:reachAt(R,t), newest=new Set(marks);
+    const name=detector(), reach=t<4?-1:slice==='version'?Infinity:reachAt(R,t), newest=new Set(marks);
     const dot=(e,big)=>{
       const a=f.site[2*e[0]], k=f.site[2*e[0]+1];
       if(R.far[a]) return;
@@ -427,7 +539,7 @@ function drawView(G){
     };
     if(name&&t>=4){
       ctx.globalAlpha=.8;
-      for(const e of f.events[name]){if(e[3]>reach) break;if(S.slice==='version'&&e[1]>t-4) continue;if(!newest.has(e)) dot(e,false);}
+      for(const e of f.events[name]){if(e[3]>reach) break;if(slice==='version'&&e[1]>t-4) continue;if(!newest.has(e)) dot(e,false);}
       ctx.globalAlpha=1;
     }
     paint(ctx,tris,false,.88);
@@ -438,53 +550,8 @@ function drawView(G){
     return;
   }
   const place=cells(R,G,colourOf);
-  ctx.font='700 12px "IBM Plex Mono",ui-monospace,Menlo,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
-  for(const e of marks){
-    const o=9*f.site[2*e[0]], k=f.site[2*e[0]+1], p=place(o+3*k), q=place(o+3*((k+1)%3)), col=e[2]>0?PLUS:MINUS;
-    if(p[2]<.05) continue;
-    const size=Math.max(2.6,Math.min(8,.45*Math.hypot(p[0]-q[0],p[1]-q[1])));
-    if(size<6){ctx.fillStyle=col;ctx.strokeStyle='#061012';ctx.lineWidth=1;ctx.beginPath();ctx.arc(p[0],p[1],size,0,2*Math.PI);ctx.fill();ctx.stroke();continue;}
-    const sure=S.field==='projected'&&f.wind[e[1]].projected.certified.includes(e[0]);
-    ctx.fillStyle='rgba(6,16,18,.86)';ctx.strokeStyle=col;ctx.lineWidth=sure?2.6:1.4;
-    ctx.beginPath();ctx.arc(p[0],p[1],size,0,2*Math.PI);ctx.fill();ctx.stroke();
-    ctx.fillStyle=col;ctx.fillText(e[2]>0?'+':'−',p[0],p[1]+.5);
-  }
+  drawMarks(R,G,place,marks);
   tags(R,G);
-}
-
-function drawOrder(R,G){
-  const ctx=G.ctx, width=G.width, height=G.height;
-  const E=eventOrder(R), t=S.t, n=E.n, L=46, Rt=14, T0=58, B=74;
-  const colW=(width-L-Rt)/n, rowH=(height-T0-B)/Math.max(1,R.W-1), rad=n<=20?4.2:2.4;
-  const X=h=>L+(E.colOf[h]+.5)*colW, Y=v=>height-B-(v-1)*rowH;
-  const me=t>=1?E.id.get(E.key(E.obs,Math.min(t,R.W))):-1;
-  const mine=i=>me>=0&&(i===me||((E.past[me*E.words+(i>>>5)]>>>(i&31))&1));
-  ctx.lineWidth=1;
-  for(const bright of [false,true]){
-    ctx.strokeStyle=bright?'rgba(128,231,238,.5)':'rgba(128,160,170,.12)';
-    ctx.beginPath();
-    E.ev.forEach((e,i)=>{
-      if(!!mine(i)!==bright) return;
-      for(const p of e.pre){const s=E.ev[p];ctx.moveTo(X(s.h),Y(s.v));ctx.lineTo(X(e.h),Y(e.v));}
-    });
-    ctx.stroke();
-  }
-  E.ev.forEach((e,i)=>{
-    const own=mine(i);
-    ctx.fillStyle=i===me?'#ffffff':own?(e.v<=3?'#ffc57c':e.v===4?'#3fd1b1':'#80e7ee'):e.v<=t?'#3b6166':'#22393c';
-    ctx.beginPath();ctx.arc(X(e.h),Y(e.v),i===me?rad+2:rad,0,2*Math.PI);ctx.fill();
-  });
-  ctx.font='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';ctx.fillStyle='#9ab4b5';ctx.textBaseline='middle';ctx.textAlign='right';
-  for(let v=1;v<=R.W;v++) if(R.W<=12||v%2===1||v===R.W) ctx.fillText(String(v),L-12,Y(v));
-  ctx.save();ctx.translate(12,height/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText('version of each home',0,0);ctx.restore();
-  ctx.textAlign='center';
-  for(let d=0;d<=E.rings;d++){
-    const hs=[];for(let h=0;h<n;h++) if(E.dist[h]===d) hs.push(X(h));
-    const a=Math.min(...hs), b=Math.max(...hs);
-    ctx.strokeStyle='#34575b';ctx.beginPath();ctx.moveTo(a-colW*.35,height-B+12);ctx.lineTo(b+colW*.35,height-B+12);ctx.stroke();
-    ctx.fillText(String(d),(a+b)/2,height-B+23);
-  }
-  ctx.textAlign='right';ctx.fillText(`contacts from ${R.meta.observer.label}`,width-Rt,height-B+38);
 }
 
 // ---- what the page says
@@ -504,6 +571,10 @@ function readingOf(R,i,r){
 }
 const nameOf=(R,i)=>`Home ${fmt(R.cell?R.cell[i]:i)}${R.meta.kind==='slice'?' of the slice':''}`;
 const lastFrame=R=>fieldReady(R)&&R.field.plan.radius<0?Math.max(R.W,R.field.W):R.W;
+const homesText=list=>list.join(', ');
+const swatch=(c,text,ring)=>`<span><i style="background:${css(c)}${ring?';outline:1px solid #34575b':''}"></i>${text}</span>`;
+const dot=(colour,text)=>`<span><i style="background:${colour}"></i>${text}</span>`;
+const stroke=(colour,text,dash)=>`<span><i style="width:1.3rem;height:0;border-radius:0;border-top:2px ${dash||'solid'} ${colour}"></i>${text}</span>`;
 
 function paintAll(){
   const R=S.R;
@@ -519,13 +590,14 @@ function paintAll(){
   let label=`Every home at its own version ${fmt(t)} · ${doing}`;
   if(t>=4) label+=` · ${who} holds ${fmt(held)}${m.settled?` of ${fmt(m.screen_homes)}`:''}`;
   if(fieldReady(R)&&R.field.plan.radius<0&&t>4){const F=R.field.F;let done=0;for(let i=0;i<R.n;i++) done+=4+F.reach[i]<=t;label+=` · ${fmt(done)} of ${fmt(R.n)} homes hold every seal`;}
-  const swatch=(c,text,ring)=>`<span><i style="background:${css(c)}${ring?';outline:1px solid #34575b':''}"></i>${text}</span>`;
   let legend, caption;
   if(!R.every) legend=swatch(arrivalColour(4,R.W),`every seal of the cell reached ${esc(who)}, early`)+swatch(arrivalColour(R.W,R.W),'late')+swatch(PART,'some seals of the cell')+swatch(QUIET,'written, not received');
   else if(S.left==='held') legend=swatch(QUIET,'holds few seals')+swatch([63,209,177],'holds most')+swatch([214,255,250],'holds every seal')+swatch(FRESH,`reached ${esc(who)} at this version`);
   else if(S.left==='arrival') legend=swatch(arrivalColour(4,R.W),`reached ${esc(who)} early`)+swatch(arrivalColour(R.W,R.W),'late')+swatch(FRESH,'at this version')+swatch(QUIET,'written, not received');
   else legend=SUM_RGB.map((c,k)=>swatch(c,SUM_TEXT[k])).join('')+swatch(FRESH,`reached ${esc(who)} at this version`)+swatch(mix(UNKNOWN,SUM_RGB[3],.3),'dim: not received');
-  caption=`Every home takes the same version at once: one legal order of the law's moves, and every legal order leaves the same records. A seal travels one contact per version. Bright: the seals ${esc(who)} holds.`+(R.every?'':` Each drawn cell stands for ${fmt(4**m.mesh.shift)} homes.`);
+  if(pairMarks(R)) legend+=stroke(PLUS,'around a + corner')+stroke(MINUS,'around a − corner','dashed');
+  caption=`Every home takes the same version at once: one legal order of the law's moves, and every legal order leaves the same records. A seal travels one contact per version. Bright: the seals ${esc(who)} holds.`+(R.every?'':` Each drawn cell stands for ${fmt(4**m.mesh.shift)} homes.`)
+    +(pairMarks(R)?' Outlined: the homes around each corner marked on the right.':'');
   if(S.pick>=0&&R.every){
     const i=S.pick, f=R.first[i], k=Math.min(t,3);
     caption=`${nameOf(R,i)} at its version ${fmt(t)} · ${k?sealText(R,i,k):'nothing written'}${t>=4?` · ${f&&f<=t?`${esc(who)} holds its seal since version ${fmt(f)}`:`${esc(who)} does not hold its seal`}`:''}`;
@@ -534,41 +606,65 @@ function paintAll(){
   by('legend').innerHTML=legend;
   by('caption').innerHTML=caption;
   // right: what the observer reads
-  by('view-title').textContent=S.view==='order'?'The order of the events':`What ${who} reads`;
+  const law=LAW_KINDS.includes(S.view)?lawOf(R):null, T=law?.T;
+  by('view-title').textContent=S.view==='order'?`The causal set ${who} reconstructs`:S.view==='fit'?`A curved 3+1D fit to the order ${who} reconstructs`
+    :S.view==='growth'?`The region ${who} has surveyed`:S.pair?'A pair of windings in the field':`What ${who} reads`;
   let vlabel='', vlegend='', vcaption='';
+  const wait=law&&law.state!=='ready'?(law.state==='failed'?`The causal set could not be reconstructed: ${law.error}`:'Reconstructing the causal set from the seals…'):'';
   if(S.view==='order'){
-    const E=eventOrder(R), me=t>=1?E.id.get(E.key(E.obs,own)):-1;
-    let before=0;
-    if(me>=0) for(let w=0;w<E.words;w++){let x=E.past[me*E.words+w];while(x){x&=x-1;before++;}}
-    vlabel=`${Who} at its version ${fmt(own)} · ${fmt(before)} of ${fmt(E.ev.length)} events precede it`;
-    vlegend=`<span><i style="background:#ffc57c"></i>reply</span><span><i style="background:#3fd1b1"></i>seal</span><span><i style="background:#80e7ee"></i>collection</span><span><i style="background:#3b6166"></i>written, not before this version of ${esc(who)}</span>`;
-    vcaption=`Every reply, seal and collection of the ${fmt(E.n)} homes, one column per home, with the arrows of dependence. ${fmt(E.ordered)} pairs of events have an order and ${fmt(E.unordered)} have none. Bright: what precedes the chosen version of ${esc(who)}.`;
+    if(wait) vlabel=wait;
+    else{
+      const a=law.at[Math.min(t,T)];
+      vlabel=t<1?`${Who} has written nothing yet`:`${Who} at its version ${fmt(own)} · ${fmt(a.events)} events up to its record · ${fmt(a.ordered)} pairs with an order · ${fmt(a.incomparable)} with none`;
+      vlegend=dot('#ffc57c','reply')+dot('#3fd1b1','seal')+dot('#80e7ee','collection')+dot('#ffffff',`the record of ${esc(who)}`)+dot('#3b6166','not before that record');
+      vcaption=`Every reply, seal and collection of the ${fmt(law.n)} homes, reconstructed from the ${fmt(law.n)} seals ${esc(who)} holds at its last version: one column per home, with the ${fmt(law.arcs.length)} arrows of dependence. Bright: its record at version ${fmt(own)} and what precedes it.`
+        +` <span class="status">An arrow orders two records. It measures no elapsed time, and the same version of two homes is no common moment. Columns and rows belong to the drawing.</span>`;
+    }
+  }else if(S.view==='fit'){
+    if(wait) vlabel=wait;
+    else{
+      const a=law.at[Math.min(t,T)], f=law.fit.totals[Math.min(t,T)], c=law.witness.short_tube_control.path, j=Math.floor(c[1]/T);
+      vlabel=t<1?`${Who} has written nothing yet`:`${Who} at its version ${fmt(own)} · ${fmt(f.ordered+f.unrelated)} pairs of ${fmt(a.events)} events`
+        +(f.ordered+f.unrelated?` · ${fmt(f.ordered)} with an order, all inside the cone · ${fmt(f.unrelated)} with none, all outside · smallest gap ${f.gap}/${T+2} of a version`:'');
+      vlegend=swatch([255,197,124],'pairs with an order')+swatch([128,231,238],'pairs with none')+stroke('#ffffff','edge of the cone','dashed')+stroke('#ffc57c','edge with tubes a third as long','dotted');
+      vcaption=`The order witness of the law: every event a round chamber, every arrow a tube of length ${T+1}/${T+2} per version, the version as time. Each cell counts the pairs up to the record of ${esc(who)}, by their gap of versions and their shortest path along the tubes.`
+        +` <span class="status">The same construction works with two-dimensional chambers: the order admits a curved 3+1D spacetime and selects no three spatial directions, no metric and no equation of gravity. The version as time supplies no measured synchronization. Control: with tubes a third as long, reply 1 of ${esc(who)} and reply 3 of home ${j}, which have no order, would lie inside one cone.</span>`;
+    }
+  }else if(S.view==='growth'){
+    const a=lawReady(R)?law.at[Math.min(t,T)]:null;
+    vlabel=t<4?`${Who} at its version ${t} · it holds no seal yet`:`${Who} at its version ${fmt(own)} · seals from ${fmt(reach)} contacts · ${fmt(held)} of ${fmt(m.screen_homes)} seals`+(a?` · ${fmt(a.events)} events up to its record`:'');
+    if(wait&&law.state==='failed') vlabel+=` · ${wait}`;
+    vlegend=swatch(arrivalColour(4,R.W),'seal arrived early')+swatch(arrivalColour(R.W,R.W),'late')+swatch(FRESH,'at this version');
+    vcaption=`Counted from its records: the seals ${esc(who)} holds and the events up to its record. Supplied by the drawing: the flat chart around ${esc(who)}, and the height, the version at which the first seal around a corner arrived.`
+      +(R.far.some(x=>x)?` The home opposite ${esc(who)} is the rim of the chart and is not drawn.`:'')
+      +` <span class="status">On a flat screen the seals from r contacts number 3r, and those within r contacts 1 + 3r(r + 1)/2 (dashed below). That is the growth of a surface. No record here selects a third spatial direction, and the law's records hold no surveyed volume.</span>`;
   }else if(S.view==='field'){
-    const f=R.field;
+    const f=R.field, slice=sliceNow();
     if(!fieldReady(R)) vlabel=f?.state==='failed'?`The field could not be worked out: ${f.error}`:`Working out the field from the seals… ${Math.round(100*(f?.progress||0))}%`;
     else{
       const marks=marksAt(R,t), plus=marks.filter(e=>e[2]>0).length, minus=marks.length-plus, name=detector();
       const far=f.plan.radius>=0&&own-4>f.plan.radius?` · worked out here to ${fmt(f.plan.radius)} contacts`:'';
       if(t<4) vlabel=`${Who} at its version ${t} · it holds no seal yet`;
-      else if(S.slice==='arriving') vlabel=`${Who} at its version ${fmt(own)} · ${(reach*TICK).toFixed(3)} on its modular hand since its seal · seals from ${fmt(reach)} contacts${far}`+(name?` · windings + ${plus} − ${minus}`:'');
-      else vlabel=`Every home at its own version ${fmt(t)} · ${((t-4)*TICK).toFixed(3)} on its modular hand since its seal`+(name?` · windings + ${plus} − ${minus}`:'');
+      else if(slice==='arriving') vlabel=`${Who} at its version ${fmt(own)} · ${(reach*TICK).toFixed(3)} on its modular hand since its seal · seals from ${fmt(reach)} contacts${far}`+(name?` · windings\u00a0+\u00a0${plus}\u00a0−\u00a0${minus}`:'');
+      else vlabel=`Every home at its own version ${fmt(t)} · ${((t-4)*TICK).toFixed(3)} on its modular hand since its seal`+(name?` · windings\u00a0+\u00a0${plus}\u00a0−\u00a0${minus}`:'');
       const wheel=text=>`<span><i style="width:4.4rem;border-radius:2px;background:${WHEEL}"></i>${text}</span>`;
       const dark=text=>`<span><i style="background:${css(phase(0,0,[]))};outline:1px solid #34575b"></i>${text}</span>`;
       const turn=`<span><i style="background:#061012;outline:1.5px solid ${PLUS}"></i>turns once, +</span><span><i style="background:#061012;outline:1.5px solid ${MINUS}"></i>−</span>`;
-      const none=swatch(UNKNOWN,S.slice==='arriving'?'no seal yet':'not worked out',true);
+      const none=swatch(UNKNOWN,slice==='arriving'?'no seal yet':'not worked out',true);
       const what=S.field==='projected'?`Colour: the direction of Z = (|A|² − |B|², 2A·B), where A and B add a home's two reported signs along their ports. Marked: corners that Z turns around once.`
         :S.field==='sums'?`Colour: the direction of (X, Y), the sums of a home's two reported signs. Marked: corners that (X, Y) turns around once.`
         :`Colour: U, the sum of the decisions a home holds. One number has no direction, so nothing turns around a corner.`;
       vlegend=(S.field==='projected'?wheel('direction of Z')+dark('A and B equal, at right angles')+turn:S.field==='sums'?wheel('direction of (X, Y)')+dark('both small')+turn
         :swatch(SUM_RGB[0],'more differences')+swatch(SUM_RGB[3],'more agreements'))+none;
-      const how=S.slice==='arriving'?`What ${esc(who)} can work out from the seals it holds: a home d contacts away at its version ${fmt(own)} − d.`
+      const how=slice==='arriving'?`What ${esc(who)} can work out from the seals it holds: a home d contacts away at its version ${fmt(own)} − d.`
         :`Every home at one version, worked out from the seals ${esc(who)} holds ${f.plan.radius<0?'at its last version':`within ${fmt(f.plan.radius)} contacts`}.`;
       vcaption=`${how} ${what}`+(S.layout==='history'?` Upward: the version of each home. Dots: windings found so far.`:'');
       if(S.pick>=0&&t>=4){
         const q=readingOf(R,S.pick,radiusOf(R,S.pick,t));
         vcaption=q?`${nameOf(R,S.pick)} at its version ${fmt(q.version)}, ${fmt(q.seals)} seals · |A| ${q.a.toFixed(2)} · |B| ${q.b.toFixed(2)} · angle between them ${Number.isFinite(q.angle)?q.angle.toFixed(0)+'°':'·'} · X ${signed(q.x)} · Y ${signed(q.y)} · U ${signed(q.u)}`
           :`${nameOf(R,S.pick)}: ${esc(who)} cannot work out a reading of this home at its version ${fmt(own)}.`;
-      }else if(name) vcaption+=` <span class="status">The detector and the filling between homes are choices of this reader. A winding is no charge and no particle.</span>`;
+      }else if(S.pair) vcaption+=` <span class="status">The detector and the filling between homes are choices of this reader. A winding counts a net index: it is no charge and no particle. Once every home holds every seal, all read alike and no corner turns.</span>`;
+      else if(name) vcaption+=` <span class="status">The detector and the filling between homes are choices of this reader. A winding is no charge and no particle.</span>`;
     }
   }
   by('view-label').textContent=vlabel;by('view-label').hidden=!vlabel;
@@ -585,17 +681,65 @@ function runInfo(R){
   const homes=m.kind==='slice'?`${fmt(m.screen_homes)} homes of the slice around observer 0`:`${fmt(m.screen_homes)} homes`;
   const state=m.settled?'every seal delivered':m.kind==='slice'?`seals from ${fmt(m.radius)} contacts · a slice is never settled`:`seals from ${fmt(m.radius)} contacts`;
   const src=m.source?.url?` · <a href="${esc(m.source.url)}">source files</a>`:'';
-  by('run-info').innerHTML=`<b>Janus v1</b>, the repair law · ${where} · seed ${m.seed} · ${homes} · ${esc(o.label)} · versions 1 to ${fmt(m.last_version)} · ${state}${src}`;
+  const made=m.live?` · settled in this page by the kernel${m.prepared?.length?` · prepared input at ${m.prepared.map(p=>`home ${p.home}`).join(', ')}, every other input as the seed draws it`:''}`:'';
+  by('run-info').innerHTML=`<b>Janus v1</b>, the repair law · ${where} · seed ${m.seed} · ${homes} · ${esc(o.label)} · versions 1 to ${fmt(m.last_version)} · ${state}${made}${src}`;
 }
 
 function instruments(R){
-  const host=by('traces'), m=R.meta, cursors=[], W=lastFrame(R);
+  const host=by('traces'), m=R.meta, cursors=[], W=lastFrame(R), who=m.observer.label;
   host.textContent='';
   const onScrub=t=>{stop();S.t=t;paintAll();};
   const add=o=>cursors.push(trace(host,{W,P:W,onScrub,...o}));
   const section=text=>{const p=document.createElement('p');p.className='trace-section';p.textContent=text;host.append(p);};
+  const note=html=>{const p=document.createElement('p');p.className='status';p.style.margin='.8rem 0 0';p.innerHTML=html;host.append(p);};
+  const table=(head,rows,numbers=true)=>{
+    const el=document.createElement('table');el.className='mini';
+    const cell=(tag,c,i)=>`<${tag}${numbers&&i?' class="num"':''}>${c}</${tag}>`;
+    el.innerHTML=`<thead><tr>${head.map((c,i)=>cell('th',c,i)).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>cell('td',c,i)).join('')}</tr>`).join('')}</tbody>`;
+    host.append(el);
+  };
+  const done=()=>t=>{for(const c of cursors) c(t);};
   const ink='#a9c6c8', cool='#80e7ee', warm='#ffc57c';
-  if(S.view==='order') return ()=>{};
+  if(LAW_KINDS.includes(S.view)){
+    const L=R.law;
+    if(!lawReady(R)) return ()=>{};
+    const T=L.T, at=t=>L.at[Math.max(0,Math.min(t,T))];
+    if(S.view==='growth'){
+      const r=t=>Math.min(t,R.W)-4;
+      section(`${who} · the seals it holds`);
+      add({title:'New seals at this version',
+        legend:`<span><i style="border-color:${cool}"></i>seals from one contact farther</span><span><i class="dash" style="border-color:${ink}"></i>flat screen, 3r</span>`,
+        series:[{get:t=>R.ring[t],from:4,to:R.W,color:cool},{get:t=>t===4?1:3*(t-4),from:4,to:R.W,color:ink,dash:'4 3'}],readout:t=>t<4||t>R.W?'·':`${fmt(R.ring[t])} <small>flat screen ${fmt(t===4?1:3*(t-4))}</small>`});
+      add({title:'Seals held',
+        legend:`<span><i style="border-color:${cool}"></i>seals within its reach</span><span><i class="dash" style="border-color:${ink}"></i>flat screen, 1 + 3r(r + 1)/2</span>`,
+        series:[{get:t=>R.held[Math.min(t,R.W)],from:4,to:W,color:cool},{get:t=>1+3*r(t)*(r(t)+1)/2,from:4,to:W,color:ink,dash:'4 3'}],
+        readout:t=>t<4?'·':`${fmt(R.held[Math.min(t,R.W)])} of ${fmt(m.screen_homes)} <small>flat screen ${fmt(1+3*r(t)*(r(t)+1)/2)}</small>`});
+      section(`${who} · the past of its record`);
+      add({title:'Events up to its record',series:[{get:t=>at(t).events,from:0,to:W,color:warm}],readout:t=>`${fmt(at(t).events)} <small>of ${fmt(L.size)} reconstructed</small>`});
+      note(`The counts of a flat screen are those of the law's refinement limit. This screen is a closed sphere of ${fmt(m.screen_homes)} homes, so the shells shrink again and the last seal arrives at version ${fmt(R.W)}.`);
+      return done();
+    }
+    section(`${who} · the past of its record, version by version`);
+    if(S.view==='order') add({title:'Events up to its record',series:[{get:t=>at(t).events,from:0,to:W,color:cool}],readout:t=>`${fmt(at(t).events)} <small>of ${fmt(L.size)} reconstructed</small>`});
+    add({title:S.view==='fit'?'Pairs decided by the witness':'Pairs of those events',
+      legend:`<span><i style="border-color:${warm}"></i>with an order</span><span><i style="border-color:${cool}"></i>with none</span>`,
+      series:[{get:t=>at(t).ordered,from:0,to:W,color:warm},{get:t=>at(t).incomparable,from:0,to:W,color:cool}],
+      readout:t=>`${fmt(at(t).ordered)} · ${fmt(at(t).incomparable)}`});
+    if(S.view==='fit'){
+      const f=t=>L.fit.totals[Math.max(0,Math.min(t,T))];
+      add({title:`Smallest gap from the cone, in ${T+2}ths of a version`,range:[0,2],series:[{get:t=>Number.isFinite(f(t).gap)?f(t).gap:NaN,from:0,to:W,color:ink}],
+        readout:t=>Number.isFinite(f(t).gap)?`${f(t).gap}/${T+2}`:'·'});
+    }
+    section('The three scopes of the law\'s reader');
+    const s=L.scopes, row=(text,c)=>[text,fmt(c.events),fmt(c.ordered),fmt(c.incomparable)];
+    table(['','events','pairs with an order','pairs with none'],[row('Common to the last record of every home',s.common),row(`Up to the last record of ${esc(who)}`,s.receiver),row('Every reconstructed event',s.reconstructed)]);
+    const all=L.fit.totals[T+1];
+    note(`${fmt(L.arcs.length)} arrows · order ${esc(L.order.slice(0,16))}… · run ${esc(L.digest.slice(0,16))}…`
+      +(S.view==='fit'?` · the witness decides all ${fmt(all.ordered+all.unrelated)} pairs as the closure of the arrows does, with gap ${all.gap}/${T+2}`:'')
+      +`<br>The same numbers: <code>node tools/janus-readers.mjs causal --homes ${m.screen_homes} --seed ${m.seed} --observer ${m.observer.local}${m.prepared?.length?' --prepare tape.json':''}</code>`
+      +(m.prepared?.length?`, with the prepared tape <code>${esc(JSON.stringify(Object.fromEntries(m.prepared.map(({home,...rest})=>[home,rest]))))}</code> in tape.json`:''));
+    return done();
+  }
   if(S.view==='field'){
     if(!fieldReady(R)) return ()=>{};
     const f=R.field, me=R.ownRow, top=f.W, at=t=>t<4||t>top?null:readingOf(R,me,Math.min(t,R.W)-4);
@@ -603,7 +747,38 @@ function instruments(R){
     const text=name=>t=>{if(t<4||t>top) return '·';const w=f.wind[Math.min(t-4,f.wind.length-1)][name];return `+ ${w.positive.length} &nbsp;− ${w.negative.length}${w.open.length?` <small>${w.open.length} undefined</small>`:''}${w.certified?.length?` <small>${w.certified.length} with A and B at right angles</small>`:''}`;};
     const legend=`<span><i style="border-color:${PLUS}"></i>corners turned around once, +</span><span><i style="border-color:${MINUS}"></i>−, drawn downward</span>`;
     section(`Windings · every home at one version${f.plan.radius<0?'':`, within ${fmt(f.plan.radius)} contacts`}`);
-    add({title:'Z of the two vectors A and B',kind:'step',legend,series:[{get:count('projected',1),from:4,to:W,color:PLUS},{get:count('projected',-1),from:4,to:W,color:MINUS}],readout:text('projected')});
+    add({title:'Z of the two vectors A and B',kind:'step',height:S.pair?86:58,legend,series:[{get:count('projected',1),from:4,to:W,color:PLUS},{get:count('projected',-1),from:4,to:W,color:MINUS}],readout:text('projected')});
+    if(S.pair){
+      const single=t=>{if(t<4||t>top) return NaN;const w=f.wind[Math.min(t-4,f.wind.length-1)].projected;return w.positive.length===1&&w.negative.length===1&&!w.open.length?1:0;};
+      add({title:'Exactly one + corner and one − corner',kind:'step',height:40,range:[0,1.25],series:[{get:single,from:4,to:W,color:'#ffffff'}],
+        readout:t=>{const x=single(t);return Number.isNaN(x)?'·':x?'a pair':'no pair';}});
+      // where the last + and − sit, version by version
+      const track=f.plan.radius<0?pairTrack(R):null;
+      if(track?.clean){
+        const where=id=>`homes ${homesText(f.C.rings[id].homes)}`;
+        const gap=a=>a.contacts?`${fmt(a.contacts)} contact${a.contacts>1?'s':''} apart`:`side by side, sharing home${a.shared.length>1?'s':''} ${homesText(a.shared)}`;
+        section('The last + and −, by version of the homes');
+        table(['Version','+ around','− around',''],[...track.rows.map(r=>[fmt(r.version),where(r.plus[0]),where(r.minus[0]),gap(r.apart)]),
+          ...(track.end<top?[[`${fmt(track.end+1)} to ${fmt(top)}`,'no corner turns','','']]:[])],false);
+      }else if(track) note(`The field last turns at version ${fmt(track.end)}, around more than one pair of corners.`);
+      else note('No corner of this field turns at any version.');
+      const loops=loopsOf(R);
+      if(loops){
+        const value=(t,k)=>t>=4&&t<=loops.last&&loops.index[t]?loops.index[t][k]:NaN, both=t=>t>=4&&t<=loops.last&&loops.index[t]?`(${net(loops.index[t][0])}, ${net(loops.index[t][1])})`:'·';
+        section('The pair reader of the law · eight homes around two loops');
+        add({title:'Net index of each loop, every home at its own version',kind:'step',range:[-1.5,1.5],
+          legend:`<span><i style="border-color:${PLUS}"></i>loop of homes ${homesText(loops.loops[0])}</span><span><i style="border-color:${MINUS}"></i>loop of homes ${homesText(loops.loops[1])}</span>`,
+          series:[{get:t=>value(t,0),from:4,to:W,color:PLUS},{get:t=>value(t,1),from:4,to:W,color:MINUS}],readout:both});
+        const fc=loops.forecast, seeded=String(m.seed)==='1044';
+        note((fc?`At version 6 the eight homes hold ${fc.known} of the 60 pages. Each of the ${fc.inputs} legal inputs of the one missing reply (${fc.legal} pages) gives (${net(fc.predicted[0])}, ${net(fc.predicted[1])}) at version 7. Read at version 7: ${both(7)}. At version 8: ${both(8)}.`
+          :'At version 6 the eight homes cannot forecast version 7 on this run: the reader of the law stops.')
+          +Object.entries(loops.stops).map(([v,why])=>` At version ${v} the reader of the law gives no index: ${esc(why.toLowerCase())}.`).join('')
+          +(seeded&&m.input==='pole'?'<br>The control of the law: the pole of home 2 in slot 3 is turned to its opposite, and the pair is gone one version earlier.'
+            :seeded?'<br>The record of the law: the pair lasts one interval of versions, 6 to 7, and is gone at version 8. The example was selected after inspection.':''));
+      }
+      note(`One version is ${TICK.toFixed(4)} on a home's modular hand, π / (6 ln 3). The same version of two homes is no common moment.`);
+      return done();
+    }
     add({title:'The two sums (X, Y)',kind:'step',legend,series:[{get:count('sums',1),from:4,to:W,color:PLUS},{get:count('sums',-1),from:4,to:W,color:MINUS}],readout:text('sums')});
     section(`${m.observer.label} · its own reading`);
     const spread=t=>{const q=at(t);return q?Math.sqrt(3*q.seals):NaN;};
@@ -619,10 +794,8 @@ function instruments(R){
       legend:`<span><i style="border-color:${cool}"></i>X</span><span><i style="border-color:${warm}"></i>Y</span><span><i class="dash" style="border-color:${ink}"></i>±√(3 × seals)</span>`,
       series:[{get:t=>at(t)?.x??NaN,from:4,to:W,color:cool},{get:t=>at(t)?.y??NaN,from:4,to:W,color:warm},{get:spread,from:4,to:W,color:ink,dash:'4 3'},{get:t=>-spread(t),from:4,to:W,color:ink,dash:'4 3'}],
       readout:t=>{const q=at(t);return q?`X ${signed(q.x)} · Y ${signed(q.y)}`:'·';}});
-    const note=document.createElement('p');note.className='status';note.style.margin='.8rem 0 0';
-    note.textContent=`One version is ${TICK.toFixed(4)} on a home's modular hand, π / (6 ln 3). The same version of two homes is no common moment.`;
-    host.append(note);
-    return t=>{for(const c of cursors) c(t);};
+    note(`One version is ${TICK.toFixed(4)} on a home's modular hand, π / (6 ln 3). The same version of two homes is no common moment.`);
+    return done();
   }
   section(`${m.observer.label} · its own three replies`);
   const own=document.createElement('p');own.className='status';own.style.margin='.2rem 0 .1rem';
@@ -648,52 +821,66 @@ function instruments(R){
     legend:`<span><i style="border-color:${warm}"></i>share of all replies held</span><span><i class="dash" style="border-color:${ink}"></i>one half</span>`,
     series:[{get:t=>R.split[at(t)],from:4,to:W,color:warm},{get:()=>.5,from:4,to:W,color:ink,dash:'4 3'}],
     readout:t=>Number.isFinite(R.split[at(t)])?R.split[at(t)].toFixed(4):'·'});
-  const note=document.createElement('p');note.className='status';note.style.margin='.8rem 0 0';
-  note.textContent=`A version counts the observer's own commitments. One version is ${TICK.toFixed(4)} on its modular hand.`;
-  host.append(note);
-  return t=>{for(const c of cursors) c(t);};
+  note(`A version counts the observer's own commitments. One version is ${TICK.toFixed(4)} on its modular hand.`);
+  return done();
 }
 
-const canOrder=R=>R.meta.kind==='sphere'&&R.meta.screen_homes<=80&&R.meta.settled&&R.meta.mesh.complete;
-const can=(R,kind)=>kind==='records'||(kind==='order'?canOrder(R):!!fieldPlan(R));
+const can=(R,kind)=>kind==='records'||(LAW_KINDS.includes(kind)?liveable(R.meta):kind==='pair'?fieldPlan(R)?.radius<0:!!fieldPlan(R));
 // the same from a line of the list, before the replay is read
-const lineCan=(e,kind)=>kind==='records'||(kind==='order'?e.kind==='sphere'&&e.settled&&e.screen_homes<=80&&e.mesh.complete:e.mesh.shift===0);
+const lineCan=(e,kind)=>kind==='records'||(LAW_KINDS.includes(kind)?liveable(e):kind==='pair'?e.kind==='sphere'&&e.settled&&e.mesh.complete&&e.mesh.shift===0&&e.screen_homes<=FIELD_HOMES:e.mesh.shift===0);
+// an experiment that no stored drawing of this journal can show opens on a screen settled here
+const hasCase=kind=>kind==='pair'||LAW_KINDS.includes(kind);
 const sameJournal=(a,b)=>screenKey(a)===screenKey(b)&&a.seed===b.seed&&a.observer.name===b.observer.name;
+const otherDrawing=(R,kind)=>!R.item.local&&!R.item.live&&S.list.find(x=>sameJournal(x,R.item)&&lineCan(x,kind));
 function fill(select,kinds,text,value){
   select.textContent='';
   for(const k of kinds) select.append(new Option(text[k],k));
   select.value=value;
 }
 function setKind(kind,repaint=true){
-  const R=S.R;
-  if(R&&!can(R,kind)) kind=kind==='order'&&fieldPlan(R)?'projected':'records';
-  S.view=FIELDS.includes(kind)?'field':kind;
-  if(S.view==='field') S.field=kind;
+  const R=S.R, before=kindNow();
+  if(R&&!can(R,kind)) kind=fieldPlan(R)?'projected':'records';
+  S.pair=kind==='pair';
+  S.view=S.pair||FIELDS.includes(kind)?'field':kind;
+  if(S.view==='field') S.field=S.pair?'projected':kind;
   for(const b of document.querySelectorAll('#layouts button')) b.setAttribute('aria-pressed',String(b.dataset.layout===S.layout));
   by('field-controls').hidden=S.view!=='field';
+  by('case-box').hidden=!S.pair;
   by('view-canvas').hidden=S.view==='records';
-  fill(by('field-slice'),SLICES,SLICE_TEXT,S.slice);
+  fill(by('field-slice'),SLICES,SLICE_TEXT,sliceNow());
   fill(by('experiment'),KINDS,KIND_TEXT,kind);
   if(!R) return;
-  for(const o of by('experiment').options) o.disabled=!can(R,o.value)&&!(!R.item.local&&S.list.some(e=>sameJournal(e,R.item)&&lineCan(e,o.value)));
+  for(const o of by('experiment').options) o.disabled=!can(R,o.value)&&!hasCase(o.value)&&!otherDrawing(R,o.value);
   const whole=fieldPlan(R)?.radius<0, left=LEFT.filter(k=>k!=='held'||whole);
   if(!left.includes(S.left)) S.left='decisions';
   fill(by('colour'),left,LEFT_TEXT,S.left);
   by('colour-box').hidden=!R.every;
   by('layouts').querySelector('[data-layout=screen]').textContent=R.flat?'Screen':'Sphere';
   if(fieldPlan(R)&&!R.field) buildField(R);
+  if(S.pair){
+    const now=caseOf(R.meta), box=by('case');
+    box.textContent='';
+    if(!now) box.append(new Option('This run',''));
+    for(const c of CASES) box.append(new Option(c.text,c.id));
+    box.value=now?now.id:'';
+    if(before!=='pair') R.opening=true;
+    openPair(R);
+  }
   S.cursor=instruments(R);
   if(repaint) paintAll();
 }
 
 function saveState(){
   if(!S.R||S.playing||S.R.item.local) return;
-  const q=new URLSearchParams();
-  q.set('run',S.R.item.id);
-  if(kindNow()!==KINDS[0]) q.set('view',kindNow());
+  const q=new URLSearchParams(), m=S.R.meta;
+  if(S.R.item.live){
+    q.set('screen',m.screen_homes);q.set('seed',String(m.seed));q.set('obs',m.observer.local);
+    if(m.input!=='seed') q.set('input',m.input);
+  }else q.set('run',S.R.item.id);
+  if(kindNow()!=='projected') q.set('view',kindNow());
   if(S.view==='field'){
     if(S.layout!=='screen') q.set('layout',S.layout);
-    if(S.slice!==SLICES[0]) q.set('homes',S.slice);
+    if(sliceNow()!==(S.pair?'version':'arriving')) q.set('homes',sliceNow());
   }
   if(S.left!==LEFT[0]) q.set('left',S.left);
   if(S.t) q.set('t',S.t);
@@ -708,7 +895,9 @@ async function show(R,first){
   S.R=R;S.pick=-1;
   const plan=fieldPlan(R);
   const t=first&&params.has('t')?Number(params.get('t')):NaN;
-  S.t=Number.isFinite(t)&&t>=0?t:plan?4+Math.round(.6*(plan.last-4)):Math.min(R.W,4+Math.round(.4*(R.W-4)));
+  // with no version asked for, the pair experiment opens on its pair
+  R.opening=!(Number.isFinite(t)&&t>=0);
+  S.t=R.opening?(plan?4+Math.round(.6*(plan.last-4)):Math.min(R.W,4+Math.round(.4*(R.W-4)))):t;
   // a replay of about twenty seconds, whatever the length of the journal
   const speeds=[.25,.5,1,2,4,8,16,32], want=(plan?plan.last:R.W)/4/20;
   S.speed=speeds.find(s=>s>=want)||32;by('speed').value=String(S.speed);
@@ -727,6 +916,20 @@ async function choose(id,first=false){
   by('stage-label').textContent='Reading the replay…';
   try{
     const R=await openReplay(item);
+    if(token===S.loading) await show(R,first);
+  }catch(e){
+    if(token===S.loading){message(e.message);by('stage-label').textContent='';}
+  }
+}
+// a screen of 20 or 80 homes, settled here by the kernel: {level, seed, observer, input}
+async function openLive(spec,first=false){
+  const token=++S.loading;
+  stop();message('');
+  by('stage-label').textContent='Reading the kernel…';
+  try{
+    await loadViews();
+    const L=V.live(spec), R=await openReplay(L.meta,L.meta,L.arrays);
+    R.run=L.run;
     if(token===S.loading) await show(R,first);
   }catch(e){
     if(token===S.loading){message(e.message);by('stage-label').textContent='';}
@@ -776,14 +979,20 @@ by('zoom-in').addEventListener('click',()=>{cam.zoom=Math.min(40,cam.zoom*1.3);r
 by('zoom-out').addEventListener('click',()=>{cam.zoom=Math.max(.5,cam.zoom/1.3);request();});
 by('recentre').addEventListener('click',()=>{faceObserver();request();});
 by('colour').addEventListener('change',e=>{S.left=e.target.value;paintAll();});
-by('field-slice').addEventListener('change',e=>{S.slice=e.target.value;paintAll();});
+by('field-slice').addEventListener('change',e=>{if(S.pair) S.pairSlice=e.target.value;else S.slice=e.target.value;paintAll();});
 for(const b of document.querySelectorAll('#layouts button')) b.addEventListener('click',()=>{S.layout=b.dataset.layout;setKind(kindNow());});
 by('experiment').addEventListener('change',e=>{
   const R=S.R, kind=S.want=e.target.value;
-  // a field needs every home drawn: the other drawing of the same journal has them
-  const other=R&&!can(R,kind)&&!R.item.local&&S.list.find(x=>sameJournal(x,R.item)&&lineCan(x,kind));
-  if(other) choose(other.id);else setKind(kind);
+  message('');
+  if(R&&!can(R,kind)){
+    // a field needs every home drawn: the other drawing of the same journal has them
+    const other=otherDrawing(R,kind);
+    if(other) return choose(other.id);
+    if(hasCase(kind)) return openLive(CASES[0]);
+  }
+  setKind(kind);
 });
+by('case').addEventListener('change',e=>{const c=CASES.find(x=>x.id===e.target.value);if(c){S.want='pair';openLive(c);}});
 document.addEventListener('keydown',e=>{
   if(e.target.closest('input,select,textarea,summary')||(e.key===' '&&e.target.closest('button'))) return;
   if(e.key===' '){e.preventDefault();by('play').click();}
@@ -791,7 +1000,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft') by('prev').click();
 });
 
-// Drag turns the sphere on both sides together; in the 2+1D drawing it turns that drawing.
+// Drag turns the sphere on both sides together; in a tilted drawing it turns that drawing.
 function pointer(G,live,tilted,pickable){
   let drag=null;
   const canvas=G.canvas;
@@ -820,7 +1029,7 @@ function pointer(G,live,tilted,pickable){
   canvas.addEventListener('wheel',e=>{if(!live()) return;e.preventDefault();cam.zoom=Math.min(40,Math.max(.5,cam.zoom*Math.exp(-e.deltaY*.0015)));request();},{passive:false});
 }
 pointer(LEFT_G,()=>true,()=>false,()=>true);
-pointer(VIEW_G,()=>S.view==='field',()=>S.layout==='history',()=>S.view==='field'&&S.layout==='screen');
+pointer(VIEW_G,()=>S.view==='field'||S.view==='growth',()=>S.view==='growth'||S.layout==='history',()=>S.view==='field'&&S.layout==='screen');
 
 // ---- the list of experiments: screen, seed, observer and which homes are drawn
 const screenKey=e=>`${e.kind}/${e.level}/${e.radius??'all'}`;
@@ -829,13 +1038,28 @@ const screenText=e=>e.kind==='slice'?`Level ${e.level} slice · seals from ${fmt
 const drawnText=e=>e.mesh.shift?`Cells of ${fmt(4**e.mesh.shift)} homes · the whole journal`:e.mesh.near?`Every home within ${fmt(e.mesh.near)} contacts`:'Every home';
 function chooser(item){
   const where=by('where'), seed=by('seed'), observer=by('observer'), drawn=by('drawn');
+  const here=!item.local&&liveable(item);
+  by('seed-free-box').hidden=!here;by('input-box').hidden=true;by('seed-free').value='';
   if(item.local){where.value='';seed.textContent='';observer.textContent='';by('drawn-box').hidden=true;return;}
-  const same=S.list.filter(e=>screenKey(e)===screenKey(item)), ofSeed=same.filter(e=>e.seed===item.seed);
   where.value=screenKey(item);
-  seed.textContent='';
+  seed.textContent='';observer.textContent='';
+  if(here){
+    // settled in this page: any seed, every home as the observer, and the prepared inputs of the law's records
+    const seeds=new Set([...LIVE_SEEDS[item.level],...S.list.filter(e=>screenKey(e)===screenKey(item)).map(e=>e.seed)].map(String));
+    for(const v of [...seeds].sort((a,b)=>Number(a)-Number(b))) seed.append(new Option(v,v));
+    if(!seeds.has(String(item.seed))) seed.append(new Option(String(item.seed),String(item.seed)));
+    seed.value=String(item.seed);
+    for(let h=0;h<item.screen_homes;h++) observer.append(new Option(`Home ${h}`,String(h)));
+    observer.value=String(item.observer.local);
+    const inputs=inputsOf(item.level,item.seed);
+    fill(by('input'),inputs,INPUT_TEXT,item.input||'seed');
+    by('input-box').hidden=inputs.length<2;
+    by('drawn-box').hidden=true;
+    return;
+  }
+  const same=S.list.filter(e=>screenKey(e)===screenKey(item)), ofSeed=same.filter(e=>e.seed===item.seed);
   for(const v of new Set(same.map(e=>e.seed))) seed.append(new Option(String(v),String(v)));
   seed.value=String(item.seed);
-  observer.textContent='';
   for(const e of ofSeed) if(![...observer.options].some(o=>o.value===e.observer.name)) observer.append(new Option(cap(e.observer.label),e.observer.name));
   observer.value=item.observer.name;
   const drawings=ofSeed.filter(e=>e.observer.name===item.observer.name);
@@ -853,21 +1077,48 @@ function nearest(key,seed,name){
   c=c.filter(e=>e.observer.name===who);
   return c.find(e=>lineCan(e,S.want))||c[0];
 }
-const chosen=()=>nearest(by('where').value,Number(by('seed').value),by('observer').value);
-for(const id of ['where','seed','observer']) by(id).addEventListener('change',()=>{const e=chosen();if(e) choose(e.id);});
+const SEED=/^\d{1,20}$/;
+const validSeed=text=>SEED.test(text)&&BigInt(text)<(1n<<64n);
+// what the chooser asks for: a screen settled here, or the nearest stored replay
+function chosen(seed=by('seed').value){
+  const key=by('where').value, level=LIVE_KEY[key], who=by('observer').value;
+  if(level===undefined){
+    // a home number of a small screen names the first or the last observer of a stored one
+    const e=nearest(key,Number(seed),/^\d+$/.test(who)?(who==='0'?'home0':'last'):who);
+    if(e) choose(e.id);
+    return;
+  }
+  const n=20*4**level, home=/^\d+$/.test(who)?Math.min(Number(who),n-1):who==='home0'?0:n-1;
+  if(!validSeed(seed)){message('A seed is a whole number from 0 to 2⁶⁴ − 1.');return;}
+  const input=!by('input-box').hidden&&inputsOf(level,seed).includes(by('input').value)?by('input').value:'seed';
+  openLive({level,seed,observer:home,input});
+}
+for(const id of ['where','seed','observer','input']) by(id).addEventListener('change',()=>chosen());
+by('seed-free').addEventListener('change',e=>{const text=e.target.value.trim();if(text) chosen(text);});
 by('drawn').addEventListener('change',e=>choose(e.target.value));
 by('open-local').addEventListener('click',()=>by('local').click());
 by('local').addEventListener('change',e=>{if(e.target.files.length) openLocal(e.target.files);e.target.value='';});
 Promise.all([fetchOnce('data/janus/screen.json','json'),fetch('data/janus/index.json',{cache:'no-cache'}).then(r=>{if(!r.ok) throw Error('Could not read the list of experiments.');return r.json();})]).then(([T,index])=>{
   S.T=T;S.list=index.experiments;
   const where=by('where'), seen=new Set();
+  // the two screens the law is specified on are settled in this page, whether or not a replay of them is stored
+  const small=document.createElement('optgroup');small.label='Settled in this page, any seed';
+  for(const [key,level] of Object.entries(LIVE_KEY)){seen.add(key);small.append(new Option(`${20*4**level} homes`,key));}
+  where.append(small);
   const groups=[['Settled spheres',e=>e.kind==='sphere'&&e.settled],['Level 202 slice',e=>e.kind==='slice'],['Larger spheres, named observers',e=>e.kind==='sphere'&&!e.settled]];
   for(const [name,test] of groups){
     const g=document.createElement('optgroup');g.label=name;
     for(const e of S.list.filter(test)){const k=screenKey(e);if(!seen.has(k)){seen.add(k);g.append(new Option(screenText(e),k));}}
     if(g.children.length) where.append(g);
   }
+  // a link names a stored replay (run) or a screen settled here (screen, seed, obs, input)
+  const homes=params.get('screen'), level=homes==='20'?0:homes==='80'?1:-1;
+  if(level>=0&&!params.has('run')){
+    const n=20*4**level, seed=validSeed(params.get('seed')||'')?params.get('seed'):'20261224', obs=Number(params.get('obs'));
+    const input=inputsOf(level,seed).includes(params.get('input'))?params.get('input'):'seed';
+    return openLive({level,seed,observer:Number.isInteger(obs)&&obs>=0&&obs<n?obs:n-1,input},true);
+  }
   const start=S.list.find(e=>e.id===params.get('run'))||S.list.find(e=>e.kind==='sphere'&&e.level===1&&e.seed===20261224&&e.observer.name==='last')||S.list[0];
-  if(start) choose(start.id,true);else message('No experiment is stored yet.');
+  if(start) choose(start.id,true);else openLive(CASES[0],true);
 }).catch(e=>message(e.message));
 setKind(S.want,false);

@@ -194,3 +194,12 @@ figure.trace .ymin{bottom:.2rem}
 #chooser select{max-width:21rem}
 .panel-head .switch{padding:.18rem}
 .panel-head .switch button{min-height:30px;padding:.3rem .8rem}
+/* Chooser of a screen settled in the page, and the small tables under the traces. */
+#seed-free{width:8.5rem}
+#input{max-width:15rem}
+.panel-head #case{max-width:19rem}
+.overlay.bl{max-width:calc(100% - 7.2rem)}
+table.mini{width:auto;max-width:100%;margin:.45rem 0 0}
+table.mini td,table.mini th{padding:.26rem 1.1rem .26rem 0;font-size:.74rem;white-space:normal;vertical-align:top}
+table.mini th{font-size:.68rem}
+.traces code{font:.95em var(--mono);color:#c7ebee;overflow-wrap:anywhere}

@@ -1,0 +1,1650 @@
+// Janus v1, the repair law: the readers of its folder, function for function.
+//
+//   https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/janus
+//
+// Each namespace below is one file of that folder and keeps its function names:
+//
+//   readings   fields/readings.py   contacts from the seals, consensus order, shell field, third sign
+//   collect    fields/collect.py    the seals and deliveries a home holds, from a settled run
+//   geometry   fields/geometry.py   the order witness on all pairs, screen addresses, the refinement limit
+//   causal     fields/causal.py     the causal set one observer reconstructs from its final book
+//   pair       fields/pair.py       two loop readings of the projected field, forecast and control
+//   cores      fields/cores.py      simple zeros of the detector on every triangulation of a loop
+//   control    fields/control.py    a prepared failure of closure on four scalar histories
+//   stencil    fields/stencil.py    the six-direction equation as integer equality
+//   law        law.py, network.py   the opening and a settled run, here made by the Collider's kernel
+//
+// A reader gets the pages, seals and collections that a named home holds at a stated version,
+// and nothing else. `law.run` settles the screen with the kernel (janus.js) and then replays
+// the reference schedule of the law on the kernel's records, so that a schedule named in a
+// result has been run. The kernel's contact table stays on the simulator's side: readers find
+// the contacts by matching receipts, and compare with the table only afterwards.
+//
+// Arithmetic is exact. A number a + b·√5 is the pair [a, b]. Bit masks, determinants and the
+// detector's quadratic are BigInt wherever they can pass 2^53. Where the law computes with
+// floating point (probabilities, ratios of the refinement limit), the same operations are made
+// in the same order, and `dumps` writes them as Python writes them, so that a record of the
+// law can be reproduced byte for byte.
+//
+// No dependencies beyond the kernel. Runs unchanged in browsers and in Node.
+
+import { run as kernelRun, tape as kernelTape, screen as kernelScreen, pageOf, wordsOf, journalVersions, digestOfRun, PyRandom } from './janus.js';
+import { SIDE, OPP as PORT_OPP } from './janus-tables.js';
+import { sha256Hex } from './sha256.js';
+
+// --- errors, as the law raises them ----------------------------------------------------------
+
+// A reader that cannot decide stops. ValueError carries the law's own message.
+export class ValueError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ValueError';
+  }
+}
+// A failed consistency check of the law. `python` is the text Python gives (none).
+export class AssertionError extends Error {
+  constructor(where = '') {
+    super(where ? `Check failed: ${where}` : 'Check failed');
+    this.name = 'AssertionError';
+    this.python = '';
+  }
+}
+function assert(ok, where) {
+  if (!ok) throw new AssertionError(where);
+}
+
+// --- small tools -------------------------------------------------------------------------------
+
+const range = (a, b) => (b === undefined ? Array.from({ length: Math.max(0, a) }, (_, i) => i) : Array.from({ length: Math.max(0, b - a) }, (_, i) => a + i));
+const sum = (list) => list.reduce((s, v) => s + v, 0);
+const ascending = (a, b) => a - b;
+const sorted = (list) => [...list].sort(ascending);
+
+// Equality of nested lists of integers (pages, prefixes, seals).
+export function same(a, b) {
+  if (a === b) return true;
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (!same(a[i], b[i])) return false;
+  return true;
+}
+function sameSet(a, b) {
+  if (a.size !== b.size) return false;
+  for (const x of a) if (!b.has(x)) return false;
+  return true;
+}
+// Python's list[index] with a negative index counted from the end.
+const at = (list, i) => list[i < 0 ? list.length + i : i];
+
+// --- text as Python writes it ------------------------------------------------------------------
+
+// A floating-point number of the law. Integers stay plain numbers; a Float is written with
+// Python's repr, so 1 as a float is "1.0".
+export class Float {
+  constructor(value) {
+    this.value = value;
+  }
+  valueOf() {
+    return this.value;
+  }
+}
+const float = (value) => new Float(value);
+
+// repr(float) of Python: the shortest digits that give the number back, in positional
+// notation while the decimal point lies within 16 digits, otherwise with an exponent of at
+// least two digits.
+export function floatRepr(x) {
+  if (Number.isNaN(x)) return 'NaN';
+  if (!Number.isFinite(x)) return x > 0 ? 'Infinity' : '-Infinity';
+  if (x === 0) return Object.is(x, -0) ? '-0.0' : '0.0';
+  const [mantissa, e] = Math.abs(x).toExponential().split('e');
+  const digits = mantissa.replace('.', '');
+  const exponent = Number(e);
+  const point = exponent + 1; // the value is 0.digits times 10^point
+  let s;
+  if (point > -4 && point <= 16) {
+    if (point <= 0) s = '0.' + '0'.repeat(-point) + digits;
+    else if (point >= digits.length) s = digits + '0'.repeat(point - digits.length) + '.0';
+    else s = digits.slice(0, point) + '.' + digits.slice(point);
+  } else {
+    s = digits[0] + (digits.length > 1 ? '.' + digits.slice(1) : '') + 'e' + (exponent < 0 ? '-' : '+') + String(Math.abs(exponent)).padStart(2, '0');
+  }
+  return (x < 0 ? '-' : '') + s;
+}
+
+const pyString = (s) => JSON.stringify(s).replace(/[\u007f-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+
+// json.dumps(value, separators=(",", ":")) of Python, or json.dumps(value, indent=n).
+// A Map is a dict in the order of its entries (a plain object would put integer keys first).
+export function dumps(value, { indent = null } = {}) {
+  const out = [];
+  const line = (depth) => (indent === null ? '' : '\n' + ' '.repeat(indent * depth));
+  const colon = indent === null ? ':' : ': ';
+  const write = (v, depth) => {
+    if (v === null) out.push('null');
+    else if (v === true) out.push('true');
+    else if (v === false) out.push('false');
+    else if (typeof v === 'number') {
+      if (!Number.isSafeInteger(v)) throw new Error(`Not an integer of the law: ${v}`);
+      out.push(String(v));
+    } else if (typeof v === 'bigint') out.push(v.toString());
+    else if (v instanceof Float) out.push(floatRepr(v.value));
+    else if (typeof v === 'string') out.push(pyString(v));
+    else if (Array.isArray(v) || ArrayBuffer.isView(v)) {
+      if (!v.length) return void out.push('[]');
+      out.push('[');
+      for (let i = 0; i < v.length; i++) {
+        out.push(i ? ',' : '', line(depth + 1));
+        write(v[i], depth + 1);
+      }
+      out.push(line(depth), ']');
+    } else if (typeof v === 'object') {
+      const entries = v instanceof Map ? [...v.entries()] : Object.entries(v);
+      if (!entries.length) return void out.push('{}');
+      out.push('{');
+      entries.forEach(([k, x], i) => {
+        out.push(i ? ',' : '', line(depth + 1), pyString(String(k)), colon);
+        write(x, depth + 1);
+      });
+      out.push(line(depth), '}');
+    } else throw new Error(`Cannot write ${typeof v}`);
+  };
+  write(value, 0);
+  return out.join('');
+}
+
+const UTF8 = new TextEncoder();
+// SHA-256 of a text, as hashlib.sha256(text.encode()).hexdigest().
+export const sha256Text = (text) => sha256Hex(UTF8.encode(text));
+// The values of a result as plain JSON data (Maps become objects, Floats numbers).
+export const plain = (value) => JSON.parse(dumps(value));
+
+// repr of a page and of a tuple, as Python prints them.
+const pageRepr = ([x, q, y, w]) => `Page(x=${x}, q=${q}, y=${y}, w=${w})`;
+const tupleRepr = (items) => (items.length === 1 ? `(${items[0]},)` : `(${items.join(', ')})`);
+
+// --- the law's side: an opening and a settled run -----------------------------------------------
+
+const levelOf = (n) => {
+  const level = Math.round(Math.log(n / 20) / Math.log(4));
+  if (!(level >= 0) || 20 * 4 ** level !== n) throw new ValueError(`No screen has ${n} homes`);
+  return level;
+};
+
+// random.Random(n) of Python for a nonnegative integer seed, with the one draw the reference
+// schedule makes: choice(list).
+function randomOfInt(seed) {
+  const rng = new PyRandom();
+  const key = [];
+  let v = BigInt(seed);
+  do {
+    key.push(Number(v & 0xffffffffn));
+    v >>= 32n;
+  } while (v > 0n);
+  const mt = rng.mt;
+  mt[0] = 19650218;
+  for (let i = 1; i < 624; i++) mt[i] = Math.imul(1812433253, mt[i - 1] ^ (mt[i - 1] >>> 30)) + i;
+  let i = 1;
+  let j = 0;
+  for (let k = Math.max(624, key.length); k; k--) {
+    mt[i] = (mt[i] ^ Math.imul(mt[i - 1] ^ (mt[i - 1] >>> 30), 1664525)) + key[j] + j;
+    i++;
+    j++;
+    if (i >= 624) { mt[0] = mt[623]; i = 1; }
+    if (j >= key.length) j = 0;
+  }
+  for (let k = 623; k; k--) {
+    mt[i] = (mt[i] ^ Math.imul(mt[i - 1] ^ (mt[i - 1] >>> 30), 1566083941)) - i;
+    i++;
+    if (i >= 624) { mt[0] = mt[623]; i = 1; }
+  }
+  mt[0] = 0x80000000;
+  rng.at = 624;
+  // _randbelow(m): as many bits as m has, redrawn while not below m
+  return {
+    below(m) {
+      const bits = 32 - Math.clz32(m);
+      let r;
+      do r = rng.u32() >>> (32 - bits);
+      while (r >= m);
+      return r;
+    },
+  };
+}
+
+// The files of a kernel run of the complete sphere as the records of its homes.
+//   own[h]       the three pages home h wrote
+//   seals[h]     [own pages, three receipts]: receipt k is the start of the replies of the
+//                neighbour across slot k, up to its reply to h, as h received it
+//   arrivals[h]  per version from 4 on, the homes whose seals are new in the collection of h
+//   clocks[h]    the versions of h: 1, 2, 3 (replies), 4 (seal), then one per growing collection
+//   near[h]      the contacts of h in slot order: the simulator's table, no reader gets it
+//   pages        every page under [author, neighbour], in the order the replies were made
+//   books[h]     per version from 4 on, the homes whose seals h holds, in the order they came
+function records(level, text, files, info) {
+  const n = info.homes;
+  const { across } = kernelScreen(false, level);
+  const P = files.get(`pages-${text}.bin`);
+  const R = files.get(`receipts-${text}.bin`);
+  const last = wordsOf(files.get('last_version.u32'));
+  const words = wordsOf(files.get('journals-all.u32'));
+  const own = [], seals = [], near = [], arrivals = [], clocks = [], pages = [], books = [];
+  let k0 = 0;
+  for (let h = 0; h < n; h++) {
+    own.push([0, 1, 2].map((k) => pageOf(P[3 * h + k])));
+    near.push([across[3 * h], across[3 * h + 1], across[3 * h + 2]]);
+    const heard = [0, 1, 2].map((k) => {
+      const prefix = [];
+      for (let e = 0; e < 3 && R[9 * h + 3 * k + e] !== 0xff; e++) prefix.push(pageOf(R[9 * h + 3 * k + e]));
+      return prefix;
+    });
+    seals.push([own[h], heard]);
+    for (let k = 0; k < 3; k++) pages.push([[h, near[h][k]], own[h][k]]);
+    if (words[k0] !== h) throw new Error('Broken journals');
+    const versions = journalVersions(words.subarray(k0 + 2, k0 + 2 + words[k0 + 1]));
+    k0 += 2 + words[k0 + 1];
+    const log = versions.map(({ version, runs }, r) => {
+      if (version !== 4 + r) throw new Error('Broken journals');
+      const batch = [];
+      for (let i = 0; i < runs.length; i += 2) for (let x = runs[i]; x < runs[i + 1]; x++) batch.push(x);
+      return batch;
+    });
+    if (last[h] !== 3 + log.length) throw new Error('The last version of a home disagrees with its journal');
+    arrivals.push(log);
+    clocks.push(range(1, last[h] + 1));
+    const held = [];
+    books.push(log.map((batch) => { held.push(...batch); return held.slice(); }));
+  }
+  return { level, n, own, seals, near, arrivals, clocks, pages, books, digest: digestOfRun(level, text, files), prepared: info.prepared ?? null };
+}
+
+// settle(level, seed, { prepare }): the kernel settles the complete sphere of 20·4^level
+// homes for this seed. `prepare` is a prepared tape, { home: { opening, requests, poles } },
+// that replaces the private input of the named homes and nothing else.
+export function settle(level, seed, { prepare = null } = {}) {
+  const text = BigInt(seed).toString();
+  const { files, info } = kernelRun({ mode: 'sphere', level, seeds: [text], named: 'all', full: true, receipts: true, ...(prepare ? { prepare } : {}) });
+  return { ...records(level, text, files, info), seed: typeof seed === 'bigint' ? seed : Number(text), order: null, scheduler: null };
+}
+
+// The reference schedule of network.run on the contacts `near`: any home that can move may
+// move; order 0 takes the first, 1 the last, 2 one drawn by Random(509). A reply needs
+// nothing, a seal the three receipts, a collection of radius r + 1 the collections of radius
+// r of the three neighbours. Returns the homes in the order they moved, the order of the
+// replies, and each home's collections in the order their seals came.
+function schedule(n, near, order) {
+  const own = new Int32Array(n), inbound = new Int32Array(n), sealed = new Uint8Array(n), done = new Uint8Array(n);
+  const balls = range(n).map(() => []);
+  const versions = range(n).map(() => []);
+  const scheduler = [], replies = [];
+  const rng = order === 2 ? randomOfInt(509) : null;
+  const ready = (h) => {
+    if (done[h]) return false;
+    if (own[h] < 3) return true;
+    if (!sealed[h]) return inbound[h] === 3;
+    const k = balls[h].length - 1;
+    return near[h].every((j) => done[j] || balls[j].length > k);
+  };
+  let finished = 0;
+  while (finished < n) {
+    const available = [];
+    for (let h = 0; h < n; h++) if (ready(h)) available.push(h);
+    assert(available.length, 'a home can move');
+    const h = order === 0 ? available[0] : order === 1 ? available[available.length - 1] : available[rng.below(available.length)];
+    scheduler.push(h);
+    const previous = own[h] + balls[h].length;
+    if (own[h] < 3) {
+      replies.push([h, own[h]]);
+      inbound[near[h][own[h]]]++;
+      own[h]++;
+    } else if (!sealed[h]) {
+      sealed[h] = 1;
+      const has = new Uint8Array(n);
+      has[h] = 1;
+      balls[h].push({ list: [h], has });
+    } else {
+      const r = balls[h].length - 1;
+      const cur = balls[h][r];
+      const next = { list: cur.list.slice(), has: cur.has.slice() };
+      for (const j of near[h]) {
+        for (const origin of balls[j][Math.min(r, balls[j].length - 1)].list) {
+          if (!next.has[origin]) {
+            next.has[origin] = 1;
+            next.list.push(origin);
+          }
+        }
+      }
+      if (next.list.length === cur.list.length) {
+        assert(next.list.length === n, 'a home stops with every seal');
+        done[h] = 1;
+        finished++;
+      } else balls[h].push(next);
+    }
+    const current = own[h] + balls[h].length;
+    if (previous !== current) {
+      assert(current === versions[h].length + 1, 'one version per new record');
+      versions[h].push(current);
+    }
+  }
+  return { scheduler, replies, books: balls.map((log) => log.map((b) => b.list)), clocks: versions };
+}
+
+export const law = {
+  // opening(n, seed): per home [opening direction, three [request, pole]], as the seed draws them.
+  opening(n, seed) {
+    const level = levelOf(n);
+    return kernelTape({ mode: 'sphere', level, seeds: [BigInt(seed).toString()] }, range(n)).map((e) => [e.opening, e.requests.map((q, k) => [q, e.poles[k]])]);
+  },
+
+  // run(level, start, order): settle the screen on the opening `start`. The kernel makes the
+  // moves; the reference schedule `order` (0, 1 or 2) is then replayed on its records and has
+  // to give every home the same collections at the same versions.
+  run(level, start, order = 0) {
+    if (![0, 1, 2].includes(order)) throw new ValueError('Invalid schedule');
+    const n = 20 * 4 ** level;
+    assert(start.length === n, 'one input per home');
+    const prepare = new Map(start.map(([p0, slots], h) => [h, { opening: p0, requests: slots.map((s) => s[0]), poles: slots.map((s) => s[1]) }]));
+    const { files, info } = kernelRun({ mode: 'sphere', level, seeds: ['0'], named: 'all', full: true, receipts: true, prepare });
+    return law.replay({ ...records(level, '0', files, info), seed: null, prepared: null }, order);
+  },
+
+  // replay(run, order): the reference schedule on a settled run. Fails if the schedule gives
+  // a home another collection or another number of versions than the kernel wrote.
+  replay(run, order = 0) {
+    if (![0, 1, 2].includes(order)) throw new ValueError('Invalid schedule');
+    const { n, near, own, arrivals } = run;
+    const s = schedule(n, near, order);
+    for (let h = 0; h < n; h++) {
+      assert(same(s.clocks[h], run.clocks[h]), `versions of home ${h} in schedule ${order}`);
+      assert(s.books[h].length === arrivals[h].length, `collections of home ${h} in schedule ${order}`);
+      let seen = 0;
+      s.books[h].forEach((book, r) => {
+        assert(same(sorted(book.slice(seen)), arrivals[h][r]), `arrivals of home ${h} at version ${4 + r} in schedule ${order}`);
+        seen = book.length;
+      });
+    }
+    return { ...run, order, scheduler: s.scheduler, books: s.books, pages: s.replies.map(([h, k]) => [[h, near[h][k]], own[h][k]]) };
+  },
+
+  // The law's own response, from the kernel's tables.
+  pole: (p, sign) => (sign > 0 ? p : PORT_OPP[p]),
+  side: (p, u) => SIDE[p][u],
+  reports: (p, q, u) => [SIDE[p][u], SIDE[q][u]],
+  compare: (x, y) => (x === y ? 1 : -1),
+  ports: range(12),
+  opp: PORT_OPP,
+};
+
+// The book of a home at radius r as the law holds it: origin -> seal.
+const bookOf = (run, h, r) => new Map(at(run.books[h], r).map((i) => [i, run.seals[i]]));
+const sameBook = (a, b) => a.size === b.size && [...a].every(([i, seal]) => b.has(i) && same(seal, b.get(i)));
+
+// --- fields/readings.py --------------------------------------------------------------------------
+// "Construct an order and field predictions from delivered pages. No simulator imports."
+
+// Native port calibration from the independently checked finite chart.
+const NEAR = [
+  [0, 1, 5, 7, 10, 11],
+  [1, 0, 5, 7, 8, 9],
+  [2, 3, 4, 6, 10, 11],
+  [3, 2, 4, 6, 8, 9],
+  [4, 2, 3, 5, 9, 11],
+  [5, 0, 1, 4, 9, 11],
+  [6, 2, 3, 7, 8, 10],
+  [7, 0, 1, 6, 8, 10],
+  [8, 1, 3, 6, 7, 9],
+  [9, 1, 3, 4, 5, 8],
+  [10, 0, 2, 6, 7, 11],
+  [11, 0, 2, 4, 5, 10],
+];
+const OPP = [3, 2, 1, 0, 7, 6, 5, 4, 11, 10, 9, 8];
+
+// The contacts of every home, in slot order, from the seals alone: receipt k of home h is
+// the start of the replies of exactly one other home, whose receipt at that length is the
+// start of the replies of h.
+function decode(seals) {
+  const graph = [];
+  seals.forEach(([own, heard], h) => {
+    assert(own.length === 3 && heard.length === 3, 'three pages and three receipts');
+    assert(own.every(([x, , y, w]) => x * y === w), 'the decision is the product of the two signs');
+    const row = [];
+    heard.forEach((prefix, k0) => {
+      const k = k0 + 1;
+      const t = prefix.length;
+      const found = [];
+      seals.forEach(([other, box], j) => {
+        if (h !== j && same(other.slice(0, t), prefix) && same(at(box, t - 1), own.slice(0, k))) found.push(j);
+      });
+      if (found.length !== 1) throw new ValueError(found.length ? 'too many values to unpack (expected 1)' : 'not enough values to unpack (expected 1, got 0)');
+      row.push(found[0]);
+    });
+    assert(new Set(row).size === 3, 'three different contacts');
+    graph.push(row);
+  });
+  return graph;
+}
+
+// Contacts between every two homes: per home a Map home -> distance, in the order found.
+function distance(graph) {
+  const d = [];
+  for (let h = 0; h < graph.length; h++) {
+    const row = new Map([[h, 0]]);
+    const todo = [h];
+    for (let x = 0; x < todo.length; x++) {
+      const i = todo[x];
+      for (const j of graph[i]) {
+        assert(graph[j].includes(i), 'contacts are mutual');
+        if (!row.has(j)) {
+          row.set(j, row.get(i) + 1);
+          todo.push(j);
+        }
+      }
+    }
+    assert(row.size === graph.length, 'every home is reached');
+    d.push(row);
+  }
+  return d;
+}
+
+const EVENT = 4096; // an event (home, version) as the number home·4096 + version
+const event = (h, k) => h * EVENT + k;
+
+// Past sets via explicit registered dependency edges, excluding self.
+function order(g, d, receipts) {
+  const n = g.length;
+  const homes = range(n);
+  const radii = d.map((row) => Math.max(...row.values()));
+  const past = new Map();
+  let arcs = 0;
+  const write = (e, preds) => {
+    arcs += preds.length;
+    const set = new Set(preds);
+    past.set(e, set);
+    for (const a of preds) {
+      assert(a % EVENT < e % EVENT, 'an arrow raises the version');
+      for (const x of past.get(a)) set.add(x);
+    }
+  };
+  for (const h of homes) {
+    write(event(h, 1), []);
+    for (const k of [2, 3]) write(event(h, k), [event(h, k - 1)]);
+  }
+  for (const h of homes) write(event(h, 4), [event(h, 3), ...g[h].map((i) => event(i, 1 + g[i].indexOf(h)))]);
+  let common = null;
+  let mismatch = 0;
+  for (let r = 0; r <= Math.max(...radii); r++) {
+    for (const h of homes) {
+      if (r > radii[h]) continue;
+      const now = event(h, 4 + r);
+      if (r) write(now, [h, ...g[h]].map((j) => event(j, r + 3)));
+      // Independent derivation via the actual seals and the distance law.
+      const held = new Set();
+      for (const batch of receipts[h].slice(0, r + 1)) for (const i of batch) held.add(i);
+      assert(sameSet(held, new Set(homes.filter((i) => d[h].get(i) <= r))), 'the seals held are those within r contacts');
+      const expected = new Set();
+      for (const i of held) for (const k of [1, 2, 3]) expected.add(event(i, k));
+      for (const i of held) for (const j of g[i]) for (let k = 1; k < 2 + g[j].indexOf(i); k++) expected.add(event(j, k));
+      for (const i of held) for (let a = 0; a < 1 + r - d[h].get(i); a++) expected.add(event(i, 4 + a));
+      assert(expected.delete(now), 'the record itself is expected');
+      assert(sameSet(past.get(now), expected), 'the past of a record is what its seals and the distance law give');
+      if (r === radii[h]) common = common === null ? new Set(past.get(now)) : new Set([...common].filter((x) => past.get(now).has(x)));
+    }
+  }
+  const text = [];
+  for (const e of sorted(past.keys())) {
+    const h = Math.floor(e / EVENT), k = e % EVENT;
+    const deps = past.get(e);
+    text.push(`((${h}, ${k}), [${sorted(deps).map((x) => `(${Math.floor(x / EVENT)}, ${x % EVENT})`).join(', ')}])`);
+    for (const i of homes) {
+      for (let t = 1; t < 4; t++) {
+        const x = event(i, t);
+        if (x !== e && deps.has(x) !== (t + d[h].get(i) <= k)) mismatch++;
+      }
+    }
+  }
+  assert(!past.get(event(1, 2)).has(event(0, 1)) && mismatch > 0, 'a reply is not ordered by distance alone');
+  assert(sameSet(common, new Set(homes.flatMap((i) => [1, 2, 3, 4].map((k) => event(i, k))))), 'the common past is every reply and seal');
+  const count = past.size;
+  let strict = 0, postseal = 0;
+  for (const deps of past.values()) {
+    strict += deps.size;
+    for (const a of deps) if (a % EVENT >= 4) postseal++;
+  }
+  return {
+    events: count,
+    arcs,
+    strict,
+    incomparable: (count * (count - 1)) / 2 - strict,
+    common_past: common.size,
+    order_digest: sha256Text(text.join('')),
+    postseal_strict: postseal,
+    reply_distance_discrepancies: mismatch,
+  };
+}
+
+function predict(start, settings) {
+  let sign = start;
+  let count = 0;
+  for (let i = 0; i + 1 < settings.length; i++) {
+    const p = settings[i], q = settings[i + 1];
+    sign *= NEAR[p].includes(q) ? 1 : -1;
+    count += p !== q && p !== OPP[q] ? 1 : 0;
+  }
+  return [sign, count];
+}
+
+// 5^(-n/2) for the counts that occur. 1/√5 is the double Python's 5 ** -0.5 gives; division
+// and square root are correctly rounded everywhere, so no browser's pow enters.
+const INVERSE_ROOT = [1, 1 / Math.sqrt(5), 0.2];
+
+// Forecast of an author's last decision from an earlier one, by the requests in between.
+function third_sign(seals, k) {
+  const tally = new Map();
+  const add = (n, hit) => tally.set(`${n},${hit}`, (tally.get(`${n},${hit}`) ?? 0) + 1);
+  const get = (n, hit) => tally.get(`${n},${hit}`) ?? 0;
+  const clues = [];
+  seals.forEach(([own], h) => {
+    const [forecast, n] = predict(own[k][3], own.slice(k).map((z) => z[1]));
+    const target = at(own, -1)[3];
+    add(n, target === forecast);
+    clues.push([h, forecast, n, target]);
+  });
+  assert(!get(0, false), 'no oblique request, no miss');
+  const rows = new Map();
+  for (let n = 0; n < 3 - k; n++) {
+    const total = get(n, true) + get(n, false);
+    if (!total) continue;
+    const p = (1 + INVERSE_ROOT[n]) / 2;
+    const hits = get(n, true);
+    // sum of binomial coefficients over 2^total: an exact integer, rounded once
+    let tail = 0n, c = 1n;
+    for (let i = 0; i <= total; i++) {
+      if (i >= hits) tail += c;
+      c = (c * BigInt(total - i)) / BigInt(i + 1);
+    }
+    rows.set(n, {
+      correct: hits,
+      total,
+      probability: float(p),
+      expected: float(total * p),
+      sd: float(Math.sqrt(total * p * (1 - p))),
+      fair_upper_tail: float(Number(tail) / 2 ** total),
+    });
+  }
+  return { readings: rows, forecast_oblique_count_observed: clues };
+}
+
+// The sum of the decisions of the seals new at each version, per home.
+function shells(books) {
+  const s = books.seals.map(([own]) => sum(own.map((page) => page[3])));
+  return books.arrivals.map((log) => log.map((batch) => sum(batch.map((i) => s[i]))));
+}
+
+function field(case_, g, d) {
+  const vals = shells(case_);
+  let good = 0, bad = 0, weighted = 0;
+  const records = [];
+  // S_{r+1} = (sum across neighbours - B*S_{r-1} - A*S_r)/C
+  // Derive multiplicities only from independent contact geometry.
+  g.forEach((row, i) => {
+    for (let r = 0; r < vals[i].length - 1; r++) {
+      const layers = new Map([[r - 1, new Set()], [r, new Set()], [r + 1, new Set()]]);
+      let score = 0;
+      for (const t of row) {
+        for (const v of case_.arrivals[t][r]) {
+          if (d[i].get(v) === r + 1) {
+            const mult = row.filter((z) => d[z].get(v) === r).length;
+            score += sum(case_.seals[v][0].map((a) => at(a, -1))) * Math.floor(6 / mult);
+          }
+        }
+      }
+      for (const [v, radius] of d[i]) if (layers.has(radius)) layers.get(radius).add(row.filter((j) => d[j].get(v) === r).length);
+      const actual = vals[i][r + 1];
+      assert(score === 6 * actual, 'the weighted prediction of a shell');
+      weighted++;
+      if (r === 0) layers.set(-1, new Set([0]));
+      if ([...layers.values()].some((s) => s.size !== 1)) continue;
+      const [b, a, c] = [...layers.values()].map((s) => s.values().next().value);
+      const total = sum(row.map((t) => vals[t][r]));
+      const numerator = total - b * (r ? vals[i][r - 1] : 0) - a * vals[i][r];
+      good += numerator === actual * c ? 1 : 0;
+      bad += numerator + 1 !== actual * c ? 1 : 0;
+      assert(c > 0 && numerator === actual * c, 'the scalar prediction of a shell');
+      if (i === 0) records.push({ tick: 4 + r, neighbour_total: total, b, a, c, next: actual });
+    }
+  });
+  return { shells: vals, scalar_predictions: good, unit_errors_detected: bad, weighted_predictions: weighted, observer_0: records };
+}
+
+// read(case): one archived book, { n, seed, seals, arrivals, addresses }. `say` receives the
+// line the law prints.
+function readCase(case_, say = () => {}) {
+  const g = decode(case_.seals);
+  const d = distance(g);
+  const out = order(g, d, case_.arrivals);
+  assert(same(g, case_.addresses), 'the contacts found are the addresses');
+  assert(same(case_.arrivals.map((x) => x.length + 3), d.map((a) => Math.max(...a.values()) + 4)), 'one version per shell');
+  const f = field(case_, g, d);
+  say([case_.n, case_.seed, out.events, out.strict, out.common_past, f.scalar_predictions, f.weighted_predictions].join(' '));
+  return { n: case_.n, seed: case_.seed, order: out, field: f, one: third_sign(case_.seals, 1), two: third_sign(case_.seals, 0) };
+}
+
+export const readings = {
+  NEAR,
+  OPP,
+  decode,
+  distance,
+  order,
+  predict,
+  third_sign,
+  shells,
+  field,
+  read: readCase,
+  // The command line of readings.py: every archived book, with its cross-checks. The text
+  // of records/readings.json is dumps(record(cases), { indent: 2 }) + '\n'.
+  record(cases, say) {
+    const out = cases.map((c) => readCase(c, say));
+    for (const i of [0, 1]) assert(same(cases[i].seals.map((s) => s[0]), cases[i + 2].seals.slice(0, 20).map((s) => s[0])), 'the first twenty homes reply alike on both screens');
+    for (const n of [20, 80]) assert(new Set(out.filter((a) => a.n === n).map((a) => a.order.order_digest)).size === 1, 'one order per screen');
+    return out;
+  },
+};
+
+// --- fields/collect.py ---------------------------------------------------------------------------
+// "Replay v1. Keep a receiver's seals and the observed per-receiver deliveries."
+
+function collectRead(level, seed, archive = [], say = () => {}) {
+  const n = 20 * 4 ** level;
+  const start = law.opening(n, seed);
+  const first = law.run(level, start);
+  const { pages, books, clocks } = first;
+  for (const o of [1, 2]) {
+    const alt = law.run(level, start, o);
+    assert(sameSet(new Set(alt.pages.map(([key, page]) => `${key}:${page}`)), new Set(pages.map(([key, page]) => `${key}:${page}`))), 'the same pages in every schedule');
+    assert(alt.books.every((log, h) => log.length === books[h].length && log.every((book, r) => sameBook(bookOf(alt, h, r), bookOf(first, h, r)))), 'the same collections in every schedule');
+    assert(same(alt.clocks, clocks), 'the same versions in every schedule');
+  }
+  const before = first.digest;
+  const reference = archive.find((a) => a.homes === n && a.seed === seed) ?? null;
+  if (reference) assert(reference.digest === before, 'the archived digest');
+  const final = bookOf(first, n - 1, -1);
+  assert(books.every((v, h) => sameBook(bookOf(first, h, -1), final)) && sameSet(new Set(final.keys()), new Set(range(n))), 'every home ends with every seal');
+  const arrivals = [];
+  books.forEach((history, h) => {
+    let seen = new Set();
+    const log = [];
+    assert(same(clocks[h], range(1, 4 + history.length)), 'versions count the records of a home');
+    history.forEach((book) => {
+      const now = new Set(book);
+      assert(book.every((i) => same(final.get(i), first.seals[i])), 'a seal never changes');
+      assert(seen.size < now.size && [...seen].every((i) => now.has(i)), 'a collection only grows');
+      log.push(sorted(book.filter((i) => !seen.has(i))));
+      seen = now;
+    });
+    arrivals.push(log);
+  });
+  const seals = range(n).map((i) => final.get(i));
+  // Check the inferred endpoints only AFTER attempting reciprocal matching.
+  const graph = range(n).map((h) => pages.filter(([[a]]) => a === h).map(([[, b]]) => b));
+  let ambiguous = 0;
+  seals.forEach(([own, inbound], i) => {
+    inbound.forEach((entry, k) => {
+      const t = entry.length - 1;
+      const compatible = [];
+      seals.forEach(([out, inc], j) => {
+        if (i !== j && same(out.slice(0, t + 1), entry) && same(inc[t], own.slice(0, k + 1))) compatible.push(j);
+      });
+      assert(compatible.includes(graph[i][k]), 'the address is among the matches');
+      ambiguous += compatible.length > 1 ? 1 : 0;
+    });
+  });
+  say(`${n} ${seed} ambiguous slots ${ambiguous} last versions [${sorted(new Set(clocks.map((c) => at(c, -1)))).join(', ')}]`);
+  return { n, seed, archive: reference !== null, digest: before, receiver: n - 1, seals, arrivals, addresses: graph, ambiguous };
+}
+
+// One pole of one home turned, read by home 19 at its last version.
+function perturb() {
+  const trial = law.opening(20, 321);
+  const sample = (u) => {
+    const changed = [[0, [[1, u], ...trial[0][1].slice(1)]], ...trial.slice(1)];
+    const run = law.run(0, changed, 2);
+    const last = bookOf(run, 19, -1);
+    return range(20).map((h) => last.get(h)[0]);
+  };
+  const a = sample(0), b = sample(8);
+  assert(same(a.slice(1), b.slice(1)), 'no other home changes');
+  assert(a[0].length === b[0].length && a[0].every((i, t) => same(i, [-b[0][t][0], b[0][t][1], b[0][t][2], -b[0][t][3]])), 'the first sign and the decision of home 0 turn');
+  return {
+    observer: 19,
+    version: 9,
+    home: 0,
+    before: a[0],
+    after: b[0],
+    other_unchanged: 19,
+    others_hash: sha256Text(`[${a.slice(1).map((own) => tupleRepr(own.map(pageRepr))).join(', ')}]`),
+  };
+}
+
+export const collect = {
+  read: collectRead,
+  perturb,
+  // The command line of collect.py. The text of records/books.json is dumps(record(archive)) + '\n'.
+  record(archive, say) {
+    const runs = [];
+    for (const level of [0, 1]) for (const s of [321, 881]) runs.push(collectRead(level, s, archive, say));
+    runs.push(collectRead(1, 20261224, archive, say));
+    return { page: 'x,q,y,w', runs, intervention: perturb() };
+  },
+};
+
+// --- fields/geometry.py --------------------------------------------------------------------------
+// "Order and incidence checks. No larger actuator or new law."
+
+// Directed reply, receipt and collection dependencies in home-major order. The event of home
+// h at version t is the number h·T + t − 1.
+function dependencies(g, T) {
+  const out = [];
+  g.forEach((row, h) => {
+    for (let t = 1; t <= T; t++) {
+      const a = h * T + t - 1;
+      const following = t <= 3 ? [a + 1, row[t - 1] * T + 3] : t < T ? [h, ...row].map((i) => i * T + t) : [];
+      for (const b of following) out.push([a, b]);
+    }
+  });
+  return out;
+}
+
+// A binary heap of numbers, smallest first.
+function heapPush(heap, x) {
+  let i = heap.length;
+  heap.push(x);
+  while (i > 0) {
+    const p = (i - 1) >> 1;
+    if (heap[p] <= x) break;
+    heap[i] = heap[p];
+    i = p;
+  }
+  heap[i] = x;
+}
+function heapPop(heap) {
+  const top = heap[0];
+  const x = heap.pop();
+  const n = heap.length;
+  if (n) {
+    let i = 0;
+    for (;;) {
+      let c = 2 * i + 1;
+      if (c >= n) break;
+      if (c + 1 < n && heap[c + 1] < heap[c]) c++;
+      if (heap[c] >= x) break;
+      heap[i] = heap[c];
+      i = c;
+    }
+    heap[i] = x;
+  }
+  return top;
+}
+
+// The order witness on every pair of events. Each arrow becomes an undirected edge whose
+// length is its gap of versions. A pair is ordered exactly when its shortest path is as
+// long as its gap of versions; otherwise every path is at least two steps longer. With
+// `past` (one bit mask per event, the transitive closure of the arrows) every decision is
+// also compared with the closure. `each(a, b, gap, span, ordered)` sees every pair.
+function embedding(case_, { past = null, each = null } = {}) {
+  const g = decode(case_.seals);
+  const d = distance(g);
+  const n = g.length;
+  const T = 4 + Math.max(...d[0].values());
+  assert(case_.arrivals.length === n, 'one delivery log per home');
+  case_.arrivals.forEach((batches, h) => {
+    assert(batches.length === T - 3 && T - 3 === 1 + Math.max(...d[h].values()), 'one version per shell');
+    batches.forEach((batch, r) => assert(same(sorted(batch), range(n).filter((i) => d[h].get(i) === r)), 'a seal arrives at its distance'));
+  });
+  const size = n * T;
+  const graph = range(size).map(() => []);
+  for (const [a, b] of dependencies(g, T)) {
+    const diff = (b % T) - (a % T);
+    assert(diff > 0, 'an arrow raises the version');
+    graph[a].push(b, diff);
+    graph[b].push(a, diff);
+  }
+  const dist = d.map((row) => Int32Array.from(range(n), (i) => row.get(i)));
+  const bits = past && past.map((p) => {
+    const words = new Uint32Array((size + 31) >> 5);
+    for (let i = 0, x = p; x > 0n; i++, x >>= 32n) words[i] = Number(x & 0xffffffffn);
+    return words;
+  });
+  const totals = new Map();
+  let min_gap = T * 100;
+
+  const smaller = (i, u, j, v) => {
+    if (u === v) return false;
+    if (v <= 3) return i === j;
+    if (u <= 3) {
+      let low = dist[j][i];
+      for (const s of g[i].slice(u - 1)) low = Math.min(low, dist[j][s]);
+      return low <= v - 4;
+    }
+    return u + dist[i][j] <= v;
+  };
+
+  const best = new Int32Array(size);
+  const found = new Int32Array(size);
+  for (let a = 0; a < size; a++) {
+    const i = Math.floor(a / T), u = a % T;
+    best.fill(-1);
+    best[a] = 0;
+    found[0] = a;
+    let count = 1;
+    const todo = [a]; // entries time·size + event: ordered as the pairs (time, event)
+    while (todo.length) {
+      const top = heapPop(todo);
+      const time = Math.floor(top / size), b = top % size;
+      if (time !== best[b]) continue;
+      const edges = graph[b];
+      for (let e = 0; e < edges.length; e += 2) {
+        const c = edges[e], w = edges[e + 1];
+        if (best[c] < 0 || time + w < best[c]) {
+          if (best[c] < 0) found[count++] = c;
+          best[c] = time + w;
+          heapPush(todo, best[c] * size + c);
+        }
+      }
+    }
+    assert(count === size, 'every event is reached');
+    for (let x = 0; x < size; x++) {
+      const b = found[x], span = best[b];
+      const j = Math.floor(b / T), v = b % T;
+      if (v < u || (v === u && j <= i)) continue;
+      const delta = v - u;
+      const ordered = smaller(i, u + 1, j, v + 1);
+      if (bits) assert(ordered === Boolean((bits[b][a >> 5] >>> (a & 31)) & 1), 'the record formula agrees with the closure');
+      let gap;
+      if (ordered) {
+        assert(span === delta, 'an ordered pair lies on a directed path');
+        gap = delta * (T + 2) - span * (T + 1);
+        totals.set('ordered', (totals.get('ordered') ?? 0) + 1);
+      } else {
+        assert(span >= delta + 2, 'an unrelated pair needs a step back');
+        gap = span * (T + 1) - delta * (T + 2);
+        totals.set('unrelated', (totals.get('unrelated') ?? 0) + 1);
+      }
+      assert(gap >= 1, 'a pair keeps off the cone');
+      min_gap = Math.min(min_gap, gap);
+      if (each) each(a, b, delta, span, ordered);
+    }
+  }
+  assert(sum([...totals.values()]) === (size * (size - 1)) / 2, 'every pair is decided');
+  return Object.fromEntries([['n', n], ['T', T], ['vertices', size], ['edges', sum(graph.map((x) => x.length / 2)) / 2], ...totals, ['denominator', T + 2], ['margin_numerator', min_gap]]);
+}
+
+// The address of every home of one face after L refinements: three times its centre in the
+// triangular chart with corners (0, 0), (K, 0), (0, K), K = 2^L. Map from x·65536 + y to home.
+const ADDRESS = 65536;
+function addresses(L) {
+  const K = 2 ** L;
+  let faces = [[[0, 0], [K, 0], [0, K]]];
+  const mid = (p, q) => [Math.floor((p[0] + q[0]) / 2), Math.floor((p[1] + q[1]) / 2)];
+  for (let l = 0; l < L; l++) {
+    const updated = [];
+    for (const [a, b, c] of faces) {
+      const x = mid(a, b), y = mid(b, c), z = mid(c, a);
+      updated.push([a, x, z], [b, y, x], [c, z, y], [x, y, z]);
+    }
+    faces = updated;
+  }
+  return new Map(faces.map((f, h) => [sum(f.map((p) => p[0])) * ADDRESS + sum(f.map((p) => p[1])), h]));
+}
+
+// The screen at any level as the law's Screen class holds it: the three corners of every
+// home and the home across each side. Corners are numbered as there: the twelve first, then
+// the midpoints of each refinement by the rank of (lower corner, higher corner).
+const FACES = [
+  [0, 1, 2], [0, 3, 1], [0, 2, 4], [0, 6, 3], [0, 4, 6],
+  [1, 5, 2], [1, 3, 7], [1, 7, 5], [2, 8, 4], [2, 5, 8],
+  [3, 6, 9], [3, 9, 7], [4, 10, 6], [4, 8, 10], [5, 7, 11],
+  [5, 11, 8], [6, 10, 9], [7, 9, 11], [8, 11, 10], [9, 10, 11],
+];
+class Screen {
+  constructor(level) {
+    let homes = Uint32Array.from(FACES.flat());
+    let corners = 12;
+    for (let l = 0; l < level; l++) {
+      const n = homes.length / 3;
+      const code = new Float64Array(3 * n);
+      for (let h = 0; h < n; h++) {
+        for (let k = 0; k < 3; k++) {
+          const p = homes[3 * h + k], q = homes[3 * h + ((k + 1) % 3)];
+          code[3 * h + k] = Math.min(p, q) * corners + Math.max(p, q);
+        }
+      }
+      const unique = Float64Array.from(new Set(code)).sort();
+      const rank = new Map();
+      unique.forEach((c, i) => rank.set(c, i));
+      const children = new Uint32Array(12 * n);
+      for (let h = 0; h < n; h++) {
+        const a = homes[3 * h], b = homes[3 * h + 1], c = homes[3 * h + 2];
+        const x = corners + rank.get(code[3 * h]), y = corners + rank.get(code[3 * h + 1]), z = corners + rank.get(code[3 * h + 2]);
+        children.set([a, x, z, b, y, x, c, z, y, x, y, z], 12 * h);
+      }
+      homes = children;
+      corners += unique.length;
+    }
+    const { n, across, back } = kernelScreen(false, level);
+    assert(n === homes.length / 3, 'the kernel refines the same screen');
+    // side k of h joins corners k and k + 1; the home across holds the same side reversed
+    for (let h = 0; h < n; h++) {
+      for (let k = 0; k < 3; k++) {
+        const j = across[3 * h + k], m = back[3 * h + k];
+        assert(homes[3 * j + m] === homes[3 * h + ((k + 1) % 3)] && homes[3 * j + ((m + 1) % 3)] === homes[3 * h + k], 'the home across shares the side');
+      }
+    }
+    this.level = level;
+    this.n_homes = n;
+    this.n_corners = corners;
+    this.n_sides = (3 * n) / 2;
+    assert(this.n_corners - this.n_sides + this.n_homes === 2, 'a sphere');
+    this.homes = homes; // homes[3 h + k]: corner k of home h
+    this.across = across; // across[3 h + k]: the home across side k of h
+  }
+}
+
+// One step of refinement after another: balls, their overlap and the diamond between two
+// records on the screen of 20·4^L homes, counted by contacts.
+function limit(L) {
+  const s = new Screen(L);
+  const K = 2 ** L;
+  assert(s.n_homes === 20 * K * K, 'homes of the screen');
+  const ix = addresses(L);
+  const pairs = new Map();
+  for (const [key, index] of ix) {
+    const x = Math.floor(key / ADDRESS), y = key % ADDRESS;
+    const r = x % 3;
+    assert(y % 3 === r && (r === 1 || r === 2), 'an address is three times a centre');
+    const a = Math.floor(x / 3), b = Math.floor(y / 3);
+    const corners = new Set([(a + 1) * ADDRESS + b, a * ADDRESS + b + 1, (a + (r === 2 ? 1 : 0)) * ADDRESS + b + (r === 2 ? 1 : 0)]);
+    for (let k = 0; k < 3; k++) {
+      const v = s.homes[3 * index + k];
+      pairs.set(v, new Set([...(pairs.get(v) ?? corners)].filter((c) => corners.has(c))));
+    }
+  }
+  assert([...pairs.values()].every((set) => set.size), 'every corner has one place in the chart');
+
+  const up = (i, j) => ix.get((3 * i + 1) * ADDRESS + 3 * j + 1);
+  const explore = (origin, steps) => {
+    const D = new Map([[origin, 0]]);
+    const queue = [origin];
+    for (let x = 0; x < queue.length; x++) {
+      const i = queue[x];
+      if (D.get(i) >= steps) continue;
+      for (let k = 0; k < 3; k++) {
+        const j = s.across[3 * i + k];
+        if (!D.has(j)) {
+          D.set(j, D.get(i) + 1);
+          queue.push(j);
+        }
+      }
+    }
+    return D;
+  };
+
+  const k = Math.floor(K / 8);
+  const r = 2 * k;
+  const centre = up(2 * k, 2 * k);
+  const [x, y, xy, xmy] = [[k, 0], [0, k], [k, k], [k, -k]].map(([i, j]) => up(2 * k + i, 2 * k + j));
+  const D = explore(centre, 2 * r);
+  assert(D.get(x) === r && D.get(y) === r && D.get(xy) === 2 * r && D.get(xmy) === r, 'the four chart steps');
+  const disk = new Set([...D.keys()].filter((i) => D.get(i) <= r));
+  const moved = explore(x, r);
+  const seam = explore(up(2 * k, 0), r);
+  assert([...seam.keys()].some((i) => i >= K * K), 'the third ball crosses a seam of the first face');
+  assert(seam.size === disk.size && disk.size === moved.size && moved.size === 1 + (3 * r * (r + 1)) / 2, 'the size of a ball');
+  const intersection = [...disk].filter((i) => moved.has(i)).length;
+  const shells = new Map();
+  for (const v of seam.values()) shells.set(v, (shells.get(v) ?? 0) + 1);
+  assert(shells.size === r + 1 && shells.get(0) === 1 && range(1, r + 1).every((i) => shells.get(i) === 3 * i), 'three more homes per shell');
+  const diamond = sum([...disk].map((i) => 2 * r + 1 - 2 * D.get(i)));
+  assert(diamond === (2 * r + 1) * (1 + (r * (r + 1)) / 2), 'the size of a diamond');
+  return {
+    K,
+    homes: s.n_homes,
+    hops: r,
+    ball: disk.size,
+    seam: seam.size,
+    intersection,
+    variance: float(disk.size / s.n_homes),
+    covariance: float(intersection / s.n_homes),
+    diamond,
+    size_ratio: float(diamond / (2 * r) ** 3),
+    parallelogram_ratio: float((D.get(xy) ** 2 + D.get(xmy) ** 2) / (2 * (D.get(x) ** 2 + D.get(y) ** 2))),
+  };
+}
+
+export const geometry = {
+  Screen,
+  dependencies,
+  embedding,
+  addresses,
+  limit,
+  // The command line of geometry.py on the archived books. The text of records/geometry.json
+  // is dumps(record(cases), { indent: 2 }) + '\n'.
+  record(cases) {
+    const finite = [0, 2].map((i) => embedding(cases[i]));
+    const limits = [];
+    for (let level = 3; level < 8; level++) {
+      const row = limit(level);
+      assert(row.parallelogram_ratio.value === 5 / 4, 'the parallelogram ratio');
+      assert(row.intersection === 2 * Math.floor(row.hops / 2) ** 2 + row.hops + 1, 'the overlap of two balls');
+      limits.push(row);
+    }
+    return { orders: finite, limits };
+  },
+};
+
+// --- fields/causal.py ----------------------------------------------------------------------------
+// "Reconstruct a finite causal set and a curved 3+1 order witness from one Janus book."
+
+const BIT = (a) => 1n << BigInt(a);
+function bit_count(x) {
+  let c = 0;
+  for (; x > 0n; x >>= 32n) {
+    let v = Number(x & 0xffffffffn);
+    v -= (v >>> 1) & 0x55555555;
+    v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
+    c += (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+  }
+  return c;
+}
+
+// Counts in an induced suborder, including the selected vertices themselves.
+function counts(past, mask) {
+  const n = bit_count(mask);
+  let pairs = 0;
+  past.forEach((p, a) => {
+    if (mask & BIT(a)) pairs += bit_count(p & mask);
+  });
+  return { events: n, ordered: pairs, incomparable: (n * (n - 1)) / 2 - pairs };
+}
+
+// Use just one receiver's final seals in screen order and its hand reading. The result
+// carries the closure as `past` (one bit mask per event), outside its listed values.
+// `each(a, b, gap, span, ordered)` sees every pair of the order witness as it is decided.
+function reconstruct(seals, receiver, version, { each = null } = {}) {
+  const n = seals.length;
+  if (![20, 80].includes(n) || !(Number.isInteger(receiver) && receiver >= 0 && receiver < n)) throw new ValueError('Expected a receiver on the 20- or 80-home Janus screen');
+  for (const seal of seals) {
+    if (!Array.isArray(seal) || seal.length !== 2) throw new ValueError('A seal is three pages and three receipts');
+    const [own, inbox] = seal;
+    if (own.length !== 3 || inbox.length !== 3 || inbox.some((p) => !(p.length >= 1 && p.length <= 3))) throw new ValueError('Incomplete seal or invalid prefix length');
+    for (const [x, q, y, w] of own) {
+      if (![-1, 1].includes(x) || ![-1, 1].includes(y) || w !== x * y || !(Number.isInteger(q) && q >= 0 && q < 12)) throw new ValueError('Invalid signed page');
+    }
+  }
+  let g, d;
+  try {
+    g = decode(seals);
+    d = distance(g);
+  } catch (exc) {
+    if (exc instanceof ValueError || exc instanceof AssertionError) throw new ValueError('Missing, inconsistent or ambiguous reciprocal receipts');
+    throw exc;
+  }
+  const T = 4 + Math.max(...d[receiver].values());
+  if (version !== T) throw new ValueError('Hand reading disagrees with the decoded final collection');
+  const arrivals = d.map((row) => range(T - 3).map((r) => range(n).filter((i) => row.get(i) === r)));
+  // Event identifier h*T + v - 1. Take the strict transitive closure using
+  // the version as a topological rank, without the cone distance formula.
+  const arcs = dependencies(g, T);
+  const past = new Array(n * T).fill(0n);
+  for (const [a, b] of [...arcs].sort((p, q) => (p[1] % T) - (q[1] % T))) {
+    assert(a % T < b % T, 'an arrow raises the version');
+    past[b] |= past[a] | BIT(a);
+  }
+  const all_events = BIT(n * T) - 1n;
+  let common = all_events;
+  for (let h = 0; h < n; h++) {
+    const end = h * T + T - 1;
+    common &= past[end] | BIT(end);
+  }
+  assert(common === range(n).reduce((s, h) => s + (15n << BigInt(h * T)), 0n), 'the common past is every reply and seal');
+  const end = receiver * T + T - 1;
+  const through_receiver = past[end] | BIT(end);
+  const scopes = { common: counts(past, common), receiver: counts(past, through_receiver), reconstructed: counts(past, all_events) };
+  const check = embedding({ seals, arrivals }, { past, each });
+  assert(scopes.reconstructed.ordered === check.ordered, 'the closure and the witness count the same ordered pairs');
+  assert(scopes.reconstructed.incomparable === check.unrelated, 'the closure and the witness count the same unrelated pairs');
+  // A bad choice of cylinder lengths joins two independent replies.
+  // R(i,1) -> seal(j) <- R(j,3), where j asks i the first question.
+  const i = receiver, j = g[receiver][0];
+  const a = i * T, b = j * T + 2, c = j * T + 3;
+  const has = (x, y) => arcs.some((arc) => arc[0] === x && arc[1] === y);
+  assert(has(a, c) && has(b, c) && !(past[b] & BIT(a)), 'two independent replies meet in one seal');
+  const height = T + 2;
+  const gap = (b % T) - (a % T);
+  const span = (c % T) - (a % T) + ((c % T) - (b % T));
+  // Original lengths forbid this link. At scale 1/3 even the path
+  // including all three possible chamber crossings fits in the gap.
+  assert(span * (height - 1) > gap * height, 'the witness keeps the two replies apart');
+  assert(span * (2 * T * height) + 9 < gap * (6 * T * height), 'tubes a third as long join them');
+  // One home step after scaling has distance at most height - 1/2.
+  // A constant speed path of length sqrt(height**2 - 1) fits.
+  assert((2 * height - 1) ** 2 < 4 * (height ** 2 - 1), 'a path of one hand step fits');
+  const witness = {
+    spatial_dimension: 3,
+    time_coordinate: 'v',
+    tube_length_per_version: [T + 1, T + 2],
+    chamber_diameter_bound: [1, 2 * T * (T + 2)],
+    graph_gap: [check.margin_numerator, T + 2],
+    smooth_gap_lower_bound: [1, 2 * (T + 2)],
+    clock_scale_in_hand_steps: T + 2,
+    short_tube_control: { path: [a, c, b], scale: [1, 3], time_gap: gap },
+  };
+  const result = { scopes, witness, dependencies: arcs, order_sha256: sha256Text(dumps(arcs)), arrivals };
+  Object.defineProperty(result, 'past', { value: past, enumerable: false });
+  Object.defineProperty(result, 'contacts', { value: g, enumerable: false });
+  return result;
+}
+
+// Only after reconstruction, compare against all actual local records.
+function verify_collections(derived, seals, books, clocks) {
+  const expected = derived.arrivals;
+  if (expected.length !== books.length || books.length !== clocks.length) throw new ValueError('One history per home');
+  expected.forEach((row, h) => {
+    if (!same(clocks[h], range(1, row.length + 4))) throw new ValueError(`Clock mismatch at home ${h}`);
+    if (row.length !== books[h].length) throw new ValueError(`Collection mismatch at home ${h}`);
+    const seen = new Set();
+    row.forEach((batch, r) => {
+      for (const i of batch) seen.add(i);
+      if (!sameSet(seen, new Set(books[h][r]))) throw new ValueError(`Collection mismatch at home ${h}, version ${4 + r}`);
+    });
+  });
+}
+
+// The reader on a settled run: only the receiver's final seals and its last version go in.
+function replayRun(run, receiver, options = {}) {
+  const n = run.n;
+  const last = bookOf(run, receiver, -1);
+  const seals = range(n).map((h) => last.get(h));
+  const version = at(run.clocks[receiver], -1);
+  const result = reconstruct(seals, receiver, version, options);
+  verify_collections(result, seals, run.books, run.clocks);
+  const data = { law: 'Janus v1', homes: n, seed: run.seed, schedule: run.order, receiver, last_version: version, seals, digest: run.digest, ...result };
+  Object.defineProperty(data, 'past', { value: result.past, enumerable: false });
+  Object.defineProperty(data, 'contacts', { value: result.contacts, enumerable: false });
+  return data;
+}
+
+function replay(n, seed, receiver, order = 0) {
+  if (![20, 80].includes(n) || !(receiver >= 0 && receiver < n) || ![0, 1, 2].includes(order)) throw new ValueError('Invalid Janus screen, home or schedule');
+  const run = law.run(n === 80 ? 1 : 0, law.opening(n, seed), order);
+  return replayRun({ ...run, seed }, receiver);
+}
+
+// What the command line of causal.py prints: the result without the book and the arrows.
+function summary(data) {
+  const out = {};
+  for (const [k, v] of Object.entries(data)) if (!['seals', 'dependencies', 'arrivals'].includes(k)) out[k] = v;
+  out.arcs = data.dependencies.length;
+  return out;
+}
+
+export const causal = { counts, bit_count, reconstruct, verify_collections, replay, replayRun, summary };
+
+// --- fields/pair.py ------------------------------------------------------------------------------
+// "Two loop readings predicted from eight Janus v1 collections at local v6. The field sums
+// the two signs in their requested directions. The detector uses the projected commands a, b
+// and reads (a.a - b.b, 2 a.b). Interpolate commands before applying this quadratic. A
+// winding counts a net index. It does not count individual zeros or establish particle
+// identity."
+
+const SEED = 1044;
+const LOOPS = [[0, 1, 3, 4, 2], [0, 2, 8, 9, 5]];
+const PATCH = sorted(new Set(LOOPS.flat()));
+
+// The two signs of a set of pages, each summed on its requested port.
+function commands(pages) {
+  const a = new Array(12).fill(0), b = new Array(12).fill(0);
+  for (const [x, q, y, w] of pages) {
+    assert(x * y === w, 'the decision is the product of the two signs');
+    a[q] += x;
+    b[q] += y;
+  }
+  return [a, b];
+}
+
+// Exact sign of r + s sqrt(5) for integer coefficients.
+function sign(value) {
+  const r = BigInt(value[0]), s = BigInt(value[1]);
+  const t = r * r > 5n * s * s ? r : s;
+  return t > 0n ? 1 : t < 0n ? -1 : 0;
+}
+
+// Apply sqrt(5) times the Gram matrix of the twelve unit directions.
+function project(v) {
+  const d = OPP.map((j, i) => v[i] - v[j]);
+  return NEAR.map((row, i) => [sum(row.filter((j) => j !== i).map((j) => d[j])), d[i]]);
+}
+
+// Symmetric bilinear form. On the diagonal this is the scaled detector. Returns the real and
+// the imaginary part, each a pair of BigInt.
+function polar(p, q) {
+  const [a, b] = p;
+  const x = project(q[0]), y = project(q[1]);
+  let big = 0, wide = 0;
+  for (let i = 0; i < 12; i++) {
+    big = Math.max(big, Math.abs(a[i]), Math.abs(b[i]));
+    wide = Math.max(wide, Math.abs(x[i][0]), Math.abs(x[i][1]), Math.abs(y[i][0]), Math.abs(y[i][1]));
+  }
+  if (24 * big * wide < 2 ** 52) {
+    let r0 = 0, r1 = 0, i0 = 0, i1 = 0;
+    for (let i = 0; i < 12; i++) {
+      const u = a[i], v = b[i], e = x[i], f = y[i];
+      r0 += u * e[0] - v * f[0];
+      r1 += u * e[1] - v * f[1];
+      i0 += u * f[0] + v * e[0];
+      i1 += u * f[1] + v * e[1];
+    }
+    return [[BigInt(r0), BigInt(r1)], [BigInt(i0), BigInt(i1)]];
+  }
+  let r0 = 0n, r1 = 0n, i0 = 0n, i1 = 0n;
+  for (let i = 0; i < 12; i++) {
+    const u = BigInt(a[i]), v = BigInt(b[i]);
+    const e0 = BigInt(x[i][0]), e1 = BigInt(x[i][1]), f0 = BigInt(y[i][0]), f1 = BigInt(y[i][1]);
+    r0 += u * e0 - v * f0;
+    r1 += u * e1 - v * f1;
+    i0 += u * f0 + v * e0;
+    i1 += u * f1 + v * e1;
+  }
+  return [[r0, r1], [i0, i1]];
+}
+
+// All quadratic images of convex mixtures are convex combinations
+// of these polar values. A strict common sign keeps the hull off zero.
+function separated(nodes) {
+  const values = [];
+  for (let i = 0; i < nodes.length; i++) for (let j = i; j < nodes.length; j++) values.push(polar(nodes[i], nodes[j]));
+  for (const s of [-1, 1]) for (const k of [0, 1]) if (values.every((z) => sign(z[k]) === s)) return true;
+  return false;
+}
+
+const plus = (p, q) => p.map((x, i) => x.map((a, j) => a + q[i][j]));
+
+// Signed crossing of the positive ray, with a half-open endpoint rule.
+function crossing(p, q, depth = 18) {
+  if (separated([p, q])) {
+    // Within one open half-plane, replacing the arc by its chord
+    // preserves the degree. A vertical sign change fixes the x sign.
+    const [x, y] = polar(p, p);
+    const above = (sign(polar(q, q)[1]) > 0 ? 1 : 0) - (sign(y) > 0 ? 1 : 0);
+    return sign(x) > 0 ? above : 0;
+  }
+  if (!depth) throw new ValueError('Unresolved arc at the detector origin');
+  // Double the endpoints to clear the midpoint denominator.
+  const m = plus(p, q);
+  const first = crossing(plus(p, p), m, depth - 1);
+  return first + crossing(m, plus(q, q), depth - 1);
+}
+
+const edges = (loop) => loop.map((i, x) => [i, loop[(x + 1) % loop.length]]);
+
+// The net index of each of the two loops. `row` maps a home to its commands.
+const indices = (row) => LOOPS.map((f) => sum(edges(f).map(([i, j]) => crossing(row.get(i), row.get(j)))));
+
+// Certify every convex interpolation on a contact between v6 and v7.
+function clear_hull(nodes, corners = null, depth = 22) {
+  if (separated(nodes)) return true;
+  if (!depth) return false;
+  if (corners === null) corners = range(4).map((i) => range(4).map((j) => (i === j ? 1 : 0)));
+  // Bisect a longest edge of the simplex of mixture coefficients.
+  let i = 0, j = 0, longest = -1;
+  for (let a = 0; a < 4; a++) {
+    for (let b = a; b < 4; b++) {
+      const length = sum(corners[a].map((x, k) => (x - corners[b][k]) ** 2));
+      if (length > longest) [i, j, longest] = [a, b, length];
+    }
+  }
+  for (const k of [i, j]) {
+    const sub = nodes.map((p) => plus(p, p));
+    sub[k] = plus(nodes[i], nodes[j]);
+    const coords = corners.map((v) => v.map((x) => 2 * x));
+    coords[k] = corners[i].map((x, t) => x + corners[j][t]);
+    if (!clear_hull(sub, coords, depth - 1)) return false;
+  }
+  return true;
+}
+
+const pageKey = (page) => `page ${page.join(',')}`;
+
+// Match receipts using only the eight receivers' v6 collections. `books` maps a receiver to
+// its collection, a Map from author to seal.
+function pool(books) {
+  const seals = new Map();
+  for (const h of PATCH) {
+    for (const [i, seal] of books.get(h)) {
+      if (!seals.has(i)) seals.set(i, seal);
+      assert(same(seals.get(i), seal), 'one seal per author');
+    }
+  }
+  // Two different first pages are absent from the complete seals.
+  // With just two missing authors these pages name them unambiguously.
+  const own = new Map([...seals].map(([i, [pages]]) => [i, pages]));
+  const seen = new Set([...own.values()].map((pages) => pageKey(pages[0])));
+  const graph = new Map();
+  for (const [h, [pages, heard]] of seals) {
+    const row = [];
+    heard.forEach((prefix, k0) => {
+      const k = k0 + 1;
+      const t = prefix.length;
+      let peer;
+      if (seen.has(pageKey(prefix[0]))) {
+        const found = [...seals].filter(([j, [other, box]]) => j !== h && same(other.slice(0, t), prefix) && same(at(box, t - 1), pages.slice(0, k))).map(([j]) => j);
+        if (found.length !== 1) throw new ValueError('A receipt of the patch fits no single author');
+        peer = found[0];
+      } else {
+        peer = pageKey(prefix[0]);
+        const old = own.get(peer) ?? [];
+        assert(same(old.slice(0, t), prefix.slice(0, old.length)), 'two receipts of one missing author agree');
+        own.set(peer, prefix.length > old.length ? prefix : old);
+      }
+      row.push(peer);
+    });
+    assert(new Set(row).size === 3, 'three different contacts');
+    graph.set(h, row);
+  }
+  assert(seals.size === 18 && own.size === 20, 'eighteen seals and two more authors');
+  for (const loop of LOOPS) {
+    for (const [i, j] of edges(loop)) {
+      const k = loop[(loop.indexOf(j) + 1) % loop.length];
+      assert(graph.get(j)[(graph.get(j).indexOf(i) + 1) % 3] === k, 'the loop turns one way around its corner');
+    }
+  }
+  return [own, graph];
+}
+
+const comparePages = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3];
+
+// Enumerate the finite legal next readings without later books or the seed.
+function forecast(books) {
+  const [own, graph] = pool(books);
+  const lacking = [...own].filter(([, pages]) => pages.length < 3).map(([i]) => i);
+  if (lacking.length !== 1) throw new ValueError('Expected one author with a missing page');
+  const [missing] = lacking;
+  const known = sum([...own.values()].map((pages) => pages.length));
+  assert(known === 59, 'fifty-nine pages are known');
+  // Each next ball adds the neighbours of the authors already present.
+  const authors = new Map([...books].map(([h, book]) => [h, new Set([...book.keys(), ...[...book.keys()].flatMap((i) => graph.get(i))])]));
+  const previous = at(own.get(missing), -1);
+  const p = law.pole(previous[1], previous[3]);
+  const alternatives = new Map();
+  for (const q of law.ports) {
+    for (const u of law.ports) {
+      const [x, y] = law.reports(p, q, u);
+      const page = [x, q, y, law.compare(x, y)];
+      const key = page.join(',');
+      alternatives.set(key, [page, (alternatives.get(key)?.[1] ?? 0) + 1]);
+    }
+  }
+  const outcomes = new Map();
+  for (const [last] of alternatives.values()) {
+    const full = new Map(own);
+    full.set(missing, [...own.get(missing), last]);
+    const row = new Map(PATCH.map((h) => [h, commands([...authors.get(h)].flatMap((j) => full.get(j)))]));
+    const answer = indices(row);
+    outcomes.set(answer.join(','), answer);
+  }
+  if (outcomes.size !== 1) throw new ValueError('The legal last pages give different readings');
+  const [answer] = outcomes.values();
+  return {
+    known_pages: known,
+    missing_author_prefix: own.get(missing),
+    question_pole_count: sum([...alternatives.values()].map(([, c]) => c)),
+    possible_pages: [...alternatives.values()].sort((a, b) => comparePages(a[0], b[0]) || a[1] - b[1]),
+    predicted_v7: answer,
+  };
+}
+
+// The commands a home reads from the seals it holds at version v.
+const held = (run, h, v) => commands(at(run.books[h], v - 4).flatMap((i) => run.seals[i][0]));
+
+// measure(start, order): settle 20 homes on the opening `start`; the eight homes of the two
+// loops forecast version 7 from their collections at version 6, then the readings follow.
+function measure(start, order) {
+  const run = law.run(0, start, order);
+  const logs = run.books;
+  assert(run.clocks.every((v) => same(v, range(1, 10))), 'every home ends at version 9');
+  const books = new Map(PATCH.map((h) => [h, bookOf(run, h, 2)]));
+  const prediction = forecast(books);
+  const rows = new Map([6, 7, 8].map((v) => [v, new Map(PATCH.map((h) => [h, held(run, h, v)]))]));
+  const measured = new Map([...rows].map(([v, row]) => [v, indices(row)]));
+  assert(same(measured.get(7), prediction.predicted_v7), 'the forecast for version 7 holds');
+  const final = bookOf(run, 19, -1);
+  assert(same(final.get(19)[0].slice(0, 2), prediction.missing_author_prefix), 'the missing author is home 19');
+  assert(prediction.possible_pages.some(([page]) => same(page, at(final.get(19)[0], -1))), 'its last page is one of the legal pages');
+  const contacts = [...new Map(LOOPS.flatMap((f) => edges(f)).map((edge) => sorted(edge)).map((e) => [e.join(','), e])).values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const clear = contacts.filter(([i, j]) => clear_hull([rows.get(6).get(i), rows.get(6).get(j), rows.get(7).get(i), rows.get(7).get(j)]));
+  logs.forEach((log, h) => {
+    assert(sameBook(bookOf(run, h, -1), final), 'every home ends with the same book');
+  });
+  const result = {
+    digest: run.digest,
+    forecast: prediction,
+    measured,
+    certified_contacts_v6_v7: clear,
+    seals: range(20).map((i) => final.get(i)),
+    patch_collections: new Map(PATCH.map((h) => [h, [2, 3, 4].map((r) => sorted(logs[h][r]))])),
+  };
+  Object.defineProperty(result, 'run', { value: run, enumerable: false });
+  Object.defineProperty(result, 'rows', { value: rows, enumerable: false });
+  return result;
+}
+
+// The record of PAIR.md: seed 1044 on 20 homes, and the same opening with one pole of home 2
+// (slot 3) turned to its opposite. The text of records/pair.json is dumps(certificate()) + '\n'.
+function certificate(order = 0) {
+  const start = law.opening(20, SEED);
+  const original = measure(start, order);
+  const changed = start.slice();
+  const [p, slots] = changed[2];
+  const [q, u] = slots[2];
+  changed[2] = [p, [...slots.slice(0, 2), [q, law.opp[u]]]];
+  const control_ = measure(changed, order);
+  return {
+    law: 'Janus v1',
+    seed: SEED,
+    homes: 20,
+    loops: LOOPS,
+    observers: PATCH,
+    versions: [6, 7, 8],
+    modular_step: 'pi / (6 log 3)',
+    page: 'x,q,y,w',
+    original,
+    opposite_pole_author_2_slot_3: control_,
+  };
+}
+
+export const pair = { SEED, LOOPS, PATCH, NEAR, OPP, commands, sign, project, polar, separated, plus, crossing, edges, indices, clear_hull, pool, forecast, held, measure, certificate };
+
+// --- fields/cores.py -----------------------------------------------------------------------------
+// "Count individual simple zeros on a Janus contour with affine command triangles."
+
+const difference = (a, b) => a.map((u, i) => u.map((x, j) => x - b[i][j]));
+
+// det(u,v) in the basis 1, sqrt(5).
+function determinant(u, v) {
+  const [[x, a], [y, b]] = u;
+  const [[s, c], [t, d]] = v;
+  return [x * t - y * s + 5n * (a * d - b * c), x * d + a * t - y * c - b * s];
+}
+
+// Positive and negative simple zeros. Fail closed on an unresolved leaf.
+function triangle(p, q, r, depth = 14) {
+  const nodes = [p, q, r];
+  if (separated(nodes)) return [0, 0];
+  if (nodes.some((v) => !polar(v, v).some((z) => sign(z)))) throw new ValueError('Detector zero at a subdivision vertex');
+  // The derivative along direction d is twice the polar form with d.
+  // Check the six quadratic Bernstein coefficients of the Jacobian.
+  const du = difference(q, p), dv = difference(r, p);
+  const u = nodes.map((v) => polar(v, du));
+  const v = nodes.map((w) => polar(w, dv));
+  const signs = new Set();
+  for (let i = 0; i < 3; i++) {
+    for (let j = i; j < 3; j++) {
+      const [a, b] = determinant(u[i], v[j]);
+      const [c, d] = determinant(u[j], v[i]);
+      signs.add(sign([a + c, b + d]));
+    }
+  }
+  if (signs.size === 1 && (signs.has(1) || signs.has(-1))) {
+    const degree = crossing(p, q) + crossing(q, r) + crossing(r, p);
+    assert(degree === 0 || signs.has(Math.sign(degree)), 'the degree has the sign of the Jacobian');
+    return [Math.max(degree, 0), Math.max(-degree, 0)];
+  }
+  if (depth === 0) throw new ValueError('Unresolved Jacobian sign near a possible zero');
+  // Clear the midpoint denominators by doubling every command.
+  const x = plus(p, q), y = plus(q, r), z = plus(r, p);
+  const children = [[plus(p, p), x, z], [x, plus(q, q), y], [z, y, plus(r, r)], [x, y, z]];
+  const parts = children.map((child) => triangle(...child, depth - 1));
+  return [sum(parts.map((c) => c[0])), sum(parts.map((c) => c[1]))];
+}
+
+// All signed counts over convex polygon triangulations with no new vertices: the pairs
+// [positive, negative], sorted.
+function possible_counts(points) {
+  const memo = new Map();
+  const split = (i, j) => {
+    const key = `${i},${j}`;
+    if (memo.has(key)) return memo.get(key);
+    let totals;
+    if (j === i + 1) totals = new Map([['0,0', [0, 0]]]);
+    else {
+      totals = new Map();
+      for (let k = i + 1; k < j; k++) {
+        const [a, b] = triangle(points[i], points[k], points[j]);
+        for (const [left, right] of split(i, k).values()) {
+          for (const [u, v] of split(k, j).values()) totals.set(`${a + left + u},${b + right + v}`, [a + left + u, b + right + v]);
+        }
+      }
+    }
+    memo.set(key, totals);
+    return totals;
+  };
+  if (points.length < 3) throw new ValueError('A polygon needs at least three vertices');
+  return [...split(0, points.length - 1).values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+
+export const cores = { difference, determinant, triangle, possible_counts };
+
+// --- fields/control.py ---------------------------------------------------------------------------
+// "A failure of closure on four scalar histories. New controlled openings, same law."
+
+function controlSample(flip) {
+  const a = law.opening(80, 321);
+  for (const h of [5, 6, 22]) {
+    // All three homes are three contacts from 0. Their last peers
+    // are four contacts away, so no changed prefix arrives early at 0.
+    const high = (h === 6) === flip;
+    a[h] = [0, [[0, 0], [1, 0], [0, high ? 0 : 8]]];
+  }
+  const run = law.run(1, a);
+  const other = law.run(1, a, 1);
+  assert(sameSet(new Set(other.pages.map(([key, page]) => `${key}:${page}`)), new Set(run.pages.map(([key, page]) => `${key}:${page}`))), 'the same pages in both schedules');
+  assert(other.books.every((log, h) => log.length === run.books[h].length && log.every((book, r) => sameSet(new Set(book), new Set(run.books[h][r])))), 'the same collections in both schedules');
+  const signs = (h) => {
+    const path = [];
+    let seen = new Set();
+    for (const book of run.books[h].slice(0, 4)) {
+      path.push(sum(book.filter((k) => !seen.has(k)).flatMap((k) => run.seals[k][0].map((row) => row[3]))));
+      seen = new Set(book);
+    }
+    return path;
+  };
+  return [
+    run.pages,
+    range(3).map((r) => bookOf(run, 0, r)),
+    {
+      zero: signs(0).slice(0, 3),
+      adjacent: new Map([4, 3, 8].map((h) => [h, signs(h).slice(0, 3)])),
+      next_zero: signs(0)[3],
+      digest: run.digest,
+      visible_at_zero_v7: sorted(run.books[0][3].filter((i) => !run.books[0][2].includes(i))),
+      last: at(run.clocks[0], -1),
+    },
+  ];
+}
+
+export const control = {
+  sample: controlSample,
+  // The command line of control.py. The text of records/control.json is
+  // dumps(record(), { indent: 2 }) + '\n'.
+  record() {
+    const [p, a, x] = controlSample(false);
+    const [q, b, y] = controlSample(true);
+    const other = new Map(q.map(([key, page]) => [String(key), page]));
+    const changed = p.filter(([key, page]) => !same(page, other.get(String(key)))).map(([key]) => key);
+    assert(a.every((book, r) => sameBook(book, b[r])) && same(x.zero, y.zero) && same([...x.adjacent], [...y.adjacent]), 'the first three versions of home 0 and its neighbours are the same');
+    assert(x.next_zero - y.next_zero === 2, 'the next reading differs by two');
+    assert(same([...changed].sort((u, v) => u[0] - v[0] || u[1] - v[1]), [[5, 14], [6, 24], [22, 36]]), 'three pages changed');
+    return { changed, before: x, after: y };
+  },
+};
+
+// --- fields/stencil.py ---------------------------------------------------------------------------
+// "Test the six-direction equation as integer equality for every source at once."
+
+const V = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
+
+function* combinations(list, k, from = 0, chosen = []) {
+  if (chosen.length === k) return void (yield chosen);
+  for (let i = from; i < list.length; i++) yield* combinations(list, k, i + 1, [...chosen, list[i]]);
+}
+
+// The coefficients of the equation: [lag, dx, dy] -> coefficient, in the order first met.
+function terms() {
+  const table = new Map();
+  for (let k = 0; k < 7; k++) {
+    for (const group of combinations(V, k)) {
+      const key = `${2 * k},${sum(group.map((g) => g[0]))},${sum(group.map((g) => g[1]))}`;
+      table.set(key, (table.get(key) ?? 0) + (-1) ** k);
+    }
+  }
+  return new Map([...table].filter(([, v]) => v));
+}
+
+function stencilCheck(say = () => {}) {
+  const s = new Screen(5);
+  const home = addresses(5);
+  const mask = (origin, r) => {
+    const marked = new Set([origin]);
+    let work = [origin];
+    for (let step = 0; step < r; step++) {
+      const next = new Set();
+      for (const i of work) for (let k = 0; k < 3; k++) if (!marked.has(s.across[3 * i + k])) next.add(s.across[3 * i + k]);
+      work = [...next];
+      for (const i of work) marked.add(i);
+    }
+    assert(Math.max(...marked) < 1024, 'the marks stay on the first face');
+    return marked;
+  };
+  const forecasts = [];
+  const table = terms();
+  for (const parity of [1, 2]) {
+    const a = 30 + parity;
+    for (let r = 12; r < 18; r++) {
+      const residual = new Map();
+      for (const [key, coeff] of table) {
+        const [lag, dx, dy] = key.split(',').map(Number);
+        const centre = home.get((a + 3 * dx) * ADDRESS + a + 3 * dy);
+        for (const mark of mask(centre, r - lag)) residual.set(mark, (residual.get(mark) ?? 0) + coeff);
+      }
+      assert(![...residual.values()].some((v) => v), 'every coefficient cancels');
+      const n = mask(home.get(a * ADDRESS + a), r).size;
+      assert(n === residual.size && n === 1 + (3 * r * (r + 1)) / 2, 'the marks of a ball');
+      forecasts.push([parity, r, n]);
+    }
+  }
+  assert(table.size === 53, 'fifty-three terms');
+  say(`Total inputs per prediction: ${table.size - 1}`);
+  say(`All coefficients cancel (orientation, radius, marks): ${JSON.stringify(forecasts).replace(/,/g, ', ')}`);
+  return { terms: [...table].map(([key, v]) => [...key.split(',').map(Number), v]), checks: forecasts };
+}
+
+// The text of records/stencil.json is dumps(check(), { indent: 2 }) + '\n'.
+export const stencil = { V, terms, check: stencilCheck };
