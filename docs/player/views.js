@@ -8,7 +8,7 @@
 // the private input of named homes and nothing else. Every reading below is taken from the
 // seals the named observer holds; the contacts are found by matching receipts, never read
 // from the screen's table. The drawings add what they say they add: columns, a chart, a height.
-import {settle, law, causal, readings, pair, hierarchy} from '../kernel/janus-readers.js?v=9';
+import {settle, law, causal, readings, pair, hierarchy} from '../kernel/janus-readers.js?v=10';
 
 const fmt=n=>Number(n).toLocaleString('en-US');
 const MONO='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';

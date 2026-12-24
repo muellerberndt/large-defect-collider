@@ -218,3 +218,11 @@ table.mini th{font-size:.68rem}
   #kinds td:first-child{font-weight:600}
   #kinds td.links{padding-top:.3rem;line-height:1.9}
 }
+/* The odds of a reply: a drawing with axes keeps its height on a narrow page, and its legend may use the width. */
+.canvas.odds{height:clamp(400px,58vh,680px)}
+.canvas.odds .overlay.bl{max-width:calc(100% - 1.8rem)}
+.canvas.odds canvas{cursor:default}
+@media(max-width:890px){.canvas.odds{height:clamp(420px,112vw,560px)}}
+/* Its tables keep every column in view on a narrow page. */
+@media(max-width:480px){table.mini.tight td,table.mini.tight th{padding-right:.55rem}}
+@media(max-width:340px){table.mini.tight td,table.mini.tight th{padding-right:.4rem}table.mini.tight td{font-size:.68rem}table.mini.tight th{font-size:.64rem}}

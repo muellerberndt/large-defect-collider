@@ -13,8 +13,11 @@
 //   control    fields/control.py    a prepared failure of closure on four scalar histories
 //   stencil    fields/stencil.py    the six-direction equation as integer equality
 //   hierarchy  hierarchy/causal_reader.py, verify.py, pasts.py   the bit words of causal pasts and their ranks
+//   modular    modular/ordinary.py  the turns of an author's direction: the table of single services
+//                                   and the turns in the pages every home holds, version by version
 //   law        law.py, network.py   the opening and a settled run, here made by the Collider's kernel;
-//                                   the modular parameter of a version (network.hand)
+//                                   the modular parameter of a version (network.hand); one service
+//                                   and the weights of its poles
 //
 // A reader gets the pages, seals and collections that a named home holds at a stated version,
 // and nothing else. `law.run` settles the screen with the kernel (janus.js) and then replays
@@ -386,6 +389,27 @@ export const law = {
   compare: (x, y) => (x === y ? 1 : -1),
   ports: range(12),
   opp: PORT_OPP,
+
+  // weight(q, u): the weight with which the law draws the pole u for a request q, as the
+  // coefficients [a, b] of (a + b·√5)/40. The two poles on the axis of the request weigh
+  // (−5 + 5√5)/40 each, the ten others (5 − √5)/40 each.
+  weight: (q, u) => (u === q || u === PORT_OPP[q] ? [-5, 5] : [5, -1]),
+
+  // service(level, home, peer, p, q, u): the page `home` writes when its neighbour `peer` asks
+  // q, its own direction is p and the pole of the shared probe is u. The kernel makes the
+  // service in one prepared run: the home opens on p, and in the slots before the one of
+  // `peer` it is asked p with the pole p, which leaves its direction at p.
+  service(level, home, peer, p, q, u) {
+    const { across } = kernelScreen(false, level);
+    const k = [0, 1, 2].find((slot) => across[3 * home + slot] === peer);
+    assert(k !== undefined, 'the peer is a contact of the home');
+    const requests = [null, null, null], poles = [null, null, null];
+    for (let slot = 0; slot < k; slot++) requests[slot] = poles[slot] = p;
+    requests[k] = q;
+    poles[k] = u;
+    const { files } = kernelRun({ mode: 'sphere', level, seeds: ['0'], named: String(home), radius: 1, prepare: new Map([[home, { opening: p, requests, poles }]]) });
+    return pageOf(files.get('pages-0.bin')[3 * home + k]);
+  },
 };
 
 // The book of a home at radius r as the law holds it: origin -> seal.
@@ -1982,3 +2006,271 @@ function comparePasts() {
 
 export const hierarchy = { rank: hRank, ones, inside, lift, summary: hSummary, sequence, initial, closure, record_audit, grouped, first_rank, analyze, run: hierarchyRun,
   events: hEvents, histograms, compare: comparePasts };
+
+// --- modular/ordinary.py ---------------------------------------------------------------------------
+// "Certify the sector multiplicities from the actual transitions, then read native views."
+//
+// An author keeps a direction: the port of its last reply where the two signs agreed, the
+// opposite port where they differed (`signed`). A turn is the step from one direction to the
+// next: S on the same port, A to one of the five near ports, B to a far port. The direction
+// never turns to the opposite port.
+
+const MODULAR_PORTS = range(12);
+const COUNT = { S: 4, A: 20, B: 20 };
+// Conditional probabilities per word for one given request in units of 1/40.
+const MASS = { S: [20, 0], A: [10, 2], B: [10, -2] };
+
+// entropy/check.py: a number a + b·√5 as the pair [a, b].
+const times = ([a, b], [c, d]) => [a * c + 5 * b * d, a * d + b * c];
+const plusPairs = (...xs) => xs[0].map((_, i) => sum(xs.map((x) => x[i])));
+
+const signed = (q, w) => (w === 1 ? q : OPP[q]);
+
+function turn(p, r) {
+  assert(r !== OPP[p], 'a direction never turns to its opposite');
+  if (r === p) return 'S';
+  return NEAR[p].includes(r) ? 'A' : 'B';
+}
+
+function turns(rows) {
+  const axes = rows.map(([, q, , w]) => signed(q, w));
+  return axes.slice(1).map((r, i) => turn(axes[i], r)).join('');
+}
+
+// Every single service of home 0 toward its first neighbour: twelve directions, twelve
+// requests, twelve poles. Beyond the law's result, the tables are kept on it out of sight
+// of `dumps`: `step` (direction -> page -> [page, mass]) and `first` (page -> [page, mass]).
+function transition_check() {
+  const peer = kernelScreen(false, 0).across[0];
+  const step = new Map();
+  const first = new Map();
+  const add = (table, page, mass) => {
+    const key = String(page);
+    table.set(key, [page, plusPairs(table.get(key)?.[1] ?? [0, 0], mass)]);
+  };
+  for (const p of MODULAR_PORTS) {
+    const table = new Map();
+    for (const q of MODULAR_PORTS) {
+      for (const u of MODULAR_PORTS) {
+        const page = law.service(0, 0, peer, p, q, u);
+        assert(page[1] === q && page[0] * page[2] === page[3], 'a page carries its request and the product of its signs');
+        add(table, page, law.weight(q, u));
+        add(first, page, law.weight(q, u));
+      }
+    }
+    const labels = { S: 0, A: 0, B: 0 };
+    for (const [row, m] of table.values()) {
+      const t = turn(p, signed(row[1], row[3]));
+      assert(same(m, MASS[t]), 'the mass of a page is the mass of its turn');
+      labels[t]++;
+    }
+    assert(Object.keys(COUNT).every((t) => labels[t] === COUNT[t]), 'four pages on the axis, twenty to near ports, twenty to far ports');
+    step.set(p, table);
+  }
+  assert(first.size === 48 && [...first.values()].every(([, m]) => same(m, [120, 0])), '48 first pages of equal mass');
+  const counts = new Map();
+  const word_masses = new Map();
+  for (const [a] of first.values()) {
+    for (const [b, x] of step.get(signed(a[1], a[3])).values()) {
+      for (const [c, y] of step.get(signed(b[1], b[3])).values()) {
+        const key = turns([a, b, c]);
+        const mass = times(x, y);
+        if (!word_masses.has(key)) word_masses.set(key, mass);
+        assert(same(word_masses.get(key), mass), 'one mass per word');
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+      }
+    }
+  }
+  assert(counts.size === 9 && Object.keys(COUNT).every((i) => Object.keys(COUNT).every((j) => counts.get(i + j) === 48 * COUNT[i] * COUNT[j])), 'the count of every word');
+  const out = {
+    local_services: 12 ** 3,
+    first_words: first.size,
+    counts,
+    triple_words: sum([...counts.values()]),
+    mass_denominator: 48 * 480 ** 2,
+    triple_word_mass: word_masses,
+  };
+  Object.defineProperty(out, 'step', { value: step, enumerable: false });
+  Object.defineProperty(out, 'first', { value: first, enumerable: false });
+  return out;
+}
+
+// The turns in the pages every home holds at each of its versions, on the archived books.
+// `cases` are the runs of records/books.json (collect.record(archive).runs): the law reads
+// them from its record, the Collider settles them with its kernel.
+function check_views(cases) {
+  const results = [];
+  const paired = new Map();
+  const repeated = new Map();
+  const bump = (counter, key, by = 1) => counter.set(key, (counter.get(key) ?? 0) + by);
+  for (const run of cases) {
+    const n = run.n, seed = run.seed;
+    const level = { 20: 0, 80: 1 }[n];
+    const settled = law.run(level, law.opening(n, seed), 2);
+    const contacts = settled.near;
+    const { books, clocks: versions } = settled;
+    assert(settled.digest === run.digest, 'the digest of the archived run');
+    const final = bookOf(settled, run.receiver, -1);
+    assert(same(range(n).map((h) => final.get(h)), run.seals), 'the last book of the receiver is the archived book');
+    const traces = new Map();
+    for (const [own] of final.values()) bump(traces, turns(own));
+    for (const [own] of final.values()) {
+      const [[, e, , w1], [, q], [, f, , w3]] = own;
+      if (f === e || f === OPP[e]) {
+        const cls = q === e || q === OPP[e] ? 'aligned' : 'oblique';
+        const failed = w1 !== w3 * (e === f ? 1 : -1);
+        if (cls === 'aligned') assert(!failed, 'a question repeated on one axis gives the first direction back');
+        bump(repeated, cls + '_' + (failed ? 'miss' : 'match'));
+      }
+    }
+    for (const [k, v] of traces) if (!k.includes('S')) bump(paired, k, v);
+    const compact = [];
+    assert(books.length === versions.length, 'one clock per home');
+    books.forEach((history, h) => {
+      assert(same(versions[h], range(1, history.length + 4)), 'versions count the records of a home');
+      let prior = new Set();
+      const record = [];
+      history.forEach((_, r) => {
+        const seals = bookOf(settled, h, r);
+        const cache = new Map(); // (author, k) as the number 3·author + k
+        const include = (author, rows) => rows.forEach((page, k) => {
+          const key = 3 * author + k;
+          if (!cache.has(key)) cache.set(key, page);
+          assert(same(cache.get(key), page), 'two seals hold the same page of an author');
+        });
+        for (const [origin, [own, heard]] of seals) {
+          include(origin, own);
+          assert(contacts[origin].length === heard.length, 'one receipt per contact');
+          contacts[origin].forEach((author, m) => include(author, heard[m]));
+        }
+        assert([...prior].every((key) => cache.has(key)), 'a home keeps every page it held');
+        prior = new Set(cache.keys());
+        const owners = new Map();
+        for (const key of cache.keys()) bump(owners, Math.floor(key / 3));
+        const labels = [];
+        for (const [j, length] of owners) {
+          const prefix = range(length).map((k) => cache.get(3 * j + k));
+          assert(same(prefix, final.get(j)[0].slice(0, length)), 'a held start is the start of the replies of its author');
+          labels.push(turns(prefix));
+        }
+        const turn_counts = { S: 0, A: 0, B: 0 };
+        for (const t of labels.join('')) turn_counts[t]++;
+        const power = (base, k) => BigInt(base) ** BigInt(k);
+        const dim = power(48, owners.size) * Object.entries(turn_counts).reduce((d, [t, k]) => d * power(COUNT[t], k), 1n);
+        assert(dim === power(48, owners.size) * power(4, turn_counts.S + turn_counts.A + turn_counts.B) * power(5, turn_counts.A + turn_counts.B), 'the multiplicity of the held words');
+        record.push([owners.size, turn_counts.S, turn_counts.A, turn_counts.B]);
+      });
+      compact.push(record);
+    });
+    assert(compact.every((r) => same(at(r, -1), at(compact[0], -1))), 'every home ends with the same count');
+    results.push({
+      size: n,
+      seed,
+      digest: run.digest,
+      receiver: run.receiver,
+      last_version: at(versions[run.receiver], -1),
+      seals_and_collections: sum(books.map((history) => history.length)),
+      final_turn_pairs: traces,
+      views: compact,
+    });
+  }
+  return {
+    columns: 'per home, versions 4 onward, distinct authors and S,A,B counts',
+    runs: results,
+    total_views: sum(results.map((r) => r.seals_and_collections)),
+    two_oblique_turns: paired,
+    ordinary_returns: repeated,
+  };
+}
+
+// json.dumps(value, separators=(",", ":"), sort_keys=True): every table with its keys in order.
+function sortedKeys(value) {
+  if (Array.isArray(value)) return value.map(sortedKeys);
+  if (value instanceof Map || (value !== null && typeof value === 'object' && !(value instanceof Float))) {
+    const entries = value instanceof Map ? [...value.entries()] : Object.entries(value);
+    return new Map(entries.map(([k, v]) => [String(k), sortedKeys(v)]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+  }
+  return value;
+}
+
+// --- beyond the law's file: the same pages, counted for the Collider's view of the odds of a reply
+
+// The starts of replies a book holds: author -> pages. A seal holds its author's three pages
+// and, of each contact of the author, the replies up to the one that contact gave to it.
+// `contacts` are the contacts of the screen in slot order.
+function starts(book, contacts) {
+  const held = new Map();
+  const include = (author, rows) => {
+    const have = held.get(author) ?? [];
+    assert(same(rows.slice(0, have.length), have.slice(0, rows.length)), 'two seals hold the same page of an author');
+    if (rows.length > have.length) held.set(author, rows);
+  };
+  for (const [origin, [own, heard]] of book) {
+    include(origin, own);
+    assert(contacts[origin].length === heard.length, 'one receipt per contact');
+    contacts[origin].forEach((author, m) => include(author, heard[m]));
+  }
+  return held;
+}
+
+// The request q against the author's direction p: the same port, a near port (cos θ = 1/√5),
+// a far port (cos θ = −1/√5) or the opposite port.
+const requestClass = (p, q) => (q === p ? 'same' : q === OPP[p] ? 'opposite' : NEAR[p].includes(q) ? 'near' : 'far');
+
+// tally(prefixes): what a reader counts on starts of replies. Second and third replies by the
+// class of their request, [held, reversed]; the turns; and of the authors with three pages
+// the words and the returns of a repeated question, [held, reversed], as check_views reads them.
+function tally(prefixes) {
+  const out = {
+    authors: 0, pages: 0, complete: 0,
+    replies: { same: [0, 0], near: [0, 0], far: [0, 0], opposite: [0, 0] },
+    turns: { S: 0, A: 0, B: 0 },
+    returns: { aligned: [0, 0], oblique: [0, 0] },
+    words: { SS: 0, SA: 0, SB: 0, AS: 0, AA: 0, AB: 0, BS: 0, BA: 0, BB: 0 },
+  };
+  for (const rows of prefixes) {
+    out.authors++;
+    out.pages += rows.length;
+    for (let k = 1; k < rows.length; k++) {
+      const p = signed(rows[k - 1][1], rows[k - 1][3]);
+      const [, q, , w] = rows[k];
+      const cell = out.replies[requestClass(p, q)];
+      cell[0]++;
+      if (w === -1) cell[1]++;
+      out.turns[turn(p, signed(q, w))]++;
+    }
+    if (rows.length === 3) {
+      out.complete++;
+      out.words[turns(rows)]++;
+      const [[, e, , w1], [, q], [, f, , w3]] = rows;
+      if (f === e || f === OPP[e]) {
+        const cell = out.returns[q === e || q === OPP[e] ? 'aligned' : 'oblique'];
+        cell[0]++;
+        if (w1 !== w3 * (e === f ? 1 : -1)) cell[1]++;
+      }
+    }
+  }
+  return out;
+}
+
+// held(run, h): the tally of home h at each of its versions from 4 on, on a settled run.
+const heldTallies = (run, h) => run.books[h].map((_, r) => tally(starts(bookOf(run, h, r), run.near).values()));
+
+// odds(n, seed, { observer, prepare }): what one home of a screen of 20 or 80 homes counts at
+// each of its versions. The kernel settles the screen, on the seeded input or on a prepared
+// tape; the schedule is the law's order 2. The result then names the prepared homes.
+function odds(n, seed, { observer = null, prepare = null } = {}) {
+  if (![20, 80].includes(n)) throw new ValueError('Expected the 20- or 80-home Janus screen');
+  const h = observer ?? n - 1;
+  if (!(Number.isInteger(h) && h >= 0 && h < n)) throw new ValueError('Invalid Janus home');
+  const level = n === 80 ? 1 : 0;
+  const settled = prepare ? law.replay(settle(level, seed, { prepare }), 2) : law.run(level, law.opening(n, seed), 2);
+  const rows = heldTallies(settled, h);
+  return { law: 'Janus v1', homes: n, seed, observer: h, schedule: 2, digest: settled.digest, ...(prepare ? { prepared: settled.prepared } : {}), last_version: at(settled.clocks[h], -1),
+    versions: rows.map((row, r) => ({ version: 4 + r, seals: settled.books[h][r].length, ...row })) };
+}
+
+export const modular = { PORTS: MODULAR_PORTS, COUNT, MASS, times, plus: plusPairs, signed, turn, turns, transition_check, check_views,
+  // The text of records/modular/views.json is text({ transition: transition_check(), books: check_views(cases) }).
+  text: (value) => dumps(sortedKeys(value)) + '\n',
+  starts, requestClass, tally, held: heldTallies, odds };

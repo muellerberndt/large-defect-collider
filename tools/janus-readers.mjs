@@ -16,6 +16,17 @@
 //       the bit words of the records before one home's last record (hierarchy/causal_reader.py;
 //       for the last home and no prepared tape, one row of records/hierarchy/results.json, as JSON)
 //   node tools/janus-readers.mjs pasts     [--write FILE]   127 words on two single pasts (hierarchy/pasts.py)
+//   node tools/janus-readers.mjs turns     [--write FILE]   the table of single services and the turns in
+//       the pages every home of the archived books holds, version by version (modular/ordinary.py;
+//       prints what `python -m model.candidate_laws.janus.modular.ordinary` prints)
+//   node tools/janus-readers.mjs odds      [--homes 20|80] [--seed S] [--observer H] [--prepare FILE.json]
+//       the odds of a reply, as JSON: what one home counts at each of its versions from the pages
+//       it holds then (its seals' own pages and the starts of replies those seals carry), and at
+//       its last version the shares with their standard errors, the law's values and the values
+//       for poles of equal weight. Second and third replies by the angle between the request and
+//       the author's direction, [held, reversed]; the turns S, A, B; the returns of a repeated
+//       question; the nine words. The classes, returns and shares are the Collider's count on the
+//       pages the law's reader holds (modular/ordinary.py reads the authors and the turns).
 //   node tools/janus-readers.mjs corners   [--homes N] [--seed S] [--corner H1,H2,...] [--prepare FILE.json]
 //       how long a corner keeps its turn, on a sphere of 20 to 5,120 homes: the runs of consecutive
 //       versions at which the projected detector of the player's field reader turns the same way
@@ -26,7 +37,7 @@
 //       which tools/janus-reader-fixtures.py wrote from the law's own Python. One line per
 //       comparison, then `N of N checks passed`. Exit code 1 if anything differs.
 //       --only PART runs one part (law, screen, books, readings, geometry, causal, pair, fields,
-//       control, stencil, hand, hierarchy, corners, also). The part corners counts the runs on
+//       control, stencil, hand, hierarchy, modular, corners, also). The part corners counts the runs on
 //       1,280 homes (fixtures/janus/corner-runs.json) and reads every corner at every version a
 //       second time with the pair arithmetic of the law's folder. --also FILE.json adds the
 //       comparisons of a file of further expected values:
@@ -46,9 +57,10 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, dumps, plain, sha256Text, same, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
-import { contactRows, corners as cornersOf, reader, windings, entry, edgeTurn, turnRuns, cornerOf, cornerTurns, TICK } from '../docs/kernel/janus-fields.js';
-import { run as kernelRun } from '../docs/kernel/janus.js';
+import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, modular, dumps, plain, sha256Text, same, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
+import { contactRows, neighbour, corners as cornersOf, reader, windings, entry, edgeTurn, turnRuns, cornerOf, cornerTurns, TICK,
+  oddsOfPages, oddsByVersion, oddsCounts, oddsTable, oddsClass, ODDS_COLUMNS, ODDS_CLASSES, ODDS_TURNS, ODDS_WORDS, ODDS_LAW, ODDS_EQUAL } from '../docs/kernel/janus-fields.js';
+import { run as kernelRun, pageOf, wordsOf, journalVersions } from '../docs/kernel/janus.js';
 import { sha256Hex } from '../docs/kernel/sha256.js';
 import { BASE_ACROSS, BASE_BACK } from '../docs/kernel/janus-tables.js';
 
@@ -75,6 +87,16 @@ const pyRepr = (v) => (v instanceof Map ? `{${[...v].map(([k, x]) => `${k}: ${py
 
 // The archived books, as the kernel settles them now.
 const archived = () => collect.record(fixture('books').archive, () => {}).runs;
+// A tally of the modular reader as one row of numbers, in the columns of the player's count.
+const tallyRow = (t) => [t.authors, t.pages, t.complete, ...ODDS_CLASSES.flatMap((c) => t.replies[c]), ...ODDS_TURNS.map((x) => t.turns[x]), ...t.returns.aligned, ...t.returns.oblique, ...ODDS_WORDS.map((w) => t.words[w])];
+// JSON with one line per row: a list of plain values, and a table of them, stay on one line.
+function lines(value, pad = '') {
+  const flat = (v) => v === null || typeof v !== 'object' || (Array.isArray(v) && v.every((x) => x === null || typeof x !== 'object'));
+  if (flat(value) || (!Array.isArray(value) && Object.values(value).every(flat))) return JSON.stringify(value);
+  const inner = pad + ' ';
+  return Array.isArray(value) ? `[\n${value.map((v) => inner + lines(v, inner)).join(',\n')}\n${pad}]`
+    : `{\n${Object.entries(value).map(([k, v]) => `${inner}${JSON.stringify(k)}: ${lines(v, inner)}`).join(',\n')}\n${pad}}`;
+}
 
 // The windings of every corner on a whole sphere, every home read at one version: the kernel
 // writes the pages, the player's field reader reads them.
@@ -189,6 +211,20 @@ if (command === 'causal') {
   const text = dumps(hierarchy.compare(), { indent: 2 }) + '\n';
   if (arg('write')) writeFileSync(arg('write'), text, { flag: 'wx' });
   process.stdout.write(text);
+} else if (command === 'turns') {
+  const text = modular.text({ transition: modular.transition_check(), books: modular.check_views(archived()) });
+  if (arg('write')) writeFileSync(arg('write'), text, { flag: 'wx' });
+  process.stdout.write(text);
+} else if (command === 'odds') {
+  const homes = Number(arg('homes', 80)), seed = seedOf(arg('seed', '321'));
+  const options = {};
+  if (arg('observer') !== undefined) options.observer = Number(arg('observer'));
+  if (arg('prepare')) options.prepare = JSON.parse(readFileSync(arg('prepare'), 'utf8'));
+  const out = modular.odds(homes, seed, options);
+  const last = out.versions.at(-1), { version, seals, ...counts } = last;
+  say(lines({ ...out, seed: typeof seed === 'bigint' ? seed.toString() : seed,
+    versions: out.versions.map((v) => ({ version: v.version, seals: v.seals, authors: v.authors, pages: v.pages, complete: v.complete, replies: v.replies, turns: v.turns, returns: v.returns, words: v.words })),
+    last: { version, seals, ...oddsTable(counts) } }));
 } else if (command === 'corners') {
   const got = cornerRuns(Number(arg('homes', 1280)), seedOf(arg('seed', '321')), arg('prepare') ? JSON.parse(readFileSync(arg('prepare'), 'utf8')) : null);
   const out = { law: 'Janus v1', homes: got.homes, seed: seedOf(got.seed), detector: 'projected', last_version: 4 + got.F.last, corners: got.C.rings.length, runs: got.runs.runs,
@@ -203,7 +239,7 @@ if (command === 'causal') {
 } else if (command === 'check') {
   check();
 } else {
-  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|corners|check  (see the head of this file)');
+  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|turns|odds|corners|check  (see the head of this file)');
   process.exit(2);
 }
 
@@ -483,6 +519,138 @@ function check() {
       const who = `hierarchy: ${want.n} homes, seed ${want.seed}`;
       expect(`${who}: the law's own code returns its stored row (${row.recomputed_by})`, row.equal === true);
       equal(`${who}: words of home ${want.receiver}, ranks ${JSON.stringify(want.scopes.past.ranks)} on its past and ${JSON.stringify(want.scopes.full.ranks)} on every event, controls, grouping`, plain(hierarchy.run(want.n, want.seed)), want);
+    }
+  });
+
+  // ---- modular/ordinary.py, and the same pages counted for the player's odds of a reply
+  guarded('modular', () => {
+    const fix = fixture('modular');
+    const cases = books ?? archived();
+    const transition = modular.transition_check();
+    const views = modular.check_views(cases);
+    record('modular', modular.text({ transition, books: views }), fix);
+
+    // the table of single services
+    const byPage = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3];
+    const root5 = Math.sqrt(5), value = ([a, b], denominator) => (a + b * root5) / denominator, close = (x, y) => Math.abs(x - y) < 1e-15;
+    equal('modular: the weights of the twelve poles of every request, all 144 (law.weight)', law.ports.map((q) => law.ports.map((u) => law.weight(q, u))), fixture('law').weight);
+    for (const p of modular.PORTS) {
+      const mine = { S: [], A: [], B: [] };
+      let masses = true;
+      for (const [page, mass] of transition.step.get(p).values()) {
+        const t = modular.turn(p, modular.signed(page[1], page[3]));
+        mine[t].push(page);
+        masses &&= same(mass, fix.steps.mass[t]);
+      }
+      const want = fix.steps.pages[p];
+      expect(`modular: direction ${p}, the pages of its 144 services: ${fix.steps.count.S} on its port, ${fix.steps.count.A} to a near port, ${fix.steps.count.B} to a far port, with their masses`,
+        masses && Object.keys(fix.steps.count).every((t) => mine[t].length === fix.steps.count[t] && same(mine[t].sort(byPage), JSON.parse(want[t]))));
+    }
+    const first = [...transition.first.values()];
+    expect(`modular: the ${fix.transition.first_words} first pages, each of mass ${fix.steps.first_word_mass[0]}/40`, same(first.map(([page]) => page).sort(byPage), JSON.parse(fix.steps.first_words)) && first.every(([, mass]) => same(mass, fix.steps.first_word_mass)));
+    equal('modular: how many words of three pages make each of the nine words of two turns', plain(transition.counts), fix.transition.counts);
+    equal(`modular: ${fix.transition.triple_words} words of three pages from ${fix.transition.local_services} single services, masses over ${fix.transition.mass_denominator}`,
+      [transition.triple_words, transition.local_services, transition.first_words, transition.mass_denominator], [fix.transition.triple_words, fix.transition.local_services, fix.transition.first_words, fix.transition.mass_denominator]);
+    equal('modular: the mass of a word of three pages, for each of the nine words', plain(transition.triple_word_mass), fix.transition.triple_word_mass);
+
+    // the five books
+    views.runs.forEach((r, i) => {
+      const f = fix.books[i], who = `modular: ${r.size} homes, seed ${r.seed}`;
+      equal(`${who}: digest, receiver, last version, seals and collections`, [r.size, r.seed, r.digest, r.receiver, r.last_version, r.seals_and_collections], [f.size, f.seed, f.digest, f.receiver, f.last_version, f.seals_and_collections]);
+      equal(`${who}: authors and turns S, A, B in the pages every home holds at each of its versions (${r.seals_and_collections} collections)`, r.views, f.views.map((v) => JSON.parse(v)));
+      equal(`${who}: the words of its ${r.size} authors (final_turn_pairs)`, plain(r.final_turn_pairs), f.final_turn_pairs);
+    });
+    equal(`modular: ${fix.total_views} collections on the five books`, views.total_views, fix.total_views);
+    equal(`modular: words of two turns to another axis ${JSON.stringify(fix.two_oblique_turns)}`, plain(views.two_oblique_turns), fix.two_oblique_turns);
+    equal(`modular: returns of a repeated question ${JSON.stringify(fix.ordinary_returns)}`, plain(views.ordinary_returns), fix.ordinary_returns);
+
+    // the law's values that the player's view of the odds shows
+    const classes = {};
+    let onePerClass = true;
+    for (const p of law.ports) for (const q of law.ports) {
+      const poles = law.ports.filter((u) => law.side(p, u) !== law.side(q, u));
+      const got = { mass: modular.plus([0, 0], ...poles.map((u) => law.weight(q, u))), poles: poles.length }, name = modular.requestClass(p, q);
+      onePerClass &&= same(classes[name]?.mass ?? got.mass, got.mass) && (classes[name]?.poles ?? got.poles) === got.poles && ODDS_CLASSES[oddsClass(p, q)] === name;
+      classes[name] = got;
+    }
+    equal('modular: the weight of the poles that reverse a request, by the angle between request and direction, on all 144 pairs', onePerClass ? classes : null, fix.reversal.classes);
+    const near = fix.reversal.classes.near.mass, far = fix.reversal.classes.far.mass, both = modular.times(near, far);
+    expect('modular: the player\'s odds of a reversal are those weights, (1 − cos θ)/2: 0, (5 − √5)/10, (5 + √5)/10, 1; equal weights 0, 1/3, 2/3, 1',
+      ODDS_CLASSES.every((name, k) => close(ODDS_LAW.reversed[k], value(fix.reversal.classes[name].mass, 40)) && close(ODDS_LAW.reversed[k], (1 - ODDS_LAW.cos[k]) / 2) && close(ODDS_EQUAL.reversed[k], fix.reversal.classes[name].poles / 12))
+      && ODDS_LAW.acute === ODDS_LAW.reversed[2] && ODDS_EQUAL.acute === ODDS_EQUAL.reversed[2]);
+    expect('modular: a question repeated after a request off its axis comes back reversed with 2ab = 2/5; equal weights 4/9',
+      both[1] === 0 && ODDS_LAW.returns[1] === 2 * both[0] / 1600 && ODDS_LAW.returns[1] === 2 / 5 && ODDS_LAW.returns[0] === 0 && close(ODDS_EQUAL.returns[1], 2 * (8 / 12) * (4 / 12)) && ODDS_EQUAL.returns[0] === 0);
+    expect('modular: the player\'s probabilities of the three turns and of the nine words are the masses of the table',
+      ODDS_TURNS.every((t, k) => close(ODDS_LAW.turns[k], modular.COUNT[t] * value(modular.MASS[t], 480)))
+      && ODDS_WORDS.every((w, k) => close(ODDS_LAW.words[k], fix.transition.counts[w] * value(fix.transition.triple_word_mass[w], fix.transition.mass_denominator)))
+      && close(ODDS_LAW.words.reduce((s, v) => s + v, 0), 1));
+
+    // the player's count against the reader, on fresh runs of the kernel
+    expect('modular: the columns of the player\'s count', same(ODDS_COLUMNS, fix.count_columns));
+    const base = { across: BASE_ACROSS, back: BASE_BACK };
+    cases.forEach((c, i) => {
+      const f = fix.books[i], who = `modular: ${c.n} homes, seed ${c.seed}`, level = c.n === 20 ? 0 : 1;
+      const settled = law.run(level, law.opening(c.n, c.seed), 2);
+      const bytes = Uint8Array.from(settled.own.flat().map(([x, q, y, w]) => (x > 0 ? 1 : 0) | (y > 0 ? 2 : 0) | (w > 0 ? 4 : 0) | (q << 3)));
+      const rows = contactRows(base, level, null, c.n);
+      const whole = modular.tally(settled.own);
+      equal(`${who}: every author's replies by the angle of the request, turns, returns and words, as the law's own code counts them`, Object.fromEntries(ODDS_COLUMNS.map((name, k) => [name, tallyRow(whole)[k]])), f.whole);
+      const counted = oddsOfPages(bytes);
+      expect(`${who}: the player's count over every author is the reader's`, counted.silent === 0 && same(Array.from(counted.row), tallyRow(whole)) && difference(oddsCounts(counted.row), whole) === null);
+      const all = [];
+      let agree = same(Array.from(rows), settled.near.flat()), firstOff = agree ? null : 'the contacts of the screen';
+      for (let h = 0; h < c.n; h++) {
+        const mine = modular.held(settled, h).map(tallyRow), last = 3 + mine.length, arrival = new Uint16Array(c.n);
+        settled.arrivals[h].forEach((batch, r) => { for (const j of batch) arrival[j] = 4 + r; });
+        const got = oddsByVersion(rows, bytes, arrival, last);
+        for (let r = 0; r < mine.length && agree; r++) {
+          if (!same(Array.from(got.table.subarray(ODDS_COLUMNS.length * (4 + r), ODDS_COLUMNS.length * (5 + r))), mine[r])) { agree = false; firstOff = `home ${h} at version ${4 + r}`; }
+        }
+        if (agree && got.exact !== last) { agree = false; firstOff = `home ${h}: counted to version ${got.exact} of ${last}`; }
+        all.push(mine);
+      }
+      expect(`${who}: the count of every home at every version by angle, turn, return and word, as the law's own code counts it (sha256 ${f.rows_sha256.slice(0, 16)}…)`, sha256Text(JSON.stringify(all)) === f.rows_sha256);
+      expect(`${who}: the player's count from the page bytes and the arrivals is the reader's, every home and version`, agree, firstOff ?? '');
+      equal(`${who}: what home ${f.receiver} counts at each of its versions (modular.odds)`, modular.odds(c.n, c.seed).versions.map(tallyRow), f.rows_of_receiver.map((r) => JSON.parse(r)));
+    });
+    // A larger sphere and a slice of the screen. The kernel keeps the receipts under every seal:
+    // the count has to be the reader's tally of exactly those pages, also from the homes a
+    // stored replay holds.
+    for (const [mode, level, radius, seed] of [['sphere', 2, null, '321'], ['face', 4, 8, '321'], ['face', 5, 9, '881']]) {
+      const face = mode === 'face', screen = face ? null : base;
+      const { files, info } = kernelRun(face ? { mode, level, labelLevel: 202, seeds: [seed], named: 'centre', radius, receipts: true } : { mode, level, seeds: [seed], named: 'last', full: true, receipts: true });
+      const n = info.homes, H = info.named[0].home, P = files.get(`pages-${seed}.bin`), R = files.get(`receipts-${seed}.bin`);
+      const who = face ? `modular: a slice of ${n} homes, seed ${seed}, seals from ${radius} contacts to home ${H}` : `modular: a settled sphere of ${n} homes, seed ${seed}, home ${H}`;
+      const arrived = [], arrival = new Uint32Array(n), versions = journalVersions(wordsOf(files.get(`journal-${H}.u32`)));
+      for (const { version, runs } of versions) for (let i = 0; i < runs.length; i += 2) for (let x = runs[i]; x < runs[i + 1]; x++) { arrived.push(x); arrival[x] = version; }
+      const last = versions.at(-1).version, seals = new Map(), contacts = [];
+      let starts = true;
+      for (const h of arrived) {
+        const heard = [], near = [];
+        for (let k = 0; k < 3; k++) {
+          const [j, m] = neighbour(screen, h, k, level), prefix = [];
+          for (let e = 0; e < 3 && R[9 * h + 3 * k + e] !== 0xff; e++) prefix.push(R[9 * h + 3 * k + e]);
+          starts &&= j >= 0 && prefix.length === m + 1 && prefix.every((b, e) => b === P[3 * j + e]);
+          heard.push(prefix.map(pageOf));
+          near.push(j);
+        }
+        seals.set(h, [[0, 1, 2].map((k) => pageOf(P[3 * h + k])), heard]);
+        contacts[h] = near;
+      }
+      expect(`${who}: every receipt under a seal that arrived is the start of the replies of the contact across its slot (${arrived.length} seals, versions 4 to ${last})`, starts);
+      const direct = [];
+      for (let v = 4; v <= last; v++) direct.push(tallyRow(modular.tally(modular.starts(new Map(arrived.filter((h) => arrival[h] <= v).map((h) => [h, seals.get(h)])), contacts).values())));
+      const rowsOf = (got) => Array.from({ length: got.exact - 3 }, (_, r) => Array.from(got.table.subarray(ODDS_COLUMNS.length * (4 + r), ODDS_COLUMNS.length * (5 + r))));
+      const whole = oddsByVersion(contactRows(screen, level, null, n), P, arrival, last);
+      expect(`${who}: the player's count at every version is the reader's tally of the pages under those seals`, whole.exact === last && same(rowsOf(whole), direct));
+      if (!face) {
+        expect(`${who}: at its last version, ${last}, it holds every seal and its count is that of every author of the sphere`, arrived.length === n && same(rowsOf(whole).at(-1), Array.from(oddsOfPages(P).row)));
+        continue;
+      }
+      const cells = arrived.slice().sort((a, b) => a - b), held = new Uint8Array(3 * cells.length), when = new Uint16Array(cells.length);
+      cells.forEach((h, x) => { held.set(P.subarray(3 * h, 3 * h + 3), 3 * x); when[x] = arrival[h]; });
+      const stored = oddsByVersion(contactRows(null, level, cells, cells.length), held, when, last);
+      expect(`${who}: from the homes whose seals arrived alone, as a stored replay holds them, the count is the same up to version ${last - 1} and ends there`, stored.exact === last - 1 && same(rowsOf(stored), direct.slice(0, -1)));
     }
   });
 

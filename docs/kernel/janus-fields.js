@@ -406,3 +406,173 @@ export function decodeContacts(rows, pages) {
   }
   return {rows: found, ambiguous};
 }
+
+// ---- the odds of a reply ------------------------------------------------------------------------
+//
+// An author keeps a direction: the port of its last reply where the two reported signs agreed
+// (w = +1), the opposite port where they differed. Its opening direction is private, so the
+// direction is known from the second reply on. The next request meets that direction at one of
+// four angles θ: the same port, a near port (cos θ = 1/√5), a far port (cos θ = −1/√5), the
+// opposite port. The two signs differ, which reverses the request, with a probability that
+// follows from the weights with which the law draws the author's private pole, in proportion
+// to |cos| of the angle between the pole and the port asked: (1 − cos θ)/2. A spin-½ prepared
+// along the kept direction and measured along the port asked has the same odds; the law is a
+// classical rule that gives them. Poles of equal weight would give 0, 1/3, 2/3 and 1.
+//
+// A turn is the step from one direction to the next: S on the same port, A to a near port, B
+// to a far port. The two turns of an author are a word. A return: the third request lies on
+// the axis of the first. With the second request on that axis too, the third reply gives the
+// first direction back. With the second request off the axis it gives the opposite one with
+// probability 2ab = 2/5, where a = (1 + 1/√5)/2 and b = 1 − a. Equal weights would give 4/9.
+//
+// Everything is counted from stored pages. No pole and no opening direction is read.
+
+export const ODDS_CLASSES = ['same', 'near', 'far', 'opposite'];
+export const ODDS_TURNS = ['S', 'A', 'B'];
+export const ODDS_WORDS = ['SS', 'SA', 'SB', 'AS', 'AA', 'AB', 'BS', 'BA', 'BB'];
+// One count is a row of 27 numbers, in this order. "held" counts replies (or returns) whose
+// pages are held, "reversed" those among them that came out reversed. "complete" counts the
+// authors of whom all three pages are held.
+export const ODDS_COLUMNS = ['authors', 'pages', 'complete',
+  'same held', 'same reversed', 'near held', 'near reversed', 'far held', 'far reversed', 'opposite held', 'opposite reversed',
+  'S', 'A', 'B', 'aligned held', 'aligned reversed', 'oblique held', 'oblique reversed', ...ODDS_WORDS];
+const ODDS_N = ODDS_COLUMNS.length;
+
+// The request q against the direction p: 0 the same port, 1 a near port, 2 a far port, 3 the opposite port.
+const CLASS = new Uint8Array(144);
+for (let p = 0; p < 12; p++) for (let q = 0; q < 12; q++) {
+  const dot = PORTS[p][0] * PORTS[q][0] + PORTS[p][1] * PORTS[q][1] + PORTS[p][2] * PORTS[q][2];
+  CLASS[12 * p + q] = q === p ? 0 : q === OPP[p] ? 3 : dot > 0 ? 1 : 2;
+}
+export const oddsClass = (p, q) => CLASS[12 * p + q];
+// A byte is a page if its port is one of the twelve and its decision is the product of its two signs.
+const PAGE_OK = new Uint8Array(256);
+for (let b = 0; b < 128; b++) PAGE_OK[b] = ((b >> 3) & 15) < 12 && ((b >> 2) & 1) === ((b & 1) === ((b >> 1) & 1) ? 1 : 0) ? 1 : 0;
+
+// One reply after another of the same author: the class of the request, the turn (0 S, 1 A,
+// 2 B) and whether the request was reversed, as the number 8·class + 2·turn + reversed.
+function replyStep(prev, cur) {
+  const d = (prev >> 3) & 15, p = prev & 4 ? d : OPP[d], c = CLASS[12 * p + ((cur >> 3) & 15)], reversed = cur & 4 ? 0 : 1;
+  const t = c === 0 || c === 3 ? 0 : (c === 1) === (reversed === 0) ? 1 : 2;
+  return 8 * c + 2 * t + reversed;
+}
+function countStep(row, s) {
+  const c = s >> 3;
+  row[3 + 2 * c]++; row[4 + 2 * c] += s & 1; row[11 + ((s >> 1) & 3)]++;
+}
+// All three pages of an author: its word and, where the third request lies on the axis of the first, its return.
+function countWhole(row, b0, b1, b2, s1, s2) {
+  row[2]++;
+  row[18 + 3 * ((s1 >> 1) & 3) + ((s2 >> 1) & 3)]++;
+  const e = (b0 >> 3) & 15, q = (b1 >> 3) & 15, f = (b2 >> 3) & 15;
+  if (f !== e && f !== OPP[e]) return;
+  const k = q === e || q === OPP[e] ? 14 : 16;
+  row[k]++;
+  // the first direction comes back where the two decisions agree on one port or differ on opposite ports
+  if ((((b0 >> 2) & 1) !== ((b2 >> 2) & 1)) === (e === f)) row[k + 1]++;
+}
+
+// Every author of a file of pages, three bytes per home. A home that wrote nothing (three
+// bytes 0xff) is left out and counted in `silent`. Returns {row, homes, silent}.
+export function oddsOfPages(pages) {
+  const n = Math.floor(pages.length / 3), row = new Float64Array(ODDS_N);
+  let silent = 0;
+  for (let h = 0, o = 0; h < n; h++, o += 3) {
+    const b0 = pages[o], b1 = pages[o + 1], b2 = pages[o + 2];
+    if (b0 === 255 && b1 === 255 && b2 === 255) { silent++; continue; }
+    if (!(PAGE_OK[b0] && PAGE_OK[b1] && PAGE_OK[b2])) throw Error(`Home ${h} holds a byte that is no page.`);
+    row[0]++; row[1] += 3;
+    const s1 = replyStep(b0, b1), s2 = replyStep(b1, b2);
+    countStep(row, s1); countStep(row, s2); countWhole(row, b0, b1, b2, s1, s2);
+  }
+  return {row, homes: n, silent};
+}
+
+// What one observer holds, version by version.
+// rows: contacts in slot order, -1 for a contact the list does not hold. pages: three bytes
+// per home. arrival[i]: the observer's version at which the seal of home i arrived, 0 for
+// never. last: its last version.
+// A seal holds its author's three pages and, of each contact of the author, the replies up to
+// the one that contact gave to the author. The count of a version is taken over exactly those
+// pages of the seals that have arrived by then.
+// Returns {table, last, exact}: table[27·v + k] is column k of the count at version v.
+// `exact` is the last version at which the count is all the observer holds. A seal that
+// arrives later names a contact whose pages the list lacks; from there on the table keeps
+// the count of version `exact`.
+export function oddsByVersion(rows, pages, arrival, last) {
+  const n = rows.length / 3, table = new Float64Array(ODDS_N * (last + 1)), row = new Float64Array(ODDS_N), have = new Uint8Array(n);
+  const start = new Int32Array(last + 2);
+  for (let i = 0; i < n; i++) { const v = arrival[i]; if (v > 0 && v <= last) start[v + 1]++; }
+  for (let v = 0; v <= last; v++) start[v + 1] += start[v];
+  const fill = start.slice(0, last + 1), order = new Int32Array(start[last + 1]);
+  for (let i = 0; i < n; i++) { const v = arrival[i]; if (v > 0 && v <= last) order[fill[v]++] = i; }
+  const slotOf = (j, i) => { for (let m = 0; m < 3; m++) if (rows[3 * j + m] === i) return m; throw Error('The contacts are not mutual.'); };
+  // the observer now holds the first `length` replies of author a
+  const grow = (a, length) => {
+    const had = have[a];
+    if (length <= had) return;
+    for (let k = had; k < length; k++) if (!PAGE_OK[pages[3 * a + k]]) throw Error(`Home ${a} holds no page ${k + 1}.`);
+    const b0 = pages[3 * a], b1 = pages[3 * a + 1], b2 = pages[3 * a + 2];
+    if (!had) row[0]++;
+    row[1] += length - had;
+    if (had < 2 && length >= 2) countStep(row, replyStep(b0, b1));
+    if (length === 3) { const s2 = replyStep(b1, b2); countStep(row, s2); countWhole(row, b0, b1, b2, replyStep(b0, b1), s2); }
+    have[a] = length;
+  };
+  let exact = last;
+  for (let v = 1; v <= last; v++) {
+    let whole = true;
+    for (let x = start[v]; x < start[v + 1] && whole; x++) for (let k = 0; k < 3; k++) if (rows[3 * order[x] + k] < 0) whole = false;
+    if (!whole) {
+      exact = v - 1;
+      for (let u = v; u <= last; u++) table.set(row, ODDS_N * u);
+      break;
+    }
+    for (let x = start[v]; x < start[v + 1]; x++) {
+      const i = order[x];
+      grow(i, 3);
+      for (let k = 0; k < 3; k++) { const j = rows[3 * i + k]; grow(j, slotOf(j, i) + 1); }
+    }
+    table.set(row, ODDS_N * v);
+  }
+  return {table, last, exact};
+}
+
+// One count as named numbers: row v of a table, or a single row.
+export function oddsCounts(table, v = 0) {
+  const o = ODDS_N * v, two = k => [table[o + k], table[o + k + 1]];
+  return {authors: table[o], pages: table[o + 1], complete: table[o + 2],
+    replies: {same: two(3), near: two(5), far: two(7), opposite: two(9)},
+    turns: {S: table[o + 11], A: table[o + 12], B: table[o + 13]},
+    returns: {aligned: two(14), oblique: two(16)},
+    words: Object.fromEntries(ODDS_WORDS.map((w, k) => [w, table[o + 18 + k]]))};
+}
+
+// What the law gives and what poles of equal weight would give, in the order of the lists above.
+const ODDS_A = (1 + 1 / SQRT5) / 2, ODDS_B = (1 - 1 / SQRT5) / 2;
+const TURN_LAW = [1 / 6, 5 * ODDS_A / 6, 5 * ODDS_B / 6];
+export const ODDS_LAW = {
+  cos: [1, 1 / SQRT5, -1 / SQRT5, -1],
+  reversed: [0, ODDS_B, ODDS_A, 1],              // (1 − cos θ)/2
+  turns: TURN_LAW,                               // a request is one of twelve ports, each as likely
+  acute: ODDS_A,                                 // of the turns to another axis, those to a near port
+  returns: [0, 2 / 5],                           // 2ab
+  words: ODDS_WORDS.map(w => TURN_LAW[ODDS_TURNS.indexOf(w[0])] * TURN_LAW[ODDS_TURNS.indexOf(w[1])]),
+};
+export const ODDS_EQUAL = {reversed: [0, 1 / 3, 2 / 3, 1], acute: 2 / 3, returns: [0, 4 / 9]};
+
+// A count with its shares. Each line: count of `of`, the share, its standard error
+// √(share·(1 − share)/of), the law's value and, where it differs, the value for equal weights.
+export function oddsTable(c) {
+  const part = (count, of, law, equal) => {
+    const share = of ? count / of : NaN;
+    return {count, of, share, error: of ? Math.sqrt(share * (1 - share) / of) : NaN, law, ...(equal === undefined ? {} : {equal})};
+  };
+  const oblique = c.turns.A + c.turns.B, replies = c.turns.S + oblique;
+  return {authors: c.authors, pages: c.pages, complete: c.complete, replies,
+    classes: ODDS_CLASSES.map((name, k) => ({name, cos: ODDS_LAW.cos[k], ...part(c.replies[name][1], c.replies[name][0], ODDS_LAW.reversed[k], ODDS_EQUAL.reversed[k])})),
+    turns: ODDS_TURNS.map((name, k) => ({name, ...part(c.turns[name], replies, ODDS_LAW.turns[k])})),
+    acute: part(c.turns.A, oblique, ODDS_LAW.acute, ODDS_EQUAL.acute),
+    returns: ['aligned', 'oblique'].map((name, k) => ({name, ...part(c.returns[name][1], c.returns[name][0], ODDS_LAW.returns[k], ODDS_EQUAL.returns[k])})),
+    words: ODDS_WORDS.map((name, k) => ({name, ...part(c.words[name], c.complete, ODDS_LAW.words[k])}))};
+}

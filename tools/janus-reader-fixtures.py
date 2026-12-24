@@ -37,9 +37,10 @@ from model.candidate_laws.janus.fields import causal, collect, control, cores, g
 ROOT = Path.cwd().resolve()
 LAW = Path(law.__file__).resolve().parent
 RECORDS = LAW / "records"
-PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy")
+PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy", "modular")
 COMPACT = dict(separators=(",", ":"))
 PRETTY = dict(indent=2)
+SORTED = dict(separators=(",", ":"), sort_keys=True)
 
 used_records = {}
 problems = []
@@ -96,7 +97,7 @@ def against_record(name, value, style):
     text = json.dumps(value, **style) + "\n"
     equal = text == stored
     out = dict(file=f"records/{name}", sha256=sha(stored), code_sha256=sha(text), equal=equal,
-               style="compact" if style is COMPACT else "indent 2")
+               style="compact" if style is COMPACT else "compact, keys in order" if style is SORTED else "indent 2")
     if not equal:
         out["first_difference"] = first_difference(plain(value), json.loads(stored)) or "same values, other text"
         problems.append(f"records/{name}: {out['first_difference']}")
@@ -406,9 +407,175 @@ def part_hierarchy():
     return out
 
 
+def part_modular():
+    """The turns of an author's direction (modular/ordinary.py), and the same pages by class of request.
+
+    transition_check and check_views are the law's, called unchanged. The single services of
+    the transition table are looked at as the law makes them. The counts by class of request,
+    the returns and the words are taken here from the law's stored books with the law's own
+    signed, turn and turns; their authors and turns have to be the law's views, home by home
+    and version by version.
+    """
+    from collections import defaultdict
+
+    from model.candidate_laws.janus.entropy.check import plus
+    from model.candidate_laws.janus.modular import ordinary
+
+    near, opp, ports = readings.NEAR, readings.OPP, list(ordinary.PORTS)
+    calls = []
+    original = law.service
+
+    def spy(level, home, peer, p, q, u):
+        # Look at every service the law makes for its table. The law's code is unchanged.
+        page = original(level, home, peer, p, q, u)
+        calls.append((p, q, u, page))
+        return page
+
+    law.service = spy
+    try:
+        t = time.process_time()
+        transition = ordinary.transition_check()
+    finally:
+        law.service = original
+    timed("transition table", t)
+    assert len(calls) == 12**3 == transition["local_services"]
+
+    def request_class(p, q):
+        return "same" if q == p else "opposite" if q == opp[p] else "near" if q in near[p] else "far"
+
+    # Per direction of the author: the pages of its 144 services by their turn.
+    steps, first = [], defaultdict(lambda: (0, 0))
+    for p in ports:
+        table = defaultdict(lambda: (0, 0))
+        for d, q, u, page in calls:
+            if d == p:
+                assert (page.w == -1) == (network.side(p, u) != network.side(q, u))
+                table[page] = plus(table[page], law.weight(q, u))
+                first[page] = plus(first[page], law.weight(q, u))
+        by = {label: [] for label in ordinary.COUNT}
+        for page, mass in table.items():
+            label = ordinary.turn(p, ordinary.signed(page.q, page.w))
+            assert mass == ordinary.MASS[label]
+            by[label].append(list(page))
+        assert {label: len(pages) for label, pages in by.items()} == ordinary.COUNT
+        steps.append({label: canon(sorted(pages)) for label, pages in by.items()})
+    assert len(first) == 48 == transition["first_words"] and set(first.values()) == {(120, 0)}
+
+    # The weight of the poles that reverse a request, by the class of the request: the two
+    # signs differ where the pole lies on one side of the direction and on the other of the request.
+    reversal = {}
+    for p in ports:
+        for q in ports:
+            poles = [u for u in ports if network.side(p, u) != network.side(q, u)]
+            value = dict(mass=list(plus((0, 0), *(law.weight(q, u) for u in poles))), poles=len(poles))
+            assert reversal.setdefault(request_class(p, q), value) == value
+
+    columns = ["authors", "pages", "complete"]
+    columns += [f"{name} {what}" for name in ("same", "near", "far", "opposite") for what in ("held", "reversed")]
+    columns += ["S", "A", "B"]
+    columns += [f"{name} {what}" for name in ("aligned", "oblique") for what in ("held", "reversed")]
+    columns += [a + b for a in "SAB" for b in "SAB"]
+
+    def tally(prefixes):
+        row = dict.fromkeys(columns, 0)
+        for rows in prefixes:
+            row["authors"] += 1
+            row["pages"] += len(rows)
+            axes = [ordinary.signed(q, w) for x, q, y, w in rows]
+            for k in range(1, len(rows)):
+                x, q, y, w = rows[k]
+                name = request_class(axes[k - 1], q)
+                row[f"{name} held"] += 1
+                row[f"{name} reversed"] += w == -1
+                row[ordinary.turn(axes[k - 1], axes[k])] += 1
+            if len(rows) == 3:
+                row["complete"] += 1
+                row[ordinary.turns(rows)] += 1
+                (_, e, _, w1), (_, q, _, _), (_, f, _, w3) = rows
+                if f in (e, opp[e]):
+                    name = "aligned" if q in (e, opp[e]) else "oblique"
+                    row[f"{name} held"] += 1
+                    row[f"{name} reversed"] += w1 != w3 * (1 if e == f else -1)
+        return [int(row[c]) for c in columns]
+
+    t = time.process_time()
+    views = ordinary.check_views()
+    timed("views of the five books", t)
+    check = against_record("modular/views.json", dict(transition=transition, books=views), SORTED)
+    views = plain(views)
+
+    stored = {(r["n"], r["seed"]): r for r in json.loads(record("books.json"))["runs"]}
+    at = columns.index
+    books, totals = [], defaultdict(int)
+    for run in views["runs"]:
+        case = stored[run["size"], run["seed"]]
+        assert (case["digest"], case["receiver"]) == (run["digest"], run["receiver"])
+        seals, contacts = case["seals"], case["addresses"]
+        rows = []
+        for log in case["arrivals"]:
+            held, mine = {}, []
+            for batch in log:
+                for origin in batch:
+                    own, heard = seals[origin]
+                    for author, prefix in zip([origin, *contacts[origin]], [own, *heard], strict=True):
+                        have = held.get(author, [])
+                        assert prefix[: len(have)] == have[: len(prefix)]
+                        if len(prefix) > len(have):
+                            held[author] = prefix
+                mine.append(tally(held.values()))
+            rows.append(mine)
+        assert [[[r[at("authors")], r[at("S")], r[at("A")], r[at("B")]] for r in mine] for mine in rows] == run["views"]
+        whole = tally(own for own, _ in seals)
+        assert all(mine[-1] == whole for mine in rows)
+        words = {a + b: whole[at(a + b)] for a in "SAB" for b in "SAB"}
+        assert {word: count for word, count in words.items() if count} == run["final_turn_pairs"]
+        for name in ("aligned held", "aligned reversed", "oblique held", "oblique reversed", "AA", "AB", "BA", "BB"):
+            totals[name] += whole[at(name)]
+        books.append(dict(
+            size=run["size"], seed=run["seed"], digest=run["digest"], receiver=run["receiver"],
+            last_version=run["last_version"], seals_and_collections=run["seals_and_collections"],
+            final_turn_pairs=run["final_turn_pairs"],
+            views=[canon(home) for home in run["views"]],
+            whole=dict(zip(columns, whole)),
+            rows_of_receiver=[canon(row) for row in rows[run["receiver"]]],
+            rows_sha256=sha(canon(rows)),
+        ))
+    returns = views["ordinary_returns"]
+    assert returns.get("aligned_miss", 0) == totals["aligned reversed"] == 0
+    assert returns["aligned_match"] == totals["aligned held"]
+    assert returns["oblique_miss"] == totals["oblique reversed"]
+    assert returns["oblique_match"] == totals["oblique held"] - totals["oblique reversed"]
+    assert views["two_oblique_turns"] == {word: totals[word] for word in ("AA", "AB", "BA", "BB")}
+    timed("with the counts by class of request", t)
+    return dict(
+        record=check,
+        transition=plain(transition),
+        steps=dict(
+            note="per direction of the author 0 to 11: the pages [x, q, y, w] of its 144 services by their turn, each list as compact JSON; every page of a turn has the mass given, [a, b] for (a + b sqrt 5)/40",
+            count=ordinary.COUNT,
+            mass={label: list(mass) for label, mass in ordinary.MASS.items()},
+            pages=steps,
+            first_words=canon(sorted(list(page) for page in first)),
+            first_word_mass=[120, 0],
+        ),
+        reversal=dict(
+            note="by the class of a request against the author's direction: the weight of the poles for which the two signs differ, [a, b] for (a + b sqrt 5)/40 (law.weight), and their number of the twelve",
+            classes=reversal,
+        ),
+        columns=views["columns"],
+        total_views=views["total_views"],
+        two_oblique_turns=views["two_oblique_turns"],
+        ordinary_returns=views["ordinary_returns"],
+        count_columns=columns,
+        count_note="whole: every author of the book. rows_of_receiver: the count of the receiver at each of its versions from 4 on, each row as compact JSON. rows_sha256: over the compact JSON of the rows of every home, [home][version - 4][column]. views: per home, as compact JSON, the law's [authors, S, A, B] at each version from 4 on.",
+        books=books,
+    )
+
+
 def sources():
     """Every module of the repository that the readers import, whichever parts ran."""
     from model.candidate_laws.janus.hierarchy import causal_reader, pasts, verify  # noqa: F401
+    from model.candidate_laws.janus.modular import ordinary  # noqa: F401
 
     folder = str(LAW.relative_to(ROOT)) + "/"
     files = {}

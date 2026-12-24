@@ -11,6 +11,7 @@ Every experiment has the same layout. The left panel shows the repair on the scr
 | Experiment | The right panel |
 | --- | --- |
 | Pair of windings in the field | One + and one − corner of the gauge-projected two-sign field, where they sit version by version, and the homes around them outlined on the screen. Cases: 80 homes with seed 20261224, 20 homes with seed 1044, its control with one private pole changed, and any settled sphere up to 5,120 homes. A table counts how long a corner keeps its turn, and `corner=` in the address marks one corner by the homes around it |
+| Odds of a reply | What the observer counts in the pages it holds: of the second and third replies, the share whose request was reversed, by the angle θ between the port asked and the direction the author had kept, with two standard errors on either side. Beside the count, the law's value (1 − cos θ)/2 and the value for poles of equal weight. Below it the returns of a repeated question, the words of two turns and the count version by version. On the screens settled in the page and on every replay that draws every home: a whole settled sphere to the observer's last version, the Level 202 slice and the neighbourhood of a larger sphere up to the version the drawing stores in full |
 | Gauge-projected two-sign field, two-sign field (X, Y), decision field U | The observer's effective 2+1D field, growing as seals arrive, on the sphere or as a flat chart |
 | Causal set of the observer | Every reply, seal and collection the observer reconstructs from its final book, with the arrows of dependence and the past of its record |
 | Curved 3+1D fit to the causal set | The law's order witness on all pairs of events: ordered pairs inside the cone, the others outside |
@@ -18,7 +19,7 @@ Every experiment has the same layout. The left panel shows the repair on the scr
 | Bit words of the observer's past | The words of the law's hierarchy reader among the records before the observer's own: how many of the 3 pairs of signs, the 7 words of the first step and the 127 of the second occur, version by version |
 | Records of the observer | The pages under the seals it holds |
 
-The [experiment list](https://ldc.floatingpragma.ai/experiments.html) opens each of them directly. The detector, the filling between homes and the chart of a drawing are choices of the reader, and each view says which. A winding is a net index, no charge and no particle. No corner keeps its turn for long, and none turns once every home holds every seal. The order admits a curved 3+1D spacetime and selects no metric. The records hold no surveyed volume: the region grows as a surface. On 20 and 80 homes the page settles the screen with the kernel itself, for any seed and observer.
+The [experiment list](https://ldc.floatingpragma.ai/experiments.html) opens each of them directly. The detector, the filling between homes and the chart of a drawing are choices of the reader, and each view says which. A winding is a net index, no charge and no particle. No corner keeps its turn for long, and none turns once every home holds every seal. The order admits a curved 3+1D spacetime and selects no metric. The records hold no surveyed volume: the region grows as a surface. The odds of a reply follow from the weights with which the law draws an author's private pole, which the law supplies; a count of them is a sample with a sampling error. On 20 and 80 homes the page settles the screen with the kernel itself, for any seed and observer.
 
 ## What runs
 
@@ -46,6 +47,8 @@ node tools/janus.mjs info    runs/L2                 # settings, counts of moves
 node tools/janus.mjs journal runs/L2 --home 0        # what home 0 holds, version by version
 node tools/janus.mjs tape    --level 2 --seeds 321 --homes 0,5   # one home's own input and pages
 node tools/janus-fields.mjs read --run runs/L2 --level 2 --seed 321 --observer 0   # windings of the two fields
+node tools/janus-fields.mjs odds --run runs/L2 --seed 321                # the odds of a reply over every author, from pages-321.bin alone
+node tools/janus-fields.mjs odds --run runs/L2 --seed 321 --observer 0   # the same count over the pages home 0 holds at each of its versions
 node tools/janus.mjs verify                          # the kernel against the Python reference and the C kernel
 node tools/janus-fields.mjs check                    # the field reader against recorded readings
 ~~~
@@ -57,6 +60,8 @@ node tools/janus-readers.mjs causal --homes 80 --seed 20261224 --observer 79   #
 node tools/janus-readers.mjs pair                    # two loops of the projected field, forecast and control
 node tools/janus-readers.mjs geometry                # all pairs, screen addresses, the refinement limit
 node tools/janus-readers.mjs words --homes 80 --seed 321 --observer 79    # the bit words of the records before one home's last record
+node tools/janus-readers.mjs turns                   # the law's table of single services and the turns in the pages every home holds
+node tools/janus-readers.mjs odds --homes 80 --seed 321 --observer 79     # the odds of a reply as home 79 counts them, version by version
 node tools/janus-readers.mjs corners --homes 1280 --seed 321 --corner 101,103,102,108,111,109   # how long corners keep their turn, and one corner version by version
 node tools/janus-readers.mjs check                   # every reader against the law's own records, byte for byte
 ~~~
@@ -92,7 +97,7 @@ python3 -m http.server 8080 --directory docs   # then open http://localhost:8080
 
 ## Checks
 
-`node tools/janus-readers.mjs check` compares every reader with the records of the law's folder, written by the law's own Python (`tools/janus-reader-fixtures.py`, `fixtures/janus/readers/`). The readers cover the folder's books, readings, geometry, causal order, pair, control and stencil records and the bit words of its hierarchy reader. Its entropy, survey and modular records and the hierarchy scripts `angles.py`, `operators.py`, `triple.py` and `encodings.py` have no reader here yet. `node tools/janus.mjs verify` compares the JavaScript kernel with the law's Python reference (the tapes of single homes, also near home 4^202 of the Level 202 screen, and the reference digest of whole runs on 20, 80 and 320 homes) and with the C kernel, file for file. `native/audit/` holds the checks of the C kernel against the law's own Python: the records of the reference on 20 to 1,280 homes (`parity.py`), the contact table against the law's `Screen` class (`dump_screen.c`, `check_screen.py`) and every author's input and pages (`check_authors.py`). Their results for the released runs are in the release under `audit/`.
+`node tools/janus-readers.mjs check` compares every reader with the records of the law's folder, written by the law's own Python (`tools/janus-reader-fixtures.py`, `fixtures/janus/readers/`). The readers cover the folder's books, readings, geometry, causal order, pair, control and stencil records, the bit words of its hierarchy reader and the turns of its modular record. The count of the odds of a reply is held, for every home and version of the law's five books, against the law's own count of authors and turns and against the classes of request, returns and words that the fixture script counts in the same books with the law's own functions. On a settled sphere of 320 homes and on two slices it is held against the receipts the kernel keeps under every seal. Its entropy and survey records and the hierarchy scripts `angles.py`, `operators.py`, `triple.py` and `encodings.py` have no reader here yet. `node tools/janus.mjs verify` compares the JavaScript kernel with the law's Python reference (the tapes of single homes, also near home 4^202 of the Level 202 screen, and the reference digest of whole runs on 20, 80 and 320 homes) and with the C kernel, file for file. `native/audit/` holds the checks of the C kernel against the law's own Python: the records of the reference on 20 to 1,280 homes (`parity.py`), the contact table against the law's `Screen` class (`dump_screen.c`, `check_screen.py`) and every author's input and pages (`check_authors.py`). Their results for the released runs are in the release under `audit/`.
 
 ## Files
 

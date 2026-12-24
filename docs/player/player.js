@@ -20,6 +20,10 @@
 //                 one − winding remain; on 20 homes with the two loops of the law's pair reader.
 //                 How long a corner keeps its turn, and one corner marked by the homes around
 //                 it (corner=101,103,... in the link).
+//   odds          every second and third reply among the pages the observer holds, by the angle
+//                 between the port asked and the direction the author had kept: the share of
+//                 requests reversed, beside the law's (1 − cos θ)/2 and the values for poles of
+//                 equal weight; the returns of a repeated question and the words of two turns.
 //   records       the observer's own sums and counts, version by version.
 //
 // Screens of 20 and 80 homes are settled in this page by the kernel (kernel/janus.js), for
@@ -27,9 +31,10 @@
 // law (kernel/janus-readers.js, through views.js) work on that run. Larger screens are replays
 // written by tools/replay/export_janus.py from run folders of the kernel. The fields are
 // computed here from the pages by kernel/janus-fields.js.
-import {readNpz} from './npz.js?v=9';
-import {trace} from './plots.js?v=9';
-import {contactRows, corners as screenCorners, readerSteps, windings, entry, vectors, turnRuns, cornerOf, cornerTurns, TICK} from '../kernel/janus-fields.js?v=9';
+import {readNpz} from './npz.js?v=10';
+import {trace} from './plots.js?v=10';
+import {contactRows, corners as screenCorners, readerSteps, windings, entry, vectors, turnRuns, cornerOf, cornerTurns, TICK,
+  oddsByVersion, oddsCounts, oddsTable, ODDS_LAW, ODDS_EQUAL} from '../kernel/janus-fields.js?v=10';
 
 const by=id=>document.getElementById(id);
 const fmt=n=>Number(n).toLocaleString('en-US');
@@ -40,7 +45,7 @@ const net=v=>v>0?`+${v}`:v<0?`−${-v}`:'0';
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const params=new URLSearchParams(location.search);
 const pick=(key,list,fallback)=>list.includes(params.get(key))?params.get(key):fallback;
-const KINDS=['order','fit','projected','sums','decisions','growth','pair','words','records'], FIELDS=['projected','sums','decisions'], LAW_KINDS=['order','fit','growth','words'];
+const KINDS=['order','fit','projected','sums','decisions','growth','pair','odds','words','records'], FIELDS=['projected','sums','decisions'], LAW_KINDS=['order','fit','growth','words'];
 const SLICES=['arriving','version'], LEFT=['decisions','arrival','held'];
 // corner=h1,h2,...: the homes around one corner of the screen, in any order. [] where the text names no homes.
 function cornerAsked(){
@@ -50,7 +55,7 @@ function cornerAsked(){
   return list.length>2&&list.every(s=>/^\d+$/.test(s))?list.map(Number):[];
 }
 const KIND_TEXT={order:'Causal set of the observer',fit:'Curved 3+1D fit to the causal set',projected:'Gauge-projected two-sign field',sums:'Two-sign field (X, Y)',decisions:'Decision field U',
-  growth:'Region the observer has surveyed',pair:'Pair of windings in the field',words:'Bit words of the observer\'s past',records:'Records of the observer'};
+  growth:'Region the observer has surveyed',pair:'Pair of windings in the field',odds:'Odds of a reply',words:'Bit words of the observer\'s past',records:'Records of the observer'};
 const SLICE_TEXT={arriving:'As their seals arrive',version:'All at one version'};
 const LEFT_TEXT={decisions:'Decisions of each home',arrival:'Arrival at the observer',held:'Seals each home holds'};
 // want: the experiment asked for. view, field and pair: what the right panel shows for this replay.
@@ -180,7 +185,7 @@ const CASES=[{id:'80',text:'80 homes · seed 20261224',level:1,seed:'20261224',o
   {id:'1044-pole',text:'20 homes · seed 1044 · control',level:0,seed:'1044',observer:0,input:'pole'}];
 const caseOf=m=>liveable(m)?CASES.find(c=>c.level===m.level&&c.seed===String(m.seed)&&c.input===(m.input||'seed')):undefined;
 let V=null, viewsLoading=null;
-const loadViews=()=>viewsLoading||(viewsLoading=import('./views.js?v=9').then(m=>{V=m;return m;}));
+const loadViews=()=>viewsLoading||(viewsLoading=import('./views.js?v=10').then(m=>{V=m;return m;}));
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 // The run of a whole small sphere. A stored replay has to equal the run the kernel makes here.
 function runOf(R){
@@ -436,6 +441,29 @@ function openPair(R){
   if(m>1e-9) facePoint([c[0]/m,c[1]/m+.15,c[2]/m]);
 }
 
+// ---- the odds of a reply, counted from the pages the observer holds
+// A seal holds its author's three pages and, of each of the author's three contacts, the
+// replies up to the one that contact gave to the author. The count of a version is taken over
+// those pages of the seals that have arrived by then (kernel/janus-fields.js). Where a seal
+// arrives whose contact this drawing does not store, the count ends at the version before:
+// `exact`. A whole settled sphere is counted to its last version.
+function oddsOf(R){
+  if(R.odds) return R.odds;
+  const m=R.meta;
+  if(!R.every) return R.odds={why:`This drawing stores one cell for every ${fmt(4**m.mesh.shift)} homes and none of their pages, so the odds of a reply cannot be counted from it.`};
+  try{
+    const o=oddsByVersion(contactRows(R.flat?null:base(),m.mesh.level,R.cell,R.n),R.pages,R.first,R.W);
+    if(o.exact<4) return R.odds={why:'This drawing does not store the pages of the homes around the observer, so the odds of a reply cannot be counted from it.'};
+    const memo=new Map();
+    o.at=v=>{if(!memo.has(v)) memo.set(v,oddsTable(oddsCounts(o.table,v)));return memo.get(v);};
+    return R.odds=o;
+  }catch(e){
+    return R.odds={why:`The odds of a reply cannot be counted from this replay: ${e.message}`};
+  }
+}
+// the count shown at version t: that of the observer's own version, or of the last version this drawing holds in full
+function oddsAt(R,t){const o=oddsOf(R);return o.why||t<4?null:o.at(Math.min(t,R.W,o.exact));}
+
 // ---- drawing: two surfaces, the screen on the left and the observer's reading on the right
 let raf=0;
 function request(){if(!raf) raf=requestAnimationFrame(()=>{raf=0;drawScreen(LEFT_G);drawView(VIEW_G);});}
@@ -560,6 +588,58 @@ function drawMark(R,G,place,homes){
   if(p[2]>=.05) ring(ctx,p[0],p[1],Math.max(13,Math.min(22,.7*Math.hypot(p[0]-q[0],p[1]-q[1]))));
 }
 
+// The odds of a reply. Across: the four ports a request can ask about, seen from the direction
+// the author had kept, placed by cos θ. Upward: the share of those requests that were
+// reversed. Counted: a dot with two standard errors on either side. The law: a whole tick on
+// the line (1 − cos θ)/2. Poles of equal weight: a broken tick.
+const ODDS_MARK='#4af1f2', ODDS_INK='#e2eff0', ODDS_SUB='#9ab4b5';
+const ODDS_PORT=['same','near','far','opposite'], ODDS_COS=['1','0.447','−0.447','−1'];
+// formulas of the view, kept on one line
+const ODDS_FORMULA='(1\u00a0−\u00a0cos\u00a0θ)/2', oneLine=s=>`<span style="white-space:nowrap">${s}</span>`;
+function drawOdds(G,R,t){
+  const o=oddsOf(R);
+  if(o.why) return;
+  const ctx=G.ctx, q=oddsAt(R,t), rowH=15, x0=76, x1=G.width-14;
+  // the share stands beside its dot where the ports lie far enough apart, and in a row under the axis where they do not
+  const beside=.4*(ODDS_LAW.cos[0]-ODDS_LAW.cos[1])*(x1-x0)>=75;
+  const y1=G.pad.top+(beside?26:14), y0=Math.max(y1+36,G.height-G.pad.bottom-(beside?3:4)*rowH-16);
+  const X=c=>x0+(x1-x0)*(.5-.4*c), Y=s=>y0-(y0-y1)*s;
+  const say=(s,x,y,align='center',colour=ODDS_SUB,halo=false)=>{
+    ctx.font='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';ctx.textAlign=align;ctx.textBaseline='middle';
+    if(halo){ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle='#061012';ctx.strokeText(s,x,y);}
+    ctx.fillStyle=colour;ctx.fillText(s,x,y);
+  };
+  const few=y0-y1<120;
+  ctx.lineWidth=1;
+  for(const s of [0,.25,.5,.75,1]){
+    const y=Math.round(Y(s))+.5;
+    ctx.strokeStyle=s?'rgba(52,87,91,.6)':'rgba(128,231,238,.4)';ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+    if(!few||s===0||s===.5||s===1) say(String(s),x0-8,y,'right');
+  }
+  ctx.save();ctx.translate(13,(y0+y1)/2);ctx.rotate(-Math.PI/2);say('share reversed',0,0);ctx.restore();
+  ctx.strokeStyle='rgba(226,239,240,.3)';ctx.beginPath();ctx.moveTo(X(1),Y(0));ctx.lineTo(X(-1),Y(1));ctx.stroke();
+  const rows=[0,1,2,3].map(k=>y0+16+k*rowH);
+  say('port asked',x0-8,rows[0],'right');say('cos θ',x0-8,rows[1],'right');say('replies',x0-8,rows[2],'right');
+  if(!beside) say('share',x0-8,rows[3],'right');
+  for(let k=0;k<4;k++){
+    const cx=X(ODDS_LAW.cos[k]), law=ODDS_LAW.reversed[k], equal=ODDS_EQUAL.reversed[k], c=q?q.classes[k]:null;
+    if(equal!==law){ctx.strokeStyle=ODDS_SUB;ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(cx-15,Y(equal));ctx.lineTo(cx+15,Y(equal));ctx.stroke();ctx.setLineDash([]);}
+    ctx.strokeStyle=ODDS_INK;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-15,Y(law));ctx.lineTo(cx+15,Y(law));ctx.stroke();
+    say(ODDS_PORT[k],cx,rows[0],'center',ODDS_INK);say(ODDS_COS[k],cx,rows[1]);say(c?fmt(c.of):'·',cx,rows[2],'center',ODDS_INK);
+    if(!beside) say(c&&c.of?c.share.toFixed(3):'·',cx,rows[3],'center',ODDS_INK);
+    if(!c||!c.of) continue;
+    const y=Y(c.share), hi=Y(Math.min(1,c.share+2*c.error)), lo=Y(Math.max(0,c.share-2*c.error));
+    ctx.strokeStyle=ODDS_MARK;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,hi);ctx.lineTo(cx,lo);
+    if(lo-hi>1){ctx.moveTo(cx-5,hi);ctx.lineTo(cx+5,hi);ctx.moveTo(cx-5,lo);ctx.lineTo(cx+5,lo);}
+    ctx.stroke();
+    ctx.fillStyle=ODDS_MARK;ctx.strokeStyle='#061012';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,y,5,0,2*Math.PI);ctx.fill();ctx.stroke();
+    if(!beside) continue;
+    // the share beside its dot; above it for the last port, which stands at the right edge
+    if(k===3&&y-13>=G.pad.top+7) say(c.share.toFixed(3),cx,y-13,'center',ODDS_INK,true);
+    else say(c.share.toFixed(3),cx+(k===3?-22:22),Math.max(y1+8,Math.min(y0-9,y)),k===3?'right':'left',ODDS_INK,true);
+  }
+}
+
 function arrivalColour(v,W){
   const x=(v-4)/Math.max(1,W-4), band=1-.22*((v-4)%4===3);
   return [(EARLY[0]+(LATE[0]-EARLY[0])*x)*band,(EARLY[1]+(LATE[1]-EARLY[1])*x)*band,(EARLY[2]+(LATE[2]-EARLY[2])*x)*band];
@@ -613,6 +693,11 @@ function drawView(G){
   clear(G);
   const R=S.R;
   if(!R||S.view==='records') return;
+  if(S.view==='odds'){
+    room(G,`odds|${R.meta.id}|${Math.round(G.width)}x${Math.round(G.height)}`);
+    drawOdds(G,R,S.t);
+    return;
+  }
   if(LAW_KINDS.includes(S.view)){
     room(G,`${S.view}|${R.meta.id}|${Math.round(G.width)}x${Math.round(G.height)}`);
     if(S.view==='growth'){if(V) V.drawGrowth(G,R,S.t,cam);}
@@ -734,7 +819,7 @@ function paintAll(){
   // right: what the observer reads
   const law=LAW_KINDS.includes(S.view)?lawOf(R):null, T=law?.T;
   by('view-title').textContent=S.view==='order'?`The causal set ${who} reconstructs`:S.view==='fit'?`A curved 3+1D fit to the order ${who} reconstructs`
-    :S.view==='growth'?`The region ${who} has surveyed`:S.view==='words'?`The bit words of the records before ${who}`:S.pair?'A pair of windings in the field':`What ${who} reads`;
+    :S.view==='growth'?`The region ${who} has surveyed`:S.view==='words'?`The bit words of the records before ${who}`:S.view==='odds'?`The odds of a reply, counted by ${who}`:S.pair?'A pair of windings in the field':`What ${who} reads`;
   let vlabel='', vlegend='', vcaption='';
   const wait=law&&law.state!=='ready'?(law.state==='failed'?`The causal set could not be reconstructed: ${law.error}`:'Reconstructing the causal set from the seals…'):'';
   if(S.view==='order'){
@@ -773,6 +858,18 @@ function paintAll(){
     vcaption=`Counted from its records: the seals ${esc(who)} holds and the events up to its record. Supplied by the drawing: the flat chart around ${esc(who)}, and the height, the version at which the first seal around a corner arrived.`
       +(R.far.some(x=>x)?` The home opposite ${esc(who)} is the rim of the chart and is not drawn.`:'')
       +` <span class="status">On a flat screen the seals from r contacts number 3r and those within r contacts 1 + 3r(r + 1)/2 (dashed below): the growth of a surface. No record here selects a third spatial direction, and the records of the law hold no surveyed volume.</span>`;
+  }else if(S.view==='odds'){
+    const o=oddsOf(R), q=oddsAt(R,t);
+    if(o.why) vlabel=o.why;
+    else{
+      const k=Math.min(own,o.exact);
+      vlabel=t<4?`${Who} at its version ${t} · it holds no seal yet`
+        :`${Who} at its version ${fmt(own)} · `+(own>k?`counted at its version ${fmt(k)}, the last this drawing stores in full · `:'')
+          +`${fmt(R.held[k])} seal${R.held[k]===1?'':'s'} · pages of ${fmt(q.authors)} authors · ${fmt(q.replies)} second and third replies counted`;
+      vlegend=dot(ODDS_MARK,'counted, ± 2 standard errors')+stroke(ODDS_INK,`the law, ${ODDS_FORMULA}`)+stroke(ODDS_SUB,'poles of equal weight','dashed');
+      vcaption=`Counted by ${esc(who)} from the pages it holds: of the second and third replies, the share whose request was reversed, by the angle θ between the port asked and the direction the author had kept.`
+        +` <span class="status">Supplied by the law: the weights with which it draws an author's private pole. The odds ${ODDS_FORMULA} follow from those weights. A spin-½ prepared along the kept direction and measured along the port asked has the same odds, and the law is a classical rule that gives them. Poles of equal weight would give 0, 1/3, 2/3 and 1. A count has a sampling error: a bar spans two standard errors on either side.</span>`;
+    }
   }else if(S.view==='field'){
     const f=R.field, slice=sliceNow();
     if(!fieldReady(R)) vlabel=f?.state==='failed'?`The field could not be worked out: ${f.error}`:`Working out the field from the seals… ${Math.round(100*(f?.progress||0))}%`;
@@ -841,8 +938,71 @@ function instruments(R){
     el.innerHTML=`<thead><tr>${head.map((c,i)=>cell('th',c,i)).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>cell('td',c,i)).join('')}</tr>`).join('')}</tbody>`;
     host.append(el);
   };
+  // a table whose rows follow the playhead: rowsAt(t) gives them, keyAt(t) changes when they do
+  const follow=(head,rowsAt,keyAt)=>{
+    const wrap=document.createElement('div'), el=document.createElement('table');
+    wrap.className='scroll';el.className='mini tight';
+    const cell=(tag,c,i)=>`<${tag}${i?' class="num"':''}>${c}</${tag}>`;
+    el.innerHTML=`<thead><tr>${head.map((c,i)=>cell('th',c,i)).join('')}</tr></thead><tbody></tbody>`;
+    wrap.append(el);host.append(wrap);
+    let shown=null;
+    cursors.push(t=>{
+      const key=keyAt(t);
+      if(key===shown) return;
+      shown=key;
+      el.tBodies[0].innerHTML=rowsAt(t).map(r=>`<tr>${r.map((c,i)=>cell('td',c,i)).join('')}</tr>`).join('');
+    });
+  };
   const done=()=>t=>{for(const c of cursors) c(t);};
   const ink='#a9c6c8', cool='#80e7ee', warm='#ffc57c';
+  if(S.view==='odds'){
+    const o=oddsOf(R);
+    if(o.why) return ()=>{};
+    const top=Math.min(R.W,o.exact), at=t=>oddsAt(R,t), key=t=>t<4?-1:Math.min(t,top), four=[0,1,2,3];
+    const count=x=>x?fmt(x.count):'·', of=x=>x?fmt(x.of):'·', share=x=>x&&x.of?x.share.toFixed(4):'·', error=x=>x&&x.of?x.error.toFixed(4):'·';
+    const value=v=>v===0||v===1?String(v):v.toFixed(4);
+    section(`${who} · requests reversed, by the port asked`);
+    follow(['port asked','same','near','far','opposite'],t=>{
+      const c=at(t)?.classes||[];
+      return [['cos θ','1','1/√5','−1/√5','−1'],['replies held',...four.map(k=>of(c[k]))],['reversed',...four.map(k=>count(c[k]))],
+        ['share reversed',...four.map(k=>share(c[k]))],['standard error',...four.map(k=>error(c[k]))],
+        ['the law',...ODDS_LAW.reversed.map(value)],['poles of equal weight',...ODDS_EQUAL.reversed.map(value)]];
+    },key);
+    note(`θ is the angle between the port asked and the direction the author had kept. Five ports are near that direction, ${oneLine('cos θ = 1/√5')}, and five are far, ${oneLine('cos θ = −1/√5')}. The law's value is ${ODDS_FORMULA}.`);
+    section('Returns of a repeated question');
+    follow(['second request','on that axis','off that axis'],t=>{
+      const r=at(t)?.returns||[];
+      return [['returns held',of(r[0]),of(r[1])],['came back reversed',count(r[0]),count(r[1])],['share reversed',share(r[0]),share(r[1])],['standard error',error(r[0]),error(r[1])],
+        ['the law','0',`${ODDS_LAW.returns[1].toFixed(4)} <small>2/5</small>`],['poles of equal weight','0',`${ODDS_EQUAL.returns[1].toFixed(4)} <small>4/9</small>`]];
+    },key);
+    note(`A return: the third request of an author lies on the axis of its first. Reversed: its third reply leaves the direction opposite to the one its first reply left. Counted over the authors whose three pages ${esc(who)} holds.`);
+    section('The two turns of an author');
+    follow(['word','counted','share','the law'],t=>{
+      const q=at(t);
+      return [...(q?q.words:[]).map(w=>[w.name,fmt(w.count),share(w),w.law.toFixed(4)]),['authors with three pages',q?fmt(q.complete):'·','','']];
+    },key);
+    note('S: the direction stays on its port. A: it turns to a near port. B: it turns to a far port. A word is the two turns of one author, read from its three pages.');
+    // the trace spans the versions counted; beyond them the playhead stays at its end
+    section(`${who} · by its version, 4 to ${fmt(top)}`);
+    const acute=t=>{const q=at(t);return q&&q.acute.of?q.acute:null;}, band='rgba(74,241,242,.42)';
+    const pin=trace(host,{W:top,P:top,onScrub,title:'Turns to a near port, among the turns to another axis · scale 0.5 to 1',height:96,range:[.5,1],
+      legend:`<span><i style="border-color:${ODDS_MARK}"></i>counted</span><span><i style="border-color:${band}"></i>± 2 standard errors</span><span><i class="dash" style="border-color:${ODDS_INK}"></i>the law, ${ODDS_LAW.acute.toFixed(4)}</span><span><i class="dot" style="border-color:${ODDS_SUB}"></i>poles of equal weight, ${ODDS_EQUAL.acute.toFixed(4)}</span>`,
+      series:[{get:()=>ODDS_EQUAL.acute,from:4,to:top,color:ODDS_SUB,dash:'1 3'},{get:()=>ODDS_LAW.acute,from:4,to:top,color:ODDS_INK,dash:'4 3'},
+        {get:t=>{const a=acute(t);return a?a.share+2*a.error:NaN;},from:4,to:top,color:band},{get:t=>{const a=acute(t);return a?a.share-2*a.error:NaN;},from:4,to:top,color:band},
+        {get:t=>acute(t)?.share??NaN,from:4,to:top,color:ODDS_MARK}],
+      readout:t=>{const a=acute(t);return a?`${a.share.toFixed(4)}\u00a0±\u00a0${a.error.toFixed(4)} <small>${fmt(a.count)} of ${fmt(a.of)}</small>`:'·';}});
+    cursors.push(t=>pin(Math.min(t,top)));
+    const tape=m.prepared?.length?`, with the prepared tape <code>${esc(JSON.stringify(Object.fromEntries(m.prepared.map(({home,...rest})=>[home,rest]))))}</code> in tape.json`:'';
+    note(`Counted: every second and third reply among the pages ${esc(who)} holds at the version shown. A seal holds its author's three pages and, of each of the author's three contacts, the replies up to the one that contact gave to the author. Which home wrote those replies is read from the contacts of the screen.`
+      +(o.exact<R.W?`<br>This drawing stores the pages for the count up to version ${fmt(o.exact)}. A seal that arrives later carries replies of homes the drawing leaves out, so later versions show the count of version ${fmt(o.exact)}.`:'')
+      +`<br>A request is reversed where the author's two signs differ: the direction the author keeps is then the port opposite to the one asked. Where they agree it keeps the port asked. Its opening direction is private, so its first reply is not counted.`
+      +`<br>Supplied by the law: the weights with which it draws an author's private pole, in proportion to |cos| of the angle between the pole and the port asked. The odds ${ODDS_FORMULA} and the 2/5 of a return follow from those weights. Twelve poles of equal weight would give 0, 1/3, 2/3 and 1, and 4/9 for a return.`
+      +`<br>A share s counted on n replies has a sampling error. Its standard error is ${oneLine('√(s(1 − s)/n)')}. This estimate is 0 where none or all of the replies counted were reversed, however few they are.`
+      +`<br>A version is a home's own count of its records. The same version of two homes is no common moment.`
+      +(liveable(m)?`<br>The same numbers: ${cmd(`node tools/janus-readers.mjs odds --homes ${m.screen_homes} --seed ${m.seed} --observer ${m.observer.local}${tape?' --prepare tape.json':''}`)}${tape}`
+        :`<br>The same numbers${o.exact<R.W?' and those of the later versions':''}, from the run folder of this screen with its files pages-${esc(m.seed)}.bin, journal-${esc(m.observer.local)}.u32 and kernel.json: ${cmd(`node tools/janus-fields.mjs odds --run ${m.source?.run||'DIR'} --seed ${m.seed} --observer ${m.observer.local}`)}`));
+    return done();
+  }
   if(LAW_KINDS.includes(S.view)){
     const L=R.law;
     if(!lawReady(R)) return ()=>{};
@@ -1009,11 +1169,11 @@ function instruments(R){
   return done();
 }
 
-const can=(R,kind)=>kind==='records'||(LAW_KINDS.includes(kind)?liveable(R.meta):kind==='pair'?fieldPlan(R)?.radius<0:!!fieldPlan(R));
+const can=(R,kind)=>kind==='records'||(LAW_KINDS.includes(kind)?liveable(R.meta):kind==='odds'?!oddsOf(R).why:kind==='pair'?fieldPlan(R)?.radius<0:!!fieldPlan(R));
 // the same from a line of the list, before the replay is read
 const lineCan=(e,kind)=>kind==='records'||(LAW_KINDS.includes(kind)?liveable(e):kind==='pair'?e.kind==='sphere'&&e.settled&&e.mesh.complete&&e.mesh.shift===0&&e.screen_homes<=FIELD_HOMES:e.mesh.shift===0);
 // an experiment that no stored drawing of this journal can show opens on a screen settled here
-const hasCase=kind=>kind==='pair'||LAW_KINDS.includes(kind);
+const hasCase=kind=>kind==='pair'||kind==='odds'||LAW_KINDS.includes(kind);
 const sameJournal=(a,b)=>screenKey(a)===screenKey(b)&&a.seed===b.seed&&a.observer.name===b.observer.name;
 const otherDrawing=(R,kind)=>!R.item.local&&!R.item.live&&S.list.find(x=>sameJournal(x,R.item)&&lineCan(x,kind));
 function fill(select,kinds,text,value){
@@ -1023,7 +1183,11 @@ function fill(select,kinds,text,value){
 }
 function setKind(kind,repaint=true){
   const R=S.R, before=kindNow();
-  if(R&&!can(R,kind)) kind=fieldPlan(R)?'projected':'records';
+  if(R&&!can(R,kind)){
+    // the odds need the pages of every home: say why this drawing cannot show them, and which drawing can
+    if(kind==='odds'){const other=otherDrawing(R,kind);message(oddsOf(R).why+(other?` Under “Homes drawn”, “${drawnText(other)}” stores them.`:''));}
+    kind=fieldPlan(R)?'projected':'records';
+  }
   S.pair=kind==='pair';
   S.view=S.pair||FIELDS.includes(kind)?'field':kind;
   if(S.view==='field') S.field=S.pair?'projected':kind;
@@ -1031,6 +1195,7 @@ function setKind(kind,repaint=true){
   by('field-controls').hidden=S.view!=='field';
   by('case-box').hidden=!S.pair;
   by('view-canvas').hidden=S.view==='records';
+  by('view-canvas').classList.toggle('odds',S.view==='odds');
   fill(by('field-slice'),SLICES,SLICE_TEXT,sliceNow());
   fill(by('experiment'),KINDS,KIND_TEXT,kind);
   if(!R) return;
@@ -1083,6 +1248,8 @@ async function show(R,first){
   // with no version asked for, the pair experiment opens on its pair
   R.opening=!(Number.isFinite(t)&&t>=0);
   S.t=R.opening?(plan?4+Math.round(.6*(plan.last-4)):Math.min(R.W,4+Math.round(.4*(R.W-4)))):t;
+  // the odds open on the last version this drawing counts in full
+  if(R.opening&&S.want==='odds'&&can(R,'odds')) S.t=oddsOf(R).exact;
   // a replay of about twenty seconds, whatever the length of the journal
   const speeds=[.25,.5,1,2,4,8,16,32], want=(plan?plan.last:R.W)/4/20;
   S.speed=speeds.find(s=>s>=want)||32;by('speed').value=String(S.speed);
