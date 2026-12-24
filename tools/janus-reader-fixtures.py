@@ -37,7 +37,7 @@ from model.candidate_laws.janus.fields import causal, collect, control, cores, g
 ROOT = Path.cwd().resolve()
 LAW = Path(law.__file__).resolve().parent
 RECORDS = LAW / "records"
-PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hierarchy", "entropy")
+PARTS = ("law", "screen", "books", "readings", "geometry", "causal", "pair", "control", "stencil", "hand", "hierarchy")
 COMPACT = dict(separators=(",", ":"))
 PRETTY = dict(indent=2)
 
@@ -363,35 +363,54 @@ def part_stencil():
     return dict(record=against_record("stencil.json", result, PRETTY), value=plain(result))
 
 
+def part_hand():
+    """The modular parameter of a journal at each version (network.hand)."""
+    import math
+
+    return dict(modular_parameter=[network.hand(v)["modular_parameter"] for v in range(16)], ln3=math.log(3), pi=math.pi)
+
+
 def part_hierarchy():
-    """The parity ranks of an observer's past (hierarchy/causal_reader.py, pasts.py)."""
+    """The parity words of causal pasts (hierarchy/causal_reader.py, verify.py, pasts.py).
+
+    Nothing is written: causal_reader.run is called only for the archived books, where it reads;
+    the five further books are read from the record and given to causal_reader.analyze.
+    """
     from model.candidate_laws.janus.hierarchy import causal_reader, pasts
 
     t = time.process_time()
-    stored = json.loads(record("hierarchy/pasts.json"))
-    value = plain(pasts.compare())
+    value = pasts.compare()
     timed("pasts", t)
-    equal = value == stored
-    if not equal:
-        problems.append("records/hierarchy/pasts.json: " + (first_difference(value, stored) or "other text"))
-    out = dict(pasts=dict(record=dict(file="records/hierarchy/pasts.json", sha256=sha(record("hierarchy/pasts.json")), equal=equal), value=value))
-    results = json.loads(record("hierarchy/results.json"))
-    out["results_keys"] = sorted(results) if isinstance(results, dict) else None
+    out = dict(pasts=dict(record=against_record("hierarchy/pasts.json", value, PRETTY), value=plain(value)))
+    stored = json.loads(record("hierarchy/results.json"))
+    archive = {(r["n"], r["seed"]): r for r in json.loads(record("books.json"))["runs"]}
+    freeze = lambda x: tuple(freeze(y) for y in x) if isinstance(x, list) else x
+    rows = []
+    for row in stored["runs"]:
+        t = time.process_time()
+        n, seed = row["n"], row["seed"]
+        if row["archive"]:
+            got = causal_reader.run(n, seed, archive[n, seed])
+            how = "run and reader of the law"
+        else:
+            book = json.loads(record(f"hierarchy/books/{n}-{seed}.json"))
+            case = {k: book[k] for k in ("n", "seed", "receiver", "version", "schedule", "digest", "archive")}
+            got = dict(**case, **causal_reader.analyze(freeze(book["seals"]), book["arrivals"], book["version"], book["receiver"]))
+            how = "reader of the law on its stored book"
+        timed(f"{n} homes, seed {seed}", t)
+        equal = plain(got) == row
+        if not equal:
+            problems.append(f"records/hierarchy/results.json, {n} homes, seed {seed}: " + (first_difference(plain(got), row) or "other order of keys"))
+        rows.append(dict(equal=equal, recomputed_by=how, value=row))
+    out["results"] = dict(record=dict(file="records/hierarchy/results.json", sha256=sha(record("hierarchy/results.json"))), runs=rows)
     return out
 
 
-def part_entropy():
-    """The counted completions of ENTROPY.md, read from the stored receipts by entropy/check.py."""
-    from model.candidate_laws.janus.entropy import check as entropy_check
-
-    stored = json.loads(record("entropy/results.json"))
-    for arm in ("00", "11", "12", "21", "22"):
-        record(f"entropy/{arm}.json")
-    return dict(record=dict(file="records/entropy/results.json", sha256=sha(record("entropy/results.json"))), value=stored,
-                functions=sorted(k for k in vars(entropy_check) if not k.startswith("_") and callable(getattr(entropy_check, k))))
-
-
 def sources():
+    """Every module of the repository that the readers import, whichever parts ran."""
+    from model.candidate_laws.janus.hierarchy import causal_reader, pasts, verify  # noqa: F401
+
+    folder = str(LAW.relative_to(ROOT)) + "/"
     files = {}
     for module in list(sys.modules.values()):
         path = getattr(module, "__file__", None)
@@ -400,11 +419,16 @@ def sources():
         path = Path(path).resolve()
         if ROOT in path.parents and path.suffix == ".py":
             files[str(path.relative_to(ROOT))] = sha(path.read_bytes())
+    own = {name: digest for name, digest in sorted(files.items()) if name.startswith(folder)}
+    rest = [f"{name} {digest}" for name, digest in sorted(files.items()) if name not in own]
     return dict(
-        note="SHA-256 of every source file of the law imported and every record file read by tools/janus-reader-fixtures.py",
+        note="SHA-256 of every source file of the law's folder imported and of every record file read by tools/janus-reader-fixtures.py",
         command="PYTHONPATH=. python -B tools/janus-reader-fixtures.py (from the root of observer-patch-holography)",
         python=platform.python_version(),
-        sources=dict(sorted(files.items())),
+        sources=own,
+        imported_from_outside_the_folder=dict(
+            files=len(rest), sha256=sha("\n".join(rest)), note="modules of the same repository that the folder imports; one digest over the lines `path sha256`, sorted by path"
+        ),
         records=dict(sorted(used_records.items())),
     )
 
@@ -413,21 +437,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("parts", nargs="*", choices=[[], *PARTS], default=[])
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent.parent / "fixtures" / "janus" / "readers")
+    parser.add_argument("--sources-only", action="store_true", help="rewrite sources.json from the imports; no part is run")
     args = parser.parse_args()
     target = args.out.resolve()
     if target == ROOT or ROOT in target.parents:
         raise SystemExit("Refusing to write into the law's repository")
     args.out.mkdir(parents=True, exist_ok=True)
-    parts = args.parts or [p for p in PARTS if p not in ("hierarchy", "entropy")]
+    parts = [] if args.sources_only else args.parts or list(PARTS)
     for name in parts:
         print(name, flush=True)
         value = globals()[f"part_{name}"]()
         (args.out / f"{name}.json").write_text(json.dumps(value, indent=1) + "\n")
     listing = args.out / "sources.json"
     merged = sources()
-    if listing.exists() and args.parts:
+    if listing.exists() and (args.parts or args.sources_only):
         earlier = json.loads(listing.read_text())
-        merged["sources"] = dict(sorted({**earlier.get("sources", {}), **merged["sources"]}.items()))
         merged["records"] = dict(sorted({**earlier.get("records", {}), **merged["records"]}.items()))
     listing.write_text(json.dumps(merged, indent=1) + "\n")
     if problems:

@@ -1,13 +1,14 @@
 // The experiments of the player that need the law's own readers (kernel/janus-readers.js):
 // a screen of 20 or 80 homes settled in this page by the kernel, the causal set a named
 // observer reconstructs from its book, the order witness on it, the growth of the region
-// it has surveyed, and the two loop readings of the law's pair reader.
+// it has surveyed, the bit words of the records before its record, and the two loop readings
+// of the law's pair reader.
 //
 // The kernel makes the law's moves on the seeded input, or on a prepared tape that replaces
 // the private input of named homes and nothing else. Every reading below is taken from the
 // seals the named observer holds; the contacts are found by matching receipts, never read
 // from the screen's table. The drawings add what they say they add: columns, a chart, a height.
-import {settle, law, causal, readings, pair} from '../kernel/janus-readers.js?v=7';
+import {settle, law, causal, readings, pair, hierarchy} from '../kernel/janus-readers.js?v=9';
 
 const fmt=n=>Number(n).toLocaleString('en-US');
 const MONO='10.5px "IBM Plex Mono",ui-monospace,Menlo,monospace';
@@ -107,6 +108,41 @@ export function fit(L){
   const totals=cells.map(c=>{let o=0,u=0,low=Infinity;for(let d=0;d<T;d++) for(let s=0;s<SPANS;s++){const a=c[(d*SPANS+s)*2+1], b=c[(d*SPANS+s)*2];o+=a;u+=b;
     if(a) low=Math.min(low,d*(T+2)-s*(T+1));if(b) low=Math.min(low,s*(T+1)-d*(T+2));}return {ordered:o,unrelated:u,gap:low};});
   return L.fit={cells,totals,widest};
+}
+
+// ---- the bit words of the law's hierarchy reader, on the reconstructed order
+// A reply carries its two signs as a word of two bits. For each nonempty set of the positions
+// of a word the reader keeps one bit per record: is the number of records up to it, whose
+// word is nonzero with every set bit inside the set, odd? Two bits give 3 such bits, those
+// give 7, those give 127. words(L): the words of the observer's own records, the version of
+// the observer at which each word first lies among the records up to its record, and the
+// counts of different words in the three scopes of the law's reader.
+export function words(L){
+  if(L.words) return L.words;
+  const {T,size,obs,seen}=L, past=L.data.past;
+  const ids=Array.from({length:size},(_,e)=>{const a=hierarchy.ones(past[e]);a.push(e);return a;});
+  const R=hierarchy.sequence(hierarchy.initial(L.data.seals,T),ids);
+  const own=[0,1,2].map(k=>Array.from({length:T},(_,v)=>Number(R[k][obs*T+v])));
+  const first=[0,1,2,3].map(k=>{
+    const m=new Map();
+    for(let a=0;a<size;a++){
+      const w=R[k][a];
+      if(!w||seen[a]===255) continue;
+      const key=k<3?Number(w):w.toString(16);
+      if(!m.has(key)||m.get(key)>seen[a]) m.set(key,seen[a]);
+    }
+    return m;
+  });
+  const count=first.map(m=>{const c=new Array(T+1).fill(0);for(const v of m.values()) c[v]++;for(let t=1;t<=T;t++) c[t]+=c[t-1];return c;});
+  const rank=Array.from({length:T+1},(_,t)=>hierarchy.rank(own[2].slice(0,t)));
+  const all=Array.from({length:size},(_,a)=>a), kinds=(k,list)=>{const set=new Set();for(const a of list){const w=R[k][a];if(w) set.add(String(w));}return set.size;};
+  // common: the events up to the last record of every home, as the law's reader takes them
+  let shared=null;
+  for(let h=0;h<L.n;h++){const e=(h+1)*T-1, m=past[e]|(1n<<BigInt(e));shared=shared===null?m:shared&m;}
+  const scopes=[['common',hierarchy.ones(shared)],['receiver',all.filter(a=>seen[a]!==255)],['reconstructed',all]].map(([name,list])=>({name,events:list.length,kinds:[0,1,2,3].map(k=>kinds(k,list))}));
+  const missing=[];
+  for(let w=1;w<128;w++) if(!first[2].has(w)) missing.push(w);
+  return L.words={own,first,count,rank,scopes,missing};
 }
 
 // ---- the law's pair reader on 20 homes
@@ -237,4 +273,38 @@ export function drawGrowth(G,R,t,cam){
   ctx.strokeStyle='rgba(197,255,255,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(lo[0],lo[1]);ctx.lineTo(hi[0],hi[1]);ctx.stroke();
   for(let v=4;v<=W;v++){const p=proj(0,0,(v-4)/span);ctx.fillStyle=v<=t?'#ffffff':'#4b7377';ctx.beginPath();ctx.arc(p[0],p[1],v===now?4:2,0,2*Math.PI);ctx.fill();}
   text(ctx,`version ${fmt(W)}`,hi[0]+9,hi[1],'left','#d8ecec');text(ctx,'version 4',lo[0]+9,lo[1]+11,'left','#d8ecec');
+}
+
+// The bit words: above, the words of the observer's own records, one column per version;
+// below, which of the 3, 7 and 127 words occur among the records up to its record.
+export function drawWords(G,L,t,who){
+  const ctx=G.ctx,W=words(L),{T}=L,pad=room(G),now=Math.max(0,Math.min(t,T));
+  const x0=112,x1=G.width-18,top=pad.top+30,bottom=G.height-pad.bottom-8,free=Math.max(120,bottom-top);
+  const ch=Math.max(6,Math.min(21,(free-150)/19.5)),cw=(x1-x0)/T,tone=[[255,197,124],[63,209,177],[128,231,238]];
+  const cell=(x,y,w,h,colour)=>{ctx.fillStyle=colour;ctx.fillRect(x+1,y+1,Math.max(1,w-2),Math.max(1,h-2));};
+  const shade=(rgb,a)=>`rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`;
+  let y=top;
+  text(ctx,`the words of the records of ${who}`,x0,y-16,'left','#d8ecec');
+  [[0,2,'two signs'],[1,3,'first step'],[2,7,'second step']].forEach(([k,bits,name])=>{
+    for(let b=0;b<bits;b++,y+=ch) for(let v=1;v<=T;v++){
+      const on=(W.own[k][v-1]>>b)&1;
+      cell(x0+(v-1)*cw,y,cw,ch,v>now?'rgba(52,87,91,.13)':on?(v===now?'#ffffff':shade(tone[k],.95)):'rgba(52,87,91,.42)');
+    }
+    text(ctx,name,x0-10,y-bits*ch/2,'right');
+    y+=ch*.5;
+  });
+  for(let v=1;v<=T;v++) if(T<=12||v%2===1||v===T) text(ctx,String(v),x0+(v-.5)*cw,y+5,'center');
+  text(ctx,'version',x0-10,y+5,'right');
+  y+=52;
+  text(ctx,`different words among the records up to its record at version ${now}`,x0,y-16,'left','#d8ecec');
+  const lit=(k,key)=>{const f=W.first[k].get(key);return f===undefined||f>now?'rgba(52,87,91,.3)':f===now?'#ffffff':shade(tone[k],.35+.6*(f/T));};
+  const side=Math.min(ch*1.15,(x1-x0)/32);
+  [[0,3],[1,7]].forEach(([k,total])=>{
+    for(let w=1;w<=total;w++) cell(x0+(w-1)*side,y,side,side,lit(k,w));
+    text(ctx,`${W.count[k][now]} of ${total}`,x0-10,y+side/2,'right');
+    y+=side+6;
+  });
+  const gw=(x1-x0)/32, gh=Math.max(6,Math.min(side,(bottom-y)/4));
+  for(let w=1;w<128;w++) cell(x0+((w-1)%32)*gw,y+Math.floor((w-1)/32)*gh,gw,gh,lit(2,w));
+  text(ctx,`${W.count[2][now]} of 127`,x0-10,y+2*gh,'right');
 }

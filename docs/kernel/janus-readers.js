@@ -12,7 +12,9 @@
 //   cores      fields/cores.py      simple zeros of the detector on every triangulation of a loop
 //   control    fields/control.py    a prepared failure of closure on four scalar histories
 //   stencil    fields/stencil.py    the six-direction equation as integer equality
-//   law        law.py, network.py   the opening and a settled run, here made by the Collider's kernel
+//   hierarchy  hierarchy/causal_reader.py, verify.py, pasts.py   the bit words of causal pasts and their ranks
+//   law        law.py, network.py   the opening and a settled run, here made by the Collider's kernel;
+//                                   the modular parameter of a version (network.hand)
 //
 // A reader gets the pages, seals and collections that a named home holds at a stated version,
 // and nothing else. `law.run` settles the screen with the kernel (janus.js) and then replays
@@ -328,7 +330,19 @@ function schedule(n, near, order) {
   return { scheduler, replies, books: balls.map((log) => log.map((b) => b.list)), clocks: versions };
 }
 
+// network.hand: the modular parameter of a journal at a version, version * ((pi / 6) / ln 3).
+// ln 3 is written out as the correctly rounded number 1.0986122886681098, which Python's
+// math.log(3) returns: Math.log(3) of V8 returns 1.0986122886681096, one unit in the last
+// place lower, and the step would differ in its last digit. The phases of the five-level hand
+// are not computed here.
+const LN3 = 1.0986122886681098;
+const HAND_STEP = Math.PI / 6 / LN3;
+
 export const law = {
+  // hand(version): { version, modular_parameter }, as network.hand returns them.
+  hand: (version) => ({ version, modular_parameter: version * HAND_STEP }),
+  du: HAND_STEP,
+
   // opening(n, seed): per home [opening direction, three [request, pole]], as the seed draws them.
   opening(n, seed) {
     const level = levelOf(n);
@@ -1648,3 +1662,323 @@ function stencilCheck(say = () => {}) {
 
 // The text of records/stencil.json is dumps(check(), { indent: 2 }) + '\n'.
 export const stencil = { V, terms, check: stencilCheck };
+
+// --- hierarchy/causal_reader.py, verify.py, pasts.py ----------------------------------------------
+// "Recursive comparison of delivered Janus signs." A reply carries its two signs as a word of
+// two bits; a seal or a collection carries the empty word. For a word and each nonempty set S
+// of its positions the reader asks whether the word is nonzero with every set bit inside S,
+// and keeps the parity of the count of yes over the event's causal past, the event included.
+// Two bits give 3 answers, those give 7, those give 127. Words are BigInt from the first step on.
+
+const bitLength = (x) => {
+  if (x === 0n) return 0;
+  const hex = x.toString(16);
+  return 4 * (hex.length - 1) + (32 - Math.clz32(parseInt(hex[0], 16)));
+};
+
+// Rank over the field of two elements.
+function hRank(rows) {
+  const pivots = new Map();
+  for (let x of rows) {
+    x = BigInt(x);
+    while (x) {
+      const p = bitLength(x), q = pivots.get(p);
+      if (q === undefined) {
+        pivots.set(p, x);
+        break;
+      }
+      x ^= q;
+    }
+  }
+  return pivots.size;
+}
+
+// The set bits of a mask, lowest first.
+function ones(mask) {
+  const out = [];
+  let base = 0;
+  for (let x = BigInt(mask); x > 0n; x >>= 32n, base += 32) {
+    let w = Number(x & 0xffffffffn);
+    while (w) {
+      const b = w & -w;
+      out.push(base + 31 - Math.clz32(b));
+      w ^= b;
+    }
+  }
+  return out;
+}
+
+// For S = 1, ..., 2**bits - 1 set bit S - 1 iff word is nonzero and supported in S.
+const insideCache = new Map();
+function inside(word, bits) {
+  assert(Number.isInteger(word) && word >= 0 && word < 1 << bits && bits <= 7, 'a word of at most seven bits');
+  const key = word * 8 + bits;
+  let value = insideCache.get(key);
+  if (value === undefined) {
+    value = 0n;
+    if (word) for (let set = 1; set < 1 << bits; set++) if ((word & set) === word) value |= 1n << BigInt(set - 1);
+    insideCache.set(key, value);
+  }
+  return value;
+}
+
+function lift(words, past, bits) {
+  let tests;
+  if (bits <= 7) tests = words.map((w) => inside(Number(w), bits));
+  else {
+    // Exact rank and equality representation on observed types only.
+    // Never represents all predicates on an unobserved alphabet.
+    const kinds = [...new Set(words.map((w) => BigInt(w)))].filter((w) => w !== 0n).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    const index = new Map(kinds.map((w, i) => [w, 1n << BigInt(i)]));
+    tests = words.map((w) => index.get(BigInt(w)) ?? 0n);
+  }
+  return past.map((ids) => {
+    let x = 0n;
+    for (const i of ids) x ^= tests[i];
+    return x;
+  });
+}
+
+const kindsOf = (v) => new Set(v.map((x) => BigInt(x)).filter((x) => x !== 0n)).size;
+
+function hSummary(rows, domains) {
+  const out = {};
+  for (const [domain, ids] of Object.entries(domains)) {
+    const vs = rows.map((r) => ids.map((i) => r[i]));
+    const ranks = vs.map(hRank), types = vs.map(kindsOf);
+    if (domain !== 'ticks') assert(same(ranks.slice(1), types.slice(0, -1)), 'the rank of a step is the count of words of the step before');
+    out[domain] = { events: ids.length, ranks, nonzero_types: types };
+  }
+  return out;
+}
+
+function sequence(words, past) {
+  const rs = [words];
+  for (const n of [2, 3, 7, 127]) rs.push(lift(at(rs, -1), past, n));
+  return rs;
+}
+
+function initial(seals, T, base = 0, decision = false) {
+  const words = new Array(seals.length * T).fill(0);
+  seals.forEach(([own], h) => own.forEach(([x, , y, w], k) => {
+    assert(x * y === w, 'the decision is the product of the two signs');
+    words[h * T + k] = decision ? (w < 0 ? 1 : 0) : (((x < 0 ? 1 : 0) << 1) | (y < 0 ? 1 : 0)) ^ base;
+  }));
+  return words;
+}
+
+function closure(arcs, T, n) {
+  const masks = range(T * n).map((i) => BIT(i));
+  for (const [i, j] of [...arcs].sort((a, b) => (a[1] % T) - (b[1] % T))) {
+    assert(i % T < j % T, 'an arrow raises the version');
+    masks[j] |= masks[i];
+  }
+  return masks;
+}
+
+// Independent check using only actually delivered complete seals and prefixes.
+function record_audit(seals, arrivals, g, words, past, T) {
+  arrivals.forEach((batches, h) => {
+    const pages = new Map();
+    batches.forEach((batch, r) => {
+      for (const i of batch) {
+        const [own, inbox] = seals[i];
+        assert(g[i].length === inbox.length, 'one prefix per contact');
+        for (const [origin, records] of [[i, own], ...g[i].map((o, k) => [o, inbox[k]])]) {
+          records.forEach((page, k) => {
+            const a = origin * T + k;
+            if (!pages.has(a)) pages.set(a, page);
+            assert(same(pages.get(a), page), 'one page per reply');
+          });
+        }
+      }
+      const ids = sorted([...pages.keys()]);
+      assert(same(ids, past[h * T + 3 + r].filter((a) => a % T < 3)), 'the replies before a record are the pages delivered to it');
+      assert(ids.every((a) => words[a] === 2 * (pages.get(a)[0] < 0 ? 1 : 0) + (pages.get(a)[2] < 0 ? 1 : 0)), 'the words are the delivered signs');
+    });
+  });
+}
+
+function grouped(seals, arrivals, h) {
+  const codes = seals.map(([own]) => {
+    let code = 0;
+    for (const [x, , y] of own) {
+      const t = 2 * (x < 0 ? 1 : 0) + (y < 0 ? 1 : 0);
+      if (t) code ^= 1 << (t - 1);
+    }
+    return code;
+  });
+  const histories = arrivals.map((batches) => {
+    let value = 0;
+    return batches.map((batch) => {
+      for (const i of batch) if (codes[i]) value ^= 1 << (codes[i] - 1);
+      return value;
+    });
+  });
+  return { total_types: new Set(histories.flat()).size, receiver: histories[h], rank: hRank(histories[h]), full_homes: histories.filter((r) => hRank(r) === 7).length };
+}
+
+function first_rank(v, goal) {
+  for (let i = 1; i <= v.length; i++) if (hRank(v.slice(0, i)) >= goal) return i;
+  return null;
+}
+
+// analyze(seals, arrival, T, h): the ranks and words of the record of causal_reader.py, from
+// the seals home h holds at its last version T and the deliveries decoded from them.
+function analyze(seals, arrival, T, h) {
+  const n = seals.length;
+  const g = decode(seals);
+  const masks = closure(dependencies(g, T), T, n);
+  const past = masks.map(ones);
+  const finals = range(n).map((a) => masks[a * T + T - 1]);
+  const common = finals.reduce((a, b) => a & b);
+  const domains = { ticks: range(T).map((k) => h * T + k), past: past[(h + 1) * T - 1], common: ones(common), full: range(n * T) };
+  const words = initial(seals, T);
+  record_audit(seals, arrival, g, words, past, T);
+  const rows = sequence(words, past);
+  const stats = hSummary(rows, domains);
+  const own = rows.slice(0, 3).map((r) => domains.ticks.map((i) => Number(r[i])));
+  // Every linear question on the seven recorded coordinates, evaluated over the home history.
+  const parity = (x) => { let c = 0; for (; x; x &= x - 1) c ^= 1; return c; };
+  const traces = range(128).map((m) => own[2].reduce((s, w, i) => s + parity(w & m) * 2 ** i, 0));
+  assert(new Set(traces).size === 1 << stats.ticks.ranks[2], 'the traces count the rank of the own words');
+  const full_at = range(n).map((a) => first_rank(rows[2].slice(a * T, (a + 1) * T), 7));
+  const full_homes = range(n).filter((a) => full_at[a] !== null);
+  const observed = (mask) => kindsOf(ones(mask).map((a) => rows[2][a]));
+  const scores = finals.map(observed);
+  const pooled = range(n).filter((i) => i !== h && observed(finals[i] | finals[h]) === 127);
+  const controls = {};
+  for (const [key, other] of [['decision', initial(seals, T, 0, true)], ...[1, 2, 3].map((b) => [`base${b}`, initial(seals, T, b)])]) {
+    const sr = hSummary(sequence(other, past), domains);
+    controls[key] = Object.fromEntries(Object.entries(sr).map(([k, v]) => [k, v.ranks]));
+  }
+  controls.erase_order = hSummary(sequence(words, range(n * T).map((i) => [i])), domains).full.ranks;
+  return {
+    scopes: stats,
+    receiver_words: own,
+    distinct_nonzero_traces: new Set(traces.filter((x) => x !== 0)).size,
+    rank7_at: full_at[h],
+    rank7_homes: full_homes.length,
+    best_past: Math.max(...scores),
+    full_pasts: scores.filter((x) => x === 127).length,
+    pooled_with: pooled,
+    controls,
+    grouped: grouped(seals, arrival, h),
+  };
+}
+
+// run(n, seed): one row of records/hierarchy/results.json, for the last home in schedule 2.
+// The kernel settles the screen; the stored books of the law are not read. Beyond the law's
+// command, { observer } reads the last record of another home and { prepare } settles a
+// prepared tape; the row then names the prepared homes.
+function hierarchyRun(n, seed, { observer = null, prepare = null } = {}) {
+  if (![20, 80].includes(n)) throw new ValueError('Expected the 20- or 80-home Janus screen');
+  const h = observer ?? n - 1;
+  if (!(Number.isInteger(h) && h >= 0 && h < n)) throw new ValueError('Invalid Janus home');
+  const level = n === 80 ? 1 : 0;
+  const settled = prepare ? law.replay(settle(level, seed, { prepare }), 2) : law.run(level, law.opening(n, seed), 2);
+  const data = replayRun({ ...settled, seed }, h);
+  const T = data.last_version;
+  assert(settled.clocks.every((clock) => at(clock, -1) === T), 'every home stops at the same version');
+  const arrivals = settled.books.map((history) => {
+    const seen = new Set();
+    return history.map((book) => {
+      const row = sorted(book.filter((i) => !seen.has(i)));
+      for (const i of book) seen.add(i);
+      return row;
+    });
+  });
+  assert(same(data.arrivals, arrivals), 'the decoded deliveries are the deliveries of the run');
+  const result = analyze(data.seals, data.arrivals, T, h);
+  assert(result.scopes.past.events === data.scopes.receiver.events, 'one past, two readers');
+  return { n, seed, receiver: h, version: T, schedule: 2, digest: settled.digest, ...(prepare ? { prepared: settled.prepared } : {}), ...result };
+}
+
+// verify.events: inclusive predecessors by journal contents, independently of the closure.
+function hEvents(seals, arrivals) {
+  const graph = decode(seals), n = seals.length, versions = arrivals[0].length + 3;
+  const past = new Array(n * versions).fill(0n), signs = new Array(n * versions).fill(0);
+  seals.forEach(([own], h) => {
+    own.forEach(([x, , y, w], k) => {
+      assert(w === x * y, 'the decision is the product of the two signs');
+      const a = h * versions + k;
+      signs[a] = (x < 0 ? 2 : 0) + (y < 0 ? 1 : 0);
+      past[a] = ((2n << BigInt(k)) - 1n) << BigInt(h * versions);
+    });
+    arrivals[h].forEach((batches, radius) => {
+      const a = h * versions + 3 + radius;
+      arrivals[h].slice(0, radius + 1).forEach((batch, earlier) => {
+        for (const i of batch) {
+          // Each seal and its already completed growth steps.
+          past[a] |= ((1n << BigInt(4 + radius - earlier)) - 1n) << BigInt(i * versions);
+          assert(graph[i].length === seals[i][1].length, 'one prefix per contact');
+          graph[i].forEach((origin, k) => {
+            const prefix = seals[i][1][k];
+            assert(same(seals[origin][0].slice(0, prefix.length), prefix), 'a receipt is a prefix of its author');
+            past[a] |= ((1n << BigInt(prefix.length)) - 1n) << BigInt(origin * versions);
+          });
+        }
+      });
+      assert((past[a] >> BigInt(a)) & 1n, 'a record is in its own past');
+    });
+  });
+  return [versions, signs, past];
+}
+
+// verify.histograms: the exact-type basis. Every nonzero input gets one indicator, in the order
+// of first occurrence; bit j of a result is the parity of the count of type j in the past.
+// The law takes the parity of a masked bit count; adding up the indicators over the past is
+// the same number.
+function histograms(values, pasts) {
+  const kind = new Map();
+  for (const x of values) {
+    const key = BigInt(x);
+    if (key !== 0n && !kind.has(key)) kind.set(key, 1n << BigInt(kind.size));
+  }
+  const tests = values.map((x) => kind.get(BigInt(x)) ?? 0n);
+  return pasts.map((ids) => {
+    let x = 0n;
+    for (const i of ids) x ^= tests[i];
+    return x;
+  });
+}
+
+// pasts.compare: the 127 words on single causal pasts, in descending ready order 1.
+function comparePasts() {
+  const settled = law.run(1, law.opening(80, 321), 1);
+  const T = at(settled.clocks[8], -1);
+  assert(T === 15, 'the last version of home 8');
+  const book = bookOf(settled, 8, -1);
+  const seals = range(80).map((i) => book.get(i));
+  // Infer which reports could be known from this one book, then check them.
+  const distances = distance(decode(seals));
+  const arrivals = distances.map((d) => range(T - 3).map((r) => range(80).filter((i) => d.get(i) === r)));
+  arrivals.forEach((batches, h) => batches.forEach((group, r) => {
+    const prior = new Set(r ? settled.books[h][r - 1] : []);
+    assert(same(sorted(group), sorted(settled.books[h][r].filter((i) => !prior.has(i)))), 'the inferred deliveries are the deliveries of the run');
+    assert(group.every((i) => same(bookOf(settled, h, r).get(i), seals[i])), 'every holder holds the same seal');
+  }));
+  const [, w, masks] = hEvents(seals, arrivals);
+  const pasts = masks.map(ones);
+  const y = histograms(histograms(w, pasts), pasts);
+  const full = range(80).filter((h) => kindsOf(pasts[h * T + T - 1].map((a) => y[a])) === 127);
+  assert(full.includes(8) && !full.includes(79), 'home 8 sees every word, home 79 does not');
+  const cases = [];
+  for (const h of [8, 79]) {
+    // Restrict first, then compute. No events outside this ancestor set enter the reader.
+    const ids = pasts[(h + 1) * T - 1];
+    const where = new Map(ids.map((a, i) => [a, i]));
+    const past = ids.map((a) => pasts[a].map((b) => where.get(b)));
+    let rows = ids.map((i) => w[i]);
+    for (const n of [2, 3]) rows = lift(rows, past, n);
+    const seen = new Set(rows.map(Number));
+    const missing = range(127).map((i) => i + 1).filter((i) => !seen.has(i));
+    const r = hRank(lift(rows, past, 7));
+    assert(r === 127 - missing.length && r === kindsOf(ids.map((a) => y[a])), 'the rank of the third step is the count of words of the second');
+    cases.push({ home: h, events: ids.length, missing_R2: missing, rank_R3: r });
+  }
+  return { seed: 321, homes: 80, order: 1, digest: settled.digest, version: T, complete_pasts: full, checks: cases };
+}
+
+export const hierarchy = { rank: hRank, ones, inside, lift, summary: hSummary, sequence, initial, closure, record_audit, grouped, first_rank, analyze, run: hierarchyRun,
+  events: hEvents, histograms, compare: comparePasts };

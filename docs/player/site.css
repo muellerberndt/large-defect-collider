@@ -203,3 +203,18 @@ table.mini{width:auto;max-width:100%;margin:.45rem 0 0}
 table.mini td,table.mini th{padding:.26rem 1.1rem .26rem 0;font-size:.74rem;white-space:normal;vertical-align:top}
 table.mini th{font-size:.68rem}
 .traces code{font:.95em var(--mono);color:#c7ebee;overflow-wrap:anywhere}
+
+/* The list of experiments above the stored replays. */
+#kinds th,#kinds td{white-space:normal;vertical-align:top}
+#kinds td:first-child{min-width:12rem;color:var(--ink,inherit)}
+#kinds td:nth-child(2){min-width:16rem;max-width:46rem;font-family:var(--sans);font-size:.86rem;line-height:1.45}
+#kinds td.links{min-width:11rem}
+#kinds td.links a{white-space:nowrap}
+/* On a narrow page each experiment is one block: name, what it reads, links. */
+@media(max-width:820px){
+  #kinds thead{display:none}
+  #kinds tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  #kinds td{display:block;padding:.12rem 0;border:0;min-width:0;max-width:none}
+  #kinds td:first-child{font-weight:600}
+  #kinds td.links{padding-top:.3rem;line-height:1.9}
+}

@@ -12,27 +12,43 @@
 //   node tools/janus-readers.mjs cores                      simple zeros on every triangulation (fields/cores.py)
 //   node tools/janus-readers.mjs control   [--write FILE]   a prepared failure of closure (fields/control.py)
 //   node tools/janus-readers.mjs stencil   [--write FILE]   the six-direction equation (fields/stencil.py)
-//   node tools/janus-readers.mjs check [--also FILE.json]
+//   node tools/janus-readers.mjs words     [--homes 20|80] [--seed S] [--observer H] [--prepare FILE.json]
+//       the bit words of the records before one home's last record (hierarchy/causal_reader.py;
+//       for the last home and no prepared tape, one row of records/hierarchy/results.json, as JSON)
+//   node tools/janus-readers.mjs pasts     [--write FILE]   127 words on two single pasts (hierarchy/pasts.py)
+//   node tools/janus-readers.mjs corners   [--homes N] [--seed S] [--corner H1,H2,...] [--prepare FILE.json]
+//       how long a corner keeps its turn, on a sphere of 20 to 5,120 homes: the runs of consecutive
+//       versions at which the projected detector of the player's field reader turns the same way
+//       around one corner, every home read at one version. --corner names a corner by the homes
+//       around it and adds its winding at every version. This reader is the player's, not a port.
+//   node tools/janus-readers.mjs check [--only PART] [--also FILE.json]
 //       runs every reader on fresh runs of the kernel and compares with fixtures/janus/readers/,
 //       which tools/janus-reader-fixtures.py wrote from the law's own Python. One line per
 //       comparison, then `N of N checks passed`. Exit code 1 if anything differs.
-//       --also FILE.json adds the comparisons of a file of further expected values:
+//       --only PART runs one part (law, screen, books, readings, geometry, causal, pair, fields,
+//       control, stencil, hand, hierarchy, corners, also). The part corners counts the runs on
+//       1,280 homes (fixtures/janus/corner-runs.json) and reads every corner at every version a
+//       second time with the pair arithmetic of the law's folder. --also FILE.json adds the
+//       comparisons of a file of further expected values:
 //       { "cases": [ { "seed", "n": 20|80, "change": [home, slot]|null, "digest",
 //         "rings": [[home, ...], ...], "ticks": [ { "v", "since_seal", "xy", "nonzero" } ] } ] }
 //       change turns the pole of that home in that slot (counted from 1) to its opposite.
 //       xy[home][0 or 1][port] are the sums of the two signs of the pages a home holds at
 //       its version v, on their requested ports; nonzero maps the number of a ring to its
-//       net index, read from those sums; since_seal is (v - 4) pi / (6 ln 3).
+//       net index, read from those sums; since_seal is the law's modular parameter of version
+//       v less that of the seal, v du - 4 du with du = (pi / 6) / ln 3.
 //
 // --write FILE writes the text of the law's record file (records/books.json and so on), byte
-// for byte as the law's own command writes it. --prepare FILE.json replaces the private input
-// of named homes: { "home": { "opening": p, "requests": [q1, q2, q3], "poles": [u1, u2, u3] } }.
+// for byte as the law's own command writes it. --prepare FILE.json (causal, words) replaces the
+// private input of named homes and nothing else:
+// { "home": { "opening": p, "requests": [q1, q2, q3], "poles": [u1, u2, u3] } }, null keeps a value.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, dumps, plain, sha256Text, same, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
-import { contactRows, corners as cornersOf, reader, windings, entry, edgeTurn, TICK } from '../docs/kernel/janus-fields.js';
+import { law, settle, readings, collect, geometry, causal, pair, cores, control, stencil, hierarchy, dumps, plain, sha256Text, same, ValueError, AssertionError } from '../docs/kernel/janus-readers.js';
+import { contactRows, corners as cornersOf, reader, windings, entry, edgeTurn, turnRuns, cornerOf, cornerTurns, TICK } from '../docs/kernel/janus-fields.js';
+import { run as kernelRun } from '../docs/kernel/janus.js';
 import { sha256Hex } from '../docs/kernel/sha256.js';
 import { BASE_ACROSS, BASE_BACK } from '../docs/kernel/janus-tables.js';
 
@@ -59,6 +75,67 @@ const pyRepr = (v) => (v instanceof Map ? `{${[...v].map(([k, x]) => `${k}: ${py
 
 // The archived books, as the kernel settles them now.
 const archived = () => collect.record(fixture('books').archive, () => {}).runs;
+
+// The windings of every corner on a whole sphere, every home read at one version: the kernel
+// writes the pages, the player's field reader reads them.
+function cornerRuns(homes, seed, prepare = null) {
+  const level = [20, 80, 320, 1280, 5120].indexOf(homes);
+  if (level < 0) throw new Error('--homes 20, 80, 320, 1280 or 5120');
+  const text = BigInt(seed).toString();
+  const { files } = kernelRun({ mode: 'sphere', level, seeds: [text], named: '0', radius: 1, ...(prepare ? { prepare } : {}) });
+  const pages = files.get(`pages-${text}.bin`);
+  const rows = contactRows({ across: BASE_ACROSS, back: BASE_BACK }, level, null, homes), C = cornersOf(rows), F = reader(rows, pages);
+  const wind = Array.from({ length: F.last + 1 }, (_, r) => windings(F, C, r));
+  return { level, homes, seed: text, pages, rows, C, F, wind, runs: turnRuns(wind) };
+}
+// The versions at which a corner shows each winding, and those at which it is undefined.
+function cornerHistory(wind, id) {
+  const turns = {}, open = [];
+  cornerTurns(wind, id).forEach((v, r) => {
+    if (v === null) open.push(4 + r);
+    else if (v) (turns[v] ??= []).push(4 + r);
+  });
+  return { turns, undefined: open };
+}
+// The net index of every corner at every version by the pair arithmetic of the law's folder
+// (fields/pair.py: commands, crossing). The commands of a home at version 4 + r are the two
+// signs of the pages of the homes within r contacts, summed on their requested ports.
+// Returns index[r][corner], null where the law's reader stops.
+function pairIndices(rows, pages, C, last) {
+  const n = rows.length / 3, commands = [], dist = new Int32Array(n), queue = new Int32Array(n);
+  for (let h = 0; h < n; h++) {
+    dist.fill(-1);
+    let head = 0, tail = 0, r = 0;
+    dist[h] = 0; queue[tail++] = h;
+    const a = new Array(12).fill(0), b = new Array(12).fill(0), list = [];
+    for (; head < tail; head++) {
+      const g = queue[head];
+      if (dist[g] > r) { list.push([a.slice(), b.slice()]); r++; }
+      for (let k = 0; k < 3; k++) {
+        const byte = pages[3 * g + k], q = (byte >> 3) & 15, x = byte & 1 ? 1 : -1, y = byte & 2 ? 1 : -1;
+        if (x * y !== (byte & 4 ? 1 : -1)) throw new AssertionError('the decision is the product of the two signs');
+        a[q] += x; b[q] += y;
+        const j = rows[3 * g + k];
+        if (dist[j] < 0) { dist[j] = dist[g] + 1; queue[tail++] = j; }
+      }
+    }
+    list.push([a, b]);
+    commands.push(list);
+  }
+  const at = (h, r) => commands[h][Math.min(r, commands[h].length - 1)];
+  const index = [];
+  for (let r = 0; r <= last; r++) {
+    index.push(C.rings.map((ring) => {
+      try {
+        return pair.edges(ring.homes).reduce((sum, [i, j]) => sum + pair.crossing(at(i, r), at(j, r)), 0);
+      } catch (exc) {
+        if (exc instanceof ValueError) return null;
+        throw exc;
+      }
+    }));
+  }
+  return index;
+}
 
 if (command === 'causal') {
   const homes = Number(arg('homes', 20)), seed = seedOf(arg('seed', '1044')), order = Number(arg('order', 0));
@@ -100,10 +177,33 @@ if (command === 'causal') {
   say(pyRepr(result));
 } else if (command === 'stencil') {
   emit(stencil.check(say), { indent: 2 });
+} else if (command === 'words') {
+  const homes = Number(arg('homes', 80));
+  const options = {};
+  if (arg('observer') !== undefined) options.observer = Number(arg('observer'));
+  if (arg('prepare')) options.prepare = JSON.parse(readFileSync(arg('prepare'), 'utf8'));
+  const row = hierarchy.run(homes, seedOf(arg('seed', '321')), options);
+  say(`${row.n} ${row.seed} ${pyRepr(Object.values(row.scopes).map((v) => v.ranks))}`);
+  say(dumps(row, { indent: 2 }));
+} else if (command === 'pasts') {
+  const text = dumps(hierarchy.compare(), { indent: 2 }) + '\n';
+  if (arg('write')) writeFileSync(arg('write'), text, { flag: 'wx' });
+  process.stdout.write(text);
+} else if (command === 'corners') {
+  const got = cornerRuns(Number(arg('homes', 1280)), seedOf(arg('seed', '321')), arg('prepare') ? JSON.parse(readFileSync(arg('prepare'), 'utf8')) : null);
+  const out = { law: 'Janus v1', homes: got.homes, seed: seedOf(got.seed), detector: 'projected', last_version: 4 + got.F.last, corners: got.C.rings.length, runs: got.runs.runs,
+    by_length: got.runs.byLength.slice(1), longest: got.runs.longest.map((x) => ({ homes: got.C.rings[x.corner].homes, sign: x.sign, from: x.from, to: x.to })) };
+  if (arg('prepare')) out.prepared = true;
+  if (arg('corner')) {
+    const asked = arg('corner').split(',').map(Number), id = asked.every(Number.isInteger) ? cornerOf(got.C, asked) : -1;
+    if (id < 0) throw new Error(`no corner of this screen has the homes ${arg('corner')} around it`);
+    out.corner = { homes: got.C.rings[id].homes, number: id, ...cornerHistory(got.wind, id) };
+  }
+  say(dumps(out, { indent: 2 }));
 } else if (command === 'check') {
   check();
 } else {
-  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|check  (see the head of this file)');
+  say('usage: node tools/janus-readers.mjs causal|books|readings|geometry|pair|cores|control|stencil|words|pasts|corners|check  (see the head of this file)');
   process.exit(2);
 }
 
@@ -137,7 +237,9 @@ function check() {
     expect(`${what}: the law's own code returns its stored record`, fix.record.equal === true, fix.record.first_difference ?? '');
   };
   const sha = (value) => sha256Text(dumps(value));
+  const only = arg('only', null);
   const guarded = (what, body) => {
+    if (only && only !== what) return;
     try {
       body();
     } catch (exc) {
@@ -363,12 +465,65 @@ function check() {
     equal('stencil: the 53 terms and the twelve cancellations', out, fix.value);
   });
 
+  // ---- network.hand
+  guarded('hand', () => {
+    const fix = fixture('hand');
+    equal('hand: the modular parameter of versions 0 to 15 (network.hand)', fix.modular_parameter.map((_, v) => law.hand(v).modular_parameter), fix.modular_parameter);
+    expect(`hand: one version is (pi / 6) / ln 3 with the law's ln 3 = ${fix.ln3}, and the step of the player's field reader`, law.du === fix.pi / 6 / fix.ln3 && fix.pi === Math.PI && TICK === law.du, `${law.du}, ${TICK}`);
+  });
+
+  // ---- hierarchy/causal_reader.py, verify.py, pasts.py
+  guarded('hierarchy', () => {
+    const fix = fixture('hierarchy');
+    const out = hierarchy.compare();
+    record('hierarchy, pasts', dumps(out, { indent: 2 }) + '\n', fix.pasts);
+    equal('hierarchy, pasts: homes 8 and 79 on 80 homes, seed 321, schedule 1, each on its own past of 760 events: 127 and 124 words', plain(out), fix.pasts.value);
+    for (const row of fix.results.runs) {
+      const { archive, ...want } = row.value;
+      const who = `hierarchy: ${want.n} homes, seed ${want.seed}`;
+      expect(`${who}: the law's own code returns its stored row (${row.recomputed_by})`, row.equal === true);
+      equal(`${who}: words of home ${want.receiver}, ranks ${JSON.stringify(want.scopes.past.ranks)} on its past and ${JSON.stringify(want.scopes.full.ranks)} on every event, controls, grouping`, plain(hierarchy.run(want.n, want.seed)), want);
+    }
+  });
+
+  // ---- how long a corner keeps its turn (the player's field reader on larger spheres)
+  guarded('corners', () => {
+    const fix = JSON.parse(readFileSync(join(root, 'fixtures/janus/corner-runs.json'), 'utf8'));
+    for (const c of fix.cases) {
+      const who = `corners: ${c.homes} homes, seed ${c.seed}`;
+      const got = cornerRuns(c.homes, c.seed);
+      const stored = join(root, `docs/data/janus/janus-L${got.level}-${c.seed}-last.json`);
+      const want = existsSync(stored) ? JSON.parse(readFileSync(stored, 'utf8')).source?.files?.[`pages-${c.seed}.bin`] : undefined;
+      if (want) expect(`${who}: the pages the kernel writes are the pages of the stored replay (sha256 ${want.slice(0, 16)}…)`, sha256Hex(got.pages) === want, sha256Hex(got.pages));
+      else say(`skipped  ${who}: no stored replay to compare the pages with`);
+      equal(`${who}: ${got.runs.runs} runs of one corner turning the same way, by their length in versions ${JSON.stringify(c.by_length)}`, got.runs.byLength.slice(1), c.by_length);
+      equal(`${who}: the longest, ${c.longest.map((x) => `homes ${x.homes.join(', ')} ${x.sign > 0 ? '+' : '−'} at versions ${x.from} to ${x.to}`).join('; ')}`,
+        got.runs.longest.map((x) => ({ homes: got.C.rings[x.corner].homes, sign: x.sign, from: x.from, to: x.to })), c.longest);
+      const end = got.wind.at(-1).projected;
+      expect(`${who}: at version ${4 + got.F.last}, when every home holds every seal, no corner turns`, 4 + got.F.last === c.last_version && end.positive.length + end.negative.length + end.open.length === 0);
+      for (const k of c.corners ?? []) {
+        const id = cornerOf(got.C, k.homes);
+        equal(`${who}: the corner of homes ${k.homes.join(', ')} by version: ${Object.entries(k.turns).map(([v, at]) => `${v > 0 ? '+' : '−'}${Math.abs(v)} at ${at.join(', ')}`).join('; ')}`, id < 0 ? null : cornerHistory(got.wind, id), { turns: k.turns, undefined: k.undefined });
+      }
+      // the same corners a second time, by the arithmetic of the law's pair reader
+      const index = pairIndices(got.rows, got.pages, got.C, got.F.last);
+      let readings = 0, open = 0, first = null;
+      index.forEach((row, r) => row.forEach((v, id) => {
+        const mine = got.wind[r].projected.degree[id];
+        readings++;
+        if (v === null) open++;
+        if (first === null && mine !== v) first = `corner ${id} (homes ${got.C.rings[id].homes.join(', ')}) at version ${4 + r}: ${mine} here, ${v} by the law's arithmetic`;
+      }));
+      expect(`${who}: the winding of each of the ${got.C.rings.length} corners at each of the ${index.length} versions is the net index by the law's pair arithmetic (${readings} readings, ${open} undefined in both)`, first === null, first ?? '');
+    }
+  });
+
   // ---- further expected values, from a file named on the command line
   const also = arg('also', null);
   if (also) guarded('also', () => {
     const extra = JSON.parse(readFileSync(also, 'utf8'));
     const base = { across: BASE_ACROSS, back: BASE_BACK };
-    let before = [total, failed];
+    const before = [total, failed];
     for (const c of extra.cases) {
       const level = c.n === 20 ? 0 : c.n === 80 ? 1 : null;
       const who = `also: ${c.n} homes, seed ${c.seed}${c.change ? `, opposite pole at home ${c.change[0]}, slot ${c.change[1]}` : ''}`;
@@ -405,10 +560,12 @@ function check() {
           if (index !== 0) nonzero[k] = index;
         });
         equal(`${who}, version ${t.v}: the net index of every ring ${JSON.stringify(t.nonzero)}`, nonzero, t.nonzero);
-        equal(`${who}, version ${t.v}: ${t.since_seal} on the modular hand since the seal`, (t.v - 4) * TICK, t.since_seal);
+        equal(`${who}, version ${t.v}: ${t.since_seal} on the modular hand since the seal, the hand at version ${t.v} less the hand at version 4`,
+          law.hand(t.v).modular_parameter - law.hand(4).modular_parameter, t.since_seal);
       }
     }
     say(`also: ${total - before[0] - (failed - before[1])} of ${total - before[0]} comparisons with the file equal`);
+    expect(`also: one version on the hand, ${law.du}, is the step of the player's field reader`, law.du === TICK, `${law.du} against ${TICK}`);
   });
 
   say(`${total - failed} of ${total} checks passed`);

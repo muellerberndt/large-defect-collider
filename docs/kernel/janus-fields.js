@@ -30,7 +30,9 @@ export const OPP = [3, 2, 1, 0, 7, 6, 5, 4, 11, 10, 9, 8];
 // The five neighbours of port 0, in the order of the law's oriented faces.
 const RING0 = [1, 7, 10, 11, 5];
 // One version of a home on its modular hand: the hand has weights 3^-g, so its parameter is v·π / (6 ln 3).
-export const TICK = Math.PI / (6 * Math.log(3));
+// Computed as the law computes it, (π / 6) / ln 3, with ln 3 written out as the correctly rounded
+// 1.0986122886681098: Math.log(3) of V8 is one unit in the last place lower.
+export const TICK = Math.PI / 6 / 1.0986122886681098;
 
 const SQRT5 = Math.sqrt(5);
 export const PORTS = (() => {
@@ -334,6 +336,45 @@ export function windings(F, C, r) {
   });
   return out;
 }
+
+// ---- how long a corner keeps its turn ---------------------------------------------------------
+
+// wind[r] is windings(F, C, r) for r = 0, 1, ...: every home read at its version 4 + r.
+// A run is one corner turning the same way, the same sign of its winding, at consecutive
+// versions. A version at which its winding is zero or undefined ends the run. Returns
+// byLength (byLength[k] runs of k versions), the number of runs, and every run of the greatest
+// length as {corner, sign, from, to}, from and to being versions, the earliest first.
+export function turnRuns(wind, name = 'projected') {
+  const corners = wind.length ? wind[0][name].degree.length : 0, byLength = [0], longest = [];
+  let runs = 0, most = 0;
+  for (let id = 0; id < corners; id++) {
+    for (let r = 0; r < wind.length; r++) {
+      const v = wind[r][name].degree[id];
+      if (!v) continue;
+      let e = r;
+      while (e + 1 < wind.length) { const u = wind[e + 1][name].degree[id]; if (!u || (u > 0) !== (v > 0)) break; e++; }
+      const length = e - r + 1;
+      while (byLength.length <= length) byLength.push(0);
+      byLength[length]++; runs++;
+      if (length > most) { most = length; longest.length = 0; }
+      if (length === most) longest.push({corner: id, sign: v > 0 ? 1 : -1, from: 4 + r, to: 4 + e});
+      r = e;
+    }
+  }
+  longest.sort((a, b) => a.from - b.from || a.corner - b.corner);
+  return {byLength, runs, longest};
+}
+
+// The corner with exactly these homes around it, in any order: its number in corners(rows), or -1.
+export function cornerOf(C, homes) {
+  const key = list => [...list].sort((a, b) => a - b).join(',');
+  const want = key(homes);
+  return C.rings.findIndex(ring => ring.homes.length === homes.length && key(ring.homes) === want);
+}
+
+// The winding of one corner at every version 4 + r: a number, or null where it is undefined or
+// a home around the corner cannot be read.
+export const cornerTurns = (wind, id, name = 'projected') => wind.map(w => w[name].degree[id] ?? null);
 
 // From the seals alone: the contacts, found by matching each receipt with the replies of
 // its author. A seal is three own pages and three receipts; receipt k is the start of a

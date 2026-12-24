@@ -1,0 +1,157 @@
+{
+ "what": "How long a corner keeps its turn on a whole sphere of Janus v1, every home read at one version: the runs of consecutive versions at which the projected detector turns the same way around one corner, counted by their length in versions; every run of the greatest length; and for named corners the versions at which they show each winding.",
+ "source": "Counted with docs/kernel/janus-fields.js on the pages the kernel writes (node tools/janus-readers.mjs corners --homes 1280 --seed S). The check reads every corner at every version a second time with the pair arithmetic of the law's folder (fields/pair.py).",
+ "cases": [
+  {
+   "homes": 1280,
+   "seed": 321,
+   "last_version": 51,
+   "runs": 1461,
+   "by_length": [
+    1152,
+    240,
+    57,
+    11,
+    1
+   ],
+   "longest": [
+    {
+     "homes": [
+      1161,
+      1163,
+      1162,
+      1165,
+      1167,
+      1166
+     ],
+     "sign": 1,
+     "from": 5,
+     "to": 9
+    }
+   ],
+   "corners": [
+    {
+     "homes": [
+      101,
+      103,
+      102,
+      108,
+      111,
+      109
+     ],
+     "turns": {
+      "-1": [
+       4,
+       7,
+       8,
+       9,
+       10
+      ],
+      "1": [
+       5,
+       6,
+       11,
+       17
+      ]
+     },
+     "undefined": []
+    }
+   ]
+  },
+  {
+   "homes": 1280,
+   "seed": 881,
+   "last_version": 51,
+   "runs": 1521,
+   "by_length": [
+    1190,
+    269,
+    47,
+    13,
+    2
+   ],
+   "longest": [
+    {
+     "homes": [
+      1189,
+      1197,
+      1194,
+      1205,
+      1213,
+      1210
+     ],
+     "sign": -1,
+     "from": 11,
+     "to": 15
+    },
+    {
+     "homes": [
+      866,
+      1185,
+      1196,
+      1190,
+      873,
+      878
+     ],
+     "sign": 1,
+     "from": 12,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "homes": 1280,
+   "seed": 20261224,
+   "last_version": 51,
+   "runs": 1534,
+   "by_length": [
+    1168,
+    290,
+    60,
+    13,
+    3
+   ],
+   "longest": [
+    {
+     "homes": [
+      129,
+      131,
+      130,
+      142,
+      143,
+      140
+     ],
+     "sign": -1,
+     "from": 5,
+     "to": 9
+    },
+    {
+     "homes": [
+      1161,
+      1163,
+      1162,
+      1165,
+      1167,
+      1166
+     ],
+     "sign": 1,
+     "from": 7,
+     "to": 11
+    },
+    {
+     "homes": [
+      868,
+      871,
+      869,
+      890,
+      891,
+      888
+     ],
+     "sign": 1,
+     "from": 11,
+     "to": 15
+    }
+   ]
+  }
+ ]
+}
