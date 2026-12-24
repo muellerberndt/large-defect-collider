@@ -1,0 +1,14 @@
+{
+ "note": "network.digest(pages, balls) of the Python reference of the Janus v1 law (model/candidate_laws/janus) for the complete settlement of the sphere, with the count of disagreements (pages with w < 0) and the largest last version. Levels 0 and 1: law.run on the atlas of 20 and 80 homes. Level 2: network.run on Screen(2) with every pulse required in all frame pairs.",
+ "digests": [
+  {"level": 0, "seed": 321, "disagreements": 27, "last_version": 9, "digest": "6fde84f873b0b25bf50ecc1ae8a7bcf9959184d9c0ab3a388e2cd3353bad8221"},
+  {"level": 0, "seed": 881, "disagreements": 26, "last_version": 9, "digest": "d2c79209197d7bf3d1238435feff2be61a61cabf166e86ea34e7683cb3b1aa68"},
+  {"level": 0, "seed": 20261224, "disagreements": 33, "last_version": 9, "digest": "174f7be45b89ab213f7465d35af638471da33bb04348a17d3367d66b95ff49a6"},
+  {"level": 1, "seed": 321, "disagreements": 110, "last_version": 15, "digest": "5d2d55680eea5cd2e89df9ddb0de3414c6b7d491cf891aee86818a0b56f71446"},
+  {"level": 1, "seed": 881, "disagreements": 114, "last_version": 15, "digest": "b289a17d749892652d3ba6fee26ca095f45761e3e359384c2f263739f306bde9"},
+  {"level": 1, "seed": 20261224, "disagreements": 120, "last_version": 15, "digest": "1d5472db8abd2840628aa0b33c0cca6c444c3fba9babafd1a8468917e58b4c3c"},
+  {"level": 2, "seed": 321, "disagreements": 466, "last_version": 27, "digest": "499ed5c0a86aa6d7aa546bc48e245773f5a9500b4ce2a68633ff67fd1f87b009"},
+  {"level": 2, "seed": 881, "disagreements": 468, "last_version": 27, "digest": "efae43ac7c2037c181a56b947c7d175832c19d8d86cec5739c9e06b49a975038"},
+  {"level": 2, "seed": 20261224, "disagreements": 479, "last_version": 27, "digest": "e0432e9590a6af5a40d093014c32aeb87a0d7305da487a952aedcd6d552e4160"}
+ ]
+}

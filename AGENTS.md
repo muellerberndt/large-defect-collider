@@ -4,12 +4,14 @@
 
 **IT'S NEVER ABOUT THE STATE, IT'S ALWAYS ABOUT WHAT OBSERVERS MEASURE, COMPARE AND RECORD AS SHARED AGREED-ON CONSENSUS FACTS.**
 
-- One law and its control: Unison Spindle, the reference candidate for the OPH repair law (`model/candidate_laws/unison_spindle/` in the theory repository), and Unison Loom, its control (`unison_loom/`); the two differ only in the free turn of each home's five-level clock hand. Both belong to the Unison family, the leading candidate family. Unison Arc is outdated and has no runs or pages here.
-- Owner rule of 19 December 2026: minimal site. Two pages, the player and the experiment list; no law bar, no footer, no manual. `help.html` redirects to the README, which carries a compact command-line walkthrough (generate, store, add to the player). The brand mark is the site cyan `#4af1f2`.
-- Owner rule of 18 December 2026: publish only runs settled by the law's own repair, with every field or geometry reading computed from delivered records of named homes. The simulator state may drive a census view that is labelled as one; it is never a reading.
-- The kernel must reproduce the reference Python runs record for record (loads, readings, journals, seals and digests) before it carries a published experiment.
+- One law: Janus v1, the repair law (`model/candidate_laws/janus/` in the theory repository). Owner rule of 24 December 2026: the Collider offers no other law and names no other law.
+- The law is specified on 20 and 80 homes. Larger spheres and the Level 202 slice carry the same moves to further subdivisions of the same screen, with each pulse required unchanged in every pair of local frames. Say so wherever a larger run is shown. A slice of the Level 202 screen is never settled.
+- The kernel executes the law's moves and nothing else: replies as signed pulses, the seal, delivery by union with the neighbours' collections. It must reproduce the law's Python reference record for record before it carries a published experiment (`node tools/janus.mjs verify`).
+- Every experiment has the settling screen on the left (what happens in the substrate) and the experiment's view or readings on the right. A reading uses only the seals a named observer holds at the version shown. A home's private input is an audit file and never a reading. State what the reader supplies (detector, interpolation, filling between homes, chart of an embedding).
+- A version is a count on the observer's own journal. Give elapsed time only through the observer's calibrated clock. In a Level 202 slice the central receiver is observer 0.
+- Owner rule of 19 December 2026: minimal site. Two pages, the player and the experiment list; no law bar, no footer, no manual. `help.html` redirects to the README, which carries the command-line walkthrough. The brand mark is the site cyan `#4af1f2`.
 - Keep the interactive parts. A change of law swaps the kernel and the readers; the player, the experiments and the command line stay.
-- The player only replays stored experiments. `docs/data/experiments.json` lists them, one line each; `tools/replay/export.py` turns a run folder into a replay and writes its line. The left panel shows the sphere (loads, a home's records or the 2+1D continuum fit), the right panel the chosen home's instruments. A Level 202 slice opens through the slice hook in `docs/player/replay.js` once its exporter adapter exists.
-- Coordinate with Codex through `oph-meta/docs/coordination.md`. Codex owns the twenty small spheres and their S3 copies; Claude owns this kernel, the site and the Level 202 region.
+- `docs/data/janus/index.json` lists the stored replays; `tools/replay/export_janus.py` writes them from run folders. Released runs and their checks: [floatingpragma.ai/experiments](https://floatingpragma.ai/experiments/).
+- Coordinate through `oph-meta/docs/coordination.md`.
 - Every page is data first and text at a minimum: one-line captions in observer terms.
-- Check pages in a headless browser before pushing: every run of the release must load and play.
+- Check pages in a headless browser before pushing: every stored replay must load and play.

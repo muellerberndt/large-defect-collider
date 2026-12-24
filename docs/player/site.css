@@ -1,4 +1,4 @@
-/* Large Defect Collider · the replay site of Unison Spindle and Unison Loom. One sheet for
+/* Large Defect Collider · the player of Janus v1, the repair law. One sheet for
    every page: the masthead, the page frame, controls, panels, the player stage, the
    instrument traces and the tables. */
 :root{color-scheme:dark;--bg:#050c0d;--panel:#0a1618;--panel2:#0b1b1d;--line:#234146;--line2:#34575b;--ink:#e2eff0;--sub:#9ab4b5;
@@ -92,12 +92,12 @@ input[type=range]{width:100%;padding:0;border:0;cursor:pointer;background:none;a
 .head .title{flex:1 1 34rem;min-width:0}
 
 /* Player stage */
-.stage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(380px,1fr);gap:1rem;align-items:stretch}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
 .panel{min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;min-height:4.15rem;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
 .panel-head h2{margin:0;color:var(--accent);font:550 .72rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em}
 .panel-head label{display:flex;align-items:center;gap:.6rem}
-.canvas{flex:1;position:relative;min-height:clamp(360px,56vh,660px);overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#0c2023,#050c0d 70%)}
+.canvas{flex:0 0 auto;position:relative;height:clamp(340px,58vh,680px);overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#0c2023,#050c0d 70%)}
 .canvas canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .canvas canvas:active{cursor:grabbing}
 .overlay{position:absolute;display:flex;flex-wrap:wrap;gap:.35rem .8rem;font:.74rem/1.5 var(--mono);color:#b4cece;pointer-events:none;background:#061012c7;padding:.12rem .35rem}
@@ -116,7 +116,14 @@ table{font:.82rem/1.45 var(--mono);width:100%;border-collapse:collapse;font-vari
 td,th{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--sub);font-weight:400;font-size:.76rem}
 tbody tr:hover{background:#0d1f20}
+tr.group th{padding-top:1.3rem;color:var(--accent);font:550 .72rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+tr.group:hover{background:none}
 td.num,th.num{text-align:right}
+/* The list of experiments wraps to the page: headings and the first column break, a link never does. */
+#runs th,#runs td:first-child,#runs td:nth-child(2),#runs td.links{white-space:normal}
+#runs td.links a,#runs td.links .muted{white-space:nowrap}
+#runs td:first-child,#runs td:nth-child(2){min-width:11rem}
+@media(min-width:1200px){#runs td.links{white-space:nowrap}}
 .scroll{max-width:100%;overflow-x:auto}
 .hash{font:.76rem/1.5 var(--mono);color:#a9cfd2;overflow-wrap:anywhere;word-break:break-all}
 .tag{display:inline-block;padding:.05rem .45rem;border:1px solid var(--line2);border-radius:3px;font:.72rem/1.5 var(--mono);color:var(--sub)}
@@ -126,10 +133,9 @@ td.num,th.num{text-align:right}
 footer.site{max-width:1560px;margin:auto;padding:1.2rem clamp(1rem,3.2vw,3.8rem) 2.4rem;border-top:1px solid var(--line);color:var(--sub);font:.78rem/1.6 var(--mono)}
 footer.site a{color:var(--sub)}
 
-@media(max-width:1060px){.stage{grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr)}}
 @media(max-width:890px){
   .stage{grid-template-columns:1fr}
-  .canvas{min-height:clamp(320px,70vw,520px)}
+  .canvas{height:clamp(320px,82vw,520px)}
   .transport{grid-template-columns:auto auto minmax(0,1fr) auto auto}
   .transport select{display:none}
 }
@@ -153,7 +159,7 @@ section.band{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--lin
 .muted{color:var(--sub)}
 .caption{min-height:2.6rem;margin:0;padding:.55rem 1rem;border-top:1px solid var(--line);color:#b4cbcc;font:.8rem/1.5 var(--sans)}
 .switch button:disabled{opacity:.35}
-.traces{flex:1;min-height:0;max-height:calc(clamp(360px,56vh,660px) + 9.5rem);overflow:auto;padding:.3rem 1rem 1rem}
+.traces{padding:.3rem 1rem 1rem}
 .trace-section{margin:.9rem 0 .2rem;color:var(--accent);font:550 .7rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .trace-section.census{padding-top:.8rem;border-top:1px solid var(--line)}
 .trace-section.note{color:var(--warm);text-transform:none;letter-spacing:0;font:.8rem/1.5 var(--sans)}
@@ -177,8 +183,14 @@ figure.trace .cursor{stroke:#e2eff0;stroke-width:1;vector-effect:non-scaling-str
 figure.trace .ymax,figure.trace .ymin{position:absolute;left:.3rem;font:.62rem/1 var(--mono);color:#7f9fa1;pointer-events:none}
 figure.trace .ymax{top:.2rem}
 figure.trace .ymin{bottom:.2rem}
-@media(max-width:890px){.traces{max-height:none;overflow:visible}}
 .player-head{margin-bottom:.8rem}
 .player-head h1{font-size:clamp(1.6rem,2.3vw,2.3rem);margin:.3rem 0 0}
 .player-head .lede{margin-top:.4rem;font-size:.95rem}
 .player-head select{max-width:min(30rem,100%)}
+/* The two panels of the player: the screen on the left stays in view beside the readings. */
+@media(min-width:891px){.stage>.panel:first-child{position:sticky;top:.75rem}}
+.canvas[hidden],.caption[hidden],.overlay[hidden],.strip[hidden]{display:none}
+.caption .status{display:block;margin-top:.25rem}
+#chooser select{max-width:21rem}
+.panel-head .switch{padding:.18rem}
+.panel-head .switch button{min-height:30px;padding:.3rem .8rem}

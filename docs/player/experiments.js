@@ -1,23 +1,43 @@
-// The table of stored experiments, read from the registry that the player uses.
-import {registry,LAWS} from './replay.js';
-const by=id=>document.getElementById(id);
+// The list of stored experiments: one row per screen, with the journal of every named
+// observer as a link into the player.
 const fmt=n=>Number(n).toLocaleString('en-US');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const FILES=['home.json','pass.npz','versions.npz'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const note=document.getElementById('count-note'), table=document.getElementById('runs');
+const screenKey=e=>`${e.kind}/${e.level}/${e.radius??'all'}`;
 
-// A folder in the theory repository serves its files under /raw/; an archive folder directly.
-function fileUrl(base,name){
-  if(/github\.com\/.+\/tree\//.test(base)) return base.replace('/tree/','/raw/').replace(/\/?$/,'/')+name;
-  return base.replace(/\/?$/,'/')+name;
+function row(list){
+  const e=list[0], versions=list.map(x=>x.last_version), lo=Math.min(...versions), hi=Math.max(...versions);
+  const screen=e.kind==='slice'?`Level ${e.level} slice · ${fmt(e.screen_homes)} homes around observer 0`:`${fmt(e.screen_homes)} homes · level ${e.level}`;
+  const delivered=e.settled?'every seal, to every home':`to the named observers, from ${fmt(e.radius)} contacts`;
+  // one line per seed: the observers, each with the replay that draws every home where one is stored
+  const seeds=[...new Set(list.map(x=>x.seed))].map(seed=>{
+    const names=[...new Set(list.filter(x=>x.seed===seed).map(x=>x.observer.name))];
+    const links=names.map(name=>{
+      const drawings=list.filter(x=>x.seed===seed&&x.observer.name===name), best=drawings.find(x=>x.mesh.shift===0)||drawings[0];
+      return `<a href="./?run=${encodeURIComponent(best.id)}">${esc(best.observer.label)}</a>`;
+    });
+    return `<span class="muted">seed ${seed}</span> ${links.join(' · ')}`;
+  });
+  const runs=[...new Map(list.map(x=>[x.source.run,x.source])).values()].map(s=>s.url?`<a href="${esc(s.url)}">${esc(s.run)}</a>`:esc(s.run));
+  return `<tr><td>${screen}</td><td>${delivered}</td><td class="num">${lo===hi?fmt(lo):`${fmt(lo)} to ${fmt(hi)}`}</td><td class="links">${seeds.join('<br>')}</td><td>${runs.join('<br>')}</td></tr>`;
 }
 
-registry().then(list=>{
-  const rows=list.map(e=>{
-    const src=e.source?.url;
-    const files=src?`<a href="${esc(src)}">folder</a> · `+FILES.map(f=>`<a href="${esc(fileUrl(src,f))}" title="SHA-256 ${esc(e.source.files?.[f]||'')}">${f}</a>`).join(' · '):'';
-    const paths=e.level===2&&e.twin?` · <a href="./?run=${encodeURIComponent(e.id)}&amp;view=tracks">Tracks</a>`:'';
-    return `<tr><td>${LAWS[e.law]||esc(e.law)}</td><td>${esc(e.set)}</td><td class="num">${e.level}</td><td class="num">${e.seed}</td><td class="num">${fmt(e.homes)}</td><td class="num">${fmt(e.writes)}</td><td class="num">${fmt(e.strict)}</td><td class="num">${fmt(e.lastSeal)}</td><td>${e.settled?'yes':'no'}</td><td><a href="./?run=${encodeURIComponent(e.id)}">Replay</a>${paths} <span class="muted">${(e.bytes/1e6).toFixed(2)} MB</span></td><td>${files}</td></tr>`;
-  }).join('');
-  by('runs').innerHTML=`<thead><tr><th>Law</th><th>Set</th><th class="num">Level</th><th class="num">Seed</th><th class="num">Homes</th><th class="num">Active writes</th><th class="num">Strict repairs</th><th class="num">Last seal</th><th>Settled</th><th>Replay</th><th>Source files</th></tr></thead><tbody>${rows}</tbody>`;
-  by('count-note').textContent='';
-}).catch(e=>{by('count-note').textContent=e.message;});
+fetch('data/janus/index.json',{cache:'no-cache'}).then(r=>{
+  if(!r.ok) throw Error('Could not read the list of experiments.');
+  return r.json();
+}).then(({experiments,release})=>{
+  const screens=new Map();
+  for(const e of experiments){const k=screenKey(e);if(!screens.has(k)) screens.set(k,[]);screens.get(k).push(e);}
+  const groups=[['Settled spheres',e=>e.kind==='sphere'&&e.settled],
+    ['Level 202 slice · a slice is never settled',e=>e.kind==='slice'],
+    ['Larger spheres · journals of named observers',e=>e.kind==='sphere'&&!e.settled]];
+  let html='<thead><tr><th>Screen</th><th>Seals delivered</th><th class="num">Last version of the observers</th><th>Replays, by observer</th><th>Run folder</th></tr></thead>';
+  for(const [name,test] of groups){
+    const rows=[...screens.values()].filter(list=>test(list[0]));
+    if(rows.length) html+=`<tbody><tr class="group"><th colspan="5">${name}</th></tr>${rows.map(row).join('')}</tbody>`;
+  }
+  table.innerHTML=html;
+  note.innerHTML='Every run executes <b>Janus v1</b>, the repair law. It is specified on 20 and 80 homes; larger screens carry the same moves to further subdivisions of the same screen. A replay is the journal of one named observer: the seals that reached it, version by version.'+
+    (release?` <a href="${esc(release)}">Download the runs</a>.`:'');
+}).catch(e=>{note.textContent=e.message;});

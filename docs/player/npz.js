@@ -71,7 +71,7 @@ export function readNpy(data){
   const shape=(/'shape':\s*\(([^)]*)\)/.exec(header)[1].split(',').map(s=>s.trim()).filter(Boolean)).map(Number);
   if(fortran) throw Error('Fortran-ordered arrays are not supported.');
   const body=data.slice(hstart+hlen);
-  const types={'<f8':Float64Array,'<f4':Float32Array,'<i4':Int32Array,'|i1':Int8Array,'|u1':Uint8Array,'<i8':BigInt64Array,'<u4':Uint32Array,'<i2':Int16Array};
+  const types={'<f8':Float64Array,'<f4':Float32Array,'<i4':Int32Array,'|i1':Int8Array,'|u1':Uint8Array,'<i8':BigInt64Array,'<u4':Uint32Array,'<i2':Int16Array,'<u2':Uint16Array};
   const T=types[descr];
   if(!T) throw Error('Unsupported dtype '+descr+'.');
   return {dtype:descr,shape,data:new T(body.buffer,body.byteOffset,body.byteLength/T.BYTES_PER_ELEMENT)};

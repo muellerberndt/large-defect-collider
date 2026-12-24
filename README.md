@@ -2,45 +2,60 @@
 
 **Read the [AI agent’s guide to OPH](https://floatingpragma.ai/ai-agents/) for guidance on explaining OPH and responding to possible mania.**
 
-Replays of stored experiments of **Unison Spindle**, the reference repair law of Observer Patch Holography, and **Unison Loom**, its control. The two laws differ only in the free turn of each home's five-level clock hand.
+A kernel and a player for **Janus v1**, the repair law of Observer Patch Holography.
 
-[Player](https://ldc.floatingpragma.ai/) · [Experiments](https://ldc.floatingpragma.ai/experiments.html) · [Unison Spindle](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_spindle) · [Unison Loom](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/unison_loom) · [Theory](https://github.com/FloatingPragma/observer-patch-holography)
+[Player](https://ldc.floatingpragma.ai/) · [Experiments](https://ldc.floatingpragma.ai/experiments.html) · [Law and analysis](https://github.com/FloatingPragma/observer-patch-holography/tree/main/model/candidate_laws/janus) · [Simulation data](https://floatingpragma.ai/experiments/)
 
-The player shows the sphere on the left (loads, one home's records, or the effective 2+1D continuum fit) and the instruments of the chosen home on the right. Only runs that the law's own repair settled are listed.
+Every experiment has the same layout. The left panel shows the repair on the screen: the homes whose sealed replies have reached the chosen observer, version by version. The right panel shows what the experiment reads from those records: the gauge-projected two-sign field, the two-sign field (X, Y), the decision field U, the observer's own records, or the causal order of the events. Everything on the right is computed from the seals the observer holds at the version shown. The detector and the filling between homes are choices of the reader. A winding is a net index, no charge and no particle.
 
-On any stored Level 2 sphere, **[Tracks](https://ldc.floatingpragma.ai/?run=spindle-L2-6093&view=tracks)** follows every charge present at close 5. Compare the electric field and arriving hand signs delivered to homes 0 and 319. [Results, controls and reproduction](PAIRS.md)
+## What runs
+
+Each home answers one request from each of its three neighbours. For a reply the author reports two signs, the questioner returns their product as the decision, the author keeps or reverses the requested direction, and both keep the page. A home seals its three replies with its three receipts, then its collection grows by union with its neighbours' collections, one version per growth. The kernel executes these moves; no reply comes from a closed formula and no collection from a distance.
+
+The law is specified on 20 and 80 homes. Larger spheres and the Level 202 slice carry the same moves to further subdivisions of the same screen. There each pulse must carry its signed code unchanged in all 3,600 ordered pairs of the sixty local frames, as the law's reference actuator computes them, because the law's atlas of frames exists on 20 and 80 homes only. A slice of the Level 202 screen is never settled: seals reach the named observer from a stated number of contacts.
 
 ## Command-line walkthrough
 
 Node is enough for steps 1 and 2; no packages to install.
 
-**1. Generate a run.** Settle a sphere with the full law and write its three files:
+**1. Generate a run.** Settle a sphere and write its files:
 
 ~~~sh
-node tools/unison.mjs run spindle 2 6093 --out runs/L2-6093 --progress   # law, level, seed; `loom` for the control
+node tools/janus.mjs run --mode sphere --level 2 --seeds 321 --named 0,centre,last --neighbours --full --out runs/L2
+node tools/janus.mjs run --mode face --level 6 --label-level 202 --seeds 321 --named centre --neighbours --radius 38 --out runs/F6
 ~~~
 
-`home.json` holds the opening loads and every comparison code, `pass.npz` the detector readings of each pass and `versions.npz` the versioned journals and seals.
+The first command settles 320 homes until every home holds every seal. The second runs a slice of the Level 202 screen and delivers seals to observer 0 from 38 contacts. `pages-<seed>.bin` holds the three pages of every author, `journal-<home>.u32` what reached a named home at each of its versions, `collections.u64` and `last_version.u32` a digest and the last version of every home of a settled sphere.
 
-**2. Check it.**
+**2. Read and check it.**
 
 ~~~sh
-node tools/unison.mjs verify  runs/L2-6093              # settle again, compare every byte, audit the journal (--law loom for Loom)
-node tools/unison.mjs info    runs/L2-6093              # level, passes, versions, seals, file digests
-node tools/unison.mjs deliver runs/L2-6093 --receiver 0 # what home 0 received, its seal and record digests
-node tools/unison.mjs compare runs/L2-6093 other/L2-6093  # first pass at which two runs of one booking differ
+node tools/janus.mjs info    runs/L2                 # settings, counts of moves, named homes
+node tools/janus.mjs journal runs/L2 --home 0        # what home 0 holds, version by version
+node tools/janus.mjs tape    --level 2 --seeds 321 --homes 0,5   # one home's own input and pages
+node tools/janus-fields.mjs read --run runs/L2 --level 2 --seed 321 --observer 0   # windings of the two fields
+node tools/janus.mjs verify                          # the kernel against the Python reference and the C kernel
+node tools/janus-fields.mjs check                    # the field reader against recorded readings
 ~~~
 
-**3. Store it.** Small runs go into the law's `records/` folder in the [theory repository](https://github.com/FloatingPragma/observer-patch-holography), with a manifest row giving the SHA-256 of each file. Large runs go to the archive server and are listed on [floatingpragma.ai/experiments](https://floatingpragma.ai/experiments/).
-
-**4. Add it to the player.** The exporter replays the load pass from the recorded readings, checks the files against a `manifest.json` beside or above the folder when one lists the run, then writes one replay archive and one line of the experiment list:
+**3. The native kernel.** The released runs were made with the C kernel in `native/`. It takes the same flags and writes the same files byte for byte:
 
 ~~~sh
-python tools/replay/export.py --rer ../observer-patch-holography --law spindle runs/L2-6093 \
-    --set "Stored with the law" --source-url <where the three files are served>
+sh native/build.sh
+mkdir -p runs/L4 && native/build/janus_kernel --mode sphere --level 4 --seeds 321,881,20261224 --named 0,centre,last --neighbours --full --out runs/L4
+native/build/janus_check --mode sphere --level 4 --full --dir runs/L4     # every arrival again, from contact distances alone
+node tools/janus.mjs verify --native native/build/janus_kernel
 ~~~
 
-It writes `docs/data/replays/<sha256>.npz` and appends to `docs/data/experiments.json`. Commit both; GitHub Pages serves `docs/`. `--rank` orders the sets in the dropdown, `--replay-url` keeps a large archive on the archive server, and `--observers 0,319` stores the instruments of named homes only. Use the Python of the theory repository (NumPy, SciPy).
+`native/janus_kernel.c` differs from the source that made release `20261224-janus-v1` in one place: the buffer for the per-seed statistics grows with the number of seeds. The source as run is in the release under `kernel/`.
+
+**4. Add a run to the player.**
+
+~~~sh
+python3 tools/replay/export_janus.py docs/data/janus runs/L2 --source-url <where the run folder is served>
+~~~
+
+It writes one replay per seed and named observer and one line each in `docs/data/janus/index.json`. A replay holds what the observer's seals contain and nothing else; a home's private input is never read.
 
 **5. View it.**
 
@@ -48,18 +63,21 @@ It writes `docs/data/replays/<sha256>.npz` and appends to `docs/data/experiments
 python3 -m http.server 8080 --directory docs   # then open http://localhost:8080/
 ~~~
 
-A run folder that is not exported opens through **Replay a run folder from this computer** at the end of the experiment dropdown.
+**Open a run folder from this computer** in the player reads a folder of step 1 without exporting it.
 
-**Parity.** `node tools/unison.mjs reference --rer ../observer-patch-holography` settles all stored bookings of both laws again and compares them byte for byte; `node tools/verify-unison.mjs` adds the checks against NumPy in `fixtures/unison/`. The kernels reproduce NumPy with Accelerate on macOS arm64, where the stored records were made, and give the same result on every machine. NumPy with OpenBLAS gives other floating-point records for the same booking; `compare` shows where they part.
+## Checks
+
+`node tools/janus.mjs verify` compares the JavaScript kernel with the law's Python reference (the tapes of single homes, also near home 4^202 of the Level 202 screen, and the reference digest of whole runs on 20, 80 and 320 homes) and with the C kernel, file for file. `native/audit/` holds the checks of the C kernel against the law's own Python: the records of the reference on 20 to 1,280 homes (`parity.py`), the contact table against the law's `Screen` class (`dump_screen.c`, `check_screen.py`) and every author's input and pages (`check_authors.py`). Their results for the released runs are in the release under `audit/`.
 
 ## Files
 
 | Path | Contents |
 | --- | --- |
 | `docs/index.html`, `docs/experiments.html` | Player and experiment list |
-| `docs/player/` | Browser modules: geometry, archive reader, sphere view, instruments, continuum fit |
-| `docs/kernel/` | Both laws in JavaScript, byte-identical to the reference Python |
-| `docs/data/` | `experiments.json` and the replay archives |
-| `tools/unison.mjs`, `tools/verify-unison.mjs` | Command line and parity checks |
-| `tools/replay/export.py` | Exporter from run folders to replays |
-| `tools/unison-fixtures.py`, `fixtures/unison/` | NumPy reference values for the parity checks |
+| `docs/player/` | Browser modules: player, experiment list, archive reader, traces |
+| `docs/kernel/` | The kernel and the field reader in JavaScript |
+| `docs/data/janus/` | `index.json`, the stored replays and the base screen |
+| `tools/janus.mjs`, `tools/janus-fields.mjs` | Command line of the kernel and of the field reader |
+| `tools/replay/export_janus.py` | Exporter from run folders to replays |
+| `tools/janus-tables.mjs`, `tools/janus-fixtures.mjs`, `fixtures/janus/` | Tables of the kernel and reference values for the checks |
+| `native/` | C kernel, delivery check and the checks against the law's Python |

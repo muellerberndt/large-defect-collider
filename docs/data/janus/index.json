@@ -1,0 +1,7070 @@
+{
+"release": "https://floatingpragma.ai/experiments/",
+"experiments": [
+{
+"id": "janus-L0-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 0,
+"seed": 321,
+"homes": "20",
+"screen_homes": 20,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 9,
+"seals_held": 20,
+"view": "every home",
+"mesh": {
+"level": 0,
+"shift": 0,
+"flat": false,
+"cells": 20,
+"complete": true
+},
+"bytes": 471,
+"source": {
+"run": "sphere-L0",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L0/"
+}
+},
+{
+"id": "janus-L0-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 0,
+"seed": 321,
+"homes": "20",
+"screen_homes": 20,
+"observer": {
+"name": "last",
+"label": "home 19",
+"home": "19",
+"local": 19
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 9,
+"seals_held": 20,
+"view": "every home",
+"mesh": {
+"level": 0,
+"shift": 0,
+"flat": false,
+"cells": 20,
+"complete": true
+},
+"bytes": 471,
+"source": {
+"run": "sphere-L0",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L0/"
+}
+},
+{
+"id": "janus-L0-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 0,
+"seed": 881,
+"homes": "20",
+"screen_homes": 20,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 9,
+"seals_held": 20,
+"view": "every home",
+"mesh": {
+"level": 0,
+"shift": 0,
+"flat": false,
+"cells": 20,
+"complete": true
+},
+"bytes": 471,
+"source": {
+"run": "sphere-L0",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L0/"
+}
+},
+{
+"id": "janus-L0-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 0,
+"seed": 881,
+"homes": "20",
+"screen_homes": 20,
+"observer": {
+"name": "last",
+"label": "home 19",
+"home": "19",
+"local": 19
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 9,
+"seals_held": 20,
+"view": "every home",
+"mesh": {
+"level": 0,
+"shift": 0,
+"flat": false,
+"cells": 20,
+"complete": true
+},
+"bytes": 471,
+"source": {
+"run": "sphere-L0",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L0/"
+}
+},
+{
+"id": "janus-L0-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 0,
+"seed": 20261224,
+"homes": "20",
+"screen_homes": 20,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 9,
+"seals_held": 20,
+"view": "every home",
+"mesh": {
+"level": 0,
+"shift": 0,
+"flat": false,
+"cells": 20,
+"complete": true
+},
+"bytes": 471,
+"source": {
+"run": "sphere-L0",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L0/"
+}
+},
+{
+"id": "janus-L0-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 0,
+"seed": 20261224,
+"homes": "20",
+"screen_homes": 20,
+"observer": {
+"name": "last",
+"label": "home 19",
+"home": "19",
+"local": 19
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 9,
+"seals_held": 20,
+"view": "every home",
+"mesh": {
+"level": 0,
+"shift": 0,
+"flat": false,
+"cells": 20,
+"complete": true
+},
+"bytes": 471,
+"source": {
+"run": "sphere-L0",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L0/"
+}
+},
+{
+"id": "janus-L1-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 1,
+"seed": 321,
+"homes": "80",
+"screen_homes": 80,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 15,
+"seals_held": 80,
+"view": "every home",
+"mesh": {
+"level": 1,
+"shift": 0,
+"flat": false,
+"cells": 80,
+"complete": true
+},
+"bytes": 684,
+"source": {
+"run": "sphere-L1",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L1/"
+}
+},
+{
+"id": "janus-L1-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 1,
+"seed": 321,
+"homes": "80",
+"screen_homes": 80,
+"observer": {
+"name": "centre",
+"label": "home 3",
+"home": "3",
+"local": 3
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 15,
+"seals_held": 80,
+"view": "every home",
+"mesh": {
+"level": 1,
+"shift": 0,
+"flat": false,
+"cells": 80,
+"complete": true
+},
+"bytes": 665,
+"source": {
+"run": "sphere-L1",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L1/"
+}
+},
+{
+"id": "janus-L1-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 1,
+"seed": 321,
+"homes": "80",
+"screen_homes": 80,
+"observer": {
+"name": "last",
+"label": "home 79",
+"home": "79",
+"local": 79
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 15,
+"seals_held": 80,
+"view": "every home",
+"mesh": {
+"level": 1,
+"shift": 0,
+"flat": false,
+"cells": 80,
+"complete": true
+},
+"bytes": 665,
+"source": {
+"run": "sphere-L1",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L1/"
+}
+},
+{
+"id": "janus-L1-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 1,
+"seed": 881,
+"homes": "80",
+"screen_homes": 80,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 15,
+"seals_held": 80,
+"view": "every home",
+"mesh": {
+"level": 1,
+"shift": 0,
+"flat": false,
+"cells": 80,
+"complete": true
+},
+"bytes": 683,
+"source": {
+"run": "sphere-L1",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L1/"
+}
+},
+{
+"id": "janus-L1-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 1,
+"seed": 881,
+"homes": "80",
+"screen_homes": 80,
+"observer": {
+"name": "centre",
+"label": "home 3",
+"home": "3",
+"local": 3
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 15,
+"seals_held": 80,
+"view": "every home",
+"mesh": {
+"level": 1,
+"shift": 0,
+"flat": false,
+"cells": 80,
+"complete": true
+},
+"bytes": 664,
+"source": {
+"run": "sphere-L1",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L1/"
+}
+},
+{
+"id": "janus-L1-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 1,
+"seed": 881,
+"homes": "80",
+"screen_homes": 80,
+"observer": {
+"name": "last",
+"label": "home 79",
+"home": "79",
+"local": 79
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 15,
+"seals_held": 80,
+"view": "every home",
+"mesh": {
+"level": 1,
+"shift": 0,
+"flat": false,
+"cells": 80,
+"complete": true
+},
+"bytes": 664,
+"source": {
+"run": "sphere-L1",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L1/"
+}
+},
+{
+"id": "janus-L1-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 1,
+"seed": 20261224,
+"homes": "80",
+"screen_homes": 80,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 15,
+"seals_held": 80,
+"view": "every home",
+"mesh": {
+"level": 1,
+"shift": 0,
+"flat": false,
+"cells": 80,
+"complete": true
+},
+"bytes": 680,
+"source": {
+"run": "sphere-L1",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L1/"
+}
+},
+{
+"id": "janus-L1-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 1,
+"seed": 20261224,
+"homes": "80",
+"screen_homes": 80,
+"observer": {
+"name": "centre",
+"label": "home 3",
+"home": "3",
+"local": 3
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 15,
+"seals_held": 80,
+"view": "every home",
+"mesh": {
+"level": 1,
+"shift": 0,
+"flat": false,
+"cells": 80,
+"complete": true
+},
+"bytes": 661,
+"source": {
+"run": "sphere-L1",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L1/"
+}
+},
+{
+"id": "janus-L1-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 1,
+"seed": 20261224,
+"homes": "80",
+"screen_homes": 80,
+"observer": {
+"name": "last",
+"label": "home 79",
+"home": "79",
+"local": 79
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 15,
+"seals_held": 80,
+"view": "every home",
+"mesh": {
+"level": 1,
+"shift": 0,
+"flat": false,
+"cells": 80,
+"complete": true
+},
+"bytes": 661,
+"source": {
+"run": "sphere-L1",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L1/"
+}
+},
+{
+"id": "janus-L2-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 2,
+"seed": 321,
+"homes": "320",
+"screen_homes": 320,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 27,
+"seals_held": 320,
+"view": "every home",
+"mesh": {
+"level": 2,
+"shift": 0,
+"flat": false,
+"cells": 320,
+"complete": true
+},
+"bytes": 1357,
+"source": {
+"run": "sphere-L2",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L2/"
+}
+},
+{
+"id": "janus-L2-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 2,
+"seed": 321,
+"homes": "320",
+"screen_homes": 320,
+"observer": {
+"name": "centre",
+"label": "home 15",
+"home": "15",
+"local": 15
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 25,
+"seals_held": 320,
+"view": "every home",
+"mesh": {
+"level": 2,
+"shift": 0,
+"flat": false,
+"cells": 320,
+"complete": true
+},
+"bytes": 1282,
+"source": {
+"run": "sphere-L2",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L2/"
+}
+},
+{
+"id": "janus-L2-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 2,
+"seed": 321,
+"homes": "320",
+"screen_homes": 320,
+"observer": {
+"name": "last",
+"label": "home 319",
+"home": "319",
+"local": 319
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 25,
+"seals_held": 320,
+"view": "every home",
+"mesh": {
+"level": 2,
+"shift": 0,
+"flat": false,
+"cells": 320,
+"complete": true
+},
+"bytes": 1277,
+"source": {
+"run": "sphere-L2",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L2/"
+}
+},
+{
+"id": "janus-L2-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 2,
+"seed": 881,
+"homes": "320",
+"screen_homes": 320,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 27,
+"seals_held": 320,
+"view": "every home",
+"mesh": {
+"level": 2,
+"shift": 0,
+"flat": false,
+"cells": 320,
+"complete": true
+},
+"bytes": 1359,
+"source": {
+"run": "sphere-L2",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L2/"
+}
+},
+{
+"id": "janus-L2-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 2,
+"seed": 881,
+"homes": "320",
+"screen_homes": 320,
+"observer": {
+"name": "centre",
+"label": "home 15",
+"home": "15",
+"local": 15
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 25,
+"seals_held": 320,
+"view": "every home",
+"mesh": {
+"level": 2,
+"shift": 0,
+"flat": false,
+"cells": 320,
+"complete": true
+},
+"bytes": 1284,
+"source": {
+"run": "sphere-L2",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L2/"
+}
+},
+{
+"id": "janus-L2-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 2,
+"seed": 881,
+"homes": "320",
+"screen_homes": 320,
+"observer": {
+"name": "last",
+"label": "home 319",
+"home": "319",
+"local": 319
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 25,
+"seals_held": 320,
+"view": "every home",
+"mesh": {
+"level": 2,
+"shift": 0,
+"flat": false,
+"cells": 320,
+"complete": true
+},
+"bytes": 1279,
+"source": {
+"run": "sphere-L2",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L2/"
+}
+},
+{
+"id": "janus-L2-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 2,
+"seed": 20261224,
+"homes": "320",
+"screen_homes": 320,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 27,
+"seals_held": 320,
+"view": "every home",
+"mesh": {
+"level": 2,
+"shift": 0,
+"flat": false,
+"cells": 320,
+"complete": true
+},
+"bytes": 1358,
+"source": {
+"run": "sphere-L2",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L2/"
+}
+},
+{
+"id": "janus-L2-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 2,
+"seed": 20261224,
+"homes": "320",
+"screen_homes": 320,
+"observer": {
+"name": "centre",
+"label": "home 15",
+"home": "15",
+"local": 15
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 25,
+"seals_held": 320,
+"view": "every home",
+"mesh": {
+"level": 2,
+"shift": 0,
+"flat": false,
+"cells": 320,
+"complete": true
+},
+"bytes": 1283,
+"source": {
+"run": "sphere-L2",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L2/"
+}
+},
+{
+"id": "janus-L2-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 2,
+"seed": 20261224,
+"homes": "320",
+"screen_homes": 320,
+"observer": {
+"name": "last",
+"label": "home 319",
+"home": "319",
+"local": 319
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 25,
+"seals_held": 320,
+"view": "every home",
+"mesh": {
+"level": 2,
+"shift": 0,
+"flat": false,
+"cells": 320,
+"complete": true
+},
+"bytes": 1278,
+"source": {
+"run": "sphere-L2",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L2/"
+}
+},
+{
+"id": "janus-L3-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 3,
+"seed": 321,
+"homes": "1280",
+"screen_homes": 1280,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 51,
+"seals_held": 1280,
+"view": "every home",
+"mesh": {
+"level": 3,
+"shift": 0,
+"flat": false,
+"cells": 1280,
+"complete": true
+},
+"bytes": 3798,
+"source": {
+"run": "sphere-L3",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L3/"
+}
+},
+{
+"id": "janus-L3-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 3,
+"seed": 321,
+"homes": "1280",
+"screen_homes": 1280,
+"observer": {
+"name": "centre",
+"label": "home 63",
+"home": "63",
+"local": 63
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 47,
+"seals_held": 1280,
+"view": "every home",
+"mesh": {
+"level": 3,
+"shift": 0,
+"flat": false,
+"cells": 1280,
+"complete": true
+},
+"bytes": 3561,
+"source": {
+"run": "sphere-L3",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L3/"
+}
+},
+{
+"id": "janus-L3-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 3,
+"seed": 321,
+"homes": "1280",
+"screen_homes": 1280,
+"observer": {
+"name": "last",
+"label": "home 1279",
+"home": "1279",
+"local": 1279
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 47,
+"seals_held": 1280,
+"view": "every home",
+"mesh": {
+"level": 3,
+"shift": 0,
+"flat": false,
+"cells": 1280,
+"complete": true
+},
+"bytes": 3545,
+"source": {
+"run": "sphere-L3",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L3/"
+}
+},
+{
+"id": "janus-L3-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 3,
+"seed": 881,
+"homes": "1280",
+"screen_homes": 1280,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 51,
+"seals_held": 1280,
+"view": "every home",
+"mesh": {
+"level": 3,
+"shift": 0,
+"flat": false,
+"cells": 1280,
+"complete": true
+},
+"bytes": 3797,
+"source": {
+"run": "sphere-L3",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L3/"
+}
+},
+{
+"id": "janus-L3-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 3,
+"seed": 881,
+"homes": "1280",
+"screen_homes": 1280,
+"observer": {
+"name": "centre",
+"label": "home 63",
+"home": "63",
+"local": 63
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 47,
+"seals_held": 1280,
+"view": "every home",
+"mesh": {
+"level": 3,
+"shift": 0,
+"flat": false,
+"cells": 1280,
+"complete": true
+},
+"bytes": 3560,
+"source": {
+"run": "sphere-L3",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L3/"
+}
+},
+{
+"id": "janus-L3-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 3,
+"seed": 881,
+"homes": "1280",
+"screen_homes": 1280,
+"observer": {
+"name": "last",
+"label": "home 1279",
+"home": "1279",
+"local": 1279
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 47,
+"seals_held": 1280,
+"view": "every home",
+"mesh": {
+"level": 3,
+"shift": 0,
+"flat": false,
+"cells": 1280,
+"complete": true
+},
+"bytes": 3544,
+"source": {
+"run": "sphere-L3",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L3/"
+}
+},
+{
+"id": "janus-L3-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 3,
+"seed": 20261224,
+"homes": "1280",
+"screen_homes": 1280,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 51,
+"seals_held": 1280,
+"view": "every home",
+"mesh": {
+"level": 3,
+"shift": 0,
+"flat": false,
+"cells": 1280,
+"complete": true
+},
+"bytes": 3793,
+"source": {
+"run": "sphere-L3",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L3/"
+}
+},
+{
+"id": "janus-L3-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 3,
+"seed": 20261224,
+"homes": "1280",
+"screen_homes": 1280,
+"observer": {
+"name": "centre",
+"label": "home 63",
+"home": "63",
+"local": 63
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 47,
+"seals_held": 1280,
+"view": "every home",
+"mesh": {
+"level": 3,
+"shift": 0,
+"flat": false,
+"cells": 1280,
+"complete": true
+},
+"bytes": 3556,
+"source": {
+"run": "sphere-L3",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L3/"
+}
+},
+{
+"id": "janus-L3-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 3,
+"seed": 20261224,
+"homes": "1280",
+"screen_homes": 1280,
+"observer": {
+"name": "last",
+"label": "home 1279",
+"home": "1279",
+"local": 1279
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 47,
+"seals_held": 1280,
+"view": "every home",
+"mesh": {
+"level": 3,
+"shift": 0,
+"flat": false,
+"cells": 1280,
+"complete": true
+},
+"bytes": 3540,
+"source": {
+"run": "sphere-L3",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L3/"
+}
+},
+{
+"id": "janus-L4-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 4,
+"seed": 321,
+"homes": "5120",
+"screen_homes": 5120,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 99,
+"seals_held": 5120,
+"view": "every home",
+"mesh": {
+"level": 4,
+"shift": 0,
+"flat": false,
+"cells": 5120,
+"complete": true
+},
+"bytes": 12971,
+"source": {
+"run": "sphere-L4",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L4/"
+}
+},
+{
+"id": "janus-L4-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 4,
+"seed": 321,
+"homes": "5120",
+"screen_homes": 5120,
+"observer": {
+"name": "centre",
+"label": "home 255",
+"home": "255",
+"local": 255
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 89,
+"seals_held": 5120,
+"view": "every home",
+"mesh": {
+"level": 4,
+"shift": 0,
+"flat": false,
+"cells": 5120,
+"complete": true
+},
+"bytes": 12404,
+"source": {
+"run": "sphere-L4",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L4/"
+}
+},
+{
+"id": "janus-L4-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 4,
+"seed": 321,
+"homes": "5120",
+"screen_homes": 5120,
+"observer": {
+"name": "last",
+"label": "home 5119",
+"home": "5119",
+"local": 5119
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 89,
+"seals_held": 5120,
+"view": "every home",
+"mesh": {
+"level": 4,
+"shift": 0,
+"flat": false,
+"cells": 5120,
+"complete": true
+},
+"bytes": 12383,
+"source": {
+"run": "sphere-L4",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L4/"
+}
+},
+{
+"id": "janus-L4-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 4,
+"seed": 881,
+"homes": "5120",
+"screen_homes": 5120,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 99,
+"seals_held": 5120,
+"view": "every home",
+"mesh": {
+"level": 4,
+"shift": 0,
+"flat": false,
+"cells": 5120,
+"complete": true
+},
+"bytes": 12964,
+"source": {
+"run": "sphere-L4",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L4/"
+}
+},
+{
+"id": "janus-L4-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 4,
+"seed": 881,
+"homes": "5120",
+"screen_homes": 5120,
+"observer": {
+"name": "centre",
+"label": "home 255",
+"home": "255",
+"local": 255
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 89,
+"seals_held": 5120,
+"view": "every home",
+"mesh": {
+"level": 4,
+"shift": 0,
+"flat": false,
+"cells": 5120,
+"complete": true
+},
+"bytes": 12397,
+"source": {
+"run": "sphere-L4",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L4/"
+}
+},
+{
+"id": "janus-L4-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 4,
+"seed": 881,
+"homes": "5120",
+"screen_homes": 5120,
+"observer": {
+"name": "last",
+"label": "home 5119",
+"home": "5119",
+"local": 5119
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 89,
+"seals_held": 5120,
+"view": "every home",
+"mesh": {
+"level": 4,
+"shift": 0,
+"flat": false,
+"cells": 5120,
+"complete": true
+},
+"bytes": 12376,
+"source": {
+"run": "sphere-L4",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L4/"
+}
+},
+{
+"id": "janus-L4-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 4,
+"seed": 20261224,
+"homes": "5120",
+"screen_homes": 5120,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 99,
+"seals_held": 5120,
+"view": "every home",
+"mesh": {
+"level": 4,
+"shift": 0,
+"flat": false,
+"cells": 5120,
+"complete": true
+},
+"bytes": 12973,
+"source": {
+"run": "sphere-L4",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L4/"
+}
+},
+{
+"id": "janus-L4-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 4,
+"seed": 20261224,
+"homes": "5120",
+"screen_homes": 5120,
+"observer": {
+"name": "centre",
+"label": "home 255",
+"home": "255",
+"local": 255
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 89,
+"seals_held": 5120,
+"view": "every home",
+"mesh": {
+"level": 4,
+"shift": 0,
+"flat": false,
+"cells": 5120,
+"complete": true
+},
+"bytes": 12406,
+"source": {
+"run": "sphere-L4",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L4/"
+}
+},
+{
+"id": "janus-L4-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 4,
+"seed": 20261224,
+"homes": "5120",
+"screen_homes": 5120,
+"observer": {
+"name": "last",
+"label": "home 5119",
+"home": "5119",
+"local": 5119
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 89,
+"seals_held": 5120,
+"view": "every home",
+"mesh": {
+"level": 4,
+"shift": 0,
+"flat": false,
+"cells": 5120,
+"complete": true
+},
+"bytes": 12385,
+"source": {
+"run": "sphere-L4",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L4/"
+}
+},
+{
+"id": "janus-L5-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 5,
+"seed": 321,
+"homes": "20480",
+"screen_homes": 20480,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 195,
+"seals_held": 20480,
+"view": "every home",
+"mesh": {
+"level": 5,
+"shift": 0,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 48330,
+"source": {
+"run": "sphere-L5",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L5/"
+}
+},
+{
+"id": "janus-L5-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 5,
+"seed": 321,
+"homes": "20480",
+"screen_homes": 20480,
+"observer": {
+"name": "centre",
+"label": "home 1023",
+"home": "1023",
+"local": 1023
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 175,
+"seals_held": 20480,
+"view": "every home",
+"mesh": {
+"level": 5,
+"shift": 0,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 47050,
+"source": {
+"run": "sphere-L5",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L5/"
+}
+},
+{
+"id": "janus-L5-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 5,
+"seed": 321,
+"homes": "20480",
+"screen_homes": 20480,
+"observer": {
+"name": "last",
+"label": "home 20479",
+"home": "20479",
+"local": 20479
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 175,
+"seals_held": 20480,
+"view": "every home",
+"mesh": {
+"level": 5,
+"shift": 0,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 47032,
+"source": {
+"run": "sphere-L5",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L5/"
+}
+},
+{
+"id": "janus-L5-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 5,
+"seed": 881,
+"homes": "20480",
+"screen_homes": 20480,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 195,
+"seals_held": 20480,
+"view": "every home",
+"mesh": {
+"level": 5,
+"shift": 0,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 48299,
+"source": {
+"run": "sphere-L5",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L5/"
+}
+},
+{
+"id": "janus-L5-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 5,
+"seed": 881,
+"homes": "20480",
+"screen_homes": 20480,
+"observer": {
+"name": "centre",
+"label": "home 1023",
+"home": "1023",
+"local": 1023
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 175,
+"seals_held": 20480,
+"view": "every home",
+"mesh": {
+"level": 5,
+"shift": 0,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 47019,
+"source": {
+"run": "sphere-L5",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L5/"
+}
+},
+{
+"id": "janus-L5-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 5,
+"seed": 881,
+"homes": "20480",
+"screen_homes": 20480,
+"observer": {
+"name": "last",
+"label": "home 20479",
+"home": "20479",
+"local": 20479
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 175,
+"seals_held": 20480,
+"view": "every home",
+"mesh": {
+"level": 5,
+"shift": 0,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 47001,
+"source": {
+"run": "sphere-L5",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L5/"
+}
+},
+{
+"id": "janus-L5-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 5,
+"seed": 20261224,
+"homes": "20480",
+"screen_homes": 20480,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 195,
+"seals_held": 20480,
+"view": "every home",
+"mesh": {
+"level": 5,
+"shift": 0,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 48309,
+"source": {
+"run": "sphere-L5",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L5/"
+}
+},
+{
+"id": "janus-L5-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 5,
+"seed": 20261224,
+"homes": "20480",
+"screen_homes": 20480,
+"observer": {
+"name": "centre",
+"label": "home 1023",
+"home": "1023",
+"local": 1023
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 175,
+"seals_held": 20480,
+"view": "every home",
+"mesh": {
+"level": 5,
+"shift": 0,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 47029,
+"source": {
+"run": "sphere-L5",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L5/"
+}
+},
+{
+"id": "janus-L5-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 5,
+"seed": 20261224,
+"homes": "20480",
+"screen_homes": 20480,
+"observer": {
+"name": "last",
+"label": "home 20479",
+"home": "20479",
+"local": 20479
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 175,
+"seals_held": 20480,
+"view": "every home",
+"mesh": {
+"level": 5,
+"shift": 0,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 47011,
+"source": {
+"run": "sphere-L5",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L5/"
+}
+},
+{
+"id": "janus-L6-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 321,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 387,
+"seals_held": 81920,
+"view": "cells of 4 homes",
+"mesh": {
+"level": 5,
+"shift": 1,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 8170,
+"near": "janus-L6-321-home0-near",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-321-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 321,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 387,
+"seals_held": 81920,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 6,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31133,
+"whole": "janus-L6-321-home0",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 321,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "centre",
+"label": "home 4095",
+"home": "4095",
+"local": 4095
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "cells of 4 homes",
+"mesh": {
+"level": 5,
+"shift": 1,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5881,
+"near": "janus-L6-321-centre-near",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-321-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 321,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "centre",
+"label": "home 4095",
+"home": "4095",
+"local": 4095
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 6,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37127,
+"whole": "janus-L6-321-centre",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 321,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "last",
+"label": "home 81919",
+"home": "81919",
+"local": 81919
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "cells of 4 homes",
+"mesh": {
+"level": 5,
+"shift": 1,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5874,
+"near": "janus-L6-321-last-near",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-321-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 321,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "last",
+"label": "home 81919",
+"home": "81919",
+"local": 81919
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 6,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37064,
+"whole": "janus-L6-321-last",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 881,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 387,
+"seals_held": 81920,
+"view": "cells of 4 homes",
+"mesh": {
+"level": 5,
+"shift": 1,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 8170,
+"near": "janus-L6-881-home0-near",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-881-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 881,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 387,
+"seals_held": 81920,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 6,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31133,
+"whole": "janus-L6-881-home0",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 881,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "centre",
+"label": "home 4095",
+"home": "4095",
+"local": 4095
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "cells of 4 homes",
+"mesh": {
+"level": 5,
+"shift": 1,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5881,
+"near": "janus-L6-881-centre-near",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-881-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 881,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "centre",
+"label": "home 4095",
+"home": "4095",
+"local": 4095
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 6,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37117,
+"whole": "janus-L6-881-centre",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 881,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "last",
+"label": "home 81919",
+"home": "81919",
+"local": 81919
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "cells of 4 homes",
+"mesh": {
+"level": 5,
+"shift": 1,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5874,
+"near": "janus-L6-881-last-near",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-881-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 881,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "last",
+"label": "home 81919",
+"home": "81919",
+"local": 81919
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 6,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37057,
+"whole": "janus-L6-881-last",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 20261224,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 387,
+"seals_held": 81920,
+"view": "cells of 4 homes",
+"mesh": {
+"level": 5,
+"shift": 1,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 8170,
+"near": "janus-L6-20261224-home0-near",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-20261224-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 20261224,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 387,
+"seals_held": 81920,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 6,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31147,
+"whole": "janus-L6-20261224-home0",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 20261224,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "centre",
+"label": "home 4095",
+"home": "4095",
+"local": 4095
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "cells of 4 homes",
+"mesh": {
+"level": 5,
+"shift": 1,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5881,
+"near": "janus-L6-20261224-centre-near",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-20261224-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 20261224,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "centre",
+"label": "home 4095",
+"home": "4095",
+"local": 4095
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 6,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37133,
+"whole": "janus-L6-20261224-centre",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 20261224,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "last",
+"label": "home 81919",
+"home": "81919",
+"local": 81919
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "cells of 4 homes",
+"mesh": {
+"level": 5,
+"shift": 1,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5874,
+"near": "janus-L6-20261224-last-near",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L6-20261224-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 6,
+"seed": 20261224,
+"homes": "81920",
+"screen_homes": 81920,
+"observer": {
+"name": "last",
+"label": "home 81919",
+"home": "81919",
+"local": 81919
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 345,
+"seals_held": 81920,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 6,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37060,
+"whole": "janus-L6-20261224-last",
+"source": {
+"run": "sphere-L6",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L6/"
+}
+},
+{
+"id": "janus-L7-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 321,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 771,
+"seals_held": 327680,
+"view": "cells of 16 homes",
+"mesh": {
+"level": 5,
+"shift": 2,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 8041,
+"near": "janus-L7-321-home0-near",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-321-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 321,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 771,
+"seals_held": 327680,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 7,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31203,
+"whole": "janus-L7-321-home0",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 321,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "centre",
+"label": "home 16383",
+"home": "16383",
+"local": 16383
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "cells of 16 homes",
+"mesh": {
+"level": 5,
+"shift": 2,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 6027,
+"near": "janus-L7-321-centre-near",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-321-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 321,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "centre",
+"label": "home 16383",
+"home": "16383",
+"local": 16383
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 7,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37066,
+"whole": "janus-L7-321-centre",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 321,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "last",
+"label": "home 327679",
+"home": "327679",
+"local": 327679
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "cells of 16 homes",
+"mesh": {
+"level": 5,
+"shift": 2,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 6057,
+"near": "janus-L7-321-last-near",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-321-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 321,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "last",
+"label": "home 327679",
+"home": "327679",
+"local": 327679
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 7,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37062,
+"whole": "janus-L7-321-last",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 881,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 771,
+"seals_held": 327680,
+"view": "cells of 16 homes",
+"mesh": {
+"level": 5,
+"shift": 2,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 8041,
+"near": "janus-L7-881-home0-near",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-881-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 881,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 771,
+"seals_held": 327680,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 7,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31203,
+"whole": "janus-L7-881-home0",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 881,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "centre",
+"label": "home 16383",
+"home": "16383",
+"local": 16383
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "cells of 16 homes",
+"mesh": {
+"level": 5,
+"shift": 2,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 6027,
+"near": "janus-L7-881-centre-near",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-881-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 881,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "centre",
+"label": "home 16383",
+"home": "16383",
+"local": 16383
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 7,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37080,
+"whole": "janus-L7-881-centre",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 881,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "last",
+"label": "home 327679",
+"home": "327679",
+"local": 327679
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "cells of 16 homes",
+"mesh": {
+"level": 5,
+"shift": 2,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 6057,
+"near": "janus-L7-881-last-near",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-881-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 881,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "last",
+"label": "home 327679",
+"home": "327679",
+"local": 327679
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 7,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37059,
+"whole": "janus-L7-881-last",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 20261224,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 771,
+"seals_held": 327680,
+"view": "cells of 16 homes",
+"mesh": {
+"level": 5,
+"shift": 2,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 8041,
+"near": "janus-L7-20261224-home0-near",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-20261224-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 20261224,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 771,
+"seals_held": 327680,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 7,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31194,
+"whole": "janus-L7-20261224-home0",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 20261224,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "centre",
+"label": "home 16383",
+"home": "16383",
+"local": 16383
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "cells of 16 homes",
+"mesh": {
+"level": 5,
+"shift": 2,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 6027,
+"near": "janus-L7-20261224-centre-near",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-20261224-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 20261224,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "centre",
+"label": "home 16383",
+"home": "16383",
+"local": 16383
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 7,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37072,
+"whole": "janus-L7-20261224-centre",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 20261224,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "last",
+"label": "home 327679",
+"home": "327679",
+"local": 327679
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "cells of 16 homes",
+"mesh": {
+"level": 5,
+"shift": 2,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 6057,
+"near": "janus-L7-20261224-last-near",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L7-20261224-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 7,
+"seed": 20261224,
+"homes": "327680",
+"screen_homes": 327680,
+"observer": {
+"name": "last",
+"label": "home 327679",
+"home": "327679",
+"local": 327679
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 687,
+"seals_held": 327680,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 7,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37059,
+"whole": "janus-L7-20261224-last",
+"source": {
+"run": "sphere-L7",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L7/"
+}
+},
+{
+"id": "janus-L8-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 321,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1539,
+"seals_held": 1310720,
+"view": "cells of 64 homes",
+"mesh": {
+"level": 5,
+"shift": 3,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 7876,
+"near": "janus-L8-321-home0-near",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-321-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 321,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1539,
+"seals_held": 1310720,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 8,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31405,
+"whole": "janus-L8-321-home0",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 321,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "centre",
+"label": "home 65535",
+"home": "65535",
+"local": 65535
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "cells of 64 homes",
+"mesh": {
+"level": 5,
+"shift": 3,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5951,
+"near": "janus-L8-321-centre-near",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-321-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 321,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "centre",
+"label": "home 65535",
+"home": "65535",
+"local": 65535
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 8,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37071,
+"whole": "janus-L8-321-centre",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 321,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "last",
+"label": "home 1310719",
+"home": "1310719",
+"local": 1310719
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "cells of 64 homes",
+"mesh": {
+"level": 5,
+"shift": 3,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5994,
+"near": "janus-L8-321-last-near",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-321-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 321,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "last",
+"label": "home 1310719",
+"home": "1310719",
+"local": 1310719
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 8,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37064,
+"whole": "janus-L8-321-last",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 881,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1539,
+"seals_held": 1310720,
+"view": "cells of 64 homes",
+"mesh": {
+"level": 5,
+"shift": 3,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 7876,
+"near": "janus-L8-881-home0-near",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-881-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 881,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1539,
+"seals_held": 1310720,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 8,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31408,
+"whole": "janus-L8-881-home0",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 881,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "centre",
+"label": "home 65535",
+"home": "65535",
+"local": 65535
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "cells of 64 homes",
+"mesh": {
+"level": 5,
+"shift": 3,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5951,
+"near": "janus-L8-881-centre-near",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-881-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 881,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "centre",
+"label": "home 65535",
+"home": "65535",
+"local": 65535
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 8,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37058,
+"whole": "janus-L8-881-centre",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 881,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "last",
+"label": "home 1310719",
+"home": "1310719",
+"local": 1310719
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "cells of 64 homes",
+"mesh": {
+"level": 5,
+"shift": 3,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5994,
+"near": "janus-L8-881-last-near",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-881-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 881,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "last",
+"label": "home 1310719",
+"home": "1310719",
+"local": 1310719
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 8,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37066,
+"whole": "janus-L8-881-last",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 20261224,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1539,
+"seals_held": 1310720,
+"view": "cells of 64 homes",
+"mesh": {
+"level": 5,
+"shift": 3,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 7876,
+"near": "janus-L8-20261224-home0-near",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-20261224-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 20261224,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1539,
+"seals_held": 1310720,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 8,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31406,
+"whole": "janus-L8-20261224-home0",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 20261224,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "centre",
+"label": "home 65535",
+"home": "65535",
+"local": 65535
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "cells of 64 homes",
+"mesh": {
+"level": 5,
+"shift": 3,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5951,
+"near": "janus-L8-20261224-centre-near",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-20261224-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 20261224,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "centre",
+"label": "home 65535",
+"home": "65535",
+"local": 65535
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 8,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37075,
+"whole": "janus-L8-20261224-centre",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 20261224,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "last",
+"label": "home 1310719",
+"home": "1310719",
+"local": 1310719
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "cells of 64 homes",
+"mesh": {
+"level": 5,
+"shift": 3,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5994,
+"near": "janus-L8-20261224-last-near",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L8-20261224-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 8,
+"seed": 20261224,
+"homes": "1310720",
+"screen_homes": 1310720,
+"observer": {
+"name": "last",
+"label": "home 1310719",
+"home": "1310719",
+"local": 1310719
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 1369,
+"seals_held": 1310720,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 8,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37066,
+"whole": "janus-L8-20261224-last",
+"source": {
+"run": "sphere-L8",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L8/"
+}
+},
+{
+"id": "janus-L9-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 3075,
+"seals_held": 5242880,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 7757,
+"near": "janus-L9-321-home0-near",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-321-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 3075,
+"seals_held": 5242880,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31392,
+"whole": "janus-L9-321-home0",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5894,
+"near": "janus-L9-321-centre-near",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-321-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37074,
+"whole": "janus-L9-321-centre",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5938,
+"near": "janus-L9-321-last-near",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-321-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37056,
+"whole": "janus-L9-321-last",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 3075,
+"seals_held": 5242880,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 7757,
+"near": "janus-L9-881-home0-near",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-881-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 3075,
+"seals_held": 5242880,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31386,
+"whole": "janus-L9-881-home0",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5894,
+"near": "janus-L9-881-centre-near",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-881-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37061,
+"whole": "janus-L9-881-centre",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5938,
+"near": "janus-L9-881-last-near",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-881-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37071,
+"whole": "janus-L9-881-last",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 3075,
+"seals_held": 5242880,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 7757,
+"near": "janus-L9-20261224-home0-near",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-20261224-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 3075,
+"seals_held": 5242880,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31394,
+"whole": "janus-L9-20261224-home0",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5894,
+"near": "janus-L9-20261224-centre-near",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-20261224-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37068,
+"whole": "janus-L9-20261224-centre",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 20480,
+"complete": true
+},
+"bytes": 5938,
+"near": "janus-L9-20261224-last-near",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-20261224-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "complete",
+"radius": null,
+"settled": true,
+"last_version": 2735,
+"seals_held": 5242880,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37064,
+"whole": "janus-L9-20261224-last",
+"source": {
+"run": "sphere-L9",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/sphere-L9/"
+}
+},
+{
+"id": "janus-L9-R1024-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10154,
+"near": "janus-L9-R1024-321-home0-near",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-321-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31392,
+"whole": "janus-L9-R1024-321-home0",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 5974,
+"complete": false
+},
+"bytes": 11114,
+"near": "janus-L9-R1024-321-centre-near",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-321-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37074,
+"whole": "janus-L9-R1024-321-centre",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 5974,
+"complete": false
+},
+"bytes": 11075,
+"near": "janus-L9-R1024-321-last-near",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-321-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 321,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37056,
+"whole": "janus-L9-R1024-321-last",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10154,
+"near": "janus-L9-R1024-881-home0-near",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-881-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31386,
+"whole": "janus-L9-R1024-881-home0",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 5974,
+"complete": false
+},
+"bytes": 11114,
+"near": "janus-L9-R1024-881-centre-near",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-881-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37061,
+"whole": "janus-L9-R1024-881-centre",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 5974,
+"complete": false
+},
+"bytes": 11075,
+"near": "janus-L9-R1024-881-last-near",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-881-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 881,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37071,
+"whole": "janus-L9-R1024-881-last",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10154,
+"near": "janus-L9-R1024-20261224-home0-near",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-20261224-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31394,
+"whole": "janus-L9-R1024-20261224-home0",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 5974,
+"complete": false
+},
+"bytes": 11114,
+"near": "janus-L9-R1024-20261224-centre-near",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-20261224-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "centre",
+"label": "home 262143",
+"home": "262143",
+"local": 262143
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37068,
+"whole": "janus-L9-R1024-20261224-centre",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 5,
+"shift": 4,
+"flat": false,
+"cells": 5974,
+"complete": false
+},
+"bytes": 11075,
+"near": "janus-L9-R1024-20261224-last-near",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L9-R1024-20261224-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 9,
+"seed": 20261224,
+"homes": "5242880",
+"screen_homes": 5242880,
+"observer": {
+"name": "last",
+"label": "home 5242879",
+"home": "5242879",
+"local": 5242879
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1486678,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 9,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37064,
+"whole": "janus-L9-R1024-20261224-last",
+"source": {
+"run": "observers-L9-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L9-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 321,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 6,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10165,
+"near": "janus-L10-R1024-321-home0-near",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-321-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 321,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 10,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31394,
+"whole": "janus-L10-R1024-321-home0",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 321,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "centre",
+"label": "home 1048575",
+"home": "1048575",
+"local": 1048575
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 6,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11660,
+"near": "janus-L10-R1024-321-centre-near",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-321-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 321,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "centre",
+"label": "home 1048575",
+"home": "1048575",
+"local": 1048575
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 10,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37053,
+"whole": "janus-L10-R1024-321-centre",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 321,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "last",
+"label": "home 20971519",
+"home": "20971519",
+"local": 20971519
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 6,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11614,
+"near": "janus-L10-R1024-321-last-near",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-321-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 321,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "last",
+"label": "home 20971519",
+"home": "20971519",
+"local": 20971519
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 10,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37056,
+"whole": "janus-L10-R1024-321-last",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 881,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 6,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10165,
+"near": "janus-L10-R1024-881-home0-near",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-881-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 881,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 10,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31389,
+"whole": "janus-L10-R1024-881-home0",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 881,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "centre",
+"label": "home 1048575",
+"home": "1048575",
+"local": 1048575
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 6,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11660,
+"near": "janus-L10-R1024-881-centre-near",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-881-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 881,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "centre",
+"label": "home 1048575",
+"home": "1048575",
+"local": 1048575
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 10,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37073,
+"whole": "janus-L10-R1024-881-centre",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 881,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "last",
+"label": "home 20971519",
+"home": "20971519",
+"local": 20971519
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 6,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11614,
+"near": "janus-L10-R1024-881-last-near",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-881-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 881,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "last",
+"label": "home 20971519",
+"home": "20971519",
+"local": 20971519
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 10,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37064,
+"whole": "janus-L10-R1024-881-last",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 20261224,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 6,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10165,
+"near": "janus-L10-R1024-20261224-home0-near",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-20261224-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 20261224,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 10,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 31397,
+"whole": "janus-L10-R1024-20261224-home0",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 20261224,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "centre",
+"label": "home 1048575",
+"home": "1048575",
+"local": 1048575
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 6,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11660,
+"near": "janus-L10-R1024-20261224-centre-near",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-20261224-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 20261224,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "centre",
+"label": "home 1048575",
+"home": "1048575",
+"local": 1048575
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 10,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37070,
+"whole": "janus-L10-R1024-20261224-centre",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 20261224,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "last",
+"label": "home 20971519",
+"home": "20971519",
+"local": 20971519
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 6,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11614,
+"near": "janus-L10-R1024-20261224-last-near",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L10-R1024-20261224-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 10,
+"seed": 20261224,
+"homes": "20971520",
+"screen_homes": 20971520,
+"observer": {
+"name": "last",
+"label": "home 20971519",
+"home": "20971519",
+"local": 20971519
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 10,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37058,
+"whole": "janus-L10-R1024-20261224-last",
+"source": {
+"run": "observers-L10-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L10-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 321,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 7,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10173,
+"near": "janus-L11-R1024-321-home0-near",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-321-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 321,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 11,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 32629,
+"whole": "janus-L11-R1024-321-home0",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 321,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "centre",
+"label": "home 4194303",
+"home": "4194303",
+"local": 4194303
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 7,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L11-R1024-321-centre-near",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-321-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 321,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "centre",
+"label": "home 4194303",
+"home": "4194303",
+"local": 4194303
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 11,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37073,
+"whole": "janus-L11-R1024-321-centre",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 321,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "last",
+"label": "home 83886079",
+"home": "83886079",
+"local": 83886079
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 7,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L11-R1024-321-last-near",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-321-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 321,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "last",
+"label": "home 83886079",
+"home": "83886079",
+"local": 83886079
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 11,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37071,
+"whole": "janus-L11-R1024-321-last",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 881,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 7,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10173,
+"near": "janus-L11-R1024-881-home0-near",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-881-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 881,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 11,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 32636,
+"whole": "janus-L11-R1024-881-home0",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 881,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "centre",
+"label": "home 4194303",
+"home": "4194303",
+"local": 4194303
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 7,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L11-R1024-881-centre-near",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-881-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 881,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "centre",
+"label": "home 4194303",
+"home": "4194303",
+"local": 4194303
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 11,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37066,
+"whole": "janus-L11-R1024-881-centre",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 881,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "last",
+"label": "home 83886079",
+"home": "83886079",
+"local": 83886079
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 7,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L11-R1024-881-last-near",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-881-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 881,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "last",
+"label": "home 83886079",
+"home": "83886079",
+"local": 83886079
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 11,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37071,
+"whole": "janus-L11-R1024-881-last",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 20261224,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 7,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10173,
+"near": "janus-L11-R1024-20261224-home0-near",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-20261224-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 20261224,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 11,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 32627,
+"whole": "janus-L11-R1024-20261224-home0",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 20261224,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "centre",
+"label": "home 4194303",
+"home": "4194303",
+"local": 4194303
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 7,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L11-R1024-20261224-centre-near",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-20261224-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 20261224,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "centre",
+"label": "home 4194303",
+"home": "4194303",
+"local": 4194303
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 11,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37062,
+"whole": "janus-L11-R1024-20261224-centre",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 20261224,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "last",
+"label": "home 83886079",
+"home": "83886079",
+"local": 83886079
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 7,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L11-R1024-20261224-last-near",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L11-R1024-20261224-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 11,
+"seed": 20261224,
+"homes": "83886080",
+"screen_homes": 83886080,
+"observer": {
+"name": "last",
+"label": "home 83886079",
+"home": "83886079",
+"local": 83886079
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 11,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37067,
+"whole": "janus-L11-R1024-20261224-last",
+"source": {
+"run": "observers-L11-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L11-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-321-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 321,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10183,
+"near": "janus-L12-R1024-321-home0-near",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-321-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 321,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 33800,
+"whole": "janus-L12-R1024-321-home0",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-321-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 321,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "centre",
+"label": "home 16777215",
+"home": "16777215",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L12-R1024-321-centre-near",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-321-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 321,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "centre",
+"label": "home 16777215",
+"home": "16777215",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37067,
+"whole": "janus-L12-R1024-321-centre",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-321-last",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 321,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "last",
+"label": "home 335544319",
+"home": "335544319",
+"local": 335544319
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L12-R1024-321-last-near",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-321-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 321,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "last",
+"label": "home 335544319",
+"home": "335544319",
+"local": 335544319
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37076,
+"whole": "janus-L12-R1024-321-last",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-881-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 881,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10183,
+"near": "janus-L12-R1024-881-home0-near",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-881-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 881,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 33804,
+"whole": "janus-L12-R1024-881-home0",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-881-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 881,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "centre",
+"label": "home 16777215",
+"home": "16777215",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L12-R1024-881-centre-near",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-881-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 881,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "centre",
+"label": "home 16777215",
+"home": "16777215",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37064,
+"whole": "janus-L12-R1024-881-centre",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-881-last",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 881,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "last",
+"label": "home 335544319",
+"home": "335544319",
+"local": 335544319
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L12-R1024-881-last-near",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-881-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 881,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "last",
+"label": "home 335544319",
+"home": "335544319",
+"local": 335544319
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37074,
+"whole": "janus-L12-R1024-881-last",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-20261224-home0",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 20261224,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": false,
+"cells": 5249,
+"complete": false
+},
+"bytes": 10183,
+"near": "janus-L12-R1024-20261224-home0-near",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-20261224-home0-near",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 20261224,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "home0",
+"label": "home 0",
+"home": "0",
+"local": 0
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1312769,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": false,
+"cells": 8161,
+"complete": false,
+"near": 80
+},
+"bytes": 33819,
+"whole": "janus-L12-R1024-20261224-home0",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-20261224-centre",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 20261224,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "centre",
+"label": "home 16777215",
+"home": "16777215",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L12-R1024-20261224-centre-near",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-20261224-centre-near",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 20261224,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "centre",
+"label": "home 16777215",
+"home": "16777215",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37075,
+"whole": "janus-L12-R1024-20261224-centre",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-20261224-last",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 20261224,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "last",
+"label": "home 335544319",
+"home": "335544319",
+"local": 335544319
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": false,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L12-R1024-20261224-last-near",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L12-R1024-20261224-last-near",
+"law": "janus",
+"kind": "sphere",
+"level": 12,
+"seed": 20261224,
+"homes": "335544320",
+"screen_homes": 335544320,
+"observer": {
+"name": "last",
+"label": "home 335544319",
+"home": "335544319",
+"local": 335544319
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": false,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37081,
+"whole": "janus-L12-R1024-20261224-last",
+"source": {
+"run": "observers-L12-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/observers-L12-R1024/"
+}
+},
+{
+"id": "janus-L202-R1024-321-observer0",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 321,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": true,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L202-R1024-321-observer0-near",
+"source": {
+"run": "slice-L202-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R1024/"
+}
+},
+{
+"id": "janus-L202-R1024-321-observer0-near",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 321,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": true,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37076,
+"whole": "janus-L202-R1024-321-observer0",
+"source": {
+"run": "slice-L202-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R1024/"
+}
+},
+{
+"id": "janus-L202-R1024-881-observer0",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 881,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": true,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L202-R1024-881-observer0-near",
+"source": {
+"run": "slice-L202-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R1024/"
+}
+},
+{
+"id": "janus-L202-R1024-881-observer0-near",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 881,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": true,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37077,
+"whole": "janus-L202-R1024-881-observer0",
+"source": {
+"run": "slice-L202-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R1024/"
+}
+},
+{
+"id": "janus-L202-R1024-20261224-observer0",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 20261224,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "cells of 256 homes",
+"mesh": {
+"level": 8,
+"shift": 4,
+"flat": true,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11613,
+"near": "janus-L202-R1024-20261224-observer0-near",
+"source": {
+"run": "slice-L202-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R1024/"
+}
+},
+{
+"id": "janus-L202-R1024-20261224-observer0-near",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 20261224,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 1024 contacts",
+"radius": 1024,
+"settled": false,
+"last_version": 1028,
+"seals_held": 1574401,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": true,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37065,
+"whole": "janus-L202-R1024-20261224-observer0",
+"source": {
+"run": "slice-L202-R1024",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R1024/"
+}
+},
+{
+"id": "janus-L202-R2048-321-observer0",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 321,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 2048 contacts",
+"radius": 2048,
+"settled": false,
+"last_version": 2052,
+"seals_held": 6294529,
+"view": "cells of 1,024 homes",
+"mesh": {
+"level": 7,
+"shift": 5,
+"flat": true,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11606,
+"near": "janus-L202-R2048-321-observer0-near",
+"source": {
+"run": "slice-L202-R2048",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R2048/"
+}
+},
+{
+"id": "janus-L202-R2048-321-observer0-near",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 321,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 2048 contacts",
+"radius": 2048,
+"settled": false,
+"last_version": 2052,
+"seals_held": 6294529,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": true,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37076,
+"whole": "janus-L202-R2048-321-observer0",
+"source": {
+"run": "slice-L202-R2048",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R2048/"
+}
+},
+{
+"id": "janus-L202-R2048-881-observer0",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 881,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 2048 contacts",
+"radius": 2048,
+"settled": false,
+"last_version": 2052,
+"seals_held": 6294529,
+"view": "cells of 1,024 homes",
+"mesh": {
+"level": 7,
+"shift": 5,
+"flat": true,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11606,
+"near": "janus-L202-R2048-881-observer0-near",
+"source": {
+"run": "slice-L202-R2048",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R2048/"
+}
+},
+{
+"id": "janus-L202-R2048-881-observer0-near",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 881,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 2048 contacts",
+"radius": 2048,
+"settled": false,
+"last_version": 2052,
+"seals_held": 6294529,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": true,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37077,
+"whole": "janus-L202-R2048-881-observer0",
+"source": {
+"run": "slice-L202-R2048",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R2048/"
+}
+},
+{
+"id": "janus-L202-R2048-20261224-observer0",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 20261224,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 2048 contacts",
+"radius": 2048,
+"settled": false,
+"last_version": 2052,
+"seals_held": 6294529,
+"view": "cells of 1,024 homes",
+"mesh": {
+"level": 7,
+"shift": 5,
+"flat": true,
+"cells": 6337,
+"complete": false
+},
+"bytes": 11606,
+"near": "janus-L202-R2048-20261224-observer0-near",
+"source": {
+"run": "slice-L202-R2048",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R2048/"
+}
+},
+{
+"id": "janus-L202-R2048-20261224-observer0-near",
+"law": "janus",
+"kind": "slice",
+"level": 202,
+"seed": 20261224,
+"homes": "826319960987810748689894135040963799785505853705351524105810994093007239045389182281486513049644106059489015031279197880320",
+"screen_homes": 16777216,
+"observer": {
+"name": "centre",
+"label": "observer 0",
+"home": "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894015",
+"local": 16777215
+},
+"delivery": "to 2048 contacts",
+"radius": 2048,
+"settled": false,
+"last_version": 2052,
+"seals_held": 6294529,
+"view": "every home within 80 contacts",
+"mesh": {
+"level": 12,
+"shift": 0,
+"flat": true,
+"cells": 9721,
+"complete": false,
+"near": 80
+},
+"bytes": 37065,
+"whole": "janus-L202-R2048-20261224-observer0",
+"source": {
+"run": "slice-L202-R2048",
+"url": "https://dovybzrnzxfo1.cloudfront.net/local-replays/janus/20261224-janus-v1/slice-L202-R2048/"
+}
+}
+]
+}
