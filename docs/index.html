@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050c0d"><title>Large Defect Collider · replays of the Janus repair law</title>
-<meta name="description" content="Replay experiments of the repair law of Observer Patch Holography, Janus v1: the screen of homes settling on the left, and on the right what a named observer reads from the seals that reach it, as a field that grows with its own versions.">
+<meta name="theme-color" content="#050c0d"><title>Large Defect Collider · Observer Patch Holography simulator</title>
+<meta name="description" content="Observer Patch Holography simulator running the Janus repair law: the screen of homes settling on the left, and on the right what a named observer reads from the seals that reach it.">
 <link rel="canonical" href="https://ldc.floatingpragma.ai/">
 <link rel="icon" href="favicon.ico?v=9" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.svg?v=9" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="player/site.css?v=6">
@@ -9,7 +9,8 @@
 </head><body>
 <header class="mast"><a class="brand" href="./"><svg viewBox="0 0 15 14" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges"><path d="M6 0h3v2H6z M5 2h5v2H5z M4 4h3v2H4z M8 4h3v2H8z M3 6h3v2H3z M9 6h3v2H9z M2 8h3v2H2z M10 8h3v2h-3z M1 10h3v2H1z M11 10h3v2h-3z M0 12h3v2H0z M12 12h3v2h-3z"/></svg><span class="brand-maker">Pragma Research</span><span class="brand-name">Large Defect Collider</span></a><nav aria-label="Main navigation"><a href="./" aria-current="page">Player</a><a href="experiments.html">Experiments</a><a href="https://github.com/muellerberndt/large-defect-collider">GitHub</a><a href="https://floatingpragma.ai/ai-agents/">AI agent guide</a></nav></header>
 <main class="page" id="main">
-<div class="head player-head"><div class="title"><h1 id="law-title">Janus</h1>
+<div class="head player-head"><div class="title"><h1 id="law-title">Large Defect Collider</h1>
+<p class="lede">Observer Patch Holography simulator running the Janus repair law</p>
 </div>
 <div class="strip" id="chooser"><label>Experiment<select id="experiment" aria-label="Experiment: what the right panel shows"></select></label><label>Screen<select id="where" aria-label="Screen"></select></label><label>Seed<select id="seed" aria-label="Seed"></select></label><label>Observer<select id="observer" aria-label="Observer"></select></label><label id="drawn-box" hidden>Homes drawn<select id="drawn" aria-label="Homes drawn"></select></label><button type="button" id="open-local">Open a replay file…</button><input id="local" type="file" multiple hidden accept=".json,.npz"></div></div>
 <p id="run-info" class="run-info"></p>
