@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 from browser_site import ROOT, fits, served
 
-READY = "document.querySelector('#clock-bookmark')?.getAttribute('href') !== '#'"
+READY = "(b => b !== null && b.getAttribute('href') !== '#')(document.querySelector('#clock-bookmark'))"
 
 
 def endpoint(reader):
@@ -97,7 +97,7 @@ def check(page, base):
     assert json.loads(event.value.path().read_text()) == data
     assert fits(page)
     page.get_by_role("link", name="The fifth observer’s book").click()
-    page.wait_for_function("document.querySelector('#bookmark')?.getAttribute('href') !== '#'")
+    page.wait_for_function("(b => b !== null && b.getAttribute('href') !== '#')(document.querySelector('#bookmark'))")
     assert page.url == base + "?view=volume"
     page.get_by_role("link", name="Two clocks on one payment").click()
     page.wait_for_function(READY)

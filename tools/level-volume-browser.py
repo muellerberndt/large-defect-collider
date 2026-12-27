@@ -14,7 +14,7 @@ DATA = json.loads(
     .removesuffix(";\n")
 )
 
-READY = "document.querySelector('#bookmark')?.getAttribute('href') !== '#'"
+READY = "(b => b !== null && b.getAttribute('href') !== '#')(document.querySelector('#bookmark'))"
 
 
 def check(page, base):
