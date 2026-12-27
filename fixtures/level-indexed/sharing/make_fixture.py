@@ -3,9 +3,9 @@
 
 The law's files are never run in place. Copy them into a scratch tree first:
 
-    TREE/law-search/level_indexed_repair/screen.py
-    TREE/law-search/sm_einstein_reference/screen.py
-    TREE/law-search/sm_einstein_reference/settle_level3.py
+    TREE/LAW/screen.py                (LAW: the folder of the repair law's reference program)
+    TREE/SKETCH/screen.py             (SKETCH: the folder of the sketch's reference program)
+    TREE/SKETCH/settle_level3.py
     TREE/records/{settlement.js,full_publication.js,consensus_view.js,level3.js}
     TREE/records/arrivals-{4,5,6}.npz
 
@@ -208,8 +208,8 @@ def main():
     parser.add_argument("out", type=Path)
     args = parser.parse_args()
     tree = args.tree.resolve()
-    if any(part in ("law-search", "large-defect-collider-lir", "Volumes") for part in tree.parts[:-1]) and "scratchpad" not in tree.parts:
-        raise SystemExit("Run on a scratch copy of the law's files")
+    if not (tree / "LAW").is_dir() or not (tree / "SKETCH").is_dir():
+        raise SystemExit("Run on a scratch copy of the law's files that holds LAW/ and SKETCH/")
     lines = []
 
     def log(text):
@@ -217,15 +217,15 @@ def main():
         print(text, flush=True)
 
     sources = {
-        "law-search/level_indexed_repair/screen.py": tree / "law-search/level_indexed_repair/screen.py",
-        "law-search/sm_einstein_reference/screen.py": tree / "law-search/sm_einstein_reference/screen.py",
-        "law-search/sm_einstein_reference/settle_level3.py": tree / "law-search/sm_einstein_reference/settle_level3.py",
+        "LAW/screen.py": tree / "LAW/screen.py",
+        "SKETCH/screen.py": tree / "SKETCH/screen.py",
+        "SKETCH/settle_level3.py": tree / "SKETCH/settle_level3.py",
     }
     digests = {name: file_sha(path) for name, path in sources.items()}
-    lir = load("lir_screen", sources["law-search/level_indexed_repair/screen.py"])
-    supply_screen_import(sources["law-search/sm_einstein_reference/screen.py"], lir)
-    sl3 = load("settle_level3", sources["law-search/sm_einstein_reference/settle_level3.py"])
-    smr = load("smr_screen", sources["law-search/sm_einstein_reference/screen.py"])
+    lir = load("lir_screen", sources["LAW/screen.py"])
+    supply_screen_import(sources["SKETCH/screen.py"], lir)
+    sl3 = load("settle_level3", sources["SKETCH/settle_level3.py"])
+    smr = load("smr_screen", sources["SKETCH/screen.py"])
     assert smr.Screen is lir.Screen
 
     # 1. The screen: tables of the refined icosahedron.
@@ -293,7 +293,7 @@ def main():
     )
 
     made = dict(python=sys.version.split()[0], numpy=np.__version__, sources=digests,
-                sketchScreen="law-search/level_indexed_repair/screen.py", log=lines)
+                sketchScreen="LAW/screen.py", log=lines)
     args.out.mkdir(parents=True, exist_ok=True)
     reference = dict(made=made, screens=screens, sharing=sharing, books=event_books)
     (args.out / "reference.json").write_text(json.dumps(reference, separators=(",", ":")) + "\n")

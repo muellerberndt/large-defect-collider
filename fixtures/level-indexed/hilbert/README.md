@@ -12,7 +12,7 @@ response of the optical comparator and of the sharp instrument are supplied.
 | File | What it holds | SHA-256 |
 |---|---|---|
 | `reference.json` | Output of the sketch's own code for the readers the page ports | `aa2f37a54ba8124d8ebede27e6ea64b9ec278a4b39f6a6f8b4cf60028c8ca099` |
-| `make_fixture.py` | The generator of `reference.json` and of the page data | `43392281e778dbab39f45c7ab1a8a43af2a34b6c0c57ccd7795d835b2aeec3be` |
+| `make_fixture.py` | The generator of `reference.json` and of the page data | `dec3d19689ac1e7781e1dafc11f2d3cf0278f9b8356587f7c01f53200dbfd060` |
 
 The generator also writes `docs/kernel/level-indexed/hilbert-data.json`
 (SHA-256 `7104cc2688e96ab2a3d3228f7162b56ecc4c9f85b77227168185c263c7ad97eb`):
@@ -24,11 +24,11 @@ hand stamps). It holds no result; the page computes every result from it.
 
 Nothing ran inside the sketch's folder. Byte-identical copies of the sketch's
 sources and of the inputs they read were placed in a scratch tree with the
-layout of the research workspace (`law-search/sm_einstein_reference/` and the
-model package of the research repository that the sketch imports), with
-`make_fixture.py` two folders up:
+layout of the research workspace (`WORKSPACE/SKETCH/` and the model package of
+the research repository that the sketch imports), with `make_fixture.py` two
+folders up. `SKETCH` stands for the folder of the sketch's reference program and `LAW` for that of the repair law; neither is public.
 
-    cd py/law-search/sm_einstein_reference
+    cd py/WORKSPACE/SKETCH
     python3 -B ../../make_fixture.py reference.json hilbert-data.json
 
 Interpreter: Python 3.13.7 with NumPy 2.3.5 and SymPy 1.14.0. The run takes
@@ -47,7 +47,7 @@ byte-identical.
 
 ## Source files and their digests
 
-Sketch files (folder `law-search/sm_einstein_reference`):
+Sketch files (folder `SKETCH`):
 
 | File | SHA-256 |
 |---|---|
@@ -85,7 +85,7 @@ Model package of the research repository (folder `reverse-engineering-reality/mo
 
 | File | SHA-256 |
 |---|---|
-| The screen chart (`Screen`), byte-identical with `law-search/level_indexed_repair/screen.py` | `9af0c759ec5b0f0c66b99e3c7e288a2dda54fef8f0276452b9dda4c6a7429bed` |
+| The screen chart (`Screen`), byte-identical with `LAW/screen.py` | `9af0c759ec5b0f0c66b99e3c7e288a2dda54fef8f0276452b9dda4c6a7429bed` |
 | `__init__.py` | `eff7e4cc748c51d89ef0dd1626dbe42a9bd453a2d6933eb26eb96cbc36113078` |
 | `cosmology.py` | `3647de1533bc882fd2bf98ec625e755199300b83ee92a23218d6324776b1eb1e` |
 | `candidate_laws/__init__.py` | `4d6cbe61ec4b45784f06532f8d06d5650e958fb8d74419f0f2ce42e246e0edd1` |

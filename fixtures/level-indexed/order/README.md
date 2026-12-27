@@ -33,7 +33,8 @@ ones its `SHA256SUMS` lists. Their uncompressed text has SHA-256
 
 Nothing ran inside the law folder or on the archive volume. Byte-identical
 copies of the source files were placed in a scratch folder `LAW_COPY` in the
-layout of the law folder `law-search/level_indexed_repair`:
+layout of the law folder `LAW` (the folder of the repair law's reference
+program, which is not public):
 
     engine.py  opening.py  screen.py  ports.py  three_phase.py  service.c  rotor.c  verify.py
     data/L202-321-equal-stock-original.npz

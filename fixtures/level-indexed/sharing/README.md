@@ -17,12 +17,12 @@ every home. The kernel and this fixture use the three sides on every sphere.
 
 | File | What it holds | SHA-256 |
 |---|---|---|
-| `reference.json` | Output of the law's own code: screens, sharing runs and books of pages | `5ca7b893f06b415a758d5ff46da9cb80e0c8ae0a495cc38a12f4c5b53e5dd08a` |
+| `reference.json` | Output of the law's own code: screens, sharing runs and books of pages | `63095a99be95bd5d9a8de3f6fe27bad5a84671b3ba84e0366e223eafb6ee6461` |
 | `records.json` | Extracts of the law's stored records, checked against the law's code by the generator | `c0fd052686c5a93a5621ddcbc3b740452c64a7bc3f546010e44447e9e6413b37` |
 | `arrivals-4.npz` | Copy of the stored arrival array of Level 4 | `52ad305ccc3c7357f6d1ab6a46e27a20e2749a795654d1c0b951c342996e9266` |
 | `arrivals-5.npz` | Copy of the stored arrival array of Level 5 | `a8beae8768d9b2b86fd1da2189646b66024e753b38a1767c9e4b8eb80acf863e` |
 | `arrivals-6.npz` | Copy of the stored arrival array of Level 6 | `a51b011e86151ccee48dadf5bfa481c8f6182b5ded4cd52ed7ba99b1521f2204` |
-| `make_fixture.py` | The generator of `reference.json`, `records.json` and the page data | `0c4e185e4d722c6774b75dc8810d0dc25c08af67beef504c64c4c27e85f81ee3` |
+| `make_fixture.py` | The generator of `reference.json`, `records.json` and the page data | `63b22f5b41a25d22913afcaf30375bbb32aa107e0cf35fb13474f0e25b2e8209` |
 
 The generator also writes `docs/kernel/level-indexed/sharing-data.json`
 (`18d6f35e0649843d0050b3b4080faafd7d42ed4600fabe96f17bc744d60c774f`): for
@@ -32,18 +32,18 @@ the side table, the arrival table and the originals on every page.
 ## How they were made
 
 Nothing ran inside the law folders or on the archive volume. Byte-identical
-copies of the source files were placed in a scratch folder `TREE`:
+copies of the source files were placed in a scratch folder `TREE`. `SKETCH` stands for the folder of the sketch's reference program and `LAW` for that of the repair law; neither is public.
 
 | Copy | Source | SHA-256 |
 |---|---|---|
-| `law-search/level_indexed_repair/screen.py` | the law's screen | `9af0c759ec5b0f0c66b99e3c7e288a2dda54fef8f0276452b9dda4c6a7429bed` |
-| `law-search/sm_einstein_reference/screen.py` | the sketch's publication of pages | `00048640de24743f7a93cae92058e1f15ec27a67398dbe772c9f70d8823719af` |
-| `law-search/sm_einstein_reference/settle_level3.py` | the sketch's sharing on the three sides | `2509239cb6247ab4d4689e90ae952f9c47fe0fe639805c881b6227669898c1e8` |
-| `records/settlement.js` | `law-search/sm_einstein_reference/site/data/settlement.js` | `d0ee3afa90c62120cbc5bd32229e767f8419164653c912d9132dee8303150a00` |
-| `records/full_publication.js` | `law-search/sm_einstein_reference/site/data/full_publication.js` | `b15c8190a15f3766fdd91b8beaf659420cea51ea85d60e5203ad7fcb4da164a1` |
-| `records/consensus_view.js` | `law-search/sm_einstein_reference/site/data/consensus_view.js` | `d2765a1fcc6f153ebd47306016f2825e3a2b9dcf069e0147e9b72e076f5e99af` |
-| `records/level3.js` | `law-search/sm_einstein_reference/site/data/level3.js` | `a7e239f99278ef93f0671bb4c3aa26e7fe8085d2e76b64a23597f318fc135c74` |
-| `records/arrivals-{4,5,6}.npz` | `runs/oph-all-home-20261226/arrivals-{4,5,6}.npz` of the stored release `full-publication-and-deep-receivers-20261226-293f8ae458fd` | as in the table above |
+| `LAW/screen.py` | the law's screen | `9af0c759ec5b0f0c66b99e3c7e288a2dda54fef8f0276452b9dda4c6a7429bed` |
+| `SKETCH/screen.py` | the sketch's publication of pages | `00048640de24743f7a93cae92058e1f15ec27a67398dbe772c9f70d8823719af` |
+| `SKETCH/settle_level3.py` | the sketch's sharing on the three sides | `2509239cb6247ab4d4689e90ae952f9c47fe0fe639805c881b6227669898c1e8` |
+| `records/settlement.js` | `SKETCH/site/data/settlement.js` | `d0ee3afa90c62120cbc5bd32229e767f8419164653c912d9132dee8303150a00` |
+| `records/full_publication.js` | `SKETCH/site/data/full_publication.js` | `b15c8190a15f3766fdd91b8beaf659420cea51ea85d60e5203ad7fcb4da164a1` |
+| `records/consensus_view.js` | `SKETCH/site/data/consensus_view.js` | `d2765a1fcc6f153ebd47306016f2825e3a2b9dcf069e0147e9b72e076f5e99af` |
+| `records/level3.js` | `SKETCH/site/data/level3.js` | `a7e239f99278ef93f0671bb4c3aa26e7fe8085d2e76b64a23597f318fc135c74` |
+| `records/arrivals-{4,5,6}.npz` | `runs/SHARING-WHOLE-L{4,5,6}/arrivals-{4,5,6}.npz` of release 20261227-lir-v1 | as in the table above |
 
 The `MANIFEST.json` of that release lists the same digests for the four site
 data files and the three arrival arrays.
@@ -56,7 +56,7 @@ Python 3.13.7 with NumPy 2.3.5. One run takes about 25 s and 0.8 GB.
 
 The sketch's `screen.py` imports `Screen` from a module path of an earlier
 layout of the workspace. The file at that path has the same bytes as
-`law-search/level_indexed_repair/screen.py`, so the generator loads that file
+`LAW/screen.py`, so the generator loads that file
 and registers it under the name the import asks for. For the books of pages it
 sets the sketch's module values `HOMES` and `NEIGHBOURS` to every home and its
 three sides in side order. The source files stay unchanged.

@@ -3,7 +3,7 @@
 Run in the scratch tree, which holds byte-identical copies of the sketch's
 sources and of the inputs they read:
 
-    cd py/law-search/sm_einstein_reference
+    cd py/WORKSPACE/SKETCH
     ~/.pyenv/versions/3.13.7/bin/python -B ../../make_fixture.py FIXTURE.json DATA.json
 
 It regenerates the two stored outputs (hilbert.js, journal_qubit.js) with the

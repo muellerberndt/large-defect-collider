@@ -18,8 +18,9 @@ stored records of the law that the page shows beside its own results.
 ## How they were made
 
 Nothing ran inside the law folder. Byte-identical copies of the source files
-were placed in a scratch folder in the layout of the law folder
-`law-search/level_indexed_repair`, with `make_fixture.py` beside `ports.py`:
+were placed in a scratch folder in the layout of the law folder `LAW` (the
+folder of the repair law's reference program, which is not public), with
+`make_fixture.py` beside `ports.py`:
 
     ports.py  screen.py  engine.py  opening.py  three_phase.py  reference.py  payments.py
     experiments/spectrometer/symmetry/read.py
