@@ -42,11 +42,12 @@ with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
     download.value.save_as(file)
     page.click("#start")
     page.set_input_files("#file", file)
-    ready()
-    assert (
-        page.input_value("#slider") == "1326"
-        and page.get_attribute("#Bea", "aria-pressed") == "true"
+    # The stage stays shown while the saved run settles; wait for its frame.
+    page.wait_for_function(
+        'document.getElementById("slider").value === "1326"', timeout=110000
     )
+    ready()
+    assert page.get_attribute("#Bea", "aria-pressed") == "true"
     bad = json.loads(file.read_text())
     bad["summary"]["payments"] += 1
     file.write_text(json.dumps(bad))

@@ -12,7 +12,7 @@ against the ten published archives.
 
 | File | What it holds | SHA-256 |
 |---|---|---|
-| `manifest.json` | Byte copy of the manifest of release `20261227-lir-v1`: for each of the ten archives its file name, bytes, SHA-256, history fingerprint, settings, homes, payments, absorbed units, journal bytes and the credits of Ada and Bea | `d87655fa536484fd69fcf528ffc9524c7f08d5472c1f995b616b392559659526` |
+| `manifest.json` | Byte copy of the manifest that the law's authors wrote for the ten native archives, which release `20261227-lir-v1` publishes with the same bytes and SHA-256 as the runs `LIR-01-WHOLE-L0` to `LIR-01-WHOLE-L5`, `LIR-01-WHOLE-L4-REVERSE-PRIORITY`, `LIR-01-WHOLE-L0-PLACEMENT-12`, `LIR-01-PATCH-202` and `LIR-01-PATCH-202-MUTE-FIFTH`: for each archive its file name, bytes, SHA-256, history fingerprint, settings, homes, payments, absorbed units, journal bytes and the credits of Ada and Bea | `d87655fa536484fd69fcf528ffc9524c7f08d5472c1f995b616b392559659526` |
 | `journals.json.gz` | Journals and reports written by the law's own `engine.py` over the stored arrays of six archives | `66f8ed5bafcfdaede86273389a920551f7ce0ac8635b2308f9a6349bd8f99925` |
 | `make_fixture.py` | The generator of `journals.json.gz` | `411f51b34c01e04fc8b6e7dbbe960a6953a77fccc80e809dd4c8906303aa46ac` |
 | `receipt.json` | Receipt of the replay test of 27 December 2026: the result line and table of `tools/level-view-replay-test.mjs`, the ten archives it reproduced, and the browser check (nine runs replayed in Chromium, the run on the sphere of size 5 a download) | `1e36410cb7ce6c29813a79c72a734018221fda7e8567398308f1425fb6af71e4` |
@@ -34,8 +34,10 @@ differs.
 
 ## How they were made
 
-**`manifest.json`.** Copied byte for byte from the manifest that lists the
-native archives of the release. The test pins its SHA-256.
+**`manifest.json`.** Copied byte for byte from the manifest that the law's
+authors wrote for the ten native archives. The release holds the same archives,
+and its own `manifest.json` names each with its run identifier. The test pins
+the SHA-256 of the copy.
 
 **`journals.json.gz`.** Nothing ran inside the law's folder. Byte-identical
 copies of five source files of the law went into a scratch folder `LAWDIR`. The
