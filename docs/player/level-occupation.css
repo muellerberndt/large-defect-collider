@@ -1,0 +1,18 @@
+#occupation { max-width: 1100px !important; }
+#occupation .choose { display:flex; gap:1rem; flex-wrap:wrap; margin:1.3rem 0; }
+#occupation select { max-width:100%; }
+#occupation h2 { margin:.2rem 0 .7rem; font-size:1.35rem; }
+#occupation .below { margin-top:1rem; }
+#occupation .sequence { display:grid; gap:.4rem; margin:.3rem 0 1rem; }
+#occupation .sequence button { display:flex; justify-content:space-between; gap:.4rem; text-align:left; align-items:center; min-width:0; padding:.65rem .75rem; }
+#occupation .sequence small, #occupation .paging { color:var(--sub); font-family:var(--mono); }
+#occupation .paging { display:flex; align-items:center; justify-content:space-between; }
+#occupation .units { display:flex; gap:.5rem; margin:1rem 0; }
+#occupation .units i { width:2rem; height:1.2rem; border-radius:4px; background:var(--accent); }
+#occupation .units i:first-child { background:var(--warm); }
+#occupation .units i.empty { background:transparent; border:1px dashed var(--sub); }
+#occupation #routes { padding-left:1.2rem; line-height:1.65; }
+#occupation .readout p { max-width:75ch; }
+#occupation #models[hidden] { display:none; }
+@media(max-width:540px) { #occupation .choose { display:grid; } #occupation .sequence button { flex-wrap:wrap; } #occupation .bench { grid-template-columns:minmax(0,1fr); } }
+

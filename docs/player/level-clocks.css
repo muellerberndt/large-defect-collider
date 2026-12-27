@@ -1,0 +1,14 @@
+.clock-settings{display:flex;align-items:end;flex-wrap:wrap;gap:.85rem 1.25rem;margin:1.2rem 0}
+.clock-settings select,.ticket-nav input{width:100%;max-width:100%}
+.ticket-nav{display:flex;align-items:end;gap:.65rem;margin:.9rem 0 1.4rem}
+.ticket-nav label{width:min(15rem,60%);min-width:0}
+.ticket-nav label span{display:inline}
+.ticket-nav button{min-width:44px}
+.ticket-nav input{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;font:1rem var(--mono);min-height:42px;padding:0 .6rem;box-sizing:border-box}
+.clock-words h3{color:var(--arm);font-family:var(--mono)}
+#clock-enrolled caption{font:.78rem var(--mono);text-align:left;color:var(--sub);padding:.5rem 0}
+#clock-enrolled td:first-child{text-align:left}
+#clock-enrolled button{width:100%;max-width:6.8rem;padding:.3rem .5rem}
+.cut-list p{border-inline-start:2px solid var(--line);padding-inline-start:.65rem}
+#clock-digest,#prior-digest{overflow-wrap:anywhere}
+@media(max-width:480px){.clock-settings{display:grid;grid-template-columns:1fr;width:100%}.ticket-nav{gap:.35rem}}

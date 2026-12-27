@@ -1,0 +1,246 @@
+{
+  "law": "level_indexed_repair/0.1",
+  "level": 202,
+  "reverse": false,
+  "source": "experiments/current/advance/orbit/recurrence/capture/spending-202.json",
+  "sha256": "28c00ca9294226820578629a1f813392a18dc7fe659ef01a6a98cae2eed70468",
+  "contactColumns": [
+    "source",
+    "side",
+    "ordinal",
+    "version",
+    "credit",
+    "payee",
+    "arrive",
+    "received",
+    "labels"
+  ],
+  "rows": [
+    {
+      "grants": [
+        1460
+      ],
+      "starts": [],
+      "history": "af2510f3d047d83f0458a9d12ac258a046e3d62e9020f7ef6f350f58cbda1d12",
+      "words": 392752,
+      "misses": 0,
+      "firstMiss": null,
+      "expected": "93dbcefa0d8579844e49fa0f1335c15c4abdac2c25442521d541d93160a339b1",
+      "observed": "93dbcefa0d8579844e49fa0f1335c15c4abdac2c25442521d541d93160a339b1",
+      "payments": 196558,
+      "links": 0,
+      "meetings": [],
+      "receiver": {
+        "grant": [
+          1843,
+          0,
+          4,
+          23,
+          12,
+          1712,
+          23,
+          12,
+          1
+        ],
+        "stockAtReceipt": 3,
+        "outgoing": [
+          [
+            1712,
+            0,
+            4,
+            24,
+            12,
+            1847,
+            23,
+            12,
+            1
+          ],
+          [
+            1712,
+            1,
+            5,
+            25,
+            12,
+            1585,
+            25,
+            13,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "grants": [
+        1460
+      ],
+      "starts": [
+        1456
+      ],
+      "history": "3ed10e22e4703e638133df6b786c3ab1c95dec43b38d1c0b5212b5464e9c71f8",
+      "words": 392754,
+      "misses": 0,
+      "firstMiss": null,
+      "expected": "e88f10058b6c33f68b5c3bf8da99821dff2379f153daa87e18f73c101ae412b7",
+      "observed": "e88f10058b6c33f68b5c3bf8da99821dff2379f153daa87e18f73c101ae412b7",
+      "payments": 196559,
+      "links": 313,
+      "meetings": [],
+      "receiver": {
+        "grant": [
+          1843,
+          0,
+          4,
+          22,
+          11,
+          1712,
+          23,
+          12,
+          1
+        ],
+        "stockAtReceipt": 3,
+        "outgoing": [
+          [
+            1712,
+            0,
+            4,
+            24,
+            12,
+            1847,
+            23,
+            12,
+            1
+          ],
+          [
+            1712,
+            1,
+            5,
+            25,
+            12,
+            1585,
+            25,
+            13,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "grants": [
+        1460
+      ],
+      "starts": [
+        1018
+      ],
+      "history": "daf3e3d724c257f21d5142a7576da55e0e968937d26d7970db80f3e6e0bfa01e",
+      "words": 392754,
+      "misses": 0,
+      "firstMiss": null,
+      "expected": "8bbbfdfba05a4c34bb988f62a2d083410ebe48a531a7a9fb5a6142460adccc8f",
+      "observed": "8bbbfdfba05a4c34bb988f62a2d083410ebe48a531a7a9fb5a6142460adccc8f",
+      "payments": 196559,
+      "links": 313,
+      "meetings": [],
+      "receiver": {
+        "grant": [
+          1843,
+          0,
+          4,
+          22,
+          11,
+          1712,
+          21,
+          11,
+          1
+        ],
+        "stockAtReceipt": 3,
+        "outgoing": [
+          [
+            1712,
+            2,
+            4,
+            23,
+            12,
+            1843,
+            23,
+            12,
+            1
+          ],
+          [
+            1712,
+            0,
+            4,
+            24,
+            12,
+            1847,
+            23,
+            12,
+            1
+          ],
+          [
+            1712,
+            1,
+            5,
+            25,
+            12,
+            1585,
+            25,
+            13,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "grants": [
+        1460
+      ],
+      "starts": [
+        1456,
+        1018
+      ],
+      "history": "99066a9736a4c4ee88185408910640debfd4336e795ac80eae277fbe315f2559",
+      "words": 392756,
+      "misses": 0,
+      "firstMiss": null,
+      "expected": "6c7592c4c3b832189f5bb176a699eaebb2d79cf28a0ac051356136cc132d1ebc",
+      "observed": "6c7592c4c3b832189f5bb176a699eaebb2d79cf28a0ac051356136cc132d1ebc",
+      "payments": 196560,
+      "links": 836,
+      "meetings": [
+        [
+          19,
+          1843,
+          22,
+          2
+        ]
+      ],
+      "receiver": {
+        "grant": [
+          1843,
+          0,
+          4,
+          23,
+          12,
+          1712,
+          24,
+          12,
+          1
+        ],
+        "stockAtReceipt": 2,
+        "outgoing": [
+          [
+            1712,
+            1,
+            5,
+            25,
+            12,
+            1585,
+            26,
+            14,
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

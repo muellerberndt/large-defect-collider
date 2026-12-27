@@ -1,0 +1,50 @@
+:root{--cyan:#4af1f2;--line:#234248}
+.brand svg{color:var(--cyan)}
+#status,#scope,.caption,#proof,.study p{color:var(--sub);font-size:.9rem;line-height:1.52}
+#status{margin:.6rem 0 1.05rem;min-height:1.35rem;font-family:var(--mono);font-size:.78rem}
+.player-head .title{flex-basis:16rem}
+#instrument{padding:1.2rem 1.35rem}
+#instrument h3{font-size:clamp(1.2rem,2vw,1.68rem);line-height:1.2;margin:0 0 1rem}
+#meters{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:1.45rem;padding:.8rem 0 .9rem;border-block:1px solid var(--line)}
+#meters>div+div{padding-left:1.1rem;border-left:1px solid var(--line)}
+#meters b{display:block;font:500 clamp(1.25rem,2.4vw,1.92rem)/1.2 var(--mono);color:#edfcfa}
+#meters span,.eyebrow{display:block;color:var(--sub);font:.69rem/1.5 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+#reading p{font-size:.96rem;line-height:1.52;margin:.65rem 0}
+#reading b{color:var(--accent)}
+#reading .hint{font-size:.81rem;color:var(--sub)}
+#reading .callout{border-left:2px solid var(--accent);padding:.75rem .9rem;background:#0c292d;font-size:.91rem;margin:1rem 0}
+#reading .warn{border-color:var(--warm);background:#291f14;color:#ffd69b}
+.sequence{display:flex;gap:.36rem;flex-wrap:wrap;margin:.65rem 0 .85rem}
+.sequence button{font-size:1.05rem;display:grid;justify-items:center;padding:.45rem .52rem;min-width:2.2rem;gap:.32rem;color:var(--accent);background:#113639}
+.sequence small{font-size:.64rem;color:#b6cecd}
+.sequence button.train{color:#fafbfa;background:#213137}
+.sequence button.bad{color:var(--warm);background:#382816;border-color:#85572c}
+.sequence button.future{color:#99aeb4;background:#091516;border-style:dashed}
+.sequence button.current{border-color:white}
+.history{margin:.7rem 0;border-top:1px solid var(--line)}
+.history button{display:grid;width:100%;grid-template-columns:2.6fr 4fr 3fr;gap:.5rem;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;font-size:.78rem}
+.history button.here{background:#123638;color:var(--cyan)}
+.history button:hover{background:#163438}
+.history span:last-child{text-align:right}
+#scope{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+#jumps{gap:.42rem;margin-top:.9rem}
+#jumps button{font-size:.75rem;min-height:34px}
+#raw{margin-top:1rem;color:var(--accent);font-size:.87rem}
+summary{cursor:pointer}
+#entry{white-space:pre-wrap;overflow-wrap:anywhere;max-height:26rem}
+#proof{overflow-wrap:anywhere}
+#evidence h2{margin:.95rem 0 .25rem;font-size:1rem}
+.caption{padding:.75rem 1rem;min-height:4.3rem}
+#legend{font-size:.69rem;max-width:66%}
+#contact{overflow-wrap:anywhere}
+#studies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem;margin:2rem 0}
+.study{padding:1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.study p{margin-bottom:1rem}
+.study a{margin-right:1.1rem;display:inline-block;font:500 .84rem var(--mono);padding:.35rem 0}
+button.primary{background:var(--cyan);border-color:var(--cyan)}
+@media(max-width:1220px){#chooser{gap:.45rem}.player-head .title{flex-basis:100%}}
+@media(max-width:890px){#instrument{padding:1rem}.canvas{height:clamp(255px,45vh,430px)}.caption{font-size:.82rem;min-height:auto}}
+@media(max-width:560px){#chooser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#chooser label:nth-child(1){grid-column:span 3}#chooser label:nth-child(2){grid-column:span 2}#chooser button{padding:.3rem;font-size:.74rem}#legend{font-size:.6rem}.panel-head{padding:.55rem .8rem}.panel-head button{padding:.38rem .55rem}#meters>div+div{padding-left:.45rem}#meters span{font-size:.61rem}.history button{font-size:.69rem}.transport{padding:.6rem}.transport #play{min-width:3.25rem}}
+@media(min-width:891px){.canvas{height:clamp(300px,calc(100vh - 434px),610px)}}
+@media(min-width:891px) and (max-width:1220px){.canvas{height:clamp(280px,calc(100vh - 492px),610px)}}
+@media(max-width:540px){.panel-head .strip{gap:.35rem}.panel-head .strip button{font-size:.7rem;padding:.3rem .44rem}.panel-head h2{font-size:.65rem}.transport #speed{display:block;max-width:4.4rem}.transport{grid-template-columns:auto auto minmax(2rem,1fr) auto auto}.transport output{grid-column:1/-1;grid-row:2}}

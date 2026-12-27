@@ -1,0 +1,147 @@
+/* The causal order rebuilt from books, and an observer's own clock. Every selector starts with .lv-order. */
+.lv-order{display:block;min-width:0;color:var(--ink);--lv-order-a:#37afb1;--lv-order-b:#c58b50}
+.lv-order *{min-width:0}
+.lv-order .lv-order-head h2{margin:.35rem 0 .2rem;font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.lv-order .lv-order-head .lede{margin-top:.5rem}
+.lv-order .eyebrow{color:var(--accent);font:550 .7rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.lv-order p{margin:0}
+.lv-order h3{margin:1.1rem 0 .45rem;font:600 .98rem/1.3 var(--sans);letter-spacing:-.01em}
+.lv-order h3:first-child{margin-top:.2rem}
+.lv-order .lv-order-panel>p,.lv-order .lv-order-clock p{margin:.45rem 0 0;color:#c4d4d5;font:.86rem/1.58 var(--sans);max-width:74ch}
+.lv-order .lv-order-note{margin:.55rem 0 0;color:var(--sub);font:.8rem/1.55 var(--sans);max-width:78ch}
+.lv-order .lv-order-wait{margin:.6rem 0;color:var(--sub);font:.78rem/1.5 var(--mono)}
+
+/* The bar: the three screens and the status line */
+.lv-order .lv-order-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:1.1rem 0 1rem}
+.lv-order .lv-order-seg{display:flex;flex-wrap:wrap;gap:.35rem}
+.lv-order .lv-order-seg button{min-height:36px}
+.lv-order .lv-order-seg button[aria-pressed=true],.lv-order .lv-order-tabs [aria-selected=true],.lv-order .lv-order-heads button[aria-pressed=true],
+.lv-order .lv-order-zoom[aria-pressed=true]{border-color:var(--accent);background:#123638;color:var(--ink)}
+.lv-order .lv-order-status{flex:1 1 22rem;margin:0;color:var(--sub);font:.76rem/1.55 var(--mono)}
+.lv-order .lv-order-status.warn{color:var(--warm)}
+
+/* Two cards: the world lines and the readings */
+.lv-order .lv-order-bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.lv-order .lv-order-card{padding:1rem 1.1rem;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.lv-order .lv-order-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.6rem}
+.lv-order .lv-order-zoom{min-height:32px;padding:.3rem .65rem;font-size:.74rem}
+
+/* World lines */
+.lv-order .lv-order-heads{display:grid;gap:3px;margin-bottom:.35rem}
+.lv-order .lv-order-heads button{display:flex;flex-direction:column;align-items:center;gap:.05rem;min-height:40px;padding:.25rem .15rem;overflow:hidden}
+.lv-order .lv-order-heads b{max-width:100%;overflow:hidden;font:600 .74rem/1.2 var(--mono);text-overflow:ellipsis;white-space:nowrap}
+.lv-order .lv-order-heads small{max-width:100%;overflow:hidden;color:var(--sub);font:.62rem/1.2 var(--mono);text-overflow:ellipsis;white-space:nowrap}
+.lv-order .lv-order-scroll{position:relative;height:28rem;overflow-x:hidden;overflow-y:auto;border:1px solid var(--line);border-radius:4px;background:#081315;overscroll-behavior:contain}
+.lv-order .lv-order-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lv-order .lv-order-canvas{display:block;cursor:pointer}
+.lv-order .lv-order-legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.55rem 0 0;color:var(--sub);font:.72rem/1.5 var(--mono)}
+.lv-order .lv-order-legend span{display:inline-flex;align-items:center;gap:.4rem}
+.lv-order .lv-order-legend i{display:inline-block;flex:none;width:.7rem;height:.7rem;border-radius:50%}
+.lv-order .lv-order-legend i.in,.lv-order .lv-order-legend i.fwd{background:var(--lv-order-a)}
+.lv-order .lv-order-legend i.out{box-shadow:inset 0 0 0 1.5px var(--lv-order-b)}
+.lv-order .lv-order-legend i.bwd{background:var(--lv-order-b)}
+.lv-order .lv-order-legend i.sel{box-shadow:inset 0 0 0 1.5px #fff}
+.lv-order .lv-order-legend i.mark{border-radius:1px;box-shadow:inset 0 0 0 1px var(--ink)}
+.lv-order .lv-order-step{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 0}
+.lv-order .lv-order-step button{min-height:34px;font-size:.74rem}
+.lv-order .lv-order-entry{margin:.7rem 0 0;padding:.6rem .8rem;border-left:2px solid var(--accent);background:#0e2926}
+.lv-order .lv-order-entry p{margin:.3rem 0 0;color:#c4d4d5;font:.84rem/1.55 var(--sans)}
+.lv-order .lv-order-entry p.lead{margin-top:0;color:#e2f4f5;font-weight:600}
+
+/* The books shown: map, chips and the list */
+.lv-order .lv-order-pick{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.lv-order .lv-order-pick .eyebrow{margin-bottom:.5rem}
+.lv-order .lv-order-map{display:flex;justify-content:center}
+.lv-order svg.lv-order-net{display:block;width:100%;height:auto}
+.lv-order svg.lv-order-net polygon.half{fill:#0c2023;stroke:none;cursor:pointer}
+.lv-order svg.lv-order-net polygon.half:hover{fill:#17393c}
+.lv-order svg.lv-order-net polygon.half.on{fill:#1d5a5d}
+.lv-order svg.lv-order-net polygon.half.reader{fill:#245f62}
+.lv-order svg.lv-order-net polygon.half.on.reader{fill:var(--lv-order-a)}
+.lv-order svg.lv-order-net polygon.half.chosen{stroke:var(--warm);stroke-width:.035}
+.lv-order svg.lv-order-net polygon.home{fill:none;stroke:var(--line2);stroke-width:.02;pointer-events:none}
+.lv-order svg.lv-order-net text.name{fill:var(--sub);font:600 .17px var(--mono);text-anchor:middle;pointer-events:none}
+.lv-order svg.lv-order-net text.name.reader{fill:var(--ink);font-size:.24px}
+.lv-order .lv-order-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0 0}
+.lv-order .lv-order-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.1rem .1rem .1rem .55rem;border:1px solid var(--line2);border-radius:999px;color:var(--ink);font:.74rem/1.3 var(--mono)}
+.lv-order .lv-order-chip.chosen{border-color:var(--warm)}
+.lv-order .lv-order-chip button{min-height:28px;min-width:28px;padding:0 .4rem;border:0;border-radius:999px;background:none;color:var(--sub);font-size:.86rem}
+.lv-order .lv-order-add{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.65rem 0 0;color:var(--sub);font:.76rem/1.4 var(--mono)}
+.lv-order .lv-order-add select{flex:1 1 12rem;max-width:22rem}
+
+/* The readings */
+.lv-order .lv-order-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+.lv-order .lv-order-tabs button{min-height:36px}
+.lv-order .lv-order-panel{outline:none}
+.lv-order .lv-order-panel:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.lv-order .lv-order-wide{max-width:100%;margin:.55rem 0 0;overflow-x:auto}
+.lv-order .lv-order-wide.lv-order-rows-box{max-height:24rem;overflow-y:auto;border-bottom:1px solid var(--line)}
+.lv-order table{width:100%;border-collapse:collapse;font-size:.8rem}
+.lv-order table th,.lv-order table td{padding:.38rem .45rem;white-space:normal;vertical-align:top}
+.lv-order table thead th{position:sticky;top:0;background:var(--panel);color:var(--sub);font:.68rem/1.35 var(--mono)}
+.lv-order table tbody th{color:#c4d4d5;font:.8rem/1.4 var(--sans)}
+.lv-order table td{font-variant-numeric:tabular-nums}
+.lv-order table tbody tr:hover{background:none}
+.lv-order table.lv-order-rows td,.lv-order table.lv-order-rows tbody th{padding:.26rem .4rem;font:.74rem/1.35 var(--mono)}
+.lv-order table.lv-order-rows td:last-child{white-space:nowrap}
+.lv-order table.lv-order-rows tbody tr{cursor:pointer}
+.lv-order table.lv-order-rows tbody tr:hover{background:#0d2427}
+.lv-order table.lv-order-rows tbody tr.here{background:#123638}
+.lv-order table.lv-order-rows tbody tr.here th{box-shadow:inset 2px 0 var(--accent)}
+.lv-order table.lv-order-edits td:nth-child(2){font:600 .74rem/1.4 var(--mono);white-space:nowrap}
+.lv-order table.lv-order-edits td:last-child{color:#c4d4d5;font:.8rem/1.5 var(--sans)}
+.lv-order table.lv-order-arms td,.lv-order table.lv-order-acks td{font:.78rem/1.4 var(--mono)}
+@media(min-width:561px){.lv-order table.lv-order-arms td{white-space:nowrap}}
+.lv-order .lv-order-bars{margin:.6rem 0 0}
+.lv-order .lv-order-bars .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 4.5rem;align-items:center;gap:.6rem;padding:.25rem 0}
+.lv-order .lv-order-bars .what{color:#c4d4d5;font:.8rem/1.35 var(--sans)}
+.lv-order .lv-order-bars .bar{display:block;height:12px;border-left:1px solid var(--line2)}
+.lv-order .lv-order-bars .bar i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--lv-order-a)}
+.lv-order .lv-order-bars .bar i.open{background:repeating-linear-gradient(135deg,var(--lv-order-b) 0 3px,transparent 3px 6px)}
+.lv-order .lv-order-bars b{color:var(--ink);font:600 .78rem/1 var(--mono);text-align:right}
+.lv-order .lv-order-act{margin:.8rem 0 0}
+.lv-order ul.lv-order-list{margin:.6rem 0 0;padding:0;list-style:none}
+.lv-order ul.lv-order-list li{margin:0 0 .3rem;padding-left:.7rem;border-left:2px solid var(--line2);color:#c4d4d5;font:.8rem/1.5 var(--sans)}
+
+/* Clocks */
+.lv-order .lv-order-clock{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.4rem 1rem;align-items:start}
+.lv-order .lv-order-clock p:first-child{margin-top:0}
+.lv-order svg.lv-order-dial{display:block;width:100%;max-width:8.5rem}
+.lv-order svg.lv-order-dial path.sector{fill:#0c2023;stroke:var(--line2);stroke-width:1}
+.lv-order svg.lv-order-dial path.sector.on{fill:#1d5a5d;stroke:var(--accent)}
+.lv-order svg.lv-order-dial text.tick{fill:var(--sub);font:11px var(--mono);text-anchor:middle}
+.lv-order svg.lv-order-dial line.hand{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.lv-order svg.lv-order-dial circle.hub{fill:var(--panel);stroke:var(--line2)}
+.lv-order svg.lv-order-dial text.laps{fill:var(--ink);font:600 12px var(--mono);text-anchor:middle}
+.lv-order svg.lv-order-plot{display:block;width:100%;max-width:30rem;margin:.8rem 0 0}
+.lv-order svg.lv-order-plot.square{max-width:24rem}
+.lv-order svg.lv-order-plot path.axis{fill:none;stroke:var(--line2);stroke-width:1}
+.lv-order svg.lv-order-plot path.curve{fill:none;stroke:var(--lv-order-a);stroke-width:2;stroke-linejoin:round}
+.lv-order svg.lv-order-plot text.tick{fill:var(--sub);font:10px var(--mono)}
+.lv-order svg.lv-order-plot circle.at{fill:var(--warm);stroke:var(--panel);stroke-width:2}
+.lv-order svg.lv-order-plot circle.fwd{fill:var(--lv-order-a)}
+.lv-order svg.lv-order-plot circle.bwd{fill:var(--lv-order-b)}
+
+.lv-order .lv-order-supplied{margin:1rem 0 0;padding:.7rem .9rem;border:1px solid var(--line);border-radius:6px;color:var(--sub);font:.8rem/1.6 var(--sans)}
+
+@media(max-width:1000px){
+  .lv-order .lv-order-bench{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .lv-order .lv-order-card{padding:.8rem .7rem}
+  .lv-order .lv-order-scroll{height:22rem}
+  .lv-order .lv-order-heads b{font-size:.66rem}
+  .lv-order .lv-order-heads small{font-size:.56rem}
+  .lv-order .lv-order-clock{grid-template-columns:6.5rem minmax(0,1fr)}
+  .lv-order .lv-order-bars .row{grid-template-columns:minmax(0,1fr) 3.6rem;gap:.2rem .5rem}
+  .lv-order .lv-order-bars .bar{grid-column:1/-1;grid-row:2}
+  .lv-order table th,.lv-order table td{padding:.32rem .3rem}
+  .lv-order table.lv-order-rows td,.lv-order table.lv-order-rows tbody th{padding:.22rem .18rem;font-size:.64rem}
+  .lv-order table.lv-order-rows thead th{padding:.3rem .18rem;font-size:.6rem}
+}
+@media(max-width:400px){
+  .lv-order table.lv-order-rows td,.lv-order table.lv-order-rows tbody th,.lv-order table.lv-order-rows thead th{padding-left:.1rem;padding-right:.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .lv-order .lv-order-scroll{scroll-behavior:auto}
+}

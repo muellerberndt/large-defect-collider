@@ -1,0 +1,44 @@
+#volume{max-width:1120px!important}
+#volume .arm-a{--arm:var(--warm)}
+#volume .arm-b{--arm:var(--accent)}
+#volume .preparations,#volume .count-grid,#volume .words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+#volume .preparations{max-width:660px;margin:1.5rem 0 1.1rem}
+#volume .prep{display:flex;align-items:center;gap:.8rem;border-inline-start:3px solid var(--arm);padding:.2rem .85rem}
+#volume .prep strong{font:600 1.8rem var(--mono);color:var(--arm)}
+#volume .prep span{font:500 1.1rem var(--mono)}
+#volume .prep small{display:block;color:var(--sub);font:.78rem/1.45 var(--sans);margin-top:.15rem}
+#volume .panel,#volume .journal{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:clamp(.95rem,2.2vw,1.6rem);min-width:0}
+#volume h2{margin:0 0 .5rem;font-size:1.35rem}
+#volume p{line-height:1.55}
+#volume .panel p,#volume .journal-head p{color:#c4d7d6}
+#volume .disclose{margin:.9rem 0 .4rem}
+#volume button,#volume select{min-height:42px}
+#volume .data{width:100%;border-collapse:collapse;font:.88rem var(--mono);margin:.75rem 0}
+#volume .data td,#volume .data th{padding:.5rem .2rem;border-bottom:1px solid var(--line);text-align:right}
+#volume .data th:first-child{text-align:left}
+#volume .data th{font-weight:500;color:var(--sub)}
+#volume .data [class^=arm-],#volume .counts [class^=arm-] b{color:var(--arm)}
+#volume .counts{display:flex;flex-wrap:wrap;gap:1.4rem;margin:.9rem 0}
+#volume .counts small,#volume .counts b{display:block;font-family:var(--mono)}
+#volume .counts small{font-size:.74rem;color:var(--sub)}
+#volume .counts b{font-size:clamp(1.6rem,3.5vw,2.4rem)}
+#volume .note,#volume .words small{color:var(--sub);font-size:.86rem}
+#volume .journal{margin:1rem 0;background:linear-gradient(125deg,var(--panel2),var(--panel))}
+#volume .journal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+#volume .journal-head p{max-width:70ch}
+#volume .journal label{color:var(--sub);font:.78rem var(--mono)}
+#volume #reader{min-width:135px}
+#volume .word-menu{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+#volume .seek{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;margin:.9rem 0}
+#volume .seek label,#volume #word{width:100%;min-width:0}
+#volume .seek button{width:44px}
+#volume .words>div{border-inline-start:2px solid var(--arm);padding:.35rem .75rem}
+#volume .words .eyebrow{color:var(--arm)}
+#volume .words h3{margin:.35rem 0;font-size:1.2rem}
+#volume #order{margin-top:.7rem}
+#volume #digest{overflow-wrap:anywhere}
+#volume .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#volume .forecasts{border:0;padding:.15rem 0;margin-top:.55rem}
+#volume .forecasts p{margin:.45rem 0}
+@media(max-width:650px){#volume .count-grid{grid-template-columns:1fr}#volume .journal-head{display:grid}#volume .preparations{gap:.2rem}}
+@media(max-width:440px){#volume .words{grid-template-columns:1fr}#volume .prep{gap:.4rem;padding-left:.5rem}#volume .prep strong{font-size:1.5rem}#volume .prep small{font-size:.72rem}}

@@ -1,0 +1,196 @@
+// The views of the player. Each view is one module with mount(root, options) that returns
+// {destroy()}, its style sheets and the checks that test its numbers and its page. The player
+// opens a view with ./?view=<name> and passes the other query parameters as options. The list
+// of experiments (experiments.html) is written from the entries below.
+//
+// Adding a view takes one entry here: name, module, css, title, tests and the questions it
+// answers. A question names its group, its parameters, optional links to other preparations
+// (links: [label, parameters]) and, where the view replays records of
+// the published release, the identifiers of those runs (runs) or of the run whose settled
+// opening it starts from (bank). Otherwise source says where its numbers come from.
+
+export const groups = [
+  {id: '1', title: '1 · Substrate', note: 'Which records the repair keeps, and what each settlement reproduces.'},
+  {id: '2a', title: '2a · Observer measurements', note: 'What one named observer reads in its own book, on its own clock.'},
+  {id: '2b', title: '2b · Shared order and geometry', note: 'What several observers agree on, and which charts fit their records.'},
+];
+
+const page = ['level-hands.css'];
+
+export const views = [
+  {
+    name: 'settle', module: './level-view-settle.js', css: [], tests: ['tools/level-indexed-test.mjs', 'tools/level-browser.py'],
+    title: 'Large Defect Collider',
+    entries: [
+      {group: '2a', params: {experiment: 'flight', arm: 'single', seed: 1477},
+        question: 'Do the next ports in Ada’s and Bea’s books fit one unit released at Ada?',
+        links: [['One release', {experiment: 'flight', arm: 'single', seed: 1477}], ['Two releases', {experiment: 'flight', arm: 'double', seed: 1477}],
+          ['No release', {experiment: 'flight', arm: 'blank', seed: 1477}]]},
+      {group: '2a', params: {experiment: 'flight', arm: 'single', seed: 64018},
+        question: 'At her credit 3, does Ada’s confirmed return tell one release from two?',
+        links: [['One release', {experiment: 'flight', arm: 'single', seed: 64018}], ['Two releases', {experiment: 'flight', arm: 'double', seed: 64018}]]},
+      {group: '2a', params: {experiment: 'flight', arm: 'single', seed: 64032, observer: 'Bea'},
+        question: 'Does the stamp on Bea’s direct receipts rule out a second launch at Ada?',
+        links: [['One release', {experiment: 'flight', arm: 'single', seed: 64032, observer: 'Bea'}],
+          ['Two at Ada', {experiment: 'flight', arm: 'double', seed: 64032, observer: 'Bea'}],
+          ['Second far away', {experiment: 'flight', arm: 'remote', seed: 64032, observer: 'Bea'}]]},
+      {group: '2a', params: {experiment: 'sphere', arm: 'single'}, question: 'Does the same test work on a whole sphere of 5,120 homes?',
+        links: [['One release', {experiment: 'sphere', arm: 'single'}], ['Two releases', {experiment: 'sphere', arm: 'double'}],
+          ['No release', {experiment: 'sphere', arm: 'blank'}]]},
+      {group: '2a', params: {experiment: 'boundary', arm: 'ordinary'},
+        question: 'At which entry can Ada tell a patch of radius 50 from one of radius 150?',
+        links: [['Radius 50', {experiment: 'boundary', arm: 'ordinary'}], ['Radius 150', {experiment: 'boundary', arm: 'wide'}]],
+        runs: ['LIR-01-PATCH-202', 'LIR-01-PATCH-R50-R150']},
+      {group: '2b', params: {experiment: 'neighbours', arm: 'ordinary'}, question: 'How do Ada and Bea come to agree on the marks they hold?',
+        links: [['Ordinary', {experiment: 'neighbours', arm: 'ordinary'}], ['Mute source 4', {experiment: 'neighbours', arm: 'control'}]],
+        runs: ['LIR-01-WHOLE-L0-PLACEMENT-12']},
+      {group: '2b', params: {experiment: 'deadline', arm: 'ordinary'}, question: 'Does Ada hold Bea’s confirmation by her tick 80?',
+        links: [['Ordinary', {experiment: 'deadline', arm: 'ordinary'}], ['Reverse priority', {experiment: 'deadline', arm: 'control'}]],
+        runs: ['LIR-01-WHOLE-L4', 'LIR-01-WHOLE-L4-REVERSE-PRIORITY']},
+      {group: '2b', params: {experiment: 'receipt', arm: 'ordinary'}, question: 'Did Bea keep the same original as Ada?',
+        links: [['Ordinary', {experiment: 'receipt', arm: 'ordinary'}], ['Mute source 4', {experiment: 'receipt', arm: 'control'}]],
+        runs: ['LIR-01-PATCH-202', 'LIR-01-PATCH-202-MUTE-FIFTH']},
+    ],
+  },
+  {
+    name: 'replay', module: './level-view-replay.js', css: ['level-view-replay.css'], tests: ['tools/level-view-replay-test.mjs'],
+    title: 'Replay a stored history',
+    options: query => ({base: query.get('base') || undefined, everyRun: query.has('every')}),
+    entries: [
+      {group: '1', question: 'Does this browser settle each published run to the same bytes?',
+        runs: ['LIR-01-WHOLE-L0', 'LIR-01-WHOLE-L1', 'LIR-01-WHOLE-L2', 'LIR-01-WHOLE-L3', 'LIR-01-WHOLE-L4', 'LIR-01-WHOLE-L5',
+          'LIR-01-WHOLE-L4-REVERSE-PRIORITY', 'LIR-01-WHOLE-L0-PLACEMENT-12', 'LIR-01-PATCH-202', 'LIR-01-PATCH-202-MUTE-FIFTH']},
+    ],
+  },
+  {
+    name: 'ports', module: './level-view-ports.js', css: ['level-view-ports.css'], tests: ['tools/level-view-ports-test.mjs'],
+    title: 'The cell with twelve ports',
+    entries: [
+      {group: '1', question: 'What does an instrument installed in the cell do with its twelve ports?', source: 'Computed in this browser'},
+    ],
+  },
+  {
+    name: 'hands', module: './level-view-hands.js', css: page, tests: ['tools/level-hands-test.mjs', 'tools/level-hands-browser.py'],
+    title: 'A meeting at Ada',
+    entries: [
+      {group: '1', question: 'Where are the extra units, read from the hands of all books after settlement?'},
+    ],
+  },
+  {
+    name: 'reserve', module: './level-view-reserve.js', css: [...page, 'level-reserve.css'], tests: ['tools/level-reserve-browser.py'],
+    title: 'The reserve at 1577',
+    entries: [
+      {group: '1', question: 'What stays at observer 1577 after it pays its three neighbours?',
+        runs: ['LIR-01-PATCH-202', 'LIR-01-PATCH-SOURCES']},
+    ],
+  },
+  {
+    name: 'donor', module: './level-view-donor.js', css: [...page, 'level-donor.css'], tests: ['tools/level-donor-browser.py'],
+    title: 'Two clocks at the donor threshold',
+    entries: [
+      {group: '2a', question: 'How many credits lie between two numbered payments on each of two clocks?',
+        runs: ['LIR-01-PATCH-202', 'LIR-01-PATCH-DOSE', 'LIR-01-PATCH-SOURCES']},
+    ],
+  },
+  {
+    name: 'occupation', module: './level-view-occupation.js', css: [...page, 'level-occupation.css'], tests: ['tools/level-occupation-browser.py'],
+    title: 'Two payments at observer 1230',
+    entries: [
+      {group: '2a', question: 'Which source reached which exit at observer 1230?', runs: ['LIR-01-PATCH-SOURCES']},
+    ],
+  },
+  {
+    name: 'funded', module: './level-view-funded.js', css: [...page, 'level-funded.css'], tests: ['tools/level-funded-browser.py'],
+    title: 'When does observer 1585 hear from 1712?',
+    entries: [
+      {group: '2a', question: 'On which of its own credits does observer 1585 hear from 1712?', source: 'Stored native records'},
+    ],
+  },
+  {
+    name: 'clocks', module: './level-view-clocks.js', css: [...page, 'level-volume.css', 'level-clocks.css'], tests: ['tools/level-clocks-browser.py'],
+    title: 'Two clocks on one payment',
+    entries: [
+      {group: '2a', question: 'Do the two clocks on one payment repeat the same sequence?', source: 'Stored native records'},
+    ],
+  },
+  {
+    name: 'volume', module: './level-view-volume.js', css: [...page, 'level-volume.css'], tests: ['tools/level-volume-browser.py'],
+    title: 'The fifth observer’s book',
+    entries: [
+      {group: '2a', question: 'Can four boundary counts predict how many payments reach observer 28?', source: 'Stored native records'},
+    ],
+  },
+  {
+    name: 'sources', module: './level-view-sources.js', css: [...page, 'level-sources.css'], tests: ['tools/level-sources-browser.py', 'tools/level-sources-check.mjs'],
+    title: 'Where did the signal start?',
+    entries: [
+      {group: '2a', question: 'Which funding sites fit the counts at Ada’s and Bea’s doors?', bank: 'LIR-01-HIDDEN-LANE'},
+    ],
+  },
+  {
+    name: 'hilbert', module: './level-view-hilbert.js', css: ['level-view-hilbert.css'], tests: ['tools/level-view-hilbert-test.mjs'],
+    title: 'A Hilbert-space description from recorded counts',
+    entries: [
+      {group: '2a', question: 'How does Ada build a description with two complex coordinates from her counts?',
+        source: 'Computed in this browser'},
+    ],
+  },
+  {
+    name: 'order', module: './level-view-order.js', css: ['level-view-order.css'], tests: ['tools/level-view-order-test.mjs'],
+    title: 'The causal order rebuilt from books',
+    entries: [
+      {group: '2b', params: {screen: 'neighbours'}, question: 'Which order of events does each book fix, alone and pooled?',
+        runs: ['LIR-01-WHOLE-L0-PLACEMENT-12']},
+      {group: '2b', params: {screen: 'deadline'}, question: 'Does the pooled order survive a reversed receiving priority?',
+        runs: ['LIR-01-WHOLE-L4', 'LIR-01-WHOLE-L4-REVERSE-PRIORITY']},
+      {group: '2b', params: {screen: 'receipt'}, question: 'Which first report reaches Bea in the region of 3,226 homes?',
+        runs: ['LIR-01-PATCH-202']},
+    ],
+  },
+  {
+    name: 'sharing', module: './level-view-sharing.js', css: ['level-view-sharing.css'], tests: ['tools/level-view-sharing-test.mjs'],
+    title: 'How an observer’s book grows',
+    entries: [
+      {group: '2b', question: 'How does a book grow until every observer holds every original?', runs: ['SHARING-WHOLE-L4']},
+    ],
+  },
+  {
+    name: 'reunion', module: './level-view-reunion.js', css: [...page, 'level-reunion.css'], tests: ['tools/level-reunion-browser.py'],
+    title: 'Two paths meet again',
+    entries: [
+      {group: '2b', question: 'Which of two paths reaches observer 28 first, in 28’s own book?', bank: 'LIR-01-WHOLE-L0'},
+    ],
+  },
+  {
+    name: 'folded', module: './level-view-folded.js', css: [...page, 'level-folded.css'], tests: ['tools/level-reunion-browser.py'],
+    title: 'Ada’s returns on the folded chart',
+    entries: [
+      {group: '2b', question: 'Which chart of Ada’s neighbourhood fits her two direct returns?', runs: ['LIR-01-PATCH-202']},
+    ],
+  },
+  // The view of the dimension of the paid order joins here when its files and test exist.
+  // {
+  //   name: 'dimension', module: './level-view-dimension.js', css: ['level-view-dimension.css'],
+  //   tests: ['tools/level-view-dimension-test.mjs'], title: '…',
+  //   entries: [{group: '2b', question: '…', runs: ['LIR-01-UNLABELLED-SURVEY']}],
+  // },
+];
+
+export function viewNamed(name) {
+  return views.find(view => view.name === (name || 'settle')) ?? null;
+}
+
+// Options of a view from the query of the page.
+export function optionsOf(view, query) {
+  if (view.options) return view.options(query);
+  return Object.fromEntries([...query].filter(([key]) => key !== 'view'));
+}
+
+// The address of one entry, relative to the folder of the site.
+export function entryHref(view, entry = {}) {
+  const query = new URLSearchParams();
+  if (view.name !== 'settle') query.set('view', view.name);
+  for (const [key, value] of Object.entries(entry.params ?? {})) query.set(key, value);
+  const text = query.toString();
+  return './' + (text ? '?' + text : '');
+}

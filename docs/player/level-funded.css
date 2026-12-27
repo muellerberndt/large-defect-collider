@@ -1,0 +1,26 @@
+#funded{margin:2rem 0 2.5rem;scroll-margin-top:1rem}
+#funded-title{margin:.5rem 0;font:600 clamp(1.45rem,2vw,2rem)/1.2 var(--sans)}
+#funded .lede{max-width:92ch;margin-bottom:1.2rem}
+#funded .bottom{font-size:.9rem}
+#funded .maphead{flex-wrap:wrap;gap:.25rem}
+#funded #position{min-height:0;padding:0;border:0}
+#funded .caption{padding-inline:0}
+#funded #plot{max-width:540px}
+#registers text{fill:currentColor;font:600 20px var(--mono);text-anchor:middle}
+#registers circle{fill:var(--panel);stroke:currentColor;stroke-width:2}
+#registers g{color:var(--sub)}
+#registers .payer,#contact strong:first-child{color:var(--warm)}
+#registers .recipient,#contact strong:last-child{color:var(--accent)}
+#contact{text-align:center;font:.85rem/1.6 var(--mono);font-variant-numeric:tabular-nums}
+#contact strong{display:block}
+#trials{margin:.75rem 0 1rem}
+#trials>*{display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;width:100%;min-height:41px;text-align:right;margin:.25rem 0;padding:.4rem .6rem}
+#trials>div{font:.8rem/1.2 var(--mono);color:var(--sub)}
+#trials span:first-child{text-align:left}
+#interpret{margin-bottom:.75rem}
+@media(max-width:440px){
+  #funded .map,#funded .readout{padding:.75rem}
+  #funded #plot{min-height:122px}
+  #trials>*{padding:.4rem}
+  #trials>div,#contact{font-size:.73rem}
+}

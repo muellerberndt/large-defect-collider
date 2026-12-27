@@ -1,0 +1,12 @@
+/* The list of experiments: one group per question, one line per view. */
+.groups{display:grid;gap:2.2rem;margin-top:1.6rem}
+.group h2{margin:0 0 .25rem}
+.group>.note{margin:0 0 .85rem;max-width:78ch}
+.questions{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.questions li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.35rem 1.6rem;align-items:baseline;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.questions a{font-weight:500;line-height:1.45;text-decoration:none}
+.questions a:hover{text-decoration:underline}
+.questions .ask>a:first-child{display:block}
+.questions .arm{display:inline-block;margin:.35rem 1rem 0 0;font:500 .78rem/1.4 var(--mono)}
+.questions .runs{font:.74rem/1.55 var(--mono);color:var(--sub);overflow-wrap:anywhere}
+@media(max-width:760px){.questions li{grid-template-columns:1fr}}

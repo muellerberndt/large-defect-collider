@@ -1,0 +1,14 @@
+#reunion { max-width: 1040px !important; }
+#reunion .routes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin:1.4rem 0; }
+#reunion .routes button { display:grid; text-align:left; gap:.6rem; padding:1rem; white-space:normal; }
+#reunion .routes strong { color:var(--ink); font:500 clamp(.93rem,2vw,1.24rem)/1.45 var(--mono); }
+#reunion .routes button>span:last-child { color:var(--sub); font-size:.78rem; }
+#reunion select { width:100%; min-height:42px; margin-bottom:.8rem; }
+#contacts { display:grid; gap:.3rem; }
+#contacts button { display:flex; justify-content:space-between; align-items:center; gap:.5rem; text-align:left; min-height:43px; }
+#contacts small { color:var(--sub); }
+#reunion #steps { margin-bottom:0; }
+#reunion .bench + .lede { margin-top:1.4rem; }
+#issue,#receipt { line-height:1.55; }
+#receipt { color:var(--accent); }
+@media(max-width:590px){#reunion .routes {grid-template-columns:1fr;} #reunion .routes button {gap:.3rem;} }

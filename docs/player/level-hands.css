@@ -1,0 +1,31 @@
+.meeting{max-width:1390px!important}
+.meeting .head{margin-bottom:.6rem}
+.meeting .lede{max-width:69ch}
+.meeting label{display:grid;gap:.4rem;color:var(--sub);font: .75rem var(--mono)}
+.bench{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem}
+.map,.readout{padding:1.2rem 1.35rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}
+.map{background:radial-gradient(ellipse at center,#10292b,#081416 70%);display:flex;flex-direction:column}
+.maphead,.bottom,#steps{display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.bottom{flex-wrap:wrap;margin:1.1rem 0}
+#plot{display:block;width:100%;margin:auto;max-height:40vh;min-height:160px}
+#legend{box-sizing:border-box;width:100%;max-width:none;padding-inline:.25rem;text-align:center;font:.77rem/1.45 var(--mono)}
+#steps[hidden]{display:none}
+#steps{margin:1rem 0 .7rem}
+#shortcuts{justify-content:center;gap:.35rem}
+#shortcuts button{font-size:.78rem;min-height:34px;padding:.35rem .65rem}
+#steps button{min-width:44px}
+.meeting button[aria-pressed=true],#toggle{color:var(--accent);background:#13383b;border-color:#33787b}
+#headline{font-size:clamp(1.45rem,2.1vw,2.3rem);line-height:1.15;margin:.7rem 0}
+#interpret{line-height:1.55;color:#c5dada}
+#numbers{border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;margin:1.3rem 0;padding:1rem 0;gap:.8rem}
+#numbers strong{font:500 1.55rem/1.45 var(--mono);color:var(--cyan)}
+#numbers .eyebrow{font-size:.67rem}
+#readings{margin:.5rem 0 1rem}
+#readings div{display:flex;gap:.6rem;justify-content:space-between;padding:.58rem 0;border-bottom:1px solid var(--line);font:.83rem/1.4 var(--mono)}
+#readings strong{color:var(--warm);text-align:right;font-weight:500}
+.meeting details{border-block:1px solid var(--line);padding:1rem 0;color:var(--sub);font-size:.91rem}
+.meeting summary{color:var(--ink);font-weight:500}
+.meeting details p{max-width:88ch;margin:.8rem 0}
+#checks{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent);font: .73rem/1.6 var(--mono)}
+@media(max-width:860px){.bench{grid-template-columns:1fr}.map,.readout{padding:1.1rem}.map{gap:.4rem}#plot{max-height:none}.bottom{justify-content:start}}
+@media(max-width:615px){.meeting .strip{gap:.4rem}.meeting label{min-width:0;max-width:100%}.meeting select{padding:.55rem .48rem}.meeting .head .strip{width:100%}.maphead{gap:.25rem}.maphead span{font-size:.72rem}}
