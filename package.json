@@ -1,0 +1,12 @@
+{
+  "name": "large-defect-collider",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "python3 -m http.server 8791 --bind 127.0.0.1 --directory docs",
+    "test": "node tools/test.mjs",
+    "test:browser": "for check in tools/*-browser.py; do python3 -B \"$check\" || exit 1; done"
+  }
+}

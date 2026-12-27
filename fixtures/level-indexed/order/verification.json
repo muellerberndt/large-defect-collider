@@ -1,0 +1,508 @@
+{
+  "detector": {
+    "appointments": 81,
+    "branches": 244,
+    "changed_second_exits": 33,
+    "dark": [
+      {
+        "admitted": false,
+        "attempts": 0,
+        "coarseAddress": [
+          12,
+          9
+        ],
+        "eligiblePassed": 0,
+        "firingCredit": 17,
+        "gateDebitBeforeScan": 9,
+        "pulse": 25556,
+        "receipt": null
+      },
+      {
+        "admitted": true,
+        "attempts": 12,
+        "coarseAddress": [
+          18,
+          9
+        ],
+        "eligiblePassed": 6,
+        "firingCredit": 18,
+        "gateDebitBeforeScan": 9,
+        "pulse": 25592,
+        "receipt": [
+          25592,
+          2,
+          25524,
+          21,
+          13
+        ]
+      }
+    ],
+    "deferred": {
+      "first_public_pages": 9,
+      "pairs": [
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          4,
+          16,
+          16
+        ],
+        [
+          4,
+          16,
+          16
+        ]
+      ],
+      "second_counts_by_first_page": [
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ]
+      ],
+      "second_door_2_phase_zero": 0,
+      "second_door_2_visits": 36
+    },
+    "donor": {
+      "changed_credits": {
+        "25524": 36
+      },
+      "donor": 25531,
+      "records_sha256": "216b782d9c223099876890c6c12366697e82a41153446b2e63363752a7f7d5c3",
+      "second_door_2_phase_zero": 18,
+      "tested": 81
+    },
+    "early": {
+      "first_public_pages": 9,
+      "pairs": [
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          4,
+          16,
+          16
+        ],
+        [
+          4,
+          16,
+          16
+        ]
+      ],
+      "second_counts_by_first_page": [
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          4,
+          4
+        ]
+      ],
+      "second_door_2_phase_zero": 18,
+      "second_door_2_visits": 36
+    },
+    "echo_stamps": [
+      {
+        "AdaReleaseCredit": 7,
+        "AdaReturnCredit": 8,
+        "BeaCredit": 10,
+        "count": 244
+      },
+      {
+        "AdaReleaseCredit": 9,
+        "AdaReturnCredit": 10,
+        "BeaCredit": 11,
+        "count": 81
+      }
+    ],
+    "level": 5,
+    "placement": 3,
+    "records_sha256": "908b83f9b07c8947567c4aaa52513c23ef0fa4923cf71fc7304fed552c95420a",
+    "reuse": {
+      "first_public_pages": 9,
+      "pairs": [
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          18,
+          18
+        ],
+        [
+          9,
+          9,
+          18
+        ]
+      ],
+      "second_counts_by_first_page": [
+        [
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ]
+      ],
+      "second_door_2_phase_zero": 0,
+      "second_door_2_visits": 36
+    },
+    "wholeSettlements": [
+      {
+        "appointment": 40,
+        "digest": "b1c4a6eb05012e3aeb539d1915643445fdd2fd640748e1e973d7907a37f036b8",
+        "mail": {
+          "AdaReleaseCredit": 9,
+          "AdaReturnCredit": 10,
+          "BeaCredit": 11,
+          "frameSHA256": "22d2ca947e5aa7f7ecc5ee6c93c1cc85138fabf9c46feaf5ea900fc56cc26dca",
+          "handoffsSHA256": "f0e8cdc30ca727bdfe700075a657019d98993646904493a7b4ae9ea1a4e0a4ca",
+          "routedLegs": 110
+        },
+        "mode": "early",
+        "odometer": "50439daeaedba0caa314eefaf26636828355e3dcb886b701eef12feb323219d2",
+        "payments": 84577389,
+        "second": [
+          25592,
+          2,
+          25524,
+          21,
+          14
+        ]
+      },
+      {
+        "appointment": 40,
+        "digest": "c73b6d712092a3b73a87e29ddf85448263c2c041d71c5e31fd8455cea91ce9ef",
+        "mail": {
+          "AdaReleaseCredit": 7,
+          "AdaReturnCredit": 8,
+          "BeaCredit": 10,
+          "frameSHA256": "b6a8d73ecfd67557c4576597a3c5c5af4286290fbc26f3d44fc52788938d2504",
+          "handoffsSHA256": "e1b8da65093d3ab6632ef0a179f72a9705ae3fe1314475aafe0e247a435c2f36",
+          "routedLegs": 110
+        },
+        "mode": "deferred",
+        "odometer": "af2e646ae2e5189b7cb96cdf9e34e8962be738cde0b07753685fcfe25df35753",
+        "payments": 84366785,
+        "second": [
+          25592,
+          2,
+          25524,
+          15,
+          11
+        ]
+      }
+    ]
+  },
+  "nine": {
+    "denominator": 9,
+    "equalGateways": 3,
+    "openingPairs": 9,
+    "sameMarginalsControl": 9,
+    "wholeLevel": 0
+  },
+  "settlement": {
+    "ordinary": [
+      {
+        "confirmedAtCut": [
+          198,
+          198
+        ],
+        "digest": "593329dc78781c4b948873abee5b3978971f849a7e719c2d76ef13654a839eab",
+        "first": {
+          "AdaAcknowledgementCredit": 79,
+          "sources": [
+            0,
+            1
+          ],
+          "writer": [
+            "224",
+            1
+          ],
+          "writerCredit": 56
+        },
+        "level": 4,
+        "muted": false,
+        "pairs": 10,
+        "payments": 21059970,
+        "terminalConfirmed": [
+          3427,
+          3411
+        ]
+      },
+      {
+        "confirmedAtCut": [
+          198,
+          198
+        ],
+        "digest": "ed35c4823270de524a323a9b5ec4373d2b4122291d0cbb977c12b6cfb1b281af",
+        "first": {
+          "AdaAcknowledgementCredit": 79,
+          "sources": [
+            0,
+            1
+          ],
+          "writer": [
+            "0",
+            0
+          ],
+          "writerCredit": 76
+        },
+        "level": 4,
+        "muted": true,
+        "pairs": 6,
+        "payments": 21059970,
+        "terminalConfirmed": [
+          3427,
+          3411
+        ]
+      },
+      {
+        "confirmedAtCut": [
+          198,
+          198
+        ],
+        "digest": "56171ebac86e7a99bd7ad1d63d3214215b310cddb545c73f982a0af6a6a02d3a",
+        "first": {
+          "AdaAcknowledgementCredit": 68,
+          "sources": [
+            0,
+            1
+          ],
+          "writer": [
+            "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894017",
+            1
+          ],
+          "writerCredit": 63
+        },
+        "level": 202,
+        "muted": false,
+        "pairs": 6,
+        "payments": 6643230,
+        "terminalConfirmed": [
+          1909,
+          1891
+        ]
+      },
+      {
+        "confirmedAtCut": [
+          198,
+          198
+        ],
+        "digest": "20f49d997d0fb609e2e3d8e41b62bca01b5a4d998574234615f443ee9678689a",
+        "first": {
+          "AdaAcknowledgementCredit": 68,
+          "sources": [
+            0,
+            1
+          ],
+          "writer": [
+            "0",
+            0
+          ],
+          "writerCredit": 64
+        },
+        "level": 202,
+        "muted": true,
+        "pairs": 5,
+        "payments": 6643230,
+        "terminalConfirmed": [
+          1909,
+          1891
+        ]
+      }
+    ],
+    "reversedPriority": {
+      "AdaAcknowledgementCredit": 81,
+      "sources": [
+        0,
+        1
+      ],
+      "writer": [
+        "144",
+        0
+      ],
+      "writerCredit": 54
+    }
+  },
+  "structural": {
+    "agreedLevel0Contacts": 3070,
+    "installed": {
+      "brackets": 144,
+      "controlRank": 11,
+      "gatewayPorts": [
+        0,
+        1,
+        7
+      ],
+      "gatewayRank": 3,
+      "properTurns": 60,
+      "rank": 12
+    },
+    "scalarChecks": [
+      {
+        "history": "484992ed119c90f9f44f78e7c8413501a58dcf508d21821f57dfe43214f00724",
+        "opening": {
+          "level": 0,
+          "mute_fifth": false,
+          "reverse_priority": false,
+          "stock": 1
+        },
+        "payments": 0
+      },
+      {
+        "history": "7c7bcb2c3af39047e2954f89a9333526c9fd3d0a3e9f409d702d1488e7275fa6",
+        "opening": {
+          "level": 0,
+          "mute_fifth": false,
+          "reverse_priority": false,
+          "stock": 4
+        },
+        "payments": 3184
+      },
+      {
+        "history": "1cbfe9156b2b7f61fd8695409708544a2629549f7b4e94fe274650b5341061a6",
+        "opening": {
+          "level": 0,
+          "mute_fifth": true,
+          "reverse_priority": true,
+          "stock": 3
+        },
+        "payments": 2201
+      },
+      {
+        "history": "0bbd0a12e356702b140516fdab211fbdaa819a04e49470f061b447adc34cecdf",
+        "opening": {
+          "level": 1,
+          "mute_fifth": false,
+          "reverse_priority": false,
+          "stock": 4
+        },
+        "payments": 77492
+      }
+    ]
+  }
+}

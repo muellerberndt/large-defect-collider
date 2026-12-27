@@ -1,0 +1,53 @@
+{
+ "about": "Stored records of the repair law (the rule alone) for the installed response of its twelve-port cell. The page shows them beside the checks it computes.",
+ "installed": {
+  "record": "verification.json",
+  "key": "structural.installed",
+  "sha256": "c1e80bbf527f3954b36a3b2cff3a25679aa5d3166a52f855a3900ad9ea889a8d",
+  "value": {
+   "brackets": 144,
+   "controlRank": 11,
+   "gatewayPorts": [
+    0,
+    1,
+    7
+   ],
+   "gatewayRank": 3,
+   "properTurns": 60,
+   "rank": 12
+  }
+ },
+ "symmetry": {
+  "record": "receipt.json of the symmetry reader",
+  "sha256": "00b243737ce056de1e16b02dfb4a95c3e7dbf1f01866f38acf21274961eb035a",
+  "decomposition": {
+   "commandCentre": 1,
+   "angularIdeals": [
+    3,
+    8
+   ],
+   "tripletAdjacency": "+sqrt(5)",
+   "realProbeBlocks": [
+    2,
+    3,
+    8
+   ],
+   "tripletPositiveSquaredRateAsOnePhi": [
+    2,
+    1
+   ]
+  },
+  "gatewayBracketRanks": [
+   3,
+   6,
+   12
+  ],
+  "fullPairs": 60,
+  "commutingOppositePairs": 6
+ },
+ "sources": {
+  "ports.py": "52a95feb6fe977943c6be29a00391f2d0466eb3bd76e5dcf1b7a5ae91e0332b7",
+  "screen.py": "9af0c759ec5b0f0c66b99e3c7e288a2dda54fef8f0276452b9dda4c6a7429bed",
+  "read.py": "a9473b1919782516909fef4b2417d6e01a090b410c8618db99007c46e2e871bc"
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "format": "level-indexed-repair-native-1",
+ "law": "level_indexed_repair/0.1",
+ "patchSHA256": "e5d72bb2418905261940c7cfcdf4a6c0548b8853fa45bbcbca634c82bbff833a",
+ "kernelSHA256": {
+  "engine.py": "8556f7eb821ded3f5ae9315a2356df92c6b233ef64a6307659cbf13b41c35995",
+  "opening.py": "c48e65b8c43c83f45eac165fcc804ad80ce0328efb5ec7df00cc091e415ed198",
+  "screen.py": "9af0c759ec5b0f0c66b99e3c7e288a2dda54fef8f0276452b9dda4c6a7429bed",
+  "rotor.c": "b35930f58c5713ea880e2a0dbfd7ceec28d7c02daf172d32820dbe50765e46ba",
+  "service.c": "4b136a4e788e76ac72e79664a755012de8744975756a2f3d9a2d50ab08e6f7b6"
+ },
+ "evidenceSHA256": {
+  "experiments/receipt_memory/network_sizes.json": "5855c2df32dc616809db1fdd251965ac2e8f501608617f558aa820930d431375",
+  "evidence/verification.json": "c1e80bbf527f3954b36a3b2cff3a25679aa5d3166a52f855a3900ad9ea889a8d",
+  "experiments/current/hand/receipt.json": "f0a756888e9caf8e1b095ddc140134db91337c8f0237392064530c7af19e130f",
+  "experiments/receipt_memory/neighbours.json": "bef8dcbdeade3576376207f59ce10dec85fcbeee163daa0e5082e8be6718ed4c"
+ },
+ "files": [
+  {
+   "file": "level-0.npz",
+   "bytes": 7588,
+   "sha256": "beebaca33b7e83e173c1ac3d2d65238400e3eb673bc47400d37a9c33320a433a",
+   "history": "7c7bcb2c3af39047e2954f89a9333526c9fd3d0a3e9f409d702d1488e7275fa6",
+   "source": "experiments/receipt_memory/network_sizes.json",
+   "settings": {
+    "level": 0,
+    "placement": 1,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": false,
+    "reverse_priority": false
+   },
+   "homes": 20,
+   "payments": 3184,
+   "absorbed": 114,
+   "journalBytes": 6254,
+   "credits": [
+    98,
+    95
+   ]
+  },
+  {
+   "file": "level-1.npz",
+   "bytes": 26273,
+   "sha256": "af987a42fff62e3802e4d49f21fa6f4d2185b9fc235b2a8e14a14e894428e7b8",
+   "history": "0bbd0a12e356702b140516fdab211fbdaa819a04e49470f061b447adc34cecdf",
+   "source": "experiments/receipt_memory/network_sizes.json",
+   "settings": {
+    "level": 1,
+    "placement": 1,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": false,
+    "reverse_priority": false
+   },
+   "homes": 80,
+   "payments": 77492,
+   "absorbed": 474,
+   "journalBytes": 154510,
+   "credits": [
+    578,
+    582
+   ]
+  },
+  {
+   "file": "level-2.npz",
+   "bytes": 260764,
+   "sha256": "9da00f57365d9a40bfeda2d65591831aef61691a9c5c61a1667a4f13e0a4d538",
+   "history": "77eb707e073ee3ba04910515f73ff23d8bfc1a23ac19638023fed297644937ae",
+   "source": "experiments/receipt_memory/network_sizes.json",
+   "settings": {
+    "level": 2,
+    "placement": 1,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": false,
+    "reverse_priority": false
+   },
+   "homes": 320,
+   "payments": 1630122,
+   "absorbed": 1914,
+   "journalBytes": 3258330,
+   "credits": [
+    2504,
+    2512
+   ]
+  },
+  {
+   "file": "level-3.npz",
+   "bytes": 829319,
+   "sha256": "e91777b5832c6a38e8510656ab763d2ad96d4531aa496ad323dedc69dec8581f",
+   "history": "00085b58497917ba09aa7abf36f9e313f3908f5172b707af43556c2ba3f4acf1",
+   "source": "experiments/receipt_memory/network_sizes.json",
+   "settings": {
+    "level": 3,
+    "placement": 1,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": false,
+    "reverse_priority": false
+   },
+   "homes": 1280,
+   "payments": 4951931,
+   "absorbed": 7650,
+   "journalBytes": 9896212,
+   "credits": [
+    1654,
+    1669
+   ]
+  },
+  {
+   "file": "level-4.npz",
+   "bytes": 3481043,
+   "sha256": "aff0ee290bd4186e22e765f1d256fa3226646dd068eb2f0f17b7198998dd9668",
+   "history": "593329dc78781c4b948873abee5b3978971f849a7e719c2d76ef13654a839eab",
+   "source": "experiments/receipt_memory/network_sizes.json",
+   "settings": {
+    "level": 4,
+    "placement": 1,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": false,
+    "reverse_priority": false
+   },
+   "homes": 5120,
+   "payments": 21059970,
+   "absorbed": 30600,
+   "journalBytes": 42089340,
+   "credits": [
+    3429,
+    3414
+   ]
+  },
+  {
+   "file": "level-5.npz",
+   "bytes": 13868964,
+   "sha256": "0dba87f410d54d299bb170ff973c389c962a1cb47f010a504be4d4591cc31ea1",
+   "history": "c7d5c1912d7d52903c398f18e2ef00aa79164b3d9fee58013787224a86950398",
+   "source": "experiments/receipt_memory/network_sizes.json",
+   "settings": {
+    "level": 5,
+    "placement": 1,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": false,
+    "reverse_priority": false
+   },
+   "homes": 20480,
+   "payments": 83563278,
+   "absorbed": 122400,
+   "journalBytes": 167004156,
+   "credits": [
+    2650,
+    2666
+   ]
+  },
+  {
+   "file": "level-202.npz",
+   "bytes": 1378665,
+   "sha256": "b81783560cee0154f47838b68f9b4a8678d6746aad420c6651a6dcdfcf896309",
+   "history": "56171ebac86e7a99bd7ad1d63d3214215b310cddb545c73f982a0af6a6a02d3a",
+   "source": "experiments/receipt_memory/network_sizes.json",
+   "settings": {
+    "level": 202,
+    "placement": 1,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": false,
+    "reverse_priority": false
+   },
+   "homes": 3226,
+   "payments": 6643230,
+   "absorbed": 19278,
+   "journalBytes": 13267182,
+   "credits": [
+    1913,
+    1893
+   ]
+  },
+  {
+   "file": "level-202-mute-fifth.npz",
+   "bytes": 1346143,
+   "sha256": "4c828d767d5ce22ed21720d2fa8a9dcf771086e29e155720a760431fb1d421c1",
+   "history": "20f49d997d0fb609e2e3d8e41b62bca01b5a4d998574234615f443ee9678689a",
+   "source": "evidence/verification.json",
+   "settings": {
+    "placement": 1,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": true,
+    "reverse_priority": false,
+    "level": 202
+   },
+   "homes": 3226,
+   "payments": 6643230,
+   "absorbed": 19278,
+   "journalBytes": 13267182,
+   "credits": [
+    1913,
+    1893
+   ]
+  },
+  {
+   "file": "level-4-reverse-priority.npz",
+   "bytes": 3480923,
+   "sha256": "d2279cf1b64c9b15146e92daa84cef80d9832325a79d657c46eff20df31ad5a5",
+   "history": "867b5e2f30df045533b4760bf1dfa7013fd49426a4d35eebd798c59536cb9aee",
+   "source": "experiments/current/hand/receipt.json",
+   "settings": {
+    "placement": 1,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": false,
+    "reverse_priority": true,
+    "level": 4
+   },
+   "homes": 5120,
+   "payments": 21059970,
+   "absorbed": 30600,
+   "journalBytes": 42089340,
+   "credits": [
+    3429,
+    3414
+   ]
+  },
+  {
+   "file": "level-0-placement-12.npz",
+   "bytes": 7655,
+   "sha256": "8a27eac074bdc7de48a6b588a55e9e69640d016fb90dc077f393c1d2602bd894",
+   "history": "a83ada8bff04e208cff622948dad709b4b398d8a52d51d49f0d095f0399387f4",
+   "source": "experiments/receipt_memory/neighbours.json",
+   "settings": {
+    "placement": 12,
+    "seed": 1477,
+    "stock": 4,
+    "mute_fifth": false,
+    "reverse_priority": false,
+    "level": 0
+   },
+   "homes": 20,
+   "payments": 3184,
+   "absorbed": 114,
+   "journalBytes": 6254,
+   "credits": [
+    98,
+    95
+   ]
+  }
+ ]
+}

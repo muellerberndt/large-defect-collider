@@ -1,0 +1,3967 @@
+{
+  "law": "level_indexed_repair/0.1",
+  "level": 202,
+  "planSHA256": "0e284f893ec17eb27b9d9befdc7cfc434a13d1f7d1781f5cc3f185af73f66d33",
+  "startAndEndExcluded": true,
+  "stock": 4,
+  "placement": 1,
+  "seed": 1477,
+  "runs": {
+    "50": {
+      "historyDigest": "56171ebac86e7a99bd7ad1d63d3214215b310cddb545c73f982a0af6a6a02d3a",
+      "Ada": {
+        "address": [
+          "0",
+          0
+        ],
+        "nearestSink": 10,
+        "trials": [
+          {
+            "startCredit": 3,
+            "endCredit": 6,
+            "laps": 1,
+            "endpointVersions": [
+              6,
+              12
+            ],
+            "receipts": 11,
+            "homes": 4,
+            "registers": 4,
+            "intervalSHA256": "07316fffdc3c50ff39cfc25f784e8ec54bd7ab0d1896e7727d02591d84bf35ea",
+            "trace": [
+              {
+                "owner": [
+                  "0",
+                  0
+                ],
+                "firstVersion": 7,
+                "lastVersion": 11,
+                "credits": 2,
+                "entries": [
+                  {
+                    "version": 7,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 9,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 10,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                        1
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 11,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                  1
+                ],
+                "firstVersion": 7,
+                "lastVersion": 11,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 7,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "123947994148171612303484120256144569967825878055802728615871649113951085856808377342222976957446615908923352254691879682048",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 9,
+                    "kind": "credit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894019",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 10,
+                    "kind": "debit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                        1
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 11,
+                    "kind": "debit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                        1
+                      ],
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "3",
+                  1
+                ],
+                "firstVersion": 7,
+                "lastVersion": 10,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 7,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "1",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 9,
+                    "kind": "credit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "2",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 10,
+                    "kind": "debit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+                  1
+                ],
+                "firstVersion": 7,
+                "lastVersion": 10,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 7,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788035",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 9,
+                    "kind": "credit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576064",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 10,
+                    "kind": "debit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+                        1
+                      ],
+                      0,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "fullTurn": {
+              "receipts": 11,
+              "homes": 4,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 9,
+            "laps": 2,
+            "endpointVersions": [
+              6,
+              18
+            ],
+            "receipts": 41,
+            "homes": 10,
+            "registers": 10,
+            "intervalSHA256": "def945be8c8c6cd2da06c20873311013f5840a63152d119faec84901e2dc077f",
+            "fullTurn": {
+              "receipts": 41,
+              "homes": 10,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 12,
+            "laps": 3,
+            "endpointVersions": [
+              6,
+              24
+            ],
+            "receipts": 99,
+            "homes": 18,
+            "registers": 20,
+            "intervalSHA256": "01a3e21dc1d0d4844ea5b5c6f5e3f0912fbbb440cad94b45eb323bd99b1b8e13",
+            "fullTurn": {
+              "receipts": 99,
+              "homes": 18,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 27,
+            "laps": 8,
+            "endpointVersions": [
+              6,
+              54
+            ],
+            "receipts": 1368,
+            "homes": 97,
+            "registers": 145,
+            "intervalSHA256": "731cbdf41ef0df071e927a3f19751af760fe0ae232510b917b6836d60f33e5d9",
+            "fullTurn": {
+              "receipts": 1369,
+              "homes": 97,
+              "guaranteed": false,
+              "differingRegisters": 1
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 51,
+            "laps": 16,
+            "endpointVersions": [
+              6,
+              102
+            ],
+            "receipts": 10269,
+            "homes": 347,
+            "registers": 597,
+            "intervalSHA256": "5797a4f25d4b4b4a6ea3c2c0c9b6850d2b81dc17467864170a01f631d7a23bb3",
+            "fullTurn": {
+              "receipts": 10366,
+              "homes": 350,
+              "guaranteed": false,
+              "differingRegisters": 32
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 10944,
+                "homes": 388
+              },
+              "3": {
+                "receipts": 21888,
+                "homes": 776
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.03182011030971574,
+                "homes": 0.055782312925170066,
+                "both": 0.055782312925170066
+              },
+              "3": {
+                "receipts": 0.3613210187517492,
+                "homes": 0.38201246660730187,
+                "both": 0.38201246660730187
+              }
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 99,
+            "laps": 32,
+            "endpointVersions": [
+              6,
+              198
+            ],
+            "receipts": 79951,
+            "homes": 1326,
+            "registers": 2453,
+            "intervalSHA256": "43db82bc989844cc786e139a851caee490c999a34c28372a644a9fe7ce1d16b9",
+            "fullTurn": {
+              "receipts": 81818,
+              "homes": 1336,
+              "guaranteed": false,
+              "differingRegisters": 330
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 87552,
+                "homes": 1552
+              },
+              "3": {
+                "receipts": 350208,
+                "homes": 6208
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.013577786962610193,
+                "homes": 0.022844509948415623,
+                "both": 0.022844509948415623
+              },
+              "3": {
+                "receipts": 0.34534809932242944,
+                "homes": 0.3534861043393467,
+                "both": 0.3534861043393467
+              }
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 195,
+            "laps": 64,
+            "endpointVersions": [
+              6,
+              390
+            ],
+            "receipts": 528965,
+            "homes": 3212,
+            "registers": 6415,
+            "intervalSHA256": "a7b71b916dac4f300735f3c2b535dab0d595beea61a8728a0abd68601083351f",
+            "fullTurn": {
+              "receipts": 579669,
+              "homes": 3213,
+              "guaranteed": false,
+              "differingRegisters": 3002
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 700416,
+                "homes": 6208
+              },
+              "3": {
+                "receipts": 5603328,
+                "homes": 49664
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.0946821465154509,
+                "homes": 0.24565523720056365,
+                "both": 0.24565523720056365
+              },
+              "3": {
+                "receipts": 0.41492029835508726,
+                "homes": 0.5351664254703329,
+                "both": 0.5351664254703329
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 30,
+            "laps": 8,
+            "endpointVersions": [
+              12,
+              60
+            ],
+            "receipts": 1369,
+            "homes": 97,
+            "registers": 145,
+            "intervalSHA256": "11137b85260f32640e00e2841efab4f0305fdd966ff3f417daadcdb6497bf924",
+            "fullTurn": {
+              "receipts": 1369,
+              "homes": 97,
+              "guaranteed": false,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 54,
+            "laps": 16,
+            "endpointVersions": [
+              12,
+              108
+            ],
+            "receipts": 10257,
+            "homes": 347,
+            "registers": 595,
+            "intervalSHA256": "d48dbdfcf01b63a55dcc81c1a22786f087d253a045ac13f908286b3657dc0e45",
+            "fullTurn": {
+              "receipts": 10366,
+              "homes": 350,
+              "guaranteed": false,
+              "differingRegisters": 30
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 10952,
+                "homes": 388
+              },
+              "3": {
+                "receipts": 21904,
+                "homes": 776
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.03276910745438257,
+                "homes": 0.055782312925170066,
+                "both": 0.055782312925170066
+              },
+              "3": {
+                "receipts": 0.36214669941855043,
+                "homes": 0.38201246660730187,
+                "both": 0.38201246660730187
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 102,
+            "laps": 32,
+            "endpointVersions": [
+              12,
+              204
+            ],
+            "receipts": 80159,
+            "homes": 1327,
+            "registers": 2456,
+            "intervalSHA256": "753ce743386628578583eed28c40da8fbd63f9bf21296d27b26174acbf3e6a92",
+            "fullTurn": {
+              "receipts": 81818,
+              "homes": 1336,
+              "guaranteed": false,
+              "differingRegisters": 327
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 87616,
+                "homes": 1552
+              },
+              "3": {
+                "receipts": 350464,
+                "homes": 6208
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.011694356255586721,
+                "homes": 0.022467771639042358,
+                "both": 0.022467771639042358
+              },
+              "3": {
+                "receipts": 0.3436879531340192,
+                "homes": 0.3531562271508652,
+                "both": 0.3531562271508652
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 198,
+            "laps": 64,
+            "endpointVersions": [
+              12,
+              396
+            ],
+            "receipts": 528058,
+            "homes": 3212,
+            "registers": 6417,
+            "intervalSHA256": "1b4662c69262effc711d56415fefdb52077ad79146b257d53df3a323b7dd4cd1",
+            "fullTurn": {
+              "receipts": 579669,
+              "homes": 3213,
+              "guaranteed": false,
+              "differingRegisters": 3071
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 700928,
+                "homes": 6208
+              },
+              "3": {
+                "receipts": 5607424,
+                "homes": 49664
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.09681954623587867,
+                "homes": 0.2460093896713615,
+                "both": 0.2460093896713615
+              },
+              "3": {
+                "receipts": 0.41670449938749654,
+                "homes": 0.5354353485681227,
+                "both": 0.5354353485681227
+              }
+            }
+          }
+        ]
+      },
+      "Bea": {
+        "address": [
+          "3",
+          1
+        ],
+        "nearestSink": 9,
+        "trials": [
+          {
+            "startCredit": 3,
+            "endCredit": 6,
+            "laps": 1,
+            "endpointVersions": [
+              3,
+              9
+            ],
+            "receipts": 10,
+            "homes": 4,
+            "registers": 4,
+            "intervalSHA256": "d7178ceea340d4359ac65cbbefc95edc05a7c3328adc10bc59196d169aac76b3",
+            "trace": [
+              {
+                "owner": [
+                  "0",
+                  0
+                ],
+                "firstVersion": 5,
+                "lastVersion": 7,
+                "credits": 2,
+                "entries": [
+                  {
+                    "version": 5,
+                    "kind": "credit",
+                    "credit": 2,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 6,
+                    "kind": "credit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 7,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "3",
+                  1
+                ],
+                "firstVersion": 4,
+                "lastVersion": 8,
+                "credits": 2,
+                "entries": [
+                  {
+                    "version": 4,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 5,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 6,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 7,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "1",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "1",
+                  0
+                ],
+                "firstVersion": 4,
+                "lastVersion": 8,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 4,
+                    "kind": "credit",
+                    "credit": 1,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 5,
+                    "kind": "credit",
+                    "credit": 2,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894018",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 6,
+                    "kind": "credit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "12",
+                        1
+                      ],
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 7,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "1",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "1",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "2",
+                  0
+                ],
+                "firstVersion": 4,
+                "lastVersion": 8,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 4,
+                    "kind": "credit",
+                    "credit": 1,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 5,
+                    "kind": "credit",
+                    "credit": 2,
+                    "contact": [
+                      [
+                        "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788033",
+                        1
+                      ],
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 6,
+                    "kind": "credit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "14",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 7,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "2",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "2",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "fullTurn": {
+              "receipts": 10,
+              "homes": 4,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 9,
+            "laps": 2,
+            "endpointVersions": [
+              3,
+              15
+            ],
+            "receipts": 39,
+            "homes": 10,
+            "registers": 10,
+            "intervalSHA256": "752ca02a74090e96e60371f6b20c68b98b55e65d4d368bb3fb934bff8ea55451",
+            "fullTurn": {
+              "receipts": 39,
+              "homes": 10,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 12,
+            "laps": 3,
+            "endpointVersions": [
+              3,
+              21
+            ],
+            "receipts": 96,
+            "homes": 19,
+            "registers": 19,
+            "intervalSHA256": "33025db7f3ee1e40b7d75eb9d2f2ee16081c8751979f1514f2dd319d76c9d2e8",
+            "fullTurn": {
+              "receipts": 96,
+              "homes": 19,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 27,
+            "laps": 8,
+            "endpointVersions": [
+              3,
+              51
+            ],
+            "receipts": 1253,
+            "homes": 99,
+            "registers": 133,
+            "intervalSHA256": "13e31122a832f3d3b46188409d9c6ef43f65133f5f863693eaad5e0e864ab4c5",
+            "fullTurn": {
+              "receipts": 1257,
+              "homes": 100,
+              "guaranteed": false,
+              "differingRegisters": 2
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 51,
+            "laps": 16,
+            "endpointVersions": [
+              3,
+              99
+            ],
+            "receipts": 9707,
+            "homes": 357,
+            "registers": 574,
+            "intervalSHA256": "8c4c903d71a85aef7f208ea3210891b4b37028b868ae13dc7494668cf83947e5",
+            "fullTurn": {
+              "receipts": 9771,
+              "homes": 357,
+              "guaranteed": false,
+              "differingRegisters": 24
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 10024,
+                "homes": 396
+              },
+              "3": {
+                "receipts": 20048,
+                "homes": 792
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.016066088895646445,
+                "homes": 0.05179282868525897,
+                "both": 0.05179282868525897
+              },
+              "3": {
+                "receipts": 0.34753822886909763,
+                "homes": 0.3785900783289817,
+                "both": 0.3785900783289817
+              }
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 99,
+            "laps": 32,
+            "endpointVersions": [
+              3,
+              195
+            ],
+            "receipts": 77678,
+            "homes": 1345,
+            "registers": 2403,
+            "intervalSHA256": "b702af74baf5a4adaa6971d92e2d72b757dd2613e66b1946992a094431d880eb",
+            "fullTurn": {
+              "receipts": 79123,
+              "homes": 1351,
+              "guaranteed": false,
+              "differingRegisters": 274
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 80192,
+                "homes": 1584
+              },
+              "3": {
+                "receipts": 320768,
+                "homes": 6336
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.00014163029343221704,
+                "homes": 0.02993148214929679,
+                "both": 0.02993148214929679
+              },
+              "3": {
+                "receipts": 0.3332074337954419,
+                "homes": 0.359676267555344,
+                "both": 0.359676267555344
+              }
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 195,
+            "laps": 64,
+            "endpointVersions": [
+              3,
+              387
+            ],
+            "receipts": 523257,
+            "homes": 3212,
+            "registers": 6414,
+            "intervalSHA256": "0754701babbde1745956e0130049365dea80646b8224e80707a286648abd9767",
+            "fullTurn": {
+              "receipts": 571607,
+              "homes": 3213,
+              "guaranteed": false,
+              "differingRegisters": 2873
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 641536,
+                "homes": 6336
+              },
+              "3": {
+                "receipts": 5132288,
+                "homes": 50688
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.08575926393466826,
+                "homes": 0.25232774674115455,
+                "both": 0.25232774674115455
+              },
+              "3": {
+                "receipts": 0.407445197199487,
+                "homes": 0.5402233037503579,
+                "both": 0.5402233037503579
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 30,
+            "laps": 8,
+            "endpointVersions": [
+              9,
+              57
+            ],
+            "receipts": 1254,
+            "homes": 100,
+            "registers": 134,
+            "intervalSHA256": "15be42fdf46cb658c3f08f4c07707935de3daa07f2b85292ae479a8bd8ba71af",
+            "fullTurn": {
+              "receipts": 1257,
+              "homes": 100,
+              "guaranteed": false,
+              "differingRegisters": 3
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 54,
+            "laps": 16,
+            "endpointVersions": [
+              9,
+              105
+            ],
+            "receipts": 9613,
+            "homes": 351,
+            "registers": 567,
+            "intervalSHA256": "c5e5572e73952ae847cc8cbcda163942da4046ec77d1a7b4a4eb0b2ca00e4229",
+            "fullTurn": {
+              "receipts": 9771,
+              "homes": 357,
+              "guaranteed": false,
+              "differingRegisters": 32
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 10032,
+                "homes": 400
+              },
+              "3": {
+                "receipts": 20064,
+                "homes": 800
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.021328582336472383,
+                "homes": 0.06524633821571238,
+                "both": 0.06524633821571238
+              },
+              "3": {
+                "receipts": 0.3521582370185666,
+                "homes": 0.39009556907037357,
+                "both": 0.39009556907037357
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 102,
+            "laps": 32,
+            "endpointVersions": [
+              9,
+              201
+            ],
+            "receipts": 77415,
+            "homes": 1344,
+            "registers": 2398,
+            "intervalSHA256": "2c560ba0cacedf2fdb6329a3acdd1486c162b51f383f9e9322b18665af1087cd",
+            "fullTurn": {
+              "receipts": 79123,
+              "homes": 1351,
+              "guaranteed": false,
+              "differingRegisters": 304
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 80256,
+                "homes": 1600
+              },
+              "3": {
+                "receipts": 321024,
+                "homes": 6400
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.0033113226498357297,
+                "homes": 0.021834061135371178,
+                "both": 0.021834061135371178
+              },
+              "3": {
+                "receipts": 0.33038668298568913,
+                "homes": 0.35260115606936415,
+                "both": 0.35260115606936415
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 198,
+            "laps": 64,
+            "endpointVersions": [
+              9,
+              393
+            ],
+            "receipts": 521324,
+            "homes": 3212,
+            "registers": 6413,
+            "intervalSHA256": "6e16bebdacbb20490c1ea791be4be74fdbaf3e7005ddaa5b71dcd90cc6a63910",
+            "fullTurn": {
+              "receipts": 571607,
+              "homes": 3213,
+              "guaranteed": false,
+              "differingRegisters": 3009
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 642048,
+                "homes": 6400
+              },
+              "3": {
+                "receipts": 5136384,
+                "homes": 51200
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.08591287027328422,
+                "homes": 0.2519795062878435,
+                "both": 0.2519795062878435
+              },
+              "3": {
+                "receipts": 0.40757424583684665,
+                "homes": 0.5399598968776855,
+                "both": 0.5399598968776855
+              }
+            }
+          }
+        ]
+      }
+    },
+    "150": {
+      "historyDigest": "e36cfe4fac990a5de6306f52b57d684abc896bb83ea0d33ab38b8b39563367b5",
+      "Ada": {
+        "address": [
+          "0",
+          0
+        ],
+        "nearestSink": 10,
+        "trials": [
+          {
+            "startCredit": 3,
+            "endCredit": 6,
+            "laps": 1,
+            "endpointVersions": [
+              6,
+              12
+            ],
+            "receipts": 11,
+            "homes": 4,
+            "registers": 4,
+            "intervalSHA256": "07316fffdc3c50ff39cfc25f784e8ec54bd7ab0d1896e7727d02591d84bf35ea",
+            "trace": [
+              {
+                "owner": [
+                  "0",
+                  0
+                ],
+                "firstVersion": 7,
+                "lastVersion": 11,
+                "credits": 2,
+                "entries": [
+                  {
+                    "version": 7,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 9,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 10,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                        1
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 11,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                  1
+                ],
+                "firstVersion": 7,
+                "lastVersion": 11,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 7,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "123947994148171612303484120256144569967825878055802728615871649113951085856808377342222976957446615908923352254691879682048",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 9,
+                    "kind": "credit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894019",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 10,
+                    "kind": "debit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                        1
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 11,
+                    "kind": "debit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                        1
+                      ],
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "3",
+                  1
+                ],
+                "firstVersion": 7,
+                "lastVersion": 10,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 7,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "1",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 9,
+                    "kind": "credit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "2",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 10,
+                    "kind": "debit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      2,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+                  1
+                ],
+                "firstVersion": 7,
+                "lastVersion": 10,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 7,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788035",
+                        0
+                      ],
+                      2,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 9,
+                    "kind": "credit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "165263992197562149737978827008192759957101170741070304821162198818601447809077836456297302609928821211897803006255839576064",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 10,
+                    "kind": "debit",
+                    "credit": 6,
+                    "contact": [
+                      [
+                        "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+                        1
+                      ],
+                      0,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "fullTurn": {
+              "receipts": 11,
+              "homes": 4,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 9,
+            "laps": 2,
+            "endpointVersions": [
+              6,
+              18
+            ],
+            "receipts": 41,
+            "homes": 10,
+            "registers": 10,
+            "intervalSHA256": "def945be8c8c6cd2da06c20873311013f5840a63152d119faec84901e2dc077f",
+            "fullTurn": {
+              "receipts": 41,
+              "homes": 10,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 12,
+            "laps": 3,
+            "endpointVersions": [
+              6,
+              24
+            ],
+            "receipts": 99,
+            "homes": 18,
+            "registers": 20,
+            "intervalSHA256": "01a3e21dc1d0d4844ea5b5c6f5e3f0912fbbb440cad94b45eb323bd99b1b8e13",
+            "fullTurn": {
+              "receipts": 99,
+              "homes": 18,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 27,
+            "laps": 8,
+            "endpointVersions": [
+              6,
+              54
+            ],
+            "receipts": 1368,
+            "homes": 97,
+            "registers": 145,
+            "intervalSHA256": "731cbdf41ef0df071e927a3f19751af760fe0ae232510b917b6836d60f33e5d9",
+            "fullTurn": {
+              "receipts": 1369,
+              "homes": 97,
+              "guaranteed": false,
+              "differingRegisters": 1
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 51,
+            "laps": 16,
+            "endpointVersions": [
+              6,
+              102
+            ],
+            "receipts": 10269,
+            "homes": 347,
+            "registers": 597,
+            "intervalSHA256": "5797a4f25d4b4b4a6ea3c2c0c9b6850d2b81dc17467864170a01f631d7a23bb3",
+            "fullTurn": {
+              "receipts": 10366,
+              "homes": 350,
+              "guaranteed": false,
+              "differingRegisters": 32
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 10944,
+                "homes": 388
+              },
+              "3": {
+                "receipts": 21888,
+                "homes": 776
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.03182011030971574,
+                "homes": 0.055782312925170066,
+                "both": 0.055782312925170066
+              },
+              "3": {
+                "receipts": 0.3613210187517492,
+                "homes": 0.38201246660730187,
+                "both": 0.38201246660730187
+              }
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 99,
+            "laps": 32,
+            "endpointVersions": [
+              6,
+              198
+            ],
+            "receipts": 79951,
+            "homes": 1326,
+            "registers": 2453,
+            "intervalSHA256": "43db82bc989844cc786e139a851caee490c999a34c28372a644a9fe7ce1d16b9",
+            "fullTurn": {
+              "receipts": 81818,
+              "homes": 1336,
+              "guaranteed": false,
+              "differingRegisters": 330
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 87552,
+                "homes": 1552
+              },
+              "3": {
+                "receipts": 350208,
+                "homes": 6208
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.013577786962610193,
+                "homes": 0.022844509948415623,
+                "both": 0.022844509948415623
+              },
+              "3": {
+                "receipts": 0.34534809932242944,
+                "homes": 0.3534861043393467,
+                "both": 0.3534861043393467
+              }
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 195,
+            "laps": 64,
+            "endpointVersions": [
+              6,
+              390
+            ],
+            "receipts": 630536,
+            "homes": 5198,
+            "registers": 9963,
+            "intervalSHA256": "7498b564baa6af592d0280038f7b8efd8f4aac8b1adfb4573c32389dd29758f6",
+            "fullTurn": {
+              "receipts": 652025,
+              "homes": 5222,
+              "guaranteed": false,
+              "differingRegisters": 2513
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 700416,
+                "homes": 6208
+              },
+              "3": {
+                "receipts": 5603328,
+                "homes": 49664
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.007142497228660687,
+                "homes": 0.010093315558941154,
+                "both": 0.010093315558941154
+              },
+              "3": {
+                "receipts": 0.3396671400265584,
+                "homes": 0.3422750854106036,
+                "both": 0.3422750854106036
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 30,
+            "laps": 8,
+            "endpointVersions": [
+              12,
+              60
+            ],
+            "receipts": 1369,
+            "homes": 97,
+            "registers": 145,
+            "intervalSHA256": "11137b85260f32640e00e2841efab4f0305fdd966ff3f417daadcdb6497bf924",
+            "fullTurn": {
+              "receipts": 1369,
+              "homes": 97,
+              "guaranteed": false,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 54,
+            "laps": 16,
+            "endpointVersions": [
+              12,
+              108
+            ],
+            "receipts": 10257,
+            "homes": 347,
+            "registers": 595,
+            "intervalSHA256": "d48dbdfcf01b63a55dcc81c1a22786f087d253a045ac13f908286b3657dc0e45",
+            "fullTurn": {
+              "receipts": 10366,
+              "homes": 350,
+              "guaranteed": false,
+              "differingRegisters": 30
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 10952,
+                "homes": 388
+              },
+              "3": {
+                "receipts": 21904,
+                "homes": 776
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.03276910745438257,
+                "homes": 0.055782312925170066,
+                "both": 0.055782312925170066
+              },
+              "3": {
+                "receipts": 0.36214669941855043,
+                "homes": 0.38201246660730187,
+                "both": 0.38201246660730187
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 102,
+            "laps": 32,
+            "endpointVersions": [
+              12,
+              204
+            ],
+            "receipts": 80159,
+            "homes": 1327,
+            "registers": 2456,
+            "intervalSHA256": "753ce743386628578583eed28c40da8fbd63f9bf21296d27b26174acbf3e6a92",
+            "fullTurn": {
+              "receipts": 81818,
+              "homes": 1336,
+              "guaranteed": false,
+              "differingRegisters": 327
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 87616,
+                "homes": 1552
+              },
+              "3": {
+                "receipts": 350464,
+                "homes": 6208
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.011694356255586721,
+                "homes": 0.022467771639042358,
+                "both": 0.022467771639042358
+              },
+              "3": {
+                "receipts": 0.3436879531340192,
+                "homes": 0.3531562271508652,
+                "both": 0.3531562271508652
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 198,
+            "laps": 64,
+            "endpointVersions": [
+              12,
+              396
+            ],
+            "receipts": 629827,
+            "homes": 5179,
+            "registers": 9955,
+            "intervalSHA256": "d15ef7446afe3b3a3a2d0ef6bc30e24f92cd3cfb2f3d38c738774a27bb6c180a",
+            "fullTurn": {
+              "receipts": 652025,
+              "homes": 5222,
+              "guaranteed": false,
+              "differingRegisters": 2805
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 700928,
+                "homes": 6208
+              },
+              "3": {
+                "receipts": 5607424,
+                "homes": 49664
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.009004019356478134,
+                "homes": 0.012300944025936874,
+                "both": 0.012300944025936874
+              },
+              "3": {
+                "receipts": 0.34131295653406163,
+                "homes": 0.34422285533396646,
+                "both": 0.34422285533396646
+              }
+            }
+          }
+        ]
+      },
+      "Bea": {
+        "address": [
+          "3",
+          1
+        ],
+        "nearestSink": 9,
+        "trials": [
+          {
+            "startCredit": 3,
+            "endCredit": 6,
+            "laps": 1,
+            "endpointVersions": [
+              3,
+              9
+            ],
+            "receipts": 10,
+            "homes": 4,
+            "registers": 4,
+            "intervalSHA256": "d7178ceea340d4359ac65cbbefc95edc05a7c3328adc10bc59196d169aac76b3",
+            "trace": [
+              {
+                "owner": [
+                  "0",
+                  0
+                ],
+                "firstVersion": 5,
+                "lastVersion": 7,
+                "credits": 2,
+                "entries": [
+                  {
+                    "version": 5,
+                    "kind": "credit",
+                    "credit": 2,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 6,
+                    "kind": "credit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 7,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "3",
+                  1
+                ],
+                "firstVersion": 4,
+                "lastVersion": 8,
+                "credits": 2,
+                "entries": [
+                  {
+                    "version": 4,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 5,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 6,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 7,
+                    "kind": "credit",
+                    "credit": 4,
+                    "contact": [
+                      [
+                        "0",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "credit",
+                    "credit": 5,
+                    "contact": [
+                      [
+                        "1",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "1",
+                  0
+                ],
+                "firstVersion": 4,
+                "lastVersion": 8,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 4,
+                    "kind": "credit",
+                    "credit": 1,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 5,
+                    "kind": "credit",
+                    "credit": 2,
+                    "contact": [
+                      [
+                        "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894018",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 6,
+                    "kind": "credit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "12",
+                        1
+                      ],
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 7,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "1",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "1",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "owner": [
+                  "2",
+                  0
+                ],
+                "firstVersion": 4,
+                "lastVersion": 8,
+                "credits": 3,
+                "entries": [
+                  {
+                    "version": 4,
+                    "kind": "credit",
+                    "credit": 1,
+                    "contact": [
+                      [
+                        "3",
+                        1
+                      ],
+                      1,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 5,
+                    "kind": "credit",
+                    "credit": 2,
+                    "contact": [
+                      [
+                        "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788033",
+                        1
+                      ],
+                      2,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 6,
+                    "kind": "credit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "14",
+                        1
+                      ],
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "version": 7,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "2",
+                        0
+                      ],
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "version": 8,
+                    "kind": "debit",
+                    "credit": 3,
+                    "contact": [
+                      [
+                        "2",
+                        0
+                      ],
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "fullTurn": {
+              "receipts": 10,
+              "homes": 4,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 9,
+            "laps": 2,
+            "endpointVersions": [
+              3,
+              15
+            ],
+            "receipts": 39,
+            "homes": 10,
+            "registers": 10,
+            "intervalSHA256": "752ca02a74090e96e60371f6b20c68b98b55e65d4d368bb3fb934bff8ea55451",
+            "fullTurn": {
+              "receipts": 39,
+              "homes": 10,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 12,
+            "laps": 3,
+            "endpointVersions": [
+              3,
+              21
+            ],
+            "receipts": 96,
+            "homes": 19,
+            "registers": 19,
+            "intervalSHA256": "33025db7f3ee1e40b7d75eb9d2f2ee16081c8751979f1514f2dd319d76c9d2e8",
+            "fullTurn": {
+              "receipts": 96,
+              "homes": 19,
+              "guaranteed": true,
+              "differingRegisters": 0
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 27,
+            "laps": 8,
+            "endpointVersions": [
+              3,
+              51
+            ],
+            "receipts": 1253,
+            "homes": 99,
+            "registers": 133,
+            "intervalSHA256": "13e31122a832f3d3b46188409d9c6ef43f65133f5f863693eaad5e0e864ab4c5",
+            "fullTurn": {
+              "receipts": 1257,
+              "homes": 100,
+              "guaranteed": false,
+              "differingRegisters": 2
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 51,
+            "laps": 16,
+            "endpointVersions": [
+              3,
+              99
+            ],
+            "receipts": 9707,
+            "homes": 357,
+            "registers": 574,
+            "intervalSHA256": "8c4c903d71a85aef7f208ea3210891b4b37028b868ae13dc7494668cf83947e5",
+            "fullTurn": {
+              "receipts": 9771,
+              "homes": 357,
+              "guaranteed": false,
+              "differingRegisters": 24
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 10024,
+                "homes": 396
+              },
+              "3": {
+                "receipts": 20048,
+                "homes": 792
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.016066088895646445,
+                "homes": 0.05179282868525897,
+                "both": 0.05179282868525897
+              },
+              "3": {
+                "receipts": 0.34753822886909763,
+                "homes": 0.3785900783289817,
+                "both": 0.3785900783289817
+              }
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 99,
+            "laps": 32,
+            "endpointVersions": [
+              3,
+              195
+            ],
+            "receipts": 77678,
+            "homes": 1345,
+            "registers": 2403,
+            "intervalSHA256": "b702af74baf5a4adaa6971d92e2d72b757dd2613e66b1946992a094431d880eb",
+            "fullTurn": {
+              "receipts": 79123,
+              "homes": 1351,
+              "guaranteed": false,
+              "differingRegisters": 274
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 80192,
+                "homes": 1584
+              },
+              "3": {
+                "receipts": 320768,
+                "homes": 6336
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.00014163029343221704,
+                "homes": 0.02993148214929679,
+                "both": 0.02993148214929679
+              },
+              "3": {
+                "receipts": 0.3332074337954419,
+                "homes": 0.359676267555344,
+                "both": 0.359676267555344
+              }
+            }
+          },
+          {
+            "startCredit": 3,
+            "endCredit": 195,
+            "laps": 64,
+            "endpointVersions": [
+              3,
+              387
+            ],
+            "receipts": 620991,
+            "homes": 5234,
+            "registers": 9854,
+            "intervalSHA256": "0f5581cb0bbdaad1477e09209dd7617f2b14572b0025dcf8b8801d838ebdb717",
+            "fullTurn": {
+              "receipts": 640555,
+              "homes": 5252,
+              "guaranteed": false,
+              "differingRegisters": 2209
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 641536,
+                "homes": 6336
+              },
+              "3": {
+                "receipts": 5132288,
+                "homes": 50688
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.00034851478773195753,
+                "homes": 0.013755417373280572,
+                "both": 0.013755417373280572
+              },
+              "3": {
+                "receipts": 0.3336430882710363,
+                "homes": 0.3455045642115793,
+                "both": 0.3455045642115793
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 30,
+            "laps": 8,
+            "endpointVersions": [
+              9,
+              57
+            ],
+            "receipts": 1254,
+            "homes": 100,
+            "registers": 134,
+            "intervalSHA256": "15be42fdf46cb658c3f08f4c07707935de3daa07f2b85292ae479a8bd8ba71af",
+            "fullTurn": {
+              "receipts": 1257,
+              "homes": 100,
+              "guaranteed": false,
+              "differingRegisters": 3
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 54,
+            "laps": 16,
+            "endpointVersions": [
+              9,
+              105
+            ],
+            "receipts": 9613,
+            "homes": 351,
+            "registers": 567,
+            "intervalSHA256": "c5e5572e73952ae847cc8cbcda163942da4046ec77d1a7b4a4eb0b2ca00e4229",
+            "fullTurn": {
+              "receipts": 9771,
+              "homes": 357,
+              "guaranteed": false,
+              "differingRegisters": 32
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 10032,
+                "homes": 400
+              },
+              "3": {
+                "receipts": 20064,
+                "homes": 800
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.021328582336472383,
+                "homes": 0.06524633821571238,
+                "both": 0.06524633821571238
+              },
+              "3": {
+                "receipts": 0.3521582370185666,
+                "homes": 0.39009556907037357,
+                "both": 0.39009556907037357
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 102,
+            "laps": 32,
+            "endpointVersions": [
+              9,
+              201
+            ],
+            "receipts": 77415,
+            "homes": 1344,
+            "registers": 2398,
+            "intervalSHA256": "2c560ba0cacedf2fdb6329a3acdd1486c162b51f383f9e9322b18665af1087cd",
+            "fullTurn": {
+              "receipts": 79123,
+              "homes": 1351,
+              "guaranteed": false,
+              "differingRegisters": 304
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 80256,
+                "homes": 1600
+              },
+              "3": {
+                "receipts": 321024,
+                "homes": 6400
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.0033113226498357297,
+                "homes": 0.021834061135371178,
+                "both": 0.021834061135371178
+              },
+              "3": {
+                "receipts": 0.33038668298568913,
+                "homes": 0.35260115606936415,
+                "both": 0.35260115606936415
+              }
+            }
+          },
+          {
+            "startCredit": 6,
+            "endCredit": 198,
+            "laps": 64,
+            "endpointVersions": [
+              9,
+              393
+            ],
+            "receipts": 619080,
+            "homes": 5218,
+            "registers": 9835,
+            "intervalSHA256": "398df9a945bd932c5b6d3ce33f0be33365d5db9482ff182a283ccea156a074c4",
+            "fullTurn": {
+              "receipts": 640555,
+              "homes": 5252,
+              "guaranteed": false,
+              "differingRegisters": 2521
+            },
+            "fromEight": {
+              "2": {
+                "receipts": 642048,
+                "homes": 6400
+              },
+              "3": {
+                "receipts": 5136384,
+                "homes": 51200
+              }
+            },
+            "doublingMinRelativeError": {
+              "2": {
+                "receipts": 0.0001937984496124031,
+                "homes": 0.014914102322069096,
+                "both": 0.014914102322069096
+              },
+              "3": {
+                "receipts": 0.3335055874943479,
+                "homes": 0.3465247338760175,
+                "both": 0.3465247338760175
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "reversed50": {
+    "historyDigest": "5661a77f4f0888796614c9ed045e2e225555dea901defda1ccf176bd06f3b546",
+    "Ada": {
+      "address": [
+        "0",
+        0
+      ],
+      "nearestSink": 10,
+      "trials": [
+        {
+          "startCredit": 3,
+          "endCredit": 6,
+          "laps": 1,
+          "endpointVersions": [
+            6,
+            12
+          ],
+          "receipts": 5,
+          "homes": 4,
+          "registers": 4,
+          "intervalSHA256": "9ac22d329a0c10b2acbd267b69cf4d401f8f8ff456452f6d5f98ec052f734027",
+          "trace": [
+            {
+              "owner": [
+                "0",
+                0
+              ],
+              "firstVersion": 7,
+              "lastVersion": 11,
+              "credits": 2,
+              "entries": [
+                {
+                  "version": 7,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "0",
+                      0
+                    ],
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "version": 8,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "0",
+                      0
+                    ],
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "version": 9,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "0",
+                      0
+                    ],
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "version": 10,
+                  "kind": "credit",
+                  "credit": 4,
+                  "contact": [
+                    [
+                      "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+                      1
+                    ],
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "version": 11,
+                  "kind": "credit",
+                  "credit": 5,
+                  "contact": [
+                    [
+                      "3",
+                      1
+                    ],
+                    2,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "owner": [
+                "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                1
+              ],
+              "firstVersion": 9,
+              "lastVersion": 11,
+              "credits": 1,
+              "entries": [
+                {
+                  "version": 9,
+                  "kind": "credit",
+                  "credit": 6,
+                  "contact": [
+                    [
+                      "0",
+                      0
+                    ],
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "version": 10,
+                  "kind": "debit",
+                  "credit": 6,
+                  "contact": [
+                    [
+                      "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                      1
+                    ],
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "version": 11,
+                  "kind": "debit",
+                  "credit": 6,
+                  "contact": [
+                    [
+                      "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                      1
+                    ],
+                    2,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "owner": [
+                "3",
+                1
+              ],
+              "firstVersion": 9,
+              "lastVersion": 10,
+              "credits": 1,
+              "entries": [
+                {
+                  "version": 9,
+                  "kind": "credit",
+                  "credit": 6,
+                  "contact": [
+                    [
+                      "0",
+                      0
+                    ],
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "version": 10,
+                  "kind": "debit",
+                  "credit": 6,
+                  "contact": [
+                    [
+                      "3",
+                      1
+                    ],
+                    2,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "owner": [
+                "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+                1
+              ],
+              "firstVersion": 9,
+              "lastVersion": 10,
+              "credits": 1,
+              "entries": [
+                {
+                  "version": 9,
+                  "kind": "credit",
+                  "credit": 6,
+                  "contact": [
+                    [
+                      "0",
+                      0
+                    ],
+                    2,
+                    2
+                  ]
+                },
+                {
+                  "version": 10,
+                  "kind": "debit",
+                  "credit": 6,
+                  "contact": [
+                    [
+                      "82631996098781074868989413504096379978550585370535152410581099409300723904538918228148651304964410605948901503127919788032",
+                      1
+                    ],
+                    0,
+                    2
+                  ]
+                }
+              ]
+            }
+          ],
+          "fullTurn": {
+            "receipts": 5,
+            "homes": 4,
+            "guaranteed": true,
+            "differingRegisters": 0
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 9,
+          "laps": 2,
+          "endpointVersions": [
+            6,
+            18
+          ],
+          "receipts": 23,
+          "homes": 10,
+          "registers": 10,
+          "intervalSHA256": "06dd386f5ff09864f73058fef981658ba4ae14e4f6c391f17b950dcbe43a8be9",
+          "fullTurn": {
+            "receipts": 23,
+            "homes": 10,
+            "guaranteed": true,
+            "differingRegisters": 0
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 12,
+          "laps": 3,
+          "endpointVersions": [
+            6,
+            24
+          ],
+          "receipts": 67,
+          "homes": 18,
+          "registers": 20,
+          "intervalSHA256": "67b101ed0bfeddede67ee648ac15120c0c5afcae18c474e7f86cfe78f4f259ed",
+          "fullTurn": {
+            "receipts": 67,
+            "homes": 18,
+            "guaranteed": true,
+            "differingRegisters": 0
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 27,
+          "laps": 8,
+          "endpointVersions": [
+            6,
+            54
+          ],
+          "receipts": 1141,
+          "homes": 97,
+          "registers": 145,
+          "intervalSHA256": "1fefede4567ba5f6aa3b476af7f7f7bf27bf49efb1e0dd40218a0f4e40189800",
+          "fullTurn": {
+            "receipts": 1141,
+            "homes": 97,
+            "guaranteed": false,
+            "differingRegisters": 0
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 51,
+          "laps": 16,
+          "endpointVersions": [
+            6,
+            102
+          ],
+          "receipts": 9341,
+          "homes": 347,
+          "registers": 597,
+          "intervalSHA256": "14ae1752fe4ba8af91818b972b6dc25d56de29e6572bb5825bb7b32801357a09",
+          "fullTurn": {
+            "receipts": 9429,
+            "homes": 350,
+            "guaranteed": false,
+            "differingRegisters": 35
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 9128,
+              "homes": 388
+            },
+            "3": {
+              "receipts": 18256,
+              "homes": 776
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.011532838810980562,
+              "homes": 0.055782312925170066,
+              "both": 0.055782312925170066
+            },
+            "3": {
+              "receipts": 0.32304235967677647,
+              "homes": 0.38201246660730187,
+              "both": 0.38201246660730187
+            }
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 99,
+          "laps": 32,
+          "endpointVersions": [
+            6,
+            198
+          ],
+          "receipts": 76231,
+          "homes": 1326,
+          "registers": 2453,
+          "intervalSHA256": "d2277d354d68ed8329f86f71dc92c5b2384e2ca1db3d66d88cd0fce77a18eeb7",
+          "fullTurn": {
+            "receipts": 78038,
+            "homes": 1336,
+            "guaranteed": false,
+            "differingRegisters": 336
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 73024,
+              "homes": 1552
+            },
+            "3": {
+              "receipts": 292096,
+              "homes": 6208
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.009956345762756775,
+              "homes": 0.022844509948415623,
+              "both": 0.022844509948415623
+            },
+            "3": {
+              "receipts": 0.3244537789061842,
+              "homes": 0.3534861043393467,
+              "both": 0.3534861043393467
+            }
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 195,
+          "laps": 64,
+          "endpointVersions": [
+            6,
+            390
+          ],
+          "receipts": 520664,
+          "homes": 3212,
+          "registers": 6415,
+          "intervalSHA256": "783595168845ba4df7fc720d6dc21716934e3d9553ec5a33681afd5451587751",
+          "fullTurn": {
+            "receipts": 570289,
+            "homes": 3213,
+            "guaranteed": false,
+            "differingRegisters": 3024
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 584192,
+              "homes": 6208
+            },
+            "3": {
+              "receipts": 4673536,
+              "homes": 49664
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.0788881497940756,
+              "homes": 0.24565523720056365,
+              "both": 0.24565523720056365
+            },
+            "3": {
+              "receipts": 0.40165942678526284,
+              "homes": 0.5351664254703329,
+              "both": 0.5351664254703329
+            }
+          }
+        },
+        {
+          "startCredit": 6,
+          "endCredit": 30,
+          "laps": 8,
+          "endpointVersions": [
+            12,
+            60
+          ],
+          "receipts": 1141,
+          "homes": 97,
+          "registers": 145,
+          "intervalSHA256": "18bd17c2a50c811d6ad54afc6dc726d441d68bc3bde31d515a71ec5190c0ccfb",
+          "fullTurn": {
+            "receipts": 1141,
+            "homes": 97,
+            "guaranteed": false,
+            "differingRegisters": 0
+          }
+        },
+        {
+          "startCredit": 6,
+          "endCredit": 54,
+          "laps": 16,
+          "endpointVersions": [
+            12,
+            108
+          ],
+          "receipts": 9330,
+          "homes": 347,
+          "registers": 595,
+          "intervalSHA256": "458d9a01f3a01136a6f48a4c93a6c13de7fdb3d75f9bbe4b6a0c326529a19730",
+          "fullTurn": {
+            "receipts": 9429,
+            "homes": 350,
+            "guaranteed": false,
+            "differingRegisters": 31
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 9128,
+              "homes": 388
+            },
+            "3": {
+              "receipts": 18256,
+              "homes": 776
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.010943764221475782,
+              "homes": 0.055782312925170066,
+              "both": 0.055782312925170066
+            },
+            "3": {
+              "receipts": 0.3235699267744508,
+              "homes": 0.38201246660730187,
+              "both": 0.38201246660730187
+            }
+          }
+        },
+        {
+          "startCredit": 6,
+          "endCredit": 102,
+          "laps": 32,
+          "endpointVersions": [
+            12,
+            204
+          ],
+          "receipts": 76439,
+          "homes": 1327,
+          "registers": 2456,
+          "intervalSHA256": "3f3f5a1c589fe8f1735714ba55a4d1ab351fa351c604c54880b56135ffe45dba",
+          "fullTurn": {
+            "receipts": 78038,
+            "homes": 1336,
+            "guaranteed": false,
+            "differingRegisters": 335
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 73024,
+              "homes": 1552
+            },
+            "3": {
+              "receipts": 292096,
+              "homes": 6208
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.011907677440279589,
+              "homes": 0.022467771639042358,
+              "both": 0.022467771639042358
+            },
+            "3": {
+              "receipts": 0.3227065510657056,
+              "homes": 0.3531562271508652,
+              "both": 0.3531562271508652
+            }
+          }
+        },
+        {
+          "startCredit": 6,
+          "endCredit": 198,
+          "laps": 64,
+          "endpointVersions": [
+            12,
+            396
+          ],
+          "receipts": 519792,
+          "homes": 3212,
+          "registers": 6417,
+          "intervalSHA256": "29f615da8607b007ee466d175182f5226a033906c24d783597c6b8d8fa9e8b6f",
+          "fullTurn": {
+            "receipts": 570289,
+            "homes": 3213,
+            "guaranteed": false,
+            "differingRegisters": 3085
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 584192,
+              "homes": 6208
+            },
+            "3": {
+              "receipts": 4673536,
+              "homes": 49664
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.08107458295913389,
+              "homes": 0.2460093896713615,
+              "both": 0.2460093896713615
+            },
+            "3": {
+              "receipts": 0.40350329581550776,
+              "homes": 0.5354353485681227,
+              "both": 0.5354353485681227
+            }
+          }
+        }
+      ]
+    },
+    "Bea": {
+      "address": [
+        "3",
+        1
+      ],
+      "nearestSink": 9,
+      "trials": [
+        {
+          "startCredit": 3,
+          "endCredit": 6,
+          "laps": 1,
+          "endpointVersions": [
+            3,
+            9
+          ],
+          "receipts": 6,
+          "homes": 4,
+          "registers": 4,
+          "intervalSHA256": "e712fe3110e913066bad61dcabf53e801156d4bd16e7ffa6a280107065ac9cf3",
+          "trace": [
+            {
+              "owner": [
+                "0",
+                0
+              ],
+              "firstVersion": 5,
+              "lastVersion": 7,
+              "credits": 2,
+              "entries": [
+                {
+                  "version": 5,
+                  "kind": "credit",
+                  "credit": 2,
+                  "contact": [
+                    [
+                      "3",
+                      1
+                    ],
+                    2,
+                    1
+                  ]
+                },
+                {
+                  "version": 6,
+                  "kind": "credit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "41315998049390537434494706752048189989275292685267576205290549704650361952269459114074325652482205302974450751563959894016",
+                      1
+                    ],
+                    2,
+                    1
+                  ]
+                },
+                {
+                  "version": 7,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "0",
+                      0
+                    ],
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "owner": [
+                "3",
+                1
+              ],
+              "firstVersion": 4,
+              "lastVersion": 8,
+              "credits": 2,
+              "entries": [
+                {
+                  "version": 4,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "3",
+                      1
+                    ],
+                    2,
+                    1
+                  ]
+                },
+                {
+                  "version": 5,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "3",
+                      1
+                    ],
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "version": 6,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "3",
+                      1
+                    ],
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "version": 7,
+                  "kind": "credit",
+                  "credit": 4,
+                  "contact": [
+                    [
+                      "2",
+                      0
+                    ],
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "version": 8,
+                  "kind": "credit",
+                  "credit": 5,
+                  "contact": [
+                    [
+                      "1",
+                      0
+                    ],
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "owner": [
+                "1",
+                0
+              ],
+              "firstVersion": 6,
+              "lastVersion": 8,
+              "credits": 1,
+              "entries": [
+                {
+                  "version": 6,
+                  "kind": "credit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "3",
+                      1
+                    ],
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "version": 7,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "1",
+                      0
+                    ],
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "version": 8,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "1",
+                      0
+                    ],
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "owner": [
+                "2",
+                0
+              ],
+              "firstVersion": 6,
+              "lastVersion": 8,
+              "credits": 1,
+              "entries": [
+                {
+                  "version": 6,
+                  "kind": "credit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "3",
+                      1
+                    ],
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "version": 7,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "2",
+                      0
+                    ],
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "version": 8,
+                  "kind": "debit",
+                  "credit": 3,
+                  "contact": [
+                    [
+                      "2",
+                      0
+                    ],
+                    1,
+                    2
+                  ]
+                }
+              ]
+            }
+          ],
+          "fullTurn": {
+            "receipts": 6,
+            "homes": 4,
+            "guaranteed": true,
+            "differingRegisters": 0
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 9,
+          "laps": 2,
+          "endpointVersions": [
+            3,
+            15
+          ],
+          "receipts": 25,
+          "homes": 10,
+          "registers": 10,
+          "intervalSHA256": "d0d947de50747fbe743635837a1a3b0d1275cddc4d72cac4fac9944514ac0a49",
+          "fullTurn": {
+            "receipts": 25,
+            "homes": 10,
+            "guaranteed": true,
+            "differingRegisters": 0
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 12,
+          "laps": 3,
+          "endpointVersions": [
+            3,
+            21
+          ],
+          "receipts": 68,
+          "homes": 19,
+          "registers": 19,
+          "intervalSHA256": "40ea73c7bd810550b168a91ae8a7bceecd8154b962e7a7f94b7273dfe3d0929b",
+          "fullTurn": {
+            "receipts": 68,
+            "homes": 19,
+            "guaranteed": true,
+            "differingRegisters": 0
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 27,
+          "laps": 8,
+          "endpointVersions": [
+            3,
+            51
+          ],
+          "receipts": 1055,
+          "homes": 99,
+          "registers": 133,
+          "intervalSHA256": "d6c4a201a047a8ffb40e1fb639abd15d5a6cad0f9125b57fa9274840f65f586b",
+          "fullTurn": {
+            "receipts": 1058,
+            "homes": 100,
+            "guaranteed": false,
+            "differingRegisters": 2
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 51,
+          "laps": 16,
+          "endpointVersions": [
+            3,
+            99
+          ],
+          "receipts": 8824,
+          "homes": 357,
+          "registers": 574,
+          "intervalSHA256": "00bf80877311934c0e5ffd75fb381b8c381159e3baf975717cf60067448908ad",
+          "fullTurn": {
+            "receipts": 8884,
+            "homes": 357,
+            "guaranteed": false,
+            "differingRegisters": 22
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 8440,
+              "homes": 396
+            },
+            "3": {
+              "receipts": 16880,
+              "homes": 792
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.022242817423540315,
+              "homes": 0.05179282868525897,
+              "both": 0.05179282868525897
+            },
+            "3": {
+              "receipts": 0.3134142545907252,
+              "homes": 0.3785900783289817,
+              "both": 0.3785900783289817
+            }
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 99,
+          "laps": 32,
+          "endpointVersions": [
+            3,
+            195
+          ],
+          "receipts": 74042,
+          "homes": 1345,
+          "registers": 2403,
+          "intervalSHA256": "f3025f5e0e31e8c6936f48035834d211904a8e681d81c2298fe2138d06308bba",
+          "fullTurn": {
+            "receipts": 75441,
+            "homes": 1351,
+            "guaranteed": false,
+            "differingRegisters": 266
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 67520,
+              "homes": 1584
+            },
+            "3": {
+              "receipts": 270080,
+              "homes": 6336
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.023853312499135748,
+              "homes": 0.02993148214929679,
+              "both": 0.02993148214929679
+            },
+            "3": {
+              "receipts": 0.3119604508748943,
+              "homes": 0.359676267555344,
+              "both": 0.359676267555344
+            }
+          }
+        },
+        {
+          "startCredit": 3,
+          "endCredit": 195,
+          "laps": 64,
+          "endpointVersions": [
+            3,
+            387
+          ],
+          "receipts": 514947,
+          "homes": 3212,
+          "registers": 6414,
+          "intervalSHA256": "d4d811e1ba9451988de48beb33b2b5f10025424c50f6982c2c3dc518a3d12c36",
+          "fullTurn": {
+            "receipts": 562237,
+            "homes": 3213,
+            "guaranteed": false,
+            "differingRegisters": 2890
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 540160,
+              "homes": 6336
+            },
+            "3": {
+              "receipts": 4321280,
+              "homes": 50688
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.0698908951008911,
+              "homes": 0.25232774674115455,
+              "both": 0.25232774674115455
+            },
+            "3": {
+              "receipts": 0.3940441946106745,
+              "homes": 0.5402233037503579,
+              "both": 0.5402233037503579
+            }
+          }
+        },
+        {
+          "startCredit": 6,
+          "endCredit": 30,
+          "laps": 8,
+          "endpointVersions": [
+            9,
+            57
+          ],
+          "receipts": 1056,
+          "homes": 100,
+          "registers": 134,
+          "intervalSHA256": "bb5622781bc18200b709c9c9edd41b633a66a7dfbd4bbf37708c91dbf07db324",
+          "fullTurn": {
+            "receipts": 1058,
+            "homes": 100,
+            "guaranteed": false,
+            "differingRegisters": 2
+          }
+        },
+        {
+          "startCredit": 6,
+          "endCredit": 54,
+          "laps": 16,
+          "endpointVersions": [
+            9,
+            105
+          ],
+          "receipts": 8740,
+          "homes": 351,
+          "registers": 567,
+          "intervalSHA256": "bb4af0fd66993488343a503a40e3441ac2a484e495500badc0271962a6eeceb2",
+          "fullTurn": {
+            "receipts": 8884,
+            "homes": 357,
+            "guaranteed": false,
+            "differingRegisters": 37
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 8448,
+              "homes": 400
+            },
+            "3": {
+              "receipts": 16896,
+              "homes": 800
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.01698859669536886,
+              "homes": 0.06524633821571238,
+              "both": 0.06524633821571238
+            },
+            "3": {
+              "receipts": 0.31814635668591046,
+              "homes": 0.39009556907037357,
+              "both": 0.39009556907037357
+            }
+          }
+        },
+        {
+          "startCredit": 6,
+          "endCredit": 102,
+          "laps": 32,
+          "endpointVersions": [
+            9,
+            201
+          ],
+          "receipts": 73793,
+          "homes": 1344,
+          "registers": 2398,
+          "intervalSHA256": "9696b23501385c2bff3096562cfa568ee590732e76ec0d2c82aeef15ab03287d",
+          "fullTurn": {
+            "receipts": 75441,
+            "homes": 1351,
+            "guaranteed": false,
+            "differingRegisters": 322
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 67584,
+              "homes": 1600
+            },
+            "3": {
+              "receipts": 270336,
+              "homes": 6400
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.026949545274261896,
+              "homes": 0.021834061135371178,
+              "both": 0.026949545274261896
+            },
+            "3": {
+              "receipts": 0.30916103785463855,
+              "homes": 0.35260115606936415,
+              "both": 0.35260115606936415
+            }
+          }
+        },
+        {
+          "startCredit": 6,
+          "endCredit": 198,
+          "laps": 64,
+          "endpointVersions": [
+            9,
+            393
+          ],
+          "receipts": 513085,
+          "homes": 3212,
+          "registers": 6413,
+          "intervalSHA256": "587807e5fc2844ffc094ba0d326264703e1f860dfa184f091d3906448ad1ffec",
+          "fullTurn": {
+            "receipts": 562237,
+            "homes": 3213,
+            "guaranteed": false,
+            "differingRegisters": 3029
+          },
+          "fromEight": {
+            "2": {
+              "receipts": 540672,
+              "homes": 6400
+            },
+            "3": {
+              "receipts": 4325376,
+              "homes": 51200
+            }
+          },
+          "doublingMinRelativeError": {
+            "2": {
+              "receipts": 0.07001719186282035,
+              "homes": 0.2519795062878435,
+              "both": 0.2519795062878435
+            },
+            "3": {
+              "receipts": 0.3941514004533075,
+              "homes": 0.5399598968776855,
+              "both": 0.5399598968776855
+            }
+          }
+        }
+      ]
+    }
+  },
+  "extensionDifferences": {
+    "Ada": {
+      "intervalSHA256": [
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          198
+        ]
+      ],
+      "receipts": [
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          198
+        ]
+      ],
+      "homes": [
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          198
+        ]
+      ]
+    },
+    "Bea": {
+      "intervalSHA256": [
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          198
+        ]
+      ],
+      "receipts": [
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          198
+        ]
+      ],
+      "homes": [
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          198
+        ]
+      ]
+    }
+  },
+  "priorityDifferences": {
+    "Ada": {
+      "intervalSHA256": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          27
+        ],
+        [
+          3,
+          51
+        ],
+        [
+          3,
+          99
+        ],
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          30
+        ],
+        [
+          6,
+          54
+        ],
+        [
+          6,
+          102
+        ],
+        [
+          6,
+          198
+        ]
+      ],
+      "receipts": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          27
+        ],
+        [
+          3,
+          51
+        ],
+        [
+          3,
+          99
+        ],
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          30
+        ],
+        [
+          6,
+          54
+        ],
+        [
+          6,
+          102
+        ],
+        [
+          6,
+          198
+        ]
+      ],
+      "homes": []
+    },
+    "Bea": {
+      "intervalSHA256": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          27
+        ],
+        [
+          3,
+          51
+        ],
+        [
+          3,
+          99
+        ],
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          30
+        ],
+        [
+          6,
+          54
+        ],
+        [
+          6,
+          102
+        ],
+        [
+          6,
+          198
+        ]
+      ],
+      "receipts": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          27
+        ],
+        [
+          3,
+          51
+        ],
+        [
+          3,
+          99
+        ],
+        [
+          3,
+          195
+        ],
+        [
+          6,
+          30
+        ],
+        [
+          6,
+          54
+        ],
+        [
+          6,
+          102
+        ],
+        [
+          6,
+          198
+        ]
+      ],
+      "homes": []
+    }
+  },
+  "singleReleaseStockOne": {
+    "historyDigest": "7b81d6e0b9689edf50463271cd8c3d52167fe5a11873d71be5ce419f5d1e4274",
+    "Ada": [
+      {
+        "startCredit": 3,
+        "endCredit": 6,
+        "laps": 1,
+        "endpointVersions": [
+          6,
+          12
+        ],
+        "receipts": 171,
+        "homes": 73,
+        "registers": 76,
+        "intervalSHA256": "5be847b30eb8601d764bf362c64952402a2e6ba198bbe69146414171bf5822f6",
+        "pathEndpointOrdinals": [
+          28,
+          200
+        ]
+      },
+      {
+        "startCredit": 3,
+        "endCredit": 9,
+        "laps": 2,
+        "endpointVersions": [
+          6,
+          18
+        ],
+        "receipts": 581,
+        "homes": 139,
+        "registers": 163,
+        "intervalSHA256": "b2b6b300ce6f3a9037d59d73a29d578fac4887c1c351b800112cef90f1b4b639",
+        "pathEndpointOrdinals": [
+          28,
+          610
+        ]
+      }
+    ]
+  }
+}
