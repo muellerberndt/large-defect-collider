@@ -103,21 +103,21 @@ export const views = [
     name: 'funded', module: './level-view-funded.js', css: [...page, 'level-funded.css'], tests: ['tools/level-funded-browser.py'],
     title: 'When does observer 1585 hear from 1712?',
     entries: [
-      {group: '2a', question: 'On which of its own credits does observer 1585 hear from 1712?', source: 'Stored native records'},
+      {group: '2a', question: 'On which of its own credits does observer 1585 hear from 1712?', runs: ['LIR-01-FUNDED-HEARING']},
     ],
   },
   {
     name: 'clocks', module: './level-view-clocks.js', css: [...page, 'level-volume.css', 'level-clocks.css'], tests: ['tools/level-clocks-browser.py'],
     title: 'Two clocks on one payment',
     entries: [
-      {group: '2a', question: 'Do the two clocks on one payment repeat the same sequence?', source: 'Stored native records'},
+      {group: '2a', question: 'Do the two clocks on one payment repeat the same sequence?', runs: ['LIR-01-ONE-RELEASE-TWO-CLOCKS']},
     ],
   },
   {
     name: 'volume', module: './level-view-volume.js', css: [...page, 'level-volume.css'], tests: ['tools/level-volume-browser.py'],
     title: 'The fifth observer’s book',
     entries: [
-      {group: '2a', question: 'Can four boundary counts predict how many payments reach observer 28?', source: 'Stored native records'},
+      {group: '2a', question: 'Can four boundary counts predict how many payments reach observer 28?', runs: ['LIR-01-FOUR-COUNT-VOLUME']},
     ],
   },
   {
@@ -169,10 +169,10 @@ export const views = [
       {group: '2a', question: 'Which of six outlets stayed quiet, read from the paid reports in Ada’s or Bea’s book?',
         links: [['Unit withheld at 32', {trial: 'withheld'}], ['All six funded', {trial: 'full'}], ['Extra unit at 32', {trial: 'overfill'}],
           ['Changed report', {trial: 'changed'}], ['6,480 five-source trials', {trial: 'orbit'}]],
-        source: 'Stored native records'},
-      {group: '2a', hash: 'boundary-memory', source: 'Stored native records',
+        runs: ['LIR-01-SIX-PORT-SCATTERING']},
+      {group: '2a', hash: 'boundary-memory', runs: ['LIR-01-SIX-PORT-SCATTERING'],
         question: 'Which three stations supplied the units, read from the first payments of six boundary stations?'},
-      {group: '2b', hash: 'tree-flight', source: 'Stored native records',
+      {group: '2b', hash: 'tree-flight', runs: ['LIR-01-SIX-PORT-SCATTERING'],
         question: 'Which route does one unit released at station 21 take, matched payment by payment across the books?'},
     ],
   },

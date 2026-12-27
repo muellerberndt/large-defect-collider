@@ -32,13 +32,13 @@ The player opens every view at its own address, and the [experiment list](https:
 | [`?experiment=boundary`](https://ldc.floatingpragma.ai/?experiment=boundary&arm=ordinary) | At which entry can Ada tell a patch of radius 50 from one of radius 150? | `LIR-01-PATCH-202`, `LIR-01-PATCH-R50-R150` |
 | [`?view=donor`](https://ldc.floatingpragma.ai/?view=donor) | How many credits lie between two numbered payments on each of two clocks? | `LIR-01-PATCH-202`, `LIR-01-PATCH-DOSE`, `LIR-01-PATCH-SOURCES` |
 | [`?view=occupation`](https://ldc.floatingpragma.ai/?view=occupation) | Which source reached which exit at observer 1230? | `LIR-01-PATCH-SOURCES` |
-| [`?view=funded`](https://ldc.floatingpragma.ai/?view=funded) | On which of its own credits does observer 1585 hear from 1712? | stored native records |
-| [`?view=clocks`](https://ldc.floatingpragma.ai/?view=clocks) | Do the two clocks on one payment repeat the same sequence? | stored native records |
-| [`?view=volume`](https://ldc.floatingpragma.ai/?view=volume) | Can four boundary counts predict how many payments reach observer 28? | stored native records |
+| [`?view=funded`](https://ldc.floatingpragma.ai/?view=funded) | On which of its own credits does observer 1585 hear from 1712? | `LIR-01-FUNDED-HEARING` |
+| [`?view=clocks`](https://ldc.floatingpragma.ai/?view=clocks) | Do the two clocks on one payment repeat the same sequence? | `LIR-01-ONE-RELEASE-TWO-CLOCKS` |
+| [`?view=volume`](https://ldc.floatingpragma.ai/?view=volume) | Can four boundary counts predict how many payments reach observer 28? | `LIR-01-FOUR-COUNT-VOLUME` |
 | [`?view=sources`](https://ldc.floatingpragma.ai/?view=sources) | Which funding sites fit the counts at Ada’s and Bea’s doors? | settled opening of `LIR-01-HIDDEN-LANE` |
 | [`?view=hilbert`](https://ldc.floatingpragma.ai/?view=hilbert) | How does Ada build a description with two complex coordinates from her counts? | computed in the browser |
-| [`?view=scattering`](https://ldc.floatingpragma.ai/?view=scattering) | Which of six outlets stayed quiet, read from the paid reports in Ada’s or Bea’s book? | stored native records |
-| [`?view=scattering#boundary-memory`](https://ldc.floatingpragma.ai/?view=scattering#boundary-memory) | Which three stations supplied the units, read from the first payments of six boundary stations? | stored native records |
+| [`?view=scattering`](https://ldc.floatingpragma.ai/?view=scattering) | Which of six outlets stayed quiet, read from the paid reports in Ada’s or Bea’s book? | `LIR-01-SIX-PORT-SCATTERING` |
+| [`?view=scattering#boundary-memory`](https://ldc.floatingpragma.ai/?view=scattering#boundary-memory) | Which three stations supplied the units, read from the first payments of six boundary stations? | `LIR-01-SIX-PORT-SCATTERING` |
 
 **2b · Shared order and geometry.** What several observers agree on, and which charts fit their records.
 
@@ -52,11 +52,11 @@ The player opens every view at its own address, and the [experiment list](https:
 | [`?view=order&screen=receipt`](https://ldc.floatingpragma.ai/?view=order&screen=receipt) | Which first report reaches Bea in the region of 3,226 homes? | `LIR-01-PATCH-202` |
 | [`?view=sharing`](https://ldc.floatingpragma.ai/?view=sharing) | How does a book grow until every observer holds every original? | `SHARING-WHOLE-L4` |
 | [`?view=reunion`](https://ldc.floatingpragma.ai/?view=reunion) | Which of two paths reaches observer 28 first, in 28’s own book? | settled opening of `LIR-01-WHOLE-L0` |
-| [`?view=scattering#tree-flight`](https://ldc.floatingpragma.ai/?view=scattering#tree-flight) | Which route does one unit released at station 21 take, matched payment by payment across the books? | stored native records |
+| [`?view=scattering#tree-flight`](https://ldc.floatingpragma.ai/?view=scattering#tree-flight) | Which route does one unit released at station 21 take, matched payment by payment across the books? | `LIR-01-SIX-PORT-SCATTERING` |
 | [`?view=folded`](https://ldc.floatingpragma.ai/?view=folded) | Which chart of Ada’s neighbourhood fits her two direct returns? | `LIR-01-PATCH-202` |
 | [`?view=dimension`](https://ldc.floatingpragma.ai/?view=dimension) | Which flat charts and which surface hold the pairs of first payments that Ada and Bea share? | `LIR-01-UNLABELLED-SURVEY`, `LIR-01-WHOLE-L1`, `LIR-01-WHOLE-L2`, `LIR-01-PATCH-202` |
 
-A view that settles in the browser runs the same kernel as the command line. A view on stored native records reads an extract whose history digests identify the full histories it comes from.
+A view that settles in the browser runs the same kernel as the command line. A view on stored native records reads an extract whose history digests identify the full histories it comes from, and the release run named in its row holds those histories.
 
 ## What runs
 
