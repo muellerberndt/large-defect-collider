@@ -12,3 +12,8 @@
 .cut-list p{border-inline-start:2px solid var(--line);padding-inline-start:.65rem}
 #clock-digest,#prior-digest{overflow-wrap:anywhere}
 @media(max-width:480px){.clock-settings{display:grid;grid-template-columns:1fr;width:100%}.ticket-nav{gap:.35rem}}
+#probe-records caption{text-align:left;color:var(--sub);padding:.6rem .2rem}
+#probe-records .data{table-layout:fixed}
+#probe-records th,#probe-records td{overflow-wrap:anywhere;white-space:normal}
+#probe-records th:first-child{width:17%}
+#boundary-memory label{min-width:0}

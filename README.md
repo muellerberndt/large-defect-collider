@@ -37,6 +37,8 @@ The player opens every view at its own address, and the [experiment list](https:
 | [`?view=volume`](https://ldc.floatingpragma.ai/?view=volume) | Can four boundary counts predict how many payments reach observer 28? | stored native records |
 | [`?view=sources`](https://ldc.floatingpragma.ai/?view=sources) | Which funding sites fit the counts at Ada’s and Bea’s doors? | settled opening of `LIR-01-HIDDEN-LANE` |
 | [`?view=hilbert`](https://ldc.floatingpragma.ai/?view=hilbert) | How does Ada build a description with two complex coordinates from her counts? | computed in the browser |
+| [`?view=scattering`](https://ldc.floatingpragma.ai/?view=scattering) | Which of six outlets stayed quiet, read from the paid reports in Ada’s or Bea’s book? | stored native records |
+| [`?view=scattering#boundary-memory`](https://ldc.floatingpragma.ai/?view=scattering#boundary-memory) | Which three stations supplied the units, read from the first payments of six boundary stations? | stored native records |
 
 **2b · Shared order and geometry.** What several observers agree on, and which charts fit their records.
 
@@ -50,6 +52,7 @@ The player opens every view at its own address, and the [experiment list](https:
 | [`?view=order&screen=receipt`](https://ldc.floatingpragma.ai/?view=order&screen=receipt) | Which first report reaches Bea in the region of 3,226 homes? | `LIR-01-PATCH-202` |
 | [`?view=sharing`](https://ldc.floatingpragma.ai/?view=sharing) | How does a book grow until every observer holds every original? | `SHARING-WHOLE-L4` |
 | [`?view=reunion`](https://ldc.floatingpragma.ai/?view=reunion) | Which of two paths reaches observer 28 first, in 28’s own book? | settled opening of `LIR-01-WHOLE-L0` |
+| [`?view=scattering#tree-flight`](https://ldc.floatingpragma.ai/?view=scattering#tree-flight) | Which route does one unit released at station 21 take, matched payment by payment across the books? | stored native records |
 | [`?view=folded`](https://ldc.floatingpragma.ai/?view=folded) | Which chart of Ada’s neighbourhood fits her two direct returns? | `LIR-01-PATCH-202` |
 | [`?view=dimension`](https://ldc.floatingpragma.ai/?view=dimension) | Which flat charts and which surface hold the pairs of first payments that Ada and Bea share? | `LIR-01-UNLABELLED-SURVEY`, `LIR-01-WHOLE-L1`, `LIR-01-WHOLE-L2`, `LIR-01-PATCH-202` |
 
@@ -144,6 +147,8 @@ python3 -B tools/level-occupation-browser.py
 python3 -B tools/level-funded-browser.py
 python3 -B tools/level-clocks-browser.py
 python3 -B tools/level-volume-browser.py
+python3 -B tools/level-scattering-browser.py
+python3 -B tools/level-tree-flight-browser.py
 python3 -B tools/level-sources-browser.py
 python3 -B tools/level-reunion-browser.py      # the reunion and the folded chart
 ```

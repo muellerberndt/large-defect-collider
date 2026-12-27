@@ -40,8 +40,14 @@ for (const view of views) {
       runIds.add(id);
     }
     const href = entryHref(view, entry);
-    const query = new URL(href, 'https://example.org/').searchParams;
+    const address = new URL(href, 'https://example.org/');
+    const query = address.searchParams;
     assert.equal(viewNamed(query.get('view')), view, href + ' opens ' + view.name);
+    if (entry.hash) {
+      assert.match(entry.hash, /^[a-z]+(-[a-z]+)*$/, view.name + ': section ' + entry.hash);
+      assert.equal(address.hash, '#' + entry.hash, href + ' names its section');
+      assert(fs.readFileSync(module, 'utf8').includes('id="' + entry.hash + '"'), view.name + ' has a section ' + entry.hash);
+    }
     for (const [key, value] of Object.entries(entry.params ?? {})) {
       if (!view.options) assert.equal(optionsOf(view, query)[key], String(value), href + ' passes ' + key);
     }

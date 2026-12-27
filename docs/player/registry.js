@@ -5,9 +5,9 @@
 //
 // Adding a view takes one entry here: name, module, css, title, tests and the questions it
 // answers. A question names its group, its parameters, optional links to other preparations
-// (links: [label, parameters]) and, where the view replays records of
-// the published release, the identifiers of those runs (runs) or of the run whose settled
-// opening it starts from (bank). Otherwise source says where its numbers come from.
+// (links: [label, parameters]), the section of the view it opens (hash) and, where the view
+// replays records of the published release, the identifiers of those runs (runs) or of the run
+// whose settled opening it starts from (bank). Otherwise source says where its numbers come from.
 
 export const groups = [
   {id: '1', title: '1 · Substrate', note: 'Which records the repair keeps, and what each settlement reproduces.'},
@@ -162,6 +162,21 @@ export const views = [
     ],
   },
   {
+    name: 'scattering', module: './level-view-scattering.js', css: [...page, 'level-volume.css', 'level-clocks.css'],
+    tests: ['tools/level-scattering-browser.py', 'tools/level-tree-flight-browser.py'],
+    title: 'Which outlet stayed quiet?',
+    entries: [
+      {group: '2a', question: 'Which of six outlets stayed quiet, read from the paid reports in Ada’s or Bea’s book?',
+        links: [['Unit withheld at 32', {trial: 'withheld'}], ['All six funded', {trial: 'full'}], ['Extra unit at 32', {trial: 'overfill'}],
+          ['Changed report', {trial: 'changed'}], ['6,480 five-source trials', {trial: 'orbit'}]],
+        source: 'Stored native records'},
+      {group: '2a', hash: 'boundary-memory', source: 'Stored native records',
+        question: 'Which three stations supplied the units, read from the first payments of six boundary stations?'},
+      {group: '2b', hash: 'tree-flight', source: 'Stored native records',
+        question: 'Which route does one unit released at station 21 take, matched payment by payment across the books?'},
+    ],
+  },
+  {
     name: 'folded', module: './level-view-folded.js', css: [...page, 'level-folded.css'], tests: ['tools/level-reunion-browser.py'],
     title: 'Ada’s returns on the folded chart',
     entries: [
@@ -189,11 +204,11 @@ export function optionsOf(view, query) {
   return Object.fromEntries([...query].filter(([key]) => key !== 'view'));
 }
 
-// The address of one entry, relative to the folder of the site.
+// The address of one entry, relative to the folder of the site. A hash names a section of the view.
 export function entryHref(view, entry = {}) {
   const query = new URLSearchParams();
   if (view.name !== 'settle') query.set('view', view.name);
   for (const [key, value] of Object.entries(entry.params ?? {})) query.set(key, value);
   const text = query.toString();
-  return './' + (text ? '?' + text : '');
+  return './' + (text ? '?' + text : '') + (entry.hash ? '#' + entry.hash : '');
 }
