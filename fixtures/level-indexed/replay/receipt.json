@@ -1,0 +1,188 @@
+{
+ "what": "Receipt of the replay test of the browser simulator: a second implementation of the rule alone, in JavaScript, settles the opening stored in each of the ten complete histories of release 20261227-lir-v1 (runs R1 to R3 of the executable paper) and compares every stored array.",
+ "release": "20261227-lir-v1",
+ "simulatorCommit": "1dccaacb9fb03bdb8c211f366702311edf01e779",
+ "test": {
+  "file": "tools/level-view-replay-test.mjs",
+  "sha256": "f76abb44c1b69fc4988e58e9e2c0c58ee87f0f866d854cf45a8fa21debcf6519",
+  "command": "LIR_ARCHIVES=<release folder> node tools/level-view-replay-test.mjs",
+  "date": "2026-12-27",
+  "platform": "Node v25.8.1"
+ },
+ "result": "level-view-replay: 10 of 10 histories reproduced field by field (21 arrays and the fingerprint each), 28112 journal entries equal the engine's, 143 checks",
+ "table": [
+  "run                               homes    payments  archive MB  journal MB  settle s  total s  peak RSS MB  phone",
+  "LIR-01-WHOLE-L0                     20       3184        0.0        0.0      0.0     0.0          61  replay",
+  "LIR-01-WHOLE-L1                     80      77492        0.0        0.2      0.0     0.1          62  replay",
+  "LIR-01-WHOLE-L2                    320    1630122        0.3        3.3      0.1     0.2          75  replay",
+  "LIR-01-WHOLE-L3                   1280    4951931        0.8        9.9      0.4     0.5          98  replay",
+  "LIR-01-WHOLE-L4                   5120   21059970        3.5       42.1      1.5     2.0         157  replay",
+  "LIR-01-WHOLE-L5                  20480   83563278       13.9      167.0      6.3     8.2         340  download",
+  "LIR-01-PATCH-202                  3226    6643230        1.4       13.3      0.5     0.7         127  replay",
+  "LIR-01-PATCH-202-MUTE-FIFTH       3226    6643230        1.3       13.3      0.4     0.7         125  replay",
+  "LIR-01-WHOLE-L4-REVERSE-PRIORITY  5120   21059970        3.5       42.1      1.3     1.7         171  replay",
+  "LIR-01-WHOLE-L0-PLACEMENT-12        20       3184        0.0        0.0      0.0     0.0          60  replay"
+ ],
+ "archives": [
+  {
+   "run": "LIR-01-WHOLE-L0",
+   "file": "level-0.npz",
+   "bytes": 7588,
+   "sha256": "beebaca33b7e83e173c1ac3d2d65238400e3eb673bc47400d37a9c33320a433a",
+   "history": "7c7bcb2c3af39047e2954f89a9333526c9fd3d0a3e9f409d702d1488e7275fa6",
+   "homes": 20,
+   "payments": 3184
+  },
+  {
+   "run": "LIR-01-WHOLE-L1",
+   "file": "level-1.npz",
+   "bytes": 26273,
+   "sha256": "af987a42fff62e3802e4d49f21fa6f4d2185b9fc235b2a8e14a14e894428e7b8",
+   "history": "0bbd0a12e356702b140516fdab211fbdaa819a04e49470f061b447adc34cecdf",
+   "homes": 80,
+   "payments": 77492
+  },
+  {
+   "run": "LIR-01-WHOLE-L2",
+   "file": "level-2.npz",
+   "bytes": 260764,
+   "sha256": "9da00f57365d9a40bfeda2d65591831aef61691a9c5c61a1667a4f13e0a4d538",
+   "history": "77eb707e073ee3ba04910515f73ff23d8bfc1a23ac19638023fed297644937ae",
+   "homes": 320,
+   "payments": 1630122
+  },
+  {
+   "run": "LIR-01-WHOLE-L3",
+   "file": "level-3.npz",
+   "bytes": 829319,
+   "sha256": "e91777b5832c6a38e8510656ab763d2ad96d4531aa496ad323dedc69dec8581f",
+   "history": "00085b58497917ba09aa7abf36f9e313f3908f5172b707af43556c2ba3f4acf1",
+   "homes": 1280,
+   "payments": 4951931
+  },
+  {
+   "run": "LIR-01-WHOLE-L4",
+   "file": "level-4.npz",
+   "bytes": 3481043,
+   "sha256": "aff0ee290bd4186e22e765f1d256fa3226646dd068eb2f0f17b7198998dd9668",
+   "history": "593329dc78781c4b948873abee5b3978971f849a7e719c2d76ef13654a839eab",
+   "homes": 5120,
+   "payments": 21059970
+  },
+  {
+   "run": "LIR-01-WHOLE-L5",
+   "file": "level-5.npz",
+   "bytes": 13868964,
+   "sha256": "0dba87f410d54d299bb170ff973c389c962a1cb47f010a504be4d4591cc31ea1",
+   "history": "c7d5c1912d7d52903c398f18e2ef00aa79164b3d9fee58013787224a86950398",
+   "homes": 20480,
+   "payments": 83563278
+  },
+  {
+   "run": "LIR-01-PATCH-202",
+   "file": "level-202.npz",
+   "bytes": 1378665,
+   "sha256": "b81783560cee0154f47838b68f9b4a8678d6746aad420c6651a6dcdfcf896309",
+   "history": "56171ebac86e7a99bd7ad1d63d3214215b310cddb545c73f982a0af6a6a02d3a",
+   "homes": 3226,
+   "payments": 6643230
+  },
+  {
+   "run": "LIR-01-PATCH-202-MUTE-FIFTH",
+   "file": "level-202-mute-fifth.npz",
+   "bytes": 1346143,
+   "sha256": "4c828d767d5ce22ed21720d2fa8a9dcf771086e29e155720a760431fb1d421c1",
+   "history": "20f49d997d0fb609e2e3d8e41b62bca01b5a4d998574234615f443ee9678689a",
+   "homes": 3226,
+   "payments": 6643230
+  },
+  {
+   "run": "LIR-01-WHOLE-L4-REVERSE-PRIORITY",
+   "file": "level-4-reverse-priority.npz",
+   "bytes": 3480923,
+   "sha256": "d2279cf1b64c9b15146e92daa84cef80d9832325a79d657c46eff20df31ad5a5",
+   "history": "867b5e2f30df045533b4760bf1dfa7013fd49426a4d35eebd798c59536cb9aee",
+   "homes": 5120,
+   "payments": 21059970
+  },
+  {
+   "run": "LIR-01-WHOLE-L0-PLACEMENT-12",
+   "file": "level-0-placement-12.npz",
+   "bytes": 7655,
+   "sha256": "8a27eac074bdc7de48a6b588a55e9e69640d016fb90dc077f393c1d2602bd894",
+   "history": "a83ada8bff04e208cff622948dad709b4b398d8a52d51d49f0d095f0399387f4",
+   "homes": 20,
+   "payments": 3184
+  }
+ ],
+ "journalFixture": {
+  "file": "fixtures/level-indexed/replay/journals.json.gz",
+  "sha256": "66f8ed5bafcfdaede86273389a920551f7ce0ac8635b2308f9a6349bd8f99925",
+  "compared": "journals and reports written by the law's own reader over the stored arrays of six archives; the test compares 28,112 entries of 51 registers"
+ },
+ "browser": {
+  "runner": "Playwright with Chromium",
+  "date": "2026-12-27",
+  "served": "a local copy of the release, opened through the replay view with ?base=",
+  "widths": [
+   1280,
+   390
+  ],
+  "runs": [
+   {
+    "width": 1280,
+    "run": "LIR-01-WHOLE-L0",
+    "reproduced": true
+   },
+   {
+    "width": 1280,
+    "run": "LIR-01-WHOLE-L1",
+    "reproduced": true
+   },
+   {
+    "width": 1280,
+    "run": "LIR-01-WHOLE-L2",
+    "reproduced": true
+   },
+   {
+    "width": 1280,
+    "run": "LIR-01-WHOLE-L3",
+    "reproduced": true
+   },
+   {
+    "width": 1280,
+    "run": "LIR-01-WHOLE-L4",
+    "reproduced": true
+   },
+   {
+    "width": 1280,
+    "run": "LIR-01-PATCH-202",
+    "reproduced": true
+   },
+   {
+    "width": 1280,
+    "run": "LIR-01-PATCH-202-MUTE-FIFTH",
+    "reproduced": true
+   },
+   {
+    "width": 1280,
+    "run": "LIR-01-WHOLE-L4-REVERSE-PRIORITY",
+    "reproduced": true
+   },
+   {
+    "width": 1280,
+    "run": "LIR-01-WHOLE-L0-PLACEMENT-12",
+    "reproduced": true
+   },
+   {
+    "width": 390,
+    "run": "LIR-01-WHOLE-L0",
+    "reproduced": true
+   }
+  ],
+  "downloadOnly": [
+   "LIR-01-WHOLE-L5"
+  ],
+  "rule": "a run whose journal holds more than 64,000,000 bytes is listed as download only"
+ }
+}

@@ -15,6 +15,7 @@ against the ten published archives.
 | `manifest.json` | Byte copy of the manifest of release `20261227-lir-v1`: for each of the ten archives its file name, bytes, SHA-256, history fingerprint, settings, homes, payments, absorbed units, journal bytes and the credits of Ada and Bea | `d87655fa536484fd69fcf528ffc9524c7f08d5472c1f995b616b392559659526` |
 | `journals.json.gz` | Journals and reports written by the law's own `engine.py` over the stored arrays of six archives | `66f8ed5bafcfdaede86273389a920551f7ce0ac8635b2308f9a6349bd8f99925` |
 | `make_fixture.py` | The generator of `journals.json.gz` | `411f51b34c01e04fc8b6e7dbbe960a6953a77fccc80e809dd4c8906303aa46ac` |
+| `receipt.json` | Receipt of the replay test of 27 December 2026: the result line and table of `tools/level-view-replay-test.mjs`, the ten archives it reproduced, and the browser check (nine runs replayed in Chromium, the run on the sphere of size 5 a download) | `1e36410cb7ce6c29813a79c72a734018221fda7e8567398308f1425fb6af71e4` |
 
 With this README the folder holds 430 kB. The archives themselves (24.7 MB) are no part of the fixture: the
 test reads them from a folder named on its command line, and checks each copy
