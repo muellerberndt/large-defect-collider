@@ -1,0 +1,4787 @@
+{
+ "format": "ldc-level-indexed-dimension-fixture-1",
+ "law": "level_indexed_repair/0.1",
+ "made": "make_fixture.py with the law's survey.py, panels.py, audit.py and cover/check.py",
+ "record": {
+  "run": "LIR-01-UNLABELLED-SURVEY",
+  "files": {
+   "survey.json": "5eedbb23fbb58200b9b2a11f59227d4fcb9bbbcb93dfba7f0440db2b833aa8d2",
+   "panels.json": "ad53d82b9555b50b1e0c9e15c9455b09ec50c5dfca7ed72146478638ff4170b1",
+   "cover/check.json": "6d9abfcc2fc8aed93c14f299c4d97ffef9d4b833ce0e59ca362f99e7868aeed7"
+  }
+ },
+ "domains": {
+  "sphere1": {
+   "file": "level-1.npz",
+   "run": "LIR-01-WHOLE-L1",
+   "archiveSha256": "af987a42fff62e3802e4d49f21fa6f4d2185b9fc235b2a8e14a14e894428e7b8",
+   "history": "0bbd0a12e356702b140516fdab211fbdaa819a04e49470f061b447adc34cecdf",
+   "homes": 80,
+   "registers": 161,
+   "working": 158,
+   "entries": 154510,
+   "paid": 77492,
+   "stations": [
+    {
+     "site": 0,
+     "spacing": 0
+    },
+    {
+     "site": 156,
+     "spacing": 12
+    },
+    {
+     "site": 3,
+     "spacing": 7
+    },
+    {
+     "site": 91,
+     "spacing": 7
+    },
+    {
+     "site": 107,
+     "spacing": 7
+    }
+   ],
+   "common": {
+    "entries": 154293,
+    "receipts": 76910
+   },
+   "tests": {
+    "spread": {
+     "sources": [
+      {
+       "site": 0,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 156,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 3,
+       "version": 4,
+       "credit": 3,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 91,
+       "version": 4,
+       "credit": 3,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 107,
+       "version": 4,
+       "credit": 3,
+       "opcode": 0,
+       "ordinal": 1
+      }
+     ],
+     "selectedPast": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "pairs": {
+      "01": 6,
+      "02": 103,
+      "03": 26,
+      "04": 50,
+      "12": 10,
+      "13": 36,
+      "14": 47,
+      "23": 1,
+      "24": 1,
+      "34": 8
+     },
+     "witnesses": {
+      "01": {
+       "site": 102,
+       "version": 17,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      },
+      "02": {
+       "site": 56,
+       "version": 11,
+       "credit": 5,
+       "opcode": 4,
+       "ordinal": 2
+      },
+      "03": {
+       "site": 50,
+       "version": 12,
+       "credit": 6,
+       "opcode": 5,
+       "ordinal": 2
+      },
+      "04": {
+       "site": 64,
+       "version": 11,
+       "credit": 5,
+       "opcode": 4,
+       "ordinal": 2
+      },
+      "12": {
+       "site": 53,
+       "version": 15,
+       "credit": 9,
+       "opcode": 5,
+       "ordinal": 3
+      },
+      "13": {
+       "site": 152,
+       "version": 9,
+       "credit": 4,
+       "opcode": 4,
+       "ordinal": 2
+      },
+      "14": {
+       "site": 124,
+       "version": 11,
+       "credit": 5,
+       "opcode": 4,
+       "ordinal": 2
+      },
+      "23": {
+       "site": 59,
+       "version": 14,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      },
+      "24": {
+       "site": 75,
+       "version": 14,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      },
+      "34": {
+       "site": 131,
+       "version": 14,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      }
+     },
+     "order": {
+      "names": [
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "01",
+       "02",
+       "03",
+       "04",
+       "12",
+       "13",
+       "14",
+       "23",
+       "24",
+       "34",
+       "t0",
+       "t1",
+       "t2",
+       "t3",
+       "t4",
+       "t5",
+       "t6",
+       "t7",
+       "t8",
+       "t9",
+       "t10",
+       "t11",
+       "t12",
+       "t13",
+       "t14",
+       "t15",
+       "t16",
+       "t17",
+       "t18",
+       "t19",
+       "t20",
+       "t21",
+       "Ada",
+       "Bea"
+      ],
+      "events": [
+       {
+        "site": 0,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 156,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 3,
+        "version": 4,
+        "credit": 3,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 91,
+        "version": 4,
+        "credit": 3,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 107,
+        "version": 4,
+        "credit": 3,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 102,
+        "version": 17,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 56,
+        "version": 11,
+        "credit": 5,
+        "opcode": 4,
+        "ordinal": 2
+       },
+       {
+        "site": 50,
+        "version": 12,
+        "credit": 6,
+        "opcode": 5,
+        "ordinal": 2
+       },
+       {
+        "site": 64,
+        "version": 11,
+        "credit": 5,
+        "opcode": 4,
+        "ordinal": 2
+       },
+       {
+        "site": 53,
+        "version": 15,
+        "credit": 9,
+        "opcode": 5,
+        "ordinal": 3
+       },
+       {
+        "site": 152,
+        "version": 9,
+        "credit": 4,
+        "opcode": 4,
+        "ordinal": 2
+       },
+       {
+        "site": 124,
+        "version": 11,
+        "credit": 5,
+        "opcode": 4,
+        "ordinal": 2
+       },
+       {
+        "site": 59,
+        "version": 14,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 75,
+        "version": 14,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 131,
+        "version": 14,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 0,
+        "version": 1131,
+        "credit": 564,
+        "opcode": 0,
+        "ordinal": 189
+       },
+       {
+        "site": 9,
+        "version": 1116,
+        "credit": 557,
+        "opcode": 3,
+        "ordinal": 189
+       },
+       {
+        "site": 9,
+        "version": 1117,
+        "credit": 557,
+        "opcode": 0,
+        "ordinal": 187
+       },
+       {
+        "site": 24,
+        "version": 1096,
+        "credit": 547,
+        "opcode": 3,
+        "ordinal": 187
+       },
+       {
+        "site": 24,
+        "version": 1097,
+        "credit": 547,
+        "opcode": 2,
+        "ordinal": 184
+       },
+       {
+        "site": 9,
+        "version": 1118,
+        "credit": 558,
+        "opcode": 5,
+        "ordinal": 184
+       },
+       {
+        "site": 9,
+        "version": 1119,
+        "credit": 558,
+        "opcode": 1,
+        "ordinal": 187
+       },
+       {
+        "site": 14,
+        "version": 1108,
+        "credit": 553,
+        "opcode": 3,
+        "ordinal": 187
+       },
+       {
+        "site": 14,
+        "version": 1109,
+        "credit": 553,
+        "opcode": 0,
+        "ordinal": 186
+       },
+       {
+        "site": 11,
+        "version": 1072,
+        "credit": 535,
+        "opcode": 3,
+        "ordinal": 186
+       },
+       {
+        "site": 11,
+        "version": 1073,
+        "credit": 535,
+        "opcode": 1,
+        "ordinal": 180
+       },
+       {
+        "site": 14,
+        "version": 1110,
+        "credit": 554,
+        "opcode": 4,
+        "ordinal": 180
+       },
+       {
+        "site": 14,
+        "version": 1111,
+        "credit": 554,
+        "opcode": 1,
+        "ordinal": 186
+       },
+       {
+        "site": 13,
+        "version": 1118,
+        "credit": 558,
+        "opcode": 4,
+        "ordinal": 186
+       },
+       {
+        "site": 13,
+        "version": 1119,
+        "credit": 558,
+        "opcode": 2,
+        "ordinal": 187
+       },
+       {
+        "site": 48,
+        "version": 1098,
+        "credit": 548,
+        "opcode": 3,
+        "ordinal": 187
+       },
+       {
+        "site": 48,
+        "version": 1099,
+        "credit": 548,
+        "opcode": 0,
+        "ordinal": 184
+       },
+       {
+        "site": 13,
+        "version": 1120,
+        "credit": 559,
+        "opcode": 5,
+        "ordinal": 184
+       },
+       {
+        "site": 13,
+        "version": 1121,
+        "credit": 559,
+        "opcode": 0,
+        "ordinal": 188
+       },
+       {
+        "site": 2,
+        "version": 1134,
+        "credit": 566,
+        "opcode": 4,
+        "ordinal": 188
+       },
+       {
+        "site": 2,
+        "version": 1135,
+        "credit": 566,
+        "opcode": 1,
+        "ordinal": 190
+       },
+       {
+        "site": 7,
+        "version": 1138,
+        "credit": 568,
+        "opcode": 4,
+        "ordinal": 190
+       },
+       {
+        "site": 0,
+        "version": 1159,
+        "credit": 578,
+        "opcode": 2,
+        "ordinal": 194
+       },
+       {
+        "site": 7,
+        "version": 1167,
+        "credit": 582,
+        "opcode": 2,
+        "ordinal": 195
+       }
+      ],
+      "ancestors": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       35,
+       69,
+       137,
+       273,
+       518,
+       1034,
+       2066,
+       4108,
+       8212,
+       16408,
+       65535,
+       131071,
+       262143,
+       524287,
+       1048575,
+       2097151,
+       4194303,
+       8388607,
+       16777215,
+       33554431,
+       67108863,
+       134217727,
+       268435455,
+       536870911,
+       1073741823,
+       2147483647,
+       4294967295,
+       8589934591,
+       17179869183,
+       34359738367,
+       68719476735,
+       137438953471,
+       549755813887,
+       412316860415
+      ]
+     }
+    },
+    "installed": {
+     "sources": [
+      {
+       "site": 66,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 6,
+       "version": 1,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 106,
+       "version": 1,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 148,
+       "version": 1,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 56,
+       "version": 1,
+       "credit": 0,
+       "opcode": 2,
+       "ordinal": 1
+      }
+     ],
+     "selectedPast": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "pairs": {
+      "01": 15,
+      "02": 26,
+      "03": 48,
+      "04": 12,
+      "12": 19,
+      "13": 9,
+      "14": 176,
+      "23": 30,
+      "24": 7,
+      "34": 16
+     },
+     "witnesses": {
+      "01": {
+       "site": 73,
+       "version": 8,
+       "credit": 5,
+       "opcode": 4,
+       "ordinal": 2
+      },
+      "02": {
+       "site": 124,
+       "version": 6,
+       "credit": 3,
+       "opcode": 5,
+       "ordinal": 1
+      },
+      "03": {
+       "site": 110,
+       "version": 6,
+       "credit": 3,
+       "opcode": 5,
+       "ordinal": 1
+      },
+      "04": {
+       "site": 4,
+       "version": 11,
+       "credit": 5,
+       "opcode": 4,
+       "ordinal": 2
+      },
+      "12": {
+       "site": 65,
+       "version": 8,
+       "credit": 5,
+       "opcode": 4,
+       "ordinal": 2
+      },
+      "13": {
+       "site": 37,
+       "version": 15,
+       "credit": 9,
+       "opcode": 5,
+       "ordinal": 3
+      },
+      "14": {
+       "site": 12,
+       "version": 6,
+       "credit": 3,
+       "opcode": 5,
+       "ordinal": 1
+      },
+      "23": {
+       "site": 99,
+       "version": 9,
+       "credit": 6,
+       "opcode": 5,
+       "ordinal": 2
+      },
+      "24": {
+       "site": 74,
+       "version": 11,
+       "credit": 5,
+       "opcode": 4,
+       "ordinal": 2
+      },
+      "34": {
+       "site": 143,
+       "version": 15,
+       "credit": 9,
+       "opcode": 5,
+       "ordinal": 3
+      }
+     },
+     "order": {
+      "names": [
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "01",
+       "02",
+       "03",
+       "04",
+       "12",
+       "13",
+       "14",
+       "23",
+       "24",
+       "34",
+       "t0",
+       "t1",
+       "t2",
+       "t3",
+       "t4",
+       "t5",
+       "t6",
+       "t7",
+       "t8",
+       "t9",
+       "t10",
+       "t11",
+       "t12",
+       "t13",
+       "t14",
+       "t15",
+       "t16",
+       "t17",
+       "t18",
+       "t19",
+       "t20",
+       "t21",
+       "Ada",
+       "Bea"
+      ],
+      "events": [
+       {
+        "site": 66,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 6,
+        "version": 1,
+        "credit": 0,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 106,
+        "version": 1,
+        "credit": 0,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 148,
+        "version": 1,
+        "credit": 0,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 56,
+        "version": 1,
+        "credit": 0,
+        "opcode": 2,
+        "ordinal": 1
+       },
+       {
+        "site": 73,
+        "version": 8,
+        "credit": 5,
+        "opcode": 4,
+        "ordinal": 2
+       },
+       {
+        "site": 124,
+        "version": 6,
+        "credit": 3,
+        "opcode": 5,
+        "ordinal": 1
+       },
+       {
+        "site": 110,
+        "version": 6,
+        "credit": 3,
+        "opcode": 5,
+        "ordinal": 1
+       },
+       {
+        "site": 4,
+        "version": 11,
+        "credit": 5,
+        "opcode": 4,
+        "ordinal": 2
+       },
+       {
+        "site": 65,
+        "version": 8,
+        "credit": 5,
+        "opcode": 4,
+        "ordinal": 2
+       },
+       {
+        "site": 37,
+        "version": 15,
+        "credit": 9,
+        "opcode": 5,
+        "ordinal": 3
+       },
+       {
+        "site": 12,
+        "version": 6,
+        "credit": 3,
+        "opcode": 5,
+        "ordinal": 1
+       },
+       {
+        "site": 99,
+        "version": 9,
+        "credit": 6,
+        "opcode": 5,
+        "ordinal": 2
+       },
+       {
+        "site": 74,
+        "version": 11,
+        "credit": 5,
+        "opcode": 4,
+        "ordinal": 2
+       },
+       {
+        "site": 143,
+        "version": 15,
+        "credit": 9,
+        "opcode": 5,
+        "ordinal": 3
+       },
+       {
+        "site": 0,
+        "version": 1131,
+        "credit": 564,
+        "opcode": 0,
+        "ordinal": 189
+       },
+       {
+        "site": 9,
+        "version": 1116,
+        "credit": 557,
+        "opcode": 3,
+        "ordinal": 189
+       },
+       {
+        "site": 9,
+        "version": 1117,
+        "credit": 557,
+        "opcode": 0,
+        "ordinal": 187
+       },
+       {
+        "site": 24,
+        "version": 1096,
+        "credit": 547,
+        "opcode": 3,
+        "ordinal": 187
+       },
+       {
+        "site": 24,
+        "version": 1097,
+        "credit": 547,
+        "opcode": 2,
+        "ordinal": 184
+       },
+       {
+        "site": 9,
+        "version": 1118,
+        "credit": 558,
+        "opcode": 5,
+        "ordinal": 184
+       },
+       {
+        "site": 9,
+        "version": 1119,
+        "credit": 558,
+        "opcode": 1,
+        "ordinal": 187
+       },
+       {
+        "site": 14,
+        "version": 1108,
+        "credit": 553,
+        "opcode": 3,
+        "ordinal": 187
+       },
+       {
+        "site": 14,
+        "version": 1109,
+        "credit": 553,
+        "opcode": 0,
+        "ordinal": 186
+       },
+       {
+        "site": 11,
+        "version": 1072,
+        "credit": 535,
+        "opcode": 3,
+        "ordinal": 186
+       },
+       {
+        "site": 11,
+        "version": 1073,
+        "credit": 535,
+        "opcode": 1,
+        "ordinal": 180
+       },
+       {
+        "site": 14,
+        "version": 1110,
+        "credit": 554,
+        "opcode": 4,
+        "ordinal": 180
+       },
+       {
+        "site": 14,
+        "version": 1111,
+        "credit": 554,
+        "opcode": 1,
+        "ordinal": 186
+       },
+       {
+        "site": 13,
+        "version": 1118,
+        "credit": 558,
+        "opcode": 4,
+        "ordinal": 186
+       },
+       {
+        "site": 13,
+        "version": 1119,
+        "credit": 558,
+        "opcode": 2,
+        "ordinal": 187
+       },
+       {
+        "site": 48,
+        "version": 1098,
+        "credit": 548,
+        "opcode": 3,
+        "ordinal": 187
+       },
+       {
+        "site": 48,
+        "version": 1099,
+        "credit": 548,
+        "opcode": 0,
+        "ordinal": 184
+       },
+       {
+        "site": 13,
+        "version": 1120,
+        "credit": 559,
+        "opcode": 5,
+        "ordinal": 184
+       },
+       {
+        "site": 13,
+        "version": 1121,
+        "credit": 559,
+        "opcode": 0,
+        "ordinal": 188
+       },
+       {
+        "site": 2,
+        "version": 1134,
+        "credit": 566,
+        "opcode": 4,
+        "ordinal": 188
+       },
+       {
+        "site": 2,
+        "version": 1135,
+        "credit": 566,
+        "opcode": 1,
+        "ordinal": 190
+       },
+       {
+        "site": 7,
+        "version": 1138,
+        "credit": 568,
+        "opcode": 4,
+        "ordinal": 190
+       },
+       {
+        "site": 0,
+        "version": 1159,
+        "credit": 578,
+        "opcode": 2,
+        "ordinal": 194
+       },
+       {
+        "site": 7,
+        "version": 1167,
+        "credit": 582,
+        "opcode": 2,
+        "ordinal": 195
+       }
+      ],
+      "ancestors": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       35,
+       69,
+       137,
+       273,
+       518,
+       1034,
+       2066,
+       4108,
+       8212,
+       16408,
+       65535,
+       131071,
+       262143,
+       524287,
+       1048575,
+       2097151,
+       4194303,
+       8388607,
+       16777215,
+       33554431,
+       67108863,
+       134217727,
+       268435455,
+       536870911,
+       1073741823,
+       2147483647,
+       4294967295,
+       8589934591,
+       17179869183,
+       34359738367,
+       68719476735,
+       137438953471,
+       549755813887,
+       412316860415
+      ]
+     }
+    },
+    "oneBook": {
+     "sources": [
+      {
+       "site": 0,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 0,
+       "version": 2,
+       "credit": 0,
+       "opcode": 2,
+       "ordinal": 1
+      },
+      {
+       "site": 0,
+       "version": 3,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 0,
+       "version": 7,
+       "credit": 3,
+       "opcode": 1,
+       "ordinal": 2
+      },
+      {
+       "site": 0,
+       "version": 8,
+       "credit": 3,
+       "opcode": 2,
+       "ordinal": 2
+      }
+     ],
+     "selectedPast": [
+      1,
+      3,
+      7,
+      15,
+      31
+     ],
+     "pairs": {
+      "01": 145,
+      "02": 0,
+      "03": 0,
+      "04": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "23": 0,
+      "24": 0,
+      "34": 0
+     },
+     "witnesses": {
+      "01": {
+       "site": 17,
+       "version": 1,
+       "credit": 1,
+       "opcode": 3,
+       "ordinal": 1
+      }
+     }
+    }
+   },
+   "panel": {
+    "minimumSpatialDimension": 3,
+    "events": 17,
+    "distinctPairs": 10,
+    "coordinates": {
+     "s0": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "s1": [
+      0,
+      8,
+      8,
+      8
+     ],
+     "s2": [
+      0,
+      8,
+      -8,
+      -8
+     ],
+     "s3": [
+      0,
+      -8,
+      8,
+      -8
+     ],
+     "s4": [
+      0,
+      -8,
+      -8,
+      8
+     ],
+     "01": [
+      16,
+      9,
+      8,
+      8
+     ],
+     "02": [
+      16,
+      9,
+      -8,
+      -8
+     ],
+     "03": [
+      16,
+      -7,
+      8,
+      -8
+     ],
+     "04": [
+      16,
+      -7,
+      -8,
+      8
+     ],
+     "12": [
+      16,
+      18,
+      0,
+      0
+     ],
+     "13": [
+      16,
+      0,
+      18,
+      0
+     ],
+     "14": [
+      16,
+      0,
+      0,
+      18
+     ],
+     "23": [
+      16,
+      0,
+      0,
+      -18
+     ],
+     "24": [
+      16,
+      0,
+      -18,
+      0
+     ],
+     "34": [
+      16,
+      -18,
+      0,
+      0
+     ],
+     "Ada": [
+      1100,
+      0,
+      0,
+      0
+     ],
+     "Bea": [
+      1000,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "solid": {
+    "events": 17,
+    "comparisons": 272,
+    "agree": 272,
+    "coordinates": {
+     "s0": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "s1": [
+      0,
+      8,
+      8,
+      8
+     ],
+     "s2": [
+      0,
+      8,
+      -8,
+      -8
+     ],
+     "s3": [
+      0,
+      -8,
+      8,
+      -8
+     ],
+     "s4": [
+      0,
+      -8,
+      -8,
+      8
+     ],
+     "01": [
+      16,
+      9,
+      8,
+      8
+     ],
+     "02": [
+      16,
+      9,
+      -8,
+      -8
+     ],
+     "03": [
+      16,
+      -7,
+      8,
+      -8
+     ],
+     "04": [
+      16,
+      -7,
+      -8,
+      8
+     ],
+     "12": [
+      16,
+      18,
+      0,
+      0
+     ],
+     "13": [
+      16,
+      0,
+      18,
+      0
+     ],
+     "14": [
+      16,
+      0,
+      0,
+      18
+     ],
+     "23": [
+      16,
+      0,
+      0,
+      -18
+     ],
+     "24": [
+      16,
+      0,
+      -18,
+      0
+     ],
+     "34": [
+      16,
+      -18,
+      0,
+      0
+     ],
+     "Ada": [
+      1100,
+      0,
+      0,
+      0
+     ],
+     "Bea": [
+      1000,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "pasts": {
+    "01": {
+     "registers": 68,
+     "entries": 417,
+     "homes": 46
+    },
+    "02": {
+     "registers": 30,
+     "entries": 126,
+     "homes": 24
+    },
+    "03": {
+     "registers": 35,
+     "entries": 180,
+     "homes": 29
+    },
+    "04": {
+     "registers": 27,
+     "entries": 129,
+     "homes": 25
+    },
+    "12": {
+     "registers": 57,
+     "entries": 328,
+     "homes": 40
+    },
+    "13": {
+     "registers": 29,
+     "entries": 134,
+     "homes": 23
+    },
+    "14": {
+     "registers": 27,
+     "entries": 130,
+     "homes": 25
+    },
+    "23": {
+     "registers": 46,
+     "entries": 252,
+     "homes": 36
+    },
+    "24": {
+     "registers": 46,
+     "entries": 251,
+     "homes": 36
+    },
+    "34": {
+     "registers": 43,
+     "entries": 248,
+     "homes": 34
+    }
+   },
+   "surface": {
+    "vertices": 160,
+    "edges": 240,
+    "faces": 72,
+    "connected": true,
+    "faceLengthCensus": {
+     "6": 60,
+     "10": 12
+    },
+    "oddBaseCornerIds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "euler": -8,
+    "orientableGenus": 5
+   },
+   "contacts": {
+    "totalWords": 154510,
+    "directedDebits": {
+     "working": 77018,
+     "collecting": 474
+    },
+    "usedDirectedDoors": {
+     "working": 468,
+     "collecting": 6
+    }
+   },
+   "routes": {
+    "paths": {
+     "01": {
+      "0": {
+       "stations": [
+        0,
+        17,
+        22,
+        21,
+        34,
+        97,
+        102
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 0,
+          "version": 2,
+          "credit": 0,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 17,
+          "version": 1,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 17,
+          "version": 4,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 22,
+          "version": 4,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 22,
+          "version": 7,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 21,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 21,
+          "version": 11,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 34,
+          "version": 10,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 34,
+          "version": 14,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 3
+         },
+         {
+          "site": 97,
+          "version": 13,
+          "credit": 7,
+          "opcode": 3,
+          "ordinal": 3
+         }
+        ],
+        [
+         {
+          "site": 97,
+          "version": 16,
+          "credit": 9,
+          "opcode": 1,
+          "ordinal": 3
+         },
+         {
+          "site": 102,
+          "version": 16,
+          "credit": 7,
+          "opcode": 3,
+          "ordinal": 3
+         }
+        ]
+       ]
+      },
+      "1": {
+       "stations": [
+        156,
+        147,
+        150,
+        149,
+        108,
+        99,
+        102
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 156,
+          "version": 2,
+          "credit": 0,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 147,
+          "version": 3,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 147,
+          "version": 4,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 150,
+          "version": 5,
+          "credit": 2,
+          "opcode": 4,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 150,
+          "version": 9,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 149,
+          "version": 8,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 149,
+          "version": 11,
+          "credit": 5,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 108,
+          "version": 12,
+          "credit": 6,
+          "opcode": 5,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 108,
+          "version": 13,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 3
+         },
+         {
+          "site": 99,
+          "version": 14,
+          "credit": 8,
+          "opcode": 4,
+          "ordinal": 3
+         }
+        ],
+        [
+         {
+          "site": 99,
+          "version": 17,
+          "credit": 9,
+          "opcode": 1,
+          "ordinal": 3
+         },
+         {
+          "site": 102,
+          "version": 17,
+          "credit": 8,
+          "opcode": 4,
+          "ordinal": 3
+         }
+        ]
+       ]
+      }
+     },
+     "02": {
+      "0": {
+       "stations": [
+        0,
+        7,
+        2,
+        41,
+        56
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 0,
+          "version": 1,
+          "credit": 0,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 7,
+          "version": 1,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 7,
+          "version": 4,
+          "credit": 3,
+          "opcode": 0,
+          "ordinal": 1
+         },
+         {
+          "site": 2,
+          "version": 4,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 2,
+          "version": 7,
+          "credit": 3,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 41,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 41,
+          "version": 11,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 56,
+          "version": 10,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ]
+       ]
+      },
+      "2": {
+       "stations": [
+        3,
+        12,
+        49,
+        56
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 3,
+          "version": 5,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 12,
+          "version": 4,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 12,
+          "version": 9,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 49,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 49,
+          "version": 10,
+          "credit": 6,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 56,
+          "version": 11,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ]
+       ]
+      }
+     },
+     "03": {
+      "0": {
+       "stations": [
+        0,
+        9,
+        14,
+        11,
+        50
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 0,
+          "version": 3,
+          "credit": 0,
+          "opcode": 0,
+          "ordinal": 1
+         },
+         {
+          "site": 9,
+          "version": 1,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 9,
+          "version": 6,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 14,
+          "version": 4,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 14,
+          "version": 7,
+          "credit": 3,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 11,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 11,
+          "version": 12,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 50,
+          "version": 10,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ]
+       ]
+      },
+      "3": {
+       "stations": [
+        91,
+        94,
+        89,
+        50
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 91,
+          "version": 4,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 94,
+          "version": 5,
+          "credit": 2,
+          "opcode": 4,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 94,
+          "version": 7,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 89,
+          "version": 9,
+          "credit": 6,
+          "opcode": 5,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 89,
+          "version": 11,
+          "credit": 6,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 50,
+          "version": 12,
+          "credit": 6,
+          "opcode": 5,
+          "ordinal": 2
+         }
+        ]
+       ]
+      }
+     },
+     "04": {
+      "0": {
+       "stations": [
+        0,
+        7,
+        4,
+        19,
+        64
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 0,
+          "version": 1,
+          "credit": 0,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 7,
+          "version": 1,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 7,
+          "version": 5,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 4,
+          "version": 4,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 4,
+          "version": 9,
+          "credit": 3,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 19,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 19,
+          "version": 11,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 64,
+          "version": 10,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ]
+       ]
+      },
+      "4": {
+       "stations": [
+        107,
+        66,
+        71,
+        64
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 107,
+          "version": 6,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 66,
+          "version": 6,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 66,
+          "version": 7,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 71,
+          "version": 8,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 71,
+          "version": 10,
+          "credit": 6,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 64,
+          "version": 11,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ]
+       ]
+      }
+     },
+     "12": {
+      "1": {
+       "stations": [
+        156,
+        141,
+        142,
+        137,
+        92,
+        53
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 156,
+          "version": 3,
+          "credit": 0,
+          "opcode": 0,
+          "ordinal": 1
+         },
+         {
+          "site": 141,
+          "version": 3,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 141,
+          "version": 5,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 142,
+          "version": 6,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 142,
+          "version": 7,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 137,
+          "version": 9,
+          "credit": 6,
+          "opcode": 5,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 137,
+          "version": 11,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 92,
+          "version": 12,
+          "credit": 6,
+          "opcode": 5,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 92,
+          "version": 15,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 3
+         },
+         {
+          "site": 53,
+          "version": 15,
+          "credit": 9,
+          "opcode": 5,
+          "ordinal": 3
+         }
+        ]
+       ]
+      },
+      "2": {
+       "stations": [
+        3,
+        12,
+        49,
+        54,
+        53
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 3,
+          "version": 5,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 12,
+          "version": 4,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 12,
+          "version": 9,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 49,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 49,
+          "version": 12,
+          "credit": 6,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 54,
+          "version": 10,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 54,
+          "version": 15,
+          "credit": 6,
+          "opcode": 1,
+          "ordinal": 3
+         },
+         {
+          "site": 53,
+          "version": 13,
+          "credit": 7,
+          "opcode": 3,
+          "ordinal": 3
+         }
+        ]
+       ]
+      }
+     },
+     "13": {
+      "1": {
+       "stations": [
+        156,
+        141,
+        142,
+        139,
+        152
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 156,
+          "version": 3,
+          "credit": 0,
+          "opcode": 0,
+          "ordinal": 1
+         },
+         {
+          "site": 141,
+          "version": 3,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 141,
+          "version": 5,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 142,
+          "version": 6,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 142,
+          "version": 8,
+          "credit": 3,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 139,
+          "version": 8,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 139,
+          "version": 12,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 152,
+          "version": 9,
+          "credit": 4,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ]
+       ]
+      },
+      "3": {
+       "stations": [
+        91,
+        84,
+        133,
+        152
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 91,
+          "version": 5,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 84,
+          "version": 5,
+          "credit": 2,
+          "opcode": 4,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 84,
+          "version": 7,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 133,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 133,
+          "version": 12,
+          "credit": 6,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 152,
+          "version": 8,
+          "credit": 3,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ]
+       ]
+      }
+     },
+     "14": {
+      "1": {
+       "stations": [
+        156,
+        147,
+        122,
+        127,
+        124
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 156,
+          "version": 2,
+          "credit": 0,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 147,
+          "version": 3,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 147,
+          "version": 5,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 122,
+          "version": 6,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 122,
+          "version": 8,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 127,
+          "version": 8,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 127,
+          "version": 10,
+          "credit": 6,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 124,
+          "version": 11,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ]
+       ]
+      },
+      "4": {
+       "stations": [
+        107,
+        66,
+        77,
+        124
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 107,
+          "version": 6,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 66,
+          "version": 6,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 66,
+          "version": 8,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 77,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 77,
+          "version": 12,
+          "credit": 6,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 124,
+          "version": 10,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ]
+       ]
+      }
+     },
+     "23": {
+      "2": {
+       "stations": [
+        3,
+        40,
+        57,
+        62,
+        59
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 3,
+          "version": 6,
+          "credit": 3,
+          "opcode": 0,
+          "ordinal": 1
+         },
+         {
+          "site": 40,
+          "version": 4,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 40,
+          "version": 8,
+          "credit": 3,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 57,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 57,
+          "version": 11,
+          "credit": 6,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 62,
+          "version": 10,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 62,
+          "version": 14,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 3
+         },
+         {
+          "site": 59,
+          "version": 14,
+          "credit": 8,
+          "opcode": 4,
+          "ordinal": 3
+         }
+        ]
+       ]
+      },
+      "3": {
+       "stations": [
+        91,
+        94,
+        93,
+        52,
+        59
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 91,
+          "version": 4,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 94,
+          "version": 5,
+          "credit": 2,
+          "opcode": 4,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 94,
+          "version": 9,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 93,
+          "version": 8,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 93,
+          "version": 11,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 52,
+          "version": 12,
+          "credit": 6,
+          "opcode": 5,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 52,
+          "version": 13,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 3
+         },
+         {
+          "site": 59,
+          "version": 13,
+          "credit": 7,
+          "opcode": 3,
+          "ordinal": 3
+         }
+        ]
+       ]
+      }
+     },
+     "24": {
+      "2": {
+       "stations": [
+        3,
+        40,
+        47,
+        42,
+        75
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 3,
+          "version": 6,
+          "credit": 3,
+          "opcode": 0,
+          "ordinal": 1
+         },
+         {
+          "site": 40,
+          "version": 4,
+          "credit": 1,
+          "opcode": 3,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 40,
+          "version": 9,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 47,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 47,
+          "version": 11,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 42,
+          "version": 10,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 42,
+          "version": 13,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 3
+         },
+         {
+          "site": 75,
+          "version": 13,
+          "credit": 7,
+          "opcode": 3,
+          "ordinal": 3
+         }
+        ]
+       ]
+      },
+      "4": {
+       "stations": [
+        107,
+        66,
+        77,
+        78,
+        75
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 107,
+          "version": 6,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 66,
+          "version": 6,
+          "credit": 3,
+          "opcode": 5,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 66,
+          "version": 8,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 77,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 77,
+          "version": 11,
+          "credit": 6,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 78,
+          "version": 12,
+          "credit": 6,
+          "opcode": 5,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 78,
+          "version": 14,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 3
+         },
+         {
+          "site": 75,
+          "version": 14,
+          "credit": 8,
+          "opcode": 4,
+          "ordinal": 3
+         }
+        ]
+       ]
+      }
+     },
+     "34": {
+      "3": {
+       "stations": [
+        91,
+        84,
+        133,
+        134,
+        131
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 91,
+          "version": 5,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 1
+         },
+         {
+          "site": 84,
+          "version": 5,
+          "credit": 2,
+          "opcode": 4,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 84,
+          "version": 7,
+          "credit": 3,
+          "opcode": 2,
+          "ordinal": 2
+         },
+         {
+          "site": 133,
+          "version": 7,
+          "credit": 4,
+          "opcode": 3,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 133,
+          "version": 11,
+          "credit": 6,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 134,
+          "version": 12,
+          "credit": 6,
+          "opcode": 5,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 134,
+          "version": 15,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 3
+         },
+         {
+          "site": 131,
+          "version": 14,
+          "credit": 8,
+          "opcode": 4,
+          "ordinal": 3
+         }
+        ]
+       ]
+      },
+      "4": {
+       "stations": [
+        107,
+        110,
+        109,
+        98,
+        131
+       ],
+       "paidLinks": [
+        [
+         {
+          "site": 107,
+          "version": 5,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 1
+         },
+         {
+          "site": 110,
+          "version": 5,
+          "credit": 2,
+          "opcode": 4,
+          "ordinal": 1
+         }
+        ],
+        [
+         {
+          "site": 110,
+          "version": 7,
+          "credit": 3,
+          "opcode": 1,
+          "ordinal": 2
+         },
+         {
+          "site": 109,
+          "version": 8,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 109,
+          "version": 10,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 2
+         },
+         {
+          "site": 98,
+          "version": 11,
+          "credit": 5,
+          "opcode": 4,
+          "ordinal": 2
+         }
+        ],
+        [
+         {
+          "site": 98,
+          "version": 15,
+          "credit": 6,
+          "opcode": 0,
+          "ordinal": 3
+         },
+         {
+          "site": 131,
+          "version": 13,
+          "credit": 7,
+          "opcode": 3,
+          "ordinal": 3
+         }
+        ]
+       ]
+      }
+     }
+    },
+    "paidLinkLengths": {
+     "01": [
+      6,
+      6
+     ],
+     "02": [
+      4,
+      3
+     ],
+     "03": [
+      4,
+      3
+     ],
+     "04": [
+      4,
+      3
+     ],
+     "12": [
+      5,
+      4
+     ],
+     "13": [
+      4,
+      3
+     ],
+     "14": [
+      4,
+      3
+     ],
+     "23": [
+      4,
+      4
+     ],
+     "24": [
+      4,
+      4
+     ],
+     "34": [
+      4,
+      4
+     ]
+    },
+    "independent": [
+     {
+      "pairs": [
+       "01",
+       "23"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "01",
+       "24"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "01",
+       "34"
+      ],
+      "sharedStations": [],
+      "sharedHomes": [
+       49,
+       54
+      ]
+     },
+     {
+      "pairs": [
+       "02",
+       "13"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "02",
+       "14"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "02",
+       "34"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "03",
+       "12"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "03",
+       "14"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "03",
+       "24"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "04",
+       "12"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "04",
+       "13"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "04",
+       "23"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "12",
+       "34"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "13",
+       "24"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     },
+     {
+      "pairs": [
+       "14",
+       "23"
+      ],
+      "sharedStations": [],
+      "sharedHomes": []
+     }
+    ]
+   }
+  },
+  "sphere2": {
+   "file": "level-2.npz",
+   "run": "LIR-01-WHOLE-L2",
+   "archiveSha256": "9da00f57365d9a40bfeda2d65591831aef61691a9c5c61a1667a4f13e0a4d538",
+   "history": "77eb707e073ee3ba04910515f73ff23d8bfc1a23ac19638023fed297644937ae",
+   "homes": 320,
+   "registers": 641,
+   "working": 638,
+   "entries": 3258330,
+   "paid": 1630122,
+   "stations": [
+    {
+     "site": 0,
+     "spacing": 0
+    },
+    {
+     "site": 624,
+     "spacing": 24
+    },
+    {
+     "site": 190,
+     "spacing": 14
+    },
+    {
+     "site": 542,
+     "spacing": 14
+    },
+    {
+     "site": 206,
+     "spacing": 12
+    }
+   ],
+   "common": {
+    "entries": 3256374,
+    "receipts": 1627230
+   },
+   "tests": {
+    "spread": {
+     "sources": [
+      {
+       "site": 0,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 624,
+       "version": 1,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 190,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 542,
+       "version": 1,
+       "credit": 0,
+       "opcode": 2,
+       "ordinal": 1
+      },
+      {
+       "site": 206,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      }
+     ],
+     "selectedPast": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "pairs": {
+      "01": 0,
+      "02": 395,
+      "03": 202,
+      "04": 239,
+      "12": 442,
+      "13": 706,
+      "14": 101,
+      "23": 2,
+      "24": 92,
+      "34": 110
+     },
+     "witnesses": {
+      "02": {
+       "site": 3,
+       "version": 20,
+       "credit": 11,
+       "opcode": 4,
+       "ordinal": 4
+      },
+      "03": {
+       "site": 151,
+       "version": 20,
+       "credit": 11,
+       "opcode": 4,
+       "ordinal": 4
+      },
+      "04": {
+       "site": 34,
+       "version": 17,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      },
+      "12": {
+       "site": 487,
+       "version": 20,
+       "credit": 11,
+       "opcode": 4,
+       "ordinal": 4
+      },
+      "13": {
+       "site": 553,
+       "version": 20,
+       "credit": 11,
+       "opcode": 4,
+       "ordinal": 4
+      },
+      "14": {
+       "site": 547,
+       "version": 20,
+       "credit": 11,
+       "opcode": 4,
+       "ordinal": 4
+      },
+      "23": {
+       "site": 440,
+       "version": 36,
+       "credit": 18,
+       "opcode": 5,
+       "ordinal": 6
+      },
+      "24": {
+       "site": 48,
+       "version": 17,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      },
+      "34": {
+       "site": 344,
+       "version": 17,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      }
+     },
+     "order": {
+      "names": [
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "02",
+       "03",
+       "04",
+       "12",
+       "13",
+       "14",
+       "23",
+       "24",
+       "34",
+       "Ada",
+       "Bea"
+      ],
+      "events": [
+       {
+        "site": 0,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 624,
+        "version": 1,
+        "credit": 0,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 190,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 542,
+        "version": 1,
+        "credit": 0,
+        "opcode": 2,
+        "ordinal": 1
+       },
+       {
+        "site": 206,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 3,
+        "version": 20,
+        "credit": 11,
+        "opcode": 4,
+        "ordinal": 4
+       },
+       {
+        "site": 151,
+        "version": 20,
+        "credit": 11,
+        "opcode": 4,
+        "ordinal": 4
+       },
+       {
+        "site": 34,
+        "version": 17,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 487,
+        "version": 20,
+        "credit": 11,
+        "opcode": 4,
+        "ordinal": 4
+       },
+       {
+        "site": 553,
+        "version": 20,
+        "credit": 11,
+        "opcode": 4,
+        "ordinal": 4
+       },
+       {
+        "site": 547,
+        "version": 20,
+        "credit": 11,
+        "opcode": 4,
+        "ordinal": 4
+       },
+       {
+        "site": 440,
+        "version": 36,
+        "credit": 18,
+        "opcode": 5,
+        "ordinal": 6
+       },
+       {
+        "site": 48,
+        "version": 17,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 344,
+        "version": 17,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 0,
+        "version": 5011,
+        "credit": 2504,
+        "opcode": 2,
+        "ordinal": 836
+       },
+       {
+        "site": 7,
+        "version": 5027,
+        "credit": 2512,
+        "opcode": 0,
+        "ordinal": 839
+       }
+      ],
+      "ancestors": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       37,
+       73,
+       145,
+       262,
+       522,
+       1042,
+       2060,
+       4116,
+       8216,
+       65535,
+       49151
+      ]
+     }
+    },
+    "installed": {
+     "sources": [
+      {
+       "site": 268,
+       "version": 1,
+       "credit": 0,
+       "opcode": 2,
+       "ordinal": 1
+      },
+      {
+       "site": 26,
+       "version": 1,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 428,
+       "version": 1,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 592,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 224,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      }
+     ],
+     "selectedPast": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "pairs": {
+      "01": 123,
+      "02": 215,
+      "03": 153,
+      "04": 49,
+      "12": 92,
+      "13": 26,
+      "14": 1305,
+      "23": 451,
+      "24": 17,
+      "34": 141
+     },
+     "witnesses": {
+      "01": {
+       "site": 289,
+       "version": 14,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      },
+      "02": {
+       "site": 496,
+       "version": 12,
+       "credit": 6,
+       "opcode": 5,
+       "ordinal": 2
+      },
+      "03": {
+       "site": 427,
+       "version": 14,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      },
+      "04": {
+       "site": 177,
+       "version": 20,
+       "credit": 11,
+       "opcode": 4,
+       "ordinal": 4
+      },
+      "12": {
+       "site": 262,
+       "version": 17,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      },
+      "13": {
+       "site": 147,
+       "version": 33,
+       "credit": 18,
+       "opcode": 5,
+       "ordinal": 6
+      },
+      "14": {
+       "site": 9,
+       "version": 8,
+       "credit": 5,
+       "opcode": 4,
+       "ordinal": 2
+      },
+      "23": {
+       "site": 439,
+       "version": 14,
+       "credit": 8,
+       "opcode": 4,
+       "ordinal": 3
+      },
+      "24": {
+       "site": 300,
+       "version": 24,
+       "credit": 12,
+       "opcode": 5,
+       "ordinal": 4
+      },
+      "34": {
+       "site": 569,
+       "version": 32,
+       "credit": 17,
+       "opcode": 4,
+       "ordinal": 6
+      }
+     },
+     "order": {
+      "names": [
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "01",
+       "02",
+       "03",
+       "04",
+       "12",
+       "13",
+       "14",
+       "23",
+       "24",
+       "34",
+       "Ada",
+       "Bea"
+      ],
+      "events": [
+       {
+        "site": 268,
+        "version": 1,
+        "credit": 0,
+        "opcode": 2,
+        "ordinal": 1
+       },
+       {
+        "site": 26,
+        "version": 1,
+        "credit": 0,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 428,
+        "version": 1,
+        "credit": 0,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 592,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 224,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 289,
+        "version": 14,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 496,
+        "version": 12,
+        "credit": 6,
+        "opcode": 5,
+        "ordinal": 2
+       },
+       {
+        "site": 427,
+        "version": 14,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 177,
+        "version": 20,
+        "credit": 11,
+        "opcode": 4,
+        "ordinal": 4
+       },
+       {
+        "site": 262,
+        "version": 17,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 147,
+        "version": 33,
+        "credit": 18,
+        "opcode": 5,
+        "ordinal": 6
+       },
+       {
+        "site": 9,
+        "version": 8,
+        "credit": 5,
+        "opcode": 4,
+        "ordinal": 2
+       },
+       {
+        "site": 439,
+        "version": 14,
+        "credit": 8,
+        "opcode": 4,
+        "ordinal": 3
+       },
+       {
+        "site": 300,
+        "version": 24,
+        "credit": 12,
+        "opcode": 5,
+        "ordinal": 4
+       },
+       {
+        "site": 569,
+        "version": 32,
+        "credit": 17,
+        "opcode": 4,
+        "ordinal": 6
+       },
+       {
+        "site": 0,
+        "version": 5011,
+        "credit": 2504,
+        "opcode": 2,
+        "ordinal": 836
+       },
+       {
+        "site": 7,
+        "version": 5027,
+        "credit": 2512,
+        "opcode": 0,
+        "ordinal": 839
+       }
+      ],
+      "ancestors": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       35,
+       69,
+       137,
+       273,
+       518,
+       1034,
+       2066,
+       4108,
+       8212,
+       16408,
+       131071,
+       98303
+      ]
+     }
+    },
+    "oneBook": {
+     "sources": [
+      {
+       "site": 0,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 0,
+       "version": 2,
+       "credit": 0,
+       "opcode": 2,
+       "ordinal": 1
+      },
+      {
+       "site": 0,
+       "version": 3,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 0,
+       "version": 7,
+       "credit": 3,
+       "opcode": 1,
+       "ordinal": 2
+      },
+      {
+       "site": 0,
+       "version": 8,
+       "credit": 3,
+       "opcode": 2,
+       "ordinal": 2
+      }
+     ],
+     "selectedPast": [
+      1,
+      3,
+      7,
+      15,
+      31
+     ],
+     "pairs": {
+      "01": 552,
+      "02": 0,
+      "03": 0,
+      "04": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "23": 0,
+      "24": 0,
+      "34": 0
+     },
+     "witnesses": {
+      "01": {
+       "site": 65,
+       "version": 1,
+       "credit": 1,
+       "opcode": 3,
+       "ordinal": 1
+      }
+     }
+    }
+   },
+   "panel": {
+    "minimumSpatialDimension": 2,
+    "events": 16,
+    "distinctPairs": 9,
+    "coordinates": {
+     "s0": [
+      0,
+      0,
+      20
+     ],
+     "s1": [
+      0,
+      0,
+      90
+     ],
+     "s2": [
+      0,
+      -60,
+      0
+     ],
+     "s3": [
+      0,
+      0,
+      30
+     ],
+     "s4": [
+      0,
+      60,
+      0
+     ],
+     "02": [
+      42,
+      -20,
+      -10
+     ],
+     "03": [
+      31,
+      0,
+      0
+     ],
+     "04": [
+      42,
+      20,
+      -10
+     ],
+     "12": [
+      71,
+      -60,
+      70
+     ],
+     "13": [
+      31,
+      0,
+      60
+     ],
+     "14": [
+      71,
+      60,
+      70
+     ],
+     "23": [
+      41,
+      -40,
+      30
+     ],
+     "24": [
+      109,
+      0,
+      -90
+     ],
+     "34": [
+      41,
+      40,
+      30
+     ],
+     "Ada": [
+      1100,
+      0,
+      0
+     ],
+     "Bea": [
+      1000,
+      1,
+      0
+     ]
+    }
+   },
+   "solid": {
+    "events": 16,
+    "comparisons": 240,
+    "agree": 240,
+    "coordinates": {
+     "s0": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "s1": [
+      0,
+      8,
+      8,
+      8
+     ],
+     "s2": [
+      0,
+      8,
+      -8,
+      -8
+     ],
+     "s3": [
+      0,
+      -8,
+      8,
+      -8
+     ],
+     "s4": [
+      0,
+      -8,
+      -8,
+      8
+     ],
+     "02": [
+      16,
+      9,
+      -8,
+      -8
+     ],
+     "03": [
+      16,
+      -7,
+      8,
+      -8
+     ],
+     "04": [
+      16,
+      -7,
+      -8,
+      8
+     ],
+     "12": [
+      16,
+      18,
+      0,
+      0
+     ],
+     "13": [
+      16,
+      0,
+      18,
+      0
+     ],
+     "14": [
+      16,
+      0,
+      0,
+      18
+     ],
+     "23": [
+      16,
+      0,
+      0,
+      -18
+     ],
+     "24": [
+      16,
+      0,
+      -18,
+      0
+     ],
+     "34": [
+      16,
+      -18,
+      0,
+      0
+     ],
+     "Ada": [
+      1100,
+      0,
+      0,
+      0
+     ],
+     "Bea": [
+      1000,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "pasts": {
+    "02": {
+     "registers": 87,
+     "entries": 652,
+     "homes": 72
+    },
+    "03": {
+     "registers": 93,
+     "entries": 685,
+     "homes": 71
+    },
+    "04": {
+     "registers": 61,
+     "entries": 414,
+     "homes": 55
+    },
+    "12": {
+     "registers": 93,
+     "entries": 684,
+     "homes": 71
+    },
+    "13": {
+     "registers": 93,
+     "entries": 686,
+     "homes": 71
+    },
+    "14": {
+     "registers": 86,
+     "entries": 640,
+     "homes": 73
+    },
+    "23": {
+     "registers": 321,
+     "entries": 3657,
+     "homes": 188
+    },
+    "24": {
+     "registers": 66,
+     "entries": 425,
+     "homes": 53
+    },
+    "34": {
+     "registers": 59,
+     "entries": 406,
+     "homes": 55
+    }
+   }
+  },
+  "region": {
+   "file": "level-202.npz",
+   "run": "LIR-01-PATCH-202",
+   "archiveSha256": "b81783560cee0154f47838b68f9b4a8678d6746aad420c6651a6dcdfcf896309",
+   "history": "56171ebac86e7a99bd7ad1d63d3214215b310cddb545c73f982a0af6a6a02d3a",
+   "homes": 3226,
+   "registers": 6453,
+   "working": 6426,
+   "entries": 13267182,
+   "paid": 6643230,
+   "stations": [
+    {
+     "site": 0,
+     "spacing": 0
+    },
+    {
+     "site": 6301,
+     "spacing": 55
+    },
+    {
+     "site": 6249,
+     "spacing": 53
+    },
+    {
+     "site": 6353,
+     "spacing": 53
+    },
+    {
+     "site": 6178,
+     "spacing": 52
+    }
+   ],
+   "common": {
+    "entries": 13240245,
+    "receipts": 6610486
+   },
+   "tests": {
+    "spread": {
+     "sources": [
+      {
+       "site": 0,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 6301,
+       "version": 3,
+       "credit": 2,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 6249,
+       "version": 3,
+       "credit": 2,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 6353,
+       "version": 2,
+       "credit": 1,
+       "opcode": 2,
+       "ordinal": 1
+      },
+      {
+       "site": 6178,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      }
+     ],
+     "selectedPast": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "pairs": {
+      "01": 5550,
+      "02": 41484,
+      "03": 6671,
+      "04": 52819,
+      "12": 1563,
+      "13": 3560,
+      "14": 0,
+      "23": 0,
+      "24": 0,
+      "34": 858
+     },
+     "witnesses": {
+      "01": {
+       "site": 6335,
+       "version": 62,
+       "credit": 30,
+       "opcode": 3,
+       "ordinal": 16
+      },
+      "02": {
+       "site": 6295,
+       "version": 24,
+       "credit": 11,
+       "opcode": 3,
+       "ordinal": 11
+      },
+      "03": {
+       "site": 6353,
+       "version": 32,
+       "credit": 15,
+       "opcode": 3,
+       "ordinal": 15
+      },
+      "04": {
+       "site": 6294,
+       "version": 28,
+       "credit": 13,
+       "opcode": 3,
+       "ordinal": 13
+      },
+      "12": {
+       "site": 6273,
+       "version": 26,
+       "credit": 12,
+       "opcode": 3,
+       "ordinal": 12
+      },
+      "13": {
+       "site": 6383,
+       "version": 22,
+       "credit": 10,
+       "opcode": 3,
+       "ordinal": 10
+      },
+      "34": {
+       "site": 6449,
+       "version": 24,
+       "credit": 11,
+       "opcode": 3,
+       "ordinal": 11
+      }
+     },
+     "order": {
+      "names": [
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "01",
+       "02",
+       "03",
+       "04",
+       "12",
+       "13",
+       "34",
+       "Ada",
+       "Bea"
+      ],
+      "events": [
+       {
+        "site": 0,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 6301,
+        "version": 3,
+        "credit": 2,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 6249,
+        "version": 3,
+        "credit": 2,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 6353,
+        "version": 2,
+        "credit": 1,
+        "opcode": 2,
+        "ordinal": 1
+       },
+       {
+        "site": 6178,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 6335,
+        "version": 62,
+        "credit": 30,
+        "opcode": 3,
+        "ordinal": 16
+       },
+       {
+        "site": 6295,
+        "version": 24,
+        "credit": 11,
+        "opcode": 3,
+        "ordinal": 11
+       },
+       {
+        "site": 6353,
+        "version": 32,
+        "credit": 15,
+        "opcode": 3,
+        "ordinal": 15
+       },
+       {
+        "site": 6294,
+        "version": 28,
+        "credit": 13,
+        "opcode": 3,
+        "ordinal": 13
+       },
+       {
+        "site": 6273,
+        "version": 26,
+        "credit": 12,
+        "opcode": 3,
+        "ordinal": 12
+       },
+       {
+        "site": 6383,
+        "version": 22,
+        "credit": 10,
+        "opcode": 3,
+        "ordinal": 10
+       },
+       {
+        "site": 6449,
+        "version": 24,
+        "credit": 11,
+        "opcode": 3,
+        "ordinal": 11
+       },
+       {
+        "site": 0,
+        "version": 3829,
+        "credit": 1913,
+        "opcode": 2,
+        "ordinal": 639
+       },
+       {
+        "site": 5,
+        "version": 3789,
+        "credit": 1893,
+        "opcode": 1,
+        "ordinal": 632
+       }
+      ],
+      "ancestors": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       35,
+       69,
+       137,
+       273,
+       518,
+       1034,
+       2072,
+       16383,
+       12287
+      ]
+     }
+    },
+    "installed": {
+     "sources": [
+      {
+       "site": 2008,
+       "version": 1,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 4858,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 5404,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 5578,
+       "version": 1,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 3472,
+       "version": 1,
+       "credit": 0,
+       "opcode": 2,
+       "ordinal": 1
+      }
+     ],
+     "selectedPast": [
+      1,
+      2,
+      4,
+      8,
+      16
+     ],
+     "pairs": {
+      "01": 69240,
+      "02": 27413,
+      "03": 0,
+      "04": 2851,
+      "12": 0,
+      "13": 0,
+      "14": 164,
+      "23": 0,
+      "24": 516,
+      "34": 75744
+     },
+     "witnesses": {
+      "01": {
+       "site": 6276,
+       "version": 20,
+       "credit": 9,
+       "opcode": 3,
+       "ordinal": 9
+      },
+      "02": {
+       "site": 6382,
+       "version": 24,
+       "credit": 11,
+       "opcode": 3,
+       "ordinal": 11
+      },
+      "04": {
+       "site": 706,
+       "version": 86,
+       "credit": 42,
+       "opcode": 3,
+       "ordinal": 22
+      },
+      "14": {
+       "site": 6178,
+       "version": 34,
+       "credit": 16,
+       "opcode": 3,
+       "ordinal": 8
+      },
+      "24": {
+       "site": 6211,
+       "version": 76,
+       "credit": 37,
+       "opcode": 3,
+       "ordinal": 19
+      },
+      "34": {
+       "site": 4461,
+       "version": 15,
+       "credit": 9,
+       "opcode": 5,
+       "ordinal": 3
+      }
+     },
+     "order": {
+      "names": [
+       "s0",
+       "s1",
+       "s2",
+       "s3",
+       "s4",
+       "01",
+       "02",
+       "04",
+       "14",
+       "24",
+       "34",
+       "Ada",
+       "Bea"
+      ],
+      "events": [
+       {
+        "site": 2008,
+        "version": 1,
+        "credit": 0,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 4858,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 5404,
+        "version": 1,
+        "credit": 0,
+        "opcode": 1,
+        "ordinal": 1
+       },
+       {
+        "site": 5578,
+        "version": 1,
+        "credit": 0,
+        "opcode": 0,
+        "ordinal": 1
+       },
+       {
+        "site": 3472,
+        "version": 1,
+        "credit": 0,
+        "opcode": 2,
+        "ordinal": 1
+       },
+       {
+        "site": 6276,
+        "version": 20,
+        "credit": 9,
+        "opcode": 3,
+        "ordinal": 9
+       },
+       {
+        "site": 6382,
+        "version": 24,
+        "credit": 11,
+        "opcode": 3,
+        "ordinal": 11
+       },
+       {
+        "site": 706,
+        "version": 86,
+        "credit": 42,
+        "opcode": 3,
+        "ordinal": 22
+       },
+       {
+        "site": 6178,
+        "version": 34,
+        "credit": 16,
+        "opcode": 3,
+        "ordinal": 8
+       },
+       {
+        "site": 6211,
+        "version": 76,
+        "credit": 37,
+        "opcode": 3,
+        "ordinal": 19
+       },
+       {
+        "site": 4461,
+        "version": 15,
+        "credit": 9,
+        "opcode": 5,
+        "ordinal": 3
+       },
+       {
+        "site": 0,
+        "version": 3829,
+        "credit": 1913,
+        "opcode": 2,
+        "ordinal": 639
+       },
+       {
+        "site": 5,
+        "version": 3789,
+        "credit": 1893,
+        "opcode": 1,
+        "ordinal": 632
+       }
+      ],
+      "ancestors": [
+       1,
+       2,
+       4,
+       8,
+       16,
+       35,
+       69,
+       145,
+       274,
+       532,
+       1048,
+       8191,
+       6143
+      ]
+     }
+    },
+    "oneBook": {
+     "sources": [
+      {
+       "site": 0,
+       "version": 1,
+       "credit": 0,
+       "opcode": 1,
+       "ordinal": 1
+      },
+      {
+       "site": 0,
+       "version": 2,
+       "credit": 0,
+       "opcode": 2,
+       "ordinal": 1
+      },
+      {
+       "site": 0,
+       "version": 3,
+       "credit": 0,
+       "opcode": 0,
+       "ordinal": 1
+      },
+      {
+       "site": 0,
+       "version": 7,
+       "credit": 3,
+       "opcode": 1,
+       "ordinal": 2
+      },
+      {
+       "site": 0,
+       "version": 8,
+       "credit": 3,
+       "opcode": 2,
+       "ordinal": 2
+      }
+     ],
+     "selectedPast": [
+      1,
+      3,
+      7,
+      15,
+      31
+     ],
+     "pairs": {
+      "01": 7417,
+      "02": 0,
+      "03": 0,
+      "04": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "23": 0,
+      "24": 0,
+      "34": 0
+     },
+     "witnesses": {
+      "01": {
+       "site": 7,
+       "version": 1,
+       "credit": 1,
+       "opcode": 3,
+       "ordinal": 1
+      }
+     }
+    }
+   },
+   "panel": {
+    "minimumSpatialDimension": 2,
+    "events": 14,
+    "distinctPairs": 7,
+    "coordinates": {
+     "s0": [
+      0,
+      -60,
+      0
+     ],
+     "s1": [
+      0,
+      0,
+      20
+     ],
+     "s2": [
+      0,
+      0,
+      30
+     ],
+     "s3": [
+      0,
+      60,
+      0
+     ],
+     "s4": [
+      0,
+      0,
+      90
+     ],
+     "01": [
+      42,
+      -20,
+      -10
+     ],
+     "02": [
+      41,
+      -40,
+      30
+     ],
+     "03": [
+      109,
+      0,
+      -90
+     ],
+     "04": [
+      71,
+      -60,
+      70
+     ],
+     "12": [
+      31,
+      0,
+      0
+     ],
+     "13": [
+      42,
+      20,
+      -10
+     ],
+     "34": [
+      71,
+      60,
+      70
+     ],
+     "Ada": [
+      1100,
+      0,
+      0
+     ],
+     "Bea": [
+      1000,
+      1,
+      0
+     ]
+    }
+   },
+   "solid": {
+    "events": 14,
+    "comparisons": 182,
+    "agree": 182,
+    "coordinates": {
+     "s0": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "s1": [
+      0,
+      8,
+      8,
+      8
+     ],
+     "s2": [
+      0,
+      8,
+      -8,
+      -8
+     ],
+     "s3": [
+      0,
+      -8,
+      8,
+      -8
+     ],
+     "s4": [
+      0,
+      -8,
+      -8,
+      8
+     ],
+     "01": [
+      16,
+      9,
+      8,
+      8
+     ],
+     "02": [
+      16,
+      9,
+      -8,
+      -8
+     ],
+     "03": [
+      16,
+      -7,
+      8,
+      -8
+     ],
+     "04": [
+      16,
+      -7,
+      -8,
+      8
+     ],
+     "12": [
+      16,
+      18,
+      0,
+      0
+     ],
+     "13": [
+      16,
+      0,
+      18,
+      0
+     ],
+     "34": [
+      16,
+      -18,
+      0,
+      0
+     ],
+     "Ada": [
+      1100,
+      0,
+      0,
+      0
+     ],
+     "Bea": [
+      1000,
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "pasts": {
+    "01": {
+     "registers": 1589,
+     "entries": 84951,
+     "homes": 1582
+    },
+    "02": {
+     "registers": 1492,
+     "entries": 76856,
+     "homes": 1485
+    },
+    "03": {
+     "registers": 1672,
+     "entries": 89801,
+     "homes": 1666
+    },
+    "04": {
+     "registers": 2271,
+     "entries": 140530,
+     "homes": 2043
+    },
+    "12": {
+     "registers": 889,
+     "entries": 31251,
+     "homes": 889
+    },
+    "13": {
+     "registers": 1354,
+     "entries": 64799,
+     "homes": 1354
+    },
+    "34": {
+     "registers": 1028,
+     "entries": 44159,
+     "homes": 1028
+    }
+   }
+  }
+ }
+}

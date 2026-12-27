@@ -168,12 +168,15 @@ export const views = [
       {group: '2b', question: 'Which chart of Ada’s neighbourhood fits her two direct returns?', runs: ['LIR-01-PATCH-202']},
     ],
   },
-  // The view of the dimension of the paid order joins here when its files and test exist.
-  // {
-  //   name: 'dimension', module: './level-view-dimension.js', css: ['level-view-dimension.css'],
-  //   tests: ['tools/level-view-dimension-test.mjs'], title: '…',
-  //   entries: [{group: '2b', question: '…', runs: ['LIR-01-UNLABELLED-SURVEY']}],
-  // },
+  {
+    name: 'dimension', module: './level-view-dimension.js', css: ['level-view-dimension.css'],
+    tests: ['tools/level-view-dimension-test.mjs'], title: 'Ten pairs of first payments',
+    entries: [
+      {group: '2b', question: 'Which flat charts and which surface hold the pairs of first payments that Ada and Bea share?',
+        links: [['Sphere of size 1', {domain: 'sphere1'}], ['Sphere of size 2', {domain: 'sphere2'}], ['Region of the sphere of size 202', {domain: 'region'}]],
+        runs: ['LIR-01-UNLABELLED-SURVEY', 'LIR-01-WHOLE-L1', 'LIR-01-WHOLE-L2', 'LIR-01-PATCH-202']},
+    ],
+  },
 ];
 
 export function viewNamed(name) {

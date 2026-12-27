@@ -51,6 +51,7 @@ The player opens every view at its own address, and the [experiment list](https:
 | [`?view=sharing`](https://ldc.floatingpragma.ai/?view=sharing) | How does a book grow until every observer holds every original? | `SHARING-WHOLE-L4` |
 | [`?view=reunion`](https://ldc.floatingpragma.ai/?view=reunion) | Which of two paths reaches observer 28 first, in 28’s own book? | settled opening of `LIR-01-WHOLE-L0` |
 | [`?view=folded`](https://ldc.floatingpragma.ai/?view=folded) | Which chart of Ada’s neighbourhood fits her two direct returns? | `LIR-01-PATCH-202` |
+| [`?view=dimension`](https://ldc.floatingpragma.ai/?view=dimension) | Which flat charts and which surface hold the pairs of first payments that Ada and Bea share? | `LIR-01-UNLABELLED-SURVEY`, `LIR-01-WHOLE-L1`, `LIR-01-WHOLE-L2`, `LIR-01-PATCH-202` |
 
 A view that settles in the browser runs the same kernel as the command line. A view on stored native records reads an extract whose history digests identify the full histories it comes from.
 
@@ -127,7 +128,7 @@ node tools/ldc.mjs folded
 | `tools/level-current-test.mjs` | the three openings of `current` against the digests of every field of every native row |
 | `tools/level-hands-test.mjs` | the twelve native references of the meeting at Ada |
 | `tools/level-view-replay-test.mjs` | every published history of the replay view, array by array, from local copies of the archives |
-| `tools/level-view-ports-test.mjs`, `tools/level-view-hilbert-test.mjs`, `tools/level-view-order-test.mjs`, `tools/level-view-sharing-test.mjs` | the readers of those views against their stored references |
+| `tools/level-view-ports-test.mjs`, `tools/level-view-hilbert-test.mjs`, `tools/level-view-order-test.mjs`, `tools/level-view-sharing-test.mjs`, `tools/level-view-dimension-test.mjs` | the readers of those views against their stored references |
 | `tools/level-registry-test.mjs` | the registry of the views: modules, style sheets, checks, questions and run identifiers |
 
 The replay check reads the archives of the release. Give their folder, which holds `runs/<RUN-ID>/<file>.npz`, as `LIR_ARCHIVES=DIR node tools/test.mjs` or as `node tools/level-view-replay-test.mjs DIR`. The same folder lets the registry check test each run identifier against the manifest of the release.
