@@ -2085,6 +2085,7 @@
     "id": "three-source",
     "title": "Can one observer forecast four released units?",
     "rows": [
+      "OW-01",
       "OW-04",
       "OW-07",
       "OW-20",
@@ -2351,9 +2352,34 @@
             "value": "13331"
           }
         ]
+      },
+      {
+        "label": "Test the signs of three equally funded sources",
+        "substrate": "Keep 0 and 5 waiting on bounded Level 202. Admit five units at one of three stations, measure the ternary source inventory on a copy and offer each gate one unfunded task on its own copy.",
+        "observer": "Observers 0 and 5, with a separate pooled source assay",
+        "clock": "0 pays 5 at credit 1,957 and 5 pays 0 at credit 1,937.",
+        "reading": "The source signs span all three values. Both gates received the same compact tickets and could pay the same tasks on all three releases. Observer 61 distinguished the three preparations by its clock, then failed to predict the sign at the remaining sources.",
+        "values": [
+          {
+            "label": "Funded stations",
+            "value": "[40, 23, 10]"
+          },
+          {
+            "label": "Measured source increments",
+            "value": "[-1, 0, 1]"
+          },
+          {
+            "label": "Payers at 0 and 5",
+            "value": "[3, 12]"
+          },
+          {
+            "label": "Held clock test · wrong / unfamiliar",
+            "value": "5 / 25"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4cced1dd55fe0c451fce61adf41dae3377d0c0a5/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a8f390ef337128d18106b29c62b26fc8086e8d22/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
   },
   {
     "id": "four-body-field",
@@ -3648,9 +3674,59 @@
             "value": "48 / 36"
           }
         ]
+      },
+      {
+        "label": "Let one donor answer the work meter",
+        "substrate": "After either donor has paid 32676891, the meter forwards once to 32676874. On fresh copies fund the positive donor again, either holding it or allowing one payment. Then pay 32676874 again from the meter.",
+        "observer": "Receiver 32676874 and payer 32676891",
+        "clock": "The receiver records the completed task at its own credit 2.",
+        "reading": "If the selected donor paid earlier, its next payment goes elsewhere. If the other donor paid earlier, the selected donor now pays the meter and reduces its task price. Funding the donor while holding its door gives the same price for both source signs.",
+        "values": [
+          {
+            "label": "Door held · cost after + or −",
+            "value": "3, 3"
+          },
+          {
+            "label": "Door opened · cost after + or −",
+            "value": "3, 2"
+          },
+          {
+            "label": "Positive donor’s reply after +",
+            "value": "32676979"
+          },
+          {
+            "label": "Positive donor’s reply after −",
+            "value": "32676891"
+          }
+        ]
+      },
+      {
+        "label": "Exchange the routes of two signed probes",
+        "substrate": "Use the same six funding stations in both mountings. Release one unit from the source and one from the probe. Exchange the positive and negative probe routes. Each has eight paid contacts to a source station.",
+        "observer": "Receiver 32676891 pays 32676884",
+        "clock": "The receiver starts at credit zero and counts one or two arrivals before attempting its task.",
+        "reading": "Like signs cost an extra unit on the first guide. Opposite signs cost that unit on the exchanged guide. The price follows whether both releases made the same source station pay. Reversing the order of the two releases preserves the prices.",
+        "values": [
+          {
+            "label": "Positive source · costs for probes +, −, 0",
+            "value": "[1, 0, 0]"
+          },
+          {
+            "label": "Same source · exchanged guides",
+            "value": "[0, 1, 0]"
+          },
+          {
+            "label": "Like-minus-unlike contrasts",
+            "value": "[2, -2]"
+          },
+          {
+            "label": "Additional units for the blank / each single",
+            "value": "2 / 1"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7727d0f3edcc82e95428e54ca3fba162eed265e1/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a8f390ef337128d18106b29c62b26fc8086e8d22/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
   },
   {
     "id": "equal-budget",
@@ -4186,8 +4262,33 @@
             "value": "3"
           }
         ]
+      },
+      {
+        "label": "Time the work stored at station 7",
+        "substrate": "Source 18 fills a vacant trap twice. Station 7 pays an acknowledgement and retains one source unit while 3 supplies independent ticks to 0.",
+        "observer": "Observer 5 hears first from 0 and then from 14 after 7 pays 16",
+        "clock": "5 reads 0’s clock on its own first and second receipts.",
+        "reading": "Sending the first report on acknowledgement lets 5 time the stored occupation. Delaying that report until closure gives all fourteen intervals the same exterior books. The work paid at 16 is the same.",
+        "values": [
+          {
+            "label": "Clock reports · prompt",
+            "value": "[5, 14]"
+          },
+          {
+            "label": "Ticks while the unit was stored",
+            "value": "9"
+          },
+          {
+            "label": "Clock reports · delayed",
+            "value": "[14, 14]"
+          },
+          {
+            "label": "Task enabled by the occupied trap",
+            "value": "1"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7727d0f3edcc82e95428e54ca3fba162eed265e1/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a8f390ef337128d18106b29c62b26fc8086e8d22/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
   }
 ]

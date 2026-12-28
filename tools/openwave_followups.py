@@ -7,12 +7,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "collective_current/flight_clocks/replay.json": "7727d0f3edcc82e95428e54ca3fba162eed265e1",
-    "three_source/replay.json": "4cced1dd55fe0c451fce61adf41dae3377d0c0a5",
+    "collective_current/flight_clocks/replay.json": "a8f390ef337128d18106b29c62b26fc8086e8d22",
+    "three_source/replay.json": "a8f390ef337128d18106b29c62b26fc8086e8d22",
     "outlet_bounds/replay.json": "5f49bb4e3e17e1ec4c17dc02f21335f53f7c1392",
     "path_witness/replay.json": "7727d0f3edcc82e95428e54ca3fba162eed265e1",
     "energy_closure/replay.json": "f3b145372ffa4be439a4a7f308045df24c3c320b",
-    "collective_current/signed_source/replay.json": "7727d0f3edcc82e95428e54ca3fba162eed265e1",
+    "collective_current/signed_source/replay.json": "a8f390ef337128d18106b29c62b26fc8086e8d22",
 }
 REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 REPLAYS = {
@@ -30,16 +30,16 @@ REPLAYS = {
     "field_capacity/replay.json": "34a37ec279075450af0c71376d8cb062eab36a30be77d355c0648dd0dc5526ea",
     "flight_kinematics/replay.json": "67f773dca0786a80f0663a4f98b2ca27a6b44275adf503df80dd8bf4db95d2b0",
     "flight_effects/replay.json": "01eb93b80fb5ae1f62dc73a3a1499c10b6ffe78f20613c8c69c885a7e4efe923",
-    "three_source/replay.json": "88d82baf46e76537e35e3550d3034e2df0668160eb9bf5cb9617acdd90fd1305",
+    "three_source/replay.json": "814ce5dfe8f16c5897645ccd971c71d40cc1b7a57e8ebb8dbd53ea2eeb19e786",
     "four_body_field/replay.json": "35be613f852ea7b99b6c496a1f4d4e70939d8a619a89024e0e9cd04868424286",
     "unmarked_observer/replay.json": "adc1af9702557f64680bde9c7730bbcc20646579b7d85b6eef8ff1adc1db354d",
     "sequential_response/replay.json": "0698ac986c2ffa16be5b539d33cba486978b8b84b764b11b882292fe19f85a99",
     "energy_closure/replay.json": "425d8ee06a9e154c9dd743804210a27dacc628448b0c3d947210e25335c33857",
     "third_direction/replay.json": "e8f22b00fa78bcab319a9471b5b1f1da31188d30da61e9d414928c5db7f025bc",
     "collective_current/replay.json": "6ed58e90eb6a30ea0680d1b051fc433466db34da207fe20157b3973e24395265",
-    "collective_current/signed_source/replay.json": "534482b63521e3de839bfc210c49a9b554d2f00aa802e6995a650c43861954bf",
+    "collective_current/signed_source/replay.json": "ece7ba2ca42d6a44c6deb57caea38524da25c4e141e1f34067c79664afbdf1f8",
     "collective_current/equal_budget/replay.json": "feca4726388930cc4defb71be12e76536b0a0e865e9b70770c2b4612d9c9a740",
-    "collective_current/flight_clocks/replay.json": "764bd25ada940da302519b25b52e3029ea2da9d726e4ab5a101ae004a9c51a85",
+    "collective_current/flight_clocks/replay.json": "cf572bcdf24d5b8f30c84f028be8589e55436b7c3abaa43ef9ff79dbb40a7ca9",
 }
 
 
