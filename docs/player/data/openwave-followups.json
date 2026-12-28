@@ -6307,8 +6307,183 @@
             "value": "3 / 3 / 1"
           }
         ]
+      },
+      {
+        "label": "Ask which charging-work reading distinguishes the two sources",
+        "substrate": "On fresh copies of opening 5007, compare two cycles at 0, one at each site, and two at 1. Each cycle has 162 grants.",
+        "observer": "Outlet observers 32 through 37",
+        "clock": "Each outlet counts its own issues to collector 40 between the cleared opening and the end of each preparation.",
+        "reading": "The six recorded counts have three repeating pairs. Three proposed charging-work meters make different predictions from these same receipts. An independent electric work measurement would distinguish them.",
+        "values": [
+          {
+            "label": "Count pair, twice at 0 / mixed / twice at 1",
+            "value": "56, 52 / 54, 54 / 52, 56"
+          },
+          {
+            "label": "Predicted work contrast, pooled / signed / six independent",
+            "value": "0 / 1/4 / 2/365"
+          },
+          {
+            "label": "Local substitutions resolved, signed / six independent",
+            "value": "3 / 5"
+          }
+        ],
+        "evidence": "work_null/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/460fd7ada8a4f5feabea2a5bee7a7c4c5e907403/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/work_null/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b1934c8a7f1701809fd40105b35be8bb0e55e7c7/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/460fd7ada8a4f5feabea2a5bee7a7c4c5e907403/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+  },
+  {
+    "id": "shared-reference",
+    "title": "Which residents give the same difference?",
+    "rows": [
+      "OW-01",
+      "OW-09"
+    ],
+    "preparation": "A whole Level 0 sphere. Three separately funded neighbours of observer 5 each return one receipt per complete turn.",
+    "scope": "Relative resident readings on the paid clock. The two source enrollments are supplied. Charge and neutral-particle identification need a calibrated electric difference on the same products.",
+    "frames": [
+      {
+        "label": "Compare two residents",
+        "observer": "Observer 5",
+        "clock": "Count the pilot receipts before each science receipt between two funding marks.",
+        "substrate": "8 and 0 each make one payment per round. 16 makes a full turn as a timing marker.",
+        "reading": "Two source enrollments give identical counts at all five signed differences.",
+        "values": [
+          {
+            "label": "Differences",
+            "value": "−2, −1, 0, +1, +2"
+          },
+          {
+            "label": "Counts out of 81",
+            "value": "4, 20, 33, 20, 4"
+          }
+        ]
+      },
+      {
+        "label": "Keep the reference for a second comparison",
+        "observer": "Observer 5",
+        "clock": "A second marked window contains three new pilot receipts.",
+        "substrate": "Keep 8 in place. The former pilot, 16, becomes the second sample. Select the first comparison’s maximum difference.",
+        "reading": "5 distinguishes the two enrollments with the second reading. Repreparing 8 independently removes that distinction.",
+        "values": [
+          {
+            "label": "Second difference zero, A",
+            "value": "4/9"
+          },
+          {
+            "label": "Second difference zero, B",
+            "value": "2/9"
+          },
+          {
+            "label": "New reference, either source",
+            "value": "11/27"
+          }
+        ]
+      },
+      {
+        "label": "Hold every two-source calibration fixed",
+        "observer": "Observer 5",
+        "clock": "Use the same two measured windows with the reference retained.",
+        "substrate": "Enroll two correlated sources with exactly the same ordered pair counts on all three pairs.",
+        "reading": "The selected second difference is always zero in one enrollment and always one in the other. Pairwise calibration alone cannot establish the population of an independently sampled third source.",
+        "values": [
+          {
+            "label": "Zero in first control",
+            "value": "1"
+          },
+          {
+            "label": "Zero in second control",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/460fd7ada8a4f5feabea2a5bee7a7c4c5e907403/model/candidate_laws/level_indexed_repair/openwave/charge_profile/shared_reference/README.md"
+  },
+  {
+    "id": "counterprobe",
+    "title": "Can reversing two drives identify electric charge?",
+    "rows": [
+      "OW-01",
+      "OW-20"
+    ],
+    "preparation": "On the complete Level 0 sphere, mount each independently calibrated one-unit resident at 8. Stations 7 and 25 each vary the number of ordinary payments to 8 around two. Each input prompts one outward payment from 8.",
+    "scope": "Two reversed sources and three target signs give a charge-like timing contrast at one drive strength. A second strength tests that interpretation. Physical electric charge, static work and the calibrated Coulomb force remain open.",
+    "frames": [
+      {
+        "label": "Reverse each source separately",
+        "substrate": "Give 8 one or three payments from each source. Two fixed inputs from 5 complete the drive. Each incoming payment and ordinary outward payment leaves the one-unit resident at its next door.",
+        "observer": "Observer 5 remotely reads target 8. Independent funded assays check the sign at emission and the resident after readout.",
+        "clock": "Keep 5's clock funded throughout nine drive slots. Observer 0 marks the final timing window with a payment. Count subsequent credits at 5 through the unique receipt from 8.",
+        "reading": "Take one quarter of the difference between the two same-direction and two opposite-direction returns. The contrast reverses with the target sign and vanishes on the neutral resident.",
+        "values": [
+          {
+            "label": "Opening credit at 5",
+            "value": "24"
+          },
+          {
+            "label": "Positive resident, returns for ++, +−, −+, −−",
+            "value": "10, 7, 7, 13"
+          },
+          {
+            "label": "Contrasts for negative, neutral, positive",
+            "value": "-9/4, 0, 9/4"
+          }
+        ]
+      },
+      {
+        "label": "Double only station 7’s swing",
+        "substrate": "Station 7 now pays either zero or four units to 8. Station 25 keeps its one-or-three settings. Use the same detector and pilot schedule.",
+        "observer": "Observer 5 compares eight corner settings. Station 8 and its two sources confirm the drive counts independently.",
+        "clock": "Every return uses 5’s own credit interval after its opening marker. Hold the doubled-swing books out of the initial comparison.",
+        "reading": "An ordinary three-door cycle predicts the observed reversal. A response proportional to both unwrapped drive offsets would double. The two strengths distinguish these predictions on the signed residents.",
+        "values": [
+          {
+            "label": "Positive resident, doubled returns",
+            "value": "7, 13, 10, 7"
+          },
+          {
+            "label": "Predicted if proportional to both drives",
+            "value": "-9/2, 0, 9/2"
+          },
+          {
+            "label": "Measured after doubling",
+            "value": "9/4, 0, -9/4"
+          },
+          {
+            "label": "Recovered bilinear coefficients",
+            "value": "0, 0, 0"
+          }
+        ]
+      },
+      {
+        "label": "Change the clock and reverse the payment order",
+        "substrate": "On a copy, pay 5 one extra pilot between the first and second return opportunities. In separate held arms, place 25’s bank before 7’s at the positive resident, keeping their original counts.",
+        "observer": "Observer 5 times the return. Observer 8 counts each pair in which a receipt from 7 precedes one from 25.",
+        "clock": "Reversing the source order preserves each entire final readout book. Observer 8’s local incoming order still records which bank paid first.",
+        "reading": "One extra clock credit gives the neutral target a nonzero contrast. The two-strength comparison detects the true product in 8’s ordered-pair count and locates it in the opposite ordering after the swap.",
+        "values": [
+          {
+            "label": "Extra-pilot contrasts for negative, neutral, positive",
+            "value": "-5/2, -1/4, 11/4"
+          },
+          {
+            "label": "7-before-25 coefficient, 7 first / 25 first",
+            "value": "1 / 0"
+          },
+          {
+            "label": "25-before-7 coefficient, 7 first / 25 first",
+            "value": "0 / 1"
+          },
+          {
+            "label": "Clocked windows across both intake priorities",
+            "value": "196"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/460fd7ada8a4f5feabea2a5bee7a7c4c5e907403/model/candidate_laws/level_indexed_repair/openwave/charge_profile/scattering/counterprobe/README.md"
   }
 ]
