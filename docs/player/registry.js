@@ -55,7 +55,7 @@ export const openwaveCases = [
   {id: 'equal-budget', file: 'followups', rows: ['OW-04'], question: 'Can a later probe still distinguish two earlier sources after the same disturbance?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},
-  {id: 'reference-sign', file: 'followups', revision: '8e7349d88', rows: ['OW-12', 'OW-14'], question: 'Do two dark source pairs predict the third pair?'},
+  {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
 ];

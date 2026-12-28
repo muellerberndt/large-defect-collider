@@ -9,7 +9,7 @@ REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
     "openwave/neutral_ejecta/native/replay.json": "e545b554715270ef86368e64d6ed0216aaf25055",
     "openwave/charge_profile/nested/replay.json": "0b3c92e117081a132379f787395f2509ff5db431",
-    "openwave/charge_profile/sign/replay.json": "8e7349d88db54f1d2920653dd70f2443859baf4e",
+    "openwave/charge_profile/sign/replay.json": "c2a3dafe302a91a6066d223f8196a57bd7f80bf5",
     "moving_response/replay.json": "b9ccaaa457950d3b3706ae619f44976c3d912c5a",
     "radial_origin/replay.json": "05d92ee8b5259689ad70437f2c4ead8c5f8fe49b",
     "collective_current/flight_clocks/replay.json": "f71865347201898e2a06ba42fa9b289c4c092056",
@@ -52,7 +52,7 @@ REPLAYS = {
     "particle_identification/joint/rest_transfer/probe/replay.json": "e417c863b8e195962100a83685a29d1011d05733e320792b4b6674b36f5a4c45",
     "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "a43f9183c127568b684165e4bfd685e32fc7268760c127a1a5ed0e05511a1f12",
     "openwave/charge_profile/nested/replay.json": "d5a59c24d161b02e0535feef4a220751ce57ca07733cc1cfba0f999232b9786e",
-    "openwave/charge_profile/sign/replay.json": "d98800984e9e649ad06220d4d617713a209a575addd36c999d8054264cf064f2",
+    "openwave/charge_profile/sign/replay.json": "78f86e00b727575d1ec9102ad3dc7f7cbe94a2a96781eb1174b93252cfef94cc",
     "openwave/neutral_ejecta/native/replay.json": "14321f59c123c35b760e0f3802bf16fb46b5bab0f4deb2b560aeb3ab53757963",
 }
 
