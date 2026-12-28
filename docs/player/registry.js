@@ -42,6 +42,7 @@ export const openwaveCases = [
   {id: 'flight-kinematics', file: 'followups', group: '2b', rows: ['OW-21', 'OW-27'], question: 'What would four stable sky directions reveal about the motion inferred from twelve receipt clocks?'},
   {id: 'flight-effects', file: 'followups', rows: ['OW-04'], question: 'What does observer 8 learn by reading one arrival together with an earlier entry?'},
   {id: 'three-source', file: 'followups', rows: ['OW-07', 'OW-30'], question: 'Do the same pair forecasts survive when a third source participates?'},
+  {id: 'four-body-field', file: 'followups', group: '2b', rows: ['OW-04', 'OW-21', 'OW-30'], question: 'How many units let observers distinguish a line from a plane, and which doors can a local field predict?'},
 
 ];
 
@@ -51,7 +52,7 @@ export const views = [
     title: 'OpenWave evidence replays', tests: ['tools/openwave-test.mjs', 'tools/openwave-browser.py'],
     entries: openwaveCases.map(({id, file, group = '2a', rows, question}) => ({
       group, params: {experiment: id}, rows, question,
-      source: file === 'followups' ? 'Candidate evidence · ca72493ca' : 'Candidate evidence · 1e1aeb234',
+      source: file === 'followups' ? 'Candidate evidence · 98204da40' : 'Candidate evidence · 1e1aeb234',
     })),
   },
   {

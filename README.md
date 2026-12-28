@@ -68,8 +68,9 @@ These replays open at the first recorded comparison. The row tags identify the m
 | [OW-21] [OW-27] | [Twelve clocks and a test with four sky directions](https://ldc.floatingpragma.ai/?view=openwave&experiment=flight-kinematics) | A sky test that bounded every observer’s relative Lorentz factor below 21 would exclude steady receipt clocks in a common Minkowski chart. The bearings are prospective |
 | [OW-04] | [Observer 8 compares two clock marks](https://ldc.floatingpragma.ai/?view=openwave&experiment=flight-effects) | An old entry and an incoming clock mark together distinguish preparations whose separate readings have identical distributions |
 | [OW-07] [OW-30] | [Six collectors compare two-source and three-source arrivals](https://ldc.floatingpragma.ai/?view=openwave&experiment=three-source) | Pair counts differ from the two-source forecast while all six outlet means stay additive. Observer 0’s sixteen probes predict all 3,888 held four-unit outcomes |
+| [OW-04] [OW-21] [OW-30] | [Can a line reproduce three units’ causal order?](https://ldc.floatingpragma.ai/?view=openwave&experiment=four-body-field) | Two three-unit histories require at least two spatial dimensions if unordered events must be spacelike. A local occupation field predicts all 1,184 entries in four further exposures with fitted 3+1 charts |
 
-Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
+Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/98204da40330590d405e5e8311fef5015615a4d0/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
 
 ```sh
 for reader in tools/openwave_*.py; do
