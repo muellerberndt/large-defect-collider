@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/neutral_ejecta/native/replay.json": "e545b554715270ef86368e64d6ed0216aaf25055",
     "openwave/charge_profile/nested/replay.json": "0b3c92e117081a132379f787395f2509ff5db431",
     "openwave/charge_profile/sign/replay.json": "8e7349d88db54f1d2920653dd70f2443859baf4e",
     "moving_response/replay.json": "b9ccaaa457950d3b3706ae619f44976c3d912c5a",
@@ -52,6 +53,7 @@ REPLAYS = {
     "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "a43f9183c127568b684165e4bfd685e32fc7268760c127a1a5ed0e05511a1f12",
     "openwave/charge_profile/nested/replay.json": "d5a59c24d161b02e0535feef4a220751ce57ca07733cc1cfba0f999232b9786e",
     "openwave/charge_profile/sign/replay.json": "d98800984e9e649ad06220d4d617713a209a575addd36c999d8054264cf064f2",
+    "openwave/neutral_ejecta/native/replay.json": "14321f59c123c35b760e0f3802bf16fb46b5bab0f4deb2b560aeb3ab53757963",
 }
 
 
