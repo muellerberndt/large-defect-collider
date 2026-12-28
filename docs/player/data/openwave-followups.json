@@ -355,7 +355,7 @@
       "OW-01",
       "OW-04"
     ],
-    "preparation": "On a settled whole Level 0 opening, release one unit from each of 37 donors in separate trials and follow its paired payments to collection. The capture at station 7 uses a separately prepared Level 0 opening.",
+    "preparation": "On a settled whole Level 0 opening, release one unit from each of 37 donors in separate trials and follow its paired payments to collection. The fresh-resident and source-original comparisons at station 7 each use a separate prepared Level 0 opening.",
     "scope": "Tests whether a reproducible source-dependent label is readable at every neutral handoff. The stationary ten-bit responses and individual flights are measured. A mobile electric charge common to every release and the physical identity of the moving excitation remain open.",
     "frames": [
       {
@@ -488,7 +488,7 @@
           }
         ],
         "evidence": "returns/README.md",
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b4553312031db18e9866e7776c59e2854f8027ad/model/candidate_laws/level_indexed_repair/experiments/moving_response/returns/README.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b9ccaaa457950d3b3706ae619f44976c3d912c5a/model/candidate_laws/level_indexed_repair/experiments/moving_response/returns/README.md"
       },
       {
         "label": "Compare capture with a fresh resident",
@@ -519,7 +519,7 @@
           }
         ],
         "evidence": "../particle_identification/fresh_capture/README.md",
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b4553312031db18e9866e7776c59e2854f8027ad/model/candidate_laws/level_indexed_repair/experiments/particle_identification/fresh_capture/README.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b9ccaaa457950d3b3706ae619f44976c3d912c5a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/fresh_capture/README.md"
       },
       {
         "label": "Pool the nine notebooks around 24",
@@ -546,7 +546,61 @@
           }
         ],
         "evidence": "returns/exterior/README.md",
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b4553312031db18e9866e7776c59e2854f8027ad/model/candidate_laws/level_indexed_repair/experiments/moving_response/returns/exterior/README.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b9ccaaa457950d3b3706ae619f44976c3d912c5a/model/candidate_laws/level_indexed_repair/experiments/moving_response/returns/exterior/README.md"
+      },
+      {
+        "label": "Can 7 distinguish the sources after capture?",
+        "substrate": "On a fresh Level 0 bank, release one unit at 22, 24 or 28. Relay 2 pays 7 on side 0, ticket 1. All three funded packets carry the same three label bits.",
+        "observer": "Station 7 and its two task detectors, 8 and 20",
+        "clock": "7 receives on credit 1 · the merger stamps the original on its own credit 1",
+        "reading": "When the original record is made at the common merger, all three sources leave identical complete panel books. Their independently measured source signs differ.",
+        "values": [
+          {
+            "label": "Source 22 / 24 / 28",
+            "value": "−1 / 0 / +1"
+          },
+          {
+            "label": "Original author in all three trials",
+            "value": "1"
+          },
+          {
+            "label": "Receiver's label mask",
+            "value": "7"
+          },
+          {
+            "label": "Adaptive task, all three trials",
+            "value": "7 pays 8"
+          }
+        ],
+        "evidence": "../particle_identification/fresh_capture/original/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b9ccaaa457950d3b3706ae619f44976c3d912c5a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/fresh_capture/original/README.md"
+      },
+      {
+        "label": "Change where the original is written",
+        "substrate": "Prepare the same three labels so the original is stamped before the merger. The supplied detector at 7 requests a second grant only when that stamp names 15.",
+        "observer": "Station 7 and its payees 8 and 20",
+        "clock": "The branch author stamps on credit 1 · each paid detector confirms on its own first credit",
+        "reading": "7 now pays both detectors after a release at 28. Fixing the grants makes all funded sources pay the same detectors. This measures the packet’s recorded origin. Its physical electric response remains open.",
+        "values": [
+          {
+            "label": "Original author · source 22 / 24 / 28",
+            "value": "9 / 9 / 15"
+          },
+          {
+            "label": "Adaptive payees · author 9 / 15",
+            "value": "8 only / 8 and 20"
+          },
+          {
+            "label": "Fixed one / two grants · funded",
+            "value": "8 only / 8 and 20"
+          },
+          {
+            "label": "Fixed one / two grants · blank",
+            "value": "none / 8 only"
+          }
+        ],
+        "evidence": "../particle_identification/fresh_capture/original/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b9ccaaa457950d3b3706ae619f44976c3d912c5a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/fresh_capture/original/README.md"
       }
     ],
     "paymentsLabel": "Opening 1597, donor 0 · two paid contacts on the same free flight",
@@ -572,7 +626,7 @@
         "receiveCredit": 78
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b4553312031db18e9866e7776c59e2854f8027ad/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b9ccaaa457950d3b3706ae619f44976c3d912c5a/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
   },
   {
     "id": "matter-clock",
@@ -4281,9 +4335,10 @@
     "rows": [
       "OW-02",
       "OW-03",
+      "OW-15",
       "OW-30"
     ],
-    "preparation": "Compare one extra grant during a finite background with a separate cleared reference. The excess is identified by outgoing door ordinals and matched receipts.",
+    "preparation": "Compare one extra grant during a finite background with a separate cleared reference. The excess is identified by outgoing door ordinals and matched receipts. A separate Level 202 pulse mixture is scored at receiver 162.",
     "scope": "Predicts local notebook credits and entries of the moving excess under fixed background grants, cyclic doors and full clearance. The clock measures its station’s receipts. A calibrated phase or energy of the excitation remains open.",
     "frames": [
       {
@@ -4775,9 +4830,32 @@
             "value": "at least 1"
           }
         ]
+      },
+      {
+        "label": "[OW-02] [OW-15] Compare two pulse mixtures",
+        "substrate": "On a separate bounded Level 202 guide, 1940 sends one pulse on each of two trials, or stays dark once and sends two on the other. Choose zero, one or two challenge grants at 160.",
+        "observer": "Receiver 162 dates the paid task from 167 against an independent closing payment from 185",
+        "clock": "Success gives 167 at credit 1 and 185 at credit 2. On failure 162 receives only the closing payment.",
+        "reading": "With the same two emitted pulses in each pair of trials, the ordering of the task frequencies reverses when one challenge grant is added. Both preparations pass the two-grant challenge.",
+        "values": [
+          {
+            "label": "0 challenge grants · two singles / dark plus double",
+            "value": "0/2 · 1/2"
+          },
+          {
+            "label": "1 challenge grants · two singles / dark plus double",
+            "value": "2/2 · 1/2"
+          },
+          {
+            "label": "2 challenge grants · two singles / dark plus double",
+            "value": "2/2 · 2/2"
+          }
+        ],
+        "evidence": "../../particle_identification/photon/angular_aperture/work/pulse_mixture/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b9ccaaa457950d3b3706ae619f44976c3d912c5a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/angular_aperture/work/pulse_mixture/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4ad3c140c8878ea65edfda35ffec2274f83f0eac/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b9ccaaa457950d3b3706ae619f44976c3d912c5a/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
   },
   {
     "id": "held-target",

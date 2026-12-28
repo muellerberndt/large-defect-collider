@@ -28,7 +28,7 @@ export const openwaveCases = [
   {id: 'covered-outlet', file: 'collection', rows: ['OW-08', 'OW-09', 'OW-18', 'OW-24', 'OW-25'], question: 'Can the neighbours count a third exit when one outlet is covered?'},
   {id: 'radial-origin', file: 'followups', revision: '05d92ee8b', rows: ['OW-20', 'OW-31'], question: 'Can Ada predict a fourth energy reading without knowing the source centre?'},
   {id: 'outlet-gates', file: 'followups', revision: '5f49bb4e3', rows: ['OW-08', 'OW-09', 'OW-18', 'OW-24', 'OW-25'], question: 'Can a neighbour count hidden exits when the covered station may receive grants?'},
-  {id: 'moving-response', file: 'followups', revision: 'b45533120', rows: ['OW-01', 'OW-04'], question: 'Can two stations follow the same parked charge signature at every neutral handoff?'},
+  {id: 'moving-response', file: 'followups', revision: 'b9ccaaa45', rows: ['OW-01', 'OW-04'], question: 'Can two stations follow the same parked charge signature at every neutral handoff?'},
   {id: 'matter-clock', file: 'followups', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can two receipt clocks measure fixed amounts of one moving probe’s phase?'},
 
   {id: 'turn-tally', file: 'followups', rows: ['OW-03'], question: 'Do the same two clock ticks at station 72 identify the same returning unit?'},
@@ -53,7 +53,7 @@ export const openwaveCases = [
   {id: 'held-target', file: 'followups', revision: '195a21e53', rows: ['OW-01', 'OW-20'], question: 'When can a paid probe distinguish a resting preparation?'},
   {id: 'fixed-sites', file: 'followups', revision: '8a665239d', rows: ['OW-01', 'OW-09', 'OW-20'], question: 'Can one more source grant reverse a probe reading at fixed stations?'},
   {id: 'equal-budget', file: 'followups', rows: ['OW-04'], question: 'Can a later probe still distinguish two earlier sources after the same disturbance?'},
-  {id: 'flight-clocks', file: 'followups', revision: '4ad3c140c', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
+  {id: 'flight-clocks', file: 'followups', revision: 'b9ccaaa45', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
 ];
 

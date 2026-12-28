@@ -7,9 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "moving_response/replay.json": "b4553312031db18e9866e7776c59e2854f8027ad",
+    "moving_response/replay.json": "b9ccaaa457950d3b3706ae619f44976c3d912c5a",
     "radial_origin/replay.json": "05d92ee8b5259689ad70437f2c4ead8c5f8fe49b",
-    "collective_current/flight_clocks/replay.json": "4ad3c140c8878ea65edfda35ffec2274f83f0eac",
+    "collective_current/flight_clocks/replay.json": "b9ccaaa457950d3b3706ae619f44976c3d912c5a",
     "three_source/replay.json": "46a1eb704d6dd70dda7b78207a0e25ace712217f",
     "local_service/screening/neutral_field/spatial_response/replay.json": "99ba0df35ec1aa29723d17e94e07cb7f2dc40876",
     "outlet_bounds/replay.json": "5f49bb4e3e17e1ec4c17dc02f21335f53f7c1392",
@@ -23,7 +23,7 @@ REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 REPLAYS = {
     "radial_origin/replay.json": "2764d7914b1e408245dc55eedd1e434d4321acb01c8bbe09facda9e48a11ec0a",
     "outlet_bounds/replay.json": "6e520d9f5163209d5154db27188fea9541be96a9854d15adca86e81d333a1b8d",
-    "moving_response/replay.json": "e31c9fbd8d70c4c84a4f423903ba395b4b72e940c5d32520b294474a76af2ea2",
+    "moving_response/replay.json": "dbbd1ec092d0f3dab22387717ec3807d37830fe174d771275a2d38e443b6421f",
     "matter_clock/replay.json": "494bc335c13ef6d8cb56c8ffb222f4a8e4615526a9f9d41b2470eb4a26656c0e",
     "outer_binding/replay.json": "27d1648146a2cc870eba0b4d743fcd6434d7601454ddbad893b9e7fbfd4e47d1",
     "path_witness/replay.json": "16fe427f6b74bf3cd4ed6534ce29809e810cfb7a77a3a97553fd4b3a9d16ac98",
@@ -45,7 +45,7 @@ REPLAYS = {
     "collective_current/replay.json": "6ed58e90eb6a30ea0680d1b051fc433466db34da207fe20157b3973e24395265",
     "collective_current/signed_source/replay.json": "2707f8fa068f6687f7f9a9570c271194ed1d618b8d7432a6fb27f202dabe032b",
     "collective_current/equal_budget/replay.json": "feca4726388930cc4defb71be12e76536b0a0e865e9b70770c2b4612d9c9a740",
-    "collective_current/flight_clocks/replay.json": "f2eacbe780d969b6d3efed50727ab821cf6a5c157aa416719e0118f991ea13d8",
+    "collective_current/flight_clocks/replay.json": "94a0489cd2f91e048c6ab2a96c6b53e6bf89cbe61feb9b3eeafe034346bded43",
     "particle_identification/joint/rest_transfer/probe/replay.json": "e417c863b8e195962100a83685a29d1011d05733e320792b4b6674b36f5a4c45",
     "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "a43f9183c127568b684165e4bfd685e32fc7268760c127a1a5ed0e05511a1f12",
 }
