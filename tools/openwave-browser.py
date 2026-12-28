@@ -33,6 +33,10 @@ def records():
         "three-source",
         "four-body-field",
         "unmarked-observer",
+        "sequential-response",
+        "energy-closure",
+        "third-direction",
+        "collective-current",
     } <= cases.keys()
     return cases
 
@@ -61,6 +65,7 @@ def check_list(page, base, cases):
         ]
         seen[key] = address
     assert fits(page)
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
     return seen
 
 
@@ -241,17 +246,24 @@ def check_failures(page, base):
     expect(page.locator("li[data-view=openwave]").first).to_be_visible()
 
 
-LATEST = ("field-capacity", "flight-kinematics", "flight-effects", "three-source", "four-body-field", "unmarked-observer")
-DEEP_LINKS = ("carried-reference", "flight-detection", "exchanged-pair", "flight-geometry", *LATEST)
+PREVIOUS = (
+    "carried-reference", "flight-detection", "exchanged-pair", "flight-geometry",
+    "field-capacity", "flight-kinematics", "flight-effects", "three-source",
+    "four-body-field", "unmarked-observer",
+)
+LATEST = ("sequential-response", "energy-closure", "third-direction", "collective-current")
+DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 
-def check_deep_links(browser, base, cases):
+def check_deep_links(browser, base, cases, width=375, experiments=DEEP_LINKS):
     for motion in ("reduce", "no-preference"):
-        page = browser.new_page(viewport={"width": 375, "height": 850}, reduced_motion=motion)
+        page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion=motion)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.clock.install()
-        for key in DEEP_LINKS:
+        if motion == "reduce":
+            check_list(page, base, cases)
+        for key in experiments:
             _, case = cases[key]
             page.goto(base + "?view=openwave&experiment=" + key)
             expect(page.locator("h1")).to_have_text(case["title"])
@@ -269,7 +281,7 @@ def check_deep_links(browser, base, cases):
                 assert page.input_value("#ow-seek") == "2"
                 play.click()
                 page.locator("#ow-cuts button").first.click()
-            check_case(page, case, 375)
+            check_case(page, case, width)
             if key == "exchanged-pair":
                 witness = next(frame for frame in case["frames"] if frame["observer"] == "Station 4 and eight other witnesses")
                 page.get_by_role("button", name=witness["label"], exact=True).click()
@@ -277,7 +289,7 @@ def check_deep_links(browser, base, cases):
                 expect(page.locator("#ow-clock")).to_have_text(witness["clock"])
                 expect(page.locator("#ow-reading")).to_have_text(witness["reading"])
         assert not errors, errors
-        print(f"{motion} · all {len(DEEP_LINKS)} deep links and every evidence cut passed", flush=True)
+        print(f"{width}px · {motion} · all {len(experiments)} deep links and every evidence cut passed", flush=True)
         page.close()
 
 
@@ -309,6 +321,7 @@ def main():
                 request.dispose()
             browser = pw.chromium.launch()
             check_deep_links(browser, "https://ldc.floatingpragma.ai/", cases)
+            check_deep_links(browser, "https://ldc.floatingpragma.ai/", cases, 1280, LATEST)
             browser.close()
         return
     with served() as base, sync_playwright() as pw:

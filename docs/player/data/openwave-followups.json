@@ -82,7 +82,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
   },
   {
     "id": "outlet-gates",
@@ -224,7 +224,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
   },
   {
     "id": "moving-response",
@@ -342,7 +342,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
   },
   {
     "id": "matter-clock",
@@ -459,7 +459,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
   },
   {
     "id": "outer-binding",
@@ -569,7 +569,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
   },
   {
     "id": "path-witness",
@@ -691,7 +691,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
   },
   {
     "id": "turn-tally",
@@ -784,7 +784,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
   },
   {
     "id": "carried-reference",
@@ -885,7 +885,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/carried_reference/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/carried_reference/README.md"
   },
   {
     "id": "flight-detection",
@@ -994,7 +994,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/flight_detection/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/flight_detection/README.md"
   },
   {
     "id": "exchanged-pair",
@@ -1406,7 +1406,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/README.md"
   },
   {
     "id": "flight-geometry",
@@ -1544,7 +1544,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/flight_geometry/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/flight_geometry/README.md"
   },
   {
     "id": "field-capacity",
@@ -1700,7 +1700,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/field_capacity/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/field_capacity/README.md"
   },
   {
     "id": "flight-kinematics",
@@ -1822,7 +1822,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/flight_kinematics/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/flight_kinematics/README.md"
   },
   {
     "id": "flight-effects",
@@ -1944,7 +1944,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/flight_effects/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/flight_effects/README.md"
   },
   {
     "id": "three-source",
@@ -2083,7 +2083,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
   },
   {
     "id": "four-body-field",
@@ -2232,7 +2232,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/four_body_field/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/four_body_field/README.md"
   },
   {
     "id": "unmarked-observer",
@@ -2388,6 +2388,532 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/766a2e19d50278f2577af6651ee4bf1e2795bb78/model/candidate_laws/level_indexed_repair/experiments/unmarked_observer/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/unmarked_observer/README.md"
+  },
+  {
+    "id": "sequential-response",
+    "title": "What changes when observer 2 reads the middle sign?",
+    "rows": [
+      "OW-03",
+      "OW-04"
+    ],
+    "preparation": "A whole Level 0 sphere supplies four enrolled donor histories and one isolated probe per exposure. Observer 2 reads its three successive incoming doors.",
+    "scope": "A physically transported sign, an equal-budget disturbance, and an identity control. Material phase, equal modular intervals and a rest-energy frequency remain open.",
+    "frames": [
+      {
+        "label": "Release one unit",
+        "substrate": "Settle the entire Level 0 sphere, clear a grant at 9, then give one unit to 2.",
+        "observer": "Observer 2",
+        "clock": "Credits 99, 100, 101",
+        "reading": "Its incoming doors read −, −, +. The one extra unit funds every ticket until collection.",
+        "values": [
+          {
+            "label": "Paid transfers",
+            "value": "110"
+          },
+          {
+            "label": "First return after midpoint",
+            "value": "From 1, positive"
+          }
+        ]
+      },
+      {
+        "label": "Make a copy at the midpoint",
+        "substrate": "On a fresh fork, 2 sets a reserved label when the second sign is negative. Its next debit carries the mark.",
+        "observer": "Observers 2 and 1",
+        "clock": "2 at credit 100 · 1 at credit 103, entry 208",
+        "reading": "The neighbour can check the mark on an ordinary paid ticket. With the switch disabled this same ticket is clear.",
+        "values": [
+          {
+            "label": "Reported sign",
+            "value": "Negative"
+          }
+        ]
+      },
+      {
+        "label": "Read the mark on return",
+        "substrate": "The original arrives from 1 on the same door in both switch settings.",
+        "observer": "Observer 2",
+        "clock": "Credit 101, entry 205",
+        "reading": "The incoming payload reports the negative middle sign while the arrival door itself says positive.",
+        "values": [
+          {
+            "label": "With the negative-sign switch",
+            "value": "Marked"
+          },
+          {
+            "label": "With the positive-sign switch",
+            "value": "Clear"
+          }
+        ]
+      },
+      {
+        "label": "Ignore the copied sign",
+        "substrate": "Repeat with donors 9, 4, 25 and 12. Only the optional payload annotation changes.",
+        "observer": "Observer 2 and the matched payers",
+        "clock": "First three local receipts of each release",
+        "reading": "The first and last doors agree once in four with either switch setting. The hypothesized sharp stationary rotation would give 5/8 after an intervening read.",
+        "values": [
+          {
+            "label": "First adjacent repeats",
+            "value": "3/4"
+          },
+          {
+            "label": "Next adjacent repeats",
+            "value": "0/4"
+          },
+          {
+            "label": "Endpoint repeats",
+            "value": "1/4"
+          },
+          {
+            "label": "Paid transfers across four flights",
+            "value": "441"
+          }
+        ]
+      },
+      {
+        "label": "Spend another unit after the debit",
+        "substrate": "On the donor-9 opening, 2 pays 1 immediately after the midpoint. Admit a fresh unit at 2.",
+        "observer": "Observers 2, 1 and 20",
+        "clock": "2 after its debit at credit 100; subsequent receipts 101–103",
+        "reading": "The two units meet at 20. The original can first return from 7 or 13, both negative, or go to collection. Its first return cannot be the later positive ticket.",
+        "values": [
+          {
+            "label": "First three arrivals after the cut",
+            "value": "−, −, +"
+          },
+          {
+            "label": "Original first return is positive, deferred",
+            "value": "3/4"
+          },
+          {
+            "label": "Original first return is positive, early",
+            "value": "2/4"
+          }
+        ]
+      },
+      {
+        "label": "Check whose ticket came back",
+        "substrate": "On the held seed 1477, use query 1 and a preparation grant at 9 or 12. Early funding produces a marked arrival from 13.",
+        "observer": "Observer 2",
+        "clock": "Credit 101 in both trials",
+        "reading": "The complete books assign this ticket to the extra unit. The original goes to collection without returning.",
+        "values": [
+          {
+            "label": "Marked reference receipts",
+            "value": "2/2"
+          },
+          {
+            "label": "Third receipts in the isolated controls",
+            "value": "0/2"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/sequential_response/README.md"
+  },
+  {
+    "id": "energy-closure",
+    "title": "Can two work readings predict which way the wave moves?",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "Use the original charged radial chamber on the six-station bounded Level 202 circuit. Repeat the same bound-mode preparation for each grating pulse, signed energy reading and radial population reading.",
+    "scope": "The transport is native. The prepared radial mode, kinetic operator, probability meter and its dwell and phase reference are supplied. The trials compare work and transport on that mode. The free unit’s rest energy, clock and dispersion remain open.",
+    "frames": [
+      {
+        "label": "Calibrate with two earlier kicks",
+        "substrate": "Ada and Bea use their archived signed work readings at grating settings 8 and 16.",
+        "observer": "Ada at 0 and Bea at 5",
+        "clock": "Earlier complete reports by Ada credit 54,973 and Bea credit 110,298",
+        "reading": "The ratio of the two works predicts the signed high-to-low initial current ratio at both radial counters.",
+        "values": [
+          {
+            "label": "Work at 8",
+            "value": "31.329 to 31.339"
+          },
+          {
+            "label": "Work at 16",
+            "value": "117.658 to 117.668"
+          },
+          {
+            "label": "Forecast current ratio at 64 versus 8",
+            "value": "-1.594 to -1.564"
+          }
+        ]
+      },
+      {
+        "label": "Increase the kick to 64",
+        "substrate": "The original bound-mode sensor takes new signed readings at zero impulse and at opposite kicks. Its funded encoder pays each local report.",
+        "observer": "Ada and Bea",
+        "clock": "The first 10 new reports close by Ada credit 21,709 and Bea credit 44,202",
+        "reading": "The new work lies inside the chamber forecast. A fixed continuum momentum mixture with convex energy and additive kicks requires a larger value.",
+        "values": [
+          {
+            "label": "Chamber forecast",
+            "value": "420.712 to 425.577"
+          },
+          {
+            "label": "Measured work",
+            "value": "423.259 to 423.269"
+          },
+          {
+            "label": "Minimum under the convex account",
+            "value": "838.744"
+          }
+        ]
+      },
+      {
+        "label": "Read both radial populations",
+        "substrate": "Count the exterior population on each side of the short-dwell comparison after positive and negative kicks.",
+        "observer": "Ada and Bea",
+        "clock": "26 signed reports completed by Ada credit 51,277 and Bea credit 102,954",
+        "reading": "Both counters register outward flow at the smaller positive kick and inward flow at the larger one.",
+        "values": [
+          {
+            "label": "Ratio at bin 32",
+            "value": "-1.590 to -1.562"
+          },
+          {
+            "label": "Ratio at bin 64",
+            "value": "-1.586 to -1.572"
+          },
+          {
+            "label": "Transfers",
+            "value": "462694"
+          }
+        ]
+      },
+      {
+        "label": "Change the initial signs",
+        "substrate": "Alternate the signs on neighbouring radial amplitudes while keeping every starting population fixed. Apply the same impulses.",
+        "observer": "Ada and Bea",
+        "clock": "Same 26 report appointments on their respective books",
+        "reading": "The currents at both kick settings reverse. The work at 64 also reverses.",
+        "values": [
+          {
+            "label": "Work at 64",
+            "value": "-423.270 to -423.260"
+          },
+          {
+            "label": "Bin 64 current at kick 8",
+            "value": "-1.502 to -1.494"
+          },
+          {
+            "label": "Bin 64 current at kick 64",
+            "value": "2.361 to 2.370"
+          }
+        ]
+      },
+      {
+        "label": "Shift the energy reference",
+        "substrate": "Raise the prepared Hamiltonian by three energy units while keeping the independent phase reference fixed.",
+        "observer": "Ada and Bea",
+        "clock": "Final reports at Ada credit 51,277 and Bea credit 102,954",
+        "reading": "All 16 population words recur exactly and the work intervals overlap. The zero-kick energy changes relative to the separate reference.",
+        "values": [
+          {
+            "label": "Unchanged population words per observer",
+            "value": "16"
+          },
+          {
+            "label": "Measured energy shift",
+            "value": "2.995 to 3.005"
+          },
+          {
+            "label": "Old zero-kick energy",
+            "value": "-0.124 to -0.118"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/energy_closure/README.md"
+  },
+  {
+    "id": "third-direction",
+    "title": "Can four lights distinguish a plane from space?",
+    "rows": [
+      "OW-21",
+      "OW-27"
+    ],
+    "preparation": "On settled whole Level 0, stations 17, 20, 31 and 34 offer four different markers during the same 178-unit release at station 0. A separate ordinary Level 3 run tests five installed sources.",
+    "scope": "The receipts exclude two ideal flat 2+1 light-front models if their optical assumptions hold. Relayed marked payments also admit a line with extra possible causal links. Physical light-front calibration remains open.",
+    "frames": [
+      {
+        "label": "Read four switches on the same flight",
+        "substrate": "On opening 1901, enable A, B, C and D on the four source registers. Only an actual received packet can add a tag to another station’s notebook.",
+        "observer": "Thirty-four stations outside the four sources",
+        "clock": "Each station’s own paid receipts after the grant",
+        "reading": "Pooling the receipts gives every possible combination of four previously seen markers.",
+        "values": [
+          {
+            "label": "Positive receipts",
+            "value": "5562"
+          },
+          {
+            "label": "Distinct combinations",
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "label": "Hear D and A before B and C",
+        "substrate": "Station 34 supplied D. Station 17 supplied A. Station 11 now pays 14 on side 0.",
+        "observer": "Station 14",
+        "clock": "D at credit 98, A at credit 99",
+        "reading": "14 records D and A alone once. The incoming payment carries A. Its earlier paid receipt accounts for D.",
+        "values": [
+          {
+            "label": "Local entry",
+            "value": "200"
+          },
+          {
+            "label": "Payer’s ticket ordinal",
+            "value": "38"
+          },
+          {
+            "label": "Occurrences of this combination",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Remove that one observation",
+        "substrate": "Place four simultaneous point emitters on a plane. Test which groups of emitters can reach an event by direct light.",
+        "observer": "A proposed independent light-front detector",
+        "clock": "Model flight times in a single common rest frame",
+        "reading": "Explicit plane circles reproduce all fifteen other subsets. Direct light from tetrahedral emitters can give all sixteen in three spatial dimensions.",
+        "values": [
+          {
+            "label": "Subsets in the planar control",
+            "value": "15"
+          },
+          {
+            "label": "Subsets in the tetrahedral control",
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "label": "Change the opening or withhold D",
+        "substrate": "Keep the four sources and use opening 1879. Separately return to 1901 and withhold station 34’s mark while leaving every payment funded.",
+        "observer": "The same non-source stations",
+        "clock": "The corresponding positive receipts on each opening",
+        "reading": "Each control yields eight distinct records. With D off every subset of A, B and C occurs.",
+        "values": [
+          {
+            "label": "1879, four switches",
+            "value": "8"
+          },
+          {
+            "label": "1901, three switches",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "label": "Let addressed signals use relays",
+        "substrate": "Place all working stations at different points on a line. Allow each station to forward what it has learned at a later paid appointment.",
+        "observer": "The same 38 payment books in a model control",
+        "clock": "All local entry orders retained, proper tick rates free",
+        "reading": "Every matched transfer can travel at unit speed along the line. The combined front follows the relay schedule. This control allows unused causal opportunities.",
+        "values": [
+          {
+            "label": "Matched working payments",
+            "value": "6081"
+          },
+          {
+            "label": "Preserved notebook entries",
+            "value": "12340"
+          }
+        ]
+      },
+      {
+        "label": "Check five native sources",
+        "substrate": "Use the ordinary stock-four opening on the complete Level 3 sphere, with its own five installed labels.",
+        "observer": "Non-source receivers on opening 1477",
+        "clock": "Their own successful receipts during cold settlement",
+        "reading": "All 32 groups occur. An ideal three-dimensional front instrument would admit at most 31. Paid tags alone cannot establish physical dimension.",
+        "values": [
+          {
+            "label": "Positive receipts",
+            "value": "4934576"
+          },
+          {
+            "label": "Distinct groups",
+            "value": "32"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/third_direction/README.md"
+  },
+  {
+    "id": "collective-current",
+    "title": "Which particle paid the extra count?",
+    "rows": [
+      "OW-04",
+      "OW-30"
+    ],
+    "preparation": "Two complete stock-four Level 0 openings and five bounded Level 202 flight comparisons. All tracked transfers use ordinary level-indexed repair.",
+    "scope": "One conserved collective excitation relative to a calibrated background. Switched payloads are supplied interventions. Species, coherent phase and free dispersion remain open.",
+    "frames": [
+      {
+        "label": "Who paid the extra count?",
+        "substrate": "On each of two settled spheres release three units at 0, 1 and 8. Repeat with one additional unit at each working station in turn.",
+        "observer": "The 38 payers and their collecting-door operators",
+        "clock": "Each station compares successive issues through the same door against its closed three-unit book.",
+        "reading": "Exactly one extra count appears each time. The complete books distinguish three possible answers to whether the added unit paid it.",
+        "values": [
+          {
+            "label": "Must have paid",
+            "value": "3"
+          },
+          {
+            "label": "Could have paid",
+            "value": "52"
+          },
+          {
+            "label": "Could never have paid",
+            "value": "21"
+          }
+        ]
+      },
+      {
+        "label": "Follow the unit from station 8",
+        "substrate": "Open two four-unit exposures. At 0 and 1 start with two units and one, then one and two. Both times add the fourth at 8.",
+        "observer": "Station 8 and collectors 32, 36 and 37",
+        "clock": "37 reads the original unit at credit 66. The extra collector count is read at credit 67 on that collector’s own clock.",
+        "reading": "Every possible origin assignment sends the original unit to 37. Changing the background moves the extra count from 36 to 32. Its contributing payments form a single ordered chain.",
+        "values": [
+          {
+            "label": "Original routes in transfers",
+            "value": "[10, 18]"
+          },
+          {
+            "label": "Additional routes in transfers",
+            "value": "[21, 11]"
+          }
+        ]
+      },
+      {
+        "label": "Send a message after the unit leaves",
+        "substrate": "On the source’s first debit set one reserved record bit. At this point the station has already paid its last spendable unit.",
+        "observer": "Station 8 and the operators at its two possible extra exits",
+        "clock": "Station 8, entry 240, credit 118. Its next receipt has yet to arrive.",
+        "reading": "The station still holds the one-unit difference against the calibrated books. Its late message appears on every subsequent payment of that difference and reaches the extra exit.",
+        "values": [
+          {
+            "label": "Spendable units at the switch",
+            "value": "0"
+          },
+          {
+            "label": "Receiving stations",
+            "value": "[36, 32]"
+          }
+        ]
+      },
+      {
+        "label": "Turn either message on or off",
+        "substrate": "Choose an independent early bit before launch, run all four combinations, then exchange the bit assignments on each opening.",
+        "observer": "37 reads the early choice. The extra collector reads the late choice.",
+        "clock": "Read the payload on the terminal debit of each route, at entry 135 or 137 of the respective book.",
+        "reading": "The two readings recover both choices independently. The early report follows every payment funded by 8. The late report arrives at the extra collector and is absent from the original’s terminal ticket.",
+        "values": [
+          {
+            "label": "Native arms",
+            "value": "16"
+          },
+          {
+            "label": "Recovered choices",
+            "value": "[(0, 0), (0, 1), (1, 0), (1, 1)]"
+          }
+        ]
+      },
+      {
+        "label": "Read the doors after collection",
+        "substrate": "When all four units have been collected, give one new plain unit to a single station. Repeat independently for every station and its three-unit reference.",
+        "observer": "7 with receivers 8 and 20, and 37 with receiver 26",
+        "clock": "Both times 20 reads the changed probe at entry 196, credit 97. The probe from 37 still pays 26.",
+        "reading": "The original from 8 never visited 7, yet 7 now sends its probe to 20. The original paid twice at 37 and that probe keeps its reference direction. Across all comparisons the remaining door rotations follow the chain of extra payments.",
+        "values": [
+          {
+            "label": "Directions predicted by extra current",
+            "value": "76"
+          },
+          {
+            "label": "Directions predicted by actual funding",
+            "value": "45"
+          },
+          {
+            "label": "Station comparisons",
+            "value": "76"
+          }
+        ]
+      },
+      {
+        "label": "Identify the earlier donor",
+        "substrate": "Conceal the grant and the preceding flight. Test 38 possible donors and a blank on each background by running the native repairs to collection.",
+        "observer": "7 sends one ordinary probe, and its neighbour checks the receipt",
+        "clock": "In the donor-8 trial, 7 pays 20 at its own credit 116. Only the first direction matters to the identification.",
+        "reading": "Side 1 singles out the earlier grant at 8 on both preparations. Other sides leave several donors possible. With the calibrated reference directions, this one reading identifies which 21- or 11-payment route occurred.",
+        "values": [
+          {
+            "label": "Native alternatives tested",
+            "value": "78"
+          },
+          {
+            "label": "Donors yielding side 1 on each preparation",
+            "value": "[[8], [8]]"
+          }
+        ]
+      },
+      {
+        "label": "Repeat while a flight is under way",
+        "substrate": "On the bounded Level 202 preparation leave the first unit at 49 and add one at 72 after their shared contact.",
+        "observer": "72, 49, and collectors 6316 and 2683",
+        "clock": "At 72 the extra grant is spent at credit 1740. The first debit above the reference quota is at credit 1742. The new outlet reads credit 449.",
+        "reading": "Every allowed assignment sends the new unit to the old outlet. The original unit pays the additional terminal ticket at 2683.",
+        "values": [
+          {
+            "label": "Reference transfers",
+            "value": "2202"
+          },
+          {
+            "label": "Joint transfers",
+            "value": "3756"
+          },
+          {
+            "label": "Transfers on the additional chain",
+            "value": "1554"
+          }
+        ]
+      },
+      {
+        "label": "Move a grant while holding the total fixed",
+        "substrate": "Compare the two four-unit exposures directly. Move one initial background unit from station 0 to station 1.",
+        "observer": "All four collecting-door operators",
+        "clock": "Match the terminal tickets by payer, side and absolute side ordinal.",
+        "reading": "32 gains a count and 36 loses one. The full set of collecting books distinguishes this redistribution from adding a unit. A mass or phase measurement would have to identify which chain its instrument follows.",
+        "values": [
+          {
+            "label": "Gained ticket",
+            "value": "[[32, 1, 24]]"
+          },
+          {
+            "label": "Lost ticket",
+            "value": "[[36, 1, 24]]"
+          },
+          {
+            "label": "Net added",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/90ba37807fbc2bf30a8818dec31eea90dc45e3f4/model/candidate_laws/level_indexed_repair/experiments/collective_current/README.md"
   }
 ]
