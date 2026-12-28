@@ -60,7 +60,7 @@ export const views = [
     title: 'OpenWave evidence replays', tests: ['tools/openwave-test.mjs', 'tools/openwave-browser.py'],
     entries: openwaveCases.map(({id, file, group = '2a', rows, question}) => ({
       group, params: {experiment: id}, rows, question,
-      source: file === 'followups' ? 'Candidate evidence · bb1922aa4' : 'Candidate evidence · 1e1aeb234',
+      source: file === 'followups' ? 'Candidate evidence · 3d8249476' : 'Candidate evidence · 1e1aeb234',
     })),
   },
   {
