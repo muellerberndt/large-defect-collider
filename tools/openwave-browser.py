@@ -46,6 +46,9 @@ def records():
         "nested-charge",
         "reference-sign",
         "three-catch-histories",
+        "charge-coverage",
+        "target-sign",
+        "beta-parity",
     } <= cases.keys()
     return cases
 
@@ -262,7 +265,7 @@ PREVIOUS = (
     "four-body-field", "unmarked-observer", "radial-origin",
     "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "path-witness",
 )
-LATEST = ("three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
+LATEST = ("charge-coverage", "target-sign", "beta-parity", "three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 

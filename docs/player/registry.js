@@ -55,6 +55,9 @@ export const openwaveCases = [
   {id: 'equal-budget', file: 'followups', rows: ['OW-04'], question: 'Can a later probe still distinguish two earlier sources after the same disturbance?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},
+  {id: 'beta-parity', file: 'followups', revision: 'f0638cb5f', rows: ['OW-25'], question: 'Does the turn asymmetry survive reversing the launch and aperture?'},
+  {id: 'target-sign', file: 'followups', revision: '664e2bd8f', rows: ['OW-01', 'OW-14', 'OW-20'], question: 'Can an optical return identify a target’s signed inventory?'},
+  {id: 'charge-coverage', file: 'followups', revision: '664e2bd8f', rows: ['OW-01'], question: 'Do two outlet meters still agree after the same unit calibration?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
