@@ -39,6 +39,7 @@ def records():
         "collective-current",
         "signed-source",
         "fixed-sites",
+        "spatial-response",
         "held-target",
         "equal-budget",
         "flight-clocks",
@@ -258,7 +259,7 @@ PREVIOUS = (
     "four-body-field", "unmarked-observer", "radial-origin",
     "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "path-witness",
 )
-LATEST = ("three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response")
+LATEST = ("three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 
