@@ -6,10 +6,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
-SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REVISION}/model/candidate_laws/level_indexed_repair/experiments"
+REPLAY_REVISIONS = {
+    "outlet_bounds/replay.json": "5f49bb4e3e17e1ec4c17dc02f21335f53f7c1392",
+}
+REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 REPLAYS = {
     "radial_origin/replay.json": "e0488494ff349fe97ca28e1f3edc61eba5bb386d8372d2807072f5b36ebc21d6",
-    "outlet_bounds/replay.json": "ca78eb0ae866a0cc69a17f69b3b774f805b1d01dcd8910718add8862dceb33d9",
+    "outlet_bounds/replay.json": "6e520d9f5163209d5154db27188fea9541be96a9854d15adca86e81d333a1b8d",
     "moving_response/replay.json": "b1b002fa7d565a6b8b0043bf8ce76e02f31996440a66178d3089e71053cfa70d",
     "matter_clock/replay.json": "494bc335c13ef6d8cb56c8ffb222f4a8e4615526a9f9d41b2470eb4a26656c0e",
     "outer_binding/replay.json": "27d1648146a2cc870eba0b4d743fcd6434d7601454ddbad893b9e7fbfd4e47d1",
@@ -40,11 +43,13 @@ def export(candidate):
     for filename, fingerprint in REPLAYS.items():
         path = candidate / "experiments" / filename
         data = path.read_bytes()
+        revision = REPLAY_REVISIONS.get(filename, REVISION)
         if sha256(data).hexdigest() != fingerprint:
-            raise ValueError(f"{path} differs from the evidence in {REVISION}")
+            raise ValueError(f"{path} differs from the evidence in {revision}")
         record = json.loads(data)
         document = "TURN.md" if path.name == "turn-replay.json" else "README.md"
-        record["source"] = f"{SOURCE}/{Path(filename).with_name(document).as_posix()}"
+        source_path = Path(filename).with_name(document).as_posix()
+        record["source"] = f"{REPOSITORY}/blob/{revision}/model/candidate_laws/level_indexed_repair/experiments/{source_path}"
         result.append(record)
     return json.dumps(result, ensure_ascii=False, indent=2) + "\n"
 
