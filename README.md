@@ -42,7 +42,7 @@ The player opens every view at its own address, and the [experiment list](https:
 
 ### OpenWave evidence replays
 
-These replays open at the first recorded comparison. The row tags identify the measurement each replay bears on. The scope below the player names the supplied apparatus and the part of the row that remains open. For the two flights, choose **Matched payments** to follow the sender’s debit and receiver’s credit through the entire tracked route.
+These replays open at the first recorded comparison. The row tags identify the measurement each replay bears on. The scope below the player names the supplied apparatus and the part of the row that remains open. The whole-sphere flight and observer 0’s bounded-patch return offer **Matched payments**, which follows the sender’s debit and receiver’s credit through each recorded transfer.
 
 | OpenWave rows | Replay | Records |
 |---|---|---|
@@ -60,8 +60,12 @@ These replays open at the first recorded comparison. The row tags identify the m
 | [OW-03] | [Which unit reaches station 72 on those ticks?](https://ldc.floatingpragma.ai/?view=openwave&experiment=turn-tally) | Funding station 72 changes which unit returns on the same clock readings |
 | [OW-06] [OW-07] | [Who remembers which door Ada used?](https://ldc.floatingpragma.ai/?view=openwave&experiment=path-witness) | Bea’s earlier payment and the smallest set of distinguishable station books |
 | [OW-20] [OW-31] | [Read the outer binding](https://ldc.floatingpragma.ai/?view=openwave&experiment=outer-binding) | Static aperture measurements distinguish a change at radius 20 and a shift by one bin, with a blind control at radius 24 |
+| [OW-03] | [A clock report identifies who paid](https://ldc.floatingpragma.ai/?view=openwave&experiment=carried-reference) | One reported turn distinguishes the sources behind the same ticket at station 51 |
+| [OW-04] | [A detector follows the moving original](https://ldc.floatingpragma.ai/?view=openwave&experiment=flight-detection) | A detector records an earlier encounter and the original crosses a separate paid meter |
+| [OW-04] [OW-07] | [Two units exchange starting stations](https://ldc.floatingpragma.ai/?view=openwave&experiment=exchanged-pair) | Opposite and direct returns share both final tickets, and nine stations retain different readings |
+| [OW-03] [OW-04] [OW-26] [OW-27] [OW-30] | [Two detectors time the same passing unit](https://ldc.floatingpragma.ai/?view=openwave&experiment=flight-geometry) | Enclosed ticks exclude two maximizing detector paths with fixed tick lengths, while an explicit flat reconstruction fits every recorded order |
 
-Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
+Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
 
 ```sh
 for reader in tools/openwave_*.py; do

@@ -22,6 +22,8 @@ for (const file of readdirSync(dir).filter(file => /^openwave-.*\.json$/.test(fi
     assert.equal(entryHref(catalog, entry), './?view=openwave&experiment=' + exp.id);
     for (const key of ['title', 'preparation', 'scope']) assert(exp[key]?.trim(), exp.id + ' ' + key);
     assert.match(exp.source, /^https:\/\/github\.com\/FloatingPragma\/observer-patch-holography\/(blob|tree)\/[a-f0-9]{40}\//);
+    const revision = new URL(exp.source).pathname.split('/')[4];
+    assert.equal(entry.source, 'Candidate evidence · ' + revision.slice(0, 9), exp.id + ' revision on list');
     assert(exp.frames.length > 1, exp.id + ' includes a comparison');
     for (const frame of exp.frames) {
       for (const key of ['label', 'substrate', 'observer', 'clock', 'reading']) assert(frame[key]?.trim());

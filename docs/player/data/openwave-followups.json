@@ -82,7 +82,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
   },
   {
     "id": "outlet-gates",
@@ -224,7 +224,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
   },
   {
     "id": "moving-response",
@@ -342,7 +342,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
   },
   {
     "id": "matter-clock",
@@ -459,7 +459,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
   },
   {
     "id": "outer-binding",
@@ -569,7 +569,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
   },
   {
     "id": "path-witness",
@@ -691,7 +691,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
   },
   {
     "id": "turn-tally",
@@ -784,6 +784,766 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
+  },
+  {
+    "id": "carried-reference",
+    "title": "A clock report identifies who paid",
+    "rows": [
+      "OW-03"
+    ],
+    "preparation": "Use the two grant-15 flights on the bounded Level 202 bank. Compare a turn at 136 with the outstanding original and an optional second unit released at 72.",
+    "scope": "One bit distinguishes the two registered source histories at the same payment. The measured turn belongs to a reference station. A material oscillator remains open.",
+    "frames": [
+      {
+        "label": "Set the reference",
+        "substrate": "136 pays 177 twice through the same physical side, with two other doors in between.",
+        "observer": "Station 136 and its three payees",
+        "clock": "136 credits 1697 to 1700 · entries 3397 to 3403",
+        "reading": "The arrival of mark 1700 certifies one completed reference turn.",
+        "values": [
+          {
+            "label": "Side-2 ordinals",
+            "value": "567 to 568"
+          }
+        ]
+      },
+      {
+        "label": "Check the common opening",
+        "substrate": "49 pays 72. The original immediately returns to 49 before the arms diverge.",
+        "observer": "Stations 49 and 72",
+        "clock": "72 credit 1740, entry 3482 · 49 return credit 1811",
+        "reading": "The outgoing and returning reports agree on the mark previously available at 72.",
+        "values": [
+          {
+            "label": "136 mark",
+            "value": "1697"
+          }
+        ]
+      },
+      {
+        "label": "Read one unchanged payment",
+        "substrate": "With the extra grant withheld, 51 receives from 72 and pays the original back through door 2.",
+        "observer": "Station 51",
+        "clock": "51 credit 1738 · receipt entry 3478, issue entry 3479",
+        "reading": "51 already has the completed-turn report when it issues the ticket.",
+        "values": [
+          {
+            "label": "Working ticket",
+            "value": "51 / 2 / 581"
+          },
+          {
+            "label": "136 mark",
+            "value": "1700"
+          },
+          {
+            "label": "Receipt at 72",
+            "value": "1742"
+          }
+        ]
+      },
+      {
+        "label": "Add the local reference",
+        "substrate": "With the extra unit at 72, the same compact entries and the same ticket at 51 now belong to that reference.",
+        "observer": "Station 51",
+        "clock": "51 credit 1738 · receipt entry 3478, issue entry 3479",
+        "reading": "The completed-turn report has not reached 51. Its own two compact entries still read fc fa.",
+        "values": [
+          {
+            "label": "Working ticket",
+            "value": "51 / 2 / 581"
+          },
+          {
+            "label": "136 mark",
+            "value": "1697"
+          },
+          {
+            "label": "Receipt at 72",
+            "value": "1741"
+          }
+        ]
+      },
+      {
+        "label": "Check both returning units",
+        "substrate": "The incoming payers at 72 also date the other return. Complete reverse traces verify the sources.",
+        "observer": "Payers 51 and 103, compared with the two receipts at 72",
+        "clock": "72 credits 1741 and 1742 in each arm",
+        "reading": "Both original returns carry 1700. The two reference returns carry 1697 and 1699. As a placement control, reports of 0 stay at 1953 throughout.",
+        "values": [
+          {
+            "label": "Matched original returns",
+            "value": "2 of 2"
+          },
+          {
+            "label": "Matched reference returns",
+            "value": "2 of 2"
+          },
+          {
+            "label": "Control at 0",
+            "value": "Equal in both arms"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/carried_reference/README.md"
+  },
+  {
+    "id": "flight-detection",
+    "title": "Two paid tests of a moving original",
+    "rows": [
+      "OW-04"
+    ],
+    "preparation": "Bounded Level 202, seed 1499, grant 15. At station 72’s named issue to 49, withhold or admit a reference. In separate tests 51 and 103 each fire one meter unit after forwarding the original.",
+    "scope": "Distinguishes a prior reference encounter in the detector’s own records and follows the original through a separate, paid meter operation. Identification is conditional on known funding. A portable particle property remains open.",
+    "frames": [
+      {
+        "label": "Release the reference or withhold it",
+        "substrate": "The one freely released original reaches station 49 on side-2 ticket 581 from station 72. At that paid event, 72 can admit a separate reference.",
+        "observer": "Stations 72 and 49",
+        "clock": "72 credit 1740 · 49 credit 1811",
+        "reading": "The two preparations share every earlier payment. Each detector is armed in its own copy of the same trial.",
+        "values": [
+          {
+            "label": "Initial holder of the original",
+            "value": "49"
+          },
+          {
+            "label": "Reference source when admitted",
+            "value": "72"
+          }
+        ]
+      },
+      {
+        "label": "Interrogate the original at 51",
+        "substrate": "76 pays 51 on side 0, ticket 551, in both runs. The original funds that receipt and the immediate onward issue.",
+        "observer": "Station 51 and its two possible readout neighbours",
+        "clock": "51 credit 1739 or 1740",
+        "reading": "Ordinary service sends a fresh meter unit immediately after the forwarding issue. Its first payee agrees with the earlier route forecast in both preparations.",
+        "values": [
+          {
+            "label": "Reference withheld",
+            "value": "51 → 76 · recipient credit 1651"
+          },
+          {
+            "label": "Reference admitted",
+            "value": "51 → 72 · recipient credit 1744"
+          },
+          {
+            "label": "Prior receipts funded by the reference",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Interrogate the original at 103",
+        "substrate": "138 pays 103 on side 1, ticket 514, in both runs. The original funds that receipt and the immediate onward issue.",
+        "observer": "Station 103 and its two possible readout neighbours",
+        "clock": "103 credit 1663 or 1664",
+        "reading": "Ordinary service sends a fresh meter unit immediately after the forwarding issue. Its first payee agrees with the earlier route forecast in both preparations.",
+        "values": [
+          {
+            "label": "Reference withheld",
+            "value": "103 → 138 · recipient credit 1540"
+          },
+          {
+            "label": "Reference admitted",
+            "value": "103 → 136 · recipient credit 1701"
+          },
+          {
+            "label": "Prior receipts funded by the reference",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Leave the detector shut",
+        "substrate": "At station 103 with the reference withheld, compare firing the paid meter and withholding its unit.",
+        "observer": "Station 138",
+        "clock": "Credit 1540 · entry 3082",
+        "reading": "The very same ticket can be paid by the original. The listener’s receipt alone cannot authenticate the meter grant.",
+        "values": [
+          {
+            "label": "Payer",
+            "value": "103"
+          },
+          {
+            "label": "Ticket ordinal",
+            "value": "556"
+          },
+          {
+            "label": "Mask",
+            "value": "31"
+          }
+        ]
+      },
+      {
+        "label": "Place the extra unit with the original",
+        "substrate": "Fund the reference at occupied station 49 instead of 72. The first debit now has two possible funders.",
+        "observer": "Station 49 and the readout at 76",
+        "clock": "49 credit 1811 · entry 3625",
+        "reading": "Station 51 still sends its meter to 76. Two legal assignments of the initial units give the same observed result.",
+        "values": [
+          {
+            "label": "Eligible initial units",
+            "value": "2"
+          },
+          {
+            "label": "Meter destination",
+            "value": "76"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/flight_detection/README.md"
+  },
+  {
+    "id": "exchanged-pair",
+    "title": "Did the two released units exchange places?",
+    "rows": [
+      "OW-04",
+      "OW-07"
+    ],
+    "preparation": "Two separately funded homes on a fully settled Level 0 sphere. All 703 source pairs on each of two openings.",
+    "scope": "Matched receipts certify which original reaches each source. A three-dimensional exchange description fits the displayed paths. Both exchange signs fit. A direct history gives the same endpoint tickets and nine stations retain distinguishing records.",
+    "frames": [
+      {
+        "label": "Two neighbours’ books are enough to check each payment",
+        "substrate": "Settle the complete Level 0 sphere. When service clears, admit one new unit at station 0 and one at station 8.",
+        "observer": "Stations 0 and 8",
+        "clock": "Each station starts from its own settled book.",
+        "reading": "Follow the issue at one end and the receipt at the other. Advance each track by one payment per frame. The paired step numbers carry no elapsed-time information.",
+        "values": [
+          {
+            "label": "Source 0 · opening credit",
+            "value": "99"
+          },
+          {
+            "label": "Source 8 · opening credit",
+            "value": "90"
+          }
+        ]
+      },
+      {
+        "label": "Payment 1 on each route",
+        "substrate": "0 pays 11. On the other route 8 pays 5.",
+        "observer": "Receiving stations 11 and 5",
+        "clock": "11 reads credit 99 · 5 reads credit 97",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 0 → 11",
+            "value": "side 1 · ticket 35 · issue entry 202 · receipt entry 200"
+          },
+          {
+            "label": "From 8 · 8 → 5",
+            "value": "side 0 · ticket 32 · issue entry 184 · receipt entry 196"
+          }
+        ]
+      },
+      {
+        "label": "Payment 2 on each route",
+        "substrate": "11 pays 0. On the other route 5 pays 16.",
+        "observer": "Receiving stations 0 and 16",
+        "clock": "0 reads credit 100 · 16 reads credit 90",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 11 → 0",
+            "value": "side 2 · ticket 34 · issue entry 201 · receipt entry 203"
+          },
+          {
+            "label": "From 8 · 5 → 16",
+            "value": "side 1 · ticket 34 · issue entry 197 · receipt entry 182"
+          }
+        ]
+      },
+      {
+        "label": "Payment 3 on each route",
+        "substrate": "0 pays 5. On the other route 16 pays 19.",
+        "observer": "Receiving stations 5 and 19",
+        "clock": "5 reads credit 98 · 19 reads credit 90",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 0 → 5",
+            "value": "side 2 · ticket 35 · issue entry 204 · receipt entry 198"
+          },
+          {
+            "label": "From 8 · 16 → 19",
+            "value": "side 0 · ticket 31 · issue entry 183 · receipt entry 182"
+          }
+        ]
+      },
+      {
+        "label": "Payment 4 on each route",
+        "substrate": "5 pays 8. On the other route 19 pays 16.",
+        "observer": "Receiving stations 8 and 16",
+        "clock": "8 reads credit 91 · 16 reads credit 91",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 5 → 8",
+            "value": "side 2 · ticket 34 · issue entry 199 · receipt entry 185"
+          },
+          {
+            "label": "From 8 · 19 → 16",
+            "value": "side 2 · ticket 31 · issue entry 183 · receipt entry 184"
+          }
+        ]
+      },
+      {
+        "label": "Payment 5 on each route",
+        "substrate": "8 pays 25. On the other route 16 pays 27.",
+        "observer": "Receiving stations 25 and 27",
+        "clock": "25 reads credit 75 · 27 reads credit 76",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 8 → 25",
+            "value": "side 1 · ticket 32 · issue entry 186 · receipt entry 152"
+          },
+          {
+            "label": "From 8 · 16 → 27",
+            "value": "side 1 · ticket 32 · issue entry 185 · receipt entry 154"
+          }
+        ]
+      },
+      {
+        "label": "Payment 6 on each route",
+        "substrate": "25 pays 26. On the other route 27 pays 36.",
+        "observer": "Receiving stations 26 and 36",
+        "clock": "26 reads credit 74 · 36 reads credit 54",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 25 → 26",
+            "value": "side 0 · ticket 26 · issue entry 153 · receipt entry 150"
+          },
+          {
+            "label": "From 8 · 27 → 36",
+            "value": "side 1 · ticket 27 · issue entry 155 · receipt entry 110"
+          }
+        ]
+      },
+      {
+        "label": "Payment 7 on each route",
+        "substrate": "26 pays 25. On the other route 36 pays 27.",
+        "observer": "Receiving stations 25 and 27",
+        "clock": "25 reads credit 76 · 27 reads credit 77",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 26 → 25",
+            "value": "side 2 · ticket 26 · issue entry 151 · receipt entry 154"
+          },
+          {
+            "label": "From 8 · 36 → 27",
+            "value": "side 2 · ticket 19 · issue entry 111 · receipt entry 156"
+          }
+        ]
+      },
+      {
+        "label": "Payment 8 on each route",
+        "substrate": "25 pays 32. On the other route 27 pays 24.",
+        "observer": "Receiving stations 32 and 24",
+        "clock": "32 reads credit 54 · 24 reads credit 75",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 25 → 32",
+            "value": "side 1 · ticket 27 · issue entry 155 · receipt entry 110"
+          },
+          {
+            "label": "From 8 · 27 → 24",
+            "value": "side 2 · ticket 27 · issue entry 157 · receipt entry 152"
+          }
+        ]
+      },
+      {
+        "label": "Payment 9 on each route",
+        "substrate": "32 pays 25. On the other route 24 pays 9.",
+        "observer": "Receiving stations 25 and 9",
+        "clock": "25 reads credit 77 · 9 reads credit 88",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 32 → 25",
+            "value": "side 0 · ticket 19 · issue entry 111 · receipt entry 156"
+          },
+          {
+            "label": "From 8 · 24 → 9",
+            "value": "side 2 · ticket 26 · issue entry 153 · receipt entry 178"
+          }
+        ]
+      },
+      {
+        "label": "Payment 10 on each route",
+        "substrate": "25 pays 8. On the other route 9 pays 4.",
+        "observer": "Receiving stations 8 and 4",
+        "clock": "8 reads credit 92 · 4 reads credit 96",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 25 → 8",
+            "value": "side 2 · ticket 27 · issue entry 157 · receipt entry 187"
+          },
+          {
+            "label": "From 8 · 9 → 4",
+            "value": "side 0 · ticket 31 · issue entry 179 · receipt entry 194"
+          }
+        ]
+      },
+      {
+        "label": "Payment 11 on each route",
+        "substrate": "8 pays 7. On the other route 4 pays 9.",
+        "observer": "Receiving stations 7 and 9",
+        "clock": "7 reads credit 90 · 9 reads credit 89",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 8 → 7",
+            "value": "side 2 · ticket 32 · issue entry 188 · receipt entry 182"
+          },
+          {
+            "label": "From 8 · 4 → 9",
+            "value": "side 2 · ticket 33 · issue entry 195 · receipt entry 180"
+          }
+        ]
+      },
+      {
+        "label": "Payment 12 on each route",
+        "substrate": "7 pays 2. On the other route 9 pays 24.",
+        "observer": "Receiving stations 2 and 24",
+        "clock": "2 reads credit 95 · 24 reads credit 76",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 7 → 2",
+            "value": "side 2 · ticket 31 · issue entry 183 · receipt entry 192"
+          },
+          {
+            "label": "From 8 · 9 → 24",
+            "value": "side 1 · ticket 31 · issue entry 181 · receipt entry 154"
+          }
+        ]
+      },
+      {
+        "label": "Payment 13 on each route",
+        "substrate": "2 pays 1. On the other route 24 pays 27.",
+        "observer": "Receiving stations 1 and 27",
+        "clock": "1 reads credit 98 · 27 reads credit 78",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 2 → 1",
+            "value": "side 2 · ticket 33 · issue entry 193 · receipt entry 198"
+          },
+          {
+            "label": "From 8 · 24 → 27",
+            "value": "side 0 · ticket 27 · issue entry 155 · receipt entry 158"
+          }
+        ]
+      },
+      {
+        "label": "Payment 14 on each route",
+        "substrate": "1 pays 2. On the other route 27 pays 16.",
+        "observer": "Receiving stations 2 and 16",
+        "clock": "2 reads credit 96 · 16 reads credit 92",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 1 → 2",
+            "value": "side 0 · ticket 34 · issue entry 199 · receipt entry 194"
+          },
+          {
+            "label": "From 8 · 27 → 16",
+            "value": "side 0 · ticket 27 · issue entry 159 · receipt entry 186"
+          }
+        ]
+      },
+      {
+        "label": "Payment 15 on each route",
+        "substrate": "2 pays 7. On the other route 16 pays 5.",
+        "observer": "Receiving stations 7 and 5",
+        "clock": "7 reads credit 91 · 5 reads credit 99",
+        "reading": "Each payer had one eligible unit. Both payees recorded its ticket and payload.",
+        "values": [
+          {
+            "label": "From 0 · 2 → 7",
+            "value": "side 0 · ticket 33 · issue entry 195 · receipt entry 184"
+          },
+          {
+            "label": "From 8 · 16 → 5",
+            "value": "side 2 · ticket 32 · issue entry 187 · receipt entry 200"
+          }
+        ]
+      },
+      {
+        "label": "Payment 16 on each route",
+        "substrate": "7 pays 8. On the other route 5 pays 0.",
+        "observer": "Receiving stations 8 and 0",
+        "clock": "8 reads credit 93 · 0 reads credit 101",
+        "reading": "Station 8 now holds the original from 0. Station 0 holds the original from 8. Both receipts are present at the same native pause.",
+        "values": [
+          {
+            "label": "From 0 · 7 → 8",
+            "value": "side 0 · ticket 32 · issue entry 185 · receipt entry 189"
+          },
+          {
+            "label": "From 8 · 5 → 0",
+            "value": "side 0 · ticket 34 · issue entry 201 · receipt entry 205"
+          }
+        ]
+      },
+      {
+        "label": "Each receiver can see the same return when funded alone",
+        "substrate": "Rerun twice, withholding one grant at a time. At the funded home the received unit can only be its own.",
+        "observer": "Station 0 on its own trial and station 8 on its own trial",
+        "clock": "0 reads credit 101 at entry 205 · 8 reads credit 93 at entry 189",
+        "reading": "Each receiver’s compact book through its selected receipt matches its two-grant book byte for byte. Pooling the intervening payments distinguishes the origins.",
+        "values": [
+          {
+            "label": "At 0 · both preparations",
+            "value": "5 → 0 · side 0 · ticket 34"
+          },
+          {
+            "label": "At 8 · both preparations",
+            "value": "7 → 8 · side 0 · ticket 32"
+          }
+        ]
+      },
+      {
+        "label": "A second observer reads what the compact book omits",
+        "substrate": "Station 8 receives the clock marks of 0 and 11 from 5 and forwards them to station 25.",
+        "observer": "Stations 8 and 25",
+        "clock": "8 reads credit 91 at entry 185 · 25 reads credit 75 at entry 152",
+        "reading": "The carried marks distinguish both grants from 8 funded alone. Station 25 confirms the difference on exactly the same ticket. Tracing which source supplied a specific unit still requires the funding records.",
+        "values": [
+          {
+            "label": "Two grants · marks at 25",
+            "value": "[100, 99]"
+          },
+          {
+            "label": "8 alone · marks at 25",
+            "value": "[99, 98]"
+          }
+        ]
+      },
+      {
+        "label": "Keep both sources and bring each original home",
+        "substrate": "Release at 0. After 8 forwards the arriving original on its entry 185, let 8 release its own unit.",
+        "observer": "Receiving stations 0 and 8",
+        "clock": "0 reads credit 101 · 8 reads credit 93",
+        "reading": "Each receiver sees the same final ticket, word and delivered clock marks as in the exchange. Tracing these 32 payments in their joint causal past gives two direct returns. The direct receipt stops occurred at different service pauses.",
+        "values": [
+          {
+            "label": "At 0 · 20 payments from home",
+            "value": "ticket [5, 0, 34] · entry 205 · reported clocks [100, 99]"
+          },
+          {
+            "label": "At 8 · 12 payments from home",
+            "value": "ticket [7, 0, 32] · entry 189 · reported clocks [100, 99]"
+          }
+        ]
+      },
+      {
+        "label": "Nine stations can distinguish the routes",
+        "substrate": "Compare the actual holdings and payment records through the matched receipt stops, including the installed clock reports from stations 0 and 11.",
+        "observer": "Station 4 and eight other witnesses",
+        "clock": "4 reads credit 96 at entry 195",
+        "reading": "Stations 5 and 8 retain different payment orders. Seven others retain different clock reports. If these are sharp quantum records, a readout at this cut that omits even one witness gives the same result for either phase sign.",
+        "values": [
+          {
+            "label": "4’s stored marks · exchange",
+            "value": "[99, 98]"
+          },
+          {
+            "label": "4’s stored marks · direct",
+            "value": "[100, 99]"
+          },
+          {
+            "label": "Other clock-report witnesses",
+            "value": "9, 16, 19, 24, 27, 36"
+          }
+        ]
+      },
+      {
+        "label": "Two genuine visits can fail the joint test",
+        "substrate": "On the same settled sphere, grant at 4 and 17. Both originals reach the opposite source.",
+        "observer": "Stations 4 and 17",
+        "clock": "4 selects entry 197 · 17 selects entry 189",
+        "reading": "The receipt at 17 already depends on entry 204 at 4. A causal history ending with both selected local stops is impossible.",
+        "values": [
+          {
+            "label": "Earlier proposed stop at 4",
+            "value": "credit 97"
+          },
+          {
+            "label": "Required later entry at 4",
+            "value": "credit 100"
+          }
+        ]
+      },
+      {
+        "label": "Repeat on a second independently settled sphere",
+        "substrate": "Repeat every source pair with seed 1901. The first native exchange there starts at 6 and 16.",
+        "observer": "Stations 16 and 6",
+        "clock": "16 reads credit 92 · 6 reads credit 93",
+        "reading": "Both originals reach the opposite source after twenty payments apiece. A spin or statistics measurement still needs a receiver sensitive to the relative phase of exchanged and direct histories.",
+        "values": [
+          {
+            "label": "Preparations in the two censuses",
+            "value": "1406"
+          },
+          {
+            "label": "Compatible exchanged prefixes",
+            "value": "57"
+          },
+          {
+            "label": "Exchange at an ordinary native pause",
+            "value": "6"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/README.md"
+  },
+  {
+    "id": "flight-geometry",
+    "title": "Can both moving stations be ideal free clocks?",
+    "rows": [
+      "OW-03",
+      "OW-04",
+      "OW-26",
+      "OW-27",
+      "OW-30"
+    ],
+    "preparation": "Follow the same singly identifiable released unit in the bounded Level 202 grant-15 records. Compare the withheld source, the reserve at 19 and the grant-at-8 mixing control. Use only local credits and matched tickets.",
+    "scope": "The interlaced readings rule out two simultaneously proper-time-maximizing stations with any two fixed clock rates on these windows. The outcome leaves accelerated detectors, varying clocks, timelike bodies and relayed signals available. A physical mass, curvature or quantum phase requires other measurements.",
+    "frames": [
+      {
+        "label": "Station 42 brackets a full tick at 10",
+        "substrate": "The original is received at 42, then twice at 10, then again at 42.",
+        "observer": "Stations 42 and 10",
+        "clock": "42 credits 1968→1969 · 10 credits 1967→1968",
+        "reading": "If 42 ages as much as every causal path joining these two receptions, its elapsed proper time must cover the tick at 10.",
+        "values": [
+          {
+            "label": "42 first / last payments",
+            "value": "2006, 2018"
+          },
+          {
+            "label": "10 first / last payments",
+            "value": "2010, 2016"
+          }
+        ]
+      },
+      {
+        "label": "Station 10 brackets two clocks",
+        "substrate": "The original revisits 42 and then 25 before returning to 10. The two inner clock intervals are disjoint.",
+        "observer": "Stations 10, 42 and 25",
+        "clock": "10 credits 1968→1969 · 42 1969→1970 · 25 1961→1962",
+        "reading": "A maximizing 10 would have to allow the tick at 42 plus a positive elapsed time at 25. Combining both tests rules out constant rates for two simultaneously maximizing stations.",
+        "values": [
+          {
+            "label": "42 payments",
+            "value": "2018, 2020"
+          },
+          {
+            "label": "25 payments",
+            "value": "2021, 2023"
+          },
+          {
+            "label": "10 payments",
+            "value": "2016, 2024"
+          }
+        ]
+      },
+      {
+        "label": "Retest the same ticket identities",
+        "substrate": "The local reserve is now funded at 19. The additional signal reaches Ada before the original returns.",
+        "observer": "Stations 10, 42, 25 and 0",
+        "clock": "Ada's original returns at credit 1955",
+        "reading": "Every receipt and credit of the three-clock test matches the withheld preparation. Changing Ada’s own return count preserves this result.",
+        "values": [
+          {
+            "label": "Objects followed",
+            "value": "One identified original"
+          },
+          {
+            "label": "Last payment in clock test",
+            "value": "2024"
+          },
+          {
+            "label": "Ada’s return without reserve",
+            "value": "1954"
+          }
+        ]
+      },
+      {
+        "label": "Check the earlier part that survives mixing",
+        "substrate": "A second unit at 8 ends unique attribution of later payments. The earlier receipts still identify the original.",
+        "observer": "Stations 72, 103 and 105",
+        "clock": "72 credits 1740–1742 · 103 credits 1662–1664 · 105 credits 1781–1782",
+        "reading": "One tick at 72 encloses one at each of 103 and 105. A subsequent tick at 103 encloses one at 72. The same obstruction is already present before the trigger.",
+        "values": [
+          {
+            "label": "Earlier legs",
+            "value": "566–587"
+          },
+          {
+            "label": "Last identified payment",
+            "value": "1976"
+          }
+        ]
+      },
+      {
+        "label": "Count separated returns over the intact flight",
+        "substrate": "Each repeated receipt at a timelike station gives endpoints that an achronal light ray cannot join on one uninterrupted segment.",
+        "observer": "749 receiving stations on each intact flight",
+        "clock": "2026 matched original receipts",
+        "reading": "If the trace consists of consecutive achronal pieces, with isolated breaks, 343 interior cuts are required. One common unit of proper time per receipt gives the separate duration bound.",
+        "values": [
+          {
+            "label": "Same-station pairs",
+            "value": "1884"
+          },
+          {
+            "label": "Required interruptions",
+            "value": "343"
+          },
+          {
+            "label": "Conditional complete-tick lower bound",
+            "value": "343"
+          }
+        ]
+      },
+      {
+        "label": "Reconstruct the clocks in flat spacetime",
+        "substrate": "Use the same paid endpoints. Between consecutive local events each fitted station travels out and back in its own transverse direction, accumulating its calibrated proper time.",
+        "observer": "Stations 42, 10 and 25 on the funded return",
+        "clock": "42 credits 1968→1969 · 10 credits 1968→1969 · 25 credits 1961→1962",
+        "reading": "The explicit flat paths account for the clock inequality while preserving every measured precedence and incomparability. Their large differences from maximal aging are properties of this reconstruction.",
+        "values": [
+          {
+            "label": "Funded incomparable pairs",
+            "value": "9100"
+          },
+          {
+            "label": "42 fitted aging deficit",
+            "value": "1127"
+          },
+          {
+            "label": "10 fitted aging deficit",
+            "value": "751"
+          },
+          {
+            "label": "Intervals following the holder",
+            "value": "2025"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/flight_geometry/README.md"
   }
 ]

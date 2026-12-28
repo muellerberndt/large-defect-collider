@@ -34,6 +34,10 @@ export const openwaveCases = [
   {id: 'turn-tally', file: 'followups', rows: ['OW-03'], question: 'Do the same two clock ticks at station 72 identify the same returning unit?'},
   {id: 'path-witness', file: 'followups', rows: ['OW-06', 'OW-07'], question: 'Which books remember the incident path after Ada sends the same payment?'},
   {id: 'outer-binding', file: 'followups', rows: ['OW-20', 'OW-31'], question: 'Can outer work readings distinguish two bindings with identical inner readings?'},
+  {id: 'carried-reference', file: 'followups', rows: ['OW-03'], question: 'Can station 51 identify a returning unit from the clock report it received?'},
+  {id: 'flight-detection', file: 'followups', rows: ['OW-04'], question: 'Can a detector identify an earlier encounter and follow the original through another payment?'},
+  {id: 'exchanged-pair', file: 'followups', rows: ['OW-04', 'OW-07'], question: 'Can two tracked units trade starting points while both receivers still hold them?'},
+  {id: 'flight-geometry', file: 'followups', group: '2b', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Can two detectors both maximize proper time between repeated meetings with the same probe?'},
 
 ];
 
@@ -41,9 +45,9 @@ export const views = [
   {
     name: 'openwave', module: './level-view-openwave.js', css: ['level-view-openwave.css'],
     title: 'OpenWave evidence replays', tests: ['tools/openwave-test.mjs', 'tools/openwave-browser.py'],
-    entries: openwaveCases.map(({id, file, rows, question}) => ({
-      group: '2a', params: {experiment: id}, rows, question,
-      source: file === 'followups' ? 'Candidate evidence · d85d73179' : 'Candidate evidence · 1e1aeb234',
+    entries: openwaveCases.map(({id, file, group = '2a', rows, question}) => ({
+      group, params: {experiment: id}, rows, question,
+      source: file === 'followups' ? 'Candidate evidence · c004268b3' : 'Candidate evidence · 1e1aeb234',
     })),
   },
   {

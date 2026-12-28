@@ -1,5 +1,6 @@
 """Compare the OpenWave viewer with every published frame and payment in its data."""
 
+import argparse
 import json
 from urllib.parse import parse_qs, urljoin, urlsplit
 
@@ -22,6 +23,10 @@ def records():
         "electric-work",
         "atomic-orbitals",
         "covered-outlet",
+        "carried-reference",
+        "flight-detection",
+        "exchanged-pair",
+        "flight-geometry",
     } <= cases.keys()
     return cases
 
@@ -230,8 +235,56 @@ def check_failures(page, base):
     expect(page.locator("li[data-view=openwave]").first).to_be_visible()
 
 
+LATEST = ("carried-reference", "flight-detection", "exchanged-pair", "flight-geometry")
+
+
+def check_deep_links(browser, base, cases):
+    for motion in ("reduce", "no-preference"):
+        page = browser.new_page(viewport={"width": 375, "height": 850}, reduced_motion=motion)
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.clock.install()
+        for key in LATEST:
+            _, case = cases[key]
+            page.goto(base + "?view=openwave&experiment=" + key)
+            expect(page.locator("h1")).to_have_text(case["title"])
+            auto = page.locator("#ow-autoplay input")
+            play = page.locator("#ow-play")
+            if motion == "reduce":
+                expect(auto).not_to_be_checked()
+                expect(play).to_have_text("Play")
+                page.clock.run_for(2600)
+                assert page.input_value("#ow-seek") == "1"
+            else:
+                expect(auto).to_be_checked()
+                expect(play).to_have_text("Pause")
+                page.clock.run_for(2600)
+                assert page.input_value("#ow-seek") == "2"
+                play.click()
+                page.locator("#ow-cuts button").first.click()
+            check_case(page, case, 375)
+            if key == "exchanged-pair":
+                witness = next(frame for frame in case["frames"] if frame["observer"] == "Station 4 and eight other witnesses")
+                page.get_by_role("button", name=witness["label"], exact=True).click()
+                expect(page.locator("#ow-observer")).to_have_text(witness["observer"])
+                expect(page.locator("#ow-clock")).to_have_text(witness["clock"])
+                expect(page.locator("#ow-reading")).to_have_text(witness["reading"])
+        assert not errors, errors
+        print(f"{motion} · all four deep links and every evidence cut passed", flush=True)
+        page.close()
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", action="store_true", help="verify the four latest public deep links after deployment")
+    args = parser.parse_args()
     cases = records()
+    if args.live:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            check_deep_links(browser, "https://ldc.floatingpragma.ai/", cases)
+            browser.close()
+        return
     with served() as base, sync_playwright() as pw:
         browser = pw.chromium.launch()
         for width in (1280, 375, 320):
@@ -268,6 +321,7 @@ def main():
                 flush=True,
             )
             page.close()
+        check_deep_links(browser, base, cases)
         failure_page = browser.new_page()
         check_failures(failure_page, base)
         browser.close()
