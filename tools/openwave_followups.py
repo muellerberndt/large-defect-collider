@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "da04885ac75650bc0526d30805b7799104169425"
+REVISION = "42525023d0e4f392fd57da944af4d63ccb2d8033"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REVISION}/model/candidate_laws/level_indexed_repair/experiments"
 REPLAYS = {
     "radial_origin/replay.json": "e0488494ff349fe97ca28e1f3edc61eba5bb386d8372d2807072f5b36ebc21d6",
@@ -29,9 +29,9 @@ REPLAYS = {
     "energy_closure/replay.json": "93cb83f38d475446cc286264f54bc46edbbdacc2ba1bca9112da52f3981c9f26",
     "third_direction/replay.json": "e8f22b00fa78bcab319a9471b5b1f1da31188d30da61e9d414928c5db7f025bc",
     "collective_current/replay.json": "6ed58e90eb6a30ea0680d1b051fc433466db34da207fe20157b3973e24395265",
-    "collective_current/signed_source/replay.json": "d83782a6545f3f7970a90c93e21d1fec7862c3ef8790734e21e946deb4f1e20c",
+    "collective_current/signed_source/replay.json": "ec7272380f8d70ba2b3e3d615c5f164cb93ffb156751e8101bebeda95372a452",
     "collective_current/equal_budget/replay.json": "feca4726388930cc4defb71be12e76536b0a0e865e9b70770c2b4612d9c9a740",
-    "collective_current/flight_clocks/replay.json": "fe8dd18c3ae29e118458a895588ecf78555a7ed836617026cfbf13cf0fa86fc2",
+    "collective_current/flight_clocks/replay.json": "a66292bcbb18bca8b9a7d3906dc3ccc65f23e9822fc9af41aa66c7d1d8039fb4",
 }
 
 
