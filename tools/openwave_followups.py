@@ -7,6 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/baryon_binding/constituents/replay.json": "1db8963ac65112953a87f28ac3c21e19e652b206",
+    "openwave/baryon_binding/singlet/replay.json": "93940077a3cd688c51ced40b3833df5f9b87ff2e",
+    "openwave/baryon_binding/release/replay.json": "93940077a3cd688c51ced40b3833df5f9b87ff2e",
     "openwave/confinement/junction/replay.json": "d349cde84680830d71cbdae95a666bdabce7c7dd",
     "openwave/confinement/native/replay.json": "d349cde84680830d71cbdae95a666bdabce7c7dd",
     "openwave/charge_profile/scattering/counterprobe/replay.json": "460fd7ada8a4f5feabea2a5bee7a7c4c5e907403",
@@ -68,6 +71,9 @@ REPLAYS = {
     "openwave/charge_profile/scattering/counterprobe/replay.json": "adeb647820b46916e08f0ce3c5100ffd9bf4f8ee232578b32b0bcc206c3b1473",
     "openwave/confinement/native/replay.json": "e0aab5c4e49d3e4daa8e59ee26830531f1f7e744855053a3c8b09edf1799d26b",
     "openwave/confinement/junction/replay.json": "191ddf4c6f13de1ff08d95ab2172d84f964f32915d18fe1110df7fd4a6edf31a",
+    "openwave/baryon_binding/release/replay.json": "e96efa8d967793ee34ce59c8f0a7329991433180c6b17c395af00bad9ff37c5c",
+    "openwave/baryon_binding/singlet/replay.json": "c783b9eedb358c0d296a7859cd4bf767edfba9f62c4776053aca3663be57a9c1",
+    "openwave/baryon_binding/constituents/replay.json": "9300b2651ec8b785c1fea856a143044c15d1540a23d1dc7b3307efe54a62674d",
 }
 
 

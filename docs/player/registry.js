@@ -62,6 +62,9 @@ export const openwaveCases = [
   {id: 'counterprobe', file: 'followups', revision: '460fd7ada', rows: ['OW-01', 'OW-20'], question: 'Does the signed response double when one input swing doubles?'},
   {id: 'confinement', file: 'followups', revision: 'd349cde84', rows: ['OW-22'], question: 'Does moving one deposit change its companion’s measured cost?'},
   {id: 'junction-work', file: 'followups', revision: 'd349cde84', rows: ['OW-13', 'OW-22'], question: 'Do three equal pair distances fix the cost of meeting?'},
+  {id: 'baryon-release', file: 'followups', revision: '93940077a', rows: ['OW-13'], question: 'Can three deposits reunite after separating?'},
+  {id: 'colour-singlet', file: 'followups', revision: '93940077a', rows: ['OW-12', 'OW-13'], question: 'Can three observers distinguish a colour singlet from two stored answers?'},
+  {id: 'constituent-sources', file: 'followups', revision: '1db8963ac', rows: ['OW-13'], question: 'How many source sites does a three-outlet capture require?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
