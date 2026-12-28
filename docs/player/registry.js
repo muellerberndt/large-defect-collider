@@ -26,14 +26,20 @@ export const openwaveCases = [
   {id: 'electric-work', file: 'chamber', rows: ['OW-20'], question: 'What change in work does the chamber record with distance?'},
   {id: 'atomic-orbitals', file: 'chamber', rows: ['OW-31'], question: 'Which emission lines and spatial patterns does the prepared atom produce?'},
   {id: 'covered-outlet', file: 'collection', rows: ['OW-08', 'OW-09', 'OW-18', 'OW-24', 'OW-25'], question: 'Can the neighbours count a third exit when one outlet is covered?'},
+  {id: 'radial-origin', file: 'followups', rows: ['OW-20', 'OW-31'], question: 'Can Ada predict a fourth energy reading without knowing the source centre?'},
+  {id: 'outlet-gates', file: 'followups', rows: ['OW-08', 'OW-09', 'OW-18', 'OW-24', 'OW-25'], question: 'Can a neighbour count hidden exits when the covered station may receive grants?'},
+  {id: 'moving-response', file: 'followups', rows: ['OW-01', 'OW-04'], question: 'Can two stations follow the same parked charge signature at every neutral handoff?'},
+  {id: 'matter-clock', file: 'followups', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can two receipt clocks measure fixed amounts of one moving probe’s phase?'},
+
 ];
 
 export const views = [
   {
     name: 'openwave', module: './level-view-openwave.js', css: ['level-view-openwave.css'],
     title: 'OpenWave evidence replays', tests: ['tools/openwave-test.mjs', 'tools/openwave-browser.py'],
-    entries: openwaveCases.map(({id, rows, question}) => ({
-      group: '2a', params: {experiment: id}, rows, question, source: 'Candidate evidence · 1e1aeb234',
+    entries: openwaveCases.map(({id, file, rows, question}) => ({
+      group: '2a', params: {experiment: id}, rows, question,
+      source: file === 'followups' ? 'Candidate evidence · dedbafabe' : 'Candidate evidence · 1e1aeb234',
     })),
   },
   {

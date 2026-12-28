@@ -87,7 +87,7 @@ COMPARE = """({frames, payments, label}) => {
             if(cut.receiveEntry!=null) receiver.push({label:'Book entry',value:String(cut.receiveEntry)});
             if(cut.receiveCredit!=null) receiver.push({label:'Local credit',value:String(cut.receiveCredit)});
             same(text('ow-left'),'Sender’s journal',step,'left panel');
-            same(text('ow-right'),'Receiver’s journal',step,'right panel');
+            same(text('ow-right'),cut.receiveEntry==null?'Collector boundary':'Receiver’s journal',step,'right panel');
             same(text('ow-event'),'Debit at station '+cut.from,step,'payer');
             same(text('ow-substrate'),label,step,'recorded arm');
             same(text('ow-observer'),cut.receiveEntry==null?'Collector exit':'Receipt at station '+cut.to,step,'destination');

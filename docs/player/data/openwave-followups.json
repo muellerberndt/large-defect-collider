@@ -1,0 +1,464 @@
+[
+  {
+    "id": "radial-origin",
+    "title": "Can Ada locate the source and predict one more work reading?",
+    "rows": [
+      "OW-20",
+      "OW-31"
+    ],
+    "preparation": "A mounted source gives four signed energy readings. The aperture gaps are in the ratio 1, 2, 4. The readers reserve the fourth setting and allow each proposed interaction its own source centre.",
+    "scope": "The supplied origin and absolute length unit drop out of this chamber’s shape test. The interaction, relative aperture spacings and energy response are supplied. A changed tail preserves the impulse codes while losing two optical bands. Elementary electric strength and native atomic binding remain open.",
+    "frames": [
+      {
+        "label": "Read the first gap",
+        "substrate": "The first two settings deliver their energy words on paid contacts.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada credit 47,581 · Bea credit 95,610",
+        "reading": "The observers subtract their first energy. The unknown energy zero cancels.",
+        "values": [
+          {
+            "label": "Relative positions",
+            "value": "0 and 1 first gaps"
+          }
+        ]
+      },
+      {
+        "label": "Fit the source centre",
+        "substrate": "A third energy word arrives. Each candidate fits its centre, strength and additive energy offset using these three settings.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada credit 51,277 · Bea credit 102,954",
+        "reading": "Both candidates fit the three readings. Their forecasts for the next work difference separate.",
+        "values": [
+          {
+            "label": "Inner radius, inverse-distance fit",
+            "value": "0.9633–1.0381 first gaps"
+          },
+          {
+            "label": "Inverse-distance forecast",
+            "value": "0.12097–0.12915"
+          },
+          {
+            "label": "Inverse-squared-distance forecast",
+            "value": "0.09182–0.09935"
+          }
+        ]
+      },
+      {
+        "label": "Open the fourth setting",
+        "substrate": "Both observers receive the final energy at position seven in units of the first gap.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada credit 54,973 · Bea credit 110,298",
+        "reading": "One inverse-distance calibration fits all four readings. Every inverse-squared-distance calibration allowed by the first three misses the fourth.",
+        "values": [
+          {
+            "label": "Reserved work",
+            "value": "0.12065–0.13000"
+          },
+          {
+            "label": "Single-energy error bound",
+            "value": "0.002334"
+          }
+        ]
+      },
+      {
+        "label": "Shift the energy zero",
+        "substrate": "A separate chamber trial shifts the absolute energy reference.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada credit 54,973 · Bea credit 110,298",
+        "reading": "The two observers repeat the comparison. The shifted reference preserves the separation between the forecasts.",
+        "values": [
+          {
+            "label": "Reserved work",
+            "value": "0.12033–0.12967"
+          },
+          {
+            "label": "Inverse-distance forecast",
+            "value": "0.12093–0.12910"
+          },
+          {
+            "label": "Inverse-squared-distance forecast",
+            "value": "0.09177–0.09930"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
+  },
+  {
+    "id": "outlet-gates",
+    "title": "Can one neighbour count unseen collection events?",
+    "rows": [
+      "OW-08",
+      "OW-09",
+      "OW-18",
+      "OW-24",
+      "OW-25"
+    ],
+    "preparation": "Use both released Level 0 collection banks. Cover the outlet books. First use one working neighbour’s own incoming tickets, then apply the original exposure cuts with between one and six outlets hidden.",
+    "scope": "Counts exits at a covered station between identified payments, or bounds the common-window total. The experiment supplies the reciprocal contact chart and cyclic service. Identifying parent and daughter species and measuring their charge and energy require independent observations.",
+    "frames": [
+      {
+        "label": "Start on a real receipt",
+        "substrate": "Covered station 32 pays its working neighbour 21. The neighbour can start counting on this receipt alone.",
+        "observer": "Station 21",
+        "clock": "Credit 76 · entry 154",
+        "reading": "The receipt identifies its corresponding payer-side issue. That issue opens the comparison.",
+        "values": [
+          {
+            "label": "Door ordinal",
+            "value": "19"
+          },
+          {
+            "label": "Incoming mask",
+            "value": "31"
+          }
+        ]
+      },
+      {
+        "label": "Stop on the same working door",
+        "substrate": "The same station pays 21 again on the same working door. Each full turn of the payer’s hand includes exactly one collector debit.",
+        "observer": "Station 21",
+        "clock": "Credit 85 · entry 172",
+        "reading": "The ordinal rose from 19 to 22. The neighbour predicts exactly 3 exits in the covered payer’s local book between the two matching issues.",
+        "values": [
+          {
+            "label": "Opening ordinal",
+            "value": "19"
+          },
+          {
+            "label": "Closing ordinal",
+            "value": "22"
+          },
+          {
+            "label": "Predicted exits",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Open the outlet book",
+        "substrate": "The sealed book at station 32 can now be read independently.",
+        "observer": "Station 32",
+        "clock": "Compare payer entries 110 and 125",
+        "reading": "The intervening collector debits confirm the prediction. Private funding amounts, an exit cap and a common scheduler time were unnecessary.",
+        "values": [
+          {
+            "label": "Sealed collector entries",
+            "value": "114, 119, 124"
+          },
+          {
+            "label": "Counted exits",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Use a common exposure instead",
+        "substrate": "Two outlet journals are covered. Four visible neighbours retain their earlier receipts and then report how often each covered station paid them.",
+        "observer": "Stations 20, 21, 24, 25",
+        "clock": "Second opening · exposure 64",
+        "reading": "The cyclic service and mounted door order fix the hidden count even though both covered stations were directly funded. The decoder had no access to that funding.",
+        "values": [
+          {
+            "label": "Covered stations",
+            "value": "32, 33"
+          },
+          {
+            "label": "Hidden exits",
+            "value": "2"
+          },
+          {
+            "label": "Visible exits",
+            "value": "3"
+          },
+          {
+            "label": "Total",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Cover five of the six outlets",
+        "substrate": "The remaining outlet records no exit. The neighbours add their issues to the hidden stations and use equal holdings at the two exposure cuts.",
+        "observer": "Working neighbours 20, 21, 22, 24, 25, 26, 27, 28, 30, 31",
+        "clock": "Second opening · exposure 77",
+        "reading": "The sealed receipts confirm the two inferred exits. The concealed local grant and the two collecting stations are different addresses.",
+        "values": [
+          {
+            "label": "Sealed funded station",
+            "value": "35"
+          },
+          {
+            "label": "Sealed exit stations",
+            "value": "36, 37"
+          },
+          {
+            "label": "Visible exits",
+            "value": "0"
+          },
+          {
+            "label": "Total inferred",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "When the books cannot decide",
+        "substrate": "Two separate native controls fund 33 and 34 together. Only the second also funds covered station 35. Its extra unit goes straight to the collector.",
+        "observer": "All other 37 working observers",
+        "clock": "Sealed station 35 · credit 54, entry 112",
+        "reading": "Every other working book and both designated readers’ reports agree. An arbitrary exposure can retain a genuine two-versus-three ambiguity.",
+        "values": [
+          {
+            "label": "Working transfers",
+            "value": "36"
+          },
+          {
+            "label": "Uncovered histories agreeing",
+            "value": "37"
+          },
+          {
+            "label": "Actual exit counts",
+            "value": "2, 3"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
+  },
+  {
+    "id": "moving-response",
+    "title": "Which charge reading could travel with a single unit?",
+    "rows": [
+      "OW-01",
+      "OW-04"
+    ],
+    "preparation": "On the same settled whole Level 0 opening, release one unit at a time from each of 37 separately enrolled donors. Follow its paired payments to collection; compare the same local books across runs.",
+    "scope": "Tests whether a reproducible source-dependent label is readable at every neutral handoff. The stationary ten-bit responses and individual flights are measured. A mobile electric charge common to every release and the physical identity of the moving excitation remain open.",
+    "frames": [
+      {
+        "label": "Calibrate the parked readings",
+        "substrate": "Pool the working stations’ closing paid directions and subtract those of their common opening.",
+        "observer": "The 38 working stations",
+        "clock": "After the final collector payment in each trial",
+        "reading": "Each source gave a distinct ten-bit response after collection. The ordinary flights contain exactly one released unit each.",
+        "values": [
+          {
+            "label": "Enrolled single releases",
+            "value": "37"
+          },
+          {
+            "label": "Paid handoffs, including collection",
+            "value": "1637"
+          },
+          {
+            "label": "Donor 3 · parked bits as integer",
+            "value": "613"
+          },
+          {
+            "label": "Donor 9 · parked bits as integer",
+            "value": "929"
+          }
+        ]
+      },
+      {
+        "label": "Find an identical receipt",
+        "substrate": "After releases at 3 or 9, station 6 sends through side 1, ticket 33, to 21.",
+        "observer": "Station 21",
+        "clock": "Credit 79 · entry 160",
+        "reading": "Its complete local history and received packet agree. Any stable response available at every receiver must give the same answer on these two flights.",
+        "values": [
+          {
+            "label": "First source",
+            "value": "3"
+          },
+          {
+            "label": "Second source",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Ask the paying neighbour",
+        "substrate": "After releases at 11 or 30, 18 sends side 1, ticket 32, to 31.",
+        "observer": "Stations 31 and 18",
+        "clock": "31 credit 77 · preceding receipt at 18 credit 92",
+        "reading": "31 receives identical clocks and has the same full book. Its payer can distinguish which neighbour sent the immediately preceding payment.",
+        "values": [
+          {
+            "label": "Received clock pair",
+            "value": "101 / 99"
+          },
+          {
+            "label": "Payer’s earlier peer · donor 11",
+            "value": "11"
+          },
+          {
+            "label": "Payer’s earlier peer · donor 30",
+            "value": "17"
+          }
+        ]
+      },
+      {
+        "label": "Read a difference at a fixed ticket",
+        "substrate": "2 sends side 2, ticket 34, to 1 on two other one-unit flights.",
+        "observer": "Station 1",
+        "clock": "Credit 101 in both trials",
+        "reading": "The received clock reports differ. The two complete books select opposite parked scalar values on the enumerated menu.",
+        "values": [
+          {
+            "label": "Clock pair · donor 19",
+            "value": "102 / 99"
+          },
+          {
+            "label": "Clock pair · donor 31",
+            "value": "101 / 100"
+          }
+        ]
+      },
+      {
+        "label": "Check every eligible handoff",
+        "substrate": "Chain equal local books across all enrolled releases. Each equal pair constrains the same proposed carried label.",
+        "observer": "Each receiver, then both endpoints together",
+        "clock": "From each local opening through its last eligible receipt",
+        "reading": "All single-receiver cases join. Paired books distinguish one donor from the others on this menu. Every nonzero additive combination of parked bits still fails somewhere.",
+        "values": [
+          {
+            "label": "Single-receiver receipts",
+            "value": "1514"
+          },
+          {
+            "label": "Two-endpoint receipts",
+            "value": "1395"
+          },
+          {
+            "label": "Paired class sizes",
+            "value": "36 and 1"
+          },
+          {
+            "label": "Nonzero parked bit combinations surviving",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
+  },
+  {
+    "id": "matter-clock",
+    "title": "Two clocks on one released probe",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "Bounded Level 202 patch, seed 1499, grant 15 at observer 0. These transfers precede the separate reserve at flight leg 1,976.",
+    "scope": "A control for reading a carried material phase from two raw receipt clocks. Physical phase, rest energy and matter dispersion remain open.",
+    "frames": [
+      {
+        "label": "First receipt at 17",
+        "substrate": "32 paid door 1, ticket 634, to 17.",
+        "observer": "Observer 17",
+        "clock": "Receipt 1898, local entry 3798",
+        "reading": "One released unit is being tracked by matching each payment to its neighbour’s receipt.",
+        "values": [
+          {
+            "label": "Matched flight leg",
+            "value": "561"
+          }
+        ]
+      },
+      {
+        "label": "An independent clock advances",
+        "substrate": "51 paid door 2, ticket 581, to 72.",
+        "observer": "Observer 72",
+        "clock": "Receipt 1742, local entry 3486",
+        "reading": "Station 72 receives the same unit three times before its first receipt at 28.",
+        "values": [
+          {
+            "label": "Matched flight leg",
+            "value": "586"
+          },
+          {
+            "label": "72’s three receipt counts",
+            "value": "1740, 1741, 1742"
+          }
+        ]
+      },
+      {
+        "label": "First receipt at 28",
+        "substrate": "15 paid door 0, ticket 623, to 28.",
+        "observer": "Observer 28",
+        "clock": "Receipt 1861, local entry 3724",
+        "reading": "The visit to 72 lies between the first readings at 17 and 28.",
+        "values": [
+          {
+            "label": "Matched flight leg",
+            "value": "600"
+          }
+        ]
+      },
+      {
+        "label": "Second receipt at 28",
+        "substrate": "49 paid door 2, ticket 605, to 28.",
+        "observer": "Observer 28",
+        "clock": "Receipt 1862, local entry 3726",
+        "reading": "One whole increment at 28 fits inside the first increment at 17.",
+        "values": [
+          {
+            "label": "Matched flight leg",
+            "value": "602"
+          }
+        ]
+      },
+      {
+        "label": "Forecast from four receipts",
+        "substrate": "28 paid door 1, ticket 622, to 17.",
+        "observer": "Observer 17",
+        "clock": "Receipt 1899, local entry 3800",
+        "reading": "If each credit always adds a fixed amount of a common strictly advancing phase, 28 must see its third visit before 17 sees its third.",
+        "values": [
+          {
+            "label": "Matched flight leg",
+            "value": "603"
+          }
+        ]
+      },
+      {
+        "label": "Third receipt at 17",
+        "substrate": "6 paid door 1, ticket 644, to 17.",
+        "observer": "Observer 17",
+        "clock": "Receipt 1900, local entry 3802",
+        "reading": "17 receives the original again. Its neighbour is still waiting for its third receipt.",
+        "values": [
+          {
+            "label": "Matched flight leg",
+            "value": "605"
+          }
+        ]
+      },
+      {
+        "label": "Third receipt at 28",
+        "substrate": "17 paid door 0, ticket 635, to 28.",
+        "observer": "Observer 28",
+        "clock": "Receipt 1863, local entry 3728",
+        "reading": "17 pays the original directly to 28. The third visits arrived in the opposite order to the fixed-rate forecast.",
+        "values": [
+          {
+            "label": "Matched flight leg",
+            "value": "606"
+          },
+          {
+            "label": "Expected first",
+            "value": "28"
+          },
+          {
+            "label": "Observed first",
+            "value": "17"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
+  }
+]

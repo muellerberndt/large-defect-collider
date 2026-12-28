@@ -105,7 +105,8 @@ export function mount(root, options = {}) {
       if (isFlight()) {
         const ticket = payments[step];
         find('#ow-left').textContent = 'Sender’s journal';
-        find('#ow-right').textContent = 'Receiver’s journal';
+        const collector = ticket.receiveEntry == null;
+        find('#ow-right').textContent = collector ? 'Collector boundary' : 'Receiver’s journal';
         find('#ow-event').textContent = 'Debit at station ' + ticket.from;
         find('#ow-substrate').textContent = experiment.paymentsLabel;
         const first = Math.max(0, step - 4);
@@ -123,7 +124,6 @@ export function mount(root, options = {}) {
         if (ticket.door != null) debit.push({label: 'Outgoing door', value: ticket.door});
         if (ticket.ordinal != null) debit.push({label: 'Door ticket', value: ticket.ordinal});
         showValues(find('#ow-sender'), debit);
-        const collector = ticket.receiveEntry == null;
         find('#ow-observer').textContent = collector ? 'Collector exit' : 'Receipt at station ' + ticket.to;
         find('#ow-clock').textContent = '';
         showValues(find('#ow-values'), endpoint(ticket.to, ticket.receiveEntry, ticket.receiveCredit));

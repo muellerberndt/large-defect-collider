@@ -53,8 +53,12 @@ These replays open at the first recorded comparison. The row tags identify the m
 | [OW-08] [OW-09] [OW-18] [OW-24] [OW-25] | [Can a covered outlet hide a third exit?](https://ldc.floatingpragma.ai/?view=openwave&experiment=covered-outlet) | Outlet records, neighbours’ counts and a concealed grant |
 | [OW-20] | [Work at different radii](https://ldc.floatingpragma.ai/?view=openwave&experiment=electric-work) | One calibration interval and two withheld intervals on the mounted chamber |
 | [OW-31] | [Four lines and two spatial patterns](https://ldc.floatingpragma.ai/?view=openwave&experiment=atomic-orbitals) | Signed pages, reserved bands and spatial nodes on the mounted chamber |
+| [OW-01] [OW-04] | [A charge signature at a moving handoff](https://ldc.floatingpragma.ai/?view=openwave&experiment=moving-response) | Indistinguishable local tickets from different donors on 37 whole-sphere flights |
+| [OW-02] [OW-03] [OW-30] | [Two clocks on the same original](https://ldc.floatingpragma.ai/?view=openwave&experiment=matter-clock) | Interleaved receipts before the reserve is funded, with a separate isolated-flight control |
+| [OW-08] [OW-09] [OW-18] [OW-24] [OW-25] | [Count between two receipts](https://ldc.floatingpragma.ai/?view=openwave&experiment=outlet-gates) | Sealed exits between successive same-door markers, and masks at common trial endpoints |
+| [OW-20] [OW-31] | [Withhold the source centre](https://ldc.floatingpragma.ai/?view=openwave&experiment=radial-origin) | A fourth chamber energy reading tests two candidate shapes with the source position free |
 
-The source link in each replay opens its pinned [public candidate evidence](https://github.com/FloatingPragma/observer-patch-holography/tree/1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e/model/candidate_laws/level_indexed_repair). To verify the browser data against that checkout, set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
+Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
 
 ```sh
 for reader in tools/openwave_*.py; do
