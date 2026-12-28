@@ -1,4 +1,4 @@
-"""Build or verify two Collider replays from the published v0.1 observer notebooks."""
+"""Build or verify two Collider replays from the archived notebooks and junction trials."""
 
 import argparse
 import gzip
@@ -9,7 +9,10 @@ from pathlib import Path
 from zipfile import ZipFile
 
 COMMIT = "1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e"
-BASE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{COMMIT}/model/candidate_laws/level_indexed_repair/openwave/"
+JUNCTIONS_REVISION = "4ad3c140c8878ea65edfda35ffec2274f83f0eac"
+JUNCTIONS_HASH = "e49a21b63d32bae8f71dc48838d020c2f1a310da5742887859c9bf78e9ea0d0e"
+EVIDENCE = "https://github.com/FloatingPragma/observer-patch-holography/blob/{revision}/model/candidate_laws/level_indexed_repair/openwave/"
+BASE = EVIDENCE.format(revision=COMMIT)
 MANIFEST_HASH = "bd6863c842dc91f1f90387a64adaafcb8a4fd0c69a4e066ca4a2469ce6676bbb"
 DEFAULT_OUTPUT = (
     Path(__file__).resolve().parents[1] / "docs/player/data/openwave-matter.json"
@@ -334,12 +337,19 @@ def parked(records, charge):
                 ),
             )
         )
+    junctions = (records.root / "charge/junctions/replay.json").read_bytes()
+    if sha256(junctions).hexdigest() != JUNCTIONS_HASH:
+        raise ValueError(f"Junction replay differs from the evidence in {JUNCTIONS_REVISION}")
+    supplement = json.loads(junctions)
+    assert supplement["id"] == "parked-charge" and supplement["rows"] == ["OW-01"]
+    source = EVIDENCE.format(revision=JUNCTIONS_REVISION) + "charge/junctions/README.md"
+    frames.extend({**frame, "source": source} for frame in supplement["frames"])
     return dict(
         id="parked-charge",
-        title="Can a parked response split into equal halves?",
+        title="What can returning probes tell a junction about the source of an odd response?",
         rows=["OW-01"],
-        preparation="Whole Level 0, seed 1477. Compare each separately funded preparation with its blank. After collection, Ada and Bea independently read the 38 earlier paid directions using calibrated pulses.",
-        scope="Ten additive parities exclude two equal halves of a single parked response on this instrument. The mobile control gives identical local histories with distinct parked responses. An independent moving electric-charge reading remains open.",
+        preparation="On a whole Level 0 sphere, Ada and Bea scan 38 paid directions after collection. On further settled openings, two junctions compare single and double releases, then use cleared probes to distinguish possible donors.",
+        scope="An odd response rules out two equal halves with no residual. At a junction the work can move while part of the source reading stays at an earlier payer. The source tests compare single releases and the blank on calibrated openings. Identifying these parities with electric charge requires an independent measurement.",
         source=BASE + "MEASUREMENTS.md#ow-01--can-two-equal-responses-make-one",
         frames=frames,
     )

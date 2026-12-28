@@ -59,7 +59,6 @@ export function mount(root, options = {}) {
     find('h1').textContent = experiment.title;
     find('#ow-prep').textContent = experiment.preparation;
     find('#ow-scope').textContent = experiment.scope;
-    find('#ow-source').href = experiment.source;
     find('#ow-rows').replaceChildren(...experiment.rows.map(row => {
       const tag = node('span', '[' + row + ']');
       tag.className = 'ow-tag';
@@ -102,6 +101,7 @@ export function mount(root, options = {}) {
       cuts.hidden = isFlight();
       find('#ow-sender').hidden = !isFlight();
       find('#ow-recent').hidden = !isFlight();
+      find('#ow-source').href = isFlight() ? experiment.source : experiment.frames[step].source || experiment.source;
       if (isFlight()) {
         const ticket = payments[step];
         find('#ow-left').textContent = 'Sender’s journal';

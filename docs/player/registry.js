@@ -21,7 +21,7 @@ const page = ['level-hands.css'];
 export const openwaveCases = [
   {id: 'free-flight', file: 'matter', rows: ['OW-04'], question: 'What does Ada record when one released unit returns to her on a whole sphere?'},
   {id: 'tracked-return', file: 'flight', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Which payment returns to observer 0 on the bounded Level 202 patch?'},
-  {id: 'parked-charge', file: 'matter', rows: ['OW-01'], question: 'Can Ada and Bea tell parked stock from a mobile source?'},
+  {id: 'parked-charge', file: 'matter', revision: '1e1aeb234 / 4ad3c140c', rows: ['OW-01'], question: 'What can returning probes tell a paid junction about its source?'},
   {id: 'rest-energy', file: 'chamber', rows: ['OW-02'], question: 'What mass does the chamber infer from the kicks of a prepared wave?'},
   {id: 'electric-work', file: 'chamber', rows: ['OW-20'], question: 'What change in work does the chamber record with distance?'},
   {id: 'atomic-orbitals', file: 'chamber', rows: ['OW-31'], question: 'Which emission lines and spatial patterns does the prepared atom produce?'},
@@ -41,16 +41,16 @@ export const openwaveCases = [
   {id: 'field-capacity', file: 'followups', rows: ['OW-04', 'OW-07'], question: 'Which two incoming doors can the payees distinguish from their own receipts?'},
   {id: 'flight-kinematics', file: 'followups', group: '2b', rows: ['OW-21', 'OW-27'], question: 'What would four stable sky directions reveal about the motion inferred from twelve receipt clocks?'},
   {id: 'flight-effects', file: 'followups', rows: ['OW-04'], question: 'What does observer 8 learn by reading one arrival together with an earlier entry?'},
-  {id: 'three-source', file: 'followups', revision: '05d92ee8b', rows: ['OW-01', 'OW-04', 'OW-07', 'OW-20', 'OW-30'], question: 'Do the same pair forecasts survive when a third source participates?'},
+  {id: 'three-source', file: 'followups', revision: '4ad3c140c', rows: ['OW-01', 'OW-04', 'OW-07', 'OW-20', 'OW-30'], question: 'Do the same pair forecasts survive when a third source participates?'},
   {id: 'four-body-field', file: 'followups', group: '2b', rows: ['OW-04', 'OW-21', 'OW-30'], question: 'How many units let observers distinguish a line from a plane, and which doors can a local field predict?'},
   {id: 'unmarked-observer', file: 'followups', rows: ['OW-04', 'OW-30'], question: 'Can observer 0 predict the six outlet counts before its calibration pulse finishes?'},
   {id: 'sequential-response', file: 'followups', rows: ['OW-03', 'OW-04'], question: 'Does reading the middle sign change the first return of the same released unit?'},
   {id: 'energy-closure', file: 'followups', revision: 'f3b145372', rows: ['OW-02', 'OW-03', 'OW-30', 'OW-31'], question: 'Can two earlier work readings predict the direction of flow at two radial counters?'},
   {id: 'third-direction', file: 'followups', group: '2b', rows: ['OW-21', 'OW-27'], question: 'Which calibration would let four source readings distinguish a plane from three-dimensional space?'},
   {id: 'collective-current', file: 'followups', rows: ['OW-04', 'OW-30'], question: 'Does the released unit travel to the outlet that gains a count?'},
-  {id: 'signed-source', file: 'followups', revision: '05d92ee8b', rows: ['OW-01', 'OW-02', 'OW-20'], question: 'Do missing and additional grants shift the outlet reading by equal amounts in opposite directions?'},
+  {id: 'signed-source', file: 'followups', revision: '4ad3c140c', rows: ['OW-01', 'OW-02', 'OW-20'], question: 'Do missing and additional grants shift the outlet reading by equal amounts in opposite directions?'},
   {id: 'equal-budget', file: 'followups', rows: ['OW-04'], question: 'Can a later probe still distinguish two earlier sources after the same disturbance?'},
-  {id: 'flight-clocks', file: 'followups', revision: '05d92ee8b', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
+  {id: 'flight-clocks', file: 'followups', revision: '4ad3c140c', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
 ];
 

@@ -21,13 +21,16 @@ for (const file of readdirSync(dir).filter(file => /^openwave-.*\.json$/.test(fi
     assert(exp.rows.length && exp.rows.every(row => /^OW-(0[1-9]|[12]\d|3[01])$/.test(row)));
     assert.equal(entryHref(catalog, entry), './?view=openwave&experiment=' + exp.id);
     for (const key of ['title', 'preparation', 'scope']) assert(exp[key]?.trim(), exp.id + ' ' + key);
-    assert.match(exp.source, /^https:\/\/github\.com\/FloatingPragma\/observer-patch-holography\/(blob|tree)\/[a-f0-9]{40}\//);
+    const sources = new Set([exp.source, ...exp.frames.map(frame => frame.source).filter(Boolean)]);
+    for (const source of sources) {
+      assert.match(source, /^https:\/\/github\.com\/FloatingPragma\/observer-patch-holography\/(blob|tree)\/[a-f0-9]{40}\//);
+    }
     if (['signed-source', 'equal-budget', 'flight-clocks'].includes(exp.id)) {
       const evidenceDirectory = exp.id.replace('-', '_');
       assert(exp.source.endsWith('/experiments/collective_current/' + evidenceDirectory + '/README.md'), exp.id + ' nested evidence link');
     }
-    const revision = new URL(exp.source).pathname.split('/')[4];
-    assert.equal(entry.source, 'Candidate evidence · ' + revision.slice(0, 9), exp.id + ' revision on list');
+    const revisions = [...new Set([...sources].map(source => new URL(source).pathname.split('/')[4].slice(0, 9)))];
+    assert.equal(entry.source, 'Candidate evidence · ' + revisions.join(' / '), exp.id + ' revisions on list');
     assert(exp.frames.length > 1, exp.id + ' includes a comparison');
     for (const frame of exp.frames) {
       for (const key of ['label', 'substrate', 'observer', 'clock', 'reading']) assert(frame[key]?.trim());

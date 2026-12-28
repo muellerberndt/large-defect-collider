@@ -2466,9 +2466,35 @@
           }
         ],
         "evidence": "https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/level_indexed_repair/experiments/local_service/screening/neutral_field/README.md"
+      },
+      {
+        "label": "[OW-01, OW-20] Add a probe with either measured sign",
+        "substrate": "Fund 22 or 28 with 2,161 units. Give 26 or 30 one probe unit, then repeat with source alone, probe alone and blank.",
+        "observer": "Observer 7 counts payments from 2. Observer 11 counts payments from 0. The working stations pool their door readings for the sign assay.",
+        "clock": "On opening 1901, observer 7 starts at credit 91. Observer 11 starts at 97 and closes at 1,741 in all four joint exposures.",
+        "reading": "The 180 extra payments at 7 also arrived without the probe. On opening 1901 the source removed one payment that 11 would receive from the probe alone, for all four sign combinations.",
+        "values": [
+          {
+            "label": "Received at 7 · source 22 / 28",
+            "value": "678 / 498"
+          },
+          {
+            "label": "Measured source signs · 22 / 28",
+            "value": "-1 / +1"
+          },
+          {
+            "label": "Measured probe signs · 26 / 30",
+            "value": "-1 / +1"
+          },
+          {
+            "label": "Doors sensitive to probe reversal at source 22 · 1879 / 1901",
+            "value": "24 / 0"
+          }
+        ],
+        "evidence": "https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/level_indexed_repair/experiments/local_service/screening/neutral_field/probe/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/05d92ee8b5259689ad70437f2c4ead8c5f8fe49b/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4ad3c140c8878ea65edfda35ffec2274f83f0eac/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
   },
   {
     "id": "four-body-field",
@@ -3838,9 +3864,34 @@
             "value": "[64, 63]"
           }
         ]
+      },
+      {
+        "label": "Follow the work after reversing the probe’s measured sign [OW-20]",
+        "substrate": "Put both grants at probe 33360896, or put its second grant directly at the neutral neighbour 33360903. Keep the source, straight guide and total funding fixed.",
+        "observer": "Probe 33360896, catcher 33360900 and 85 signed reporters",
+        "clock": "On matched signal copies the funded probe counts incoming payments to the first marked answer.",
+        "reading": "The two preparations have opposite measured signs. The next nine payments after the bypass coincide, and the catcher saves one grant in both trials. After capture, only the launching probe chooses a different payee in the signed assay.",
+        "values": [
+          {
+            "label": "Probe preparation signs",
+            "value": "[-1, 1]"
+          },
+          {
+            "label": "First marked returns on the loaded probe",
+            "value": "[62, 62]"
+          },
+          {
+            "label": "Catcher’s first-task costs after arrival",
+            "value": "[1, 1]"
+          },
+          {
+            "label": "Probe’s next payees after capture",
+            "value": "[33363969, 33360903]"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/05d92ee8b5259689ad70437f2c4ead8c5f8fe49b/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4ad3c140c8878ea65edfda35ffec2274f83f0eac/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
   },
   {
     "id": "equal-budget",
@@ -4426,8 +4477,33 @@
             "value": "41 / 14"
           }
         ]
+      },
+      {
+        "label": "Probe station 7 while it still holds the source unit",
+        "substrate": "18 fills 7 twice. After 7 acknowledges 0, it keeps one scientific unit. Two marked inputs reach 7 in either order after 0 sends its timed return.",
+        "observer": "7 writes the first pair. Observer 16 receives the same original when 7 next pays.",
+        "clock": "0 counts 0–13 reference receipts during the hold. Station 7 dates the probe on its own receipt clock.",
+        "reading": "Reversing the probe order changes 7’s page while the original source unit remains there. Within each order every wait gives the same page and notebook. Muting the source changes the page without changing the work.",
+        "values": [
+          {
+            "label": "First pair at 7 · direct from 16 first",
+            "value": "18 and 16, credit 4"
+          },
+          {
+            "label": "First pair at 7 · via 0 first",
+            "value": "18 and 5, credit 4"
+          },
+          {
+            "label": "Muted source · both orders",
+            "value": "5 and 16, credit 5"
+          },
+          {
+            "label": "Two stored originals · guaranteed to leave on withdrawal",
+            "value": "at least 1"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/05d92ee8b5259689ad70437f2c4ead8c5f8fe49b/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4ad3c140c8878ea65edfda35ffec2274f83f0eac/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
   }
 ]

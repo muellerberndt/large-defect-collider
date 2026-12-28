@@ -74,7 +74,7 @@ def check_list(page, base, cases):
 
 # Dispatch the same range input event used when dragging or pressing arrows,
 # and read the visible text without importing the viewer or its renderer.
-COMPARE = """({frames, payments, label}) => {
+COMPARE = """({frames, payments, label, source}) => {
     const el = id => document.getElementById(id);
     const text = id => el(id).textContent;
     const pairs = id => [...el(id).children].map(div => ({
@@ -97,6 +97,7 @@ COMPARE = """({frames, payments, label}) => {
         same(seek.getAttribute('aria-valuetext'),position,step,'slider announcement');
         same(el('ow-prev').disabled,step===1,step,'previous button');
         same(el('ow-next').disabled,step===table.length,step,'next button');
+        same(el('ow-source').getAttribute('href'),cut.source || source,step,'evidence link');
         if (payments) {
             const sender=[{label:'Station',value:String(cut.from)},
                 {label:'Book entry',value:String(cut.sendEntry)},{label:'Local credit',value:String(cut.sendCredit)}];
@@ -159,7 +160,7 @@ def check_case(page, case, width):
     assert buttons.all_text_contents() == [f["label"] for f in case["frames"]]
     check_layout(page, width)
     last = len(case["frames"])
-    displayed = page.evaluate(COMPARE, {"frames": case["frames"]})
+    displayed = page.evaluate(COMPARE, {"frames": case["frames"], "source": case["source"]})
     assert displayed == [f"Step 1 of {last}", f"Step {last} of {last}"]
     expect(page.locator("#ow-play")).to_have_text("Replay")
     page.click("#ow-prev")
@@ -174,7 +175,7 @@ def check_case(page, case, width):
         expect(page.locator("#ow-cuts")).to_be_hidden()
         count = len(case["payments"])
         assert page.evaluate(
-            COMPARE, {"payments": case["payments"], "label": case["paymentsLabel"]}
+            COMPARE, {"payments": case["payments"], "label": case["paymentsLabel"], "source": case["source"]}
         ) == [f"Payment 1 of {count}", f"Payment {count} of {count}"]
         check_layout(page, width)
         page.locator("#ow-seek").focus()
@@ -252,10 +253,10 @@ def check_failures(page, base):
 PREVIOUS = (
     "carried-reference", "flight-detection", "exchanged-pair", "flight-geometry",
     "field-capacity", "flight-kinematics", "flight-effects", "energy-closure",
-    "four-body-field", "unmarked-observer",
+    "four-body-field", "unmarked-observer", "radial-origin",
     "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "path-witness",
 )
-LATEST = ("three-source", "signed-source", "radial-origin", "flight-clocks")
+LATEST = ("three-source", "signed-source", "parked-charge", "flight-clocks")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 
@@ -301,15 +302,25 @@ def check_deep_links(browser, base, cases, width=375, experiments=DEEP_LINKS):
 def check_published_sources(request, cases):
     for key in LATEST:
         _, case = cases[key]
-        source = case["source"]
+        updates = [frame for frame in case["frames"] if "source" in frame]
+        if updates:
+            source, = {frame["source"] for frame in updates}
+            expected = {
+                "id": key,
+                "rows": case["rows"],
+                "frames": [{k: v for k, v in frame.items() if k != "source"} for frame in updates],
+            }
+        else:
+            source = case["source"]
+            expected = {k: v for k, v in case.items() if k != "source"}
         assert source.endswith("/README.md"), source
         owner, repo, kind, revision, path = urlsplit(source).path.lstrip("/").split("/", 4)
         assert kind == "blob" and len(revision) == 40
         directory = path.rsplit("/", 1)[0]
         evidence = request.get(f"https://raw.githubusercontent.com/{owner}/{repo}/{revision}/{directory}/replay.json")
         assert evidence.ok, (key, evidence.status)
-        assert evidence.json() == {k: v for k, v in case.items() if k != "source"}, key
-    print(f"{len(LATEST)} public source replays match their revision and every displayed record.", flush=True)
+        assert evidence.json() == expected, key
+    print(f"{len(LATEST)} public replay files match their pinned source records.", flush=True)
 
 
 def main():
