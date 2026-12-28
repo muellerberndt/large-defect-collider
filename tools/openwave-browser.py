@@ -32,6 +32,7 @@ def records():
         "flight-effects",
         "three-source",
         "four-body-field",
+        "unmarked-observer",
     } <= cases.keys()
     return cases
 
@@ -240,7 +241,7 @@ def check_failures(page, base):
     expect(page.locator("li[data-view=openwave]").first).to_be_visible()
 
 
-LATEST = ("field-capacity", "flight-kinematics", "flight-effects", "three-source", "four-body-field")
+LATEST = ("field-capacity", "flight-kinematics", "flight-effects", "three-source", "four-body-field", "unmarked-observer")
 DEEP_LINKS = ("carried-reference", "flight-detection", "exchanged-pair", "flight-geometry", *LATEST)
 
 
