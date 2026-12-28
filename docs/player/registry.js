@@ -41,7 +41,7 @@ export const openwaveCases = [
   {id: 'field-capacity', file: 'followups', rows: ['OW-04', 'OW-07'], question: 'Which two incoming doors can the payees distinguish from their own receipts?'},
   {id: 'flight-kinematics', file: 'followups', group: '2b', rows: ['OW-21', 'OW-27'], question: 'What would four stable sky directions reveal about the motion inferred from twelve receipt clocks?'},
   {id: 'flight-effects', file: 'followups', rows: ['OW-04'], question: 'What does observer 8 learn by reading one arrival together with an earlier entry?'},
-  {id: 'three-source', file: 'followups', revision: 'beba977a3', rows: ['OW-04', 'OW-07', 'OW-20', 'OW-30'], question: 'Do the same pair forecasts survive when a third source participates?'},
+  {id: 'three-source', file: 'followups', revision: '4cced1dd5', rows: ['OW-04', 'OW-07', 'OW-20', 'OW-30'], question: 'Do the same pair forecasts survive when a third source participates?'},
   {id: 'four-body-field', file: 'followups', group: '2b', rows: ['OW-04', 'OW-21', 'OW-30'], question: 'How many units let observers distinguish a line from a plane, and which doors can a local field predict?'},
   {id: 'unmarked-observer', file: 'followups', rows: ['OW-04', 'OW-30'], question: 'Can observer 0 predict the six outlet counts before its calibration pulse finishes?'},
   {id: 'sequential-response', file: 'followups', rows: ['OW-03', 'OW-04'], question: 'Does reading the middle sign change the first return of the same released unit?'},

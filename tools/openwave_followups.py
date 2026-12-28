@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
     "collective_current/flight_clocks/replay.json": "7727d0f3edcc82e95428e54ca3fba162eed265e1",
-    "three_source/replay.json": "beba977a3ffbe93b12632655776d91f93cc98e69",
+    "three_source/replay.json": "4cced1dd55fe0c451fce61adf41dae3377d0c0a5",
     "outlet_bounds/replay.json": "5f49bb4e3e17e1ec4c17dc02f21335f53f7c1392",
     "path_witness/replay.json": "7727d0f3edcc82e95428e54ca3fba162eed265e1",
     "energy_closure/replay.json": "f3b145372ffa4be439a4a7f308045df24c3c320b",
@@ -30,7 +30,7 @@ REPLAYS = {
     "field_capacity/replay.json": "34a37ec279075450af0c71376d8cb062eab36a30be77d355c0648dd0dc5526ea",
     "flight_kinematics/replay.json": "67f773dca0786a80f0663a4f98b2ca27a6b44275adf503df80dd8bf4db95d2b0",
     "flight_effects/replay.json": "01eb93b80fb5ae1f62dc73a3a1499c10b6ffe78f20613c8c69c885a7e4efe923",
-    "three_source/replay.json": "01b97ae7014e9ba96bc30c55b7506154fdb0b2886648bc1a26caed774f438c28",
+    "three_source/replay.json": "88d82baf46e76537e35e3550d3034e2df0668160eb9bf5cb9617acdd90fd1305",
     "four_body_field/replay.json": "35be613f852ea7b99b6c496a1f4d4e70939d8a619a89024e0e9cd04868424286",
     "unmarked_observer/replay.json": "adc1af9702557f64680bde9c7730bbcc20646579b7d85b6eef8ff1adc1db354d",
     "sequential_response/replay.json": "0698ac986c2ffa16be5b539d33cba486978b8b84b764b11b882292fe19f85a99",
