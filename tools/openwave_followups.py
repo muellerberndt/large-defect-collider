@@ -14,6 +14,8 @@ REPLAY_REVISIONS = {
     "path_witness/replay.json": "7727d0f3edcc82e95428e54ca3fba162eed265e1",
     "energy_closure/replay.json": "f3b145372ffa4be439a4a7f308045df24c3c320b",
     "collective_current/signed_source/replay.json": "4ad3c140c8878ea65edfda35ffec2274f83f0eac",
+    "particle_identification/joint/rest_transfer/probe/replay.json": "195a21e5350ce1e979be1e63699c9bbdb6cac512",
+    "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "195a21e5350ce1e979be1e63699c9bbdb6cac512",
 }
 REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 REPLAYS = {
@@ -41,6 +43,8 @@ REPLAYS = {
     "collective_current/signed_source/replay.json": "2707f8fa068f6687f7f9a9570c271194ed1d618b8d7432a6fb27f202dabe032b",
     "collective_current/equal_budget/replay.json": "feca4726388930cc4defb71be12e76536b0a0e865e9b70770c2b4612d9c9a740",
     "collective_current/flight_clocks/replay.json": "f2eacbe780d969b6d3efed50727ab821cf6a5c157aa416719e0118f991ea13d8",
+    "particle_identification/joint/rest_transfer/probe/replay.json": "e417c863b8e195962100a83685a29d1011d05733e320792b4b6674b36f5a4c45",
+    "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "fd0d5a5f9dd0038be8d70dd8f09af9a39e3e3c241fecf8e5843fcbda2136604f",
 }
 
 
