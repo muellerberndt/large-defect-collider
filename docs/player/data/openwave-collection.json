@@ -1,0 +1,190 @@
+[
+  {
+    "id": "covered-outlet",
+    "title": "Can a covered outlet hide a third exit?",
+    "rows": [
+      "OW-08",
+      "OW-09",
+      "OW-18",
+      "OW-24",
+      "OW-25"
+    ],
+    "preparation": "On two settled Level 0 banks six stations count their collector debits. One outlet is covered at a time. The replay compares phase-0 windows 4 and 69, then two separate simultaneous-grant arms.",
+    "scope": "Measures terminal counts and a detector blind spot shared by annihilation, neutral-lepton, meson, muon-decay and neutron-decay tests. Parent and product identities, radiation, charge, energy and polarization remain unmeasured here.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e/model/candidate_laws/level_indexed_repair/openwave/MEASUREMENTS.md#when-one-outlet-is-covered",
+    "frames": [
+      {
+        "label": "Two visible exits",
+        "substrate": "Whole Level 0, phase 0, window 4. Stations 32 and 33 each issue one payment to the collector. Station 35's outlet is covered.",
+        "observer": "Outlet stations 32 and 33",
+        "clock": "32 at credit 59 · 33 at credit 58",
+        "reading": "Both stations count their own collector debits. Their neighbours also compare traffic with 35.",
+        "values": [
+          {
+            "label": "Station 32",
+            "value": "exit ordinal 22, entry 124"
+          },
+          {
+            "label": "Station 33",
+            "value": "exit ordinal 22, entry 122"
+          }
+        ]
+      },
+      {
+        "label": "No payment into the covered station",
+        "substrate": "In window 4, neither neighbour sends a unit to 35 or receives one back. Station 35 begins and ends with one resident.",
+        "observer": "Neighbours 22 and 28",
+        "clock": "Phase 0 · window 4 · after settlement",
+        "reading": "With zero direct grants at 35, its two neighbours infer zero hidden exits. Opening its book confirms the two-exit total.",
+        "values": [
+          {
+            "label": "Neighbour net",
+            "value": "0"
+          },
+          {
+            "label": "Visible exits",
+            "value": "2"
+          },
+          {
+            "label": "Total inferred",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "The same two visible issuers",
+        "substrate": "In a second preparation, stations 32 and 33 again pay the collector. The same outlet at 35 remains covered.",
+        "observer": "Outlet stations 32 and 33",
+        "clock": "32 at credit 356 · 33 at credit 349",
+        "reading": "Window 69 has the same visible issuer counts as window 4. The other working contacts carry additional information.",
+        "values": [
+          {
+            "label": "Station 32",
+            "value": "exit ordinal 131, entry 748"
+          },
+          {
+            "label": "Station 33",
+            "value": "exit ordinal 129, entry 734"
+          }
+        ]
+      },
+      {
+        "label": "Read both neighbours",
+        "substrate": "22 receives a payment from 35 and then pays one back. Station 28 pays 35 once. Each observer reads its own signed entries.",
+        "observer": "Neighbours 22 and 28",
+        "clock": "22 at credit 511 · 28 at credit 483",
+        "reading": "Together they sent two units and received one. With no grant at 35 and equal initial and final holdings, the difference requires one hidden exit.",
+        "values": [
+          {
+            "label": "22 received",
+            "value": "ordinal 123, entry 1024"
+          },
+          {
+            "label": "22 paid",
+            "value": "ordinal 172, entry 1025"
+          },
+          {
+            "label": "28 paid",
+            "value": "ordinal 162, entry 969"
+          },
+          {
+            "label": "Neighbour net",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Uncover 35",
+        "substrate": "Station 35's sealed book records the collector debit inferred from the visible neighbours.",
+        "observer": "Station 35",
+        "clock": "credit 334, entry 703",
+        "reading": "The visible count stays at two. Reading all outlets confirms three terminal payments.",
+        "values": [
+          {
+            "label": "Hidden exit ordinal",
+            "value": "123"
+          },
+          {
+            "label": "Visible exits",
+            "value": "2"
+          },
+          {
+            "label": "Total inferred",
+            "value": "3"
+          },
+          {
+            "label": "Total counted",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "A concealed grant",
+        "substrate": "Separate simultaneous-grant control. One arm funds 33 and 34. The other also funds the covered station 35. Both arms clear.",
+        "observer": "All 37 working observers except 35",
+        "clock": "Each observer's complete book through collection",
+        "reading": "Across the two arms every visible working book is identical. The covered observer can receive a local grant and immediately pay it out without changing a neighbour's account.",
+        "values": [
+          {
+            "label": "Working transfers",
+            "value": "36"
+          },
+          {
+            "label": "Identical working books",
+            "value": "37"
+          },
+          {
+            "label": "32–37 outlets left visible",
+            "value": "32, 33, 34, 36, 37"
+          }
+        ]
+      },
+      {
+        "label": "Open the concealed book",
+        "substrate": "Both arms contain the exits from 33 and 34. Only the three-grant arm also contains the terminal issue by 35.",
+        "observer": "Stations 33, 34 and 35",
+        "clock": "35 at credit 54, entry 112",
+        "reading": "The 37 observers outside station 35 cannot choose between two and three actual exits from their books. Species, decay channels and daughter identities require additional measurements.",
+        "values": [
+          {
+            "label": "Station 33",
+            "value": "credit 54, entry 112"
+          },
+          {
+            "label": "Station 34",
+            "value": "credit 56, entry 116"
+          },
+          {
+            "label": "Station 35",
+            "value": "credit 54, entry 112"
+          },
+          {
+            "label": "Terminal counts",
+            "value": "2 / 3"
+          }
+        ]
+      },
+      {
+        "label": "What coverage buys",
+        "substrate": "The two whole Level 0 banks contribute 224 enrolled windows. In each window the six outlets are covered one at a time.",
+        "observer": "Six outlet stations and their working neighbours",
+        "clock": "224 windows · 1,344 covered-outlet comparisons",
+        "reading": "When at most one hidden grant and one hidden exit are allowed, a nonzero neighbour balance fixes both. At zero balance the two histories above survive.",
+        "values": [
+          {
+            "label": "Recovered with zero hidden grant",
+            "value": "720"
+          },
+          {
+            "label": "Concealed-grant controls",
+            "value": "624"
+          },
+          {
+            "label": "Unique binary grant/exit pair",
+            "value": "244"
+          }
+        ]
+      }
+    ]
+  }
+]

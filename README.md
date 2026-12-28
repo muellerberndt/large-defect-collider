@@ -40,6 +40,28 @@ The player opens every view at its own address, and the [experiment list](https:
 | [`?view=scattering`](https://ldc.floatingpragma.ai/?view=scattering) | Which of six outlets stayed quiet, read from the paid reports in Ada’s or Bea’s book? | `LIR-01-SIX-PORT-SCATTERING` |
 | [`?view=scattering#boundary-memory`](https://ldc.floatingpragma.ai/?view=scattering#boundary-memory) | Which three stations supplied the units, read from the first payments of six boundary stations? | `LIR-01-SIX-PORT-SCATTERING` |
 
+### OpenWave evidence replays
+
+These replays open at the first recorded comparison. The row tags identify the measurement each replay bears on. The scope below the player names the supplied apparatus and the part of the row that remains open. For the two flights, choose **Matched payments** to follow the sender’s debit and receiver’s credit through the entire tracked route.
+
+| OpenWave rows | Replay | Records |
+|---|---|---|
+| [OW-01] | [Can two equal parked responses make one?](https://ldc.floatingpragma.ai/?view=openwave&experiment=parked-charge) | Paid scans, split controls and indistinguishable mobile donors |
+| [OW-02] | [Weighing a prepared wave with kicks](https://ldc.floatingpragma.ai/?view=openwave&experiment=rest-energy) | Calibrated impulse, withheld kick and energy-offset control |
+| [OW-04] | [Ada’s returns on a whole Level 0 sphere](https://ldc.floatingpragma.ai/?view=openwave&experiment=free-flight) | Paired cuts on Ada’s clock and all 109 transfers of the first arm |
+| [OW-03] [OW-04] [OW-26] [OW-27] [OW-30] | [Observer 0’s returning probe](https://ldc.floatingpragma.ai/?view=openwave&experiment=tracked-return) | All 2,026 original-probe transfers on the bounded Level 202 patch, reserve controls and two compatible metric assignments |
+| [OW-08] [OW-09] [OW-18] [OW-24] [OW-25] | [Can a covered outlet hide a third exit?](https://ldc.floatingpragma.ai/?view=openwave&experiment=covered-outlet) | Outlet records, neighbours’ counts and a concealed grant |
+| [OW-20] | [Work at different radii](https://ldc.floatingpragma.ai/?view=openwave&experiment=electric-work) | One calibration interval and two withheld intervals on the mounted chamber |
+| [OW-31] | [Four lines and two spatial patterns](https://ldc.floatingpragma.ai/?view=openwave&experiment=atomic-orbitals) | Signed pages, reserved bands and spatial nodes on the mounted chamber |
+
+The source link in each replay opens its pinned [public candidate evidence](https://github.com/FloatingPragma/observer-patch-holography/tree/1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e/model/candidate_laws/level_indexed_repair). To verify the browser data against that checkout, set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
+
+```sh
+for reader in tools/openwave_*.py; do
+  python3 -B "$reader" "$candidate" --check || exit 1
+done
+```
+
 **2b · Shared order and geometry.** What several observers agree on, and which charts fit their records.
 
 | Address | Question | Records |

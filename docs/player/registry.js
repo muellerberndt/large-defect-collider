@@ -17,7 +17,25 @@ export const groups = [
 
 const page = ['level-hands.css'];
 
+// The row labels identify the measurement or its control. The pinned source gives its scope.
+export const openwaveCases = [
+  {id: 'free-flight', file: 'matter', rows: ['OW-04'], question: 'What does Ada record when one released unit returns to her on a whole sphere?'},
+  {id: 'tracked-return', file: 'flight', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Which payment returns to observer 0 on the bounded Level 202 patch?'},
+  {id: 'parked-charge', file: 'matter', rows: ['OW-01'], question: 'Can Ada and Bea tell parked stock from a mobile source?'},
+  {id: 'rest-energy', file: 'chamber', rows: ['OW-02'], question: 'What mass does the chamber infer from the kicks of a prepared wave?'},
+  {id: 'electric-work', file: 'chamber', rows: ['OW-20'], question: 'What change in work does the chamber record with distance?'},
+  {id: 'atomic-orbitals', file: 'chamber', rows: ['OW-31'], question: 'Which emission lines and spatial patterns does the prepared atom produce?'},
+  {id: 'covered-outlet', file: 'collection', rows: ['OW-08', 'OW-09', 'OW-18', 'OW-24', 'OW-25'], question: 'Can the neighbours count a third exit when one outlet is covered?'},
+];
+
 export const views = [
+  {
+    name: 'openwave', module: './level-view-openwave.js', css: ['level-view-openwave.css'],
+    title: 'OpenWave evidence replays', tests: ['tools/openwave-test.mjs', 'tools/openwave-browser.py'],
+    entries: openwaveCases.map(({id, rows, question}) => ({
+      group: '2a', params: {experiment: id}, rows, question, source: 'Candidate evidence · 1e1aeb234',
+    })),
+  },
   {
     name: 'settle', module: './level-view-settle.js', css: [], tests: ['tools/level-indexed-test.mjs', 'tools/level-browser.py'],
     title: 'Large Defect Collider',

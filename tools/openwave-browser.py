@@ -1,0 +1,276 @@
+"""Compare the OpenWave viewer with every published frame and payment in its data."""
+
+import json
+from urllib.parse import parse_qs, urljoin, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+from browser_site import DOCS, fits, served
+
+
+def records():
+    cases = {}
+    for path in (DOCS / "player/data").glob("openwave-*.json"):
+        for case in json.loads(path.read_bytes()):
+            assert case["id"] not in cases
+            cases[case["id"]] = (path.stem.removeprefix("openwave-"), case)
+    assert {
+        "free-flight",
+        "tracked-return",
+        "parked-charge",
+        "rest-energy",
+        "electric-work",
+        "atomic-orbitals",
+        "covered-outlet",
+    } <= cases.keys()
+    return cases
+
+
+def check_list(page, base, cases):
+    page.goto(base + "experiments.html")
+    entries = page.locator('li[data-view="openwave"] .ask > a:first-child')
+    expect(entries).to_have_count(len(cases))
+    registry = page.evaluate(
+        "async () => (await import('./player/registry.js')).openwaveCases"
+    )
+    assert {item["id"] for item in registry} == cases.keys()
+    seen = {}
+    for link in entries.all():
+        address = urljoin(base, link.get_attribute("href"))
+        query = parse_qs(urlsplit(address).query)
+        assert query["view"] == ["openwave"]
+        (key,) = query["experiment"]
+        assert key not in seen
+        item = next(i for i in registry if i["id"] == key)
+        file, case = cases[key]
+        assert item["file"] == file and item["rows"] == case["rows"]
+        assert item["question"] in link.inner_text()
+        assert [s.strip() for s in link.locator(".ow-tag").all_text_contents()] == [
+            f"[{r}]" for r in case["rows"]
+        ]
+        seen[key] = address
+    assert fits(page)
+    return seen
+
+
+# Dispatch the same range input event used when dragging or pressing arrows,
+# and read the visible text without importing the viewer or its renderer.
+COMPARE = """({frames, payments, label}) => {
+    const el = id => document.getElementById(id);
+    const text = id => el(id).textContent;
+    const pairs = id => [...el(id).children].map(div => ({
+        label:div.querySelector('dt').textContent,value:div.querySelector('dd').textContent,
+    }));
+    const same = (actual,wanted,step,field) => {
+        if (JSON.stringify(actual) !== JSON.stringify(wanted))
+            throw new Error('Step ' + step + ', ' + field + ': ' + JSON.stringify(actual)
+                + ' expected ' + JSON.stringify(wanted));
+    };
+    const seek = el('ow-seek');
+    const table = payments || frames;
+    const positions = [];
+    for (let i=0; i<table.length; i++) {
+        const cut=table[i], step=i+1;
+        seek.value=step;
+        seek.dispatchEvent(new Event('input',{bubbles:true}));
+        const position = (payments ? 'Payment ' : 'Step ') + step + ' of ' + table.length;
+        same(text('ow-position'),position,step,'position');
+        same(seek.getAttribute('aria-valuetext'),position,step,'slider announcement');
+        same(el('ow-prev').disabled,step===1,step,'previous button');
+        same(el('ow-next').disabled,step===table.length,step,'next button');
+        if (payments) {
+            const sender=[{label:'Station',value:String(cut.from)},
+                {label:'Book entry',value:String(cut.sendEntry)},{label:'Local credit',value:String(cut.sendCredit)}];
+            if(cut.door!=null) sender.push({label:'Outgoing door',value:String(cut.door)});
+            if(cut.ordinal!=null) sender.push({label:'Door ticket',value:String(cut.ordinal)});
+            const receiver=[{label:'Station',value:cut.to==null?'Collector':String(cut.to)}];
+            if(cut.receiveEntry!=null) receiver.push({label:'Book entry',value:String(cut.receiveEntry)});
+            if(cut.receiveCredit!=null) receiver.push({label:'Local credit',value:String(cut.receiveCredit)});
+            same(text('ow-left'),'Sender’s journal',step,'left panel');
+            same(text('ow-right'),'Receiver’s journal',step,'right panel');
+            same(text('ow-event'),'Debit at station '+cut.from,step,'payer');
+            same(text('ow-substrate'),label,step,'recorded arm');
+            same(text('ow-observer'),cut.receiveEntry==null?'Collector exit':'Receipt at station '+cut.to,step,'destination');
+            same(pairs('ow-sender'),sender,step,'sender record');
+            same(pairs('ow-values'),receiver,step,'receiver record');
+            same(text('ow-clock'),'',step,'shared clock field');
+            same(text('ow-reading'),cut.receiveEntry==null
+                ? 'The sender records the exit. The collector issues no matching book entry.'
+                : 'The two entries record the same payment. Each credit count belongs to its own station.',step,'interpretation');
+        } else {
+            for(const [id,field] of [['ow-event','label'],['ow-substrate','substrate'],['ow-observer','observer'],
+                                     ['ow-clock','clock'],['ow-reading','reading']])
+                same(text(id),cut[field],step,field);
+            same(pairs('ow-values'),cut.values,step,'readings');
+            const active=[...el('ow-cuts').querySelectorAll('[aria-current=step]')];
+            same(active.map(b=>b.textContent),[cut.label],step,'current cut');
+            const overflow=[...document.querySelectorAll('.ow-card,.ow-values dd,#ow-cuts button')]
+                .filter(n=>n.clientWidth && n.scrollWidth>n.clientWidth+1);
+            if(overflow.length) throw new Error('Panel overflows at '+position+': '+overflow[0].textContent);
+        }
+        if(i===0 || step===table.length) positions.push(position);
+    }
+    return positions;
+}"""
+
+
+def check_layout(page, width):
+    assert fits(page), f"Page overflows at {width}px"
+    panels = page.locator(".ow-panels > section")
+    expect(panels).to_have_count(2)
+    left, right = [panel.bounding_box() for panel in panels.all()]
+    if width <= 375:
+        assert right["y"] >= left["y"] + left["height"] - 1
+    else:
+        assert right["x"] >= left["x"] + left["width"] - 1
+
+
+def check_case(page, case, width):
+    expect(page.locator("h1")).to_have_text(case["title"])
+    assert page.title().startswith(case["title"])
+    assert page.locator("#ow-prep").text_content() == case["preparation"]
+    assert page.locator("#ow-scope").text_content() == case["scope"]
+    assert page.get_attribute("#ow-source", "href") == case["source"]
+    assert page.locator("#ow-rows span").all_text_contents() == [
+        f"[{r}]" for r in case["rows"]
+    ]
+    assert page.input_value("#ow-experiment") == case["id"]
+    assert page.input_value("#ow-seek") == "1" and page.is_disabled("#ow-prev")
+    buttons = page.locator("#ow-cuts button")
+    assert buttons.all_text_contents() == [f["label"] for f in case["frames"]]
+    check_layout(page, width)
+    last = len(case["frames"])
+    displayed = page.evaluate(COMPARE, {"frames": case["frames"]})
+    assert displayed == [f"Step 1 of {last}", f"Step {last} of {last}"]
+    expect(page.locator("#ow-play")).to_have_text("Replay")
+    page.click("#ow-prev")
+    assert page.input_value("#ow-seek") == str(last - 1)
+    page.click("#ow-next")
+    assert page.input_value("#ow-seek") == str(last)
+    buttons.first.click()
+    assert page.input_value("#ow-seek") == "1"
+    if "payments" in case:
+        expect(page.locator("#ow-mode-label")).to_be_visible()
+        page.select_option("#ow-mode", "payments")
+        expect(page.locator("#ow-cuts")).to_be_hidden()
+        count = len(case["payments"])
+        assert page.evaluate(
+            COMPARE, {"payments": case["payments"], "label": case["paymentsLabel"]}
+        ) == [f"Payment 1 of {count}", f"Payment {count} of {count}"]
+        check_layout(page, width)
+        page.locator("#ow-seek").focus()
+        page.keyboard.press("Home")
+        assert page.input_value("#ow-seek") == "1"
+        page.keyboard.press("ArrowRight")
+        assert page.input_value("#ow-seek") == "2"
+        page.select_option("#ow-mode", "evidence")
+        expect(page.locator("#ow-position")).to_have_text(f"Step 1 of {last}")
+    else:
+        expect(page.locator("#ow-mode-label")).to_be_hidden()
+
+
+def check_transport(page, base, first_address):
+    page.goto(base + "experiments.html")
+    setting = page.locator("input[type=checkbox]")
+    setting.check()
+    page.goto(first_address)
+    expect(page.locator("#ow-autoplay input")).to_be_checked()
+    expect(page.locator("#ow-play")).to_have_text("Pause")
+    page.clock.install()
+    page.select_option("#ow-mode", "payments")
+    page.clock.run_for(200)
+    assert int(page.input_value("#ow-seek")) >= 2
+    page.click("#ow-play")
+    stopped = page.input_value("#ow-seek")
+    page.clock.fast_forward(2000)
+    assert page.input_value("#ow-seek") == stopped
+    expect(page.locator("#ow-play")).to_have_text("Play")
+    page.locator("#ow-seek").focus()
+    page.keyboard.press("End")
+    expect(page.locator("#ow-play")).to_have_text("Replay")
+    page.click("#ow-play")
+    assert int(page.input_value("#ow-seek")) <= 2
+    page.locator("#ow-autoplay input").uncheck()
+    expect(page.locator("#ow-play")).to_have_text("Play")
+    page.reload()
+    expect(page.locator("#ow-autoplay input")).not_to_be_checked()
+    expect(page.locator("#ow-play")).to_have_text("Play")
+    assert page.input_value("#ow-seek") == "1"
+    # With autoplay off, selecting the last frame and playing restarts at one.
+    page.locator("#ow-cuts button").last.click()
+    page.click("#ow-play")
+    assert page.input_value("#ow-seek") == "1"
+    page.clock.run_for(2600)
+    assert page.input_value("#ow-seek") == "2"
+    page.click("#ow-play")
+    page.clock.fast_forward(8000)
+    assert page.input_value("#ow-seek") == "2"
+
+
+def check_failures(page, base):
+    url = base + "?view=openwave&experiment=free-flight"
+    match = "**/data/openwave-matter.json"
+    for operation, needle in [
+        (lambda r: r.fulfill(status=404, body="not found"), "HTTP 404"),
+        (
+            lambda r: r.fulfill(content_type="application/json", body="[]"),
+            "missing from the archive",
+        ),
+        (lambda r: r.abort(), "Could not load the replay"),
+    ]:
+        page.route(match, operation)
+        page.goto(url)
+        expect(page.get_by_role("status")).to_contain_text(needle)
+        expect(page.locator("#ow-play")).to_have_count(0)
+        expect(page.get_by_role("link", name="All experiments")).to_be_visible()
+        page.unroute(match, operation)
+    page.goto(base + "?view=openwave&experiment=unknown-case")
+    expect(page.get_by_role("status")).to_have_text("Unknown OpenWave replay.")
+    page.get_by_role("link", name="All experiments").click()
+    expect(page.locator("li[data-view=openwave]").first).to_be_visible()
+
+
+def main():
+    cases = records()
+    with served() as base, sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        for width in (1280, 375, 320):
+            page = browser.new_page(
+                viewport={"width": width, "height": 850},
+                is_mobile=width < 500,
+                has_touch=width < 500,
+            )
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on(
+                "console",
+                lambda msg: errors.append(msg.text) if msg.type == "error" else None,
+            )
+            links = check_list(page, base, cases)
+            for key, url in links.items():
+                if key == next(iter(links)):
+                    page.locator(
+                        f'li[data-view=openwave] a[href*="experiment={key}"]'
+                    ).first.click()
+                else:
+                    page.select_option("#ow-experiment", key)
+                expect(page).to_have_url(url)
+                check_case(page, cases[key][1], width)
+            assert not errors, errors
+            if width == 1280:
+                check_transport(page, base, links["free-flight"])
+                assert not errors, errors
+            print(
+                f"{width}px · {len(cases)} decks · {sum(len(c['frames']) for _, c in cases.values())} cuts · "
+                f"{sum(len(c.get('payments', [])) for _, c in cases.values())} matched tickets",
+                flush=True,
+            )
+            page.close()
+        failure_page = browser.new_page()
+        check_failures(failure_page, base)
+        browser.close()
+        print("Playback, persisted autoplay, data errors and list recovery passed.")
+
+
+if __name__ == "__main__":
+    main()

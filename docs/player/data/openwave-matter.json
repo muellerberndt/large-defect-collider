@@ -1,0 +1,1180 @@
+[
+  {
+    "id": "free-flight",
+    "title": "A free flight spreads a recorded difference",
+    "rows": [
+      "OW-04"
+    ],
+    "preparation": "Whole Level 0, seed 1477. Clear one common grant at 0, prepare separate single grants at 1 or 10, then release one unit from 0 in each arm.",
+    "scope": "A matched receipt locates each cut on Ada’s clock. The count of changed doors requires pooled notebooks. It shows persistence of a relative response; identifying a moving particle species requires an independent measurement.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e/model/candidate_laws/level_indexed_repair/openwave/MEASUREMENTS.md#ow-04--what-survives-deformation",
+    "frames": [
+      {
+        "label": "Prepare two copies",
+        "substrate": "From the same cleared bank, arm A funds station 1 and arm B funds 10. Both units are collected before the next release.",
+        "observer": "Stations 1 and 10 in their respective arms",
+        "clock": "A · credit 102 / entry 208 · B · credit 99 / entry 202",
+        "reading": "The earlier units leave only station 1 with a different last paid door across the two banks.",
+        "values": [
+          {
+            "label": "A first payee",
+            "value": "10"
+          },
+          {
+            "label": "B first payee",
+            "value": "15"
+          }
+        ]
+      },
+      {
+        "label": "Release from Ada",
+        "substrate": "Both arms give one new unit to Ada. She pays station 5 through her own door 2.",
+        "observer": "Ada (0) and station 5",
+        "clock": "Ada · credit 105 / entry 215 · station 5 · credit 102",
+        "reading": "No further grants are supplied during either 109-payment flight.",
+        "values": [
+          {
+            "label": "Launch",
+            "value": "0 → 5"
+          },
+          {
+            "label": "Ada’s door",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Ada’s return 1",
+        "substrate": "Arm A · 5 → 0 on payment 6. Arm B · 5 → 0 on payment 6.",
+        "observer": "Ada (0), with the 38 station books pooled at her matched receipts",
+        "clock": "Ada · credit 106 / entry 216 in both arms",
+        "reading": "Only station 1 has a different last issued door.",
+        "values": [
+          {
+            "label": "Different doors",
+            "value": "1 / 38"
+          },
+          {
+            "label": "A · sender entry",
+            "value": "5 / 211"
+          },
+          {
+            "label": "B · sender entry",
+            "value": "5 / 211"
+          }
+        ]
+      },
+      {
+        "label": "Ada’s return 2",
+        "substrate": "Arm A · 11 → 0 on payment 62. Arm B · 3 → 0 on payment 50.",
+        "observer": "Ada (0), with the 38 station books pooled at her matched receipts",
+        "clock": "Ada · credit 107 / entry 218 in both arms",
+        "reading": "The difference has spread across 21 station books. Ada received from different neighbours in the two arms.",
+        "values": [
+          {
+            "label": "Different doors",
+            "value": "21 / 38"
+          },
+          {
+            "label": "A · sender entry",
+            "value": "11 / 211"
+          },
+          {
+            "label": "B · sender entry",
+            "value": "3 / 211"
+          }
+        ]
+      },
+      {
+        "label": "Ada’s return 3",
+        "substrate": "Arm A · 3 → 0 on payment 84. Arm B · 11 → 0 on payment 68.",
+        "observer": "Ada (0), with the 38 station books pooled at her matched receipts",
+        "clock": "Ada · credit 108 / entry 220 in both arms",
+        "reading": "Seven stations still have different last issued doors.",
+        "values": [
+          {
+            "label": "Different doors",
+            "value": "7 / 38"
+          },
+          {
+            "label": "A · sender entry",
+            "value": "3 / 211"
+          },
+          {
+            "label": "B · sender entry",
+            "value": "11 / 211"
+          }
+        ]
+      },
+      {
+        "label": "Ada’s return 4",
+        "substrate": "Arm A · 5 → 0 on payment 100. Arm B · 5 → 0 on payment 100.",
+        "observer": "Ada (0), with the 38 station books pooled at her matched receipts",
+        "clock": "Ada · credit 109 / entry 222 in both arms",
+        "reading": "The difference is again confined to station 1. The two moving units have both reached Ada.",
+        "values": [
+          {
+            "label": "Different doors",
+            "value": "1 / 38"
+          },
+          {
+            "label": "A · sender entry",
+            "value": "5 / 217"
+          },
+          {
+            "label": "B · sender entry",
+            "value": "5 / 217"
+          }
+        ]
+      },
+      {
+        "label": "Collection in both arms",
+        "substrate": "Station 32 makes the terminal issue. The collector has no receipt clock.",
+        "observer": "Station 32",
+        "clock": "Credit 56 / entry 115 in both arms",
+        "reading": "The cleared books recover the ordered contrast 1 versus 10. The separate same-source control at 1 gives zero contrast.",
+        "values": [
+          {
+            "label": "Payments per arm",
+            "value": "109"
+          },
+          {
+            "label": "Terminal side",
+            "value": "1"
+          }
+        ]
+      }
+    ],
+    "paymentsLabel": "Arm A · earlier donor 1 · newly released at Ada (0) · collector 40",
+    "payments": [
+      {
+        "from": 0,
+        "to": 5,
+        "sendEntry": 215,
+        "receiveEntry": 206,
+        "sendCredit": 105,
+        "receiveCredit": 102
+      },
+      {
+        "from": 5,
+        "to": 16,
+        "sendEntry": 207,
+        "receiveEntry": 190,
+        "sendCredit": 102,
+        "receiveCredit": 94
+      },
+      {
+        "from": 16,
+        "to": 5,
+        "sendEntry": 191,
+        "receiveEntry": 208,
+        "sendCredit": 94,
+        "receiveCredit": 103
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "sendEntry": 209,
+        "receiveEntry": 196,
+        "sendCredit": 103,
+        "receiveCredit": 97
+      },
+      {
+        "from": 8,
+        "to": 5,
+        "sendEntry": 197,
+        "receiveEntry": 210,
+        "sendCredit": 97,
+        "receiveCredit": 104
+      },
+      {
+        "from": 5,
+        "to": 0,
+        "sendEntry": 211,
+        "receiveEntry": 216,
+        "sendCredit": 104,
+        "receiveCredit": 106
+      },
+      {
+        "from": 0,
+        "to": 3,
+        "sendEntry": 217,
+        "receiveEntry": 206,
+        "sendCredit": 106,
+        "receiveCredit": 102
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "sendEntry": 207,
+        "receiveEntry": 190,
+        "sendCredit": 102,
+        "receiveCredit": 94
+      },
+      {
+        "from": 6,
+        "to": 9,
+        "sendEntry": 191,
+        "receiveEntry": 190,
+        "sendCredit": 94,
+        "receiveCredit": 94
+      },
+      {
+        "from": 9,
+        "to": 6,
+        "sendEntry": 191,
+        "receiveEntry": 192,
+        "sendCredit": 94,
+        "receiveCredit": 95
+      },
+      {
+        "from": 6,
+        "to": 21,
+        "sendEntry": 193,
+        "receiveEntry": 158,
+        "sendCredit": 95,
+        "receiveCredit": 78
+      },
+      {
+        "from": 21,
+        "to": 32,
+        "sendEntry": 159,
+        "receiveEntry": 110,
+        "sendCredit": 78,
+        "receiveCredit": 54
+      },
+      {
+        "from": 32,
+        "to": 21,
+        "sendEntry": 111,
+        "receiveEntry": 160,
+        "sendCredit": 54,
+        "receiveCredit": 79
+      },
+      {
+        "from": 21,
+        "to": 22,
+        "sendEntry": 161,
+        "receiveEntry": 160,
+        "sendCredit": 79,
+        "receiveCredit": 79
+      },
+      {
+        "from": 22,
+        "to": 35,
+        "sendEntry": 161,
+        "receiveEntry": 114,
+        "sendCredit": 79,
+        "receiveCredit": 56
+      },
+      {
+        "from": 35,
+        "to": 28,
+        "sendEntry": 115,
+        "receiveEntry": 162,
+        "sendCredit": 56,
+        "receiveCredit": 80
+      },
+      {
+        "from": 28,
+        "to": 31,
+        "sendEntry": 163,
+        "receiveEntry": 158,
+        "sendCredit": 80,
+        "receiveCredit": 78
+      },
+      {
+        "from": 31,
+        "to": 36,
+        "sendEntry": 159,
+        "receiveEntry": 110,
+        "sendCredit": 78,
+        "receiveCredit": 54
+      },
+      {
+        "from": 36,
+        "to": 31,
+        "sendEntry": 111,
+        "receiveEntry": 160,
+        "sendCredit": 54,
+        "receiveCredit": 79
+      },
+      {
+        "from": 31,
+        "to": 18,
+        "sendEntry": 161,
+        "receiveEntry": 194,
+        "sendCredit": 79,
+        "receiveCredit": 96
+      },
+      {
+        "from": 18,
+        "to": 31,
+        "sendEntry": 195,
+        "receiveEntry": 162,
+        "sendCredit": 96,
+        "receiveCredit": 80
+      },
+      {
+        "from": 31,
+        "to": 28,
+        "sendEntry": 163,
+        "receiveEntry": 164,
+        "sendCredit": 80,
+        "receiveCredit": 81
+      },
+      {
+        "from": 28,
+        "to": 15,
+        "sendEntry": 165,
+        "receiveEntry": 192,
+        "sendCredit": 81,
+        "receiveCredit": 95
+      },
+      {
+        "from": 15,
+        "to": 10,
+        "sendEntry": 193,
+        "receiveEntry": 204,
+        "sendCredit": 95,
+        "receiveCredit": 101
+      },
+      {
+        "from": 10,
+        "to": 19,
+        "sendEntry": 205,
+        "receiveEntry": 190,
+        "sendCredit": 101,
+        "receiveCredit": 94
+      },
+      {
+        "from": 19,
+        "to": 16,
+        "sendEntry": 191,
+        "receiveEntry": 192,
+        "sendCredit": 94,
+        "receiveCredit": 95
+      },
+      {
+        "from": 16,
+        "to": 19,
+        "sendEntry": 193,
+        "receiveEntry": 192,
+        "sendCredit": 95,
+        "receiveCredit": 95
+      },
+      {
+        "from": 19,
+        "to": 10,
+        "sendEntry": 193,
+        "receiveEntry": 206,
+        "sendCredit": 95,
+        "receiveCredit": 102
+      },
+      {
+        "from": 10,
+        "to": 1,
+        "sendEntry": 207,
+        "receiveEntry": 209,
+        "sendCredit": 102,
+        "receiveCredit": 103
+      },
+      {
+        "from": 1,
+        "to": 4,
+        "sendEntry": 210,
+        "receiveEntry": 204,
+        "sendCredit": 103,
+        "receiveCredit": 101
+      },
+      {
+        "from": 4,
+        "to": 9,
+        "sendEntry": 205,
+        "receiveEntry": 192,
+        "sendCredit": 101,
+        "receiveCredit": 95
+      },
+      {
+        "from": 9,
+        "to": 4,
+        "sendEntry": 193,
+        "receiveEntry": 206,
+        "sendCredit": 95,
+        "receiveCredit": 102
+      },
+      {
+        "from": 4,
+        "to": 1,
+        "sendEntry": 207,
+        "receiveEntry": 211,
+        "sendCredit": 102,
+        "receiveCredit": 104
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "sendEntry": 212,
+        "receiveEntry": 204,
+        "sendCredit": 104,
+        "receiveCredit": 101
+      },
+      {
+        "from": 2,
+        "to": 13,
+        "sendEntry": 205,
+        "receiveEntry": 192,
+        "sendCredit": 101,
+        "receiveCredit": 95
+      },
+      {
+        "from": 13,
+        "to": 22,
+        "sendEntry": 193,
+        "receiveEntry": 162,
+        "sendCredit": 95,
+        "receiveCredit": 80
+      },
+      {
+        "from": 22,
+        "to": 13,
+        "sendEntry": 163,
+        "receiveEntry": 194,
+        "sendCredit": 80,
+        "receiveCredit": 96
+      },
+      {
+        "from": 13,
+        "to": 14,
+        "sendEntry": 195,
+        "receiveEntry": 192,
+        "sendCredit": 96,
+        "receiveCredit": 95
+      },
+      {
+        "from": 14,
+        "to": 29,
+        "sendEntry": 193,
+        "receiveEntry": 160,
+        "sendCredit": 95,
+        "receiveCredit": 79
+      },
+      {
+        "from": 29,
+        "to": 34,
+        "sendEntry": 161,
+        "receiveEntry": 112,
+        "sendCredit": 79,
+        "receiveCredit": 55
+      },
+      {
+        "from": 34,
+        "to": 29,
+        "sendEntry": 113,
+        "receiveEntry": 162,
+        "sendCredit": 55,
+        "receiveCredit": 80
+      },
+      {
+        "from": 29,
+        "to": 30,
+        "sendEntry": 163,
+        "receiveEntry": 160,
+        "sendCredit": 80,
+        "receiveCredit": 79
+      },
+      {
+        "from": 30,
+        "to": 37,
+        "sendEntry": 161,
+        "receiveEntry": 112,
+        "sendCredit": 79,
+        "receiveCredit": 55
+      },
+      {
+        "from": 37,
+        "to": 26,
+        "sendEntry": 113,
+        "receiveEntry": 162,
+        "sendCredit": 55,
+        "receiveCredit": 80
+      },
+      {
+        "from": 26,
+        "to": 37,
+        "sendEntry": 163,
+        "receiveEntry": 114,
+        "sendCredit": 80,
+        "receiveCredit": 56
+      },
+      {
+        "from": 37,
+        "to": 30,
+        "sendEntry": 115,
+        "receiveEntry": 162,
+        "sendCredit": 56,
+        "receiveCredit": 80
+      },
+      {
+        "from": 30,
+        "to": 19,
+        "sendEntry": 163,
+        "receiveEntry": 194,
+        "sendCredit": 80,
+        "receiveCredit": 96
+      },
+      {
+        "from": 19,
+        "to": 30,
+        "sendEntry": 195,
+        "receiveEntry": 164,
+        "sendCredit": 96,
+        "receiveCredit": 81
+      },
+      {
+        "from": 30,
+        "to": 29,
+        "sendEntry": 165,
+        "receiveEntry": 164,
+        "sendCredit": 81,
+        "receiveCredit": 81
+      },
+      {
+        "from": 29,
+        "to": 14,
+        "sendEntry": 165,
+        "receiveEntry": 194,
+        "sendCredit": 81,
+        "receiveCredit": 96
+      },
+      {
+        "from": 14,
+        "to": 11,
+        "sendEntry": 195,
+        "receiveEntry": 208,
+        "sendCredit": 96,
+        "receiveCredit": 103
+      },
+      {
+        "from": 11,
+        "to": 18,
+        "sendEntry": 209,
+        "receiveEntry": 196,
+        "sendCredit": 103,
+        "receiveCredit": 97
+      },
+      {
+        "from": 18,
+        "to": 17,
+        "sendEntry": 197,
+        "receiveEntry": 196,
+        "sendCredit": 97,
+        "receiveCredit": 97
+      },
+      {
+        "from": 17,
+        "to": 26,
+        "sendEntry": 197,
+        "receiveEntry": 164,
+        "sendCredit": 97,
+        "receiveCredit": 81
+      },
+      {
+        "from": 26,
+        "to": 25,
+        "sendEntry": 165,
+        "receiveEntry": 162,
+        "sendCredit": 81,
+        "receiveCredit": 80
+      },
+      {
+        "from": 25,
+        "to": 26,
+        "sendEntry": 163,
+        "receiveEntry": 166,
+        "sendCredit": 80,
+        "receiveCredit": 82
+      },
+      {
+        "from": 26,
+        "to": 17,
+        "sendEntry": 167,
+        "receiveEntry": 198,
+        "sendCredit": 82,
+        "receiveCredit": 98
+      },
+      {
+        "from": 17,
+        "to": 4,
+        "sendEntry": 199,
+        "receiveEntry": 208,
+        "sendCredit": 98,
+        "receiveCredit": 103
+      },
+      {
+        "from": 4,
+        "to": 17,
+        "sendEntry": 209,
+        "receiveEntry": 200,
+        "sendCredit": 103,
+        "receiveCredit": 99
+      },
+      {
+        "from": 17,
+        "to": 18,
+        "sendEntry": 201,
+        "receiveEntry": 198,
+        "sendCredit": 99,
+        "receiveCredit": 98
+      },
+      {
+        "from": 18,
+        "to": 11,
+        "sendEntry": 199,
+        "receiveEntry": 210,
+        "sendCredit": 98,
+        "receiveCredit": 104
+      },
+      {
+        "from": 11,
+        "to": 0,
+        "sendEntry": 211,
+        "receiveEntry": 218,
+        "sendCredit": 104,
+        "receiveCredit": 107
+      },
+      {
+        "from": 0,
+        "to": 11,
+        "sendEntry": 219,
+        "receiveEntry": 212,
+        "sendCredit": 107,
+        "receiveCredit": 105
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "sendEntry": 213,
+        "receiveEntry": 196,
+        "sendCredit": 105,
+        "receiveCredit": 97
+      },
+      {
+        "from": 14,
+        "to": 13,
+        "sendEntry": 197,
+        "receiveEntry": 196,
+        "sendCredit": 97,
+        "receiveCredit": 97
+      },
+      {
+        "from": 13,
+        "to": 2,
+        "sendEntry": 197,
+        "receiveEntry": 206,
+        "sendCredit": 97,
+        "receiveCredit": 102
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "sendEntry": 207,
+        "receiveEntry": 213,
+        "sendCredit": 102,
+        "receiveCredit": 105
+      },
+      {
+        "from": 1,
+        "to": 10,
+        "sendEntry": 214,
+        "receiveEntry": 208,
+        "sendCredit": 105,
+        "receiveCredit": 103
+      },
+      {
+        "from": 10,
+        "to": 15,
+        "sendEntry": 209,
+        "receiveEntry": 194,
+        "sendCredit": 103,
+        "receiveCredit": 96
+      },
+      {
+        "from": 15,
+        "to": 12,
+        "sendEntry": 195,
+        "receiveEntry": 192,
+        "sendCredit": 96,
+        "receiveCredit": 95
+      },
+      {
+        "from": 12,
+        "to": 23,
+        "sendEntry": 193,
+        "receiveEntry": 160,
+        "sendCredit": 95,
+        "receiveCredit": 79
+      },
+      {
+        "from": 23,
+        "to": 34,
+        "sendEntry": 161,
+        "receiveEntry": 114,
+        "sendCredit": 79,
+        "receiveCredit": 56
+      },
+      {
+        "from": 34,
+        "to": 23,
+        "sendEntry": 115,
+        "receiveEntry": 162,
+        "sendCredit": 56,
+        "receiveCredit": 80
+      },
+      {
+        "from": 23,
+        "to": 12,
+        "sendEntry": 163,
+        "receiveEntry": 194,
+        "sendCredit": 80,
+        "receiveCredit": 96
+      },
+      {
+        "from": 12,
+        "to": 15,
+        "sendEntry": 195,
+        "receiveEntry": 196,
+        "sendCredit": 96,
+        "receiveCredit": 97
+      },
+      {
+        "from": 15,
+        "to": 28,
+        "sendEntry": 197,
+        "receiveEntry": 166,
+        "sendCredit": 97,
+        "receiveCredit": 82
+      },
+      {
+        "from": 28,
+        "to": 35,
+        "sendEntry": 167,
+        "receiveEntry": 116,
+        "sendCredit": 82,
+        "receiveCredit": 57
+      },
+      {
+        "from": 35,
+        "to": 22,
+        "sendEntry": 117,
+        "receiveEntry": 164,
+        "sendCredit": 57,
+        "receiveCredit": 81
+      },
+      {
+        "from": 22,
+        "to": 21,
+        "sendEntry": 165,
+        "receiveEntry": 162,
+        "sendCredit": 81,
+        "receiveCredit": 80
+      },
+      {
+        "from": 21,
+        "to": 6,
+        "sendEntry": 163,
+        "receiveEntry": 194,
+        "sendCredit": 80,
+        "receiveCredit": 96
+      },
+      {
+        "from": 6,
+        "to": 3,
+        "sendEntry": 195,
+        "receiveEntry": 208,
+        "sendCredit": 96,
+        "receiveCredit": 103
+      },
+      {
+        "from": 3,
+        "to": 12,
+        "sendEntry": 209,
+        "receiveEntry": 196,
+        "sendCredit": 103,
+        "receiveCredit": 97
+      },
+      {
+        "from": 12,
+        "to": 3,
+        "sendEntry": 197,
+        "receiveEntry": 210,
+        "sendCredit": 97,
+        "receiveCredit": 104
+      },
+      {
+        "from": 3,
+        "to": 0,
+        "sendEntry": 211,
+        "receiveEntry": 220,
+        "sendCredit": 104,
+        "receiveCredit": 108
+      },
+      {
+        "from": 0,
+        "to": 5,
+        "sendEntry": 221,
+        "receiveEntry": 212,
+        "sendCredit": 108,
+        "receiveCredit": 105
+      },
+      {
+        "from": 5,
+        "to": 16,
+        "sendEntry": 213,
+        "receiveEntry": 194,
+        "sendCredit": 105,
+        "receiveCredit": 96
+      },
+      {
+        "from": 16,
+        "to": 27,
+        "sendEntry": 195,
+        "receiveEntry": 160,
+        "sendCredit": 96,
+        "receiveCredit": 79
+      },
+      {
+        "from": 27,
+        "to": 16,
+        "sendEntry": 161,
+        "receiveEntry": 196,
+        "sendCredit": 79,
+        "receiveCredit": 97
+      },
+      {
+        "from": 16,
+        "to": 5,
+        "sendEntry": 197,
+        "receiveEntry": 214,
+        "sendCredit": 97,
+        "receiveCredit": 106
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "sendEntry": 215,
+        "receiveEntry": 198,
+        "sendCredit": 106,
+        "receiveCredit": 98
+      },
+      {
+        "from": 8,
+        "to": 25,
+        "sendEntry": 199,
+        "receiveEntry": 164,
+        "sendCredit": 98,
+        "receiveCredit": 81
+      },
+      {
+        "from": 25,
+        "to": 32,
+        "sendEntry": 165,
+        "receiveEntry": 112,
+        "sendCredit": 81,
+        "receiveCredit": 55
+      },
+      {
+        "from": 32,
+        "to": 25,
+        "sendEntry": 113,
+        "receiveEntry": 166,
+        "sendCredit": 55,
+        "receiveCredit": 82
+      },
+      {
+        "from": 25,
+        "to": 8,
+        "sendEntry": 167,
+        "receiveEntry": 200,
+        "sendCredit": 82,
+        "receiveCredit": 99
+      },
+      {
+        "from": 8,
+        "to": 7,
+        "sendEntry": 201,
+        "receiveEntry": 194,
+        "sendCredit": 99,
+        "receiveCredit": 96
+      },
+      {
+        "from": 7,
+        "to": 2,
+        "sendEntry": 195,
+        "receiveEntry": 208,
+        "sendCredit": 96,
+        "receiveCredit": 103
+      },
+      {
+        "from": 2,
+        "to": 7,
+        "sendEntry": 209,
+        "receiveEntry": 196,
+        "sendCredit": 103,
+        "receiveCredit": 97
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "sendEntry": 197,
+        "receiveEntry": 202,
+        "sendCredit": 97,
+        "receiveCredit": 100
+      },
+      {
+        "from": 8,
+        "to": 5,
+        "sendEntry": 203,
+        "receiveEntry": 216,
+        "sendCredit": 100,
+        "receiveCredit": 107
+      },
+      {
+        "from": 5,
+        "to": 0,
+        "sendEntry": 217,
+        "receiveEntry": 222,
+        "sendCredit": 107,
+        "receiveCredit": 109
+      },
+      {
+        "from": 0,
+        "to": 3,
+        "sendEntry": 223,
+        "receiveEntry": 212,
+        "sendCredit": 109,
+        "receiveCredit": 105
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "sendEntry": 213,
+        "receiveEntry": 196,
+        "sendCredit": 105,
+        "receiveCredit": 97
+      },
+      {
+        "from": 6,
+        "to": 9,
+        "sendEntry": 197,
+        "receiveEntry": 194,
+        "sendCredit": 97,
+        "receiveCredit": 96
+      },
+      {
+        "from": 9,
+        "to": 24,
+        "sendEntry": 195,
+        "receiveEntry": 160,
+        "sendCredit": 96,
+        "receiveCredit": 79
+      },
+      {
+        "from": 24,
+        "to": 9,
+        "sendEntry": 161,
+        "receiveEntry": 196,
+        "sendCredit": 79,
+        "receiveCredit": 97
+      },
+      {
+        "from": 9,
+        "to": 6,
+        "sendEntry": 197,
+        "receiveEntry": 198,
+        "sendCredit": 97,
+        "receiveCredit": 98
+      },
+      {
+        "from": 6,
+        "to": 21,
+        "sendEntry": 199,
+        "receiveEntry": 164,
+        "sendCredit": 98,
+        "receiveCredit": 81
+      },
+      {
+        "from": 21,
+        "to": 32,
+        "sendEntry": 165,
+        "receiveEntry": 114,
+        "sendCredit": 81,
+        "receiveCredit": 56
+      },
+      {
+        "from": 32,
+        "to": 40,
+        "sendEntry": 115,
+        "receiveEntry": null,
+        "sendCredit": 56,
+        "receiveCredit": null
+      }
+    ]
+  },
+  {
+    "id": "parked-charge",
+    "title": "Can a parked response split into equal halves?",
+    "rows": [
+      "OW-01"
+    ],
+    "preparation": "Whole Level 0, seed 1477. Compare each separately funded preparation with its blank. After collection, Ada and Bea independently read the 38 earlier paid directions using calibrated pulses.",
+    "scope": "Ten additive parities exclude two equal halves of a single parked response on this instrument. The mobile control gives identical local histories with distinct parked responses. An independent moving electric-charge reading remains open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e/model/candidate_laws/level_indexed_repair/openwave/MEASUREMENTS.md#ow-01--can-two-equal-responses-make-one",
+    "frames": [
+      {
+        "label": "Measure the blank",
+        "substrate": "The laboratory leaves the cleared bank at its opening directions and pays for a full 38-station scan.",
+        "observer": "Ada (0) and Bea (11), separate local books",
+        "clock": "Ada · credit 208,691 / entry 417,708 · Bea · credit 198,858 / entry 410,678",
+        "reading": "Both readers decode all 38 directions. This scan supplies the reference for the ten changes of parity.",
+        "values": [
+          {
+            "label": "Working stations",
+            "value": "38"
+          },
+          {
+            "label": "Blank contrast",
+            "value": "0000000000"
+          }
+        ]
+      },
+      {
+        "label": "Read the single funded station",
+        "substrate": "One unit was released at 6 and collected. The subsequent scan reports station 6’s earlier last issue.",
+        "observer": "Ada (0), gate 6 on her scanner",
+        "clock": "Ada · credits 17,762 to 24,845",
+        "reading": "Two paid delimiters enclose a calibrated credit interval. Its decoded digit identifies the earlier paid side at 6.",
+        "values": [
+          {
+            "label": "Credit interval",
+            "value": "7083"
+          },
+          {
+            "label": "One pulse at 6",
+            "value": "7080"
+          },
+          {
+            "label": "Last side at 6",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Complete the single-unit scan",
+        "substrate": "Both readers finish the scan after station 37’s report.",
+        "observer": "Ada and Bea",
+        "clock": "Ada · credit 183,698 / entry 367,398 · Bea · credit 179,076 / entry 371,114",
+        "reading": "Their direction lists agree. Relative to the blank, the response has a nonzero ten-bit signature. Adding any two identical responses would give zero in every bit.",
+        "values": [
+          {
+            "label": "Ten-bit change",
+            "value": "0010000110"
+          },
+          {
+            "label": "Possible donor sites with nonzero change",
+            "value": "38 / 38"
+          }
+        ]
+      },
+      {
+        "label": "Double at the same station",
+        "substrate": "On a separate copy, station 6 receives two units and clears them before the scan.",
+        "observer": "Ada and Bea",
+        "clock": "Ada · credit 136,079 / entry 272,322 · Bea · credit 122,307 / entry 244,616",
+        "reading": "The ten-bit change vanishes. A zero signature can therefore include two genuine units.",
+        "values": [
+          {
+            "label": "Ten-bit change",
+            "value": "0000000000"
+          }
+        ]
+      },
+      {
+        "label": "Split three actual units",
+        "substrate": "Compare three units at 6 with one unit at each of 3, 9 and 21. Both preparations clear.",
+        "observer": "Ada and Bea, at the same respective scan-end credits in both arms",
+        "clock": "Ada · credit 142,613 / entry 285,390 · Bea · credit 132,189 / entry 264,380",
+        "reading": "The whole 38-door reading agrees across these two ways of supplying three units. This split is representable on the measured instrument.",
+        "values": [
+          {
+            "label": "Matched door reports",
+            "value": "38 / 38"
+          },
+          {
+            "label": "Ten-bit change",
+            "value": "0010000110"
+          }
+        ]
+      },
+      {
+        "label": "Recombine the two triples",
+        "substrate": "Compare the pooled triples with six units at station 6 on a fresh copy.",
+        "observer": "Ada and Bea",
+        "clock": "Ada · credit 92,429 / entry 185,022 · Bea · credit 81,438 / entry 162,878",
+        "reading": "Their entire scanned response agrees again and the combined signature is zero.",
+        "values": [
+          {
+            "label": "Matched door reports",
+            "value": "38 / 38"
+          },
+          {
+            "label": "Ten-bit change",
+            "value": "0000000000"
+          }
+        ]
+      },
+      {
+        "label": "Mobile control · Ada",
+        "substrate": "Release one unit from 7 in one copy or from 20 in the other. Compare the reader’s complete moving-packet window.",
+        "observer": "Ada (0)",
+        "clock": "Credits 99–101 / entries 200–205 on both arms",
+        "reading": "Ada receives from 3 first and finishes by paying 5 in both arms. The source alternatives have distinct parked signatures.",
+        "values": [
+          {
+            "label": "Identical local entries",
+            "value": "6"
+          },
+          {
+            "label": "Parked change · donor 7",
+            "value": "0001001001"
+          },
+          {
+            "label": "Parked change · donor 20",
+            "value": "1010000001"
+          }
+        ]
+      },
+      {
+        "label": "Mobile control · Bea",
+        "substrate": "Release one unit from 7 in one copy or from 20 in the other. Compare the reader’s complete moving-packet window.",
+        "observer": "Bea (11)",
+        "clock": "Credits 96–98 / entries 194–199 on both arms",
+        "reading": "Bea receives from 0 first and finishes by paying 0 in both arms. The source alternatives have distinct parked signatures.",
+        "values": [
+          {
+            "label": "Identical local entries",
+            "value": "6"
+          },
+          {
+            "label": "Parked change · donor 7",
+            "value": "0001001001"
+          },
+          {
+            "label": "Parked change · donor 20",
+            "value": "1010000001"
+          }
+        ]
+      }
+    ]
+  }
+]

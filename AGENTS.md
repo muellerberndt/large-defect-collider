@@ -14,3 +14,5 @@
 - A reader ported from the law's code must reproduce the law's records before a view shows its numbers. Released runs and their checks: [floatingpragma.ai/experiments](https://floatingpragma.ai/experiments/). Name runs by their release identifiers.
 - Every page is data first and text at a minimum: one-line captions in observer terms, as plain sentences in the present tense.
 - Check pages in a headless browser before pushing: every view loads at phone and desktop widths with no console error, and every stored replay marked for the browser loads and plays (`python3 -B tools/<check>-browser.py`, and the replay view with `?base=` on a local copy of the release).
+
+When an OpenWave experiment has replayable observer records, add it to the player and tag its entry and replay with each affected row, for example `[OW-04]`. Link the pinned evidence, show the local readings and the discriminating control, and identify which part of the row the experiment tests. Link back to the replay from the candidate’s evidence.

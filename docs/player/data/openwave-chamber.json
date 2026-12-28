@@ -1,0 +1,391 @@
+[
+  {
+    "id": "rest-energy",
+    "title": "Weighing a prepared wave with kicks",
+    "rows": [
+      "OW-02"
+    ],
+    "preparation": "A six-home chamber sends signed impulse readings over funded contacts. A separate grating fixes the wavelength of the applied kicks.",
+    "scope": "This measures a kinetic coefficient of the mounted chamber. An absolute electron rest energy and identification of a free electron remain open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e/model/candidate_laws/level_indexed_repair/openwave/MEASUREMENTS.md#ow-02--what-does-the-grating-weigh",
+    "frames": [
+      {
+        "label": "Calibrate two kicks",
+        "substrate": "The bound preparation receives opposite kicks at 8 and 16 grating units.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 21,709 · Bea 44,202 local credits",
+        "reading": "Their recoil ratio predicts the work of a stronger kick before that signed word is read.",
+        "values": [
+          {
+            "label": "Work at 8",
+            "value": "31.329–31.339"
+          },
+          {
+            "label": "Work at 16",
+            "value": "117.658–117.668"
+          },
+          {
+            "label": "Forecast at 24",
+            "value": "237.689–238.006"
+          }
+        ]
+      },
+      {
+        "label": "Read the withheld kick",
+        "substrate": "The sender delivers the signed pair of delays for both directions of the 24-unit kick.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 29,101 · Bea 58,890 local credits",
+        "reading": "Both observers decode the same result inside the interval set by the earlier kicks.",
+        "values": [
+          {
+            "label": "Observed work at 24",
+            "value": "237.847–237.857"
+          },
+          {
+            "label": "Previous forecast",
+            "value": "237.689–238.006"
+          }
+        ]
+      },
+      {
+        "label": "Weigh the two chambers",
+        "substrate": "In two separate runs an adjacent-site preparation receives the same grating kick.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 40,189 · Bea 80,922 local credits in each run",
+        "reading": "The two readers distinguish the original and doubled chambers with the chamber names withheld.",
+        "values": [
+          {
+            "label": "Original kinetic mass",
+            "value": "0.9939–1.0063"
+          },
+          {
+            "label": "Doubled kinetic mass",
+            "value": "0.2498–0.2502"
+          },
+          {
+            "label": "Different words so far",
+            "value": "16 of 20"
+          }
+        ]
+      },
+      {
+        "label": "Change the apparatus",
+        "substrate": "Separate control runs shift the energy zero or scale the external grating with the chamber.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 54,973 · Bea 110,298 local credits in each run",
+        "reading": "The shifted energy zero gives an overlapping mass. Scaling the grating restores every original word.",
+        "values": [
+          {
+            "label": "Shifted kinetic mass",
+            "value": "0.9937–1.0061"
+          },
+          {
+            "label": "Restored signed words",
+            "value": "28 of 28"
+          }
+        ]
+      },
+      {
+        "label": "Test a spacing alias",
+        "substrate": "An independent aperture sends three passage readings for bins 1, 16 and 128.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 8,773 · Bea 18,498 local credits in the aperture run",
+        "reading": "A longer-spacing alternative that matched the impulse codes fails at the middle aperture.",
+        "values": [
+          {
+            "label": "Original and doubled",
+            "value": "pass · pass · stop"
+          },
+          {
+            "label": "Long-spacing alias",
+            "value": "pass · stop · stop"
+          }
+        ]
+      }
+    ],
+    "fingerprints": [
+      {
+        "label": "books.json",
+        "value": "9ffb41b5e8240bbe595c10228352a22fbe6d7e99e9eb6865f76c38bb1cdf4983"
+      },
+      {
+        "label": "results.json",
+        "value": "ade736531682abbd49d6235fe68a1354c19a5f5ed0e08b94717375be8d397f4a"
+      },
+      {
+        "label": "aperture.json",
+        "value": "309d942e48936f0bdf264336419ebb9f19a588639a6fc873877c53c4a091d8cd"
+      },
+      {
+        "label": "read.py",
+        "value": "c585f4cb7b9c0dc6c7c5b22091b5e054f7bdf0e454d9cb26f31d2c8def67d711"
+      }
+    ]
+  },
+  {
+    "id": "electric-work",
+    "title": "Does the potential weaken with distance?",
+    "rows": [
+      "OW-20"
+    ],
+    "preparation": "Four preparations occupy radial bins of one chamber. Subtracting consecutive energy readings cancels their common kinetic term.",
+    "scope": "The radial ruler, the binding interaction and its source coupling are supplied. The comparison tests the 1/r shape over these intervals. The native electric coupling and its absolute strength remain open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e/model/candidate_laws/level_indexed_repair/openwave/MEASUREMENTS.md#ow-20--what-do-three-ranges-measure",
+    "frames": [
+      {
+        "label": "Set the first interval",
+        "substrate": "The prepared source is unchanged while the chamber reports the energies at bins 16 and 32.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 47,581 · Bea 95,610 local credits",
+        "reading": "Calibrate a 1/r potential on this interval. It predicts a smaller rise on each of the next two intervals.",
+        "values": [
+          {
+            "label": "Measured 16 to 32",
+            "value": "0.4953–0.5047"
+          },
+          {
+            "label": "Forecast 32 to 64",
+            "value": "0.2476–0.2524"
+          },
+          {
+            "label": "Forecast 64 to 128",
+            "value": "0.1238–0.1262"
+          }
+        ]
+      },
+      {
+        "label": "Double the radius",
+        "substrate": "A funded signed message carries the energy at bin 64.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 51,277 · Bea 102,954 local credits",
+        "reading": "Subtracting the energy at 32 gives the first held reading. Its uncertainty overlaps the 1/r prediction.",
+        "values": [
+          {
+            "label": "Measured 32 to 64",
+            "value": "0.2453–0.2547"
+          },
+          {
+            "label": "Forecast",
+            "value": "0.2476–0.2524"
+          }
+        ]
+      },
+      {
+        "label": "Double the radius again",
+        "substrate": "The final signed message carries the energy at bin 128.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 54,973 · Bea 110,298 local credits",
+        "reading": "The second held interval also agrees. A linear potential and a logarithmic potential each miss both held readings.",
+        "values": [
+          {
+            "label": "Measured 64 to 128",
+            "value": "0.1206–0.1300"
+          },
+          {
+            "label": "Forecast",
+            "value": "0.1238–0.1262"
+          },
+          {
+            "label": "Held intervals matched",
+            "value": "1/r: 2 of 2 · linear: 0 · logarithmic: 0"
+          }
+        ]
+      }
+    ],
+    "fingerprints": [
+      {
+        "label": "books.json",
+        "value": "9ffb41b5e8240bbe595c10228352a22fbe6d7e99e9eb6865f76c38bb1cdf4983"
+      },
+      {
+        "label": "results.json",
+        "value": "ade736531682abbd49d6235fe68a1354c19a5f5ed0e08b94717375be8d397f4a"
+      },
+      {
+        "label": "read.py",
+        "value": "c585f4cb7b9c0dc6c7c5b22091b5e054f7bdf0e454d9cb26f31d2c8def67d711"
+      }
+    ]
+  },
+  {
+    "id": "atomic-orbitals",
+    "title": "Four lines and two spatial patterns",
+    "rows": [
+      "OW-31"
+    ],
+    "preparation": "The calibrated kinetic and attractive terms of the radial chamber predict four frequency bands. The mounted optical receiver and the local spatial taps have separate acquisition runs.",
+    "scope": "Each line is predicted for an installed binding operator and a calibrated detector. The repair transports the readings and supplies retention on the protected source preparation. Native particle binding remains open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e/model/candidate_laws/level_indexed_repair/openwave/MEASUREMENTS.md#ow-31--which-bands-and-nodes-were-predicted",
+    "frames": [
+      {
+        "label": "Predict four bands",
+        "substrate": "The chamber calibration fixes the coefficients of a finite radial operator.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 54,973 · Bea 110,298 local credits · calibration run",
+        "reading": "Bound its transitions before examining the later optical runs. Frequencies are cycles per direct contact.",
+        "values": [
+          {
+            "label": "Band 3",
+            "value": "0.05051–0.05374"
+          },
+          {
+            "label": "Band 4",
+            "value": "0.06829–0.07243"
+          },
+          {
+            "label": "Band 5",
+            "value": "0.07652–0.08108"
+          },
+          {
+            "label": "Band 6",
+            "value": "0.08099–0.08578"
+          }
+        ]
+      },
+      {
+        "label": "Read the source",
+        "substrate": "A new optical run begins. Bea’s first debit and her first report to Ada identify one retained unit.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 1 · Bea 2 local credits",
+        "reading": "The source reading precedes the first optical sample. Concealing a local grant defeats this inference.",
+        "values": [
+          {
+            "label": "Inferred retained units",
+            "value": "1"
+          },
+          {
+            "label": "First optical sample",
+            "value": "Ada 17 · Bea 41 local credits"
+          }
+        ]
+      },
+      {
+        "label": "Receive a signed sample",
+        "substrate": "Each direct contact delivers the next calibrated signed sample to the mounted receiver.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 38 · Bea 92 local credits",
+        "reading": "On contact eight the two local books give the same converter word.",
+        "values": [
+          {
+            "label": "Direct contact",
+            "value": "8"
+          },
+          {
+            "label": "Signed sample",
+            "value": "7517"
+          }
+        ]
+      },
+      {
+        "label": "Open the full spectrum",
+        "substrate": "The populated-source receiver completes its run of 131,072 signed samples.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 393,230 · Bea 917,540 local credits",
+        "reading": "A registered peak falls in each forecast band. Other peaks lie outside them.",
+        "values": [
+          {
+            "label": "Four Fourier bins",
+            "value": "6,828, 9,217, 10,323, 10,924"
+          },
+          {
+            "label": "All resolved peaks",
+            "value": "38"
+          },
+          {
+            "label": "Predicted bands occupied",
+            "value": "4 of 4"
+          }
+        ]
+      },
+      {
+        "label": "Run the source control",
+        "substrate": "A matched optical run starts with the source unable to retain an additional unit.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 393,230 · Bea 917,539 local credits · control run",
+        "reading": "All three resolved peaks fall outside the four forecast bands.",
+        "values": [
+          {
+            "label": "Held bands occupied",
+            "value": "0 of 4"
+          },
+          {
+            "label": "All resolved peaks",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Read the spatial nodes",
+        "substrate": "A separate run prepares the third and fourth s modes. Four local taps read each prepared phase and its reversal.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada 47,581 · Bea 95,610 local credits · spatial run",
+        "reading": "Sign reversal flips the resolved amplitudes and preserves the relative patterns. The last tap separates the two modes.",
+        "values": [
+          {
+            "label": "Tap bins",
+            "value": "8, 56, 160, 320"
+          },
+          {
+            "label": "Third s mode",
+            "value": "+ − + +"
+          },
+          {
+            "label": "Fourth s mode",
+            "value": "+ − + −"
+          }
+        ]
+      },
+      {
+        "label": "Challenge the outer potential",
+        "substrate": "A separate chamber calculation raises the outer potential by 0.04 beyond radius 20.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "131,072 contact samples · calculated control",
+        "reading": "All 28 local calibration words survive. The modified outer potential misses the four-line pattern.",
+        "values": [
+          {
+            "label": "Peaks in the four forecast bands",
+            "value": "2 · 0 · 1 · 0"
+          },
+          {
+            "label": "Original multiplicities",
+            "value": "1 · 1 · 1 · 1"
+          }
+        ]
+      }
+    ],
+    "fingerprints": [
+      {
+        "label": "books.json",
+        "value": "9ffb41b5e8240bbe595c10228352a22fbe6d7e99e9eb6865f76c38bb1cdf4983"
+      },
+      {
+        "label": "spectrum.json",
+        "value": "46cb05b06f21dfce2301e93300c47e6839af6143234504ef5430bd92664610a4"
+      },
+      {
+        "label": "bands.py",
+        "value": "83a9cc5024ac586dba6a38e5ffbda2b5dc01a4d6e08265a1c5de11a51b28350f"
+      },
+      {
+        "label": "source-frames.json",
+        "value": "9728967fd19fdc03737a6da04e241cfc586fe94c853371fc077db7956c5e6746"
+      },
+      {
+        "label": "concrete-spectrum.json",
+        "value": "d03e6ef48dfcd448660252b22f511f09820116f0c85c39fad99167e5997c348a"
+      },
+      {
+        "label": "signed-pages.json",
+        "value": "440cda434b6234bb5d924c97302ccab08962090b0676e88af4af856fdd463d4e"
+      },
+      {
+        "label": "nodes.json",
+        "value": "e9ac7006911c8bdd4e48b78dd11516313f50ca42f59cf7b1c43ed29a68c0076a"
+      },
+      {
+        "label": "tail.json",
+        "value": "42cbb83028cf3578d2bc5554f4a9548e6974fcc595b3556b67252b6e8403d0b9"
+      }
+    ]
+  }
+]

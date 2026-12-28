@@ -25,7 +25,8 @@ root.replaceChildren(...groups.map(group => {
   const items = views.flatMap(view => view.entries
     .filter(entry => entry.group === group.id)
     .map(entry => make('li', {'data-view': view.name},
-      make('div', {class: 'ask'}, make('a', {href: entryHref(view, entry), text: entry.question}),
+      make('div', {class: 'ask'}, make('a', {href: entryHref(view, entry)},
+        ...(entry.rows ?? []).map(row => make('span', {class: 'ow-tag', text: '[' + row + '] '})), entry.question),
         ...(entry.links ?? []).map(([label, params]) =>
           make('a', {class: 'arm', href: entryHref(view, {params}), text: label}))),
       make('span', {class: 'runs', text: runs(entry)}))));
