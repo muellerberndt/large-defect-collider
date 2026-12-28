@@ -66,7 +66,7 @@ def exercise(page, url):
 with served() as base, sync_playwright() as driver:
     browser = driver.chromium.launch()
     for width in [1280, 375, 320]:
-        page = browser.new_page(viewport={"width": width, "height": 840}, is_mobile=width < 500,
+        page = browser.new_page(viewport={"width": width, "height": 840}, reduced_motion="reduce", is_mobile=width < 500,
                                 has_touch=width < 500)
         exercise(page, base)
         print(f"Passed {width}px · all twelve contacts, link, download and fit")

@@ -1,7 +1,7 @@
 // When does observer 1585 hear from 1712: four native histories with one extra unit at
 // 1460, the matched payment from 1843 to 1712 and 1585's own credit on the fifth payment from
 // 1712. The extract is read from level-funded.json; no solver input or event time is inferred.
-import {autoPlay, mountPage, viewLink} from './view-kit.js';
+import {autoRun, mountPage, viewLink} from './view-kit.js';
 
 const markup = `<section id="funded" class="meeting" aria-labelledby="funded-title">
   <div class="kicker">The repair law · Bounded Level 202 · Native records</div>
@@ -120,8 +120,8 @@ function show({rows, sha256}, options) {
   render(index)
   get('funded-load').hidden = true
   document.querySelector('#funded .bench').hidden = false
-  const auto = autoPlay({last: () => rows[arm].receiver.outgoing.length, at: () => index, go: render})
-  get('steps').after(auto.element)
+  const auto = autoRun({last: () => rows[arm].receiver.outgoing.length, at: () => index, go: render})
+  get('steps').after(auto.row())
   if (!index) auto.start()
   return auto
 }

@@ -285,10 +285,10 @@ table.mini.heat th,table.mini.heat td{padding:.36rem .28rem;border:0;font-size:.
 table.mini.heat tbody tr:hover{background:none}
 @media(max-width:360px){table.mini.exact td,table.mini.exact th{padding-right:.3rem}table.mini.exact small{font-size:.86em}table.mini.heat th,table.mini.heat td{padding:.36rem .16rem;font-size:.66rem}}
 
-/* Auto-play: one checkbox beside the steps of a view, remembered in this browser */
-main label.autoplay{display:inline-flex;align-items:center;gap:.45rem;width:auto;font:.74rem/1.3 var(--mono);color:var(--sub);cursor:pointer;white-space:nowrap;user-select:none}
-main label.autoplay input{width:1rem;height:1rem;min-height:0;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
-main label.autoplay:hover{color:var(--ink)}
-.autoplay-row{display:flex;justify-content:flex-end;margin:.5rem 0 .6rem}
+/* Auto-run: one checkbox with the controls of a view, remembered in this browser */
+main label.autorun{display:inline-flex;align-items:center;align-self:flex-end;gap:.5rem;width:auto;min-height:36px;font:.78rem/1.3 var(--mono);color:var(--ink);cursor:pointer;white-space:nowrap;user-select:none}
+main label.autorun input{width:1rem;height:1rem;min-height:0;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
+main label.autorun:hover{color:var(--accent)}
+.autorun-row{display:flex;justify-content:flex-end;margin:.5rem 0 .6rem}
 
 .ow-tag{display:inline-block;margin-right:.28em;color:var(--warm);font:500 .78rem/1.5 var(--mono);white-space:nowrap}

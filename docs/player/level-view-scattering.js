@@ -5,7 +5,7 @@
 // level-tree-flight-data.js, written and verified by tools/level-scattering.py and
 // tools/level-tree-flight.py; tools/level-scattering-browser.py and
 // tools/level-tree-flight-browser.py check the page.
-import {autoPlay, mountPage, paramsOf, viewLink} from './view-kit.js';
+import {autoRun, mountPage, paramsOf, viewLink} from './view-kit.js';
 
 const markup = `<p class="kicker">The repair law · Six-port scattering · Complete Level 0</p>
 <h1>Which outlet stayed quiet?</h1>
@@ -177,8 +177,8 @@ function outlets(query) {
       pair.independentDifferentModes + '. An ideal indistinguishable-boson model with a single resolved mode at each outlet predicts ' +
       pair.independentIdenticalBosons + '. These are conditional comparators.')
   }
-  const auto = autoPlay({last: () => bits.length, at: () => at, go: i => { at = i; render() }})
-  byId('finish').parentElement.after(auto.element)
+  const auto = autoRun({last: () => bits.length, at: () => at, go: i => { at = i; render() }})
+  byId('reader').closest('label').after(auto.label)
   for (const id of ['seed', 'trial', 'reader']) {
     const q = query.get(id)
     if (Array.from(byId(id).options).some(o => o.value === q)) byId(id).value = q
@@ -398,8 +398,8 @@ function flight(listen) {
     if (id('flight').open) auto.start()
   }
   // The flight plays when its section opens.
-  const auto = autoPlay({last: () => arm.legs.length, at: () => at, go: i => { at = i; read() }})
-  id('reset').parentElement.after(auto.element)
+  const auto = autoRun({last: () => arm.legs.length, at: () => at, go: i => { at = i; read() }})
+  id('opening').closest('label').after(auto.label)
   listen(id('flight'), 'toggle', () => {
     if (!id('flight').open) auto.stop()
     else if (!at) auto.start()

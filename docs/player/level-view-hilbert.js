@@ -5,7 +5,7 @@
 // ../kernel/level-indexed/hilbert.js from the records in
 // ../kernel/level-indexed/hilbert-data.json.
 import * as Q from '../kernel/level-indexed/hilbert.js';
-import {autoPlayBox} from './view-kit.js';
+import {autoRunBox} from './view-kit.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const DATA_URL = new URL('../kernel/level-indexed/hilbert-data.json', import.meta.url);
@@ -195,7 +195,7 @@ export function mount(root, options = {}) {
     const slider = h('input', { type: 'range', min: '0', max: String(STEPS), step: '1', value: '0', 'aria-label': 'Reading of Ada\u2019s hand in quarter ticks' });
     const handOut = h('output', { class: 'lv-hilbert-hand' });
     const play = h('button', { type: 'button', class: 'primary', text: 'Run the hand' });
-    const auto = autoPlayBox((on) => (on ? timer || start() : stop()));
+    const auto = autoRunBox((on) => (on ? timer || start() : stop()));
     const entryList = h('ol', { class: 'lv-hilbert-entries' });
     const turnedSummary = h('p', { class: 'lv-hilbert-run' });
     const turnedTable = h('table', { class: 'lv-hilbert-pred' });

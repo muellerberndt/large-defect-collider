@@ -1,6 +1,6 @@
 // Two paths meet again: the contacts of two occupied paths from 2 to 28, matched in the
 // books at both ends of each payment.
-import {autoPlay, mountPage, paramsOf, viewLink} from './view-kit.js';
+import {autoRun, mountPage, paramsOf, viewLink} from './view-kit.js';
 
 const markup = `  <p class="kicker">The repair law · Complete Level 0</p>
   <h1>Two paths meet again</h1>
@@ -88,8 +88,8 @@ function start(options) {
     id('arrival' + side).textContent = `Arrived ${last === arrivals[0] ? 'first' : 'second'} at 28 · credit ${last.receiptCredit}`;
     document.querySelector(`[data-path="${side}"]`).addEventListener('click', () => { choose('side' + side); auto.start(); });
   }
-  const auto = autoPlay({last: () => sections[view].length - 1, at: () => index, go: row => choose(view, row)});
-  id('steps').after(auto.element);
+  const auto = autoRun({last: () => sections[view].length - 1, at: () => index, go: row => choose(view, row)});
+  id('steps').after(auto.row());
   id('view').addEventListener('change', e => { choose(e.target.value); auto.start(); });
   id('prev').addEventListener('click', () => choose(view, index - 1));
   id('next').addEventListener('click', () => choose(view, index + 1));

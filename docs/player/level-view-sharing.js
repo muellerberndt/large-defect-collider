@@ -11,7 +11,7 @@
 
 import * as K from '../kernel/level-indexed/sharing.js';
 import {sha256Hex} from '../kernel/sha256.js';
-import {autoPlayBox} from './view-kit.js';
+import {autoRunBox} from './view-kit.js';
 
 const NAMES = ['Ada', 'Bea', 'Cal', 'Dee'];
 const TABS = [['book', 'Book'], ['order', 'Order'], ['agreement', 'Agreement']];
@@ -323,7 +323,7 @@ export function mount(root, options = {}) {
   ui.sphereTip = el('div', {class: 'lv-sharing-tip', hidden: true});
   ui.sphereLegend = legend();
   ui.play = el('button', {type: 'button', 'data-act': 'play', text: 'Play'});
-  ui.auto = autoPlayBox(on => {
+  ui.auto = autoRunBox(on => {
     if (on && !timer) play();
     else if (!on && timer) play();
   });
@@ -333,7 +333,7 @@ export function mount(root, options = {}) {
   ui.output = el('output');
   ui.sphereCaption = el('p', {class: 'lv-sharing-caption'});
   const left = el('section', {class: 'lv-sharing-panel'},
-    el('div', {class: 'lv-sharing-panel-head'}, ui.sphereTitle, ui.auto.label),
+    el('div', {class: 'lv-sharing-panel-head'}, ui.sphereTitle),
     el('div', {class: 'lv-sharing-canvas'}, ui.sphereCanvas, ui.sphereTip),
     ui.sphereLegend,
     el('div', {class: 'lv-sharing-transport'}, ui.play, ui.back, ui.slider, ui.next, ui.output),
@@ -412,7 +412,7 @@ export function mount(root, options = {}) {
       el('label', {class: 'lv-sharing-field'}, 'Sphere', ui.level),
       el('div', {class: 'lv-sharing-field'}, 'Observer', ui.observer),
       el('label', {class: 'lv-sharing-field'}, 'Service order', ui.order),
-      ui.seedField),
+      ui.seedField, ui.auto.label),
     ui.status,
     el('div', {class: 'lv-sharing-stage'}, left, right),
     el('p', {class: 'lv-sharing-supplied'}, el('b', {text: 'What is supplied. '}),

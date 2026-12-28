@@ -202,7 +202,7 @@ if __name__ == "__main__":
     with served() as base, sync_playwright() as pw:
         browser = pw.chromium.launch()
         for width in (1280, 375, 320):
-            p = browser.new_page(viewport={"width": width, "height": 850})
+            p = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce")
             if args.probe_only:
                 errors, outside = watch(p, base)
                 p.goto(base + "?view=scattering")

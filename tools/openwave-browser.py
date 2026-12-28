@@ -235,8 +235,10 @@ def main():
     with served() as base, sync_playwright() as pw:
         browser = pw.chromium.launch()
         for width in (1280, 375, 320):
+            # Reduced motion leaves auto-run off until the check switches it on.
             page = browser.new_page(
                 viewport={"width": width, "height": 850},
+                reduced_motion="reduce",
                 is_mobile=width < 500,
                 has_touch=width < 500,
             )

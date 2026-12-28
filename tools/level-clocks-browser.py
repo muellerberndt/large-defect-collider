@@ -108,7 +108,7 @@ if __name__ == "__main__":
     with served() as base, sync_playwright() as pw:
         browser = pw.chromium.launch()
         for width in (1280, 375, 320):
-            page = browser.new_page(viewport={"width": width, "height": 900})
+            page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
             check(page, base)
             page.close()
         browser.close()

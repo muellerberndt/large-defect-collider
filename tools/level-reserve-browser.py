@@ -73,6 +73,7 @@ if __name__ == "__main__":
         for width in [1280, 375, 320]:
             page = browser.new_page(
                 viewport={"width": width, "height": 850},
+                reduced_motion="reduce",
                 is_mobile=width < 500,
                 has_touch=width < 500,
             )

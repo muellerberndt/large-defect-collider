@@ -1,6 +1,6 @@
 // The reserve at 1577: three payments, a resident unit and the later refill, read from
 // eight native histories. The generated data script holds the extract.
-import {autoPlay, mountPage, viewLink} from './view-kit.js';
+import {autoRun, mountPage, viewLink} from './view-kit.js';
 
 const markup = `  <div class="kicker">The repair law · Bounded Level 202 · Native records</div>
   <h1>The reserve at 1577</h1>
@@ -144,8 +144,8 @@ function start(options) {
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
   }
   draw(position)
-  const auto = autoPlay({last: () => 4, at: () => position, go: draw})
-  find('steps').after(auto.element)
+  const auto = autoRun({last: () => 4, at: () => position, go: draw})
+  find('arms').parentElement.after(auto.label)
   if (!position) auto.start()
   return auto.stop
 }

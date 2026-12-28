@@ -10,7 +10,7 @@ from browser_site import ROOT, served
 
 with served() as base, sync_playwright() as p, TemporaryDirectory() as tmp:
     browser = p.chromium.launch()
-    page = browser.new_page(viewport={'width':1280,'height':840})
+    page = browser.new_page(viewport={'width':1280,'height':840},reduced_motion='reduce')
     errors = []
     page.on('pageerror',lambda e: errors.append(str(e)))
 

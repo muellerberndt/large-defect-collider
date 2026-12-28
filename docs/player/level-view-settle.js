@@ -3,7 +3,7 @@
 // the right. The kernel checks every journal against the law's own records before it shows one.
 import {experiments,arms,makeReplay,address,forecast,sameContact} from '../kernel/level-indexed/experiments.js';
 import {createScreen} from './level-screen.js';
-import {autoPlayBox, paramsOf, viewLink} from './view-kit.js';
+import {autoRunBox, paramsOf, viewLink} from './view-kit.js';
 
 const markup = `<div class="head player-head">
 <div class="title"><h1>Large Defect Collider</h1><p class="lede">Observer Patch Holography simulator running level-indexed repair, the OPH rule</p></div>
@@ -11,7 +11,6 @@ const markup = `<div class="head player-head">
 <label>Experiment<select id="experiment"></select></label>
 <label>Preparation<select id="arm"></select></label>
 <label id="seed-box">Hand seed<select id="seed"></select></label>
-<button id="run" class="primary">Run again</button>
 <button id="open">Open replay</button><input id="file" type="file" accept=".json" hidden>
 <button id="save" disabled>Save replay</button></div></div>
 <p id="status" role="status">Loading the solver…</p>
@@ -19,7 +18,7 @@ const markup = `<div class="head player-head">
 <div class="stage" hidden id="stage">
 <section class="panel" aria-label="The repair on the screen">
 <div class="panel-head"><h2 id="domain"></h2>
-<div class="strip" id="ends"><button id="start">Start</button><button id="end">End</button><button id="recentre">Recentre</button></div></div>
+<div class="strip"><button id="start">Start</button><button id="end">End</button><button id="recentre">Recentre</button></div></div>
 <div class="canvas"><canvas id="screen" aria-label="Native screen of triangular homes. Drag to rotate the sphere or pan the patch."></canvas>
 <div class="overlay tl" id="contact"></div><div class="overlay bl" id="legend"></div>
 <div class="zoom"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button></div></div>
@@ -76,7 +75,7 @@ export function mount(root, options = {}) {
   }
   function fail(message){
     pause();$('error').hidden=false;$('error').textContent=message;
-    $('status').textContent='Run stopped. Check the file or run the selected preparation again.';
+    $('status').textContent='Run stopped. Check the file, or choose a preparation to run it.';
     $('stage').hidden=$('evidence').hidden=true;$('save').disabled=true;
   }
   function jump(label,n,who=observer){
@@ -248,7 +247,7 @@ export function mount(root, options = {}) {
     if(b) seek(+b.dataset.frame);
   };
   $('experiment').onchange=()=>{setArms();load();};
-  $('arm').onchange=$('seed').onchange=$('run').onclick=()=>load();
+  $('arm').onchange=$('seed').onchange=()=>load();
   $('start').onclick=()=>seek(0);
   $('end').onclick=()=>seek(last());
   $('next').onclick=()=>seek(frame+1);
@@ -271,8 +270,14 @@ export function mount(root, options = {}) {
     render();
   }
   $('play').onclick=()=>timer?seek(frame):play();
-  const auto=autoPlayBox(on=>on?(timer||play()):pause());
-  $('ends').prepend(auto.label);
+  // Auto-run sits with the choice of the run. Switching it on runs a stopped preparation again
+  // and plays a settled one from its start.
+  const auto=autoRunBox(on=>{
+    if(!on) return pause();
+    if(!$('error').hidden) return load();
+    if(!$('stage').hidden && !timer) play();
+  });
+  $('seed-box').after(auto.label);
   $('recentre').onclick=()=>screen.reset();
   $('zoom-in').onclick=()=>screen.zoom(1.5);
   $('zoom-out').onclick=()=>screen.zoom(1/1.5);

@@ -9,7 +9,8 @@ from browser_site import fits, served
 
 with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
     browser = driver.chromium.launch()
-    page = browser.new_page(viewport={"width": 1320, "height": 900})
+    # Reduced motion leaves auto-run off, so the checks below step by hand.
+    page = browser.new_page(viewport={"width": 1320, "height": 900}, reduced_motion="reduce")
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: m.type == "error" and errors.append(m.text))
@@ -26,7 +27,7 @@ with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
     page.goto(url)
     ready()
     assert "1,326" in page.inner_text("#status")
-    # A run opens at its start and waits for Play unless auto-play is chosen.
+    # A run opens at its start and waits for Play while auto-run is off.
     assert page.input_value("#slider") == "0" and page.is_disabled("#start")
     page.wait_for_timeout(600)
     assert page.input_value("#slider") == "0" and page.inner_text("#play") == "Play"
@@ -57,8 +58,10 @@ with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
     page.set_input_files("#file", file)
     page.locator("#error").wait_for()
     assert "disagree" in page.inner_text("#error")
-    page.click("#run")
+    # Switching auto-run on runs the stopped preparation again.
+    page.locator("label.autorun input").check()
     ready()
+    page.locator("label.autorun input").uncheck()
     page.goto(url + "experiments.html")
     links = page.locator('.questions li[data-view="settle"] a.arm')
     links.first.wait_for()
@@ -90,17 +93,23 @@ with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
             page.click("#end")
             assert ("rules out" in page.inner_text("#reading")) == ("double" in href)
         assert not errors, errors
-    # Auto-play, remembered in this browser, plays a run from its start when it opens.
+    # Auto-run, remembered in this browser, plays a run from its start when it opens.
     page.goto(url + "experiments.html")
-    page.locator("label.autoplay input").check()
+    page.locator("label.autorun input").check()
     page.goto(url + "?experiment=neighbours&arm=ordinary")
     ready()
-    assert page.is_checked("label.autoplay input")
+    assert page.is_checked("#chooser label.autorun input")
     page.wait_for_function('Number(document.getElementById("slider").value)>0')
     assert page.inner_text("#play") == "Pause"
-    page.locator("label.autoplay input").uncheck()
+    page.locator("label.autorun input").uncheck()
     assert page.inner_text("#play") == "Play"
-    assert page.evaluate("localStorage.getItem('ldc-autoplay')") == "off"
+    assert page.evaluate("localStorage.getItem('ldc-autorun')") == "off"
+    # Without a stored choice or a request for reduced motion, auto-run is on.
+    fresh = browser.new_page(viewport={"width": 1320, "height": 900})
+    fresh.goto(url)
+    fresh.wait_for_function('Number(document.getElementById("slider").value)>0', timeout=110000)
+    assert fresh.is_checked("label.autorun input") and fresh.inner_text("#play") == "Pause"
+    fresh.close()
     for w in [390, 320]:
         page.set_viewport_size({"width": w, "height": 800})
         page.goto(url)
@@ -115,6 +124,6 @@ with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
     print(
         "Passed",
         len(hrefs),
-        "experiment links opening at their start, play, auto-play, seek, matching, clock checks, save, import, tamper rejection and mobile checks.",
+        "experiment links opening at their start, play, auto-run, seek, matching, clock checks, save, import, tamper rejection and mobile checks.",
     )
     browser.close()

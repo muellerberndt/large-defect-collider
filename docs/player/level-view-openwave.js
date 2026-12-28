@@ -1,7 +1,7 @@
 // Replay cuts from the pinned measurements. A ticket track has one step per matched
 // transfer. Either endpoint's journal can be read without introducing a common clock.
 import {openwaveCases} from './registry.js';
-import {autoPlayBox, viewLink} from './view-kit.js';
+import {autoRunBox, viewLink} from './view-kit.js';
 
 const node = (tag, text) => {
   const element = document.createElement(tag);
@@ -41,11 +41,11 @@ export function mount(root, options = {}) {
       <header class="ow-header"><div id="ow-rows"></div><h1></h1><p id="ow-prep"></p></header>
       <div class="ow-controls"><label>Experiment <select id="ow-experiment"></select></label>
         <label id="ow-mode-label" hidden>Track <select id="ow-mode"><option value="evidence">Measurement and controls</option>
-        <option value="payments">Matched payments</option></select></label></div>
+        <option value="payments">Matched payments</option></select></label><span id="ow-autoplay"></span></div>
       <section class="ow-deck" aria-label="Replay">
         <div class="ow-transport"><button class="primary" id="ow-play">Play</button>
           <button id="ow-prev" aria-label="Previous step">Previous</button><button id="ow-next" aria-label="Next step">Next</button>
-          <output id="ow-position" for="ow-seek"></output><span id="ow-autoplay"></span></div>
+          <output id="ow-position" for="ow-seek"></output></div>
         <input type="range" min="1" step="1" id="ow-seek" aria-label="Replay step">
         <div class="ow-panels"><section class="panel"><div class="panel-head"><h2 id="ow-left"></h2></div>
           <div class="ow-card"><h3 id="ow-event"></h3><p id="ow-substrate"></p>
@@ -159,7 +159,7 @@ export function mount(root, options = {}) {
     previous.onclick = () => { stop(); draw(step - 1); };
     next.onclick = () => { stop(); draw(step + 1); };
     seek.oninput = () => { stop(); draw(Number(seek.value) - 1); };
-    const autoplay = autoPlayBox(enabled => enabled ? start() : stop());
+    const autoplay = autoRunBox(enabled => enabled ? start() : stop());
     find('#ow-autoplay').append(autoplay.label);
     mode.onchange = () => { stop(); draw(0); if (autoplay.box.checked) start(); };
     draw(0);

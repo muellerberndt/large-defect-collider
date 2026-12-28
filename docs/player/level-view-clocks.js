@@ -1,6 +1,6 @@
 // Two clocks on one payment: the tickets of 31 to 28 on both clocks after one grant, the
 // forecast repetition and the cut after the source’s last payment.
-import {autoPlay, mountPage, paramsOf, viewLink} from './view-kit.js';
+import {autoRun, mountPage, paramsOf, viewLink} from './view-kit.js';
 
 const markup = `<p class="kicker">The repair law · Complete Level 0</p>
 <h1>Two clocks on one payment</h1>
@@ -145,8 +145,8 @@ function start(options) {
     renderTicket(value)
     if (ticket === 1) auto.start()
   }
-  const auto = autoPlay({first: 1, last: () => trial.tickets, at: () => ticket, go: renderTicket})
-  document.querySelector('.ticket-nav').after(auto.element)
+  const auto = autoRun({first: 1, last: () => trial.tickets, at: () => ticket, go: renderTicket})
+  byId('clock-seed').closest('label').after(auto.label)
 
   set('clock-digest', data.archive)
   set('prior-digest', data.calibrationArchive)
