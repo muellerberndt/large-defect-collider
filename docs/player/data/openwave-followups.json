@@ -82,7 +82,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
   },
   {
     "id": "outlet-gates",
@@ -224,7 +224,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
   },
   {
     "id": "moving-response",
@@ -342,7 +342,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
   },
   {
     "id": "matter-clock",
@@ -459,7 +459,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
   },
   {
     "id": "outer-binding",
@@ -569,7 +569,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
   },
   {
     "id": "path-witness",
@@ -691,7 +691,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
   },
   {
     "id": "turn-tally",
@@ -784,7 +784,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
   },
   {
     "id": "carried-reference",
@@ -885,7 +885,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/carried_reference/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/carried_reference/README.md"
   },
   {
     "id": "flight-detection",
@@ -994,7 +994,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/flight_detection/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/flight_detection/README.md"
   },
   {
     "id": "exchanged-pair",
@@ -1406,7 +1406,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/README.md"
   },
   {
     "id": "flight-geometry",
@@ -1544,7 +1544,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/flight_geometry/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/flight_geometry/README.md"
   },
   {
     "id": "field-capacity",
@@ -1700,7 +1700,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/field_capacity/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/field_capacity/README.md"
   },
   {
     "id": "flight-kinematics",
@@ -1822,7 +1822,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/flight_kinematics/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/flight_kinematics/README.md"
   },
   {
     "id": "flight-effects",
@@ -1944,7 +1944,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/flight_effects/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/flight_effects/README.md"
   },
   {
     "id": "three-source",
@@ -2083,7 +2083,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
   },
   {
     "id": "four-body-field",
@@ -2232,7 +2232,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/four_body_field/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/four_body_field/README.md"
   },
   {
     "id": "unmarked-observer",
@@ -2388,7 +2388,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/unmarked_observer/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/unmarked_observer/README.md"
   },
   {
     "id": "sequential-response",
@@ -2511,7 +2511,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/sequential_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/sequential_response/README.md"
   },
   {
     "id": "energy-closure",
@@ -2630,7 +2630,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/energy_closure/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/energy_closure/README.md"
   },
   {
     "id": "third-direction",
@@ -2749,7 +2749,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/third_direction/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/third_direction/README.md"
   },
   {
     "id": "collective-current",
@@ -2914,7 +2914,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/collective_current/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/collective_current/README.md"
   },
   {
     "id": "signed-source",
@@ -3017,9 +3017,51 @@
             "value": "-1"
           }
         ]
+      },
+      {
+        "label": "Test the surviving calibration",
+        "substrate": "Across all 38 donors on the first opening, only outlet 35 could have a different score. Test that meter on the held opening.",
+        "observer": "Outlets 32 and 35, held donor 0",
+        "clock": "32 credit 65, entry 133 · 35 credit 65, entry 133",
+        "reading": "The meter correctly predicted that donor 0’s added ticket would move into 35. Six other donors contradicted the frozen forecasts.",
+        "values": [
+          {
+            "label": "Held added outlets",
+            "value": "32 → 35"
+          },
+          {
+            "label": "Held forecasts that passed",
+            "value": "32/38"
+          },
+          {
+            "label": "Donors in each opening",
+            "value": "38"
+          }
+        ]
+      },
+      {
+        "label": "Read the comparison that joins all six outlets",
+        "substrate": "With donor 36 the same ticket is missing in both backgrounds. The added ticket moves from 35 to 34.",
+        "observer": "Outlets 36, 35 and 34",
+        "clock": "36 credit 66, entry 136 · 35 credit 65, entry 133 · 34 credit 66, entry 135",
+        "reading": "A zero shift of the missing ticket requires 35 and 34 to score equally. Four earlier comparisons now force all six scores equal, even with a separate positive gain for every donor.",
+        "values": [
+          {
+            "label": "Equalities connecting the outlets",
+            "value": "5"
+          },
+          {
+            "label": "Rank among six scores",
+            "value": "5"
+          },
+          {
+            "label": "Remaining measurable displacement",
+            "value": "Zero"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
   },
   {
     "id": "equal-budget",
@@ -3128,6 +3170,6 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2a0cdbb006717dea6f0624a0b634d79682dc395/model/candidate_laws/level_indexed_repair/experiments/collective_current/equal_budget/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/659024cb8d582beed75470e4ff117bbacce725a6/model/candidate_laws/level_indexed_repair/experiments/collective_current/equal_budget/README.md"
   }
 ]

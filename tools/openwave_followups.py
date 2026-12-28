@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "d2a0cdbb006717dea6f0624a0b634d79682dc395"
+REVISION = "659024cb8d582beed75470e4ff117bbacce725a6"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REVISION}/model/candidate_laws/level_indexed_repair/experiments"
 REPLAYS = {
     "radial_origin/replay.json": "e0488494ff349fe97ca28e1f3edc61eba5bb386d8372d2807072f5b36ebc21d6",
@@ -29,7 +29,7 @@ REPLAYS = {
     "energy_closure/replay.json": "93cb83f38d475446cc286264f54bc46edbbdacc2ba1bca9112da52f3981c9f26",
     "third_direction/replay.json": "e8f22b00fa78bcab319a9471b5b1f1da31188d30da61e9d414928c5db7f025bc",
     "collective_current/replay.json": "6ed58e90eb6a30ea0680d1b051fc433466db34da207fe20157b3973e24395265",
-    "collective_current/signed_source/replay.json": "01fada874ebb0f1f072669f6e5b4455b01b723374c5c3e5856616551623a458c",
+    "collective_current/signed_source/replay.json": "2eaca36328c21416f2eaf3b7b1382ad2a0c6f94d4559127417e6b6cb61330205",
     "collective_current/equal_budget/replay.json": "feca4726388930cc4defb71be12e76536b0a0e865e9b70770c2b4612d9c9a740",
 }
 
