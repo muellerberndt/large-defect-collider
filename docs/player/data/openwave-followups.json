@@ -6329,10 +6329,33 @@
           }
         ],
         "evidence": "work_null/README.md",
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/460fd7ada8a4f5feabea2a5bee7a7c4c5e907403/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/work_null/README.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d349cde84680830d71cbdae95a666bdabce7c7dd/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/work_null/README.md"
+      },
+      {
+        "label": "Switch the paying outlet and spend again at the same target",
+        "substrate": "On a Level 202 relay, give 32676884 and 32676880 independently gated returns to 32676887. Double one gate or try both orders. A final pilot pays the target once.",
+        "observer": "32676887 and its two paying neighbours",
+        "clock": "Begin after the target's original payout. Count incoming switch payments and affordable outgoing tasks before the closing receipt from 32676882.",
+        "reading": "Three gate attempts recover the transported sign on both arms. The target can spend every accepted return. Five of six doubled-source comparisons violate the nonnegative contrast required for electric charging work.",
+        "values": [
+          {
+            "label": "Affordable tasks, negative / reference / positive, incident grant parked",
+            "value": "0, 1, 2"
+          },
+          {
+            "label": "Affordable tasks with the extra incident payment",
+            "value": "1, 2, 3"
+          },
+          {
+            "label": "Three-work contrasts, parked / incident",
+            "value": "0, -1, -2 / -1, -2, -1"
+          }
+        ],
+        "evidence": "work_null/target/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d349cde84680830d71cbdae95a666bdabce7c7dd/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/work_null/target/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/460fd7ada8a4f5feabea2a5bee7a7c4c5e907403/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d349cde84680830d71cbdae95a666bdabce7c7dd/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
   },
   {
     "id": "shared-reference",
@@ -6485,5 +6508,200 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/460fd7ada8a4f5feabea2a5bee7a7c4c5e907403/model/candidate_laws/level_indexed_repair/openwave/charge_profile/scattering/counterprobe/README.md"
+  },
+  {
+    "id": "confinement",
+    "rows": [
+      "OW-22"
+    ],
+    "title": "Does moving one deposit make its companion cost more?",
+    "preparation": "Open the same Level 202 hub at 1841 with source 335, companion 1845, both or neither. Let the first branch clear to three catchers. Compare against a fixed appointment at every cashier.",
+    "scope": "The observers resolve ordinary transport, a shared round trip and an apparent linear signal from independent flights. Separating work for identified colour sources in physical units remains open.",
+    "frames": [
+      {
+        "label": "Cross the two source shutters",
+        "substrate": "335 supplies the guide beyond 369. Independently open or close 1845, which enables the companion task from 1843 to 332. Repeat the four settings at each catcher.",
+        "observer": "Observer 1841 and its neighbour 328 check a bilateral round trip. The guide and the companion’s witness count their own paid work.",
+        "clock": "Match the side and ordinal of every receipt. Distinguish the release, continuation and final cashier windows on each observer’s own record.",
+        "reading": "Take both-source work, subtract the two single-source runs and add the blank. One round trip disappears near the hub at every distance, even though the guide gains five real payments.",
+        "values": [
+          {
+            "label": "Working separations",
+            "value": "[5, 7, 10]"
+          },
+          {
+            "label": "Joint guide payments",
+            "value": "1, 3, 6"
+          },
+          {
+            "label": "Connected total payments",
+            "value": "-2, -2, -2"
+          }
+        ]
+      },
+      {
+        "label": "Pay every cashier in the blank",
+        "substrate": "Keep all five cashier appointments identical across all four settings. Fund 374, 380, 353, 1843 and 1895 after the release, even with both sources closed.",
+        "observer": "At the three successive settings, witnesses 371, 357 and 304 watch for the payment from their chosen catcher.",
+        "clock": "Record each witness’s incoming task payment after the release window. All source openings and preceding release words agree with the earlier experiment.",
+        "reading": "The two farther witnesses get paid even in the blank. Pairing every guide ticket with the companion’s successful task produces a straight line. Multiplying readings from independent single-source runs gives the same line.",
+        "values": [
+          {
+            "label": "Task payments in the blanks",
+            "value": "0, 3, 7"
+          },
+          {
+            "label": "Selected witness paid in blank",
+            "value": "0, 1, 1"
+          },
+          {
+            "label": "Joint coincidence after single-source subtraction",
+            "value": "1, 3, 6"
+          },
+          {
+            "label": "Independent one-source product",
+            "value": "1, 3, 6"
+          }
+        ]
+      },
+      {
+        "label": "Check what the nearest observers can distinguish",
+        "substrate": "Pool each home’s book with progressively more working neighbours. Count the signed occurrences of every complete book pattern over the eight crossed source and separation settings.",
+        "observer": "At 369, compare 328’s release entries and 374’s later task payment. Repeat the exhaustive comparison around every centre that can see an active book.",
+        "clock": "Each record preserves its local order, carried labels and assay windows. No synchronization between observers is used.",
+        "reading": "The earlier paid records require radii two and three for the two separation changes. Revealing the cashier appointment, or funding all cashiers and letting the extra work reach their books, brings the first distinctions closer.",
+        "values": [
+          {
+            "label": "Minimum pooled radii, earlier paid records",
+            "value": "2, 3"
+          },
+          {
+            "label": "Minimum radii with the local appointment",
+            "value": "1, 2"
+          },
+          {
+            "label": "Minimum paid radii, all five cashiers",
+            "value": "1, 2"
+          },
+          {
+            "label": "One-neighbourhood coincidence at 369",
+            "value": "0, 1, 1"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d349cde84680830d71cbdae95a666bdabce7c7dd/model/candidate_laws/level_indexed_repair/openwave/confinement/native/README.md"
+  },
+  {
+    "id": "junction-work",
+    "title": "What do three sources cost at one junction?",
+    "rows": [
+      "OW-13",
+      "OW-22"
+    ],
+    "preparation": "On the complete Level 0 sphere each working register starts with one resident. The same doors point toward junction 5 for both triples.",
+    "scope": "Certified minimum paid contacts for the recorded boundary modulo three. Physical colour, energy, and proper distance still require calibration.",
+    "frames": [
+      {
+        "label": "Calibrate the six pairs",
+        "observer": "The 38 working observers",
+        "clock": "Each paid contact matches the sender’s issue to one receiving credit.",
+        "substrate": "Survey each working door with a single payment. For each pair steer a separate unit to the waiting partner.",
+        "reading": "All six single-grant trials reach their partners in four payments apiece. The paired contact surveys give the same distances.",
+        "values": [
+          {
+            "label": "First triple",
+            "value": "4, 4, 4"
+          },
+          {
+            "label": "Second triple",
+            "value": "4, 4, 4"
+          }
+        ]
+      },
+      {
+        "label": "Meet at the same junction",
+        "observer": "Observer 5 and the working payers",
+        "clock": "5 opens its payout after its third receipt.",
+        "substrate": "Inject one grant at each of three sources and let all working sites except 5 pay. Repeat with three different sources on the same mounting.",
+        "reading": "The common boundary test requires all three source sites to be connected. Both preparations reach the smallest possible payment count, and the two minima differ.",
+        "values": [
+          {
+            "label": "Payments from 3 7 19",
+            "value": "6"
+          },
+          {
+            "label": "Payments from 0 2 24",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "label": "Price the deposit and change the boundary",
+        "observer": "Observer 5 and its three neighbours",
+        "clock": "After the third receipt 5 pays to its first refusal. Each neighbour records one withdrawal.",
+        "substrate": "On fresh copies stop propagation after just the initial issue at each source. Look for the resulting local endpoints.",
+        "reading": "Both complete preparations buy three withdrawals. Stopping early gives three payments for each triple but leaves three additional nonzero endpoints.",
+        "values": [
+          {
+            "label": "Full withdrawals",
+            "value": "3 / 3"
+          },
+          {
+            "label": "Early withdrawals",
+            "value": "0 / 1"
+          }
+        ]
+      },
+      {
+        "label": "Price a closed circuit",
+        "observer": "Observer 5 and the seven relays",
+        "clock": "The travelling grant returns on 5’s first new receipt, after which 5 pays to refusal.",
+        "substrate": "Compare the eight-edge circuit with one backtrack and the same grant held at 5. Use independent runs from all other working sites for the pair-range comparison.",
+        "reading": "The full loop leaves a net payment on eight edges; the backtrack leaves none. All three leave one affordable withdrawal at 5. On every source-to-5 path the minimum number of payments equals its contact distance.",
+        "values": [
+          {
+            "label": "Route debits",
+            "value": "0 / 2 / 8"
+          },
+          {
+            "label": "Edges with net residue",
+            "value": "0 / 0 / 8"
+          },
+          {
+            "label": "Withdrawals at 5",
+            "value": "1 / 1 / 1"
+          },
+          {
+            "label": "Pair sources",
+            "value": "37"
+          }
+        ]
+      },
+      {
+        "label": "Which links can closed circuits price?",
+        "observer": "The 38 working observers and the six two-neighbour stations",
+        "clock": "Each relay records its incoming credit and its outgoing payment. Every terminal buys one more paid task.",
+        "substrate": "Fund one unit for each of 48 circuits and 12 one-link paths. Reverse each route and compare with the grant parked at its terminal.",
+        "reading": "Every closed circuit prices the two links at 32 together. Six local differences identify all 54 link prices under an additive energy law. Every routed and parked trial buys the same one task, leaving the physical energy readings open.",
+        "values": [
+          {
+            "label": "Independent circuit readings",
+            "value": "48"
+          },
+          {
+            "label": "Rank with six differences",
+            "value": "54"
+          },
+          {
+            "label": "Routed / parked trials",
+            "value": "240 / 240"
+          }
+        ],
+        "evidence": "tomography/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d349cde84680830d71cbdae95a666bdabce7c7dd/model/candidate_laws/level_indexed_repair/openwave/confinement/junction/tomography/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d349cde84680830d71cbdae95a666bdabce7c7dd/model/candidate_laws/level_indexed_repair/openwave/confinement/junction/README.md"
   }
 ]

@@ -7,9 +7,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/confinement/junction/replay.json": "d349cde84680830d71cbdae95a666bdabce7c7dd",
+    "openwave/confinement/native/replay.json": "d349cde84680830d71cbdae95a666bdabce7c7dd",
     "openwave/charge_profile/scattering/counterprobe/replay.json": "460fd7ada8a4f5feabea2a5bee7a7c4c5e907403",
     "openwave/charge_profile/shared_reference/replay.json": "460fd7ada8a4f5feabea2a5bee7a7c4c5e907403",
-    "openwave/charge/coverage/replay.json": "460fd7ada8a4f5feabea2a5bee7a7c4c5e907403",
+    "openwave/charge/coverage/replay.json": "d349cde84680830d71cbdae95a666bdabce7c7dd",
     "openwave/charge_profile/scattering/replay.json": "b1934c8a7f1701809fd40105b35be8bb0e55e7c7",
     "openwave/beta_parity/replay.json": "f0638cb5f80d6bffed662e1e77acd1e20593215b",
     "openwave/neutral_ejecta/native/replay.json": "e545b554715270ef86368e64d6ed0216aaf25055",
@@ -61,9 +63,11 @@ REPLAYS = {
     "openwave/neutral_ejecta/native/replay.json": "14321f59c123c35b760e0f3802bf16fb46b5bab0f4deb2b560aeb3ab53757963",
     "openwave/beta_parity/replay.json": "8feb11947a7051ac2d1a18f9c406a494c04cddbb20e8296ae9cc7b43a236f021",
     "openwave/charge_profile/scattering/replay.json": "1a37c797c5a5ee5b1ee9fdaf1bb959dcb8476b3cdf7024d0b19df1605beb2d2e",
-    "openwave/charge/coverage/replay.json": "9ebc7e9f0b4f7b07d8557bcfbce343e5f42a91a685cdfac73e65055c68f3a10f",
+    "openwave/charge/coverage/replay.json": "7264f8cc16ea4a780d6fdd31dfbf1df88ef1e1d59c7d9785b792be726b4ba18a",
     "openwave/charge_profile/shared_reference/replay.json": "ecdad592a6cc7e9b5488a2312291d8599f9b304bf0da27ae3e4836759258505d",
     "openwave/charge_profile/scattering/counterprobe/replay.json": "adeb647820b46916e08f0ce3c5100ffd9bf4f8ee232578b32b0bcc206c3b1473",
+    "openwave/confinement/native/replay.json": "e0aab5c4e49d3e4daa8e59ee26830531f1f7e744855053a3c8b09edf1799d26b",
+    "openwave/confinement/junction/replay.json": "191ddf4c6f13de1ff08d95ab2172d84f964f32915d18fe1110df7fd4a6edf31a",
 }
 
 
