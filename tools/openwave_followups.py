@@ -7,8 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "openwave/charge/coverage/replay.json": "664e2bd8fbe67b913b3553063adc91f3621ee707",
-    "openwave/charge_profile/scattering/replay.json": "664e2bd8fbe67b913b3553063adc91f3621ee707",
+    "openwave/charge/coverage/replay.json": "b1934c8a7f1701809fd40105b35be8bb0e55e7c7",
+    "openwave/charge_profile/scattering/replay.json": "b1934c8a7f1701809fd40105b35be8bb0e55e7c7",
     "openwave/beta_parity/replay.json": "f0638cb5f80d6bffed662e1e77acd1e20593215b",
     "openwave/neutral_ejecta/native/replay.json": "e545b554715270ef86368e64d6ed0216aaf25055",
     "openwave/charge_profile/nested/replay.json": "0b3c92e117081a132379f787395f2509ff5db431",
@@ -58,8 +58,8 @@ REPLAYS = {
     "openwave/charge_profile/sign/replay.json": "78f86e00b727575d1ec9102ad3dc7f7cbe94a2a96781eb1174b93252cfef94cc",
     "openwave/neutral_ejecta/native/replay.json": "14321f59c123c35b760e0f3802bf16fb46b5bab0f4deb2b560aeb3ab53757963",
     "openwave/beta_parity/replay.json": "8feb11947a7051ac2d1a18f9c406a494c04cddbb20e8296ae9cc7b43a236f021",
-    "openwave/charge_profile/scattering/replay.json": "cc8d0b2cf86ab7afd2333768d558a3b6b519d57e9ba19786e41bcf8254237211",
-    "openwave/charge/coverage/replay.json": "38a5f5e66fbe92a80b19eea99c095baa8b39affa8d008401604db41e582ec92f",
+    "openwave/charge_profile/scattering/replay.json": "1a37c797c5a5ee5b1ee9fdaf1bb959dcb8476b3cdf7024d0b19df1605beb2d2e",
+    "openwave/charge/coverage/replay.json": "90fe171807106e7bb00b9b65e7e80f3d687feb90936c7f7f4980e04f7a687207",
 }
 
 

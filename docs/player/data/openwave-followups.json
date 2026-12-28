@@ -6145,9 +6145,59 @@
             "value": "6"
           }
         ]
+      },
+      {
+        "label": "Keep both signs behind the same yes answer",
+        "substrate": "On each one-unit resident, observer 5 reads the sign. Mount a reporter that sends 5 then 11 to 0 for a nonzero sign, and reverses them for zero. Leave the target untouched during an equal-clock sham.",
+        "observer": "Observer 0 reads the coarse answer. Observer 5 measures the resident again.",
+        "clock": "Read the later payment from 8 on 5’s own clock. Both nonzero preparations give the same compact report to 0.",
+        "reading": "Observer 0 learns that the sign is nonzero. Observer 5 can still distinguish which of the two signs the resident retained.",
+        "values": [
+          {
+            "label": "Incoming payers at 0 for either nonzero sign",
+            "value": "[5, 11]"
+          },
+          {
+            "label": "Incoming payers for zero",
+            "value": "[11, 5]"
+          },
+          {
+            "label": "Later credits at 5 for −1, 0, +1",
+            "value": "[32, 29, 25]"
+          }
+        ],
+        "evidence": "conditioning/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b1934c8a7f1701809fd40105b35be8bb0e55e7c7/model/candidate_laws/level_indexed_repair/openwave/charge_profile/scattering/conditioning/README.md"
+      },
+      {
+        "label": "Turn the target, ask the same question, and undo the turn",
+        "substrate": "Apply zero, one or two paid turns before the nonzero reporter. Undo the turns after the report. Observer 5 makes a final fine reading on the same resident.",
+        "observer": "Observer 0 compares accepted reports. Observer 5 checks each restored resident.",
+        "clock": "Each intervention stage buys three receipt credits at 5. The final fine reading ends on 5’s credit 50.",
+        "reading": "For each setting, the two accepted residents have the same complete compact history at 0 and distinct final readings at 5. The three settings and their complements test all six nonconstant yes/no questions on this roster. Relative phase between accepted residents remains unmeasured.",
+        "values": [
+          {
+            "label": "Rejected initial sign after 0, 1, 2 turns",
+            "value": "[0, -1, 1]"
+          },
+          {
+            "label": "Final arrival credits for −1, 0, +1",
+            "value": "[50, 47, 43]"
+          },
+          {
+            "label": "Turned-filter branches across both priorities",
+            "value": "18"
+          },
+          {
+            "label": "Fine readings on those branches",
+            "value": "36"
+          }
+        ],
+        "evidence": "conditioning/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b1934c8a7f1701809fd40105b35be8bb0e55e7c7/model/candidate_laws/level_indexed_repair/openwave/charge_profile/scattering/conditioning/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/664e2bd8fbe67b913b3553063adc91f3621ee707/model/candidate_laws/level_indexed_repair/openwave/charge_profile/scattering/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b1934c8a7f1701809fd40105b35be8bb0e55e7c7/model/candidate_laws/level_indexed_repair/openwave/charge_profile/scattering/README.md"
   },
   {
     "id": "charge-coverage",
@@ -6155,7 +6205,7 @@
     "rows": [
       "OW-01"
     ],
-    "preparation": "Whole Level 0, opening 5007. After each grant at station 0 or 1 the single surplus clears at collector 40.",
+    "preparation": "Whole Level 0, opening 5007. Each grant clears at collector 40. First compare two source sites, then compare local substitutions across the whole sphere.",
     "scope": "Equal native response classes and calibrated outlet counts. An electric calibration on independently isolatable products remains open.",
     "frames": [
       {
@@ -6232,8 +6282,33 @@
             "value": "3 / 2"
           }
         ]
+      },
+      {
+        "label": "Compare grants across all working sites",
+        "substrate": "On the same cleared sphere, replace a full turn of grants by payments at its neighbours. At boundary sites balance the two programs at a second outlet.",
+        "observer": "All 38 working observers",
+        "clock": "Each observer opens a fresh window when its preparation clears. It records the local payment directions during one further grant at the tested site.",
+        "reading": "Each matched pair gives the same pooled collection and the same challenge at every station. Moving a single grant changes the challenge in every control. Individual outlet counts can still tell five matched pairs apart.",
+        "values": [
+          {
+            "label": "Matched challenges",
+            "value": "37"
+          },
+          {
+            "label": "Changed challenges in controls",
+            "value": "37"
+          },
+          {
+            "label": "Independent source comparisons",
+            "value": "37"
+          },
+          {
+            "label": "Payments after grant at 33, two arms / control",
+            "value": "3 / 3 / 1"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/664e2bd8fbe67b913b3553063adc91f3621ee707/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b1934c8a7f1701809fd40105b35be8bb0e55e7c7/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
   }
 ]
