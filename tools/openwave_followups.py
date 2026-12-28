@@ -9,7 +9,7 @@ REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
     "moving_response/replay.json": "b9ccaaa457950d3b3706ae619f44976c3d912c5a",
     "radial_origin/replay.json": "05d92ee8b5259689ad70437f2c4ead8c5f8fe49b",
-    "collective_current/flight_clocks/replay.json": "b9ccaaa457950d3b3706ae619f44976c3d912c5a",
+    "collective_current/flight_clocks/replay.json": "f8e0cfd7ab43c5f5bc2c75b651c50b6cc47443e3",
     "three_source/replay.json": "46a1eb704d6dd70dda7b78207a0e25ace712217f",
     "local_service/screening/neutral_field/spatial_response/replay.json": "99ba0df35ec1aa29723d17e94e07cb7f2dc40876",
     "outlet_bounds/replay.json": "5f49bb4e3e17e1ec4c17dc02f21335f53f7c1392",
@@ -45,7 +45,7 @@ REPLAYS = {
     "collective_current/replay.json": "6ed58e90eb6a30ea0680d1b051fc433466db34da207fe20157b3973e24395265",
     "collective_current/signed_source/replay.json": "2707f8fa068f6687f7f9a9570c271194ed1d618b8d7432a6fb27f202dabe032b",
     "collective_current/equal_budget/replay.json": "feca4726388930cc4defb71be12e76536b0a0e865e9b70770c2b4612d9c9a740",
-    "collective_current/flight_clocks/replay.json": "94a0489cd2f91e048c6ab2a96c6b53e6bf89cbe61feb9b3eeafe034346bded43",
+    "collective_current/flight_clocks/replay.json": "ad324db0378d3db2cf1d974740c7316a3ffa34fd4374969c80d3c16a25e77718",
     "particle_identification/joint/rest_transfer/probe/replay.json": "e417c863b8e195962100a83685a29d1011d05733e320792b4b6674b36f5a4c45",
     "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "a43f9183c127568b684165e4bfd685e32fc7268760c127a1a5ed0e05511a1f12",
 }
@@ -67,11 +67,13 @@ def export(candidate):
             if "evidence" in frame and "://" not in frame["evidence"]:
                 page = Path(frame["evidence"])
                 target = (path.parent / page).resolve()
-                experiments = (candidate / "experiments").resolve()
-                if page.is_absolute() or not target.is_relative_to(experiments) or not target.is_file():
+                root = candidate.resolve()
+                within_evidence = any(target.is_relative_to(root / folder)
+                                      for folder in ("experiments", "openwave"))
+                if page.is_absolute() or not within_evidence or not target.is_file():
                     raise ValueError(f"Invalid frame evidence in {path}: {page}")
                 frame["source"] = (f"{REPOSITORY}/blob/{revision}/model/candidate_laws/"
-                                   f"level_indexed_repair/experiments/{target.relative_to(experiments).as_posix()}")
+                                   f"level_indexed_repair/{target.relative_to(root).as_posix()}")
         result.append(record)
     return json.dumps(result, ensure_ascii=False, indent=2) + "\n"
 

@@ -53,7 +53,7 @@ export const openwaveCases = [
   {id: 'held-target', file: 'followups', revision: '195a21e53', rows: ['OW-01', 'OW-20'], question: 'When can a paid probe distinguish a resting preparation?'},
   {id: 'fixed-sites', file: 'followups', revision: '8a665239d', rows: ['OW-01', 'OW-09', 'OW-20'], question: 'Can one more source grant reverse a probe reading at fixed stations?'},
   {id: 'equal-budget', file: 'followups', rows: ['OW-04'], question: 'Can a later probe still distinguish two earlier sources after the same disturbance?'},
-  {id: 'flight-clocks', file: 'followups', revision: 'b9ccaaa45', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
+  {id: 'flight-clocks', file: 'followups', revision: 'f8e0cfd7a', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
 ];
 
