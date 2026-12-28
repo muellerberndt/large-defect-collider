@@ -6,8 +6,8 @@
       "OW-20",
       "OW-31"
     ],
-    "preparation": "A mounted source gives four signed energy readings. The aperture gaps are in the ratio 1, 2, 4. The readers reserve the fourth setting and allow each proposed interaction its own source centre.",
-    "scope": "The supplied origin and absolute length unit drop out of this chamber’s shape test. The interaction, relative aperture spacings and energy response are supplied. A changed tail preserves the impulse codes while losing two optical bands. Elementary electric strength and native atomic binding remain open.",
+    "preparation": "A mounted source gives four signed energy readings. The aperture gaps are in the ratio 1, 2, 4. The readers reserve the fourth setting and allow each proposed interaction its own source centre. A second experiment hides all four settings and gives the observers an independent ordered grating calibration.",
+    "scope": "A calibrated bench actuator supplies a length comparison. The signed work, grating and binding operator are mounted. Native charge-selective binding and the elementary coupling remain open.",
     "frames": [
       {
         "label": "Read the first gap",
@@ -80,9 +80,72 @@
             "value": "0.09177–0.09930"
           }
         ]
+      },
+      {
+        "label": "Measure the unknown gaps [OW-20]",
+        "substrate": "On a source-off copy a swap and a grating compare each setting with the first.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada credit 8,773 · Bea credit 18,498",
+        "reading": "Both readers locate the settings by matching three phase gaps against 160 measured translations. The source origin remains free.",
+        "values": [
+          {
+            "label": "Offsets in actuator steps",
+            "value": "[20, 48, 128]"
+          },
+          {
+            "label": "Allowed starting positions",
+            "value": "33"
+          }
+        ]
+      },
+      {
+        "label": "Compare the same eight work words [OW-20]",
+        "substrate": "Two mounted potentials give identical signed work words at all four settings.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada credit 23,557 · Bea credit 47,874",
+        "reading": "The independently measured spacings change the fourth-work prediction. The narrow settings select the steeper potential.",
+        "values": [
+          {
+            "label": "Narrow offsets",
+            "value": "[8, 16, 32]"
+          },
+          {
+            "label": "Inverse-distance forecast",
+            "value": "0.15449–0.16710"
+          },
+          {
+            "label": "Inverse-squared-distance forecast",
+            "value": "0.13431–0.14688"
+          },
+          {
+            "label": "Observed",
+            "value": "0.13400–0.14334"
+          }
+        ]
+      },
+      {
+        "label": "Recover the shape through a warped ruler [OW-20]",
+        "substrate": "A nonlinear grating on the narrow chamber duplicates all eleven main words of the wide chamber.",
+        "observer": "Ada (0) and Bea (5), bounded Level 202",
+        "clock": "Ada credit 23,557 · Bea credit 47,874",
+        "reading": "Only one placement survives the independent ordered calibration. It restores the narrow offsets and the steeper work prediction.",
+        "values": [
+          {
+            "label": "Compatible placements",
+            "value": "1"
+          },
+          {
+            "label": "Offsets",
+            "value": "[8, 16, 32]"
+          },
+          {
+            "label": "Local grating codes, min to max",
+            "value": "384 to 41088"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/05d92ee8b5259689ad70437f2c4ead8c5f8fe49b/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
   },
   {
     "id": "outlet-gates",
@@ -2377,9 +2440,35 @@
             "value": "5 / 25"
           }
         ]
+      },
+      {
+        "label": "[OW-20] Exchange the donors and the task readers",
+        "substrate": "On two complete Level 0 openings, use grants of 162 units at 0 and 1 to predict what happens when a grant of 6,480 units moves from 3 to 2 on fresh copies.",
+        "observer": "Observer 11 counts receipts from 0. Observer 10 counts receipts from 1.",
+        "clock": "Each receiver reads its own book from the settled opening through clearance.",
+        "reading": "Both openings gave the predicted changes in paid work. The full-turn current agreed around every circuit. One-unit grants gave different readings along two routes between the same stations.",
+        "values": [
+          {
+            "label": "Observer 11 · predicted / recorded change",
+            "value": "-1,480 / -1,480"
+          },
+          {
+            "label": "Observer 10 · predicted / recorded change",
+            "value": "+1,480 / +1,480"
+          },
+          {
+            "label": "Independent circuits with zero full-turn sum",
+            "value": "22"
+          },
+          {
+            "label": "One-unit circuits with nonzero sum · 1879 / 1901",
+            "value": "6 / 20"
+          }
+        ],
+        "evidence": "https://github.com/FloatingPragma/observer-patch-holography/blob/main/model/candidate_laws/level_indexed_repair/experiments/local_service/screening/neutral_field/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a8f390ef337128d18106b29c62b26fc8086e8d22/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/05d92ee8b5259689ad70437f2c4ead8c5f8fe49b/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
   },
   {
     "id": "four-body-field",
@@ -3724,9 +3813,34 @@
             "value": "2 / 1"
           }
         ]
+      },
+      {
+        "label": "Compare the positive probe’s marked echo and work price [OW-20]",
+        "substrate": "Prepare the same positive source and probe on both guides. On a signal copy give each a distinct message bit and fund only the caller. On a separate work copy pay the meter’s task.",
+        "observer": "Probe 33360896, source 32676884 and work meter 32676891",
+        "clock": "The caller counts incoming payments between its first question and its first receipt carrying both bits. The source answers on the first issue after receiving the question.",
+        "reading": "The probe hears the same first return on its own clock, while the price changes when the two guides are exchanged. Removing the source’s reply mark erases the answer with every paid contact preserved. The reverse caller and the alternate priority can distinguish the guides.",
+        "values": [
+          {
+            "label": "Probe’s first marked return · straight, exchanged",
+            "value": "[62, 62]"
+          },
+          {
+            "label": "Price in additional units · straight, exchanged",
+            "value": "[1, 0]"
+          },
+          {
+            "label": "Source’s first marked return as caller",
+            "value": "[61, 53]"
+          },
+          {
+            "label": "Probe’s first marked return at alternate priority",
+            "value": "[64, 63]"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a8f390ef337128d18106b29c62b26fc8086e8d22/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/05d92ee8b5259689ad70437f2c4ead8c5f8fe49b/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
   },
   {
     "id": "equal-budget",
@@ -4287,8 +4401,33 @@
             "value": "1"
           }
         ]
+      },
+      {
+        "label": "Change the period after the work report arrives",
+        "substrate": "Station 7 holds one unit from 18 and later pays 16. After the two reports arrive at 5, the detector samples one or three ordinary pulses per reported tick.",
+        "observer": "Observers 5 and 12 each issue a sample payment. Their payees confirm the two doors.",
+        "clock": "0 counts receipts from 3 between its acknowledgment from 7 and its payment back to 7.",
+        "reading": "Five held intervals follow either period. Both settings use the same source, reports and total detector work. Delaying the first report makes both settings read zero at every interval. A source-sensitive phase measurement remains open.",
+        "values": [
+          {
+            "label": "Period · one pulse / three pulses per tick",
+            "value": "9 / 3 ticks"
+          },
+          {
+            "label": "Positions at 9–13 ticks · one pulse",
+            "value": "0, 1, 2, 3, 4"
+          },
+          {
+            "label": "Positions at 9–13 ticks · three pulses",
+            "value": "0, 3, 6, 0, 3"
+          },
+          {
+            "label": "Detector issues at 5 / at 12",
+            "value": "41 / 14"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a8f390ef337128d18106b29c62b26fc8086e8d22/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/05d92ee8b5259689ad70437f2c4ead8c5f8fe49b/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
   }
 ]

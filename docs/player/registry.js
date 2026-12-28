@@ -26,7 +26,7 @@ export const openwaveCases = [
   {id: 'electric-work', file: 'chamber', rows: ['OW-20'], question: 'What change in work does the chamber record with distance?'},
   {id: 'atomic-orbitals', file: 'chamber', rows: ['OW-31'], question: 'Which emission lines and spatial patterns does the prepared atom produce?'},
   {id: 'covered-outlet', file: 'collection', rows: ['OW-08', 'OW-09', 'OW-18', 'OW-24', 'OW-25'], question: 'Can the neighbours count a third exit when one outlet is covered?'},
-  {id: 'radial-origin', file: 'followups', rows: ['OW-20', 'OW-31'], question: 'Can Ada predict a fourth energy reading without knowing the source centre?'},
+  {id: 'radial-origin', file: 'followups', revision: '05d92ee8b', rows: ['OW-20', 'OW-31'], question: 'Can Ada predict a fourth energy reading without knowing the source centre?'},
   {id: 'outlet-gates', file: 'followups', revision: '5f49bb4e3', rows: ['OW-08', 'OW-09', 'OW-18', 'OW-24', 'OW-25'], question: 'Can a neighbour count hidden exits when the covered station may receive grants?'},
   {id: 'moving-response', file: 'followups', rows: ['OW-01', 'OW-04'], question: 'Can two stations follow the same parked charge signature at every neutral handoff?'},
   {id: 'matter-clock', file: 'followups', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can two receipt clocks measure fixed amounts of one moving probe’s phase?'},
@@ -41,16 +41,16 @@ export const openwaveCases = [
   {id: 'field-capacity', file: 'followups', rows: ['OW-04', 'OW-07'], question: 'Which two incoming doors can the payees distinguish from their own receipts?'},
   {id: 'flight-kinematics', file: 'followups', group: '2b', rows: ['OW-21', 'OW-27'], question: 'What would four stable sky directions reveal about the motion inferred from twelve receipt clocks?'},
   {id: 'flight-effects', file: 'followups', rows: ['OW-04'], question: 'What does observer 8 learn by reading one arrival together with an earlier entry?'},
-  {id: 'three-source', file: 'followups', revision: 'a8f390ef3', rows: ['OW-01', 'OW-04', 'OW-07', 'OW-20', 'OW-30'], question: 'Do the same pair forecasts survive when a third source participates?'},
+  {id: 'three-source', file: 'followups', revision: '05d92ee8b', rows: ['OW-01', 'OW-04', 'OW-07', 'OW-20', 'OW-30'], question: 'Do the same pair forecasts survive when a third source participates?'},
   {id: 'four-body-field', file: 'followups', group: '2b', rows: ['OW-04', 'OW-21', 'OW-30'], question: 'How many units let observers distinguish a line from a plane, and which doors can a local field predict?'},
   {id: 'unmarked-observer', file: 'followups', rows: ['OW-04', 'OW-30'], question: 'Can observer 0 predict the six outlet counts before its calibration pulse finishes?'},
   {id: 'sequential-response', file: 'followups', rows: ['OW-03', 'OW-04'], question: 'Does reading the middle sign change the first return of the same released unit?'},
   {id: 'energy-closure', file: 'followups', revision: 'f3b145372', rows: ['OW-02', 'OW-03', 'OW-30', 'OW-31'], question: 'Can two earlier work readings predict the direction of flow at two radial counters?'},
   {id: 'third-direction', file: 'followups', group: '2b', rows: ['OW-21', 'OW-27'], question: 'Which calibration would let four source readings distinguish a plane from three-dimensional space?'},
   {id: 'collective-current', file: 'followups', rows: ['OW-04', 'OW-30'], question: 'Does the released unit travel to the outlet that gains a count?'},
-  {id: 'signed-source', file: 'followups', revision: 'a8f390ef3', rows: ['OW-01', 'OW-02', 'OW-20'], question: 'Do missing and additional grants shift the outlet reading by equal amounts in opposite directions?'},
+  {id: 'signed-source', file: 'followups', revision: '05d92ee8b', rows: ['OW-01', 'OW-02', 'OW-20'], question: 'Do missing and additional grants shift the outlet reading by equal amounts in opposite directions?'},
   {id: 'equal-budget', file: 'followups', rows: ['OW-04'], question: 'Can a later probe still distinguish two earlier sources after the same disturbance?'},
-  {id: 'flight-clocks', file: 'followups', revision: 'a8f390ef3', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
+  {id: 'flight-clocks', file: 'followups', revision: '05d92ee8b', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
 ];
 
