@@ -5536,5 +5536,248 @@
     ],
     "paymentsLabel": "Opening 6200, 46 hidden source grants. Follow the fourth probe from 26 to collection. Each endpoint’s entry and credit include its own earlier history; the blinded sign test compares only directions.",
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8a665239dabf2d4f2b4f043ddef90569ad8c236f/model/candidate_laws/level_indexed_repair/experiments/local_service/screening/neutral_field/probe/fixed_sites/README.md"
+  },
+  {
+    "id": "nested-charge",
+    "title": "Where does the compensating signed reading go?",
+    "rows": [
+      "OW-14",
+      "OW-20"
+    ],
+    "preparation": "Complete Level 0, seed 1879. Measure the holdings and first paid doors of 38 observers before and after a one-unit exposure.",
+    "scope": "A ternary inventory and an addressed probe on the same cuts. The sign of an electric response and a neutron identification remain open.",
+    "frames": [
+      {
+        "label": "Charge the empty centre directly",
+        "substrate": "Grant one unit to 8.",
+        "observer": "Observer 8, neighbours 5, 25 and 7, and the exterior catchers",
+        "clock": "8's exposure credits: 0 to 0. Each independent probe pays its neighbour once before the catcher receives one credit.",
+        "reading": "The centre gains one measured unit and the shell keeps its opening reading.",
+        "values": [
+          {
+            "label": "Change at observer 8",
+            "value": "1"
+          },
+          {
+            "label": "Changes at 5, 25 and 7",
+            "value": "[0, 0, 0]"
+          },
+          {
+            "label": "Enclosed ternary change",
+            "value": "1"
+          },
+          {
+            "label": "Opening probe catchers",
+            "value": "[8, 8, 8]"
+          },
+          {
+            "label": "Final probe catchers",
+            "value": "[8, 8, 8]"
+          }
+        ]
+      },
+      {
+        "label": "Let observer 5 pay observer 8",
+        "substrate": "Grant the same unit to 5 and allow free repair.",
+        "observer": "Observer 8, neighbours 5, 25 and 7, and the exterior catchers",
+        "clock": "8's exposure credits: 0 to 1. Each independent probe pays its neighbour once before the catcher receives one credit.",
+        "reading": "The core and shell changes cancel. The probe through 5 reaches exterior observer 0.",
+        "values": [
+          {
+            "label": "Change at observer 8",
+            "value": "1"
+          },
+          {
+            "label": "Changes at 5, 25 and 7",
+            "value": "[-1, 0, 0]"
+          },
+          {
+            "label": "Enclosed ternary change",
+            "value": "0"
+          },
+          {
+            "label": "Opening probe catchers",
+            "value": "[8, 8, 8]"
+          },
+          {
+            "label": "Final probe catchers",
+            "value": "[0, 8, 8]"
+          }
+        ]
+      },
+      {
+        "label": "Move the payment to observer 25",
+        "substrate": "Return to the same opening and fund 25.",
+        "observer": "Observer 8, neighbours 5, 25 and 7, and the exterior catchers",
+        "clock": "8's exposure credits: 0 to 1. Each independent probe pays its neighbour once before the catcher receives one credit.",
+        "reading": "The compensating change moves to 25. The probe through 25 reaches observer 26.",
+        "values": [
+          {
+            "label": "Change at observer 8",
+            "value": "1"
+          },
+          {
+            "label": "Changes at 5, 25 and 7",
+            "value": "[0, -1, 0]"
+          },
+          {
+            "label": "Enclosed ternary change",
+            "value": "0"
+          },
+          {
+            "label": "Opening probe catchers",
+            "value": "[8, 8, 8]"
+          },
+          {
+            "label": "Final probe catchers",
+            "value": "[8, 26, 8]"
+          }
+        ]
+      },
+      {
+        "label": "Ask what the future probe can distinguish",
+        "substrate": "Start with 5 already turned one door ahead. Grant one unit directly to 8.",
+        "observer": "Observer 8, neighbours 5, 25 and 7, and the exterior catchers",
+        "clock": "8's exposure credits: 0 to 0. Each independent probe pays its neighbour once before the catcher receives one credit.",
+        "reading": "Every post-exposure assay and probe word matches the 5-to-8 exposure. The opening probe and the exposure receipt distinguish their histories.",
+        "values": [
+          {
+            "label": "Change at observer 8",
+            "value": "1"
+          },
+          {
+            "label": "Changes at 5, 25 and 7",
+            "value": "[0, 0, 0]"
+          },
+          {
+            "label": "Enclosed ternary change",
+            "value": "1"
+          },
+          {
+            "label": "Opening probe catchers",
+            "value": "[0, 8, 8]"
+          },
+          {
+            "label": "Final probe catchers",
+            "value": "[0, 8, 8]"
+          }
+        ]
+      },
+      {
+        "label": "Let observer 11 read a newly delivered clock mark",
+        "substrate": "Move the centre to observer 0. Compare an issue from 3 with a direct grant at 0 and a preturned door at 3. On each cut, fund one new payment from 0 to 11.",
+        "observer": "Observer 11, with its earlier book sealed",
+        "clock": "Observer 11 receives its first credit on each exposure.",
+        "reading": "The same new payment brings a different clock mark from observer 0. Reading the mark distinguishes the two preparations at once.",
+        "values": [
+          {
+            "label": "Local credits at 11, indirect and direct",
+            "value": "[1, 1]"
+          },
+          {
+            "label": "Marks delivered from 0",
+            "value": "[1, 0]"
+          },
+          {
+            "label": "Fresh compact word at 11 on both cuts (hex)",
+            "value": "03"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0b3c92e117081a132379f787395f2509ff5db431/model/candidate_laws/level_indexed_repair/openwave/charge_profile/nested/README.md"
+  },
+  {
+    "id": "reference-sign",
+    "title": "Do two dark source pairs predict the third pair?",
+    "rows": [
+      "OW-12",
+      "OW-14"
+    ],
+    "preparation": "Complete Level 0. Sources 3, 11 and 5 each issue one funded transfer when enabled. Enroll four fixed door preparations with equal weight.",
+    "scope": "A held control for interpreting a signed count contrast as an elastic electric response. The source identities and the electric calibration remain open.",
+    "frames": [
+      {
+        "label": "Calibrate the receiver",
+        "substrate": "Leave all sources off. For the direct control alone, point the mixer toward receiver 11.",
+        "observer": "Receiver 11 and its two marker stations 14 and 18",
+        "clock": "Through setting, opening credit 1, closing credit 3 at receiver 11.",
+        "reading": "Receiver 11 reads the payment from 0 between its two independent markers.",
+        "values": [
+          {
+            "label": "Blank hits",
+            "value": "0/4"
+          },
+          {
+            "label": "Direct hits",
+            "value": "4/4"
+          }
+        ]
+      },
+      {
+        "label": "Open the sources separately",
+        "substrate": "Test the reference R, standard E and target T in turn. Keep the receiver and its markers fixed.",
+        "observer": "Receiver 11 and its two marker stations 14 and 18",
+        "clock": "Through setting, opening credit 1, closing credit 3 at receiver 11.",
+        "reading": "Every source gives one hit across the same four preparations.",
+        "values": [
+          {
+            "label": "R alone",
+            "value": "1/4"
+          },
+          {
+            "label": "E alone",
+            "value": "1/4"
+          },
+          {
+            "label": "T alone",
+            "value": "1/4"
+          }
+        ]
+      },
+      {
+        "label": "Calibrate two source pairs",
+        "substrate": "Open the reference with E, then with T.",
+        "observer": "Receiver 11 and its two marker stations 14 and 18",
+        "clock": "Through setting, opening credit 2, closing credit 3 at receiver 11.",
+        "reading": "Both pairs are dark. If amplitudes add at a common detector, both partners cancel the same reference. Together they must give four times the reference yield.",
+        "values": [
+          {
+            "label": "R + E",
+            "value": "0/4"
+          },
+          {
+            "label": "R + T",
+            "value": "0/4"
+          },
+          {
+            "label": "Predicted E + T",
+            "value": "4/4"
+          }
+        ]
+      },
+      {
+        "label": "Uncover the held pair",
+        "substrate": "Open E and T together. Repeat with reverse source order and reverse intake priority.",
+        "observer": "Receiver 11 and its two marker stations 14 and 18",
+        "clock": "Through setting, opening credit 2, closing credit 3 at receiver 11.",
+        "reading": "Receiver 11 counts zero. On the through setting an earlier payment reached 11 before the opening mark. The independently funded payment went out through another door.",
+        "values": [
+          {
+            "label": "Measured E + T",
+            "value": "0/4"
+          },
+          {
+            "label": "Priority and order combinations",
+            "value": "4"
+          },
+          {
+            "label": "Bilateral tickets checked",
+            "value": "672"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8e7349d88db54f1d2920653dd70f2443859baf4e/model/candidate_laws/level_indexed_repair/openwave/charge_profile/sign/README.md"
   }
 ]

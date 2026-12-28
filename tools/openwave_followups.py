@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/charge_profile/nested/replay.json": "0b3c92e117081a132379f787395f2509ff5db431",
+    "openwave/charge_profile/sign/replay.json": "8e7349d88db54f1d2920653dd70f2443859baf4e",
     "moving_response/replay.json": "b9ccaaa457950d3b3706ae619f44976c3d912c5a",
     "radial_origin/replay.json": "05d92ee8b5259689ad70437f2c4ead8c5f8fe49b",
     "collective_current/flight_clocks/replay.json": "f71865347201898e2a06ba42fa9b289c4c092056",
@@ -48,21 +50,26 @@ REPLAYS = {
     "collective_current/flight_clocks/replay.json": "97ec9fac64bd84842bfc46f16d8d1f3a36a30c06fa3142dd9b015fe7fec51056",
     "particle_identification/joint/rest_transfer/probe/replay.json": "e417c863b8e195962100a83685a29d1011d05733e320792b4b6674b36f5a4c45",
     "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "a43f9183c127568b684165e4bfd685e32fc7268760c127a1a5ed0e05511a1f12",
+    "openwave/charge_profile/nested/replay.json": "d5a59c24d161b02e0535feef4a220751ce57ca07733cc1cfba0f999232b9786e",
+    "openwave/charge_profile/sign/replay.json": "d98800984e9e649ad06220d4d617713a209a575addd36c999d8054264cf064f2",
 }
 
 
 def export(candidate):
     result = []
     for filename, fingerprint in REPLAYS.items():
-        path = candidate / "experiments" / filename
+        relative = Path(filename)
+        if relative.parts[0] != "openwave":
+            relative = Path("experiments") / relative
+        path = candidate / relative
         data = path.read_bytes()
         revision = REPLAY_REVISIONS.get(filename, REVISION)
         if sha256(data).hexdigest() != fingerprint:
             raise ValueError(f"{path} differs from the evidence in {revision}")
         record = json.loads(data)
         document = "TURN.md" if path.name == "turn-replay.json" else "README.md"
-        source_path = Path(filename).with_name(document).as_posix()
-        record["source"] = f"{REPOSITORY}/blob/{revision}/model/candidate_laws/level_indexed_repair/experiments/{source_path}"
+        source_path = relative.with_name(document).as_posix()
+        record["source"] = f"{REPOSITORY}/blob/{revision}/model/candidate_laws/level_indexed_repair/{source_path}"
         for frame in record["frames"]:
             if "evidence" in frame and "://" not in frame["evidence"]:
                 page = Path(frame["evidence"])
