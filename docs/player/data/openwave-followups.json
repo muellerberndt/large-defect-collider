@@ -82,7 +82,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
   },
   {
     "id": "outlet-gates",
@@ -224,7 +224,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
   },
   {
     "id": "moving-response",
@@ -342,7 +342,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
   },
   {
     "id": "matter-clock",
@@ -459,7 +459,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
   },
   {
     "id": "outer-binding",
@@ -569,7 +569,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
   },
   {
     "id": "path-witness",
@@ -691,7 +691,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
   },
   {
     "id": "turn-tally",
@@ -784,7 +784,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
   },
   {
     "id": "carried-reference",
@@ -885,7 +885,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/carried_reference/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/carried_reference/README.md"
   },
   {
     "id": "flight-detection",
@@ -994,7 +994,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/flight_detection/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/flight_detection/README.md"
   },
   {
     "id": "exchanged-pair",
@@ -1406,7 +1406,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/README.md"
   },
   {
     "id": "flight-geometry",
@@ -1544,6 +1544,545 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair/experiments/flight_geometry/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/flight_geometry/README.md"
+  },
+  {
+    "id": "field-capacity",
+    "title": "Which two incoming units can the payees distinguish?",
+    "rows": [
+      "OW-04",
+      "OW-07"
+    ],
+    "preparation": "Two fully settled Level 0 banks, all eight subsets of three donors, and doubled or tripled grants at single donors.",
+    "scope": "The records establish local occupation and multiple distinguishable input configurations. A representation with one pure outgoing mode per pair reading needs residual memory on seed 1777. Individual identity after mixing, quantum statistics and the exchange phase remain open.",
+    "frames": [
+      {
+        "label": "Choose two incoming doors",
+        "substrate": "The Level 0 seed-1777 opening is fully settled. Three neighbours are ready to pay station 2.",
+        "observer": "Station 2",
+        "clock": "Opening credit 94, entry 191",
+        "reading": "The gate starts with no surplus. Each selected neighbour receives one grant. Station 2 receives none.",
+        "values": [
+          {
+            "label": "Eligible neighbours",
+            "value": "1, 7, 13"
+          },
+          {
+            "label": "Blank arm",
+            "value": "No payments through clearance"
+          }
+        ]
+      },
+      {
+        "label": "Open the grants at 1 and 7",
+        "substrate": "One unit is released at each of 1 and 7. Station 2 receives both before paying.",
+        "observer": "Gate 2 and payees 1 and 7",
+        "clock": "Gate credits 95 and 96. Payee credits 98 and 90.",
+        "reading": "Gate 2 sends identical tickets, masks, original pages and clock reports across the three pair preparations. Each payee reads its own receipt entry.",
+        "values": [
+          {
+            "label": "First payout",
+            "value": "to 1 · door 2 · ordinal 33"
+          },
+          {
+            "label": "Second payout",
+            "value": "to 7 · door 0 · ordinal 33"
+          },
+          {
+            "label": "Station 1 entry",
+            "value": "199"
+          },
+          {
+            "label": "Station 7 entry",
+            "value": "183"
+          }
+        ]
+      },
+      {
+        "label": "Open the grants at 1 and 13",
+        "substrate": "One unit is released at each of 1 and 13. Station 2 receives both before paying.",
+        "observer": "Gate 2 and payees 1 and 7",
+        "clock": "Gate credits 95 and 96. Payee credits 98 and 90.",
+        "reading": "Gate 2 sends identical tickets, masks, original pages and clock reports across the three pair preparations. Each payee reads its own receipt entry.",
+        "values": [
+          {
+            "label": "First payout",
+            "value": "to 1 · door 2 · ordinal 33"
+          },
+          {
+            "label": "Second payout",
+            "value": "to 7 · door 0 · ordinal 33"
+          },
+          {
+            "label": "Station 1 entry",
+            "value": "199"
+          },
+          {
+            "label": "Station 7 entry",
+            "value": "182"
+          }
+        ]
+      },
+      {
+        "label": "Open the grants at 7 and 13",
+        "substrate": "One unit is released at each of 7 and 13. Station 2 receives both before paying.",
+        "observer": "Gate 2 and payees 1 and 7",
+        "clock": "Gate credits 95 and 96. Payee credits 98 and 90.",
+        "reading": "Gate 2 sends identical tickets, masks, original pages and clock reports across the three pair preparations. Each payee reads its own receipt entry.",
+        "values": [
+          {
+            "label": "First payout",
+            "value": "to 1 · door 2 · ordinal 33"
+          },
+          {
+            "label": "Second payout",
+            "value": "to 7 · door 0 · ordinal 33"
+          },
+          {
+            "label": "Station 1 entry",
+            "value": "198"
+          },
+          {
+            "label": "Station 7 entry",
+            "value": "183"
+          }
+        ]
+      },
+      {
+        "label": "Let the third donor participate",
+        "substrate": "Open one grant each at stations 1, 7 and 13.",
+        "observer": "Station 2",
+        "clock": "Gate credits 95–97",
+        "reading": "Gate 2 records all three arrivals before any debit. The first two payees see the same entries as in the 1-and-7 trial. Their pair decoder required a known dose of two.",
+        "values": [
+          {
+            "label": "Available units",
+            "value": "3"
+          },
+          {
+            "label": "Third payout",
+            "value": "(2, 1, 34)"
+          }
+        ]
+      },
+      {
+        "label": "Fund the same donor twice",
+        "substrate": "Station 1 receives both grants. Its first payment goes to station 2.",
+        "observer": "Station 2",
+        "clock": "Gate credits 95 and 96",
+        "reading": "The same door delivers twice. Station 2 makes a payment between those two receipts and has only one new unit before its first payout.",
+        "values": [
+          {
+            "label": "Intervening debit entry",
+            "value": "193"
+          },
+          {
+            "label": "First occupied balance",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Repeat on a second opening",
+        "substrate": "The same selection rule on seed 1901 chooses station 28 and neighbours 15, 31 and 35.",
+        "observer": "Station 28 and payees 15 and 35",
+        "clock": "Gate payout credit 79",
+        "reading": "The payees still distinguish the three input pairs. This gate also transmits a different clock report when 31 is absent.",
+        "values": [
+          {
+            "label": "Reports with 31 participating",
+            "value": "99, 97"
+          },
+          {
+            "label": "Reports with 15 and 35",
+            "value": "98, 97"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/field_capacity/README.md"
+  },
+  {
+    "id": "flight-kinematics",
+    "title": "Can local bearings test the motion inferred from a clock?",
+    "rows": [
+      "OW-21",
+      "OW-27"
+    ],
+    "preparation": "Trace the same funded unit between repeated native receipts. Each of twelve stations encloses four other recorded ticks within one of its own. Attach a prospective four-direction sky reader to explicit flat comparison paths.",
+    "scope": "The native books identify the meetings. The velocity bound requires a common 3+1 Minkowski chart and separately steady proper time per local receipt. The four-beam angles are computed on comparison paths. The native run has no independent four-bearing instrument or gravitational clock calibration.",
+    "frames": [
+      {
+        "label": "Trace one of the twelve clocks",
+        "substrate": "The original is received twice at station 34, and on its intervening flight visits four enrolled stations for complete local ticks.",
+        "observer": "Station 34, with stations 82, 283, 338 and 1277",
+        "clock": "34 credits 1934→1935 · entries 3870→3872",
+        "reading": "A single tick at 34 encloses four successive tick intervals. Both matched tickets and the four intervals recur in all three recorded preparations.",
+        "values": [
+          {
+            "label": "Opening ticket",
+            "value": "53, 1, 641"
+          },
+          {
+            "label": "Closing ticket",
+            "value": "57, 1, 645"
+          },
+          {
+            "label": "Original receipt numbers",
+            "value": "614–1974"
+          }
+        ]
+      },
+      {
+        "label": "Compare twelve independent rates",
+        "substrate": "Each of the twelve stations has an enclosing tick and all four of its inner ticks belong to the same group.",
+        "observer": "The twelve receiving stations",
+        "clock": "36 distinct local receipt stamps, before mixing at payment 1976",
+        "reading": "If each keeps its own constant proper period, the shortest-period station encloses at least four of its own periods in a causal comparison path. Its identity can remain unknown.",
+        "values": [
+          {
+            "label": "Stations",
+            "value": "12"
+          },
+          {
+            "label": "Matched receipts",
+            "value": "36"
+          },
+          {
+            "label": "Minimum chord / own duration",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Predict a relative motion reading",
+        "substrate": "In one common 3+1 Minkowski chart the recorded time comparison bounds how far apart two of that station's velocities must be.",
+        "observer": "At least one station in the enrolled group",
+        "clock": "Two as-yet unlocalized instants of its single outer interval",
+        "reading": "The largest relative Lorentz factor must reach 21, or approach it as a supremum. This predicts a dimensionless kinetic-energy comparison for an independent local instrument.",
+        "values": [
+          {
+            "label": "Relative Lorentz factor",
+            "value": "21"
+          },
+          {
+            "label": "Kinetic / rest-energy floor",
+            "value": "20"
+          },
+          {
+            "label": "Proper-time pair mean floor",
+            "value": "16"
+          }
+        ]
+      },
+      {
+        "label": "Read two four-direction skies",
+        "substrate": "Place four stable, independent directions at infinity in the funded flat comparison. Compute the six inter-source angles at each of two appointments.",
+        "observer": "Station 34 in the explicit flat fit",
+        "clock": "Two modeled velocity pieces between local credits 1934 and 1935",
+        "reading": "The two angular skies recover the fitted velocity change. Other flat trajectories can give different readings. These optical appointments are model outputs.",
+        "values": [
+          {
+            "label": "Local viewing directions",
+            "value": "4"
+          },
+          {
+            "label": "Angle pairs per appointment",
+            "value": "6"
+          },
+          {
+            "label": "34 fitted turn γ",
+            "value": "130648406791.0"
+          }
+        ]
+      },
+      {
+        "label": "Change the source controls",
+        "substrate": "Change the four source colours independently with their bearings fixed. In another control redirect the whole sky at a stationary receiver.",
+        "observer": "Prospective local four-beam instrument",
+        "clock": "Two comparison appointments in each optical control",
+        "reading": "Colour drift spoils the colour-only inference but preserves the angular answer. A coherent change in the sources' directions can mimic receiver motion in both instruments.",
+        "values": [
+          {
+            "label": "True γ with colour drift",
+            "value": "21"
+          },
+          {
+            "label": "Angular answer",
+            "value": "21"
+          },
+          {
+            "label": "Colour answer",
+            "value": "1"
+          },
+          {
+            "label": "Moving-sky sham, actual / apparent γ",
+            "value": "1 / 21"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/flight_kinematics/README.md"
+  },
+  {
+    "id": "flight-effects",
+    "title": "What one arrival and an earlier clock entry distinguish",
+    "rows": [
+      "OW-04"
+    ],
+    "preparation": "Whole Level 0, seed 1559, opening stock four. Give 15, 16, 26 and 27 one unit each, changing their order and grouping. Clear between batches. Release one unit at 21.",
+    "scope": "Observer 8 reads clock history on the same paid flight. The six-setting response constrains models of the preparation and apparatus together. Intrinsic matter dimension, relative phase and general Born probabilities remain open.",
+    "frames": [
+      {
+        "label": "One free route for every preparation",
+        "observer": "Observer 21 and the paid neighbours",
+        "clock": "21’s grant through collection at station 37’s outlet",
+        "substrate": "One cleared bank receives a single unit at 21. Every working payment matches its receipt at the other end.",
+        "reading": "All 502 windows reproduce the same compact ticket records, including the 13th payment into collection.",
+        "values": [
+          {
+            "label": "Payments",
+            "value": "13"
+          },
+          {
+            "label": "Launch",
+            "value": "21"
+          },
+          {
+            "label": "Collector payer",
+            "value": "37"
+          }
+        ]
+      },
+      {
+        "label": "8 receives the same physical payment",
+        "observer": "Observers 25 and 8",
+        "clock": "25 credit 81, entry 165 → 8 credit 96, entry 194",
+        "substrate": "At flight payment 7, station 25 pays through its side 2, ordinal 28. Observer 8 receives labels 31.",
+        "reading": "The payer, local dates and packed word coincide. A selected remote clock mark can differ.",
+        "values": [
+          {
+            "label": "Ticket",
+            "value": "25 / 2 / 28"
+          },
+          {
+            "label": "Packed receipt",
+            "value": "253"
+          }
+        ]
+      },
+      {
+        "label": "One report identifies three preparations",
+        "observer": "Observer 8 reading clock 13",
+        "clock": "8 entry 193 through credit 96, entry 194",
+        "substrate": "Three grant schedules give 8 the same entire earlier notebook. Each then delivers one different report on the common ticket.",
+        "reading": "Reading 93, 94 or 95 identifies which of the three schedules was used. With equal enrollment, an isolated qubit with one fixed detector could succeed at most two times in three.",
+        "values": [
+          {
+            "label": "Prior latest",
+            "value": "93"
+          },
+          {
+            "label": "New reports",
+            "value": "93, 94, 95"
+          },
+          {
+            "label": "Native successes",
+            "value": "3 of 3"
+          }
+        ]
+      },
+      {
+        "label": "Three predictions survive new grant timings",
+        "observer": "Observer 8 in four clock placements",
+        "clock": "8 credit 96, entry 194",
+        "substrate": "The 24 serial preparation orders predict which separately placed clock tests will agree. Test the other 51 schedules, which include simultaneous grants.",
+        "reading": "13 reading 93 matches 11 reading 102. Its 95 matches 29 reading 79. Its 94 matches 35 reading 54.",
+        "values": [
+          {
+            "label": "New tests",
+            "value": "153 of 153"
+          },
+          {
+            "label": "New preparations",
+            "value": "51"
+          }
+        ]
+      },
+      {
+        "label": "Every separate reading agrees",
+        "observer": "Observer 8 with each working odd clock",
+        "clock": "Complete earlier notebook through entry 193 and incoming report at entry 194",
+        "substrate": "Prepare each of two scheduled alternatives once in each enrollment. Re-run each ensemble with each of the 19 possible reporter clocks.",
+        "reading": "Every placement gives identical distributions of the earlier notebook and of the new mark considered separately.",
+        "values": [
+          {
+            "label": "Clock placements",
+            "value": "19 of 19"
+          },
+          {
+            "label": "Cases per ensemble",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "8 compares two entries in its own book",
+        "observer": "Observer 8 reading clock 13",
+        "clock": "8 credit 93, entry 188 paired with credit 96, entry 194",
+        "substrate": "Retain both marks on each enrolled trial. The pairing distinguishes whether the earlier preparation grants were grouped and ordered together in the first or second way.",
+        "reading": "The first ensemble gives (93,95) or (92,93). The second gives (93,93) or (92,95). All four pairs are different.",
+        "values": [
+          {
+            "label": "Distinguishing placement",
+            "value": "13 only"
+          },
+          {
+            "label": "Correct on enrolled histories",
+            "value": "4 of 4"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/flight_effects/README.md"
+  },
+  {
+    "id": "three-source",
+    "title": "Can one observer forecast four released units?",
+    "rows": [
+      "OW-07",
+      "OW-30"
+    ],
+    "preparation": "Two whole Level 0 openings, each with 972 equally enrolled preparations. Three independently funded homes and six number-resolving collecting doors.",
+    "scope": "Tests how preparing and probing the medium changes particle coincidences. A common two-particle response requires consistent pair inputs and detectors. Exchange sign, mass and dispersion remain unmeasured.",
+    "frames": [
+      {
+        "label": "Calibrate three independent releases",
+        "substrate": "On a fully settled Level 0 sphere, prepare the medium with counted grants at 0 and 1. Release a single unit at 0, 1 or 8.",
+        "observer": "Sources 0, 1 and 8 and the six collecting-door operators",
+        "clock": "Each station counts its own receipts. Every exposure ends at clearance.",
+        "reading": "The same six outlet totals are recovered by adding the single-source counts in every one of the eight source settings.",
+        "values": [
+          {
+            "label": "Prepared profiles per opening",
+            "value": "972"
+          },
+          {
+            "label": "Openings",
+            "value": "2"
+          },
+          {
+            "label": "All sources open · counts at 32–37 on first opening",
+            "value": "[539, 490, 465, 475, 464, 483]"
+          }
+        ]
+      },
+      {
+        "label": "Let 34 and 35 compare their counts",
+        "substrate": "Test each pair of sources, then release all three. Count every pair consisting of one terminal debit at 34 and one at 35.",
+        "observer": "Stations 34 and 35",
+        "clock": "Number-resolving terminal books between opening and clearance",
+        "reading": "A common free propagation model with unchanged pair preparations predicts that the three-source count equals the sum of the two-source counts.",
+        "values": [
+          {
+            "label": "Two-source counts",
+            "value": "[80, 70, 73]"
+          },
+          {
+            "label": "Forecast",
+            "value": "223"
+          },
+          {
+            "label": "Observed",
+            "value": "200"
+          }
+        ]
+      },
+      {
+        "label": "Repeat the same comparison on another opening",
+        "substrate": "Settle the independent seed-1901 sphere and run every source setting on its 972 enrolled profiles.",
+        "observer": "Stations 34 and 35 and the four remaining outlets",
+        "clock": "The scoring counts debits across each complete exposure.",
+        "reading": "The same pair again falls below its forecast. The redistribution across all 21 possible outlet pairs preserves the six individual means.",
+        "values": [
+          {
+            "label": "Two-source forecast",
+            "value": "207"
+          },
+          {
+            "label": "Three-source reading",
+            "value": "194"
+          },
+          {
+            "label": "Total variation · first and second openings",
+            "value": "83/2916, 175/2916"
+          }
+        ]
+      },
+      {
+        "label": "Why a sequence of single releases forecasts the outcome",
+        "substrate": "On the first display preparation each source alone pays outlet 34. Allow the medium to change after each successive release.",
+        "observer": "32, 34 and 35",
+        "clock": "34 credits 60 · 35 credits 59 · 32 credits 59",
+        "reading": "The joint release and each separately cleared ordering pay the same three outlets. Calibrating the profile after each single release predicts the joint occupations in both censuses.",
+        "values": [
+          {
+            "label": "Outlets in the recorded serial order",
+            "value": "[34, 35, 32]"
+          },
+          {
+            "label": "Collector ordinals",
+            "value": "[21, 21, 21]"
+          }
+        ]
+      },
+      {
+        "label": "Read the medium using only observer 0’s clock",
+        "substrate": "Release one probe at 0, wait for clearance and repeat. Keep the increase in 0’s own receipt count between marked grants.",
+        "observer": "Observer 0",
+        "clock": "Relative receipt counts, with the initial reading withheld",
+        "reading": "Two enrolled preparations have the same first fifteen readings. The sixteenth distinguishes them, completing a dictionary for all 1,944 preparations.",
+        "values": [
+          {
+            "label": "Distinct 15-probe records",
+            "value": "1943"
+          },
+          {
+            "label": "Distinct 16-probe records",
+            "value": "1944"
+          },
+          {
+            "label": "Sixteenth readings in the surviving pair",
+            "value": "[3, 1]"
+          }
+        ]
+      },
+      {
+        "label": "Forecast a new four-unit release",
+        "substrate": "Give the predictor only the 16 clock increases. Use the single-release calibration to account for the probe payments, then predict two new four-unit settings.",
+        "observer": "Observer 0 and collecting stations 32–37",
+        "clock": "0 ends its probe train at credit 131 in the displayed trial",
+        "reading": "Both six-outlet forecasts were frozen before either four-unit result was read. A control consults the profile from before the probes disturbed it.",
+        "values": [
+          {
+            "label": "Counts for grants (2, 1, 1) at (0, 1, 8)",
+            "value": "[0, 1, 1, 1, 1, 0]"
+          },
+          {
+            "label": "Counts for grants (1, 2, 1)",
+            "value": "[1, 1, 0, 1, 1, 0]"
+          },
+          {
+            "label": "Correct full outlet records",
+            "value": "3888 / 3888"
+          },
+          {
+            "label": "Correct with the pre-probe profile",
+            "value": "75 / 3888"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
   }
 ]

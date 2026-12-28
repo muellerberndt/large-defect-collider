@@ -38,6 +38,10 @@ export const openwaveCases = [
   {id: 'flight-detection', file: 'followups', rows: ['OW-04'], question: 'Can a detector identify an earlier encounter and follow the original through another payment?'},
   {id: 'exchanged-pair', file: 'followups', rows: ['OW-04', 'OW-07'], question: 'Can two tracked units trade starting points while both receivers still hold them?'},
   {id: 'flight-geometry', file: 'followups', group: '2b', rows: ['OW-03', 'OW-04', 'OW-26', 'OW-27', 'OW-30'], question: 'Can two detectors both maximize proper time between repeated meetings with the same probe?'},
+  {id: 'field-capacity', file: 'followups', rows: ['OW-04', 'OW-07'], question: 'Which two incoming doors can the payees distinguish from their own receipts?'},
+  {id: 'flight-kinematics', file: 'followups', group: '2b', rows: ['OW-21', 'OW-27'], question: 'What would four stable sky directions reveal about the motion inferred from twelve receipt clocks?'},
+  {id: 'flight-effects', file: 'followups', rows: ['OW-04'], question: 'What does observer 8 learn by reading one arrival together with an earlier entry?'},
+  {id: 'three-source', file: 'followups', rows: ['OW-07', 'OW-30'], question: 'Do the same pair forecasts survive when a third source participates?'},
 
 ];
 
@@ -47,7 +51,7 @@ export const views = [
     title: 'OpenWave evidence replays', tests: ['tools/openwave-test.mjs', 'tools/openwave-browser.py'],
     entries: openwaveCases.map(({id, file, group = '2a', rows, question}) => ({
       group, params: {experiment: id}, rows, question,
-      source: file === 'followups' ? 'Candidate evidence · c004268b3' : 'Candidate evidence · 1e1aeb234',
+      source: file === 'followups' ? 'Candidate evidence · ca72493ca' : 'Candidate evidence · 1e1aeb234',
     })),
   },
   {

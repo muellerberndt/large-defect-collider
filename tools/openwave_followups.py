@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "c004268b3e9adb4f3b512b4488e9cfa82f857a70"
+REVISION = "ca72493cac0ae1945f42ae01fb7146d57460de10"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REVISION}/model/candidate_laws/level_indexed_repair/experiments"
 REPLAYS = {
     "radial_origin/replay.json": "e0488494ff349fe97ca28e1f3edc61eba5bb386d8372d2807072f5b36ebc21d6",
@@ -19,6 +19,10 @@ REPLAYS = {
     "flight_detection/replay.json": "44140dcc952367fa2074ff386fbd9642e2b7d3e83da5e14f74474ffb6b496fe8",
     "exchanged_pair/replay.json": "5819cd176ff18b914a02d898a088caa7d7affbe5afe3bc238cdc8950a7ba0607",
     "flight_geometry/replay.json": "7e7083e5fa8791261ae00ca806ff000db7fc0072a6efbb7f95af43c197aa9664",
+    "field_capacity/replay.json": "34a37ec279075450af0c71376d8cb062eab36a30be77d355c0648dd0dc5526ea",
+    "flight_kinematics/replay.json": "67f773dca0786a80f0663a4f98b2ca27a6b44275adf503df80dd8bf4db95d2b0",
+    "flight_effects/replay.json": "01eb93b80fb5ae1f62dc73a3a1499c10b6ffe78f20613c8c69c885a7e4efe923",
+    "three_source/replay.json": "b015f15b1e4bc1713d9df0c39b711ec6cbd33367b4d819271827a28c36d9de24",
 }
 
 

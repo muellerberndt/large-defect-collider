@@ -27,6 +27,10 @@ def records():
         "flight-detection",
         "exchanged-pair",
         "flight-geometry",
+        "field-capacity",
+        "flight-kinematics",
+        "flight-effects",
+        "three-source",
     } <= cases.keys()
     return cases
 
@@ -235,7 +239,8 @@ def check_failures(page, base):
     expect(page.locator("li[data-view=openwave]").first).to_be_visible()
 
 
-LATEST = ("carried-reference", "flight-detection", "exchanged-pair", "flight-geometry")
+LATEST = ("field-capacity", "flight-kinematics", "flight-effects", "three-source")
+DEEP_LINKS = ("carried-reference", "flight-detection", "exchanged-pair", "flight-geometry", *LATEST)
 
 
 def check_deep_links(browser, base, cases):
@@ -244,7 +249,7 @@ def check_deep_links(browser, base, cases):
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.clock.install()
-        for key in LATEST:
+        for key in DEEP_LINKS:
             _, case = cases[key]
             page.goto(base + "?view=openwave&experiment=" + key)
             expect(page.locator("h1")).to_have_text(case["title"])
@@ -270,17 +275,36 @@ def check_deep_links(browser, base, cases):
                 expect(page.locator("#ow-clock")).to_have_text(witness["clock"])
                 expect(page.locator("#ow-reading")).to_have_text(witness["reading"])
         assert not errors, errors
-        print(f"{motion} · all four deep links and every evidence cut passed", flush=True)
+        print(f"{motion} · all {len(DEEP_LINKS)} deep links and every evidence cut passed", flush=True)
         page.close()
+
+
+def check_published_sources(request, cases):
+    for key in LATEST:
+        _, case = cases[key]
+        source = case["source"]
+        assert source.endswith("/README.md"), source
+        owner, repo, kind, revision, path = urlsplit(source).path.lstrip("/").split("/", 4)
+        assert kind == "blob" and len(revision) == 40
+        directory = path.rsplit("/", 1)[0]
+        evidence = request.get(f"https://raw.githubusercontent.com/{owner}/{repo}/{revision}/{directory}/replay.json")
+        assert evidence.ok, (key, evidence.status)
+        assert evidence.json() == {k: v for k, v in case.items() if k != "source"}, key
+    print(f"{len(LATEST)} public source replays match their revision and every displayed record.", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live", action="store_true", help="verify the four latest public deep links after deployment")
+    parser.add_argument("--live", action="store_true", help="verify the latest public experiment deep links after deployment")
     args = parser.parse_args()
     cases = records()
     if args.live:
         with sync_playwright() as pw:
+            request = pw.request.new_context()
+            try:
+                check_published_sources(request, cases)
+            finally:
+                request.dispose()
             browser = pw.chromium.launch()
             check_deep_links(browser, "https://ldc.floatingpragma.ai/", cases)
             browser.close()

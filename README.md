@@ -64,8 +64,12 @@ These replays open at the first recorded comparison. The row tags identify the m
 | [OW-04] | [A detector follows the moving original](https://ldc.floatingpragma.ai/?view=openwave&experiment=flight-detection) | A detector records an earlier encounter and the original crosses a separate paid meter |
 | [OW-04] [OW-07] | [Two units exchange starting stations](https://ldc.floatingpragma.ai/?view=openwave&experiment=exchanged-pair) | Opposite and direct returns share both final tickets, and nine stations retain different readings |
 | [OW-03] [OW-04] [OW-26] [OW-27] [OW-30] | [Two detectors time the same passing unit](https://ldc.floatingpragma.ai/?view=openwave&experiment=flight-geometry) | Enclosed ticks exclude two maximizing detector paths with fixed tick lengths, while an explicit flat reconstruction fits every recorded order |
+| [OW-04] [OW-07] | [Two readers identify which doors supplied a pair](https://ldc.floatingpragma.ai/?view=openwave&experiment=field-capacity) | A third arrival gives the same pair of receipts as one two-unit preparation |
+| [OW-21] [OW-27] | [Twelve clocks and a test with four sky directions](https://ldc.floatingpragma.ai/?view=openwave&experiment=flight-kinematics) | A sky test that bounded every observer’s relative Lorentz factor below 21 would exclude steady receipt clocks in a common Minkowski chart. The bearings are prospective |
+| [OW-04] | [Observer 8 compares two clock marks](https://ldc.floatingpragma.ai/?view=openwave&experiment=flight-effects) | An old entry and an incoming clock mark together distinguish preparations whose separate readings have identical distributions |
+| [OW-07] [OW-30] | [Six collectors compare two-source and three-source arrivals](https://ldc.floatingpragma.ai/?view=openwave&experiment=three-source) | Pair counts differ from the two-source forecast while all six outlet means stay additive. Observer 0’s sixteen probes predict all 3,888 held four-unit outcomes |
 
-Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/c004268b3e9adb4f3b512b4488e9cfa82f857a70/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
+Each replay links its pinned evidence. To verify all the browser data, use the [candidate checkout containing the follow-ups](https://github.com/FloatingPragma/observer-patch-holography/tree/ca72493cac0ae1945f42ae01fb7146d57460de10/model/candidate_laws/level_indexed_repair). Set `candidate` to the candidate directory and run the following with Python, NumPy and SciPy installed.
 
 ```sh
 for reader in tools/openwave_*.py; do
