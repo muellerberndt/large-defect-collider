@@ -32,7 +32,7 @@ export const openwaveCases = [
   {id: 'matter-clock', file: 'followups', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can two receipt clocks measure fixed amounts of one moving probe’s phase?'},
 
   {id: 'turn-tally', file: 'followups', rows: ['OW-03'], question: 'Do the same two clock ticks at station 72 identify the same returning unit?'},
-  {id: 'path-witness', file: 'followups', rows: ['OW-06', 'OW-07'], question: 'Which books remember the incident path after Ada sends the same payment?'},
+  {id: 'path-witness', file: 'followups', revision: '259005224', rows: ['OW-06', 'OW-07', 'OW-29'], question: 'Which books remember the incident path after Ada sends the same payment?'},
   {id: 'outer-binding', file: 'followups', rows: ['OW-20', 'OW-31'], question: 'Can outer work readings distinguish two bindings with identical inner readings?'},
   {id: 'carried-reference', file: 'followups', rows: ['OW-03'], question: 'Can station 51 identify a returning unit from the clock report it received?'},
   {id: 'flight-detection', file: 'followups', rows: ['OW-04'], question: 'Can a detector identify an earlier encounter and follow the original through another payment?'},
@@ -45,10 +45,10 @@ export const openwaveCases = [
   {id: 'four-body-field', file: 'followups', group: '2b', rows: ['OW-04', 'OW-21', 'OW-30'], question: 'How many units let observers distinguish a line from a plane, and which doors can a local field predict?'},
   {id: 'unmarked-observer', file: 'followups', rows: ['OW-04', 'OW-30'], question: 'Can observer 0 predict the six outlet counts before its calibration pulse finishes?'},
   {id: 'sequential-response', file: 'followups', rows: ['OW-03', 'OW-04'], question: 'Does reading the middle sign change the first return of the same released unit?'},
-  {id: 'energy-closure', file: 'followups', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can two earlier work readings predict the direction of flow at two radial counters?'},
+  {id: 'energy-closure', file: 'followups', revision: 'f3b145372', rows: ['OW-02', 'OW-03', 'OW-30', 'OW-31'], question: 'Can two earlier work readings predict the direction of flow at two radial counters?'},
   {id: 'third-direction', file: 'followups', group: '2b', rows: ['OW-21', 'OW-27'], question: 'Which calibration would let four source readings distinguish a plane from three-dimensional space?'},
   {id: 'collective-current', file: 'followups', rows: ['OW-04', 'OW-30'], question: 'Does the released unit travel to the outlet that gains a count?'},
-  {id: 'signed-source', file: 'followups', rows: ['OW-01', 'OW-02', 'OW-20'], question: 'Do missing and additional grants shift the outlet reading by equal amounts in opposite directions?'},
+  {id: 'signed-source', file: 'followups', revision: '259005224', rows: ['OW-01', 'OW-02', 'OW-20'], question: 'Do missing and additional grants shift the outlet reading by equal amounts in opposite directions?'},
   {id: 'equal-budget', file: 'followups', rows: ['OW-04'], question: 'Can a later probe still distinguish two earlier sources after the same disturbance?'},
   {id: 'flight-clocks', file: 'followups', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 

@@ -253,9 +253,9 @@ PREVIOUS = (
     "carried-reference", "flight-detection", "exchanged-pair", "flight-geometry",
     "field-capacity", "flight-kinematics", "flight-effects", "three-source",
     "four-body-field", "unmarked-observer",
-    "sequential-response", "energy-closure", "third-direction", "collective-current", "equal-budget",
+    "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "flight-clocks",
 )
-LATEST = ("outlet-gates", "path-witness", "signed-source", "flight-clocks")
+LATEST = ("path-witness", "signed-source", "energy-closure")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 

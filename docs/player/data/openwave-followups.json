@@ -635,10 +635,11 @@
     "title": "Who remembers which door the unit came through?",
     "rows": [
       "OW-06",
-      "OW-07"
+      "OW-07",
+      "OW-29"
     ],
-    "preparation": "The first five frames follow single releases on the same settled Level 0 opening, seed 1777. The final frame uses a separate Level 202 guide with an independently timed receiver.",
-    "scope": "The records identify who can read the route, when a receiver can detect a late arrival, and which information must be controlled in a phase experiment. Coherent preparation, a working phase analyzer and spin remain open.",
+    "preparation": "The first five frames follow single releases on the same settled Level 0 opening, seed 1777. The last two use separate Level 202 preparations for a timed receiver and a three-mouth aperture.",
+    "scope": "The records identify who can read a route, when a signal arrived and whether the aperture counts fit one fixed complex amplitude per mouth. The coherent source, spin and electromagnetic wave interpretations remain open.",
     "frames": [
       {
         "label": "Compare two arrivals at Ada",
@@ -773,9 +774,34 @@
             "value": "3 of 6"
           }
         ]
+      },
+      {
+        "label": "Test the held aperture pair",
+        "substrate": "Enroll 12 funded routes per shutter setting. Each single mouth passed 1 route. A+B and B+C passed 2 each.",
+        "observer": "Observer 160",
+        "clock": "A paid arrival from 417 precedes the closing receipt from 167.",
+        "reading": "The two calibration pairs force the held amplitudes to add or cancel if all three are fixed complex scalars. A mixture of prepared routes fits the measured fractions.",
+        "values": [
+          {
+            "label": "A+C · fixed-amplitude forecast",
+            "value": "0 or 4 of 12"
+          },
+          {
+            "label": "A+C · measured",
+            "value": "2 of 12"
+          },
+          {
+            "label": "All mouths closed",
+            "value": "0 of 12"
+          },
+          {
+            "label": "A+C · separate obstruction lifted",
+            "value": "4 of 12"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/259005224033716c04c015e5314733df257791f9/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
   },
   {
     "id": "turn-tally",
@@ -2603,10 +2629,11 @@
     "rows": [
       "OW-02",
       "OW-03",
-      "OW-30"
+      "OW-30",
+      "OW-31"
     ],
     "preparation": "Use the original charged radial chamber on the six-station bounded Level 202 circuit. Repeat the same bound-mode preparation for each grating pulse, signed energy reading and radial population reading.",
-    "scope": "The transport is native. The prepared radial mode, kinetic operator, probability meter and its dwell and phase reference are supplied. The trials compare work and transport on that mode. The free unit’s rest energy, clock and dispersion remain open.",
+    "scope": "The transport is native. The prepared radial mode, kinetic operator, probability meter and its dwell and phase reference are supplied. The optical comparison also supplies a dipole, output channels and a quadrature meter. The free unit’s rest energy, clock and dispersion remain open.",
     "frames": [
       {
         "label": "Calibrate with two earlier kicks",
@@ -2712,9 +2739,34 @@
             "value": "-0.124 to -0.118"
           }
         ]
+      },
+      {
+        "label": "Predict a sign change from two unresolved readings",
+        "substrate": "Reprepare the same radial populations with alternating signs. Read the two optical outputs separately and together on the mounted chamber.",
+        "observer": "Ada (0) and Bea (5)",
+        "clock": "Final held word at Ada credit 27,253 and Bea credit 55,218",
+        "reading": "The total switches sign. Raising the d output energy breaks both absolute forecasts. Their difference still agrees with the old work and two unresolved calibrations.",
+        "values": [
+          {
+            "label": "Bound total",
+            "value": "0.498 to 0.501"
+          },
+          {
+            "label": "Alternating total",
+            "value": "-0.101 to -0.098"
+          },
+          {
+            "label": "Forecast difference",
+            "value": "0.595 to 0.605"
+          },
+          {
+            "label": "Difference after detuning",
+            "value": "0.597 to 0.602"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/energy_closure/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f3b145372ffa4be439a4a7f308045df24c3c320b/model/candidate_laws/level_indexed_repair/experiments/energy_closure/README.md"
   },
   {
     "id": "third-direction",
@@ -3386,9 +3438,34 @@
             "value": "12 / 12"
           }
         ]
+      },
+      {
+        "label": "Reverse one payment before releasing the work",
+        "substrate": "Two grants at either empty endpoint produce one payment across 33358346 and 33358363. Each keeps one unit. Release from the same injector, 33358437.",
+        "observer": "Work meter 33358435",
+        "clock": "The meter receives at entry 1, credit 1, and pays 33358438 at entry 2, still at credit 1.",
+        "reading": "The incoming payer switches when the current reverses. Repeating from the other side gives the same switch. With funding delayed, the release stops after its first payment. The later funding gives the meter the same receipt and work.",
+        "values": [
+          {
+            "label": "Payer after left → right",
+            "value": "33358438"
+          },
+          {
+            "label": "Payer after right → left",
+            "value": "33358456"
+          },
+          {
+            "label": "Task price after either capture",
+            "value": "1 grant"
+          },
+          {
+            "label": "Task price with injector silent",
+            "value": "2 grants"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/259005224033716c04c015e5314733df257791f9/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
   },
   {
     "id": "equal-budget",
