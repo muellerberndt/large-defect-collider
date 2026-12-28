@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "moving_response/replay.json": "b4553312031db18e9866e7776c59e2854f8027ad",
     "radial_origin/replay.json": "05d92ee8b5259689ad70437f2c4ead8c5f8fe49b",
     "collective_current/flight_clocks/replay.json": "4ad3c140c8878ea65edfda35ffec2274f83f0eac",
     "three_source/replay.json": "4ad3c140c8878ea65edfda35ffec2274f83f0eac",
@@ -21,7 +22,7 @@ REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 REPLAYS = {
     "radial_origin/replay.json": "2764d7914b1e408245dc55eedd1e434d4321acb01c8bbe09facda9e48a11ec0a",
     "outlet_bounds/replay.json": "6e520d9f5163209d5154db27188fea9541be96a9854d15adca86e81d333a1b8d",
-    "moving_response/replay.json": "b1b002fa7d565a6b8b0043bf8ce76e02f31996440a66178d3089e71053cfa70d",
+    "moving_response/replay.json": "e31c9fbd8d70c4c84a4f423903ba395b4b72e940c5d32520b294474a76af2ea2",
     "matter_clock/replay.json": "494bc335c13ef6d8cb56c8ffb222f4a8e4615526a9f9d41b2470eb4a26656c0e",
     "outer_binding/replay.json": "27d1648146a2cc870eba0b4d743fcd6434d7601454ddbad893b9e7fbfd4e47d1",
     "path_witness/replay.json": "16fe427f6b74bf3cd4ed6534ce29809e810cfb7a77a3a97553fd4b3a9d16ac98",
@@ -63,9 +64,12 @@ def export(candidate):
         for frame in record["frames"]:
             if "evidence" in frame and "://" not in frame["evidence"]:
                 page = Path(frame["evidence"])
-                if page.is_absolute() or ".." in page.parts or not (path.parent / page).is_file():
+                target = (path.parent / page).resolve()
+                experiments = (candidate / "experiments").resolve()
+                if page.is_absolute() or not target.is_relative_to(experiments) or not target.is_file():
                     raise ValueError(f"Invalid frame evidence in {path}: {page}")
-                frame["source"] = record["source"].rsplit("/", 1)[0] + "/" + page.as_posix()
+                frame["source"] = (f"{REPOSITORY}/blob/{revision}/model/candidate_laws/"
+                                   f"level_indexed_repair/experiments/{target.relative_to(experiments).as_posix()}")
         result.append(record)
     return json.dumps(result, ensure_ascii=False, indent=2) + "\n"
 

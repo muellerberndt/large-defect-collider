@@ -258,7 +258,7 @@ PREVIOUS = (
     "four-body-field", "unmarked-observer", "radial-origin",
     "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "path-witness",
 )
-LATEST = ("three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target")
+LATEST = ("three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 
@@ -326,7 +326,7 @@ def check_published_sources(request, cases):
             expected["frames"] = [{k: v for k, v in frame.items() if k != "source"} for frame in case["frames"]]
             for frame in case["frames"]:
                 if "source" in frame and "evidence" in frame:
-                    target = source.rsplit("/", 1)[0] + "/" + frame["evidence"]
+                    target = urljoin(source, frame["evidence"])
                     assert frame["source"] == target, key
                     public_blob(request, target)
         assert source.endswith("/README.md"), source

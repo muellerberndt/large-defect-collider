@@ -28,7 +28,7 @@ export const openwaveCases = [
   {id: 'covered-outlet', file: 'collection', rows: ['OW-08', 'OW-09', 'OW-18', 'OW-24', 'OW-25'], question: 'Can the neighbours count a third exit when one outlet is covered?'},
   {id: 'radial-origin', file: 'followups', revision: '05d92ee8b', rows: ['OW-20', 'OW-31'], question: 'Can Ada predict a fourth energy reading without knowing the source centre?'},
   {id: 'outlet-gates', file: 'followups', revision: '5f49bb4e3', rows: ['OW-08', 'OW-09', 'OW-18', 'OW-24', 'OW-25'], question: 'Can a neighbour count hidden exits when the covered station may receive grants?'},
-  {id: 'moving-response', file: 'followups', rows: ['OW-01', 'OW-04'], question: 'Can two stations follow the same parked charge signature at every neutral handoff?'},
+  {id: 'moving-response', file: 'followups', revision: 'b45533120', rows: ['OW-01', 'OW-04'], question: 'Can two stations follow the same parked charge signature at every neutral handoff?'},
   {id: 'matter-clock', file: 'followups', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can two receipt clocks measure fixed amounts of one moving probe’s phase?'},
 
   {id: 'turn-tally', file: 'followups', rows: ['OW-03'], question: 'Do the same two clock ticks at station 72 identify the same returning unit?'},
