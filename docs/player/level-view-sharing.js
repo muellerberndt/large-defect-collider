@@ -11,6 +11,7 @@
 
 import * as K from '../kernel/level-indexed/sharing.js';
 import {sha256Hex} from '../kernel/sha256.js';
+import {autoPlayBox} from './view-kit.js';
 
 const NAMES = ['Ada', 'Bea', 'Cal', 'Dee'];
 const TABS = [['book', 'Book'], ['order', 'Order'], ['agreement', 'Agreement']];
@@ -322,13 +323,17 @@ export function mount(root, options = {}) {
   ui.sphereTip = el('div', {class: 'lv-sharing-tip', hidden: true});
   ui.sphereLegend = legend();
   ui.play = el('button', {type: 'button', 'data-act': 'play', text: 'Play'});
+  ui.auto = autoPlayBox(on => {
+    if (on && !timer) play();
+    else if (!on && timer) play();
+  });
   ui.back = el('button', {type: 'button', 'aria-label': 'Previous edition', text: '\u2039'});
   ui.next = el('button', {type: 'button', 'aria-label': 'Next edition', text: '\u203a'});
   ui.slider = el('input', {type: 'range', min: 1, max: 1, step: 1, value: 1, 'aria-label': 'Edition'});
   ui.output = el('output');
   ui.sphereCaption = el('p', {class: 'lv-sharing-caption'});
   const left = el('section', {class: 'lv-sharing-panel'},
-    el('div', {class: 'lv-sharing-panel-head'}, ui.sphereTitle),
+    el('div', {class: 'lv-sharing-panel-head'}, ui.sphereTitle, ui.auto.label),
     el('div', {class: 'lv-sharing-canvas'}, ui.sphereCanvas, ui.sphereTip),
     ui.sphereLegend,
     el('div', {class: 'lv-sharing-transport'}, ui.play, ui.back, ui.slider, ui.next, ui.output),
@@ -531,7 +536,7 @@ export function mount(root, options = {}) {
         growth: new Map(), lines: new Map(), ends: new Map(), books: new Map(), spans: new Map(), overlaps: new Map(), past: null,
       };
       const H = run.horizon;
-      state.edition = clamp(state.edition || Math.max(2, Math.round(H * 3 / 8)), 1, H);
+      state.edition = clamp(state.edition || 1, 1, H);
       state.selected = null;
       state.altered = false;
       sphere.use(screen);
@@ -540,6 +545,7 @@ export function mount(root, options = {}) {
       section.dataset.state = 'ready';
       announce();
       render();
+      if (ui.auto.box.checked && state.edition === 1) play();
     } catch (error) {
       if (mine !== generation) return;
       section.dataset.state = 'error';

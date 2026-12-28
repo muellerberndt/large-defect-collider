@@ -1,6 +1,6 @@
 // Two paths meet again: the contacts of two occupied paths from 2 to 28, matched in the
 // books at both ends of each payment.
-import {mountPage, paramsOf, viewLink} from './view-kit.js';
+import {autoPlay, mountPage, paramsOf, viewLink} from './view-kit.js';
 
 const markup = `  <p class="kicker">The repair law · Complete Level 0</p>
   <h1>Two paths meet again</h1>
@@ -86,9 +86,11 @@ function start(options) {
     const last = path.at(-1);
     id('route' + side).textContent = [path[0].payer, ...path.map(e => e.payee)].join(' → ');
     id('arrival' + side).textContent = `Arrived ${last === arrivals[0] ? 'first' : 'second'} at 28 · credit ${last.receiptCredit}`;
-    document.querySelector(`[data-path="${side}"]`).addEventListener('click', () => choose('side' + side));
+    document.querySelector(`[data-path="${side}"]`).addEventListener('click', () => { choose('side' + side); auto.start(); });
   }
-  id('view').addEventListener('change', e => choose(e.target.value));
+  const auto = autoPlay({last: () => sections[view].length - 1, at: () => index, go: row => choose(view, row)});
+  id('steps').after(auto.element);
+  id('view').addEventListener('change', e => { choose(e.target.value); auto.start(); });
   id('prev').addEventListener('click', () => choose(view, index - 1));
   id('next').addEventListener('click', () => choose(view, index + 1));
   id('download').addEventListener('click', () => {
@@ -101,6 +103,8 @@ function start(options) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   choose(view, index);
+  if (!index) auto.start();
+  return auto.stop;
 }
 
 export function mount(root, options = {}) {

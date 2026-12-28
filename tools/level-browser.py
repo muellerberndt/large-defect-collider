@@ -26,7 +26,10 @@ with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
     page.goto(url)
     ready()
     assert "1,326" in page.inner_text("#status")
-    page.click("#start")
+    # A run opens at its start and waits for Play unless auto-play is chosen.
+    assert page.input_value("#slider") == "0" and page.is_disabled("#start")
+    page.wait_for_timeout(600)
+    assert page.input_value("#slider") == "0" and page.inner_text("#play") == "Play"
     page.click("#play")
     page.wait_for_function('Number(document.getElementById("slider").value)>2')
     page.click("#play")
@@ -64,13 +67,17 @@ with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
     for href in hrefs:
         page.goto(href)
         ready()
+        assert page.input_value("#slider") == "0", href
         if "experiment=neighbours" in href and "ordinary" in href:
+            page.get_by_text("First exchange", exact=True).click()
             page.get_by_text("Match Bea v5", exact=True).click()
             assert page.input_value("#slider") == "5"
         if "experiment=boundary" in href:
+            page.get_by_text("Tick 906", exact=True).click()
             assert "906" in page.inner_text("#meters")
             assert ("900" if "wide" in href else "899") in page.inner_text("#reading")
         if "experiment=deadline" in href:
+            page.get_by_text("Tick 80", exact=True).click()
             assert "80" in page.inner_text("#meters")
             assert ("confirmation at credit 79" in page.inner_text("#reading")) == (
                 "ordinary" in href
@@ -80,8 +87,20 @@ with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
             ticks = page.locator("#meters b").all_text_contents()
             assert ticks[:2] == ["3", "1" if "single" in href else "0"]
         if "seed=64032" in href:
+            page.click("#end")
             assert ("rules out" in page.inner_text("#reading")) == ("double" in href)
         assert not errors, errors
+    # Auto-play, remembered in this browser, plays a run from its start when it opens.
+    page.goto(url + "experiments.html")
+    page.locator("label.autoplay input").check()
+    page.goto(url + "?experiment=neighbours&arm=ordinary")
+    ready()
+    assert page.is_checked("label.autoplay input")
+    page.wait_for_function('Number(document.getElementById("slider").value)>0')
+    assert page.inner_text("#play") == "Pause"
+    page.locator("label.autoplay input").uncheck()
+    assert page.inner_text("#play") == "Play"
+    assert page.evaluate("localStorage.getItem('ldc-autoplay')") == "off"
     for w in [390, 320]:
         page.set_viewport_size({"width": w, "height": 800})
         page.goto(url)
@@ -96,6 +115,6 @@ with served() as url, sync_playwright() as driver, TemporaryDirectory() as tmp:
     print(
         "Passed",
         len(hrefs),
-        "experiment links, play, seek, matching, clock checks, save, import, tamper rejection and mobile checks.",
+        "experiment links opening at their start, play, auto-play, seek, matching, clock checks, save, import, tamper rejection and mobile checks.",
     )
     browser.close()

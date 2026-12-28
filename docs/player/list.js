@@ -1,5 +1,6 @@
 // The list of experiments, written from the registry of the player's views.
 import {groups, views, entryHref} from './registry.js';
+import {autoPlayBox} from './view-kit.js';
 
 const root = document.getElementById('groups');
 const make = (tag, props = {}, ...children) => {
@@ -17,6 +18,8 @@ function runs(entry) {
   if (entry.bank) return 'Settled opening of ' + entry.bank;
   return entry.source ?? 'Settled in this browser';
 }
+
+root.before(autoPlayBox(null, 'Auto-play each experiment from its start when it opens').label);
 
 root.replaceChildren(...groups.map(group => {
   const items = views.flatMap(view => view.entries

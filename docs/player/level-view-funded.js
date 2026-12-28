@@ -1,7 +1,7 @@
 // When does observer 1585 hear from 1712: four native histories with one extra unit at
 // 1460, the matched payment from 1843 to 1712 and 1585's own credit on the fifth payment from
 // 1712. The extract is read from level-funded.json; no solver input or event time is inferred.
-import {mountPage, viewLink} from './view-kit.js';
+import {autoPlay, mountPage, viewLink} from './view-kit.js';
 
 const markup = `<section id="funded" class="meeting" aria-labelledby="funded-title">
   <div class="kicker">The repair law · Bounded Level 202 · Native records</div>
@@ -63,7 +63,7 @@ function show({rows, sha256}, options) {
   let arm = names.indexOf(url.searchParams.get('release'))
   if (arm < 0) arm = 3
   const initial = Number(url.searchParams.get('contact'))
-  let index = Number.isInteger(initial) && initial > 0 ? initial - 1 : Infinity
+  let index = Number.isInteger(initial) && initial > 0 ? initial - 1 : 0
   get('registers').innerHTML = Object.entries(sites).map(([id, [x, y]]) =>
     `<g transform="translate(${x} ${y})"><circle r="38"/><text y="7">${id}</text></g>`
   ).join('')
@@ -120,22 +120,26 @@ function show({rows, sha256}, options) {
   render(index)
   get('funded-load').hidden = true
   document.querySelector('#funded .bench').hidden = false
+  const auto = autoPlay({last: () => rows[arm].receiver.outgoing.length, at: () => index, go: render})
+  get('steps').after(auto.element)
+  if (!index) auto.start()
+  return auto
 }
 
 function start(options) {
-  let alive = true
+  let alive = true, auto = null
   fetch(new URL('level-funded.json', import.meta.url))
     .then(result => {
       if (!result.ok) throw new Error(result.status)
       return result.json()
     })
-    .then(records => { if (alive) show(records, options) })
+    .then(records => { if (alive) auto = show(records, options) })
     .catch(error => {
       if (!alive) return
       get('funded-load').textContent = 'Cannot read the funded detector archive. Serve the docs folder over HTTP.'
       console.error(error)
     })
-  return () => { alive = false }
+  return () => { alive = false; auto?.stop() }
 }
 
 export function mount(root, options = {}) {

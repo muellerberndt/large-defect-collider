@@ -17,7 +17,10 @@ def exercise(page, url):
     page.locator('a[href="./?view=funded"]').click()
     page.locator("#funded .bench").wait_for()
     assert "view=funded" in page.url
-    assert page.inner_text("#contact strong:last-child") == "1585 receives · credit 14 · v26"
+    # The view opens at its first contact: the matched receipt of the joint release.
+    grant = ROWS[3]["receiver"]["grant"]
+    assert page.input_value("#seek") == "1" and page.is_disabled("#previous")
+    assert page.inner_text("#contact strong:last-child") == f"{grant[5]} receives · credit {grant[7]} · v{grant[6]}"
     trials = page.locator("#trials button")
     assert trials.count() == 4
     for i, row in enumerate(ROWS):
@@ -26,7 +29,7 @@ def exercise(page, url):
         assert row["history"] in page.text_content("#checks")
         rec = row["receiver"]
         assert ("omits that sender" in page.inner_text("#intervening")) == (i == 2)
-        assert page.is_disabled("#forward")
+        assert page.is_disabled("#previous" if i == 0 else "#forward")
         page.focus("#seek")
         page.keyboard.press("Home")
         assert page.is_disabled("#previous")

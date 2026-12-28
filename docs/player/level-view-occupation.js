@@ -1,6 +1,6 @@
 // Two payments at observer 1230: the four entries of its book under four preparations, the
 // two assignments of sources to exits and the charts that fit the same records.
-import {mountPage, viewLink} from './view-kit.js';
+import {autoPlay, mountPage, viewLink} from './view-kit.js';
 
 const markup = `  <div class="kicker">The repair law · Bounded Level 202 · Native records</div>
   <h1>Two payments at observer 1230</h1>
@@ -37,7 +37,7 @@ function start(options) {
   option('assignment', 'path')
   option('dimension', 'dim')
   const start = Number(url.searchParams.get('step'))
-  let index = Number.isInteger(start) && start >= 1 && start <= 4 ? start - 1 : 1
+  let index = Number.isInteger(start) && start >= 1 && start <= 4 ? start - 1 : 0
   const sequence = el('sequence')
   for (let i = 0; i < 4; i++) {
     const button = document.createElement('button')
@@ -110,6 +110,10 @@ function start(options) {
     setTimeout(() => URL.revokeObjectURL(file), 1000)
   }
   draw()
+  const auto = autoPlay({last: () => 3, at: () => index, go: i => { index = i; draw() }})
+  document.querySelector('#occupation .paging').after(auto.element)
+  if (!index) auto.start()
+  return auto.stop
 }
 
 export function mount(root, options = {}) {

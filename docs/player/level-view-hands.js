@@ -1,6 +1,6 @@
 // A meeting at Ada: settle a preparation in a worker, pool the hands of every book after
 // settlement and locate the extra units from the hands alone, with the three-unit limit.
-import {mountPage, paramsOf, viewLink} from './view-kit.js';
+import {autoPlay, mountPage, paramsOf, viewLink} from './view-kit.js';
 
 const markup = `<div class="head">
   <div class="title"><div class="kicker">The repair law · the rule alone</div>
@@ -42,6 +42,8 @@ function start(options) {
   const query=paramsOf(options);
   const worker=new Worker(new URL('./level-hands-worker.js',import.meta.url),{type:'module'});
   let serial=0, s, i;
+  const auto=autoPlay({last:()=>s&&!s.control?s.frames.length-1:0, at:()=>i, go:k=>{i=k;display();}});
+  $('steps').after(auto.element);
   const label=h=>h===0?'Ada':h===s.bea?'Bea':'#'+h;
   const names=hs=>hs.length?hs.map(label).join(' + '):'None';
 
@@ -97,7 +99,7 @@ function start(options) {
     draw(null);
   }
   function display(){
-    $('steps').hidden=$('shortcuts').hidden=!!s.control;
+    $('steps').hidden=$('shortcuts').hidden=auto.element.hidden=!!s.control;
     const params=new URLSearchParams({level:s.level,arm:s.arm});
     if(!s.control) params.set('stage',i);
     history.replaceState(null,'',viewLink('hands',Object.fromEntries(params)));
@@ -143,9 +145,10 @@ function start(options) {
     if(data.error){$('status').textContent=data.error;return;}
     s=data.study;
     i=s.control?0:Math.max(0,Math.min(s.frames.length-1,
-      data.serial===1&&/^\d+$/.test(query.get('stage')||'')?Number(query.get('stage')):s.arm==='blank'?0:4));
+      data.serial===1&&/^\d+$/.test(query.get('stage')||'')?Number(query.get('stage')):0));
     $('status').textContent='Settled locally · '+fmt(s.payments)+' payments · Native journals verified';
     display();$('result').hidden=false;
+    if(!i) auto.start();
   };
   $('arm').onchange=$('level').onchange=launch;
   $('back').onclick=()=>{i--;display();};
@@ -161,7 +164,7 @@ function start(options) {
     if([...$(k).options].some(o=>o.value===query.get(k))) $(k).value=query.get(k);
   }
   launch();
-  return ()=>worker.terminate();
+  return ()=>{auto.stop();worker.terminate();};
 }
 
 export function mount(root, options = {}) {

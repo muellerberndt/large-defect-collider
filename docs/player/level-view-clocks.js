@@ -1,6 +1,6 @@
 // Two clocks on one payment: the tickets of 31 to 28 on both clocks after one grant, the
 // forecast repetition and the cut after the source’s last payment.
-import {mountPage, paramsOf, viewLink} from './view-kit.js';
+import {autoPlay, mountPage, paramsOf, viewLink} from './view-kit.js';
 
 const markup = `<p class="kicker">The repair law · Complete Level 0</p>
 <h1>Two clocks on one payment</h1>
@@ -78,7 +78,7 @@ function start(options) {
   }
 
   function renderTicket(value) {
-    ticket = Math.max(1, Math.min(trial.tickets, Number.isSafeInteger(value) ? value : trial.enrolled[0]))
+    ticket = Math.max(1, Math.min(trial.tickets, Number.isSafeInteger(value) ? value : 1))
     byId('ticket-prev').disabled = ticket === 1
     byId('ticket-next').disabled = ticket === trial.tickets
     byId('ticket-input').value = String(ticket)
@@ -143,7 +143,10 @@ function start(options) {
         n(c.rivalMismatches) + ' of ' + n(c.rivalComparisons) + ' comparisons differ.')
     }
     renderTicket(value)
+    if (ticket === 1) auto.start()
   }
+  const auto = autoPlay({first: 1, last: () => trial.tickets, at: () => ticket, go: renderTicket})
+  document.querySelector('.ticket-nav').after(auto.element)
 
   set('clock-digest', data.archive)
   set('prior-digest', data.calibrationArchive)
@@ -163,6 +166,7 @@ function start(options) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   })
   selectTrial(params.has('ticket') ? Number(params.get('ticket')) : undefined)
+  return auto.stop
 }
 
 export function mount(root, options = {}) {

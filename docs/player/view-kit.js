@@ -85,3 +85,71 @@ export function mountPage(root, {id, className, markup, scripts: needs = [], sta
     },
   };
 }
+
+// Auto-play. One checkbox, remembered in this browser, plays a view from its first step when the
+// view opens. Every view opens at its first step; with the box ticked it then moves on by itself.
+const AUTO_PLAY = 'ldc-autoplay';
+
+export function autoPlayChosen() {
+  try { return localStorage.getItem(AUTO_PLAY) === 'on'; } catch { return false; }
+}
+
+// The checkbox alone, for a view with its own Play button. onChange receives the new choice.
+export function autoPlayBox(onChange, text = 'Auto-play') {
+  const label = document.createElement('label');
+  label.className = 'autoplay';
+  label.title = 'Play each experiment from its start when it opens. This browser remembers the choice.';
+  const box = document.createElement('input');
+  box.type = 'checkbox';
+  box.checked = autoPlayChosen();
+  box.addEventListener('change', () => {
+    try { localStorage.setItem(AUTO_PLAY, box.checked ? 'on' : 'off'); } catch { /* storage unavailable */ }
+    onChange?.(box.checked);
+    dispatchEvent(new CustomEvent(AUTO_PLAY, {detail: {on: box.checked, from: box}}));
+  });
+  // Another checkbox of the same page shows the same choice; switching it off stops this player too.
+  addEventListener(AUTO_PLAY, ({detail}) => {
+    if (detail.from === box || !label.isConnected || box.checked === detail.on) return;
+    box.checked = detail.on;
+    if (!detail.on) onChange?.(false);
+  });
+  label.append(box, text);
+  return {label, box};
+}
+
+// Auto-play of a view whose steps run from first to last(). at() gives the step shown and go(i)
+// shows step i. The view calls start() once its first step is on the page. A short sequence moves
+// one step every delay milliseconds; a long one moves several steps at a time and ends in about
+// a minute. A step the reader chooses meanwhile becomes the place the playback continues from.
+export function autoPlay({first = 0, last, at, go, delay = 1500, whole = 60000}) {
+  let timer = 0;
+  const {label, box} = autoPlayBox(on => {
+    if (!on) return stop();
+    if (at() >= last()) go(first);
+    start();
+  });
+  const row = document.createElement('div');
+  row.className = 'autoplay-row';
+  row.append(label);
+  function stop() {
+    clearTimeout(timer);
+    timer = 0;
+  }
+  function start() {
+    stop();
+    if (!box.checked) return;
+    const steps = Math.max(1, last() - first);
+    const wait = Math.max(40, Math.min(delay, whole / steps));
+    const stride = Math.max(1, Math.ceil(steps * wait / whole));
+    const tick = () => {
+      timer = 0;
+      if (!box.checked || !row.isConnected) return;
+      const end = last(), now = at();
+      if (now >= end) return;
+      go(Math.min(end, now + stride));
+      if (at() < end) timer = setTimeout(tick, wait);
+    };
+    timer = setTimeout(tick, wait);
+  }
+  return {element: row, label, start, stop, get on() { return box.checked; }};
+}

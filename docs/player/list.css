@@ -10,3 +10,4 @@
 .questions .arm{display:inline-block;margin:.35rem 1rem 0 0;font:500 .78rem/1.4 var(--mono)}
 .questions .runs{font:.74rem/1.55 var(--mono);color:var(--sub);overflow-wrap:anywhere}
 @media(max-width:760px){.questions li{grid-template-columns:1fr}}
+.page>label.autoplay{margin-top:.4rem}

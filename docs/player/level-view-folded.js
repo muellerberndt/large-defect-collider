@@ -1,6 +1,6 @@
 // Ada’s returns on the folded chart: two direct returns on Ada’s clock and the ranges a
 // supplied chart gives them.
-import {mountPage, paramsOf, viewLink} from './view-kit.js';
+import {autoPlay, mountPage, paramsOf, viewLink} from './view-kit.js';
 
 const markup = `  <p class="kicker">The repair law · Bounded Level 202</p>
   <h1>Ada’s returns on the folded chart</h1>
@@ -71,6 +71,10 @@ function start(options) {
   id('prev').addEventListener('click',() => show(current-1));
   id('next').addEventListener('click',() => show(current+1));
   show(Number(paramsOf(options).get('contact') || 1) - 1);
+  const auto = autoPlay({last: () => rows.length - 1, at: () => current, go: show});
+  id('steps').after(auto.element);
+  if (!current) auto.start();
+  return auto.stop;
 }
 
 export function mount(root, options = {}) {

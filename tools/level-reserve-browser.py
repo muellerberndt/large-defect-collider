@@ -15,6 +15,10 @@ def exercise(page, url):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url)
     page.wait_for_selector("#contacts button")
+    # The view opens at its first contact, the receipt at 1577.
+    assert page.input_value("#seek") == "1" and page.is_disabled("#previous")
+    for _ in range(3):
+        page.click("#forward")
     assert page.input_value("#seek") == "4"
     assert page.inner_text("#headline") == "1 unit after this contact"
     page.click("#previous")

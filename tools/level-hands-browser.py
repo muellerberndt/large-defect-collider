@@ -29,6 +29,10 @@ with served() as base, sync_playwright() as p, TemporaryDirectory() as tmp:
     page.click('a[href="./?view=hands"]')
     ready()
     assert 'view=hands' in page.url
+    # The view opens at the first comparison; the shortcut goes to the meeting at Ada.
+    assert page.input_value('#progress')=='0' and page.is_disabled('#back')
+    page.get_by_role('button',name='At Ada',exact=True).click()
+    assert page.input_value('#progress')=='4'
     assert page.inner_text('#headline')=='Two units at Ada'
     assert '1,186' in page.inner_text('#numbers')
     page.click('#forward')

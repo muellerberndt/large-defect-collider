@@ -3,10 +3,10 @@
 // the right. The kernel checks every journal against the law's own records before it shows one.
 import {experiments,arms,makeReplay,address,forecast,sameContact} from '../kernel/level-indexed/experiments.js';
 import {createScreen} from './level-screen.js';
-import {paramsOf, viewLink} from './view-kit.js';
+import {autoPlayBox, paramsOf, viewLink} from './view-kit.js';
 
 const markup = `<div class="head player-head">
-<div class="title"><h1>Large Defect Collider</h1><p class="lede">Observer Patch Holography simulator running the repair law</p></div>
+<div class="title"><h1>Large Defect Collider</h1><p class="lede">Observer Patch Holography simulator running level-indexed repair, the OPH rule</p></div>
 <div class="strip" id="chooser">
 <label>Experiment<select id="experiment"></select></label>
 <label>Preparation<select id="arm"></select></label>
@@ -19,7 +19,7 @@ const markup = `<div class="head player-head">
 <div class="stage" hidden id="stage">
 <section class="panel" aria-label="The repair on the screen">
 <div class="panel-head"><h2 id="domain"></h2>
-<div class="strip"><button id="start">Start</button><button id="end">End</button><button id="recentre">Recentre</button></div></div>
+<div class="strip" id="ends"><button id="start">Start</button><button id="end">End</button><button id="recentre">Recentre</button></div></div>
 <div class="canvas"><canvas id="screen" aria-label="Native screen of triangular homes. Drag to rotate the sphere or pan the patch."></canvas>
 <div class="overlay tl" id="contact"></div><div class="overlay bl" id="legend"></div>
 <div class="zoom"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button></div></div>
@@ -91,7 +91,9 @@ export function mount(root, options = {}) {
     const i=run.track.findIndex(row=>row.versions[observer]===v);
     return i<0?null:i+1;
   }
-  function defaultFrame(){
+  // The entry the question turns on. A run opens at its start; switching the reader of a
+  // two-observer run away from the opening goes to this entry of the other book.
+  function keyFrame(){
     const s=run.summary;
     if(!s.pair) return last();
     if(s.experiment==='boundary') return atCredit(observer?899:906);
@@ -115,7 +117,7 @@ export function mount(root, options = {}) {
       const s=run.summary;
       const want=initial?params.get('frame'):null;
       observer=replay?.observer??Number(initial?params.get('observer')==='Bea':(id==='flight' && seed>=64032));
-      frame=replay?.frame??(want!==null && /^\d+$/.test(want)?Math.min(+want,last()):defaultFrame());
+      frame=replay?.frame??(want!==null && /^\d+$/.test(want)?Math.min(+want,last()):0);
       const count=fmt(s.homes)+' homes';
       $('domain').textContent=s.level===202?(arm==='wide'?'202 · Radius 150':'202 · Radius 50'):'Level '+s.level+' · Whole sphere';
       $('question').textContent=experiments[id].question;
@@ -127,6 +129,7 @@ export function mount(root, options = {}) {
       if(s.level===202 && s.seed===1477 && s.arm==='single') screen.zoom(2.65);
       if(s.level===202 && !run.track.length) screen.zoom(arm==='wide'?12:5);
       render();
+      if(auto.box.checked && !frame) play();
     };
     worker.postMessage({id,arm,seed,replay});
   }
@@ -251,8 +254,8 @@ export function mount(root, options = {}) {
   $('next').onclick=()=>seek(frame+1);
   $('prev').onclick=()=>seek(frame-1);
   $('slider').oninput=()=>seek(+$('slider').value);
-  $('play').onclick=()=>{
-    if(timer) return seek(frame);
+  function play(){
+    if(timer || !last()) return;
     if(frame===last()) frame=0;
     $('play').textContent='Pause';
     let time=performance.now(),fraction=0;
@@ -266,13 +269,16 @@ export function mount(root, options = {}) {
       render();
     },32);
     render();
-  };
+  }
+  $('play').onclick=()=>timer?seek(frame):play();
+  const auto=autoPlayBox(on=>on?(timer||play()):pause());
+  $('ends').prepend(auto.label);
   $('recentre').onclick=()=>screen.reset();
   $('zoom-in').onclick=()=>screen.zoom(1.5);
   $('zoom-out').onclick=()=>screen.zoom(1/1.5);
   for(const [i,name] of names.entries()) $(name).onclick=()=>{
     if(i===observer)return;
-    observer=i;seek(run.track.length?frame:defaultFrame());
+    observer=i;seek(run.track.length||!frame?frame:keyFrame());
   };
   $('save').onclick=()=>{
     seek(frame);
