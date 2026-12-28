@@ -48,6 +48,8 @@ export const openwaveCases = [
   {id: 'energy-closure', file: 'followups', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can two earlier work readings predict the direction of flow at two radial counters?'},
   {id: 'third-direction', file: 'followups', group: '2b', rows: ['OW-21', 'OW-27'], question: 'Which calibration would let four source readings distinguish a plane from three-dimensional space?'},
   {id: 'collective-current', file: 'followups', rows: ['OW-04', 'OW-30'], question: 'Does the released unit travel to the outlet that gains a count?'},
+  {id: 'signed-source', file: 'followups', rows: ['OW-01', 'OW-20'], question: 'Do missing and additional grants shift the outlet reading by equal amounts in opposite directions?'},
+  {id: 'equal-budget', file: 'followups', rows: ['OW-04'], question: 'Can a later probe still distinguish two earlier sources after the same disturbance?'},
 
 ];
 
@@ -57,7 +59,7 @@ export const views = [
     title: 'OpenWave evidence replays', tests: ['tools/openwave-test.mjs', 'tools/openwave-browser.py'],
     entries: openwaveCases.map(({id, file, group = '2a', rows, question}) => ({
       group, params: {experiment: id}, rows, question,
-      source: file === 'followups' ? 'Candidate evidence · 90ba37807' : 'Candidate evidence · 1e1aeb234',
+      source: file === 'followups' ? 'Candidate evidence · d2a0cdbb0' : 'Candidate evidence · 1e1aeb234',
     })),
   },
   {

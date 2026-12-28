@@ -37,6 +37,8 @@ def records():
         "energy-closure",
         "third-direction",
         "collective-current",
+        "signed-source",
+        "equal-budget",
     } <= cases.keys()
     return cases
 
@@ -250,8 +252,9 @@ PREVIOUS = (
     "carried-reference", "flight-detection", "exchanged-pair", "flight-geometry",
     "field-capacity", "flight-kinematics", "flight-effects", "three-source",
     "four-body-field", "unmarked-observer",
+    "sequential-response", "energy-closure", "third-direction", "collective-current",
 )
-LATEST = ("sequential-response", "energy-closure", "third-direction", "collective-current")
+LATEST = ("signed-source", "equal-budget")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 
