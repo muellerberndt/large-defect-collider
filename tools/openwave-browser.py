@@ -301,10 +301,18 @@ def check_deep_links(browser, base, cases, width=375, experiments=DEEP_LINKS):
         page.close()
 
 
+def public_blob(request, link):
+    owner, repo, kind, revision, path = urlsplit(link).path.lstrip("/").split("/", 4)
+    assert kind == "blob" and len(revision) == 40, link
+    response = request.get(f"https://raw.githubusercontent.com/{owner}/{repo}/{revision}/{path}")
+    assert response.ok, (link, response.status)
+    return response
+
+
 def check_published_sources(request, cases):
     for key in LATEST:
         _, case = cases[key]
-        updates = [frame for frame in case["frames"] if "source" in frame]
+        updates = [frame for frame in case["frames"] if "source" in frame and "evidence" not in frame]
         if updates:
             source, = {frame["source"] for frame in updates}
             expected = {
@@ -315,12 +323,14 @@ def check_published_sources(request, cases):
         else:
             source = case["source"]
             expected = {k: v for k, v in case.items() if k != "source"}
+            expected["frames"] = [{k: v for k, v in frame.items() if k != "source"} for frame in case["frames"]]
+            for frame in case["frames"]:
+                if "source" in frame and "evidence" in frame:
+                    target = source.rsplit("/", 1)[0] + "/" + frame["evidence"]
+                    assert frame["source"] == target, key
+                    public_blob(request, target)
         assert source.endswith("/README.md"), source
-        owner, repo, kind, revision, path = urlsplit(source).path.lstrip("/").split("/", 4)
-        assert kind == "blob" and len(revision) == 40
-        directory = path.rsplit("/", 1)[0]
-        evidence = request.get(f"https://raw.githubusercontent.com/{owner}/{repo}/{revision}/{directory}/replay.json")
-        assert evidence.ok, (key, evidence.status)
+        evidence = public_blob(request, source.rsplit("/", 1)[0] + "/replay.json")
         assert evidence.json() == expected, key
     print(f"{len(LATEST)} public replay files match their pinned source records.", flush=True)
 

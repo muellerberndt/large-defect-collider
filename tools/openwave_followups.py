@@ -15,7 +15,7 @@ REPLAY_REVISIONS = {
     "energy_closure/replay.json": "f3b145372ffa4be439a4a7f308045df24c3c320b",
     "collective_current/signed_source/replay.json": "4ad3c140c8878ea65edfda35ffec2274f83f0eac",
     "particle_identification/joint/rest_transfer/probe/replay.json": "195a21e5350ce1e979be1e63699c9bbdb6cac512",
-    "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "195a21e5350ce1e979be1e63699c9bbdb6cac512",
+    "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "8a665239dabf2d4f2b4f043ddef90569ad8c236f",
 }
 REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 REPLAYS = {
@@ -44,7 +44,7 @@ REPLAYS = {
     "collective_current/equal_budget/replay.json": "feca4726388930cc4defb71be12e76536b0a0e865e9b70770c2b4612d9c9a740",
     "collective_current/flight_clocks/replay.json": "f2eacbe780d969b6d3efed50727ab821cf6a5c157aa416719e0118f991ea13d8",
     "particle_identification/joint/rest_transfer/probe/replay.json": "e417c863b8e195962100a83685a29d1011d05733e320792b4b6674b36f5a4c45",
-    "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "fd0d5a5f9dd0038be8d70dd8f09af9a39e3e3c241fecf8e5843fcbda2136604f",
+    "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "a43f9183c127568b684165e4bfd685e32fc7268760c127a1a5ed0e05511a1f12",
 }
 
 
@@ -60,6 +60,12 @@ def export(candidate):
         document = "TURN.md" if path.name == "turn-replay.json" else "README.md"
         source_path = Path(filename).with_name(document).as_posix()
         record["source"] = f"{REPOSITORY}/blob/{revision}/model/candidate_laws/level_indexed_repair/experiments/{source_path}"
+        for frame in record["frames"]:
+            if "evidence" in frame and "://" not in frame["evidence"]:
+                page = Path(frame["evidence"])
+                if page.is_absolute() or ".." in page.parts or not (path.parent / page).is_file():
+                    raise ValueError(f"Invalid frame evidence in {path}: {page}")
+                frame["source"] = record["source"].rsplit("/", 1)[0] + "/" + page.as_posix()
         result.append(record)
     return json.dumps(result, ensure_ascii=False, indent=2) + "\n"
 
