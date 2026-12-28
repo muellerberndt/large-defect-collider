@@ -255,7 +255,7 @@ PREVIOUS = (
     "four-body-field", "unmarked-observer",
     "sequential-response", "energy-closure", "third-direction", "collective-current", "equal-budget",
 )
-LATEST = ("signed-source", "flight-clocks")
+LATEST = ("outlet-gates", "path-witness", "signed-source", "flight-clocks")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 

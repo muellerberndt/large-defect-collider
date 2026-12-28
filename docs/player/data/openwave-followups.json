@@ -82,7 +82,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
   },
   {
     "id": "outlet-gates",
@@ -94,7 +94,7 @@
       "OW-24",
       "OW-25"
     ],
-    "preparation": "Use both released Level 0 collection banks. Cover the outlet books. First use one working neighbour’s own incoming tickets, then apply the original exposure cuts with between one and six outlets hidden.",
+    "preparation": "Use both released Level 0 collection banks. Cover the outlet books. First use one working neighbour’s own incoming tickets, then apply the original exposure cuts with between one and six outlets hidden. The last two frames use a separate three-source experiment on complete Level 202.",
     "scope": "Counts exits at a covered station between identified payments, or bounds the common-window total. The experiment supplies the reciprocal contact chart and cyclic service. Identifying parent and daughter species and measuring their charge and energy require independent observations.",
     "frames": [
       {
@@ -222,9 +222,47 @@
             "value": "2, 3"
           }
         ]
+      },
+      {
+        "label": "Follow one original to three traps",
+        "substrate": "On a separate prepared complete Level 202 sphere, source 335 and two auxiliaries each send one spendable unit. Relay 328 writes an original when two labels meet.",
+        "observer": "Task witnesses 272, 332, 1890",
+        "clock": "Each witness’s first receipt",
+        "reading": "All three tasks succeed with the same source original. Removing either auxiliary removes precisely its corresponding deposit, even with the source label muted.",
+        "values": [
+          {
+            "label": "Original writer and credit",
+            "value": "328, 1"
+          },
+          {
+            "label": "Traps after source alone",
+            "value": "369"
+          },
+          {
+            "label": "Traps after auxiliaries alone",
+            "value": "1843, 1895"
+          }
+        ]
+      },
+      {
+        "label": "Read the hub to distinguish two launches",
+        "substrate": "Send all three units together, then repeat with the tagged unit alone through clearance before the other two. All three traps and all three task witnesses report the same paid words across these trials.",
+        "observer": "Observer 1841",
+        "clock": "First debit on local credit 3, 1",
+        "reading": "The first-debit clock separates the exposures. Three detectors authenticate the same original in both. Assigning the parent’s work to a unique deposit is possible on the parent-first exposure.",
+        "values": [
+          {
+            "label": "Possible parent traps together",
+            "value": "369, 1843, 1895"
+          },
+          {
+            "label": "Possible parent traps with parent first",
+            "value": "369"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
   },
   {
     "id": "moving-response",
@@ -342,7 +380,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
   },
   {
     "id": "matter-clock",
@@ -459,7 +497,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
   },
   {
     "id": "outer-binding",
@@ -569,7 +607,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
   },
   {
     "id": "path-witness",
@@ -578,8 +616,8 @@
       "OW-06",
       "OW-07"
     ],
-    "preparation": "Whole Level 0, seed 1777. Settle once and fork the same opening for one funded unit at each donor. Read each branch through the first receipt of Ada’s reissued unit.",
-    "scope": "A native which-path measurement and an exact bound for a proposed phase experiment on the measured sharp records. Coherent preparation, joint analyzer control and spin remain open.",
+    "preparation": "The first five frames follow single releases on the same settled Level 0 opening, seed 1777. The final frame uses a separate Level 202 guide with an independently timed receiver.",
+    "scope": "The records identify who can read the route, when a receiver can detect a late arrival, and which information must be controlled in a phase experiment. Coherent preparation, a working phase analyzer and spin remain open.",
     "frames": [
       {
         "label": "Compare two arrivals at Ada",
@@ -689,9 +727,34 @@
             "value": "1/2"
           }
         ]
+      },
+      {
+        "label": "Time an arrival with the route hidden",
+        "substrate": "Cross input gateways 0, 1, 7 with both routes. The same payer, 32670751, sends the signal to W.",
+        "observer": "W (32670746) and its clock observers",
+        "clock": "Prompt signal on W’s credit 2, shutter on 3. Delayed signal on credit 3, after the shutter on 2.",
+        "reading": "Across different inputs on opposite routes, W and its clocks have identical unmarked books. A source mark identifies the input while the route stays hidden.",
+        "values": [
+          {
+            "label": "Matching input pairs · silent",
+            "value": "6 of 6"
+          },
+          {
+            "label": "Matching pairs · source marked",
+            "value": "0 of 6"
+          },
+          {
+            "label": "Inputs identified · source marked",
+            "value": "6 of 6"
+          },
+          {
+            "label": "Best route score · source marked",
+            "value": "3 of 6"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
   },
   {
     "id": "turn-tally",
@@ -784,7 +847,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
   },
   {
     "id": "carried-reference",
@@ -885,7 +948,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/carried_reference/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/carried_reference/README.md"
   },
   {
     "id": "flight-detection",
@@ -994,7 +1057,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/flight_detection/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/flight_detection/README.md"
   },
   {
     "id": "exchanged-pair",
@@ -1406,7 +1469,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/README.md"
   },
   {
     "id": "flight-geometry",
@@ -1544,7 +1607,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/flight_geometry/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/flight_geometry/README.md"
   },
   {
     "id": "field-capacity",
@@ -1700,7 +1763,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/field_capacity/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/field_capacity/README.md"
   },
   {
     "id": "flight-kinematics",
@@ -1822,7 +1885,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/flight_kinematics/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/flight_kinematics/README.md"
   },
   {
     "id": "flight-effects",
@@ -1944,7 +2007,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/flight_effects/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/flight_effects/README.md"
   },
   {
     "id": "three-source",
@@ -2083,7 +2146,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
   },
   {
     "id": "four-body-field",
@@ -2232,7 +2295,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/four_body_field/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/four_body_field/README.md"
   },
   {
     "id": "unmarked-observer",
@@ -2388,7 +2451,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/unmarked_observer/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/unmarked_observer/README.md"
   },
   {
     "id": "sequential-response",
@@ -2511,7 +2574,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/sequential_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/sequential_response/README.md"
   },
   {
     "id": "energy-closure",
@@ -2630,7 +2693,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/energy_closure/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/energy_closure/README.md"
   },
   {
     "id": "third-direction",
@@ -2749,7 +2812,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/third_direction/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/third_direction/README.md"
   },
   {
     "id": "collective-current",
@@ -2914,7 +2977,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/collective_current/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/collective_current/README.md"
   },
   {
     "id": "signed-source",
@@ -3281,9 +3344,30 @@
             "value": "396"
           }
         ]
+      },
+      {
+        "label": "Break the link between the donor and the capture",
+        "substrate": "First pay the catcher from 33358363. Next launch the scientific donor along a path that ends at the vacant 33358346. In the intact comparison a payment connects 33358346 to 33358363.",
+        "observer": "Catcher 33363981 and the intermediate payer 33358363",
+        "clock": "33358363 pays on credit 1 after an incoming transfer, or credit 0 with its own launch grant.",
+        "reading": "The catcher can distinguish the three donor settings. All its later answers and the source assay agree even when a separate unit paid for the capture. The missing transfer is visible in the intermediate payer’s book.",
+        "values": [
+          {
+            "label": "Grants with matching later records",
+            "value": "1152"
+          },
+          {
+            "label": "Source imitated with donor withheld",
+            "value": "32670748"
+          },
+          {
+            "label": "Matching intact / interrupted flights",
+            "value": "12 / 12"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
   },
   {
     "id": "equal-budget",
@@ -3392,7 +3476,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/collective_current/equal_budget/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/collective_current/equal_budget/README.md"
   },
   {
     "id": "flight-clocks",
@@ -3777,8 +3861,29 @@
             "value": "10 of 12"
           }
         ]
+      },
+      {
+        "label": "Identify both donors on two receipts",
+        "substrate": "Give six donor stations fixed provenance marks. Calibrate them on six solo flights. Test paired releases on both guide lengths using the previously measured exchange of destinations on joint release.",
+        "observer": "Receiver 1841 reads the payer and mark on each incoming ticket.",
+        "clock": "On credits 1 and 2, 1888 then 1846 pay in both trials. Joint release gives marks 7 then 7. Releasing 1835 first gives 5 then 7.",
+        "reading": "1841 identifies 2027 then 1835 on joint release and the reverse order on serial release. The passive marks preserve which grants can pay and what the arrivals can buy. When the in-flight probes spend extra grants, the same decoder can name an unfunded donor, 1875.",
+        "values": [
+          {
+            "label": "Paired flights with both donors identified in order",
+            "value": "72"
+          },
+          {
+            "label": "Matched work payments after capture",
+            "value": "228"
+          },
+          {
+            "label": "Impossible donor orders with the funded probes",
+            "value": "3 of 24"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9c08957e978d9f2b05232916bd75a67851c518f/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
   }
 ]

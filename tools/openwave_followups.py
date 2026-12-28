@@ -5,15 +5,15 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "c9c08957e978d9f2b05232916bd75a67851c518f"
+REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REVISION}/model/candidate_laws/level_indexed_repair/experiments"
 REPLAYS = {
     "radial_origin/replay.json": "e0488494ff349fe97ca28e1f3edc61eba5bb386d8372d2807072f5b36ebc21d6",
-    "outlet_bounds/replay.json": "7aec9df145332d42599b33270f3fd48a57ddbfff54bb08a4aa3a15c093a6ef09",
+    "outlet_bounds/replay.json": "ca78eb0ae866a0cc69a17f69b3b774f805b1d01dcd8910718add8862dceb33d9",
     "moving_response/replay.json": "b1b002fa7d565a6b8b0043bf8ce76e02f31996440a66178d3089e71053cfa70d",
     "matter_clock/replay.json": "494bc335c13ef6d8cb56c8ffb222f4a8e4615526a9f9d41b2470eb4a26656c0e",
     "outer_binding/replay.json": "27d1648146a2cc870eba0b4d743fcd6434d7601454ddbad893b9e7fbfd4e47d1",
-    "path_witness/replay.json": "660faec980f9bae6ca97c181448c69406be9c795eb7ffc2fa0b985bda9c75c0a",
+    "path_witness/replay.json": "3d70cfd9ea60ddb35813be784ed9ad857fa5eb107dc6c17a57aa6a2cffb6df53",
     "matter_clock/turn-replay.json": "b27d138905c03019e05632a1562024ac40a3649170e208c417e6fe5a8d5d3b59",
     "carried_reference/replay.json": "17a877059d57d76155b39e066ec308d0c4db1391b65fddc3a51308963989a64c",
     "flight_detection/replay.json": "44140dcc952367fa2074ff386fbd9642e2b7d3e83da5e14f74474ffb6b496fe8",
@@ -29,9 +29,9 @@ REPLAYS = {
     "energy_closure/replay.json": "93cb83f38d475446cc286264f54bc46edbbdacc2ba1bca9112da52f3981c9f26",
     "third_direction/replay.json": "e8f22b00fa78bcab319a9471b5b1f1da31188d30da61e9d414928c5db7f025bc",
     "collective_current/replay.json": "6ed58e90eb6a30ea0680d1b051fc433466db34da207fe20157b3973e24395265",
-    "collective_current/signed_source/replay.json": "bd2d04e0ab4a9ec42abbfaba310a9dca5b4931d72a1c9f64ee218f6c60b77384",
+    "collective_current/signed_source/replay.json": "80c0a1263254087b54fbea0fc04ffe6ea6a6764c01ffcbb3b7fb036343c46dca",
     "collective_current/equal_budget/replay.json": "feca4726388930cc4defb71be12e76536b0a0e865e9b70770c2b4612d9c9a740",
-    "collective_current/flight_clocks/replay.json": "bc1577910a18d456761fc13bdf23840f86b6918b212e7cdf4a4d0c4236cd5c8e",
+    "collective_current/flight_clocks/replay.json": "5ad4f5e9fab65a612b1dec48f6b3f42bd44b8f376ffd87bb1be7bd2c3ff52e77",
 }
 
 
