@@ -82,7 +82,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/radial_origin/README.md"
   },
   {
     "id": "outlet-gates",
@@ -224,7 +224,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/outlet_bounds/README.md"
   },
   {
     "id": "moving-response",
@@ -342,7 +342,7 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/moving_response/README.md"
   },
   {
     "id": "matter-clock",
@@ -459,6 +459,331 @@
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/matter_clock/README.md"
+  },
+  {
+    "id": "outer-binding",
+    "title": "Two observers measure the outer step in a radial chamber",
+    "rows": [
+      "OW-20",
+      "OW-31"
+    ],
+    "preparation": "Prepare one site at each of four radial bins. Keep the earlier work meter, common radial ruler and funded Ada–Bea link. Compare the original and stepped chambers with three controls.",
+    "scope": "A static-work reading distinguishes the two previously documented optical rivals on this mounted chamber. Finite aperture, the supplied radial operator and the energy and length standards limit the claim.",
+    "frames": [
+      {
+        "label": "Mark the eight sample slots",
+        "substrate": "The apparatus assigns the first eight direct Ada–Bea contacts to the eight external quadrature readings, two per radial bin.",
+        "observer": "Ada and Bea, each on their own direct-contact book",
+        "clock": "Ada credits 2–23 · Bea 7–55",
+        "reading": "Each book identifies the sample slots. Their signed values become readable when the later funded messages arrive.",
+        "values": [
+          {
+            "label": "Bins",
+            "value": "318, 319, 320, 321"
+          },
+          {
+            "label": "Mounted edge radius",
+            "value": "20 at bin 320"
+          }
+        ]
+      },
+      {
+        "label": "Read the unaltered chamber",
+        "substrate": "The funded encoder sends the signed words in equal-cost symbols.",
+        "observer": "Ada and Bea",
+        "clock": "Ada 14317 · Bea 29514 credits after the sixth word",
+        "reading": "The central gap agrees with the smooth continuation calibrated inside.",
+        "values": [
+          {
+            "label": "Extra work, 319→320",
+            "value": "-0.00483 to 0.00452"
+          },
+          {
+            "label": "Range unit",
+            "value": "Mounted energy"
+          }
+        ]
+      },
+      {
+        "label": "Read the held step",
+        "substrate": "The same preparations are repeated on the second chamber. The decoder receives its own eight codes with the opening label hidden.",
+        "observer": "Ada and Bea",
+        "clock": "Ada 14317 · Bea 29514 credits after the sixth word",
+        "reading": "The extra work across the edge is positive and resolved on both clocks. The static books distinguish this chamber before any optical lookup.",
+        "values": [
+          {
+            "label": "Extra work, 319→320",
+            "value": "0.03651 to 0.04586"
+          },
+          {
+            "label": "Against measured original",
+            "value": "0.03200 to 0.05068"
+          },
+          {
+            "label": "Mounted step",
+            "value": "+0.04"
+          }
+        ]
+      },
+      {
+        "label": "Halve and move the step",
+        "substrate": "In separate controls the mounted step is halved, or displaced outward by one radial bin.",
+        "observer": "Ada and Bea",
+        "clock": "Complete messages · Ada credit 18013 · Bea credit 36858",
+        "reading": "Both the amount and the adjacent gap where it appears can be distinguished on these books.",
+        "values": [
+          {
+            "label": "Half step, 319→320",
+            "value": "0.01437 to 0.02372"
+          },
+          {
+            "label": "Moved step, 319→320",
+            "value": "-0.00483 to 0.00452"
+          },
+          {
+            "label": "Moved step, 320→321",
+            "value": "0.03651 to 0.04586"
+          }
+        ]
+      },
+      {
+        "label": "Change a more distant shell",
+        "substrate": "A further control introduces the same +0.04 step at radius 24, beyond all four sites.",
+        "observer": "Ada and Bea",
+        "clock": "Complete messages · Ada credit 18013 · Bea credit 36858",
+        "reading": "Both complete observer books agree byte for byte with the unaltered chamber. These static readings leave the distant potential undetermined.",
+        "values": [
+          {
+            "label": "First changed bin",
+            "value": "384"
+          },
+          {
+            "label": "Highest sampled bin",
+            "value": "321"
+          },
+          {
+            "label": "Matching observer histories",
+            "value": "2 of 2 on each mount"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/outer_binding/README.md"
+  },
+  {
+    "id": "path-witness",
+    "title": "Who remembers which door the unit came through?",
+    "rows": [
+      "OW-06",
+      "OW-07"
+    ],
+    "preparation": "Whole Level 0, seed 1777. Settle once and fork the same opening for one funded unit at each donor. Read each branch through the first receipt of Ada’s reissued unit.",
+    "scope": "A native which-path measurement and an exact bound for a proposed phase experiment on the measured sharp records. Coherent preparation, joint analyzer control and spin remain open.",
+    "frames": [
+      {
+        "label": "Compare two arrivals at Ada",
+        "substrate": "Fund station 3 or 11 separately. Each pays Ada directly through its own side 2.",
+        "observer": "Ada (0)",
+        "clock": "Credit 100 · entry 202 in both runs",
+        "reading": "Ada receives side 0 in one trial and side 1 in the other. The incoming tickets establish a distinguishable incident record.",
+        "values": [
+          {
+            "label": "First payer",
+            "value": "3"
+          },
+          {
+            "label": "Other payer",
+            "value": "11"
+          },
+          {
+            "label": "Issue ordinal at each payer",
+            "value": "34"
+          }
+        ]
+      },
+      {
+        "label": "Read the identical outgoing packet",
+        "substrate": "Ada pays Bea from her first ready door. The packet carries all the same pages and reported clocks.",
+        "observer": "Ada (0)",
+        "clock": "Credit 100 · entry 203",
+        "reading": "Both launches produce the same side, ordinal and outgoing packet. The signed and ordinary exchanges agree on this measurement.",
+        "values": [
+          {
+            "label": "Side",
+            "value": "1"
+          },
+          {
+            "label": "Ticket",
+            "value": "35"
+          },
+          {
+            "label": "Reported clock pair",
+            "value": "100 / 98"
+          }
+        ]
+      },
+      {
+        "label": "Ask Bea about her own book",
+        "substrate": "Bea now holds the unit. She can check whether she has already paid Ada since opening.",
+        "observer": "Bea (11)",
+        "clock": "Credit 99 in both runs",
+        "reading": "For every arrival on these two input doors, Bea’s earlier issue to Ada identifies input 1. Its absence identifies input 0 at this marked receipt.",
+        "values": [
+          {
+            "label": "Receipt entry · launch 3",
+            "value": "200"
+          },
+          {
+            "label": "Receipt entry · launch 11",
+            "value": "201"
+          },
+          {
+            "label": "Eligible launches",
+            "value": "22"
+          }
+        ]
+      },
+      {
+        "label": "Use an independent output door",
+        "substrate": "After four cleared grants at Ada, repeat the two donor trials. This time Ada pays station 5.",
+        "observer": "Station 5",
+        "clock": "Credit 106 · entry 214 on both selected trials",
+        "reading": "The compact stamps match. The reported Bea clock carried to station 5 reveals the difference.",
+        "values": [
+          {
+            "label": "Launch 3",
+            "value": "109 / 106"
+          },
+          {
+            "label": "Launch 11",
+            "value": "109 / 107"
+          },
+          {
+            "label": "Matching endpoint stamps",
+            "value": "16 of 17 pairs"
+          }
+        ]
+      },
+      {
+        "label": "What a phase test must control",
+        "substrate": "In the shortest pair, only three working stations have different histories at the cut. Each holds a sharp record distinguishing the branches.",
+        "observer": "Ada, station 3 and Bea",
+        "clock": "At Bea’s receipt on credit 99 · original opening",
+        "reading": "With ideal coherent preparation and control of all three records, their joint parity can test the relative sign. An uncontrolled orthogonal path record removes that contrast.",
+        "values": [
+          {
+            "label": "Stations holding marks",
+            "value": "0, 3, 11"
+          },
+          {
+            "label": "Positive phase, predicted P(+)",
+            "value": "1"
+          },
+          {
+            "label": "Negative phase",
+            "value": "0"
+          },
+          {
+            "label": "Paths dephased",
+            "value": "1/2"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
+  },
+  {
+    "id": "turn-tally",
+    "title": "Whose turn did station 72 count?",
+    "rows": [
+      "OW-03"
+    ],
+    "preparation": "On bounded Level 202, grant 15 releases one original at 0. Fork immediately after 72’s first issue of the original to 49. Withhold or add one unit at 72.",
+    "scope": "Tests whether a local turn tally follows the same freely travelling excitation. Both lineages are identified through collection. A material phase or frequency remains unmeasured.",
+    "frames": [
+      {
+        "label": "A shared starting receipt",
+        "substrate": "49 has received the original from 72 on side 2, ticket 581.",
+        "observer": "Stations 72 and 49",
+        "clock": "72 credit 1740, entry 3483 · 49 credit 1811, entry 3624",
+        "reading": "The two preparations share every payment up to this cut.",
+        "values": [
+          {
+            "label": "Shared transfers from release",
+            "value": "581"
+          }
+        ]
+      },
+      {
+        "label": "Withhold the extra grant",
+        "substrate": "103 pays 72 on its side 1, ticket 556. Then 51 pays 72 on side 2, ticket 581.",
+        "observer": "Station 72",
+        "clock": "Credits 1741, 1742 · entries 3484, 3486",
+        "reading": "Both receipts fund the original. Its three visits make 72 issue on doors 2, 0, 1.",
+        "values": [
+          {
+            "label": "Original transfers after the cut",
+            "value": "2202"
+          }
+        ]
+      },
+      {
+        "label": "Launch a local reference",
+        "substrate": "The comparison arm admits one unit at 72 while the original is already at 49. Station 72 pays 51 on door 0, ticket 582.",
+        "observer": "Station 72",
+        "clock": "Credit 1740 · entry 3484",
+        "reading": "The new unit turns the hand once without advancing the receipt clock.",
+        "values": [
+          {
+            "label": "Local grants at the cut",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Read the same two tickets",
+        "substrate": "The same tickets from 51 and 103 now arrive in reversed order, from 51 first.",
+        "observer": "Station 72",
+        "clock": "Credits 1741, 1742 · entries 3485, 3487",
+        "reading": "Both arrivals are the local reference. At 1743 the reference returns once more, this time from 49.",
+        "values": [
+          {
+            "label": "Original returns after the cut",
+            "value": "0"
+          },
+          {
+            "label": "Reference returns",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "Trace the terminal debits backwards",
+        "substrate": "Both separately funded trajectories reach their collector debit. Each intervening working payment has one possible funding receipt or opening unit.",
+        "observer": "Issuers 2683 and 6316",
+        "clock": "Original credit 449, entry 901 · reference credit 110, entry 223",
+        "reading": "Reading the tickets backwards recovers 49 for the original and 72 for the reference. The local turn counted at 72 cannot identify a material cycle.",
+        "values": [
+          {
+            "label": "Original transfers",
+            "value": "1569"
+          },
+          {
+            "label": "Reference transfers",
+            "value": "2187"
+          },
+          {
+            "label": "Original terminal ticket",
+            "value": "2683, side 0, ordinal 151"
+          },
+          {
+            "label": "Reference terminal ticket",
+            "value": "6316, side 0, ordinal 38"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d85d7317933cff150c25004e59cf5d56fc70176d/model/candidate_laws/level_indexed_repair/experiments/matter_clock/TURN.md"
   }
 ]

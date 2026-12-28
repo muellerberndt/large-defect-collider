@@ -5,25 +5,29 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "dedbafabe47b55a6c01e0cfd88eb2f71ff6ee34f"
+REVISION = "d85d7317933cff150c25004e59cf5d56fc70176d"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REVISION}/model/candidate_laws/level_indexed_repair/experiments"
 REPLAYS = {
-    "radial_origin": "e0488494ff349fe97ca28e1f3edc61eba5bb386d8372d2807072f5b36ebc21d6",
-    "outlet_bounds": "7aec9df145332d42599b33270f3fd48a57ddbfff54bb08a4aa3a15c093a6ef09",
-    "moving_response": "b1b002fa7d565a6b8b0043bf8ce76e02f31996440a66178d3089e71053cfa70d",
-    "matter_clock": "494bc335c13ef6d8cb56c8ffb222f4a8e4615526a9f9d41b2470eb4a26656c0e",
+    "radial_origin/replay.json": "e0488494ff349fe97ca28e1f3edc61eba5bb386d8372d2807072f5b36ebc21d6",
+    "outlet_bounds/replay.json": "7aec9df145332d42599b33270f3fd48a57ddbfff54bb08a4aa3a15c093a6ef09",
+    "moving_response/replay.json": "b1b002fa7d565a6b8b0043bf8ce76e02f31996440a66178d3089e71053cfa70d",
+    "matter_clock/replay.json": "494bc335c13ef6d8cb56c8ffb222f4a8e4615526a9f9d41b2470eb4a26656c0e",
+    "outer_binding/replay.json": "27d1648146a2cc870eba0b4d743fcd6434d7601454ddbad893b9e7fbfd4e47d1",
+    "path_witness/replay.json": "660faec980f9bae6ca97c181448c69406be9c795eb7ffc2fa0b985bda9c75c0a",
+    "matter_clock/turn-replay.json": "b27d138905c03019e05632a1562024ac40a3649170e208c417e6fe5a8d5d3b59",
 }
 
 
 def export(candidate):
     result = []
-    for name, fingerprint in REPLAYS.items():
-        path = candidate / "experiments" / name / "replay.json"
+    for filename, fingerprint in REPLAYS.items():
+        path = candidate / "experiments" / filename
         data = path.read_bytes()
         if sha256(data).hexdigest() != fingerprint:
             raise ValueError(f"{path} differs from the evidence in {REVISION}")
         record = json.loads(data)
-        record["source"] = f"{SOURCE}/{name}/README.md"
+        document = "TURN.md" if path.name == "turn-replay.json" else "README.md"
+        record["source"] = f"{SOURCE}/{path.parent.name}/{document}"
         result.append(record)
     return json.dumps(result, ensure_ascii=False, indent=2) + "\n"
 
@@ -41,4 +45,4 @@ if __name__ == "__main__":
     else:
         args.output.parent.mkdir(exist_ok=True, parents=True)
         args.output.write_text(content)
-    print("Four follow-up replays match their pinned observer cuts.")
+    print(f"{len(REPLAYS)} follow-up replays match their pinned observer cuts.")

@@ -31,6 +31,10 @@ export const openwaveCases = [
   {id: 'moving-response', file: 'followups', rows: ['OW-01', 'OW-04'], question: 'Can two stations follow the same parked charge signature at every neutral handoff?'},
   {id: 'matter-clock', file: 'followups', rows: ['OW-02', 'OW-03', 'OW-30'], question: 'Can two receipt clocks measure fixed amounts of one moving probe’s phase?'},
 
+  {id: 'turn-tally', file: 'followups', rows: ['OW-03'], question: 'Do the same two clock ticks at station 72 identify the same returning unit?'},
+  {id: 'path-witness', file: 'followups', rows: ['OW-06', 'OW-07'], question: 'Which books remember the incident path after Ada sends the same payment?'},
+  {id: 'outer-binding', file: 'followups', rows: ['OW-20', 'OW-31'], question: 'Can outer work readings distinguish two bindings with identical inner readings?'},
+
 ];
 
 export const views = [
@@ -39,7 +43,7 @@ export const views = [
     title: 'OpenWave evidence replays', tests: ['tools/openwave-test.mjs', 'tools/openwave-browser.py'],
     entries: openwaveCases.map(({id, file, rows, question}) => ({
       group: '2a', params: {experiment: id}, rows, question,
-      source: file === 'followups' ? 'Candidate evidence · dedbafabe' : 'Candidate evidence · 1e1aeb234',
+      source: file === 'followups' ? 'Candidate evidence · d85d73179' : 'Candidate evidence · 1e1aeb234',
     })),
   },
   {
