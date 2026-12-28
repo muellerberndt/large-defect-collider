@@ -251,17 +251,18 @@ def check_failures(page, base):
 
 PREVIOUS = (
     "carried-reference", "flight-detection", "exchanged-pair", "flight-geometry",
-    "field-capacity", "flight-kinematics", "flight-effects", "three-source",
+    "field-capacity", "flight-kinematics", "flight-effects", "energy-closure",
     "four-body-field", "unmarked-observer",
-    "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "flight-clocks",
+    "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget",
 )
-LATEST = ("path-witness", "signed-source", "energy-closure")
+LATEST = ("three-source", "signed-source", "path-witness", "flight-clocks")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 
 def check_deep_links(browser, base, cases, width=375, experiments=DEEP_LINKS):
     for motion in ("reduce", "no-preference"):
         page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion=motion)
+        page.add_init_script("localStorage.setItem('fp_consent', 'denied')")
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.clock.install()
@@ -338,6 +339,7 @@ def main():
                 is_mobile=width < 500,
                 has_touch=width < 500,
             )
+            page.add_init_script("localStorage.setItem('fp_consent', 'denied')")
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on(
@@ -366,6 +368,7 @@ def main():
             page.close()
         check_deep_links(browser, base, cases)
         failure_page = browser.new_page()
+        failure_page.add_init_script("localStorage.setItem('fp_consent', 'denied')")
         check_failures(failure_page, base)
         browser.close()
         print("Playback, persisted autoplay, data errors and list recovery passed.")

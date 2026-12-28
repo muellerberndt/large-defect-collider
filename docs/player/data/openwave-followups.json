@@ -638,7 +638,7 @@
       "OW-07",
       "OW-29"
     ],
-    "preparation": "The first five frames follow single releases on the same settled Level 0 opening, seed 1777. The last two use separate Level 202 preparations for a timed receiver and a three-mouth aperture.",
+    "preparation": "The first five frames follow single releases on the same settled Level 0 opening, seed 1777. Two separate Level 202 preparations test timing and aperture counts. A complete Level 3 sphere supplies the held turn comparison.",
     "scope": "The records identify who can read a route, when a signal arrived and whether the aperture counts fit one fixed complex amplitude per mouth. The coherent source, spin and electromagnetic wave interpretations remain open.",
     "frames": [
       {
@@ -799,9 +799,34 @@
             "value": "4 of 12"
           }
         ]
+      },
+      {
+        "label": "Turn a calibrated pole through four angles",
+        "substrate": "Enroll 6 sectors for each pole. Four guides implement the distinct nonidentity powers of the same proper 72° turn.",
+        "observer": "Observer 2181",
+        "clock": "The signal from 1826 precedes the closing receipt from 2182 when the aperture passes it.",
+        "reading": "The spatial sectors predict the held counts. A single fixed qubit axis frame misses at least one probability. Two shared random frames fit the pooled rates.",
+        "values": [
+          {
+            "label": "Direct and opposite · arrivals",
+            "value": "6 and 0 of 6"
+          },
+          {
+            "label": "72°, 144°, 216°, 288°",
+            "value": "4, 2, 2, 4 of 6"
+          },
+          {
+            "label": "Fixed qubit · gap with exact pole standards",
+            "value": "≥ 5.69 percentage points"
+          },
+          {
+            "label": "Matched collection records",
+            "value": "576"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/259005224033716c04c015e5314733df257791f9/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7727d0f3edcc82e95428e54ca3fba162eed265e1/model/candidate_laws/level_indexed_repair/experiments/path_witness/README.md"
   },
   {
     "id": "turn-tally",
@@ -2060,10 +2085,12 @@
     "id": "three-source",
     "title": "Can one observer forecast four released units?",
     "rows": [
+      "OW-04",
       "OW-07",
+      "OW-20",
       "OW-30"
     ],
-    "preparation": "Two whole Level 0 openings, each with 972 equally enrolled preparations. Three independently funded homes and six number-resolving collecting doors.",
+    "preparation": "Two whole Level 0 openings, each with 972 equally enrolled preparations. Three independently funded homes and six number-resolving collecting doors. In the last exposure observers 0 and 1 hold their arrivals.",
     "scope": "Tests how preparing and probing the medium changes particle coincidences. A common two-particle response requires consistent pair inputs and detectors. Exchange sign, mass and dispersion remain unmeasured.",
     "frames": [
       {
@@ -2191,9 +2218,34 @@
             "value": "75 / 3888"
           }
         ]
+      },
+      {
+        "label": "Open the second gate without another grant",
+        "substrate": "On the same whole sphere, release 193 units from station 2 while receivers 0 and 1 store their arrivals. Then let 1 pay again.",
+        "observer": "Observers 0 and 1",
+        "clock": "Their joint readings close on credits 130 and 208",
+        "reading": "Two calibration releases forecast both counts. Work retained at 1 can reach 0 when 1 reopens. The measured cross-response predicts the increase at 0's own clock.",
+        "values": [
+          {
+            "label": "At 0 · forecast and observed",
+            "value": "25–35 / 29"
+          },
+          {
+            "label": "At 1 · forecast and observed",
+            "value": "103–113 / 109"
+          },
+          {
+            "label": "Extra at 0 · forecast",
+            "value": "33–43"
+          },
+          {
+            "label": "Extra at 0 · observed",
+            "value": "38"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/beba977a3ffbe93b12632655776d91f93cc98e69/model/candidate_laws/level_indexed_repair/experiments/three_source/README.md"
   },
   {
     "id": "four-body-field",
@@ -3463,9 +3515,34 @@
             "value": "2 grants"
           }
         ]
+      },
+      {
+        "label": "Count what returns across the same bond",
+        "substrate": "Let a single release visit the receiver zero, one or two times before the common incoming payment. The release funds one task. Add one grant to pay a second task.",
+        "observer": "Receiver 32670726 and returning payer 32670721",
+        "clock": "The receiver takes the common payment at credit 2 after one prior visit. The payer issues at credit 1 on the intact return and 0 after an independent grant.",
+        "reading": "Counting a return to the payer as +1 on the first task and −1 on the second reads the receiver’s earlier visits. It gives the same answer when the return is broken and funded independently. Three differently measured donors also give the same answer at one prior visit.",
+        "values": [
+          {
+            "label": "Early minus late after 0, 1, 2 visits",
+            "value": "0, −1, +1"
+          },
+          {
+            "label": "Receiver credits at the common receipt",
+            "value": "1, 2, 3"
+          },
+          {
+            "label": "Independent source reporters",
+            "value": "85"
+          },
+          {
+            "label": "Intact / interrupted exposures",
+            "value": "48 / 36"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/259005224033716c04c015e5314733df257791f9/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7727d0f3edcc82e95428e54ca3fba162eed265e1/model/candidate_laws/level_indexed_repair/experiments/collective_current/signed_source/README.md"
   },
   {
     "id": "equal-budget",
@@ -3980,8 +4057,29 @@
             "value": "3 of 24"
           }
         ]
+      },
+      {
+        "label": "Price the third payment after two arrivals",
+        "substrate": "On the long guide release 2027, then 1835. Compare a silent bridge with one grant admitted at 1833 on its first receipt from 2000. Repeat at four receiver doses.",
+        "observer": "Observer 1841 pays its neighbours. Observer 1888 acknowledges the third task.",
+        "clock": "With the bridge funded, 1841 pays 1888 on its credit 4. The task arrives on 1888’s credit 3 without adding funds at 1841.",
+        "reading": "Both arrivals together could draw on 2027 and 1835, or on 1833 and 1835. Even the complete paid records permit both accounts. The task price measures the added work. A separate energy calibration is needed to identify a rest energy.",
+        "values": [
+          {
+            "label": "Third-door price, bridge off / on",
+            "value": "1 / 0 grants"
+          },
+          {
+            "label": "Work challenges across both guides",
+            "value": "192"
+          },
+          {
+            "label": "Observers needed to name both possible pairs on the long guide",
+            "value": "3"
+          }
+        ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aea7d139b4c99f37c99ae5ce315e8b297fc80f19/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7727d0f3edcc82e95428e54ca3fba162eed265e1/model/candidate_laws/level_indexed_repair/experiments/collective_current/flight_clocks/README.md"
   }
 ]
