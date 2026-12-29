@@ -6203,7 +6203,8 @@
     "id": "charge-coverage",
     "title": "What does one whole charge calibration cover?",
     "rows": [
-      "OW-01"
+      "OW-01",
+      "OW-12"
     ],
     "preparation": "On the whole Level 0 sphere, compare two sources and then all sites using opening 5007 and collector 40. On the separate Level 202 preparations, price the returned work and compare each relay’s three ready doors.",
     "scope": "Equal native response classes and calibrated outlet counts. An electric calibration on independently isolatable products remains open.",
@@ -6607,9 +6608,32 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1125753076014567db46844605a7507ec404fa04/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/portable_charge/ternary/pickup/README.md"
+      },
+      {
+        "label": "A conserved difference moves from worker 8 to worker 5",
+        "evidence": "event_balance/portable_charge/ternary/pickup/release/README.md",
+        "substrate": "Only 8’s first affordable door differs at release. Ordinary repair clears the same holdings without a pilot. Each worker then buys one task on a separate copy.",
+        "observer": "On two placements only 5’s next payee differs. One fewer payment in each direction between 5 and 8 leaves the net transfer unchanged. On the third placement the difference stays at 8.",
+        "clock": "5 tests both arms at the same local receipt count on each positive placement. Previous histories remain distinguishable.",
+        "reading": "A calibrated modulo-120 reading changes by one at 8 before clearance and at 5 afterwards. Two equal readings cannot sum to one in this meter. Its electrical meaning is open.",
+        "values": [
+          {
+            "label": "5’s credit on placements 19 and 16",
+            "value": "106 and 100"
+          },
+          {
+            "label": "First payee at 5, paired preparations",
+            "value": "0 or 8"
+          },
+          {
+            "label": "Free payments checked across 48 cuts",
+            "value": "9,506"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/53915c95d52557c0a95bce71791ed5c805fb44d0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/portable_charge/ternary/pickup/release/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1125753076014567db46844605a7507ec404fa04/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/53915c95d52557c0a95bce71791ed5c805fb44d0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
   },
   {
     "id": "shared-reference",

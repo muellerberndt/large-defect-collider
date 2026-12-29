@@ -33,7 +33,7 @@ REPLAY_REVISIONS = {
     "openwave/confinement/native/replay.json": "d349cde84680830d71cbdae95a666bdabce7c7dd",
     "openwave/charge_profile/scattering/counterprobe/replay.json": "460fd7ada8a4f5feabea2a5bee7a7c4c5e907403",
     "openwave/charge_profile/shared_reference/replay.json": "460fd7ada8a4f5feabea2a5bee7a7c4c5e907403",
-    "openwave/charge/coverage/replay.json": "1125753076014567db46844605a7507ec404fa04",
+    "openwave/charge/coverage/replay.json": "53915c95d52557c0a95bce71791ed5c805fb44d0",
     "openwave/charge_profile/scattering/replay.json": "b1934c8a7f1701809fd40105b35be8bb0e55e7c7",
     "openwave/beta_parity/replay.json": "f0638cb5f80d6bffed662e1e77acd1e20593215b",
     "openwave/neutral_ejecta/native/replay.json": "e545b554715270ef86368e64d6ed0216aaf25055",
@@ -54,6 +54,7 @@ REPLAY_REVISIONS = {
 REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 # Preserve the published evidence links when a later experiment extends a deck.
 ROWS_SINCE_FRAME = {
+    "openwave/charge/coverage/replay.json": {"OW-12": 17},
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": {"OW-03": 8},
 }
 ORIGINAL_FRAMES = {
@@ -68,6 +69,8 @@ ORIGINAL_FRAMES = {
          "bf03ad8bdc573f94ec4e8a90f3b7cec856e07af5b316395249508737589a73aa"),
         (15, "dded16a70f9026d74e5093f8a15d49d18d9bd1a2",
          "4949af6e46fc36727074f8b1cb72b17febeb45cd8a74f71445f5cdf85d719e68"),
+        (16, "1125753076014567db46844605a7507ec404fa04",
+         "25285556b1610d5712013b48152c6b0db8f25edf1b6bf0b77481fc3c9ca89575"),
     ),
     "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": (
         (2, "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
@@ -155,7 +158,7 @@ REPLAYS = {
     "openwave/neutral_ejecta/native/replay.json": "14321f59c123c35b760e0f3802bf16fb46b5bab0f4deb2b560aeb3ab53757963",
     "openwave/beta_parity/replay.json": "8feb11947a7051ac2d1a18f9c406a494c04cddbb20e8296ae9cc7b43a236f021",
     "openwave/charge_profile/scattering/replay.json": "1a37c797c5a5ee5b1ee9fdaf1bb959dcb8476b3cdf7024d0b19df1605beb2d2e",
-    "openwave/charge/coverage/replay.json": "25285556b1610d5712013b48152c6b0db8f25edf1b6bf0b77481fc3c9ca89575",
+    "openwave/charge/coverage/replay.json": "45ff83a2b36987d19b7f2b2862d8663e836b8100432e0b6515cfa3baeedffeeb",
     "openwave/charge_profile/shared_reference/replay.json": "ecdad592a6cc7e9b5488a2312291d8599f9b304bf0da27ae3e4836759258505d",
     "openwave/charge_profile/scattering/counterprobe/replay.json": "adeb647820b46916e08f0ce3c5100ffd9bf4f8ee232578b32b0bcc206c3b1473",
     "openwave/confinement/native/replay.json": "e0aab5c4e49d3e4daa8e59ee26830531f1f7e744855053a3c8b09edf1799d26b",
