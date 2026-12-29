@@ -10391,5 +10391,317 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f936b551c00c03fa24b7c0fae8acd6ad00ef33fc/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/charged_target/converted_pair/rest_probe/CLOCK.md"
+  },
+  {
+    "id": "reversed-work-charge",
+    "title": "Can a change of outlet look like half a unit?",
+    "rows": [
+      "OW-01",
+      "OW-02",
+      "OW-20"
+    ],
+    "preparation": "After the 1940 optical catch, give R a new probe for X. Prepare vacant X controls and select R or L as X’s next outlet before each flight.",
+    "scope": "Measure where work reaches a third observer, then close the work balance. Electric charge requires a separately measured electrical coupling.",
+    "frames": [
+      {
+        "label": "Send the refund to R",
+        "substrate": "X starts occupied or vacant. Give its neighbour R one grant to pay X.",
+        "observer": "With the catch, X pays R back and R pays P without another grant. P gets the same first receipt on the blank after R receives one extra grant.",
+        "clock": "R receives its first refund before its payment to P on the caught arm. P records its first receipt from R.",
+        "reading": "The catch saves one local grant when X points to R.",
+        "values": [
+          {
+            "label": "P’s bid, blank",
+            "value": "1 grant"
+          },
+          {
+            "label": "P’s bid, catch",
+            "value": "0 grants"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/README.md"
+      },
+      {
+        "label": "Send the same work to L",
+        "substrate": "Turn X’s outlet to the other neighbour before the flight. Keep the optical launch and R’s new probe the same.",
+        "observer": "L receives from the occupied X. On both the blank and the catch, R needs one additional grant for P’s first receipt.",
+        "clock": "Compare P’s first receipt from R on each matched trial. L keeps its first receipt on the catch.",
+        "reading": "The two local savings are 1 and 0. Their half-difference is half a grant. It measures a change of destination.",
+        "values": [
+          {
+            "label": "P’s bid, blank",
+            "value": "1 grant"
+          },
+          {
+            "label": "P’s bid, catch",
+            "value": "1 grant"
+          },
+          {
+            "label": "Odd part of saving",
+            "value": "½ grant"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/README.md"
+      },
+      {
+        "label": "Ask O to witness completion",
+        "substrate": "Require P and O both to receive from R. X pays its outlet once on both arms. Restore the same working condition at each setting.",
+        "observer": "O and P sign their first receipts. With X pointing to L, all the new paid-contact words now agree between the blank and catch even though the blank needed one extra grant at X.",
+        "clock": "R completes three payments and X makes one. R’s refund changes its position in R’s book when X points to R.",
+        "reading": "The full job saves one grant at both settings. Its odd part is zero. A charge measurement would also need independently calibrated electrical work.",
+        "values": [
+          {
+            "label": "R outlet, blank / caught",
+            "value": "3 / 2 grants"
+          },
+          {
+            "label": "L outlet, blank / caught",
+            "value": "4 / 3 grants"
+          },
+          {
+            "label": "Odd part of full saving",
+            "value": "0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/README.md"
+  },
+  {
+    "id": "same-axis-return",
+    "title": "Who receives a full turn about the same axis?",
+    "rows": [
+      "OW-07"
+    ],
+    "preparation": "On each complete sphere from Level 0 to Level 3, send a single extra grant around a prepared circular guide. Two observers share the launch triangle.",
+    "scope": "The two registers measure an orbital return. A quantum rotation sign would require interference with a coherent reference.",
+    "frames": [
+      {
+        "label": "Calibrate five turns",
+        "substrate": "Mount a narrow and a wide circuit about the same original corner. Choose the proper rotation that advances every narrow-guide triangle by one place.",
+        "observer": "On Level 3 the observers follow the same rotation through one paid contact on the narrow guide and sixteen on the wide guide. Each of five successive arcs is the rotated image of its predecessor.",
+        "clock": "Pair each issue to the next station’s receipt and stop at the first receipt back at the launch triangle.",
+        "reading": "Five 72° advances complete one full turn on each guide.",
+        "values": [
+          {
+            "label": "Axis",
+            "value": "pole 0"
+          },
+          {
+            "label": "Narrow arc",
+            "value": "1 contact"
+          },
+          {
+            "label": "Wide arc, Level 3",
+            "value": "16 contacts"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/two_apertures/orbit/enclosed/README.md"
+      },
+      {
+        "label": "Ask the two receivers",
+        "substrate": "The narrow guide surrounds one five-valent corner and the wide guide surrounds six. Each transfer crosses to the other register.",
+        "observer": "After the narrow circuit, the sender’s partner gets its first receipt. After the wide circuit, the sender gets its first receipt.",
+        "clock": "One first return on each run. Reverse the sense and repeat from the other starting register.",
+        "reading": "The receiving lane distinguishes odd from even enclosure on all four spheres at the same total rotation.",
+        "values": [
+          {
+            "label": "Narrow circuit",
+            "value": "other receiver"
+          },
+          {
+            "label": "Wide circuit",
+            "value": "sender"
+          },
+          {
+            "label": "Levels",
+            "value": "0–3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/two_apertures/orbit/enclosed/README.md"
+      },
+      {
+        "label": "Move the guide past one corner",
+        "substrate": "Keep observer 0 as sender and move one section of the narrow guide across a neighbouring corner.",
+        "observer": "On Level 0 the extra original corner switches the return from observer 1 to observer 0. On Levels 1–3 the extra six-valent corner leaves the return with observer 1.",
+        "clock": "The first receiver credits close each trial. An empty first destination stops the flight. The unfunded control produces no receipts.",
+        "reading": "Given the paired tickets and the known trivalent mesh, the observers can infer the enclosed parity. The orbital signal alone leaves a coherent spin phase unresolved.",
+        "values": [
+          {
+            "label": "One corner enclosed",
+            "value": "5 contacts"
+          },
+          {
+            "label": "Add five-valent corner",
+            "value": "8 contacts"
+          },
+          {
+            "label": "Add six-valent corner",
+            "value": "9 contacts"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/two_apertures/orbit/enclosed/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/two_apertures/orbit/enclosed/README.md"
+  },
+  {
+    "id": "x-guide-grant",
+    "title": "Which grant paid for the return?",
+    "rows": [
+      "OW-02",
+      "OW-30"
+    ],
+    "preparation": "Deposit the optical release from 1940 at X. On matched copies set X to pay R or D first. Give R one grant, let the traffic clear, then give X one grant.",
+    "scope": "The observers can identify when a return required new guide funding. The energy of the outgoing ray and the impulse taken by the guide remain unmeasured.",
+    "frames": [
+      {
+        "label": "Withhold the guide grant",
+        "substrate": "After the optical capture, R pays X. In the R-facing trial X sends the unit back. In the D-facing trial it goes to D and the traffic stops elsewhere.",
+        "observer": "R and P both see the return on the first arm. P receives nothing on the D-facing arm until a fresh grant at X starts a second release.",
+        "clock": "In either successful return, R receives from X on credit 1 and P receives from R on credit 1.",
+        "reading": "The D-facing arm costs exactly one additional grant to recover this payment at P.",
+        "values": [
+          {
+            "label": "X facing R",
+            "value": "0 extra grants"
+          },
+          {
+            "label": "X facing D",
+            "value": "1 extra grant"
+          }
+        ],
+        "evidence": "GUIDE.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/pair_line/return_scan/GUIDE.md"
+      },
+      {
+        "label": "Compare all outside notebooks",
+        "substrate": "Give both arms the same second grant at X. Both branches now run on both preparations. Only X belongs to both branches.",
+        "observer": "R, P, D and every other observer outside X have identical paid books at clearance. X records the order in which it paid the branches.",
+        "clock": "R has the same seven entries in both cases. P has one receipt followed by one issue.",
+        "reading": "Even knowing both funding totals, an outside observer reading these finished books cannot decide whether the detected return required guide funding.",
+        "values": [
+          {
+            "label": "Funding",
+            "value": "1 at R + 1 at X"
+          },
+          {
+            "label": "Distinct paid books",
+            "value": "X only"
+          }
+        ],
+        "evidence": "GUIDE.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/pair_line/return_scan/GUIDE.md"
+      },
+      {
+        "label": "Let P test the hidden order",
+        "substrate": "Give X a third grant on each preparation. Let all science payments clear. A funded pilot then sends P a closing receipt.",
+        "observer": "A second science receipt arrives at P only on the R-first preparation. P identifies the earlier order among the two enrolled optical openings.",
+        "clock": "P records its pilot on credit 3 for the R-first preparation and credit 2 for D-first.",
+        "reading": "A dark R-facing target also gives credit 3, although its return now needed the guide grant. An independent optical witness identifies the preparation.",
+        "values": [
+          {
+            "label": "R first",
+            "value": "P credit 3"
+          },
+          {
+            "label": "D first",
+            "value": "P credit 2"
+          }
+        ],
+        "evidence": "GUIDE.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/pair_line/return_scan/GUIDE.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/pair_line/return_scan/GUIDE.md"
+  },
+  {
+    "id": "x-two-clock-reports",
+    "title": "What can R time from two received reports?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "preparation": "Send the optical release from 1940. A separate route brings B’s opening mark to R. R waits for its next receipt, which comes from X.",
+    "scope": "R measures elapsed intervals on the chosen reference clock. D’s earlier contact identifies which preparation held work at X during that time.",
+    "frames": [
+      {
+        "label": "Read two dates at R",
+        "substrate": "D pays B after paying X. B’s opening mark travels around X to R. Later, B pays D and the closing mark reaches R through X.",
+        "observer": "R receives the two reports at its own credits 1 and 2. With B as the reference, their dates are 3 and 8 on the longest hold.",
+        "clock": "Six programs give closing dates 3 through 8. R subtracts the opening date of 3 to recover the elapsed B intervals.",
+        "reading": "Seven grants can produce five, four or three intervals at B. R sees the difference locally at its second receipt.",
+        "values": [
+          {
+            "label": "R’s receipt credits",
+            "value": "1 → 2"
+          },
+          {
+            "label": "Longest B bracket",
+            "value": "3 → 8"
+          },
+          {
+            "label": "Resolved intervals",
+            "value": "0–5"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/README.md"
+      },
+      {
+        "label": "Change which clock reports",
+        "substrate": "Keep the same optical launch, paid paths and target. On a matched copy, enrol X as the clock whose dates are forwarded.",
+        "observer": "R first receives an X mark of zero. X’s second receipt lets it pay R and send its mark of two.",
+        "clock": "The X marks stay at 0 and 2 across all six B intervals. The three-sector reading of the B date repeats after three B receipts.",
+        "reading": "The choice of reference determines which variations R sees. A frequency of the resting excitation would need a separate response to the elapsed hold.",
+        "values": [
+          {
+            "label": "X reference",
+            "value": "0 → 2"
+          },
+          {
+            "label": "B reference",
+            "value": "3 → 3…8"
+          },
+          {
+            "label": "R’s receipt credits",
+            "value": "1 → 2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/README.md"
+      },
+      {
+        "label": "Pay for the return after the hold",
+        "substrate": "Let D catch the original release one contact before X. At closure D pays the vacant X. A later payment from L now makes X pay R.",
+        "observer": "Every field in R’s two received reports matches the optical case on either reference. D’s record reveals whether it paid X before the opening mark.",
+        "clock": "On a second control D pays X twice after closure. X’s own ticket sequence then matches the genuine preparation too.",
+        "reading": "R can tell how many B intervals passed. The order recorded by D establishes whether X had stored work during them.",
+        "values": [
+          {
+            "label": "R’s matched reports",
+            "value": "2 of 2"
+          },
+          {
+            "label": "During the control hold",
+            "value": "X vacant"
+          },
+          {
+            "label": "Custody witness",
+            "value": "D"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cadbef13de2e962c4cd907c0cc942233c21f7363/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/README.md"
   }
 ]

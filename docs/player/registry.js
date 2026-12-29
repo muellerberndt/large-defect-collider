@@ -93,6 +93,10 @@ export const openwaveCases = [
   {id: 'nucleon-work-resolution', file: 'followups', revision: '267ac2592', rows: ['OW-14', 'OW-15'], question: 'Can the work meter distinguish the two nucleon masses?'},
   {id: 'x-return-work', file: 'followups', revision: '267ac2592', rows: ['OW-02', 'OW-30'], question: 'Can an optical catch pay for a return?'},
   {id: 'x-hold-clock', file: 'followups', revision: 'f936b551c', rows: ['OW-02', 'OW-03'], question: 'How long does X keep a catch on B’s clock?'},
+  {id: 'reversed-work-charge', file: 'followups', revision: 'cadbef13d', rows: ['OW-01', 'OW-02', 'OW-20'], question: 'Can a change of outlet look like half a unit?'},
+  {id: 'same-axis-return', file: 'followups', revision: 'cadbef13d', rows: ['OW-07'], question: 'Who receives a full turn about the same axis?'},
+  {id: 'x-guide-grant', file: 'followups', revision: 'cadbef13d', rows: ['OW-02', 'OW-30'], question: 'Which grant paid for the return?'},
+  {id: 'x-two-clock-reports', file: 'followups', revision: 'cadbef13d', rows: ['OW-02', 'OW-03'], question: 'What can R time from two received reports?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 

@@ -8,6 +8,10 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/replay.json": "cadbef13de2e962c4cd907c0cc942233c21f7363",
+    "particle_identification/joint/pair_line/return_scan/guide_replay.json": "cadbef13de2e962c4cd907c0cc942233c21f7363",
+    "openwave/spin_order/charge_turns/two_apertures/orbit/enclosed/replay.json": "cadbef13de2e962c4cd907c0cc942233c21f7363",
+    "openwave/charge/reversed_work/replay.json": "cadbef13de2e962c4cd907c0cc942233c21f7363",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/clock_replay.json": "f936b551c00c03fa24b7c0fae8acd6ad00ef33fc",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/replay.json": "267ac2592143ca10d58ec362a51d450a0387ee22",
     "particle_identification/energy/rest_pair/resolution/replay.json": "267ac2592143ca10d58ec362a51d450a0387ee22",
@@ -68,6 +72,7 @@ REPLAY_DOCUMENTS = {
     "payout_replay.json": "PAYOUT.md",
     "remote_replay.json": "REMOTE.md",
     "clock_replay.json": "CLOCK.md",
+    "guide_replay.json": "GUIDE.md",
 }
 # Preserve the published evidence links when a later experiment extends a deck.
 ROWS_SINCE_FRAME = {
@@ -219,6 +224,10 @@ REPLAYS = {
     "particle_identification/energy/rest_pair/resolution/replay.json": "c366d9ca3f7b129ad9ea0efd691057d8cc64d33abf640819d31ca8cd88266bc7",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/replay.json": "a4d25d286179ff6a3568cc4f9cf499f42527d66b45f02ca5408577d92650b7e7",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/clock_replay.json": "d745ffac72a107b53d998af9c8c9011802daea95f4c9fb4d6fe25fd722090cd8",
+    "openwave/charge/reversed_work/replay.json": "8ef06f7f967c66ad842fd440fe6bdfa11d7b2a474f54780a4eaa66db0f4512cd",
+    "openwave/spin_order/charge_turns/two_apertures/orbit/enclosed/replay.json": "a04705f00c5f55ae4b379b56934d4f1d0d0562bc4d515728e580b52b72dbb913",
+    "particle_identification/joint/pair_line/return_scan/guide_replay.json": "5b9d3067ce62606c17fbf99a2d268ab9000d567aa8a59151aca0932b11ae9a47",
+    "particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/replay.json": "898b1556d531e68911a4c73ff951ab1b5c80fcbe035b676223e725b1238e3829",
 }
 
 
