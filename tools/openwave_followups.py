@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/energy/rest_pair/replay.json": "25c8b0a12284eb97d1947ad05de978d528d68d22",
     "openwave/charge/coverage/central/optical_product/catch/residue/remote_replay.json": "7379f2c35eb1403469e14a4ece42df0cd49fc837",
     "openwave/charge/coverage/central/optical_product/catch/residue/replay.json": "d6771ed62047bc171768f95b31a03780dd84c01a",
     "openwave/charge/coverage/central/optical_product/catch/replay.json": "8e6cc0c210e49e6d2b96a770b39c61d803b9e6ec",
@@ -210,6 +211,7 @@ REPLAYS = {
     "openwave/charge/coverage/central/optical_product/catch/replay.json": "27d142e4110dc37c33187b9c2d1423a1b80d25c4c8a24b16b7ccd7325786dc21",
     "openwave/charge/coverage/central/optical_product/catch/residue/replay.json": "5dcf7e611cc734d97e09345dac271d148d4881a661dbf6f31c70e3673484831e",
     "openwave/charge/coverage/central/optical_product/catch/residue/remote_replay.json": "9b61cb37e2760d500150f1fe400763a4198ac73a3c71260eb0732f9a29c3644d",
+    "particle_identification/energy/rest_pair/replay.json": "d4e92119519d8ebfa507092812606e6f3714bc39374c6c650856b5186905b71d",
 }
 
 
