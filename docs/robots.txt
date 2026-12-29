@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ldc.floatingpragma.ai/sitemap.xml
