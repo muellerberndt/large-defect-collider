@@ -90,6 +90,8 @@ export const openwaveCases = [
   {id: 'three-listeners', file: 'followups', revision: 'd6771ed62', rows: ['OW-01', 'OW-12'], question: 'Which answers survive a change of listener?'},
   {id: 'remote-listener', file: 'followups', revision: '7379f2c35', rows: ['OW-01', 'OW-12'], question: 'When does O lose the shared reading?'},
   {id: 'rest-pair', file: 'followups', revision: '25c8b0a12', rows: ['OW-02'], question: 'How much work can two resting captures supply?'},
+  {id: 'nucleon-work-resolution', file: 'followups', revision: '267ac2592', rows: ['OW-14', 'OW-15'], question: 'Can the work meter distinguish the two nucleon masses?'},
+  {id: 'x-return-work', file: 'followups', revision: '267ac2592', rows: ['OW-02', 'OW-30'], question: 'Can an optical catch pay for a return?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
