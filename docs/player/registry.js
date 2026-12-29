@@ -71,6 +71,9 @@ export const openwaveCases = [
   {id: 'quiet-photon-count', file: 'followups', revision: '1549b215c', rows: ['OW-08'], question: 'Can a quiet detector tell two deposits from three?'},
   {id: 'first-door', file: 'followups', revision: '1549b215c', rows: ['OW-03'], question: 'Can two receivers predict which door will pay after release?'},
   {id: 'packet-threshold', file: 'followups', revision: 'e6b0cb0e2', rows: ['OW-08'], question: 'How many deposits reached one inlet before counting began?'},
+  {id: 'emitter-work', file: 'followups', revision: '79a9f3594', rows: ['OW-01', 'OW-20'], question: 'Can observers identify the signed emitter by spending its payouts?'},
+  {id: 'meson-echoes', file: 'followups', revision: '79a9f3594', rows: ['OW-18'], question: 'Can three echo ratios identify two decay products?'},
+  {id: 'radiation-work', file: 'followups', revision: '79a9f3594', rows: ['OW-08'], question: 'How much work is lost when an outlet sends a payment to the collector?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 

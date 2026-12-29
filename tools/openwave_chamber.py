@@ -10,11 +10,11 @@ import sys
 import zlib
 
 import numpy as np
+from level_indexed_manifest import original_manifest
 
 RELEASE = "1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e"
 SOURCE = (f"https://github.com/FloatingPragma/observer-patch-holography/blob/{RELEASE}/"
           "model/candidate_laws/level_indexed_repair/openwave/")
-MANIFEST = "bd6863c842dc91f1f90387a64adaafcb8a4fd0c69a4e066ca4a2469ce6676bbb"
 READERS = {
     "read.py": "c585f4cb7b9c0dc6c7c5b22091b5e054f7bdf0e454d9cb26f31d2c8def67d711",
     "verify.py": "3bbcfacc7e9abb8a1bfd77515e22a154079a37501da66527ae4ac9d0f8dd5574",
@@ -56,8 +56,7 @@ def delivery(arm, word):
 
 def build(candidate):
     directory = candidate / "openwave/chamber"
-    manifest = (directory.parent / "MANIFEST.sha256").read_bytes()
-    assert digest(manifest) == MANIFEST, "Candidate evidence manifest differs from pinned release."
+    manifest = original_manifest(directory.parent)
     hashes = dict(READERS)
     for line in manifest.decode().splitlines():
         expected, filename = line.split("  ", 1)

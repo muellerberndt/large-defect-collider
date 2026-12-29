@@ -7,6 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/annihilation/radiation_work/replay.json": "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
+    "openwave/meson_comparison/replay.json": "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
+    "openwave/charge_profile/terminal_work/replay.json": "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
     "openwave/annihilation/threshold/replay.json": "e6b0cb0e273a2268b0cd3c759b2865a0dd8149ff",
     "openwave/mario_wave/replay.json": "1549b215c4dd89552856cfcc567a830ba3862ee8",
     "openwave/annihilation/quiet/replay.json": "1549b215c4dd89552856cfcc567a830ba3862ee8",
@@ -86,6 +89,9 @@ REPLAYS = {
     "openwave/annihilation/quiet/replay.json": "8b981c741f25d0c43ecc1e4a1d4c8cef9d75c6ff59b0981071b14c3072c06f72",
     "openwave/mario_wave/replay.json": "2e05e50c0e2417dc43b1a2860a1c1b8fea660a83558f9adb6534a13b438400e7",
     "openwave/annihilation/threshold/replay.json": "a3dc8a8b33f6ff3a8658f0f3074f71aabd1ecf3b66f4cbee82c279e35e3b6e87",
+    "openwave/charge_profile/terminal_work/replay.json": "e588d4125298ea2defb90200ab05cbd24244ed5a2f85cc34e55f357cc15eda91",
+    "openwave/meson_comparison/replay.json": "33b3144046a8aeca62e9289eeb6d60b294a0fda332768a3e9edb120ef18e4e91",
+    "openwave/annihilation/radiation_work/replay.json": "648babd3db04269b95c9a067003167ff7acc6e1b042472698949e47cdacceaf9",
 }
 
 

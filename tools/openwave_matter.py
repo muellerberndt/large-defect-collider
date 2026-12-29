@@ -7,13 +7,13 @@ from io import BytesIO
 import json
 from pathlib import Path
 from zipfile import ZipFile
+from level_indexed_manifest import original_manifest
 
 COMMIT = "1e1aeb2340d8086e3e62f33cabb8d0579bbfa88e"
 JUNCTIONS_REVISION = "4ad3c140c8878ea65edfda35ffec2274f83f0eac"
 JUNCTIONS_HASH = "e49a21b63d32bae8f71dc48838d020c2f1a310da5742887859c9bf78e9ea0d0e"
 EVIDENCE = "https://github.com/FloatingPragma/observer-patch-holography/blob/{revision}/model/candidate_laws/level_indexed_repair/openwave/"
 BASE = EVIDENCE.format(revision=COMMIT)
-MANIFEST_HASH = "bd6863c842dc91f1f90387a64adaafcb8a4fd0c69a4e066ca4a2469ce6676bbb"
 DEFAULT_OUTPUT = (
     Path(__file__).resolve().parents[1] / "docs/player/data/openwave-matter.json"
 )
@@ -22,9 +22,7 @@ DEFAULT_OUTPUT = (
 class Records:
     def __init__(self, candidate):
         self.root = candidate / "openwave"
-        manifest = (self.root / "MANIFEST.sha256").read_bytes()
-        if sha256(manifest).hexdigest() != MANIFEST_HASH:
-            raise ValueError(f"Expected the OpenWave record manifest at RER {COMMIT}")
+        manifest = original_manifest(self.root)
         self.hashes = {
             name: digest
             for digest, name in (
