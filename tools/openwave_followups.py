@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/photon/static_response/target_work/replay.json": "a577ba1ae4f406c92d81408f73e3739319e3b0b0",
+    "particle_identification/photon/static_response/target_work/replay.json": "c950a028c540f39541c65200afb317f7feed08ae",
     "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "a577ba1ae4f406c92d81408f73e3739319e3b0b0",
     "openwave/charge/coverage/exchanged_sources/replay.json": "a577ba1ae4f406c92d81408f73e3739319e3b0b0",
@@ -72,6 +72,8 @@ ORIGINAL_FRAMES = {
          "c346fff69b545050d5f836279f4b9be34c8a550215c00011944457e98c6f1589"),
         (5, "11f11a1d7f86559d0234fb359fd3df44cfe8d304",
          "3fb8fb20a8ded8d3bccaff1ca40f88b257e016ee42187e6e1553433abf9fae5c"),
+        (7, "a577ba1ae4f406c92d81408f73e3739319e3b0b0",
+         "a335f329a9b54961b156e7e124a911e227575cfd9a6525066ef6be93ac376dba"),
     ),
     "openwave/spin_order/charge_turns/replay.json": (
         (3, "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
@@ -148,7 +150,7 @@ REPLAYS = {
     "openwave/charge/coverage/exchanged_sources/replay.json": "bc9c9c34636e66308c3afb67c545e81d2e724e30dbf95fd5fc3b5865d9c4cfa5",
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "c466c4f1f24563d30c4c5853f5eefbf25b9a6f02f6c7e8caddaff7a570e0eba0",
     "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "a33eb61c10e8a83afaf632322991e09503ad61ae35bcab20dfe1d824c28bbca2",
-    "particle_identification/photon/static_response/target_work/replay.json": "a335f329a9b54961b156e7e124a911e227575cfd9a6525066ef6be93ac376dba",
+    "particle_identification/photon/static_response/target_work/replay.json": "12ac4b9147db130f9b00ffcccf91a9a8dd27c579e45bfeb22b10c91cca3a0cf7",
 }
 
 
