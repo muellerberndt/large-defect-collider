@@ -11510,5 +11510,202 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/paired_releases/README.md"
+  },
+  {
+    "id": "frequency-selected-orbitals",
+    "title": "Does changing one drive prepare a different orbital?",
+    "rows": [
+      "OW-31"
+    ],
+    "preparation": "Start the mounted chamber with a local p input at radial bin 32. Relax it, apply the same dipole drive at a red-calibrated frequency, then read its radial phases and spatial energy.",
+    "scope": "The radial interaction, coherent pump and sensors are mounted. A freely bound pair and the work delivered by a single absorbed quantum still need independent measurements on ordinary repair.",
+    "frames": [
+      {
+        "label": "Tune the drive",
+        "substrate": "Change only the pump frequency. An unselected radial packet enters the same s and d channels. Phase comparisons use taps at bins 8, 56, 160 and 320.",
+        "observer": "Ada and Bea decode positive, negative, positive, positive on red and positive, negative, positive, negative on the next band.",
+        "clock": "Both observers read signed converter words on their own payment clocks.",
+        "reading": "The same prepared source gives two different spatial patterns without specifying either output eigenmode.",
+        "values": [
+          {
+            "label": "Red transmitted norm squared",
+            "value": "0.13592"
+          },
+          {
+            "label": "Higher transmitted norm squared",
+            "value": "0.01163"
+          }
+        ]
+      },
+      {
+        "label": "Compare four with five",
+        "substrate": "Use spatial gradients and radial populations with the earlier impulse calibration to infer each excitation energy. Read the incoming normalization separately.",
+        "observer": "Four normalized higher-band outputs carry more excitation energy than five red. Red transmits more per applied drive.",
+        "clock": "Each lab dates completion of the spatial and transmission readings on its own book.",
+        "reading": "For four higher-frequency drives versus five red drives, weighting by transmitted norm reverses the ordering.",
+        "values": [
+          {
+            "label": "4 higher minus 5 red, normalized",
+            "value": "+0.02716 to +0.02839"
+          },
+          {
+            "label": "With incident normalization",
+            "value": "-0.04398 to -0.04172"
+          }
+        ]
+      },
+      {
+        "label": "Exchange two apertures",
+        "substrate": "Reverse only the input phase of d at the higher frequency. Then repeat the original frequencies on a chamber with its outer potential raised.",
+        "observer": "The complementary apertures exchange readings at all four radii. The altered chamber yields much less at the original pump settings.",
+        "clock": "The separately funded exposures use the same commissioning and local sampling orders.",
+        "reading": "An incoherent s/d mixture would preserve both aperture readings. The coherent mounted response predicts their exchange.",
+        "values": [
+          {
+            "label": "Bin 320 aperture difference before / after",
+            "value": "+89,793 / -89,793"
+          },
+          {
+            "label": "Altered tail, red / higher codes",
+            "value": "9 / 0"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c0436706e74cf2c78f4826e9df662cc68a0c6b6/model/candidate_laws/level_indexed_repair/openwave/chamber/line_weights/pulsed/README.md"
+  },
+  {
+    "id": "third-mark-work",
+    "title": "The early third return becomes the late fourth",
+    "rows": [
+      "OW-03",
+      "OW-30",
+      "OW-31"
+    ],
+    "preparation": "One grant leaves 1357. Clock 1712 counts repeated visits of that same unit. Race its third mark to receiver 1719 against a separate pilot and price the next paid job to 1714.",
+    "scope": "This identifies a timed return within a single flight and its measured work. A physical carrier phase, energy conversion and calibrated transfer times remain open.",
+    "frames": [
+      {
+        "label": "Ask 1719 when mark three has arrived",
+        "substrate": "The same two enrolled single-grant routes first reach 1712 together on the earlier pilot comparison. An independent pilot now enters 1719 through 1716.",
+        "observer": "With the 24-contact pilot, 1719 already knows mark 3 on door 0. On door 1 the pilot arrives with report 0. A second pilot at length 40 gives the same answer.",
+        "clock": "At the tie, reversing 1719’s inlet priority swaps the two receipts. The tie occurs at 18 pilot contacts on door 0 and 48 on door 1.",
+        "reading": "Door 0 delivers the third mark first. Every science ticket through the pilot cutoff agrees with the untreated flight.",
+        "values": [
+          {
+            "label": "Door 0 at deadline",
+            "value": "Report 3"
+          },
+          {
+            "label": "Door 1 at deadline",
+            "value": "Report 0"
+          }
+        ],
+        "evidence": "books.json.gz",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c0436706e74cf2c78f4826e9df662cc68a0c6b6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/recurrence/third_report/books.json.gz"
+      },
+      {
+        "label": "Price the marked receipt",
+        "substrate": "Before and after 1712 sends its third mark, offer 1719 the same next payment. Repeat on both launches in the presence of a later pilot.",
+        "observer": "After the mark, 1719’s second issue pays 1714 on its second credit with no added grant. Before the mark, that identical task needs one.",
+        "clock": "An early pilot on the alternate inlet can also make exactly this task free, with identical ticket ordinals but report 0.",
+        "reading": "A single arrival has a reproducible work value on this task. Its paid job alone cannot identify its source or frequency.",
+        "values": [
+          {
+            "label": "Before mark",
+            "value": "1 grant"
+          },
+          {
+            "label": "After mark",
+            "value": "0 grants"
+          }
+        ],
+        "evidence": "read.py",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c0436706e74cf2c78f4826e9df662cc68a0c6b6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/recurrence/third_report/read.py"
+      },
+      {
+        "label": "Compare the fourth return",
+        "substrate": "On the established fourth-mark trials, both routes reach 1765 through the same last three contacts.",
+        "observer": "A 58-contact reference precedes the fourth mark on door 0 and follows it on door 1. The ordering has reversed since the third mark.",
+        "clock": "A physically aligned first mark and stable transfer delays would force the third and fourth to have the same ordering for any two constant cycle periods.",
+        "reading": "Treating repeated visits as optical cycles fails this held prediction under those calibrations. The native guide and routed pulses account for the observations.",
+        "values": [
+          {
+            "label": "Door 0, third",
+            "value": "Earlier"
+          },
+          {
+            "label": "Door 0, fourth",
+            "value": "Later"
+          }
+        ],
+        "evidence": "UniformMarks.lean",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c0436706e74cf2c78f4826e9df662cc68a0c6b6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/recurrence/third_report/UniformMarks.lean"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c0436706e74cf2c78f4826e9df662cc68a0c6b6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/recurrence/third_report/README.md"
+  },
+  {
+    "id": "recurring-work-clock",
+    "rows": [
+      "OW-03"
+    ],
+    "title": "What happens within one tick at the receiver?",
+    "preparation": "Track the only remaining surplus on the ordinary seed-1480 Level 202 patch. While 1582 holds it, send one extra unit from 295 or 4849 to a collector. Both guide exposures take 103 payments and miss both work stations.",
+    "scope": "The two endpoint clocks predict the next ordinary payout. A third observer distinguishes longer and shorter returns at equal local work. Identifying a rest phase and calibrating its frequency in physical time remain open.",
+    "frames": [
+      {
+        "label": "Price all six encounters",
+        "substrate": "The same surplus revisits 1582 three times and 3432 three times. A disposable copy lets each station bid extra grants for its own next signed job.",
+        "observer": "1582 and 3432 compare prices at each gate. Their third payouts are signed by 1459 and 3251 as predicted.",
+        "clock": "1582's encounter receipts are 802, 803, 804. At 3432 they are 1380, 1381, 1382.",
+        "reading": "Each visit brings one usable unit. The other station needs another grant to pay.",
+        "values": [
+          {
+            "label": "Grants needed at occupied station",
+            "value": "0"
+          },
+          {
+            "label": "Grants needed at the other station",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Change the guide and release",
+        "substrate": "A calibration surplus clears before the science surplus leaves 1582. The shortest measured eighteen-contact passage to 3432 survives both preparations.",
+        "observer": "1582 and 3432 record the same incoming and outgoing partners, native words and local dates on each guide.",
+        "clock": "The last 3432 return always starts on credit 1381 and closes on 1382.",
+        "reading": "One interval of the receiver's local receipt clock encloses markedly different sequences of agreed payments.",
+        "values": [
+          {
+            "label": "Return after the 295 preparation",
+            "value": "22 contacts"
+          },
+          {
+            "label": "Return after the 4849 preparation",
+            "value": "2 contacts"
+          }
+        ]
+      },
+      {
+        "label": "Ask the turnaround observer",
+        "substrate": "3432 sends its 1384th issue to 3621. In each run, 3621's issue 1297 pays 3432 back.",
+        "observer": "3621 remembers its incoming credit from 3432 and counts the other receipts it had before responding.",
+        "clock": "3621 receives from 3432 at 1292 or 1294. The original and 295 arms also include receipts 1293 and 1294 before the reply.",
+        "reading": "3621 can tell which return occurred when both endpoint readings and all six work tests agree.",
+        "values": [
+          {
+            "label": "Intervening receipts after 295",
+            "value": "2"
+          },
+          {
+            "label": "Intervening receipts after 4849",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c0436706e74cf2c78f4826e9df662cc68a0c6b6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/propagation/ordinary_front/single_issue/absorbers/recombine/circulation/natural/return_clock/README.md"
   }
 ]
