@@ -123,6 +123,11 @@ export const openwaveCases = [
   {id: 'free-flight-spatial-response', file: 'followups', revision: 'cae4b6574', rows: ['OW-30'], question: 'Is the free flight’s trail a wavelength?'},
   {id: 'calibrated-circuit-caught-unit', file: 'followups', revision: '8116512f7 / 3f8e81e15', rows: ['OW-01'], question: 'Does the signed circuit fix the charge of a caught unit?'},
   {id: 'boundary-stock-work-unit', file: 'followups', revision: '73f3c8908', rows: ['OW-01'], question: 'What work can one grant buy across the bounded patch?'},
+  {id: 'long-wave-motion', file: 'followups', revision: 'de657a301', rows: ['OW-02', 'OW-30'], question: 'Can two standing waves predict the motion of a released packet?'},
+  {id: 'signed-source-work', file: 'followups', revision: 'a6aa92eb1', rows: ['OW-01', 'OW-02', 'OW-20'], question: 'Who can spend the catch after the source reverses?'},
+  {id: 'local-work-optical-lines', file: 'followups', revision: 'a6aa92eb1', rows: ['OW-31'], question: 'Can local work predict the next two optical lines?'},
+  {id: 'binding-source-rank', file: 'followups', revision: 'de657a301', rows: ['OW-31'], question: 'How many independent changes does the binding source cause?'},
+  {id: 'three-arm-charge', file: 'followups', revision: 'de657a301', rows: ['OW-01'], question: 'Can three matched paths compare one daughter with two charge standards?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 

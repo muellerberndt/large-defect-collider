@@ -8,6 +8,11 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/charge/three_arm/replay.json": "de657a3013682762f8d9a86a97119612f9aa3a2d",
+    "outer_binding/source_rank/replay.json": "de657a3013682762f8d9a86a97119612f9aa3a2d",
+    "energy_closure/work_spectrum/replay.json": "a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f",
+    "openwave/charge/reversed_work/source_donors/replay.json": "a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f",
+    "energy_closure/free_modes/phase_drift/replay.json": "de657a3013682762f8d9a86a97119612f9aa3a2d",
     "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/boundary_survey/replay.json": "73f3c89087187682f9f7f91aec27e6d238fc9191",
     "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/replay.json": "8116512f79452893c44b9a614940418397a3794b",
     "particle_identification/propagation/ordinary_front/single_issue/unprepared/concurrent_clock/spatial_response/replay.json": "cae4b6574899d29bab6983da67b12e47ed5113ce",
@@ -284,6 +289,11 @@ REPLAYS = {
     "particle_identification/propagation/ordinary_front/single_issue/unprepared/concurrent_clock/spatial_response/replay.json": "61b2b788b8ce6f1e00bb1c60d5145cc309278a9426a62c0241cef50f6e31b30c",
     "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/replay.json": "fc9f63ed9ef8e0f6dbf2b56e7f41b1399b66a2831a514834906abdf50e6621ef",
     "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/boundary_survey/replay.json": "f443e3728e30908f7e8f464a7c5278de95f6b4b797665b574aa59b674af6310c",
+    "energy_closure/free_modes/phase_drift/replay.json": "8b3b474cad6252e5fe26693d04353cc14bfe01555ec6088b3bb20b1576e29753",
+    "openwave/charge/reversed_work/source_donors/replay.json": "8b87da9873d9dee2324d16295fef70b081da3431996d3a4a5c2fe5f1b297cfbc",
+    "energy_closure/work_spectrum/replay.json": "cd901b5e5b75c07a6da6ec459878f09fba3c8a1b80baecc0574d62a1a5d83da1",
+    "outer_binding/source_rank/replay.json": "f1ee5f50452eb0ce0de42d09d870f68ad33bbb95cb324ca51e4e56602f69d975",
+    "openwave/charge/three_arm/replay.json": "65d16300b84fe139388ac84fcc99d9b656ac72887e967365cf36b4856b08fbca",
 }
 
 

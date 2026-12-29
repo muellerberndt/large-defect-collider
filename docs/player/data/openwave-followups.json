@@ -12533,5 +12533,358 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/73f3c89087187682f9f7f91aec27e6d238fc9191/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/boundary_survey/README.md"
+  },
+  {
+    "id": "long-wave-motion",
+    "rows": [
+      "OW-02",
+      "OW-30"
+    ],
+    "title": "Predict a moving packet from two standing waves",
+    "preparation": "Remove binding and the drive in the mounted chamber. Time the four longest enrolled waves. On an independent moving packet open two complementary phase ports one bin apart.",
+    "scope": "The dynamics and meters are mounted apparatus. Ordinary repair carries the readings on the observers’ own books.",
+    "frames": [
+      {
+        "label": "Wait for a slow phase difference",
+        "substrate": "One localized pump prepares each packet. The 4,095 spatial gratings identify its standing component.",
+        "observer": "Ada and Bea compare the surviving field with a nearby frequency reference. Half-wave numbers 32, 64 and 96 calibrate the massive fit. Mode 128 is withheld.",
+        "clock": "The short reading sets the phase branch. Then wait 64 and 256 chamber dwells. Each observer records the reports on a separate receipt clock.",
+        "reading": "The longer dwell resolves a small, reproducible failure of the massive fit at a wavelength of 64 bins. A known massive reference passes.",
+        "values": [
+          {
+            "label": "Predicted fourth frequency",
+            "value": "1.232710344 to 1.232710379"
+          },
+          {
+            "label": "Read fourth frequency",
+            "value": "1.232709971 to 1.232709973"
+          }
+        ]
+      },
+      {
+        "label": "Use the first and third waves",
+        "substrate": "The nearest-neighbour hopping shape has an unknown scale and frequency zero.",
+        "observer": "Use only two frequency readings to determine its scale. Predict the fourth frequency before reading that packet.",
+        "clock": "Keep the earlier spatial and dwell standards for the held observation.",
+        "reading": "The hopping prediction covers the held reading. Its independently measured scale also predicts travelling motion.",
+        "values": [
+          {
+            "label": "Hopping scale",
+            "value": "255.999999 to 256.000001"
+          },
+          {
+            "label": "Held frequency prediction",
+            "value": "1.232709968 to 1.232709976"
+          }
+        ]
+      },
+      {
+        "label": "Reverse a freely coasting packet",
+        "substrate": "Apply a closed, half or full phase grating to the independently timed 63-bin packet between two free coasts.",
+        "observer": "Two complementary phase outputs compare one-bin-shifted copies. Combine their difference with the hopping scale and then open the earlier centroid books.",
+        "clock": "The four predictions cover the initial and three post-grating unit dwells. The interior wall bound applies over the whole flight.",
+        "reading": "The closed grating allows the packet to continue, the half grating stops it to resolution and the full grating reverses it.",
+        "values": [
+          {
+            "label": "Before grating, predicted",
+            "value": "-3.117688 to -3.117683"
+          },
+          {
+            "label": "After full grating, predicted",
+            "value": "3.117683 to 3.117688"
+          },
+          {
+            "label": "After full grating, observed",
+            "value": "3.117679 to 3.117688"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/de657a3013682762f8d9a86a97119612f9aa3a2d/model/candidate_laws/level_indexed_repair/experiments/energy_closure/free_modes/phase_drift/README.md"
+  },
+  {
+    "id": "signed-source-work",
+    "title": "Who can spend the catch after the source reverses?",
+    "rows": [
+      "OW-01",
+      "OW-02",
+      "OW-20"
+    ],
+    "preparation": "Keep the 1940 optical catch at X and the buyer’s two payments fixed. Fund one real transfer on the same donor bond, either L to W (+) or W to L (−). Compare each trial to its vacant X control.",
+    "scope": "Source-direction records and native work prices on a bounded Level 202 chart. A voltage standard and an electrical response of the product remain open.",
+    "frames": [
+      {
+        "label": "Read the sign on both donors",
+        "substrate": "Open the same two donor doors in every trial and supply one grant at L or at W. L and W sign the actual direction of payment. X always faces L.",
+        "observer": "R pays X, then pays P. P’s receipt costs R one further grant in every trial. After the optical catch X can pay L, where the directional source pulse has already been recorded.",
+        "clock": "On the caught arm, L records the donor transfer before its receipt from X. R’s two issues appear in order in R’s own book.",
+        "reading": "The source sign is read independently of the buyer’s price.",
+        "values": [
+          {
+            "label": "Source grant, either sign",
+            "value": "1"
+          },
+          {
+            "label": "R’s bid for P, every arm",
+            "value": "1 grant"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/source_donors/README.md"
+      },
+      {
+        "label": "Let L try first",
+        "substrate": "After the buyer’s jobs, offer one unfunded issue at L, then one at W. Purchase one job at every donor door and then one at each of K’s three doors.",
+        "observer": "With the positive source, only K’s three jobs get cheaper after the catch. With the negative source, only the donors’ six jobs do.",
+        "clock": "Each buyer records a refusal before any rescue grant and each successful issue has a matching payee receipt.",
+        "reading": "Donor saving is zero for + and one grant for −. Including K gives a one-grant saving for either sign.",
+        "values": [
+          {
+            "label": "Donors, blank / catch (+)",
+            "value": "4 / 4"
+          },
+          {
+            "label": "Donors, blank / catch (−)",
+            "value": "5 / 4"
+          },
+          {
+            "label": "K, blank / catch (+, −)",
+            "value": "3 / 2, 3 / 3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/source_donors/README.md"
+      },
+      {
+        "label": "Give W the first opportunity",
+        "substrate": "Reverse the order of the two unfunded donor opportunities. Keep source direction, optical path, buyer and all nine priced jobs available as before.",
+        "observer": "The threshold rule predicts that the donors now save one in both directions. The held prices agree on both optical routes. A direct grant at X also reproduces the prices.",
+        "clock": "Source and response tickets are compared on L’s and W’s individual books, with P witnessing the same downstream job.",
+        "reading": "The odd part of the donor saving changes from minus half a grant to zero when only the two opportunities exchange order. It does not independently measure electric charge.",
+        "values": [
+          {
+            "label": "Donors, blank / catch (+)",
+            "value": "5 / 4"
+          },
+          {
+            "label": "Donors, blank / catch (−)",
+            "value": "4 / 3"
+          },
+          {
+            "label": "Donors plus K saving, both signs",
+            "value": "1 grant"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/source_donors/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/source_donors/README.md"
+  },
+  {
+    "id": "local-work-optical-lines",
+    "title": "Can local work predict the next two optical lines?",
+    "rows": [
+      "OW-31"
+    ],
+    "preparation": "Survey every radial bin and adjacent pair in two finite chambers. Ada and Bea receive the work readings separately from the optical scans.",
+    "scope": "The reader infers every local potential and bond from work. The radial architecture, dipole and frequency standard are mounted instruments. Binding by ordinary repair remains open.",
+    "frames": [
+      {
+        "label": "Measure every local term",
+        "substrate": "On each of 4,095 bins in the s and p sectors, prepare a local packet. On each neighbouring pair, prepare packets with equal and opposite relative signs.",
+        "observer": "Ada reads the site energies and takes half the difference of the two pair energies to measure each bond. Bea repeats the reconstruction.",
+        "clock": "The signed work meter uses two commissioned dwells. Each observer receives its own dated report.",
+        "reading": "Finite matrix bounds now enclose the allowed levels without an optical fit or a radial force formula.",
+        "values": [
+          {
+            "label": "Independent site energies",
+            "value": "8190"
+          },
+          {
+            "label": "Independent bonds",
+            "value": "8188"
+          }
+        ]
+      },
+      {
+        "label": "Open the first spectrum",
+        "substrate": "Relax one localized s input. Pass its normalized dipole output through the same absorber at 615 frequencies.",
+        "observer": "Using only earlier work readings, Ada brackets the two lowest transitions. She then opens the spectrum and reads its first two peaks.",
+        "clock": "The optical frequencies use the chamber dwell standard. The reports arrive on local receipt clocks.",
+        "reading": "Both held peaks fall in their predicted intervals. The work reader uses neither peak to set its scale.",
+        "values": [
+          {
+            "label": "Predicted first / second",
+            "value": "0.3600–0.3882 / 0.4295–0.4576"
+          },
+          {
+            "label": "Observed peaks",
+            "value": "0.37402 / 0.44434"
+          }
+        ]
+      },
+      {
+        "label": "Change the radial source",
+        "substrate": "Raise the outer radial energy and repeat the local survey. The reader receives no description of the change.",
+        "observer": "The new survey predicts two different gaps. The measured optical power requires a positive weight on each identified level.",
+        "clock": "The same dwell and spatial instruments are used on the two preparations.",
+        "reading": "The second chamber agrees with its own forecast. Swapping the two spectra fails both ordered-line comparisons.",
+        "values": [
+          {
+            "label": "New first / second forecast",
+            "value": "0.4403–0.4685 / 0.6139–0.6421"
+          },
+          {
+            "label": "Observed peaks",
+            "value": "0.45508 / 0.62891"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f/model/candidate_laws/level_indexed_repair/experiments/energy_closure/work_spectrum/README.md"
+  },
+  {
+    "id": "binding-source-rank",
+    "rows": [
+      "OW-31"
+    ],
+    "title": "How many preparations does one binding source change?",
+    "preparation": "Switch the chamber binding on and off. Compare seven single-bin preparations and four relative phases for every pair on two independently received books.",
+    "scope": "The measured work tests a shared Hermitian response on these mounted apertures. Relating it to the effective interaction produced by a native repair source remains open.",
+    "frames": [
+      {
+        "label": "A single source mode imitates seven prices",
+        "substrate": "Compare the radial binding with a nonlocal rank-one source tuned to the same seven single-bin work readings.",
+        "observer": "Ada and Bea compare each bin with the same unbound reference. Their local work differences cannot distinguish the two sources at this precision.",
+        "clock": "The sensor uses two calibrated chamber dwells. Each observer separately dates the reports on its paid receipt clock.",
+        "reading": "An apparent work change at every site can still be the response of only one mode.",
+        "values": [
+          {
+            "label": "Single-bin comparisons",
+            "value": "7"
+          },
+          {
+            "label": "Largest difference",
+            "value": "<0.000326"
+          }
+        ]
+      },
+      {
+        "label": "Interfere each pair of bins",
+        "substrate": "Apply opposite signs and opposite quarter turns to each of 21 equally weighted pairs.",
+        "observer": "The work differences give real and imaginary cross terms. The nonlocal source has a large cross response where the original source has none resolved.",
+        "clock": "All preparations use the same two work dwells and the original phase orientation.",
+        "reading": "An explicit rank-one operator fits all 91 contrasts on its control mounting. The original binding has seven separated work eigenvalues in the observed subspace.",
+        "values": [
+          {
+            "label": "Largest resolved cross contrast",
+            "value": "5.6533"
+          },
+          {
+            "label": "Separated eigenvalue intervals",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "label": "Allow any common energy zero",
+        "substrate": "Apply one arbitrary scalar shift to the entire measured source difference.",
+        "observer": "The seven intervals enclose distinct values. At most one can be removed by a change of the common reference.",
+        "clock": "This comparison uses only the work contrasts already read by both observers.",
+        "reading": "Any compatible source operator changes at least six independent directions beyond a common energy shift. A single localized source could produce such an extended effective interaction.",
+        "values": [
+          {
+            "label": "Minimum shifted rank",
+            "value": "6"
+          },
+          {
+            "label": "Smallest certified separation",
+            "value": "> 0.03677"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/de657a3013682762f8d9a86a97119612f9aa3a2d/model/candidate_laws/level_indexed_repair/experiments/outer_binding/source_rank/README.md"
+  },
+  {
+    "id": "three-arm-charge",
+    "rows": [
+      "OW-01"
+    ],
+    "title": "Three paid routes for a half-charge comparison",
+    "preparation": "Three working sources each admit one grant. They share an inlet, three separate routes of sixteen payments, an outlet and three independently priced catchers on the complete Level 202 sphere.",
+    "scope": "The payment records establish the possible routings and the three spendable deposits. A coherent electric turn on a separately isolated daughter remains a proposed measurement.",
+    "frames": [
+      {
+        "label": "Three simultaneous arrivals",
+        "substrate": "Fund 32670723, 32670725 and 32670721 once each. Let the ordinary service clear on a prepared 47-worker network.",
+        "observer": "32670726 records three incoming payments before paying its three doors. At 32674318 the same order appears after three equal-length paths.",
+        "clock": "Each junction uses its first, second and third local receipts. The stages end when the work clears.",
+        "reading": "Each junction permits six assignments of the entering excesses to its three outgoing payments. With source and catcher identities fixed there are six possible arm assignments.",
+        "values": [
+          {
+            "label": "Paid contacts per arm",
+            "value": "16 / 16 / 16"
+          },
+          {
+            "label": "Assignments with fixed endpoints",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "Price three separate deposits",
+        "substrate": "On independent copies, bid zero through two grants for each catcher's first outgoing payment.",
+        "observer": "32674404, 32674328 and 32676880 record their successful jobs. The paid recipient confirms the issue.",
+        "clock": "The first successful payment at each catcher is its own debit 1.",
+        "reading": "All three catches save one grant. On the earlier signed local inventory their stock increments are −1, 0 and +1. All three sources had local stock coefficient zero.",
+        "values": [
+          {
+            "label": "Grants with / without a deposit",
+            "value": "1 / 2"
+          },
+          {
+            "label": "Local ternary stock increments",
+            "value": "−1 / 0 / +1"
+          }
+        ]
+      },
+      {
+        "label": "Separate the releases",
+        "substrate": "Change only the admission schedule. Run each of the six possible orders to clearance between admissions, and repeat with independently marked sources.",
+        "observer": "All three catchers compare their receipts against the joint control. The outlet and inlet can compare the order on their own books.",
+        "clock": "Only one surplus moves during each serial exposure. In the marked example the first, second and third sources are released in their listed order.",
+        "reading": "The complete directed counts agree across all seven schedules. With the three reports enabled, the joint catchers read 7, 7, 7, while this serial order gives 1, 7, 3.",
+        "values": [
+          {
+            "label": "Directed payments",
+            "value": "57"
+          },
+          {
+            "label": "Joint / example serial reports",
+            "value": "7,7,7 / 1,7,3"
+          }
+        ]
+      },
+      {
+        "label": "What an electric comparison would decide",
+        "substrate": "For the proposed test, load two identical sharp parent standards and one independently isolated daughter. Select and coherently recombine two cyclic assignments.",
+        "observer": "An independently calibrated one-electron difference would give phase −1 across adjacent arms. The analyzer would compare the two cyclic routings on each enrolled daughter.",
+        "clock": "Hold timing, acceptance and phase reference fixed between the exposure and a matched zero-exposure trial.",
+        "reading": "Any whole electron increment gives relative phase +1 and an odd half gives −1 at this calibration. The native run used three independent grants. No daughter split or electric fringe was observed.",
+        "values": [
+          {
+            "label": "Whole / half predicted phase",
+            "value": "+1 / −1"
+          },
+          {
+            "label": "Measured electric fringes",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/de657a3013682762f8d9a86a97119612f9aa3a2d/model/candidate_laws/level_indexed_repair/openwave/charge/three_arm/README.md"
   }
 ]
