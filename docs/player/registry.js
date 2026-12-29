@@ -86,7 +86,7 @@ export const openwaveCases = [
   {id: 'signed-boundary', file: 'followups', revision: 'cc02f2110', rows: ['OW-01', 'OW-12', 'OW-20'], question: 'Which signals keep their sign?'},
   {id: 'optical-product', file: 'followups', revision: '046e46a28', rows: ['OW-01', 'OW-12'], question: 'Can P detect D separately from its partner?'},
   {id: 'optical-payout', file: 'followups', revision: '0aea8b358', rows: ['OW-01', 'OW-12'], question: 'Can P tell what D kept?'},
-  {id: 'catch-halves', file: 'followups', revision: '729a491f0', rows: ['OW-01', 'OW-12'], question: 'Can two equal readings copy one deposit?'},
+  {id: 'catch-halves', file: 'followups', revision: '8e6cc0c21', rows: ['OW-01', 'OW-12'], question: 'Can two equal readings copy one deposit?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
