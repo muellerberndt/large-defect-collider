@@ -146,6 +146,7 @@ export const openwaveCases = [
   {id: 'returned-charge-commands', file: 'followups', revision: '97735f3eb', rows: ['OW-01', 'OW-12'], question: 'Who can tell which paid command came first?'},
   {id: 'two-source-spatial-modes', file: 'followups', revision: '97735f3eb', rows: ['OW-31'], question: 'When does a second spatial work mode appear?'},
   {id: 'guide-capture-clock', file: 'followups', revision: '18519f7df', rows: ['OW-31'], question: 'Which return pays the central catcher on its third contact?'},
+  {id: 'weak-flip-repeat', file: 'followups', revision: '2cc7d477a', rows: ['OW-01'], question: 'Which sign flip survives a second turn?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
