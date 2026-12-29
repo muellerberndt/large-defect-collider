@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/charge/coverage/central/optical_product/payout_replay.json": "0aea8b358b541747b94a454bac96b4821158e2b4",
     "openwave/charge/coverage/central/optical_product/replay.json": "046e46a288034022365aacd2a86fdc77576e2a41",
     "openwave/charge/coverage/signed_exits/replay.json": "cc02f2110bde02b0b30de155c590f1c288886a97",
     "particle_identification/photon/static_response/target_work/replay.json": "c950a028c540f39541c65200afb317f7feed08ae",
@@ -54,6 +55,11 @@ REPLAY_REVISIONS = {
     "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "8a665239dabf2d4f2b4f043ddef90569ad8c236f",
 }
 REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
+REPLAY_DOCUMENTS = {
+    "replay.json": "README.md",
+    "turn-replay.json": "TURN.md",
+    "payout_replay.json": "PAYOUT.md",
+}
 # Preserve the published evidence links when a later experiment extends a deck.
 ROWS_SINCE_FRAME = {
     "openwave/charge/coverage/replay.json": {"OW-12": 17},
@@ -192,6 +198,7 @@ REPLAYS = {
     "particle_identification/photon/static_response/target_work/replay.json": "12ac4b9147db130f9b00ffcccf91a9a8dd27c579e45bfeb22b10c91cca3a0cf7",
     "openwave/charge/coverage/signed_exits/replay.json": "986e37acb6abcd029908e8e00ff03cb775f517e1c28ac780b3f83d5648df28f3",
     "openwave/charge/coverage/central/optical_product/replay.json": "bb4e6e062928a01524a39d40d6fb8c1cc8d17c3676182f29d45da9e457ec583f",
+    "openwave/charge/coverage/central/optical_product/payout_replay.json": "db32047f665f35443ef3b856086463f3e210bcf53772b7ce02ff904de42a9b8f",
 }
 
 
@@ -207,7 +214,7 @@ def export(candidate):
         if sha256(data).hexdigest() != fingerprint:
             raise ValueError(f"{path} differs from the evidence in {revision}")
         record = json.loads(data)
-        document = "TURN.md" if path.name == "turn-replay.json" else "README.md"
+        document = REPLAY_DOCUMENTS[path.name]
         source_path = relative.with_name(document).as_posix()
         record["source"] = f"{REPOSITORY}/blob/{revision}/model/candidate_laws/level_indexed_repair/{source_path}"
         start = 0

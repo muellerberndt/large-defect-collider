@@ -6,9 +6,11 @@ from hashlib import sha256
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
-from openwave_followups import ORIGINAL_FRAMES, ROWS_SINCE_FRAME
+from openwave_followups import ORIGINAL_FRAMES, REPLAY_DOCUMENTS, ROWS_SINCE_FRAME
 
 from browser_site import DOCS, fits, served
+
+ARCHIVE_FOR_DOCUMENT = {document: archive for archive, document in REPLAY_DOCUMENTS.items()}
 
 
 def records():
@@ -48,6 +50,7 @@ def records():
         "nested-charge",
         "reference-sign",
         "three-catch-histories",
+        "optical-payout",
         "optical-product",
         "signed-boundary",
         "receiver-work",
@@ -294,7 +297,7 @@ PREVIOUS = (
     "four-body-field", "unmarked-observer", "radial-origin",
     "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "path-witness",
 )
-LATEST = ("optical-product", "signed-boundary", "receiver-work", "guide-recoil", "signed-release", "exchanged-sources", "peer-period", "charge-turns", "clocked-work", "late-source-report", "rail-assignments", "radiation-work", "meson-echoes", "emitter-work", "packet-threshold", "first-door", "quiet-photon-count", "flavour-current", "successive-colour-axes", "colour-phase", "constituent-sources", "colour-singlet", "baryon-release", "junction-work", "confinement", "counterprobe", "shared-reference", "charge-coverage", "target-sign", "beta-parity", "three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
+LATEST = ("optical-payout", "optical-product", "signed-boundary", "receiver-work", "guide-recoil", "signed-release", "exchanged-sources", "peer-period", "charge-turns", "clocked-work", "late-source-report", "rail-assignments", "radiation-work", "meson-echoes", "emitter-work", "packet-threshold", "first-door", "quiet-photon-count", "flavour-current", "successive-colour-axes", "colour-phase", "constituent-sources", "colour-singlet", "baryon-release", "junction-work", "confinement", "counterprobe", "shared-reference", "charge-coverage", "target-sign", "beta-parity", "three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 
@@ -345,10 +348,15 @@ def public_blob(request, link):
     return response
 
 
+def replay_url(source):
+    directory, document = source.rsplit("/", 1)
+    return directory + "/" + ARCHIVE_FOR_DOCUMENT[document]
+
+
 def frame_evidence_url(source, index, evidence):
     """Resolve relative evidence at the revision that first published this frame."""
     prefix, relative = source.split("/model/candidate_laws/level_indexed_repair/")
-    archive = relative.removeprefix("experiments/").rsplit("/", 1)[0] + "/replay.json"
+    archive = replay_url(relative.removeprefix("experiments/"))
     for count, revision, _ in ORIGINAL_FRAMES.get(archive, ()):
         if index < count:
             prefix = prefix.rsplit("/", 1)[0] + "/" + revision
@@ -374,12 +382,12 @@ def check_published_sources(request, cases):
             expected["frames"] = [{k: v for k, v in frame.items() if k != "source"} for frame in case["frames"]]
             if collection == "followups":
                 prefix, relative = source.split("/model/candidate_laws/level_indexed_repair/")
-                directory = relative.rsplit("/", 1)[0]
-                filename = directory.removeprefix("experiments/") + "/replay.json"
+                relative_archive = replay_url(relative)
+                filename = relative_archive.removeprefix("experiments/")
                 additions = ROWS_SINCE_FRAME.get(filename, {})
                 for count, revision, digest in ORIGINAL_FRAMES.get(filename, ()):
                     root = prefix.rsplit("/", 1)[0] + "/" + revision
-                    url = f"{root}/model/candidate_laws/level_indexed_repair/{directory}/replay.json"
+                    url = f"{root}/model/candidate_laws/level_indexed_repair/{relative_archive}"
                     archived = public_blob(request, url)
                     assert sha256(archived.body()).hexdigest() == digest, url
                     rows = [row for row in expected["rows"] if additions.get(row, 1) <= count]
@@ -390,8 +398,7 @@ def check_published_sources(request, cases):
                     assert frame["source"] == target, key
                     if "evidence" in frame:
                         public_blob(request, target)
-        assert source.endswith("/README.md"), source
-        evidence = public_blob(request, source.rsplit("/", 1)[0] + "/replay.json")
+        evidence = public_blob(request, replay_url(source))
         assert evidence.json() == expected, key
     print(f"{len(LATEST)} public replay files match their pinned source records.", flush=True)
 
