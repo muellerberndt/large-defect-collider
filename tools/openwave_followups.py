@@ -8,6 +8,10 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/charge/determinant_sweep/screen_survey/pair_counter/replay.json": "9d2b17962c84958eec9953543cff7c3ece10abc1",
+    "openwave/charge/determinant_sweep/screen_survey/determinant/which_path/replay.json": "9d2b17962c84958eec9953543cff7c3ece10abc1",
+    "openwave/charge/returned_commands/interference/two_copies/replay.json": "9d2b17962c84958eec9953543cff7c3ece10abc1",
+    "outer_binding/local_work/replay.json": "3e80782e28893eea21f562646a1c073dbf38f897",
     "openwave/charge/determinant_sweep/screen_survey/determinant/replay.json": "7f91ca85b15b935e5260edf012d6e204bdcfc13e",
     "openwave/charge/determinant_sweep/screen_survey/double_pass/replay.json": "fdd05330b15e1a9acc72e4c3ac6a5c96acc23853",
     "openwave/charge/determinant_sweep/screen_survey/reporter/replay.json": "fdd05330b15e1a9acc72e4c3ac6a5c96acc23853",
@@ -346,6 +350,10 @@ REPLAYS = {
     "openwave/charge/determinant_sweep/screen_survey/reporter/replay.json": "038977f33e418fa3b7c97632b37be1a5ed0c6f6c9148b7ec248dbc56f0a413be",
     "openwave/charge/determinant_sweep/screen_survey/double_pass/replay.json": "9194242930f37e3fd756de8048c034e539186525629d6e97af15d593563815d8",
     "openwave/charge/determinant_sweep/screen_survey/determinant/replay.json": "4f317112adca9f5c1928836129b1cb17193e72c139a5fd53786b9d75478ad90f",
+    "outer_binding/local_work/replay.json": "dbb692f799382fac4a2f655ee2a1f2a6e4d76f6be4c76fffc2ec637a00c64d9c",
+    "openwave/charge/returned_commands/interference/two_copies/replay.json": "669e289437cd019d1e152aa9b0472926dfc173c02e616dfbadd6db86cc4f98bc",
+    "openwave/charge/determinant_sweep/screen_survey/determinant/which_path/replay.json": "01b45d7b925fbecd853f847432b07fefb446629a10d0ea4fcccd76b0f7e72d3f",
+    "openwave/charge/determinant_sweep/screen_survey/pair_counter/replay.json": "724aa0732327b99a06bf20f3666550435c0f39e41f0d91057e3229db727ccbe7",
 }
 
 
