@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/photon/charged_target/converted_pair/rest_probe/clock_replay.json": "f936b551c00c03fa24b7c0fae8acd6ad00ef33fc",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/replay.json": "267ac2592143ca10d58ec362a51d450a0387ee22",
     "particle_identification/energy/rest_pair/resolution/replay.json": "267ac2592143ca10d58ec362a51d450a0387ee22",
     "particle_identification/energy/rest_pair/replay.json": "25c8b0a12284eb97d1947ad05de978d528d68d22",
@@ -66,6 +67,7 @@ REPLAY_DOCUMENTS = {
     "turn-replay.json": "TURN.md",
     "payout_replay.json": "PAYOUT.md",
     "remote_replay.json": "REMOTE.md",
+    "clock_replay.json": "CLOCK.md",
 }
 # Preserve the published evidence links when a later experiment extends a deck.
 ROWS_SINCE_FRAME = {
@@ -216,6 +218,7 @@ REPLAYS = {
     "particle_identification/energy/rest_pair/replay.json": "d4e92119519d8ebfa507092812606e6f3714bc39374c6c650856b5186905b71d",
     "particle_identification/energy/rest_pair/resolution/replay.json": "c366d9ca3f7b129ad9ea0efd691057d8cc64d33abf640819d31ca8cd88266bc7",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/replay.json": "a4d25d286179ff6a3568cc4f9cf499f42527d66b45f02ca5408577d92650b7e7",
+    "particle_identification/photon/charged_target/converted_pair/rest_probe/clock_replay.json": "d745ffac72a107b53d998af9c8c9011802daea95f4c9fb4d6fe25fd722090cd8",
 }
 
 

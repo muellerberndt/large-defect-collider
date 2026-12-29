@@ -92,6 +92,7 @@ export const openwaveCases = [
   {id: 'rest-pair', file: 'followups', revision: '25c8b0a12', rows: ['OW-02'], question: 'How much work can two resting captures supply?'},
   {id: 'nucleon-work-resolution', file: 'followups', revision: '267ac2592', rows: ['OW-14', 'OW-15'], question: 'Can the work meter distinguish the two nucleon masses?'},
   {id: 'x-return-work', file: 'followups', revision: '267ac2592', rows: ['OW-02', 'OW-30'], question: 'Can an optical catch pay for a return?'},
+  {id: 'x-hold-clock', file: 'followups', revision: 'f936b551c', rows: ['OW-02', 'OW-03'], question: 'How long does X keep a catch on B’s clock?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
