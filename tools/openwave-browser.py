@@ -2,10 +2,11 @@
 
 import argparse
 import json
+from hashlib import sha256
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
-from openwave_followups import ORIGINAL_FRAMES
+from openwave_followups import ORIGINAL_FRAMES, ROWS_SINCE_FRAME
 
 from browser_site import DOCS, fits, served
 
@@ -369,16 +370,24 @@ def check_published_sources(request, cases):
             source = case["source"]
             expected = {k: v for k, v in case.items() if k != "source"}
             expected["frames"] = [{k: v for k, v in frame.items() if k != "source"} for frame in case["frames"]]
-            for earlier in {frame["source"] for frame in updates}:
-                archived = public_blob(request, earlier.rsplit("/", 1)[0] + "/replay.json")
-                subset = [{k: v for k, v in frame.items() if k != "source"}
-                          for frame in updates if frame["source"] == earlier]
-                assert archived.json() == {**expected, "frames": subset}, key
+            if collection == "followups":
+                prefix, relative = source.split("/model/candidate_laws/level_indexed_repair/")
+                directory = relative.rsplit("/", 1)[0]
+                filename = directory.removeprefix("experiments/") + "/replay.json"
+                additions = ROWS_SINCE_FRAME.get(filename, {})
+                for count, revision, digest in ORIGINAL_FRAMES.get(filename, ()):
+                    root = prefix.rsplit("/", 1)[0] + "/" + revision
+                    url = f"{root}/model/candidate_laws/level_indexed_repair/{directory}/replay.json"
+                    archived = public_blob(request, url)
+                    assert sha256(archived.body()).hexdigest() == digest, url
+                    rows = [row for row in expected["rows"] if additions.get(row, 1) <= count]
+                    assert archived.json() == {**expected, "frames": expected["frames"][:count], "rows": rows}, url
             for index, frame in enumerate(case["frames"]):
-                if "source" in frame and "evidence" in frame:
-                    target = frame_evidence_url(source, index, frame["evidence"])
+                if "source" in frame:
+                    target = frame_evidence_url(source, index, frame.get("evidence", "README.md"))
                     assert frame["source"] == target, key
-                    public_blob(request, target)
+                    if "evidence" in frame:
+                        public_blob(request, target)
         assert source.endswith("/README.md"), source
         evidence = public_blob(request, source.rsplit("/", 1)[0] + "/replay.json")
         assert evidence.json() == expected, key

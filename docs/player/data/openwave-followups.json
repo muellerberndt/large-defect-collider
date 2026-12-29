@@ -6231,7 +6231,8 @@
             "label": "Last receipt count, other preparation",
             "value": "1"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
       },
       {
         "label": "Apply the two returns separately",
@@ -6256,7 +6257,8 @@
             "label": "Blank",
             "value": "1"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
       },
       {
         "label": "Compare two calibrated outlet meters",
@@ -6281,7 +6283,8 @@
             "label": "Mixed program, pooled / signed",
             "value": "3 / 2"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
       },
       {
         "label": "Compare grants across all working sites",
@@ -6306,7 +6309,8 @@
             "label": "Payments after grant at 33, two arms / control",
             "value": "3 / 3 / 1"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
       },
       {
         "label": "Ask which charging-work reading distinguishes the two sources",
@@ -6376,9 +6380,36 @@
         ],
         "evidence": "door_cycle/README.md",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/door_cycle/README.md"
+      },
+      {
+        "label": "Compare two grants at the same outlet",
+        "evidence": "event_balance/README.md",
+        "substrate": "Fund source 1 fourteen times. From that one cleared bank, release one grant at either 0 or 1. Buy each worker's three tasks on separate copies.",
+        "observer": "Sources 0 and 1, outlet 35 and all 38 working observers",
+        "clock": "Each source dates the release on its own notebook. Each worker counts its funded issues to each neighbour.",
+        "reading": "Both grants reach 35. The starting and ending distributions of prices match between arms. A detector using these records assigns equal values even when its calibration is nonlinear. Named stations can still distinguish the arms.",
+        "values": [
+          {
+            "label": "Common outlet",
+            "value": "35"
+          },
+          {
+            "label": "Starting ready-door counts",
+            "value": "17 / 6 / 15"
+          },
+          {
+            "label": "Ending ready-door counts",
+            "value": "9 / 12 / 17"
+          },
+          {
+            "label": "Different final stations",
+            "value": "9"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/75b8240bf0e2902e36360e3b469658007a027395/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/75b8240bf0e2902e36360e3b469658007a027395/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
   },
   {
     "id": "shared-reference",
@@ -8358,9 +8389,32 @@
         ],
         "evidence": "../central/README.md",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/central/README.md"
+      },
+      {
+        "label": "Address the two captures independently",
+        "substrate": "On a physical Level 202 ring, payer 33363969 releases two deposits. At each catcher, independently apply one of three paid gate settings after capture.",
+        "observer": "Six fixed payees each check for their own gate’s payment between two local markers. An occupied catcher can pay the second task that reaches its gate.",
+        "clock": "At settings (0,0), 33358361 and 32674328 each record a marker at credit one, the gate at two and the closer at three.",
+        "reading": "The two occupied catchers distinguish all nine settings. Two direct deposits and preset doors reproduce every later word. The finite phase bound assumes one scalar two-path phase on each sharp product, used once with fixed preparation and detector.",
+        "values": [
+          {
+            "label": "Measured distinct answers with both captures",
+            "value": "9"
+          },
+          {
+            "label": "With one / neither catcher filled",
+            "value": "3 / 1"
+          },
+          {
+            "label": "Ideal setting identification under the scalar-phase hypothesis",
+            "value": "at most 4/9"
+          }
+        ],
+        "evidence": "../central/addressed_pair/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/75b8240bf0e2902e36360e3b469658007a027395/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/central/addressed_pair/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/exchanged_sources/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/75b8240bf0e2902e36360e3b469658007a027395/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/exchanged_sources/README.md"
   },
   {
     "id": "signed-release",
@@ -8583,7 +8637,8 @@
             "label": "2 and 0",
             "value": "2, 1, 2"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
       },
       {
         "label": "Pulse the omitted outlet after clearance",
@@ -8604,10 +8659,34 @@
             "label": "Payee of the late third grant",
             "value": "33358336"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
+      },
+      {
+        "label": "Steer the arriving product before or after the current grant",
+        "evidence": "../../order_balance/deflection/README.md",
+        "substrate": "At each direct catcher put one resident on the incoming route. Move one additional paid turn from before emission to after capture. Retain any earlier paired deposits.",
+        "observer": "33360903 and 32674310 each identify the first outside payee after their own emitter’s receipt. Paying early sends the current surplus to the next door. Paying late sends it to the initial door.",
+        "clock": "Both outside monitors finish with one receipt on the early and late trials. The catcher’s local issue order identifies which monitor received the current surplus.",
+        "reading": "The steering response agrees when the distant recoil partner changes. The charged-lepton interpretation requires a momentum ratio of about 4.094 across those two orders. Testing it needs independently calibrated outgoing bearings and mechanical impulse.",
+        "values": [
+          {
+            "label": "A’s outside payee, early / late",
+            "value": "33360900 / 33360898"
+          },
+          {
+            "label": "B’s outside payee, early / late",
+            "value": "32674309 / 32674307"
+          },
+          {
+            "label": "Tasks cheaper at the current monitor",
+            "value": "3 of 3"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/75b8240bf0e2902e36360e3b469658007a027395/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/order_balance/deflection/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/75b8240bf0e2902e36360e3b469658007a027395/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
   },
   {
     "id": "receiver-work",
