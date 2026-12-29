@@ -6205,7 +6205,7 @@
     "rows": [
       "OW-01"
     ],
-    "preparation": "Whole Level 0, opening 5007. Each grant clears at collector 40. First compare two source sites, then compare local substitutions across the whole sphere.",
+    "preparation": "On the whole Level 0 sphere, compare two sources and then all sites using opening 5007 and collector 40. On the separate Level 202 preparations, price the returned work and compare each relay’s three ready doors.",
     "scope": "Equal native response classes and calibrated outlet counts. An electric calibration on independently isolatable products remains open.",
     "frames": [
       {
@@ -6329,7 +6329,7 @@
           }
         ],
         "evidence": "work_null/README.md",
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d349cde84680830d71cbdae95a666bdabce7c7dd/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/work_null/README.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/work_null/README.md"
       },
       {
         "label": "Switch the paying outlet and spend again at the same target",
@@ -6352,10 +6352,33 @@
           }
         ],
         "evidence": "work_null/target/README.md",
-        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d349cde84680830d71cbdae95a666bdabce7c7dd/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/work_null/target/README.md"
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/work_null/target/README.md"
+      },
+      {
+        "label": "Check the three doors against one real charge meter",
+        "substrate": "On the Level 202 contact chart, face all three neighbours toward the relay. Compare the same occupied issue to two vacant references differing by one ready door.",
+        "observer": "Relay 32676887 and its three payees. Across the full survey 49 relays have a signed neighbour.",
+        "clock": "Each payer records its own first debit. Each recipient records its first credit and then, on a separate copy, its first purchased return.",
+        "reading": "Every payment from 32676887 gives the same positive ternary increment. Three differences on the same three real reference readings have to add to zero. Even a nonlinear real scale cannot give one nonzero gain to every positive step.",
+        "values": [
+          {
+            "label": "Ternary increments around 32676887",
+            "value": "+1, +1, +1"
+          },
+          {
+            "label": "Relays with three positive / three negative / mixed increments",
+            "value": "3 / 4 / 42"
+          },
+          {
+            "label": "Preparations per intake priority",
+            "value": "294"
+          }
+        ],
+        "evidence": "door_cycle/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/door_cycle/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d349cde84680830d71cbdae95a666bdabce7c7dd/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
   },
   {
     "id": "shared-reference",
@@ -7203,5 +7226,156 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0781bc35a7efa832e47cb5e0731d50a378571c17/model/candidate_laws/level_indexed_repair/openwave/baryon_binding/flavour_probe/README.md"
+  },
+  {
+    "id": "quiet-photon-count",
+    "rows": [
+      "OW-08"
+    ],
+    "title": "Count two or three from a quiet detector",
+    "preparation": "At Level 0, one to three real payments arrive at one or more of three inlet gates. Observer 0 receives at most one signal from 5 before 3 closes its local window.",
+    "scope": "Under independently calibrated per-photon loss two intensities bound the fraction of wrong multiplicities. These native shutters distinguish occupied gates and reveal the common-gate limitation.",
+    "frames": [
+      {
+        "label": "Compare a pair with a triple",
+        "substrate": "Deliver inputs through separate gates and exhaust all eight shutter settings. Average the OR of two independent half-gate settings for the higher sensitivity.",
+        "observer": "Observer 0 sees either payer 3 alone or payers 5 then 3.",
+        "clock": "One or two local receipts in the readout window.",
+        "reading": "Two and three separate inputs give different pairs of quiet fractions, although every signal arrives from 5.",
+        "values": [
+          {
+            "label": "Two inputs",
+            "value": "1/4, 1/16"
+          },
+          {
+            "label": "Three inputs",
+            "value": "1/8, 1/64"
+          }
+        ]
+      },
+      {
+        "label": "Use the second sensitivity",
+        "substrate": "Enroll one part single and two parts separate triples. Hold the two-input preparation out as the rival.",
+        "observer": "0 still reads the same binary signal, with no number label on any ticket.",
+        "clock": "Close every enrolled window, including silence.",
+        "reading": "The first quiet fraction is identical. The second distinguishes a mixed count from a sharp pair.",
+        "values": [
+          {
+            "label": "First quiet fraction, both samples",
+            "value": "1/4"
+          },
+          {
+            "label": "Second, mixed versus pair",
+            "value": "3/32 versus 1/16"
+          }
+        ]
+      },
+      {
+        "label": "Put three on one inlet",
+        "substrate": "Deliver three paid inputs through the same gate without changing either detector setting.",
+        "observer": "The inlet sees three receipts. Observer 0 has the same quiet fractions as with one input.",
+        "clock": "The three input receipts precede the binary test and closing receipt.",
+        "reading": "The native responses count occupied gates. Applying the optical counting theorem requires a measured loss law for multiple photons in a single mode and an independently identified annihilation event.",
+        "values": [
+          {
+            "label": "Three at one gate",
+            "value": "1/2, 1/4"
+          },
+          {
+            "label": "Paid detector windows",
+            "value": "320"
+          }
+        ]
+      },
+      {
+        "label": "Switch the same inlet three times",
+        "substrate": "25 pays 8 through the same inlet in three preset slots. Before each slot, local paid turns set the output shutter. No grant goes to 8 during its science attempt.",
+        "observer": "At 5 two pilot payments from 16 enclose each observation. The reader reports whether any of the three windows received a payment from 8.",
+        "clock": "Six local pilot receipts, with the signal arriving between each enrolled pair. Tuning payments stay outside the science windows.",
+        "reading": "128 held trials recover the actual number of deposits on one physical rail when they occupy independently gated slots. Counting unresolved shared-mode light still needs a mode-calibrated attenuation test.",
+        "values": [
+          {
+            "label": "Three occupied slots",
+            "value": "1/8, 1/64"
+          },
+          {
+            "label": "Two occupied slots",
+            "value": "1/4, 1/16"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/annihilation/quiet/README.md"
+  },
+  {
+    "id": "first-door",
+    "title": "Which door paid first?",
+    "rows": [
+      "OW-03"
+    ],
+    "preparation": "On the same complete Level 1 opening change only the first door at 2. Give the native sphere four units per working register and release it to clearance.",
+    "scope": "Two late receipt identities recover the preparation. The early scalar amplitudes require additional signed reports and a memory rule. Physical phase and rest frequency remain open.",
+    "frames": [
+      {
+        "label": "Compare two receipts far into the release",
+        "substrate": "Each of the three starts sends money through the same three doors. The receiving words carry the same payload at the comparison.",
+        "observer": "Observer 7 asks whether 2 paid. Observer 17 asks whether 22 paid. The answers identify the preparation even after reversing receiving priority.",
+        "clock": "Compare credit 368 at 7 with credit 392 at 17. Each station counts its own arriving payments.",
+        "reading": "Two yes answers identify door 0. Only 7 answering yes identifies door 1. Only 17 answering yes identifies door 2.",
+        "values": [
+          {
+            "label": "Ordinary payers at (7, 17) for first doors 0, 1, 2",
+            "value": "2/22, 2/32, 4/22"
+          },
+          {
+            "label": "Payers after reversing priority",
+            "value": "2/22, 2/0, 0/22"
+          }
+        ]
+      },
+      {
+        "label": "Predict the next payment",
+        "substrate": "After clearance, admit one unit at 2 and enrol its first payment. Three neighbouring observers independently counted all its prior outputs.",
+        "observer": "The initial door plus the count modulo three predicts the receiving station. Each partner checks the matching incoming word.",
+        "clock": "At four units per register, observer 2 has accumulated 579 credits. At three units it has 389.",
+        "reading": "The next receiver agrees with the original first door after 194 full turns. Reducing the opening stock rotates every answer forward by one door.",
+        "values": [
+          {
+            "label": "Free payments from 2 at each stock",
+            "value": "582, 391"
+          },
+          {
+            "label": "Query receivers at stock four",
+            "value": "41, 7, 13"
+          },
+          {
+            "label": "Query receivers at stock three",
+            "value": "7, 13, 41"
+          }
+        ]
+      },
+      {
+        "label": "Try to hear the early signed wave",
+        "substrate": "Attach the experimental signed reports to the very same payments. Compare a relay that remembers its previous difference with one that overwrites it.",
+        "observer": "The entire ordinary books of 0, 9, 7 and 17 still match across the three starts when the fourth signed report arrives.",
+        "clock": "The fourth report from 0 reaches each neighbour at credit 10, or 12 under reversed priority. The earliest common ordinary prefix among these four books extends through 367 credits.",
+        "reading": "The retained and overwritten amplitudes make distinct predictions on identical reference-law payments. A native phase-sensitive observation that chooses between them remains open.",
+        "values": [
+          {
+            "label": "Fourth signed reports with memory",
+            "value": "-95/729, 28/729, 151/729"
+          },
+          {
+            "label": "Fourth reports with overwrite",
+            "value": "-59/729, 1/729, 61/729"
+          },
+          {
+            "label": "Minimum worst-case native-prefix error",
+            "value": "41/243"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1549b215c4dd89552856cfcc567a830ba3862ee8/model/candidate_laws/level_indexed_repair/openwave/mario_wave/README.md"
   }
 ]

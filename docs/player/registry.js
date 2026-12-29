@@ -57,7 +57,7 @@ export const openwaveCases = [
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},
   {id: 'beta-parity', file: 'followups', revision: 'f0638cb5f', rows: ['OW-25'], question: 'Does the turn asymmetry survive reversing the launch and aperture?'},
   {id: 'target-sign', file: 'followups', revision: 'b1934c8a7', rows: ['OW-01', 'OW-14', 'OW-20'], question: 'Can an optical return identify a target’s signed inventory?'},
-  {id: 'charge-coverage', file: 'followups', revision: 'd349cde84', rows: ['OW-01'], question: 'Do two outlet meters still agree after the same unit calibration?'},
+  {id: 'charge-coverage', file: 'followups', revision: '1549b215c', rows: ['OW-01'], question: 'Do two outlet meters still agree after the same unit calibration?'},
   {id: 'shared-reference', file: 'followups', revision: '460fd7ada', rows: ['OW-01', 'OW-09'], question: 'Can two comparisons against the same reference distinguish the sources?'},
   {id: 'counterprobe', file: 'followups', revision: '460fd7ada', rows: ['OW-01', 'OW-20'], question: 'Does the signed response double when one input swing doubles?'},
   {id: 'confinement', file: 'followups', revision: 'd349cde84', rows: ['OW-22'], question: 'Does moving one deposit change its companion’s measured cost?'},
@@ -68,6 +68,8 @@ export const openwaveCases = [
   {id: 'colour-phase', file: 'followups', revision: '0781bc35a', rows: ['OW-12', 'OW-13'], question: 'Can one receiver measure the sign of a projected colour axis?'},
   {id: 'successive-colour-axes', file: 'followups', revision: '0781bc35a', rows: ['OW-12', 'OW-13'], question: 'Can a second question distinguish two proposed colour frames?'},
   {id: 'flavour-current', file: 'followups', revision: '0781bc35a', rows: ['OW-12', 'OW-13'], question: 'Which of two conserved source readings follows the flight?'},
+  {id: 'quiet-photon-count', file: 'followups', revision: '1549b215c', rows: ['OW-08'], question: 'Can a quiet detector tell two deposits from three?'},
+  {id: 'first-door', file: 'followups', revision: '1549b215c', rows: ['OW-03'], question: 'Can two receivers predict which door will pay after release?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
