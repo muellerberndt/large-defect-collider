@@ -6836,24 +6836,24 @@
         "substrate": "Observer 13 reads first. Keep the slot-2 reports, then compare all four later local switch choices for 5 and 9. Apply the declared source weights to the exact counts.",
         "observer": "5 and 9 assign a sign to every slot they receive. The first three correlations agree with the coherent prediction. When both switch, the correlation changes sign between the two accounts.",
         "clock": "13 closes its own herald window before either later window is opened. The two later clocks each advance by four receipts.",
-        "reading": "Two proper rotations of the icosahedron give a sharp quantum prediction on the posited common three-mode sector. The paid emitters realize the commuting rival.",
+        "reading": "These named turns give 2.309 on the spatial triplet and 1.191 on a fundamental colour triplet with its own port chart. A different herald and two different analyzer programs restore the 2.309 colour test.",
         "values": [
           {
             "label": "Both switch, measured after weighting",
             "value": "−0.8090"
           },
           {
-            "label": "Both switch, coherent prediction",
+            "label": "Both switch, coherent spatial prediction",
             "value": "+0.5000"
           },
           {
-            "label": "Four-setting contrast, native / coherent",
+            "label": "Four-setting contrast, native / spatial",
             "value": "1.000 / 2.309"
           }
         ]
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/93940077a3cd688c51ced40b3833df5f9b87ff2e/model/candidate_laws/level_indexed_repair/openwave/baryon_binding/singlet/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0781bc35a7efa832e47cb5e0731d50a378571c17/model/candidate_laws/level_indexed_repair/openwave/baryon_binding/singlet/README.md"
   },
   {
     "id": "constituent-sources",
@@ -6950,5 +6950,258 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1db8963ac65112953a87f28ac3c21e19e652b206/model/candidate_laws/level_indexed_repair/openwave/baryon_binding/constituents/README.md"
+  },
+  {
+    "id": "colour-phase",
+    "rows": [
+      "OW-12",
+      "OW-13"
+    ],
+    "title": "Can one receiver measure the sign of a projected colour axis?",
+    "preparation": "On bounded Level 202 an independently assayed target funds one actual signal. A separate neighbour supplies timed reference pulses to the same receiver.",
+    "scope": "Two optical projections predict a third reading. The detector resolves both proposed relative signs and sizes in supplied trains. Coupling those turns to retained colour remains open.",
+    "frames": [
+      {
+        "label": "Finance and check the two incoming leads",
+        "substrate": "U pays P, which can then forward one signal to receiver R. A second neighbour W pays the reference. Blocking U removes the forwarded signal.",
+        "observer": "R is 32676893. W is 32676868. On each threshold test W reads one payment from R and one from a marker. Their order reports the result.",
+        "clock": "R receives one payment per credit over 34 credits. The signal enters on credit 7. First test a single reference on credit 8 or 11 on the same target.",
+        "reading": "The two timings give opposite interference signs, as predicted by the earlier phase calibration at observer 2603. At fixed signal timing the three original target signs give identical receiver words.",
+        "values": [
+          {
+            "label": "One-credit reference contrast",
+            "value": "1.755 to 1.7851"
+          },
+          {
+            "label": "Four-credit reference contrast",
+            "value": "−0.735 to −0.7049"
+          },
+          {
+            "label": "Shutter exposures",
+            "value": "336"
+          },
+          {
+            "label": "Paid threshold reports",
+            "value": "8752"
+          }
+        ]
+      },
+      {
+        "label": "Measure the projected spatial axes",
+        "substrate": "Send six equal reference payments on the registered times for each setting. On independent copies open the target and reference leads separately, together or neither.",
+        "observer": "W reads the target-only, reference-only, blank and combined thresholds. The contrast is combined plus blank power minus both single powers.",
+        "clock": "Compare the contrasts with the actual target-financed arrival at R credit 7 or 10, using the earlier clock rotation to extract both components.",
+        "reading": "The real ratios admit +φ and −φ for the two six-pulse trains. Both trains retain a small, resolved imaginary component. These are supplied reference settings.",
+        "values": [
+          {
+            "label": "Positive train, real ratio",
+            "value": "1.6128 to 1.6474"
+          },
+          {
+            "label": "Positive train, imaginary ratio",
+            "value": "−0.0369 to −0.0157"
+          },
+          {
+            "label": "Negative train, real ratio",
+            "value": "−1.6474 to −1.6128"
+          },
+          {
+            "label": "Negative train, imaginary ratio",
+            "value": "0.0157 to 0.0369"
+          }
+        ]
+      },
+      {
+        "label": "Resolve the smaller candidate colour axes",
+        "substrate": "Send six equal reference payments on the registered times for each setting. On independent copies open the target and reference leads separately, together or neither.",
+        "observer": "W reads the target-only, reference-only, blank and combined thresholds. The contrast is combined plus blank power minus both single powers.",
+        "clock": "Compare the contrasts with the actual target-financed arrival at R credit 7 or 10, using the earlier clock rotation to extract both components.",
+        "reading": "The receiver separates the two signs and the smaller amplitude scale. The negative train misses the exact target −0.618034. The port turn acting on a physical product remains to be measured.",
+        "values": [
+          {
+            "label": "Positive train, real ratio",
+            "value": "0.6088 to 0.6313"
+          },
+          {
+            "label": "Positive train, imaginary ratio",
+            "value": "−0.007 to 0.0117"
+          },
+          {
+            "label": "Negative train, real ratio",
+            "value": "−0.6414 to −0.6187"
+          },
+          {
+            "label": "Negative train, imaginary ratio",
+            "value": "−0.0055 to 0.0132"
+          }
+        ]
+      },
+      {
+        "label": "Predict the held signal and split the leads",
+        "substrate": "Move P’s actual payment to credit 9. Apply two pickup configurations to the same incoming history. The second keeps interference within W’s train and adds P’s power separately.",
+        "observer": "W’s single-lead threshold reports agree in both configurations for every train. With both leads open the common-mode contrasts follow the two-projection forecasts.",
+        "clock": "Use only R credits 7 and 10 to predict the contrast at credit 9. Compare the held results across both orderings and enclosing collars.",
+        "reading": "Both candidate colour-axis programs have a held signal well above the separate-mode resolution. The single-mode response and timings were supplied. No joint colour probability has been measured.",
+        "values": [
+          {
+            "label": "Positive small train, forecast",
+            "value": "0.6864 to 0.7255"
+          },
+          {
+            "label": "Positive small train, held",
+            "value": "0.695 to 0.7251"
+          },
+          {
+            "label": "Negative small train, held",
+            "value": "−0.725 to −0.6949"
+          },
+          {
+            "label": "Split-lead control on all four trains",
+            "value": "−0.015 to 0.0151"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0781bc35a7efa832e47cb5e0731d50a378571c17/model/candidate_laws/level_indexed_repair/openwave/baryon_binding/singlet/phase_probe/README.md"
+  },
+  {
+    "id": "successive-colour-axes",
+    "rows": [
+      "OW-12",
+      "OW-13"
+    ],
+    "title": "Ask a second question on the same flight",
+    "preparation": "One paid flight on the whole Level 3 sphere reaches a vacant gate. A fixed grant to each selected gate lets only the previously hit gate pay onward. Observer 2181 measures the outcome at a second gate.",
+    "scope": "All 36 one-question readings match two proposed three-dimensional quantum frames. The complete orbital apparatus retains six distinguishable alternatives. Identifying and testing the internal instrument on confined matter remains open.",
+    "frames": [
+      {
+        "label": "Calibrate six directions",
+        "substrate": "Each of the six axes pairs two opposite poles. Open the selected axis and one of its five possible helper axes.",
+        "observer": "2181 receives the signal from 1826 before the closing payment from 2182, or receives the closing payment alone.",
+        "clock": "2181's first one or two local credits on each independent release.",
+        "reading": "The guide passes the source axis every time. It passes any other axis once in five. Both proposed triplets give these same readings.",
+        "values": [
+          {
+            "label": "Source–question pairs",
+            "value": "36"
+          },
+          {
+            "label": "On axis / off axis",
+            "value": "1 / 1⁄5"
+          }
+        ]
+      },
+      {
+        "label": "Keep the negative branch",
+        "substrate": "On source 0 release the complement of aperture 1. At the second gate select axis 2, 3, 4 or 5 with a fresh helper.",
+        "observer": "2181 records every source and helper combination, including arrivals of the closing payment alone.",
+        "clock": "The second release acts on the continuing deposit. No shared clock or hidden flight time is used.",
+        "reading": "Add the four joint no-then-yes probabilities. The guide disagrees with the sharp three-dimensional prediction even if the complex phases of the proposed axes are unknown.",
+        "values": [
+          {
+            "label": "Native sum / four comparisons",
+            "value": "16/25"
+          },
+          {
+            "label": "Three-dimensional Lüders prediction",
+            "value": "24/25"
+          }
+        ]
+      },
+      {
+        "label": "Read the source in one scan",
+        "substrate": "On one caught flight open all first gates. Open each second-gate pair in turn and send a pilot payment after each opening.",
+        "observer": "2181 locates one signal among its six pilot payments. The position identifies the axis for either pole and either order of opening.",
+        "clock": "Six pilot credits plus the one signal credit. The blank receives only the six pilots.",
+        "reading": "The entire preparation and guide carry at least six distinguishable alternatives. A localized constituent would require its own calibrated probes.",
+        "values": [
+          {
+            "label": "Axes decoded, both scan orders",
+            "value": "6 of 6"
+          },
+          {
+            "label": "Native two-gate windows",
+            "value": "1,029"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0781bc35a7efa832e47cb5e0731d50a378571c17/model/candidate_laws/level_indexed_repair/openwave/baryon_binding/singlet/successive_axes/README.md"
+  },
+  {
+    "id": "flavour-current",
+    "rows": [
+      "OW-12",
+      "OW-13"
+    ],
+    "title": "Does the second source reading arrive?",
+    "preparation": "On the whole Level 0 release bank, fund 16 or 8. Both pay 5. Read each station’s spendable tasks and first paid door on fresh copies.",
+    "scope": "Two supplied choices of meter distinguish ten small source mixtures. A paid guide control locates their signed distinction at the donors after a matched flight. Electric and flavour interactions on a common target remain open.",
+    "frames": [
+      {
+        "label": "Read the ten mixtures before release",
+        "substrate": "Hold exactly three grants at 0, 16 and 8. Test every distribution on both intake priorities.",
+        "observer": "Each of 38 observers buys tasks to first refusal, then purchases one more. Pool copies to read each holding and ready door.",
+        "clock": "At each station count its own ordered payments, refusal and next purchase.",
+        "reading": "Two differently calibrated five-valued meters identify every mixture. Even all of the calibrated ternary readings together merge several mixtures.",
+        "values": [
+          {
+            "label": "Joint ternary classes",
+            "value": "3"
+          },
+          {
+            "label": "Two five-valued meters’ classes",
+            "value": "10"
+          },
+          {
+            "label": "Five-valued meters available",
+            "value": "125"
+          }
+        ]
+      },
+      {
+        "label": "Buy work at the common receiver",
+        "substrate": "Give 16 or 8 one grant and allow it to pay 5. Put another two grants at 5 or park those two at 4.",
+        "observer": "5 records its payer and buys all affordable tasks. Neighbours 16 and 8 record opposite second-current increments on a full turn.",
+        "clock": "Read 5’s first receipt, each subsequent debit, and the first refusal in each arm.",
+        "reading": "Opposite source signs produce an identical local increment at 5. The direction of the outgoing payment fixes its second-current increment under either preparation.",
+        "values": [
+          {
+            "label": "Local meter pair at 5",
+            "value": "-1, 0"
+          },
+          {
+            "label": "Tasks with two grants at 5 or at 4",
+            "value": "3, 1"
+          },
+          {
+            "label": "Second-current increments at 16 and 8",
+            "value": "+1, -1"
+          }
+        ]
+      },
+      {
+        "label": "Match the flight and query the source",
+        "substrate": "Prime the control opening with actual payments 0 → 5 → 8. Now fund 16 or 8, receive at 5, and let all stations evolve freely.",
+        "observer": "4 records the last payer. On a fresh copy after arrival, 16 buys one further task and records which neighbour it pays.",
+        "clock": "Follow each station’s local debits and credits through 4’s first receipt. Then read the independent, separately funded source query.",
+        "reading": "The fresh free-flight books match at every station. A single additional payment from 16 still separates the source preparations.",
+        "values": [
+          {
+            "label": "Ordinary last payers for 16 and 8",
+            "value": "1, 17"
+          },
+          {
+            "label": "Matched free flight",
+            "value": "5 → 0 → 3 → 6 → 9 → 4"
+          },
+          {
+            "label": "Postflight payee at 16, for sources 16 and 8",
+            "value": "19, 5"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0781bc35a7efa832e47cb5e0731d50a378571c17/model/candidate_laws/level_indexed_repair/openwave/baryon_binding/flavour_probe/README.md"
   }
 ]

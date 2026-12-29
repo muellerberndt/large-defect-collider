@@ -63,8 +63,11 @@ export const openwaveCases = [
   {id: 'confinement', file: 'followups', revision: 'd349cde84', rows: ['OW-22'], question: 'Does moving one deposit change its companion’s measured cost?'},
   {id: 'junction-work', file: 'followups', revision: 'd349cde84', rows: ['OW-13', 'OW-22'], question: 'Do three equal pair distances fix the cost of meeting?'},
   {id: 'baryon-release', file: 'followups', revision: '93940077a', rows: ['OW-13'], question: 'Can three deposits reunite after separating?'},
-  {id: 'colour-singlet', file: 'followups', revision: '93940077a', rows: ['OW-12', 'OW-13'], question: 'Can three observers distinguish a colour singlet from two stored answers?'},
+  {id: 'colour-singlet', file: 'followups', revision: '0781bc35a', rows: ['OW-12', 'OW-13'], question: 'Can three observers distinguish a colour singlet from two stored answers?'},
   {id: 'constituent-sources', file: 'followups', revision: '1db8963ac', rows: ['OW-13'], question: 'How many source sites does a three-outlet capture require?'},
+  {id: 'colour-phase', file: 'followups', revision: '0781bc35a', rows: ['OW-12', 'OW-13'], question: 'Can one receiver measure the sign of a projected colour axis?'},
+  {id: 'successive-colour-axes', file: 'followups', revision: '0781bc35a', rows: ['OW-12', 'OW-13'], question: 'Can a second question distinguish two proposed colour frames?'},
+  {id: 'flavour-current', file: 'followups', revision: '0781bc35a', rows: ['OW-12', 'OW-13'], question: 'Which of two conserved source readings follows the flight?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
