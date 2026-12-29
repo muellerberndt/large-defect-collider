@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/chamber/line_weights/pulsed/spatial_tag/replay.json": "d9c117eb0b09b8c28f39b95230a58b1cc46d7e0e",
     "particle_identification/propagation/ordinary_front/single_issue/absorbers/recombine/circulation/natural/return_clock/replay.json": "9c0436706e74cf2c78f4826e9df662cc68a0c6b6",
     "particle_identification/photon/recurrence/third_report/replay.json": "9c0436706e74cf2c78f4826e9df662cc68a0c6b6",
     "openwave/chamber/line_weights/pulsed/replay.json": "9c0436706e74cf2c78f4826e9df662cc68a0c6b6",
@@ -256,6 +257,7 @@ REPLAYS = {
     "openwave/chamber/line_weights/pulsed/replay.json": "2901c9f5d565185c8e49938be256b03bcd88d10d846cdd37e036f07fe407654e",
     "particle_identification/photon/recurrence/third_report/replay.json": "2103407d48adb0c8124d286dc195e0569342a89ca2aefe106d480b4a7fc92493",
     "particle_identification/propagation/ordinary_front/single_issue/absorbers/recombine/circulation/natural/return_clock/replay.json": "66c29348a549769f16d00fc8ce4fec6c788d9bc73a45daef20dd5104c8d2824f",
+    "openwave/chamber/line_weights/pulsed/spatial_tag/replay.json": "04d25ca8c5c14a976d7e87bcf1ab93f0609f15d1dec4de32c3c9dd405cd26c2c",
 }
 
 

@@ -111,6 +111,7 @@ export const openwaveCases = [
   {id: 'frequency-selected-orbitals', file: 'followups', revision: '9c0436706', rows: ['OW-31'], question: 'Does changing one drive prepare a different orbital?'},
   {id: 'third-mark-work', file: 'followups', revision: '9c0436706', rows: ['OW-03', 'OW-30', 'OW-31'], question: 'Which signal reaches the observer first on its third and fourth return?'},
   {id: 'recurring-work-clock', file: 'followups', revision: '9c0436706', rows: ['OW-03'], question: 'What happens within one tick at the receiver?'},
+  {id: 'spatial-band-tag', file: 'followups', revision: 'd9c117eb0', rows: ['OW-31'], question: 'Which optical band can two radial taps identify?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
