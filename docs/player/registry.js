@@ -121,7 +121,8 @@ export const openwaveCases = [
   {id: 'free-mode-dispersion', file: 'followups', revision: '1ecc52321', rows: ['OW-30', 'OW-31'], question: 'Does a fourth free chamber wave keep the same mass?'},
   {id: 'central-source-approach', file: 'followups', revision: 'cae4b6574', rows: ['OW-31'], question: 'When can a central source change the path of a probe?'},
   {id: 'free-flight-spatial-response', file: 'followups', revision: 'cae4b6574', rows: ['OW-30'], question: 'Is the free flight’s trail a wavelength?'},
-  {id: 'calibrated-circuit-caught-unit', file: 'followups', revision: '3f8e81e15', rows: ['OW-01'], question: 'Does the signed circuit fix the charge of a caught unit?'},
+  {id: 'calibrated-circuit-caught-unit', file: 'followups', revision: '8116512f7 / 3f8e81e15', rows: ['OW-01'], question: 'Does the signed circuit fix the charge of a caught unit?'},
+  {id: 'boundary-stock-work-unit', file: 'followups', revision: '73f3c8908', rows: ['OW-01'], question: 'What work can one grant buy across the bounded patch?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 

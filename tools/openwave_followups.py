@@ -8,7 +8,8 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/replay.json": "3f8e81e15d25a1e9b75000f9d7e2ee535d69be3f",
+    "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/boundary_survey/replay.json": "73f3c89087187682f9f7f91aec27e6d238fc9191",
+    "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/replay.json": "8116512f79452893c44b9a614940418397a3794b",
     "particle_identification/propagation/ordinary_front/single_issue/unprepared/concurrent_clock/spatial_response/replay.json": "cae4b6574899d29bab6983da67b12e47ed5113ce",
     "particle_identification/pair_capture_work/central_source/replay.json": "cae4b6574899d29bab6983da67b12e47ed5113ce",
     "energy_closure/free_modes/replay.json": "1ecc52321e048981f2b3988268278f3ecc2f3d5c",
@@ -105,6 +106,10 @@ ROWS_SINCE_FRAME = {
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": {"OW-03": 8},
 }
 ORIGINAL_FRAMES = {
+    "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/replay.json": (
+        (3, "3f8e81e15d25a1e9b75000f9d7e2ee535d69be3f",
+         "c3c288e3423ba6f16033df9a678d695b7f3ab2783c8c3283600115054d6aaa2c"),
+    ),
     "openwave/charge/coverage/central/optical_product/catch/replay.json": (
         (5, "729a491f0dbf85ab6dbd28e9b0be0cb7b2112694",
          "67184c51fed3efda59c3cc6cbdc74cd4a4fc8dd1b17d16d2d459017e38bcec3c"),
@@ -277,7 +282,8 @@ REPLAYS = {
     "energy_closure/free_modes/replay.json": "47f0c0fb0ee07a7a7e80d69e4897f591f7a44dcd13be68c4ce61064901c50482",
     "particle_identification/pair_capture_work/central_source/replay.json": "222d289cee131418037419360079525e40424cc5fd4b380efe96c7650734d187",
     "particle_identification/propagation/ordinary_front/single_issue/unprepared/concurrent_clock/spatial_response/replay.json": "61b2b788b8ce6f1e00bb1c60d5145cc309278a9426a62c0241cef50f6e31b30c",
-    "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/replay.json": "c3c288e3423ba6f16033df9a678d695b7f3ab2783c8c3283600115054d6aaa2c",
+    "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/replay.json": "fc9f63ed9ef8e0f6dbf2b56e7f41b1399b66a2831a514834906abdf50e6621ef",
+    "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/boundary_survey/replay.json": "f443e3728e30908f7e8f464a7c5278de95f6b4b797665b574aa59b674af6310c",
 }
 
 
