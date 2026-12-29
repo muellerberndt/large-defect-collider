@@ -8805,9 +8805,32 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/delay_bracket/reciprocal/turnaround/README.md"
+      },
+      {
+        "label": "[OW-03] Identify a return on the catcher's first exchange",
+        "evidence": "../../cyclic/impulses/pilots/README.md",
+        "substrate": "Separate preparation on complete Levels 1 and 2. Start the catcher empty. Two funded neighbours send clock marks. Compare a direct flight, one extra round trip and a source-off blank.",
+        "observer": "If the catcher pays the middle station first, it records a blank. If the middle pays first, an earlier payment by the catcher identifies a return. With no earlier payment it records a direct flight. Silence leaves the window open.",
+        "clock": "On active flights both clocks give zero corrected marks for direct and one for return. Both follow the repair service rhythm. The proper time per mark remains unmeasured.",
+        "reading": "The catcher identifies the extra trip from its own payment order. In a separate control with only the pump-fed clock, the pumps can power the entire return while the launch grant is off.",
+        "values": [
+          {
+            "label": "Correct direct / return / blank",
+            "value": "1,276 / 1,276 / 1,276"
+          },
+          {
+            "label": "Correct first exchanges, complete spheres",
+            "value": "3,828 of 3,828"
+          },
+          {
+            "label": "Pump-only control, blanks read as returns",
+            "value": "12 of 42"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b106bfe35acba5de3959c0139e917508ce95af0f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/cyclic/impulses/pilots/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/replay/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b106bfe35acba5de3959c0139e917508ce95af0f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/replay/README.md"
   },
   {
     "id": "guide-recoil",

@@ -80,7 +80,7 @@ export const openwaveCases = [
   {id: 'charge-turns', file: 'followups', revision: '11f11a1d7', rows: ['OW-05', 'OW-06', 'OW-07'], question: 'Does a task funded after a half-turn reveal the target’s charge?'},
   {id: 'peer-period', file: 'followups', revision: 'd1ae70a6d', rows: ['OW-02', 'OW-03', 'OW-26'], question: 'Do three sender ticks predict three receiver ticks?'},
   {id: 'exchanged-sources', file: 'followups', revision: 'e777138b1', rows: ['OW-01', 'OW-12'], question: 'Can six outlets distinguish a repeated source after the sources exchange places?'},
-  {id: 'signed-release', file: 'followups', revision: 'a577ba1ae', rows: ['OW-01', 'OW-02', 'OW-03', 'OW-12', 'OW-20', 'OW-26'], question: 'Can two opposite launch signs be distinguished at the receiver?'},
+  {id: 'signed-release', file: 'followups', revision: 'b106bfe35', rows: ['OW-01', 'OW-02', 'OW-03', 'OW-12', 'OW-20', 'OW-26'], question: 'Can two opposite launch signs be distinguished at the receiver?'},
   {id: 'guide-recoil', file: 'followups', revision: 'dded16a70', rows: ['OW-02'], question: 'Can three guide probes establish a two-product recoil?'},
   {id: 'receiver-work', file: 'followups', revision: 'c950a028c', rows: ['OW-20', 'OW-23', 'OW-29'], question: 'Can single receivers predict which of three will collect?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
