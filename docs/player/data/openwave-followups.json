@@ -13264,5 +13264,235 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3b13c5698f7bc2e4d6cef91027bc360e8f8913b9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/central_source/recurring/work_balance/README.md"
+  },
+  {
+    "id": "three-tick-ring-work",
+    "rows": [
+      "OW-30"
+    ],
+    "title": "What can two sellers predict in three ticks?",
+    "preparation": "Release one extra unit into the six-station ring. Observer 32670721 dates its returns by a separately funded motor. Six sellers on matched copies price both ring directions.",
+    "scope": "The laboratory actively retires clock deposits. The spatial period of an observer’s chosen filter and a return interval do not by themselves identify a matter wavelength or frequency.",
+    "frames": [
+      {
+        "label": "Time every eligible six-contact return",
+        "substrate": "Keep every such return completed before the science unit enters the motor branch. Two earlier examples provide the timing calibration.",
+        "observer": "At both levels the source records the forecast number of motor payments between its two scientific departures on all 58 newly timed windows.",
+        "clock": "Only the source counts the independent motor’s arrivals. Its clock is still running in the source-off control.",
+        "reading": "Equal registered durations include full ring circuits and turnarounds.",
+        "values": [
+          {
+            "label": "Every window",
+            "value": "3 ticks"
+          },
+          {
+            "label": "Previously undated",
+            "value": "58"
+          },
+          {
+            "label": "All eligible returns",
+            "value": "60"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/return_spectrum/independent_clock/spatial_work/README.md"
+      },
+      {
+        "label": "Ask two neighbours for the four hidden readings",
+        "substrate": "At the start and end of the return, each seller prices actual jobs in both directions. Learn the five resulting patterns on the first half of the enrolled openings.",
+        "observer": "On the second half, the signed prices at 33363969 and 33360896 predict all four withheld readings, including the direction of a full circuit.",
+        "clock": "Every held pattern belongs to the same three-tick gate at observer 32670721.",
+        "reading": "A single seller cannot distinguish all five kinds of return.",
+        "values": [
+          {
+            "label": "Commissioning windows",
+            "value": "27"
+          },
+          {
+            "label": "Held predictions",
+            "value": "33 / 33"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/return_spectrum/independent_clock/spatial_work/README.md"
+      },
+      {
+        "label": "Compare two spatial filters",
+        "substrate": "Sum the six price changes, then repeat with alternating signs around the same ring.",
+        "observer": "In the clocked full circuit the two filters read −18 and 0. In the equal-duration opposite-station turnaround they read 0 and 6.",
+        "clock": "Both comparisons last three payments of the same motor. The spatial weights were set by the laboratory.",
+        "reading": "The five price patterns have affine dimension four. A single fixed complex mode measured by fixed-reference intensity can supply at most three.",
+        "values": [
+          {
+            "label": "Circuit: sum / alternating",
+            "value": "-18 / 0"
+          },
+          {
+            "label": "Turnaround",
+            "value": "0 / 6"
+          },
+          {
+            "label": "Measured determinant",
+            "value": "162"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/return_spectrum/independent_clock/spatial_work/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/return_spectrum/independent_clock/spatial_work/README.md"
+  },
+  {
+    "id": "measured-separation-price",
+    "rows": [
+      "OW-31"
+    ],
+    "title": "What does it cost to move the packet outside?",
+    "preparation": "Exchange one compact packet with a distant packet, measure each one's work and then reverse the exchange. Compare two mounted binding sources and an energy-matched free control.",
+    "scope": "The aperture, work meter and energy-conserving dynamics are mounted. Ordinary repair delivers each reading to Ada and Bea. Separation means at least 99% of normalized power at radius 32 or greater in the two enrolled sectors.",
+    "frames": [
+      {
+        "label": "Price the separated preparation",
+        "substrate": "Both sources start with the same 63-bin packet. A reversible pulse puts it wholly inside the outer detector; a second pulse returns it.",
+        "observer": "Ada and Bea combine the individual and paired-bin work measurements. Any preparation with 99% outside must meet the predicted lower price, whatever its phases.",
+        "clock": "Each observer decodes both short-dwell work readings on its own paid contacts.",
+        "reading": "The price intervals are disjoint. Both round trips recover the original work reading.",
+        "values": [
+          {
+            "label": "Original minimum price",
+            "value": "0.41691–0.43827"
+          },
+          {
+            "label": "Raised exterior minimum price",
+            "value": "0.60824–0.63976"
+          }
+        ]
+      },
+      {
+        "label": "Release the same compact packet",
+        "substrate": "Keep each source fixed and let the starting packet evolve for 64 chamber dwells. On a control arm remove the source and match its starting energy with one common offset.",
+        "observer": "The outer detector measures normalized power after release. On the two binding arms energy conservation limits that power at every dwell.",
+        "clock": "The chamber sets the dwell scale. Ada and Bea date the delivered detector words independently.",
+        "reading": "The control crosses both predicted ceilings even though its starting work and spatial profile agree with the binding arms.",
+        "values": [
+          {
+            "label": "Original at 64 dwells",
+            "value": "2.92%"
+          },
+          {
+            "label": "Raised exterior",
+            "value": "1.12%"
+          },
+          {
+            "label": "Matched free control",
+            "value": "89.97%"
+          }
+        ]
+      },
+      {
+        "label": "Test the two observed lines",
+        "substrate": "Reproduce each earlier frequency and transmitted power. Measure the work and exterior population of the same normalized optical output.",
+        "observer": "Both filtered outputs on each source have measured energies below the minimum energy compatible with 99% outer occupation.",
+        "clock": "Frequency uses the commissioned chamber standard; the new energy and aperture reports arrive on each observer’s receipt clock.",
+        "reading": "Even the higher line on each source needs additional work to reach the specified separating detector.",
+        "values": [
+          {
+            "label": "Lower bound · original higher line",
+            "value": "> 0.0220"
+          },
+          {
+            "label": "Lower bound · raised higher line",
+            "value": "> 0.0281"
+          },
+          {
+            "label": "Optical outputs checked",
+            "value": "4"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533/model/candidate_laws/level_indexed_repair/experiments/energy_closure/work_spectrum/separation/README.md"
+  },
+  {
+    "id": "source-separation-work",
+    "title": "Where is the work while the deposits are apart?",
+    "rows": [
+      "OW-16",
+      "OW-31"
+    ],
+    "preparation": "Donors 138 and 412 make two actual payments to 389. Move one grant-equivalent to 390, 387 or 420 under each of the two witnessed source settings. Test the separated state before rejoining.",
+    "scope": "Externally purchased transport along a surveyed working corridor. The calibrated meter prices actual spendable grants. It does not identify a bound particle or its spectral energy.",
+    "frames": [
+      {
+        "label": "Buy jobs at both endpoints",
+        "substrate": "Start with the donors’ two deposits at 389. Separate them by three working contacts to 420 and restore every working door before opening the endpoint meters.",
+        "observer": "On separate copies 389 and 420 each buy three payments. The prices change from one and three to two each. 389’s first payment still goes to 390 in one source setting and 412 in the other.",
+        "clock": "Each quoted price ends with the third issue at the named buyer, matched at its three neighbours.",
+        "reading": "The endpoints hold the prescribed split while the two source settings are still separately witnessed.",
+        "values": [
+          {
+            "label": "389 / 420 price when joined",
+            "value": "1 / 3"
+          },
+          {
+            "label": "389 / 420 price while apart",
+            "value": "2 / 2"
+          },
+          {
+            "label": "389’s first payee by setting",
+            "value": "390 / 412"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/central_source/recurring/separation_work/README.md"
+      },
+      {
+        "label": "Price the work before rejoining",
+        "substrate": "Move to each endpoint on a separate copy. Restore the original doors while keeping the pair apart. Offer the exterior neighbours their own identical three-job purchases.",
+        "observer": "At three contacts, four grants were paid. The exterior job basket now costs 14 instead of 18. The same comparison credits two and three grants on the shorter paths, in both source settings.",
+        "clock": "The exterior bids are taken at the separated cut. The pair has yet to return.",
+        "reading": "All externally purchased work is already spendable outside the corridor on this meter.",
+        "values": [
+          {
+            "label": "Separation bids at 1 / 2 / 3 contacts",
+            "value": "2 / 3 / 4"
+          },
+          {
+            "label": "Exterior savings at the split",
+            "value": "2 / 3 / 4"
+          },
+          {
+            "label": "Three-contact exterior bill, before / apart",
+            "value": "18 / 14"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/central_source/recurring/separation_work/README.md"
+      },
+      {
+        "label": "Test the quicker delivery",
+        "substrate": "On the alternate branch, buy the prescribed split before restoring the doors. Compare the two deposits to either donor alone.",
+        "observer": "The bypass needs zero extra grants. After a source turn the pair needs one to reach the intended endpoint and another to leave the other unit at 389. Both grants are spendable at exterior homes. Either single alone needs two just to reach the endpoint.",
+        "clock": "389’s first two outward payments on the turned arm reach 412 and 138 before its payment to 390. The two settings now share the same next payee at 389.",
+        "reading": "An early price changes with the source. The independent exterior jobs locate both credits even before the return.",
+        "values": [
+          {
+            "label": "Turned pair, first intended delivery",
+            "value": "1 grant"
+          },
+          {
+            "label": "Turned single, first intended delivery",
+            "value": "2 grants"
+          },
+          {
+            "label": "Turned exterior saving at the early split",
+            "value": "2 grants"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/central_source/recurring/separation_work/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/central_source/recurring/separation_work/README.md"
   }
 ]

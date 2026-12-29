@@ -133,6 +133,9 @@ export const openwaveCases = [
   {id: 'one-turn-endpoints', file: 'followups', revision: 'ce8c3927b', rows: ['OW-20', 'OW-31'], question: 'Can one local turn change twelve detectors?'},
   {id: 'two-paid-phase-settings', file: 'followups', revision: 'ce8c3927b', rows: ['OW-01'], question: 'Can a late observer compare two three-position settings?'},
   {id: 'continuing-source-work-balance', file: 'followups', revision: '3b13c5698', rows: ['OW-31'], question: 'Can the first excess of three receipts persist on a continuing source?'},
+  {id: 'three-tick-ring-work', file: 'followups', revision: 'f8f97d0fd', rows: ['OW-30'], question: 'What can two sellers predict in three ticks?'},
+  {id: 'measured-separation-price', file: 'followups', revision: 'f8f97d0fd', rows: ['OW-31'], question: 'What does it cost to move the packet outside?'},
+  {id: 'source-separation-work', file: 'followups', revision: 'f8f97d0fd', rows: ['OW-16', 'OW-31'], question: 'Where is the work while the deposits are apart?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
