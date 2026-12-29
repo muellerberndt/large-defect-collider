@@ -11770,5 +11770,263 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d9c117eb0b09b8c28f39b95230a58b1cc46d7e0e/model/candidate_laws/level_indexed_repair/openwave/chamber/line_weights/pulsed/spatial_tag/README.md"
+  },
+  {
+    "id": "polarization-herald",
+    "title": "Does deciding before the analyzer change the answer?",
+    "rows": [
+      "OW-29"
+    ],
+    "preparation": "Each of four source settings offers one of two physical donors. Observer 12 can admit the run before either of the two oblique-polarization queries begins.",
+    "scope": "These are finite scores for the installed donor source and the specified local records. Its optical axes are assigned. A freely propagating transverse electromagnetic field remains open.",
+    "frames": [
+      {
+        "label": "Listen before funding",
+        "substrate": "A source grant runs first. Only a first receipt at 12 from 25 or 27 opens the four-grant analyzer. A final payment from 5 closes every run.",
+        "observer": "12 admits half of the offers at each source setting on each query. Observer 0 answers the requested bit from its first analyzer receipt.",
+        "clock": "At 12 the qualifying source receipt has local credit 1904. A silent source still gets its closing receipt at 1904.",
+        "reading": "The upstream gate preserves the unrestricted fraction of correct answers. Each donor fixes one bit and leaves the other equally likely.",
+        "values": [
+          {
+            "label": "Unrestricted, correct / accepted",
+            "value": "12 / 16"
+          },
+          {
+            "label": "Upstream gate, correct / accepted",
+            "value": "6 / 8"
+          }
+        ]
+      },
+      {
+        "label": "Select after the answer",
+        "substrate": "Return to all 16 unrestricted offers. Select among observer 0’s first receipts using a rule specific to the query.",
+        "observer": "The two rules retain the same total number of offers. The later rule loses every trial at two source settings on the first query.",
+        "clock": "0 dates the receipt used to select the event after the chosen analyzer has run.",
+        "reading": "The higher fraction comes from changing which answers enter the denominator.",
+        "values": [
+          {
+            "label": "Early, correct / accepted",
+            "value": "6 / 8"
+          },
+          {
+            "label": "Late, correct / accepted",
+            "value": "7 / 8"
+          }
+        ]
+      },
+      {
+        "label": "Count every offered setting",
+        "substrate": "Weight the late rule 15 times and keep all outcomes on a sixteenth copy of the same enrolled cases.",
+        "observer": "0 now has accepted records at every source setting on both queries. Their efficiencies still differ.",
+        "clock": "The weighted replay reuses the same recorded source and detector cuts.",
+        "reading": "The pooled score exceeds the ideal oblique-polarization fraction. If each of the four poles has equal acceptance within each query, these tickets allow at most 75%.",
+        "values": [
+          {
+            "label": "Correct / accepted",
+            "value": "117 / 136"
+          },
+          {
+            "label": "Accepted / offered",
+            "value": "136 / 256"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4980b7ee0bd6632ac1263928537bcac622f30345/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/polarization/herald/README.md"
+  },
+  {
+    "id": "repeated-pair-sources",
+    "rows": [
+      "OW-07",
+      "OW-16",
+      "OW-31"
+    ],
+    "title": "Which two homes repeatedly released the work?",
+    "preparation": "Keep six ring homes and their six neighbouring catchers occupied. Each catcher buys three jobs after every release and leaves its doors ready for the next measurement.",
+    "scope": "The mystery pair stays fixed for five trials. A changing pair can reproduce every recorded price. Exchange phase and binding energy require other measurements.",
+    "frames": [
+      {
+        "label": "Count the grants",
+        "substrate": "Commission the ring, admit a fixed mystery pair, clear the ring and offer each catcher three jobs.",
+        "observer": "A catcher records one extra grant for each refusal before its three successes. The six catchers pool their prices.",
+        "clock": "Each catcher uses its ordered arrivals, refusals and three payments.",
+        "reading": "A pair's two arrivals save two grants across the six catchers. Each catcher returns to its original balance and door.",
+        "values": [
+          {
+            "label": "Combined price after a pair",
+            "value": "10"
+          },
+          {
+            "label": "Combined blank price",
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "label": "Compare the fifth round",
+        "substrate": "Two preparations give the same six prices on each of the first four trials. Keep their books and repeat once more.",
+        "observer": "Pool the fifth prices without showing the sources or the opening doors to the reader.",
+        "clock": "Five successively completed three-payment tests at each catcher.",
+        "reading": "The fifth measurement distinguishes the adjacent pair from two releases at the same home. All 21 fixed source pairs can be identified.",
+        "values": [
+          {
+            "label": "Adjacent releases",
+            "value": "1 1 2 2 2 2"
+          },
+          {
+            "label": "Repeated source 1",
+            "value": "2 1 2 1 2 2"
+          }
+        ]
+      },
+      {
+        "label": "Try to fool the detector",
+        "substrate": "Change only the fifth pair. In a separate run admit a known single before each pair and advance that source after three trials.",
+        "observer": "The pooled reader sees identical five-round prices after the substitution. With a fixed common source its own catcher can identify it alone when all three jobs need no extra grant.",
+        "clock": "Read the known single and the mystery pair in separately completed tests.",
+        "reading": "Source identification requires the fixed-pair preparation. A weaker single-catcher test can take much longer.",
+        "values": [
+          {
+            "label": "Identical prices after substitution",
+            "value": "5 / 5 rounds"
+          },
+          {
+            "label": "Latest first zero price",
+            "value": "76"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4980b7ee0bd6632ac1263928537bcac622f30345/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/paired_releases/repeated_source/README.md"
+  },
+  {
+    "id": "reciprocal-bond-charge",
+    "rows": [
+      "OW-01",
+      "OW-12",
+      "OW-20"
+    ],
+    "title": "Reverse the drive on the same moving unit",
+    "preparation": "Use the ordinary seed-1480 Level 202 settlement. E is the working bond 3225→3048 and F is 3046→2875. Each payer and recipient signs the counted transfer.",
+    "scope": "Two working bonds measure reciprocal collective transport. The individual unit's source-work response misses the fixed-charge forecast on the stronger drive. The electrical coupling remains open.",
+    "frames": [
+      {
+        "label": "Swap the driving and receiving bond",
+        "substrate": "At 3048's receipt 769 and again at 771, leave the single payable surplus in place. Give 128 or 512 extra units to one source endpoint or the other on matched copies.",
+        "observer": "3046 and 2875 count forward minus reverse payments at F, then 3225 and 3048 do the same at E with the drive placed at F.",
+        "clock": "Each starting cut is a real receipt at 3048. The final comparison uses the completed account at each working station.",
+        "reading": "At 128 grants, shifting the source between its two ends changes the work at the opposite bond by 14 in both directions. At 512 both contrasts are 58. A single grant gives zero in both directions.",
+        "values": [
+          {
+            "label": "128 grants, E→F / F→E contrasts",
+            "value": "14 / 14"
+          },
+          {
+            "label": "512 grants, E→F / F→E contrasts",
+            "value": "58 / 58"
+          }
+        ]
+      },
+      {
+        "label": "Calibrate the reversed target current",
+        "substrate": "At 3046's receipt 808, park the single mobile surplus in the collector on a reference copy. Fund 2388 and either 3225 or 3048 equally. Let the drive clear.",
+        "observer": "The working observers 3046 and 2875 pool the signed transfers on their own bond F.",
+        "clock": "Repeat at 2875's receipt 846, immediately after the same unit traverses F. The four reference readings agree across these two gates.",
+        "reading": "The target reverses at each strength. The field convention here is the measured net paid work on F.",
+        "values": [
+          {
+            "label": "128 per funded payer",
+            "value": "+7 / −7"
+          },
+          {
+            "label": "512 per funded payer",
+            "value": "+29 / −29"
+          }
+        ]
+      },
+      {
+        "label": "Measure the mobile unit's work at the source",
+        "substrate": "On matched copies retain the original unit and compare the two source settings. In the delayed control follow its 988 freely paid contacts to collection before issuing any drive funds.",
+        "observer": "3225 and 3048 measure the extra net transfers at E when the unit remains present. Subtract the parked-unit comparison for each drive.",
+        "clock": "Both source observers count four successive 128-per-payer drives to clearance. Every worker again has one resident before the next pulse.",
+        "reading": "The extra work at E over four delayed pulses is 0, 0, +1, 0 at the 3225 setting and 0, 0, +1, −1 at the 3048 setting. The difference first appears on pulse four, after the original unit has left.",
+        "values": [
+          {
+            "label": "Extra work at +7 / −7",
+            "value": "0 / 0"
+          },
+          {
+            "label": "Extra work at +29 / −29",
+            "value": "+1 / 0"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/936147d24d8a1eefc4842901e52430a727ca7315/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/README.md"
+  },
+  {
+    "id": "heralded-branch-coincidence",
+    "rows": [
+      "OW-08",
+      "OW-29",
+      "OW-31"
+    ],
+    "title": "An early tag and two paid jobs",
+    "preparation": "Fund a two-grant common source. F receives from the near station and a pilot. Two downstream counters bid one grant each on separate jobs.",
+    "scope": "The guides and pilot appointment are prepared. Ordinary routing accounts for the coincidence. Radiation identity and spectral energy remain open.",
+    "frames": [
+      {
+        "label": "Read the two arrivals",
+        "substrate": "The source can pay near then B, or E then near. The pilot pays after the first source opportunity.",
+        "observer": "F reads only its own two signed receipts. Neither counter has received a payment.",
+        "clock": "Order at F. The appointment is supplied and F pays a return after its second receipt.",
+        "reading": "The two orders distinguish the prepared alternatives. An earlier or later pilot can erase the distinction.",
+        "values": [
+          {
+            "label": "Near-first release",
+            "value": "near then pilot"
+          },
+          {
+            "label": "E-first release",
+            "value": "pilot then near"
+          }
+        ]
+      },
+      {
+        "label": "Exchange the guides",
+        "substrate": "F pays back through the near station to the source. After that receipt the source funds both gates. Only the previously funded gate can pay onward.",
+        "observer": "Each counter offers its own job and keeps the payer and payee tickets. Exchange the two gate exits while keeping the counters’ final inlets fixed.",
+        "clock": "The signed chain from F to the selected counter orders the records across observers.",
+        "reading": "The same early tag predicts opposite work discounts after the guide exchange.",
+        "values": [
+          {
+            "label": "Near-first job prices",
+            "value": "1, 2"
+          },
+          {
+            "label": "After exchanging guides",
+            "value": "2, 1"
+          }
+        ]
+      },
+      {
+        "label": "Ask whether both jobs pay",
+        "substrate": "Compare the two possible two-grant releases with an equal mixture of one near-first grant and three E-first grants. Keep the same pilot and counters.",
+        "observer": "The counters compare one-grant bids on the same preparation. Each can pay on half of the settings in either comparison.",
+        "clock": "Each counter bids after free clearance and records its own successful issue or refusal.",
+        "reading": "Equal early-tag frequencies, mean source funding and individual work rates conceal different joint work. Both jobs can genuinely pay on one shot.",
+        "values": [
+          {
+            "label": "Two-grant joint work fraction",
+            "value": "0"
+          },
+          {
+            "label": "One/three joint work fraction",
+            "value": "1/2"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/936147d24d8a1eefc4842901e52430a727ca7315/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/paired_releases/two_branches/heralded_work/README.md"
   }
 ]

@@ -8,6 +8,10 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/photon/static_response/target_work/paired_releases/two_branches/heralded_work/replay.json": "936147d24d8a1eefc4842901e52430a727ca7315",
+    "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/replay.json": "936147d24d8a1eefc4842901e52430a727ca7315",
+    "particle_identification/photon/static_response/target_work/paired_releases/repeated_source/replay.json": "4980b7ee0bd6632ac1263928537bcac622f30345",
+    "particle_identification/photon/polarization/herald/replay.json": "4980b7ee0bd6632ac1263928537bcac622f30345",
     "openwave/chamber/line_weights/pulsed/spatial_tag/replay.json": "d9c117eb0b09b8c28f39b95230a58b1cc46d7e0e",
     "particle_identification/propagation/ordinary_front/single_issue/absorbers/recombine/circulation/natural/return_clock/replay.json": "9c0436706e74cf2c78f4826e9df662cc68a0c6b6",
     "particle_identification/photon/recurrence/third_report/replay.json": "9c0436706e74cf2c78f4826e9df662cc68a0c6b6",
@@ -258,6 +262,10 @@ REPLAYS = {
     "particle_identification/photon/recurrence/third_report/replay.json": "2103407d48adb0c8124d286dc195e0569342a89ca2aefe106d480b4a7fc92493",
     "particle_identification/propagation/ordinary_front/single_issue/absorbers/recombine/circulation/natural/return_clock/replay.json": "66c29348a549769f16d00fc8ce4fec6c788d9bc73a45daef20dd5104c8d2824f",
     "openwave/chamber/line_weights/pulsed/spatial_tag/replay.json": "04d25ca8c5c14a976d7e87bcf1ab93f0609f15d1dec4de32c3c9dd405cd26c2c",
+    "particle_identification/photon/polarization/herald/replay.json": "a5206e24db035cae69759e5fbc191ff31bcd09057b152d47231531f4194a6231",
+    "particle_identification/photon/static_response/target_work/paired_releases/repeated_source/replay.json": "eaefe84a13dc40a19990b6f51c19b07c84d64128f727792c76efe01713e57d09",
+    "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/replay.json": "b0c03102af9f0e80821d5d04d9f67a727955bc8ee777422adad18d96991f7d15",
+    "particle_identification/photon/static_response/target_work/paired_releases/two_branches/heralded_work/replay.json": "6a4e8027e8f44f2c01e965a499244d4808d134a6d4eff4f10fa3557ac2dbce3c",
 }
 
 
