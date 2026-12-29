@@ -7,6 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/charge/coverage/exchanged_sources/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
+    "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
+    "openwave/spin_order/charge_turns/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/replay.json": "be46f9d73b0217f6983c2c922dbd7efe888e1369",
     "openwave/annihilation/radiation_work/late_report/replay.json": "ff348c8445c5a24564d27eb12d8dafe237bdfd1b",
     "openwave/annihilation/radiation_work/assignments/replay.json": "ff348c8445c5a24564d27eb12d8dafe237bdfd1b",
@@ -106,6 +109,9 @@ REPLAYS = {
     "openwave/annihilation/radiation_work/assignments/replay.json": "9653609b5b4cbcb609a8a1cc607d30318e0d42856c8f9d4f7bc98a6ebd62e195",
     "openwave/annihilation/radiation_work/late_report/replay.json": "b2fefb4d5d0ae279be08dd4ce1550d7d3baf72eb51bc5d0be5c9a2797b4d155a",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/replay.json": "b79dddfa40363235c0a64bec3abd7667824f58be3c60565e018f2036a6e71670",
+    "openwave/spin_order/charge_turns/replay.json": "d430010a29a20f23a83f9232f9c24d5f7b7276240a58ddf1dc9b82383ab0c7c8",
+    "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "f73959ae7c411dac75027bb33d3efb087d95a4b73d3080ccb8b9b86b81aec5be",
+    "openwave/charge/coverage/exchanged_sources/replay.json": "332b5a3a38e11948d3616c7602a8cb30b6a41f7dba784eefbc3da0476d3cf0d4",
 }
 
 

@@ -46,6 +46,9 @@ def records():
         "nested-charge",
         "reference-sign",
         "three-catch-histories",
+        "exchanged-sources",
+        "peer-period",
+        "charge-turns",
         "clocked-work",
         "late-source-report",
         "rail-assignments",
@@ -284,7 +287,7 @@ PREVIOUS = (
     "four-body-field", "unmarked-observer", "radial-origin",
     "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "path-witness",
 )
-LATEST = ("clocked-work", "late-source-report", "rail-assignments", "radiation-work", "meson-echoes", "emitter-work", "packet-threshold", "first-door", "quiet-photon-count", "flavour-current", "successive-colour-axes", "colour-phase", "constituent-sources", "colour-singlet", "baryon-release", "junction-work", "confinement", "counterprobe", "shared-reference", "charge-coverage", "target-sign", "beta-parity", "three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
+LATEST = ("exchanged-sources", "peer-period", "charge-turns", "clocked-work", "late-source-report", "rail-assignments", "radiation-work", "meson-echoes", "emitter-work", "packet-threshold", "first-door", "quiet-photon-count", "flavour-current", "successive-colour-axes", "colour-phase", "constituent-sources", "colour-singlet", "baryon-release", "junction-work", "confinement", "counterprobe", "shared-reference", "charge-coverage", "target-sign", "beta-parity", "three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 

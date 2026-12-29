@@ -7989,5 +7989,251 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/be46f9d73b0217f6983c2c922dbd7efe888e1369/model/candidate_laws/level_indexed_repair/openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/README.md"
+  },
+  {
+    "id": "charge-turns",
+    "title": "What survives a half-turn?",
+    "rows": [
+      "OW-05",
+      "OW-06",
+      "OW-07"
+    ],
+    "preparation": "On a complete Level 3 sphere, 129 pays 0. Four mounted guides end at the identity image of 0 or at its image under one of three spatial half-turns.",
+    "scope": "The native observations test paid work and guide-dependent arrivals. The prediction for electric charge requires a charge assay and a calibrated turn on the same target.",
+    "frames": [
+      {
+        "label": "Spend one task after each turn",
+        "substrate": "Repeat each guide with the launch released, held, or replaced by one deposit at its destination.",
+        "observer": "Each witness receives the destination’s payment and then a closing mark. Holding the launch leaves only the mark.",
+        "clock": "The witness counts its first and second receipts. The destination can check whether it received anything before paying.",
+        "reading": "All four launches buy one task. Directly funding the destination copies the witness’s whole record in every setting.",
+        "values": [
+          {
+            "label": "Destinations",
+            "value": "0, 192, 2464, 2336"
+          },
+          {
+            "label": "Guide transfers from 0",
+            "value": "0, 18, 34, 46"
+          },
+          {
+            "label": "Witness stations",
+            "value": "7, 33, 2369, 2497"
+          }
+        ]
+      },
+      {
+        "label": "Ask what a charge meter would read",
+        "substrate": "Conditional test: prepare a sharp negative charge and independently identify the three perpendicular half-turns.",
+        "observer": "Bea would assay the charge after each turn and retain every outcome. The four work witnesses performed no electric assay.",
+        "clock": "One readout after each operation on a fresh copy of the same preparation.",
+        "reading": "For a spatial turn preserving charge, all three charged-return probabilities are one. On the installed weak doublet they are the three squared components of one unit vector.",
+        "values": [
+          {
+            "label": "Sum for charge-preserving turns",
+            "value": "3"
+          },
+          {
+            "label": "Sum for the weak doublet",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Check five guide settings at one aperture",
+        "substrate": "In the separate aperture archive, enroll the six offered paths at each power of a fivefold turn.",
+        "observer": "2181 counts arrivals at its selected aperture under all five settings.",
+        "clock": "Compare the five completed arrival windows on the receiver’s own records.",
+        "reading": "The five fractions exclude one two-level response with the same physical rotation angle across this menu. A second angle assignment remains compatible.",
+        "values": [
+          {
+            "label": "Hit fractions in turn order",
+            "value": "1, 2/3, 1/3, 1/3, 2/3"
+          },
+          {
+            "label": "Minimum worst error in a fitted probability",
+            "value": "0.03934"
+          },
+          {
+            "label": "Minimum other response in a mixture",
+            "value": "7.869%"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d1ae70a6db0d8ce12f4adf927a19935984de6c0b/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/README.md"
+  },
+  {
+    "id": "peer-period",
+    "title": "Do three sender ticks give three receiver ticks?",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-26"
+    ],
+    "preparation": "13 and 26 follow successive payments through the same door within a free release. Their six exchanges on release 36 set the forecast. Compare later grants, other placements and four other openings.",
+    "scope": "This measures a recurring landmark on named observers’ clocks. Using it as a constant proper period or the rest frequency of a particular excitation still needs an independent calibration.",
+    "frames": [
+      {
+        "label": "Compare the two receivers’ clocks",
+        "substrate": "Use the six mutual payments between 13 and 26 on release 36. Match the numbered ticket at both ends.",
+        "observer": "26 counts one receipt interval while 13 counts two. The next exchange gives 13 one interval while 26 counts two.",
+        "clock": "Each observer dates actual receipts from its neighbour. Their clock origins are independent.",
+        "reading": "If both callers maximize proper time on their round trips, no constant positive duration per receipt at each station can fit both comparisons. The books still allow both steady and stretched return periods.",
+        "values": [
+          {
+            "label": "Receipts from 26 on 13’s clock",
+            "value": "1968, 1971, 1974"
+          },
+          {
+            "label": "Receipts from 13 on 26’s clock",
+            "value": "1961, 1964, 1967"
+          },
+          {
+            "label": "Periods in the two fitted controls",
+            "value": "2, 2 versus 2, 4"
+          }
+        ],
+        "evidence": "../crossed_clocks/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d1ae70a6db0d8ce12f4adf927a19935984de6c0b/model/candidate_laws/level_indexed_repair/openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/crossed_clocks/README.md"
+      },
+      {
+        "label": "Test the three-tick forecast",
+        "substrate": "Enroll all 64 releases at all 16 placements on each of four additional openings. Retain releases with no recurring visits in the exposure counts.",
+        "observer": "The sender advances three receipt credits for every enrolled return to the same door. Each receiver measures the gap on its own clock.",
+        "clock": "Count successive arrivals from the same partner within one release.",
+        "reading": "At both receivers some held intervals differ from three ticks. The return to one sending door fixes no uniform period on the receiving clock.",
+        "values": [
+          {
+            "label": "Releases enrolled per direction",
+            "value": "4096"
+          },
+          {
+            "label": "1-, 2-, 3-tick gaps at 13",
+            "value": "74, 120, 489"
+          },
+          {
+            "label": "1-, 2-, 3-tick gaps at 26",
+            "value": "0, 4, 403"
+          }
+        ]
+      },
+      {
+        "label": "Deliver the receiver’s date to observer 0",
+        "substrate": "On release 41, replace zero, one or two returning payments to 26 with grants. Keep the two ordinary tickets from 26 to 13.",
+        "observer": "13 sends its own date to 0 through a paid relay. 0 receives it on its credit 1937 in all three arms while 26 records three different dates.",
+        "clock": "13 and 26 each count their own incoming payments between the chosen door tickets.",
+        "reading": "The date delivered to 0 identifies a receiver event on this preparation. It leaves the sender’s elapsed interval unresolved.",
+        "values": [
+          {
+            "label": "Sender dates in the three arms",
+            "value": "1978, 1977, 1976"
+          },
+          {
+            "label": "Date from 13 delivered to 0",
+            "value": "1983"
+          }
+        ]
+      },
+      {
+        "label": "Price the difference between a grant and stored work",
+        "substrate": "On copies of the same release, put two units at 26 before the first issue or supply two grants during the turn. Try one grant with both returns held.",
+        "observer": "Measure what 26 can spend on opening and closing copies. Combine those prices with its actual receipts and issues.",
+        "clock": "Compare the same numbered tickets. Record the refusal when the second selected ticket fails to appear.",
+        "reading": "Stored work and two later grants give the same sender date. The work prices distinguish them. The short control cannot pay for the full turn.",
+        "values": [
+          {
+            "label": "Funding inferred for stored and added work",
+            "value": "0, 2"
+          },
+          {
+            "label": "Second selected ticket on the short arm",
+            "value": "0"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d1ae70a6db0d8ce12f4adf927a19935984de6c0b/model/candidate_laws/level_indexed_repair/openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/README.md"
+  },
+  {
+    "id": "exchanged-sources",
+    "title": "What can the outlets tell when two sources are exchanged?",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "preparation": "On whole Level 0 opening 5007, start each trial from the same seven-grant preparation. Swap the source of the next grant between paired working stations.",
+    "scope": "These observations test how outlet readings compose on a specified population and detector. Assigning them electric charges requires a separate physical assay.",
+    "frames": [
+      {
+        "label": "Exchange the sources after seven grants",
+        "substrate": "Clear the sphere after each of seven preparation grants. Then test one grant at each of the 38 working stations on separate copies.",
+        "observer": "At every paired station, exchanging the source exchanges the new issue and receipt records. The two source stations retain their distinct earlier books.",
+        "clock": "At either 0 or 1, its single-grant challenge spans local credits 109 to 112.",
+        "reading": "Each source reaches a different outlet in 117 payments. Omitting the last preparation grant makes both reach 32, in 99 and 92 payments.",
+        "values": [
+          {
+            "label": "Least grants to achieve paired ready doors",
+            "value": "7"
+          },
+          {
+            "label": "Collection sites for sources 0 and 1",
+            "value": "34, 35"
+          }
+        ]
+      },
+      {
+        "label": "Give the same source two pulses",
+        "substrate": "Admit two grants at 0 or two at 1, clearing between grants. Read the six outlets on the same prepared cut.",
+        "observer": "Each outlet sees the same ordered debit doors and receipt positions across the two trials. At 34 the first payer enters through different inlets.",
+        "clock": "Keep the ordinal of each receipt in each outlet’s own book.",
+        "reading": "A meter assigning one unit to a debit at 34 and half at 35 gives 1 and ½ on the single pulses, then 1½ on both doubles. Measuring the payer distinguishes the doubles.",
+        "values": [
+          {
+            "label": "Double-pulse debits at 32 through 37",
+            "value": "0, 0, 1, 1, 0, 0"
+          },
+          {
+            "label": "First inlet at 34 for the doubles",
+            "value": "0 versus 1"
+          }
+        ]
+      },
+      {
+        "label": "Compare the doubles across all six outlets",
+        "substrate": "Repeat each of ten source programs from the common cut. On each of five pairs the singles hit different outlets and the two repeated-source programs give identical counts.",
+        "observer": "The six outlets count their own collection debits. Compare all six counts together at the end of each program.",
+        "clock": "Keep both grants in each enrolled double and wait for collection before comparing.",
+        "reading": "If one fixed real-valued meter reads only these counts and adds on repetition, each equal double forces equal readings on its two singles. The five links then force the same single-pulse reading on all 38 sources.",
+        "values": [
+          {
+            "label": "Outlet pairs linked by equal doubles",
+            "value": "34–35, 35–33, 34–32, 35–37, 34–36"
+          },
+          {
+            "label": "Sources tested with a single grant",
+            "value": "38"
+          }
+        ]
+      },
+      {
+        "label": "Restore the doors after a full cycle",
+        "substrate": "Give 162 individually cleared grants at the same source and check the ready doors after the last issue.",
+        "observer": "All six outlets count their own collection debits. Exchanging the source exchanges their alternating totals.",
+        "clock": "Count the full enrolled cycle before comparing the two trials.",
+        "reading": "The earlier meter again gives 1 and ½ per restored cycle. A physical charge measurement must establish which preparation gives its unit.",
+        "values": [
+          {
+            "label": "Outlet counts after 162 grants at 0",
+            "value": "28, 26, 28, 26, 28, 26"
+          },
+          {
+            "label": "Outlet counts after 162 grants at 1",
+            "value": "26, 28, 26, 28, 26, 28"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d1ae70a6db0d8ce12f4adf927a19935984de6c0b/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/exchanged_sources/README.md"
   }
 ]
