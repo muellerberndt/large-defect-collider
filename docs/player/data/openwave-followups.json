@@ -6538,9 +6538,55 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/portable_charge/README.md"
+      },
+      {
+        "label": "Compare a three-valued reading across collectors",
+        "substrate": "Three complete Level 0 collector placements. One paid local issue per reporting worker on separate copies after each clearance.",
+        "observer": "Working registers price their first affordable doors. Two remote homes select the orientation and zero of the three-valued meter.",
+        "clock": "Each reporting worker dates its first funded issue by its own receipt count. Each source dates the opening and clearance of its own grants.",
+        "reading": "The readings add modulo three across the collector changes. Three identical grants return to zero. Identifying a real electric charge and its unit remains open.",
+        "values": [
+          {
+            "label": "Paid first-door probes",
+            "value": "1482"
+          },
+          {
+            "label": "One grant at 0 or at 1",
+            "value": "+1, −1"
+          },
+          {
+            "label": "Two at 0, two at 1, or one at each",
+            "value": "−1, +1, 0"
+          }
+        ],
+        "evidence": "event_balance/portable_charge/ternary/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dded16a70f9026d74e5093f8a15d49d18d9bd1a2/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/portable_charge/ternary/README.md"
+      },
+      {
+        "label": "Compare one phase exposure with equal repeats",
+        "evidence": "event_balance/portable_charge/phase/README.md",
+        "substrate": "Use the forty paid three-door turns and post-clearance probes on three whole Level 0 placements.",
+        "observer": "Each worker reveals its next door on a matched copy. Each outlet counts its own exits.",
+        "clock": "Each source brackets its grants on its receipt clock. Workers date the first funded probe after clearance.",
+        "reading": "One setting can give a half-turn on a portable phase meter. Eight equal subexposures exclude that answer if their phases add. Two suffice if the two stock phases at home 19 agree. A physical electric coupling and exposure calibration are open.",
+        "values": [
+          {
+            "label": "Book-derived contrast with independent outlet gains",
+            "value": "1/24 turn"
+          },
+          {
+            "label": "Book-derived contrast with zero outlet gains",
+            "value": "1/6 turn"
+          },
+          {
+            "label": "Allowed full contrasts after subdivision",
+            "value": "0, ⅓ or ⅔ turn"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dded16a70f9026d74e5093f8a15d49d18d9bd1a2/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/portable_charge/phase/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dded16a70f9026d74e5093f8a15d49d18d9bd1a2/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
   },
   {
     "id": "shared-reference",
@@ -8884,9 +8930,36 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/charged_target/backward_energy/README.md"
+      },
+      {
+        "label": "Identify the reference partner on its first receipt",
+        "evidence": "../../order_balance/after_capture/RECEIPT.md",
+        "substrate": "After the same first capture of B, admit A early, late, as the two routes meet, or leave A off. Place one ordinary mark on B’s relay and let the junction report its receipt count.",
+        "observer": "At its only receipt from the junction, reference catcher 33363974 reads the route mark and the junction’s delivered credit. Observer 41 reads the corresponding report on complete Level 1.",
+        "clock": "At junction credit one, an absent mark identifies B’s low reference and a present mark identifies its high reference. At junction credit two both routes arrived before either payment and both funding assignments fit.",
+        "reading": "A later grant can change the reference even after the candidate is captured. The catcher identifies both clean outcomes and flags every ambiguous one. The inferred partner changes with the apparatus; a pre-capture rest energy still needs an independent recoil measurement.",
+        "values": [
+          {
+            "label": "Low reference identified",
+            "value": "4"
+          },
+          {
+            "label": "High reference identified",
+            "value": "8"
+          },
+          {
+            "label": "Ambiguous meetings flagged",
+            "value": "4"
+          },
+          {
+            "label": "Comparisons across clock and mark placements",
+            "value": "192"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dded16a70f9026d74e5093f8a15d49d18d9bd1a2/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/order_balance/after_capture/RECEIPT.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dded16a70f9026d74e5093f8a15d49d18d9bd1a2/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
   },
   {
     "id": "receiver-work",
