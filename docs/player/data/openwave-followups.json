@@ -8085,9 +8085,32 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/two_apertures/README.md"
+      },
+      {
+        "label": "Follow repeated turns on one release",
+        "evidence": "two_apertures/orbit/README.md",
+        "substrate": "A single grant launches ten turns on one guide. Use the first arc from each of forty starts as a standard. In separate trials put two apertures between consecutive turns.",
+        "observer": "On the pole-11 then pole-1 trial, 1057 and 673 forward two of six releases. The two next checkpoints receive them and forward neither. Opening the final bank restores both payments.",
+        "clock": "Compare successive paid transfers on the same release, checked at both ends. Their order identifies each arc.",
+        "reading": "Every subsequent arc matches its calibrated first arc. The two fitted qubit frames predict a joint fraction of 2/15 if each filter sharply prepares its selected state. The measured zero tests that prediction on these guides.",
+        "values": [
+          {
+            "label": "First arcs used for calibration",
+            "value": "40"
+          },
+          {
+            "label": "Held subsequent arcs matched",
+            "value": "360"
+          },
+          {
+            "label": "First then second forwarded, of six",
+            "value": "2, 0"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/two_apertures/orbit/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/README.md"
   },
   {
     "id": "peer-period",
@@ -8458,9 +8481,32 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/field_reversal/common_receiver/packet/README.md"
+      },
+      {
+        "label": "Exchange the pilot and receiver clock roles",
+        "evidence": "../delay_bracket/reciprocal/README.md",
+        "substrate": "Keep the original three paid science tickets and signed prices. The pilot encloses the middle’s reply, then the middle encloses the pilot’s return. Move three driver receipts from before that return to after it.",
+        "observer": "On either signed return, one pilot interval encloses two middle intervals. In the reverse inquiry one middle interval encloses three pilot intervals. The diverted science path leaves just one enclosed middle interval.",
+        "clock": "Both initiators read one receipt interval between issue and reply. Each counts the other station’s enclosed intervals from matched tickets.",
+        "reading": "At least one station’s receipt periods must vary on the early-receipt trials. Moving the same driver receipts after the reply permits constant periods. An absolute duration still needs a physical standard.",
+        "values": [
+          {
+            "label": "Minimum longest/shortest period ratio, returned",
+            "value": "√6"
+          },
+          {
+            "label": "Minimum ratio, diverted",
+            "value": "√3"
+          },
+          {
+            "label": "Wrong-payer gate, reverse answers",
+            "value": "0"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/delay_bracket/reciprocal/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/replay/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/replay/README.md"
   },
   {
     "id": "guide-recoil",
@@ -8546,7 +8592,8 @@
             "label": "Single-receiver cycle, launches",
             "value": "18"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/README.md"
       },
       {
         "label": "Open competing receivers",
@@ -8567,7 +8614,8 @@
             "label": "Source 3, receivers 0, 1 and 5",
             "value": "0, 1/7, 1/7"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/README.md"
       },
       {
         "label": "Match the opening before comparing instruments",
@@ -8584,9 +8632,52 @@
             "label": "Reciprocal triangle checks, passive visits",
             "value": "3 of 20"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/README.md"
+      },
+      {
+        "label": "Keep one detector bank running",
+        "evidence": "continuing/README.md",
+        "substrate": "Use 107 grants to calibrate the circulating payments. Without resetting a door or emptying a catcher, hold station 0, then also 1, then also 5. Admit 18, 55 and 7 further grants.",
+        "observer": "On copies of each opening and closing cut, the collectors spend until refusal. Their additional paid jobs match all three forecasts. In the last phase station 0 still buys ten jobs, although it catches no new payment.",
+        "clock": "Match each grant and each paid task on the continuing payer and payee books. Each station dates its own receipts.",
+        "reading": "The intact calibration predicts gains on this same running bank even when work accumulated on an earlier phase is still present.",
+        "values": [
+          {
+            "label": "Extra jobs at 0",
+            "value": "2"
+          },
+          {
+            "label": "Extra jobs at 0 and 1",
+            "value": "8, 3"
+          },
+          {
+            "label": "Extra jobs at 0, 1 and 5",
+            "value": "0, 1, 1"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/continuing/README.md"
+      },
+      {
+        "label": "Test the effect of a second source",
+        "evidence": "continuing/README.md",
+        "substrate": "At each of 18 successive openings, grant at 33360896 alone, at 32674305 alone, at both in each order, or at neither. Use a separate copy for each trial.",
+        "observer": "32670721 spends its receipts on real jobs. Compare the combined increment with the sum of the two single-source increments, all relative to the blank on the same opening.",
+        "clock": "Retain each launch’s place in the complete 18-launch cycle; count its matched paid tasks through the first refusal.",
+        "reading": "The extra joint work can have either sign on an individual opening. Both grant orders give the same purchasable work and the whole-cycle mean is zero.",
+        "values": [
+          {
+            "label": "Openings with −1, 0, +1 extra jobs",
+            "value": "2, 14, 2"
+          },
+          {
+            "label": "Net extra jobs over the cycle",
+            "value": "0"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/continuing/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/README.md"
   }
 ]
