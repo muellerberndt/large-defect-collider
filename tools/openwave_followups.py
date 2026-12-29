@@ -8,6 +8,10 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "paired_fronts/single_interval/replay.json": "d55f1199dc9144bafe3cbffa4a4d0cda4f107f2b",
+    "particle_identification/joint/pair_line/return_scan/speed/replay.json": "d55f1199dc9144bafe3cbffa4a4d0cda4f107f2b",
+    "particle_identification/propagation/ordinary_front/single_issue/absorbers/common_receiver/signed_face/replay.json": "5f86a8c9a812e29acc59882e68b5a58d8a75f42c",
+    "paired_fronts/joint_preparation/replay.json": "5f86a8c9a812e29acc59882e68b5a58d8a75f42c",
     "particle_identification/propagation/ordinary_front/single_issue/absorbers/common_receiver/replay.json": "743ea4faf6dc3a31e9654cda51b26001e4f76c35",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/replay.json": "cadbef13de2e962c4cd907c0cc942233c21f7363",
     "particle_identification/joint/pair_line/return_scan/guide_replay.json": "cadbef13de2e962c4cd907c0cc942233c21f7363",
@@ -230,6 +234,10 @@ REPLAYS = {
     "particle_identification/joint/pair_line/return_scan/guide_replay.json": "5b9d3067ce62606c17fbf99a2d268ab9000d567aa8a59151aca0932b11ae9a47",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/replay.json": "898b1556d531e68911a4c73ff951ab1b5c80fcbe035b676223e725b1238e3829",
     "particle_identification/propagation/ordinary_front/single_issue/absorbers/common_receiver/replay.json": "273e618255351e97bc91ea4726e0b49a5ed28ee45e2aaab26538e1b346300d28",
+    "paired_fronts/joint_preparation/replay.json": "06ec718911c5a190a387f43ce4902580a424e512bb34ba73f27a314d32fdd5cd",
+    "particle_identification/propagation/ordinary_front/single_issue/absorbers/common_receiver/signed_face/replay.json": "9ea04c68aa07cd9d1a72a31c8015ea2df13192d27859d6989f7b7694084ca308",
+    "particle_identification/joint/pair_line/return_scan/speed/replay.json": "c420ab1bd28bf622e505f130fafaf1c8cacbae7af4ae94dbf6021d232d81e4e8",
+    "paired_fronts/single_interval/replay.json": "81d7c1b2936619701dda050c89fb17b31c63082401b5ed98fcc4438ff7cc43b8",
 }
 
 

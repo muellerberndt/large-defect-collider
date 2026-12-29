@@ -98,6 +98,10 @@ export const openwaveCases = [
   {id: 'x-guide-grant', file: 'followups', revision: 'cadbef13d', rows: ['OW-02', 'OW-30'], question: 'Which grant paid for the return?'},
   {id: 'x-two-clock-reports', file: 'followups', revision: 'cadbef13d', rows: ['OW-02', 'OW-03'], question: 'What can R time from two received reports?'},
   {id: 'same-inlet-237', file: 'followups', revision: '743ea4faf', rows: ['OW-04', 'OW-07'], question: 'Can two paths give the same paid receipt?'},
+  {id: 'eight-shell-preparation', file: 'followups', revision: '5f86a8c9a', rows: ['OW-04'], question: 'Can seven shell settings predict the eighth-payment hits?'},
+  {id: 'signed-pulse-237', file: 'followups', revision: '5f86a8c9a', rows: ['OW-01', 'OW-20'], question: 'What changes the work measured at 237?'},
+  {id: 'reflected-flight-race', file: 'followups', revision: 'd55f1199d', rows: ['OW-02', 'OW-30'], question: 'Did the return from X slow the probe?'},
+  {id: 'paired-front-clocks', file: 'followups', revision: 'd55f1199d', rows: ['OW-21'], question: 'Which count could a moving clock use?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
