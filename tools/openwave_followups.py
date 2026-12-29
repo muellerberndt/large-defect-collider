@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "openwave/charge/coverage/exchanged_sources/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
+    "openwave/charge/coverage/exchanged_sources/replay.json": "1298b8acefb0b96a9d92394c12b1a422a124b433",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
     "openwave/spin_order/charge_turns/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/replay.json": "be46f9d73b0217f6983c2c922dbd7efe888e1369",
@@ -48,8 +48,13 @@ REPLAY_REVISIONS = {
     "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "8a665239dabf2d4f2b4f043ddef90569ad8c236f",
 }
 REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
-# Keep the source that collectors first published for these three work readings.
+# Preserve the published evidence links when a later experiment extends a deck.
 ORIGINAL_FRAMES = {
+    "openwave/charge/coverage/exchanged_sources/replay.json": (
+        4,
+        "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
+        "332b5a3a38e11948d3616c7602a8cb30b6a41f7dba784eefbc3da0476d3cf0d4",
+    ),
     "openwave/annihilation/radiation_work/replay.json": (
         3,
         "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
@@ -111,7 +116,7 @@ REPLAYS = {
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/replay.json": "b79dddfa40363235c0a64bec3abd7667824f58be3c60565e018f2036a6e71670",
     "openwave/spin_order/charge_turns/replay.json": "d430010a29a20f23a83f9232f9c24d5f7b7276240a58ddf1dc9b82383ab0c7c8",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "f73959ae7c411dac75027bb33d3efb087d95a4b73d3080ccb8b9b86b81aec5be",
-    "openwave/charge/coverage/exchanged_sources/replay.json": "332b5a3a38e11948d3616c7602a8cb30b6a41f7dba784eefbc3da0476d3cf0d4",
+    "openwave/charge/coverage/exchanged_sources/replay.json": "5ddc8edb4f60802afcbeb22e70e8355e18a99d6fec0893aecd089bea869d3758",
 }
 
 
