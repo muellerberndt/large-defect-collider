@@ -47,6 +47,8 @@ def records():
         "nested-charge",
         "reference-sign",
         "three-catch-histories",
+        "receiver-work",
+        "guide-recoil",
         "signed-release",
         "exchanged-sources",
         "peer-period",
@@ -289,7 +291,7 @@ PREVIOUS = (
     "four-body-field", "unmarked-observer", "radial-origin",
     "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "path-witness",
 )
-LATEST = ("signed-release", "exchanged-sources", "peer-period", "charge-turns", "clocked-work", "late-source-report", "rail-assignments", "radiation-work", "meson-echoes", "emitter-work", "packet-threshold", "first-door", "quiet-photon-count", "flavour-current", "successive-colour-axes", "colour-phase", "constituent-sources", "colour-singlet", "baryon-release", "junction-work", "confinement", "counterprobe", "shared-reference", "charge-coverage", "target-sign", "beta-parity", "three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
+LATEST = ("receiver-work", "guide-recoil", "signed-release", "exchanged-sources", "peer-period", "charge-turns", "clocked-work", "late-source-report", "rail-assignments", "radiation-work", "meson-echoes", "emitter-work", "packet-threshold", "first-door", "quiet-photon-count", "flavour-current", "successive-colour-axes", "colour-phase", "constituent-sources", "colour-singlet", "baryon-release", "junction-work", "confinement", "counterprobe", "shared-reference", "charge-coverage", "target-sign", "beta-parity", "three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 
@@ -344,10 +346,11 @@ def frame_evidence_url(source, index, evidence):
     """Resolve relative evidence at the revision that first published this frame."""
     prefix, relative = source.split("/model/candidate_laws/level_indexed_repair/")
     archive = relative.removeprefix("experiments/").rsplit("/", 1)[0] + "/replay.json"
-    previous = ORIGINAL_FRAMES.get(archive)
-    if previous and index < previous[0]:
-        prefix = prefix.rsplit("/", 1)[0] + "/" + previous[1]
-        source = prefix + "/model/candidate_laws/level_indexed_repair/" + relative
+    for count, revision, _ in ORIGINAL_FRAMES.get(archive, ()):
+        if index < count:
+            prefix = prefix.rsplit("/", 1)[0] + "/" + revision
+            source = prefix + "/model/candidate_laws/level_indexed_repair/" + relative
+            break
     return urljoin(source, evidence)
 
 

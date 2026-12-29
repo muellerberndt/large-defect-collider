@@ -8,10 +8,12 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "4007c946883def013d8eed0316a690f68826223f",
+    "particle_identification/photon/static_response/target_work/replay.json": "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
+    "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
+    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
     "openwave/charge/coverage/exchanged_sources/replay.json": "1298b8acefb0b96a9d92394c12b1a422a124b433",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
-    "openwave/spin_order/charge_turns/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
+    "openwave/spin_order/charge_turns/replay.json": "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/replay.json": "be46f9d73b0217f6983c2c922dbd7efe888e1369",
     "openwave/annihilation/radiation_work/late_report/replay.json": "ff348c8445c5a24564d27eb12d8dafe237bdfd1b",
     "openwave/annihilation/radiation_work/assignments/replay.json": "ff348c8445c5a24564d27eb12d8dafe237bdfd1b",
@@ -53,19 +55,22 @@ REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 # Preserve the published evidence links when a later experiment extends a deck.
 ORIGINAL_FRAMES = {
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": (
-        4,
-        "fcc5848b1b9742bf47607fa6b9963e99d14c3db2",
-        "f221e6e360ac16efda1d2311a947332df7d8cf3892b24e19d18863fff0a376dd",
+        (4, "fcc5848b1b9742bf47607fa6b9963e99d14c3db2",
+         "f221e6e360ac16efda1d2311a947332df7d8cf3892b24e19d18863fff0a376dd"),
+        (5, "4007c946883def013d8eed0316a690f68826223f",
+         "e53c2c49b7a73875605794a60d868876498fc9ef244ca8ab3705bf2d0bb1bc59"),
+    ),
+    "openwave/spin_order/charge_turns/replay.json": (
+        (3, "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
+         "d430010a29a20f23a83f9232f9c24d5f7b7276240a58ddf1dc9b82383ab0c7c8"),
     ),
     "openwave/charge/coverage/exchanged_sources/replay.json": (
-        4,
-        "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
-        "332b5a3a38e11948d3616c7602a8cb30b6a41f7dba784eefbc3da0476d3cf0d4",
+        (4, "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
+         "332b5a3a38e11948d3616c7602a8cb30b6a41f7dba784eefbc3da0476d3cf0d4"),
     ),
     "openwave/annihilation/radiation_work/replay.json": (
-        3,
-        "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
-        "648babd3db04269b95c9a067003167ff7acc6e1b042472698949e47cdacceaf9",
+        (3, "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
+         "648babd3db04269b95c9a067003167ff7acc6e1b042472698949e47cdacceaf9"),
     ),
 }
 REPLAYS = {
@@ -121,10 +126,12 @@ REPLAYS = {
     "openwave/annihilation/radiation_work/assignments/replay.json": "9653609b5b4cbcb609a8a1cc607d30318e0d42856c8f9d4f7bc98a6ebd62e195",
     "openwave/annihilation/radiation_work/late_report/replay.json": "b2fefb4d5d0ae279be08dd4ce1550d7d3baf72eb51bc5d0be5c9a2797b4d155a",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/replay.json": "b79dddfa40363235c0a64bec3abd7667824f58be3c60565e018f2036a6e71670",
-    "openwave/spin_order/charge_turns/replay.json": "d430010a29a20f23a83f9232f9c24d5f7b7276240a58ddf1dc9b82383ab0c7c8",
+    "openwave/spin_order/charge_turns/replay.json": "e0a1bd22f570f867f0aed21686a20270128043d2a0de6a9c35b2709e8d8d4d2c",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "f73959ae7c411dac75027bb33d3efb087d95a4b73d3080ccb8b9b86b81aec5be",
     "openwave/charge/coverage/exchanged_sources/replay.json": "5ddc8edb4f60802afcbeb22e70e8355e18a99d6fec0893aecd089bea869d3758",
-    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "e53c2c49b7a73875605794a60d868876498fc9ef244ca8ab3705bf2d0bb1bc59",
+    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "7dd317977ec7f9cc0c1970e121e444a921ff2291a1354ed3823763436d786aeb",
+    "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "a33eb61c10e8a83afaf632322991e09503ad61ae35bcab20dfe1d824c28bbca2",
+    "particle_identification/photon/static_response/target_work/replay.json": "c346fff69b545050d5f836279f4b9be34c8a550215c00011944457e98c6f1589",
 }
 
 
@@ -143,15 +150,16 @@ def export(candidate):
         document = "TURN.md" if path.name == "turn-replay.json" else "README.md"
         source_path = relative.with_name(document).as_posix()
         record["source"] = f"{REPOSITORY}/blob/{revision}/model/candidate_laws/level_indexed_repair/{source_path}"
-        if filename in ORIGINAL_FRAMES:
-            count, previous, digest = ORIGINAL_FRAMES[filename]
+        start = 0
+        for count, previous, digest in ORIGINAL_FRAMES.get(filename, ()):
             original = json.loads(data)
             original["frames"] = original["frames"][:count]
             before = json.dumps(original, ensure_ascii=False, indent=2) + "\n"
             if sha256(before.encode()).hexdigest() != digest:
                 raise ValueError(f"Original replay differs from the evidence in {previous}")
-            for frame in record["frames"][:count]:
+            for frame in record["frames"][start:count]:
                 frame["source"] = f"{REPOSITORY}/blob/{previous}/model/candidate_laws/level_indexed_repair/{source_path}"
+            start = count
         for frame in record["frames"]:
             if "evidence" in frame and "://" not in frame["evidence"]:
                 page = Path(frame["evidence"])

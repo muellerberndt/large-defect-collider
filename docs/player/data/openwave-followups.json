@@ -8020,7 +8020,8 @@
             "label": "Witness stations",
             "value": "7, 33, 2369, 2497"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d1ae70a6db0d8ce12f4adf927a19935984de6c0b/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/README.md"
       },
       {
         "label": "Ask what a charge meter would read",
@@ -8037,7 +8038,8 @@
             "label": "Sum for the weak doublet",
             "value": "1"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d1ae70a6db0d8ce12f4adf927a19935984de6c0b/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/README.md"
       },
       {
         "label": "Check five guide settings at one aperture",
@@ -8058,10 +8060,34 @@
             "label": "Minimum other response in a mixture",
             "value": "7.869%"
           }
-        ]
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d1ae70a6db0d8ce12f4adf927a19935984de6c0b/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/README.md"
+      },
+      {
+        "label": "Place a second aperture after the first",
+        "evidence": "two_apertures/README.md",
+        "substrate": "Send six funded paths toward pole 0. Keep the preparation and first aperture fixed while testing a complementary final aperture and a different final pole.",
+        "observer": "For preparation 1, four paths pass the first aperture. Observer 2181 gets none at final pole 10 and three at pole 3. Preparing directly at 0 gives two at pole 10.",
+        "clock": "A science payment reaches 2181 before its closing clock mark on each hit. The mark also closes every window without a hit.",
+        "reading": "The zero repeats on all five neighbour preparations. Both qubit frames fitted to the single-aperture data predict 1/5 under sharp intermediate preparation. A path-selection account predicts the joint counts.",
+        "values": [
+          {
+            "label": "Forwarded per six, five preparations",
+            "value": "4, 4, 4, 4, 4"
+          },
+          {
+            "label": "Final opposite hits per six",
+            "value": "0, 0, 0, 0, 0"
+          },
+          {
+            "label": "Pooled joint counts reproduced",
+            "value": "576"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/two_apertures/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d1ae70a6db0d8ce12f4adf927a19935984de6c0b/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/README.md"
   },
   {
     "id": "peer-period",
@@ -8409,8 +8435,158 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4007c946883def013d8eed0316a690f68826223f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/field_reversal/common_receiver/README.md"
+      },
+      {
+        "label": "Read the branch from a paid packet",
+        "evidence": "../field_reversal/common_receiver/packet/README.md",
+        "substrate": "Fund both branches in either order. Their first arrival fills a vacancy at 33363969. The second pays for the common crossing to 33360896. Put a distinct mark at the vacancy and on each incoming path.",
+        "observer": "33360896 compares its earlier receipt with the newly delivered page recording which two marks first met. This identifies the second branch with every assignment of the three marks.",
+        "clock": "The common payment reaches 33360896 on its credit 2, or on credit 3 when the field pilot visits it first.",
+        "reading": "The page distinguishes the branch while the receiver gains −⅓ on both orders. Funding a fresh turn repeats the page after the original payment has left.",
+        "values": [
+          {
+            "label": "Second branch decoded",
+            "value": "36 of 36"
+          },
+          {
+            "label": "Assignments × field settings × orders",
+            "value": "6 × 3 × 2"
+          },
+          {
+            "label": "Reference removed, incident packets",
+            "value": "identical"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/field_reversal/common_receiver/packet/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4007c946883def013d8eed0316a690f68826223f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/replay/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/replay/README.md"
+  },
+  {
+    "id": "guide-recoil",
+    "title": "Can three guide probes establish a two-product recoil?",
+    "rows": [
+      "OW-02"
+    ],
+    "preparation": "Observer 33363969 emits along two of its three doors. After both payments clear, interrogate the branches and independently price the parent’s next three jobs on copies.",
+    "scope": "The readings distinguish branch coverage and changes in paid job prices. Testing momentum balance also needs independent measurements of product momentum, parent recoil and impulse absorbed or supplied by the guide.",
+    "frames": [
+      {
+        "label": "Ask three quiet payers",
+        "substrate": "After clearance send one funded inquiry to each of the three targets. On control copies keep the parent quiet and let neighbours independently mark those targets.",
+        "observer": "The three payees’ receipt credits distinguish all eight subsets of branches. The independent markers give the same three dated probe tickets for every subset.",
+        "clock": "Each probe leaves its payer on local receipt credit zero. Each payee counts its own earlier receipts.",
+        "reading": "The three probes identify which targets got paid. A source-off preparation can duplicate that information without either emitted product.",
+        "values": [
+          {
+            "label": "Two branches 0 and 1",
+            "value": "2, 2, 1"
+          },
+          {
+            "label": "1 and 2",
+            "value": "1, 2, 2"
+          },
+          {
+            "label": "2 and 0",
+            "value": "2, 1, 2"
+          }
+        ]
+      },
+      {
+        "label": "Pulse the omitted outlet after clearance",
+        "substrate": "Offer a third grant to the parent. Compare with an independent single launch through the missing outlet and with a quiet parent preset to the same final door.",
+        "observer": "The third grant pays the predicted missing neighbour and restores all three job prices. A clean single through that door exchanges the same two price lists in reverse.",
+        "clock": "Match the parent’s third issue to the new payee’s receipt after the original two captures.",
+        "reading": "Every fixed function of the price list gives opposite changes on the pair and its complementary single. A measured single momentum could reject a balanced pair once other guide impulses and parent recoil missed by these prices are independently bounded.",
+        "values": [
+          {
+            "label": "Price savings after branches 0 and 1",
+            "value": "−1, −1, +2"
+          },
+          {
+            "label": "Savings on the missing-door single",
+            "value": "+1, +1, −2"
+          },
+          {
+            "label": "Payee of the late third grant",
+            "value": "33358336"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
+  },
+  {
+    "id": "receiver-work",
+    "title": "Can single receivers predict which of three will collect?",
+    "rows": [
+      "OW-20",
+      "OW-23",
+      "OW-29"
+    ],
+    "preparation": "On a six-station ring, a vacant receiver can catch one free release. After clearance it attempts its own next paid task on a copy. Compare its cost with the same receiver’s dark trial.",
+    "scope": "The measured unit is the grant saved on one job. Identifying an electric source, a physical range or the speed of a propagating excitation requires independent measurements.",
+    "frames": [
+      {
+        "label": "Price a single catch",
+        "substrate": "Compare a dark receiver, a direct deposit, and a launch from another station. Count the grants needed to fund the receiver’s job after each free flight.",
+        "observer": "For a launch at station 33360896 the single receiver at 32670721 saves one grant on two of its eighteen launches. Each paid task has matching records at its two ends.",
+        "clock": "Restore stocks after each launch and retain the doors left by the science payments. Stop when that opening recurs.",
+        "reading": "One captured release saves one grant on the actual job. An intact receiver visited by the same source has a different visit fraction when each instrument prepares its own next opening.",
+        "values": [
+          {
+            "label": "Grant saving per launch at 32670721",
+            "value": "1/9"
+          },
+          {
+            "label": "Intact first-visit fraction",
+            "value": "5/51"
+          },
+          {
+            "label": "Single-receiver cycle, launches",
+            "value": "18"
+          }
+        ]
+      },
+      {
+        "label": "Open competing receivers",
+        "substrate": "Measure one open receiver at a time for all six sources. Predict all 15 two-receiver settings and the held three-receiver setting by balancing the measured payments.",
+        "observer": "For a launch at 33360896, receiver 32670721 saves nothing when 33358336 and 32676864 also open. Each of the latter two saves one grant in seven launches.",
+        "clock": "Each receiver prices the same cleared science shot on its own copy. The payee’s receipt checks the completed job.",
+        "reading": "The single-receiver measurements predict every held panel. Applying each solo price independently fails on every panel. Stopping a flight changes the doors carried into the next launch.",
+        "values": [
+          {
+            "label": "Held receiver panels predicted",
+            "value": "96 of 96"
+          },
+          {
+            "label": "Source 1, receivers 0 and 3",
+            "value": "3/8, 1/8"
+          },
+          {
+            "label": "Source 3, receivers 0, 1 and 5",
+            "value": "0, 1/7, 1/7"
+          }
+        ]
+      },
+      {
+        "label": "Match the opening before comparing instruments",
+        "substrate": "On selected identical openings, insert a vacancy on one copy. Compare its paid capture with the first visit on the intact copy.",
+        "observer": "The paths match up to the catcher on all 180 comparisons. With each detector running its own continuing cycle, passive visits and active savings differ for all 30 distinct source–receiver pairs.",
+        "clock": "Compare ordered bilateral tickets through the first arrival, then full-cycle readings in the separate continuing runs.",
+        "reading": "A fixed correction per source or receiver cannot turn passive readings into reciprocal work prices. The directed product around a triangle cancels all such corrections.",
+        "values": [
+          {
+            "label": "Reciprocal triangle checks, work",
+            "value": "20 of 20"
+          },
+          {
+            "label": "Reciprocal triangle checks, passive visits",
+            "value": "3 of 20"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d410fa55b3a7b2fc498dbcc0b472d8862faa19c7/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/README.md"
   }
 ]
