@@ -8,6 +8,8 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/charge/determinant_sweep/screen_survey/replay.json": "9814edc0e63a53a91dc786bd0490f9d49a21866a",
+    "openwave/charge/determinant_sweep/screen_survey/return_meter/replay.json": "9814edc0e63a53a91dc786bd0490f9d49a21866a",
     "energy_closure/source_ratio/replay.json": "45f081773995596ab9f1f90b0da4a5b6b37752eb",
     "openwave/charge/returned_commands/interference/replay.json": "45f081773995596ab9f1f90b0da4a5b6b37752eb",
     "openwave/charge/determinant_sweep/adjoint/replay.json": "2cc7d477aa4f4c2b5c35cb81dd5000ed5b680dc0",
@@ -336,6 +338,8 @@ REPLAYS = {
     "openwave/charge/determinant_sweep/adjoint/replay.json": "f22ec5727d46986e9c3b812ca7088f2ee6d3e2f80df92f5569389f82337191f2",
     "openwave/charge/returned_commands/interference/replay.json": "21c813a7d8e2fbe593ccea6973e24998eec8aba66f83a27dc57fe442eb0ecda3",
     "energy_closure/source_ratio/replay.json": "4b7e1ff3283bee19c54a6070e2d7461583f52936142287b6313874995e1f73b7",
+    "openwave/charge/determinant_sweep/screen_survey/return_meter/replay.json": "dc14ef27865e7538b6fba3f3e1f30300eede466505150f2a99ace28d3ef3e874",
+    "openwave/charge/determinant_sweep/screen_survey/replay.json": "b9f0b8ad29095e6fd5ec36b17676fb56e221f9093009fb585c41266f83bdbc5e",
 }
 
 
