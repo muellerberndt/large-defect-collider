@@ -4,7 +4,7 @@
 
 A kernel and a player for the repair law of Observer Patch Holography: level-indexed repair, version 0.1.
 
-[Player](https://ldc.floatingpragma.ai/) · [Experiments](https://ldc.floatingpragma.ai/experiments.html) · [Simulation data](https://floatingpragma.ai/experiments/) · [Records API](https://ka7e2gruk9.execute-api.us-east-1.amazonaws.com/lir)
+[Player](https://ldc.floatingpragma.ai/) · [Experiments](https://ldc.floatingpragma.ai/experiments.html) · [Simulation data](https://floatingpragma.ai/experiments/) · [Records API](https://ka7e2gruk9.execute-api.us-east-1.amazonaws.com/lir) · [Repair-network theory](https://philpapers.org/rec/MUEAAS-2)
 
 Every experiment has the same layout. The left panel shows the screen of homes as the repair settles it. The right panel shows what a named observer reads in its own book, and each reading uses only the entries that observer holds at the entry shown. Each view says what the reader supplies: a detector, a chart, a choice of comparison or a calibration. A version is a count on the observer's own book, and a credit count is the observer's own clock reading. Elapsed time enters only through a calibrated clock, and a view without one says so.
 
