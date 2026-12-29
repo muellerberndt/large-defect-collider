@@ -141,6 +141,11 @@ export const openwaveCases = [
   {id: 'pair-release-return', file: 'followups', revision: 'aa4450987', rows: ['OW-16', 'OW-31'], question: 'Can two separated deposits trigger a return that either alone misses?'},
   {id: 'single-parent-products', file: 'followups', revision: 'c7cda2918', rows: ['OW-01'], question: 'Can a single parent prepare two separately testable products?'},
   {id: 'ask-after-matched-arrival', file: 'followups', revision: 'c7cda2918', rows: ['OW-29', 'OW-30'], question: 'Can a catcher identify two identical arrivals by asking a relay?'},
+  {id: 'continuing-catcher-pulses', file: 'followups', revision: 'ca4e6619e', rows: ['OW-30', 'OW-31'], question: 'Does a catcher remember its first arrival?'},
+  {id: 'pair-return-job-price', file: 'followups', revision: 'ca4e6619e', rows: ['OW-16', 'OW-31'], question: 'Who can spend the extra return at 389?'},
+  {id: 'returned-charge-commands', file: 'followups', revision: '97735f3eb', rows: ['OW-01', 'OW-12'], question: 'Who can tell which paid command came first?'},
+  {id: 'two-source-spatial-modes', file: 'followups', revision: '97735f3eb', rows: ['OW-31'], question: 'When does a second spatial work mode appear?'},
+  {id: 'guide-capture-clock', file: 'followups', revision: '18519f7df', rows: ['OW-31'], question: 'Which return pays the central catcher on its third contact?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 

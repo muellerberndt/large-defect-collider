@@ -13894,5 +13894,454 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c7cda29184f511a60a95e448629d89563d1549dd/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/one_grant/three_clocks/return_query/README.md"
+  },
+  {
+    "id": "continuing-catcher-pulses",
+    "rows": [
+      "OW-30",
+      "OW-31"
+    ],
+    "title": "Does a catcher remember its first arrival?",
+    "preparation": "Admit two single grants at 32670721 on the same six-station ring. A separate motor keeps paying catcher 32670726 through both releases.",
+    "scope": "The earlier paid route predicts the next capture. The alternating arrival bins depend on the guide and the motor setting. A bound transition frequency remains open.",
+    "frames": [
+      {
+        "label": "Compare two releases on one guide",
+        "substrate": "The first deposit stays in its catcher. The source then admits a second grant with the working doors as the first release left them.",
+        "observer": "Catcher 32670726 records the payer on every receipt across 320 openings.",
+        "clock": "The second grant is admitted at the catcher's fifteenth motor mark.",
+        "reading": "Each pulse reaches this catcher equally often. The first hit makes a second hit less likely on these same openings.",
+        "values": [
+          {
+            "label": "First catches",
+            "value": "144"
+          },
+          {
+            "label": "Second catches",
+            "value": "144"
+          },
+          {
+            "label": "Both caught",
+            "value": "22"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca4e6619e8185e2e41b9672092ea45fc405ffe43/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/one_grant/second_release/README.md"
+      },
+      {
+        "label": "Withhold the second flight",
+        "substrate": "Advance each surveyed door by the issues on the first flight. Use the matching solo preparation to predict the later path.",
+        "observer": "The same catcher classifies every second hit as early or late using its own receipts.",
+        "clock": "Two fresh copies postpone the second grant to motor marks 16 and 17. Every predicted path survives both waits.",
+        "reading": "Every early second hit follows a first miss. Every late one follows a first catch.",
+        "values": [
+          {
+            "label": "Early after first miss",
+            "value": "122"
+          },
+          {
+            "label": "Late after first hit",
+            "value": "22"
+          },
+          {
+            "label": "Matched openings",
+            "value": "320"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca4e6619e8185e2e41b9672092ea45fc405ffe43/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/one_grant/second_release/README.md"
+      },
+      {
+        "label": "Change the clock at the same catcher",
+        "substrate": "On the six-station ring every return to the source takes an even number of ring steps before the final outward payment.",
+        "observer": "The isolated releases reach the source's own catcher in seven populated bins, all odd on the faster schedule.",
+        "clock": "Giving the motor one job per science issue instead of a full three-job turn dates precisely the same routes differently.",
+        "reading": "The alternating pattern changes on the catcher clock. Each flight makes one terminal payment.",
+        "values": [
+          {
+            "label": "Fast odd-even contrast",
+            "value": "1"
+          },
+          {
+            "label": "Slower contrast",
+            "value": "11/36"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca4e6619e8185e2e41b9672092ea45fc405ffe43/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/one_grant/second_release/README.md"
+      },
+      {
+        "label": "Follow the longest free flight",
+        "substrate": "Use the same six initial ring doors. Allow their exterior neighbours to forward by giving each one resident before launch.",
+        "observer": "The source receives two returns with the near collectors and five with the farther collectors. Both ends sign every transfer.",
+        "clock": "The source counts incoming receipts. Flight lengths here count contacts along the path.",
+        "reading": "Both unrestricted releases attain the exact ceilings for their respective outlet arrangements.",
+        "values": [
+          {
+            "label": "Near contacts",
+            "value": "13"
+          },
+          {
+            "label": "Far contacts",
+            "value": "38"
+          },
+          {
+            "label": "Far source returns",
+            "value": "5"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca4e6619e8185e2e41b9672092ea45fc405ffe43/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/one_grant/second_release/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca4e6619e8185e2e41b9672092ea45fc405ffe43/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/one_grant/second_release/README.md"
+  },
+  {
+    "id": "pair-return-job-price",
+    "title": "Who can spend the extra return at 389?",
+    "rows": [
+      "OW-16",
+      "OW-31"
+    ],
+    "preparation": "Release the restored pair one contact apart on complete Level 2. 389 receives the prepaid marks from 138 and 412. Buy named jobs on the same apparatus at the second mark, with the earlier exterior proceeds present in all arms.",
+    "scope": "Local spendable work on this timed trial and its restored 54-payment demand. An effective particle binding energy remains open.",
+    "frames": [
+      {
+        "label": "Buy the same jobs after the second mark",
+        "substrate": "Buy one three-door turn each at 389 and 387. They are non-neighbours. At 390 the first job pays 387 and the next pays 389.",
+        "observer": "Either science deposit alone funds the first job at 390. Both together fund its second job too. 389 can then pay all three neighbours without buying another grant.",
+        "clock": "389 closes at its receipt from 412. Both buyers hold their other contacts until called. Prices are ordered blank, near only, far only, paid pair.",
+        "reading": "The early connected prices at the two buyers have opposite signs.",
+        "values": [
+          {
+            "label": "Price at 389",
+            "value": "1 / 1 / 1 / 0"
+          },
+          {
+            "label": "Price at 387",
+            "value": "3 / 2 / 2 / 2"
+          },
+          {
+            "label": "Connected prices at 389 / 387",
+            "value": "−1 / +1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca4e6619e8185e2e41b9672092ea45fc405ffe43/model/candidate_laws/level_indexed_repair/openwave/pair_release/transient_work/README.md"
+      },
+      {
+        "label": "Delay the second grant by one entry",
+        "substrate": "Hold the far input until 390 either receives from 389 or pays its first job. After buying the two earlier turns, buy a full three-door turn at 390 itself.",
+        "observer": "A later admission misses the return to 389. The missing grant of buying power is available at 390 instead.",
+        "clock": "The delayed admissions use the actual receiving and issuing marks one entry apart on 390’s local book.",
+        "reading": "The timing moves the buying power between observers and preserves the total price of the three turns.",
+        "values": [
+          {
+            "label": "Early prices at 389 / 387 / 390",
+            "value": "0 / 2 / 1"
+          },
+          {
+            "label": "Late prices at 389 / 387 / 390",
+            "value": "1 / 2 / 0"
+          },
+          {
+            "label": "Total price, early / late",
+            "value": "3 / 3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca4e6619e8185e2e41b9672092ea45fc405ffe43/model/candidate_laws/level_indexed_repair/openwave/pair_release/transient_work/README.md"
+      },
+      {
+        "label": "Restore the buyers and price the exterior",
+        "substrate": "Complete the prescribed 54 payments among 11 senders and their neighbours, restoring the working balances and doors. Then buy the same 60 exterior jobs as on a copy of the common opening.",
+        "observer": "The exterior buyers save 17 grants. On the pair arm, withholding one restoration grant still clears all prescribed payments but raises 138’s next-turn price by one.",
+        "clock": "The completion and redemption cuts are defined by each buyer’s counted contacts. Science inputs and common preparation are excluded from fresh job funding.",
+        "reading": "The fully restored apparatus credits one unit for each science input, including both units in the paid pair.",
+        "values": [
+          {
+            "label": "Restored funding, blank / near / far / pair",
+            "value": "17 / 16 / 16 / 15"
+          },
+          {
+            "label": "Exterior price, before / after",
+            "value": "58 / 41"
+          },
+          {
+            "label": "Net yield, blank / near / far / pair",
+            "value": "0 / 1 / 1 / 2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca4e6619e8185e2e41b9672092ea45fc405ffe43/model/candidate_laws/level_indexed_repair/openwave/pair_release/transient_work/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca4e6619e8185e2e41b9672092ea45fc405ffe43/model/candidate_laws/level_indexed_repair/openwave/pair_release/transient_work/README.md"
+  },
+  {
+    "id": "returned-charge-commands",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "title": "Which order reached the charged-product detector?",
+    "preparation": "Prepare each of six isolated catches with one grant from parent 33363969. Keep the target and ring working; let exterior stations retain their receipts. Pay a common commissioning pass.",
+    "scope": "The runs establish work, source-off controls and local order. A separate theorem predicts which coherent visibility would certify three modes; that phase was not acquired.",
+    "frames": [
+      {
+        "label": "Two repeatable purchases",
+        "substrate": "Command A admits nine grants at four ring stations, one flight at a time. B reverses the admission order. Neither funds the product directly.",
+        "observer": "The target makes three outgoing payments on each command and records three receipts from its ring neighbour.",
+        "clock": "On each separate bid copy the target buys its next job for one extra grant after the working hands return.",
+        "reading": "The nine grants give 33 physical transfers and restore every working holding and door. Exterior receipts remain funded.",
+        "values": [
+          {
+            "label": "Grants per command",
+            "value": "9"
+          },
+          {
+            "label": "Transfers per command",
+            "value": "33"
+          }
+        ]
+      },
+      {
+        "label": "Read the order away from the source",
+        "substrate": "On the 33360903 preparation run AB or BA after the same common pass.",
+        "observer": "Observer 33358336 records payer 32670721 on AB and 33363969 on BA. It receives no source grant during either command.",
+        "clock": "The distinguishing receipt is number 5 on 33358336’s own clock.",
+        "reading": "All six target neighbours distinguish AB from BA. Each target's own receipt and issue words are identical across the two orders.",
+        "values": [
+          {
+            "label": "Distinct neighbour orders",
+            "value": "6"
+          },
+          {
+            "label": "Identical target orders",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "Repeat with the original source off",
+        "substrate": "Start the same guides with each catcher vacant and omit the parent's single science grant. Run the common commissioning pass.",
+        "observer": "All six targets go from two grants for their first job to one. One pass can prepare a deposit without the original source.",
+        "clock": "After commissioning count B's events from the start of the command. The original clocks retain their history.",
+        "reading": "Five blank targets also reproduce the caught target’s entire B word. A paid return cannot by itself identify an internal response of the product.",
+        "values": [
+          {
+            "label": "Blank prices before / after",
+            "value": "2 / 1"
+          },
+          {
+            "label": "Matching blank B words",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Held coherent test",
+        "substrate": "On one product, compare a qualified unitary command with a matched bypass after one or three uses. Both arms require common reference and loss calibration.",
+        "observer": "For a one-command visibility magnitude at most 0.2, any two occupied eigenphases give a three-command magnitude at most 0.568.",
+        "clock": "Hold enrollment and the repeated command fixed. Keep timing and previous order records from revealing the compared arm.",
+        "reading": "A lower limit above 0.568 would certify at least three coherent eigenphases. The experiment measured paid records; qualifying the participating colour or electric action remains open.",
+        "values": [
+          {
+            "label": "One-command upper bound",
+            "value": "1/5"
+          },
+          {
+            "label": "Two-mode held upper bound",
+            "value": "71/125"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/97735f3eb8803c7faada446abb183d1a1856d0c5/model/candidate_laws/level_indexed_repair/openwave/charge/returned_commands/README.md"
+  },
+  {
+    "id": "two-source-spatial-modes",
+    "rows": [
+      "OW-31"
+    ],
+    "title": "Move two returners and measure a standing work pattern",
+    "preparation": "On a 31-station guide a resident at either source's side neighbour can pay work back into the line. Launch one grant at a time and retain the working doors reached at clearance. Use a complete Level 3 sphere and a bounded Level 202 patch.",
+    "scope": "Native static work per admitted grant. Identifying the same modes by their free frequencies and spectroscopic energies remains open.",
+    "frames": [
+      {
+        "label": "Try eight ways to move the same input work",
+        "substrate": "Compare a flat demand with a demand that rises on the right and falls on the left. Try moving more input from the left tip to the right.",
+        "observer": "All 31 stations report the work on each door. The two side residents must also complete their turns.",
+        "clock": "Each station closes on its counted local receipts and issues. All working doors recover their openings on a winning bid.",
+        "reading": "Both mounts give the same unique winning bids. A zero bid means the signed work and source profiles coincide.",
+        "values": [
+          {
+            "label": "Returners at ±3",
+            "value": "+3 extra grants moved"
+          },
+          {
+            "label": "Returners at ±4",
+            "value": "+0 extra grants moved"
+          },
+          {
+            "label": "Returners at ±6",
+            "value": "-2 extra grants moved"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/97735f3eb8803c7faada446abb183d1a1856d0c5/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/README.md"
+      },
+      {
+        "label": "Launch at only one source",
+        "substrate": "On independent copies, send all 4,096 grants to the left source or all to the right. Keep the other source available to return work.",
+        "observer": "Weight each station's paid jobs divided by three by the odd spatial profile oriented towards the launch, then subtract the input of 4,096.",
+        "clock": "The stations tally their own jobs as the launches clear. A partial last turn contributes a bounded residue.",
+        "reading": "On the complete sphere the two outside spacings give opposite signs even without a standing pattern in the input.",
+        "values": [
+          {
+            "label": "±3 · left / right launch",
+            "value": "-164.44 / -164.62"
+          },
+          {
+            "label": "±4 · left / right launch",
+            "value": "+0.47 / +2.03"
+          },
+          {
+            "label": "±6 · left / right launch",
+            "value": "+145.54 / +146.02"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/97735f3eb8803c7faada446abb183d1a1856d0c5/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/README.md"
+      },
+      {
+        "label": "Repeat on a Level 202 patch",
+        "substrate": "Place the same contact layout in a bounded Level 202 opening and repeat the single-source launches.",
+        "observer": "The local transfer books again distinguish the two sides of the threshold. At the threshold the point launch is within its finite-turn error.",
+        "clock": "All values are sums of local job counts. The ±4 equality is resolved by the restored-door trial.",
+        "reading": "Ordinary repair supports one sub-unit spatial cost at ±3 and two at ±6 under these boundary conditions.",
+        "values": [
+          {
+            "label": "±3 · left / right launch",
+            "value": "-163.62 / -164.60"
+          },
+          {
+            "label": "±4 · left / right launch",
+            "value": "+0.78 / +2.97"
+          },
+          {
+            "label": "±6 · left / right launch",
+            "value": "+145.43 / +146.16"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/97735f3eb8803c7faada446abb183d1a1856d0c5/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/97735f3eb8803c7faada446abb183d1a1856d0c5/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/README.md"
+  },
+  {
+    "id": "guide-capture-clock",
+    "title": "Can a center catcher time an odd spatial drive?",
+    "rows": [
+      "OW-31"
+    ],
+    "preparation": "On the 31-station guide with side returners at ±4, compare the flat drive to the same drive plus an odd tent. Each makes 776 individual launches, carrying forward the working doors.",
+    "scope": "Local paid capture times on the supplied guide and motor schedule. A transition frequency and binding energy remain open.",
+    "frames": [
+      {
+        "label": "Pay a clock beside the center catcher",
+        "substrate": "A separate motor spends 75 grants on three neighbours. Its first receipt at the catcher triggers one science grant. The motor completes 25 turns even on a science blank.",
+        "observer": "The catcher distinguishes receipts from the motor and from the central guide station. The two drives deliver equal total science work but different first-bin counts.",
+        "clock": "Every shot starts on the first received motor payment. The fine program permits one science job before the next received tick.",
+        "reading": "The catcher's timing separates two drives with equal static central totals.",
+        "values": [
+          {
+            "label": "Total center captures, flat / plus odd",
+            "value": "24 / 24"
+          },
+          {
+            "label": "Level 3, first bin",
+            "value": "6 / 7"
+          },
+          {
+            "label": "Level 202, first bin",
+            "value": "6 / 7"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/18519f7dfde1f76f043129546ccf3b15f7915775/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/timed/README.md"
+      },
+      {
+        "label": "Admit the center's grants first",
+        "substrate": "Keep every source dose fixed. Move the 24 launches at the central station to the front of each campaign, starting from the same working doors.",
+        "observer": "Only a launch at the center with its door pointing directly to the catcher can arrive before the second tick. With the reordered openings, both drives give the same first-bin count.",
+        "clock": "The first 24 entire science and motor records now match between drives. Their later capture histograms differ.",
+        "reading": "Even the flat drive changes when reordered. Prior payments turning the guide doors matter to the timer.",
+        "values": [
+          {
+            "label": "Level 3, reordered first bin",
+            "value": "7 / 7"
+          },
+          {
+            "label": "Level 202, reordered first bin",
+            "value": "7 / 7"
+          },
+          {
+            "label": "Identical opening shots",
+            "value": "24"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/18519f7dfde1f76f043129546ccf3b15f7915775/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/timed/README.md"
+      },
+      {
+        "label": "Slow the motor and predict the bins",
+        "substrate": "Repeat the original campaigns, allowing one motor job per science opportunity instead of a complete motor turn. Its three-door cycle now places three early science opportunities in the first bin.",
+        "observer": "The slower counts are obtained by grouping three adjacent fine bins. Every science word agrees with the original freely cleared launches on that mounting.",
+        "clock": "These are actual incoming ticks under two supplied permission schedules. Their period in seconds is uncalibrated.",
+        "reading": "The observed temporal contrast is sensitive to the launch history and clock cadence.",
+        "values": [
+          {
+            "label": "Level 3, slower first bin",
+            "value": "14 / 12"
+          },
+          {
+            "label": "Level 202, slower first bin",
+            "value": "17 / 18"
+          },
+          {
+            "label": "Total center captures, flat / plus odd",
+            "value": "24 / 24"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/18519f7dfde1f76f043129546ccf3b15f7915775/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/timed/README.md"
+      },
+      {
+        "label": "Predict which return pays the catcher",
+        "substrate": "Select a center launch that makes two contacts and comes straight back. The center now pays the cyclic successor of its first door. The surveyed contact order reverses between mountings.",
+        "observer": "On Level 3 a return from the right pays the catcher next. On Level 202 a return from the left does. The opposite returns miss on the third contact.",
+        "clock": "The held center-first campaigns share their central launches. Count them once per mounting. A successful catch on contact three is between the third and fourth motor ticks on the fine schedule.",
+        "reading": "The returning neighbour predicts which paid receiver reading occurs next.",
+        "values": [
+          {
+            "label": "Level 3, after left and right returns",
+            "value": "0/5 and 1/1"
+          },
+          {
+            "label": "Level 202, after left and right returns",
+            "value": "1/1 and 0/5"
+          },
+          {
+            "label": "Ticks before a successful capture",
+            "value": "3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/18519f7dfde1f76f043129546ccf3b15f7915775/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/timed/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/18519f7dfde1f76f043129546ccf3b15f7915775/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/timed/README.md"
   }
 ]

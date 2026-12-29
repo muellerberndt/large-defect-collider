@@ -8,6 +8,11 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "outer_binding/guide_modes/timed/replay.json": "18519f7dfde1f76f043129546ccf3b15f7915775",
+    "outer_binding/guide_modes/replay.json": "97735f3eb8803c7faada446abb183d1a1856d0c5",
+    "openwave/charge/returned_commands/replay.json": "97735f3eb8803c7faada446abb183d1a1856d0c5",
+    "openwave/pair_release/transient_work/replay.json": "ca4e6619e8185e2e41b9672092ea45fc405ffe43",
+    "particle_identification/photon/static_response/mass_support/one_grant/second_release/replay.json": "ca4e6619e8185e2e41b9672092ea45fc405ffe43",
     "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/return_query/replay.json": "c7cda29184f511a60a95e448629d89563d1549dd",
     "openwave/charge/single_parent_preparation/replay.json": "c7cda29184f511a60a95e448629d89563d1549dd",
     "openwave/pair_release/replay.json": "aa4450987a3049d51d810e7dcc83589b6eb40d8f",
@@ -320,6 +325,11 @@ REPLAYS = {
     "openwave/pair_release/replay.json": "2af140a9014490d8ed762e15f6e4877060f3edc3b069ec33bcc26db78d92db2d",
     "openwave/charge/single_parent_preparation/replay.json": "4fd7531a8694a6e4f1886446775f70bac63382be84a8c8ebb5edef837c7b0de6",
     "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/return_query/replay.json": "7be082269da43adae866b243eec6f46dc8c86ce99ea587a56a4ea5ba56d82387",
+    "particle_identification/photon/static_response/mass_support/one_grant/second_release/replay.json": "db55777a16b0d85fbc4e2b653753d33bfdabd99ba0222f498d62cd295974eb30",
+    "openwave/pair_release/transient_work/replay.json": "ed0be2e0c01dc2482c2a0d6fcb7d7cb9a5f353f468b03678d76b79362d6a18fa",
+    "openwave/charge/returned_commands/replay.json": "db3f2cb17b151d1a0eee67d7e398206a7f4643616a6f1ed752455f62c5529710",
+    "outer_binding/guide_modes/replay.json": "de6f5d42b35c68114ef2a662fa25e705d21b1d986f33850ef6c44693171560ab",
+    "outer_binding/guide_modes/timed/replay.json": "e1c1bb8146c967a5a9b6e597cd8a4879eca3df0912a6fb97e8e63be975d3590a",
 }
 
 
