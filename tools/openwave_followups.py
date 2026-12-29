@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/propagation/ordinary_front/single_issue/absorbers/common_receiver/replay.json": "743ea4faf6dc3a31e9654cda51b26001e4f76c35",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/replay.json": "cadbef13de2e962c4cd907c0cc942233c21f7363",
     "particle_identification/joint/pair_line/return_scan/guide_replay.json": "cadbef13de2e962c4cd907c0cc942233c21f7363",
     "openwave/spin_order/charge_turns/two_apertures/orbit/enclosed/replay.json": "cadbef13de2e962c4cd907c0cc942233c21f7363",
@@ -228,6 +229,7 @@ REPLAYS = {
     "openwave/spin_order/charge_turns/two_apertures/orbit/enclosed/replay.json": "a04705f00c5f55ae4b379b56934d4f1d0d0562bc4d515728e580b52b72dbb913",
     "particle_identification/joint/pair_line/return_scan/guide_replay.json": "5b9d3067ce62606c17fbf99a2d268ab9000d567aa8a59151aca0932b11ae9a47",
     "particle_identification/photon/charged_target/converted_pair/rest_probe/phase_survey/replay.json": "898b1556d531e68911a4c73ff951ab1b5c80fcbe035b676223e725b1238e3829",
+    "particle_identification/propagation/ordinary_front/single_issue/absorbers/common_receiver/replay.json": "273e618255351e97bc91ea4726e0b49a5ed28ee45e2aaab26538e1b346300d28",
 }
 
 

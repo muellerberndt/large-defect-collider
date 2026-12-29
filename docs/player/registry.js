@@ -97,6 +97,7 @@ export const openwaveCases = [
   {id: 'same-axis-return', file: 'followups', revision: 'cadbef13d', rows: ['OW-07'], question: 'Who receives a full turn about the same axis?'},
   {id: 'x-guide-grant', file: 'followups', revision: 'cadbef13d', rows: ['OW-02', 'OW-30'], question: 'Which grant paid for the return?'},
   {id: 'x-two-clock-reports', file: 'followups', revision: 'cadbef13d', rows: ['OW-02', 'OW-03'], question: 'What can R time from two received reports?'},
+  {id: 'same-inlet-237', file: 'followups', revision: '743ea4faf', rows: ['OW-04', 'OW-07'], question: 'Can two paths give the same paid receipt?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
