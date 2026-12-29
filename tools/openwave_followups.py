@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/replay.json": "061a8487a7e39643f42b1ad05fce420c8e7107d6",
     "openwave/charge/determinant_sweep/screen_survey/pair_counter/replay.json": "9d2b17962c84958eec9953543cff7c3ece10abc1",
     "openwave/charge/determinant_sweep/screen_survey/determinant/which_path/replay.json": "9d2b17962c84958eec9953543cff7c3ece10abc1",
     "openwave/charge/returned_commands/interference/two_copies/replay.json": "9d2b17962c84958eec9953543cff7c3ece10abc1",
@@ -354,6 +355,7 @@ REPLAYS = {
     "openwave/charge/returned_commands/interference/two_copies/replay.json": "669e289437cd019d1e152aa9b0472926dfc173c02e616dfbadd6db86cc4f98bc",
     "openwave/charge/determinant_sweep/screen_survey/determinant/which_path/replay.json": "01b45d7b925fbecd853f847432b07fefb446629a10d0ea4fcccd76b0f7e72d3f",
     "openwave/charge/determinant_sweep/screen_survey/pair_counter/replay.json": "724aa0732327b99a06bf20f3666550435c0f39e41f0d91057e3229db727ccbe7",
+    "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/replay.json": "ecfb298d273751065e8c48b8c48900d4526537aa09cab67ea6adce579801c1af",
 }
 
 

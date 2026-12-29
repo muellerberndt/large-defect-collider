@@ -158,6 +158,7 @@ export const openwaveCases = [
   {id: 'two-copy-phase-control', file: 'followups', revision: '9d2b17962', rows: ['OW-01', 'OW-12'], question: 'Can two copies reveal a phase?'},
   {id: 'late-tour-report', file: 'followups', revision: '9d2b17962', rows: ['OW-01'], question: 'Can a later payment reveal which tour was prepared?'},
   {id: 'two-register-pair-count', file: 'followups', revision: '9d2b17962', rows: ['OW-01'], question: 'Can two independent routes imitate a pair coincidence?'},
+  {id: 'portable-packet-charge', file: 'followups', revision: '061a8487a', rows: ['OW-01'], question: 'Can sign and work alone define the charge of a travelling packet?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
