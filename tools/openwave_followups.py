@@ -3,11 +3,12 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "fcc5848b1b9742bf47607fa6b9963e99d14c3db2",
+    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "4007c946883def013d8eed0316a690f68826223f",
     "openwave/charge/coverage/exchanged_sources/replay.json": "1298b8acefb0b96a9d92394c12b1a422a124b433",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
     "openwave/spin_order/charge_turns/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
@@ -51,6 +52,11 @@ REPLAY_REVISIONS = {
 REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 # Preserve the published evidence links when a later experiment extends a deck.
 ORIGINAL_FRAMES = {
+    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": (
+        4,
+        "fcc5848b1b9742bf47607fa6b9963e99d14c3db2",
+        "f221e6e360ac16efda1d2311a947332df7d8cf3892b24e19d18863fff0a376dd",
+    ),
     "openwave/charge/coverage/exchanged_sources/replay.json": (
         4,
         "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
@@ -118,7 +124,7 @@ REPLAYS = {
     "openwave/spin_order/charge_turns/replay.json": "d430010a29a20f23a83f9232f9c24d5f7b7276240a58ddf1dc9b82383ab0c7c8",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "f73959ae7c411dac75027bb33d3efb087d95a4b73d3080ccb8b9b86b81aec5be",
     "openwave/charge/coverage/exchanged_sources/replay.json": "5ddc8edb4f60802afcbeb22e70e8355e18a99d6fec0893aecd089bea869d3758",
-    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "f221e6e360ac16efda1d2311a947332df7d8cf3892b24e19d18863fff0a376dd",
+    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "e53c2c49b7a73875605794a60d868876498fc9ef244ca8ab3705bf2d0bb1bc59",
 }
 
 
@@ -155,8 +161,7 @@ def export(candidate):
                                       for folder in ("experiments", "openwave"))
                 if page.is_absolute() or not within_evidence or not target.is_file():
                     raise ValueError(f"Invalid frame evidence in {path}: {page}")
-                frame["source"] = (f"{REPOSITORY}/blob/{revision}/model/candidate_laws/"
-                                   f"level_indexed_repair/{target.relative_to(root).as_posix()}")
+                frame["source"] = urljoin(frame.get("source", record["source"]), page.as_posix())
         result.append(record)
     return json.dumps(result, ensure_ascii=False, indent=2) + "\n"
 

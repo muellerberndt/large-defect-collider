@@ -5,6 +5,7 @@ import json
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
+from openwave_followups import ORIGINAL_FRAMES
 
 from browser_site import DOCS, fits, served
 
@@ -339,6 +340,17 @@ def public_blob(request, link):
     return response
 
 
+def frame_evidence_url(source, index, evidence):
+    """Resolve relative evidence at the revision that first published this frame."""
+    prefix, relative = source.split("/model/candidate_laws/level_indexed_repair/")
+    archive = relative.removeprefix("experiments/").rsplit("/", 1)[0] + "/replay.json"
+    previous = ORIGINAL_FRAMES.get(archive)
+    if previous and index < previous[0]:
+        prefix = prefix.rsplit("/", 1)[0] + "/" + previous[1]
+        source = prefix + "/model/candidate_laws/level_indexed_repair/" + relative
+    return urljoin(source, evidence)
+
+
 def check_published_sources(request, cases):
     for key in LATEST:
         collection, case = cases[key]
@@ -359,9 +371,9 @@ def check_published_sources(request, cases):
                 subset = [{k: v for k, v in frame.items() if k != "source"}
                           for frame in updates if frame["source"] == earlier]
                 assert archived.json() == {**expected, "frames": subset}, key
-            for frame in case["frames"]:
+            for index, frame in enumerate(case["frames"]):
                 if "source" in frame and "evidence" in frame:
-                    target = urljoin(source, frame["evidence"])
+                    target = frame_evidence_url(source, index, frame["evidence"])
                     assert frame["source"] == target, key
                     public_blob(request, target)
         assert source.endswith("/README.md"), source
