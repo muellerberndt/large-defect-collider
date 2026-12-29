@@ -8,10 +8,10 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/photon/static_response/target_work/replay.json": "11f11a1d7f86559d0234fb359fd3df44cfe8d304",
+    "particle_identification/photon/static_response/target_work/replay.json": "a577ba1ae4f406c92d81408f73e3739319e3b0b0",
     "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
-    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "11f11a1d7f86559d0234fb359fd3df44cfe8d304",
-    "openwave/charge/coverage/exchanged_sources/replay.json": "1298b8acefb0b96a9d92394c12b1a422a124b433",
+    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "a577ba1ae4f406c92d81408f73e3739319e3b0b0",
+    "openwave/charge/coverage/exchanged_sources/replay.json": "a577ba1ae4f406c92d81408f73e3739319e3b0b0",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
     "openwave/spin_order/charge_turns/replay.json": "11f11a1d7f86559d0234fb359fd3df44cfe8d304",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/replay.json": "be46f9d73b0217f6983c2c922dbd7efe888e1369",
@@ -53,6 +53,9 @@ REPLAY_REVISIONS = {
 }
 REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
 # Preserve the published evidence links when a later experiment extends a deck.
+ROWS_SINCE_FRAME = {
+    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": {"OW-03": 8},
+}
 ORIGINAL_FRAMES = {
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": (
         (4, "fcc5848b1b9742bf47607fa6b9963e99d14c3db2",
@@ -61,10 +64,14 @@ ORIGINAL_FRAMES = {
          "e53c2c49b7a73875605794a60d868876498fc9ef244ca8ab3705bf2d0bb1bc59"),
         (6, "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
          "7dd317977ec7f9cc0c1970e121e444a921ff2291a1354ed3823763436d786aeb"),
+        (7, "11f11a1d7f86559d0234fb359fd3df44cfe8d304",
+         "f217ef517ffcf7478e16ffe1e41195f709762a95ea10bde0b6c7ae34c0e27336"),
     ),
     "particle_identification/photon/static_response/target_work/replay.json": (
         (3, "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
          "c346fff69b545050d5f836279f4b9be34c8a550215c00011944457e98c6f1589"),
+        (5, "11f11a1d7f86559d0234fb359fd3df44cfe8d304",
+         "3fb8fb20a8ded8d3bccaff1ca40f88b257e016ee42187e6e1553433abf9fae5c"),
     ),
     "openwave/spin_order/charge_turns/replay.json": (
         (3, "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
@@ -75,6 +82,8 @@ ORIGINAL_FRAMES = {
     "openwave/charge/coverage/exchanged_sources/replay.json": (
         (4, "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
          "332b5a3a38e11948d3616c7602a8cb30b6a41f7dba784eefbc3da0476d3cf0d4"),
+        (6, "1298b8acefb0b96a9d92394c12b1a422a124b433",
+         "5ddc8edb4f60802afcbeb22e70e8355e18a99d6fec0893aecd089bea869d3758"),
     ),
     "openwave/annihilation/radiation_work/replay.json": (
         (3, "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
@@ -136,10 +145,10 @@ REPLAYS = {
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/replay.json": "b79dddfa40363235c0a64bec3abd7667824f58be3c60565e018f2036a6e71670",
     "openwave/spin_order/charge_turns/replay.json": "a54ae1047739fecefce2d941dc09117f387fc3c0f858204abf615c5f5b5ebd94",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "f73959ae7c411dac75027bb33d3efb087d95a4b73d3080ccb8b9b86b81aec5be",
-    "openwave/charge/coverage/exchanged_sources/replay.json": "5ddc8edb4f60802afcbeb22e70e8355e18a99d6fec0893aecd089bea869d3758",
-    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "f217ef517ffcf7478e16ffe1e41195f709762a95ea10bde0b6c7ae34c0e27336",
+    "openwave/charge/coverage/exchanged_sources/replay.json": "bc9c9c34636e66308c3afb67c545e81d2e724e30dbf95fd5fc3b5865d9c4cfa5",
+    "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "c466c4f1f24563d30c4c5853f5eefbf25b9a6f02f6c7e8caddaff7a570e0eba0",
     "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "a33eb61c10e8a83afaf632322991e09503ad61ae35bcab20dfe1d824c28bbca2",
-    "particle_identification/photon/static_response/target_work/replay.json": "3fb8fb20a8ded8d3bccaff1ca40f88b257e016ee42187e6e1553433abf9fae5c",
+    "particle_identification/photon/static_response/target_work/replay.json": "a335f329a9b54961b156e7e124a911e227575cfd9a6525066ef6be93ac376dba",
 }
 
 
@@ -162,6 +171,8 @@ def export(candidate):
         for count, previous, digest in ORIGINAL_FRAMES.get(filename, ()):
             original = json.loads(data)
             original["frames"] = original["frames"][:count]
+            additions = ROWS_SINCE_FRAME.get(filename, {})
+            original["rows"] = [row for row in original["rows"] if additions.get(row, 1) <= count]
             before = json.dumps(original, ensure_ascii=False, indent=2) + "\n"
             if sha256(before.encode()).hexdigest() != digest:
                 raise ValueError(f"Original replay differs from the evidence in {previous}")

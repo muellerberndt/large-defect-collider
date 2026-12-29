@@ -8335,9 +8335,32 @@
         ],
         "evidence": "mixed/dated/README.md",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1298b8acefb0b96a9d92394c12b1a422a124b433/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/exchanged_sources/mixed/dated/README.md"
+      },
+      {
+        "label": "Distinguish a sharp half from a whole charge",
+        "substrate": "Give 162 cleared grants at source 1. Compare its restored cycle to the source-0 standard on the seven-grant cut and on the original opening.",
+        "observer": "Outlets 32–37 count debits to collector 40. In the proposed phase test Ada addresses one separately prepared product on one arm.",
+        "clock": "Compare debit totals at the marked end of each cycle. Count the proposed three electric turns against a separately calibrated electron standard.",
+        "reading": "Both outlet calibrations agree at source 0. If their source-1 assignments are sharp electric charges, three turns give opposite predictions. A mixture of whole charges with mean ½ stays bright. No electric fringe was acquired.",
+        "values": [
+          {
+            "label": "Measured alternating outlet totals at source 1",
+            "value": "78, 84"
+          },
+          {
+            "label": "Candidate charges in the source-0 unit",
+            "value": "1 and 1/2"
+          },
+          {
+            "label": "Predicted bright probabilities after three turns",
+            "value": "1 and 0"
+          }
+        ],
+        "evidence": "../central/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/central/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1298b8acefb0b96a9d92394c12b1a422a124b433/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/exchanged_sources/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/exchanged_sources/README.md"
   },
   {
     "id": "signed-release",
@@ -8345,6 +8368,7 @@
     "rows": [
       "OW-01",
       "OW-02",
+      "OW-03",
       "OW-12",
       "OW-20",
       "OW-26"
@@ -8504,9 +8528,32 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/delay_bracket/reciprocal/README.md"
+      },
+      {
+        "label": "Read both turnaround waits on one watch",
+        "evidence": "../delay_bracket/reciprocal/turnaround/README.md",
+        "substrate": "After the three priced science payments, each responder asks the same outside station for a mark. Move two donor pulses inside each wait or after the final receipt.",
+        "observer": "Watch 33363974 on the positive guide, or 32676871 on the negative guide, decodes all four settings from its own notebook. The two endpoints record identical door sequences across the settings.",
+        "clock": "The watch counts complete receipt intervals from each inquiry to its returned mark. Each initiator receives its reply one credit after sending.",
+        "reading": "Timing the work inside the reply can bound the time spent in transit. Even with exact watch dates and total trip times, the final issue can move within its receipt interval and change the inferred transit time.",
+        "values": [
+          {
+            "label": "Watch intervals, first / reverse",
+            "value": "0/0, 0/2, 2/0, 2/2"
+          },
+          {
+            "label": "Initiator gaps, first / reverse",
+            "value": "1 / 1"
+          },
+          {
+            "label": "Answering trials checked",
+            "value": "32"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/delay_bracket/reciprocal/turnaround/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/replay/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/replay/README.md"
   },
   {
     "id": "guide-recoil",
@@ -8676,8 +8723,46 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/continuing/README.md"
+      },
+      {
+        "label": "Locate a changed catcher",
+        "evidence": "balanced_sources/README.md",
+        "substrate": "On a bounded Level 202 ring, grant once at site 1 and four times at 3, then compare five at site 2. Repeat with the sources reflected. The same observer counts its payments through one exterior door.",
+        "observer": "Both mixtures initially give 15 payments. After a remote catcher begins forwarding, the signs and ratio of the two differences identify which of five remote sites changed.",
+        "clock": "The six mixtures occupy successive intervals of the observer's journal. All stocks, doors and previous entries carry forward between batches.",
+        "reading": "When both neighbouring catchers change, the two remote comparisons still balance. Including a grant at the observer breaks the tie by 49 actual payments. A physical distance and an electric probe require independent measurements.",
+        "values": [
+          {
+            "label": "Differences when site 1 changes",
+            "value": "-7, 7"
+          },
+          {
+            "label": "Both neighbours, three differences",
+            "value": "0, 0, -49"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/balanced_sources/README.md"
+      },
+      {
+        "label": "Recover every boundary return",
+        "evidence": "balanced_sources/TWO_RECEIVERS.md",
+        "substrate": "Prepare a fresh Level 202 ring. Allow all six exterior neighbours and one additional station at every other branch to forward. Run six equal-cost source mixtures without emptying the bank.",
+        "observer": "Two observers infer every return fraction from their six payment counts apiece. Their instruments can have separate gains and references. The exterior workers then open their own journals to check the inferred fractions.",
+        "clock": "Each source mixture defines a window in the continuing local journals. Its real issue and receipt counts complete full turns at every forwarding site.",
+        "reading": "Any two of the six observers recover the alternating return fractions. After two calibration readings at another receiver, they also predict its other four. The reconstruction requires balanced transfers on the surveyed ring.",
+        "values": [
+          {
+            "label": "Held return fractions",
+            "value": "1/3, 3/8, 1/3, 3/8, 1/3, 3/8"
+          },
+          {
+            "label": "Held reading checks across ten mountings",
+            "value": "4800"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/balanced_sources/TWO_RECEIVERS.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/11f11a1d7f86559d0234fb359fd3df44cfe8d304/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a577ba1ae4f406c92d81408f73e3739319e3b0b0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/README.md"
   }
 ]

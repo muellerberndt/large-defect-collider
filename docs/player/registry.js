@@ -79,10 +79,10 @@ export const openwaveCases = [
   {id: 'clocked-work', file: 'followups', revision: 'be46f9d73', rows: ['OW-02', 'OW-26'], question: 'Which work travelled on the return timed by observer 0?'},
   {id: 'charge-turns', file: 'followups', revision: '11f11a1d7', rows: ['OW-05', 'OW-06', 'OW-07'], question: 'Does a task funded after a half-turn reveal the target’s charge?'},
   {id: 'peer-period', file: 'followups', revision: 'd1ae70a6d', rows: ['OW-02', 'OW-03', 'OW-26'], question: 'Do three sender ticks predict three receiver ticks?'},
-  {id: 'exchanged-sources', file: 'followups', revision: '1298b8ace', rows: ['OW-01', 'OW-12'], question: 'Can six outlets distinguish a repeated source after the sources exchange places?'},
-  {id: 'signed-release', file: 'followups', revision: '11f11a1d7', rows: ['OW-01', 'OW-02', 'OW-12', 'OW-20', 'OW-26'], question: 'Can two opposite launch signs be distinguished at the receiver?'},
+  {id: 'exchanged-sources', file: 'followups', revision: 'a577ba1ae', rows: ['OW-01', 'OW-12'], question: 'Can six outlets distinguish a repeated source after the sources exchange places?'},
+  {id: 'signed-release', file: 'followups', revision: 'a577ba1ae', rows: ['OW-01', 'OW-02', 'OW-03', 'OW-12', 'OW-20', 'OW-26'], question: 'Can two opposite launch signs be distinguished at the receiver?'},
   {id: 'guide-recoil', file: 'followups', revision: 'd410fa55b', rows: ['OW-02'], question: 'Can three guide probes establish a two-product recoil?'},
-  {id: 'receiver-work', file: 'followups', revision: '11f11a1d7', rows: ['OW-20', 'OW-23', 'OW-29'], question: 'Can single receivers predict which of three will collect?'},
+  {id: 'receiver-work', file: 'followups', revision: 'a577ba1ae', rows: ['OW-20', 'OW-23', 'OW-29'], question: 'Can single receivers predict which of three will collect?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
