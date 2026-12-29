@@ -46,6 +46,8 @@ def records():
         "nested-charge",
         "reference-sign",
         "three-catch-histories",
+        "late-source-report",
+        "rail-assignments",
         "radiation-work",
         "meson-echoes",
         "emitter-work",
@@ -175,7 +177,7 @@ def check_case(page, case, width):
     assert page.title().startswith(case["title"])
     assert page.locator("#ow-prep").text_content() == case["preparation"]
     assert page.locator("#ow-scope").text_content() == case["scope"]
-    assert page.get_attribute("#ow-source", "href") == case["source"]
+    assert page.get_attribute("#ow-source", "href") == case["frames"][0].get("source", case["source"])
     assert page.locator("#ow-rows span").all_text_contents() == [
         f"[{r}]" for r in case["rows"]
     ]
@@ -281,7 +283,7 @@ PREVIOUS = (
     "four-body-field", "unmarked-observer", "radial-origin",
     "sequential-response", "outlet-gates", "third-direction", "collective-current", "equal-budget", "path-witness",
 )
-LATEST = ("radiation-work", "meson-echoes", "emitter-work", "packet-threshold", "first-door", "quiet-photon-count", "flavour-current", "successive-colour-axes", "colour-phase", "constituent-sources", "colour-singlet", "baryon-release", "junction-work", "confinement", "counterprobe", "shared-reference", "charge-coverage", "target-sign", "beta-parity", "three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
+LATEST = ("late-source-report", "rail-assignments", "radiation-work", "meson-echoes", "emitter-work", "packet-threshold", "first-door", "quiet-photon-count", "flavour-current", "successive-colour-axes", "colour-phase", "constituent-sources", "colour-singlet", "baryon-release", "junction-work", "confinement", "counterprobe", "shared-reference", "charge-coverage", "target-sign", "beta-parity", "three-catch-histories", "nested-charge", "reference-sign", "three-source", "signed-source", "parked-charge", "flight-clocks", "fixed-sites", "held-target", "moving-response", "spatial-response")
 DEEP_LINKS = (*PREVIOUS, *LATEST)
 
 
@@ -334,9 +336,9 @@ def public_blob(request, link):
 
 def check_published_sources(request, cases):
     for key in LATEST:
-        _, case = cases[key]
+        collection, case = cases[key]
         updates = [frame for frame in case["frames"] if "source" in frame and "evidence" not in frame]
-        if updates:
+        if updates and collection == "matter":
             source, = {frame["source"] for frame in updates}
             expected = {
                 "id": key,
@@ -347,6 +349,11 @@ def check_published_sources(request, cases):
             source = case["source"]
             expected = {k: v for k, v in case.items() if k != "source"}
             expected["frames"] = [{k: v for k, v in frame.items() if k != "source"} for frame in case["frames"]]
+            for earlier in {frame["source"] for frame in updates}:
+                archived = public_blob(request, earlier.rsplit("/", 1)[0] + "/replay.json")
+                subset = [{k: v for k, v in frame.items() if k != "source"}
+                          for frame in updates if frame["source"] == earlier]
+                assert archived.json() == {**expected, "frames": subset}, key
             for frame in case["frames"]:
                 if "source" in frame and "evidence" in frame:
                     target = urljoin(source, frame["evidence"])

@@ -7,7 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "openwave/annihilation/radiation_work/replay.json": "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
+    "openwave/annihilation/radiation_work/late_report/replay.json": "ff348c8445c5a24564d27eb12d8dafe237bdfd1b",
+    "openwave/annihilation/radiation_work/assignments/replay.json": "ff348c8445c5a24564d27eb12d8dafe237bdfd1b",
+    "openwave/annihilation/radiation_work/replay.json": "ff348c8445c5a24564d27eb12d8dafe237bdfd1b",
     "openwave/meson_comparison/replay.json": "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
     "openwave/charge_profile/terminal_work/replay.json": "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
     "openwave/annihilation/threshold/replay.json": "e6b0cb0e273a2268b0cd3c759b2865a0dd8149ff",
@@ -42,6 +44,14 @@ REPLAY_REVISIONS = {
     "local_service/screening/neutral_field/probe/fixed_sites/replay.json": "8a665239dabf2d4f2b4f043ddef90569ad8c236f",
 }
 REPOSITORY = "https://github.com/FloatingPragma/observer-patch-holography"
+# Keep the source that collectors first published for these three work readings.
+ORIGINAL_FRAMES = {
+    "openwave/annihilation/radiation_work/replay.json": (
+        3,
+        "79a9f359447b3d3a04cbdc1cf48e9f3876878c81",
+        "648babd3db04269b95c9a067003167ff7acc6e1b042472698949e47cdacceaf9",
+    ),
+}
 REPLAYS = {
     "radial_origin/replay.json": "2764d7914b1e408245dc55eedd1e434d4321acb01c8bbe09facda9e48a11ec0a",
     "outlet_bounds/replay.json": "6e520d9f5163209d5154db27188fea9541be96a9854d15adca86e81d333a1b8d",
@@ -91,7 +101,9 @@ REPLAYS = {
     "openwave/annihilation/threshold/replay.json": "a3dc8a8b33f6ff3a8658f0f3074f71aabd1ecf3b66f4cbee82c279e35e3b6e87",
     "openwave/charge_profile/terminal_work/replay.json": "e588d4125298ea2defb90200ab05cbd24244ed5a2f85cc34e55f357cc15eda91",
     "openwave/meson_comparison/replay.json": "33b3144046a8aeca62e9289eeb6d60b294a0fda332768a3e9edb120ef18e4e91",
-    "openwave/annihilation/radiation_work/replay.json": "648babd3db04269b95c9a067003167ff7acc6e1b042472698949e47cdacceaf9",
+    "openwave/annihilation/radiation_work/replay.json": "a4e049cc01c043400f70a9d95820fdb21bfd13e88109acc36ad273f0d445336d",
+    "openwave/annihilation/radiation_work/assignments/replay.json": "9653609b5b4cbcb609a8a1cc607d30318e0d42856c8f9d4f7bc98a6ebd62e195",
+    "openwave/annihilation/radiation_work/late_report/replay.json": "b2fefb4d5d0ae279be08dd4ce1550d7d3baf72eb51bc5d0be5c9a2797b4d155a",
 }
 
 
@@ -110,6 +122,15 @@ def export(candidate):
         document = "TURN.md" if path.name == "turn-replay.json" else "README.md"
         source_path = relative.with_name(document).as_posix()
         record["source"] = f"{REPOSITORY}/blob/{revision}/model/candidate_laws/level_indexed_repair/{source_path}"
+        if filename in ORIGINAL_FRAMES:
+            count, previous, digest = ORIGINAL_FRAMES[filename]
+            original = json.loads(data)
+            original["frames"] = original["frames"][:count]
+            before = json.dumps(original, ensure_ascii=False, indent=2) + "\n"
+            if sha256(before.encode()).hexdigest() != digest:
+                raise ValueError(f"Original replay differs from the evidence in {previous}")
+            for frame in record["frames"][:count]:
+                frame["source"] = f"{REPOSITORY}/blob/{previous}/model/candidate_laws/level_indexed_repair/{source_path}"
         for frame in record["frames"]:
             if "evidence" in frame and "://" not in frame["evidence"]:
                 page = Path(frame["evidence"])
