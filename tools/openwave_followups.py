@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/pair_capture_work/central_source/recurring/work_balance/replay.json": "3b13c5698f7bc2e4d6cef91027bc360e8f8913b9",
     "openwave/charge/three_arm/relative_setting/replay.json": "ce8c3927bc2f71b97d1da6c74e2243d768280e03",
     "outer_binding/source_rank/one_turn/replay.json": "ce8c3927bc2f71b97d1da6c74e2243d768280e03",
     "particle_identification/pair_capture_work/central_source/recurring/replay.json": "ce8c3927bc2f71b97d1da6c74e2243d768280e03",
@@ -302,6 +303,7 @@ REPLAYS = {
     "particle_identification/pair_capture_work/central_source/recurring/replay.json": "4252d22aedc3f95ca79dc9a01e55212945fed74de547c0f87b478c3bd3bce2d1",
     "outer_binding/source_rank/one_turn/replay.json": "9fe447fda6dfa9f42f8bc7b0fd54b45596ec2509ef78b29c6f44df2c859f2c7b",
     "openwave/charge/three_arm/relative_setting/replay.json": "4bb9652caaf0602aae15f236a6ce0729566cc3d14e739ef3a7f3ca55e71080ca",
+    "particle_identification/pair_capture_work/central_source/recurring/work_balance/replay.json": "26d03e469fa50c53702a1de246c2c002f1635c165f57d2afe0476d3bf027fdac",
 }
 
 
