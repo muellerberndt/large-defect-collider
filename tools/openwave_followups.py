@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/photon/static_response/target_work/paired_releases/repeated_source/single_shot/restored_work/replay.json": "1bdd97decb222ba24d547422d64e9afbff38c5d9",
     "particle_identification/photon/static_response/target_work/paired_releases/repeated_source/calibration/replay.json": "e34952126ad8b0364e8f8dd3e9508ff13ad2757c",
     "particle_identification/photon/static_response/target_work/paired_releases/two_branches/heralded_work/replay.json": "936147d24d8a1eefc4842901e52430a727ca7315",
     "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/replay.json": "936147d24d8a1eefc4842901e52430a727ca7315",
@@ -268,6 +269,7 @@ REPLAYS = {
     "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/replay.json": "b0c03102af9f0e80821d5d04d9f67a727955bc8ee777422adad18d96991f7d15",
     "particle_identification/photon/static_response/target_work/paired_releases/two_branches/heralded_work/replay.json": "6a4e8027e8f44f2c01e965a499244d4808d134a6d4eff4f10fa3557ac2dbce3c",
     "particle_identification/photon/static_response/target_work/paired_releases/repeated_source/calibration/replay.json": "62025d66acf2e7d1db84f77686801a5d9abcb98b8daccc20203d9c0f335b1294",
+    "particle_identification/photon/static_response/target_work/paired_releases/repeated_source/single_shot/restored_work/replay.json": "790308ca8c08d70f26762460f02062f89162866ab07127f19bba927b6c956611",
 }
 
 

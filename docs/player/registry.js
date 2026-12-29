@@ -117,6 +117,7 @@ export const openwaveCases = [
   {id: 'reciprocal-bond-charge', file: 'followups', revision: '936147d24', rows: ['OW-01', 'OW-12', 'OW-20'], question: 'Does a moving unit keep the same work response when the drive reverses?'},
   {id: 'heralded-branch-coincidence', file: 'followups', revision: '936147d24', rows: ['OW-08', 'OW-29', 'OW-31'], question: 'Can an early branch report predict both counters’ work?'},
   {id: 'single-shot-release-sites', file: 'followups', revision: 'e34952126', rows: ['OW-07', 'OW-16', 'OW-31'], question: 'Where did two grants enter on this one shot?'},
+  {id: 'restored-pair-work', file: 'followups', revision: '1bdd97dec', rows: ['OW-16', 'OW-31'], question: 'What does a pair pay after the ring is restored?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
