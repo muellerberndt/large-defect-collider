@@ -6461,9 +6461,86 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e777138b13bce4397f17996f24df44a9c1232f79/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/return_dates/README.md"
+      },
+      {
+        "label": "Turn one worker’s door at matched holdings",
+        "substrate": "At workers 0, 16 and 10, compare zero, one, two or three paid turns. At each setting give any missed neighbour its deposit directly.",
+        "observer": "The worker prices its three doors on copies. A separate funded issue identifies its actual next payee. All three neighbours can spend one extra unit on every setting.",
+        "clock": "At 16 on the source-0 history, all operations start at receipt credit 108. Its issues and its neighbours’ receipt credits mark the paid turns.",
+        "reading": "A full turn restores the immediate price and next payee. Equal stock and costs leave open whether charge changes with the door. Three calibrated local comparisons would determine the difference between the two sources.",
+        "values": [
+          {
+            "label": "Measured settings across sources and workers",
+            "value": "36"
+          },
+          {
+            "label": "Next payees at 16 after 0, 1, 2 and 3 paid issues",
+            "value": "5, 19, 27, 5"
+          },
+          {
+            "label": "Conditional charge steps at 16 for the half-unit assignment",
+            "value": "1/2, -1/2, 0"
+          }
+        ],
+        "evidence": "event_balance/local_calibration/turns/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/local_calibration/turns/README.md"
+      },
+      {
+        "label": "Follow a former collector payment to a working observer",
+        "evidence": "event_balance/working_return/README.md",
+        "substrate": "On a different whole Level 0 opening, home 19 works and home 16 collects. Prepare the earlier shared doors, one resident per worker and fresh notebooks. One grant at 0 or 1 now pays 38 through 35.",
+        "observer": "38 receives the same dates from 35 on both arms. Its return through 35 eventually reaches 39 from 36. Observer 39 can identify the release on that first receipt.",
+        "clock": "The incoming packet carries the latest credits of 0 and 11. Observer 39 reads the pair at its own first credit. Its compact receipt and ten carried pages agree on both releases.",
+        "reading": "All earlier compact entries survive through 35’s outgoing payment. Sending the captured unit straight to the relocated drain removes the return. On an independently settled opening only the release at 0 reaches 38. The receiver identifies a recorded origin on this preparation; its electric charge is still open.",
+        "values": [
+          {
+            "label": "Payments to the first capture, sources 0 / 1",
+            "value": "40 / 37"
+          },
+          {
+            "label": "Returned payments to the drain, sources 0 / 1",
+            "value": "6 / 22"
+          },
+          {
+            "label": "Dates at 39 after source 0",
+            "value": "2 / 1"
+          },
+          {
+            "label": "Dates at 39 after source 1",
+            "value": "3 / 3"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/working_return/README.md"
+      },
+      {
+        "label": "Test the source while moving the collector",
+        "evidence": "event_balance/portable_charge/README.md",
+        "substrate": "Use the prescribed whole Level 0 placements 1, 79 and 82. Four other homes supply five comparisons before reading home 0.",
+        "observer": "The two registers at each funded home and the six working outlets of each collector",
+        "clock": "At each source, a marked grant batch opens the test. Working observers count their own issues through clearance and a full return of their paying doors.",
+        "reading": "The five comparisons predict home 0 for any fixed six outlet gains on each placement. A half-unit difference forces a change of at least 0.4 units in some comparison. An electric standard that travels between placements is still needed.",
+        "values": [
+          {
+            "label": "Paid source batches",
+            "value": "28"
+          },
+          {
+            "label": "Changes on the signed meter",
+            "value": "0, 1, 2, 1, -2"
+          },
+          {
+            "label": "Held source difference",
+            "value": "1/2"
+          },
+          {
+            "label": "Three-home controls admitting a half",
+            "value": "969"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/portable_charge/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e777138b13bce4397f17996f24df44a9c1232f79/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
   },
   {
     "id": "shared-reference",
@@ -8784,9 +8861,32 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e777138b13bce4397f17996f24df44a9c1232f79/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/order_balance/deflection/landmarks/README.md"
+      },
+      {
+        "label": "A separate optical test returns to its last payer",
+        "evidence": "../../../../../../photon/charged_target/backward_energy/README.md",
+        "substrate": "On a separate Level 202 mounting, 1940 funds the optical pulse and the final contact leads to 32676884. Two prepared target settings send it straight back through the incoming door.",
+        "observer": "Each last payer confirms its own returning payment. A local substitute gives the same two target words. The target’s measured ternary sign changes in both cases.",
+        "clock": "32676884 receives its first science credit and issues on that same credit. This establishes the order. A physical reversal of light and a calibrated return energy are separate measurements.",
+        "reading": "If the initial target is a resting electron, forward light is the only input, and no guide supplies the missing energy or momentum, directly backward light can carry at most 255.5 keV. The experiment records a returning payment and leaves its physical energy open.",
+        "values": [
+          {
+            "label": "Confirmed returning payees",
+            "value": "32676891 / 32676979"
+          },
+          {
+            "label": "Return cases across the two circulations",
+            "value": "4"
+          },
+          {
+            "label": "Predicted ceiling using the 511 keV anchor",
+            "value": "255.5 keV"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/charged_target/backward_energy/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e777138b13bce4397f17996f24df44a9c1232f79/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1f20b6e07df770dc0683d1eebdff5b35e6b00fd0/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
   },
   {
     "id": "receiver-work",

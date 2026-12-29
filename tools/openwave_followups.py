@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
     "particle_identification/photon/static_response/target_work/replay.json": "c950a028c540f39541c65200afb317f7feed08ae",
-    "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "e777138b13bce4397f17996f24df44a9c1232f79",
+    "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "1f20b6e07df770dc0683d1eebdff5b35e6b00fd0",
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "a577ba1ae4f406c92d81408f73e3739319e3b0b0",
     "openwave/charge/coverage/exchanged_sources/replay.json": "e777138b13bce4397f17996f24df44a9c1232f79",
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "d1ae70a6db0d8ce12f4adf927a19935984de6c0b",
@@ -33,7 +33,7 @@ REPLAY_REVISIONS = {
     "openwave/confinement/native/replay.json": "d349cde84680830d71cbdae95a666bdabce7c7dd",
     "openwave/charge_profile/scattering/counterprobe/replay.json": "460fd7ada8a4f5feabea2a5bee7a7c4c5e907403",
     "openwave/charge_profile/shared_reference/replay.json": "460fd7ada8a4f5feabea2a5bee7a7c4c5e907403",
-    "openwave/charge/coverage/replay.json": "e777138b13bce4397f17996f24df44a9c1232f79",
+    "openwave/charge/coverage/replay.json": "1f20b6e07df770dc0683d1eebdff5b35e6b00fd0",
     "openwave/charge_profile/scattering/replay.json": "b1934c8a7f1701809fd40105b35be8bb0e55e7c7",
     "openwave/beta_parity/replay.json": "f0638cb5f80d6bffed662e1e77acd1e20593215b",
     "openwave/neutral_ejecta/native/replay.json": "e545b554715270ef86368e64d6ed0216aaf25055",
@@ -62,12 +62,16 @@ ORIGINAL_FRAMES = {
          "24b9cb0105cd80331284c5bd4553a5e942458bc7e4c0fa8a44b02c225970c28e"),
         (8, "75b8240bf0e2902e36360e3b469658007a027395",
          "2bbf8d8e0e6e4f1819da67e4a1cd49797d2fa29bda5533561e71279aa6f13b9f"),
+        (10, "e777138b13bce4397f17996f24df44a9c1232f79",
+         "69d98e4c22803425abd20a1401fff38bc50dcbed6577fa833737884e771dabf7"),
     ),
     "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": (
         (2, "d410fa55b3a7b2fc498dbcc0b472d8862faa19c7",
          "a33eb61c10e8a83afaf632322991e09503ad61ae35bcab20dfe1d824c28bbca2"),
         (3, "75b8240bf0e2902e36360e3b469658007a027395",
          "3045e3d0ec7753c1a4abe57201d3654c738bdfb4770cd95de03ccad937490d35"),
+        (4, "e777138b13bce4397f17996f24df44a9c1232f79",
+         "79cc063924373a6bb5522575d711c30dc0e8a6670caf1973e50320dd851817f2"),
     ),
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": (
         (4, "fcc5848b1b9742bf47607fa6b9963e99d14c3db2",
@@ -141,7 +145,7 @@ REPLAYS = {
     "openwave/neutral_ejecta/native/replay.json": "14321f59c123c35b760e0f3802bf16fb46b5bab0f4deb2b560aeb3ab53757963",
     "openwave/beta_parity/replay.json": "8feb11947a7051ac2d1a18f9c406a494c04cddbb20e8296ae9cc7b43a236f021",
     "openwave/charge_profile/scattering/replay.json": "1a37c797c5a5ee5b1ee9fdaf1bb959dcb8476b3cdf7024d0b19df1605beb2d2e",
-    "openwave/charge/coverage/replay.json": "69d98e4c22803425abd20a1401fff38bc50dcbed6577fa833737884e771dabf7",
+    "openwave/charge/coverage/replay.json": "bf03ad8bdc573f94ec4e8a90f3b7cec856e07af5b316395249508737589a73aa",
     "openwave/charge_profile/shared_reference/replay.json": "ecdad592a6cc7e9b5488a2312291d8599f9b304bf0da27ae3e4836759258505d",
     "openwave/charge_profile/scattering/counterprobe/replay.json": "adeb647820b46916e08f0ce3c5100ffd9bf4f8ee232578b32b0bcc206c3b1473",
     "openwave/confinement/native/replay.json": "e0aab5c4e49d3e4daa8e59ee26830531f1f7e744855053a3c8b09edf1799d26b",
@@ -165,7 +169,7 @@ REPLAYS = {
     "openwave/annihilation/radiation_work/late_report/source_work/clock_bridge/peer_period/replay.json": "f73959ae7c411dac75027bb33d3efb087d95a4b73d3080ccb8b9b86b81aec5be",
     "openwave/charge/coverage/exchanged_sources/replay.json": "b8e9dd530cbf66d539e6f2d0eff9a2908f2c7b573c40624192ecbcdbe391ff8d",
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": "c466c4f1f24563d30c4c5853f5eefbf25b9a6f02f6c7e8caddaff7a570e0eba0",
-    "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "79cc063924373a6bb5522575d711c30dc0e8a6670caf1973e50320dd851817f2",
+    "particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/replay.json": "009029bfff983bf7eddd3b1920fe52589bdd9918979eb0f81e75e012b47dabfd",
     "particle_identification/photon/static_response/target_work/replay.json": "12ac4b9147db130f9b00ffcccf91a9a8dd27c579e45bfeb22b10c91cca3a0cf7",
 }
 
