@@ -128,6 +128,10 @@ export const openwaveCases = [
   {id: 'local-work-optical-lines', file: 'followups', revision: 'a6aa92eb1', rows: ['OW-31'], question: 'Can local work predict the next two optical lines?'},
   {id: 'binding-source-rank', file: 'followups', revision: 'de657a301', rows: ['OW-31'], question: 'How many independent changes does the binding source cause?'},
   {id: 'three-arm-charge', file: 'followups', revision: 'de657a301', rows: ['OW-01'], question: 'Can three matched paths compare one daughter with two charge standards?'},
+  {id: 'two-return-clocks', file: 'followups', revision: 'ce8c3927b', rows: ['OW-03', 'OW-31'], question: 'Can two observers read regular returns from the same release?'},
+  {id: 'recurring-source-turn', file: 'followups', revision: 'ce8c3927b', rows: ['OW-31'], question: 'Can a source change later probes after their earlier trails agree?'},
+  {id: 'one-turn-endpoints', file: 'followups', revision: 'ce8c3927b', rows: ['OW-20', 'OW-31'], question: 'Can one local turn change twelve detectors?'},
+  {id: 'two-paid-phase-settings', file: 'followups', revision: 'ce8c3927b', rows: ['OW-01'], question: 'Can a late observer compare two three-position settings?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
