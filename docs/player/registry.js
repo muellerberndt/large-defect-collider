@@ -136,6 +136,11 @@ export const openwaveCases = [
   {id: 'three-tick-ring-work', file: 'followups', revision: 'f8f97d0fd', rows: ['OW-30'], question: 'What can two sellers predict in three ticks?'},
   {id: 'measured-separation-price', file: 'followups', revision: 'f8f97d0fd', rows: ['OW-31'], question: 'What does it cost to move the packet outside?'},
   {id: 'source-separation-work', file: 'followups', revision: 'f8f97d0fd', rows: ['OW-16', 'OW-31'], question: 'Where is the work while the deposits are apart?'},
+  {id: 'reflected-single-pulses', file: 'followups', revision: '3a6d1395b', rows: ['OW-29', 'OW-30'], question: 'Does the early signal reverse with the guide?'},
+  {id: 'three-catcher-reciprocity', file: 'followups', revision: '3a6d1395b', rows: ['OW-29', 'OW-30'], question: 'Can reciprocal routing predict the sixth arrival time?'},
+  {id: 'pair-release-return', file: 'followups', revision: 'aa4450987', rows: ['OW-16', 'OW-31'], question: 'Can two separated deposits trigger a return that either alone misses?'},
+  {id: 'single-parent-products', file: 'followups', revision: 'c7cda2918', rows: ['OW-01'], question: 'Can a single parent prepare two separately testable products?'},
+  {id: 'ask-after-matched-arrival', file: 'followups', revision: 'c7cda2918', rows: ['OW-29', 'OW-30'], question: 'Can a catcher identify two identical arrivals by asking a relay?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 

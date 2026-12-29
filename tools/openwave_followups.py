@@ -8,6 +8,11 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/return_query/replay.json": "c7cda29184f511a60a95e448629d89563d1549dd",
+    "openwave/charge/single_parent_preparation/replay.json": "c7cda29184f511a60a95e448629d89563d1549dd",
+    "openwave/pair_release/replay.json": "aa4450987a3049d51d810e7dcc83589b6eb40d8f",
+    "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/replay.json": "3a6d1395b8be88296b86d9fb72f598a4e3c1089f",
+    "particle_identification/photon/static_response/mass_support/one_grant/reflection/replay.json": "3a6d1395b8be88296b86d9fb72f598a4e3c1089f",
     "particle_identification/pair_capture_work/central_source/recurring/separation_work/replay.json": "f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533",
     "energy_closure/work_spectrum/separation/replay.json": "f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533",
     "particle_identification/photon/static_response/return_spectrum/independent_clock/spatial_work/replay.json": "f8f97d0fdce0f9d633f4cfa05a21a4b58ed52533",
@@ -310,6 +315,11 @@ REPLAYS = {
     "particle_identification/photon/static_response/return_spectrum/independent_clock/spatial_work/replay.json": "2fe330dd5eb2fef9a7231f651c5ea9f0a91d6ca0d3388c627780dd8f1d6d7771",
     "energy_closure/work_spectrum/separation/replay.json": "0c47068e3d05a8eefcc2bdf00e9077b06da49e521271ed320878763dcd4bad05",
     "particle_identification/pair_capture_work/central_source/recurring/separation_work/replay.json": "65a252226f2a23c37918b76895cea5dbbddec9be83b3d3ce03c73a78acc649c2",
+    "particle_identification/photon/static_response/mass_support/one_grant/reflection/replay.json": "3411cf7e6d4b66697fe4779ba8fc5dbefcd039fac722c22ba3dcf39a820e649b",
+    "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/replay.json": "036c068d5a962b5c5ad4fc8691ff16cbd42bf133212daf5bd450f140cca7a147",
+    "openwave/pair_release/replay.json": "2af140a9014490d8ed762e15f6e4877060f3edc3b069ec33bcc26db78d92db2d",
+    "openwave/charge/single_parent_preparation/replay.json": "4fd7531a8694a6e4f1886446775f70bac63382be84a8c8ebb5edef837c7b0de6",
+    "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/return_query/replay.json": "7be082269da43adae866b243eec6f46dc8c86ce99ea587a56a4ea5ba56d82387",
 }
 
 
