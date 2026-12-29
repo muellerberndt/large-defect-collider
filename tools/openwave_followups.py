@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/charge/coverage/central/optical_product/catch/residue/replay.json": "d6771ed62047bc171768f95b31a03780dd84c01a",
     "openwave/charge/coverage/central/optical_product/catch/replay.json": "8e6cc0c210e49e6d2b96a770b39c61d803b9e6ec",
     "openwave/charge/coverage/central/optical_product/payout_replay.json": "0aea8b358b541747b94a454bac96b4821158e2b4",
     "openwave/charge/coverage/central/optical_product/replay.json": "046e46a288034022365aacd2a86fdc77576e2a41",
@@ -205,6 +206,7 @@ REPLAYS = {
     "openwave/charge/coverage/central/optical_product/replay.json": "bb4e6e062928a01524a39d40d6fb8c1cc8d17c3676182f29d45da9e457ec583f",
     "openwave/charge/coverage/central/optical_product/payout_replay.json": "db32047f665f35443ef3b856086463f3e210bcf53772b7ce02ff904de42a9b8f",
     "openwave/charge/coverage/central/optical_product/catch/replay.json": "27d142e4110dc37c33187b9c2d1423a1b80d25c4c8a24b16b7ccd7325786dc21",
+    "openwave/charge/coverage/central/optical_product/catch/residue/replay.json": "5dcf7e611cc734d97e09345dac271d148d4881a661dbf6f31c70e3673484831e",
 }
 
 
