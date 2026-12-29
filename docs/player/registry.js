@@ -80,6 +80,7 @@ export const openwaveCases = [
   {id: 'charge-turns', file: 'followups', revision: 'd1ae70a6d', rows: ['OW-05', 'OW-06', 'OW-07'], question: 'Does a task funded after a half-turn reveal the target’s charge?'},
   {id: 'peer-period', file: 'followups', revision: 'd1ae70a6d', rows: ['OW-02', 'OW-03', 'OW-26'], question: 'Do three sender ticks predict three receiver ticks?'},
   {id: 'exchanged-sources', file: 'followups', revision: '1298b8ace', rows: ['OW-01', 'OW-12'], question: 'Can six outlets distinguish a repeated source after the sources exchange places?'},
+  {id: 'signed-release', file: 'followups', revision: 'fcc5848b1', rows: ['OW-01', 'OW-02', 'OW-12', 'OW-20', 'OW-26'], question: 'Can two opposite launch signs be distinguished at the receiver?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
