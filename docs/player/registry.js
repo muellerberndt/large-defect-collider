@@ -105,6 +105,9 @@ export const openwaveCases = [
   {id: 'reciprocal-loop-work', file: 'followups', revision: 'f11e5b592', rows: ['OW-05'], question: 'What survives a reversed circuit?'},
   {id: 'radar-clock-optical-return', file: 'followups', revision: 'f11e5b592', rows: ['OW-02', 'OW-30'], question: 'Can W time the return from X on its own clock?'},
   {id: 'hydrogen-band-weights', file: 'followups', revision: 'f11e5b592', rows: ['OW-31'], question: 'How much optical signal falls where hydrogen predicts?'},
+  {id: 'two-outlet-meters', file: 'followups', revision: 'adb0666a1', rows: ['OW-01', 'OW-12', 'OW-20'], question: 'Do two outlet meters agree after sharing a unit?'},
+  {id: 'two-catcher-work', file: 'followups', revision: 'adb0666a1', rows: ['OW-16', 'OW-22', 'OW-31'], question: 'Where did the apparent binding work go?'},
+  {id: 'common-source-catcher', file: 'followups', revision: 'adb0666a1', rows: ['OW-07', 'OW-16', 'OW-31'], question: 'Can a catcher identify where a pair started?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 

@@ -11303,5 +11303,212 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f11e5b592ca81e6c185ad659f6f28dadbd0ed373/model/candidate_laws/level_indexed_repair/openwave/chamber/line_weights/README.md"
+  },
+  {
+    "id": "two-outlet-meters",
+    "title": "Do two outlet meters agree after sharing a unit?",
+    "rows": [
+      "OW-01",
+      "OW-12",
+      "OW-20"
+    ],
+    "preparation": "On the bounded Level 202 patch, supply 163,840 grants to station 639 or to 5929. Let each run settle. Keep the same books for both measurements.",
+    "scope": "These are two conserved readings of ordinary outlet traffic. Their disagreement tests whether a common reference grant selects one electric charge.",
+    "frames": [
+      {
+        "label": "Count the same paid exits twice",
+        "substrate": "Sort the 430 collector doors by paying station and door. Count alternate doors, then count the first 215. The panels share 108 doors.",
+        "observer": "When 639 is funded, both counters increase. When 5929 is funded instead, the alternating count rises while the contiguous count falls.",
+        "clock": "Each working payer supplies its own first and last debit records at each used collector door. Both tallies use the same clearance.",
+        "reading": "Changing which receipts count reverses the order of the two sources.",
+        "values": [
+          {
+            "label": "Alternating, 639 / 5929",
+            "value": "63,933 / 73,247"
+          },
+          {
+            "label": "First half, 639 / 5929",
+            "value": "151,027 / 76,273"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/face_returns/bounded_charge/outlet_fraction/two_meters/README.md"
+      },
+      {
+        "label": "Use the same reference grant",
+        "substrate": "On each meter set its conserved stock coefficient at 639 to one. Its blank has zero excess.",
+        "observer": "Bound the 5929 response from the terminal payments, allowing the maximum work that could remain in every incomplete door turn.",
+        "clock": "The 163,840 grants use a fresh opening with every door advanced twice. Both earlier openings also separate the normalized responses.",
+        "reading": "No single source reading multiplied by a constant gain fits both panels.",
+        "values": [
+          {
+            "label": "Alternating gain ratio",
+            "value": "1.053–1.248"
+          },
+          {
+            "label": "First-half gain ratio",
+            "value": "0.476–0.535"
+          }
+        ],
+        "evidence": "../held.json.gz",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/face_returns/bounded_charge/outlet_fraction/held.json.gz"
+      },
+      {
+        "label": "Resolve the apparent half",
+        "substrate": "Use only the installed graph and the locations of the counted doors to calculate each calibrated stock coefficient.",
+        "observer": "The first-half counter's 5929 reading lies just above one half. The alternating counter's reading exceeds one on the same standard.",
+        "clock": "This calculation predicts a conserved coefficient independently of the duration or order of the clearance.",
+        "reading": "An independent electric response of the same products would be needed to identify either meter as a charge measurement.",
+        "values": [
+          {
+            "label": "Alternating",
+            "value": "1.145742–1.145745"
+          },
+          {
+            "label": "First half",
+            "value": "0.505045–0.505047"
+          }
+        ],
+        "evidence": "certificate.py",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/face_returns/bounded_charge/outlet_fraction/two_meters/certificate.py"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/face_returns/bounded_charge/outlet_fraction/two_meters/README.md"
+  },
+  {
+    "id": "two-catcher-work",
+    "title": "Where did the apparent binding work go?",
+    "rows": [
+      "OW-16",
+      "OW-22",
+      "OW-31"
+    ],
+    "preparation": "On the complete Level 2 sphere use the standard seed 1477, leave two catchers vacant and release one grant at 416, 387, both or neither. At clearance each catcher must pay all three neighbours on its next issue visit.",
+    "scope": "The witnessed interaction in retained work changes sign between placements. Observer 273 accounts for it as collected work. Physical binding and calibrated separation remain open.",
+    "frames": [
+      {
+        "label": "Put the second catcher at 83",
+        "substrate": "The two vacancies are four working contacts apart. Both single releases stop at 83. On joint release only one unit stays, and 273 pays the other to the collector.",
+        "observer": "Six neighbours witness the same complete-turn job. The blank costs eight grants; either single costs seven, and the pair costs seven.",
+        "clock": "The catchers pay three doors at their first issuing visit. All six receipts are recorded before any return payment.",
+        "reading": "The pair saves one grant, although the two independent single savings sum to two.",
+        "values": [
+          {
+            "label": "Joint work saving",
+            "value": "1 grant"
+          },
+          {
+            "label": "Beyond summed singles",
+            "value": "−1 grant"
+          }
+        ],
+        "evidence": "books.json.gz",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/books.json.gz"
+      },
+      {
+        "label": "Move the second catcher to 417",
+        "substrate": "The vacancies are six working contacts apart. Each isolated release escapes through 273. On joint release one unit stays at 389 and one escapes.",
+        "observer": "The source sites keep their original distances to the moved catcher. Either single now costs eight grants and the pair still costs seven.",
+        "clock": "Observer 273 receives from 416 and sends its first issue into the collector on each escaping arm.",
+        "reading": "The contrast reverses although the pair still supplies exactly one unit of useful work.",
+        "values": [
+          {
+            "label": "Joint work saving",
+            "value": "1 grant"
+          },
+          {
+            "label": "Beyond summed singles",
+            "value": "+1 grant"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/README.md"
+      },
+      {
+        "label": "Release at different times",
+        "substrate": "Repeat on the same bank after the first unit has already stopped, or admit the second at an intermediate contact. Repeat on seven additional fixed seeds.",
+        "observer": "Full-turn bills and collected totals agree for every admission order at fixed doors. Observer 385 can distinguish the source order from its first receipt.",
+        "clock": "The first flight’s own tickets specify the second admission. The complete-work theorem establishes the final bills for every clearing schedule with the same grants.",
+        "reading": "Subtract the measured loss contrast. The excess vanishes in both placements. This detector alone therefore cannot identify a binding deficit.",
+        "values": [
+          {
+            "label": "Science schedules",
+            "value": "292"
+          },
+          {
+            "label": "Paid assays",
+            "value": "804"
+          }
+        ],
+        "evidence": "CaptureWork.lean",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/CaptureWork.lean"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/README.md"
+  },
+  {
+    "id": "common-source-catcher",
+    "rows": [
+      "OW-07",
+      "OW-16",
+      "OW-31"
+    ],
+    "title": "Can a catcher identify where a pair started?",
+    "preparation": "Six occupied ring homes each have a vacant near catcher. Its first paying door leads to a vacant further catcher. Release two unmarked grants together and let ordinary repair clear.",
+    "scope": "A paid outer job identifies a common source on this preparation. Spin statistics, physical binding energy and the hydrogen interaction still need independent measurements.",
+    "frames": [
+      {
+        "label": "Ask the outer observer",
+        "substrate": "Launch twice from 32670721 on two different door settings. After clearance offer the same job to 32670723 on a copy.",
+        "observer": "32670723 and its payee compare their pages. Count how many additional grants bought that first job.",
+        "clock": "The receiving observer records its own receipt and subsequent successful payment.",
+        "reading": "The identical two-grant launch sometimes leaves spendable work at the further observer.",
+        "values": [
+          {
+            "label": "Opening 438, grants needed",
+            "value": "1"
+          },
+          {
+            "label": "Opening 365, grants needed",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Withhold both launch addresses",
+        "substrate": "Test every unordered source pair on all 729 initial ring settings. Keep the doors left by actual payments.",
+        "observer": "The further catcher identifies the unique possible common source whenever it receives a payment. Silence leaves several preparations possible.",
+        "clock": "Compare bilateral payments through clearance and the subsequent paid job.",
+        "reading": "The single-source books predict every simultaneous pair. The preparations with distinct sources never reach a further catcher.",
+        "values": [
+          {
+            "label": "Outer readings for one repeated source",
+            "value": "41 / 729"
+          },
+          {
+            "label": "Outer readings for distinct sources",
+            "value": "0 / 10,935"
+          }
+        ]
+      },
+      {
+        "label": "Test the detector preparation",
+        "substrate": "First restore the ring doors between separate releases. Then prefill the near catchers and launch one grant.",
+        "observer": "Neighbouring sources can then yield matching exits on the reset singles. With residents already at the near catchers every tested single leaves an outer payment.",
+        "clock": "Each control uses a fresh preparation and the original receivers' payment clocks.",
+        "reading": "The source inference requires the measured empty-catcher condition and the shared history of the ring doors.",
+        "values": [
+          {
+            "label": "Adjacent, matching reset exits",
+            "value": "370 / 729"
+          },
+          {
+            "label": "Prefunded singles reaching outer layer",
+            "value": "60 / 60"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/adb0666a1d16239e8add9d74f2c197dd5d86162f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/paired_releases/README.md"
   }
 ]
