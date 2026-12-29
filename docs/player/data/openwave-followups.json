@@ -12165,5 +12165,282 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1bdd97decb222ba24d547422d64e9afbff38c5d9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/target_work/paired_releases/repeated_source/single_shot/restored_work/README.md"
+  },
+  {
+    "id": "free-mode-dispersion",
+    "rows": [
+      "OW-30",
+      "OW-31"
+    ],
+    "title": "Does a fourth free chamber wave keep the same mass?",
+    "preparation": "Remove central binding in the radial chamber, drive one spatial bin, then turn off the pump. Read the wavelength and temporal frequency of the same packet.",
+    "scope": "The mounted kinetic operator and the phase and length standards are supplied. The shortest held wavelength spans 4.57 bins. Ordinary free repair still needs its own matter phase.",
+    "frames": [
+      {
+        "label": "Find a wavelength",
+        "substrate": "Admit localized pulses in eight narrow bands, then test a mixed preparation.",
+        "observer": "Read the strongest sine grating and the share of the field it caught. Time the same field with two signed phase measurements after drive removal.",
+        "clock": "Ada and Bea read the meter words on their own paid receipts. Frequency units come from the commissioned dwells.",
+        "reading": "Eight narrow packets fill one spatial grating within the meter resolution. Mixing two modes saturates neither grating.",
+        "values": [
+          {
+            "label": "Accepted single-band trials",
+            "value": "8 / 8"
+          },
+          {
+            "label": "Mixed-field peak share",
+            "value": "½"
+          }
+        ]
+      },
+      {
+        "label": "Withhold the fourth frequency",
+        "substrate": "Use mode numbers 256, 768 and 1280 to calibrate a massive dispersion. Withhold mode 1792.",
+        "observer": "Fit a common frequency offset and slope from the first three, then read the fourth frequency.",
+        "clock": "The same phase and spatial rulers apply throughout.",
+        "reading": "All compatible offsets and speeds predict a higher value than the fourth packet produces.",
+        "values": [
+          {
+            "label": "Predicted",
+            "value": "208.272–209.178"
+          },
+          {
+            "label": "Observed",
+            "value": "206.053–206.059"
+          }
+        ]
+      },
+      {
+        "label": "Try a known massive reference",
+        "substrate": "Keep the packets, rulers and reader. Change the evolution to a specified massive reference for this control.",
+        "observer": "Apply exactly the same held test without telling the reader the mass or clock offset.",
+        "clock": "Use the same two signed dwells.",
+        "reading": "The control passes. The four longest waves of the original chamber also agree with a massive approximation within resolution.",
+        "values": [
+          {
+            "label": "Reference prediction",
+            "value": "201.143–201.882"
+          },
+          {
+            "label": "Reference reading",
+            "value": "201.512–201.518"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1ecc52321e048981f2b3988268278f3ecc2f3d5c/model/candidate_laws/level_indexed_repair/experiments/energy_closure/free_modes/README.md"
+  },
+  {
+    "id": "central-source-approach",
+    "title": "When can a central source change the path of a probe?",
+    "rows": [
+      "OW-31"
+    ],
+    "preparation": "Release one grant from every working home two to four contacts from observer 389, except the catcher at 83. Repeat on four openings of the complete Level 2 sphere.",
+    "scope": "This compares paid directions and actual work at a catcher. Contact counts give the tested shells. A hydrogen-like binding energy and spatial modes of a freely bound pair remain open.",
+    "frames": [
+      {
+        "label": "Follow the approach",
+        "substrate": "Compare an empty centre with the same centre holding one quiet grant. Release the probe with every working door open.",
+        "observer": "Each payer and working payee identify the next step. Classify its direction by the number of surveyed contacts to 389.",
+        "clock": "The approach ends at the first receipt at 389 or at collection elsewhere.",
+        "reading": "Every approach is identical on the two preparations, including the first inward or outward step.",
+        "values": [
+          {
+            "label": "Probe launches",
+            "value": "104"
+          },
+          {
+            "label": "Matched approach transfers",
+            "value": "5022"
+          },
+          {
+            "label": "Quiet / dark inward odds",
+            "value": "1 on all three shells"
+          }
+        ]
+      },
+      {
+        "label": "Fund the centre only when the probe arrives",
+        "substrate": "Start with 389 empty. If it receives the probe, give it one grant at that receipt and allow the flight to continue.",
+        "observer": "On opening 1477 the probe from 148 reaches 389 from 138. Its next payment goes to 412. At 83, the first job paying 92 then costs one grant instead of two.",
+        "clock": "Observer 389 first records the incoming probe. Observer 83’s first science receipt precedes its paid job.",
+        "reading": "The delayed grant copies the entire probe route and the final job price on every trial. The work saving can be produced at first contact.",
+        "values": [
+          {
+            "label": "Centre and catcher, transfer numbers",
+            "value": "31 / 227"
+          },
+          {
+            "label": "Central encounters",
+            "value": "47"
+          },
+          {
+            "label": "Discounts after an encounter",
+            "value": "29"
+          }
+        ]
+      },
+      {
+        "label": "Let the centre emit first",
+        "substrate": "Give 389 two grants and allow one pulse to clear. Then launch each probe. The earlier issues of the pulse change which doors are ready.",
+        "observer": "Probe 153 turns inward and 397 turns outward at the same initial distance on opening 1477. The earlier pulse tickets forecast the first altered payee.",
+        "clock": "Each forecast uses pulse issues recorded before the probe grant.",
+        "reading": "A paid central disturbance changes observable directions. Its earlier route explains both senses of the deflection.",
+        "values": [
+          {
+            "label": "Changed approaches predicted",
+            "value": "94"
+          },
+          {
+            "label": "First steps changed inward / outward",
+            "value": "9 / 18"
+          },
+          {
+            "label": "Inward odds ratios by shell",
+            "value": "49/85, 19/34, 24/25"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cae4b6574899d29bab6983da67b12e47ed5113ce/model/candidate_laws/level_indexed_repair/experiments/particle_identification/pair_capture_work/central_source/README.md"
+  },
+  {
+    "id": "free-flight-spatial-response",
+    "rows": [
+      "OW-30"
+    ],
+    "title": "Is the free flight’s trail a wavelength?",
+    "preparation": "Follow the unassisted grant from 1582 to 3432. Calibrate three jobs at each of eighteen observers by the neighbour that actually receives their payment.",
+    "scope": "The rank compares repeated paid inquiries at successive named enrollments. Contact distance has no physical length calibration here. An independently phase-sensitive matter-wave detector remains open.",
+    "frames": [
+      {
+        "label": "Read the payees",
+        "substrate": "Let the original grant travel freely. At each of its eighteen receipts take a separate diagnostic copy and buy the next job at every station.",
+        "observer": "Each observer records its payee. Every payee confirms the ticket. Earlier stations pay a changed neighbour, while those ahead pay the original one.",
+        "clock": "Enroll each panel on a specified receipt of the original flight. No cross-clock subtraction enters.",
+        "reading": "Successive payments leave one new station with a changed answer.",
+        "values": [
+          {
+            "label": "Changed at the start",
+            "value": "0"
+          },
+          {
+            "label": "After nine payments",
+            "value": "9"
+          },
+          {
+            "label": "At the final receipt",
+            "value": "18"
+          }
+        ]
+      },
+      {
+        "label": "Stop the flight",
+        "substrate": "Leave a vacancy successively at each possible destination, then query all eighteen observers after the whole preparation settles.",
+        "observer": "Every real stop reproduces the corresponding moving-flight answers. Withhold the grant at the same opening and the original answers remain.",
+        "clock": "After the ninth stop, off-path donors advance two observer clocks by two actual receipts each.",
+        "reading": "The earlier observers still keep their changed payees and the later ones keep the old answers after the pilot receipts.",
+        "values": [
+          {
+            "label": "Stops matching the natural panel",
+            "value": "18"
+          },
+          {
+            "label": "Changed after ninth stop and pilots",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Test one spatial mode",
+        "substrate": "Compare adjacent panels across the enrollments, each read from its own prepared copy.",
+        "observer": "Each difference changes just one distinct observer’s answer. These eighteen independent differences cannot come from one fixed spatial profile with the two specified detector responses.",
+        "clock": "The calculation permits a different complex mode amplitude at every enrollment and arbitrary fixed detector phases.",
+        "reading": "The data measure local payment memory. The single-mode fit fails even without choosing a wavelength or physical time standard.",
+        "values": [
+          {
+            "label": "Measured independent differences",
+            "value": "18"
+          },
+          {
+            "label": "Linear quadrature ceiling",
+            "value": "2"
+          },
+          {
+            "label": "Fixed-reference intensity ceiling",
+            "value": "3"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cae4b6574899d29bab6983da67b12e47ed5113ce/model/candidate_laws/level_indexed_repair/experiments/particle_identification/propagation/ordinary_front/single_issue/unprepared/concurrent_clock/spatial_response/README.md"
+  },
+  {
+    "id": "calibrated-circuit-caught-unit",
+    "rows": [
+      "OW-01"
+    ],
+    "title": "Catch and price the unit after the charge calibration",
+    "preparation": "Begin on the seed-1480 bounded Level 202 flight previously used to reverse the central working current. Follow its last payable surplus to a disposable receiver.",
+    "scope": "A working return prices one retained job. Different positive conserved accounts agree on the central circuit but assign different values to the caught product. The experiment tests what the calibration identifies.",
+    "frames": [
+      {
+        "label": "Follow the last working payment",
+        "substrate": "After 5769 pays 6010, prepare a vacancy at 6259 on a copy. Park the travelling unit as well on a matched blank.",
+        "observer": "6010 pays 6259. The receiving station keeps that transfer when ordinary service clears.",
+        "clock": "On the natural flight 6010's debit 258 matches 6259's receipt 86. The later priced working return uses its own two-ended record.",
+        "reading": "The retained branch has the original delivery. The blank has no new payer or receiver entry.",
+        "values": [
+          {
+            "label": "Incoming debit / receipt",
+            "value": "258 / 86"
+          },
+          {
+            "label": "Working return debit / receipt",
+            "value": "90 / 256"
+          }
+        ]
+      },
+      {
+        "label": "Buy the same return",
+        "substrate": "Fund 6259 with zero through four grants on fresh copies. Read its first outgoing payment to 6010 after paying the intervening collecting door.",
+        "observer": "6259 and 6010 verify the working transfer on both books.",
+        "clock": "6259's collecting debit 89 precedes its working debit 90. At the working target 6010 records receipt 256.",
+        "reading": "The caught branch succeeds at two grants. The vacant blank needs three. Buying the identical return therefore prices the delivered product at one grant.",
+        "values": [
+          {
+            "label": "Least grants with catch / vacant",
+            "value": "2 / 3"
+          },
+          {
+            "label": "Work saved",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Test what the central circuit identifies",
+        "substrate": "Use two positive conserved stock-and-door accounts on this chart. Both retain the reference gain and every door setting on the signed working circuit.",
+        "observer": "3225, 3048, 3046 and 2875 compare their working counts. Check the additional aggregate 430-door readings on 52 original runs and 20 delayed stages.",
+        "clock": "The central experiments start on measured receipt gates. Each outlet total covers its named exposure to clearance.",
+        "reading": "The half-unit account changes some aggregate outlet readings. The three-quarter account agrees on all 72. These possibilities concern the accounting of a held deposit. Independent electrical identification remains open.",
+        "values": [
+          {
+            "label": "Reference / local alternative at 6259",
+            "value": "1 / 1/2"
+          },
+          {
+            "label": "Reference / outlet-tested alternative",
+            "value": "1 / 3/4"
+          },
+          {
+            "label": "Matching aggregate comparisons for three quarters",
+            "value": "72 / 72"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3f8e81e15d25a1e9b75000f9d7e2ee535d69be3f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/README.md"
   }
 ]
