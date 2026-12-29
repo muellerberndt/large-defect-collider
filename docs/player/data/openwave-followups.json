@@ -6584,9 +6584,32 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dded16a70f9026d74e5093f8a15d49d18d9bd1a2/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/portable_charge/phase/README.md"
+      },
+      {
+        "label": "Read two compensated turns from one neighbour’s notebook",
+        "evidence": "event_balance/portable_charge/ternary/pickup/README.md",
+        "substrate": "Workers 0 and 8 turn their ready doors at matched holdings. Their common neighbour 5 receives clock marks from 16 and one payment from each source.",
+        "observer": "5 compares which of three locally marked intervals contains each payer. Parking either source leaves the difference unreadable.",
+        "clock": "Four ordinary payments by 16 delimit three slots in 5’s own notebook. Source order is reversed on matched copies.",
+        "reading": "With one funded issue per source per interval, the relative slots predict the localized residue. A zero-residue preparation duplicates the complete receiver journal by changing when one emitter may pay.",
+        "values": [
+          {
+            "label": "Ordinary scans decoded",
+            "value": "96"
+          },
+          {
+            "label": "Slots at 0 / 8, then the two signed readings",
+            "value": "2/2 → +1 and 0/2 → −1"
+          },
+          {
+            "label": "Zero-residue shams matching a signed receiver journal",
+            "value": "6"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1125753076014567db46844605a7507ec404fa04/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/event_balance/portable_charge/ternary/pickup/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dded16a70f9026d74e5093f8a15d49d18d9bd1a2/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1125753076014567db46844605a7507ec404fa04/model/candidate_laws/level_indexed_repair/openwave/charge/coverage/README.md"
   },
   {
     "id": "shared-reference",
@@ -8980,9 +9003,55 @@
           }
         ],
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dded16a70f9026d74e5093f8a15d49d18d9bd1a2/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/order_balance/after_capture/RECEIPT.md"
+      },
+      {
+        "label": "Which arrival changed the target's memory?",
+        "evidence": "../../../../../../photon/charged_target/arrival_memory/README.md",
+        "substrate": "1940 launches its marked pulse and a separate neighbour pays a pilot. The target starts vacant, receives both and makes one ordinary payment to a witness.",
+        "observer": "32676887 receives the same ticket in both orders. It reads which two marks met first at 32676884 from that target's delivered page.",
+        "clock": "Both pages originate on the target’s first credit and reach the witness on its first credit. A separate payer closes the reading on the witness’s second credit.",
+        "reading": "Swapping the two arrivals changes the retained target record. A local substitute reproduces it. The result resolves contact order; the incoming carrier frequency and uptake of a physical transition energy remain open.",
+        "values": [
+          {
+            "label": "Optical arrival first",
+            "value": "{1, 2} at target credit 1"
+          },
+          {
+            "label": "Pilot arrival first",
+            "value": "{2, 4} at target credit 1"
+          },
+          {
+            "label": "Same witness ticket with the target preset",
+            "value": "No target page"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1125753076014567db46844605a7507ec404fa04/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/charged_target/arrival_memory/README.md"
+      },
+      {
+        "label": "Read two target dates after a four-pulse train",
+        "evidence": "../../../../../../photon/charged_target/pulse_dates/README.md",
+        "substrate": "Time a reference marker on the sixth or eighth reference payment. Hold the target's service until all four signal pulses and thirteen references have arrived, then let it pay the witness.",
+        "observer": "32676887 reads one payment and the original date recorded by 32676884. Two separately repeated settings distinguish four arrival patterns; no single setting identifies all four.",
+        "clock": "Target dates count receipts there. The witness reads the target’s original on its own first credit. The train spacing counts reference payments, independently of elapsed time.",
+        "reading": "The witness recovers when the drive arrived. Each train funds the same sixteen later tasks. A four-unit endowment funds those tasks too. The incident carrier frequency and energy uptake remain open.",
+        "values": [
+          {
+            "label": "Pulse spacing 2, dates at markers 6 and 8",
+            "value": "9, 12"
+          },
+          {
+            "label": "Spacing 3 / spacing 4",
+            "value": "8, 11 / 8, 10"
+          },
+          {
+            "label": "Irregular spacing",
+            "value": "9, 11"
+          }
+        ],
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1125753076014567db46844605a7507ec404fa04/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/charged_target/pulse_dates/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dded16a70f9026d74e5093f8a15d49d18d9bd1a2/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1125753076014567db46844605a7507ec404fa04/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/exit_charge/return_clock/two_products/triangle/guide_response/README.md"
   },
   {
     "id": "receiver-work",
