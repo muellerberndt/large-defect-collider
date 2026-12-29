@@ -76,6 +76,7 @@ export const openwaveCases = [
   {id: 'radiation-work', file: 'followups', revision: 'ff348c844', rows: ['OW-08'], question: 'How much work is lost when an outlet sends a payment to the collector?'},
   {id: 'rail-assignments', file: 'followups', revision: 'ff348c844', rows: ['OW-08'], question: 'Which source supplied each collector payment?'},
   {id: 'late-source-report', file: 'followups', revision: 'ff348c844', rows: ['OW-08'], question: 'What can a listener learn from its first receipt after the release?'},
+  {id: 'clocked-work', file: 'followups', revision: 'be46f9d73', rows: ['OW-02', 'OW-26'], question: 'Which work travelled on the return timed by observer 0?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
