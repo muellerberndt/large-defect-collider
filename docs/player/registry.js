@@ -153,6 +153,7 @@ export const openwaveCases = [
   {id: 'screen-sweep-winding', file: 'followups', revision: '9814edc0e', rows: ['OW-01'], question: 'Can a full sweep distinguish odd and even winding?'},
   {id: 'paid-contour-reporter', file: 'followups', revision: 'fdd05330b', rows: ['OW-01'], question: 'Can a separate reporter identify the paid contour?'},
   {id: 'single-grant-double-lap', file: 'followups', revision: 'fdd05330b', rows: ['OW-01'], question: 'When does a single grant make two laps?'},
+  {id: 'odd-connector-return', file: 'followups', revision: '7f91ca85b', rows: ['OW-01'], question: 'Can the opposite-lane tour return on one grant?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
