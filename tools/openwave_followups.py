@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "openwave/annihilation/threshold/replay.json": "0eb41dfd7ad6325f6b67cf615a59669b8b72b74f",
     "openwave/mario_wave/replay.json": "1549b215c4dd89552856cfcc567a830ba3862ee8",
     "openwave/annihilation/quiet/replay.json": "1549b215c4dd89552856cfcc567a830ba3862ee8",
     "openwave/baryon_binding/flavour_probe/replay.json": "0781bc35a7efa832e47cb5e0731d50a378571c17",
@@ -84,6 +85,7 @@ REPLAYS = {
     "openwave/baryon_binding/flavour_probe/replay.json": "1b78804546e7fbb5c10848912c9a5817b06191b20456a873dfb4570507e17e48",
     "openwave/annihilation/quiet/replay.json": "8b981c741f25d0c43ecc1e4a1d4c8cef9d75c6ff59b0981071b14c3072c06f72",
     "openwave/mario_wave/replay.json": "2e05e50c0e2417dc43b1a2860a1c1b8fea660a83558f9adb6534a13b438400e7",
+    "openwave/annihilation/threshold/replay.json": "b7d352c729829db6f6ed86c475530a42b876792ce5e4645ed1079bf877493090",
 }
 
 

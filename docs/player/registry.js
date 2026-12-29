@@ -70,6 +70,7 @@ export const openwaveCases = [
   {id: 'flavour-current', file: 'followups', revision: '0781bc35a', rows: ['OW-12', 'OW-13'], question: 'Which of two conserved source readings follows the flight?'},
   {id: 'quiet-photon-count', file: 'followups', revision: '1549b215c', rows: ['OW-08'], question: 'Can a quiet detector tell two deposits from three?'},
   {id: 'first-door', file: 'followups', revision: '1549b215c', rows: ['OW-03'], question: 'Can two receivers predict which door will pay after release?'},
+  {id: 'packet-threshold', file: 'followups', revision: '0eb41dfd7', rows: ['OW-08'], question: 'How many deposits reached one inlet before counting began?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 
