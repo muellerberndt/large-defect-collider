@@ -8,6 +8,10 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": "19286e77caf77ab62f79b069a6f796cb1c67f0fe",
+    "outer_binding/guide_modes/opposite_attachment/last_job/reference/deadline_sale/replay.json": "19286e77caf77ab62f79b069a6f796cb1c67f0fe",
+    "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/replay.json": "834984d31798f8cebb9aeab57bd0dae740c2d449",
+    "openwave/charge/returned_commands/interference/two_copies/repeated_channel/replay.json": "19286e77caf77ab62f79b069a6f796cb1c67f0fe",
     "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": "58f54d296db8f41e29c9c76f26cfb3d3d24f0f59",
     "collective_current/phase_transport/orbit_work/matched_inventory/replay.json": "d9758a2431c084096e281003370e67e5ea702f39",
     "outer_binding/guide_modes/paired_buyers/replay.json": "8071d525b6235a63eb649813a5743d4f7d0984f1",
@@ -404,6 +408,10 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
+    "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": "5c266772c45c3e0831106e4c14a9cfaabb1edd94f4593f63c5d1f0e31d1430bd",
+    "outer_binding/guide_modes/opposite_attachment/last_job/reference/deadline_sale/replay.json": "928eb328f1ce91e815d0c81840b98ed41cec1f06bd224b8269da91cf1a33976e",
+    "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/replay.json": "64b5bbe0703793a20e0623058b59615d2ba4817da9c914093e999d7c1deb4bae",
+    "openwave/charge/returned_commands/interference/two_copies/repeated_channel/replay.json": "75e2964ee0954ed54a3c025bf37d4e8cdaaa191809f80e2b156eb0639578703c",
     "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": "4817a8cd401ac69e13f3b2b7dbf5bbfd30089d013dfeb4c86bd54ccce5f80bb0",
     "collective_current/phase_transport/orbit_work/matched_inventory/replay.json": "828ff0151a56fb67b29cacebd25b638b78207242a74d776523e768a0094eea48",
     "outer_binding/guide_modes/paired_buyers/replay.json": "3b38247bb63f5803947090b1810ffe767df400d6a36ac74f07c132500641a035",
