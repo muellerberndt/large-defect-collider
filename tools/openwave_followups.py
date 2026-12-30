@@ -8,6 +8,7 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/finer_clock/third_train/shared_observer/replay.json": "da3f0c1339862ea9be657e88b13a86875ac7a19e",
     "outer_binding/guide_modes/opposite_attachment/last_job/carried_page/replay.json": "c9e95c075003666728be474fc1e6e28237a7722f",
     "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/replay.json": "57de01550a773663304496c6b41cfa79235ca90f",
     "particle_identification/families/chiral_count/flavour/product_command/shutter/second_pass/paid_report/replay.json": "c9e95c075003666728be474fc1e6e28237a7722f",
@@ -427,6 +428,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
+    "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/finer_clock/third_train/shared_observer/replay.json": "9fac341d0bd39ae2c1301dd30aed783882770105b7c122d74f885784efd954ef",
     "outer_binding/guide_modes/opposite_attachment/last_job/carried_page/replay.json": "7056429987c8703e131816163bdccb099fc72dce7e5b97ef6a456bee69c38ae2",
     "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/replay.json": "2e5ac31291d5195bb8c4b55b39cec68fbdb17752a4737a945faedd1a0e49aa25",
     "particle_identification/families/chiral_count/flavour/product_command/shutter/second_pass/paid_report/replay.json": "49ad6389993800514abbd13a795fc2d5582ae833ac18741241259642df7e5836",
