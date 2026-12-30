@@ -105,7 +105,7 @@ export const openwaveCases = [
   {id: 'tripled-source-queries', file: 'followups', revision: 'ee2fded65', rows: ['OW-01', 'OW-12'], question: 'What can observer 2330 distinguish after tripling the source?'},
   {id: 'partitioned-rest-work', file: 'followups', revision: 'ee2fded65', rows: ['OW-01', 'OW-02', 'OW-12'], question: 'Can a buyer make two whole catches look fractional?'},
   {id: 'one-purchase-optical-clock', file: 'followups', revision: 'ee2fded65', rows: ['OW-03', 'OW-30'], question: 'What can Z hear after one purchase?'},
-  {id: 'two-rate-phase-comparison', file: 'followups', revision: '18801fb65', rows: ['OW-01', 'OW-03', 'OW-12'], question: 'Can Bea distinguish a third turn from an earlier payment?'},
+  {id: 'two-rate-phase-comparison', file: 'followups', revision: 'a343728d9', rows: ['OW-01', 'OW-03', 'OW-12'], question: 'Can Bea distinguish a third turn from an earlier payment?'},
   {id: 'caught-relative-doors', file: 'followups', revision: 'b2195979d', rows: ['OW-01', 'OW-12'], question: 'Can one caught unit turn a relative reading?'},
   {id: 'five-reflected-arrivals', file: 'followups', revision: 'b2195979d', rows: ['OW-01', 'OW-29', 'OW-30'], question: 'Can the same arrival answer five questions?'},
   {id: 'three-timed-departures', file: 'followups', revision: 'b2195979d', rows: ['OW-03', 'OW-30'], question: 'Can three timed departures be one material phase?'},

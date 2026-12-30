@@ -97,9 +97,32 @@
         ],
         "evidence": "boundary_probe/README.md",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/18801fb65edfa89a9f975cb3bd1d6f5ea37f7aa3/model/candidate_laws/level_indexed_repair/experiments/particle_identification/charge/two_originals/one_detector/two_rates/boundary_probe/README.md"
+      },
+      {
+        "label": "Can Bea identify the source with one purchase?",
+        "substrate": "After the common catch, leave the original with Ada or remove it. Prepay 33 units at Bea’s desk once. Let ordinary service run with the guide open.",
+        "observer": "Bea reads her own sequence of payments and receipts. With the original removed and the intake priority reversed, negative source 10 and neutral source 34 give her the same first 97 entries.",
+        "clock": "At entry 98 Bea receives from Ada for source 10, but pays observer 14 for source 34. Every enrolled run reaches that entry.",
+        "reading": "Her first 98 entries identify the calibrated sign across all 19 sources, both custody choices and both priorities. At a budget of 36, parked positive source 6 and parked neutral source 21 give exactly the same complete book. The assay reads the guide’s memory.",
+        "values": [
+          {
+            "label": "Smallest sufficient purchase",
+            "value": "33 units"
+          },
+          {
+            "label": "Local entries needed",
+            "value": "98"
+          },
+          {
+            "label": "Identical entries at budget 36",
+            "value": "111 of 111"
+          }
+        ],
+        "evidence": "boundary_probe/schedule/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a343728d980cd491d832c629d5bc63207098141c/model/candidate_laws/level_indexed_repair/experiments/particle_identification/charge/two_originals/one_detector/two_rates/boundary_probe/schedule/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/18801fb65edfa89a9f975cb3bd1d6f5ea37f7aa3/model/candidate_laws/level_indexed_repair/experiments/particle_identification/charge/two_originals/one_detector/two_rates/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a343728d980cd491d832c629d5bc63207098141c/model/candidate_laws/level_indexed_repair/experiments/particle_identification/charge/two_originals/one_detector/two_rates/README.md"
   },
   {
     "id": "caught-relative-doors",
