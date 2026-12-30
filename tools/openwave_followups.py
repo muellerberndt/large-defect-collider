@@ -8,6 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/joint/exit_charge/cyclic/turns/replay.json": "2f493bd37542ddfb2a662fb370c233917c82e7fb",
     "particle_identification/joint/collective_field/terminal_work/replay.json": "667851d8be4a496dd7f6cb8469752469b2af440c",
     "particle_identification/charge/transfer/second/extension/continuous/custody/replay.json": "7f456fbda56564fd8fa52cc8341b062de8a968f2",
     "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "a343728d980cd491d832c629d5bc63207098141c",
@@ -315,6 +316,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
+    "particle_identification/joint/exit_charge/cyclic/turns/replay.json": "10fe5d754f0aa75923774a6ea05d214e12593ab18c9cc6dbe39342909d5b7327",
     "particle_identification/joint/collective_field/terminal_work/replay.json": "b27a194a73bedb4995d16896208e6399458059d5bb8c7b54148311958fcb7e58",
     "particle_identification/charge/transfer/second/extension/continuous/custody/replay.json": "ddd8c534a7090e3785fc6e6f9c194ee9814dc5b857e9f3debf7cac676ec8633b",
     "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "10ef4293a944f2febbd821c98f78c0c8fd94b98811e1214584dd4b5769499a6f",
