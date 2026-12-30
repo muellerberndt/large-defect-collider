@@ -15778,5 +15778,223 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cd6157c404e228759b284097cf749f0b6d0c3edb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/README.md"
+  },
+  {
+    "id": "work-ruler-catcher-prices",
+    "rows": [
+      "OW-20",
+      "OW-26"
+    ],
+    "title": "Can fifteen range readings price a job at another station?",
+    "preparation": "Six stations measure pairwise work ranges on a guide. Two previously occupied stations then become vacant catchers and bid for a local job after each release.",
+    "scope": "Shared work-ruler calibration for microscopic and gravity measurements. The readings predict grant prices on these guides; electric force, radar distance and gravity require further calibration.",
+    "frames": [
+      {
+        "label": "Measure the fifteen ranges",
+        "substrate": "Hold the internal ring fixed and let each exterior branch either hold or return grants.",
+        "observer": "Each pair compares four funding responses. The decoder receives only the resulting fifteen differences, and separately infers the common ruler gain.",
+        "clock": "Each source counts its grants until all the working doors return to their opening settings.",
+        "reading": "The inferred loss fractions predict absolute payments on this ring.",
+        "values": [
+          {
+            "label": "Distinct station pairs",
+            "value": "15"
+          },
+          {
+            "label": "Recovered branch losses",
+            "value": "2/3, 2/3, 1, 2/3, 1, 1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3dba4f1aeed60a48caaa628788a0f623ab6ac7de/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/work_ruler/README.md"
+      },
+      {
+        "label": "Try a screened purchase",
+        "substrate": "Place two vacant catchers at stations 0 and 3. Release at 5.",
+        "observer": "Against a blank bid of two grants, they save three and one over the complete cycle. These catchers block the path to every changed branch.",
+        "clock": "The source counts eight free releases.",
+        "reading": "This first purchase alone cannot identify a boundary change.",
+        "values": [
+          {
+            "label": "Savings at 0 and 3",
+            "value": "3 / 1"
+          },
+          {
+            "label": "Source grants",
+            "value": "8"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3dba4f1aeed60a48caaa628788a0f623ab6ac7de/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/work_ruler/README.md"
+      },
+      {
+        "label": "Open the two held prices",
+        "substrate": "Leave 4 and 5 vacant and release at 1. The forecast was published before opening either pair of bids.",
+        "observer": "With the full cycle completed, 4 saved 24 grants and 5 saved 63 on their paid jobs.",
+        "clock": "The source counts 321 releases. Each catcher's recipient confirms the job on its own receipt.",
+        "reading": "Both savings match the range forecast. Removing any one of the three returns changes what was predicted.",
+        "values": [
+          {
+            "label": "Savings at 4 and 5",
+            "value": "24 / 63"
+          },
+          {
+            "label": "Source grants",
+            "value": "321"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3dba4f1aeed60a48caaa628788a0f623ab6ac7de/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/work_ruler/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3dba4f1aeed60a48caaa628788a0f623ab6ac7de/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/work_ruler/README.md"
+  },
+  {
+    "id": "clocked-target-work",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "title": "Does the moving target carry the work later priced at rest?",
+    "preparation": "Observer 2027 sends an independent pilot around a loop, then releases a target. Disposable copies price three specific outgoing jobs before and after each target handoff. The science continues without those bids.",
+    "scope": "One receipt-resolved work contribution and a conditional bound on proper phase. No transported phase, physical limiting speed or inertial rest energy has been identified on this target.",
+    "frames": [
+      {
+        "label": "Set a work standard at rest",
+        "substrate": "Let the reflected target enter the vacancy at 2042 and allow every remaining pilot and science payment to clear. On copies add zero, one or two local grants.",
+        "observer": "The resting observer buys the same three jobs in all three settings. The payees confirm every ticket.",
+        "clock": "The science credit and the final fully cleared catcher belong to the same target history.",
+        "reading": "One added grant saves one bid unit without changing the purchased jobs.",
+        "values": [
+          {
+            "label": "Resting price with zero / one / two additional grants",
+            "value": "3 / 2 / 1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3dba4f1aeed60a48caaa628788a0f623ab6ac7de/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/recoil/shared_motion_reading/README.md"
+      },
+      {
+        "label": "Predict the price along the held flight",
+        "substrate": "Use the control at rest to predict the saving from the travelling target at each receiving station. Turning the driver off with the original fork diverts the target to 2037.",
+        "observer": "Each working receiver saves one bid when the target arrives. The empty catcher also saves one. The pilot returns independently to 2027.",
+        "clock": "On the reflected arms 2027 first pays the pilot, pays the target, receives the target, sends it to its final catcher, then receives the pilot.",
+        "reading": "This recoverable work accompanies each paid handoff, including the change of direction.",
+        "values": [
+          {
+            "label": "Working bid before / after",
+            "value": "3 / 2"
+          },
+          {
+            "label": "Empty catcher before / after",
+            "value": "4 / 3"
+          },
+          {
+            "label": "Handoffs / tested flights",
+            "value": "86 / 16"
+          }
+        ],
+        "evidence": "read.py",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3dba4f1aeed60a48caaa628788a0f623ab6ac7de/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/recoil/shared_motion_reading/read.py"
+      },
+      {
+        "label": "Enclose a proposed matter-clock phase",
+        "substrate": "On the matched driver and local-turn copies, the measured outward chord has squared work length 39/55 or 7/9. The target makes both trips inside one pilot interval.",
+        "observer": "If the ruler is inertial distance and P is the elapsed lab time for the pilot loop, the target’s proper duration is less than P times the square root of 1 minus 4L²/(cP)².",
+        "clock": "The inequality allows any allocation of time to the outward trip, turn and return.",
+        "reading": "A target rest beat would turn this into a prediction for its unwrapped moving phase. The beat and the physical speed calibration remain to be measured.",
+        "values": [
+          {
+            "label": "Four times squared outward chord, short / long",
+            "value": "156/55 / 28/9"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3dba4f1aeed60a48caaa628788a0f623ab6ac7de/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/recoil/shared_motion_reading/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/3dba4f1aeed60a48caaa628788a0f623ab6ac7de/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/recoil/shared_motion_reading/README.md"
+  },
+  {
+    "id": "two-optical-catches",
+    "title": "What can the other optical catch pay?",
+    "rows": [
+      "OW-02",
+      "OW-09"
+    ],
+    "preparation": "On a bounded Level 202 patch, one free optical flight ends at X or N. W measures the work it can buy after it stops.",
+    "scope": "Both catches supply the same calibrated work. A separate test follows which signed readings can be assigned to N on the same records.",
+    "frames": [
+      {
+        "label": "Buy the same job after either catch",
+        "substrate": "One grant at 1940 ends with D paying X or N. Both catchers started vacant. The route to D is the same.",
+        "observer": "After N catches, pay D to fill X. After X catches, pay N to fill it. W then hears the same two payers, pays 32674305, and the same two outlets sign restoration.",
+        "clock": "W hears 32674307 first and its closing payer second. All costs here start after the catch and include restoration.",
+        "reading": "Either actual catch saves one grant on the same job. The adopted 511 keV work unit carries over to N as well as X.",
+        "values": [
+          {
+            "label": "Blank",
+            "value": "9"
+          },
+          {
+            "label": "X",
+            "value": "8"
+          },
+          {
+            "label": "N",
+            "value": "8"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca5ace46e80960f84ed6e29e119b7c9111d75fc6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/neutral_catch/README.md"
+      },
+      {
+        "label": "Ask the alternative catcher to pay",
+        "substrate": "Use a fresh continuation of the N arrival, before matching X. Fund N's next payment and one fixed sequence of work and restoration grants.",
+        "observer": "N pays 32676868, who pays 32674307. W then hears 32674307 and sends the job to its payee. The source-off control needs one more grant.",
+        "clock": "Below the bid, W sees only its closing payer within this test. Above threshold, the closing payment is W’s second receipt.",
+        "reading": "N's direct local purchase accounts for its one-grant saving. A local deposit at N attains the same threshold as the long optical flight.",
+        "values": [
+          {
+            "label": "Caught",
+            "value": "6"
+          },
+          {
+            "label": "Vacant",
+            "value": "7"
+          },
+          {
+            "label": "Direct",
+            "value": "6"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca5ace46e80960f84ed6e29e119b7c9111d75fc6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/neutral_catch/README.md"
+      },
+      {
+        "label": "Test whether zero is forced",
+        "substrate": "Count all nine exterior recipients on the earlier restored 822-grant surveys. Keep the signed readings from six sources fixed, including X at −3.",
+        "observer": "Optical observer T receives and returns one payment. Its retained signed change, if independently measured, equals one plus N’s signed reading.",
+        "clock": "T’s first incoming payment and next payout locate the comparison on its own book. Both signed instruments can read the same records.",
+        "reading": "A change of gains preserves every original coefficient modulo three and lets N read +3 against X at −3. Independent electrical and inertial measurements remain open.",
+        "values": [
+          {
+            "label": "Exterior stations",
+            "value": "9"
+          },
+          {
+            "label": "First N reading",
+            "value": "0"
+          },
+          {
+            "label": "Other N reading",
+            "value": "+3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca5ace46e80960f84ed6e29e119b7c9111d75fc6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/neutral_catch/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca5ace46e80960f84ed6e29e119b7c9111d75fc6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/neutral_catch/README.md"
   }
 ]

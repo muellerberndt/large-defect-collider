@@ -8,6 +8,9 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
+    "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
+    "particle_identification/photon/static_response/six_ranges/work_ruler/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
     "particle_identification/photon/static_response/six_ranges/replay.json": "cd6157c404e228759b284097cf749f0b6d0c3edb",
     "openwave/spin_order/charge_turns/ordered_guides/replay.json": "dfb339add9d4f2841608867bad8291d7154671c4",
     "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/probe/replay.json": "f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654",
@@ -366,6 +369,9 @@ REPLAYS = {
     "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/probe/replay.json": "1240f4f85f5396a0f278c55b0321281daefd0f2bbd5bb02525b3aeb7576fa52a",
     "openwave/spin_order/charge_turns/ordered_guides/replay.json": "c937a0912723eae4dd66ea506a04e65b34dc9f13d420d10fdd6c877cae7dc14a",
     "particle_identification/photon/static_response/six_ranges/replay.json": "ee9e4fc6d395357118a9e0f37a7a1fa2e4b888f8fe2256eb32d462ce925790f9",
+    "particle_identification/photon/static_response/six_ranges/work_ruler/replay.json": "7d988abad277c38275a0dc6d50d8713d96178bc90e223ee0b0c0fbdc7225347e",
+    "particle_identification/energy/recoil/shared_motion_reading/replay.json": "bab236ca16d2719bae992b825a12c7b572ba3d848cabac09e84a7bf24b3fcb4d",
+    "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "a0949d5be74c153dfb6fbeebd5c42308ee00fc1ec400a39f8c89d8b31a42e531",
 }
 
 
