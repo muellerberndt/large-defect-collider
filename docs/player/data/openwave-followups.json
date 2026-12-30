@@ -17090,5 +17090,312 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/852cdc5fbcd559aac22029a0810b62a2589067b6/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/orbit_work/README.md"
+  },
+  {
+    "id": "three-orbit-phase",
+    "title": "Can three clocks distinguish two wavelengths?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "On four-stripe traffic, pay two contacts early at each of three separated readers to select each sign. Release the preparation and close the receipt books after free settlement.",
+    "scope": "Measured local clock signs on complete Level 5 and two bounded Level 202 openings, with independent local sources. A single freely propagating massive field and its physical clock and length scales remain open.",
+    "frames": [
+      {
+        "label": "Line up three independent clocks",
+        "substrate": "The three translated guides are four working contacts apart, with actual receipts in both directions along both routes.",
+        "observer": "65266, 65180 and 64128 each check whether a companion paid in the intake of their own clock receipt.",
+        "clock": "Each reader starts from its own first post-release payment from the enrolled clock payer.",
+        "reading": "With all three launches in the first phase, the readers record 000, 111, 000 on the bounded Level 202 guide.",
+        "values": [
+          {
+            "label": "Left path",
+            "value": "4 contacts"
+          },
+          {
+            "label": "Right path",
+            "value": "4 contacts"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/README.md"
+      },
+      {
+        "label": "Reverse both neighbours",
+        "substrate": "Advance the opposite pair of jobs at the two outer sites. Keep the central launch and the three clock contacts fixed.",
+        "observer": "The first three sets of reports become 101, 010, 101. The central observer’s own responses stay 0, 1, 0.",
+        "clock": "The correspondence uses tick ordinals previously enrolled on the uniform launch.",
+        "reading": "The normalized central spatial difference changes from zero to −4. Its temporal difference stays −4 on both preparations.",
+        "values": [
+          {
+            "label": "Uniform spatial difference",
+            "value": "0"
+          },
+          {
+            "label": "Alternating spatial difference",
+            "value": "−4"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/README.md"
+      },
+      {
+        "label": "Test the sampling ambiguity",
+        "substrate": "Compare the acquired phase records with one independent oscillator per site and with standing modes of one positive-speed comparison equation.",
+        "observer": "Observers get the same eight enrolled three-source sign patterns from both accounts. The frequencies of the comparison modes are in ratio 1 : 3 : 5.",
+        "clock": "On the assumed equal tick interval T, all three comparison modes reverse sign at every enrolled tick.",
+        "reading": "A phase-aligned quarter-tick measurement can distinguish the two pure examples. One spatially tracked, independently weighed mode is still needed for the physical dispersion test.",
+        "values": [
+          {
+            "label": "Level 5 enrolled bits",
+            "value": "864 / 864"
+          },
+          {
+            "label": "Bounded 202 enrolled bits",
+            "value": "1,296 / 1,296"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/README.md"
+  },
+  {
+    "id": "interleaved-orbit-clocks",
+    "title": "What does a second clock read between phase reports?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "After the two early paid contacts, let the eight-contact orbit settle freely. Compare four preparations at the same receiver and all three neighbouring payers.",
+    "scope": "The second clock produces a distinct ordered receipt between the original ticks. The physical fraction of the interval, a continuous oscillation frequency and its dispersion are still uncalibrated.",
+    "frames": [
+      {
+        "label": "Read an intervening clock contact",
+        "substrate": "Keep the original orbit and record the two off-orbit payers 65157 and 65171. A local issue closes each incoming group at 65180.",
+        "observer": "At each clock receipt the receiver asks if 65183 also paid in that group. A local issue separates the two clock groups, so reversing the intake priority preserves the intervening event.",
+        "clock": "Only each named payer's actual issue and its matching incoming receipt mark the interval.",
+        "reading": "Both payer prefixes match their blanks on the enrolled exposures. The 160 phase reports agree across the two tested levels.",
+        "values": [
+          {
+            "label": "Original clock payer",
+            "value": "65157"
+          },
+          {
+            "label": "Second payer",
+            "value": "65171"
+          },
+          {
+            "label": "Checked bits",
+            "value": "160"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/5c56b7fdec603bc536262a1814b868749443a6af/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/subclock/README.md"
+      },
+      {
+        "label": "Distinguish all four preparations",
+        "substrate": "Apply neither, both, or one of the two early phase preparations. Read the same orbit neighbour at both clock marks.",
+        "observer": "The blank gives 10, both releases give 01, and the two individual releases give 00 and 11. The second clock bit resolves all four before a second original tick.",
+        "clock": "The four forecasts refer to the first closed receipt group from each off-orbit payer.",
+        "reading": "The original first phase bit alone gives two outcomes. The combined reading gives four.",
+        "values": [
+          {
+            "label": "Original first-bit outcomes",
+            "value": "2"
+          },
+          {
+            "label": "Resolved with two marks",
+            "value": "4"
+          },
+          {
+            "label": "First / opposite pairs",
+            "value": "00 / 11"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/5c56b7fdec603bc536262a1814b868749443a6af/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/subclock/README.md"
+      },
+      {
+        "label": "Test the remaining frequency ambiguity",
+        "substrate": "Subtract the two individual source readings on corresponding clock marks. The common signed contrast is 1, 1, −1, −1.",
+        "observer": "Even if the new clock marks exact half intervals, a fundamental and a third harmonic with different unmeasured quadratures can give the very same contrast.",
+        "clock": "If an independent instrument instead placed the second mark exactly one third into the interval, the third harmonic would have to reverse sign there.",
+        "reading": "The paid books confirm the intervening mark and its phase bit. A fractional-duration or signed-quadrature calibration can distinguish the proposed tones.",
+        "values": [
+          {
+            "label": "Signed four-mark contrast",
+            "value": "1, 1, −1, −1"
+          },
+          {
+            "label": "Indistinguishable harmonics at half ticks",
+            "value": "1 and 3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/5c56b7fdec603bc536262a1814b868749443a6af/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/subclock/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/5c56b7fdec603bc536262a1814b868749443a6af/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/subclock/README.md"
+  },
+  {
+    "id": "spatial-phase-work-ruler",
+    "title": "Are the three phase readers equally spaced on a work ruler?",
+    "rows": [
+      "OW-30"
+    ],
+    "preparation": "Buy a marginal-work ruler at the left, central and right phase readers on intact copies of the three-source stripe experiment. Compare two survey budgets at two actual clock cuts.",
+    "scope": "Finite work distances on a complete Level 5 sphere and two bounded Level 202 charts. A Euclidean interpretation is conditional, and the price requires an independent conversion to physical distance.",
+    "frames": [
+      {
+        "label": "Buy the two sides of the chain",
+        "substrate": "The outer observers sit four paid contacts to either side of the central phase reader. Freeze a matched copy after its first or later local clock intake.",
+        "observer": "Buy separately at all three receivers and subtract the matched continuation to clearance without new grants. Blank, uniform and both alternating phase settings give the same marginal columns.",
+        "clock": "The middle reader dates the cut. Each purchase has its own continuation, and both observers sign a measured contact.",
+        "reading": "The finite settlement theorem predicts transfer across phases at matched per-site budgets.",
+        "values": [
+          {
+            "label": "Phase preparations",
+            "value": "4"
+          },
+          {
+            "label": "Priced cuts",
+            "value": "24"
+          },
+          {
+            "label": "Held dose",
+            "value": "192 grants"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/work_ruler/README.md"
+      },
+      {
+        "label": "Enlarge the collar",
+        "substrate": "Keep the same three phase readers and clocked preparation, then move the artificial boundary from radius 28 to 32.",
+        "observer": "At 192 grants both squared side numerators were 750 on the smaller chart. On the wider chart they are 748 and 750. The complete Level 5 test gives another small inequality.",
+        "clock": "The first and later clock cuts return exactly the same three prices on each fixed chart.",
+        "reading": "Equal contact counts can yield different measured squared work distances.",
+        "values": [
+          {
+            "label": "202 narrow, left / right",
+            "value": "750 / 750"
+          },
+          {
+            "label": "202 wide, left / right",
+            "value": "748 / 750"
+          },
+          {
+            "label": "Whole level 5, left / right",
+            "value": "750 / 749"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/work_ruler/README.md"
+      },
+      {
+        "label": "Use the third purchase",
+        "substrate": "The same three columns also buy the outer-to-outer work chord. At the held dose on the larger chart its squared numerator is 959.",
+        "observer": "Under a Euclidean interpretation all three work chords make a strict triangle. There is still a direction in its plane along which the projected sites are equally spaced.",
+        "clock": "Comparing the reported wave phases uses the enrolled local clock ordinals. The purchases establish no global time.",
+        "reading": "Work distances constrain the geometry and preserve the existing three-mode alias.",
+        "values": [
+          {
+            "label": "Squared distances, units of 1/576",
+            "value": "748, 750, 959"
+          },
+          {
+            "label": "Straight triples on tested rulers",
+            "value": "0 of 6"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/work_ruler/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/work_ruler/README.md"
+  },
+  {
+    "id": "three-spatial-work-amplitudes",
+    "title": "Do three observers measure the same phase in work units?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "On freely clearing three-orbit preparations, buy twelve consecutive jobs at each reader immediately after its own whole clock intake on a fresh copy.",
+    "scope": "The price physically calibrates this measured work displacement. Its use as a field amplitude with common time intervals and spacing across stations remains a separate condition.",
+    "frames": [
+      {
+        "label": "Compare two spatial preparations",
+        "substrate": "At all three sites, let the receiver offer the same twelve consecutive jobs on a copy after each of its first three original clock receipts.",
+        "observer": "Uniform preparation gives 11, 10, 11 grants at every station. Reversing the phases of both neighbours gives them 10, 11, 10 while the central reading stays fixed.",
+        "clock": "Each station counts its own off-orbit payer and completes that intake before buying the work.",
+        "reading": "Ten and eleven grants supply two measured prices for this job, providing a calibrated displacement across the three stations.",
+        "values": [
+          {
+            "label": "Jobs per reading",
+            "value": "12"
+          },
+          {
+            "label": "Centre, both preparations",
+            "value": "11, 10, 11"
+          },
+          {
+            "label": "Outer sites, alternating",
+            "value": "10, 11, 10"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/local_price/README.md"
+      },
+      {
+        "label": "Apply one known grant",
+        "substrate": "On another copy add one grant at the reader before its twelve offers. Account for refusals and match each successful job to its named payee.",
+        "observer": "Every added grant reduces the bill by exactly one. The twelve bilateral job tickets stay identical. On the blank opening all three stations price ten on every enrolled date.",
+        "clock": "Fresh probes compare the same dated science cut without delaying the ongoing free copy.",
+        "reading": "Both Level 202 collars confirm the effect. The original work-balance relation predicts every previously enrolled cut on both tested levels.",
+        "values": [
+          {
+            "label": "Native priced cuts",
+            "value": "54"
+          },
+          {
+            "label": "One-grant controls",
+            "value": "54"
+          },
+          {
+            "label": "Ledger forecasts",
+            "value": "2160"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/local_price/README.md"
+      },
+      {
+        "label": "Use the signed work displacement",
+        "substrate": "Read ten grants as +1 and eleven as −1 using a fixed midpoint of 10.5 grants. Compare the middle station on its second local tick.",
+        "observer": "The same central change accompanies a flat spatial pattern in one preparation and the full alternating difference in the other.",
+        "clock": "A homogeneous wave stencil would also require correspondence of physical times and spacings across the three local records.",
+        "reading": "One positive spatial coefficient cannot explain both readings if this work displacement itself obeys that centred stencil. Other amplitudes and continuous-wave aliases can be tested separately.",
+        "values": [
+          {
+            "label": "Normalised time difference",
+            "value": "−4"
+          },
+          {
+            "label": "Uniform spatial difference",
+            "value": "0"
+          },
+          {
+            "label": "Alternating spatial difference",
+            "value": "−4"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/local_price/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/039ca072e8d321f0e5966c5e9ba35b814732a447/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/spatial/local_price/README.md"
   }
 ]

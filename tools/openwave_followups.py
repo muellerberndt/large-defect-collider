@@ -20,6 +20,10 @@ REPLAY_REVISIONS = {
     "collective_current/phase_transport/half_rate/replay.json": "905cd7334c6829b8c8661b4e9fb9e023a2de521f",
     "particle_identification/photon/field_release/reciprocal_turn/replay.json": "905cd7334c6829b8c8661b4e9fb9e023a2de521f",
     "collective_current/phase_transport/orbit_work/replay.json": "852cdc5fbcd559aac22029a0810b62a2589067b6",
+    "collective_current/phase_transport/half_rate/spatial/replay.json": "039ca072e8d321f0e5966c5e9ba35b814732a447",
+    "collective_current/phase_transport/half_rate/subclock/replay.json": "5c56b7fdec603bc536262a1814b868749443a6af",
+    "collective_current/phase_transport/half_rate/work_ruler/replay.json": "039ca072e8d321f0e5966c5e9ba35b814732a447",
+    "collective_current/phase_transport/half_rate/spatial/local_price/replay.json": "039ca072e8d321f0e5966c5e9ba35b814732a447",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -398,6 +402,10 @@ REPLAYS = {
     "collective_current/phase_transport/half_rate/replay.json": "94789d8638eaed803b1f1ede9b71e7f52451b6b838c468db9b442009dcb4bfc6",
     "particle_identification/photon/field_release/reciprocal_turn/replay.json": "3aee4cb7e4a20e9da0a8c88b70f5473275d28519b20c6f2898d570c326221346",
     "collective_current/phase_transport/orbit_work/replay.json": "a82be01a9342cfa357360037e200fce208d2ab3a9ea42d4d6e369960501769a9",
+    "collective_current/phase_transport/half_rate/spatial/replay.json": "7526c20dd42c0860fe2d6023d00389a54a2456abc4fc799cab4d36ebb456ba9a",
+    "collective_current/phase_transport/half_rate/subclock/replay.json": "919b06b718f26a9f8aaade04dadab2a059bd10ab67a7b3b0bbe10607cad886fc",
+    "collective_current/phase_transport/half_rate/work_ruler/replay.json": "4ca63eb809e92e44219f9d2f248e8514188d1011ea3b0bc7fb73bd8f5804290a",
+    "collective_current/phase_transport/half_rate/spatial/local_price/replay.json": "1a988103bf6f4785f7a0e8f07ce146de2eaf63c601e6c55db8be2141d4e5a0e7",
 }
 
 
