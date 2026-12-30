@@ -1,5 +1,317 @@
 [
   {
+    "id": "weighed-capture-guide",
+    "title": "Can two buyers read the captured grant and its spent guide?",
+    "rows": [
+      "OW-01",
+      "OW-02",
+      "OW-12"
+    ],
+    "preparation": "Use the two-payment flight ending at the previously weighed Level 202 B capture. Probe the resting site and the launch guide, then exchange one capture and six fresh grants through a three-home pickup.",
+    "scope": "The probes distinguish history from retained work. The signed electric predictions assume portable, additive conserved gains and unit electric reference readings at D and N.",
+    "frames": [
+      {
+        "label": "Read the spent guide",
+        "substrate": "A single travels from D through I to B. A comparison pays B directly. In either case the receiving B may retain its grant or park it.",
+        "observer": "D buys its next job. B buys a job at its own next door. Each receiver signs and parks the incoming payment.",
+        "clock": "Each buyer counts refusals until its first signed issue. The two orders give the same answer.",
+        "reading": "B’s price distinguishes the resting grant. D’s destination distinguishes the earlier flight. Together the buyers resolve all four preparations on one copy.",
+        "values": [
+          {
+            "label": "B retained / parked",
+            "value": "1 / 2 grants"
+          },
+          {
+            "label": "D after flight",
+            "value": "D → T"
+          },
+          {
+            "label": "D after refill",
+            "value": "D → I"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/electric_bridge/README.md"
+      },
+      {
+        "label": "Release one probe",
+        "substrate": "Park the B grant in both arms. Admit one new grant at D and allow ordinary spending at every home.",
+        "observer": "After the flight, T receives from D. After the refill, I receives from D and pays B.",
+        "clock": "The ungated repair settles after one or two paid transfers. I records the order of its receipt and issue.",
+        "reading": "The only final stock difference is one grant at T in place of one at B. The ready door at D is the only door that differs.",
+        "values": [
+          {
+            "label": "After flight",
+            "value": "D → T"
+          },
+          {
+            "label": "After refill",
+            "value": "D → I → B"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/electric_bridge/README.md"
+      },
+      {
+        "label": "Exchange the weighed capture",
+        "substrate": "Match the opening jobs at B, I and J; fund vacancies equally. Admit six more B grants alongside the caught single. Let only the three workers spend.",
+        "observer": "N counts three receipts. D, X, Y and Z count one each. Each worker next sells a job through its original door.",
+        "clock": "B made nine paid issues. I and J made three apiece. A blank with seven fresh grants gives the same pages.",
+        "reading": "With six fresh grants alone, Z receives nothing and the working doors fail restoration.",
+        "values": [
+          {
+            "label": "B, I, J issues",
+            "value": "9, 3, 3"
+          },
+          {
+            "label": "N receipts",
+            "value": "3"
+          },
+          {
+            "label": "D, X, Y, Z",
+            "value": "1 each"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/electric_bridge/README.md"
+      },
+      {
+        "label": "Compare the signed predictions",
+        "substrate": "Withhold all seven receipts, or retain them. Let the five receivers buy seven jobs on one copy.",
+        "observer": "Each withheld grant costs the buyer one extra subsidy. X, Y and Z together save three on this work measurement.",
+        "clock": "Closing issues and partner receipt positions agree across the two arms, including three consecutive purchases at N.",
+        "reading": "For a conserved portable electric account with unit gains at D and N, a half B requires the X,Y,Z pool to read −½. A whole B requires +3. The independent electric sign of that pool remains open.",
+        "values": [
+          {
+            "label": "Pooled work saving",
+            "value": "+3"
+          },
+          {
+            "label": "Half B predicts",
+            "value": "−½ electric"
+          },
+          {
+            "label": "Unit B predicts",
+            "value": "+3 electric"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/electric_bridge/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/electric_bridge/README.md"
+  },
+  {
+    "id": "two-interior-receipts",
+    "title": "Can two receivers interrupt different outgoing paths?",
+    "rows": [
+      "OW-08",
+      "OW-09"
+    ],
+    "preparation": "Two grants meet at observer 33358336 on a bounded Level 202 ring. All other workers have only their resident reserve. The verification includes all 210 meetings in the earlier opposed-source experiment.",
+    "scope": "The experiment resolves carried work and the effect of holding it at each receiver. Identifying photons or electric charge and measuring an energy threshold remain open.",
+    "frames": [
+      {
+        "label": "Read the first two outgoing receipts",
+        "substrate": "Keep the actual meeting and all working doors on opening 216, axis 2. Ordinary service takes two grants to neighbours.",
+        "observer": "The meeting worker records both issues. Receivers 32670721 and 33363969 each see a first receipt from it. All participating books are available for matching paid contacts.",
+        "clock": "The two grants are available on the meeting worker's page 2. The first receiver records the payment on its page 3 and the second on its page 2.",
+        "reading": "Neither receipt can lead to the other through paid contacts and local page order. One available grant cannot cause both in this closed preparation.",
+        "values": [
+          {
+            "label": "Meetings with two such receipts",
+            "value": "63 of 210"
+          },
+          {
+            "label": "Same test, one grant at the vertex",
+            "value": "0 of 210"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/interior_receipts/README.md"
+      },
+      {
+        "label": "Hold each branch in turn",
+        "substrate": "Hold the incoming grant at either receiver, both or neither, before the receiver's next issue. Clear the remaining service and measure all six catchers on independent copies.",
+        "observer": "A catcher with a deposit sells its next paid contact for one additional grant. An empty catcher needs two.",
+        "clock": "The hold follows the receipt on page 3 at observer 32670721 or receipt on page 2 at observer 33363969. Each catcher checks the two parties' entries for its sale.",
+        "reading": "Holding 32670721 removes only the sale at 32670726. Holding 33363969 removes only the sale at 32676871. Holding both removes both sales.",
+        "values": [
+          {
+            "label": "Sales at the one-grant price with neither, first, second or both held",
+            "value": "2, 1, 1, 0"
+          },
+          {
+            "label": "After the held grants are restored",
+            "value": "2 in every case"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/interior_receipts/README.md"
+      },
+      {
+        "label": "Delay the second release at the source",
+        "substrate": "Repeat every meeting with one grant held at the source until the other has settled. Restore that grant and clear the ring again.",
+        "observer": "At each station, concatenate the signed paid pages before and after the restoration and compare the entire book with immediate release.",
+        "clock": "Only the apparatus logs the intervening hold and restoration. Each working station retains the order of its own paid entries.",
+        "reading": "Every paid word agrees in all 210 meetings. The ordinary books alone cannot establish that both grants were moving at once.",
+        "values": [
+          {
+            "label": "All paid books identical",
+            "value": "210 of 210"
+          },
+          {
+            "label": "Identical among meetings with the interior witness",
+            "value": "63 of 63"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/interior_receipts/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/interior_receipts/README.md"
+  },
+  {
+    "id": "two-unlabelled-work-sources",
+    "title": "Can three receivers weigh both original catches?",
+    "rows": [
+      "OW-01",
+      "OW-02",
+      "OW-12"
+    ],
+    "preparation": "Redeem the original A and B catches in the thirteen-worker Level 202 pickup. Buy separate responses at the working homes and withhold the new test purchases from the reader.",
+    "scope": "All measured strengths are in calibrated work units on this bounded pickup. Identifying an electric response requires an independently qualified detector.",
+    "frames": [
+      {
+        "label": "Redeem both moving captures",
+        "substrate": "Open the original joint redemption and let all thirteen workers finish paying.",
+        "observer": "Three collectors count their own receipts. The worker door surveys correct their final partial turns.",
+        "clock": "Use the locally signed payments between the opening and closing door surveys.",
+        "reading": "Only the two original catches can produce these three readings with nonnegative work anywhere in the pickup. The inferred amount is one at each.",
+        "values": [
+          {
+            "label": "U, V, Z (scaled)",
+            "value": "56, 1547, 1610"
+          },
+          {
+            "label": "Work at A and B",
+            "value": "1 and 1"
+          }
+        ],
+        "evidence": "README.md#reading-the-joint-capture",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/two_sources/README.md#reading-the-joint-capture"
+      },
+      {
+        "label": "Pollute the closest alternative",
+        "substrate": "Add one grant at 32674335 on a matched redemption.",
+        "observer": "The same receivers combine their three corrected counts.",
+        "clock": "Use the locally signed payments between the opening and closing door surveys.",
+        "reading": "The new source gives the smallest possible positive contribution of any outside unit on this pickup. The unpolluted joint flight gave zero.",
+        "values": [
+          {
+            "label": "Before",
+            "value": "0"
+          },
+          {
+            "label": "After",
+            "value": "290,304"
+          }
+        ],
+        "evidence": "README.md#reading-the-joint-capture",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/two_sources/README.md#reading-the-joint-capture"
+      },
+      {
+        "label": "Open the held source purchases",
+        "substrate": "Fund two sites with independently recorded doses for each of 78 placements. Repeat the equal-total controls.",
+        "observer": "Two new signed bond observers supplement two earlier bonds, three collectors and the pooled receipt count.",
+        "clock": "Use the locally signed payments between the opening and closing door surveys.",
+        "reading": "All locations and amounts were recovered. A four-grant control switched only the first new meter and a five-grant control switched only the second.",
+        "values": [
+          {
+            "label": "Held pairs identified",
+            "value": "78 of 78"
+          },
+          {
+            "label": "Independent four-site sets",
+            "value": "715 of 715"
+          }
+        ],
+        "evidence": "README.md#locating-two-unknown-sources",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/two_sources/README.md#locating-two-unknown-sources"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/two_sources/README.md"
+  },
+  {
+    "id": "free-clock-recurrence",
+    "rows": [
+      "OW-03"
+    ],
+    "title": "Can one payment start a recurring clock mark?",
+    "preparation": "Observer 37 receives one grant on a complete settled Level 1 sphere. Every observer keeps its original door. A second copy admits two grants. Separately, two side homes are filled around the original weighed B capture on a bounded Level 202 collar.",
+    "scope": "Signed receipts establish repeated free calls on a local payment clock. Their relation to an identified body's rest work and to an independent duration remains open.",
+    "frames": [
+      {
+        "label": "Hear four replies on the complete sphere",
+        "substrate": "Release one surplus at 37 after ordinary settlement. All three working doors rotate under ordinary local repair.",
+        "observer": "37 pays 100 four times. Observer 100 signs each intake and pays back before 37 next calls.",
+        "clock": "Observer 37 counts its own payment receipts. The separate book at 100 matches each transfer.",
+        "reading": "Every successful call is three receipts after the previous one. The four replies arrive one receipt after their respective calls on 37's clock.",
+        "values": [
+          {
+            "label": "37 calls",
+            "value": "513, 516, 519, 522"
+          },
+          {
+            "label": "37 receives replies",
+            "value": "514, 517, 520, 523"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/README.md"
+      },
+      {
+        "label": "Double the grant",
+        "substrate": "Start from the same settled sphere and admit two units at 37. The doors and service rules are unchanged.",
+        "observer": "37 matches four calls with replies from 100. Its fifth call goes unanswered.",
+        "clock": "Use the same opening receipt count at 37 for both runs.",
+        "reading": "The successful calls move earlier after the first call while the replies retain all four dates. Across both spheres, two grants give intervals of two, three and four receipts between successive calls.",
+        "values": [
+          {
+            "label": "Successful calls",
+            "value": "513, 515, 518, 521"
+          },
+          {
+            "label": "Replies",
+            "value": "514, 517, 520, 523"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/README.md"
+      },
+      {
+        "label": "Release the weighed capture",
+        "substrate": "On the bounded Level 202 collar, fill both empty side homes and buy the measured return directions. Release the B capture to ordinary service.",
+        "observer": "N and K complete two signed exchanges. Removing either added resident stops the second exchange. Replacing the B capture with a fresh grant gives identical free books.",
+        "clock": "N and K each pay their peer at receipt counts 1 and 4.",
+        "reading": "The minimum side support on this opening is two residents. With both residents present but the original side doors, only one exchange completes. The blank and withheld grant give none.",
+        "values": [
+          {
+            "label": "Both residents, aligned",
+            "value": "2 returns"
+          },
+          {
+            "label": "Either resident alone",
+            "value": "1 return"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/36e16044fa8a48eee94be90b308e48e33211ac4b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/README.md"
+  },
+  {
     "id": "earned-work-return-clocks",
     "rows": [
       "OW-02",
