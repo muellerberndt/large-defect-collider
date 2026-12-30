@@ -1,5 +1,324 @@
 [
   {
+    "id": "crest-contact-clock",
+    "title": "Which clock keeps time across a travelling crest?",
+    "rows": [
+      "OW-03",
+      "OW-26",
+      "OW-29"
+    ],
+    "preparation": "On a bounded Level 202 region, move only the final launch path. Observer 62737 labels two complete intakes. Neighbour 62742 answers on ordinary payments.",
+    "scope": "Tests time transfer, the work price of the same crest, shared information and one proposed gravity calibration. The labels and preparation are supplied. Physical light speed, matter frequency and gravity remain open.",
+    "frames": [
+      {
+        "label": "Hear the same two requests",
+        "substrate": "The writer labels the first two complete intakes after tick seven. It has no gap setting.",
+        "observer": "62737 and 62742",
+        "clock": "Receipts from 63112 at 62737 and from 62737 at 62742",
+        "reading": "Both counters give the same dates on the two requests. Removing the last path removes the last request.",
+        "values": [
+          {
+            "label": "Short",
+            "value": "8, 10"
+          },
+          {
+            "label": "Long",
+            "value": "8, 12"
+          },
+          {
+            "label": "Last path absent",
+            "value": "8 only"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/README.md"
+      },
+      {
+        "label": "Give the reflector a longer wait",
+        "substrate": "62742 hears two new payments from 62741 before marking each answer.",
+        "observer": "62737",
+        "clock": "Pilot receipts compared with the incoming payment number",
+        "reading": "The short gap grows to three on the pilot clock. Counting the answering neighbour’s payments recovers two. A frozen rule predicts all 208 detected replies across four waits.",
+        "values": [
+          {
+            "label": "Short, pilot",
+            "value": "9, 12"
+          },
+          {
+            "label": "Short, neighbour",
+            "value": "10, 12"
+          },
+          {
+            "label": "Long, neighbour",
+            "value": "10, 14"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/README.md"
+      },
+      {
+        "label": "Check the whole record",
+        "substrate": "Test nine choices of a single payer at each end against every ordered exchange among 17 stations.",
+        "observer": "62737 and 62742",
+        "clock": "One constant period per observer with a free offset",
+        "reading": "One pair fits the calibration run and eleven other runs. R tick 9 separates two requests. The first reply reaches F before tick 10, so the two travel times together must be under one F period.",
+        "values": [
+          {
+            "label": "F payer",
+            "value": "63112"
+          },
+          {
+            "label": "R payer",
+            "value": "62737"
+          },
+          {
+            "label": "Reciprocal leg",
+            "value": "Any time in (0, ½) tick"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/README.md"
+      },
+      {
+        "label": "Spend the final crest",
+        "substrate": "On matched copies withhold the last payment from 62737 or replace it by a grant at 62832.",
+        "observer": "62832",
+        "clock": "Issuing turn after pilot receipt 10 or 12 at 62737",
+        "reading": "Both spacings save one grant for the same return job. The job measures local work. An energy calibration would require another comparison.",
+        "values": [
+          {
+            "label": "Received",
+            "value": "0 grants"
+          },
+          {
+            "label": "Withheld",
+            "value": "1 grant"
+          },
+          {
+            "label": "Replaced",
+            "value": "0 more grants"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/README.md"
+      },
+      {
+        "label": "Change who can spend",
+        "substrate": "After the same replies repeat the survey with 96 grants at each endpoint separately.",
+        "observer": "62737 and 62742",
+        "clock": "Same signed prefix before each purchase",
+        "reading": "The squared work distance increases as neighbours participate. This is a direct test of the ruler boundary.",
+        "values": [
+          {
+            "label": "Pair",
+            "value": "1/2"
+          },
+          {
+            "label": "With neighbours",
+            "value": "19/32"
+          },
+          {
+            "label": "Full window",
+            "value": "193/288"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/README.md"
+      },
+      {
+        "label": "Compare information and area",
+        "substrate": "Read the two spacings on untouched copies with the label writers off.",
+        "observer": "62737 and 62742",
+        "clock": "First difference at local entries 55 and 54",
+        "reading": "An equally mixed source supplies one shared bit. Varying the weights changes the information while all six work distances stay fixed. A physical entropy and area still need identification.",
+        "values": [
+          {
+            "label": "Full paths",
+            "value": "1 shared bit"
+          },
+          {
+            "label": "Third path absent",
+            "value": "0 bits"
+          },
+          {
+            "label": "Changed ranges",
+            "value": "0 of 6"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/README.md"
+  },
+  {
+    "id": "probe-arrival-order",
+    "title": "Can a moving probe identify which product arrived?",
+    "rows": [
+      "OW-01",
+      "OW-08"
+    ],
+    "preparation": "At the same two-source event, release one caught product and send a separate probe to analyzer 32670734. Read its next two incoming and two outgoing payments.",
+    "scope": "Tests charge identification and pair production. The reporter distinguishes routes under one launch condition. Fresh local funding duplicates every unmarked result.",
+    "frames": [
+      {
+        "label": "Compare opposite readings",
+        "substrate": "The selected paths run 22 and 17 contacts to the same inlet. The probe uses a second inlet.",
+        "observer": "32670734",
+        "clock": "Order of arrivals and payments after the inward drive",
+        "reading": "With 19 probe contacts, the probe enables the first payment B on one route and the second payment C on the other.",
+        "values": [
+          {
+            "label": "22 contacts",
+            "value": "B"
+          },
+          {
+            "label": "17 contacts",
+            "value": "C"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/README.md"
+      },
+      {
+        "label": "Insert four contacts",
+        "substrate": "Replace a common link by five contacts. Keep the probe source fixed.",
+        "observer": "32670734",
+        "clock": "Two intakes through the same doors",
+        "reading": "Both probes now enable payment B. The earlier writer pages still identify two different products.",
+        "values": [
+          {
+            "label": "26 contacts",
+            "value": "B"
+          },
+          {
+            "label": "21 contacts",
+            "value": "B"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/README.md"
+      },
+      {
+        "label": "Remove the marks",
+        "substrate": "Repeat on fresh copies with probes of 21 and 22 contacts. T means both inputs arrive before either payout.",
+        "observer": "32670734",
+        "clock": "Two local histories per route",
+        "reading": "The two middle routes look identical. A pair of intake positions alone cannot separate the two preparations here.",
+        "values": [
+          {
+            "label": "17 contacts",
+            "value": "CC"
+          },
+          {
+            "label": "21 or 22",
+            "value": "TT"
+          },
+          {
+            "label": "26 contacts",
+            "value": "BB"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/README.md"
+      },
+      {
+        "label": "Reverse a prior payment",
+        "substrate": "Reverse one separate payment before the joint release. No payment reaches the guide from that contact.",
+        "observer": "32670734",
+        "clock": "Same two challenge lengths",
+        "reading": "Starting on the other service lane separates all four routes. Suppressing production and paying the selected catcher locally preserves every answer.",
+        "values": [
+          {
+            "label": "17 or 21",
+            "value": "CC or TC"
+          },
+          {
+            "label": "22 or 26",
+            "value": "BT or BB"
+          },
+          {
+            "label": "Replacements",
+            "value": "All agree"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/README.md"
+  },
+  {
+    "id": "two-guide-releases",
+    "title": "How long can two releases keep a guide active?",
+    "rows": [
+      "OW-04",
+      "OW-31"
+    ],
+    "preparation": "Give one resident to each of 31 line sites and two returners at offsets six. Release two grants at any two line sites.",
+    "scope": "The bound concerns these guides and populations. It measures freely continued payments and capture. It supplies no atomic frequency or hydrogen spectrum.",
+    "frames": [
+      {
+        "label": "Find the longest histories",
+        "substrate": "Try every launch pair and possible initial door on each guide. On a revisit the next door is fixed.",
+        "observer": "All payers and receivers",
+        "clock": "Match issues to receipts through clearance",
+        "reading": "A total of 43 payments can be attained on both guides. Releasing together and in either order gives the same directed counts in the witness trials.",
+        "values": [
+          {
+            "label": "Complete Level 3",
+            "value": "43 payments"
+          },
+          {
+            "label": "Bounded Level 202",
+            "value": "43 payments"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/first_capture/two_releases/README.md"
+      },
+      {
+        "label": "Use the first catcher again",
+        "substrate": "On Level 202, 3 releases first. After 295 catches, 348 releases next.",
+        "observer": "295",
+        "clock": "First catch followed by a new issue",
+        "reading": "Reusing the catcher allows at most 42 total payments here. Changing one initial door in the 43-payment preparation gives 20.",
+        "values": [
+          {
+            "label": "Reuse maximum",
+            "value": "42"
+          },
+          {
+            "label": "Door control",
+            "value": "20"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/first_capture/two_releases/README.md"
+      },
+      {
+        "label": "Price the retained work",
+        "substrate": "In the maximum Level 202 trial, 891 and 1091 launch. Try one more payment at each final catcher on separate copies.",
+        "observer": "19 and 2234",
+        "clock": "First successful local issue",
+        "reading": "Each catcher now needs only one grant for the next issue. Retained work can survive after the free motion ends.",
+        "values": [
+          {
+            "label": "Before",
+            "value": "2 grants"
+          },
+          {
+            "label": "After",
+            "value": "1 grant"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/first_capture/two_releases/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/182b49aff0f085c01d81ad4b273876ab5f0912d5/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/first_capture/two_releases/README.md"
+  },
+  {
     "id": "two-catcher-meeting",
     "title": "Can two outside catchers tell when two inputs really met?",
     "rows": [
