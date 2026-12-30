@@ -64,6 +64,7 @@ export const openwaveCases = [
   {id: 'six-catchers-pair-totals', file: 'followups', revision: 'df6e53e03', rows: ['OW-01', 'OW-12'], question: 'What can six pair measurements tell six catchers?'},
   {id: 'half-rate-orbit', file: 'followups', revision: '905cd7334', rows: ['OW-03', 'OW-30'], question: 'Which clock ticks carry the returning signal?'},
   {id: 'optical-reciprocal-turn', file: 'followups', revision: '905cd7334', rows: ['OW-29'], question: 'Where does the same incident field go next?'},
+  {id: 'priced-orbit-beat', file: 'followups', revision: '852cdc5fb', rows: ['OW-03'], question: 'Does the work price beat with the clock?'},
   {id: 'next-direct-receipt', file: 'followups', revision: '9ac435b29', rows: ['OW-03'], question: 'Can Bea predict Ada’s next payment?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},
