@@ -53,6 +53,7 @@ export const openwaveCases = [
   {id: 'held-target', file: 'followups', revision: '195a21e53', rows: ['OW-01', 'OW-20'], question: 'When can a paid probe distinguish a resting preparation?'},
   {id: 'fixed-sites', file: 'followups', revision: '8a665239d', rows: ['OW-01', 'OW-09', 'OW-20'], question: 'Can one more source grant reverse a probe reading at fixed stations?'},
   {id: 'equal-budget', file: 'followups', rows: ['OW-04'], question: 'Can a later probe still distinguish two earlier sources after the same disturbance?'},
+  {id: 'calibrated-echo-clocks', file: 'followups', revision: 'f26d64e30', rows: ['OW-03', 'OW-20', 'OW-30'], question: 'Can Ada predict an echo after Bea waits?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},
   {id: 'beta-parity', file: 'followups', revision: 'f0638cb5f', rows: ['OW-25'], question: 'Does the turn asymmetry survive reversing the launch and aperture?'},
