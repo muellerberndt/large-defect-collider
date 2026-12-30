@@ -8,7 +8,7 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/replay.json": "85d8eb60f617362a6c73d39d54f12b7dbbb30228",
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/replay.json": "d47a024d49fae0699ddba4af9dc0a3c85a5dba15",
     "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/returned_mark/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
     "particle_identification/energy/rest_pair/conjugate_probe/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
     "particle_identification/energy/rest_pair/oriented_capture/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
@@ -280,6 +280,10 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/replay.json": (
+        (3, "85d8eb60f617362a6c73d39d54f12b7dbbb30228",
+         "114ac024d8acd79dc8af67feb4e30073acb8d39d75ec75499987bb00a64900f6"),
+    ),
     "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/single_source/replay.json": (
         (4, "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
          "66207207321211a2dcb5a94bea3ccb9e9be632b5868bba7447bd8079c574b9c7"),
@@ -456,7 +460,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
-    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/replay.json": "114ac024d8acd79dc8af67feb4e30073acb8d39d75ec75499987bb00a64900f6",
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/replay.json": "f07dc646143dd313526fcc340139a4725eea330293e21daceb89304cf2f03cf3",
     "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/returned_mark/replay.json": "cb9d05ef073980bc3519277f59ec49ebceff687088e14044b0b846cef197c03f",
     "particle_identification/energy/rest_pair/conjugate_probe/replay.json": "d9745bc8656b536e5a22e65df37e70be4600888fa19afbe3ecebdcb707da30bd",
     "particle_identification/energy/rest_pair/oriented_capture/replay.json": "5617a260e66135fb7637d92c31314beb2d1e44ca9602edf8f890d5f96215f082",

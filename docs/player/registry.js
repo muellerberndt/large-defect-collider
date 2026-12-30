@@ -120,7 +120,7 @@ export const openwaveCases = [
   {id: 'oriented-rest-capture', file: 'followups', revision: 'fa263c72d', rows: ['OW-02', 'OW-05'], question: "Does a signed work response follow the resting capture?"},
   {id: 'two-remote-signed-currents', file: 'followups', revision: 'fa263c72d', rows: ['OW-01', 'OW-12'], question: "Can two distant current meters weigh both captures?"},
   {id: 'five-readings-one-source', file: 'followups', revision: 'bd53653f4 / fa263c72d', rows: ['OW-01', 'OW-12'], question: "Can the receivers locate and weigh an unknown source?"},
-  {id: 'earned-work-return-clocks', file: 'followups', revision: '85d8eb60f', rows: ['OW-02', 'OW-03'], question: "How many clock returns can the work from B buy?"},
+  {id: 'earned-work-return-clocks', file: 'followups', revision: 'd47a024d4 / 85d8eb60f', rows: ['OW-02', 'OW-03'], question: "How many clock returns can the work from B buy?"},
   {id: 'fifth-pulse-receiver', file: 'followups', revision: '6c3fe6062 / 284c3527d', rows: ['OW-29', 'OW-30'], question: "Will the fifth observer see the travelling pulse?"},
   {id: 'anchored-hold-clock', file: 'followups', revision: '284c3527d', rows: ['OW-02', 'OW-03'], question: "Can the weighed capture tell how long it rested?"},
   {id: 'two-free-return-clocks', file: 'followups', revision: '284c3527d', rows: ['OW-03', 'OW-04'], question: "Can two observers agree on a free return clock?"},
