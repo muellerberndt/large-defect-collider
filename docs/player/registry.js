@@ -82,6 +82,8 @@ export const openwaveCases = [
   {id: 'one-drive-two-catches', file: 'followups', revision: 'c56c5207d', rows: ['OW-01', 'OW-12'], question: 'Would the same electric turn follow a moving charge?'},
   {id: 'departed-charge-account', file: 'followups', revision: 'c56c5207d', rows: ['OW-01', 'OW-12'], question: 'Can the departed stations account for a change of sign?'},
   {id: 'two-work-probes', file: 'followups', revision: 'c56c5207d', rows: ['OW-01', 'OW-29'], question: 'Can two calibrated probes identify a passing crest?'},
+  {id: 'price-a-mobile-phase', file: 'followups', revision: '8bcbe78ea', rows: ['OW-01', 'OW-12'], question: 'Can one moving deposit shift a remote clock?'},
+  {id: 'four-source-receipt-panel', file: 'followups', revision: '8bcbe78ea', rows: ['OW-01', 'OW-12'], question: 'Can local receipt clocks identify a hidden mixture?'},
   {id: 'next-direct-receipt', file: 'followups', revision: '9ac435b29', rows: ['OW-03'], question: 'Can Bea predict Ada’s next payment?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},

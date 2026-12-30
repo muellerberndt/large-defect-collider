@@ -18295,5 +18295,145 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c56c5207deb8f727c8d35b121277cdcad0dbeed9/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/paired_probe/README.md"
+  },
+  {
+    "id": "price-a-mobile-phase",
+    "title": "Can one moving deposit shift a remote clock?",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "preparation": "Keep the single optical surplus at its eighth or ninth paid contact. O reads actual payments from R between payments from its independent pilot K. Repeat with a second funding circuit.",
+    "scope": "This measures the phase of a funded receipt signal at a mobile product. Its relation to a primitive electric command on that product remains open.",
+    "frames": [
+      {
+        "label": "Follow the ninth payment",
+        "substrate": "P holds the only payable surplus and sends it to Y. Separate copies either keep it in custody or redeem it at the actual receiving station.",
+        "observer": "On the five-worker line O sees the signal advance 8 inquiries at P and 21 at Y. The retained hand at P accounts for a delay of 13.",
+        "clock": "O counts its own received payments from K. The signal repeats in 144 inquiries.",
+        "reading": "The recurring reading of the whole preparation survives the transfer; its moving and retained parts are individually measurable.",
+        "values": [
+          {
+            "label": "Mobile advances on the six-worker branch",
+            "value": "8 and 141 of 368"
+          },
+          {
+            "label": "Retained hand",
+            "value": "−133 of 368"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8bcbe78ea0e6d999fe4a801f4ddb591f22defdad/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/README.md"
+      },
+      {
+        "label": "Price the forecast at the receiver",
+        "substrate": "Add eleven separately funded copies to one actual redemption. Keep one resident at O immediately before the challenged inquiry.",
+        "observer": "On the P trial inquiry 89 lets O pay 32670721 for zero fresh grants. On the Y trial that happens on inquiry 90. In both trials the next inquiry costs one grant.",
+        "clock": "The two appointments are dated against each separately measured parked reference.",
+        "reading": "A change in the phase predicted when the same job would be affordable.",
+        "values": [
+          {
+            "label": "Line advances for 12 deposits",
+            "value": "96 and 108 of 144"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8bcbe78ea0e6d999fe4a801f4ddb591f22defdad/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/README.md"
+      },
+      {
+        "label": "Count the earlier receipts",
+        "substrate": "Test three P deposits against eight Y deposits, and 414 P against the blank.",
+        "observer": "The recurring words agree on each pair. Counting the entire paid history at two detector settings recovers either of two hidden P/Y mixtures.",
+        "clock": "O keeps the cumulative science count at each closing tick through a full recurring period.",
+        "reading": "Allow two additional source sites and even O’s whole books may agree for different signed preparations. A bystander sees one loading receipt versus two.",
+        "values": [
+          {
+            "label": "Equal-budget signed alternatives",
+            "value": "−19 and −16"
+          },
+          {
+            "label": "O’s two scaled readings in both cases",
+            "value": "152 and 456"
+          }
+        ],
+        "evidence": "LIFT.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8bcbe78ea0e6d999fe4a801f4ddb591f22defdad/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/LIFT.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8bcbe78ea0e6d999fe4a801f4ddb591f22defdad/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/README.md"
+  },
+  {
+    "id": "four-source-receipt-panel",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "title": "Can local receipt clocks identify a hidden mixture?",
+    "preparation": "The optical arrival is parked at P. On matched copies the lab admits a hidden mixture at T, P, Y and N. Each subsequent T inquiry is closed by paid pilot turns.",
+    "scope": "A finite decoder for the four enrolled source placements, with an independent positive input outside the menu. Intrinsic electric charge on arbitrary products remains open.",
+    "frames": [
+      {
+        "label": "Listen at the second receiver",
+        "substrate": "Nineteen admissions at P and five T plus seven Y plus seven N give O identical books on both arrangements.",
+        "observer": "On the five-worker line J counts payments from T and N counts payments from P. Their first receipts from pilot Z close the setup intake.",
+        "clock": "J and N each read the first Z receipt after clearance; O counts the K pilot independently.",
+        "reading": "J and N already distinguish two preparations that O cannot distinguish on either mount.",
+        "values": [
+          {
+            "label": "J and N, nineteen P",
+            "value": "1 / 8"
+          },
+          {
+            "label": "J and N, mixture",
+            "value": "2 / 1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8bcbe78ea0e6d999fe4a801f4ddb591f22defdad/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/panel/README.md"
+      },
+      {
+        "label": "Infer the signed reading and the four counts",
+        "substrate": "Calibrate the means of cumulative science counts at stable pilot closings. Subtract matched blank, keeping the setup receipts.",
+        "observer": "O and J on the same line predict signed responses −19 and −16. Adding N and the branch reading at O recovers all four numbers without being given the total.",
+        "clock": "Each mean covers 144 line closings or 368 branch closings. A later full period verifies the reading.",
+        "reading": "The four recorded comparisons distinguish every finite nonnegative mixture on the trained four-source menu.",
+        "values": [
+          {
+            "label": "Inferred first mixture T / P / Y / N",
+            "value": "0 / 19 / 0 / 0"
+          },
+          {
+            "label": "Inferred second mixture",
+            "value": "5 / 0 / 7 / 7"
+          },
+          {
+            "label": "Signed responses",
+            "value": "−19 / −16"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8bcbe78ea0e6d999fe4a801f4ddb591f22defdad/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/panel/README.md"
+      },
+      {
+        "label": "Try a fifth source with known positive response",
+        "substrate": "Deposit one unit at pilot Z and allow only its usual three payments at each turn. On a fresh copy offer a fourth job immediately after the setup turn.",
+        "observer": "All four enrolled readouts equal the blank. Z can pay J for the fourth job with no new grant. A blank or an input at the other +1 standard T needs one.",
+        "clock": "The fourth payment follows Z’s first full commissioning turn; J confirms the ticket.",
+        "reading": "The panel’s zero is specific to its enrolled source menu.",
+        "values": [
+          {
+            "label": "Panel at positive Z",
+            "value": "0 / 0 / 0 / 0"
+          },
+          {
+            "label": "Fourth-job cost after Z / blank / T",
+            "value": "0 / 1 / 1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8bcbe78ea0e6d999fe4a801f4ddb591f22defdad/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/panel/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8bcbe78ea0e6d999fe4a801f4ddb591f22defdad/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/panel/README.md"
   }
 ]
