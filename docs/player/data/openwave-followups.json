@@ -19333,5 +19333,307 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/stopped_source/README.md"
+  },
+  {
+    "id": "question-the-arrived-source",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "title": "Can an observer identify the source after the flight has ended?",
+    "preparation": "On matched copies of the same settled Level 5 sphere, release one grant at donor 0, 4, 2 or 10. Follow the paid contacts until observer 2330 pays the collector.",
+    "scope": "Passive records during the original flight and fresh, paid inquiries after absorption. The source signs are separately calibrated residues modulo three.",
+    "frames": [
+      {
+        "label": "Pool the records during flight",
+        "substrate": "Follow one paid surplus on each preparation. Stop when 1574 receives the shared payment on its own credit 2320.",
+        "observer": "Every observer within 41 working contacts pools its paid words, holding, ready door and own admission. The positive, opposite and zero sources 0, 4 and 2 give identical records.",
+        "clock": "A witness 45 working contacts away, observer 4097, reads its own change in door. Its readings for the three sources are +1, −1 and 0.",
+        "reading": "The other positive donor, 10, gives zero at 4097. This particular distant witness distinguishes three histories but misses the second positive source.",
+        "values": [
+          {
+            "label": "Indistinguishable neighbourhood",
+            "value": "41 contacts"
+          },
+          {
+            "label": "4097 on positive donors 0 / 10",
+            "value": "+1 / 0"
+          }
+        ],
+        "evidence": "../moving_region/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/particle_identification/charge/ordinary_source/moving_region/README.md"
+      },
+      {
+        "label": "Give the final payer a new question",
+        "substrate": "The four original flights have the same last 323 payments. After absorption, give observer 2330 one fresh grant per inquiry and let it clear.",
+        "observer": "Donors 0 and 4 give 2330 identical words on its first 320 inquiries. On inquiry 321 it receives one payment for donor 0 and two for donor 4.",
+        "clock": "Entry 770 after the original flight is a signed issue for donor 0 and a signed receipt for donor 4. Both outcomes are positive events on 2330’s own book.",
+        "reading": "The other positive donor and the zero donor also give two returns on this inquiry. The number distinguishes two preparations without serving as a portable sign meter.",
+        "values": [
+          {
+            "label": "Original / opposite source",
+            "value": "1 / 2 returns"
+          },
+          {
+            "label": "Other positive / zero source",
+            "value": "2 / 2 returns"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/particle_identification/charge/ordinary_source/interrogation/README.md"
+      },
+      {
+        "label": "Reverse the order of the purchases",
+        "substrate": "On matched openings, give 2330 its 320 or 321 inquiry grants first. Then launch the original source. Also purchase the two batches without any source.",
+        "observer": "The reverse-order source brings 2330 one return after 320 prior grants for either donor. After 321 grants it brings two for donor 0 and three for donor 4.",
+        "clock": "Complete each batch before funding the next. The counted events are intake payments at 2330.",
+        "reading": "Subtracting the 320-grant return from the 321-grant return and adding the blank inquiry’s zero predicts the held counts one and two. This probes the trace left after absorption.",
+        "values": [
+          {
+            "label": "Reverse order, 320 grants",
+            "value": "1 / 1"
+          },
+          {
+            "label": "Reverse order, 321 grants",
+            "value": "2 / 3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/particle_identification/charge/ordinary_source/interrogation/README.md"
+      },
+      {
+        "label": "Reverse a paid current while the catch is still present",
+        "substrate": "Pause each of the four original releases on observer 1574’s receipt 2320. Keep the deposited unit there or park it. On matched copies, fund a 1573→834 payment, the reverse payment, or the idle control.",
+        "observer": "With the unit present, 1574 completes its next three jobs for one fresh grant in the forward setting and two in reverse. Parking the unit raises those bills to two and three.",
+        "clock": "The signed source payment precedes the three priced jobs in 1574’s stopped-flight trial. All four donors give the same bills over 24 trials.",
+        "reading": "Both the paid current and the caught unit change a bill by one. The forward–reverse difference is identical with the unit parked, so this measurement gives zero source-dependent response for either sign and for the zero donor.",
+        "values": [
+          {
+            "label": "Forward / reverse, catch present",
+            "value": "1 / 2 grants"
+          },
+          {
+            "label": "Forward / reverse, catch parked",
+            "value": "2 / 3 grants"
+          },
+          {
+            "label": "Change in reversal contrast",
+            "value": "0 on all four"
+          }
+        ],
+        "evidence": "../caught_response/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/particle_identification/charge/ordinary_source/caught_response/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/particle_identification/charge/ordinary_source/interrogation/README.md"
+  },
+  {
+    "id": "shutters-after-launch",
+    "rows": [
+      "OW-07",
+      "OW-29"
+    ],
+    "title": "What does the receiver learn when shutters change after launch?",
+    "preparation": "Release one of twelve preparations from 1940. After its paid transfer to 2035, fork the same opening and fund the current apertures locally. Observer 160 counts every enrollment, including misses.",
+    "scope": "Native delayed shutter choices and a separate calculated memory control on a measured chamber standard. Physical transfer of a coherent phase remains open.",
+    "frames": [
+      {
+        "label": "Set the shutters after the first payment",
+        "substrate": "Start with all three mouths closed. Once 1940 pays 2035, fund the shutters to open on that copy. Repeat on two widths with all eight masks.",
+        "observer": "Observer 160 receives either a signal from 417 and a closing receipt from 167, or only the closing receipt. All 55 stations reproduce their preset-shutter paid words.",
+        "clock": "The 1940→2035 ticket precedes the switch funding. The 167 receipt lets 160 close even a dark trial.",
+        "reading": "Sampling all twelve source preparations equally gives zero hits for closed, one per twelve for either single mouth, and two per twelve for the pair.",
+        "values": [
+          {
+            "label": "Launches / dark trials",
+            "value": "192 / 16"
+          },
+          {
+            "label": "Hits per 12, closed / single / pair",
+            "value": "0 / 1 / 2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/three_apertures/late_choice/README.md"
+      },
+      {
+        "label": "Let a detector remember its last thirteen trials",
+        "substrate": "For this control, restore the guide but hold the same shutter setting across trials. Give the detector its previous thirteen hit bits and the three measured chamber reference responses.",
+        "observer": "A fixed decoder uses no shutter names. In calculation, it gives zero mean for the blank and singles, and 24.9526 for the pair. The proposed coherent comparison has a 24.6336 threshold.",
+        "clock": "The decoder uses only earlier enrolled hits. Each present launched trial, including a miss, contributes to the mean.",
+        "reading": "This calculation shows how a receiver with memory can pass a numerical contrast test on a fixed-setting block. The late-shutter flight itself did not deliver those signed chamber responses.",
+        "values": [
+          {
+            "label": "Calculated pair contrast",
+            "value": "24.9526"
+          },
+          {
+            "label": "Coherent-model threshold",
+            "value": "24.6336"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/three_apertures/late_choice/README.md"
+      },
+      {
+        "label": "Branch the present choice from a common past",
+        "substrate": "At a fixed earlier history and current source sector compare pair, first alone, second alone and closed. Withhold the switch labels and funding records from the detector.",
+        "observer": "For every enrolled sector the pair’s complete present paid record equals one of the singles, while the other single equals closed. A common earlier history then gives the same decoder input on each matched pair.",
+        "clock": "The choice is made after the same first paid ticket. A statistical repeat must keep the source and earlier history equally distributed across choices.",
+        "reading": "The four-arm mean difference is exactly zero for any such records-only detector, even with arbitrarily long memory. A nonzero controlled result would require an additional physical input to the receiver.",
+        "values": [
+          {
+            "label": "Four-arm identities per width",
+            "value": "36"
+          },
+          {
+            "label": "Predicted records-only contrast",
+            "value": "0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/three_apertures/late_choice/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/three_apertures/late_choice/README.md"
+  },
+  {
+    "id": "two-flank-receipt-dates",
+    "rows": [
+      "OW-29",
+      "OW-30"
+    ],
+    "title": "Can one travelling signal explain both flank receivers?",
+    "preparation": "Two independently selected paid paths produce separate, joint and reversed-order releases. Three receivers count their original flank payments on their own clock receipts.",
+    "scope": "A test of one stationary linear response in the registered local tick bins, and a scalar detector control. The records leave transverse polarization and physical clock units open.",
+    "frames": [
+      {
+        "label": "Predict the last flank payment",
+        "substrate": "Compare the two separately released sources using the delayed four-tick spacing.",
+        "observer": "At 64157 the first release removes a flank payment on tick 3 and the second on tick 7. At 62737 the first removes a payment on tick 7 and adds one on tick 10.",
+        "clock": "64157 counts marks from 64132. Observer 62737 counts marks from 63112. Both compare the occurrence of a receipt on a fixed, separately named flank contact.",
+        "reading": "One common scalar signal with fixed linear source-to-receiver filters on these tick bins would require the second release to remove one far payment on tick 11. The blank and the second release both record zero.",
+        "values": [
+          {
+            "label": "Far tick 11, predicted change",
+            "value": "−1"
+          },
+          {
+            "label": "Observed change",
+            "value": "0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/flank_response/README.md"
+      },
+      {
+        "label": "Test a counter with limited output",
+        "substrate": "Delay the upstream flank deficit by two clock marks per detector interval. Add each downstream blank payment to a queue. A deficit holds the output for one tick. Otherwise one waiting payment can come out.",
+        "observer": "After an early held payment, 62737 records it at tick 10 when the blank has stopped paying. With only the later source there is nothing waiting at tick 11.",
+        "clock": "The rule uses the measured upstream book and the downstream blank. The tested clock correspondence belongs to this preparation.",
+        "reading": "It predicts each original nine- or eleven-tick flank record on the separate and combined releases, including both train spacings and launch orders.",
+        "values": [
+          {
+            "label": "Nonblank bins per station pair",
+            "value": "496 / 496"
+          },
+          {
+            "label": "Distinct ordered station pairs",
+            "value": "3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/flank_response/README.md"
+      },
+      {
+        "label": "Read beyond the original window",
+        "substrate": "Keep the payment books open until the last comparable local clock marks. Include both service orders on the same material radius.",
+        "observer": "On either train spacing the rule predicts all 2,938 measured bins for each separately released source across the three pairs. On joined releases 62737 records zero on tick 79 when the rule predicts one.",
+        "clock": "The original joint-launch preparation also diverges at 62751 on local tick 44. These later ticks were outside the registered early windows.",
+        "reading": "One scalar and a limited counter suffice for the early data. The later record rejects this particular counter as a description of the complete flight.",
+        "values": [
+          {
+            "label": "First joint-launch miss",
+            "value": "tick 44"
+          },
+          {
+            "label": "First two-pulse train miss",
+            "value": "tick 79"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/flank_response/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/flank_response/README.md"
+  },
+  {
+    "id": "free-return-job-prices",
+    "rows": [
+      "OW-31"
+    ],
+    "title": "Who can spend the returning surplus?",
+    "preparation": "On the prepared guide place a resident at the launch station, then grant one more unit for the release. The science flight receives no later funding. Trials reuse the opening doors of 64 held releases.",
+    "scope": "Free separation, reunion and spendable work on a prepared guide. The experiment distinguishes a guide-induced return from evidence for a binding source.",
+    "frames": [
+      {
+        "label": "Follow the unit away from its source",
+        "substrate": "On the bounded Level 202 guide release the single surplus at 891. The source-only blank, with its one resident, pays no flight.",
+        "observer": "Five of 64 held releases reach register 628 three contacts away. With side receiver 796 vacant, none returns to the source before exterior capture.",
+        "clock": "Every issue has its matching payee receipt, and at most one site can make the next unfunded payment.",
+        "reading": "With 796 occupied and facing the guide, two of the five return. Funding an unrelated spectator leaves the count at zero.",
+        "values": [
+          {
+            "label": "Reached 628",
+            "value": "5 / 64"
+          },
+          {
+            "label": "Returned, vacant / facing back",
+            "value": "0 / 2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/escape/README.md"
+      },
+      {
+        "label": "Open the route home",
+        "substrate": "On held release 2052 the three guide preparations give the same paid path as far as receiver 796, after the surplus has visited 628.",
+        "observer": "Vacant 796 absorbs the unit. Occupied 796 facing away pays 709. Facing back it pays 711, which pays 798 and then the unit reaches 891.",
+        "clock": "The last observed payment before the paths differ is 711→796. Each receiver records its own next issue.",
+        "reading": "Even with the proposed source pocket closed, two of the four held releases reaching 628 return when 796 faces back. The guide can cause reunion on its own.",
+        "values": [
+          {
+            "label": "Facing away, next payee",
+            "value": "709"
+          },
+          {
+            "label": "Facing back, path to source",
+            "value": "711 → 798 → 891"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/escape/README.md"
+      },
+      {
+        "label": "Price both ends of the same flight",
+        "substrate": "At first arrival at 628 and first reunion at 891, make a separate copy before buying a job. Offer no grant first and supply one only if the bid fails.",
+        "observer": "At separation 891 needs one grant and 628 needs none. At reunion the prices exchange. The final exterior receiver saves one grant on its own next job.",
+        "clock": "These measurements use the first confirmed arrival and the later confirmed return of the same release; the price probes spend only on their copies.",
+        "reading": "The records show where an extra job becomes affordable. The work of binding a localized preparation and its transition spectrum remain open.",
+        "values": [
+          {
+            "label": "Prices at separation, 891 / 628",
+            "value": "1 / 0"
+          },
+          {
+            "label": "Prices at reunion, 891 / 628",
+            "value": "0 / 1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/escape/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b5b90c44c16461ccbaf3a8641dc96653b8551eff/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/escape/README.md"
   }
 ]

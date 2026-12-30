@@ -51,6 +51,10 @@ REPLAY_REVISIONS = {
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
     "openwave/charge/reversed_work/stopped_source/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
+    "particle_identification/charge/ordinary_source/interrogation/replay.json": "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
+    "particle_identification/photon/three_apertures/late_choice/replay.json": "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
+    "collective_current/phase_transport/radiated_phase/flank_response/replay.json": "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
+    "outer_binding/guide_modes/escape/replay.json": "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -460,6 +464,10 @@ REPLAYS = {
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/replay.json": "262d51898f76cef6f8be2dd7aada37ed60de5efb004188a03ea4ce82aa85838e",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/replay.json": "2e43beed3b75c8591a58fbc1ab9bffa4aade6a2f26c8be076aad1c46b37ca3ea",
     "openwave/charge/reversed_work/stopped_source/replay.json": "3dbaf5a540aa7095652d51b32e960ecff5aa08f0cc2948e59fe62d701d2ec3b8",
+    "particle_identification/charge/ordinary_source/interrogation/replay.json": "59b8539b61976228a4250753f21ebf99e08e0fb019807b371543e1e7e703c973",
+    "particle_identification/photon/three_apertures/late_choice/replay.json": "ee17a229bd85c4d587337efccacf37af6808051eb4820815f77ac031205c8a41",
+    "collective_current/phase_transport/radiated_phase/flank_response/replay.json": "f93b0fa0d054c9dd9b47a3f1c4c429d6338ec11c0edd9cef7e1353e532e26d48",
+    "outer_binding/guide_modes/escape/replay.json": "a15f720a756c031280547368174bd098184904fa832d051c1cace4edda907052",
 }
 
 
