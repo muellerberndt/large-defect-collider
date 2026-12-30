@@ -17,6 +17,8 @@ REPLAY_REVISIONS = {
     "openwave/charge/three_arm/separation/replay.json": "df6e53e03ee71c03c1d2105a81cce195fc22b35e",
     "openwave/charge/reversed_work/crossed_catch/replay.json": "df6e53e03ee71c03c1d2105a81cce195fc22b35e",
     "openwave/charge/single_parent_preparation/pair_totals/replay.json": "df6e53e03ee71c03c1d2105a81cce195fc22b35e",
+    "collective_current/phase_transport/half_rate/replay.json": "905cd7334c6829b8c8661b4e9fb9e023a2de521f",
+    "particle_identification/photon/field_release/reciprocal_turn/replay.json": "905cd7334c6829b8c8661b4e9fb9e023a2de521f",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -392,6 +394,8 @@ REPLAYS = {
     "openwave/charge/three_arm/separation/replay.json": "4972a77d74fc2d42e3966e672b26ab7a7062dc31dad24e93ee99bc73550d97bb",
     "openwave/charge/reversed_work/crossed_catch/replay.json": "9a78b8ebfa8af19be52942ccbbcaaf572ea0e2e9623598f104a34478f525416b",
     "openwave/charge/single_parent_preparation/pair_totals/replay.json": "93744e79db830d1a552aec56922f952105888cc360213760f2f471dbf7fb3b8b",
+    "collective_current/phase_transport/half_rate/replay.json": "94789d8638eaed803b1f1ede9b71e7f52451b6b838c468db9b442009dcb4bfc6",
+    "particle_identification/photon/field_release/reciprocal_turn/replay.json": "3aee4cb7e4a20e9da0a8c88b70f5473275d28519b20c6f2898d570c326221346",
 }
 
 

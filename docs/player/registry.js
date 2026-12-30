@@ -62,6 +62,8 @@ export const openwaveCases = [
   {id: 'three-catches-common-receiver', file: 'followups', revision: 'df6e53e03', rows: ['OW-01', 'OW-12'], question: 'Does the signed reading follow the removable catch?'},
   {id: 'crossed-optical-catch', file: 'followups', revision: 'df6e53e03', rows: ['OW-01', 'OW-20'], question: 'Can two reversed signs identify electric work?'},
   {id: 'six-catchers-pair-totals', file: 'followups', revision: 'df6e53e03', rows: ['OW-01', 'OW-12'], question: 'What can six pair measurements tell six catchers?'},
+  {id: 'half-rate-orbit', file: 'followups', revision: '905cd7334', rows: ['OW-03', 'OW-30'], question: 'Which clock ticks carry the returning signal?'},
+  {id: 'optical-reciprocal-turn', file: 'followups', revision: '905cd7334', rows: ['OW-29'], question: 'Where does the same incident field go next?'},
   {id: 'next-direct-receipt', file: 'followups', revision: '9ac435b29', rows: ['OW-03'], question: 'Can Bea predict Ada’s next payment?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},
