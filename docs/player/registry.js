@@ -159,6 +159,11 @@ export const openwaveCases = [
   {id: 'late-tour-report', file: 'followups', revision: '9d2b17962', rows: ['OW-01'], question: 'Can a later payment reveal which tour was prepared?'},
   {id: 'two-register-pair-count', file: 'followups', revision: '9d2b17962', rows: ['OW-01'], question: 'Can two independent routes imitate a pair coincidence?'},
   {id: 'portable-packet-charge', file: 'followups', revision: '061a8487a', rows: ['OW-01'], question: 'Can sign and work alone define the charge of a travelling packet?'},
+  {id: 'remote-return-counts', file: 'followups', revision: '0e1a6d154', rows: ['OW-20', 'OW-31'], question: 'How far does a local return change the arrival count?'},
+  {id: 'packet-two-catcher-calibration', file: 'followups', revision: 'f1bd5a328', rows: ['OW-01'], question: 'Which charge reading returns with the packet?'},
+  {id: 'two-shop-packet', file: 'followups', revision: 'f1bd5a328', rows: ['OW-01'], question: 'What does the same delivery cost after a return?'},
+  {id: 'ordered-half-turn-guides', file: 'followups', revision: 'dfb339add', rows: ['OW-07'], question: 'Which register receives the grant when two half-turns are reversed?'},
+  {id: 'six-observer-ranges', file: 'followups', revision: 'cd6157c40', rows: ['OW-20'], question: 'Can five stations predict what the sixth will read?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'flight-clocks', file: 'followups', revision: 'f71865347', rows: ['OW-02', 'OW-03', 'OW-15', 'OW-16', 'OW-30'], question: 'Can a station predict when the moving excess will leave on its own clock?'},
 

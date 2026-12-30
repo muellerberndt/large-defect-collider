@@ -8,6 +8,11 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/photon/static_response/six_ranges/replay.json": "cd6157c404e228759b284097cf749f0b6d0c3edb",
+    "openwave/spin_order/charge_turns/ordered_guides/replay.json": "dfb339add9d4f2841608867bad8291d7154671c4",
+    "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/probe/replay.json": "f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654",
+    "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/bank_test/replay.json": "f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654",
+    "outer_binding/local_work/remote_counts/replay.json": "0e1a6d154d8027a7ae41c3a695b49b8acd5d5547",
     "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/replay.json": "061a8487a7e39643f42b1ad05fce420c8e7107d6",
     "openwave/charge/determinant_sweep/screen_survey/pair_counter/replay.json": "9d2b17962c84958eec9953543cff7c3ece10abc1",
     "openwave/charge/determinant_sweep/screen_survey/determinant/which_path/replay.json": "9d2b17962c84958eec9953543cff7c3ece10abc1",
@@ -356,6 +361,11 @@ REPLAYS = {
     "openwave/charge/determinant_sweep/screen_survey/determinant/which_path/replay.json": "01b45d7b925fbecd853f847432b07fefb446629a10d0ea4fcccd76b0f7e72d3f",
     "openwave/charge/determinant_sweep/screen_survey/pair_counter/replay.json": "724aa0732327b99a06bf20f3666550435c0f39e41f0d91057e3229db727ccbe7",
     "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/replay.json": "ecfb298d273751065e8c48b8c48900d4526537aa09cab67ea6adce579801c1af",
+    "outer_binding/local_work/remote_counts/replay.json": "0cdf152c3db4adb63912a2e1962364432b5a9748cb825b5b016b2ba269313a72",
+    "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/bank_test/replay.json": "a2cfee6c4859846501d4bb4ea10b92076f990ca4ae7b7197d8ec9c7c9e978734",
+    "particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/probe/replay.json": "1240f4f85f5396a0f278c55b0321281daefd0f2bbd5bb02525b3aeb7576fa52a",
+    "openwave/spin_order/charge_turns/ordered_guides/replay.json": "c937a0912723eae4dd66ea506a04e65b34dc9f13d420d10fdd6c877cae7dc14a",
+    "particle_identification/photon/static_response/six_ranges/replay.json": "ee9e4fc6d395357118a9e0f37a7a1fa2e4b888f8fe2256eb32d462ce925790f9",
 }
 
 

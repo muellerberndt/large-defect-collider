@@ -15397,5 +15397,386 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/061a8487a7e39643f42b1ad05fce420c8e7107d6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/README.md"
+  },
+  {
+    "id": "remote-return-counts",
+    "rows": [
+      "OW-20",
+      "OW-31"
+    ],
+    "title": "How far does a local return change the arrival count?",
+    "preparation": "Supply the same grants to station +4 on the ordinary 31-station guide. Switch only its side neighbour between returning payments and holding them. Each exterior receiver counts tickets from its own guide station.",
+    "scope": "A source-sensitive arrival profile on complete Level 3 and a bounded Level 202 patch. Guide-contact count supplies the separation coordinate. Physical radial distance, electric force and binding energy remain independent measurements.",
+    "frames": [
+      {
+        "label": "Count the same source dose",
+        "substrate": "Fund each arm in 512 batches of 128. Keep the working doors reached at clearance for the next batch.",
+        "observer": "The first three exterior receivers compare payments from their own adjacent guide stations. Both mountings give the same three excess counts at full dose.",
+        "clock": "Each cut follows 512 locally funded source batches and working clearance. Each receiver reads its own successive credits.",
+        "reading": "These three receivers supply the inputs to the fourth-receiver comparison.",
+        "values": [
+          {
+            "label": "Grants per arm",
+            "value": "65,536"
+          },
+          {
+            "label": "Excess at one / two / three contacts",
+            "value": "1,961 / 749 / 287"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0e1a6d154d8027a7ae41c3a695b49b8acd5d5547/model/candidate_laws/level_indexed_repair/experiments/outer_binding/local_work/remote_counts/README.md"
+      },
+      {
+        "label": "Withhold the fourth receiver",
+        "substrate": "Three neighbouring contacts per worker and the open end of the guide determine a finite recurrence. Incomplete turns allow eight tickets per measured difference.",
+        "observer": "The guide predicts 99–120 more fourth-receiver tickets. Fitting an offset and inverse distance to the first three equally spaced guide positions allows 14–72.",
+        "clock": "Use the same source admission cut on each arm. No clock rate converts a guide step into a radial distance.",
+        "reading": "The fourth catcher records 109 extra payments from its adjacent guide station.",
+        "values": [
+          {
+            "label": "Finite guide / inverse contact distance",
+            "value": "99–120 / 14–72"
+          },
+          {
+            "label": "Side return open / held",
+            "value": "733 / 624"
+          },
+          {
+            "label": "Additional receipts",
+            "value": "109"
+          }
+        ],
+        "evidence": "read.py",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0e1a6d154d8027a7ae41c3a695b49b8acd5d5547/model/candidate_laws/level_indexed_repair/experiments/outer_binding/local_work/remote_counts/read.py"
+      },
+      {
+        "label": "Compare near and distant responses",
+        "substrate": "The exterior stations at guide distances five to eight retain their own receipts on the same trains.",
+        "observer": "At six contacts, the receiver counts 107 with the return open and 91 with it held. The contact-six excess exceeds the eight-ticket allowance.",
+        "clock": "All counts close after the same cumulative funding, with the working door settings carried across batches.",
+        "reading": "The count response reaches beyond the local work discount. A charge-sensitive work measurement at independently ranged separations would test a Coulomb potential.",
+        "values": [
+          {
+            "label": "Excess at five / six / seven / eight contacts",
+            "value": "41 / 16 / 6 / 2"
+          },
+          {
+            "label": "Fourth-receiver cross ratio",
+            "value": "0.20137"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0e1a6d154d8027a7ae41c3a695b49b8acd5d5547/model/candidate_laws/level_indexed_repair/experiments/outer_binding/local_work/remote_counts/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0e1a6d154d8027a7ae41c3a695b49b8acd5d5547/model/candidate_laws/level_indexed_repair/experiments/outer_binding/local_work/remote_counts/README.md"
+  },
+  {
+    "id": "packet-two-catcher-calibration",
+    "rows": [
+      "OW-01"
+    ],
+    "title": "Which charge reading returns with the packet?",
+    "preparation": "On the six-station Level 202 ring, launch 770 single grants at each source. Use the unpulsed packet that starts at 33358336 for the local work and sign comparison.",
+    "scope": "The raw catcher counts and packet clocks are measured. The signed readings compare calibrated terminal weights. An independent electrical response is still needed.",
+    "frames": [
+      {
+        "label": "Predict a held source",
+        "substrate": "For each catcher use the paid totals from the two neighbouring sources and the two restored forwarding turns.",
+        "observer": "For source 32674305 the prediction gives 148 receipts at each of 32674307 and 32674309. Their actual books agree, as do the other ten totals.",
+        "clock": "Each source supplies 770 separately cleared launches. Each flight ends on its own catcher's receipt.",
+        "reading": "The retrospective holdout predicts all twelve counts without an electrical gain.",
+        "values": [
+          {
+            "label": "Launches at held source",
+            "value": "770"
+          },
+          {
+            "label": "Each outer catcher's receipts",
+            "value": "148"
+          }
+        ],
+        "evidence": "read.py",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/bank_test/read.py"
+      },
+      {
+        "label": "One grant returns",
+        "substrate": "A single released surplus arrives at X, pays Y and returns to X. Work bids locate the spendable unit.",
+        "observer": "Both X and Y read a negative remainder on the return. Two static signed meters agree on the initial +1 at X and on five full calibration totals.",
+        "clock": "At X and Y the three local credit pairs are (1,0), (1,1) and (2,1).",
+        "reading": "One calibration gives final totals (2, −1), the other (−1, 2). Both fit the physical tickets and all local remainders.",
+        "values": [
+          {
+            "label": "Final X,Y on first meter",
+            "value": "2, −1"
+          },
+          {
+            "label": "Final X,Y on second meter",
+            "value": "−1, 2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/bank_test/README.md"
+      },
+      {
+        "label": "Test the outer pair",
+        "substrate": "Use a common signed probe to measure each outer catcher's gain on matched single arrivals. Carry both neighbouring references in the same unit.",
+        "observer": "With the neighbouring references +1 and −1, two absolute terminal gains strictly below 12 would force the first reading.",
+        "clock": "The prediction applies to the same return on X's second and Y's first credits.",
+        "reading": "Moving to an adjacent allowed calibration changes the total outer gain by 24. The boundary case with both gains equal to 12 is realized by an explicit terminal meter. The physical electric probe is open.",
+        "values": [
+          {
+            "label": "Strict per-catcher cutoff",
+            "value": "12"
+          },
+          {
+            "label": "Spacing of paired totals",
+            "value": "24"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/bank_test/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/bank_test/README.md"
+  },
+  {
+    "id": "two-shop-packet",
+    "title": "What does the same delivery cost after a return?",
+    "rows": [
+      "OW-01"
+    ],
+    "preparation": "One grant brings a prepared packet to X. It pays Y, which pays X back. Buyers on separate copies can test each stage without disturbing the original flight.",
+    "scope": "Local paid work, tested against two proposed integer readings. Identifying an electric charge in electron units requires a separate calibration.",
+    "frames": [
+      {
+        "label": "Price two deliveries on one copy",
+        "substrate": "Give Y a grant for its next job. X can spend anything that reaches it. Buy two deliveries from X to its exterior neighbour, paying only when X refuses a job.",
+        "observer": "On the positive packet the buyer pays four grants at each of the three cuts. The two negative packet preparations have the same bills.",
+        "clock": "The cuts are X and Y's receipt counts (1,0), (1,1) and (2,1).",
+        "reading": "The combined purchase saves one grant throughout the exchange.",
+        "values": [
+          {
+            "label": "Blank",
+            "value": "5"
+          },
+          {
+            "label": "Three bills",
+            "value": "4 / 4 / 4"
+          },
+          {
+            "label": "Joint purchases",
+            "value": "216"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/probe/README.md"
+      },
+      {
+        "label": "See where the saving is held",
+        "substrate": "On separate copies buy X's first delivery to the exterior and see whether Y's first paid job reaches X.",
+        "observer": "After the real return, X saves two grants. The buyer loses the receipt from Y, giving the same one-grant total. Asking for delivery to Y changes the combined bill.",
+        "clock": "The changed contract is tested at the same three receipt cuts in the original flight.",
+        "reading": "The exterior purchase realizes one proposed integer assignment on the positive flight. The destination matters.",
+        "values": [
+          {
+            "label": "X saving",
+            "value": "2"
+          },
+          {
+            "label": "Y receipt change",
+            "value": "-1"
+          },
+          {
+            "label": "Bills for the other destination",
+            "value": "3 / 6 / 6"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/probe/README.md"
+      },
+      {
+        "label": "Match every holding and change the payer",
+        "substrate": "From the middle cut give one grant directly to X, or give it to Y and let Y pay X once. The holdings at all stations agree afterward.",
+        "observer": "Every named X job has the same price on the two copies. Y can pay X immediately on the direct copy and needs two grants on the genuine return copy.",
+        "clock": "X can also distinguish its second receipt from the directly funded copy on its own clock.",
+        "reading": "The exterior bill detects the used Y door even with matched funding and holdings. The probe measures a work response.",
+        "values": [
+          {
+            "label": "Y to X direct",
+            "value": "0"
+          },
+          {
+            "label": "Y to X after return",
+            "value": "2"
+          },
+          {
+            "label": "Joint bills",
+            "value": "3 / 4"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/probe/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f1bd5a3280fa6c25212ff11e2e5213f1bb9c1654/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/mass_support/charged_probe/packet/portable_reading/probe/README.md"
+  },
+  {
+    "id": "ordered-half-turn-guides",
+    "rows": [
+      "OW-07"
+    ],
+    "title": "Which register receives the grant when two half-turns are reversed?",
+    "preparation": "Both orders of two perpendicular icosahedral half-turns are installed on a common guide. The inlet, launch register, endpoint and two output observers stay fixed when the pilot changes its first outgoing door.",
+    "scope": "A single free release tests spatial destinations, paid paths and retained order information. Relative spin phase still needs a coherent reference with the path records controlled.",
+    "frames": [
+      {
+        "label": "Exchange the two spatial turns",
+        "substrate": "After launch, the second arc is an exact rotated copy of the other order’s first arc. Each payment changes register lane.",
+        "observer": "On complete Levels 1, 2 and 3 the same grant reaches the same endpoint register under either order and pays the same downstream detector.",
+        "clock": "Each output observer receives an independent closing payment. It closes on credit 2 after a science hit and credit 1 after a miss.",
+        "reading": "Equal contact totals and equal output tickets hold in both starting lanes.",
+        "values": [
+          {
+            "label": "Contacts on either order, Levels 1 / 2 / 3",
+            "value": "13 / 36 / 76"
+          },
+          {
+            "label": "Destination lane from lane 0",
+            "value": "1 / 0 / 0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dfb339add9d4f2841608867bad8291d7154671c4/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/ordered_guides/README.md"
+      },
+      {
+        "label": "Change the path around one corner",
+        "substrate": "In both orders, replace the same side of one half-turn arc by the four other sides around an original fivefold corner, transporting the detour along with the arc.",
+        "observer": "Each of the two orders now arrives at the opposite register on the same destination triangle. Both orders still agree with each other.",
+        "clock": "The altered guide pays three more contacts in either order. This counts transfers along the guide.",
+        "reading": "The switch is an observable change in the route parity at fixed spatial rotations.",
+        "values": [
+          {
+            "label": "Contacts on either deformed route",
+            "value": "16 / 39 / 79"
+          },
+          {
+            "label": "Destination lane from lane 0",
+            "value": "0 / 1 / 1"
+          }
+        ],
+        "evidence": "read.py",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dfb339add9d4f2841608867bad8291d7154671c4/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/ordered_guides/read.py"
+      },
+      {
+        "label": "Make order readable at the output",
+        "substrate": "On fresh copies mark the A-first waypoint on both arms. The local pilot also records different payees when the two orders leave.",
+        "observer": "The science receipt carries 4 after A first and 0 after B first. Without the mark the two downstream notebooks agree. The no-launch and stopped-grant controls still close.",
+        "clock": "The output observer reads the mark on its first local receipt and the close on its next.",
+        "reading": "The output can report a path choice. A relative minus sign needs an interference measurement with all distinguishing order records controlled.",
+        "values": [
+          {
+            "label": "Delivered mark, A first / B first",
+            "value": "4 / 0"
+          },
+          {
+            "label": "Exposures across three complete spheres",
+            "value": "96"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dfb339add9d4f2841608867bad8291d7154671c4/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/ordered_guides/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dfb339add9d4f2841608867bad8291d7154671c4/model/candidate_laws/level_indexed_repair/openwave/spin_order/charge_turns/ordered_guides/README.md"
+  },
+  {
+    "id": "six-observer-ranges",
+    "rows": [
+      "OW-20"
+    ],
+    "title": "Can five stations predict what the sixth will read?",
+    "preparation": "Six sources supply one grant per release. Neighbouring catchers confirm local payments on a complete Level 1 sphere and a bounded Level 202 patch.",
+    "scope": "The observers test an inverse-distance interpretation of paid counts in flat three-space. Electric coupling and independent physical ranging remain open.",
+    "frames": [
+      {
+        "label": "Let the ranges float",
+        "substrate": "All six exterior neighbours first hold their receipts. In a second preparation all six can forward them.",
+        "observer": "The measurements on either symmetric arrangement admit a three-dimensional reconstruction. The two inferred rulers differ.",
+        "clock": "Counts close at the return of the enrolled working doors. The rates use the local grant count.",
+        "reading": "Unit length is the inferred range between consecutive stations.",
+        "values": [
+          {
+            "label": "Second-neighbour range, holding",
+            "value": "1.6050"
+          },
+          {
+            "label": "Second-neighbour range, forwarding",
+            "value": "1.5726"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cd6157c404e228759b284097cf749f0b6d0c3edb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/README.md"
+      },
+      {
+        "label": "Reconstruct the sixth station",
+        "substrate": "Only the exterior neighbour of station 0 returns payments. Use the first five stations and the sixth station’s response with three anchors.",
+        "observer": "One offset gives a physical geometry for the first five. Three ranges leave two possible placements of station 5 on opposite sides of the anchor plane.",
+        "clock": "The predicted rates are expressed per 816 source grants for comparison with the held cycle.",
+        "reading": "The two placements make distinct predictions at station 0.",
+        "values": [
+          {
+            "label": "First placement",
+            "value": "135.55"
+          },
+          {
+            "label": "Second placement",
+            "value": "194.80"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cd6157c404e228759b284097cf749f0b6d0c3edb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/README.md"
+      },
+      {
+        "label": "Open the withheld receipts",
+        "substrate": "Decode the full source-5 cycle, and exchange source and receiver on the separate source-0 cycle.",
+        "observer": "Station 0 counts 168 payments through its exterior door for source 5. Station 5 measures the same per-grant rate with roles reversed.",
+        "clock": "The measured source cycles contain 816 and 34 grants respectively.",
+        "reading": "Neither fitted placement accounts for the held pair. This is a retrospective test of an inverse-distance law on the funded guide.",
+        "values": [
+          {
+            "label": "Station 0, source 5",
+            "value": "168 / 816"
+          },
+          {
+            "label": "Station 5, source 0",
+            "value": "7 / 34"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cd6157c404e228759b284097cf749f0b6d0c3edb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/README.md"
+      },
+      {
+        "label": "Predict the same two receipts from the boundary",
+        "substrate": "On a separate mount the exterior neighbour returns one out of three payments to station 0. Use the previously measured all-holding response for the initial grant and each returned grant.",
+        "observer": "The earlier runs predict the paid rates at stations 0 and 3 for a grant at station 5. Their held receipts agree at both locations.",
+        "clock": "Express each rate for the source-5 cycle of 816 launches.",
+        "reading": "Keeping the independently measured return predicts both withheld readings.",
+        "values": [
+          {
+            "label": "Predicted and measured at 0",
+            "value": "168"
+          },
+          {
+            "label": "Predicted and measured at 3",
+            "value": "64"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cd6157c404e228759b284097cf749f0b6d0c3edb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/cd6157c404e228759b284097cf749f0b6d0c3edb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/static_response/six_ranges/README.md"
   }
 ]
