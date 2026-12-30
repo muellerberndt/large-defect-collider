@@ -64,6 +64,7 @@ export const openwaveCases = [
   {id: 'six-catchers-pair-totals', file: 'followups', revision: 'df6e53e03', rows: ['OW-01', 'OW-12'], question: 'What can six pair measurements tell six catchers?'},
   {id: 'half-rate-orbit', file: 'followups', revision: '905cd7334', rows: ['OW-03', 'OW-30'], question: 'Which clock ticks carry the returning signal?'},
   {id: 'optical-reciprocal-turn', file: 'followups', revision: '905cd7334', rows: ['OW-29'], question: 'Where does the same incident field go next?'},
+  {id: 'phase-at-equal-work', file: 'followups', revision: 'd9758a243', rows: ['OW-03'], question: 'Can one receiver distinguish two releases at the same work price?'},
   {id: 'priced-orbit-beat', file: 'followups', revision: '852cdc5fb', rows: ['OW-03'], question: 'Does the work price beat with the clock?'},
   {id: 'three-orbit-phase', file: 'followups', revision: '039ca072e', rows: ['OW-03', 'OW-30'], question: 'Can three clocks distinguish two wavelengths?'},
   {id: 'interleaved-orbit-clocks', file: 'followups', revision: '5c56b7fde', rows: ['OW-03', 'OW-30'], question: 'What does a second clock read between phase reports?'},
