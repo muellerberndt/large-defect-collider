@@ -71,6 +71,7 @@ export const openwaveCases = [
   {id: 'three-spatial-work-amplitudes', file: 'followups', revision: '039ca072e', rows: ['OW-03', 'OW-30'], question: 'Do three observers measure the same phase in work units?'},
   {id: 'quarter-contact-work', file: 'followups', revision: '0c6e8b18e', rows: ['OW-03', 'OW-30'], question: 'Which clock transaction changes the work price?'},
   {id: 'optical-command-clock-gap', file: 'followups', revision: '89261d1a6', rows: ['OW-03'], question: 'How precisely do W and V date a command?'},
+  {id: 'finite-survey-boundary', file: 'followups', revision: 'b501b87da', rows: ['OW-30'], question: 'How far do the three observers’ work purchases reach?'},
   {id: 'next-direct-receipt', file: 'followups', revision: '9ac435b29', rows: ['OW-03'], question: 'Can Bea predict Ada’s next payment?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},
