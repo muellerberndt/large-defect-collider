@@ -34,6 +34,9 @@ REPLAY_REVISIONS = {
     "collective_current/phase_transport/radiated_phase/capture_work/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
     "collective_current/phase_transport/radiated_phase/chronology/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
     "collective_current/phase_transport/radiated_phase/ordinary/replay.json": "95003784477eac88747af53113015fcbcab3fb67",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/common_turn/replay.json": "c56c5207deb8f727c8d35b121277cdcad0dbeed9",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/departure_residue/replay.json": "c56c5207deb8f727c8d35b121277cdcad0dbeed9",
+    "collective_current/phase_transport/radiated_phase/paired_probe/replay.json": "c56c5207deb8f727c8d35b121277cdcad0dbeed9",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -426,6 +429,9 @@ REPLAYS = {
     "collective_current/phase_transport/radiated_phase/capture_work/replay.json": "0d8197fc48efbe6e29efa518d1ba89a2b201a402b5f6be35c2c53774aceb6662",
     "collective_current/phase_transport/radiated_phase/chronology/replay.json": "d016063c30972a3e230166b82e7843276888cfc749ab910e2722743d0873cbd4",
     "collective_current/phase_transport/radiated_phase/ordinary/replay.json": "43b84a664ba257616c48769ced3ba809cfb7714cf66214a2949275d8103808bb",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/common_turn/replay.json": "034957b2d7c9bae8080a4a79e7b0b0a9f06daebecb9c2e66b80ed7eab99f479d",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/departure_residue/replay.json": "0e08a0b85ae1f2a1e16d66828e0fcd166e2942aff9dbbd8c49cc87f40366115d",
+    "collective_current/phase_transport/radiated_phase/paired_probe/replay.json": "89b7677fbb51d311675d585e897962d90694f269486b2b4d76245738f57fe8c2",
 }
 
 
