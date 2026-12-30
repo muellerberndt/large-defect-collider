@@ -19033,5 +19033,305 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6c3fe0a5b0f748f1715bf160c7e40a2fc02d2e6b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/equal_units/batch_meter/README.md"
+  },
+  {
+    "id": "two-continuous-inlet-counters",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "title": "Can two receivers count what entered at P and Y?",
+    "preparation": "Two exterior receivers keep their books open around the prepared 1940 optical flight. At each end they use paid questions to measure the door correction on a ten-worker detector.",
+    "scope": "The net inputs at two specified sites on each prepared run. A third-input control tests the restriction; electrical coupling remains open.",
+    "frames": [
+      {
+        "label": "Follow a single admission through two stops",
+        "substrate": "Release the prepared input from 1940 on separate trials. Stop at P, after it pays Y, or withdraw the surplus at Y.",
+        "observer": "Receivers 33360898 and 33363999 keep their books open. Each uses its own paid questions to correct the observed receipts for the opening and closing doors.",
+        "clock": "The opening has 386 paid questions. Each receiver keeps its intake and final 384 questions in the same notebook.",
+        "reading": "Both stops give the same net input. Removing the surplus at Y leaves one admission at P and one withdrawal at Y.",
+        "values": [
+          {
+            "label": "P / Y net after the handoff",
+            "value": "1 / 0"
+          },
+          {
+            "label": "P / Y net after withdrawal at Y",
+            "value": "1 / −1"
+          }
+        ],
+        "evidence": "CONTINUOUS.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/CONTINUOUS.md"
+      },
+      {
+        "label": "Read the intake before the final words repeat",
+        "substrate": "On one trial add 216 units at P after the first admission. On the other add 576 at Y.",
+        "observer": "The receivers have identical final 384-mark words on the two trials. Their complete books distinguish the input, using the signal receipts during intake as well.",
+        "clock": "Each receiver counts its own arrivals between its paid opening and closing marks. Both circulation senses and all three tested widths give the same counts.",
+        "reading": "The two records recover the number admitted at each site. A separate mixed trial returns 23 at P and 17 at Y.",
+        "values": [
+          {
+            "label": "P / Y net on the first trial",
+            "value": "217 / 0"
+          },
+          {
+            "label": "P / Y net on the other trial",
+            "value": "1 / 576"
+          }
+        ],
+        "evidence": "CONTINUOUS.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/CONTINUOUS.md"
+      },
+      {
+        "label": "Withdraw two actual residents",
+        "substrate": "Stop the incoming surplus before it enters. Withdraw the starting resident from P, Y, both or neither. Add one known grant to each of the ten workers before the final window.",
+        "observer": "Each receiver removes the known refill from its reading. When both residents were withdrawn, the corrected readings are −132 and −33.",
+        "clock": "Both paid clocks continue through withdrawal and refill. Eight trials cover the four choices on two mountings.",
+        "reading": "The same two fixed response columns identify both missing residents. The known refill lets the final word decoder operate with every working reserve restored.",
+        "values": [
+          {
+            "label": "Corrected receiver readings",
+            "value": "−132 / −33"
+          },
+          {
+            "label": "Inferred net inputs at P / Y",
+            "value": "−1 / −1"
+          }
+        ],
+        "evidence": "CONTINUOUS.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/CONTINUOUS.md"
+      },
+      {
+        "label": "Open a third inlet",
+        "substrate": "Compare three grants at P with one grant at 33363974 and one at Y. All use the same paid question schedule.",
+        "observer": "Both receivers record identical complete books. A third receiver, 33358336, records one extra payment from P on the three-grant trial.",
+        "clock": "The difference is one additional signed entry on the third receiver’s own notebook.",
+        "reading": "The two-input decoder returns three at P on either history. Its conclusion requires an independently restricted inlet menu. Electric charge on the moving input remains open.",
+        "values": [
+          {
+            "label": "Actual grants on the two trials",
+            "value": "3 / 2"
+          },
+          {
+            "label": "P / Y inferred on both",
+            "value": "3 / 0"
+          }
+        ],
+        "evidence": "CONTINUOUS.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/CONTINUOUS.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/README.md"
+  },
+  {
+    "id": "three-source-paid-income",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "title": "What can three listeners tell about the same two recipes?",
+    "preparation": "Stop the 1940 flight on its seventh payment, park the incoming surplus at N, then buy either three P deposits or one at each of B and Y. Keep the same ten workers and local clock marks throughout.",
+    "scope": "Deposits through three named inputs on the specified work apparatus; electric identification is open.",
+    "frames": [
+      {
+        "label": "Price a third source on the same stopped flight",
+        "substrate": "N receives from W. Keep the original caught unit parked, admit one ordinary deposit at B and allow the workers to clear.",
+        "observer": "The two original receivers give corrected incomes of 32 and 43. Their scalar calibrated to P = −1 and Y = −3 gives zero for this held B. A calibration with P and Y both +½ instead gives B = +1.",
+        "clock": "Each receiver keeps all receipts across the injection, bracketed by its own 384-inquiry windows.",
+        "reading": "A direct measurement at B tests a consequence of the supplied P and Y calibration.",
+        "values": [
+          {
+            "label": "Single B incomes",
+            "value": "32, 43"
+          },
+          {
+            "label": "Competing readings",
+            "value": "0 or +1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/README.md"
+      },
+      {
+        "label": "Look for the missing payment",
+        "substrate": "Three P inputs pay for a full turn of P. An independent arm supplies one B and one Y directly.",
+        "observer": "All bytes of the two original receivers’ books match. Both report 123 and 57. N receives one more payment from P in the three-P arm.",
+        "clock": "N’s receipt from W at guide contact seven starts its own directional count. The first original receiver supplies the endpoint corrections from its two local windows.",
+        "reading": "The difference between the two corrected N incomes corresponds to precisely one received payment.",
+        "values": [
+          {
+            "label": "N, three P",
+            "value": "5397"
+          },
+          {
+            "label": "N, B and Y",
+            "value": "1437"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/README.md"
+      },
+      {
+        "label": "Pool the three readings",
+        "substrate": "Repeat the same preparations with both mountings, the parked control and each single source.",
+        "observer": "Each corrected triplet fixes the net amount admitted at all three sources. A B deposit, three P, and B plus Y give distinct triplets on both mountings.",
+        "clock": "Only locally paid dates and matched apertures enter the comparison. Its order counts do not supply a duration in seconds.",
+        "reading": "The receipts identify composition. Assigning an electric response to an identified deposit still requires an independently coupled measurement.",
+        "values": [
+          {
+            "label": "Three P inputs, recovered P/Y/B",
+            "value": "3, 0, 0"
+          },
+          {
+            "label": "Two inputs, recovered P/Y/B",
+            "value": "0, 1, 1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/README.md"
+  },
+  {
+    "id": "eleven-admission-charge-test",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "title": "Which outlet measurements would distinguish a whole charge from a half?",
+    "preparation": "On matched Level 202 runs, stop the 1940 flight at P. Two observers keep continuous paid books while the ten-worker detector takes eleven inputs in either preparation.",
+    "scope": "Measured work on two mountings and a conditional electric prediction for the same stopped transfer. The prediction requires independent electric standards.",
+    "frames": [
+      {
+        "label": "Count eleven admissions in two ways",
+        "substrate": "Redeem the arrival at P, add seven more P inputs and three at the far mate. In the other run park the arrival, then admit three at Y and eight at the other far site.",
+        "observer": "Observer 33360898 records the same complete book. Observer 33363999 receives one extra payment during the second intake.",
+        "clock": "Each receiver keeps its own 386 opening questions, intake closing mark and 384 follow-up questions.",
+        "reading": "At both receivers every follow-up word agrees across preparations. The extra intake receipt contributes 495 on the second receiver’s work scale.",
+        "values": [
+          {
+            "label": "Admitted units",
+            "value": "11 / 11"
+          },
+          {
+            "label": "Extra intake at 33363999",
+            "value": "1 receipt"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/README.md"
+      },
+      {
+        "label": "Read the difference at four named outlets",
+        "substrate": "Keep the same two preparations. At each of the eight exterior outlets, compare the first intake with the second.",
+        "observer": "N (33358336) receives three extra payments and T (33363973) one. L (33363982) receives three fewer and B (33363999) one fewer. Each payer confirms the difference.",
+        "clock": "Both collar sizes and circulation senses tested have the same signed intake differences.",
+        "reading": "A finite check on all 59,049 starting door settings with full worker reserves gives these same differences and equal final doors. The other four outlets have zero difference.",
+        "values": [
+          {
+            "label": "N, T, L, B receipt differences",
+            "value": "+3, +1, −3, −1"
+          },
+          {
+            "label": "Initial door settings checked",
+            "value": "59,049"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/README.md"
+      },
+      {
+        "label": "Make an electric prediction at L and B",
+        "substrate": "Assume an independent electric probe assigns P and Y the same sharp q, both far sources +1, and N and T respectively 0 and +1.",
+        "observer": "For an additive, conserved reading whose retained worker contribution depends on the door and reserve, the measured full-turn contacts imply 3L + B = 6 − 5q.",
+        "clock": "L and B are the electric readings to obtain on the named outlets. The two work notebooks and their paid clocks are already measured.",
+        "reading": "The two q values give different predictions for that future electric measurement. Both assignments preserve all the observed work receipts.",
+        "values": [
+          {
+            "label": "If q = +1, predicted 3L + B",
+            "value": "1"
+          },
+          {
+            "label": "If q = +½, predicted 3L + B",
+            "value": "3½"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/README.md"
+  },
+  {
+    "id": "held-current-probe",
+    "title": "Does reversing a measured current distinguish the held charges?",
+    "rows": [
+      "OW-01",
+      "OW-12",
+      "OW-20"
+    ],
+    "preparation": "Observer 1940 releases the optical deposit to P and then Y. Reverse a purchased local source current on matched copies, with target retained, withheld or replaced.",
+    "scope": "Independent source direction, incremental three-job price and a comparison of three active roles; no electric phase or voltage is assumed.",
+    "frames": [
+      {
+        "label": "Keep the deposit on its actual next door",
+        "substrate": "At P or Y shutter the target after its original optical receipt. Commission the relay and far end without issuing at or admitting anything to the loaded target. Two grants at one vacant source end fund the forward or reverse transfer.",
+        "observer": "The two source ends record their shared payment in opposite directions at equal final stock. On the unturned guide the held target buys all three jobs for two grants on forward drive and three on reverse. With the target surplus removed both cost three.",
+        "clock": "Before the drive P still has zero issues and one receipt; Y has one issue and one receipt. All target prices are closed by actual bilateral jobs.",
+        "reading": "The filled-minus-blank saving changes by one grant under reversal. These same bills persist on a freshly funded replacement.",
+        "values": [
+          {
+            "label": "Loaded forward / reverse",
+            "value": "2 / 3"
+          },
+          {
+            "label": "Blank forward / reverse",
+            "value": "3 / 3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/stopped_source/README.md"
+      },
+      {
+        "label": "Turn the guide after the current",
+        "substrate": "Buy exactly one more relay issue after the same directed source transfer. Retire the additional credit on one arm and leave it at its payee on another.",
+        "observer": "With compensation the sign contrast reverses at all four standards and both captured sites. Leaving the extra receipt at its payee preserves the original held unit at P and Y; both source signs then cost two grants.",
+        "clock": "The two source tickets already exist before the extra guide job. The unchanged buying rule then purchases all three target doors.",
+        "reading": "The direction of the relay's next affordable return accounts for the held prices. The contrast can disappear without removing the captured unit.",
+        "values": [
+          {
+            "label": "Original / compensated turn",
+            "value": "+1 / −1"
+          },
+          {
+            "label": "Turn, keep its credit",
+            "value": "0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/stopped_source/README.md"
+      },
+      {
+        "label": "Try the independent standards and the held exits",
+        "substrate": "Place unit deposits at C,N,T,Z and at two further independently enrolled addresses on repeated copies. Match the relative source and three-role job geometry.",
+        "observer": "All four standards and both exterior deposit tests recover the same signed work contrasts. Even the complete relative post-commission words at the three active stations agree. The neutral and the unit source are indistinguishable to this local apparatus.",
+        "clock": "Use local issue and receipt increments from each commissioning origin. Earlier absolute readings can distinguish the sites.",
+        "reading": "Any common proportional electric fit to these work contrasts incurs an error of at least one grant. This comparison bounds the readout, not an unseen force.",
+        "values": [
+          {
+            "label": "Neutral / unit on original guide",
+            "value": "+1 / +1"
+          },
+          {
+            "label": "Held exit contrasts",
+            "value": "+1 / −1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/stopped_source/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/50a2592766c8179e4fce8757f4211bf741be5eeb/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/stopped_source/README.md"
   }
 ]

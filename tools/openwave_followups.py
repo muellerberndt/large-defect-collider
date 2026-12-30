@@ -47,6 +47,10 @@ REPLAY_REVISIONS = {
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/replay.json": "2dd861641c4c9f69d32b107fffd808875b9e0638",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/equal_units/two_buyers/replay.json": "8c0d68d487d093d4545686b17a8090b6b2f4e378",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/equal_units/batch_meter/replay.json": "6c3fe0a5b0f748f1715bf160c7e40a2fc02d2e6b",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
+    "openwave/charge/reversed_work/stopped_source/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -452,6 +456,10 @@ REPLAYS = {
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/replay.json": "6f4e3a7e91591ce745dbe7e9eb0f37ea8110a2cb7b154e820e5cdaf8e2a071c5",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/equal_units/two_buyers/replay.json": "43b85383705ff4d7ffcef608d8089602517647918b538a6478a1e5d653694724",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/equal_units/batch_meter/replay.json": "892fd6ee18c4ab10bd95b7c282802fc788b78c07aff76ef79b4e9b1a72aa5d2d",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/replay.json": "dfcfc4ca659e9c8ec7dfdee32e89d429778193365f7932159ff3b612be53b56a",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/replay.json": "262d51898f76cef6f8be2dd7aada37ed60de5efb004188a03ea4ce82aa85838e",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/replay.json": "2e43beed3b75c8591a58fbc1ab9bffa4aade6a2f26c8be076aad1c46b37ca3ea",
+    "openwave/charge/reversed_work/stopped_source/replay.json": "3dbaf5a540aa7095652d51b32e960ecff5aa08f0cc2948e59fe62d701d2ec3b8",
 }
 
 
