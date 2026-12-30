@@ -16624,5 +16624,239 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c795a0436683b2ecf8930d429a974e9e72a8dfac/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/extension/README.md"
+  },
+  {
+    "id": "three-catches-common-receiver",
+    "title": "Does the signed reading follow the removable catch?",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "preparation": "After 57 working payments, three separate catchers each offer a one-grant saving. Their independently calibrated local stock readings are negative, zero and positive.",
+    "scope": "One common work detector and the earlier 85-station ternary meter on two prepared Level 202 collars. Electrical charge still requires a separately identified interaction.",
+    "frames": [
+      {
+        "label": "Choose one of three priced deposits",
+        "substrate": "Three sources pay at 32670726. Two junctions distribute the work to three vacant stops.",
+        "observer": "At each stop a named payee confirms the first affordable job. Direct placement at the same stops gives the same three local prices.",
+        "clock": "Each catcher already signed its first receipt before its price was tested.",
+        "reading": "One additional grant makes a caught stop pay. A vacancy requires two.",
+        "values": [
+          {
+            "label": "Original working payments",
+            "value": "57"
+          },
+          {
+            "label": "Each stop, catch / blank",
+            "value": "1 / 2"
+          },
+          {
+            "label": "Three local residues",
+            "value": "−1, 0, +1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/three_arm/separation/README.md"
+      },
+      {
+        "label": "Send the work to a common receiver",
+        "substrate": "Three guide paths end with 32676882 paying 32676893. Let the selected release clear without further funding.",
+        "observer": "The junction saves one grant on two jobs for each release. The common receiver signs the same first ticket on each unmarked preparation. Withdrawing the chosen deposit before launch leaves it silent.",
+        "clock": "The common receiver compares its first receipt from the same junction. Three independently attached marks give three distinguishable answers.",
+        "reading": "The receiver's work and local stock residue agree on all three transported preparations.",
+        "values": [
+          {
+            "label": "Path lengths",
+            "value": "5, 3, 3"
+          },
+          {
+            "label": "Residue at junction",
+            "value": "+1 for all"
+          },
+          {
+            "label": "Residue at receiver",
+            "value": "0 for all"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/three_arm/separation/README.md"
+      },
+      {
+        "label": "Include the guide's receipts",
+        "substrate": "Price the working holdings and first ready door independently on each of the nine guide stations.",
+        "observer": "Adding the observed door changes to the final stock reading recovers the initial signed increment on each entire guide.",
+        "clock": "The first paid challenge on a copy reveals its station's ready door at the selected cut.",
+        "reading": "The conserved measurement belongs to the whole measured preparation. A new test must identify the electrical response of the separately addressed product.",
+        "values": [
+          {
+            "label": "Guide stations",
+            "value": "9"
+          },
+          {
+            "label": "Boundary checks per release",
+            "value": "512"
+          },
+          {
+            "label": "Full-route residues",
+            "value": "−1, 0, +1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/three_arm/separation/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/three_arm/separation/README.md"
+  },
+  {
+    "id": "crossed-optical-catch",
+    "title": "Can two reversed signs identify electric work?",
+    "rows": [
+      "OW-01",
+      "OW-20"
+    ],
+    "preparation": "The same 1940 optical catch is dressed in two ways before the separately funded source R–O operates. Independent bids read each setting. X buys its three local jobs.",
+    "scope": "Measured work and signed outlet readings on two bounded Level 202 collars. The return channel accounts for the held work contrast. Electric charge and voltage still require independent qualification.",
+    "frames": [
+      {
+        "label": "Read the probe before switching the source",
+        "substrate": "The same optical pulse fills X. Two prepared schedules admit two grants at L and one at X. A separate bid at X first refuses and then succeeds for one grant in each schedule.",
+        "observer": "The two successful issues go to D and R. Their signed readings differ by two on the four-standard meter, independently of splitting the two outer gains.",
+        "clock": "The bid reads X after L’s answer and before either source payment.",
+        "reading": "A common optical deposit can be prepared with two independently distinguishable responses.",
+        "values": [
+          {
+            "label": "Centered change, D next",
+            "value": "+1"
+          },
+          {
+            "label": "Centered change, R next",
+            "value": "−1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/crossed_catch/README.md"
+      },
+      {
+        "label": "Reverse one paid current",
+        "substrate": "Give either vacant R or vacant O two grants. A single payment between them leaves one at each. Let X spend one challenge grant, offer R a reply and buy three jobs at X.",
+        "observer": "The minus preparation enlists R. Only after R paid O does it return a unit to X. The three-job price falls by one exactly in that arm on both optical paths.",
+        "clock": "The source issue is earlier than R’s offered reply. X’s first unfunded job follows that reply opportunity.",
+        "reading": "The two independent entry bids predict the full crossed price matrix.",
+        "values": [
+          {
+            "label": "Plus probe, R→O / O→R",
+            "value": "3 / 3 grants"
+          },
+          {
+            "label": "Minus probe, R→O / O→R",
+            "value": "2 / 3 grants"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/crossed_catch/README.md"
+      },
+      {
+        "label": "Remove the directional source payment",
+        "substrate": "Give R no opportunity to reply, or prepare the two source doors in their final positions and supply one grant at each.",
+        "observer": "Blocking R removes the saving. Presetting the doors reproduces every subsequent coloured payment word and all four prices. The original source journals still distinguish the preparations.",
+        "clock": "Compare payment words from the end of commissioning through the third paid job at X.",
+        "reading": "An independently reversed current and signed probe give a work contrast that a local return channel fully explains.",
+        "values": [
+          {
+            "label": "Double difference, actual source",
+            "value": "1 grant"
+          },
+          {
+            "label": "R blocked / preset doors",
+            "value": "0 / 1 grant"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/crossed_catch/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/reversed_work/crossed_catch/README.md"
+  },
+  {
+    "id": "six-catchers-pair-totals",
+    "title": "What can six pair measurements tell six catchers?",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "preparation": "Two grants from observer 33363969 fill two outer catchers. At each selected opening their local payment histories also match separate single launches on disjoint wings.",
+    "scope": "Two Level 202 collars and two receipt priorities. Each funded job has a locally witnessed payer and payee. Electrical and colour readings require their own calibration on the products.",
+    "frames": [
+      {
+        "label": "Choose two catchers from six",
+        "substrate": "Select a two-grant flight for each pair, with two separately acquired solo controls. Offer one grant toward a first job at every catcher.",
+        "observer": "Every pair of destinations occurs among the openings that match the two solo books away from the parent. Two deposits pay two jobs, a single deposit pays one, and a blank pays none.",
+        "clock": "The catcher records a first science credit before attempting the job. Its payee confirms the transfer.",
+        "reading": "The six within-triangle pair totals will calibrate a reader for the remaining nine.",
+        "values": [
+          {
+            "label": "Distinct pairs",
+            "value": "15"
+          },
+          {
+            "label": "Training pairs",
+            "value": "6"
+          },
+          {
+            "label": "Held pairs",
+            "value": "9"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/single_parent_preparation/pair_totals/README.md"
+      },
+      {
+        "label": "Predict nine new job totals",
+        "substrate": "Make the grant offers only at catchers 0, 2 and 4. Train on the two triangles and predict all nine crossed pairs.",
+        "observer": "Two held pairs paid no job, five paid one and two paid two. Reversing the set of offers changed four held readings.",
+        "clock": "Each job counts only when the named payee records the catcher's issue.",
+        "reading": "All nine predictions matched at both receipt priorities and both collar widths.",
+        "values": [
+          {
+            "label": "Correct forecasts",
+            "value": "9 / 9"
+          },
+          {
+            "label": "Held counts at 0, 1, 2 jobs",
+            "value": "2, 5, 2"
+          },
+          {
+            "label": "Changed by reversing offers",
+            "value": "4"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/single_parent_preparation/pair_totals/README.md"
+      },
+      {
+        "label": "Check what a common pair total can hide",
+        "substrate": "For each pair, pool the two verified solo preparations in equal numbers. Offer all six first jobs on both shots.",
+        "observer": "Every pair pays one job, yet each addressed endpoint alternates between paying zero and paying one. No half-job was delivered.",
+        "clock": "The work probes retain each individual issue and its payee's receipt on fresh copies.",
+        "reading": "Sharp, transferable charges on two triangles could be inferred from six electric totals. An equal pair total and matching individual averages alone permit correlations. The native jobs measure work.",
+        "values": [
+          {
+            "label": "Common total per solo",
+            "value": "1"
+          },
+          {
+            "label": "Endpoint mean",
+            "value": "1/2"
+          },
+          {
+            "label": "Measured half-jobs",
+            "value": "0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/single_parent_preparation/pair_totals/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/df6e53e03ee71c03c1d2105a81cce195fc22b35e/model/candidate_laws/level_indexed_repair/openwave/charge/single_parent_preparation/pair_totals/README.md"
   }
 ]

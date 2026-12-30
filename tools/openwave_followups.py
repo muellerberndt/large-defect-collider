@@ -14,6 +14,9 @@ REPLAY_REVISIONS = {
     "particle_identification/energy/rest_pair/optical_x/two_analysers/retained/replay.json": "e08e8b4dae8bc2047a434028d17136bdd1e5b60a",
     "particle_identification/energy/rest_pair/optical_x/two_analysers/originals/replay.json": "e08e8b4dae8bc2047a434028d17136bdd1e5b60a",
     "particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/extension/replay.json": "c795a0436683b2ecf8930d429a974e9e72a8dfac",
+    "openwave/charge/three_arm/separation/replay.json": "df6e53e03ee71c03c1d2105a81cce195fc22b35e",
+    "openwave/charge/reversed_work/crossed_catch/replay.json": "df6e53e03ee71c03c1d2105a81cce195fc22b35e",
+    "openwave/charge/single_parent_preparation/pair_totals/replay.json": "df6e53e03ee71c03c1d2105a81cce195fc22b35e",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -386,6 +389,9 @@ REPLAYS = {
     "particle_identification/energy/rest_pair/optical_x/two_analysers/retained/replay.json": "aa64f3ed923a70335c567d4d751969a3a8bb2a2a2e978d0ff9caeb316d14f1d1",
     "particle_identification/energy/rest_pair/optical_x/two_analysers/originals/replay.json": "a018f70f505e198c1d1ed2e2da808d0d655d15edc3af87c2dd0d0bfba37e0824",
     "particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/extension/replay.json": "0d7df95130f003c1733506c6a9125b31d79d94f731bc52cd9de1d5b07667e72e",
+    "openwave/charge/three_arm/separation/replay.json": "4972a77d74fc2d42e3966e672b26ab7a7062dc31dad24e93ee99bc73550d97bb",
+    "openwave/charge/reversed_work/crossed_catch/replay.json": "9a78b8ebfa8af19be52942ccbbcaaf572ea0e2e9623598f104a34478f525416b",
+    "openwave/charge/single_parent_preparation/pair_totals/replay.json": "93744e79db830d1a552aec56922f952105888cc360213760f2f471dbf7fb3b8b",
 }
 
 
