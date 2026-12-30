@@ -8,7 +8,7 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/energy/rest_pair/electric_bridge/driven_pickup/replay.json": "9d9054d2485909cc9ec6be3f90137da8454424d5",
+    "particle_identification/energy/rest_pair/electric_bridge/driven_pickup/replay.json": "24cbe7b09d648a2cccb60349cffa6b317325c0e5",
     "particle_identification/families/production/two_photons/common_vertex/interior_receipts/third_receipt/replay.json": "9d9054d2485909cc9ec6be3f90137da8454424d5",
     "openwave/flavour_survival/three_catchers/replay.json": "9d9054d2485909cc9ec6be3f90137da8454424d5",
     "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/independent_clock/replay.json": "9d9054d2485909cc9ec6be3f90137da8454424d5",
@@ -289,6 +289,10 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "particle_identification/energy/rest_pair/electric_bridge/driven_pickup/replay.json": (
+        (5, "9d9054d2485909cc9ec6be3f90137da8454424d5",
+         "9c73cb895df225b0c6ec4a74ef3088631864e43f660a72aa3dda2a8e3d5f9194"),
+    ),
     "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/replay.json": (
         (3, "36e16044fa8a48eee94be90b308e48e33211ac4b",
          "96819119e6c8e2018fc4581aecbd5a1a11e85e2b07dc4eb391ad4dfdb83c76fb"),
@@ -473,7 +477,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
-    "particle_identification/energy/rest_pair/electric_bridge/driven_pickup/replay.json": "9c73cb895df225b0c6ec4a74ef3088631864e43f660a72aa3dda2a8e3d5f9194",
+    "particle_identification/energy/rest_pair/electric_bridge/driven_pickup/replay.json": "2b2e214639ef2ea49026281063dc6b40db220437bd852773759dedb03b256ecf",
     "particle_identification/families/production/two_photons/common_vertex/interior_receipts/third_receipt/replay.json": "395594cf7b1c02503b835f6e9677aa18fccbb516d48c88d6f25a81d8fd19b2d9",
     "openwave/flavour_survival/three_catchers/replay.json": "9d46e6efb133c4c272e781d817c72b44dbdc78cf222e706b557c29f9214712bf",
     "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/independent_clock/replay.json": "9cb4d7e83c657c7ad820308049e0dc1d89c4552ea5b3bb8df1f32526b79f5e6c",

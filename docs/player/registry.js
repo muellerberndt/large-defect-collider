@@ -123,7 +123,7 @@ export const openwaveCases = [
   {id: 'independent-remote-turn', file: 'followups', revision: '9d9054d24', rows: ['OW-03'], question: "Can N date a separately funded turn on the weighed flight?"},
   {id: 'three-catcher-tag-memory', file: 'followups', revision: '9d9054d24', rows: ['OW-10'], question: "Does the middle tag tell the next catcher what to expect?"},
   {id: 'third-receipt-common-source', file: 'followups', revision: '9d9054d24', rows: ['OW-08', 'OW-09', 'OW-24'], question: "Can a third catcher recognize the same encounter?"},
-  {id: 'driven-capture-field', file: 'followups', revision: '9d9054d24', rows: ['OW-01', 'OW-02', 'OW-12'], question: "Which signed drive did the weighed capture experience?"},
+  {id: 'driven-capture-field', file: 'followups', revision: '24cbe7b09 / 9d9054d24', rows: ['OW-01', 'OW-02', 'OW-12'], question: "Which signed drive did the weighed capture experience?"},
   {id: 'free-clock-recurrence', file: 'followups', revision: '061da9828 / 36e16044f', rows: ['OW-03'], question: "Can one payment start a recurring clock mark?"},
   {id: 'two-unlabelled-work-sources', file: 'followups', revision: '36e16044f', rows: ['OW-01', 'OW-02', 'OW-12'], question: "Can three receivers weigh both original catches?"},
   {id: 'two-interior-receipts', file: 'followups', revision: '36e16044f', rows: ['OW-08', 'OW-09'], question: "Can two receivers interrupt different outgoing paths?"},
