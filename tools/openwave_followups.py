@@ -11,7 +11,7 @@ REPLAY_REVISIONS = {
     "particle_identification/energy/rest_pair/electric_bridge/replay.json": "36e16044fa8a48eee94be90b308e48e33211ac4b",
     "particle_identification/families/production/two_photons/common_vertex/interior_receipts/replay.json": "36e16044fa8a48eee94be90b308e48e33211ac4b",
     "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/two_sources/replay.json": "36e16044fa8a48eee94be90b308e48e33211ac4b",
-    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/replay.json": "36e16044fa8a48eee94be90b308e48e33211ac4b",
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/replay.json": "061da982850faaf4a7fe9795b450a4280decc27b",
     "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/replay.json": "d47a024d49fae0699ddba4af9dc0a3c85a5dba15",
     "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/returned_mark/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
     "particle_identification/energy/rest_pair/conjugate_probe/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
@@ -254,6 +254,7 @@ ROWS_SINCE_FRAME = {
 # Historical byte digests stay public. Some sources serialized rows and values inline,
 # so verify each reserialized frame prefix against the digest of the same JSON.
 ORIGINAL_CANONICAL_DIGESTS = {
+    "96819119e6c8e2018fc4581aecbd5a1a11e85e2b07dc4eb391ad4dfdb83c76fb": "3bd0292b860453955dbf537bf7d9802eec72cd44a18546a21f9e40b0c8a1368d",
     "ab524e51db35c72a11baff9725851312d9b3f5d2b783d26456a6a1567c57d402":
         "d36724c2907615fa5bf166005380894d1ae5a1512a4b3e66f767e6665fd5898f",
     "1f6cb70be26b9cc5561a01e9c8503f7823ce16419f8ca6505d33470c0b1d4994":
@@ -284,6 +285,10 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/replay.json": (
+        (3, "36e16044fa8a48eee94be90b308e48e33211ac4b",
+         "96819119e6c8e2018fc4581aecbd5a1a11e85e2b07dc4eb391ad4dfdb83c76fb"),
+    ),
     "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/replay.json": (
         (3, "85d8eb60f617362a6c73d39d54f12b7dbbb30228",
          "114ac024d8acd79dc8af67feb4e30073acb8d39d75ec75499987bb00a64900f6"),
@@ -467,7 +472,7 @@ REPLAYS = {
     "particle_identification/energy/rest_pair/electric_bridge/replay.json": "93ffaf1646f31d7215985aa8aa1c1caa771967e399b3156dae779552554b43c6",
     "particle_identification/families/production/two_photons/common_vertex/interior_receipts/replay.json": "d5aa1af259859c682b47608a42c09b3438d7827d7598e7141b4424370fbdfc27",
     "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/two_sources/replay.json": "81a079bfa057e28147d2535da518931c2293f112dbdf6fae26a3cce581dabd7d",
-    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/replay.json": "96819119e6c8e2018fc4581aecbd5a1a11e85e2b07dc4eb391ad4dfdb83c76fb",
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/free_return/recurrence/replay.json": "cba7be9c9f506c785688255e33d7a959e2ae1020a99c1450e2531bb9b93f27a1",
     "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/extended_pickup/clock/replay.json": "f07dc646143dd313526fcc340139a4725eea330293e21daceb89304cf2f03cf3",
     "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/returned_mark/replay.json": "cb9d05ef073980bc3519277f59ec49ebceff687088e14044b0b846cef197c03f",
     "particle_identification/energy/rest_pair/conjugate_probe/replay.json": "d9745bc8656b536e5a22e65df37e70be4600888fa19afbe3ecebdcb707da30bd",

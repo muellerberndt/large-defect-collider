@@ -120,7 +120,7 @@ export const openwaveCases = [
   {id: 'oriented-rest-capture', file: 'followups', revision: 'fa263c72d', rows: ['OW-02', 'OW-05'], question: "Does a signed work response follow the resting capture?"},
   {id: 'two-remote-signed-currents', file: 'followups', revision: 'fa263c72d', rows: ['OW-01', 'OW-12'], question: "Can two distant current meters weigh both captures?"},
   {id: 'five-readings-one-source', file: 'followups', revision: 'bd53653f4 / fa263c72d', rows: ['OW-01', 'OW-12'], question: "Can the receivers locate and weigh an unknown source?"},
-  {id: 'free-clock-recurrence', file: 'followups', revision: '36e16044f', rows: ['OW-03'], question: "Can one payment start a recurring clock mark?"},
+  {id: 'free-clock-recurrence', file: 'followups', revision: '061da9828 / 36e16044f', rows: ['OW-03'], question: "Can one payment start a recurring clock mark?"},
   {id: 'two-unlabelled-work-sources', file: 'followups', revision: '36e16044f', rows: ['OW-01', 'OW-02', 'OW-12'], question: "Can three receivers weigh both original catches?"},
   {id: 'two-interior-receipts', file: 'followups', revision: '36e16044f', rows: ['OW-08', 'OW-09'], question: "Can two receivers interrupt different outgoing paths?"},
   {id: 'weighed-capture-guide', file: 'followups', revision: '36e16044f', rows: ['OW-01', 'OW-02', 'OW-12'], question: "Can two buyers read the captured grant and its spent guide?"},
