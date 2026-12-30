@@ -1,5 +1,381 @@
 [
   {
+    "id": "fifth-pulse-receiver",
+    "title": "Will the fifth observer see the travelling pulse?",
+    "rows": [
+      "OW-29",
+      "OW-30"
+    ],
+    "preparation": "Release two funded paths at 65180. Five receivers count a pulse on their own receipt clocks. On separate copies those same observers buy a work survey.",
+    "scope": "Two source-free flights on deliberately prepared stripes at Level 202. Clock rates, a physical distance conversion and the identity of a free electromagnetic or matter mode remain open.",
+    "frames": [
+      {
+        "label": "Predict two farther readings",
+        "substrate": "Four payments meet at 65180. The source supplies no further funding. Each observer samples its other two doors after receiving its own clock payment.",
+        "observer": "Three observers saw a surplus receipt followed by a missing one, at their own clock marks 2/3, 4/5 and 6/7. That pattern forecasts 8/9 at 63159 and 10/11 at 63161.",
+        "clock": "Each receiver counts from its own first mark. Only an ensuing local payment closes the intake for reading.",
+        "reading": "On the original stripe width, the fourth forecast succeeds. The fifth observer closes both forecast intakes and reads zero twice.",
+        "values": [
+          {
+            "label": "Fourth receiver, marks 8/9",
+            "value": "+1, −1"
+          },
+          {
+            "label": "Fifth receiver, marks 10/11",
+            "value": "0, 0"
+          },
+          {
+            "label": "Fifth book identical to blank",
+            "value": "1,262 entries"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/README.md"
+      },
+      {
+        "label": "Recover the pulse on the same clock",
+        "substrate": "Repeat the identical four original payments after extending the funded stripes from 44 to 64 contacts. A separate control moves the launch near the fifth buyer on the original stripe width.",
+        "observer": "63161 sees the forecast pair on its tenth and eleventh receipts with the wider preparation. With the nearer launch it sees the pair on its second and third receipts.",
+        "clock": "Both source orders give the same receiver journals. Bare and either single-arm preparations give zero in each scored window.",
+        "reading": "The detector works on both preparations. The original launch reaches the far observer in the predicted window when the prepared region is wider.",
+        "values": [
+          {
+            "label": "Radius 44, distant launch",
+            "value": "0, 0"
+          },
+          {
+            "label": "Radius 64, distant launch",
+            "value": "+1, −1 at 10/11"
+          },
+          {
+            "label": "Radius 44, near control",
+            "value": "+1, −1 at 2/3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/README.md"
+      },
+      {
+        "label": "Ask five buyers for their distances",
+        "substrate": "After the arrivals, each buyer funds a separate copy with 96 or 192 units. Both ends of every incident door confirm the signed work.",
+        "observer": "Five buyers give ten pair prices. For both doses on both preparations, those prices require four independent displacement directions if interpreted as squared Euclidean distances.",
+        "clock": "For this distance check the buyers need only their issue and receipt books. No comparison of their clock rates enters.",
+        "reading": "On the wider preparation, fitting points in three-dimensional Euclidean space would require a larger change in a squared price than the observed change when the dose doubled. Another physical ruler or geometry could still describe the records.",
+        "values": [
+          {
+            "label": "Pair prices per survey",
+            "value": "10"
+          },
+          {
+            "label": "Correction required at 192 grants",
+            "value": "≥ 0.08065"
+          },
+          {
+            "label": "Largest change with dose",
+            "value": "5/576 ≈ 0.00868"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/README.md"
+  },
+  {
+    "id": "anchored-hold-clock",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "title": "Can the weighed capture tell how long it rested?",
+    "preparation": "The original four-payment flight reaches A. A pays a three-door acknowledgement. D receives it, counts independent T payments and sends the original release payment back to A.",
+    "scope": "A timed one-grant rest-work saving on a bounded Level 202 patch. Funding the acknowledgement permits replacement of the individual grant. Frequency and the conversion of D’s marks to proper time remain open.",
+    "frames": [
+      {
+        "label": "Bracket the quiet holding",
+        "substrate": "A’s last acknowledgement reaches D. One unit remains at A. The next A contact is D’s release.",
+        "observer": "D counts the receipts from T between hearing A’s acknowledgement and sending the release back to A.",
+        "clock": "Six T marks reach D overall. Moving the initial flight and acknowledgement changes the number inside the bracket from zero to six.",
+        "reading": "A remains occupied throughout the acknowledged bracket. Six marks contain five complete intervals between adjacent marks.",
+        "values": [
+          {
+            "label": "Holds",
+            "value": "0–6 marks"
+          },
+          {
+            "label": "Held work",
+            "value": "1 grant"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/hold_clock/README.md"
+      },
+      {
+        "label": "Price the original task",
+        "substrate": "Run the original two probes, bid, closing task and restoration at every hold.",
+        "observer": "At the first successful bid W hears M then K and pays its usual neighbour. Both restoration outlets receive their original payments.",
+        "clock": "All seven D holds give the same thresholds on the occupied and blank preparations.",
+        "reading": "One anchored grant of work remains recoverable at every hold.",
+        "values": [
+          {
+            "label": "Occupied bid",
+            "value": "1"
+          },
+          {
+            "label": "Vacancy bid",
+            "value": "2"
+          },
+          {
+            "label": "Anchored saving",
+            "value": "511 keV"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/hold_clock/README.md"
+      },
+      {
+        "label": "Ask D to report its memory",
+        "substrate": "Only D’s earlier ticket order distinguishes the seven holds of one preparation at release.",
+        "observer": "When D buys an extra report on odd counts, 32676874 hears D once at one, three and five marks. Disabling the reporter leaves it silent at all seven.",
+        "clock": "The alternating outcome reads D’s stored count between two paid events.",
+        "reading": "Fresh paid probes with no access to D’s earlier order give identical responses. The alternating report measures exposure history.",
+        "values": [
+          {
+            "label": "Reporting holds",
+            "value": "1, 3, 5"
+          },
+          {
+            "label": "Silent-control reports",
+            "value": "0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/hold_clock/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/hold_clock/README.md"
+  },
+  {
+    "id": "two-free-return-clocks",
+    "title": "Can two observers agree on a free return clock?",
+    "rows": [
+      "OW-03",
+      "OW-04"
+    ],
+    "preparation": "Two unsteered surpluses on a settled complete Level 1 sphere, two receivers, four combinations of launch sites, and source controls.",
+    "scope": "Relative periods of repeat arrivals on the measured releases. Proper duration at rest and a particle frequency remain open.",
+    "frames": [
+      {
+        "label": "Trace both inputs",
+        "substrate": "One surplus starts at each of two homes on the settled sphere. Ordinary transfers carry both to collection.",
+        "observer": "72 and 12 classify receipts by the neighbour who issued them. The matched books trace both origins.",
+        "clock": "Each station reads its own local order up to collection.",
+        "reading": "The same settings work when the two original launch pairs are crossed.",
+        "values": [
+          {
+            "label": "Separated source pairs",
+            "value": "4"
+          },
+          {
+            "label": "Blindly crossed pairs",
+            "value": "2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/free_clocks/README.md"
+      },
+      {
+        "label": "Count all arrivals",
+        "substrate": "Neither input receives further funding between release and collection.",
+        "observer": "72 sees ABBABBABBABBA. Observer 12 sees BAABAABAA.",
+        "clock": "Each A or B arrival marks the corresponding return stream.",
+        "reading": "The receivers require disjoint ratios of A period to B period in any constant local units.",
+        "values": [
+          {
+            "label": "72 requires",
+            "value": "7/4 < r < 5/2"
+          },
+          {
+            "label": "12 requires",
+            "value": "1/3 < r < 2/3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/free_clocks/README.md"
+      },
+      {
+        "label": "Keep one inlet per source",
+        "substrate": "Both ordinary releases are reconstructed from signed histories.",
+        "observer": "72 listens to 45 and 65. Observer 12 listens to 49 and 3.",
+        "clock": "The local words become ABABABABA and BABABA.",
+        "reading": "Every ratio strictly between 3/4 and 3/2 fits the complete causal history. Equal periods are one option.",
+        "values": [
+          {
+            "label": "Lower bound",
+            "value": "3/4"
+          },
+          {
+            "label": "Upper bound",
+            "value": "3/2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/free_clocks/README.md"
+      },
+      {
+        "label": "Give both grants to one launcher",
+        "substrate": "Admit two grants at the same home on an independently settled copy.",
+        "observer": "On its first two accepted receipts 72 reads AA or BA for the four single-origin doubles and AB for every split.",
+        "clock": "72 uses its own credits 554 and 555. Observer 12 sees the same entire word on both-at-65 and on a split.",
+        "reading": "72 identifies whether one or two of the enrolled sources launched the work. One grant alone can activate both inlet labels, so counting labels cannot establish how many sources fired.",
+        "values": [
+          {
+            "label": "Matched-dose splits",
+            "value": "4"
+          },
+          {
+            "label": "Held doubles",
+            "value": "4"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/free_clocks/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/exchanged_pair/free_clocks/README.md"
+  },
+  {
+    "id": "two-outlet-charge-standards",
+    "title": "Do two receiving standards agree on the weighed captures?",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "preparation": "The original A and B flights rest six contacts apart on bounded Level 202. A fixed pickup contains both catches, the original buyer M and witness W. Twelve exterior neighbours sign their receipts.",
+    "scope": "These are shares of recoverable work on the OW-02 preparations. Electrical coupling and confined constituent charges remain open.",
+    "frames": [
+      {
+        "label": "Calibrate two standards on A",
+        "substrate": "On two copies admit 4,032 grants at either catch. Thirteen paid door surveys check restoration.",
+        "observer": "D and E each count the payments in their own books.",
+        "clock": "Use the completed payout and restored door readings to close each batch.",
+        "reading": "D receives half of its A count on B. E receives one sixth on the very same books.",
+        "values": [
+          {
+            "label": "D · A / B",
+            "value": "84 / 42"
+          },
+          {
+            "label": "E · A / B",
+            "value": "48 / 8"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md"
+      },
+      {
+        "label": "Redeem the original captures once",
+        "substrate": "Use genuine OW-02 captures A, B and separated AB. Apply identical funding. Measure each ready door on identically funded spare copies.",
+        "observer": "D and E pool the signed door surveys with their own payment counts.",
+        "clock": "Read the first paid issue on each pre- and post-redemption copy.",
+        "reading": "Each nonblank arm gives D one raw receipt and E none. Including the measured door changes gives D and E different sharp work fractions. Fresh deposits reproduce the pickup.",
+        "values": [
+          {
+            "label": "AB at D",
+            "value": "3/2 A units"
+          },
+          {
+            "label": "AB at E",
+            "value": "7/6 A units"
+          }
+        ],
+        "evidence": "README.md#how-the-observers-read-a-single-redemption",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md#how-the-observers-read-a-single-redemption"
+      },
+      {
+        "label": "Compare every receiving group",
+        "substrate": "Keep the twelve exterior counters from both fully restored runs.",
+        "observer": "Pool the receipts of any nonempty group, giving each payment equal weight.",
+        "clock": "Compare full batches of 4,032 admissions.",
+        "reading": "Nine groups give B/A = 1/2 and two give 2/3. Only all twelve together give B the same value as A.",
+        "values": [
+          {
+            "label": "Groups tested",
+            "value": "4,095"
+          },
+          {
+            "label": "Giving B/A = 1",
+            "value": "1"
+          }
+        ],
+        "evidence": "README.md#which-receiving-groups-can-give-a-and-b-equal-readings",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md#which-receiving-groups-can-give-a-and-b-equal-readings"
+      },
+      {
+        "label": "Test the third-vacancy forecast",
+        "substrate": "Divert A through 32676868 into the vacant 32676871 on the original left guide.",
+        "observer": "D and E keep their A calibrations.",
+        "clock": "Date the diversion by the signed arrivals; finish the count at complete door restoration.",
+        "reading": "The predicted terminal was right. The forecast counts used the coefficients of its preceding station and failed at the actual vacancy.",
+        "values": [
+          {
+            "label": "Forecast · D / E",
+            "value": "672 / 384"
+          },
+          {
+            "label": "Measured · D / E",
+            "value": "882 / 840"
+          }
+        ],
+        "evidence": "README.md#a-held-trial-at-the-next-vacancy",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md#a-held-trial-at-the-next-vacancy"
+      },
+      {
+        "label": "Stop the next two genuine flights early",
+        "substrate": "Remove one resident before release. The actual payout from A now stops one or two contacts before the old terminal.",
+        "observer": "D and E retain the same separate A calibrations and check the genuinely held stopping sites.",
+        "clock": "The capture is dated by its arrival ticket. Each 4,032-admission comparison closes at restored ready doors.",
+        "reading": "Both address-specific forecasts hold. D and E agree at both new stops, yet keep giving B one half or one sixth. Of all receiving groups, 511 fit the three standards and yield 314 different answers on B.",
+        "values": [
+          {
+            "label": "32676868 · D / E",
+            "value": "672 / 384"
+          },
+          {
+            "label": "32676893 · D / E",
+            "value": "252 / 144"
+          }
+        ],
+        "evidence": "README.md#a-held-trial-at-the-next-vacancy",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md#a-held-trial-at-the-next-vacancy"
+      },
+      {
+        "label": "Select a receiving group on A’s route alone",
+        "substrate": "Require that the work attributed to a single deposit stay the same between A and its first neighbour. Check all 4,095 groups of ordinary exterior counters.",
+        "observer": "Each selected receiver counts its actual payments once. The selection uses only A and its first stop; B is measured separately afterwards.",
+        "clock": "A’s next-door survey distinguishes the actual transfer from a fresh refill at the destination.",
+        "reading": "Only all twelve equal-gain receivers survive; B then reads one. D and E instead assign minus two A units to the payer’s changed door. Positive unequal gains can keep every other working home at one and still give B one half. Electrical identification remains open.",
+        "values": [
+          {
+            "label": "Equal-gain groups surviving first hop",
+            "value": "1 of 4,095"
+          },
+          {
+            "label": "Positive gains · A / measured stops",
+            "value": "16,128"
+          },
+          {
+            "label": "Same positive gains · B",
+            "value": "8,064"
+          }
+        ],
+        "evidence": "README.md#can-the-route-select-a-detector-without-using-b",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md#can-the-route-select-a-detector-without-using-b"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md"
+  },
+  {
     "id": "same-observer-passage",
     "title": "One local clock on the particle and gravity passages",
     "rows": [
