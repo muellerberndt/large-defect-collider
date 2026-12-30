@@ -115,7 +115,7 @@ export const openwaveCases = [
   {id: 'crest-contact-clock', file: 'followups', revision: '4a85caff3 / 182b49aff', rows: ['OW-03', 'OW-26', 'OW-29'], question: 'Which clock keeps time across a travelling crest?'},
   {id: 'probe-arrival-order', file: 'followups', revision: '182b49aff', rows: ['OW-01', 'OW-08'], question: 'Can a moving probe identify which product arrived?'},
   {id: 'paired-exterior-work', file: 'followups', revision: '8071d525b', rows: ['OW-31'], question: 'Which side pays for a pair?'},
-  {id: 'fifth-pulse-receiver', file: 'followups', revision: '284c3527d', rows: ['OW-29', 'OW-30'], question: "Will the fifth observer see the travelling pulse?"},
+  {id: 'fifth-pulse-receiver', file: 'followups', revision: '6c3fe6062 / 284c3527d', rows: ['OW-29', 'OW-30'], question: "Will the fifth observer see the travelling pulse?"},
   {id: 'anchored-hold-clock', file: 'followups', revision: '284c3527d', rows: ['OW-02', 'OW-03'], question: "Can the weighed capture tell how long it rested?"},
   {id: 'two-free-return-clocks', file: 'followups', revision: '284c3527d', rows: ['OW-03', 'OW-04'], question: "Can two observers agree on a free return clock?"},
   {id: 'two-outlet-charge-standards', file: 'followups', revision: '6aa506836 / 284c3527d', rows: ['OW-01', 'OW-12'], question: "Do two receiving standards agree on the weighed captures?"},

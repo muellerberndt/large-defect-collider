@@ -77,9 +77,32 @@
         ],
         "evidence": "README.md",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/README.md"
+      },
+      {
+        "label": "Predict ten differences on five clocks",
+        "substrate": "Prepare the stripes through 56 contacts, release the same source, then let each of the five buyers spend 192 extra units on a separate copy after settlement.",
+        "observer": "The five buyers see crests on their own marks 2, 4, 6, 8 and 10, with troughs on the following marks. All 105 scored blank and one-arm intakes are quiet.",
+        "clock": "Each pair subtracts its two local crest ordinals. A work calibration learned from six detected pairs on the narrower preparation, including an explicit extrapolation, predicts all ten differences on this unopened preparation.",
+        "reading": "The same three price cuts work without retuning. The comparison shares five stations and gives a difference of mark counts. A shared conversion to elapsed time remains open.",
+        "values": [
+          {
+            "label": "Paired forecasts",
+            "value": "10 / 10"
+          },
+          {
+            "label": "Dark control intakes",
+            "value": "105 / 105"
+          },
+          {
+            "label": "Closest price to a cut",
+            "value": "28/576"
+          }
+        ],
+        "evidence": "README.md#a-prospective-work-calibration-for-ten-receiver-comparisons",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6c3fe606229093b3d5c6fa919c6b780c5708db14/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/README.md#a-prospective-work-calibration-for-ten-receiver-comparisons"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6c3fe606229093b3d5c6fa919c6b780c5708db14/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/README.md"
   },
   {
     "id": "anchored-hold-clock",

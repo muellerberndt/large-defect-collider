@@ -8,7 +8,7 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/replay.json": "284c3527df8ba270c480b5f19619c8d1960b419f",
+    "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/replay.json": "6c3fe606229093b3d5c6fa919c6b780c5708db14",
     "particle_identification/energy/rest_pair/hold_clock/replay.json": "284c3527df8ba270c480b5f19619c8d1960b419f",
     "exchanged_pair/free_clocks/replay.json": "284c3527df8ba270c480b5f19619c8d1960b419f",
     "particle_identification/energy/rest_pair/outlet_calibration/replay.json": "6aa506836e3baf18a88bab5531187ccb939664fc",
@@ -244,6 +244,8 @@ ROWS_SINCE_FRAME = {
 # Historical byte digests stay public. Some sources serialized rows and values inline,
 # so verify each reserialized frame prefix against the digest of the same JSON.
 ORIGINAL_CANONICAL_DIGESTS = {
+    "ab524e51db35c72a11baff9725851312d9b3f5d2b783d26456a6a1567c57d402":
+        "d36724c2907615fa5bf166005380894d1ae5a1512a4b3e66f767e6665fd5898f",
     "1f6cb70be26b9cc5561a01e9c8503f7823ce16419f8ca6505d33470c0b1d4994":
         "64e271024c88edf7e86bf809359c5c2db83741ed2facb687b6205ee38f6ac037",
     "d7f497a3521b45a395270efbe78a7880095769c3ab7c649c1e4c54d3358a24ba":
@@ -272,6 +274,10 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/replay.json": (
+        (3, "284c3527df8ba270c480b5f19619c8d1960b419f",
+         "ab524e51db35c72a11baff9725851312d9b3f5d2b783d26456a6a1567c57d402"),
+    ),
     "particle_identification/energy/rest_pair/outlet_calibration/replay.json": (
         (6, "284c3527df8ba270c480b5f19619c8d1960b419f",
          "f084a51c604028926758b6d54760a90a08b0d8088b6f53f7a210052e681d7eb2"),
@@ -440,7 +446,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
-    "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/replay.json": "ab524e51db35c72a11baff9725851312d9b3f5d2b783d26456a6a1567c57d402",
+    "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/replay.json": "1ff215fadd614bba719696182bb5cfdd0a775bf8fd8ed642348e7b6110c41526",
     "particle_identification/energy/rest_pair/hold_clock/replay.json": "4ec445be4ab1420bd3c10ba31709faf351d9f9cedc54d2130b8a307e8cd9f397",
     "exchanged_pair/free_clocks/replay.json": "29cdf6617ad31eb417d3f3e5c0714985ac1f4027e2808001461c07dead9c5be9",
     "particle_identification/energy/rest_pair/outlet_calibration/replay.json": "1fd4251d567ff37053112a5d0cf3c1d1f0610c367fd778aed4b3ef2101ffe038",
