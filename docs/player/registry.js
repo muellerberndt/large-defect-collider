@@ -74,7 +74,7 @@ export const openwaveCases = [
   {id: 'finite-survey-boundary', file: 'followups', revision: 'b501b87da', rows: ['OW-30'], question: 'How far do the three observers’ work purchases reach?'},
   {id: 'retained-loop-phase-coverage', file: 'followups', revision: '91b2633f2', rows: ['OW-01', 'OW-12'], question: 'Can two routes leave the same priced catch?'},
   {id: 'work-ruler-order-reversal', file: 'followups', revision: '91b2633f2', rows: ['OW-30'], question: 'Which four-contact distance reads larger?'},
-  {id: 'radiated-clocked-pulse', file: 'followups', revision: '9c63d0987', rows: ['OW-03', 'OW-30'], question: 'Can a local collision send a signed pulse to three observers?'},
+  {id: 'radiated-clocked-pulse', file: 'followups', revision: 'c6dc1bd63 / 9c63d0987', rows: ['OW-03', 'OW-30'], question: 'Can a local collision send a signed pulse to three observers?'},
   {id: 'ruler-after-pulse', file: 'followups', revision: 'a98a8ccd8', rows: ['OW-03', 'OW-30'], question: 'Do equal arrival lags buy equal distances?'},
   {id: 'capturing-the-passing-crest', file: 'followups', revision: 'a98a8ccd8', rows: ['OW-03', 'OW-04', 'OW-30'], question: 'Can the middle observer spend a passing crest?'},
   {id: 'dating-one-pulse', file: 'followups', revision: 'a98a8ccd8', rows: ['OW-03', 'OW-30'], question: 'Can one clock date both ends of a flight?'},
