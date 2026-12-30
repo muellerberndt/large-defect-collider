@@ -155,7 +155,7 @@ export const openwaveCases = [
   {id: 'clocked-work', file: 'followups', revision: 'be46f9d73', rows: ['OW-02', 'OW-26'], question: 'Which work travelled on the return timed by observer 0?'},
   {id: 'charge-turns', file: 'followups', revision: '11f11a1d7 / d1ae70a6d / d410fa55b', rows: ['OW-05', 'OW-06', 'OW-07'], question: 'Does a task funded after a half-turn reveal the target’s charge?'},
   {id: 'peer-period', file: 'followups', revision: 'd1ae70a6d', rows: ['OW-02', 'OW-03', 'OW-26'], question: 'Do three sender ticks predict three receiver ticks?'},
-  {id: 'exchanged-sources', file: 'followups', revision: 'e777138b1 / d1ae70a6d / 1298b8ace / a577ba1ae / 75b8240bf', rows: ['OW-01', 'OW-12'], question: 'Can six outlets distinguish a repeated source after the sources exchange places?'},
+  {id: 'exchanged-sources', file: 'followups', revision: '6e30e8d53 / d1ae70a6d / 1298b8ace / a577ba1ae / 75b8240bf / e777138b1', rows: ['OW-01', 'OW-12'], question: 'Can six outlets distinguish a repeated source after the sources exchange places?'},
   {id: 'signed-release', file: 'followups', revision: 'b106bfe35 / fcc5848b1 / 4007c9468 / d410fa55b / 11f11a1d7 / a577ba1ae', rows: ['OW-01', 'OW-02', 'OW-03', 'OW-12', 'OW-20', 'OW-26'], question: 'Can two opposite launch signs be distinguished at the receiver?'},
   {id: 'guide-recoil', file: 'followups', revision: '112575307 / d410fa55b / 75b8240bf / e777138b1 / 1f20b6e07 / dded16a70', rows: ['OW-02'], question: 'Can three guide probes establish a two-product recoil?'},
   {id: 'receiver-work', file: 'followups', revision: 'c950a028c / d410fa55b / 11f11a1d7 / a577ba1ae', rows: ['OW-20', 'OW-23', 'OW-29'], question: 'Can single receivers predict which of three will collect?'},
