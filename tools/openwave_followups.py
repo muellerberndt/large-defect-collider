@@ -8,6 +8,11 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/returned_mark/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
+    "particle_identification/energy/rest_pair/conjugate_probe/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
+    "particle_identification/energy/rest_pair/oriented_capture/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/single_source/replay.json": "fa263c72dcf7b145d00fe4e1b348aece3fcf6bdf",
     "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/replay.json": "6c3fe606229093b3d5c6fa919c6b780c5708db14",
     "particle_identification/energy/rest_pair/hold_clock/replay.json": "284c3527df8ba270c480b5f19619c8d1960b419f",
     "exchanged_pair/free_clocks/replay.json": "284c3527df8ba270c480b5f19619c8d1960b419f",
@@ -446,6 +451,11 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
+    "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/returned_mark/replay.json": "cb9d05ef073980bc3519277f59ec49ebceff687088e14044b0b846cef197c03f",
+    "particle_identification/energy/rest_pair/conjugate_probe/replay.json": "d9745bc8656b536e5a22e65df37e70be4600888fa19afbe3ecebdcb707da30bd",
+    "particle_identification/energy/rest_pair/oriented_capture/replay.json": "5617a260e66135fb7637d92c31314beb2d1e44ca9602edf8f890d5f96215f082",
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/replay.json": "59b996e56b01d60dba778417d52882a1a2d308359cc305ac71492350dbcd627c",
+    "particle_identification/energy/rest_pair/outlet_calibration/reciprocal_bonds/single_source/replay.json": "66207207321211a2dcb5a94bea3ccb9e9be632b5868bba7447bd8079c574b9c7",
     "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/replay.json": "1ff215fadd614bba719696182bb5cfdd0a775bf8fd8ed642348e7b6110c41526",
     "particle_identification/energy/rest_pair/hold_clock/replay.json": "4ec445be4ab1420bd3c10ba31709faf351d9f9cedc54d2130b8a307e8cd9f397",
     "exchanged_pair/free_clocks/replay.json": "29cdf6617ad31eb417d3f3e5c0714985ac1f4027e2808001461c07dead9c5be9",
