@@ -90,6 +90,8 @@ export const openwaveCases = [
   {id: 'equal-job-charge-probe', file: 'followups', revision: 'ca2849376', rows: ['OW-01', 'OW-12'], question: 'Can two buyers distinguish the neutral and unit standards?'},
   {id: 'three-payee-charge-balance', file: 'followups', revision: '2dd861641', rows: ['OW-01', 'OW-12'], question: 'Can a signed reading travel unchanged through N?'},
   {id: 'fork-receipt-clock', file: 'followups', revision: '2dd861641', rows: ['OW-01', 'OW-12'], question: 'Which deposit lets O pay for the next job?'},
+  {id: 'two-buyer-charge-reading', file: 'followups', revision: '8c0d68d48', rows: ['OW-01', 'OW-12'], question: 'Which of two buyers can spend one unknown deposit?'},
+  {id: 'eight-source-spending-meter', file: 'followups', revision: '6c3fe0a5b', rows: ['OW-01', 'OW-12'], question: 'Can two clocks and two buyers price every source?'},
   {id: 'next-direct-receipt', file: 'followups', revision: '9ac435b29', rows: ['OW-03'], question: 'Can Bea predict Ada’s next payment?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},

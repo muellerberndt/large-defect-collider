@@ -45,6 +45,8 @@ REPLAY_REVISIONS = {
     "particle_identification/joint/field_probe_x/outlet_zeros/anchor_probe/replay.json": "ca284937627d6b0111bbd12767b749c53613b3c7",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/replay.json": "2dd861641c4c9f69d32b107fffd808875b9e0638",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/replay.json": "2dd861641c4c9f69d32b107fffd808875b9e0638",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/equal_units/two_buyers/replay.json": "8c0d68d487d093d4545686b17a8090b6b2f4e378",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/equal_units/batch_meter/replay.json": "6c3fe0a5b0f748f1715bf160c7e40a2fc02d2e6b",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -448,6 +450,8 @@ REPLAYS = {
     "particle_identification/joint/field_probe_x/outlet_zeros/anchor_probe/replay.json": "cac3a1186c337e9caed6fad49a84badbc5cb33f5b81c3fffb034a829c9af0d2b",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/replay.json": "154a4677dbbb8132de414790e9facff162084a2ff157f6f86e83279627508057",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/replay.json": "6f4e3a7e91591ce745dbe7e9eb0f37ea8110a2cb7b154e820e5cdaf8e2a071c5",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/equal_units/two_buyers/replay.json": "43b85383705ff4d7ffcef608d8089602517647918b538a6478a1e5d653694724",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/fork_balance/receipt_clock/equal_units/batch_meter/replay.json": "892fd6ee18c4ab10bd95b7c282802fc788b78c07aff76ef79b4e9b1a72aa5d2d",
 }
 
 
