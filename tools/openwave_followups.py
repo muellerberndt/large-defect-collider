@@ -8,6 +8,7 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": "0ba17e7a55b6c240c03536444aee9ecab962c230",
     "collective_current/phase_transport/orbit_work/matched_inventory/replay.json": "d9758a2431c084096e281003370e67e5ea702f39",
     "outer_binding/guide_modes/paired_buyers/replay.json": "8071d525b6235a63eb649813a5743d4f7d0984f1",
     "outer_binding/guide_modes/opposite_attachment/replay.json": "9b9be48950ef457c8d3268a51e6925216da30dd7",
@@ -399,6 +400,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
+    "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": "49efa09df4f5fbdd63f19d4ff39f5cf96d8b805c1bf645b8ae103ebce0eafc7a",
     "collective_current/phase_transport/orbit_work/matched_inventory/replay.json": "828ff0151a56fb67b29cacebd25b638b78207242a74d776523e768a0094eea48",
     "outer_binding/guide_modes/paired_buyers/replay.json": "3b38247bb63f5803947090b1810ffe767df400d6a36ac74f07c132500641a035",
     "outer_binding/guide_modes/opposite_attachment/replay.json": "a42f27f222297e4f9981441373b27c39103f4e7514b1767eae3643a0cbeb76aa",

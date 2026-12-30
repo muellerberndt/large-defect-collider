@@ -115,6 +115,7 @@ export const openwaveCases = [
   {id: 'crest-contact-clock', file: 'followups', revision: '4a85caff3 / 182b49aff', rows: ['OW-03', 'OW-26', 'OW-29'], question: 'Which clock keeps time across a travelling crest?'},
   {id: 'probe-arrival-order', file: 'followups', revision: '182b49aff', rows: ['OW-01', 'OW-08'], question: 'Can a moving probe identify which product arrived?'},
   {id: 'paired-exterior-work', file: 'followups', revision: '8071d525b', rows: ['OW-31'], question: 'Which side pays for a pair?'},
+  {id: 'one-job-returns', file: 'followups', revision: '0ba17e7a5', rows: ['OW-02', 'OW-03', 'OW-04', 'OW-31'], question: 'Can one priced job return to its buyer after the source switches off?'},
   {id: 'opposite-attachment', file: 'followups', revision: '9b9be4895 / 6e30e8d53 / 9c744a402 / f162520fc', rows: ['OW-03', 'OW-31'], question: 'On which launch can the distant receiver spend a grant?'},
   {id: 'point-drive-work-ratio', file: 'followups', revision: 'a86a5b28e', rows: ['OW-31'], question: 'How strongly does one source excite two spatial work modes?'},
   {id: 'two-guide-releases', file: 'followups', revision: '182b49aff', rows: ['OW-04', 'OW-31'], question: 'How long can two releases keep a guide active?'},
