@@ -8,8 +8,9 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/families/production/two_photons/common_vertex/shared_analyzer/cleared_junction/replay.json": "44b72bc6d5954143389de7b68c31be4dea92e972",
     "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "b08a567e47a6b806f08090a7278d0b8cc24c11cb",
-    "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "96607e36be94bd73d2674bd6009648a50952eb83",
+    "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "44b72bc6d5954143389de7b68c31be4dea92e972",
     "collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/replay.json": "182b49aff0f085c01d81ad4b273876ab5f0912d5",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/replay.json": "182b49aff0f085c01d81ad4b273876ab5f0912d5",
     "outer_binding/guide_modes/first_capture/two_releases/replay.json": "182b49aff0f085c01d81ad4b273876ab5f0912d5",
@@ -248,6 +249,8 @@ ORIGINAL_FRAMES = {
          "5742c16ba620a35fbb6e1013436459ff9832c1ec2a6f1ead9e817df78a7e2636"),
         (5, "a8da90dfcf1a7bdf0ba13bf86ed8aea708f99cc9",
          "d7388a1a616cedbf1f4033ad793be4bd2a9dbbef32f2a2e7c3b38fcf910eb529"),
+        (6, "96607e36be94bd73d2674bd6009648a50952eb83",
+         "fa15d16e749ca7a59e02c426fa74cb9cd7672e6c0e99ed4ea6f57cf8e16339a2"),
     ),
     "particle_identification/families/production/two_photons/common_vertex/source_pages/replay.json": (
         (3, "78d3c0b64728f26db024e5f420d454189d908789",
@@ -358,7 +361,8 @@ ORIGINAL_FRAMES = {
 }
 REPLAYS = {
     "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "d89c8da35538b1cbee83017a291f2acb8a46742069eb524778dd59b64f24ee5e",
-    "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "fa15d16e749ca7a59e02c426fa74cb9cd7672e6c0e99ed4ea6f57cf8e16339a2",
+    "particle_identification/families/production/two_photons/common_vertex/shared_analyzer/cleared_junction/replay.json": "64d8947c47b3239499c465419a0bab8d1bf54445122c7490d04ae8afd17cca62",
+    "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "9a09cdf177587c074f11d65278fbdd52c02d9c4f8ce175fb8479dba3493a4e96",
     "collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/replay.json": "7c8dcda3197fe23bf87b613f18ed845e356237218d12f9ae5ac9580230d0808a",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/replay.json": "d0f7acd396053f4989d6326fef458bd8859a5e9720ccf00f531aac75617ea1df",
     "outer_binding/guide_modes/first_capture/two_releases/replay.json": "bb8cb28cb40f097e2d0ed1d7af53dd36de51675b1087b346d8073df5a80b326c",
