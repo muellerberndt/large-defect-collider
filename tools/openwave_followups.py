@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
     "particle_identification/photon/static_response/six_ranges/echo_calibration/replay.json": "f26d64e3079b0355729303a4ccc8305f017ff3ac",
+    "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
     "particle_identification/photon/static_response/six_ranges/work_ruler/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -374,6 +375,7 @@ REPLAYS = {
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "bab236ca16d2719bae992b825a12c7b572ba3d848cabac09e84a7bf24b3fcb4d",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "a0949d5be74c153dfb6fbeebd5c42308ee00fc1ec400a39f8c89d8b31a42e531",
     "particle_identification/photon/static_response/six_ranges/echo_calibration/replay.json": "e6583e628d95c4379561b544367f2716d71429f2bdef69e31c060196870325a6",
+    "spectrometer/symmetry/late/direct/replay.json": "4641f7a0a4f2cc21a60b01fdcd7b53d2c08ce1c379287ee1a457cb5691f5df8e",
 }
 
 
