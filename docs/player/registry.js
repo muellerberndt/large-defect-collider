@@ -69,6 +69,7 @@ export const openwaveCases = [
   {id: 'interleaved-orbit-clocks', file: 'followups', revision: '5c56b7fde', rows: ['OW-03', 'OW-30'], question: 'What does a second clock read between phase reports?'},
   {id: 'spatial-phase-work-ruler', file: 'followups', revision: '039ca072e', rows: ['OW-30'], question: 'Are the three phase readers equally spaced on a work ruler?'},
   {id: 'three-spatial-work-amplitudes', file: 'followups', revision: '039ca072e', rows: ['OW-03', 'OW-30'], question: 'Do three observers measure the same phase in work units?'},
+  {id: 'quarter-contact-work', file: 'followups', revision: '0c6e8b18e', rows: ['OW-03', 'OW-30'], question: 'Which clock transaction changes the work price?'},
   {id: 'next-direct-receipt', file: 'followups', revision: '9ac435b29', rows: ['OW-03'], question: 'Can Bea predict Ada’s next payment?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},

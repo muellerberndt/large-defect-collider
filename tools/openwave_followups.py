@@ -24,6 +24,7 @@ REPLAY_REVISIONS = {
     "collective_current/phase_transport/half_rate/subclock/replay.json": "5c56b7fdec603bc536262a1814b868749443a6af",
     "collective_current/phase_transport/half_rate/work_ruler/replay.json": "039ca072e8d321f0e5966c5e9ba35b814732a447",
     "collective_current/phase_transport/half_rate/spatial/local_price/replay.json": "039ca072e8d321f0e5966c5e9ba35b814732a447",
+    "collective_current/phase_transport/half_rate/subclock/work_ticks/replay.json": "0c6e8b18e842efd207363cf4e67220f0d20853c8",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -406,6 +407,7 @@ REPLAYS = {
     "collective_current/phase_transport/half_rate/subclock/replay.json": "919b06b718f26a9f8aaade04dadab2a059bd10ab67a7b3b0bbe10607cad886fc",
     "collective_current/phase_transport/half_rate/work_ruler/replay.json": "4ca63eb809e92e44219f9d2f248e8514188d1011ea3b0bc7fb73bd8f5804290a",
     "collective_current/phase_transport/half_rate/spatial/local_price/replay.json": "1a988103bf6f4785f7a0e8f07ce146de2eaf63c601e6c55db8be2141d4e5a0e7",
+    "collective_current/phase_transport/half_rate/subclock/work_ticks/replay.json": "830fd84a777065f4b63e8815499bed47a33355df86803becdcce394a5c6f41af",
 }
 
 
