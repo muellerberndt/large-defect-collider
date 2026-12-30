@@ -96,7 +96,7 @@ export const openwaveCases = [
   {id: 'three-source-paid-income', file: 'followups', revision: '50a259276', rows: ['OW-01', 'OW-12'], question: 'What can three listeners tell about the same two recipes?'},
   {id: 'eleven-admission-charge-test', file: 'followups', revision: '50a259276', rows: ['OW-01', 'OW-12'], question: 'Which outlet measurements would distinguish a whole charge from a half?'},
   {id: 'held-current-probe', file: 'followups', revision: '50a259276', rows: ['OW-01', 'OW-12', 'OW-20'], question: 'Does reversing a measured current distinguish the held charges?'},
-  {id: 'question-the-arrived-source', file: 'followups', revision: 'b5b90c44c', rows: ['OW-01', 'OW-12'], question: 'Can an observer identify the source after the flight has ended?'},
+  {id: 'question-the-arrived-source', file: 'followups', revision: 'bd00312d0', rows: ['OW-01', 'OW-12'], question: 'Can an observer identify the source after the flight has ended?'},
   {id: 'shutters-after-launch', file: 'followups', revision: 'b5b90c44c', rows: ['OW-07', 'OW-29'], question: 'What does the receiver learn when shutters change after launch?'},
   {id: 'two-flank-receipt-dates', file: 'followups', revision: 'b5b90c44c', rows: ['OW-29', 'OW-30'], question: 'Can one travelling signal explain both flank receivers?'},
   {id: 'free-return-job-prices', file: 'followups', revision: 'b5b90c44c', rows: ['OW-31'], question: 'Who can spend the returning surplus?'},

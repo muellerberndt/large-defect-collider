@@ -51,7 +51,7 @@ REPLAY_REVISIONS = {
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
     "openwave/charge/reversed_work/stopped_source/replay.json": "50a2592766c8179e4fce8757f4211bf741be5eeb",
-    "particle_identification/charge/ordinary_source/interrogation/replay.json": "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
+    "particle_identification/charge/ordinary_source/interrogation/replay.json": "bd00312d0f7c5c7ba2934e3be710622ba154ca13",
     "particle_identification/photon/three_apertures/late_choice/replay.json": "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
     "collective_current/phase_transport/radiated_phase/flank_response/replay.json": "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
     "outer_binding/guide_modes/escape/replay.json": "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
@@ -199,6 +199,10 @@ ROWS_SINCE_FRAME = {
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": {"OW-03": 8},
 }
 ORIGINAL_FRAMES = {
+    "particle_identification/charge/ordinary_source/interrogation/replay.json": (
+        (4, "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
+         "59b8539b61976228a4250753f21ebf99e08e0fb019807b371543e1e7e703c973"),
+    ),
     "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/replay.json": (
         (3, "3f8e81e15d25a1e9b75000f9d7e2ee535d69be3f",
          "c3c288e3423ba6f16033df9a678d695b7f3ab2783c8c3283600115054d6aaa2c"),
@@ -465,7 +469,7 @@ REPLAYS = {
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/third_listener/replay.json": "262d51898f76cef6f8be2dd7aada37ed60de5efb004188a03ea4ce82aa85838e",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/centre/electric_comparison/replay.json": "2e43beed3b75c8591a58fbc1ab9bffa4aade6a2f26c8be076aad1c46b37ca3ea",
     "openwave/charge/reversed_work/stopped_source/replay.json": "3dbaf5a540aa7095652d51b32e960ecff5aa08f0cc2948e59fe62d701d2ec3b8",
-    "particle_identification/charge/ordinary_source/interrogation/replay.json": "59b8539b61976228a4250753f21ebf99e08e0fb019807b371543e1e7e703c973",
+    "particle_identification/charge/ordinary_source/interrogation/replay.json": "fc0e9d771f8072137b0ccb0e439005fb67098a77721f9780da3d2f047e940ab0",
     "particle_identification/photon/three_apertures/late_choice/replay.json": "ee17a229bd85c4d587337efccacf37af6808051eb4820815f77ac031205c8a41",
     "collective_current/phase_transport/radiated_phase/flank_response/replay.json": "f93b0fa0d054c9dd9b47a3f1c4c429d6338ec11c0edd9cef7e1353e532e26d48",
     "outer_binding/guide_modes/escape/replay.json": "a15f720a756c031280547368174bd098184904fa832d051c1cace4edda907052",
