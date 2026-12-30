@@ -115,7 +115,7 @@ export const openwaveCases = [
   {id: 'crest-contact-clock', file: 'followups', revision: '4a85caff3 / 182b49aff', rows: ['OW-03', 'OW-26', 'OW-29'], question: 'Which clock keeps time across a travelling crest?'},
   {id: 'probe-arrival-order', file: 'followups', revision: '182b49aff', rows: ['OW-01', 'OW-08'], question: 'Can a moving probe identify which product arrived?'},
   {id: 'paired-exterior-work', file: 'followups', revision: '8071d525b', rows: ['OW-31'], question: 'Which side pays for a pair?'},
-  {id: 'five-doors-two-clocks', file: 'followups', revision: '19286e77c', rows: ['OW-03'], question: 'Can five remote door settings change the time of a free return?'},
+  {id: 'five-doors-two-clocks', file: 'followups', revision: '52a6c5a81 / 19286e77c', rows: ['OW-03'], question: 'Can five remote door settings change the time of a free return?'},
   {id: 'work-at-the-return-deadline', file: 'followups', revision: '19286e77c', rows: ['OW-02', 'OW-03', 'OW-04'], question: 'Can a second buyer spend the return before a paid deadline?'},
   {id: 'free-job-circulation', file: 'followups', revision: '834984d31', rows: ['OW-04', 'OW-05'], question: 'Can neighbours price a circulation after the job has gone?'},
   {id: 'repeated-channel-half-turn', file: 'followups', revision: '19286e77c', rows: ['OW-01'], question: 'Do repeated detections identify a half-turn?'},

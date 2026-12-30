@@ -8,7 +8,7 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": "19286e77caf77ab62f79b069a6f796cb1c67f0fe",
+    "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": "52a6c5a817c8a72c1256b220f133dca0eb8d7cee",
     "outer_binding/guide_modes/opposite_attachment/last_job/reference/deadline_sale/replay.json": "19286e77caf77ab62f79b069a6f796cb1c67f0fe",
     "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/replay.json": "834984d31798f8cebb9aeab57bd0dae740c2d449",
     "openwave/charge/returned_commands/interference/two_copies/repeated_channel/replay.json": "19286e77caf77ab62f79b069a6f796cb1c67f0fe",
@@ -236,6 +236,8 @@ ROWS_SINCE_FRAME = {
 # Historical byte digests stay public. Some sources serialized rows and values inline,
 # so verify each reserialized frame prefix against the digest of the same JSON.
 ORIGINAL_CANONICAL_DIGESTS = {
+    "5c266772c45c3e0831106e4c14a9cfaabb1edd94f4593f63c5d1f0e31d1430bd":
+        "ba7c593d5c9ec4a9b5b7726ffeaca6e44873916d839c69a20a739228a0446f7d",
     "993bcd2862bdf48c2e7e7ee87d1972f13d61d7a9686ed9c4710c7bf370f423ce":
         "0662f8393005d6f0c5fc93e5152b5bdf9aa36d3e8afd31aa4bb48a0bf69abd04",
     "5a7af58c0d1899eda7b10961bdf96b0826e1a1d65964aba8326ca2b326a44c38":
@@ -258,6 +260,10 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": (
+        (3, "19286e77caf77ab62f79b069a6f796cb1c67f0fe",
+         "5c266772c45c3e0831106e4c14a9cfaabb1edd94f4593f63c5d1f0e31d1430bd"),
+    ),
     "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": (
         (5, "0ba17e7a55b6c240c03536444aee9ecab962c230",
          "49efa09df4f5fbdd63f19d4ff39f5cf96d8b805c1bf645b8ae103ebce0eafc7a"),
@@ -408,7 +414,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
-    "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": "5c266772c45c3e0831106e4c14a9cfaabb1edd94f4593f63c5d1f0e31d1430bd",
+    "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": "d7f497a3521b45a395270efbe78a7880095769c3ab7c649c1e4c54d3358a24ba",
     "outer_binding/guide_modes/opposite_attachment/last_job/reference/deadline_sale/replay.json": "928eb328f1ce91e815d0c81840b98ed41cec1f06bd224b8269da91cf1a33976e",
     "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/replay.json": "64b5bbe0703793a20e0623058b59615d2ba4817da9c914093e999d7c1deb4bae",
     "openwave/charge/returned_commands/interference/two_copies/repeated_channel/replay.json": "75e2964ee0954ed54a3c025bf37d4e8cdaaa191809f80e2b156eb0639578703c",

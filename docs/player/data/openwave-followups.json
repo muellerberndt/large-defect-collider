@@ -72,9 +72,28 @@
         ],
         "evidence": "README.md#where-two-records-of-arrival-order-agree",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/19286e77caf77ab62f79b069a6f796cb1c67f0fe/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/phase_source/README.md#where-two-records-of-arrival-order-agree"
+      },
+      {
+        "label": "Resolve the timing gap with a finer clock",
+        "substrate": "Keep both held short releases, the pilot at 240 and all science and reference payments. At 195 buy a mark every two service opportunities instead of every three.",
+        "observer": "195 reads both arrivals and 240 brackets them independently.",
+        "clock": "At each station, bin zero contains the first science return. Divide the interval to the second science return by the interval to the reference.",
+        "reading": "The reference stays in bin 24 at 195. The science returns fall in bins 21 and 18. If its marks are uniform within each run, the ratios differ by more than 1/24 even with separate tick units.",
+        "values": [
+          {
+            "label": "356 · science / reference",
+            "value": "20/24 < ratio < 22/24"
+          },
+          {
+            "label": "358 · science / reference",
+            "value": "17/24 < ratio < 19/24"
+          }
+        ],
+        "evidence": "finer_clock/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/52a6c5a817c8a72c1256b220f133dca0eb8d7cee/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/phase_source/finer_clock/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/19286e77caf77ab62f79b069a6f796cb1c67f0fe/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/phase_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/52a6c5a817c8a72c1256b220f133dca0eb8d7cee/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/phase_source/README.md"
   },
   {
     "id": "work-at-the-return-deadline",
