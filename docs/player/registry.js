@@ -110,7 +110,7 @@ export const openwaveCases = [
   {id: 'three-return-calibration', file: 'followups', revision: '2f493bd37', rows: ['OW-03', 'OW-07'], question: 'Can two panels recognize a return from five openings?'},
   {id: 'exchange-at-one-junction', file: 'followups', revision: 'a14f845da', rows: ['OW-07'], question: 'Can one observer tell whether two releases exchanged?'},
   {id: 'reciprocal-component-work', file: 'followups', revision: '7f25e2ad3', rows: ['OW-01', 'OW-12', 'OW-20'], question: 'Do the five work readings survive a change of detector?'},
-  {id: 'two-catcher-meeting', file: 'followups', revision: '78d3c0b64', rows: ['OW-08'], question: 'Can two outside catchers tell when two inputs really met?'},
+  {id: 'two-catcher-meeting', file: 'followups', revision: '7971a84d8 / 78d3c0b64', rows: ['OW-08'], question: 'Can two outside catchers tell when two inputs really met?'},
   {id: 'polarization-on-one-flight', file: 'followups', revision: '78d3c0b64', rows: ['OW-29'], question: 'Can two observers read different polarization signs on one flight?'},
   {id: 'retained-target-current-reversal', file: 'followups', revision: '78d3c0b64', rows: ['OW-01', 'OW-20'], question: 'Does reversing a measured current steer the signed target?'},
   {id: 'one-turn-pulse-source', file: 'followups', revision: '78d3c0b64', rows: ['OW-03', 'OW-29'], question: 'Can a single payment send a pulse past five observers?'},
