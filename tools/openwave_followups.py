@@ -8,7 +8,7 @@ from urllib.parse import urldefrag, urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": "0ba17e7a55b6c240c03536444aee9ecab962c230",
+    "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": "58f54d296db8f41e29c9c76f26cfb3d3d24f0f59",
     "collective_current/phase_transport/orbit_work/matched_inventory/replay.json": "d9758a2431c084096e281003370e67e5ea702f39",
     "outer_binding/guide_modes/paired_buyers/replay.json": "8071d525b6235a63eb649813a5743d4f7d0984f1",
     "outer_binding/guide_modes/opposite_attachment/replay.json": "9b9be48950ef457c8d3268a51e6925216da30dd7",
@@ -254,6 +254,10 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": (
+        (5, "0ba17e7a55b6c240c03536444aee9ecab962c230",
+         "49efa09df4f5fbdd63f19d4ff39f5cf96d8b805c1bf645b8ae103ebce0eafc7a"),
+    ),
     "collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/replay.json": (
         (6, "182b49aff0f085c01d81ad4b273876ab5f0912d5",
          "7c8dcda3197fe23bf87b613f18ed845e356237218d12f9ae5ac9580230d0808a"),
@@ -400,7 +404,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
-    "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": "49efa09df4f5fbdd63f19d4ff39f5cf96d8b805c1bf645b8ae103ebce0eafc7a",
+    "outer_binding/guide_modes/opposite_attachment/last_job/replay.json": "4817a8cd401ac69e13f3b2b7dbf5bbfd30089d013dfeb4c86bd54ccce5f80bb0",
     "collective_current/phase_transport/orbit_work/matched_inventory/replay.json": "828ff0151a56fb67b29cacebd25b638b78207242a74d776523e768a0094eea48",
     "outer_binding/guide_modes/paired_buyers/replay.json": "3b38247bb63f5803947090b1810ffe767df400d6a36ac74f07c132500641a035",
     "outer_binding/guide_modes/opposite_attachment/replay.json": "a42f27f222297e4f9981441373b27c39103f4e7514b1767eae3643a0cbeb76aa",

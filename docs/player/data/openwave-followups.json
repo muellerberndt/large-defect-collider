@@ -89,9 +89,28 @@
         ],
         "evidence": "reference/README.md#both-signals-have-a-witnessed-start",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ba17e7a55b6c240c03536444aee9ecab962c230/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/reference/README.md#both-signals-have-a-witnessed-start"
+      },
+      {
+        "label": "Read the limits of the shared reference",
+        "substrate": "Use the same two ordinary runs. Match the starting contact, its reply and both signed entries for each of the 51 reference payments.",
+        "observer": "195 compares the time from its first return to its second, using the reference arrival as a timing mark.",
+        "clock": "For this comparison, assign the reference arrival one unit after the first return in both runs. Every reference payment can have a matching date.",
+        "reading": "The 355 return takes less than one unit and the 354 return takes more. Both pairs below fit every local entry. If the reference delay varies between runs, both returns can take exactly one unit.",
+        "values": [
+          {
+            "label": "Possible intervals (355, 354)",
+            "value": "0.999, 1.001"
+          },
+          {
+            "label": "Also possible (355, 354)",
+            "value": "0.1, 10"
+          }
+        ],
+        "evidence": "reference/README.md#what-the-order-determines-about-duration",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/58f54d296db8f41e29c9c76f26cfb3d3d24f0f59/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/reference/README.md#what-the-order-determines-about-duration"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0ba17e7a55b6c240c03536444aee9ecab962c230/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/58f54d296db8f41e29c9c76f26cfb3d3d24f0f59/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/README.md"
   },
   {
     "id": "phase-at-equal-work",
