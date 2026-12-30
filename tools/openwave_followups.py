@@ -9,9 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
     "outer_binding/guide_modes/paired_buyers/replay.json": "8071d525b6235a63eb649813a5743d4f7d0984f1",
+    "outer_binding/guide_modes/opposite_attachment/replay.json": "6e30e8d538469eeb09e48e4eb4c3a7ebcb88f49c",
     "outer_binding/guide_modes/work_ratio/replay.json": "a86a5b28efcf5215a4a986113b7011ea633103e6",
     "particle_identification/families/production/two_photons/common_vertex/shared_analyzer/cleared_junction/replay.json": "44b72bc6d5954143389de7b68c31be4dea92e972",
-    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "85539d2321727eb3dc3de6276f52802f09e491d1",
+    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "6e30e8d538469eeb09e48e4eb4c3a7ebcb88f49c",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "44b72bc6d5954143389de7b68c31be4dea92e972",
     "collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/replay.json": "182b49aff0f085c01d81ad4b273876ab5f0912d5",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/replay.json": "182b49aff0f085c01d81ad4b273876ab5f0912d5",
@@ -228,6 +229,8 @@ ROWS_SINCE_FRAME = {
 # Historical byte digests stay public. Some sources serialized rows and values inline,
 # so verify each reserialized frame prefix against the digest of the same JSON.
 ORIGINAL_CANONICAL_DIGESTS = {
+    "993bcd2862bdf48c2e7e7ee87d1972f13d61d7a9686ed9c4710c7bf370f423ce":
+        "0662f8393005d6f0c5fc93e5152b5bdf9aa36d3e8afd31aa4bb48a0bf69abd04",
     "5a7af58c0d1899eda7b10961bdf96b0826e1a1d65964aba8326ca2b326a44c38":
         "45e90211a818577884751be9e2ef30a7b9717cb8a8490b8abae1eb2c636a2706",
     "b7b35c94d582eaf07a0072bbb162b3d051dcea0ffe4e5f2a2fb91127a0af839f":
@@ -261,6 +264,8 @@ ORIGINAL_FRAMES = {
          "b7b35c94d582eaf07a0072bbb162b3d051dcea0ffe4e5f2a2fb91127a0af839f"),
         (7, "118440ebb64f52a43eb7162723766b4cd34e917a",
          "5a7af58c0d1899eda7b10961bdf96b0826e1a1d65964aba8326ca2b326a44c38"),
+        (8, "85539d2321727eb3dc3de6276f52802f09e491d1",
+         "993bcd2862bdf48c2e7e7ee87d1972f13d61d7a9686ed9c4710c7bf370f423ce"),
     ),
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": (
         (4, "42b94c0ca9b6fdef866d1e584adb9a53128299ce",
@@ -381,8 +386,9 @@ ORIGINAL_FRAMES = {
 }
 REPLAYS = {
     "outer_binding/guide_modes/paired_buyers/replay.json": "3b38247bb63f5803947090b1810ffe767df400d6a36ac74f07c132500641a035",
+    "outer_binding/guide_modes/opposite_attachment/replay.json": "69c2772d600a5d05b43e786d9fcf1818d9a5cc68e27db74e0c2c27ddc12bc85d",
     "outer_binding/guide_modes/work_ratio/replay.json": "c91d7c9b1137ef0beb35747e2d6c09a82acc9089c159df835bb410f470dcca80",
-    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "993bcd2862bdf48c2e7e7ee87d1972f13d61d7a9686ed9c4710c7bf370f423ce",
+    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "6e5448960f88cf9ebf3830d7c97056b1b6aa1d6a193eff380a16230f8971997d",
     "particle_identification/families/production/two_photons/common_vertex/shared_analyzer/cleared_junction/replay.json": "64d8947c47b3239499c465419a0bab8d1bf54445122c7490d04ae8afd17cca62",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "9a09cdf177587c074f11d65278fbdd52c02d9c4f8ce175fb8479dba3493a4e96",
     "collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/replay.json": "7c8dcda3197fe23bf87b613f18ed845e356237218d12f9ae5ac9580230d0808a",
