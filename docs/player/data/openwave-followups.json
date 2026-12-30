@@ -89,9 +89,32 @@
         ],
         "evidence": "GUIDE_OFFSETS.md",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dd28ae329057fb699c6ec697b3b1f255244b42e9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/GUIDE_OFFSETS.md"
+      },
+      {
+        "label": "Compare two received clocks on one joined apparatus",
+        "substrate": "At its 437th mark, 1950 pays for an acknowledgement. Its ticket chain reaches R’s 493rd mark, and the reply arrives before 1950’s 1,170th.",
+        "observer": "1950 and R (62742)",
+        "clock": "1950 counts receipts from 1945. R counts receipts from 62737.",
+        "reading": "The archive checks 420 repeating blocks. Finite recurrence bounds the number of 1950 marks between two R endpoints. An exact uniform pattern of two 1950 periods per R period fits the joined records. Individual travel and handling times remain unresolved.",
+        "values": [
+          {
+            "label": "1950’s marks around R’s 493rd",
+            "value": "437 < R493 < 1,170"
+          },
+          {
+            "label": "R intervals in the proved extension",
+            "value": "2,097,152"
+          },
+          {
+            "label": "1950 marks between endpoints",
+            "value": "4,193,572–4,195,036"
+          }
+        ],
+        "evidence": "RECEIVED.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b08a567e47a6b806f08090a7278d0b8cc24c11cb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/RECEIVED.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/dd28ae329057fb699c6ec697b3b1f255244b42e9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b08a567e47a6b806f08090a7278d0b8cc24c11cb/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/README.md"
   },
   {
     "id": "two-remote-buyers",

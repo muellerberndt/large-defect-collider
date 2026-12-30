@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "dd28ae329057fb699c6ec697b3b1f255244b42e9",
+    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "b08a567e47a6b806f08090a7278d0b8cc24c11cb",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "96607e36be94bd73d2674bd6009648a50952eb83",
     "collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/replay.json": "182b49aff0f085c01d81ad4b273876ab5f0912d5",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/replay.json": "182b49aff0f085c01d81ad4b273876ab5f0912d5",
@@ -225,6 +225,8 @@ ROWS_SINCE_FRAME = {
 # Historical byte digests stay public. Some sources serialized rows and values inline,
 # so verify each reserialized frame prefix against the digest of the same JSON.
 ORIGINAL_CANONICAL_DIGESTS = {
+    "5c0c81223613096fd1e10c5072b4e8cdc73c2b1a0e4b38b33d7de1cccd0e2827":
+        "0547a8b3355178813693adc3d8b2245b1a958f1b5a0cc595d1fa6f0ccff46b62",
     "07402171e3693f412c7c584f846ccc132f2965438469543aeab150d9a9364ab6":
         "6f092ae4d98da0d8e8938e80ec5a4033ac09a47825eafd371299d8c7cf164c44",
     "1f42b4b4d0ca2ee216275d18f2147c059f832d1c1ded3fc581b2c314e7bacfae":
@@ -237,6 +239,10 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": (
+        (4, "dd28ae329057fb699c6ec697b3b1f255244b42e9",
+         "5c0c81223613096fd1e10c5072b4e8cdc73c2b1a0e4b38b33d7de1cccd0e2827"),
+    ),
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": (
         (4, "42b94c0ca9b6fdef866d1e584adb9a53128299ce",
          "5742c16ba620a35fbb6e1013436459ff9832c1ec2a6f1ead9e817df78a7e2636"),
@@ -351,7 +357,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
-    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "5c0c81223613096fd1e10c5072b4e8cdc73c2b1a0e4b38b33d7de1cccd0e2827",
+    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "d89c8da35538b1cbee83017a291f2acb8a46742069eb524778dd59b64f24ee5e",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "fa15d16e749ca7a59e02c426fa74cb9cd7672e6c0e99ed4ea6f57cf8e16339a2",
     "collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/replay.json": "7c8dcda3197fe23bf87b613f18ed845e356237218d12f9ae5ac9580230d0808a",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/replay.json": "d0f7acd396053f4989d6326fef458bd8859a5e9720ccf00f531aac75617ea1df",
