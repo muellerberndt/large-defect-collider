@@ -151,9 +151,32 @@
         ],
         "evidence": "README.md#can-another-observer-read-the-difference",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/README.md#can-another-observer-read-the-difference"
+      },
+      {
+        "label": "Change the buyer at the first late fork",
+        "substrate": "Move the fourth commissioning job from 203 to the distant occupied station 3035. It and its three neighbours lie outside all the measured routes.",
+        "observer": "On the 878 opening, 203 receives the same thirtieth probe payment, then buys at 160 instead of 162.",
+        "clock": "203 compares the immediately following issue in its own book. The 30 transfers identify the arrival in the joint records.",
+        "reading": "The predicted next payment changed while all science, circuit and early detector readings survived. The later endpoint on this changed setup was observed after the forecast.",
+        "values": [
+          {
+            "label": "Earlier original probe",
+            "value": "44 after 91"
+          },
+          {
+            "label": "Changed original probe",
+            "value": "575 after 42"
+          },
+          {
+            "label": "Shared tail after returning to 421",
+            "value": "38 transfers"
+          }
+        ],
+        "evidence": "spare_buyer/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/57de01550a773663304496c6b41cfa79235ca90f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/spare_buyer/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/57de01550a773663304496c6b41cfa79235ca90f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/README.md"
   },
   {
     "id": "paid-catcher-order",

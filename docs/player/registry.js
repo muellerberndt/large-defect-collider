@@ -116,7 +116,7 @@ export const openwaveCases = [
   {id: 'probe-arrival-order', file: 'followups', revision: '182b49aff', rows: ['OW-01', 'OW-08'], question: 'Can a moving probe identify which product arrived?'},
   {id: 'paired-exterior-work', file: 'followups', revision: '8071d525b', rows: ['OW-31'], question: 'Which side pays for a pair?'},
   {id: 'first-time-page', file: 'followups', revision: 'c9e95c075', rows: ['OW-03', 'OW-04'], question: 'What can a free job deliver to a first-time observer?'},
-  {id: 'reverse-the-free-probe', file: 'followups', revision: 'c9e95c075', rows: ['OW-04', 'OW-05'], question: 'Which observer reads the reversal of a stored circuit?'},
+  {id: 'reverse-the-free-probe', file: 'followups', revision: '57de01550 / c9e95c075', rows: ['OW-04', 'OW-05'], question: 'Which observer reads the reversal of a stored circuit?'},
   {id: 'paid-catcher-order', file: 'followups', revision: 'c9e95c075', rows: ['OW-01'], question: 'Can three neighbours read the order at a catcher?'},
   {id: 'five-doors-two-clocks', file: 'followups', revision: 'c9e95c075 / 19286e77c / 52a6c5a81', rows: ['OW-03'], question: 'Can five remote door settings change the time of a free return?'},
   {id: 'work-at-the-return-deadline', file: 'followups', revision: '19286e77c', rows: ['OW-02', 'OW-03', 'OW-04'], question: 'Can a second buyer spend the return before a paid deadline?'},

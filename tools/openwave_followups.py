@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
     "outer_binding/guide_modes/opposite_attachment/last_job/carried_page/replay.json": "c9e95c075003666728be474fc1e6e28237a7722f",
-    "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/replay.json": "c9e95c075003666728be474fc1e6e28237a7722f",
+    "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/replay.json": "57de01550a773663304496c6b41cfa79235ca90f",
     "particle_identification/families/chiral_count/flavour/product_command/shutter/second_pass/paid_report/replay.json": "c9e95c075003666728be474fc1e6e28237a7722f",
     "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": "c9e95c075003666728be474fc1e6e28237a7722f",
     "outer_binding/guide_modes/opposite_attachment/last_job/reference/deadline_sale/replay.json": "19286e77caf77ab62f79b069a6f796cb1c67f0fe",
@@ -239,6 +239,8 @@ ROWS_SINCE_FRAME = {
 # Historical byte digests stay public. Some sources serialized rows and values inline,
 # so verify each reserialized frame prefix against the digest of the same JSON.
 ORIGINAL_CANONICAL_DIGESTS = {
+    "1f6cb70be26b9cc5561a01e9c8503f7823ce16419f8ca6505d33470c0b1d4994":
+        "64e271024c88edf7e86bf809359c5c2db83741ed2facb687b6205ee38f6ac037",
     "d7f497a3521b45a395270efbe78a7880095769c3ab7c649c1e4c54d3358a24ba":
         "56f97023c8555b67a899f2620cb9628c0d76229c3f0cf44f804a50815ff0786a",
     "5c266772c45c3e0831106e4c14a9cfaabb1edd94f4593f63c5d1f0e31d1430bd":
@@ -265,6 +267,10 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/replay.json": (
+        (3, "c9e95c075003666728be474fc1e6e28237a7722f",
+         "1f6cb70be26b9cc5561a01e9c8503f7823ce16419f8ca6505d33470c0b1d4994"),
+    ),
     "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": (
         (3, "19286e77caf77ab62f79b069a6f796cb1c67f0fe",
          "5c266772c45c3e0831106e4c14a9cfaabb1edd94f4593f63c5d1f0e31d1430bd"),
@@ -422,7 +428,7 @@ ORIGINAL_FRAMES = {
 }
 REPLAYS = {
     "outer_binding/guide_modes/opposite_attachment/last_job/carried_page/replay.json": "7056429987c8703e131816163bdccb099fc72dce7e5b97ef6a456bee69c38ae2",
-    "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/replay.json": "1f6cb70be26b9cc5561a01e9c8503f7823ce16419f8ca6505d33470c0b1d4994",
+    "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/replay.json": "2e5ac31291d5195bb8c4b55b39cec68fbdb17752a4737a945faedd1a0e49aa25",
     "particle_identification/families/chiral_count/flavour/product_command/shutter/second_pass/paid_report/replay.json": "49ad6389993800514abbd13a795fc2d5582ae833ac18741241259642df7e5836",
     "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/replay.json": "5afe24a4c6b70c331ab76a2ccf0caa510beb166f0638d30cb0901d2aa56c7c4d",
     "outer_binding/guide_modes/opposite_attachment/last_job/reference/deadline_sale/replay.json": "928eb328f1ce91e815d0c81840b98ed41cec1f06bd224b8269da91cf1a33976e",
