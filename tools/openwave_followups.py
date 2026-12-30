@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
+    "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "18801fb65edfa89a9f975cb3bd1d6f5ea37f7aa3",
     "particle_identification/charge/ordinary_source/phase_subdivision/common_catch/relative_doors/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
     "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/time_choice/returned_arrival/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
     "particle_identification/photon/static_response/return_spectrum/independent_clock/ordered_marks/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
@@ -206,7 +206,17 @@ ROWS_SINCE_FRAME = {
     "openwave/charge/coverage/replay.json": {"OW-12": 17},
     "particle_identification/joint/exit_charge/return_clock/replay/replay.json": {"OW-03": 8},
 }
+# Historical byte digests stay public. One source serialized rows and values inline,
+# so verify its reserialized frame prefix against the digest of that same JSON.
+ORIGINAL_CANONICAL_DIGESTS = {
+    "46515974908dbcfcd600e390561034861a97e6ba79834fda8b1adf07f9293fe0":
+        "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
+}
 ORIGINAL_FRAMES = {
+    "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": (
+        (3, "b2195979ddf56db2a90f989dab0df63e5192b1aa",
+         "46515974908dbcfcd600e390561034861a97e6ba79834fda8b1adf07f9293fe0"),
+    ),
     "particle_identification/charge/ordinary_source/interrogation/replay.json": (
         (4, "b5b90c44c16461ccbaf3a8641dc96653b8551eff",
          "59b8539b61976228a4250753f21ebf99e08e0fb019807b371543e1e7e703c973"),
@@ -291,7 +301,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
-    "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "46515974908dbcfcd600e390561034861a97e6ba79834fda8b1adf07f9293fe0",
+    "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "0687934d2a0bf474b57b50a8456234f3a17d2a4f2a2265821e7b1ddedacaa646",
     "particle_identification/charge/ordinary_source/phase_subdivision/common_catch/relative_doors/replay.json": "8864644a14327ee825d561b52a5d286e8b5d134295cb7e9c4bdfd7d12cab3878",
     "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/time_choice/returned_arrival/replay.json": "f5bbef7c18bff4005854c5d05c8eb691ad4ed63046edea0e3ef1dc20758a4e9d",
     "particle_identification/photon/static_response/return_spectrum/independent_clock/ordered_marks/replay.json": "ac43550aa52e204e2e4c41f25d0f7631654b0a3608fe06a0cb508559e8191d15",
@@ -516,7 +526,8 @@ def export(candidate):
             original["rows"] = [row for row in original["rows"] if additions.get(row, 1) <= count]
             # Early releases used both escaped and literal Unicode in their JSON.
             encodings = (json.dumps(original, ensure_ascii=escaped, indent=2) + "\n" for escaped in (False, True))
-            if not any(sha256(text.encode()).hexdigest() == digest for text in encodings):
+            canonical_digest = ORIGINAL_CANONICAL_DIGESTS.get(digest, digest)
+            if not any(sha256(text.encode()).hexdigest() == canonical_digest for text in encodings):
                 raise ValueError(f"Original replay differs from the evidence in {previous}")
             for frame in record["frames"][start:count]:
                 frame["source"] = f"{REPOSITORY}/blob/{previous}/model/candidate_laws/level_indexed_repair/{source_path}"
