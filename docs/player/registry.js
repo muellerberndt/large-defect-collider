@@ -114,7 +114,7 @@ export const openwaveCases = [
   {id: 'probe-arrival-order', file: 'followups', revision: '182b49aff', rows: ['OW-01', 'OW-08'], question: 'Can a moving probe identify which product arrived?'},
   {id: 'two-guide-releases', file: 'followups', revision: '182b49aff', rows: ['OW-04', 'OW-31'], question: 'How long can two releases keep a guide active?'},
   {id: 'shared-guide-clock-phases', file: 'followups', revision: 'dd28ae329', rows: ['OW-03', 'OW-29', 'OW-30'], question: 'Can two observers carry their clock calibration across launches?'},
-  {id: 'two-remote-buyers', file: 'followups', revision: 'a8da90dfc / 42b94c0ca', rows: ['OW-01', 'OW-08'], question: 'Can two remote buyers identify both products of a single encounter?'},
+  {id: 'two-remote-buyers', file: 'followups', revision: '96607e36b / 42b94c0ca / a8da90dfc', rows: ['OW-01', 'OW-08'], question: 'Can two remote buyers identify both products of a single encounter?'},
   {id: 'two-catcher-meeting', file: 'followups', revision: '7971a84d8 / 78d3c0b64', rows: ['OW-08'], question: 'Can two outside catchers tell when two inputs really met?'},
   {id: 'polarization-on-one-flight', file: 'followups', revision: '78d3c0b64', rows: ['OW-29'], question: 'Can two observers read different polarization signs on one flight?'},
   {id: 'retained-target-current-reversal', file: 'followups', revision: '78d3c0b64', rows: ['OW-01', 'OW-20'], question: 'Does reversing a measured current steer the signed target?'},

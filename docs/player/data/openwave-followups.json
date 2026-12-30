@@ -205,9 +205,32 @@
         ],
         "evidence": "THIRD.md",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a8da90dfcf1a7bdf0ba13bf86ed8aea708f99cc9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/THIRD.md"
+      },
+      {
+        "label": "Reverse a local drive before either catcher pays",
+        "substrate": "At one occupied catcher, buy a payment between its first two guide relays in either direction, then redeem the catcher. Repeat at the other catcher.",
+        "observer": "33363971 and 33360898, on separate copies",
+        "clock": "Ordered receipts and payments on each first relay’s own clock",
+        "reading": "Reversing the drive changes two local entries to four. Both successive source orders use the same inlets, and fresh deposits reproduce every release ticket. With quiet relays funded together at opening 512, 33363971 hears before paying after joint admission. Left-first admission reverses that order. This distinguishes preparation history.",
+        "values": [
+          {
+            "label": "Inward / outward drive",
+            "value": "2 / 4 entries"
+          },
+          {
+            "label": "Releases matching substitutes",
+            "value": "240 of 240 per collar"
+          },
+          {
+            "label": "Electric sign",
+            "value": "Unresolved"
+          }
+        ],
+        "evidence": "local_drive/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/96607e36be94bd73d2674bd6009648a50952eb83/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/local_drive/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a8da90dfcf1a7bdf0ba13bf86ed8aea708f99cc9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/96607e36be94bd73d2674bd6009648a50952eb83/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/README.md"
   },
   {
     "id": "crest-contact-clock",
