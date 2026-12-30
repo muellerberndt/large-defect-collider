@@ -16229,5 +16229,321 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9ac435b296ac03314c3063351990ca7bba77bac9/model/candidate_laws/level_indexed_repair/experiments/spectrometer/symmetry/late/direct/README.md"
+  },
+  {
+    "id": "two-receiver-optical-answers",
+    "title": "What can two neighbours read from one optical catch?",
+    "rows": [
+      "OW-29"
+    ],
+    "preparation": "On the Level 202 guide, a marked payment from observer 1940 reaches X. After capture, two neighbours receive records from X. Each can then ask its own question about the marks.",
+    "scope": "Paid measurements of a retained optical record on two matched collars. Identifying an electromagnetic mode or a photon’s helicity requires further measurements.",
+    "frames": [
+      {
+        "label": "Ask two neighbours after capture",
+        "substrate": "Give X three interrogation grants. It pays L, then the former inlet, then R. L is 32676876 and R is 32676866. Each receives X’s marks before the questions are chosen.",
+        "observer": "Each neighbour first hears from X. Two nearby donors send their chosen marks to a relay whose payment makes the second receipt. The neighbour’s next payee confirms its answer. Two marks mean positive, four mean negative, and every other count is kept as unresolved.",
+        "clock": "L and R each answer after their own second receipt. Neither needs the other’s clock.",
+        "reading": "Parking the captured deposit before giving the same three grants leaves X able to reach L and the former inlet. R then receives nothing from X.",
+        "values": [
+          {
+            "label": "Grants at X",
+            "value": "3"
+          },
+          {
+            "label": "Payments after capture",
+            "value": "3"
+          },
+          {
+            "label": "Payments after parking",
+            "value": "2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/705d769dfef778374ab06f77e2aa873564f80e1a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/README.md"
+      },
+      {
+        "label": "Compare two different axes",
+        "substrate": "Use the six earlier polarization preparations. Each question has two complementary settings. Choose these separately for L and R, and count every unresolved answer.",
+        "observer": "Each neighbour resolves half the trials. On its preparation axis every resolved sign is correct. On a different axis the signs split equally. When the neighbours ask about different axes, both resolve the same trial 4 times in 16 for every tested combination.",
+        "clock": "Pair the two answers by their common preparation and their paid questions.",
+        "reading": "Routing one qubit at random to L or R matches each neighbour’s individual calibration but gives zero joint detections. A source sharing three random signs with both receivers can reproduce every pooled table using a one-bit message.",
+        "values": [
+          {
+            "label": "Each resolves",
+            "value": "1/2"
+          },
+          {
+            "label": "Both resolve",
+            "value": "4 / 16"
+          },
+          {
+            "label": "Random routing control",
+            "value": "0 / 16"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/705d769dfef778374ab06f77e2aa873564f80e1a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/README.md"
+      },
+      {
+        "label": "Keep the two questions fixed",
+        "substrate": "Keep the original source labels. L always asks AB and R asks AC. The source labels list which of the four marked branches A, B, C and D were enrolled before launch.",
+        "observer": "In L,R order, sources A, B, C and D give (+,+), (+,0), (0,+) and (0,0). BCD, ACD and ABD give (−,−), (−,0) and (0,−). Here 0 means unresolved. An eighth source, ABC, ties D.",
+        "clock": "The two receivers’ answers identify each of the seven selected preparations in one run. The settings stay fixed across all seven.",
+        "reading": "For seven equally likely inputs, sending a single qubit to an independent apparatus can identify at most 2/7 on average. With prior shared entanglement the ceiling is 4/7. The paid apparatus carries enough information for seven distinct answers.",
+        "values": [
+          {
+            "label": "Correct identifications",
+            "value": "7 / 7"
+          },
+          {
+            "label": "Single-qubit ceiling",
+            "value": "2 / 7"
+          },
+          {
+            "label": "Entanglement-assisted ceiling",
+            "value": "4 / 7"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/705d769dfef778374ab06f77e2aa873564f80e1a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/705d769dfef778374ab06f77e2aa873564f80e1a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/README.md"
+  },
+  {
+    "id": "caught-two-reflector-echo",
+    "title": "Can X date two returns from one broadcast?",
+    "rows": [
+      "OW-03",
+      "OW-20",
+      "OW-30"
+    ],
+    "preparation": "After the original 1940 optical deposit, X pays L and R from one three-grant inquiry. Each observer has its own separately funded clock.",
+    "scope": "Both optical circulation senses on bounded Level 202 collars. The calibration concerns changes to a direct two-payment echo when one reflector waits. The physical lengths, signal speed and released-matter frequency remain open.",
+    "frames": [
+      {
+        "label": "Make both reflectors answer",
+        "substrate": "R already points to X. L pays two preparation jobs to bring its next available door around to X. X pays both neighbours and its middle clock station; the middle deposit is retired.",
+        "observer": "Without those two preparation jobs, L answers its junction while R pays X. With both reflectors enrolled, X receives one direct reply from each.",
+        "clock": "X counts actual incoming payments from neighbour A. Each reflector counts a separate junction’s payments.",
+        "reading": "With the launch withheld, eight X ticks pass and neither science return arrives.",
+        "values": [
+          {
+            "label": "L preparation jobs",
+            "value": "2"
+          },
+          {
+            "label": "Dark X ticks",
+            "value": "8"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/828d0b49a5cc667696c6af8a7a61ee6f737e88ec/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/README.md"
+      },
+      {
+        "label": "Hold only one return",
+        "substrate": "Park the new science deposit at one reflector and release it when that observer’s clock reaches the agreed delay. Retire the prompt return at X.",
+        "observer": "One and two local ticks held at L give X elapsed readings 1 and 2. They predict 4 when L waits four ticks. R’s prompt reading stays at zero. Swapping the reflectors gives the exchanged result.",
+        "clock": "X’s native intake records the two possible return ports separately. The return at the other wing is scored in each exposure.",
+        "reading": "All 12 held four-tick forecasts pass across both reflector choices, both original optical circulations, and the three intake settings.",
+        "values": [
+          {
+            "label": "Local hold",
+            "value": "4 ticks"
+          },
+          {
+            "label": "Added X ticks",
+            "value": "4"
+          },
+          {
+            "label": "Held predictions",
+            "value": "12 / 12"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/828d0b49a5cc667696c6af8a7a61ee6f737e88ec/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/README.md"
+      },
+      {
+        "label": "Reorder X’s clock receipt",
+        "substrate": "The two direct echo paths and purchased waits stay fixed. Put the payment from X’s clock motor first among its incoming slots.",
+        "observer": "A prompt echo now spans one X tick. The four-tick hold spans five. Both echoes still use precisely the outward and return payments on the same contacts.",
+        "clock": "The change is the placement of a local clock receipt within X’s intake.",
+        "reading": "The four-tick increment transfers; converting the absolute echo count into a physical endpoint distance needs further calibration.",
+        "values": [
+          {
+            "label": "Prompt at X",
+            "value": "0 → 1"
+          },
+          {
+            "label": "Held at X",
+            "value": "4 → 5"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/828d0b49a5cc667696c6af8a7a61ee6f737e88ec/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/828d0b49a5cc667696c6af8a7a61ee6f737e88ec/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/README.md"
+  },
+  {
+    "id": "caught-polarization-delay",
+    "title": "Can Y tell two positive optical catches apart?",
+    "rows": [
+      "OW-03",
+      "OW-29"
+    ],
+    "preparation": "Two optical preparations give positive readings at both the upstream analyser and X. After capture, Y receives independent paid clock ticks. A late purchased probe asks which distinction remains at X.",
+    "scope": "Two circulations from 1940 on matched Level 202 collars. The detector distinguishes marks retained at X after a priced capture; interpreting a recurrence as a material frequency remains open.",
+    "frames": [
+      {
+        "label": "Enrol two positive captures",
+        "substrate": "The original flights contain 5,167 or 5,169 contacts from 1940 to X. Two plate settings both leave X with a two-mark receipt.",
+        "observer": "The upstream relay and X both read positive on either setting. On copies the successful restored job at W requires a one-grant bid at X; parking its deposit raises that bid to two.",
+        "clock": "Y is absent from the source, selector and optical paths.",
+        "reading": "X has the same raw optical vote and saves the same unit on the work purchase.",
+        "values": [
+          {
+            "label": "First preparation",
+            "value": "positive"
+          },
+          {
+            "label": "Second preparation",
+            "value": "positive"
+          },
+          {
+            "label": "Work saved at X",
+            "value": "1 grant"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e08e8b4dae8bc2047a434028d17136bdd1e5b60a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/retained/README.md"
+      },
+      {
+        "label": "Ask after seven paid turns",
+        "substrate": "Buy one payment at a mark-2 or mark-4 leaf. Both leaves use the same final two inlets before X replies to Y.",
+        "observer": "With earlier plates 3 and 3, Y reads positive for mark 2 and unresolved for mark 4. With plates 5 and 5 the answers exchange places.",
+        "clock": "On fresh copies the probe is admitted after 0, 1, 2, 4 or 7 payments from Y’s clock motor. Each delay gives the same pair of answers.",
+        "reading": "The late probe distinguishes two equally positive catches. Y’s clock records waiting independently of the probe.",
+        "values": [
+          {
+            "label": "Captured trials",
+            "value": "40"
+          },
+          {
+            "label": "Resolved positive",
+            "value": "20"
+          },
+          {
+            "label": "Unresolved",
+            "value": "20"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e08e8b4dae8bc2047a434028d17136bdd1e5b60a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/retained/README.md"
+      },
+      {
+        "label": "Replace the captured unit",
+        "substrate": "Park the unit at X. On one series leave X vacant. On another, buy a fresh unmarked unit before waiting.",
+        "observer": "Every probe stops at empty X. Directly refilling X instead reproduces the entire payment word on all 40 comparisons, including Y’s late reading.",
+        "clock": "While Y waits its only receipts come from the unmarked clock motor.",
+        "reading": "The earlier marks retained at X predict the result even when its spendable unit is replaced. This detector gives the same answer after each complete clock turn.",
+        "values": [
+          {
+            "label": "Vacant X stops",
+            "value": "40 / 40"
+          },
+          {
+            "label": "Reloaded X matches",
+            "value": "40 / 40"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e08e8b4dae8bc2047a434028d17136bdd1e5b60a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/retained/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e08e8b4dae8bc2047a434028d17136bdd1e5b60a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/retained/README.md"
+  },
+  {
+    "id": "original-after-optical-capture",
+    "title": "Which optical record reaches the next receiver?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "Three optical inputs reach the same weighed X on a bounded Level 202 opening. Both analyzer settings are fixed. Separate copies pay for a restored job or release one payment to a previously unused neighbour.",
+    "scope": "The records identify a retained source distinction and its writer. The ACD and BCD inputs remain indistinguishable at the new receiver. A coherent material phase still needs its own test.",
+    "frames": [
+      {
+        "label": "Compare the arrivals at X",
+        "substrate": "Launch A, ACD or BCD at 1940, keeping the upstream analyzer at AB and the downstream analyzer at CD.",
+        "observer": "The first observer reports positive for A and negative for ACD and BCD. X receives all four marks in every case and buys the same restored job.",
+        "clock": "X reads its first receipt. All six stages of the later job contain identical paid words across these three preparations.",
+        "reading": "Across the broader menu, equality of the arrival marks predicts equality of the full paid job transcript in both directions.",
+        "values": [
+          {
+            "label": "Work purchases",
+            "value": "80"
+          },
+          {
+            "label": "Arrival masks",
+            "value": "10"
+          },
+          {
+            "label": "Distinct job transcripts",
+            "value": "10"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e08e8b4dae8bc2047a434028d17136bdd1e5b60a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/originals/README.md"
+      },
+      {
+        "label": "Identify who wrote the original",
+        "substrate": "The original records the first occasion on which its author holds just the two named marks.",
+        "observer": "For A, observer 32677792 receives from 32677799 and writes AB. For ACD or BCD, observer 1943 receives from 1936 and writes CD. X retains that signed page.",
+        "clock": "Both writers date their page at their own first receipt. Their local books and the payers' issues confirm each contact.",
+        "reading": "After the full job W and its payee also hold the matching page. Another worker already knew that page before the purchase.",
+        "values": [
+          {
+            "label": "AB writer",
+            "value": "32677792"
+          },
+          {
+            "label": "CD writer",
+            "value": "1943"
+          },
+          {
+            "label": "Writer credit",
+            "value": "1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e08e8b4dae8bc2047a434028d17136bdd1e5b60a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/originals/README.md"
+      },
+      {
+        "label": "Let X pay one unused neighbour",
+        "substrate": "Leave L vacant from before launch. After the optical arrival, fund X once and let the release clear.",
+        "observer": "L receives the same four-mark word in every case. It now holds AB after source A or CD after ACD or BCD. Putting the grant straight at L fills it without delivering any page.",
+        "clock": "L had no prior receipts or issues. Its first receipt follows X's first issue on the only paid contact.",
+        "reading": "L can distinguish the writer of a transported classical record at equal work. Distinguishing an independently varied phase at the caught target would require a different comparison.",
+        "values": [
+          {
+            "label": "Free transfers",
+            "value": "1"
+          },
+          {
+            "label": "Pages after X pays",
+            "value": "1"
+          },
+          {
+            "label": "Pages after local funding",
+            "value": "0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e08e8b4dae8bc2047a434028d17136bdd1e5b60a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/originals/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/e08e8b4dae8bc2047a434028d17136bdd1e5b60a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/optical_x/two_analysers/originals/README.md"
   }
 ]

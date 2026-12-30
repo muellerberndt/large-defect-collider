@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
     "particle_identification/photon/static_response/six_ranges/echo_calibration/replay.json": "f26d64e3079b0355729303a4ccc8305f017ff3ac",
+    "particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/replay.json": "705d769dfef778374ab06f77e2aa873564f80e1a",
+    "particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/replay.json": "828d0b49a5cc667696c6af8a7a61ee6f737e88ec",
+    "particle_identification/energy/rest_pair/optical_x/two_analysers/retained/replay.json": "e08e8b4dae8bc2047a434028d17136bdd1e5b60a",
+    "particle_identification/energy/rest_pair/optical_x/two_analysers/originals/replay.json": "e08e8b4dae8bc2047a434028d17136bdd1e5b60a",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -376,6 +380,10 @@ REPLAYS = {
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "a0949d5be74c153dfb6fbeebd5c42308ee00fc1ec400a39f8c89d8b31a42e531",
     "particle_identification/photon/static_response/six_ranges/echo_calibration/replay.json": "e6583e628d95c4379561b544367f2716d71429f2bdef69e31c060196870325a6",
     "spectrometer/symmetry/late/direct/replay.json": "4641f7a0a4f2cc21a60b01fdcd7b53d2c08ce1c379287ee1a457cb5691f5df8e",
+    "particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/replay.json": "1d54a81636e8d9aeaee96ddc9842a27dc742052c868f8fc33d5ac6bbc020a0ed",
+    "particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/replay.json": "fcddabd5b97ddc5f53b37a0d54dcc6bd59f74847baa17ef42706a6bb688608cd",
+    "particle_identification/energy/rest_pair/optical_x/two_analysers/retained/replay.json": "aa64f3ed923a70335c567d4d751969a3a8bb2a2a2e978d0ff9caeb316d14f1d1",
+    "particle_identification/energy/rest_pair/optical_x/two_analysers/originals/replay.json": "a018f70f505e198c1d1ed2e2da808d0d655d15edc3af87c2dd0d0bfba37e0824",
 }
 
 
