@@ -1,5 +1,249 @@
 [
   {
+    "id": "first-time-page",
+    "title": "An original reaches a first-time observer",
+    "rows": [
+      "OW-03",
+      "OW-04"
+    ],
+    "preparation": "Start one job at 195 after the distant source finishes. Put one resident at 547 and 474 before loading. Place five source marks at the reported stations.",
+    "scope": "The moving payment can deliver a newly formed journal page. The result tests whether first-copy supplies a material phase that advances in flight.",
+    "frames": [
+      {
+        "label": "Follow a page created in free flight",
+        "substrate": "Begin with A at 1091, B at station 354 and C at 484. Observer 417 creates its A/B original on a receipt from 354 after the original source has stopped.",
+        "observer": "547, 474 and 409 each retain 417's original on their first receipt of any kind.",
+        "clock": "The author records its fifth receipt. Each new observer records its first.",
+        "reading": "One unfunded flight carries the new page through three previously silent observers. Moving only the starting position of C changes which original they retain, although all three incoming tickets still carry A, B and C.",
+        "values": [
+          {
+            "label": "C at 484",
+            "value": "417 · receipt 5"
+          },
+          {
+            "label": "C at 417",
+            "value": "354 · receipt 1"
+          },
+          {
+            "label": "C at 1196",
+            "value": "No A/B original"
+          }
+        ],
+        "evidence": "README.md#what-409-received",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/carried_page/README.md#what-409-received"
+      },
+      {
+        "label": "Distinguish a copy from a local original",
+        "substrate": "Park C at station 2, outside the flight. The same three new observers now receive precisely A and B.",
+        "observer": "547, 474 and 409 compare who authored the A/B page each retained.",
+        "clock": "Each observer dates the original by its own local credit at authorship.",
+        "reading": "All three read their own name at credit one. With a third incoming mark, a fresh observer copies the earlier page unchanged. Neither outcome supplies a repeating material phase.",
+        "values": [
+          {
+            "label": "Through the clean segment",
+            "value": "Three local authors"
+          },
+          {
+            "label": "Credit at authorship",
+            "value": "1 at each"
+          }
+        ],
+        "evidence": "README.md#can-the-page-itself-be-a-clock",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/carried_page/README.md#can-the-page-itself-be-a-clock"
+      },
+      {
+        "label": "Replace the job before and after delivery",
+        "substrate": "Use a fresh grant at 484 before the science reaches it, or park the original spendable unit after the genuine receipt from 417 and make the same purchase.",
+        "observer": "409 compares its incoming marks and its retained A/B original against the uninterrupted flight.",
+        "clock": "The actual 417→484 receipt identifies the late replacement point.",
+        "reading": "An early replacement brings A and C on the three ABC preparations and only A when C is outside the flight. A late replacement reproduces every downstream ticket and original, even the page created during flight. Stopping at 484 leaves 409 silent.",
+        "values": [
+          {
+            "label": "Early replacement",
+            "value": "No A/B page"
+          },
+          {
+            "label": "Late replacement",
+            "value": "All 8 match uninterrupted flight"
+          }
+        ],
+        "evidence": "README.md#what-survived-replacement",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/carried_page/README.md#what-survived-replacement"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/carried_page/README.md"
+  },
+  {
+    "id": "reverse-the-free-probe",
+    "title": "A probe reads the route after the job stops",
+    "rows": [
+      "OW-04",
+      "OW-05"
+    ],
+    "preparation": "Release a single surplus at 195 on two bounded Level 202 openings. Buy four setup jobs and change which station buys the fourth.",
+    "scope": "Six sellers, a probe and a distant catcher distinguish a persistent change along a route from work redeemable at its end.",
+    "frames": [
+      {
+        "label": "Catch the same job after different routes",
+        "substrate": "The distant source finishes. Release one job at 195. Three or four local setup purchases select its starting door.",
+        "observer": "3598 receives one deposit in both launch settings. On the second opening 2232 receives it in both.",
+        "clock": "Read the final incoming receipt and the next sale in each catcher's own notebook.",
+        "reading": "Six observers along the route measure opposite changes in the price of reaching the two circuit neighbours. The endpoint gains one spendable unit either way.",
+        "values": [
+          {
+            "label": "Initial difference",
+            "value": "−3 grants"
+          },
+          {
+            "label": "Original launch, change",
+            "value": "−6"
+          },
+          {
+            "label": "Advanced launch, change",
+            "value": "+6"
+          }
+        ],
+        "evidence": "README.md#what-a-buyer-can-measure",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/README.md#what-a-buyer-can-measure"
+      },
+      {
+        "label": "Ask 559 with a fresh job",
+        "substrate": "After clearance fund one probe at 421. Hold its first 559 receipt, if present. The laboratory opens a closing purchase at 636 when the probe is held or the route clears.",
+        "observer": "559 compares the jobs it can buy immediately on the closing receipt.",
+        "clock": "The local incoming payment from 636 closes both trials.",
+        "reading": "On the original launch 559 received the probe. On the advanced launch it missed. The extra receipt lets 559 make a second payment without funding.",
+        "values": [
+          {
+            "label": "Probe arrivals",
+            "value": "1 or 0"
+          },
+          {
+            "label": "Unaided sales",
+            "value": "2 or 1"
+          },
+          {
+            "label": "Fresh grants for three neighbours",
+            "value": "1 or 2"
+          }
+        ],
+        "evidence": "README.md#can-another-observer-read-the-difference",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/README.md#can-another-observer-read-the-difference"
+      },
+      {
+        "label": "Move the deposit and check the forecast",
+        "substrate": "Move an idle resident to the original catcher before release. The free job travels one more transfer.",
+        "observer": "3415 or 2093 gains the work. Every probe ticket at 559 stays the same. On opening 878 the original-launch probe later reaches 44.",
+        "clock": "Each endpoint prices its next sale before and after its receipt.",
+        "reading": "The stored route response survives moving the final deposit. One longer-range forecast failed even though the early detection succeeded.",
+        "values": [
+          {
+            "label": "Extra science transfers",
+            "value": "1"
+          },
+          {
+            "label": "Forecast probe endpoint",
+            "value": "575 after 42"
+          },
+          {
+            "label": "Observed endpoint",
+            "value": "44 after 91"
+          }
+        ],
+        "evidence": "README.md#can-another-observer-read-the-difference",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/README.md#can-another-observer-read-the-difference"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/README.md"
+  },
+  {
+    "id": "paid-catcher-order",
+    "rows": [
+      "OW-01"
+    ],
+    "title": "Can three neighbours read the catcher’s order?",
+    "preparation": "At 33363974, a second triple of paid receipts records one of six orders. The three buyers receive three grants each, at the same local entries on every preparation. The catcher already has three payable replies.",
+    "scope": "Native records on two bounded Level 202 collars with two receipt priorities. A supplied local reporter reads the catcher’s own book and controls when it issues each ordinary reply. The preparation selects definite orders.",
+    "frames": [
+      {
+        "label": "Read one order on three local clocks",
+        "substrate": "Each buyer makes a complete three-door turn. Its third purchase pays the catcher. The reporter lets the catcher reply before or after that purchase according to the previously recorded courier order.",
+        "observer": "Buyer 0 asks whether 1 preceded 2, buyer 1 whether 2 preceded 0, and buyer 2 whether 0 preceded 1. Receive then pay means 1. Pay then receive means 0.",
+        "clock": "Each buyer compares only its own matched payment and its receipt from 33363974.",
+        "reading": "The order 012 gives 101. Swapping the last two arrivals gives 001 at the same cost.",
+        "values": [
+          {
+            "label": "012 reports",
+            "value": "101"
+          },
+          {
+            "label": "021 reports",
+            "value": "001"
+          }
+        ],
+        "evidence": "books.json.gz",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/chiral_count/flavour/product_command/shutter/second_pass/paid_report/books.json.gz"
+      },
+      {
+        "label": "Test all six answers",
+        "substrate": "Prepare each possible order. Repeat with the reporter blinded and with its answers inverted. The nine extra grants are admitted before reporting begins.",
+        "observer": "Pooling the three notebooks identifies all six ordinary orders. Blinding the reporter gives 101 every time. Inverting its rule complements every answer on the same input.",
+        "clock": "All settings buy twelve directed payments through the report. The 393 later free payments have identical local words.",
+        "reading": "The timing of ordinary acknowledgements can reliably carry information recorded in the catcher’s earlier receipts.",
+        "values": [
+          {
+            "label": "Distinguished orders",
+            "value": "6/6"
+          },
+          {
+            "label": "Report payments",
+            "value": "12"
+          },
+          {
+            "label": "Later free payments",
+            "value": "393"
+          }
+        ],
+        "evidence": "read.py",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/chiral_count/flavour/product_command/shutter/second_pass/paid_report/read.py"
+      },
+      {
+        "label": "Compare two populations",
+        "substrate": "Enroll 012 or 210 with equal frequency in the first menu, and 021 or 120 in the second.",
+        "observer": "Each outside observer has the same individual notebook distribution on both menus. Pair the reports of buyers 33363971 and 33363973 on the same trial. Their bits disagree on the first menu and agree on the second.",
+        "clock": "The pooled comparison uses two native oppositely directed exchanges at each buyer, on its own journal.",
+        "reading": "Two buyers identify the menu in every enrolled case despite matching one-observer histories.",
+        "values": [
+          {
+            "label": "Indistinguishable single observers",
+            "value": "49"
+          },
+          {
+            "label": "Correct paired outcomes",
+            "value": "4/4"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/chiral_count/flavour/product_command/shutter/second_pass/paid_report/README.md"
+      },
+      {
+        "label": "What would an electric phase add?",
+        "substrate": "The purchased readout identifies the complete prepared order on each trial. Any ordinary later programme on these fixed histories acts on those six possible inputs.",
+        "observer": "The greatest probability difference that any readout can obtain between two such populations equals their total variation distance. The pooled reports attain it.",
+        "clock": "Conditioning further purchases on the old receipts or on the new paid reports is included.",
+        "reading": "A phase test still needs an independently driven effect at fixed order populations. The inversion control shows that changing the reporter alone can reverse all three signs.",
+        "values": [
+          {
+            "label": "Ordinary gap at equal populations",
+            "value": "0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/chiral_count/flavour/product_command/shutter/second_pass/paid_report/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/chiral_count/flavour/product_command/shutter/second_pass/paid_report/README.md"
+  },
+  {
     "id": "five-doors-two-clocks",
     "title": "Five remote doors and two clocks",
     "rows": [
@@ -91,9 +335,32 @@
         ],
         "evidence": "finer_clock/README.md",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/52a6c5a817c8a72c1256b220f133dca0eb8d7cee/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/phase_source/finer_clock/README.md"
+      },
+      {
+        "label": "Bracket each mark with a third source",
+        "substrate": "293 receives one deposit. Its payments to 240 release a three-job relay, including a payment to 195. The two older pilots and the science and reference keep their funding.",
+        "observer": "240 can bracket 26 marks and all three arrivals at 195 between its own consecutive receipts from 293. Each bracket uses a paid relay to 195 and a signed payment back.",
+        "clock": "Count 240’s receipts from 293. Bin zero contains 195’s first science return on each release.",
+        "reading": "Each of 25 successive periods at 195 spans 31 or 32 bins. Delaying one motor group changes two gaps to 16 and 47 despite identical endpoint counts and identical older books. Dating the returns in another clock’s units requires a calibration. A moving product’s own age remains unmeasured.",
+        "values": [
+          {
+            "label": "356 · science / reference",
+            "value": "674 / 768 bins"
+          },
+          {
+            "label": "358 · science / reference",
+            "value": "580 / 768 bins"
+          },
+          {
+            "label": "Delayed group · two gaps",
+            "value": "16 then 47"
+          }
+        ],
+        "evidence": "finer_clock/third_train/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/phase_source/finer_clock/third_train/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/52a6c5a817c8a72c1256b220f133dca0eb8d7cee/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/phase_source/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c9e95c075003666728be474fc1e6e28237a7722f/model/candidate_laws/level_indexed_repair/experiments/outer_binding/guide_modes/opposite_attachment/last_job/phase_source/README.md"
   },
   {
     "id": "work-at-the-return-deadline",
