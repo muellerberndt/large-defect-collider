@@ -27,6 +27,12 @@ REPLAY_REVISIONS = {
     "collective_current/phase_transport/half_rate/subclock/work_ticks/replay.json": "0c6e8b18e842efd207363cf4e67220f0d20853c8",
     "collective_current/phase_transport/half_rate/subclock/work_ticks/command/replay.json": "89261d1a6a32e210c4de2ebf55082318a8d8e258",
     "collective_current/phase_transport/half_rate/work_ruler/collars/replay.json": "b501b87da1f24442f9f56cc9a04434c738795ac4",
+    "openwave/charge/determinant_sweep/screen_survey/loop_coverage/replay.json": "91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e",
+    "collective_current/phase_transport/half_rate/work_ruler/full_screen/replay.json": "91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e",
+    "collective_current/phase_transport/radiated_phase/replay.json": "9c63d0987117efb340c2876f1efcb39f494c3a16",
+    "collective_current/phase_transport/radiated_phase/work_ruler/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
+    "collective_current/phase_transport/radiated_phase/capture_work/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
+    "collective_current/phase_transport/radiated_phase/chronology/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -412,6 +418,12 @@ REPLAYS = {
     "collective_current/phase_transport/half_rate/subclock/work_ticks/replay.json": "830fd84a777065f4b63e8815499bed47a33355df86803becdcce394a5c6f41af",
     "collective_current/phase_transport/half_rate/subclock/work_ticks/command/replay.json": "8abbe713499a1958fe366b0e54d80867146687554dff23120387a366ecc55cd3",
     "collective_current/phase_transport/half_rate/work_ruler/collars/replay.json": "9249e4ed70d737ee0d479b1d4d061bb96fb4cfe43c7be6996c786c2ccd3cc130",
+    "openwave/charge/determinant_sweep/screen_survey/loop_coverage/replay.json": "a13e8fdca6455497449f01964d467b66801b5c4277c5220e96aa2c1228b346fc",
+    "collective_current/phase_transport/half_rate/work_ruler/full_screen/replay.json": "03fd4ec55508fd1d230319b3cbba4fefe29f3687873a26b592b4106b25fbc353",
+    "collective_current/phase_transport/radiated_phase/replay.json": "a65115ef19a8923481e9e291b7f1f4ff923b696ac7740f0f432ffe60396aaf79",
+    "collective_current/phase_transport/radiated_phase/work_ruler/replay.json": "8d19fd6d9f9ed9c372e3d860dc8d50f8525e8ffa61c992f42b113e44983516b6",
+    "collective_current/phase_transport/radiated_phase/capture_work/replay.json": "0d8197fc48efbe6e29efa518d1ba89a2b201a402b5f6be35c2c53774aceb6662",
+    "collective_current/phase_transport/radiated_phase/chronology/replay.json": "d016063c30972a3e230166b82e7843276888cfc749ab910e2722743d0873cbd4",
 }
 
 

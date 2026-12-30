@@ -17598,5 +17598,433 @@
       }
     ],
     "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b501b87da1f24442f9f56cc9a04434c738795ac4/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/work_ruler/collars/README.md"
+  },
+  {
+    "id": "retained-loop-phase-coverage",
+    "rows": [
+      "OW-01",
+      "OW-12"
+    ],
+    "title": "Can two routes leave the same priced catch?",
+    "preparation": "One marked grant travels on a prepared odd circuit from register 0 to a vacant register 1. After clearance the catcher buys its next job.",
+    "scope": "Native paid routes and matching endpoint records. Complete phase coverage and the bright/dark forecast assume a common, coherent, reciprocal product phase.",
+    "frames": [
+      {
+        "label": "Pay for the same job after two different flights",
+        "substrate": "Reverse the odd circuits; give the vacant catcher the same ready door on every opening. A vacant first relay stops the matching control.",
+        "observer": "Register 1 receives from the same neighbour at its first credit and later pays that neighbour back. It needs an extra grant when the flight was stopped.",
+        "clock": "The first incoming receipt and the next issue are both recorded at credit 1. In the blocked control the issue is at credit 0.",
+        "reading": "Every caught grant saved one actual grant on the same paid job.",
+        "values": [
+          {
+            "label": "Caught circuits at Levels 1 / 2",
+            "value": "12 / 50"
+          },
+          {
+            "label": "Price after arrival / blocked",
+            "value": "1 / 2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e/model/candidate_laws/level_indexed_repair/openwave/charge/determinant_sweep/screen_survey/loop_coverage/README.md"
+      },
+      {
+        "label": "Ask the relay to distinguish the flights",
+        "substrate": "Compare the nine- and thirteen-contact guides on the complete Level 2 sphere. Register 0 launches once on each.",
+        "observer": "The launcher and catcher record identical complete notebooks through the paid job. Register 4 names the recipients of its first issue.",
+        "clock": "The relay’s own first outgoing payment identifies the branch. The catcher’s clock records one receipt in both cases.",
+        "reading": "A coherent phase comparison must account for this accessible record of the path.",
+        "values": [
+          {
+            "label": "Contacts on the two flights",
+            "value": "9 / 13"
+          },
+          {
+            "label": "Register 4 paid",
+            "value": "67 / 29"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e/model/candidate_laws/level_indexed_repair/openwave/charge/determinant_sweep/screen_survey/loop_coverage/README.md"
+      },
+      {
+        "label": "Predict a held phase comparison",
+        "substrate": "Allow a reciprocal scalar phase on each physical two-lane link. Compare every closed individual return with the additional paths ending at the same catcher.",
+        "observer": "If observers qualify a common phase channel, 49 additional relative phases on Level 2 determine all remaining loop phases. One proposed link assignment reverses just the nine-versus-thirteen comparison in this basis.",
+        "clock": "Each phase comparison uses two separately mounted paths between the same endpoint registers.",
+        "reading": "A calibrated coherent comparison of the selected pair would distinguish relative phases +1 and −1. The present native price is identical.",
+        "values": [
+          {
+            "label": "Independent closed returns",
+            "value": "268"
+          },
+          {
+            "label": "Additional comparisons",
+            "value": "49"
+          },
+          {
+            "label": "Total independent phases",
+            "value": "317"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e/model/candidate_laws/level_indexed_repair/openwave/charge/determinant_sweep/screen_survey/loop_coverage/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e/model/candidate_laws/level_indexed_repair/openwave/charge/determinant_sweep/screen_survey/loop_coverage/README.md"
+  },
+  {
+    "id": "work-ruler-order-reversal",
+    "title": "Which four-contact distance reads larger?",
+    "rows": [
+      "OW-30"
+    ],
+    "preparation": "Three previously enrolled phase receivers independently spend the same dose on copies of the same Level 202 opening and compare their registered extra issues.",
+    "scope": "Complete-screen work calibration at finite dose; assigning physical distances and identifying a free matter mode require separate measurements.",
+    "frames": [
+      {
+        "label": "Four contacts on either side",
+        "substrate": "Keep the same three receivers, the same doors and the prepared traffic. Repeat each purchase with no added grant.",
+        "observer": "The left, central and right receivers count how many extra jobs they issue. At 192 grants, the left side reads larger.",
+        "clock": "Each receiver closes its own book at clearance. There is no common tick in this count.",
+        "reading": "Giving the same readings as incoming credits alone drops the squared comparisons by 2/3; each buyer must also count its own admission.",
+        "values": [
+          {
+            "label": "Left–centre",
+            "value": "755 / 576"
+          },
+          {
+            "label": "Centre–right",
+            "value": "747 / 576"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/work_ruler/full_screen/README.md"
+      },
+      {
+        "label": "Predict a reversal",
+        "substrate": "Use actual reciprocal contacts within 72 steps and the capacity bound for the full-screen collector placement.",
+        "observer": "Before the held measurements, a finite work bound put the right limiting distance above the left, for any common starting door setting.",
+        "clock": "Both purchasers settle a copy of the same preparation. Their service order may differ.",
+        "reading": "At 2,097,152 grants per buyer the sign must reverse, including the finite-dose error from unfinished three-door turns.",
+        "values": [
+          {
+            "label": "Left limit",
+            "value": "1.3057309–1.3057606"
+          },
+          {
+            "label": "Right limit",
+            "value": "1.3058870–1.3059191"
+          }
+        ],
+        "evidence": "PROOF.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/work_ruler/full_screen/PROOF.md"
+      },
+      {
+        "label": "Open the high-budget counts",
+        "substrate": "First spend 4,096 and 16,384 grants per buyer, then check the predicted sign at 2,097,152. Use the larger collar to test all artificial exits.",
+        "observer": "Left still leads by one numerator count at 4,096. Right leads by four at 16,384, and by 987 at the largest budget.",
+        "clock": "The ordinary ordered 4,096-grant histories match each named receiver’s payer. The higher buys use the same law’s schedule-independent per-door counts.",
+        "reading": "No payment touched the 300-contact artificial edge. On this quietly prepared full sphere the ordering genuinely changes with the instrument budget.",
+        "values": [
+          {
+            "label": "High-budget right minus left",
+            "value": "987 / 6,291,456"
+          },
+          {
+            "label": "Largest firing radius",
+            "value": "246 contacts"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/work_ruler/full_screen/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/half_rate/work_ruler/full_screen/README.md"
+  },
+  {
+    "id": "radiated-clocked-pulse",
+    "title": "Can a local collision send a signed pulse to three observers?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "On four stripes of previously funded traffic, make two ordinary payments on each of two paths ending at 65180. Release the entire apparatus. Three distant receivers retain the original opening.",
+    "scope": "A localized collision and two separately prepared finite trains predict signed pulse transport on the named receipt clocks. A massive dispersion law and the independent durations of those clocks remain open.",
+    "frames": [
+      {
+        "label": "Release two paths at one source",
+        "substrate": "Either path reaches the same four-step circuit. When both changes coincide, ordinary service sends one through a second door into the travelling branch.",
+        "observer": "64157 counts 64132's receipts. In the second intake both other neighbours pay. In the third neither pays. Waiting for one named source receipt shifts this pair to ticks 3 and 4.",
+        "clock": "Each paid intake must close with an issue before it is scored.",
+        "reading": "The blank and either path alone give zero at every enrolled receiver through tick nine on the wide preparation.",
+        "values": [
+          {
+            "label": "Preparation radius",
+            "value": "2 contacts"
+          },
+          {
+            "label": "Joint reading",
+            "value": "+1, −1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c63d0987117efb340c2876f1efcb39f494c3a16/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/README.md"
+      },
+      {
+        "label": "Open the held receiver",
+        "substrate": "Prepare the same ports, holdings and physical collectors at their original locations. Widen the striped region from 25 to 44 contacts.",
+        "observer": "64157 first reads positive on tick 2, 62751 on tick 4 and 62737 on tick 6. Each gives a negative reading on its next tick.",
+        "clock": "With the source delayed by one payment, the respective positive ticks become 3, 5 and 7.",
+        "reading": "At radius 25 only the first two detected the pulse. At radius 15 only the nearest detected it.",
+        "values": [
+          {
+            "label": "Stations distinguishing source at 15 / 25 / 44 contacts",
+            "value": "1 / 2 / 3"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c63d0987117efb340c2876f1efcb39f494c3a16/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/README.md"
+      },
+      {
+        "label": "Double the spacing of a finite train",
+        "substrate": "Prepare two ordinary pulses at once in a bounded source region. Change only the second starting path to double the chosen spacing.",
+        "observer": "The held 62737 sees peaks on ticks 5 and 7 for the short spacing, and 5 and 9 for the long spacing. Each negative lobe follows one tick later.",
+        "clock": "Delaying the source by one receipt shifts both peaks by one on all three clocks.",
+        "reading": "One station interval per two ticks holds at both imposed spacings. The periods of freely recurring matter modes remain unmeasured.",
+        "values": [
+          {
+            "label": "Held short-spacing peaks",
+            "value": "5, 7"
+          },
+          {
+            "label": "Held long-spacing peaks",
+            "value": "5, 9"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c63d0987117efb340c2876f1efcb39f494c3a16/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/README.md"
+      },
+      {
+        "label": "Compare the two single inputs",
+        "substrate": "Use the delayed four-tick preparation. Withhold each input in turn while keeping the wider traffic and detector fixed.",
+        "observer": "At 62737 on ticks 10 and 11 the nearer input alone gives 0,0 and the farther gives −1,0. Both together give +1,−1. The blank gives 0,0.",
+        "clock": "The same named payer dates both local intakes in every trial.",
+        "reading": "Both wide windows reproduce the discrepancy with linear addition for this observable.",
+        "values": [
+          {
+            "label": "Joint minus singles plus blank",
+            "value": "+2, −1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c63d0987117efb340c2876f1efcb39f494c3a16/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/9c63d0987117efb340c2876f1efcb39f494c3a16/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/README.md"
+  },
+  {
+    "id": "ruler-after-pulse",
+    "title": "Do equal arrival lags buy equal distances?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "Release a localized disturbance at the junction on the actual four-stripe preparation. Let all three receivers record the pulse before any observer buys a work survey.",
+    "scope": "The transported signal and post-arrival work are measured at the same stations on a prepared Level 202 screen. Clock-rate equality, physical length and a dispersion law need independent measurements.",
+    "frames": [
+      {
+        "label": "Follow one pulse on three clocks",
+        "substrate": "Two locally funded paths meet at 65180. Once the four early payments are made, the apparatus runs freely.",
+        "observer": "64157 records a positive intake on tick 2 and a negative one on tick 3. The same ordered pair reaches 62751 on its ticks 4 and 5, and 62737 on its ticks 6 and 7. Each clock counts its own incoming payments.",
+        "clock": "All three complete the first nine scored clock intakes before the survey grant. The blank and either single path give zero on those readings.",
+        "reading": "The same three receivers can now compare the arrival pattern with their own work bills.",
+        "values": [
+          {
+            "label": "First observer",
+            "value": "2, 3"
+          },
+          {
+            "label": "Second observer",
+            "value": "4, 5"
+          },
+          {
+            "label": "Third observer",
+            "value": "6, 7"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/README.md"
+      },
+      {
+        "label": "Raise the survey budget",
+        "substrate": "After the pulse, give one observer 96 or 192 extra grants on an independent copy. Keep a zero-grant copy with the same prefix.",
+        "observer": "The first and second adjacent pairs have equal squared work prices at 96 grants. Increasing the grant reveals a difference between their prices, while all three signed arrival records stay fixed.",
+        "clock": "At the held dose, payer and payee confirm their ticket labels. The last occupied shell to issue is 126. No survey payment reaches the radius-150 boundary.",
+        "reading": "Equal two-step lags on separate receipt clocks coexist with unequal adjacent work prices.",
+        "values": [
+          {
+            "label": "96 grants, left / right",
+            "value": "377 / 377 over 288"
+          },
+          {
+            "label": "192 grants, left / right",
+            "value": "753 / 756 over 576"
+          },
+          {
+            "label": "192 grants, outer pair",
+            "value": "974 over 576"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/README.md"
+      },
+      {
+        "label": "Test a travelling-wave interpretation",
+        "substrate": "Repeat the survey after two finite trains of different prepared spacing. All eight tested release and timing settings yield the same purchase counts.",
+        "observer": "If the three work chords are Euclidean distances, they form a strict triangle. A plane wave can still have equal projected steps along the two unequal sides.",
+        "clock": "Interpreting two local ticks as the same physical duration across the three receivers requires clock calibration.",
+        "reading": "The observed travel and work permit a nondispersive pulse train. The imposed spacings do not determine a free mode’s frequency or mass.",
+        "values": [
+          {
+            "label": "Prepared train spacings",
+            "value": "2 and 4 ticks"
+          },
+          {
+            "label": "Matched work preparations / cuts",
+            "value": "8 of 8"
+          },
+          {
+            "label": "Full-support collars",
+            "value": "150 and 220"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/work_ruler/README.md"
+  },
+  {
+    "id": "capturing-the-passing-crest",
+    "rows": [
+      "OW-03",
+      "OW-04",
+      "OW-30"
+    ],
+    "title": "Can the middle observer spend a passing crest?",
+    "preparation": "Two pairs of ordinary paid paths meet at 65180. Three stations in the striped region date the outward pulse on receipts from their own clock neighbours.",
+    "scope": "Observed work available at a local date, paid interception and a continuous two-lobe work account on two Level 202 windows. Invariant particle energy is open.",
+    "frames": [
+      {
+        "label": "Buy the same twelve jobs at each station",
+        "substrate": "On independent copies try twelve consecutive payments, four to each neighbour. Add one grant after a refusal and retry.",
+        "observer": "The crest pays for three jobs before any new funding. The trough pays for one. The blank pays for two.",
+        "clock": "At 64157, 62751 and 62737 the respective crest arrives on local tick 2, 4 and 6. The trough follows one tick later.",
+        "reading": "The moving surplus buys a real job earlier.",
+        "values": [
+          {
+            "label": "Price at crest / blank / trough",
+            "value": "9 / 10 / 11"
+          },
+          {
+            "label": "Bilateral job payments checked",
+            "value": "864"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/capture_work/README.md"
+      },
+      {
+        "label": "Hold one local payment until the next clock receipt",
+        "substrate": "62751 pays two neighbours at the crest. It holds one further grant until its next receipt from clock payer 62748, then pays 62746.",
+        "observer": "62737 still reads the normal pulse if the appointment is one tick early. At the crest the hold instead suppresses both lobes. The same gate leaves the blank unchanged.",
+        "clock": "Its own clock dates the middle release at tick 5 or 6. The downstream observer independently dates its two signal readings.",
+        "reading": "When the third payment waits, 62737’s first 278 words agree with the untreated blank. The next one differs.",
+        "values": [
+          {
+            "label": "Downstream pass / hold",
+            "value": "+1, −1 / 0, 0"
+          },
+          {
+            "label": "Matching local words",
+            "value": "278"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/capture_work/README.md"
+      },
+      {
+        "label": "Account for both lobes on one continuous history",
+        "substrate": "Count every receipt and payment from the beginning of the crest intake through the jobs following the trough. Include the clock-free intake between them.",
+        "observer": "At each receiver source and blank agree on every directed-door count across this window. One fresh grant supplied on the blank reproduces the downstream crest alone.",
+        "clock": "The full account spans two identified intakes at the same station. A later source launch shifts both dates by one local tick.",
+        "reading": "The measured advantage is a change in when the funds are available. The assay finds no net extra grant in the completed two-lobe window.",
+        "values": [
+          {
+            "label": "Received / paid",
+            "value": "5 / 5"
+          },
+          {
+            "label": "Downstream after funding the blank",
+            "value": "+1, 0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/capture_work/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/capture_work/README.md"
+  },
+  {
+    "id": "dating-one-pulse",
+    "title": "Can one clock date both ends of a flight?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "Let two paid paths meet at 65180. Three receivers on the prepared stripe record the same crest, then pool matched local tickets with their neighbours.",
+    "scope": "The immediate and delayed releases give bounds on the middle observer's clock. Physical tick duration and a free matter frequency remain open.",
+    "frames": [
+      {
+        "label": "Date the first and last crest",
+        "substrate": "After the local collision no additional grant drives the flight. Each receiver closes its intake by making a payment.",
+        "observer": "62751 finds a chain from the first crest to its own record and a second chain to the held detector. Ten of its consecutive ledger entries lie between the outer confirmations.",
+        "clock": "62751 dates the first after its tick 1 and before tick 4. It dates the last after tick 4 and before tick 7.",
+        "reading": "One named clock brackets the two detections. The three receiver clocks need no shared origin or rate for this comparison.",
+        "values": [
+          {
+            "label": "Middle ledger words between outer crests",
+            "value": "17 through 26"
+          },
+          {
+            "label": "Middle crest confirmed at word",
+            "value": "22"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/chronology/README.md"
+      },
+      {
+        "label": "Delay the launch and withhold the source",
+        "substrate": "Wait one source payment before releasing both paths, then repeat the matched blank.",
+        "observer": "The delayed crest moves all the bounds one middle tick. The blank keeps the same tick brackets but all three detectors read zero.",
+        "clock": "In the delayed run the middle station writes words 23 through 32 between the two outer crests.",
+        "reading": "The matched tickets establish an order. The signed readings and source controls identify the pulse.",
+        "values": [
+          {
+            "label": "Remote crest readings, joint launch",
+            "value": "+1, +1, +1"
+          },
+          {
+            "label": "Matched blank",
+            "value": "0, 0, 0"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/chronology/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/chronology/README.md"
   }
 ]
