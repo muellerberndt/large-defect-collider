@@ -40,6 +40,7 @@ REPLAY_REVISIONS = {
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/replay.json": "8bcbe78ea0e6d999fe4a801f4ddb591f22defdad",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/panel/replay.json": "8bcbe78ea0e6d999fe4a801f4ddb591f22defdad",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/single_redemption/replay.json": "2c0e7a284b1905cc19ee762081eee28665391fcf",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/single_redemption/integrality/replay.json": "48753aa00ecce458ec3e772e7c5999017ddbb048",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -438,6 +439,7 @@ REPLAYS = {
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/replay.json": "e77f8a2f3654a32bf05c0741499fd76a526f2aa5e410b48c8e5ec1005a35c8fd",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/receipt_phase/panel/replay.json": "946b215a94fb96a46c9cb1dfa7f9f2fa80ff9f570580f6a5ca3b84e9f69295ae",
     "particle_identification/energy/rest_pair/optical_x/mobile_meter/single_redemption/replay.json": "3e3a759a527a465828763f56f2d0a5e0e7ff04ac03d5872c40e94eaf6326ae90",
+    "particle_identification/energy/rest_pair/optical_x/mobile_meter/single_redemption/integrality/replay.json": "3684f6e9feec37746b09b23a405a04c4fb3db8f9e2d30c55a44e3635906af5ce",
 }
 
 

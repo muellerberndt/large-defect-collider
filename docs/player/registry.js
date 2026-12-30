@@ -85,6 +85,7 @@ export const openwaveCases = [
   {id: 'price-a-mobile-phase', file: 'followups', revision: '8bcbe78ea', rows: ['OW-01', 'OW-12'], question: 'Can one moving deposit shift a remote clock?'},
   {id: 'four-source-receipt-panel', file: 'followups', revision: '8bcbe78ea', rows: ['OW-01', 'OW-12'], question: 'Can local receipt clocks identify a hidden mixture?'},
   {id: 'single-redemption-signed-work', file: 'followups', revision: '2c0e7a284', rows: ['OW-01', 'OW-12'], question: 'What do the receivers measure after the moving input is spent once?'},
+  {id: 'signed-work-with-vacancies', file: 'followups', revision: '48753aa00', rows: ['OW-01', 'OW-12'], question: 'Can a silent catch have a sharp signed reading?'},
   {id: 'next-direct-receipt', file: 'followups', revision: '9ac435b29', rows: ['OW-03'], question: 'Can Bea predict Ada’s next payment?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},
