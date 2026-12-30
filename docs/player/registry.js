@@ -108,6 +108,7 @@ export const openwaveCases = [
   {id: 'charge-source-and-custody', file: 'followups', revision: '7f456fbda / 245dbfd42 / 70f0f44a9 / ad95634aa', rows: ['OW-01', 'OW-12'], question: 'What does Y’s signed reading follow?'},
   {id: 'terminal-field-work', file: 'followups', revision: '667851d8b', rows: ['OW-01', 'OW-12'], question: 'Where does the work go when both faces read zero?'},
   {id: 'three-return-calibration', file: 'followups', revision: '2f493bd37', rows: ['OW-03', 'OW-07'], question: 'Can two panels recognize a return from five openings?'},
+  {id: 'exchange-at-one-junction', file: 'followups', revision: 'a14f845da', rows: ['OW-07'], question: 'Can one observer tell whether two releases exchanged?'},
   {id: 'two-rate-phase-comparison', file: 'followups', revision: 'a343728d9 / b2195979d / 18801fb65', rows: ['OW-01', 'OW-03', 'OW-12'], question: 'Can Bea distinguish a third turn from an earlier payment?'},
   {id: 'caught-relative-doors', file: 'followups', revision: 'b2195979d', rows: ['OW-01', 'OW-12'], question: 'Can one caught unit turn a relative reading?'},
   {id: 'five-reflected-arrivals', file: 'followups', revision: 'b2195979d', rows: ['OW-01', 'OW-29', 'OW-30'], question: 'Can the same arrival answer five questions?'},
