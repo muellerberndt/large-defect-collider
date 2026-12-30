@@ -100,6 +100,7 @@ export const openwaveCases = [
   {id: 'shutters-after-launch', file: 'followups', revision: 'b5b90c44c', rows: ['OW-07', 'OW-29'], question: 'What does the receiver learn when shutters change after launch?'},
   {id: 'two-flank-receipt-dates', file: 'followups', revision: 'b5b90c44c', rows: ['OW-29', 'OW-30'], question: 'Can one travelling signal explain both flank receivers?'},
   {id: 'free-return-job-prices', file: 'followups', revision: 'b5b90c44c', rows: ['OW-31'], question: 'Who can spend the returning surplus?'},
+  {id: 'blind-phase-standards', file: 'followups', revision: 'ed9c73ca3', rows: ['OW-01'], question: 'Can Ada and Bea distinguish a third turn from zero?'},
   {id: 'next-direct-receipt', file: 'followups', revision: '9ac435b29', rows: ['OW-03'], question: 'Can Bea predict Ada’s next payment?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},
