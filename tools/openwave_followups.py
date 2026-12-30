@@ -8,6 +8,10 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
+    "particle_identification/charge/ordinary_source/phase_subdivision/common_catch/relative_doors/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
+    "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/time_choice/returned_arrival/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
+    "particle_identification/photon/static_response/return_spectrum/independent_clock/ordered_marks/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
     "particle_identification/photon/static_response/six_ranges/echo_calibration/replay.json": "f26d64e3079b0355729303a4ccc8305f017ff3ac",
     "particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/replay.json": "705d769dfef778374ab06f77e2aa873564f80e1a",
     "particle_identification/energy/rest_pair/optical_x/two_analysers/two_receivers/ranging/replay.json": "828d0b49a5cc667696c6af8a7a61ee6f737e88ec",
@@ -287,6 +291,10 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
+    "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "46515974908dbcfcd600e390561034861a97e6ba79834fda8b1adf07f9293fe0",
+    "particle_identification/charge/ordinary_source/phase_subdivision/common_catch/relative_doors/replay.json": "8864644a14327ee825d561b52a5d286e8b5d134295cb7e9c4bdfd7d12cab3878",
+    "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/time_choice/returned_arrival/replay.json": "f5bbef7c18bff4005854c5d05c8eb691ad4ed63046edea0e3ef1dc20758a4e9d",
+    "particle_identification/photon/static_response/return_spectrum/independent_clock/ordered_marks/replay.json": "ac43550aa52e204e2e4c41f25d0f7631654b0a3608fe06a0cb508559e8191d15",
     "radial_origin/replay.json": "2764d7914b1e408245dc55eedd1e434d4321acb01c8bbe09facda9e48a11ec0a",
     "outlet_bounds/replay.json": "6e520d9f5163209d5154db27188fea9541be96a9854d15adca86e81d333a1b8d",
     "moving_response/replay.json": "dbbd1ec092d0f3dab22387717ec3807d37830fe174d771275a2d38e443b6421f",
