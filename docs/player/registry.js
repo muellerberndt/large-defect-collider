@@ -78,6 +78,7 @@ export const openwaveCases = [
   {id: 'ruler-after-pulse', file: 'followups', revision: 'a98a8ccd8', rows: ['OW-03', 'OW-30'], question: 'Do equal arrival lags buy equal distances?'},
   {id: 'capturing-the-passing-crest', file: 'followups', revision: 'a98a8ccd8', rows: ['OW-03', 'OW-04', 'OW-30'], question: 'Can the middle observer spend a passing crest?'},
   {id: 'dating-one-pulse', file: 'followups', revision: 'a98a8ccd8', rows: ['OW-03', 'OW-30'], question: 'Can one clock date both ends of a flight?'},
+  {id: 'ordinary-pulse-survey', file: 'followups', revision: '950037844', rows: ['OW-03', 'OW-30'], question: 'Do ordinary openings imitate the travelling pulse?'},
   {id: 'next-direct-receipt', file: 'followups', revision: '9ac435b29', rows: ['OW-03'], question: 'Can Bea predict Ada’s next payment?'},
   {id: 'three-catch-histories', file: 'followups', group: '2b', revision: 'e545b5547', rows: ['OW-24'], question: 'Which earlier payments can the three capture witnesses place in their shared past?'},
   {id: 'nested-charge', file: 'followups', revision: '0b3c92e11', rows: ['OW-14', 'OW-20'], question: 'Where does the compensating signed reading go?'},

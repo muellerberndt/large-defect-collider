@@ -33,6 +33,7 @@ REPLAY_REVISIONS = {
     "collective_current/phase_transport/radiated_phase/work_ruler/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
     "collective_current/phase_transport/radiated_phase/capture_work/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
     "collective_current/phase_transport/radiated_phase/chronology/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
+    "collective_current/phase_transport/radiated_phase/ordinary/replay.json": "95003784477eac88747af53113015fcbcab3fb67",
     "spectrometer/symmetry/late/direct/replay.json": "9ac435b296ac03314c3063351990ca7bba77bac9",
     "particle_identification/energy/rest_pair/optical_x/neutral_catch/replay.json": "ca5ace46e80960f84ed6e29e119b7c9111d75fc6",
     "particle_identification/energy/recoil/shared_motion_reading/replay.json": "3dba4f1aeed60a48caaa628788a0f623ab6ac7de",
@@ -424,6 +425,7 @@ REPLAYS = {
     "collective_current/phase_transport/radiated_phase/work_ruler/replay.json": "8d19fd6d9f9ed9c372e3d860dc8d50f8525e8ffa61c992f42b113e44983516b6",
     "collective_current/phase_transport/radiated_phase/capture_work/replay.json": "0d8197fc48efbe6e29efa518d1ba89a2b201a402b5f6be35c2c53774aceb6662",
     "collective_current/phase_transport/radiated_phase/chronology/replay.json": "d016063c30972a3e230166b82e7843276888cfc749ab910e2722743d0873cbd4",
+    "collective_current/phase_transport/radiated_phase/ordinary/replay.json": "43b84a664ba257616c48769ced3ba809cfb7714cf66214a2949275d8103808bb",
 }
 
 
