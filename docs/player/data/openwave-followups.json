@@ -1,5 +1,280 @@
 [
   {
+    "id": "two-catcher-meeting",
+    "title": "Can two outside catchers tell when two inputs really met?",
+    "rows": [
+      "OW-08"
+    ],
+    "preparation": "Release two opposite sources on a six-worker Level 202 ring. Give the sources distinct labels and each exterior catcher a third label. Repeat the two releases successively as controls.",
+    "scope": "Two separated catchers certify a common interaction on specified finite preparations. The sign of the terminal work and the species of each product require separate measurements.",
+    "frames": [
+      {
+        "label": "Read the two receipts",
+        "substrate": "In opening 15 the two available grants met before the ring worker paid its next two neighbours.",
+        "observer": "At the two occupied catchers, 33363974 and 33360903, each retained source-pair page names its own feeder and that feeder’s second receipt.",
+        "clock": "Each feeder dates its original page by receipts on its own clock.",
+        "reading": "The feeders are neighbours on the ring. This particular pair of dated pages certifies a meeting on the enrolled apparatus.",
+        "values": [
+          {
+            "label": "First feeder date",
+            "value": "2"
+          },
+          {
+            "label": "Second feeder date",
+            "value": "2"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/README.md"
+      },
+      {
+        "label": "Release the same inputs separately",
+        "substrate": "Wait for the first grant to stop before admitting the second. Swap their order and repeat.",
+        "observer": "The same two catchers get paid. Only the first one retains a page joining both source labels in this example.",
+        "clock": "Without its third reference label a catcher that first receives both source labels dates its own page at receipt one.",
+        "reading": "Two copies of both source labels alone would falsely report 417 meetings across the original controls and joint exposures without a meeting.",
+        "values": [
+          {
+            "label": "Meetings certified by catchers",
+            "value": "46 of 210"
+          },
+          {
+            "label": "False reports",
+            "value": "0 of 6,351"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/README.md"
+      },
+      {
+        "label": "Reverse the six priority orders",
+        "substrate": "Reverse the order of incoming tickets at all six ring workers and keep the source loading and exterior rule fixed.",
+        "observer": "The catchers use the same two feeder dates to predict whether any interior worker actually held both spendable grants.",
+        "clock": "The eligible local dates can change when incoming payments swap order.",
+        "reading": "Fourteen certified events on the changed apparatus give opposite whole-unit work readings. An independent electric response on each product remains open.",
+        "values": [
+          {
+            "label": "Held meetings certified",
+            "value": "44 of 210"
+          },
+          {
+            "label": "Held false reports",
+            "value": "0 of 6,351"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/families/production/two_photons/common_vertex/source_pages/README.md"
+  },
+  {
+    "id": "polarization-on-one-flight",
+    "title": "Can two observers read different polarization signs on one flight?",
+    "rows": [
+      "OW-29"
+    ],
+    "preparation": "Release one marked unit. After the first relay receives it, fund two physical plates. The last receiver signs the transmitted payment. Compare the same marked source at both observers on complete Level 1 and a bounded Level 202 chart.",
+    "scope": "This compares the source information available to two detectors on one prepared flight. The optical axis names are assigned to enrolled marks. The instruments have yet to identify two transverse electromagnetic currents or their limiting speed.",
+    "frames": [
+      {
+        "label": "Read the flight before choosing the plate",
+        "substrate": "The source sends one marked payment to the early relay. Only after this receipt does the experimenter commission the distant plates.",
+        "observer": "32676864 on Level 202; 9 on Level 1",
+        "clock": "First incoming payment from the launch station, local credit 1",
+        "reading": "The relay answers yes when A and B form a majority of the arriving marks. AB and CD calibrate the two definite answers. AC and BD give the same yes rate.",
+        "values": [
+          {
+            "label": "AB / CD",
+            "value": "4/4 / 0/4 yes"
+          },
+          {
+            "label": "AC / BD",
+            "value": "2/4 / 2/4 yes"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/polarization/flight_analyser/complementary/passive/late_axes/joint_flight/README.md"
+      },
+      {
+        "label": "Hold the far plate fixed",
+        "substrate": "Both plates pass the original surplus to the same catcher. A separate reference arrives first. The catcher reads the number of marks on the science payment.",
+        "observer": "33360898 on Level 202; 55 on Level 1",
+        "clock": "Science receipt on local credit 2",
+        "reading": "On the AC plate, two marks mean plus and four mean minus. AC and BD now give different answers. Six individual donor preparations give six distinct pairs of early and late answers at this one setting.",
+        "values": [
+          {
+            "label": "Far on AC preparation",
+            "value": "2 plus, 0 minus, 2 unresolved"
+          },
+          {
+            "label": "Far on BD preparation",
+            "value": "0 plus, 2 minus, 2 unresolved"
+          },
+          {
+            "label": "Distinct paired readings",
+            "value": "6 in one setting"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/polarization/flight_analyser/complementary/passive/late_axes/joint_flight/README.md"
+      },
+      {
+        "label": "Turn or blank the late detector",
+        "substrate": "Commission the complementary BD plate, leave both plates blank, or withhold the first commissioning purchase.",
+        "observer": "The early relay and the far catcher on the same flight",
+        "clock": "Early credit 1; far science credit 2 when the flight passes",
+        "reading": "Turning the plate exchanges the two far sign rates. Blanking it preserves the flight and erases every far sign. A fixed lone qubit fitting the early calibration predicts equal far rates; a shared prior mark pair and one transmitted bit reproduce all pooled readings.",
+        "values": [
+          {
+            "label": "Blank donors",
+            "value": "8 of 8 flights pass unresolved"
+          },
+          {
+            "label": "First plate unfunded",
+            "value": "8 early readings, 0 far flights"
+          },
+          {
+            "label": "Lone-qubit minimum error",
+            "value": "¼ on one far plus probability"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/polarization/flight_analyser/complementary/passive/late_axes/joint_flight/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/photon/polarization/flight_analyser/complementary/passive/late_axes/joint_flight/README.md"
+  },
+  {
+    "id": "retained-target-current-reversal",
+    "rows": [
+      "OW-01",
+      "OW-20"
+    ],
+    "title": "Does reversing a measured current steer the signed target?",
+    "preparation": "Two adjacent donors pay a one-resident target at 32676884. An independent work price and 85 door reports identify its starting sign. A third outlet, O, receives a paid pilot mark before each interrogation.",
+    "scope": "This tests an electric measurement premise. The orders of actual payments identify a retained ternary sign. Its identification with electric charge and the calibration of the input as an electric field remain open.",
+    "frames": [
+      {
+        "label": "Reverse the current while watching the target",
+        "substrate": "Send six payments to T, choosing donor A or B at each step. T counts receipts from A minus receipts from B. All 64 choices cost the same. The current ranges from −6 to +6, and T retains its original sign after six payouts.",
+        "observer": "Between seven pilot marks, O (32676887) receives two payments from T. Their slots identify each of the three target signs. At a fixed sign, the whole O notebook agrees for every incident current.",
+        "clock": "Payments from D (32676880) to O open each of six slots and close the final slot. Each arrival and each mark has a bilateral receipt.",
+        "reading": "O resolves the target even with the input reversed. A payout response that changes with this current has zero measured contrast at O.",
+        "values": [
+          {
+            "label": "Negative target",
+            "value": "Slots 1 and 4"
+          },
+          {
+            "label": "Zero target",
+            "value": "Slots 3 and 6"
+          },
+          {
+            "label": "Positive target",
+            "value": "Slots 2 and 5"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/target_sign/transport/interference/retained/readiness/crossed_currents/README.md"
+      },
+      {
+        "label": "Check a tempting quarter-ticket signal",
+        "substrate": "On a separate copy vary one donor's dose through one, two and three payments. Use two as the reference and subtract the zero-target background.",
+        "observer": "At O the centered measurements are 0, −1, −1 and −1 for the sign pairs (−,−), (−,+), (+,−) and (+,+). Their signed average is +¼ despite disagreement with the four predictions of a product of signs.",
+        "clock": "Each admitted payment lets T pay its next door. All three outlets count their own receipts from T. Every sign and dose setting ends with one priced resident at T.",
+        "reading": "No fixed weighting of these three outlet counts gives a nonzero response proportional to target sign times drive. When three, six and nine inputs preserve the target sign, all three outlets count one, two and three payments respectively.",
+        "values": [
+          {
+            "label": "O’s signed average",
+            "value": "+¼ ticket"
+          },
+          {
+            "label": "O at (+,+)",
+            "value": "−1 ticket"
+          },
+          {
+            "label": "Balanced study",
+            "value": "144 exposures"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/target_sign/transport/interference/retained/readiness/crossed_currents/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/target_sign/transport/interference/retained/readiness/crossed_currents/README.md"
+  },
+  {
+    "id": "one-turn-pulse-source",
+    "title": "Can a single payment send a pulse past five observers?",
+    "rows": [
+      "OW-03",
+      "OW-29"
+    ],
+    "preparation": "Fund 65171 once. Let it pay 65180, collect one unit on arrival, and release the entire four-stripe preparation.",
+    "scope": "A paid local source predicts a signed pulse at five receivers. The registered waveform passes each station together only once. A free clock frequency and independent transverse currents remain open.",
+    "frames": [
+      {
+        "label": "Pay through one door",
+        "substrate": "65171 pays 65180 once. Collecting one unit restores all working holdings to the blank, while 65171 now faces its next door.",
+        "observer": "64157 counts receipts from 64132. At its fifth tick all three neighbours pay. At the sixth tick only its clock payer does.",
+        "clock": "A local issue closes each intake. Everyone runs freely after the one launch contact.",
+        "reading": "Keeping that same payment at 65180 gives +1, 0. Collecting the grant before 65171 pays gives 0, 0.",
+        "values": [
+          {
+            "label": "Source payments",
+            "value": "1"
+          },
+          {
+            "label": "Collected arm",
+            "value": "+1, −1"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/one_turn/README.md"
+      },
+      {
+        "label": "Open the two held receivers",
+        "substrate": "Prepare the same four stripes through 68 contacts. Each receiver uses its own clock payer and both companion doors.",
+        "observer": "The first three receivers read a positive crest on ticks 5, 7 and 9. The two held receivers 63159 and 63161 confirm the next dates.",
+        "clock": "63159 counts payments from 63156. 63161 counts payments from 63148.",
+        "reading": "At both held receivers a trough follows on the next tick. With stripes to radius 44 the same appointments give 0, 0 on both receivers.",
+        "values": [
+          {
+            "label": "63159 crest and trough",
+            "value": "11, 12"
+          },
+          {
+            "label": "63161 crest and trough",
+            "value": "13, 14"
+          }
+        ],
+        "evidence": "PLAN.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/one_turn/PLAN.md"
+      },
+      {
+        "label": "Look for another passage",
+        "substrate": "Let all twelve bounded exposures run to settlement. Enrol a new passage only if each original receiver signs a fresh positive crest and the following trough.",
+        "observer": "On the wider stripe 62751 records this pair just once, on either outer window. Other receivers still record late pairs.",
+        "clock": "This count uses the order of each observer's own readings and permits unequal rates and changing travel delays.",
+        "reading": "Only one complete signed pulse can be matched across the three stations on these free releases.",
+        "values": [
+          {
+            "label": "Wider stripe, first window",
+            "value": "2, 1, 3 pairs"
+          },
+          {
+            "label": "Second window",
+            "value": "4, 1, 4 pairs"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/one_turn/README.md"
+      }
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/78d3c0b64728f26db024e5f420d454189d908789/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/one_turn/README.md"
+  },
+  {
     "id": "one-flight-five-readings",
     "title": "What can observers measure on one tracer flight?",
     "rows": [
@@ -18893,9 +19168,28 @@
         ],
         "evidence": "crest_clocks/README.md",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c6dc1bd63f48e802360a6241981473330f624ac6/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/crest_clocks/README.md"
+      },
+      {
+        "label": "Predict a third crest at the far receiver",
+        "substrate": "Three finite source paths release into ordinary repair. Moving only the third path changes the last gap.",
+        "observer": "64157 measures the gap between the second and third arrivals. At 62737 that gap predicts the third outgoing-clock date if the crest reaches the detector.",
+        "clock": "On immediate releases the far station receives its third crest on incoming count 9 or 11 and outgoing count 8 or 10. On 62725’s separate clock these events lie between counts 7–10 or 9–12.",
+        "reading": "Six of eight original forecasts return a crest. Both late wide-gap trials at preparation radius 44 miss. Extending the prepared traffic to radius 52 or 60 restores the third crest in all four follow-ups. Its work and polarization remain open.",
+        "values": [
+          {
+            "label": "Original far forecasts with a crest",
+            "value": "6/8"
+          },
+          {
+            "label": "Widened follow-ups",
+            "value": "4/4"
+          }
+        ],
+        "evidence": "crest_clocks/third/README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/102d894c7c054ef71d219059cf9f8cd8a15ef01d/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/crest_clocks/third/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/c6dc1bd63f48e802360a6241981473330f624ac6/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/102d894c7c054ef71d219059cf9f8cd8a15ef01d/model/candidate_laws/level_indexed_repair/experiments/collective_current/phase_transport/radiated_phase/README.md"
   },
   {
     "id": "ruler-after-pulse",

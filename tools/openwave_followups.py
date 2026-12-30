@@ -8,6 +8,10 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
+    "particle_identification/families/production/two_photons/common_vertex/source_pages/replay.json": "78d3c0b64728f26db024e5f420d454189d908789",
+    "particle_identification/photon/polarization/flight_analyser/complementary/passive/late_axes/joint_flight/replay.json": "78d3c0b64728f26db024e5f420d454189d908789",
+    "particle_identification/joint/target_sign/transport/interference/retained/readiness/crossed_currents/replay.json": "78d3c0b64728f26db024e5f420d454189d908789",
+    "collective_current/phase_transport/radiated_phase/one_turn/replay.json": "78d3c0b64728f26db024e5f420d454189d908789",
     "common_readings/replay.json": "6b8e849e2115be220f81d7d886ffed23dfcc1763",
     "energy_closure/free_modes/refined_ruler/replay.json": "3d8055b84335f8a1a46d839bb4906d62d71ee8c7",
     "particle_identification/charge/transfer/second/extension/continuous/whole_current/three/pointer/zero/reciprocal/replay.json": "7f25e2ad30ff51dcb694a25c136c91d1f81e6936",
@@ -40,7 +44,7 @@ REPLAY_REVISIONS = {
     "collective_current/phase_transport/half_rate/work_ruler/collars/replay.json": "b501b87da1f24442f9f56cc9a04434c738795ac4",
     "openwave/charge/determinant_sweep/screen_survey/loop_coverage/replay.json": "91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e",
     "collective_current/phase_transport/half_rate/work_ruler/full_screen/replay.json": "91b2633f2c5b9dc605c4f3eba8e15a6636eefa3e",
-    "collective_current/phase_transport/radiated_phase/replay.json": "c6dc1bd63f48e802360a6241981473330f624ac6",
+    "collective_current/phase_transport/radiated_phase/replay.json": "102d894c7c054ef71d219059cf9f8cd8a15ef01d",
     "collective_current/phase_transport/radiated_phase/work_ruler/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
     "collective_current/phase_transport/radiated_phase/capture_work/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
     "collective_current/phase_transport/radiated_phase/chronology/replay.json": "a98a8ccd88219e20ae76f220d4ed2fbabf0b52ee",
@@ -216,6 +220,8 @@ ROWS_SINCE_FRAME = {
 # Historical byte digests stay public. Some sources serialized rows and values inline,
 # so verify each reserialized frame prefix against the digest of the same JSON.
 ORIGINAL_CANONICAL_DIGESTS = {
+    "1f42b4b4d0ca2ee216275d18f2147c059f832d1c1ded3fc581b2c314e7bacfae":
+        "9a41858d4d94e723aa9d65507c67fb50cb864306936f8e74a063d61656b5222e",
     "a65115ef19a8923481e9e291b7f1f4ff923b696ac7740f0f432ffe60396aaf79":
         "7e15a60b702b85070f73eaf3f6e9b61419297d39d7e9dad8bba9d8650cbd44ae",
     "0687934d2a0bf474b57b50a8456234f3a17d2a4f2a2265821e7b1ddedacaa646":
@@ -227,6 +233,8 @@ ORIGINAL_FRAMES = {
     "collective_current/phase_transport/radiated_phase/replay.json": (
         (4, "9c63d0987117efb340c2876f1efcb39f494c3a16",
          "a65115ef19a8923481e9e291b7f1f4ff923b696ac7740f0f432ffe60396aaf79"),
+        (5, "c6dc1bd63f48e802360a6241981473330f624ac6",
+         "1f42b4b4d0ca2ee216275d18f2147c059f832d1c1ded3fc581b2c314e7bacfae"),
     ),
     "particle_identification/charge/transfer/second/extension/continuous/custody/replay.json": (
         (5, "245dbfd42294ff10027476ba0182cfd95bad1bbf",
@@ -326,6 +334,10 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
+    "particle_identification/families/production/two_photons/common_vertex/source_pages/replay.json": "07402171e3693f412c7c584f846ccc132f2965438469543aeab150d9a9364ab6",
+    "particle_identification/photon/polarization/flight_analyser/complementary/passive/late_axes/joint_flight/replay.json": "f3e8f328e51d3b32ae9821550de4bd93268f23760441fe5319e5b46baa346138",
+    "particle_identification/joint/target_sign/transport/interference/retained/readiness/crossed_currents/replay.json": "35fe268ad92cd98dbdb76116e0f00c00a7836c324aa2f24ea7a1e3a14a69ea0d",
+    "collective_current/phase_transport/radiated_phase/one_turn/replay.json": "d3965375fe7b9adcf0a0ae23382c2b8b3ca451340e249b8a812964ae0ef35ade",
     "common_readings/replay.json": "1f44ce5b9ad2553d0bfa46329ab3ee7a7417358ac5ea7798596aee1eef76e3a4",
     "energy_closure/free_modes/refined_ruler/replay.json": "72c04254fc87b16ec17d8e38073ddec1ddad54477e7e88b47f0e523a9ba4d4c1",
     "particle_identification/charge/transfer/second/extension/continuous/whole_current/three/pointer/zero/reciprocal/replay.json": "899f3919ec9dbd2b6bb57bce494c0b8d69e2bfabb8e676b2616a7a36025debb7",
@@ -501,7 +513,7 @@ REPLAYS = {
     "collective_current/phase_transport/half_rate/work_ruler/collars/replay.json": "9249e4ed70d737ee0d479b1d4d061bb96fb4cfe43c7be6996c786c2ccd3cc130",
     "openwave/charge/determinant_sweep/screen_survey/loop_coverage/replay.json": "a13e8fdca6455497449f01964d467b66801b5c4277c5220e96aa2c1228b346fc",
     "collective_current/phase_transport/half_rate/work_ruler/full_screen/replay.json": "03fd4ec55508fd1d230319b3cbba4fefe29f3687873a26b592b4106b25fbc353",
-    "collective_current/phase_transport/radiated_phase/replay.json": "1f42b4b4d0ca2ee216275d18f2147c059f832d1c1ded3fc581b2c314e7bacfae",
+    "collective_current/phase_transport/radiated_phase/replay.json": "868f41e4897908472cca6129ae1af1e5bda8c5cad899a9cdac057630ea31e366",
     "collective_current/phase_transport/radiated_phase/work_ruler/replay.json": "8d19fd6d9f9ed9c372e3d860dc8d50f8525e8ffa61c992f42b113e44983516b6",
     "collective_current/phase_transport/radiated_phase/capture_work/replay.json": "0d8197fc48efbe6e29efa518d1ba89a2b201a402b5f6be35c2c53774aceb6662",
     "collective_current/phase_transport/radiated_phase/chronology/replay.json": "d016063c30972a3e230166b82e7843276888cfc749ab910e2722743d0873cbd4",
