@@ -371,9 +371,32 @@
         ],
         "evidence": "README.md#can-the-route-select-a-detector-without-using-b",
         "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md#can-the-route-select-a-detector-without-using-b"
+      },
+      {
+        "label": "Predict all twelve outlet counts",
+        "substrate": "On separate copies N and K each receive 4,032 grants. Each of the thirteen surveyed working doors returns to its opening setting.",
+        "observer": "Each exterior receiver counts its signed receipts in the two new calibrations. One of N’s three outgoing doors pays Z directly.",
+        "clock": "Each observer reads its notebook between the opening and closing surveys. The comparison measures an amount.",
+        "reading": "Three times the N count minus the K count, with the direct 4,032 payments subtracted at Z, reconstructs all twelve previously measured B counts. The electric identification remains open.",
+        "values": [
+          {
+            "label": "Matched outlet counts",
+            "value": "12 / 12"
+          },
+          {
+            "label": "At Z with its direct term",
+            "value": "591"
+          },
+          {
+            "label": "At Z without it",
+            "value": "4,623"
+          }
+        ],
+        "evidence": "README.md",
+        "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6aa506836e3baf18a88bab5531187ccb939664fc/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md"
       }
     ],
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/284c3527df8ba270c480b5f19619c8d1960b419f/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md"
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6aa506836e3baf18a88bab5531187ccb939664fc/model/candidate_laws/level_indexed_repair/experiments/particle_identification/energy/rest_pair/outlet_calibration/README.md"
   },
   {
     "id": "same-observer-passage",

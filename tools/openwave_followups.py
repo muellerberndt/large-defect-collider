@@ -11,7 +11,7 @@ REPLAY_REVISIONS = {
     "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/replay.json": "284c3527df8ba270c480b5f19619c8d1960b419f",
     "particle_identification/energy/rest_pair/hold_clock/replay.json": "284c3527df8ba270c480b5f19619c8d1960b419f",
     "exchanged_pair/free_clocks/replay.json": "284c3527df8ba270c480b5f19619c8d1960b419f",
-    "particle_identification/energy/rest_pair/outlet_calibration/replay.json": "284c3527df8ba270c480b5f19619c8d1960b419f",
+    "particle_identification/energy/rest_pair/outlet_calibration/replay.json": "6aa506836e3baf18a88bab5531187ccb939664fc",
     "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/finer_clock/third_train/shared_observer/replay.json": "7338f99fd899e1b8541995117deecf157e1c3209",
     "outer_binding/guide_modes/opposite_attachment/last_job/carried_page/replay.json": "c9e95c075003666728be474fc1e6e28237a7722f",
     "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/replay.json": "57de01550a773663304496c6b41cfa79235ca90f",
@@ -272,6 +272,10 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "particle_identification/energy/rest_pair/outlet_calibration/replay.json": (
+        (6, "284c3527df8ba270c480b5f19619c8d1960b419f",
+         "f084a51c604028926758b6d54760a90a08b0d8088b6f53f7a210052e681d7eb2"),
+    ),
     "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/finer_clock/third_train/shared_observer/replay.json": (
         (5, "da3f0c1339862ea9be657e88b13a86875ac7a19e",
          "9fac341d0bd39ae2c1301dd30aed783882770105b7c122d74f885784efd954ef"),
@@ -439,7 +443,7 @@ REPLAYS = {
     "collective_current/phase_transport/radiated_phase/work_ruler/held_receivers/replay.json": "ab524e51db35c72a11baff9725851312d9b3f5d2b783d26456a6a1567c57d402",
     "particle_identification/energy/rest_pair/hold_clock/replay.json": "4ec445be4ab1420bd3c10ba31709faf351d9f9cedc54d2130b8a307e8cd9f397",
     "exchanged_pair/free_clocks/replay.json": "29cdf6617ad31eb417d3f3e5c0714985ac1f4027e2808001461c07dead9c5be9",
-    "particle_identification/energy/rest_pair/outlet_calibration/replay.json": "f084a51c604028926758b6d54760a90a08b0d8088b6f53f7a210052e681d7eb2",
+    "particle_identification/energy/rest_pair/outlet_calibration/replay.json": "1fd4251d567ff37053112a5d0cf3c1d1f0610c367fd778aed4b3ef2101ffe038",
     "outer_binding/guide_modes/opposite_attachment/last_job/phase_source/finer_clock/third_train/shared_observer/replay.json": "6353687655beb0fe56d6b396800d48ba86798cb985b6b67068c7e5da23d70400",
     "outer_binding/guide_modes/opposite_attachment/last_job/carried_page/replay.json": "7056429987c8703e131816163bdccb099fc72dce7e5b97ef6a456bee69c38ae2",
     "outer_binding/guide_modes/opposite_attachment/last_job/winding_work/source_reversal/replay.json": "2e5ac31291d5195bb8c4b55b39cec68fbdb17752a4737a945faedd1a0e49aa25",

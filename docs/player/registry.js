@@ -118,7 +118,7 @@ export const openwaveCases = [
   {id: 'fifth-pulse-receiver', file: 'followups', revision: '284c3527d', rows: ['OW-29', 'OW-30'], question: "Will the fifth observer see the travelling pulse?"},
   {id: 'anchored-hold-clock', file: 'followups', revision: '284c3527d', rows: ['OW-02', 'OW-03'], question: "Can the weighed capture tell how long it rested?"},
   {id: 'two-free-return-clocks', file: 'followups', revision: '284c3527d', rows: ['OW-03', 'OW-04'], question: "Can two observers agree on a free return clock?"},
-  {id: 'two-outlet-charge-standards', file: 'followups', revision: '284c3527d', rows: ['OW-01', 'OW-12'], question: "Do two receiving standards agree on the weighed captures?"},
+  {id: 'two-outlet-charge-standards', file: 'followups', revision: '6aa506836 / 284c3527d', rows: ['OW-01', 'OW-12'], question: "Do two receiving standards agree on the weighed captures?"},
   {id: 'same-observer-passage', file: 'followups', revision: '7338f99fd / da3f0c133', rows: ['OW-03', 'OW-26'], question: 'Can one observer price the same clock mark on the gravity and particle passages?'},
   {id: 'first-time-page', file: 'followups', revision: 'c9e95c075', rows: ['OW-03', 'OW-04'], question: 'What can a free job deliver to a first-time observer?'},
   {id: 'reverse-the-free-probe', file: 'followups', revision: '57de01550 / c9e95c075', rows: ['OW-04', 'OW-05'], question: 'Which observer reads the reversal of a stored circuit?'},
