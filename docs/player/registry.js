@@ -115,7 +115,7 @@ export const openwaveCases = [
   {id: 'crest-contact-clock', file: 'followups', revision: '4a85caff3 / 182b49aff', rows: ['OW-03', 'OW-26', 'OW-29'], question: 'Which clock keeps time across a travelling crest?'},
   {id: 'probe-arrival-order', file: 'followups', revision: '182b49aff', rows: ['OW-01', 'OW-08'], question: 'Can a moving probe identify which product arrived?'},
   {id: 'paired-exterior-work', file: 'followups', revision: '8071d525b', rows: ['OW-31'], question: 'Which side pays for a pair?'},
-  {id: 'same-observer-passage', file: 'followups', revision: 'da3f0c133', rows: ['OW-03', 'OW-26'], question: 'Can one observer price the same clock mark on the gravity and particle passages?'},
+  {id: 'same-observer-passage', file: 'followups', revision: '7338f99fd / da3f0c133', rows: ['OW-03', 'OW-26'], question: 'Can one observer price the same clock mark on the gravity and particle passages?'},
   {id: 'first-time-page', file: 'followups', revision: 'c9e95c075', rows: ['OW-03', 'OW-04'], question: 'What can a free job deliver to a first-time observer?'},
   {id: 'reverse-the-free-probe', file: 'followups', revision: '57de01550 / c9e95c075', rows: ['OW-04', 'OW-05'], question: 'Which observer reads the reversal of a stored circuit?'},
   {id: 'paid-catcher-order', file: 'followups', revision: 'c9e95c075', rows: ['OW-01'], question: 'Can three neighbours read the order at a catcher?'},
