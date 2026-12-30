@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
-    "particle_identification/charge/transfer/second/extension/continuous/custody/replay.json": "70f0f44a9a83fe055aaabbad860db6f52b92dcb7",
+    "particle_identification/charge/transfer/second/extension/continuous/custody/replay.json": "ad95634aaf84006b5410f94c6d1235fe1bc6ec11",
     "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "a343728d980cd491d832c629d5bc63207098141c",
     "particle_identification/charge/ordinary_source/phase_subdivision/common_catch/relative_doors/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
     "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/time_choice/returned_arrival/replay.json": "b2195979ddf56db2a90f989dab0df63e5192b1aa",
@@ -219,6 +219,8 @@ ORIGINAL_FRAMES = {
     "particle_identification/charge/transfer/second/extension/continuous/custody/replay.json": (
         (5, "245dbfd42294ff10027476ba0182cfd95bad1bbf",
          "ce76e800fda0474771c9cc4b56e8665bf2caea2a7c5b44f55fcc7ef19341282f"),
+        (6, "70f0f44a9a83fe055aaabbad860db6f52b92dcb7",
+         "092da6613c3804ec1429b59f21f6f3a18800e89acb60f97aee58b1454c96dca7"),
     ),
     "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": (
         (3, "b2195979ddf56db2a90f989dab0df63e5192b1aa",
@@ -310,7 +312,7 @@ ORIGINAL_FRAMES = {
     ),
 }
 REPLAYS = {
-    "particle_identification/charge/transfer/second/extension/continuous/custody/replay.json": "092da6613c3804ec1429b59f21f6f3a18800e89acb60f97aee58b1454c96dca7",
+    "particle_identification/charge/transfer/second/extension/continuous/custody/replay.json": "5bf5d8fb6775de8443ed03a14104bb5848f31aad3f9d41532d05460810e67c85",
     "particle_identification/charge/two_originals/one_detector/two_rates/replay.json": "10ef4293a944f2febbd821c98f78c0c8fd94b98811e1214584dd4b5769499a6f",
     "particle_identification/charge/ordinary_source/phase_subdivision/common_catch/relative_doors/replay.json": "8864644a14327ee825d561b52a5d286e8b5d134295cb7e9c4bdfd7d12cab3878",
     "particle_identification/photon/static_response/mass_support/one_grant/three_clocks/time_choice/returned_arrival/replay.json": "f5bbef7c18bff4005854c5d05c8eb691ad4ed63046edea0e3ef1dc20758a4e9d",
