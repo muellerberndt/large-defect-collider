@@ -10,7 +10,7 @@ REVISION = "aea7d139b4c99f37c99ae5ce315e8b297fc80f19"
 REPLAY_REVISIONS = {
     "outer_binding/guide_modes/work_ratio/replay.json": "a86a5b28efcf5215a4a986113b7011ea633103e6",
     "particle_identification/families/production/two_photons/common_vertex/shared_analyzer/cleared_junction/replay.json": "44b72bc6d5954143389de7b68c31be4dea92e972",
-    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "44b72bc6d5954143389de7b68c31be4dea92e972",
+    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "85539d2321727eb3dc3de6276f52802f09e491d1",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "44b72bc6d5954143389de7b68c31be4dea92e972",
     "collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/replay.json": "182b49aff0f085c01d81ad4b273876ab5f0912d5",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/active_probe/replay.json": "182b49aff0f085c01d81ad4b273876ab5f0912d5",
@@ -124,7 +124,7 @@ REPLAY_REVISIONS = {
     "particle_identification/photon/recurrence/mutual_dates/replay.json": "ce8c3927bc2f71b97d1da6c74e2243d768280e03",
     "openwave/charge/three_arm/replay.json": "de657a3013682762f8d9a86a97119612f9aa3a2d",
     "outer_binding/source_rank/replay.json": "de657a3013682762f8d9a86a97119612f9aa3a2d",
-    "energy_closure/work_spectrum/replay.json": "a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f",
+    "energy_closure/work_spectrum/replay.json": "d28bd31929e8b545979196fe4e9519e5c817eb4c",
     "openwave/charge/reversed_work/source_donors/replay.json": "a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f",
     "energy_closure/free_modes/phase_drift/replay.json": "de657a3013682762f8d9a86a97119612f9aa3a2d",
     "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/boundary_survey/replay.json": "73f3c89087187682f9f7f91aec27e6d238fc9191",
@@ -227,6 +227,10 @@ ROWS_SINCE_FRAME = {
 # Historical byte digests stay public. Some sources serialized rows and values inline,
 # so verify each reserialized frame prefix against the digest of the same JSON.
 ORIGINAL_CANONICAL_DIGESTS = {
+    "5a7af58c0d1899eda7b10961bdf96b0826e1a1d65964aba8326ca2b326a44c38":
+        "45e90211a818577884751be9e2ef30a7b9717cb8a8490b8abae1eb2c636a2706",
+    "b7b35c94d582eaf07a0072bbb162b3d051dcea0ffe4e5f2a2fb91127a0af839f":
+        "7a4d21ccc376597ae0f73fad78268a8142a27be16eacaa2357c6188fc86c286c",
     "d89c8da35538b1cbee83017a291f2acb8a46742069eb524778dd59b64f24ee5e":
         "9a869790572a21dfe82264ce0f170df666a11d8a7086a396b0bd90bcfb293768",
     "5c0c81223613096fd1e10c5072b4e8cdc73c2b1a0e4b38b33d7de1cccd0e2827":
@@ -243,11 +247,19 @@ ORIGINAL_CANONICAL_DIGESTS = {
         "09c174f3df19f84c67d54cbcf78d662f812874dd1a29c0cd5dc2a539df3e2638",
 }
 ORIGINAL_FRAMES = {
+    "energy_closure/work_spectrum/replay.json": (
+        (3, "a6aa92eb1ed626eebdd4a5722cb64a5d25f4b06f",
+         "cd901b5e5b75c07a6da6ec459878f09fba3c8a1b80baecc0574d62a1a5d83da1"),
+    ),
     "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": (
         (4, "dd28ae329057fb699c6ec697b3b1f255244b42e9",
          "5c0c81223613096fd1e10c5072b4e8cdc73c2b1a0e4b38b33d7de1cccd0e2827"),
         (5, "b08a567e47a6b806f08090a7278d0b8cc24c11cb",
          "d89c8da35538b1cbee83017a291f2acb8a46742069eb524778dd59b64f24ee5e"),
+        (6, "44b72bc6d5954143389de7b68c31be4dea92e972",
+         "b7b35c94d582eaf07a0072bbb162b3d051dcea0ffe4e5f2a2fb91127a0af839f"),
+        (7, "118440ebb64f52a43eb7162723766b4cd34e917a",
+         "5a7af58c0d1899eda7b10961bdf96b0826e1a1d65964aba8326ca2b326a44c38"),
     ),
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": (
         (4, "42b94c0ca9b6fdef866d1e584adb9a53128299ce",
@@ -366,7 +378,7 @@ ORIGINAL_FRAMES = {
 }
 REPLAYS = {
     "outer_binding/guide_modes/work_ratio/replay.json": "c91d7c9b1137ef0beb35747e2d6c09a82acc9089c159df835bb410f470dcca80",
-    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "b7b35c94d582eaf07a0072bbb162b3d051dcea0ffe4e5f2a2fb91127a0af839f",
+    "particle_identification/photon/three_flights/pilot/radar/source/retained/common_clock/witness/leg_time/first_receipt/joint_dates/replay.json": "993bcd2862bdf48c2e7e7ee87d1972f13d61d7a9686ed9c4710c7bf370f423ce",
     "particle_identification/families/production/two_photons/common_vertex/shared_analyzer/cleared_junction/replay.json": "64d8947c47b3239499c465419a0bab8d1bf54445122c7490d04ae8afd17cca62",
     "particle_identification/families/production/two_photons/common_vertex/source_pages/pair_current/both_returns/replay.json": "9a09cdf177587c074f11d65278fbdd52c02d9c4f8ce175fb8479dba3493a4e96",
     "collective_current/phase_transport/radiated_phase/crest_clocks/third/on_ticket/replay.json": "7c8dcda3197fe23bf87b613f18ed845e356237218d12f9ae5ac9580230d0808a",
@@ -487,7 +499,7 @@ REPLAYS = {
     "particle_identification/families/face_returns/bounded_charge/unforced/returns/boundary_drive/reciprocal_work/half_unit/boundary_survey/replay.json": "f443e3728e30908f7e8f464a7c5278de95f6b4b797665b574aa59b674af6310c",
     "energy_closure/free_modes/phase_drift/replay.json": "8b3b474cad6252e5fe26693d04353cc14bfe01555ec6088b3bb20b1576e29753",
     "openwave/charge/reversed_work/source_donors/replay.json": "8b87da9873d9dee2324d16295fef70b081da3431996d3a4a5c2fe5f1b297cfbc",
-    "energy_closure/work_spectrum/replay.json": "cd901b5e5b75c07a6da6ec459878f09fba3c8a1b80baecc0574d62a1a5d83da1",
+    "energy_closure/work_spectrum/replay.json": "69fc0221638f57dcb56bd19a5f71b6296d68110ac1195a8a5a68fbaa28005844",
     "outer_binding/source_rank/replay.json": "f1ee5f50452eb0ce0de42d09d870f68ad33bbb95cb324ca51e4e56602f69d975",
     "openwave/charge/three_arm/replay.json": "65d16300b84fe139388ac84fcc99d9b656ac72887e967365cf36b4856b08fbca",
     "particle_identification/photon/recurrence/mutual_dates/replay.json": "a1310a9b82abe7bb735589ed065156a1cddb76c87b560d72a9660ea276356f0a",
