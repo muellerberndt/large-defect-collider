@@ -1,0 +1,144 @@
+[
+  {
+    "id": "single-probe",
+    "title": "Can one extra unit reveal the timing?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6e5d501db5c57e3fd072fca22a77b48868b7e395/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/READOUT.md",
+    "preparation": "Place one unit at 21 or 38 on the bounded Level 202 patch, seed 1486. Fix opening 00020101 and start 40 first. Give 19 and 40 600 units each.",
+    "scope": "Each of 40 comparisons uses a fixed opening. The preparation and grants are supplied. Classical routing explains the timing. Quantum phase and a physical frequency calibration remain open.",
+    "frames": [
+      {
+        "label": "No probe",
+        "substrate": "Give 8 one unit when its receipts reach 21. Give 38 one when its receipts reach 10. Leave 23 alone.",
+        "observer": "19 and 40",
+        "clock": "One turn means three issues by that sponsor. Each compares its own journals across the two placements.",
+        "reading": "Both journals, including the marks carried from the other sponsor, match through 160 turns apiece.",
+        "values": [
+          {
+            "label": "40 · receipt 32",
+            "value": "turn 64"
+          },
+          {
+            "label": "40 · receipt 33",
+            "value": "turn 66"
+          }
+        ]
+      },
+      {
+        "label": "Equal counts, different timing",
+        "substrate": "Each group at 23 contains one receipt from 40. The two side arrivals come from 38 and 10.",
+        "observer": "23",
+        "clock": "Count groups with both side arrivals from group 21 through 60. Then count all receipts up to group 63.",
+        "reading": "The relay can already tell the placements apart. Its side totals still agree.",
+        "values": [
+          {
+            "label": "Together · unit at 21",
+            "value": "10"
+          },
+          {
+            "label": "Together · unit at 38",
+            "value": "0"
+          },
+          {
+            "label": "From each side by 63",
+            "value": "15"
+          },
+          {
+            "label": "All receipts by 63",
+            "value": "93"
+          }
+        ]
+      },
+      {
+        "label": "One extra unit",
+        "substrate": "Give 23 one unit after its receipt 93, in group 63. Now it issues through doors 2 and 0. Door 0 leads to 40.",
+        "observer": "40",
+        "clock": "Read the turn on receipt 32 of this sponsor.",
+        "reading": "The earlier arrival detects the probe. The journals for the two placements are still identical here.",
+        "values": [
+          {
+            "label": "No probe",
+            "value": "turn 64"
+          },
+          {
+            "label": "Probe · unit at 21",
+            "value": "turn 63"
+          },
+          {
+            "label": "Probe · unit at 38",
+            "value": "turn 63"
+          }
+        ]
+      },
+      {
+        "label": "The next return",
+        "substrate": "An extra side arrival in group 64 lets 23 reach door 0 one group sooner when the unit started at 38.",
+        "observer": "40",
+        "clock": "Count local turns between receipts 32 and 33.",
+        "reading": "A gap of three identifies 21. A gap of two identifies 38. No other clock is required.",
+        "values": [
+          {
+            "label": "Receipt 33 · unit at 21",
+            "value": "turn 66"
+          },
+          {
+            "label": "Receipt 33 · unit at 38",
+            "value": "turn 65"
+          },
+          {
+            "label": "Gap · unit at 21",
+            "value": "3"
+          },
+          {
+            "label": "Gap · unit at 38",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "A later mark",
+        "substrate": "A packet brings the latest known receipt count from 40.",
+        "observer": "19",
+        "clock": "On its own receipt 35, read the mark carried from 40.",
+        "reading": "This is the first entry that differs at 19. No common time origin is needed.",
+        "values": [
+          {
+            "label": "Mark · unit at 21",
+            "value": "32"
+          },
+          {
+            "label": "Mark · unit at 38",
+            "value": "33"
+          }
+        ]
+      },
+      {
+        "label": "Change the preparation",
+        "substrate": "Try one preparation grant alone without the probe, then the probe alone.",
+        "observer": "19 and 40",
+        "clock": "Find each sponsor's first differing receipt across placements. List 19 first, then 40.",
+        "reading": "One preparation grant alone gives the answer away early. The probe alone changes when the difference appears.",
+        "values": [
+          {
+            "label": "Only 8",
+            "value": "10, 11"
+          },
+          {
+            "label": "Only 38",
+            "value": "11, 9"
+          },
+          {
+            "label": "Only 23",
+            "value": "34, 34"
+          },
+          {
+            "label": "All three",
+            "value": "35, 33"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,339 @@
+[
+  {
+    "id": "hidden-pace",
+    "title": "Can two clocks predict periods, travel and work together?",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6e5d501db5c57e3fd072fca22a77b48868b7e395/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/CADENCE.md",
+    "preparation": "On the Level 202 patch keep the 64-turn calibration table. Hide the new grant times and starting labels. Reverse the order of the 36 test commands.",
+    "scope": "The command order and early quiet stretch are given. Trip times include waiting. Job counts do not establish excitation energy.",
+    "frames": [
+      {
+        "label": "Find the first pace",
+        "substrate": "Fit the lag and spacing to 900 local return bits. Match the first and last early reports at 40.",
+        "observer": "19 and 40",
+        "clock": "A turn contains three local issues. Use fourteen comparisons of the two periods.",
+        "reading": "Keep this calibration for all subsequent predictions.",
+        "values": [
+          {
+            "label": "Lag at 19",
+            "value": "4"
+          },
+          {
+            "label": "Stride at 19",
+            "value": "59"
+          },
+          {
+            "label": "Stride at 40",
+            "value": "59"
+          },
+          {
+            "label": "Comparisons",
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "label": "Step 27 at stride 59",
+        "substrate": "Read 19 at turn 1623 and 40 at its turn 1616.",
+        "observer": "19 and 40",
+        "clock": "Check both periods and time the next two returned reports on 19’s own clock.",
+        "reading": "At 8 the two job counts are 2 and 1. At 23 they are 1 and 2. Both match the forecast.",
+        "values": [
+          {
+            "label": "Period at 19",
+            "value": "4"
+          },
+          {
+            "label": "Period at 40",
+            "value": "4"
+          },
+          {
+            "label": "Trip A",
+            "value": "7"
+          },
+          {
+            "label": "Trip B",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "label": "Step 28 at stride 59",
+        "substrate": "Read 19 at turn 1682 and 40 at its turn 1675.",
+        "observer": "19 and 40",
+        "clock": "Check both periods and time the next two returned reports on 19’s own clock.",
+        "reading": "At 8 the two job counts are 0 and 2. At 23 they are 0 and 2. Both match the forecast.",
+        "values": [
+          {
+            "label": "Period at 19",
+            "value": "2"
+          },
+          {
+            "label": "Period at 40",
+            "value": "2"
+          },
+          {
+            "label": "Trip A",
+            "value": "8"
+          },
+          {
+            "label": "Trip B",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "label": "Change the pace",
+        "substrate": "Fit the lag and spacing to 900 local return bits. Match the first and last early reports at 40.",
+        "observer": "19 and 40",
+        "clock": "A turn contains three local issues. Use fourteen comparisons of the two periods.",
+        "reading": "Keep this calibration for all subsequent predictions.",
+        "values": [
+          {
+            "label": "Lag at 19",
+            "value": "4"
+          },
+          {
+            "label": "Stride at 19",
+            "value": "83"
+          },
+          {
+            "label": "Stride at 40",
+            "value": "83"
+          },
+          {
+            "label": "Comparisons",
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "label": "Step 27 at stride 83",
+        "substrate": "Read 19 at turn 2283 and 40 at its turn 2276.",
+        "observer": "19 and 40",
+        "clock": "Check both periods and time the next two returned reports on 19’s own clock.",
+        "reading": "At 8 the two job counts are 2 and 1. At 23 they are 1 and 2. Both match the forecast.",
+        "values": [
+          {
+            "label": "Period at 19",
+            "value": "4"
+          },
+          {
+            "label": "Period at 40",
+            "value": "4"
+          },
+          {
+            "label": "Trip A",
+            "value": "7"
+          },
+          {
+            "label": "Trip B",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "label": "Step 28 at stride 83",
+        "substrate": "Read 19 at turn 2366 and 40 at its turn 2359.",
+        "observer": "19 and 40",
+        "clock": "Check both periods and time the next two returned reports on 19’s own clock.",
+        "reading": "At 8 the two job counts are 0 and 2. At 23 they are 0 and 2. Both match the forecast.",
+        "values": [
+          {
+            "label": "Period at 19",
+            "value": "2"
+          },
+          {
+            "label": "Period at 40",
+            "value": "2"
+          },
+          {
+            "label": "Trip A",
+            "value": "8"
+          },
+          {
+            "label": "Trip B",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "label": "Can work identify frequency?",
+        "substrate": "Compare two cases with the same home period, both trips and both job counts at each relay.",
+        "observer": "40",
+        "clock": "Read the shortest period of the returns.",
+        "reading": "The frequency doubles even with all these other readings held fixed.",
+        "values": [
+          {
+            "label": "Home period",
+            "value": "4"
+          },
+          {
+            "label": "Trips",
+            "value": "5, 7"
+          },
+          {
+            "label": "Period A",
+            "value": "4"
+          },
+          {
+            "label": "Period B",
+            "value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paired-excerpts",
+    "title": "Which receipt identifies the matching excerpt?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6e5d501db5c57e3fd072fca22a77b48868b7e395/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/PEER.md",
+    "preparation": "On the bounded Level 202 patch, shuffle the excerpts from 40. Each observer keeps ten receipts per excerpt with their own identifiers and the reports from the other sponsor.",
+    "scope": "The turns start over in each excerpt. Matching uses shared receipt identities. The chosen cuts are given and a physical duration remains open.",
+    "frames": [
+      {
+        "label": "Read the fifth receipt",
+        "substrate": "Keep the fifth receipt in the sixth excerpt at 19.",
+        "observer": "19",
+        "clock": "Count three issues per turn. Read the latest report from 40.",
+        "reading": "Find that credit in the shuffled excerpts.",
+        "values": [
+          {
+            "label": "Own credit",
+            "value": "180"
+          },
+          {
+            "label": "From 40",
+            "value": "178"
+          }
+        ]
+      },
+      {
+        "label": "Find the same credit",
+        "substrate": "Only one excerpt of 40 contains that credit.",
+        "observer": "40",
+        "clock": "Read the local turn on the matching receipt.",
+        "reading": "The fifth receipt in this excerpt also points back to the same excerpt at 19.",
+        "values": [
+          {
+            "label": "Own credit",
+            "value": "178"
+          },
+          {
+            "label": "Turn",
+            "value": "7"
+          },
+          {
+            "label": "Reports 19",
+            "value": "179"
+          }
+        ]
+      },
+      {
+        "label": "Follow one report back",
+        "substrate": "At the tenth receipt find the remote credit and read the earlier local credit it carries.",
+        "observer": "19 and 40",
+        "clock": "Read the two endpoints only on 19’s clock.",
+        "reading": "The remote receipt must lie between these local events.",
+        "values": [
+          {
+            "label": "Earlier at 19",
+            "value": "181"
+          },
+          {
+            "label": "At 40",
+            "value": "182"
+          },
+          {
+            "label": "Later at 19",
+            "value": "185"
+          },
+          {
+            "label": "Local turns",
+            "value": "8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hidden-order",
+    "title": "Does hiding the round order restore reflection positivity?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6e5d501db5c57e3fd072fca22a77b48868b7e395/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/INDEPENDENT.md",
+    "preparation": "Start with the measured period table. Alternate funding one worker and five. Choose a worker independently and uniformly each time. Write one when the periods differ.",
+    "scope": "These are predictions for the stated sampling law from the measured table. The contradiction applies at half rounds. Full rounds still pass.",
+    "frames": [
+      {
+        "label": "One first",
+        "substrate": "Use every opening and all three successive choices of workers at equal weight.",
+        "observer": "19 and 40",
+        "clock": "Read four comparisons. Multiply the first change by the last change read backwards.",
+        "reading": "A positive reversible transfer requires the average product to be nonnegative.",
+        "values": [
+          {
+            "label": "Positive",
+            "value": "1488"
+          },
+          {
+            "label": "Negative",
+            "value": "1770"
+          },
+          {
+            "label": "Zero",
+            "value": "14022"
+          }
+        ]
+      },
+      {
+        "label": "Five first",
+        "substrate": "Use every opening and all three successive choices of workers at equal weight.",
+        "observer": "19 and 40",
+        "clock": "Read four comparisons. Multiply the first change by the last change read backwards.",
+        "reading": "A positive reversible transfer requires the average product to be nonnegative.",
+        "values": [
+          {
+            "label": "Positive",
+            "value": "1488"
+          },
+          {
+            "label": "Negative",
+            "value": "1770"
+          },
+          {
+            "label": "Zero",
+            "value": "14022"
+          }
+        ]
+      },
+      {
+        "label": "Hide the starting order",
+        "substrate": "Pool both possible starts. Three successive agreement readings admit a positive reversible model.",
+        "observer": "19 and 40",
+        "clock": "Keep the fourth agreement reading as a test.",
+        "reading": "The product has the same negative mean for either start. Averaging cannot repair it.",
+        "values": [
+          {
+            "label": "Mean",
+            "value": "−47/2880"
+          },
+          {
+            "label": "Readings",
+            "value": "4"
+          }
+        ]
+      }
+    ]
+  }
+]
