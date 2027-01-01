@@ -1,0 +1,634 @@
+[
+  {
+    "id": "three-early-receipts",
+    "title": "Can three receipts predict another preparation?",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e4fc30e2d6efd6aa81e8f3807ce6ec3f1e7e261/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/README.md",
+    "preparation": "On the bounded Level 202 ring, use three local prefixes from one preparation to predict the results of another.",
+    "scope": "The paid jobs measure useful work. Stored energy, an undriven clock and a universal frequency conversion remain open.",
+    "frames": [
+      {
+        "label": "Calibrate",
+        "substrate": "Fill 21 only. Let it settle, then start the two sponsors with one deposit each.",
+        "observer": "10, 19 and 40",
+        "clock": "Each stops at its own third receipt.",
+        "reading": "Compare the signed prefixes and the reports carried between the sponsors. Two receipts each still leave ties. Three identify every opening in the test.",
+        "values": [
+          {
+            "label": "Openings",
+            "value": "81"
+          },
+          {
+            "label": "Priorities",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Empty",
+        "substrate": "On a separate copy buy three issues each at 21 and 38. In the main run keep both sponsors paying.",
+        "observer": "19 and 40",
+        "clock": "A turn consists of three local issues.",
+        "reading": "Compare the successive return bits and the two first-report round trips through 40. The trips are measured on 19’s clock.",
+        "values": [
+          {
+            "label": "Bill",
+            "value": "7"
+          },
+          {
+            "label": "19 bits",
+            "value": "1001"
+          },
+          {
+            "label": "40 bits",
+            "value": "0101"
+          },
+          {
+            "label": "19 turns",
+            "value": "7 and 8"
+          }
+        ]
+      },
+      {
+        "label": "One at 21",
+        "substrate": "On a separate copy buy three issues each at 21 and 38. In the main run keep both sponsors paying.",
+        "observer": "19 and 40",
+        "clock": "A turn consists of three local issues.",
+        "reading": "Compare the successive return bits and the two first-report round trips through 40. The trips are measured on 19’s clock.",
+        "values": [
+          {
+            "label": "Bill",
+            "value": "6"
+          },
+          {
+            "label": "19 bits",
+            "value": "1010"
+          },
+          {
+            "label": "40 bits",
+            "value": "0110"
+          },
+          {
+            "label": "19 turns",
+            "value": "8 and 10"
+          }
+        ]
+      },
+      {
+        "label": "Both direct",
+        "substrate": "On a separate copy buy three issues each at 21 and 38. In the main run keep both sponsors paying.",
+        "observer": "19 and 40",
+        "clock": "A turn consists of three local issues.",
+        "reading": "Compare the successive return bits and the two first-report round trips through 40. The trips are measured on 19’s clock.",
+        "values": [
+          {
+            "label": "Bill",
+            "value": "5"
+          },
+          {
+            "label": "19 bits",
+            "value": "1010"
+          },
+          {
+            "label": "40 bits",
+            "value": "1010"
+          },
+          {
+            "label": "19 turns",
+            "value": "8 and 10"
+          }
+        ]
+      },
+      {
+        "label": "Both via 21",
+        "substrate": "On a separate copy buy three issues each at 21 and 38. In the main run keep both sponsors paying.",
+        "observer": "19 and 40",
+        "clock": "A turn consists of three local issues.",
+        "reading": "Compare the successive return bits and the two first-report round trips through 40. The trips are measured on 19’s clock.",
+        "values": [
+          {
+            "label": "Bill",
+            "value": "5"
+          },
+          {
+            "label": "19 bits",
+            "value": "0011"
+          },
+          {
+            "label": "40 bits",
+            "value": "1010"
+          },
+          {
+            "label": "19 turns",
+            "value": "7 and 8"
+          }
+        ]
+      },
+      {
+        "label": "Forecast check",
+        "substrate": "Change the preparation by having 21 pay 38. Compare every later transfer against the frozen prediction.",
+        "observer": "All eight observers",
+        "clock": "Match payments by ordinal.",
+        "reading": "The predicted payment books and both report lists agree in every new release. The calibration uses a known network and service rule.",
+        "values": [
+          {
+            "label": "Releases",
+            "value": "162"
+          },
+          {
+            "label": "Books",
+            "value": "1296"
+          },
+          {
+            "label": "Reports",
+            "value": "324"
+          }
+        ]
+      },
+      {
+        "label": "Price check",
+        "substrate": "Compare each trace at 40 with the empty trace.",
+        "observer": "40",
+        "clock": "Measure the repeating difference in local turns.",
+        "reading": "Here one grant saved gives period four and two give period two. Only six of the 81 openings preserve that relation for both ways of filling the pair.",
+        "values": [
+          {
+            "label": "Single saving",
+            "value": "1"
+          },
+          {
+            "label": "Double saving",
+            "value": "2"
+          },
+          {
+            "label": "Openings",
+            "value": "6 of 81"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "issue-at-23",
+    "title": "Can a pulse reveal which site was occupied?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e4fc30e2d6efd6aa81e8f3807ce6ec3f1e7e261/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/README.md",
+    "preparation": "Two preparations save the same grant. Can a third observer reveal which one was used?",
+    "scope": "The relative timing is observable. Records at the source already distinguish the alternatives. Ordinary routing explains the result.",
+    "frames": [
+      {
+        "label": "Before the pulse",
+        "substrate": "Place one unit at 21 or 38. Start both sponsors.",
+        "observer": "19 and 40",
+        "clock": "Compare the full unperturbed runs.",
+        "reading": "The two sponsors see identical payments and reports. All six workers outside the pair see identical signed contacts.",
+        "values": [
+          {
+            "label": "Turns",
+            "value": "160"
+          },
+          {
+            "label": "Same books",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "One at 21",
+        "substrate": "Give 23 one unit after its 64th receipt from 40.",
+        "observer": "23 and 19",
+        "clock": "Count two-intake jobs at 23 and inspect receipt 35 at 19.",
+        "reading": "Each side still pays 23 once in four intakes. Their separation changes what 23 can pay together and which receipt 19 learns about.",
+        "values": [
+          {
+            "label": "Gap mod 4",
+            "value": "3"
+          },
+          {
+            "label": "Wins in 16",
+            "value": "4"
+          },
+          {
+            "label": "Report at 19",
+            "value": "34"
+          },
+          {
+            "label": "19 turns",
+            "value": "6 and 6"
+          }
+        ]
+      },
+      {
+        "label": "One at 38",
+        "substrate": "Give 23 one unit after its 64th receipt from 40.",
+        "observer": "23 and 19",
+        "clock": "Count two-intake jobs at 23 and inspect receipt 35 at 19.",
+        "reading": "Each side still pays 23 once in four intakes. Their separation changes what 23 can pay together and which receipt 19 learns about.",
+        "values": [
+          {
+            "label": "Gap mod 4",
+            "value": "0"
+          },
+          {
+            "label": "Wins in 16",
+            "value": "8"
+          },
+          {
+            "label": "Report at 19",
+            "value": "33"
+          },
+          {
+            "label": "19 turns",
+            "value": "8 and 10"
+          }
+        ]
+      },
+      {
+        "label": "Timing control",
+        "substrate": "Repeat at the next three trigger positions and rotate the sponsors’ starting doors.",
+        "observer": "19",
+        "clock": "Use the two later round trips.",
+        "reading": "The separation persists. The forecast of 10 and 12 from funding before release fails for the delayed operation on occupied 21.",
+        "values": [
+          {
+            "label": "Observed",
+            "value": "6 and 6"
+          },
+          {
+            "label": "Triggers",
+            "value": "4"
+          },
+          {
+            "label": "Orientations",
+            "value": "9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paired-pulse",
+    "title": "What can two payments reveal together?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e4fc30e2d6efd6aa81e8f3807ce6ec3f1e7e261/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/switch/README.md",
+    "preparation": "Can a joint operation expose a relative timing difference that remains hidden after either half alone?",
+    "scope": "The two choices and equal weights are supplied. Classical routing works. A single qubit with no outside information cannot explain the full protocol.",
+    "frames": [
+      {
+        "label": "Prepare two pairs",
+        "substrate": "Make two choices. Give one grant to 21 or 38, another to 10 or 3. Add one to 10 in all cases.",
+        "observer": "8 and 19",
+        "clock": "Pool the full 448-turn books with no operation.",
+        "reading": "Compare matched choices against crossed choices with equal weights. The complete pooled books agree before any intervention.",
+        "values": [
+          {
+            "label": "Openings",
+            "value": "4"
+          },
+          {
+            "label": "Turns",
+            "value": "448"
+          }
+        ]
+      },
+      {
+        "label": "Try each half",
+        "substrate": "Pay 21 alone, then on another copy pay 10 alone. Use each worker’s own 48th receipt.",
+        "observer": "8 and 19",
+        "clock": "Compare the same two mixtures.",
+        "reading": "Either operation can reveal one choice. Neither distinguishes the two ways of pairing the choices across trials.",
+        "values": [
+          {
+            "label": "Payments",
+            "value": "1"
+          },
+          {
+            "label": "Pairings",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Matched choices",
+        "substrate": "Give both workers their grants. The two individual arrival rates at 8 remain fixed.",
+        "observer": "8",
+        "clock": "Count starts at intakes 89 through 104.",
+        "reading": "Ask how often four issues fit in two intakes. Check the resulting prediction for 19’s period on turns 409 through 428.",
+        "values": [
+          {
+            "label": "Wins in 16",
+            "value": "4"
+          },
+          {
+            "label": "First period",
+            "value": "4"
+          },
+          {
+            "label": "Second period",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Crossed choices",
+        "substrate": "Give both workers their grants. The two individual arrival rates at 8 remain fixed.",
+        "observer": "8",
+        "clock": "Count starts at intakes 89 through 104.",
+        "reading": "Ask how often four issues fit in two intakes. Check the resulting prediction for 19’s period on turns 409 through 428.",
+        "values": [
+          {
+            "label": "Wins in 16",
+            "value": "0"
+          },
+          {
+            "label": "First period",
+            "value": "2"
+          },
+          {
+            "label": "Second period",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Reverse the operation",
+        "substrate": "Give one grant each to 38 and 3.",
+        "observer": "8 and 19",
+        "clock": "Use local receipt thresholds again.",
+        "reading": "The relative positions and return periods recover. The recurring payment streams match after one turn of shift. Earlier entries stay on record.",
+        "values": [
+          {
+            "label": "Gap at 8",
+            "value": "1"
+          },
+          {
+            "label": "Workers",
+            "value": "8"
+          },
+          {
+            "label": "Matched turns",
+            "value": "256"
+          }
+        ]
+      },
+      {
+        "label": "Change the readers",
+        "substrate": "Register 40 with 19 instead of 8 with 19.",
+        "observer": "40",
+        "clock": "Inspect its fourth receipt before any grant.",
+        "reading": "One opening already differs. Which records can be shared matters to the comparison.",
+        "values": [
+          {
+            "label": "First pair",
+            "value": "2 and 2"
+          },
+          {
+            "label": "Second pair",
+            "value": "2 and 1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "two-clock-transfer",
+    "title": "Can separate clocks hide a joint difference?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e4fc30e2d6efd6aa81e8f3807ce6ec3f1e7e261/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/README.md",
+    "preparation": "Weight exact paths from a complete panel of paid switches. Compare two preparations with identical individual period statistics.",
+    "scope": "The grant weights are supplied. Actual measurements use windows. The test identifies a joint distinction without inferring a particle spectrum.",
+    "frames": [
+      {
+        "label": "Switch the rhythm",
+        "substrate": "Give four grants per command. Switch neither return period, one or both.",
+        "observer": "19 and 40",
+        "clock": "Read the shortest repeat in each local window.",
+        "reading": "Four openings and every three-command sequence give the predicted four readings under both priorities.",
+        "values": [
+          {
+            "label": "Runs",
+            "value": "512"
+          },
+          {
+            "label": "Period pairs",
+            "value": "2048"
+          }
+        ]
+      },
+      {
+        "label": "At most one switch",
+        "substrate": "Weight the four commands in the specified order. Start each opening equally often.",
+        "observer": "19 and 40",
+        "clock": "Compare consecutive test windows.",
+        "reading": "Encode each period as a sign. Measure the correlation of each sign and then the correlation of their product.",
+        "values": [
+          {
+            "label": "Weights",
+            "value": "5, 2, 1, 0"
+          },
+          {
+            "label": "19",
+            "value": "1/2"
+          },
+          {
+            "label": "40",
+            "value": "3/4"
+          },
+          {
+            "label": "Joint",
+            "value": "1/4"
+          }
+        ]
+      },
+      {
+        "label": "Independent switches",
+        "substrate": "Weight the four commands in the specified order. Start each opening equally often.",
+        "observer": "19 and 40",
+        "clock": "Compare consecutive test windows.",
+        "reading": "Encode each period as a sign. Measure the correlation of each sign and then the correlation of their product.",
+        "values": [
+          {
+            "label": "Weights",
+            "value": "21, 7, 3, 1"
+          },
+          {
+            "label": "19",
+            "value": "1/2"
+          },
+          {
+            "label": "40",
+            "value": "3/4"
+          },
+          {
+            "label": "Joint",
+            "value": "3/8"
+          }
+        ]
+      },
+      {
+        "label": "Negative control",
+        "substrate": "Weight the four commands in the specified order. Start each opening equally often.",
+        "observer": "19 and 40",
+        "clock": "Compare consecutive test windows.",
+        "reading": "Encode each period as a sign. Measure the correlation of each sign and then the correlation of their product.",
+        "values": [
+          {
+            "label": "Weights",
+            "value": "2, 3, 3, 0"
+          },
+          {
+            "label": "19",
+            "value": "1/4"
+          },
+          {
+            "label": "40",
+            "value": "1/4"
+          },
+          {
+            "label": "Joint",
+            "value": "-1/2"
+          }
+        ]
+      },
+      {
+        "label": "Half an interval",
+        "substrate": "Test a continuous reversible Markov model sampled at equal intervals.",
+        "observer": "19 and 40",
+        "clock": "Assume instantaneous period readings for this test.",
+        "reading": "The first drive would need a negative transition probability at half an interval. Independent switches permit continuous flips. The control fails joint reflection despite passing separately.",
+        "values": [
+          {
+            "label": "First drive",
+            "value": "Excluded"
+          },
+          {
+            "label": "Second drive",
+            "value": "Fits"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "relay-residence",
+    "title": "How much of a trip was waiting?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/1e4fc30e2d6efd6aa81e8f3807ce6ec3f1e7e261/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/relay/README.md",
+    "preparation": "Test whether matching all the endpoint dates in the 4222 cases determines pure flight time.",
+    "scope": "These are compatible timing assignments. The sign of pure travel can change even though total time, including relay service, stays ordered in these assignments.",
+    "frames": [
+      {
+        "label": "Fix both ends",
+        "substrate": "Keep every recorded date at 19 and 40 unchanged. Follow each payment into the next worker’s book.",
+        "observer": "19 and 40",
+        "clock": "Use regular turns with the same period and a half-turn offset.",
+        "reading": "The two journeys take four and six turns excluding the turnaround at 40.",
+        "values": [
+          {
+            "label": "Settings",
+            "value": "40"
+          },
+          {
+            "label": "First",
+            "value": "4"
+          },
+          {
+            "label": "Second",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "Equal flights",
+        "substrate": "Set each link delay to one eighth of a turn.",
+        "observer": "8 and 19",
+        "clock": "Compare transfer alone, excluding time spent waiting.",
+        "reading": "Every order and every endpoint date survives. The flight difference subtracts the first journey from the second.",
+        "values": [
+          {
+            "label": "Issue shift",
+            "value": "0"
+          },
+          {
+            "label": "Flight difference",
+            "value": "0"
+          },
+          {
+            "label": "Total difference",
+            "value": "+2"
+          }
+        ]
+      },
+      {
+        "label": "Earlier issue",
+        "substrate": "Move only 8’s last payment to 19 on the longer journey. Leave the arrival fixed.",
+        "observer": "8 and 19",
+        "clock": "Compare transfer alone, excluding time spent waiting.",
+        "reading": "Every order and every endpoint date survives. The flight difference subtracts the first journey from the second.",
+        "values": [
+          {
+            "label": "Issue shift",
+            "value": "−1/128"
+          },
+          {
+            "label": "Flight difference",
+            "value": "+1/128"
+          },
+          {
+            "label": "Total difference",
+            "value": "+2"
+          }
+        ]
+      },
+      {
+        "label": "Later issue",
+        "substrate": "Move only 8’s last payment to 19 on the longer journey. Leave the arrival fixed.",
+        "observer": "8 and 19",
+        "clock": "Compare transfer alone, excluding time spent waiting.",
+        "reading": "Every order and every endpoint date survives. The flight difference subtracts the first journey from the second.",
+        "values": [
+          {
+            "label": "Issue shift",
+            "value": "+1/128"
+          },
+          {
+            "label": "Flight difference",
+            "value": "−1/128"
+          },
+          {
+            "label": "Total difference",
+            "value": "+2"
+          }
+        ]
+      },
+      {
+        "label": "A test for 23",
+        "substrate": "Measure the delay from the receipt at 23 until its reply to 40.",
+        "observer": "23",
+        "clock": "Compare with its own mean gap over a specified long interval.",
+        "reading": "At a fixed clock gain, a delay at least one twenty-eighth of this mean suffices to order the journeys including waiting. This bound has yet to be measured.",
+        "values": [
+          {
+            "label": "Local fraction",
+            "value": "1/28"
+          }
+        ]
+      }
+    ]
+  }
+]
