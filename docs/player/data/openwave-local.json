@@ -1,0 +1,473 @@
+[
+  {
+    "id": "local-phase",
+    "title": "Can 0 tell two preparations apart for the same eight units?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/13617aefa9cd621faf2ee08ec2bb9d5da86e491b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/README.md",
+    "preparation": "On bounded Level 202, 7 starts with 80,000 extra units. At their own 520th receipts, 19 gets two units and either 38 (A) or 23 (C) gets one. Count every issue and receipt at 0.",
+    "scope": "OW-03 clock control. Two local schedules reveal different orders with the same channel counts. The earlier preparations can already be distinguished. Cyclic payments explain the result. A quantum phase and a self-starting physical frequency remain open.",
+    "frames": [
+      {
+        "label": "Match the probes",
+        "substrate": "Add one unit at 0 at entry 87,706. Repeat at the specified local entries for fourteen units in all.",
+        "observer": "Observer 0",
+        "clock": "Entries 87,707 to 87,738",
+        "reading": "The two probe records agree entry for entry. No clearance signal tells 0 when to act.",
+        "values": [
+          {
+            "label": "A entries",
+            "value": "32"
+          },
+          {
+            "label": "C entries",
+            "value": "32"
+          },
+          {
+            "label": "Grants",
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "label": "Seven then one",
+        "substrate": "At entry 87,738 give 0 seven units. Give one more after 19 further entries.",
+        "observer": "Observer 0",
+        "clock": "Entries 87,739 to 87,758",
+        "reading": "All twenty entries match on A and C. Each neighbour pays twice.",
+        "values": [
+          {
+            "label": "Issues",
+            "value": "14"
+          },
+          {
+            "label": "Receipts",
+            "value": "6"
+          },
+          {
+            "label": "Differences",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Five then three",
+        "substrate": "Start again at the same cut. Give five units, then three after another eleven entries.",
+        "observer": "Observer 0",
+        "clock": "Question entries 1 to 14",
+        "reading": "The first fourteen entries still match across A and C. Compare the next two.",
+        "values": [
+          {
+            "label": "A entry 14",
+            "value": "Pays 3"
+          },
+          {
+            "label": "C entry 14",
+            "value": "Pays 3"
+          }
+        ]
+      },
+      {
+        "label": "Ask about order",
+        "substrate": "Read the same two local positions on each copy.",
+        "observer": "Observer 0",
+        "clock": "Entries 87,753 and 87,754",
+        "reading": "On the second entry 0 makes a payment in A and receives one in C. Neither answer requires waiting for silence.",
+        "values": [
+          {
+            "label": "A at 15",
+            "value": "Gets from 7"
+          },
+          {
+            "label": "C at 15",
+            "value": "Gets from 3"
+          },
+          {
+            "label": "A at 16",
+            "value": "Pays 5"
+          },
+          {
+            "label": "C at 16",
+            "value": "Gets from 7"
+          }
+        ]
+      },
+      {
+        "label": "Reverse priority",
+        "substrate": "Repeat with the opposite order for simultaneous arrivals. Compare each channel total across both questions.",
+        "observer": "Observer 0",
+        "clock": "Question entry 16 and final counts",
+        "reading": "The sender changes in C. The difference between paying and receiving survives. Every trial has the same six totals.",
+        "values": [
+          {
+            "label": "A at 16",
+            "value": "Pays 5"
+          },
+          {
+            "label": "C at 16",
+            "value": "Gets from 3"
+          },
+          {
+            "label": "To 3, 5, 7",
+            "value": "5, 4, 5"
+          },
+          {
+            "label": "From each",
+            "value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase-price",
+    "title": "Can the first 512 receipts predict a later price?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/13617aefa9cd621faf2ee08ec2bb9d5da86e491b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/FORECAST.md",
+    "preparation": "On bounded Level 202, 0 knows its contacts, the three possible offers and the funding at 7. It counts receipts from 7 and reads its own intervening entries. Only the price calculation also gets 7’s first door.",
+    "scope": "OW-02 and OW-03 calibration. The early book predicts a later signal and the funding for a job. These counts do not establish rest energy or a physical second.",
+    "frames": [
+      {
+        "label": "Withhold the opening",
+        "substrate": "Withhold the seed and the other books. Eliminate cyclic door choices that contradict a return.",
+        "observer": "Observer 0",
+        "clock": "Entry 1,422 · 512 receipts from 7",
+        "reading": "Nine openings remain possible. All give the same starting offset.",
+        "values": [
+          {
+            "label": "Offset fixed at entry",
+            "value": "1321"
+          },
+          {
+            "label": "Offset",
+            "value": "101376"
+          },
+          {
+            "label": "Openings",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Separate B",
+        "substrate": "A and C fund 19 twice and one other station once. B funds 3, 8 and 50 once each.",
+        "observer": "Observer 0",
+        "clock": "Entry 2,323",
+        "reading": "The first difference against B appears exactly at the predicted entry.",
+        "values": [
+          {
+            "label": "Forecast",
+            "value": "2323"
+          },
+          {
+            "label": "A vs B",
+            "value": "2323"
+          },
+          {
+            "label": "C vs B",
+            "value": "2323"
+          }
+        ]
+      },
+      {
+        "label": "Separate A and C",
+        "substrate": "A funds 38 and C funds 23. Each takes the unit at its own intake containing receipt 520.",
+        "observer": "Observer 0",
+        "clock": "Entry 13,611",
+        "reading": "This later entry identifies which of the two received the unit.",
+        "values": [
+          {
+            "label": "Forecast",
+            "value": "13611"
+          },
+          {
+            "label": "Observed",
+            "value": "13611"
+          }
+        ]
+      },
+      {
+        "label": "Buy the same job",
+        "substrate": "After clearance, pay 623 units at 0 on each copy. Count every issue, including those funded by returns.",
+        "observer": "Observer 0",
+        "clock": "New issues after funding",
+        "reading": "B falls one issue short of 1,026. The other two finish the job.",
+        "values": [
+          {
+            "label": "A",
+            "value": "1026"
+          },
+          {
+            "label": "B",
+            "value": "1025"
+          },
+          {
+            "label": "C",
+            "value": "1026"
+          }
+        ]
+      },
+      {
+        "label": "Check the minimum",
+        "substrate": "On separate copies try the predicted minimum and one unit less for each of four jobs.",
+        "observer": "Observer 0",
+        "clock": "After each job closes",
+        "reading": "Every minimum matches the early forecast. B needs one more unit for the largest job.",
+        "values": [
+          {
+            "label": "A minimum",
+            "value": "623"
+          },
+          {
+            "label": "B minimum",
+            "value": "624"
+          },
+          {
+            "label": "C minimum",
+            "value": "623"
+          },
+          {
+            "label": "Prices checked",
+            "value": "12"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "start-parity",
+    "title": "Can one bit of the starting count change the odds?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/13617aefa9cd621faf2ee08ec2bb9d5da86e491b/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/ODDS.md",
+    "preparation": "Observer 0 counts receipts from 7 on bounded Level 202. The laboratory converts each selected mark to four detector signs and multiplies them. The previous products set the waits.",
+    "scope": "OW-03 clock control. The supplied conversion uses a separate detector. Counts use overlapping starts. The answer depends on the clock information retained. This does not derive a quantum probability rule.",
+    "frames": [
+      {
+        "label": "Keep the products",
+        "substrate": "Count all 524,288 starts from receipt 513. Keep only the product signs.",
+        "observer": "Observer 0",
+        "clock": "Eight selected readings per start",
+        "reading": "Each next product is positive one quarter of the time through eight readings.",
+        "values": [
+          {
+            "label": "Starts",
+            "value": "524288"
+          },
+          {
+            "label": "Positive rate",
+            "value": "1 in 4"
+          }
+        ]
+      },
+      {
+        "label": "Keep one more bit",
+        "substrate": "Record whether the starting receipt is even or odd. Keep the waits unchanged.",
+        "observer": "Observer 0",
+        "clock": "After a positive then a negative",
+        "reading": "The first two products leave equal numbers in the two classes.",
+        "values": [
+          {
+            "label": "Even starts",
+            "value": "49152"
+          },
+          {
+            "label": "Odd starts",
+            "value": "49152"
+          }
+        ]
+      },
+      {
+        "label": "Compare the third",
+        "substrate": "Count third positives separately, then pool the classes.",
+        "observer": "Observer 0",
+        "clock": "Third reading",
+        "reading": "Half the even starts give a positive. No odd start does. Pooling hides this difference.",
+        "values": [
+          {
+            "label": "Even positives",
+            "value": "24576"
+          },
+          {
+            "label": "Odd positives",
+            "value": "0"
+          },
+          {
+            "label": "Pooled rate",
+            "value": "1 in 4"
+          }
+        ]
+      },
+      {
+        "label": "Compare two starts",
+        "substrate": "Keep the same parity and the same eight signs, seven negatives followed by a positive.",
+        "observer": "Observer 0",
+        "clock": "Ninth selected receipt",
+        "reading": "The ninth signs disagree. The full starting count and the early offset predict both.",
+        "values": [
+          {
+            "label": "Start 555",
+            "value": "− at 71,629"
+          },
+          {
+            "label": "Start 537",
+            "value": "+ at 71,611"
+          },
+          {
+            "label": "Offset",
+            "value": "212896"
+          }
+        ]
+      },
+      {
+        "label": "Change the waits",
+        "substrate": "Use four fixed offsets per class chosen from the starting bit and the round number.",
+        "observer": "Observer 0",
+        "clock": "Four readings per start",
+        "reading": "Now all four product signs have the independent frequencies within each class.",
+        "values": [
+          {
+            "label": "Even offsets",
+            "value": "0, 1, 112, 57345"
+          },
+          {
+            "label": "Odd offsets",
+            "value": "0, 1, 113, 57344"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "signed-rhythm",
+    "title": "Can 8 predict a new rhythm from the old one?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "preparation": "On bounded Level 202, sponsor 19 starts with 3,000 extra units. Observer 8 counts left and right payments on two paths to 23. Each mark closes an intake with one sponsor receipt.",
+    "scope": "OW-03 and OW-27 clock control. Changing one return path can shift the measured frequency. The laboratory supplies the funding, door orders and repeat lengths. Cycles per intake alone establish neither a particle energy nor gravitational time dilation.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/13617aefa9cd621faf2ee08ec2bb9d5da86e491b/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/README.md",
+    "frames": [
+      {
+        "label": "Keep the sign",
+        "substrate": "At seed 1486 the spare door at 23 leads to collection.",
+        "observer": "Observer 8",
+        "clock": "Intakes 65 to 72",
+        "reading": "Subtract right receipts from left. A plus means only the left side paid, a minus only the right. Zero means a tie.",
+        "values": [
+          {
+            "label": "First eight",
+            "value": "+ − 0 0 0 + 0 −"
+          }
+        ]
+      },
+      {
+        "label": "Make a forecast",
+        "substrate": "Plan a second copy where 23 and a new worker at 40 can pay each other.",
+        "observer": "Observer 8",
+        "clock": "Original intakes 65 to 104",
+        "reading": "Find the strongest rhythm. For the longer repeat, predict the nearest whole number of cycles at that rate.",
+        "values": [
+          {
+            "label": "Original marks",
+            "value": "40"
+          },
+          {
+            "label": "Strongest · cycles",
+            "value": "7"
+          },
+          {
+            "label": "New marks",
+            "value": "51"
+          },
+          {
+            "label": "Forecast · cycles",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Check the return",
+        "substrate": "Connect 40 and keep every shared worker’s starting door fixed.",
+        "observer": "Observer 8",
+        "clock": "New intakes 65 to 115",
+        "reading": "The strongest rhythm lands on the predicted count. The two rates are close, though unequal.",
+        "values": [
+          {
+            "label": "Old cycles per mark",
+            "value": "7/40"
+          },
+          {
+            "label": "New cycles per mark",
+            "value": "9/51"
+          }
+        ]
+      },
+      {
+        "label": "Erase the sign",
+        "substrate": "Use the very same receipts on both copies. Square each difference.",
+        "observer": "Observer 8",
+        "clock": "First repeat from intake 65",
+        "reading": "Now either side alone scores one. The strongest original rhythm changes and the same forecast rule misses.",
+        "values": [
+          {
+            "label": "Original cycles",
+            "value": "11"
+          },
+          {
+            "label": "Predicted cycles",
+            "value": "14"
+          },
+          {
+            "label": "Observed cycles",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Try a faster rhythm",
+        "substrate": "Choose a second set of starting doors in advance. Keep that choice across the two copies.",
+        "observer": "Observer 8",
+        "clock": "First repeat from intake 65",
+        "reading": "Return to signed differences. This faster rhythm was absent from the earlier runs. Its new cycle count also matches.",
+        "values": [
+          {
+            "label": "Original cycles",
+            "value": "14"
+          },
+          {
+            "label": "Predicted cycles",
+            "value": "18"
+          },
+          {
+            "label": "Observed cycles",
+            "value": "18"
+          }
+        ]
+      },
+      {
+        "label": "Test both layouts",
+        "substrate": "Compare all new pairs on Level 2 and bounded Level 202. Both receipt priorities give the same answers.",
+        "observer": "Observer 8",
+        "clock": "Intakes 65 to 960",
+        "reading": "Each channel keeps repeating through the last mark checked. Only the signed forecast succeeds on every pair.",
+        "values": [
+          {
+            "label": "Signed hits",
+            "value": "16 of 16"
+          },
+          {
+            "label": "Squared hits",
+            "value": "10 of 16"
+          }
+        ]
+      }
+    ]
+  }
+]
