@@ -1,0 +1,132 @@
+[
+  {
+    "id": "eight-payments",
+    "title": "How long does 19 wait for a reply from 8?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0de25f95b85a592d96d2ca50fa699b0898664356/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/EIGHT.md",
+    "preparation": "Bounded Level 202, seed 1486. Start 19 first, use ordinary priority, fund 10 directly, hold and let 8 wait 68 receipts. Compare the first eight tickets before the probe.",
+    "scope": "The exclusion covers fixed prices with affine or fixed-interval modular clocks. The two alternative dates are supplied interpretations. Neither elapsed time nor distance is independently measured.",
+    "frames": [
+      {
+        "label": "Follow the second reply",
+        "substrate": "19 sends every third payment to 8. Count those tickets and match replies by order.",
+        "observer": "19 and 8",
+        "clock": "Start after ticket 4. Each digit is one entry. Codes 0 to 2 are issues. Larger codes are receipts.",
+        "reading": "Between tickets 5 and 6, 8 pays 19 through door 0. The same reply appears at 19 as code 3.",
+        "values": [
+          {
+            "label": "19 · 4 to 5",
+            "value": "012"
+          },
+          {
+            "label": "8 · 4 to 5",
+            "value": "51234"
+          },
+          {
+            "label": "19 · 5 to 6",
+            "value": "3012"
+          },
+          {
+            "label": "8 · 5 to 6",
+            "value": "014"
+          }
+        ]
+      },
+      {
+        "label": "Try one price per entry",
+        "substrate": "Keep a fixed time cost per door and direction at each observer. Assume the same delay on each ticket to 8.",
+        "observer": "19 and 8",
+        "clock": "From each of tickets 2, 3 and 4, count four tickets ahead. Each reader repeats its own door totals.",
+        "reading": "Every entry after the reply at 8 occurs in its earlier interval. Matching dates would put the reply at 19 too early for a positive round trip.",
+        "values": [
+          {
+            "label": "Starting tickets",
+            "value": "2 3 4"
+          },
+          {
+            "label": "Ending tickets",
+            "value": "6 7 8"
+          },
+          {
+            "label": "8 · after reply",
+            "value": "14"
+          }
+        ]
+      },
+      {
+        "label": "Try a delay of 1",
+        "substrate": "Let the time cost depend on where an entry falls in its group. Keep each working turn at 100.",
+        "observer": "19 and 8",
+        "clock": "Use trial dates for every payment. Compare both ends of ticket 5 and the second reply.",
+        "reading": "19 waits 10 units for this reply. All eight books allow this assignment. An independent clock could test that fraction of a turn.",
+        "values": [
+          {
+            "label": "19 · sends",
+            "value": "500"
+          },
+          {
+            "label": "8 · receives",
+            "value": "501"
+          },
+          {
+            "label": "8 · replies",
+            "value": "509"
+          },
+          {
+            "label": "19 · receives",
+            "value": "510"
+          }
+        ]
+      },
+      {
+        "label": "Try a delay of 2",
+        "substrate": "Let the time cost depend on where an entry falls in its group. Keep each working turn at 100.",
+        "observer": "19 and 8",
+        "clock": "Use trial dates for every payment. Compare both ends of ticket 5 and the second reply.",
+        "reading": "19 waits 12 units for this reply. All eight books allow this assignment. An independent clock could test that fraction of a turn.",
+        "values": [
+          {
+            "label": "19 · sends",
+            "value": "500"
+          },
+          {
+            "label": "8 · receives",
+            "value": "502"
+          },
+          {
+            "label": "8 · replies",
+            "value": "510"
+          },
+          {
+            "label": "19 · receives",
+            "value": "512"
+          }
+        ]
+      },
+      {
+        "label": "Shift just one pair",
+        "substrate": "Move 40 and 23 together. Let the other four workers keep any dates consistent with payment order.",
+        "observer": "All eight observers",
+        "clock": "Compare a separation of 97 units between the two sponsor origins with a separation of 50.",
+        "reading": "With 50 the two assignments no longer both fit. Agreement within each pair is insufficient to establish agreement across the ring.",
+        "values": [
+          {
+            "label": "97 · both fit",
+            "value": "yes"
+          },
+          {
+            "label": "50 · both fit",
+            "value": "no"
+          },
+          {
+            "label": "Payments",
+            "value": "1136"
+          }
+        ]
+      }
+    ]
+  }
+]
