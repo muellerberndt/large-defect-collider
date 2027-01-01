@@ -136,6 +136,102 @@ def fourth_receipt(candidate):
     )
 
 
+def two_answers(candidate):
+    """Match P's two dates to H's own record on a single release."""
+    directory = candidate / REL / "coincidence" / "joint"
+    joint = run_path(str(directory / "check.py"))
+    test = joint["Q"]
+    load = joint["load"]
+    labs = load(directory.parent / "books.json.gz", test["BOOKS"])
+    prior = load(directory.parent / "probes.json.gz", test["PROBES"])
+    trials = load(directory / "books.json.gz", joint["BOOKS"])
+    ((lab, baseline, rows),) = [
+        (lab, old, new)
+        for lab, old, new in zip(labs, prior, trials, strict=True)
+        if (lab["level"], lab["reverse"], lab["fuel"]) == (202, False, 32)
+    ]
+    joint["check"](lab, baseline, rows)
+    assert [lab["ids"][i] for i in (0, 1, 6, 8, 11, 10)] == [0, 3, 8, 10, 6, 19]
+    keys = joint["XY"]
+    labels = ("D then D", "D then C", "C then D", "C then C")
+
+    def dates(flags):
+        result = []
+        for xy in keys:
+            row = rows[xy + flags]
+            a, b = [test["PAIR"]["contact"](lab, row, 1, j) for j in (2, 5)]
+            assert (a[0], b[0]) == (4, 9)
+            result.append((a[1], b[1]))
+        return result
+
+    def pairs(data):
+        return zip(labels, (f"{a} and {b}" for a, b in data), strict=True)
+
+    original, delayed = dates("000"), dates("111")
+    assert len(set(original)) == 2 and len(set(delayed)) == 4
+    assert all(dates(flags) == original for flags in ("011", "101", "110"))
+    arrivals = []
+    p_door = lab["near"][1].index(0)
+    for xy, (early, late) in zip(keys, delayed, strict=True):
+        row = rows[xy + "111"]
+        sent, incoming = 0, []
+        for w in bytes.fromhex(row["words"][1]):
+            if w == p_door:
+                sent += 1
+            elif w >= 3 and sent == 4:
+                incoming.append(lab["priority"][1][w - 3])
+        arrivals.append(", ".join(map(str, incoming)))
+        assert test["PAIR"]["contact"](lab, row, 1, 4)[1] + len(incoming) == late
+        x = late - 10
+        assert f"{x}{x if early == 5 else 1 - x}" == xy
+
+    frames = [
+        frame(
+            "Two dates",
+            "Both heads exchange a unit with a neighbour. Let all stations pay as usual.",
+            "P · observer 0",
+            "Receipts 4 and 9 · H dates",
+            "A first date of 5 means the sides match. The later date is always 11.",
+            *pairs(original),
+        ),
+        frame(
+            "Three waits",
+            "On side C let station 6 miss its second turn and 19 miss its third and fourth.",
+            "H · observer 3",
+            "Payers between payments 4 and 5 to P",
+            "H always hears from 0 and 10. Station 8 also pays when the first exchange uses C.",
+            *zip(labels, arrivals, strict=True),
+        ),
+        frame(
+            "One release",
+            "H starts at 8 on its fourth payment to P. Each arrival advances its date by one.",
+            "P · observer 0",
+            "Receipts 4 and 9 · H dates",
+            "The later date identifies the first side. A 4 followed by 11 means C first, then D.",
+            *pairs(delayed),
+        ),
+        frame(
+            "Remove a wait",
+            "Repeat with each of the three waits removed in turn.",
+            "P · observer 0",
+            "Receipts 4 and 9 · H dates",
+            "Any one removal restores P’s entire earlier record. Two pairs of choices become indistinguishable again.",
+            *pairs(dates("011")),
+        ),
+    ]
+    return dict(
+        id="two-answers",
+        title="Can two dates reveal both exchanges in one run?",
+        rows=["OW-03"],
+        preparation="On a bounded Level 202 patch, two exchanges each use side C (8) or D (10). P (0) reads H’s receipt count on two payments from H (3).",
+        scope="The laboratory sets the waits. The dates identify ordinary payment order. OW-03 still needs a self-starting, stable frequency tied to independently measured rest energy.",
+        source="https://github.com/FloatingPragma/observer-patch-holography/blob/2867731c04b6eb474309b010d8de6da4a0c203e2/model/candidate_laws/level_indexed_repair/"
+        + REL
+        + "coincidence/joint/README.md",
+        frames=frames,
+    )
+
+
 def export(candidate):
     directory = candidate / REL
     test = run_path(str(directory / "check.py"))
@@ -250,6 +346,7 @@ def export(candidate):
             frames=frames,
         ),
         fourth_receipt(candidate),
+        two_answers(candidate),
     ]
 
 

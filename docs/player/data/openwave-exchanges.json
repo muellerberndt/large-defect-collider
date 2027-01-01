@@ -369,5 +369,117 @@
         ]
       }
     ]
+  },
+  {
+    "id": "two-answers",
+    "title": "Can two dates reveal both exchanges in one run?",
+    "rows": [
+      "OW-03"
+    ],
+    "preparation": "On a bounded Level 202 patch, two exchanges each use side C (8) or D (10). P (0) reads H’s receipt count on two payments from H (3).",
+    "scope": "The laboratory sets the waits. The dates identify ordinary payment order. OW-03 still needs a self-starting, stable frequency tied to independently measured rest energy.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2867731c04b6eb474309b010d8de6da4a0c203e2/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/beat/timing/matched/local/pairs/coincidence/joint/README.md",
+    "frames": [
+      {
+        "label": "Two dates",
+        "substrate": "Both heads exchange a unit with a neighbour. Let all stations pay as usual.",
+        "observer": "P · observer 0",
+        "clock": "Receipts 4 and 9 · H dates",
+        "reading": "A first date of 5 means the sides match. The later date is always 11.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "5 and 11"
+          },
+          {
+            "label": "D then C",
+            "value": "4 and 11"
+          },
+          {
+            "label": "C then D",
+            "value": "4 and 11"
+          },
+          {
+            "label": "C then C",
+            "value": "5 and 11"
+          }
+        ]
+      },
+      {
+        "label": "Three waits",
+        "substrate": "On side C let station 6 miss its second turn and 19 miss its third and fourth.",
+        "observer": "H · observer 3",
+        "clock": "Payers between payments 4 and 5 to P",
+        "reading": "H always hears from 0 and 10. Station 8 also pays when the first exchange uses C.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "0, 10"
+          },
+          {
+            "label": "D then C",
+            "value": "0, 10"
+          },
+          {
+            "label": "C then D",
+            "value": "0, 8, 10"
+          },
+          {
+            "label": "C then C",
+            "value": "0, 8, 10"
+          }
+        ]
+      },
+      {
+        "label": "One release",
+        "substrate": "H starts at 8 on its fourth payment to P. Each arrival advances its date by one.",
+        "observer": "P · observer 0",
+        "clock": "Receipts 4 and 9 · H dates",
+        "reading": "The later date identifies the first side. A 4 followed by 11 means C first, then D.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "5 and 10"
+          },
+          {
+            "label": "D then C",
+            "value": "4 and 10"
+          },
+          {
+            "label": "C then D",
+            "value": "4 and 11"
+          },
+          {
+            "label": "C then C",
+            "value": "5 and 11"
+          }
+        ]
+      },
+      {
+        "label": "Remove a wait",
+        "substrate": "Repeat with each of the three waits removed in turn.",
+        "observer": "P · observer 0",
+        "clock": "Receipts 4 and 9 · H dates",
+        "reading": "Any one removal restores P’s entire earlier record. Two pairs of choices become indistinguishable again.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "5 and 11"
+          },
+          {
+            "label": "D then C",
+            "value": "4 and 11"
+          },
+          {
+            "label": "C then D",
+            "value": "4 and 11"
+          },
+          {
+            "label": "C then C",
+            "value": "5 and 11"
+          }
+        ]
+      }
+    ]
   }
 ]
