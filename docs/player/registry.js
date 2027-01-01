@@ -275,6 +275,7 @@ export const openwaveCases = [
   {id: 'two-optical-catches', file: 'followups', revision: 'ca5ace46e', rows: ['OW-02', 'OW-09'], question: 'What can the other optical catch pay?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'two-clock-bits', file: 'phases', group: '2b', revision: 'b25459a3f', rows: ['OW-26', 'OW-27'], question: 'How much must observer 186 remember from one clock report?'},
+  {id: 'earlier-grant', file: 'earlier', revision: '2774857a6', rows: ['OW-03', 'OW-27'], question: 'Can earlier payments predict the gap at 40?'},
   {id: 'relay-visits', file: 'visits', revision: '931a5f242', rows: ['OW-03', 'OW-27'], question: 'Do the two sides arrive together?'},
   {id: 'relay-purchases', file: 'visits', revision: '931a5f242', rows: ['OW-02', 'OW-03'], question: 'Which paid job predicts the next rhythm?'},
   {id: 'nine-intakes', file: 'visits', revision: '931a5f242', rows: ['OW-03'], question: 'Why does the pattern need nine intakes?'},

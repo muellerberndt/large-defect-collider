@@ -1,0 +1,95 @@
+[
+  {
+    "id": "earlier-grant",
+    "title": "Can earlier payments predict the gap at 40?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2774857a6807a7d2eb038c6371b3bd5e7013f0ae/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/visits/EARLIER.md",
+    "preparation": "Start with a unit at 21 and let 40 pay first. Compare two runs on the same bounded Level 202 patch.",
+    "scope": "All 80 pairs confirm the count. The relay receives no extra report. Elapsed time and travel delay remain open.",
+    "frames": [
+      {
+        "label": "One local choice",
+        "substrate": "After 38 receives its 60th payment, give it one extra unit in just one run.",
+        "observer": "38",
+        "clock": "Count receipts at 38. Its next two entries are issues in both runs.",
+        "reading": "The second issue pays 23. The grant appears in 38’s local record.",
+        "values": [
+          {
+            "label": "Receipts",
+            "value": "60"
+          },
+          {
+            "label": "Payment entry",
+            "value": "119"
+          }
+        ]
+      },
+      {
+        "label": "Match the visit",
+        "substrate": "At the second payment from 23 to 10 since that arrival, trace earlier contacts.",
+        "observer": "23 and 40",
+        "clock": "Match 23’s visit and 40’s preceding receipt from 23.",
+        "reading": "All eight earlier payment histories match. The extra grant is absent from the comparison.",
+        "values": [
+          {
+            "label": "Intake at 23",
+            "value": "85"
+          },
+          {
+            "label": "Entries at 23",
+            "value": "250"
+          },
+          {
+            "label": "Entries at 40",
+            "value": "296"
+          }
+        ]
+      },
+      {
+        "label": "No extra unit",
+        "substrate": "Read 38’s next entry and match the payments to 40 on either side of the visit.",
+        "observer": "38 and 40",
+        "clock": "At 40 count working issues between these two receipts.",
+        "reading": "Without a grant, 38 receives next and 40 counts three issues.",
+        "values": [
+          {
+            "label": "Next at 38",
+            "value": "Receipt"
+          },
+          {
+            "label": "Predicted at 40",
+            "value": "3"
+          },
+          {
+            "label": "Measured at 40",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "label": "One extra unit",
+        "substrate": "Read 38’s next entry and match the payments to 40 on either side of the visit.",
+        "observer": "38 and 40",
+        "clock": "At 40 count working issues between these two receipts.",
+        "reading": "The grant predicts an issue at 38 and a shorter gap at 40.",
+        "values": [
+          {
+            "label": "Next at 38",
+            "value": "Issue"
+          },
+          {
+            "label": "Predicted at 40",
+            "value": "2"
+          },
+          {
+            "label": "Measured at 40",
+            "value": "2"
+          }
+        ]
+      }
+    ]
+  }
+]
