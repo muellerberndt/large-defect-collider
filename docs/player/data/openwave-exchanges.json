@@ -1,0 +1,186 @@
+[
+  {
+    "id": "two-exchanges",
+    "title": "Can two exchanges move one reply?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "preparation": "On a bounded Level 202 patch, P (0) reads dates from H (3) and from 21 on matched releases. Each exchange restores both balances. Nobody adds funding after release.",
+    "scope": "The laboratory chooses the initial exchanges. The clock comparison includes waiting. Spendable jobs still need an independent energy calibration. A change of payees explains the timing without quantum interference.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/fc649730135863c0c520174c927dd858a195b1ab/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/beat/timing/matched/local/pairs/README.md",
+    "frames": [
+      {
+        "label": "No exchange",
+        "substrate": "Let all twelve stations start together.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 5 · third payment from H",
+        "reading": "H receives the return in the later of two opportunities.",
+        "values": [
+          {
+            "label": "H date",
+            "value": "5"
+          },
+          {
+            "label": "21 date on repeat",
+            "value": "1"
+          },
+          {
+            "label": "H jobs before sending",
+            "value": "1,023"
+          },
+          {
+            "label": "H jobs next intake",
+            "value": "1,022"
+          }
+        ]
+      },
+      {
+        "label": "Prepare only",
+        "substrate": "21 pays 38 and gets one unit back before release.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 5 · third payment from H",
+        "reading": "P sees the same dates as before. All six partner comparisons agree through settlement.",
+        "values": [
+          {
+            "label": "H date",
+            "value": "5"
+          },
+          {
+            "label": "21 date on repeat",
+            "value": "1"
+          },
+          {
+            "label": "H jobs before sending",
+            "value": "1,023"
+          },
+          {
+            "label": "H jobs next intake",
+            "value": "1,022"
+          }
+        ]
+      },
+      {
+        "label": "Probe only",
+        "substrate": "8 pays 19 and gets one unit back before release.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 5 · third payment from H",
+        "reading": "The date from 21 changes. H still gives P the same date.",
+        "values": [
+          {
+            "label": "H date",
+            "value": "5"
+          },
+          {
+            "label": "21 date on repeat",
+            "value": "2"
+          },
+          {
+            "label": "H jobs before sending",
+            "value": "1,023"
+          },
+          {
+            "label": "H jobs next intake",
+            "value": "1,022"
+          }
+        ]
+      },
+      {
+        "label": "Both",
+        "substrate": "Both pairs trade a unit and get it back before release.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 5 · third payment from H",
+        "reading": "H receives the reply one purchase sooner. Only this direct H report changes for P.",
+        "values": [
+          {
+            "label": "H date",
+            "value": "6"
+          },
+          {
+            "label": "21 date on repeat",
+            "value": "3"
+          },
+          {
+            "label": "H jobs before sending",
+            "value": "1,024"
+          },
+          {
+            "label": "H jobs next intake",
+            "value": "1,022"
+          }
+        ]
+      },
+      {
+        "label": "Same next doors",
+        "substrate": "After H pays P four times, every worker has the same next door and job count in both trials.",
+        "observer": "P · reports from 21",
+        "clock": "Fourth through ninth direct payments from H",
+        "reading": "P still receives different dates. Ordinary payments agree for the rest of the run.",
+        "values": [
+          {
+            "label": "Probe only",
+            "value": "4"
+          },
+          {
+            "label": "Both exchanges",
+            "value": "3"
+          },
+          {
+            "label": "Tenth payment, both",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "Full purchase",
+        "substrate": "Repeat both exchanges with 534 extra units at H. Stopped copies can pay 526 jobs at the first check and 3 at the last.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 788 · payment 450 from H",
+        "reading": "H can pay all three neighbours. P counts six receipts from the date carried back by 21.",
+        "values": [
+          {
+            "label": "H date",
+            "value": "816"
+          },
+          {
+            "label": "21 date on repeat",
+            "value": "222"
+          },
+          {
+            "label": "P receipts",
+            "value": "782 to 788"
+          },
+          {
+            "label": "Jobs used, net",
+            "value": "523"
+          }
+        ]
+      },
+      {
+        "label": "One job short",
+        "substrate": "Repeat both exchanges with 533 extra units at H. Stopped copies can pay 525 jobs at the first check and 2 at the last.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 788 · payment 450 from H",
+        "reading": "H defers a payment at purchase 449. P hears a different H date on the same receipt. The report from 21 still arrives.",
+        "values": [
+          {
+            "label": "H date",
+            "value": "815"
+          },
+          {
+            "label": "21 date on repeat",
+            "value": "222"
+          },
+          {
+            "label": "P receipts",
+            "value": "782 to 788"
+          },
+          {
+            "label": "Jobs used, net",
+            "value": "523"
+          }
+        ]
+      }
+    ]
+  }
+]
