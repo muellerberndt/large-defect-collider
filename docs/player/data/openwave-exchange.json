@@ -1,0 +1,448 @@
+[
+  {
+    "id": "outside-books",
+    "title": "What can six outside observers predict?",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ef43ab142254b6eb66431d61c8956b4a42b26d55/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/README.md",
+    "preparation": "Compare a unit at 21 with one at 38 on a funded Level 202 ring. Repeat on 10 and 3, changing the start.",
+    "scope": "Only ten settings match the complete predictions. Grant savings measure the cost of a job. Rest energy remains open.",
+    "frames": [
+      {
+        "label": "Compare the singles",
+        "substrate": "Try each source alone. Keep the same register and starting order.",
+        "observer": "Six outside workers",
+        "clock": "Read their 160-turn books and the marks at 19 and 40.",
+        "reading": "Keep only settings where all eight lists agree between sources.",
+        "values": [
+          {
+            "label": "Settings",
+            "value": "324"
+          },
+          {
+            "label": "Selected",
+            "value": "10"
+          },
+          {
+            "label": "Beyond pilot",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "label": "Neither",
+        "substrate": "On a copy buy three issues at each source, one block at a time.",
+        "observer": "19 and 40",
+        "clock": "Each counts one turn for every three issues.",
+        "reading": "Read returns over turns 41–60. Follow each of the first two reports back to 19.",
+        "values": [
+          {
+            "label": "Grant bill",
+            "value": "7"
+          },
+          {
+            "label": "40’s pattern",
+            "value": "0101"
+          },
+          {
+            "label": "Period",
+            "value": "2"
+          },
+          {
+            "label": "Trips at 19",
+            "value": "7, 8"
+          }
+        ]
+      },
+      {
+        "label": "Only 21",
+        "substrate": "On a copy buy three issues at each source, one block at a time.",
+        "observer": "19 and 40",
+        "clock": "Each counts one turn for every three issues.",
+        "reading": "Read returns over turns 41–60. Follow each of the first two reports back to 19.",
+        "values": [
+          {
+            "label": "Grant bill",
+            "value": "6"
+          },
+          {
+            "label": "40’s pattern",
+            "value": "0110"
+          },
+          {
+            "label": "Period",
+            "value": "4"
+          },
+          {
+            "label": "Trips at 19",
+            "value": "8, 10"
+          }
+        ]
+      },
+      {
+        "label": "Only 38",
+        "substrate": "On a copy buy three issues at each source, one block at a time.",
+        "observer": "19 and 40",
+        "clock": "Each counts one turn for every three issues.",
+        "reading": "Read returns over turns 41–60. Follow each of the first two reports back to 19.",
+        "values": [
+          {
+            "label": "Grant bill",
+            "value": "6"
+          },
+          {
+            "label": "40’s pattern",
+            "value": "0110"
+          },
+          {
+            "label": "Period",
+            "value": "4"
+          },
+          {
+            "label": "Trips at 19",
+            "value": "8, 10"
+          }
+        ]
+      },
+      {
+        "label": "Both direct",
+        "substrate": "On a copy buy three issues at each source, one block at a time.",
+        "observer": "19 and 40",
+        "clock": "Each counts one turn for every three issues.",
+        "reading": "Read returns over turns 41–60. Follow each of the first two reports back to 19.",
+        "values": [
+          {
+            "label": "Grant bill",
+            "value": "5"
+          },
+          {
+            "label": "40’s pattern",
+            "value": "1010"
+          },
+          {
+            "label": "Period",
+            "value": "2"
+          },
+          {
+            "label": "Trips at 19",
+            "value": "8, 10"
+          }
+        ]
+      },
+      {
+        "label": "Both via 21",
+        "substrate": "On a copy buy three issues at each source, one block at a time.",
+        "observer": "19 and 40",
+        "clock": "Each counts one turn for every three issues.",
+        "reading": "Read returns over turns 41–60. Follow each of the first two reports back to 19.",
+        "values": [
+          {
+            "label": "Grant bill",
+            "value": "5"
+          },
+          {
+            "label": "40’s pattern",
+            "value": "1010"
+          },
+          {
+            "label": "Period",
+            "value": "2"
+          },
+          {
+            "label": "Trips at 19",
+            "value": "7, 8"
+          }
+        ]
+      },
+      {
+        "label": "A different register",
+        "substrate": "Register 8 and 23 under reversed receipt priority on this arm.",
+        "observer": "23",
+        "clock": "Count incoming reports, without adding a pulse.",
+        "reading": "At 23 the mark from 8 differs by receipt eight. The preparations agree on a limited set of readings.",
+        "values": [
+          {
+            "label": "By receipt",
+            "value": "8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "split-lead",
+    "title": "Which stream arrives one intake earlier?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ef43ab142254b6eb66431d61c8956b4a42b26d55/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SPLIT.md",
+    "preparation": "Give three grants in either of two splits. At 23 compare the arrivals from 38 and 10. Repeat on the other side at 8.",
+    "scope": "This measures relative timing under supplied equal weights. The full histories remain distinguishable and classical routing explains the result.",
+    "frames": [
+      {
+        "label": "Set zero",
+        "substrate": "Use the common slot of the side payments at relay 23.",
+        "observer": "23",
+        "clock": "Group incoming payments by the payment from 40.",
+        "reading": "At intakes 25–28 both sides arrive together. Count from that slot modulo four.",
+        "values": [
+          {
+            "label": "Side payers",
+            "value": "38, 10"
+          },
+          {
+            "label": "Offset",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Unit at 21",
+        "substrate": "Give 38 and 10 their grants as they reach 48 receipts.",
+        "observer": "23 and 19",
+        "clock": "Read 23’s intakes 125–144 and 19’s two round trips.",
+        "reading": "Each side pays once per four intakes. Read the second slot relative to the first.",
+        "values": [
+          {
+            "label": "Grants",
+            "value": "2, 1"
+          },
+          {
+            "label": "Slots",
+            "value": "1, 2"
+          },
+          {
+            "label": "Offset",
+            "value": "+1"
+          },
+          {
+            "label": "Trips at 19",
+            "value": "5, 7"
+          }
+        ]
+      },
+      {
+        "label": "Unit at 21",
+        "substrate": "Give 38 and 10 their grants as they reach 48 receipts.",
+        "observer": "23 and 19",
+        "clock": "Read 23’s intakes 125–144 and 19’s two round trips.",
+        "reading": "Each side pays once per four intakes. Read the second slot relative to the first.",
+        "values": [
+          {
+            "label": "Grants",
+            "value": "1, 2"
+          },
+          {
+            "label": "Slots",
+            "value": "3, 0"
+          },
+          {
+            "label": "Offset",
+            "value": "+1"
+          },
+          {
+            "label": "Trips at 19",
+            "value": "7, 8"
+          }
+        ]
+      },
+      {
+        "label": "Unit at 38",
+        "substrate": "Give 38 and 10 their grants as they reach 48 receipts.",
+        "observer": "23 and 19",
+        "clock": "Read 23’s intakes 125–144 and 19’s two round trips.",
+        "reading": "Each side pays once per four intakes. Read the second slot relative to the first.",
+        "values": [
+          {
+            "label": "Grants",
+            "value": "2, 1"
+          },
+          {
+            "label": "Slots",
+            "value": "3, 2"
+          },
+          {
+            "label": "Offset",
+            "value": "−1"
+          },
+          {
+            "label": "Trips at 19",
+            "value": "5, 8"
+          }
+        ]
+      },
+      {
+        "label": "Unit at 38",
+        "substrate": "Give 38 and 10 their grants as they reach 48 receipts.",
+        "observer": "23 and 19",
+        "clock": "Read 23’s intakes 125–144 and 19’s two round trips.",
+        "reading": "Each side pays once per four intakes. Read the second slot relative to the first.",
+        "values": [
+          {
+            "label": "Grants",
+            "value": "1, 2"
+          },
+          {
+            "label": "Slots",
+            "value": "1, 0"
+          },
+          {
+            "label": "Offset",
+            "value": "−1"
+          },
+          {
+            "label": "Trips at 19",
+            "value": "8, 11"
+          }
+        ]
+      },
+      {
+        "label": "Hide the split",
+        "substrate": "Use both grant splits equally often at each source.",
+        "observer": "23",
+        "clock": "Compare every side arrival over intakes 70–160.",
+        "reading": "Either side alone has the same timing distribution between sources. Together they identify which side leads.",
+        "values": [
+          {
+            "label": "38’s slots",
+            "value": "1 or 3"
+          },
+          {
+            "label": "10’s slots",
+            "value": "2 or 0"
+          },
+          {
+            "label": "Native trials",
+            "value": "80"
+          }
+        ]
+      },
+      {
+        "label": "Restore the past",
+        "substrate": "Keep the first 70 intakes as well.",
+        "observer": "23 or 8",
+        "clock": "Read both channels from the first intake.",
+        "reading": "The early arrivals already reveal the source. Unequal split weights also break the late equality.",
+        "values": [
+          {
+            "label": "Known by",
+            "value": "70"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "start-offset",
+    "title": "Can the clocks keep their offset when the start changes?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ef43ab142254b6eb66431d61c8956b4a42b26d55/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SPACING.md#what-the-phase-measurement-adds",
+    "preparation": "Use the signed books of the 80 three-grant trials on the same bounded chart and compare the passive controls.",
+    "scope": "The shift follows under a shared fractional phase, equally spaced issues and common delay. Physical travel time is unresolved.",
+    "frames": [
+      {
+        "label": "Match issues",
+        "substrate": "Keep the working payment third at 19 and second at 40.",
+        "observer": "19 and 40",
+        "clock": "Assume three equally spaced issues per turn.",
+        "reading": "Allow a single positive delay for every matched payment. Put all dates in comparison units.",
+        "values": [
+          {
+            "label": "Turn",
+            "value": "3000"
+          },
+          {
+            "label": "Issue step",
+            "value": "1000"
+          },
+          {
+            "label": "Delay",
+            "value": "100"
+          }
+        ]
+      },
+      {
+        "label": "40 starts",
+        "substrate": "Use strict order in each signed book.",
+        "observer": "19 and 40",
+        "clock": "Compare the working issues in corresponding turns.",
+        "reading": "The 40 split trials put the lead of 40 strictly between these bounds.",
+        "values": [
+          {
+            "label": "Lower",
+            "value": "100"
+          },
+          {
+            "label": "Upper",
+            "value": "2900"
+          },
+          {
+            "label": "Example",
+            "value": "2500"
+          }
+        ]
+      },
+      {
+        "label": "19 starts",
+        "substrate": "Reverse the start and keep both working doors.",
+        "observer": "19 and 40",
+        "clock": "Use the same spacing and delay.",
+        "reading": "The other 40 trials force the opposite sign. A shared fractional phase requires a shift of exactly one turn.",
+        "values": [
+          {
+            "label": "Lower",
+            "value": "−2900"
+          },
+          {
+            "label": "Upper",
+            "value": "−100"
+          },
+          {
+            "label": "Example",
+            "value": "−500"
+          }
+        ]
+      },
+      {
+        "label": "Check the blank",
+        "substrate": "Reuse the original lead of 2500 after changing the start.",
+        "observer": "19 and 40",
+        "clock": "Read both matching and empty source settings.",
+        "reading": "All selected occupied cases accept that lead in the passive experiment. Two empty cases rule it out.",
+        "values": [
+          {
+            "label": "Failures",
+            "value": "2"
+          },
+          {
+            "label": "Source pair",
+            "value": "10, 3"
+          }
+        ]
+      },
+      {
+        "label": "Delay control",
+        "substrate": "Apply the one-turn shift across all preparations.",
+        "observer": "19 and 40",
+        "clock": "Keep the turn length and the fractional phase fixed.",
+        "reading": "Both delays still fit every book. Timing one matched transfer independently could separate them.",
+        "values": [
+          {
+            "label": "Delay A",
+            "value": "100"
+          },
+          {
+            "label": "Delay B",
+            "value": "200"
+          }
+        ]
+      }
+    ]
+  }
+]
