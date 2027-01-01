@@ -1,0 +1,132 @@
+[
+  {
+    "id": "late-choice",
+    "title": "Can 0 detect a late choice with three units?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0171420e1db3ee0ea03ad3bc9bbea0967907e51a/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/late/README.md",
+    "preparation": "On bounded Level 202, prepare B and add four units at 0. Once payments clear, give a unit to either 8 or 10 and let it clear. Start each question from a copy of that preparation.",
+    "scope": "OW-03 clock control. The complete earlier record at 0 is fixed. The laboratory prepares the quiet start. Observer 0 uses local entries for the second grant. A detour explains the order effect. This leaves quantum coherence and physical frequency open.",
+    "frames": [
+      {
+        "label": "Make a late choice",
+        "substrate": "The extra payment starts at 8 or 10. Its route misses 0 and 5.",
+        "observer": "Observer 0",
+        "clock": "Through entry 87,718",
+        "reading": "Both choices leave the whole earlier book unchanged, including 0’s reports of 5.",
+        "values": [
+          {
+            "label": "Earlier entries",
+            "value": "87,718"
+          },
+          {
+            "label": "New entries",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Two then one",
+        "substrate": "Give two units at 0. Add one after entry six of the question.",
+        "observer": "Observer 0",
+        "clock": "Seven new entries",
+        "reading": "The complete replies match, including the two marks from 5.",
+        "values": [
+          {
+            "label": "Issues",
+            "value": "5"
+          },
+          {
+            "label": "Receipts",
+            "value": "2"
+          },
+          {
+            "label": "First mark",
+            "value": "17,270"
+          },
+          {
+            "label": "Second mark",
+            "value": "17,273"
+          }
+        ]
+      },
+      {
+        "label": "One then two",
+        "substrate": "On a separate copy give one unit, then two after the first issue. Observe entry five.",
+        "observer": "Observer 0",
+        "clock": "Entry 87,723",
+        "reading": "The direction of payment tells 0 which site received the late grant. The total cost is unchanged.",
+        "values": [
+          {
+            "label": "Grant at 8",
+            "value": "Pays 7"
+          },
+          {
+            "label": "Grant at 10",
+            "value": "Gets from 5"
+          }
+        ]
+      },
+      {
+        "label": "Check every channel",
+        "substrate": "Finish both questions. Count payments to each neighbour and all replies.",
+        "observer": "Observer 0",
+        "clock": "End of question · entry 7",
+        "reading": "The six channel counts agree across both sites and both questions. Order carries the difference.",
+        "values": [
+          {
+            "label": "To 3, 5, 7",
+            "value": "2, 1, 2"
+          },
+          {
+            "label": "From 3, 5, 7",
+            "value": "1, 1, 0"
+          }
+        ]
+      },
+      {
+        "label": "Follow the return",
+        "substrate": "After the experiment compare 3’s own entries. One route visits 10 before paying 0.",
+        "observer": "Observer 3",
+        "clock": "First issue of the question",
+        "reading": "The detour lets 0 pay 7 before both replies arrive. Otherwise the two replies arrive together.",
+        "values": [
+          {
+            "label": "Grant at 8",
+            "value": "Pays 10"
+          },
+          {
+            "label": "Grant at 10",
+            "value": "Pays 0"
+          }
+        ]
+      },
+      {
+        "label": "Reverse the test",
+        "substrate": "On B reverse intake priority. Then repeat on preparation C with ten extra units at 0 and ordinary priority.",
+        "observer": "Observer 0",
+        "clock": "Question entry 5",
+        "reading": "Reversing priority keeps the direction fixed. Changing preparation exchanges the answers for the two sites.",
+        "values": [
+          {
+            "label": "B reversed · 8",
+            "value": "Pays 7"
+          },
+          {
+            "label": "B reversed · 10",
+            "value": "Gets from 3"
+          },
+          {
+            "label": "C · 8",
+            "value": "Gets from 5"
+          },
+          {
+            "label": "C · 10",
+            "value": "Pays 7"
+          }
+        ]
+      }
+    ]
+  }
+]

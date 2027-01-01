@@ -275,6 +275,7 @@ export const openwaveCases = [
   {id: 'two-optical-catches', file: 'followups', revision: 'ca5ace46e', rows: ['OW-02', 'OW-09'], question: 'What can the other optical catch pay?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'two-clock-bits', file: 'phases', group: '2b', revision: 'b25459a3f', rows: ['OW-26', 'OW-27'], question: 'How much must observer 186 remember from one clock report?'},
+  {id: 'late-choice', file: 'late', revision: '0171420e1', rows: ['OW-03'], question: 'Can 0 detect a late choice with three units?'},
   {id: 'local-phase', file: 'local', revision: '13617aefa', rows: ['OW-03'], question: 'Can 0 tell two preparations apart for the same eight units?'},
   {id: 'phase-price', file: 'local', revision: '13617aefa', rows: ['OW-02', 'OW-03'], question: 'Can the first 512 receipts predict a later price?'},
   {id: 'start-parity', file: 'local', revision: '13617aefa', rows: ['OW-03'], question: 'Can one bit of the starting count change the odds?'},
