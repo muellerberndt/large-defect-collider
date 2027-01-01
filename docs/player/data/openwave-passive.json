@@ -1,0 +1,369 @@
+[
+  {
+    "id": "three-receipts",
+    "title": "Can three observers predict two intervals?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a5aee220a6f4d3b71316f237ad8096ef1b170b9e/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/passive/README.md",
+    "preparation": "Seven workers at Level 202, seed 1486. Change the starting doors and both priorities. Include 320 trials with one extra grant before the quiet test.",
+    "scope": "Three clocks on one funded ring. This measures first coverage of a report. Transit alone, a physical mass and a metric remain open.",
+    "frames": [
+      {
+        "label": "Set the readers",
+        "substrate": "19 deposits once. Wait for a transfer from 8 that raises 21’s report of 10.",
+        "observer": "8, 21 and 10",
+        "clock": "Each counts its own receipts.",
+        "reading": "Predict the dial at 8 and both elapsed counts from each local book separately. These clocks have different rates.",
+        "values": [
+          {
+            "label": "Intakes at 8",
+            "value": "40"
+          },
+          {
+            "label": "Receipts at 21",
+            "value": "21"
+          },
+          {
+            "label": "Receipts at 10",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Intake 226",
+        "substrate": "Match 8’s issue to 21’s receipt by payment number.",
+        "observer": "21 and 10",
+        "clock": "21 counts 114 to 118. 10 counts 50 to 53.",
+        "reading": "All three forecasts agree. At receipt 53, 10 already knows about receipt 120 at 21. This is the first report covering 118.",
+        "values": [
+          {
+            "label": "Dial",
+            "value": "2"
+          },
+          {
+            "label": "At 21",
+            "value": "4"
+          },
+          {
+            "label": "At 10",
+            "value": "3"
+          },
+          {
+            "label": "Extra receipts",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Intake 237",
+        "substrate": "Match 8’s issue to 21’s receipt by payment number.",
+        "observer": "21 and 10",
+        "clock": "21 counts 120 to 124. 10 counts 53 to 55.",
+        "reading": "All three forecasts agree. At receipt 55, 10 already knows about receipt 126 at 21. This is the first report covering 124.",
+        "values": [
+          {
+            "label": "Dial",
+            "value": "1"
+          },
+          {
+            "label": "At 21",
+            "value": "4"
+          },
+          {
+            "label": "At 10",
+            "value": "2"
+          },
+          {
+            "label": "Extra receipts",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "A cycle earlier",
+        "substrate": "Cut off each book before the starting report.",
+        "observer": "8, 21 and 10",
+        "clock": "Predict intake 266 and receipts 139 and 59.",
+        "reading": "The three earlier predictions survive on every pulse in the last two scored cycles.",
+        "values": [
+          {
+            "label": "Through intake",
+            "value": "225"
+          },
+          {
+            "label": "Through at 21",
+            "value": "117"
+          },
+          {
+            "label": "Through at 10",
+            "value": "49"
+          },
+          {
+            "label": "Pulses",
+            "value": "9788"
+          }
+        ]
+      },
+      {
+        "label": "First coverage",
+        "substrate": "Check the latest count carried by the first qualifying reply.",
+        "observer": "10",
+        "clock": "All three scored cycles",
+        "reading": "A single reply can carry several later receipts. Handling remains part of both elapsed counts.",
+        "values": [
+          {
+            "label": "Exact",
+            "value": "4920"
+          },
+          {
+            "label": "Later",
+            "value": "9762"
+          },
+          {
+            "label": "Largest excess",
+            "value": "4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "opposite-prices",
+    "title": "Can a purchase distinguish opposite phases?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a5aee220a6f4d3b71316f237ad8096ef1b170b9e/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/scan/work/README.md",
+    "preparation": "Compare matched purchases after a scan at 8. The two branches use the same budget and target.",
+    "scope": "A price at 19 resolves a phase ambiguity. The work saved does not establish the energy of a physical mode.",
+    "frames": [
+      {
+        "label": "After 64 turns",
+        "substrate": "Give 23 three units over four turns, early on one copy and late on the other.",
+        "observer": "Sponsor 19",
+        "clock": "Wait 3 turns after the first scan. Buy the same job on both copies.",
+        "reading": "The repeat reply pattern leaves two possible positions. The cost difference of 1 selects one and predicts the next scan at 8.",
+        "values": [
+          {
+            "label": "Early price",
+            "value": "383"
+          },
+          {
+            "label": "Late price",
+            "value": "384"
+          },
+          {
+            "label": "First dial",
+            "value": "13"
+          },
+          {
+            "label": "Next dial",
+            "value": "19"
+          }
+        ]
+      },
+      {
+        "label": "After 84 turns",
+        "substrate": "Give 23 three units over four turns, early on one copy and late on the other.",
+        "observer": "Sponsor 19",
+        "clock": "Wait 3 turns after the first scan. Buy the same job on both copies.",
+        "reading": "The repeat reply pattern leaves two possible positions. The cost difference of 0 selects one and predicts the next scan at 8.",
+        "values": [
+          {
+            "label": "Early price",
+            "value": "435"
+          },
+          {
+            "label": "Late price",
+            "value": "435"
+          },
+          {
+            "label": "First dial",
+            "value": "33"
+          },
+          {
+            "label": "Next dial",
+            "value": "39"
+          }
+        ]
+      },
+      {
+        "label": "Try again",
+        "substrate": "Finish the next scan before buying.",
+        "observer": "19",
+        "clock": "After 80 further turns",
+        "reading": "The temporary saving vanished on the first further turn. The final purchase confirms the two prices agree.",
+        "values": [
+          {
+            "label": "Price gap",
+            "value": "0"
+          },
+          {
+            "label": "Positions tested",
+            "value": "40"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "local-inquiry",
+    "title": "Can N ask on its own clock?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a5aee220a6f4d3b71316f237ad8096ef1b170b9e/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/half_step/blind/local/README.md",
+    "preparation": "Two Level 202 collars. N asks for a middle reading. Each source releases a preassigned grant on its own clock.",
+    "scope": "A local question distinguishes a supplied order. Identical end readings and matched budgets still allow a classical account.",
+    "frames": [
+      {
+        "label": "Start locally",
+        "substrate": "Wait for N’s 14th new receipt, then use the budget reserved for the inquiry.",
+        "observer": "N",
+        "clock": "N counts from commissioning.",
+        "reading": "N will also recognize the issue to W in its own book. All 56 releases have the same first 55 entries at N.",
+        "values": [
+          {
+            "label": "Receipt",
+            "value": "14"
+          },
+          {
+            "label": "Issue to W",
+            "value": "42"
+          }
+        ]
+      },
+      {
+        "label": "P receives early",
+        "substrate": "One source takes a grant on its 13th receipt. The other waits until its 15th.",
+        "observer": "P, Z and N",
+        "clock": "N reads the next sender on receipt 15.",
+        "reading": "Only P can afford to send the next payment back to N. Every legal service order gives the same sender.",
+        "values": [
+          {
+            "label": "Sender",
+            "value": "P"
+          },
+          {
+            "label": "Orders",
+            "value": "3,427,581"
+          },
+          {
+            "label": "Final at N",
+            "value": "(2, 2)"
+          }
+        ]
+      },
+      {
+        "label": "Z receives early",
+        "substrate": "One source takes a grant on its 13th receipt. The other waits until its 15th.",
+        "observer": "P, Z and N",
+        "clock": "N reads the next sender on receipt 15.",
+        "reading": "Only Z can afford to send the next payment back to N. Every legal service order gives the same sender.",
+        "values": [
+          {
+            "label": "Sender",
+            "value": "Z"
+          },
+          {
+            "label": "Orders",
+            "value": "4,724,574"
+          },
+          {
+            "label": "Final at N",
+            "value": "(2, 2)"
+          }
+        ]
+      },
+      {
+        "label": "Shift one trigger",
+        "substrate": "Let the later source take its grant at receipt 14.",
+        "observer": "N",
+        "clock": "After clearance",
+        "reading": "Either assignment now permits the same set of local records. The next sender no longer identifies the early source.",
+        "values": [
+          {
+            "label": "Shared records",
+            "value": "39"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "missing-mark",
+    "title": "Can all seven books miss a phase?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/a5aee220a6f4d3b71316f237ad8096ef1b170b9e/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/pair/README.md",
+    "preparation": "Opening 1486. Compare two schedules with three identical grants at 23. The workers see only their own signed payments.",
+    "scope": "The two possible readings refer to a scan that could have started at the fourth mark. No scan was made during either history.",
+    "frames": [
+      {
+        "label": "Pay earlier",
+        "substrate": "Grant on turns one, two and three.",
+        "observer": "8",
+        "clock": "Just before intake four",
+        "reading": "The counting rule predicts the dial position a probe would find.",
+        "values": [
+          {
+            "label": "Possible phase",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "label": "Pay later",
+        "substrate": "Move the third grant to turn four.",
+        "observer": "8",
+        "clock": "Just before intake four",
+        "reading": "This timing would give a different scan result.",
+        "values": [
+          {
+            "label": "Possible phase",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "Pool all records",
+        "substrate": "Compare every signed entry after four turns.",
+        "observer": "All seven workers",
+        "clock": "End of both schedules",
+        "reading": "The records and continuation agree. The grant that bought a payment to collection left no record of its exact turn.",
+        "values": [
+          {
+            "label": "Same books",
+            "value": "7"
+          },
+          {
+            "label": "Different books",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Specify a quiet stretch",
+        "substrate": "Stop all additional grants at 23.",
+        "observer": "8 and 3",
+        "clock": "Measure from the start of the quiet stretch.",
+        "reading": "This extra condition lets 8 determine the starting phase. Reports from 3 shorten the wait.",
+        "values": [
+          {
+            "label": "8 alone",
+            "value": "20"
+          },
+          {
+            "label": "Together",
+            "value": "19"
+          }
+        ]
+      }
+    ]
+  }
+]
