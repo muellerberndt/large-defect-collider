@@ -275,6 +275,7 @@ export const openwaveCases = [
   {id: 'two-optical-catches', file: 'followups', revision: 'ca5ace46e', rows: ['OW-02', 'OW-09'], question: 'What can the other optical catch pay?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'two-clock-bits', file: 'phases', group: '2b', revision: 'b25459a3f', rows: ['OW-26', 'OW-27'], question: 'How much must observer 186 remember from one clock report?'},
+  {id: 'phase-flip', file: 'advance', revision: '897b61fec', rows: ['OW-03'], question: 'Can another observer read the reversal of a phase?'},
   {id: 'blind-intake', file: 'blind', revision: '71352cd01', rows: ['OW-03'], question: 'What changes when two payment lists meet?'},
   {id: 'shuffle-rounds', file: 'shuffle', revision: '837b74f9a', rows: ['OW-02', 'OW-03'], question: 'Does shuffling the commands restore a reversible transfer?'},
   {id: 'interrupted-issue', file: 'interruption', revision: '837b74f9a', rows: ['OW-03', 'OW-27'], question: 'Can a local bill predict a return at 23?'},
