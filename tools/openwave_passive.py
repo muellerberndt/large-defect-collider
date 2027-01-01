@@ -11,7 +11,7 @@ from runpy import run_path
 from openwave_flight import frame
 
 OUT = Path(__file__).resolve().parents[1] / "docs/player/data/openwave-passive.json"
-SOURCE = "https://github.com/FloatingPragma/observer-patch-holography/blob/a5aee220a6f4d3b71316f237ad8096ef1b170b9e/model/candidate_laws/level_indexed_repair/"
+SOURCE = "https://github.com/FloatingPragma/observer-patch-holography/blob/f99783438b354978a2245db1237e748f7c68aa6f/model/candidate_laws/level_indexed_repair/"
 CLICK = "experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/"
 MID = "experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/half_step/blind/local/"
 CASES = [
