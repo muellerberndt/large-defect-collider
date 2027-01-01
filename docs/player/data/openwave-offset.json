@@ -1,0 +1,100 @@
+[
+  {
+    "id": "round-start",
+    "title": "Can 19 and 40 locate a round from their periods?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d2e6b6339df45d7e0d0c9a4588ef1d9d921961fd/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/OFFSET.md",
+    "preparation": "Alternate funding one worker and funding five on a Level 202 patch. Match the sponsors’ windows every 64 local turns. Hide the grant list and starting indices.",
+    "scope": "These counts measure possible paths. The alternating rule and window alignment are given. The test identifies the order of a drive on selected excerpts.",
+    "frames": [
+      {
+        "label": "Read four period pairs",
+        "substrate": "A period of two turns is short. Four is long. Which operation followed the first window?",
+        "observer": "19 and 40",
+        "clock": "19 reads 4 2 2 4. 40 reads 4 4 2 2.",
+        "reading": "Both orders still fit. Count the possible starting labels and choices of workers together.",
+        "values": [
+          {
+            "label": "One first",
+            "value": "9"
+          },
+          {
+            "label": "Five first",
+            "value": "17"
+          }
+        ]
+      },
+      {
+        "label": "Read the fifth pair",
+        "substrate": "A period of two turns is short. Four is long. Which operation followed the first window?",
+        "observer": "19 and 40",
+        "clock": "19 reads 4 2 2 4 4. 40 reads 4 4 2 2 4.",
+        "reading": "Both periods become long. Only funding five first can give this sequence.",
+        "values": [
+          {
+            "label": "One first",
+            "value": "0"
+          },
+          {
+            "label": "Five first",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "label": "Change the last pair",
+        "substrate": "A period of two turns is short. Four is long. Which operation followed the first window?",
+        "observer": "19 and 40",
+        "clock": "19 reads 4 2 2 4 2. 40 reads 4 4 2 2 2.",
+        "reading": "Both periods become short. Each order now has the same number of explanations.",
+        "values": [
+          {
+            "label": "One first",
+            "value": "31"
+          },
+          {
+            "label": "Five first",
+            "value": "31"
+          }
+        ]
+      },
+      {
+        "label": "Exchange the short periods",
+        "substrate": "A period of two turns is short. Four is long. Which operation followed the first window?",
+        "observer": "19 and 40",
+        "clock": "19 reads 4 4 2 2 4. 40 reads 4 2 2 4 4.",
+        "reading": "40 becomes short first. The five-worker operation is again the only possible first step.",
+        "values": [
+          {
+            "label": "One first",
+            "value": "0"
+          },
+          {
+            "label": "Five first",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "label": "Try the other control",
+        "substrate": "A period of two turns is short. Four is long. Which operation followed the first window?",
+        "observer": "19 and 40",
+        "clock": "19 reads 4 4 2 2 2. 40 reads 4 2 2 4 2.",
+        "reading": "The same pattern of agreement occurs in all four excerpts. Only the full pairs reveal the difference.",
+        "values": [
+          {
+            "label": "One first",
+            "value": "31"
+          },
+          {
+            "label": "Five first",
+            "value": "31"
+          }
+        ]
+      }
+    ]
+  }
+]
