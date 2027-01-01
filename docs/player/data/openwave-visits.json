@@ -1,0 +1,465 @@
+[
+  {
+    "id": "relay-visits",
+    "title": "Do the two sides arrive together?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/931a5f242d9e596cf017f98e86cc89ed562d4f24/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/visits/README.md",
+    "preparation": "Fund 38 once with five units. At 23 compare arrivals from 38 and 10 whenever 23 pays 10.",
+    "scope": "These are visit frequencies. Keeping absolute positions distinguishes the sources without using both sides.",
+    "frames": [
+      {
+        "label": "Before the pulse",
+        "substrate": "On each issue from 23 to 10, count which sides just paid 23.",
+        "observer": "23",
+        "clock": "Use intakes 17–40 on 23’s own count.",
+        "reading": "Read both side streams. Each alternates over the visits.",
+        "values": [
+          {
+            "label": "Visits",
+            "value": "12"
+          },
+          {
+            "label": "38 present",
+            "value": "6"
+          },
+          {
+            "label": "10 present",
+            "value": "6"
+          },
+          {
+            "label": "Both present",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "Unit at 21",
+        "substrate": "On each issue from 23 to 10, count which sides just paid 23.",
+        "observer": "23",
+        "clock": "Use intakes 125–148 on 23’s own count.",
+        "reading": "Read both side streams. Each alternates over the visits.",
+        "values": [
+          {
+            "label": "Visits",
+            "value": "12"
+          },
+          {
+            "label": "38 present",
+            "value": "6"
+          },
+          {
+            "label": "10 present",
+            "value": "6"
+          },
+          {
+            "label": "Both present",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Unit at 38",
+        "substrate": "On each issue from 23 to 10, count which sides just paid 23.",
+        "observer": "23",
+        "clock": "Use intakes 125–148 on 23’s own count.",
+        "reading": "Read both side streams. Each alternates over the visits.",
+        "values": [
+          {
+            "label": "Visits",
+            "value": "12"
+          },
+          {
+            "label": "38 present",
+            "value": "6"
+          },
+          {
+            "label": "10 present",
+            "value": "6"
+          },
+          {
+            "label": "Both present",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "label": "Check the next return",
+        "substrate": "After the window, wait for 23 to pay 40.",
+        "observer": "40",
+        "clock": "Use 40’s turns 152–159.",
+        "reading": "Across 360 releases, zero coincidences predict period two, six predict period four. Both home trips still take seven and eight turns.",
+        "values": [
+          {
+            "label": "First source",
+            "value": "2"
+          },
+          {
+            "label": "Second source",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Restore the index",
+        "substrate": "Compare the first visit in each window.",
+        "observer": "23",
+        "clock": "Keep positions on the same continuing record.",
+        "reading": "For a unit at 21 the bit from 38 repeats. For a unit at 38 it flips. One side now gives the answer.",
+        "values": [
+          {
+            "label": "21",
+            "value": "Repeats"
+          },
+          {
+            "label": "38",
+            "value": "Flips"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "relay-purchases",
+    "title": "Which paid job predicts the next rhythm?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/931a5f242d9e596cf017f98e86cc89ed562d4f24/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/visits/README.md#what-a-separate-buyer-can-predict",
+    "preparation": "After one pulse, test four copies of the relay. Leave the original return stream untouched.",
+    "scope": "The two-issue count predicts the rhythm in all 160 new tests. It measures capacity on this apparatus. Stored energy remains open.",
+    "frames": [
+      {
+        "label": "Unit at 21",
+        "substrate": "Buy three issues individually. Give a grant only after a refusal.",
+        "observer": "23 and 40",
+        "clock": "Buy on copies after intakes 121–124. Read returns on 40’s turns 141–156.",
+        "reading": "Count the jobs paid without extra grants. Both preparations need six grants to finish all four triples.",
+        "values": [
+          {
+            "label": "One issue",
+            "value": "4"
+          },
+          {
+            "label": "Two issues",
+            "value": "2"
+          },
+          {
+            "label": "Three issues",
+            "value": "0"
+          },
+          {
+            "label": "Period at 40",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Unit at 38",
+        "substrate": "Buy three issues individually. Give a grant only after a refusal.",
+        "observer": "23 and 40",
+        "clock": "Buy on copies after intakes 121–124. Read returns on 40’s turns 141–156.",
+        "reading": "Count the jobs paid without extra grants. Both preparations need six grants to finish all four triples.",
+        "values": [
+          {
+            "label": "One issue",
+            "value": "4"
+          },
+          {
+            "label": "Two issues",
+            "value": "1"
+          },
+          {
+            "label": "Three issues",
+            "value": "1"
+          },
+          {
+            "label": "Period at 40",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Two counterexamples",
+        "substrate": "Use two earlier openings with 21 occupied and 40 starting.",
+        "observer": "23 and 40",
+        "clock": "Compare four consecutive intakes with later returns.",
+        "reading": "The same ordered capacities give two periods. The relay’s outgoing door matters.",
+        "values": [
+          {
+            "label": "Capacities",
+            "value": "1, 1, 3, 1"
+          },
+          {
+            "label": "Opening 00020101",
+            "value": "4"
+          },
+          {
+            "label": "Opening 00021011",
+            "value": "2"
+          },
+          {
+            "label": "Misses",
+            "value": "976 of 3240"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nine-intakes",
+    "title": "Why does the pattern need nine intakes?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/931a5f242d9e596cf017f98e86cc89ed562d4f24/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/NINE.md",
+    "preparation": "After intake 24, find the first shared side arrival. Start on the next intake. Compare the two sources in separate runs.",
+    "scope": "A full repeat must be a multiple of nine by balance at the six workers. At a known start, the first side already differs at intake two.",
+    "frames": [
+      {
+        "label": "First source",
+        "substrate": "Give the far relay 120 units once, just after the first intake following the chosen coincidence.",
+        "observer": "23 or 8",
+        "clock": "Use each group containing its sponsor’s payment as one intake.",
+        "reading": "Each side pays four times in nine intakes. Together they identify the source.",
+        "values": [
+          {
+            "label": "Source side",
+            "value": "001010101"
+          },
+          {
+            "label": "Other side",
+            "value": "001010101"
+          },
+          {
+            "label": "Together",
+            "value": "4"
+          },
+          {
+            "label": "Cost",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "label": "Second source",
+        "substrate": "Give the far relay 120 units once, just after the first intake following the chosen coincidence.",
+        "observer": "23 or 8",
+        "clock": "Use each group containing its sponsor’s payment as one intake.",
+        "reading": "Each side pays four times in nine intakes. Together they identify the source.",
+        "values": [
+          {
+            "label": "Source side",
+            "value": "010100101"
+          },
+          {
+            "label": "Other side",
+            "value": "001010101"
+          },
+          {
+            "label": "Together",
+            "value": "2"
+          },
+          {
+            "label": "Cost",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "label": "Read all starts",
+        "substrate": "Count every consecutive word of length one through ten.",
+        "observer": "23 or 8",
+        "clock": "Use all first 99 starts.",
+        "reading": "The word histograms match for each separate side. The joint count changes.",
+        "values": [
+          {
+            "label": "First source",
+            "value": "44"
+          },
+          {
+            "label": "Second source",
+            "value": "22"
+          }
+        ]
+      },
+      {
+        "label": "Reduce the budget",
+        "substrate": "Use 33 units and stop at the first incomplete triple.",
+        "observer": "23 or 8",
+        "clock": "Count from the paid intake.",
+        "reading": "The price sequence predicts when the relay can no longer issue three payments.",
+        "values": [
+          {
+            "label": "First source",
+            "value": "29"
+          },
+          {
+            "label": "Second source",
+            "value": "30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "relay-oscillation",
+    "title": "Which correlation rules out positive transfer?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/931a5f242d9e596cf017f98e86cc89ed562d4f24/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/WAVE.md",
+    "preparation": "Compare the two arrival streams and the sponsor’s return in the split records. Test the rule on further releases.",
+    "scope": "The exact cyclic correlation rules out this transfer description. It does not establish a particle spectrum.",
+    "frames": [
+      {
+        "label": "Add the arrivals",
+        "substrate": "Mark +1 when either side pays and −1 otherwise.",
+        "observer": "23 or 8",
+        "clock": "Count one sample per intake in the split experiment.",
+        "reading": "The sign reverses after two steps. Four steps bring it back.",
+        "values": [
+          {
+            "label": "Lag 0",
+            "value": "1"
+          },
+          {
+            "label": "Lag 1",
+            "value": "0"
+          },
+          {
+            "label": "Lag 2",
+            "value": "−1"
+          },
+          {
+            "label": "Lag 4",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Test the sign",
+        "substrate": "Check whether the lag-two value can be a squared length.",
+        "observer": "23 or 8",
+        "clock": "Use the same 64 starting points for every lag.",
+        "reading": "An instantaneous self-adjoint transfer requires a nonnegative lag-two correlation. All 80 measured cycles fail this test.",
+        "values": [
+          {
+            "label": "Required",
+            "value": "≥ 0"
+          },
+          {
+            "label": "Measured",
+            "value": "−1"
+          }
+        ]
+      },
+      {
+        "label": "Predict the sponsor",
+        "substrate": "Keep both arrival bits and the first outgoing door. Advance one door per paid issue.",
+        "observer": "Relay and far sponsor",
+        "clock": "Use relay intakes 81–84. Check sponsor turns 121–152.",
+        "reading": "A return occurs when the relay reaches the sponsor door. All 32 bits agree on each held release.",
+        "values": [
+          {
+            "label": "Releases",
+            "value": "200"
+          },
+          {
+            "label": "Held bits",
+            "value": "6400"
+          }
+        ]
+      },
+      {
+        "label": "Remove the door",
+        "substrate": "Use only the order of the two side arrivals.",
+        "observer": "40 or 19",
+        "clock": "Align the four return bits to the source side.",
+        "reading": "Forty further releases have the same lead and a different return pattern.",
+        "values": [
+          {
+            "label": "Earlier",
+            "value": "1100"
+          },
+          {
+            "label": "Further",
+            "value": "1010"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "same-arrivals",
+    "title": "Can all arrival intervals fix the delay?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/931a5f242d9e596cf017f98e86cc89ed562d4f24/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/INTERVENTION.md",
+    "preparation": "Apply the sponsor comparison to the split, pulse, visit, work and nine-intake experiments.",
+    "scope": "These are two compatible assignments under an assumed clock convention. The wait at 8 still needs an independent measurement.",
+    "frames": [
+      {
+        "label": "Follow two trips",
+        "substrate": "Match every report to its latest possible dispatch.",
+        "observer": "19 and 40",
+        "clock": "Count home turns including waits.",
+        "reading": "Both five-unit preparations have the same trips even when the far period changes.",
+        "values": [
+          {
+            "label": "Home trips",
+            "value": "7, 8"
+          },
+          {
+            "label": "Periods",
+            "value": "2, 4"
+          }
+        ]
+      },
+      {
+        "label": "Compare delays",
+        "substrate": "Keep every sponsor date and all gaps between consecutive receipts at each worker.",
+        "observer": "All eight observers",
+        "clock": "Use 6,000 comparison units per sponsor turn.",
+        "reading": "Both assignments respect every local order and directed payment.",
+        "values": [
+          {
+            "label": "Delay A",
+            "value": "100"
+          },
+          {
+            "label": "Delay B",
+            "value": "200"
+          },
+          {
+            "label": "Records",
+            "value": "1400"
+          }
+        ]
+      },
+      {
+        "label": "Test a new gap",
+        "substrate": "On a direct reply within a turn, measure from the receipt at 8 until the return issue.",
+        "observer": "8",
+        "clock": "The whole turnaround at 19 spans 1,000 comparison units in this calibration.",
+        "reading": "Subtract both payment delays. The remaining wait differs. An independent clock reading at 8 could separate them.",
+        "values": [
+          {
+            "label": "Predicted A",
+            "value": "800"
+          },
+          {
+            "label": "Predicted B",
+            "value": "600"
+          }
+        ]
+      }
+    ]
+  }
+]
