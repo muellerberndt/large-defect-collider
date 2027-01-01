@@ -1,0 +1,110 @@
+[
+  {
+    "id": "middle-notice",
+    "title": "What does the middle report tell 40?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/4ae0e478de4d44d4156137d44cc4b210ca35ce42/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/MIDDLE.md",
+    "preparation": "Bounded Level 202, seed 1486. Use doors 01100010 and give the first unit to 3. Start 19 before 40. Switch twice. Pulse 8, 23 and 8 at receipts 195, 237 and 315.",
+    "scope": "Retrospective comparison. Assume constant rates and fixed positions for issues and receipts within a turn. Total delivery includes forwarding and waiting. A fixed flight time remains possible.",
+    "frames": [
+      {
+        "label": "Compare endpoints",
+        "substrate": "Each sponsor counts one turn per three issues. Only the third issue reaches a working neighbour.",
+        "observer": "40",
+        "clock": "Find the first reports of 19 reaching 70 and 110 receipts. Compare with possible dispatch times in the matched books.",
+        "reading": "Both clocks give the same span. With constant delivery this would require equal rates in turn units.",
+        "values": [
+          {
+            "label": "19 · dispatches",
+            "value": "139 218"
+          },
+          {
+            "label": "40 · arrivals",
+            "value": "141 220"
+          },
+          {
+            "label": "19 · span",
+            "value": "79"
+          },
+          {
+            "label": "40 · span",
+            "value": "79"
+          }
+        ]
+      },
+      {
+        "label": "Insert the middle report",
+        "substrate": "Keep the same books. Add the first report of receipt 102. Only one working issue can convey each report in time.",
+        "observer": "40",
+        "clock": "Compare the gaps between the three dispatches with the gaps between their first notices.",
+        "reading": "The middle arrival is a turn early. No constant change of rate or origin can make all three delays equal.",
+        "values": [
+          {
+            "label": "40 · receipts",
+            "value": "72 104 112"
+          },
+          {
+            "label": "19 · gaps",
+            "value": "64 15"
+          },
+          {
+            "label": "40 · gaps",
+            "value": "63 16"
+          },
+          {
+            "label": "Minimum range",
+            "value": "1 turn"
+          }
+        ]
+      },
+      {
+        "label": "Exchange roles",
+        "substrate": "Use the latest possible dispatches by 40 for the same three thresholds.",
+        "observer": "19",
+        "clock": "Count turns until the first news of each threshold in the reverse direction.",
+        "reading": "The gaps agree for these three reports. That leaves constant delivery possible on this comparison alone.",
+        "values": [
+          {
+            "label": "40 · dispatches",
+            "value": "140 204 219"
+          },
+          {
+            "label": "19 · arrivals",
+            "value": "142 206 221"
+          },
+          {
+            "label": "40 · gaps",
+            "value": "64 15"
+          },
+          {
+            "label": "19 · gaps",
+            "value": "64 15"
+          }
+        ]
+      },
+      {
+        "label": "Allow earlier dispatches",
+        "substrate": "Keep only threshold crossings. Try every possible dispatch, then repeat with 79 in the middle instead of 102.",
+        "observer": "19 and 40",
+        "clock": "For each direction find the smallest variation compatible with the three dates.",
+        "reading": "The two tests cover different histories. Together they require at least one turn of variation in one direction of every trial.",
+        "values": [
+          {
+            "label": "Middle 102",
+            "value": "56"
+          },
+          {
+            "label": "Middle 79",
+            "value": "200"
+          },
+          {
+            "label": "Histories",
+            "value": "256"
+          }
+        ]
+      }
+    ]
+  }
+]

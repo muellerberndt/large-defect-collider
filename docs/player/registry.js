@@ -275,6 +275,7 @@ export const openwaveCases = [
   {id: 'two-optical-catches', file: 'followups', revision: 'ca5ace46e', rows: ['OW-02', 'OW-09'], question: 'What can the other optical catch pay?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'two-clock-bits', file: 'phases', group: '2b', revision: 'b25459a3f', rows: ['OW-26', 'OW-27'], question: 'How much must observer 186 remember from one clock report?'},
+  {id: 'middle-notice', file: 'noticeoffset', revision: '4ae0e478d', rows: ['OW-03'], question: 'What does the middle report tell 40?'},
   {id: 'phase-return', file: 'phaseprice', revision: '3a4a16bfc', rows: ['OW-03'], question: 'Can 40 read a phase twice?'},
   {id: 'notice-limit', file: 'phaseprice', revision: '3a4a16bfc', rows: ['OW-02', 'OW-03'], question: 'What does the longer wait cost?'},
   {id: 'grant-window', file: 'after', revision: '3a4a16bfc', rows: ['OW-03'], question: 'How long can a payment reveal the preparation?'},
