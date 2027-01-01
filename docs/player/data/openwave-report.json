@@ -1,0 +1,128 @@
+[
+  {
+    "id": "one-more-mark",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "title": "Which report changes the answer at 131?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7f52ce75937ebf56e12b5e617add94766b284b9d/model/candidate_laws/level_indexed_repair/experiments/common_readings/first_difference/README.md",
+    "preparation": "Opening B at Level 202. Test the twelve single buyer grants, then all 78 ways of adding two units to the buyers.",
+    "scope": "The records determine how much of 135’s journal reaches 131. Their conversion to physical duration remains open.",
+    "frames": [
+      {
+        "label": "Buyer 27",
+        "substrate": "One extra unit goes to this buyer and two to 135.",
+        "observer": "Observer 131",
+        "clock": "At the 28th payment from 170",
+        "reading": "Both trials have identical local entries. Even the credit reports from all three immediate neighbours match. A report from 174 now separates the two.",
+        "values": [
+          {
+            "label": "Signed entries",
+            "value": "195"
+          },
+          {
+            "label": "Receipts",
+            "value": "98"
+          },
+          {
+            "label": "From 174",
+            "value": "81"
+          },
+          {
+            "label": "Reached at 135",
+            "value": "194"
+          }
+        ]
+      },
+      {
+        "label": "Buyer 31",
+        "substrate": "One extra unit goes to this buyer and two to 135.",
+        "observer": "Observer 131",
+        "clock": "At the 28th payment from 170",
+        "reading": "Both trials have identical local entries. Even the credit reports from all three immediate neighbours match. A report from 174 now separates the two.",
+        "values": [
+          {
+            "label": "Signed entries",
+            "value": "195"
+          },
+          {
+            "label": "Receipts",
+            "value": "98"
+          },
+          {
+            "label": "From 174",
+            "value": "84"
+          },
+          {
+            "label": "Reached at 135",
+            "value": "196"
+          }
+        ]
+      },
+      {
+        "label": "Buyers 12 and 50",
+        "substrate": "Give the buyers one extra unit each.",
+        "observer": "Observer 131",
+        "clock": "At the same numbered payment from 170",
+        "reading": "Apply the original rule to 174’s report. These two trials have identical 131 entries and identical reports from 174.",
+        "values": [
+          {
+            "label": "From 174",
+            "value": "84"
+          },
+          {
+            "label": "Forecast",
+            "value": "196"
+          },
+          {
+            "label": "Reached at 135",
+            "value": "196"
+          }
+        ]
+      },
+      {
+        "label": "Buyers 0 and 50",
+        "substrate": "Give the buyers one extra unit each.",
+        "observer": "Observer 131",
+        "clock": "At the same numbered payment from 170",
+        "reading": "Apply the original rule to 174’s report. These two trials have identical 131 entries and identical reports from 174.",
+        "values": [
+          {
+            "label": "From 174",
+            "value": "84"
+          },
+          {
+            "label": "Forecast",
+            "value": "196"
+          },
+          {
+            "label": "Reached at 135",
+            "value": "200"
+          }
+        ]
+      },
+      {
+        "label": "Compare three reporters",
+        "substrate": "Locate the last payment from 135 that each reported credit covers.",
+        "observer": "131 with 170, 100 and 174",
+        "clock": "Compare receipts 10, 17 and 28 from 170.",
+        "reading": "The latest of the three gives every reached length. It takes separate registrations on copies with matching payments.",
+        "values": [
+          {
+            "label": "Single hits",
+            "value": "72"
+          },
+          {
+            "label": "Single misses",
+            "value": "6"
+          },
+          {
+            "label": "Compared",
+            "value": "234"
+          }
+        ]
+      }
+    ]
+  }
+]
