@@ -275,6 +275,7 @@ export const openwaveCases = [
   {id: 'two-optical-catches', file: 'followups', revision: 'ca5ace46e', rows: ['OW-02', 'OW-09'], question: 'What can the other optical catch pay?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'two-clock-bits', file: 'phases', group: '2b', revision: 'b25459a3f', rows: ['OW-26', 'OW-27'], question: 'How much must observer 186 remember from one clock report?'},
+  {id: 'issue-door', file: 'doors', revision: '6cece5c33', rows: ['OW-03', 'OW-27'], question: 'Can 23 tell which issue reached it?'},
   {id: 'outside-books', file: 'exchange', revision: 'ef43ab142', rows: ['OW-02', 'OW-03', 'OW-27'], question: 'What can six outside observers predict?'},
   {id: 'split-lead', file: 'exchange', revision: 'ef43ab142', rows: ['OW-03'], question: 'Which stream arrives one intake earlier?'},
   {id: 'start-offset', file: 'exchange', revision: 'ef43ab142', rows: ['OW-03', 'OW-27'], question: 'Can the clocks keep their offset when the start changes?'},

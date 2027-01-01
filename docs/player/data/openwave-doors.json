@@ -1,0 +1,128 @@
+[
+  {
+    "id": "issue-door",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "title": "Can 23 tell which issue reached it?",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6cece5c336734cfef88d84b8d48daf4c816127cd/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SPACING.md#what-23-can-tell-about-40s-working-issue",
+    "preparation": "Register 40 and 23 on the bounded Level 202 ring. Rotate the starting doors of 19 and 40 independently.",
+    "scope": "At 23 the first direct frame predicts the issue position in 72 opening trials. Its physical time remains open.",
+    "frames": [
+      {
+        "label": "Three issues",
+        "substrate": "Start with 21 occupied and 38 vacant. Leave out the pulse.",
+        "observer": "40 and 23",
+        "clock": "Count 40’s issues in triples.",
+        "reading": "Only one of the three doors sends a payment to 23. The other two payments go to the collector.",
+        "values": [
+          {
+            "label": "Doors",
+            "value": "3"
+          },
+          {
+            "label": "Reaching 23",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Start at door 0",
+        "substrate": "Change only the first door used by 40.",
+        "observer": "23",
+        "clock": "Read 23’s first direct receipt, then the echo at 40’s tenth entry.",
+        "reading": "The receipt counts agree. The first direct payment already tells 23 which door 40 used first.",
+        "values": [
+          {
+            "label": "At 40",
+            "value": "Issue 3"
+          },
+          {
+            "label": "First count",
+            "value": "0"
+          },
+          {
+            "label": "Door at 23",
+            "value": "0"
+          },
+          {
+            "label": "Echo at 40",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Start at door 1",
+        "substrate": "Change only the first door used by 40.",
+        "observer": "23",
+        "clock": "Read 23’s first direct receipt, then the echo at 40’s tenth entry.",
+        "reading": "The receipt counts agree. The first direct payment already tells 23 which door 40 used first.",
+        "values": [
+          {
+            "label": "At 40",
+            "value": "Issue 2"
+          },
+          {
+            "label": "First count",
+            "value": "0"
+          },
+          {
+            "label": "Door at 23",
+            "value": "1"
+          },
+          {
+            "label": "Echo at 40",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Start at door 2",
+        "substrate": "Change only the first door used by 40.",
+        "observer": "23",
+        "clock": "Read 23’s first direct receipt, then the echo at 40’s tenth entry.",
+        "reading": "The receipt counts agree. The first direct payment already tells 23 which door 40 used first.",
+        "values": [
+          {
+            "label": "At 40",
+            "value": "Issue 1"
+          },
+          {
+            "label": "First count",
+            "value": "0"
+          },
+          {
+            "label": "Door at 23",
+            "value": "7"
+          },
+          {
+            "label": "Echo at 40",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "label": "Hide the door label",
+        "substrate": "Keep only signed transfers and the carried receipt counts.",
+        "observer": "23 and 40",
+        "clock": "Check the first triple together.",
+        "reading": "Now the recordings at 23 agree for all nine choices. Restoring the direct frame reveals the working position.",
+        "values": [
+          {
+            "label": "Door pairs",
+            "value": "9"
+          },
+          {
+            "label": "Groups",
+            "value": "40"
+          },
+          {
+            "label": "Runs",
+            "value": "360"
+          }
+        ]
+      }
+    ]
+  }
+]
