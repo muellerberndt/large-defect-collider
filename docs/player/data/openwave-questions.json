@@ -1,0 +1,249 @@
+[
+  {
+    "id": "one-more-receipt",
+    "title": "Can one more receipt hide a phase change from 19?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f9bc104fd408642981531d9e0f34af9b6b1c4e68/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/QUESTION.md",
+    "preparation": "Bounded Level 202, seed 1486. Doors 01100010. Start 19 before 40. Read each row in order, direct hold, direct switch, via 3 hold, via 3 switch.",
+    "scope": "Both questions recover the route on every trial, whatever the source bias. The earlier probe reads two bits. Classical memory suffices. The purchases measure affordable work.",
+    "frames": [
+      {
+        "label": "Set the phase",
+        "substrate": "Give the first unit to 10 or route it through 3. At receipt 30 the two workers hold or switch. At 66 each spends four minus its own first expenditure.",
+        "observer": "10",
+        "clock": "Count receipts from paying 23 to paying 3. Check the gap at receipt 54.",
+        "reading": "Each live neighbor still gets one payment per cycle. The switch changes the relative timing.",
+        "values": [
+          {
+            "label": "Direct · gaps",
+            "value": "1 3"
+          },
+          {
+            "label": "Via 3 · gaps",
+            "value": "3 1"
+          },
+          {
+            "label": "Total spent",
+            "value": "8"
+          }
+        ]
+      },
+      {
+        "label": "Wait 69 receipts",
+        "substrate": "At 8 find three consecutive groups of two arrivals. After 69 more receipts give 8 one unit at the end of the group.",
+        "observer": "19",
+        "clock": "Use the first one-turn gap as a reference. Check the gap 23 receipts later and the increase of the report from 40 after another five.",
+        "reading": "A report increase of one means direct. At fixed route the entire journal agrees between hold and switch.",
+        "values": [
+          {
+            "label": "Gaps",
+            "value": "2 2 2 2"
+          },
+          {
+            "label": "Report increases",
+            "value": "1 1 0 0"
+          },
+          {
+            "label": "Different journals",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Wait 68 instead",
+        "substrate": "Use the same unit one receipt earlier in the rule. An intake can cross both thresholds together.",
+        "observer": "19",
+        "clock": "Keep the same two readings. The full record through receipt 43 agrees across all eight active preparations.",
+        "reading": "A two-turn gap followed by a report increase of one identifies direct switch. Each pair of answers now identifies one preparation.",
+        "values": [
+          {
+            "label": "Gaps",
+            "value": "1 2 2 1"
+          },
+          {
+            "label": "Report increases",
+            "value": "1 1 0 0"
+          },
+          {
+            "label": "Different journals",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Try to buy more",
+        "substrate": "On separate copies stop after each reading. Let 19 keep paying until the first refusal.",
+        "observer": "19",
+        "clock": "Compare direct hold with direct switch on the 68-receipt rule.",
+        "reading": "One earlier turn buys three extra issues. The difference disappears at the second reading. All seven schedules passed.",
+        "values": [
+          {
+            "label": "First turn dates",
+            "value": "87 88"
+          },
+          {
+            "label": "First purchases",
+            "value": "383 380"
+          },
+          {
+            "label": "Later purchases",
+            "value": "361 361"
+          },
+          {
+            "label": "Active trials",
+            "value": "112"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "two-journals",
+    "title": "When do two journals determine the pair?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0550dcd2e1253f828a4becd53eb7bcfcdf0bd6ed/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/JOURNALS.md",
+    "preparation": "Bounded Level 202, seed 1486. Open the first of four settings. The first command is hold, switch 19, switch 40 or switch both. Hold twice more.",
+    "scope": "Fixed opening and priority. A local stop reads an existing record. The conclusion can change with different interventions or registrations.",
+    "frames": [
+      {
+        "label": "Hide the counts",
+        "substrate": "Compare hold or switch 40 with switch 19 or switch both. Use each member of a pair equally.",
+        "observer": "19 and 40",
+        "clock": "At the indicated entry read receipt R or issue I, in preparation order.",
+        "reading": "Both observers see one of each in either pair. Pool the books and the entries agree only in the first pair.",
+        "values": [
+          {
+            "label": "19 · entry 236",
+            "value": "R R I I"
+          },
+          {
+            "label": "40 · entry 225",
+            "value": "R I I R"
+          }
+        ]
+      },
+      {
+        "label": "Restore the counts",
+        "substrate": "Register the same two observers on copies of all the trials.",
+        "observer": "19",
+        "clock": "Read the report from 40 at receipt 32.",
+        "reading": "The report of 30 is unique to hold. Even before entry 236 this local record separates the distributions.",
+        "values": [
+          {
+            "label": "Reports",
+            "value": "30 31 31 31"
+          },
+          {
+            "label": "Hold only",
+            "value": "30"
+          }
+        ]
+      },
+      {
+        "label": "Try every stop",
+        "substrate": "Branch each book at each first difference. At each pair of branches connect next entries seen together.",
+        "observer": "19 and 40",
+        "clock": "A cycle would allow two sets of weights with the same individual records and different joint readings.",
+        "reading": "There is no cycle with the reports retained at any of the four openings. The separate paired experiment gives cycles on all 100 main comparisons.",
+        "values": [
+          {
+            "label": "19 · branches",
+            "value": "55"
+          },
+          {
+            "label": "40 · branches",
+            "value": "62"
+          },
+          {
+            "label": "Cycles",
+            "value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "last-odds",
+    "title": "What do two nearby payments predict farther along the ring?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/0550dcd2e1253f828a4becd53eb7bcfcdf0bd6ed/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/ODDS.md",
+    "preparation": "Bounded Level 202, seed 1486. Stop both sponsors on copies. Let the workers finish. Each writes one for a final payment forward around the ring.",
+    "scope": "These are retrospective spatial comparisons of equally weighted cases. The spacing counts workers. No physical time or energy unit is assumed.",
+    "frames": [
+      {
+        "label": "Check one payment",
+        "substrate": "Keep the cases in which 8 paid 19 last. Follow 21, 38, 23, 10 and 3.",
+        "observer": "21",
+        "clock": "Compare with 38 and 23. Multiply counts 00 and 11 and divide by the product of 01 and 10.",
+        "reading": "These two odds ratios fix the recurrence for longer comparisons on this path.",
+        "values": [
+          {
+            "label": "Kept",
+            "value": "144"
+          },
+          {
+            "label": "With 38",
+            "value": "2"
+          },
+          {
+            "label": "With 23",
+            "value": "10/9"
+          }
+        ]
+      },
+      {
+        "label": "Go farther",
+        "substrate": "Sum over the intermediate readings. The factors at each end cancel from the odds ratio.",
+        "observer": "21",
+        "clock": "Compare the forecasts with the recorded pairs at three and four steps.",
+        "reading": "Both ratios agree. Fixing the final bit to zero or one also preserves the remaining ratios.",
+        "values": [
+          {
+            "label": "10 · predicted",
+            "value": "65/64"
+          },
+          {
+            "label": "10 · observed",
+            "value": "65/64"
+          },
+          {
+            "label": "3 · predicted",
+            "value": "442/441"
+          },
+          {
+            "label": "3 · observed",
+            "value": "442/441"
+          }
+        ]
+      },
+      {
+        "label": "Keep every case",
+        "substrate": "Remove the condition on 8. Keep the same worker pair three steps apart.",
+        "observer": "21 and 10",
+        "clock": "Use the same four counts and the same ratio.",
+        "reading": "The ratio falls below one. The earlier sign depended on the measured boundary payment.",
+        "values": [
+          {
+            "label": "Cases",
+            "value": "320"
+          },
+          {
+            "label": "With condition",
+            "value": "65/64"
+          },
+          {
+            "label": "Without",
+            "value": "63/64"
+          }
+        ]
+      }
+    ]
+  }
+]
