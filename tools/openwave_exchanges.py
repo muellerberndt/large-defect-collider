@@ -21,6 +21,121 @@ SOURCE = (
 )
 
 
+def fourth_receipt(candidate):
+    """Recover P's five responses and H's independent refusal trials."""
+    directory = candidate / REL / "coincidence"
+    test = run_path(str(directory / "check.py"))
+    test["main"]()
+
+    def read(name, key):
+        return test["load"](directory / (name + ".json.gz"), test[key])
+
+    books = read("books", "BOOKS")
+    (i,) = [
+        n
+        for n, lab in enumerate(books)
+        if (lab["level"], lab["reverse"], lab["fuel"]) == (202, False, 32)
+    ]
+    lab = books[i]
+    assert [lab["ids"][j] for j in (0, 1, 6, 8)] == [0, 3, 8, 10]
+    rows = lab["rows"] | read("probes", "PROBES")[i] | read("separate", "SPLIT")[i]
+    keys = test["XY"]
+
+    def cells(values):
+        return zip(
+            ("D then D", "D then C", "C then D", "C then C"), values, strict=True
+        )
+
+    def dates(setting):
+        counts = [test["PAIR"]["contact"](lab, rows[xy + setting], 1, 2) for xy in keys]
+        assert all(t == 4 for t, _ in counts)
+        return [h for _, h in counts]
+
+    frames = []
+    for code, title, action, reading in (
+        (
+            "00",
+            "No question",
+            "Make two exchanges on the chosen sides. Release the twenty stations.",
+            "Every side pair gives P the same date. Both exchanges restore all balances.",
+        ),
+        (
+            "Y",
+            "Second side",
+            "Repeat each pair. Give the junction on C an early payment and let it pay out once.",
+            "P reads 5 when the second exchange uses C. Switching the first side leaves this date unchanged.",
+        ),
+        (
+            "E",
+            "Same side",
+            "Use five payments again. Let both heads trade with their neighbours before release.",
+            "Now P reads 5 when the sides match. Changing the first side reverses P’s answer.",
+        ),
+        (
+            "J",
+            "Both on C",
+            "Let C pay its junction early. D sends one payment and waits for the return.",
+            "P can tell C then C from D then D. Their dates agreed in the previous test.",
+        ),
+    ):
+        frames.append(
+            frame(
+                title,
+                action,
+                "P · observer 0",
+                "Receipt 4 · second payment from H",
+                reading,
+                *cells(dates(code)),
+            )
+        )
+    prediction = [4 + e - j for e, j in zip(dates("E"), dates("J"), strict=True)]
+    frames.append(
+        frame(
+            "Forecast",
+            "Cover the next four records. Use the two previous readings for each pair.",
+            "P · forecast",
+            "Receipt 4 · expected H date",
+            "Start at 4. Add the same-side date and subtract the both-on-C date. This leaves only matches on D.",
+            *cells(prediction),
+        )
+    )
+    measured = dates("K")
+    assert prediction == measured
+    frames.append(
+        frame(
+            "Both on D",
+            "Switch C and D in the previous payment instructions.",
+            "P · observer 0",
+            "Receipt 4 · second payment from H",
+            "All four dates match. Four ordinary alternatives explain every question.",
+            *cells(measured),
+        )
+    )
+    paid = [test["PAIR"]["jobs"](rows[xy + "K"]["work"][1], 1) for xy in keys]
+    assert paid == [lab["fuel"] + h - 3 for h in prediction]
+    frames.append(
+        frame(
+            "One more job",
+            "On separate copies let H pay alone to refusal just before its second payment to P.",
+            "H · observer 3",
+            "Jobs H can pay at that mark",
+            "H starts with 32 jobs and spends three. Only a forecast of 5 predicts that H can pay job 34.",
+            *cells(paid),
+        )
+    )
+    return dict(
+        id="fourth-receipt",
+        title="Can one clock reading answer different questions?",
+        rows=["OW-03"],
+        preparation="On a bounded Level 202 patch two exchanges each use side C or D. Observer 0 reads the receipt count of H (3). Each question costs five payments on a fresh copy.",
+        scope="The laboratory chooses the sides and the question. Ordered payments explain the changing date. A quantum phase and a self-starting frequency remain open.",
+        source="https://github.com/FloatingPragma/observer-patch-holography/blob/d206b6bfb439663a902522576f4f08729b6a07f6/model/candidate_laws/level_indexed_repair/"
+        + REL
+        + "coincidence/README.md",
+        frames=frames,
+    )
+
+
 def export(candidate):
     directory = candidate / REL
     test = run_path(str(directory / "check.py"))
@@ -133,7 +248,8 @@ def export(candidate):
             scope="The laboratory chooses the initial exchanges. The clock comparison includes waiting. Spendable jobs still need an independent energy calibration. A change of payees explains the timing without quantum interference.",
             source=SOURCE,
             frames=frames,
-        )
+        ),
+        fourth_receipt(candidate),
     ]
 
 

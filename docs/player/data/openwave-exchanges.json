@@ -182,5 +182,192 @@
         ]
       }
     ]
+  },
+  {
+    "id": "fourth-receipt",
+    "title": "Can one clock reading answer different questions?",
+    "rows": [
+      "OW-03"
+    ],
+    "preparation": "On a bounded Level 202 patch two exchanges each use side C or D. Observer 0 reads the receipt count of H (3). Each question costs five payments on a fresh copy.",
+    "scope": "The laboratory chooses the sides and the question. Ordered payments explain the changing date. A quantum phase and a self-starting frequency remain open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/d206b6bfb439663a902522576f4f08729b6a07f6/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/beat/timing/matched/local/pairs/coincidence/README.md",
+    "frames": [
+      {
+        "label": "No question",
+        "substrate": "Make two exchanges on the chosen sides. Release the twenty stations.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 4 · second payment from H",
+        "reading": "Every side pair gives P the same date. Both exchanges restore all balances.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "4"
+          },
+          {
+            "label": "D then C",
+            "value": "4"
+          },
+          {
+            "label": "C then D",
+            "value": "4"
+          },
+          {
+            "label": "C then C",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Second side",
+        "substrate": "Repeat each pair. Give the junction on C an early payment and let it pay out once.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 4 · second payment from H",
+        "reading": "P reads 5 when the second exchange uses C. Switching the first side leaves this date unchanged.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "4"
+          },
+          {
+            "label": "D then C",
+            "value": "5"
+          },
+          {
+            "label": "C then D",
+            "value": "4"
+          },
+          {
+            "label": "C then C",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Same side",
+        "substrate": "Use five payments again. Let both heads trade with their neighbours before release.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 4 · second payment from H",
+        "reading": "Now P reads 5 when the sides match. Changing the first side reverses P’s answer.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "5"
+          },
+          {
+            "label": "D then C",
+            "value": "4"
+          },
+          {
+            "label": "C then D",
+            "value": "4"
+          },
+          {
+            "label": "C then C",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Both on C",
+        "substrate": "Let C pay its junction early. D sends one payment and waits for the return.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 4 · second payment from H",
+        "reading": "P can tell C then C from D then D. Their dates agreed in the previous test.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "4"
+          },
+          {
+            "label": "D then C",
+            "value": "4"
+          },
+          {
+            "label": "C then D",
+            "value": "4"
+          },
+          {
+            "label": "C then C",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Forecast",
+        "substrate": "Cover the next four records. Use the two previous readings for each pair.",
+        "observer": "P · forecast",
+        "clock": "Receipt 4 · expected H date",
+        "reading": "Start at 4. Add the same-side date and subtract the both-on-C date. This leaves only matches on D.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "5"
+          },
+          {
+            "label": "D then C",
+            "value": "4"
+          },
+          {
+            "label": "C then D",
+            "value": "4"
+          },
+          {
+            "label": "C then C",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Both on D",
+        "substrate": "Switch C and D in the previous payment instructions.",
+        "observer": "P · observer 0",
+        "clock": "Receipt 4 · second payment from H",
+        "reading": "All four dates match. Four ordinary alternatives explain every question.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "5"
+          },
+          {
+            "label": "D then C",
+            "value": "4"
+          },
+          {
+            "label": "C then D",
+            "value": "4"
+          },
+          {
+            "label": "C then C",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "One more job",
+        "substrate": "On separate copies let H pay alone to refusal just before its second payment to P.",
+        "observer": "H · observer 3",
+        "clock": "Jobs H can pay at that mark",
+        "reading": "H starts with 32 jobs and spends three. Only a forecast of 5 predicts that H can pay job 34.",
+        "values": [
+          {
+            "label": "D then D",
+            "value": "34"
+          },
+          {
+            "label": "D then C",
+            "value": "33"
+          },
+          {
+            "label": "C then D",
+            "value": "33"
+          },
+          {
+            "label": "C then C",
+            "value": "33"
+          }
+        ]
+      }
+    ]
   }
 ]
