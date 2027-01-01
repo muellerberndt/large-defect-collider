@@ -1,0 +1,120 @@
+[
+  {
+    "id": "fresh-returns",
+    "title": "Can 8 read an energy from the fading returns?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/bb8e6f500788651bfbe70b52822177082de74aac/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/README.md",
+    "preparation": "Bounded Level 202, seed 1486. At each service of 23 the laboratory can supply one extra unit. It keeps that list from 8. Each intake at 8 contains a receipt from 19.",
+    "scope": "A test of the proposed clock and energy reading on seven workers. The laboratory supplies the grants. Exact longer tests use a separate stationary preparation. The exclusion concerns this measurement at this sampling interval.",
+    "frames": [
+      {
+        "label": "Count at two doors",
+        "substrate": "Count receipts from 21 minus receipts from 3. Sum two adjacent differences.",
+        "observer": "Observer 8",
+        "clock": "Begin at intake 65",
+        "reading": "Multiply readings 80 intakes apart and average. Expect a positive result at half chance and a negative one at quarter chance.",
+        "values": [
+          {
+            "label": "Openings",
+            "value": "8"
+          },
+          {
+            "label": "Lists per setting",
+            "value": "16"
+          },
+          {
+            "label": "Intakes per list",
+            "value": "1,100"
+          }
+        ]
+      },
+      {
+        "label": "Change the chance",
+        "substrate": "Use the same eight openings at both chances. Reverse the service traversal as a control.",
+        "observer": "Observer 8",
+        "clock": "80 intakes apart",
+        "reading": "All eight signs switch as predicted. Five openings at half chance also pass all three small matrix tests. Both receipt priorities agree.",
+        "values": [
+          {
+            "label": "Positive at half",
+            "value": "8 of 8"
+          },
+          {
+            "label": "Positive at quarter",
+            "value": "0 of 8"
+          },
+          {
+            "label": "Pass at half",
+            "value": "5 of 8"
+          }
+        ]
+      },
+      {
+        "label": "Extend the records",
+        "substrate": "Repeat the original opening with 64 new lists per chance. Use 4,400 intakes per list.",
+        "observer": "Observer 8",
+        "clock": "40 and 80 intakes apart",
+        "reading": "At half chance the sign also changes with the sampling interval. A short decay fit depends on how the observer samples the book.",
+        "values": [
+          {
+            "label": "Half, 40",
+            "value": "-0.14722"
+          },
+          {
+            "label": "Half, 80",
+            "value": "+0.05326"
+          },
+          {
+            "label": "Quarter, 40",
+            "value": "-0.01377"
+          },
+          {
+            "label": "Quarter, 80",
+            "value": "-0.07977"
+          }
+        ]
+      },
+      {
+        "label": "Reverse the order",
+        "substrate": "In those half-chance books compare a zero followed by minus one with the reverse pair. Keep the door names fixed.",
+        "observer": "Observer 8",
+        "clock": "One intake apart",
+        "reading": "The difference is well resolved. The second order is more frequent. This follow-up uses the same records.",
+        "values": [
+          {
+            "label": "Difference",
+            "value": "-0.03946"
+          },
+          {
+            "label": "Standard error",
+            "value": "0.00041"
+          }
+        ]
+      },
+      {
+        "label": "Test longer separations",
+        "substrate": "Start uniformly around each cycle, then use six independent grants or skips at half chance. Count all continuations exactly.",
+        "observer": "Observer 8",
+        "clock": "One sample per 80 intakes",
+        "reading": "The first four lags pass. Later, a determinant that must stay nonnegative for every positive mixture of decays turns negative in each opening.",
+        "values": [
+          {
+            "label": "Openings excluded",
+            "value": "8"
+          },
+          {
+            "label": "Earliest witness",
+            "value": "Lag 18"
+          },
+          {
+            "label": "Latest witness",
+            "value": "Lag 29"
+          }
+        ]
+      }
+    ]
+  }
+]
