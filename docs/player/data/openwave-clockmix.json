@@ -1,0 +1,110 @@
+[
+  {
+    "id": "two-weights",
+    "title": "Can 19 and 40 keep their clocks on the return trip?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/7886aed9dfad735e4073b0593887dda9888e7e71/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/CLOCK_MIX.md",
+    "preparation": "Bounded Level 202, seed 1486. Start 40 first with doors 00111200 and one unit to 38. Hold, then switch. Pulse 23, 8 and 23 at receipts 195, 237 and 315.",
+    "scope": "Each sponsor gives its own fixed nonnegative weights to issues and receipts. The test includes waiting and forwarding. A clock whose rate depends on earlier records remains possible.",
+    "frames": [
+      {
+        "label": "Keep the actual reports",
+        "substrate": "The first news of 103, 105 and 109 receipts can include more than the requested count. Retain those counts.",
+        "observer": "19",
+        "clock": "Read turns and receipts at each arrival. Compare with possible dispatches on 40’s book.",
+        "reading": "Count issues in triples. Either of two middle dispatches could explain the report of 105.",
+        "values": [
+          {
+            "label": "40 · reports",
+            "value": "104 105 110"
+          },
+          {
+            "label": "Middle turns",
+            "value": "209 210"
+          },
+          {
+            "label": "19 · turns",
+            "value": "208 211 219"
+          },
+          {
+            "label": "19 · receipts",
+            "value": "106 108 112"
+          }
+        ]
+      },
+      {
+        "label": "Try counting issues",
+        "substrate": "Find how far the middle date lies from the first as a fraction of the full interval.",
+        "observer": "19",
+        "clock": "Use the later dispatch at 40. Compare the fractions on both clocks.",
+        "reading": "Counting only issues makes these fractions equal. Any positive weight on receipts moves the two fractions apart.",
+        "values": [
+          {
+            "label": "40 · issues",
+            "value": "3/11"
+          },
+          {
+            "label": "19 · issues",
+            "value": "3/11"
+          },
+          {
+            "label": "40 · receipts",
+            "value": "1/6"
+          },
+          {
+            "label": "19 · receipts",
+            "value": "1/3"
+          }
+        ]
+      },
+      {
+        "label": "Reverse direction",
+        "substrate": "Leave both clocks alone. Take first reports of 70, 79 and 110 in the other direction.",
+        "observer": "40",
+        "clock": "Use 19’s actual dispatches and 40’s notices from the same trial.",
+        "reading": "The fractions now disagree. Counting only receipts could fix this comparison, but would spoil the first one.",
+        "values": [
+          {
+            "label": "19 · issues",
+            "value": "19/79"
+          },
+          {
+            "label": "40 · issues",
+            "value": "18/79"
+          },
+          {
+            "label": "19 · receipts",
+            "value": "9/40"
+          },
+          {
+            "label": "40 · receipts",
+            "value": "9/40"
+          }
+        ]
+      },
+      {
+        "label": "Compare both ways",
+        "substrate": "Repeat on 256 histories. Allow different rates for 19 and 40. Each observer keeps its choice in both directions.",
+        "observer": "19 and 40",
+        "clock": "Ask how much total delivery time must change as a fraction of the receiver’s measured interval.",
+        "reading": "In every history the range exceeds one percent of at least one interval. A fixed flight time with variable waiting still fits this bound.",
+        "values": [
+          {
+            "label": "Short test decides",
+            "value": "224"
+          },
+          {
+            "label": "Use both ways",
+            "value": "32"
+          },
+          {
+            "label": "Lower bound",
+            "value": "80/7937"
+          }
+        ]
+      }
+    ]
+  }
+]
