@@ -1,0 +1,119 @@
+[
+  {
+    "id": "two-readers",
+    "title": "Can a clock shift predict a second reading?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ce35abae7603f2c4e9e65bbb315146ac40190f64/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/FRESH.md",
+    "preparation": "Bounded Level 202, seed 1486. Start with one unit each at 19, 21, 23, 3 and 40. Set the first outlet at 3 to 2 or 1. Give 40 and then 19 another 600 units each.",
+    "scope": "The six prices stay fixed. Moving a unit in a different preparation can reproduce the outside records. Quantum phase, proper time and energy remain open.",
+    "frames": [
+      {
+        "label": "Six identical bills",
+        "substrate": "On copies, buy one issue each from 8, 21, 38, 23, 10 and 3. Start the two sponsors on fresh copies with no pulse.",
+        "observer": "40",
+        "clock": "Each three issues make a turn. Compare outlet 2 first, then outlet 1. A mark records how many receipts at 19 have become known at 40.",
+        "reading": "All six bills agree. The full journals of 40 and 19 agree for 160 turns. Workers 10 and 3 can already tell which trial they are in.",
+        "values": [
+          {
+            "label": "Bills in both",
+            "value": "2 1 2 1 2 1"
+          },
+          {
+            "label": "Receipt 33 · turns",
+            "value": "66 / 66"
+          }
+        ]
+      },
+      {
+        "label": "Pulse the far relay",
+        "substrate": "Give 8 one unit at the close of the intake containing its receipt 93.",
+        "observer": "40",
+        "clock": "Read the turn numbers at receipts 33 and 34. Add the two in each trial.",
+        "reading": "The second sum is one lower. Use that signed change to predict a different reading on the next copies.",
+        "values": [
+          {
+            "label": "Receipt 33 · turns",
+            "value": "66 / 65"
+          },
+          {
+            "label": "Receipt 34 · turns",
+            "value": "68 / 68"
+          },
+          {
+            "label": "Turn sums",
+            "value": "134 / 133"
+          },
+          {
+            "label": "Change",
+            "value": "-1"
+          }
+        ]
+      },
+      {
+        "label": "Switch relays",
+        "substrate": "Give 23 one unit at its receipt 93 instead.",
+        "observer": "40",
+        "clock": "Compare every receipt date. Now add the marks on receipts 34 and 35.",
+        "reading": "Every date agrees. The two sums of marks differ by the predicted amount.",
+        "values": [
+          {
+            "label": "Receipt 34 · turns",
+            "value": "67 / 67"
+          },
+          {
+            "label": "Receipt 34 · marks",
+            "value": "31 / 30"
+          },
+          {
+            "label": "Mark sums",
+            "value": "63 / 62"
+          },
+          {
+            "label": "Change",
+            "value": "-1"
+          }
+        ]
+      },
+      {
+        "label": "Wait longer",
+        "substrate": "Keep the pulse at 23. Release it at receipt 141.",
+        "observer": "40",
+        "clock": "Read the marks at receipts 50 and 51. Keep the signed prediction from the first pulse.",
+        "reading": "Again the marks change by one in total. The dates still agree. All 190 pairs passed this test at each of seven further thresholds.",
+        "values": [
+          {
+            "label": "Release at 23",
+            "value": "141"
+          },
+          {
+            "label": "Mark sums",
+            "value": "95 / 94"
+          },
+          {
+            "label": "Change",
+            "value": "-1"
+          }
+        ]
+      },
+      {
+        "label": "Who knew earlier?",
+        "substrate": "On separate copies register 23 with 10. Leave the pulse out.",
+        "observer": "23",
+        "clock": "Count receipts at 23 and read the latest reported number from 10.",
+        "reading": "The seventh receipt gives the distinction early. A classical sequence of payments explains these results.",
+        "values": [
+          {
+            "label": "Receipt at 23",
+            "value": "7"
+          },
+          {
+            "label": "Counts from 10",
+            "value": "2 / 3"
+          }
+        ]
+      }
+    ]
+  }
+]

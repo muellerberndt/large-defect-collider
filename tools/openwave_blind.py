@@ -8,7 +8,7 @@ from runpy import run_path
 from openwave_flight import frame
 from openwave_paired import FOLDER as EXCHANGE
 
-REV = "71352cd010195046055d2ae9ef8de9b67d85a2e2"
+REV = "ce35abae7603f2c4e9e65bbb315146ac40190f64"
 FOLDER = f"{EXCHANGE}/blind"
 SOURCE = f"https://github.com/FloatingPragma/observer-patch-holography/blob/{REV}/model/candidate_laws/level_indexed_repair/{FOLDER}/README.md"
 OUT = Path(__file__).resolve().parents[1] / "docs/player/data/openwave-blind.json"
@@ -44,11 +44,11 @@ def export(candidate):
 
     frames = [
         frame(
-            "The common history",
+            "The retained payments",
             "In A, give 8 four units at receipt 45 and 38 one at 23. In B, give 21 four at 23 and 10 one at 21.",
             "23",
             "Each intake includes one payment from 40. Count seven intakes from the first joint arrival of 38 and 10 at or after intake 25.",
-            "All earlier intake and issue records at 23 agree. Sponsors 19 and 40 also agree across trials through their own turns 33.",
+            "Earlier payer and issue lists at 23 agree. Incoming marks differ before this intake. Only 19 and 40 retain those reports in this setup.",
             ("Reference intake", n - 7),
             ("Read at intake", n),
             ("Units per operation", 5),
@@ -119,7 +119,7 @@ def export(candidate):
             rows=["OW-03"],
             source=SOURCE,
             preparation="Bounded Level 202, seed 1486. Place one unit at 21 or 38. Start 40 first with doors 00020101 and give each sponsor 600 units.",
-            scope="Equal use of A and B is needed to match the individual distributions. The count works either way. Classical routing explains these data. Quantum phase and physical frequency calibration remain open.",
+            scope="Registering 23 with 38 instead identifies the placement at their first direct payment. Matching individual lists requires balanced settings. Classical routing still fits.",
             frames=frames,
         )
     ]
