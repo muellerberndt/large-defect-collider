@@ -1,0 +1,494 @@
+[
+  {
+    "id": "two-bits-local",
+    "title": "Can 0 read two answers in one experiment?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aa4ced3a9411aa54954679bd5f253847887aebb8/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/late/pair/README.md",
+    "preparation": "Use A on bounded Level 202. Before questioning, supply one unit at each listed site and let payments clear. The pair 19 + 19 gives both to 19. Observer 0 counts its own entries. A payment out means 0 and a receipt means 1.",
+    "scope": "OW-03 clock control. Two order readings are jointly accessible. With no extra preparation label, a single qubit cannot represent four perfectly distinguishable replies. Classical routing explains this result. No physical frequency is assigned.",
+    "frames": [
+      {
+        "label": "A common start",
+        "substrate": "Keep the late sites hidden from 0. Give 0 one unit and compare the entire reply, including reports from 5.",
+        "observer": "Observer 0",
+        "clock": "After 87,706 earlier entries",
+        "reading": "The four choices have the same local past. One unit still leaves them indistinguishable.",
+        "values": [
+          {
+            "label": "New entries",
+            "value": "5"
+          },
+          {
+            "label": "Different replies",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Ask for X",
+        "substrate": "On separate copies, give one unit at 0 and another immediately after its first issue.",
+        "observer": "Observer 0",
+        "clock": "New entry 2",
+        "reading": "Each answer leaves two possible preparations. Even the complete reply gives just this bit.",
+        "values": [
+          {
+            "label": "19 + 19",
+            "value": "0"
+          },
+          {
+            "label": "19 + 29",
+            "value": "0"
+          },
+          {
+            "label": "19 + 23",
+            "value": "1"
+          },
+          {
+            "label": "23 + 14",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Ask for Y",
+        "substrate": "Give the same two units together.",
+        "observer": "Observer 0",
+        "clock": "New entry 4",
+        "reading": "The four sites now group differently. Either value of X can go with either value of Y.",
+        "values": [
+          {
+            "label": "19 + 19",
+            "value": "0"
+          },
+          {
+            "label": "19 + 29",
+            "value": "1"
+          },
+          {
+            "label": "19 + 23",
+            "value": "0"
+          },
+          {
+            "label": "23 + 14",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Ask both",
+        "substrate": "Supply single units at the start and after entries one and four. Read the direction of payments two and five.",
+        "observer": "Observer 0",
+        "clock": "New entries 2 and 5",
+        "reading": "All four answers are distinct on one continuing book. The two questions can be read together.",
+        "values": [
+          {
+            "label": "19 + 19",
+            "value": "00"
+          },
+          {
+            "label": "19 + 29",
+            "value": "01"
+          },
+          {
+            "label": "19 + 23",
+            "value": "10"
+          },
+          {
+            "label": "23 + 14",
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "label": "Count the channels",
+        "substrate": "Finish the seven entries and compare the six channel counts across the four copies.",
+        "observer": "Observer 0",
+        "clock": "New entry 7",
+        "reading": "Every channel total agrees. Reversing receipt priority also preserves both answers.",
+        "values": [
+          {
+            "label": "To 3, 5, 7",
+            "value": "2, 2, 1"
+          },
+          {
+            "label": "From 3, 5, 7",
+            "value": "1, 1, 0"
+          }
+        ]
+      },
+      {
+        "label": "Check the cheaper options",
+        "substrate": "With two units, try both together and all five stops after a single unit.",
+        "observer": "Observer 0",
+        "clock": "All six schedules",
+        "reading": "No two-unit schedule identifies all four choices. Three single grants suffice.",
+        "values": [
+          {
+            "label": "Best two-unit split",
+            "value": "2"
+          },
+          {
+            "label": "Three-unit split",
+            "value": "4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "repeat-replies",
+    "title": "Can 0 recover the other answer without a new copy?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aa4ced3a9411aa54954679bd5f253847887aebb8/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/late/again/README.md",
+    "preparation": "On preparation B, give one extra unit to 8 or 10. Give 0 two units, then one after six local entries. Keep the same release and every earlier payment.",
+    "scope": "OW-03 clock control. The local test needs no completion signal between grants. Restoring all routes uses distributed grants and laboratory clearance. Repeating the answers leaves the earlier history intact.",
+    "frames": [
+      {
+        "label": "Finish the reference",
+        "substrate": "Give the third unit after 0’s sixth entry. Keep the seven new entries.",
+        "observer": "Observer 0",
+        "clock": "Entry 7",
+        "reading": "Neither payment order nor the reports of 5 separate the two sites yet.",
+        "values": [
+          {
+            "label": "Possible sites",
+            "value": "2"
+          },
+          {
+            "label": "Different replies",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Continue at 0",
+        "substrate": "Add three units immediately after entry seven. Compare the direction at twelve.",
+        "observer": "Observer 0",
+        "clock": "Entry 12",
+        "reading": "Reverse this direction to predict entry five on the alternative question, one unit then two.",
+        "values": [
+          {
+            "label": "Grant at 8",
+            "value": "Receives"
+          },
+          {
+            "label": "Grant at 10",
+            "value": "Pays"
+          }
+        ]
+      },
+      {
+        "label": "Try less",
+        "substrate": "On preparation C try one extra, two together and one followed by one after the next entry.",
+        "observer": "Observer 0",
+        "clock": "All local replies after entry 7",
+        "reading": "With two extra units or fewer these trials at 0 leave both sites possible.",
+        "values": [
+          {
+            "label": "One unit",
+            "value": "1 reply"
+          },
+          {
+            "label": "Two together",
+            "value": "1 reply"
+          },
+          {
+            "label": "One then one",
+            "value": "1 reply"
+          }
+        ]
+      },
+      {
+        "label": "Restore the routes",
+        "substrate": "On a different trial supply one unit at a time at the listed stations. Wait for clearance between grants.",
+        "observer": "Observer 0",
+        "clock": "Before asking the second question",
+        "reading": "The original routes return. Both clocks have advanced. The full second reply matches after these clock shifts.",
+        "values": [
+          {
+            "label": "Extra units",
+            "value": "22"
+          },
+          {
+            "label": "Receipts at 0",
+            "value": "5"
+          },
+          {
+            "label": "Receipts at 5",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Move one grant",
+        "substrate": "Keep the total fixed and give 0 its unit sooner in the restoration on B.",
+        "observer": "Observer 0",
+        "clock": "Acknowledgment before the second question",
+        "reading": "The next ordinary payments still agree. One retained acknowledgment changes by a tick.",
+        "values": [
+          {
+            "label": "Original order",
+            "value": "43,860"
+          },
+          {
+            "label": "Earlier grant",
+            "value": "43,859"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trip-change",
+    "title": "Do both return times survive a change of question?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aa4ced3a9411aa54954679bd5f253847887aebb8/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/late/clock/README.md",
+    "preparation": "On bounded Level 202, seed 1478, prepare B and give 0 four units. After clearing, give one unit to 8 or 10. Let it clear and ask each question on a separate copy.",
+    "scope": "OW-03 and OW-27 clock control. The laboratory supplies the grants. Fixed contact delays and fixed rates with handling determined by payment order alone fail on 0’s receipt clock. Waiting and travel remain unresolved.",
+    "frames": [
+      {
+        "label": "Two then one",
+        "substrate": "Give 0 two units, then one after the sixth entry.",
+        "observer": "Observer 0",
+        "clock": "Receipt ticks from first issue to reply",
+        "reading": "Each receipt adds one tick. Observer 0 hears from 3 before paying 5. Both late sites give the same readings.",
+        "values": [
+          {
+            "label": "Through 3",
+            "value": "1"
+          },
+          {
+            "label": "Through 5",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "One then two",
+        "substrate": "Use the late grant at 8. Give 0 one unit, then two after its first issue.",
+        "observer": "Observer 0",
+        "clock": "Receipt ticks from first issue to reply",
+        "reading": "Observer 3 pays 10 before replying. Observer 0 hears from 5, pays 7 and then hears from 3.",
+        "values": [
+          {
+            "label": "Through 3",
+            "value": "2"
+          },
+          {
+            "label": "Through 5",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Take the direct path",
+        "substrate": "Repeat one then two with the late grant at 10.",
+        "observer": "Observer 0",
+        "clock": "Receipt ticks from first issue to reply",
+        "reading": "Observer 3 replies directly. Both payments reach 0 in one intake. Ordinary priority records 3 first.",
+        "values": [
+          {
+            "label": "Through 3",
+            "value": "1"
+          },
+          {
+            "label": "Through 5",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Compare the changes",
+        "substrate": "Keep the late site fixed while switching questions. The payment order at 3 and 5 stays fixed.",
+        "observer": "Observer 0",
+        "clock": "Extra receipt ticks on the second question",
+        "reading": "A rule that keeps every round trip fixed predicts four zeros. One trip changes on each path.",
+        "values": [
+          {
+            "label": "Detour · 3",
+            "value": "1"
+          },
+          {
+            "label": "Detour · 5",
+            "value": "0"
+          },
+          {
+            "label": "Direct · 3",
+            "value": "0"
+          },
+          {
+            "label": "Direct · 5",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "label": "Check the extra mark",
+        "substrate": "Read the credit that 5 receives from 0 on the two questions.",
+        "observer": "Observer 5",
+        "clock": "Credit of 0 on its payment to 5",
+        "reading": "The mark changes the same way at both sites. Only the direct path gains a tick through 5.",
+        "values": [
+          {
+            "label": "Two then one",
+            "value": "43,858"
+          },
+          {
+            "label": "One then two",
+            "value": "43,857"
+          }
+        ]
+      },
+      {
+        "label": "Reverse priority",
+        "substrate": "Read 5 first when both replies share an intake. Repeat on C, where the two sites exchange roles.",
+        "observer": "Observer 0",
+        "clock": "Return from 3 minus return from 5 · one then two",
+        "reading": "Only the direct gap changes sign. Under reversed priority the gap alone misses the payment to 7 between the detour replies.",
+        "values": [
+          {
+            "label": "Detour · ordinary",
+            "value": "1"
+          },
+          {
+            "label": "Direct · ordinary",
+            "value": "-1"
+          },
+          {
+            "label": "Detour · reversed",
+            "value": "1"
+          },
+          {
+            "label": "Direct · reversed",
+            "value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "positive-transfer",
+    "title": "Does a short fit predict the next correlation at 8?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "preparation": "On bounded Level 202 at seed 1486, sponsor 19 funds two copies. Only the second lets 23 exchange payments with 40. Observer 8 counts each intake with one sponsor receipt as a mark.",
+    "scope": "The grouping was chosen after inspecting the cycles. The test rules out positive decay rates for this reading. A self-starting clock (OW-03) and the relation between frequency and wavelength for free matter (OW-30) remain open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/aa4ced3a9411aa54954679bd5f253847887aebb8/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/README.md",
+    "frames": [
+      {
+        "label": "Group two marks",
+        "substrate": "Keep the same opening doors on both copies. At each intake subtract right receipts from left.",
+        "observer": "Observer 8",
+        "clock": "Original copy · marks 65 and 66",
+        "reading": "Add two consecutive differences to get one reading. For the next sample advance six marks.",
+        "values": [
+          {
+            "label": "Mark 65",
+            "value": "1"
+          },
+          {
+            "label": "Mark 66",
+            "value": "-1"
+          },
+          {
+            "label": "Sum",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "label": "Fit four readings",
+        "substrate": "Multiply readings separated by zero to three sample steps. Average over one repeat of starting marks per copy and give each copy equal weight.",
+        "observer": "Observer 8",
+        "clock": "Marks 65 to 134",
+        "reading": "Two decaying signals with positive weights fit these four correlations exactly.",
+        "values": [
+          {
+            "label": "Lag 0",
+            "value": "0.5495"
+          },
+          {
+            "label": "Lag 1",
+            "value": "0.3515"
+          },
+          {
+            "label": "Lag 2",
+            "value": "0.2328"
+          },
+          {
+            "label": "Lag 3",
+            "value": "0.1588"
+          }
+        ]
+      },
+      {
+        "label": "Set a lower bound",
+        "substrate": "Keep the four correlations fixed. Allow any number of decay rates with positive weights.",
+        "observer": "Observer 8",
+        "clock": "Lag 4 · 24 marks apart",
+        "reading": "The next correlation must reach this minimum. Adding more rates cannot lower it.",
+        "values": [
+          {
+            "label": "Minimum",
+            "value": "0.1108"
+          }
+        ]
+      },
+      {
+        "label": "Open later receipts",
+        "substrate": "Move to a separate stretch of the same books. Keep the grouping and weights fixed.",
+        "observer": "Observer 8",
+        "clock": "Marks 609 to 684",
+        "reading": "All four earlier correlations repeat exactly. The fifth falls below the bound.",
+        "values": [
+          {
+            "label": "Minimum",
+            "value": "0.1108"
+          },
+          {
+            "label": "Measured",
+            "value": "0.0821"
+          },
+          {
+            "label": "Shortfall",
+            "value": "0.0287"
+          }
+        ]
+      },
+      {
+        "label": "Watch the return",
+        "substrate": "Sampling every six marks brings the two records back to their starting positions after 20 and 17 steps respectively.",
+        "observer": "Observer 8",
+        "clock": "Marks 609 to 888",
+        "reading": "Both later correlations rise above lag 3. The same rises occur on all tested pairs across Level 2 and bounded Level 202.",
+        "values": [
+          {
+            "label": "Lag 3",
+            "value": "0.1588"
+          },
+          {
+            "label": "Lag 17",
+            "value": "0.3745"
+          },
+          {
+            "label": "Lag 20",
+            "value": "0.3338"
+          },
+          {
+            "label": "Pairs checked",
+            "value": "16"
+          }
+        ]
+      }
+    ]
+  }
+]
