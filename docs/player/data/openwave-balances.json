@@ -1,0 +1,170 @@
+[
+  {
+    "id": "matched-balances",
+    "title": "Can equal balances give different frequencies?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/8eda4382d5f613b8e7769e65ea7131a289ff8f10/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/BALANCES.md",
+    "preparation": "At 40’s receipt 141, compare two collections of signed histories on the same funded eight-worker apparatus.",
+    "scope": "The obstruction applies to fixed additive prices for the measured terms. Stored mode energy and the physical clock remain open.",
+    "frames": [
+      {
+        "label": "Stop at receipt 141",
+        "substrate": "Collect the issue behind each receipt. Add every earlier entry at each sender until the history is complete.",
+        "observer": "40 and seven partners",
+        "clock": "Use 40’s own receipt and each sender’s earlier entries.",
+        "reading": "Keep each station’s balance, payments awaiting a matching receipt in this history and next door. Record a separate purchase at 40.",
+        "values": [
+          {
+            "label": "Workers",
+            "value": "8"
+          },
+          {
+            "label": "Receipt",
+            "value": "141"
+          }
+        ]
+      },
+      {
+        "label": "First group",
+        "substrate": "Use eight records with repeats chosen to make the totals agree.",
+        "observer": "40",
+        "clock": "Count the repeating return pattern at turns 281 through 300.",
+        "reading": "A period of two gives two cycles per four turns. A period of four gives one.",
+        "values": [
+          {
+            "label": "Bill",
+            "value": "5,556"
+          },
+          {
+            "label": "Period 2",
+            "value": "2"
+          },
+          {
+            "label": "Period 4",
+            "value": "6"
+          },
+          {
+            "label": "Cycles",
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "label": "Second group",
+        "substrate": "Use eight records with repeats chosen to make the totals agree.",
+        "observer": "40",
+        "clock": "Count the repeating return pattern at turns 281 through 300.",
+        "reading": "A period of two gives two cycles per four turns. A period of four gives one.",
+        "values": [
+          {
+            "label": "Bill",
+            "value": "5,556"
+          },
+          {
+            "label": "Period 2",
+            "value": "3"
+          },
+          {
+            "label": "Period 4",
+            "value": "5"
+          },
+          {
+            "label": "Cycles",
+            "value": "11"
+          }
+        ]
+      },
+      {
+        "label": "Match every total",
+        "substrate": "Compare the balance sums at each station, including the number of times each door comes next.",
+        "observer": "All eight workers",
+        "clock": "Use the same record boundaries.",
+        "reading": "Every fixed additive price for these readings has equal totals. A nonzero conversion from frequency would give unequal totals.",
+        "values": [
+          {
+            "label": "First cycles",
+            "value": "10"
+          },
+          {
+            "label": "Second cycles",
+            "value": "11"
+          },
+          {
+            "label": "Bills",
+            "value": "Equal"
+          }
+        ]
+      },
+      {
+        "label": "Period two",
+        "substrate": "Branch separately to purchase 1,500 issues at each of three receipts.",
+        "observer": "40",
+        "clock": "Read the cost at receipts 141, 142 and 143.",
+        "reading": "The endpoint prices agree across these two preparations. The intermediate price separates them.",
+        "values": [
+          {
+            "label": "First",
+            "value": "696"
+          },
+          {
+            "label": "Middle",
+            "value": "701"
+          },
+          {
+            "label": "Last",
+            "value": "706"
+          },
+          {
+            "label": "Period",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Period four",
+        "substrate": "Branch separately to purchase 1,500 issues at each of three receipts.",
+        "observer": "40",
+        "clock": "Read the cost at receipts 141, 142 and 143.",
+        "reading": "The endpoint prices agree across these two preparations. The intermediate price separates them.",
+        "values": [
+          {
+            "label": "First",
+            "value": "696"
+          },
+          {
+            "label": "Middle",
+            "value": "698"
+          },
+          {
+            "label": "Last",
+            "value": "706"
+          },
+          {
+            "label": "Period",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "label": "Sign control",
+        "substrate": "Compare further pairs with matching endpoint prices, collector total at the first purchase and work rate at 8.",
+        "observer": "40",
+        "clock": "Subtract the slow rhythm’s middle bill from the fast one.",
+        "reading": "The difference takes both signs. The intermediate bill alone cannot order the frequencies.",
+        "values": [
+          {
+            "label": "One pair",
+            "value": "+3"
+          },
+          {
+            "label": "Other pair",
+            "value": "−3"
+          }
+        ]
+      }
+    ]
+  }
+]

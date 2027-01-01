@@ -275,6 +275,7 @@ export const openwaveCases = [
   {id: 'two-optical-catches', file: 'followups', revision: 'ca5ace46e', rows: ['OW-02', 'OW-09'], question: 'What can the other optical catch pay?'},
   {id: 'reference-sign', file: 'followups', revision: 'c2a3dafe3', rows: ['OW-12', 'OW-14', 'OW-20'], question: 'Can two measured source pairs predict a third?'},
   {id: 'two-clock-bits', file: 'phases', group: '2b', revision: 'b25459a3f', rows: ['OW-26', 'OW-27'], question: 'How much must observer 186 remember from one clock report?'},
+  {id: 'matched-balances', file: 'balances', revision: '8eda4382d', rows: ['OW-02', 'OW-03'], question: 'Can equal balances give different frequencies?'},
   {id: 'quarter-phase', file: 'arms', revision: '37c88b621', rows: ['OW-02', 'OW-03'], question: 'Can equal pulse rates produce different work?'},
   {id: 'four-periods', file: 'arms', revision: '37c88b621', rows: ['OW-02', 'OW-03', 'OW-27'], question: 'What do four periods at 19 predict?'},
   {id: 'which-dispatch', file: 'arms', revision: '37c88b621', rows: ['OW-03', 'OW-27'], question: 'Which payment starts the journey?'},
