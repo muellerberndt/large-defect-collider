@@ -1,0 +1,116 @@
+[
+  {
+    "id": "shuffle-rounds",
+    "title": "Does shuffling the commands restore a reversible transfer?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/837b74f9a71a374d6458802cd61407b542a75677/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/SHUFFLE.md",
+    "preparation": "Bounded Level 202, seed 1486. Use the 80 openings and 36 commands. Compare the recorded order with two predictions from the same responses. Shuffle once or draw afresh with replacement each round.",
+    "scope": "Only the fixed order was recorded. Both random menus are exact calculations. The weights were chosen after inspecting the correlations. These tests establish no energy scale or proper time.",
+    "frames": [
+      {
+        "label": "Read both periods",
+        "substrate": "A command funds one worker, then all workers except one. Keep the six commands with zero net shift distinct.",
+        "observer": "19 and 40",
+        "clock": "Count three issues as a turn. Read the periods at full rounds, 128 turns apart on each local clock.",
+        "reading": "Score +19 for different periods and −21 for equal periods. The score has zero mean at every full round.",
+        "values": [
+          {
+            "label": "Openings",
+            "value": "80"
+          },
+          {
+            "label": "Readings each",
+            "value": "37"
+          },
+          {
+            "label": "Mean square",
+            "value": "399"
+          }
+        ]
+      },
+      {
+        "label": "Compare adjacent readings",
+        "substrate": "Each menu uses the same one-round frequencies.",
+        "observer": "19 and 40",
+        "clock": "Average products of successive scores and divide by 399.",
+        "reading": "The first correlation cannot distinguish the three menus.",
+        "values": [
+          {
+            "label": "Recorded",
+            "value": "391/3591"
+          },
+          {
+            "label": "Shuffled",
+            "value": "391/3591"
+          },
+          {
+            "label": "Fresh",
+            "value": "391/3591"
+          }
+        ]
+      },
+      {
+        "label": "Skip one reading",
+        "substrate": "A shuffle uses each command once. Fresh draws can repeat a command immediately.",
+        "observer": "19 and 40",
+        "clock": "Measure the same correlation two rounds apart.",
+        "reading": "The recorded order gives a negative value. Both random menus pass this first sign test.",
+        "values": [
+          {
+            "label": "Recorded",
+            "value": "-439/2793"
+          },
+          {
+            "label": "Shuffled",
+            "value": "353/25137"
+          },
+          {
+            "label": "Fresh",
+            "value": "649/32319"
+          }
+        ]
+      },
+      {
+        "label": "Reflect five readings",
+        "substrate": "Use the middle score minus eight times its neighbor plus eight times the outer score. Do this separately on the left and right.",
+        "observer": "19 and 40",
+        "clock": "Multiply the two results. Average over five-reading windows and divide by 399.",
+        "reading": "A stationary self-adjoint transfer requires a nonnegative answer. Even the shuffle fails, though a shuffled period sequence and its reverse are equally likely.",
+        "values": [
+          {
+            "label": "Recorded",
+            "value": "-1071/209"
+          },
+          {
+            "label": "Shuffled",
+            "value": "-1263/174097"
+          },
+          {
+            "label": "Fresh",
+            "value": "842599/2617839"
+          }
+        ]
+      },
+      {
+        "label": "Finish the list",
+        "substrate": "Each ordered choice has an opposite shift in the same list. The shifts cancel in any ordering.",
+        "observer": "19 and 40",
+        "clock": "Compare the first and last full-round periods.",
+        "reading": "Every opening returns to its starting pair. A positive stationary transfer giving exact recurrence would keep the reading fixed at every round.",
+        "values": [
+          {
+            "label": "Returned pairs",
+            "value": "80"
+          },
+          {
+            "label": "Changed en route",
+            "value": "80"
+          }
+        ]
+      }
+    ]
+  }
+]

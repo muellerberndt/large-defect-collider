@@ -1,0 +1,116 @@
+[
+  {
+    "id": "interrupted-issue",
+    "title": "Can a local bill predict a return at 23?",
+    "rows": [
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/837b74f9a71a374d6458802cd61407b542a75677/model/candidate_laws/level_indexed_repair/openRSI/switch/transit/intake/dial/radar/inquiry/arrival/INTERRUPTION.md",
+    "preparation": "Bounded Level 202, seed 1486. Fund 40 first. Read the work bill at 38 on a matched copy with the two grants hidden.",
+    "scope": "Retrospective comparison at the first cut. A second panel checks the shorter 2 to 0 comparison on all 168 records across six intake orders. The clocks leave service and travel times open.",
+    "frames": [
+      {
+        "label": "Buy six issues on a copy",
+        "substrate": "At 38 let the service after receipt 8 finish. Pay one unit only when the next issue would be refused.",
+        "observer": "38",
+        "clock": "Count signed entries at the cut and keep the six bills on the copy. The original continues undisturbed.",
+        "reading": "With 19 entries and a bill of two or less, predict that 23 first issues 1, 2, 0 consecutively starting at entry 48.",
+        "values": [
+          {
+            "label": "Signed entries",
+            "value": "19"
+          },
+          {
+            "label": "Six charges",
+            "value": "0 0 0 0 1 1"
+          },
+          {
+            "label": "Total",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Read the original",
+        "substrate": "The next receipt at 38 precedes the payment from 40 by a chain of recorded contacts.",
+        "observer": "40 and 23",
+        "clock": "0–2 are issues. At 40, 3 is a receipt from 23. At 23, 3 comes from 40, 4 from 38 and 5 from 10.",
+        "reading": "40 pays at entry 52. At 23 the payment arrives at 45 and the predicted run begins at 48. Issue 0 returns to 40 at entry 54.",
+        "values": [
+          {
+            "label": "40 · 52–56",
+            "value": "2 0 3 1 2"
+          },
+          {
+            "label": "23 · 45–51",
+            "value": "3 4 5 1 2 0 3"
+          },
+          {
+            "label": "23 · 48–50",
+            "value": "1 2 0"
+          }
+        ]
+      },
+      {
+        "label": "Compare the two payments",
+        "substrate": "The time from 40’s 2 to its receipt 3 includes both transfers and the intervening work at 23.",
+        "observer": "23 and 40",
+        "clock": "Suppose 23 takes at least as long as 40 to go directly from issue 2 to 0.",
+        "reading": "Then both transfers plus 23’s step from 1 to 2 fit strictly inside 40’s gap from 0 to 1. The work comparison is an assumption.",
+        "values": [
+          {
+            "label": "23 · 49–50",
+            "value": "2 0"
+          },
+          {
+            "label": "40 · 52–53",
+            "value": "2 0"
+          },
+          {
+            "label": "40 · 53–55",
+            "value": "0 3 1"
+          }
+        ]
+      },
+      {
+        "label": "Look back at another exchange",
+        "substrate": "40 records the same five entries. At 23 two more issues now follow the return issue 0 before 40’s next payment reaches it.",
+        "observer": "23 and 40",
+        "clock": "Try fixed directional delays, the same placement of 3 at 40, and common durations for each uninterrupted pair of issues.",
+        "reading": "Together the two exchanges force 40’s interrupted 0 to 1 to last longer than 23’s entire 0 to 1 to 2. A placement depending on four recent receipts can remove the extra cost across all 434 records.",
+        "values": [
+          {
+            "label": "40 · 40–44",
+            "value": "2 0 3 1 2"
+          },
+          {
+            "label": "23 · 34–37",
+            "value": "0 1 2 3"
+          }
+        ]
+      },
+      {
+        "label": "Raise the bill by one",
+        "substrate": "The signed prefix at 38 stays identical. The same purchase on a fresh copy now costs three.",
+        "observer": "38 and 23",
+        "clock": "Look at the same three entries of 23 on this second untouched history.",
+        "reading": "The run changes. The original forecast uses the purchase as well as the journal length. Neither record supplies a duration in seconds.",
+        "values": [
+          {
+            "label": "Signed entries",
+            "value": "19"
+          },
+          {
+            "label": "Total",
+            "value": "3"
+          },
+          {
+            "label": "23 · 48–50",
+            "value": "2 3 4"
+          }
+        ]
+      }
+    ]
+  }
+]

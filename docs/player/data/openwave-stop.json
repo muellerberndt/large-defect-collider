@@ -1,0 +1,133 @@
+[
+  {
+    "id": "stopped-sources",
+    "title": "Can two untimed bills predict the clocks and return times?",
+    "rows": [
+      "OW-02",
+      "OW-03",
+      "OW-27"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/71352cd010195046055d2ae9ef8de9b67d85a2e2/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/DISCHARGE.md",
+    "preparation": "Bounded Level 202, seed 1486. Use three openings with the same 59-turn funding schedule. Make a separate copy at 8’s 24th receipt from 19.",
+    "scope": "The test uses a supplied stop, two test units and the announced schedule. The bills distinguish rhythms but additive outlet prices fail as energy.",
+    "frames": [
+      {
+        "label": "Finish the outstanding jobs",
+        "substrate": "A adds two units each at 21 and 10. B adds one more at 8. Hold both sponsors on a copy of each release.",
+        "observer": "8",
+        "clock": "Stop after the 24th receipt from 19. Serve the six workers until they all refuse.",
+        "reading": "In order 8, 21, 38, 23, 10, 3 the counts agree. Even sorting by individual outlet gives the same bill.",
+        "values": [
+          {
+            "label": "A · issues",
+            "value": "3 1 1 1 2 1"
+          },
+          {
+            "label": "B · issues",
+            "value": "3 1 1 1 2 1"
+          },
+          {
+            "label": "Total in each",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "label": "Test the same two relays",
+        "substrate": "Give one unit to 8 and one to 23 on each stopped copy. Count until every worker refuses again.",
+        "observer": "8 and 23",
+        "clock": "Keep the new issues apart from the first bill. Discard the order within each stage.",
+        "reading": "Now the worker counts differ. The service rule applied to the two sets of outlet counts predicts both periods.",
+        "values": [
+          {
+            "label": "A · issues",
+            "value": "1 0 1 2 0 0"
+          },
+          {
+            "label": "B · issues",
+            "value": "1 1 1 2 0 0"
+          },
+          {
+            "label": "A · periods at 19, 40",
+            "value": "4, 2"
+          },
+          {
+            "label": "B · periods at 19, 40",
+            "value": "2, 2"
+          }
+        ]
+      },
+      {
+        "label": "Read the untouched clocks",
+        "substrate": "Return to both original releases without the extra payments.",
+        "observer": "19 and 40",
+        "clock": "Count one turn per three local issues. Write one for a return and zero for its absence over turns 33 to 40.",
+        "reading": "Only 19 changes period. The readings agree with the prediction.",
+        "values": [
+          {
+            "label": "A · at 19",
+            "value": "10011001"
+          },
+          {
+            "label": "B · at 19",
+            "value": "10101010"
+          },
+          {
+            "label": "A · at 40",
+            "value": "01010101"
+          },
+          {
+            "label": "B · at 40",
+            "value": "01010101"
+          }
+        ]
+      },
+      {
+        "label": "Predict a change with no period change",
+        "substrate": "In C put two extra units at 8 and one at 10. Read both bills at the same stop. Continue the untouched release.",
+        "observer": "19",
+        "clock": "Start with turn 36. Time two returned reports in turns at 19. Use the planned grants to forecast a later comparison.",
+        "reading": "The two bills distinguish the opening from a later return of the same period label.",
+        "values": [
+          {
+            "label": "Opening periods",
+            "value": "2, 4"
+          },
+          {
+            "label": "First trips",
+            "value": "10 and 12"
+          },
+          {
+            "label": "Later operation",
+            "value": "77"
+          },
+          {
+            "label": "Predicted trips",
+            "value": "6 and 6"
+          }
+        ]
+      },
+      {
+        "label": "Check the later reports",
+        "substrate": "Read both sponsor books after the response label has returned to its opening value.",
+        "observer": "19 and 40",
+        "clock": "Use local turns at each sponsor. The two trips are counted from the next two receipts at 19.",
+        "reading": "Both periods persist. The change in report times agrees with the prediction. Waiting and travel are still combined.",
+        "values": [
+          {
+            "label": "Center turn",
+            "value": "4572"
+          },
+          {
+            "label": "Periods at 19, 40",
+            "value": "2, 4"
+          },
+          {
+            "label": "Returned trips",
+            "value": "6 and 6"
+          }
+        ]
+      }
+    ]
+  }
+]
