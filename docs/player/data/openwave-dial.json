@@ -1,0 +1,506 @@
+[
+  {
+    "id": "middle-inquiry",
+    "title": "Can ten observers lose a path distinction?",
+    "rows": [
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f10089185f74f35a05c98a560b96f34e3a4cb012/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/half_step/blind/README.md",
+    "preparation": "On two bounded Level 202 placements run PZ then PN or ZP then ZN from (1,1). Each command normally takes 14 receipts at N. Compare ten books across paths.",
+    "scope": "24 runs with 4,368 payments. The controller knows the path. Changing the order and purchasing an inquiry are real interventions. Whether the same quantum evolution survives them is open.",
+    "frames": [
+      {
+        "label": "Take the ordinary reading",
+        "substrate": "Give N the usual six probes after each donor choice.",
+        "observer": "N, P, Z and seven peers",
+        "clock": "Through receipt 7",
+        "reading": "The two answers are (1,0) and (1,2). The final answer is the same.",
+        "values": [
+          {
+            "label": "Distinct books",
+            "value": "3"
+          },
+          {
+            "label": "Who can tell",
+            "value": "N, P, Z"
+          },
+          {
+            "label": "Final at N",
+            "value": "(2, 2)"
+          }
+        ]
+      },
+      {
+        "label": "Move the probes",
+        "substrate": "Leave one N grant between the last donor and the next command. Keep grant counts per worker and command.",
+        "observer": "N, P, Z and seven peers",
+        "clock": "14 then 28 receipts",
+        "reading": "Even pooling all ten complete books and the local grant positions reveals no difference.",
+        "values": [
+          {
+            "label": "Distinct books",
+            "value": "0"
+          },
+          {
+            "label": "Who can tell",
+            "value": "Nobody"
+          },
+          {
+            "label": "Final at N",
+            "value": "(2, 2)"
+          }
+        ]
+      },
+      {
+        "label": "Move just one unit",
+        "substrate": "Leave two N grants after the last donor instead of one.",
+        "observer": "N, P, Z and seven peers",
+        "clock": "Z’s 13th receipt",
+        "reading": "Z pays a buyer just before or just after this receipt. Z alone can tell.",
+        "values": [
+          {
+            "label": "Distinct books",
+            "value": "1"
+          },
+          {
+            "label": "Who can tell",
+            "value": "Z"
+          },
+          {
+            "label": "Final at N",
+            "value": "(2, 2)"
+          }
+        ]
+      },
+      {
+        "label": "Leave three grants",
+        "substrate": "Delay one more unit until after the last donor.",
+        "observer": "N, P, Z and seven peers",
+        "clock": "At the same endpoint",
+        "reading": "The two observers can compare the change in order.",
+        "values": [
+          {
+            "label": "Distinct books",
+            "value": "2"
+          },
+          {
+            "label": "Who can tell",
+            "value": "P, Z"
+          },
+          {
+            "label": "Final at N",
+            "value": "(2, 2)"
+          }
+        ]
+      },
+      {
+        "label": "Leave four grants",
+        "substrate": "Give N one more of the same units after that donor.",
+        "observer": "N, P, Z and seven peers",
+        "clock": "N’s 12th receipt",
+        "reading": "The identity of the sender now distinguishes the paths at N.",
+        "values": [
+          {
+            "label": "Distinct books",
+            "value": "3"
+          },
+          {
+            "label": "Who can tell",
+            "value": "N, P, Z"
+          },
+          {
+            "label": "Final at N",
+            "value": "(2, 2)"
+          }
+        ]
+      },
+      {
+        "label": "Ask in the middle",
+        "substrate": "Return to the hidden pair and insert six new grants at N after the first 28 grants.",
+        "observer": "N, P, Z and seven peers",
+        "clock": "Read at 17 and 34",
+        "reading": "N recovers (1,0) or (1,2). The extra inquiry costs three receipts. Both terminal inquiries still agree.",
+        "values": [
+          {
+            "label": "Distinct books",
+            "value": "3"
+          },
+          {
+            "label": "Who can tell",
+            "value": "N, P, Z"
+          },
+          {
+            "label": "Final at N",
+            "value": "(2, 2)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase-scan",
+    "title": "Can 8 read a phase and forecast two harmonics?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f10089185f74f35a05c98a560b96f34e3a4cb012/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/scan/README.md",
+    "preparation": "On the seven-worker 1486 release, 8 clicks when it receives from 3 and pays 3 first. Alternate grant and skip at 23. Score the even intake in each pair.",
+    "scope": "A driven phase measurement. The two rates are harmonics of the same reading. The shift predicts their decay under fair grants. Independent physical energy is open.",
+    "frames": [
+      {
+        "label": "Read one phase",
+        "substrate": "Find the one pair that clicks in each scan. Move back 19 dial positions for every pair before it.",
+        "observer": "Observer 8",
+        "clock": "80 intakes per scan",
+        "reading": "All scans return a single answer. Each scan restores the phase and leaves a record.",
+        "values": [
+          {
+            "label": "Pairs",
+            "value": "40"
+          },
+          {
+            "label": "Scans",
+            "value": "2,122"
+          },
+          {
+            "label": "First reading",
+            "value": "13"
+          }
+        ]
+      },
+      {
+        "label": "Advance and undo",
+        "substrate": "Leave 23 unfunded for 29 intakes. Scan twice. Then leave it unfunded for 11.",
+        "observer": "Observer 8",
+        "clock": "Count receipts from 19",
+        "reading": "Every starting position gives the same relative shifts. Each individual histogram remains uniform.",
+        "values": [
+          {
+            "label": "Start",
+            "value": "13"
+          },
+          {
+            "label": "Advance",
+            "value": "14"
+          },
+          {
+            "label": "Repeat",
+            "value": "14"
+          },
+          {
+            "label": "Reverse",
+            "value": "13"
+          }
+        ]
+      },
+      {
+        "label": "Send one unit",
+        "substrate": "With 87 warm-up marks, put one grant into the first opportunity after the initial scan.",
+        "observer": "23 to 10 to 3 to 8",
+        "clock": "8’s intake 169",
+        "reading": "The first changed entries trace three matching payments. The last receipt triggers a click.",
+        "values": [
+          {
+            "label": "23 entry",
+            "value": "117"
+          },
+          {
+            "label": "10 entry",
+            "value": "117"
+          },
+          {
+            "label": "3 entry",
+            "value": "193"
+          },
+          {
+            "label": "8 entry",
+            "value": "465"
+          }
+        ]
+      },
+      {
+        "label": "Check the response",
+        "substrate": "Compare a grant at the beginning or end of an 80-intake gap to a blank across 40 starts.",
+        "observer": "Observers 8 and 3",
+        "clock": "Earliest changed click",
+        "reading": "These delays include handling. Observer 3 can check the same clicks from its own book.",
+        "values": [
+          {
+            "label": "Early delay",
+            "value": "1–121"
+          },
+          {
+            "label": "Late delay",
+            "value": "1–42"
+          },
+          {
+            "label": "Matched payments",
+            "value": "150,114"
+          },
+          {
+            "label": "Clicks",
+            "value": "3,437"
+          }
+        ]
+      },
+      {
+        "label": "Forecast the decay",
+        "substrate": "Use a fresh fair chance of a grant on each of 80 intakes between scans. Measure cosines of phase changes over 1,280 gaps.",
+        "observer": "Observer 8",
+        "clock": "160 intakes per interval",
+        "reading": "The measured shift predicts two distinct correlations. Errors use variation across the 40 lists.",
+        "values": [
+          {
+            "label": "First forecast",
+            "value": "0.78115"
+          },
+          {
+            "label": "First measured",
+            "value": "0.77906"
+          },
+          {
+            "label": "Second forecast",
+            "value": "0.37119"
+          },
+          {
+            "label": "Second measured",
+            "value": "0.35826"
+          }
+        ]
+      },
+      {
+        "label": "Test the conversion",
+        "substrate": "Use the first logarithmic decay rate to predict the second phase advance.",
+        "observer": "Observer 8",
+        "clock": "Same measured shift",
+        "reading": "A single conversion misses the second harmonic. The exact argument also covers extra full turns.",
+        "values": [
+          {
+            "label": "Phase ratio",
+            "value": "2"
+          },
+          {
+            "label": "Log rate ratio",
+            "value": "4.01243"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "return-click",
+    "title": "Which replies pass the longer positivity test?",
+    "rows": [
+      "OW-03",
+      "OW-30"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f10089185f74f35a05c98a560b96f34e3a4cb012/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/README.md",
+    "preparation": "Observer 8 uses its own signed book. A click means a receipt from 3 and a first issue back to 3. Count one intake per payment from 19.",
+    "scope": "A positive binary transfer on the stationary half-chance preparation. The laboratory supplies grants. A discrete walk explains the results. No physical time unit is assumed.",
+    "frames": [
+      {
+        "label": "Withhold the lists",
+        "substrate": "Choose 128 fresh lists per grant chance at 23. Keep the lists from 8.",
+        "observer": "Observer 8",
+        "clock": "Intakes 66 to 4,400",
+        "reading": "Each predicted click and miss matched the signed book. The list gives a deterministic forecast.",
+        "values": [
+          {
+            "label": "Lists",
+            "value": "256"
+          },
+          {
+            "label": "Predicted bits",
+            "value": "1,109,760"
+          }
+        ]
+      },
+      {
+        "label": "Half chance",
+        "substrate": "Given a click, count later clicks at three gaps using the same starts.",
+        "observer": "Observer 8",
+        "clock": "Starts through intake 4,080",
+        "reading": "The return fraction at 80 exceeds the one at 160. The dip at 40 rules out using that interval for positive transfer.",
+        "values": [
+          {
+            "label": "Starts",
+            "value": "6,504"
+          },
+          {
+            "label": "40",
+            "value": "0"
+          },
+          {
+            "label": "80",
+            "value": "278"
+          },
+          {
+            "label": "160",
+            "value": "195"
+          }
+        ]
+      },
+      {
+        "label": "Quarter chance",
+        "substrate": "Reduce the chance per grant and repeat on fresh lists.",
+        "observer": "Observer 8",
+        "clock": "Same gaps",
+        "reading": "Now the order of the two longer counts reverses. Zero observed hits still allows rare returns.",
+        "values": [
+          {
+            "label": "Starts",
+            "value": "3,241"
+          },
+          {
+            "label": "40",
+            "value": "0"
+          },
+          {
+            "label": "80",
+            "value": "0"
+          },
+          {
+            "label": "160",
+            "value": "58"
+          }
+        ]
+      },
+      {
+        "label": "Test the spacing",
+        "substrate": "Compute exact centred correlations with a uniform starting phase for independent grants.",
+        "observer": "Observer 8",
+        "clock": "Test gaps 1 to 80",
+        "reading": "At half chance the 80-intake schedule gives a positive transfer for every binary word. At quarter chance every tested schedule fails.",
+        "values": [
+          {
+            "label": "Half excluded",
+            "value": "79"
+          },
+          {
+            "label": "Quarter excluded",
+            "value": "80"
+          }
+        ]
+      },
+      {
+        "label": "Check the other end",
+        "substrate": "In the earlier original opening, 3 checks whether its last intake came only from 10 and funded a payment to 8.",
+        "observer": "Observer 3",
+        "clock": "Each new receipt from 8",
+        "reading": "Both observers mark the same clicks. Another opening gives a disagreement on the sixth intake.",
+        "values": [
+          {
+            "label": "Shared payments",
+            "value": "560,870"
+          },
+          {
+            "label": "Agreed clicks",
+            "value": "11,426"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pulse-price",
+    "title": "Do equal work savings imply equal frequencies?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f10089185f74f35a05c98a560b96f34e3a4cb012/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/local/late/overlap/bids/README.md",
+    "preparation": "On bounded Level 202, 1479 B, give 0 one deposit of 48,000. Observers 3 and 5 each recognize a pulse from recent intake sizes. Match their original issues to receipts at 0.",
+    "scope": "The work test uses copies stopped at a local reading. The next three jobs can have different destinations. A saving alone cannot give both received rates with the same conversion. A physical energy remains open.",
+    "frames": [
+      {
+        "label": "Locate two pulses",
+        "substrate": "Mark each match to the two patterns chosen on these releases.",
+        "observer": "Observers 3 and 5",
+        "clock": "Own receipt counts",
+        "reading": "Each pulse ends with two receipts and two outgoing jobs. The second goes to 0.",
+        "values": [
+          {
+            "label": "Pulses at 3",
+            "value": "14"
+          },
+          {
+            "label": "Pulses at 5",
+            "value": "5"
+          },
+          {
+            "label": "3 period",
+            "value": "2,583"
+          },
+          {
+            "label": "5 period",
+            "value": "6,432"
+          }
+        ]
+      },
+      {
+        "label": "Compare at 0",
+        "substrate": "Take the first and last pulses from 5 and the second and thirteenth from 3.",
+        "observer": "Observer 0",
+        "clock": "Ordinary priority",
+        "reading": "Eleven full cycles from 3 fit strictly inside four from 5. Reversal changes the inner start to 3,749.",
+        "values": [
+          {
+            "label": "5 start",
+            "value": "3,740"
+          },
+          {
+            "label": "3 start",
+            "value": "3,748"
+          },
+          {
+            "label": "3 end",
+            "value": "28,568"
+          },
+          {
+            "label": "5 end",
+            "value": "29,348"
+          }
+        ]
+      },
+      {
+        "label": "Buy three jobs",
+        "substrate": "Stop a copy just after intake. Supply a unit only if a payment cannot proceed.",
+        "observer": "Observers 3 and 5",
+        "clock": "Each of the 19 pulses",
+        "reading": "Every pulse saves two grants relative to a blank. The original run continues without these purchases.",
+        "values": [
+          {
+            "label": "Pulses needing one",
+            "value": "19"
+          },
+          {
+            "label": "Blank cost",
+            "value": "3"
+          },
+          {
+            "label": "Saved per pulse",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Move the purchase",
+        "substrate": "Compare the next intake and a full intake at 3.",
+        "observer": "Observers 3 and 5",
+        "clock": "One intake later or intake 445 at 3",
+        "reading": "The meter can return other prices. Equal measured savings at the pulses cannot explain the unequal received rates by themselves.",
+        "values": [
+          {
+            "label": "One later",
+            "value": "2"
+          },
+          {
+            "label": "Full intake",
+            "value": "0"
+          }
+        ]
+      }
+    ]
+  }
+]
