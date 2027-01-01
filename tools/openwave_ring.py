@@ -55,8 +55,8 @@ def ring(candidate: Path, source: str) -> dict:
         id="work-ring",
         title="Can observer 0 predict a rhythm from work measurements?",
         rows=["OW-02", "OW-03"],
-        preparation="On a bounded Level 202 patch, observer 2 starts with 76 million extra units. No further grants enter the run. The laboratory supplies the contact map and buys work on separate copies.",
-        scope="OW-02 asks about rest energy and OW-03 about a stable clock signal. These work counts predict a repeating pattern. Its correlations fail the positivity test needed to infer an energy from their decay.",
+        preparation="On bounded Level 202, observer 2 starts with 76 million extra units. The contact map, door orders and one report of 15 last doors fix the sequence. The laboratory buys work on separate copies.",
+        scope="OW-02 and OW-03 concern rest energy and a stable clock signal. The same map fixes the turn counts. The peak ranks change with the clock. No excitation energy follows from this periodic signal.",
         source=source + PATH + "README.md",
         frames=[
             frame(

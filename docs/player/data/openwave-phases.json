@@ -7,7 +7,7 @@
     ],
     "preparation": "On a bounded Level 202 patch, P (0) reads the receipt count of H (3). C (8) and D (10) each have two leaves. The laboratory sets their supplies and first doors before release.",
     "scope": "OW-03 tests a clock signal. Two classical choices explain every date here. A quantum phase and a self-starting, stable frequency remain open.",
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/leaf_order/README.md",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/bbfb4552008d473c0ab5c41c53bb7c193d4f15e9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/leaf_order/README.md",
     "frames": [
       {
         "label": "Seven payments",
@@ -152,8 +152,8 @@
       "OW-03"
     ],
     "preparation": "On bounded Level 202, P pays A and B. H pays C and D. The laboratory funds P and H and sets a payment sequence. Each branch gives a plus for one reply in four groups and a minus for two.",
-    "scope": "These driven returns test relative phase. OW-03’s self-starting frequency remains open. Eight overlapping starts cover one cycle. A single qubit fits five selected comparisons and fails on P’s extra reading.",
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/phase_table/README.md",
+    "scope": "OW-03’s self-starting frequency remains open. The grants shift two repeating signals. A single qubit fits five comparisons and fails when P pairs two signs already in its book.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/bbfb4552008d473c0ab5c41c53bb7c193d4f15e9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/phase_table/README.md",
     "frames": [
       {
         "label": "Before the turn",
@@ -257,9 +257,9 @@
       "OW-02",
       "OW-03"
     ],
-    "preparation": "On bounded Level 202, P (0) sends its receipt count to H (3). Start two copies of preparation T. At their 96th exchange choose the turn or its control. Buy the same job on separate copies.",
+    "preparation": "On bounded Level 202, H (3) reads dates from P (0). H knows the branches, both reply patterns, the initial lead and both programs. Two copies of T split at exchange 96. Jobs run on separate copies.",
     "scope": "OW-02 and OW-03 compare a measured cost and a driven clock. This replay uses a rule developed after seeing the histories. The cost has no established conversion to rest energy.",
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/phase_table/BENCH.md",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/bbfb4552008d473c0ab5c41c53bb7c193d4f15e9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/two_returns/orbit/source/rails/cycle/arms/phase_table/BENCH.md",
     "frames": [
       {
         "label": "Read P’s dates",
@@ -404,9 +404,9 @@
       "OW-02",
       "OW-03"
     ],
-    "preparation": "On a bounded Level 202 patch, observer 2 starts with 76 million extra units. No further grants enter the run. The laboratory supplies the contact map and buys work on separate copies.",
-    "scope": "OW-02 asks about rest energy and OW-03 about a stable clock signal. These work counts predict a repeating pattern. Its correlations fail the positivity test needed to infer an energy from their decay.",
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/real_time/free/README.md",
+    "preparation": "On bounded Level 202, observer 2 starts with 76 million extra units. The contact map, door orders and one report of 15 last doors fix the sequence. The laboratory buys work on separate copies.",
+    "scope": "OW-02 and OW-03 concern rest energy and a stable clock signal. The same map fixes the turn counts. The peak ranks change with the clock. No excitation energy follows from this periodic signal.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/bbfb4552008d473c0ab5c41c53bb7c193d4f15e9/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/real_time/free/README.md",
     "frames": [
       {
         "label": "Read the ring",
@@ -515,7 +515,7 @@
     ],
     "preparation": "On a bounded Level 202 patch, payer 19 starts with 300 extra units. After settlement the probe and signal use separate copies. The four examples match on the earlier books at 8, 3, 0 and 7.",
     "scope": "OW-27 tests signal timing. This forecast uses known contacts and separated probe grants. Calibrating physical time and predicting bending remain open.",
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/f69ec0c3f6661504f91739425421c3302a1cd6cd/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/branch/response/signal/README.md",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/bbfb4552008d473c0ab5c41c53bb7c193d4f15e9/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/branch/response/signal/README.md",
     "frames": [
       {
         "label": "Local probe",
@@ -636,6 +636,271 @@
           {
             "label": "Control misses",
             "value": "20"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "four-marks",
+    "title": "Can a change of spacing make four readings independent?",
+    "rows": [
+      "OW-03"
+    ],
+    "preparation": "On Level 2 and bounded Level 202, observer 7 starts with 1,340,000 extra units. Observer 0 counts receipts from 7. The laboratory converts each mark into a positive L trial on separate detector copies. The readers multiply four U signs.",
+    "scope": "This OW-03 control tests how sampling a clock affects repeated readings. The starts overlap. The detector conversion is supplied and a particle frequency remains open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/ca2b5e54f4698a05ffd9fb44b39a8c6112e7fe16/model/candidate_laws/level_indexed_repair/experiments/particle_identification/joint/field_probe_x/reversible_command/continuation/lattice/same_clock/peer/choice/trine/quarter/four/stream/forecast/SPACING.md",
+    "frames": [
+      {
+        "label": "Four marks",
+        "substrate": "Start once at every receipt from 513 through 524,800. Keep all later receipts in order.",
+        "observer": "Observer 0 with readers A, B, C and D",
+        "clock": "Offsets 0, 1, 608 and 609",
+        "reading": "Each reading gives a positive product one quarter of the time. Each book gives the same counts.",
+        "values": [
+          {
+            "label": "Starts per book",
+            "value": "524,288"
+          },
+          {
+            "label": "First positive",
+            "value": "131,072"
+          }
+        ]
+      },
+      {
+        "label": "Check the gap",
+        "substrate": "Move the third reading two receipts earlier on a control copy.",
+        "observer": "Observer 0 with readers A, B, C and D",
+        "clock": "First and third marks",
+        "reading": "Count double positives. A gap of 606 fails the independent prediction. At 608 it holds.",
+        "values": [
+          {
+            "label": "Gap 606",
+            "value": "22,356"
+          },
+          {
+            "label": "Gap 608",
+            "value": "32,768"
+          },
+          {
+            "label": "Independent",
+            "value": "32,768"
+          }
+        ]
+      },
+      {
+        "label": "Three signs",
+        "substrate": "Keep the first three marks at the original spacing.",
+        "observer": "Observer 0 with readers A, B, C and D",
+        "clock": "Through offset 608",
+        "reading": "Every ordering has its independent count. On the starts with three positives, fresh trials would give a fourth positive one time in four.",
+        "values": [
+          {
+            "label": "Three positives",
+            "value": "8,192"
+          },
+          {
+            "label": "Expected fourth",
+            "value": "2,048"
+          }
+        ]
+      },
+      {
+        "label": "Read the fourth",
+        "substrate": "Advance one more receipt from 7.",
+        "observer": "Observer 0 with readers A, B, C and D",
+        "clock": "Offset 609",
+        "reading": "Every triple still passes. Whenever the first three products are positive the fourth is negative.",
+        "values": [
+          {
+            "label": "Four positives",
+            "value": "0"
+          },
+          {
+            "label": "Three then minus",
+            "value": "8,192"
+          }
+        ]
+      },
+      {
+        "label": "Count every start",
+        "substrate": "Keep only whether the number of positives is even. Zero counts as even.",
+        "observer": "Observer 0 with readers A, B, C and D",
+        "clock": "Four marks per start",
+        "reading": "Exactly half the starts give an even number. Independent readings with the same individual frequencies predict more.",
+        "values": [
+          {
+            "label": "Even",
+            "value": "262,144"
+          },
+          {
+            "label": "Independent",
+            "value": "278,528"
+          }
+        ]
+      },
+      {
+        "label": "Allow sign errors",
+        "substrate": "In a calculation, flip each product independently with probability one eighth.",
+        "observer": "Observer 0 with readers A, B, C and D",
+        "clock": "Expected counts over the same starts",
+        "reading": "The contrast survives. These are expectations under a supplied error rate.",
+        "values": [
+          {
+            "label": "Expected even",
+            "value": "262,144"
+          },
+          {
+            "label": "Independent",
+            "value": "267,328"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "two-clock-bits",
+    "title": "How much must observer 186 remember from one clock report?",
+    "rows": [
+      "OW-26",
+      "OW-27"
+    ],
+    "preparation": "On bounded Level 202, observer 186 compares five purchases after receipt 57 at observer 18. In each run it reads just its own credit and the latest report from 131. The laboratory fits dates with credits 7 and 8 at zero and one.",
+    "scope": "OW-26 and OW-27 need calibrated clocks. This test assumes repeatable delays on each directed contact. Equal delays give one fitted example. The physical durations remain open.",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/b25459a3fbd8c83ef73d375834c522f87ed77dae/model/candidate_laws/level_indexed_repair/experiments/retained_clock_186/README.md",
+    "frames": [
+      {
+        "label": "Common start",
+        "substrate": "Repeat the five purchases with the same registration.",
+        "observer": "Observer 186",
+        "clock": "Credits 3, 4 and 5",
+        "reading": "Every run begins this comparison with the same three reports. A reader starting with the same memory must assign the same dates here.",
+        "values": [
+          {
+            "label": "From 131",
+            "value": "25, 25, 33"
+          },
+          {
+            "label": "Purchases",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "Read once",
+        "substrate": "Take the report at credit 10. Compare the four runs that later share one report.",
+        "observer": "Observer 186",
+        "clock": "Credit 10",
+        "reading": "The report distinguishes all four. A fifth purchase, +0, gives 58.",
+        "values": [
+          {
+            "label": "A",
+            "value": "55"
+          },
+          {
+            "label": "+5",
+            "value": "57"
+          },
+          {
+            "label": "+14",
+            "value": "59"
+          },
+          {
+            "label": "B",
+            "value": "56"
+          }
+        ]
+      },
+      {
+        "label": "Save two bits",
+        "substrate": "Save two for a report of 56 or less. Add one for 55 or 59. Otherwise each contribution is zero.",
+        "observer": "Observer 186",
+        "clock": "Just after credit 10",
+        "reading": "The four runs keep distinct numbers. Purchase +0 keeps zero like +5.",
+        "values": [
+          {
+            "label": "A",
+            "value": "3"
+          },
+          {
+            "label": "+5",
+            "value": "0"
+          },
+          {
+            "label": "+14",
+            "value": "1"
+          },
+          {
+            "label": "B",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "label": "Lose the distinction",
+        "substrate": "Keep only the saved number and the newest report.",
+        "observer": "Observer 186",
+        "clock": "Credit 13",
+        "reading": "All four live marks coincide. The mark on +0 is 65, so its shared code causes no confusion.",
+        "values": [
+          {
+            "label": "A",
+            "value": "67"
+          },
+          {
+            "label": "+5",
+            "value": "67"
+          },
+          {
+            "label": "+14",
+            "value": "67"
+          },
+          {
+            "label": "B",
+            "value": "67"
+          }
+        ]
+      },
+      {
+        "label": "Compare dates",
+        "substrate": "Use the fitted equal delays. The interval constraints separate these four dates even when each contact has its own repeatable delay.",
+        "observer": "Observer 186",
+        "clock": "Credit 13 · fitted dates",
+        "reading": "Two saved bits suffice for these dates. One bit has only two values for four distinct answers.",
+        "values": [
+          {
+            "label": "A",
+            "value": "56"
+          },
+          {
+            "label": "+5",
+            "value": "44"
+          },
+          {
+            "label": "+14",
+            "value": "47"
+          },
+          {
+            "label": "B",
+            "value": "53"
+          }
+        ]
+      },
+      {
+        "label": "Exchange the codes",
+        "substrate": "Exchange only the codes saved on A and +14. Keep the live marks and fitted rule.",
+        "observer": "Observer 186",
+        "clock": "Credit 13 · control",
+        "reading": "The dates change places. The current report alone cannot correct the earlier swap.",
+        "values": [
+          {
+            "label": "A after swap",
+            "value": "47"
+          },
+          {
+            "label": "+14 after swap",
+            "value": "56"
           }
         ]
       }

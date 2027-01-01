@@ -13,7 +13,7 @@ from openwave_ring import ring
 from openwave_signal import signal
 
 OUT = Path(__file__).resolve().parents[1] / "docs/player/data/openwave-phases.json"
-REV = "f69ec0c3f6661504f91739425421c3302a1cd6cd"
+REV = "bbfb4552008d473c0ab5c41c53bb7c193d4f15e9"
 SOURCE = (
     "https://github.com/FloatingPragma/observer-patch-holography/blob/"
     f"{REV}/model/candidate_laws/level_indexed_repair/"
@@ -192,7 +192,7 @@ def phase_readings(candidate):
         title="Can the neighbours change one comparison while preserving another?",
         rows=["OW-03"],
         preparation="On bounded Level 202, P pays A and B. H pays C and D. The laboratory funds P and H and sets a payment sequence. Each branch gives a plus for one reply in four groups and a minus for two.",
-        scope="These driven returns test relative phase. OW-03’s self-starting frequency remains open. Eight overlapping starts cover one cycle. A single qubit fits five selected comparisons and fails on P’s extra reading.",
+        scope="OW-03’s self-starting frequency remains open. The grants shift two repeating signals. A single qubit fits five comparisons and fails when P pairs two signs already in its book.",
         source=SOURCE + path + "README.md",
         frames=[
             frame(
@@ -265,7 +265,7 @@ def phase_readings(candidate):
         id="phase-job",
         title="Can H predict a change in P’s clock and work bill?",
         rows=["OW-02", "OW-03"],
-        preparation="On bounded Level 202, P (0) sends its receipt count to H (3). Start two copies of preparation T. At their 96th exchange choose the turn or its control. Buy the same job on separate copies.",
+        preparation="On bounded Level 202, H (3) reads dates from P (0). H knows the branches, both reply patterns, the initial lead and both programs. Two copies of T split at exchange 96. Jobs run on separate copies.",
         scope="OW-02 and OW-03 compare a measured cost and a driven clock. This replay uses a rule developed after seeing the histories. The cost has no established conversion to rest energy.",
         source=SOURCE + path + "BENCH.md",
         frames=[
@@ -336,12 +336,180 @@ def phase_readings(candidate):
     return phase, job
 
 
+def four_marks(candidate):
+    path = SAME_CLOCK + "peer/choice/trine/quarter/four/stream/forecast/"
+    source = SOURCE.replace(REV, "ca2b5e54f4698a05ffd9fb44b39a8c6112e7fe16")
+    file = candidate / path / "spacing.py"
+    assert (
+        sha256(file.read_bytes()).hexdigest()
+        == "bf796944ac7420b17353aa1269b91a1273dbf9aca32e1585c74393dd13f3c5ce"
+    )
+    test = run_path(str(file))
+    counts, control = test["main"]()
+    n = counts.total()
+    even, fresh = test["parity"](counts)
+    observer = "Observer 0 with readers A, B, C and D"
+
+    def positives(*indices):
+        return sum(
+            number for word, number in counts.items() if all(word[i] for i in indices)
+        )
+
+    return dict(
+        id="four-marks",
+        title="Can a change of spacing make four readings independent?",
+        rows=["OW-03"],
+        preparation="On Level 2 and bounded Level 202, observer 7 starts with 1,340,000 extra units. Observer 0 counts receipts from 7. The laboratory converts each mark into a positive L trial on separate detector copies. The readers multiply four U signs.",
+        scope="This OW-03 control tests how sampling a clock affects repeated readings. The starts overlap. The detector conversion is supplied and a particle frequency remains open.",
+        source=source + path + "SPACING.md",
+        frames=[
+            frame(
+                "Four marks",
+                "Start once at every receipt from 513 through 524,800. Keep all later receipts in order.",
+                observer,
+                "Offsets 0, 1, 608 and 609",
+                "Each reading gives a positive product one quarter of the time. Each book gives the same counts.",
+                ("Starts per book", f"{n:,}"),
+                ("First positive", f"{positives(0):,}"),
+            ),
+            frame(
+                "Check the gap",
+                "Move the third reading two receipts earlier on a control copy.",
+                observer,
+                "First and third marks",
+                "Count double positives. A gap of 606 fails the independent prediction. At 608 it holds.",
+                ("Gap 606", f"{control:,}"),
+                ("Gap 608", f"{positives(0, 2):,}"),
+                ("Independent", f"{n // 16:,}"),
+            ),
+            frame(
+                "Three signs",
+                "Keep the first three marks at the original spacing.",
+                observer,
+                "Through offset 608",
+                "Every ordering has its independent count. On the starts with three positives, fresh trials would give a fourth positive one time in four.",
+                ("Three positives", f"{positives(0, 1, 2):,}"),
+                ("Expected fourth", f"{positives(0, 1, 2) // 4:,}"),
+            ),
+            frame(
+                "Read the fourth",
+                "Advance one more receipt from 7.",
+                observer,
+                "Offset 609",
+                "Every triple still passes. Whenever the first three products are positive the fourth is negative.",
+                ("Four positives", positives(0, 1, 2, 3)),
+                ("Three then minus", f"{counts[1, 1, 1, 0]:,}"),
+            ),
+            frame(
+                "Count every start",
+                "Keep only whether the number of positives is even. Zero counts as even.",
+                observer,
+                "Four marks per start",
+                "Exactly half the starts give an even number. Independent readings with the same individual frequencies predict more.",
+                ("Even", f"{even:,}"),
+                ("Independent", f"{fresh:,}"),
+            ),
+            frame(
+                "Allow sign errors",
+                "In a calculation, flip each product independently with probability one eighth.",
+                observer,
+                "Expected counts over the same starts",
+                "The contrast survives. These are expectations under a supplied error rate.",
+                ("Expected even", f"{even:,}"),
+                ("Independent", f"{n * (8**4 + 3**4) // (2 * 8**4):,}"),
+            ),
+        ],
+    )
+
+
+def two_bits(candidate):
+    path = "experiments/retained_clock_186/"
+    source = SOURCE.replace(REV, "b25459a3fbd8c83ef73d375834c522f87ed77dae")
+    file = candidate / path / "check.py"
+    assert (
+        sha256(file.read_bytes()).hexdigest()
+        == "3406c0205172a013d7385fe4c4f6a5a4903260879f2a85de217ae1a4c9f9d880"
+    )
+    table = run_path(str(file))["main"]()
+    keys = ("A", "5", "14", "B")
+    labels = ("A", "+5", "+14", "B")
+
+    def values(column):
+        return [
+            (label, table[k][column]) for label, k in zip(labels, keys, strict=True)
+        ]
+
+    observer = "Observer 186"
+    return dict(
+        id="two-clock-bits",
+        title="How much must observer 186 remember from one clock report?",
+        rows=["OW-26", "OW-27"],
+        preparation="On bounded Level 202, observer 186 compares five purchases after receipt 57 at observer 18. In each run it reads just its own credit and the latest report from 131. The laboratory fits dates with credits 7 and 8 at zero and one.",
+        scope="OW-26 and OW-27 need calibrated clocks. This test assumes repeatable delays on each directed contact. Equal delays give one fitted example. The physical durations remain open.",
+        source=source + path + "README.md",
+        frames=[
+            frame(
+                "Common start",
+                "Repeat the five purchases with the same registration.",
+                observer,
+                "Credits 3, 4 and 5",
+                "Every run begins this comparison with the same three reports. A reader starting with the same memory must assign the same dates here.",
+                ("From 131", "25, 25, 33"),
+                ("Purchases", len(table)),
+            ),
+            frame(
+                "Read once",
+                "Take the report at credit 10. Compare the four runs that later share one report.",
+                observer,
+                "Credit 10",
+                "The report distinguishes all four. A fifth purchase, +0, gives 58.",
+                *values(0),
+            ),
+            frame(
+                "Save two bits",
+                "Save two for a report of 56 or less. Add one for 55 or 59. Otherwise each contribution is zero.",
+                observer,
+                "Just after credit 10",
+                "The four runs keep distinct numbers. Purchase +0 keeps zero like +5.",
+                *values(1),
+            ),
+            frame(
+                "Lose the distinction",
+                "Keep only the saved number and the newest report.",
+                observer,
+                "Credit 13",
+                "All four live marks coincide. The mark on +0 is 65, so its shared code causes no confusion.",
+                *values(2),
+            ),
+            frame(
+                "Compare dates",
+                "Use the fitted equal delays. The interval constraints separate these four dates even when each contact has its own repeatable delay.",
+                observer,
+                "Credit 13 · fitted dates",
+                "Two saved bits suffice for these dates. One bit has only two values for four distinct answers.",
+                *values(3),
+            ),
+            frame(
+                "Exchange the codes",
+                "Exchange only the codes saved on A and +14. Keep the live marks and fitted rule.",
+                observer,
+                "Credit 13 · control",
+                "The dates change places. The current report alone cannot correct the earlier swap.",
+                ("A after swap", table["14"][3]),
+                ("+14 after swap", table["A"][3]),
+            ),
+        ],
+    )
+
+
 def export(candidate):
     return [
         leaf_order(candidate),
         *phase_readings(candidate),
         ring(candidate, SOURCE),
         signal(candidate, SOURCE),
+        four_marks(candidate),
+        two_bits(candidate),
     ]
 
 
