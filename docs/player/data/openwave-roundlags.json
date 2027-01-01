@@ -1,0 +1,95 @@
+[
+  {
+    "id": "round-lags",
+    "title": "Do full rounds have the predicted correlations?",
+    "rows": [
+      "OW-02",
+      "OW-03"
+    ],
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6fdbf95db3373dde786f2d87ead0adbeccd24cb3/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/lattice/complement/EVEN.md",
+    "preparation": "Use the Level 202 response table for 80 openings. The laboratory applies all 36 commands in order. Compare that sequence with the calculation for independent choices.",
+    "scope": "The three even lags were selected after inspection. The conclusion concerns exact sweep frequencies. The independent menu retains its positive transfer.",
+    "frames": [
+      {
+        "label": "After 1 round",
+        "substrate": "Compare the same period disagreement in two experiments. Use the recorded sweep or independently resample the two operations of each round.",
+        "observer": "19 and 40",
+        "clock": "Read the periods at each full round, then center the comparison and normalize its variance.",
+        "reading": "Both predictions agree over one round.",
+        "values": [
+          {
+            "label": "Fresh choices",
+            "value": "391/3591"
+          },
+          {
+            "label": "Sweep",
+            "value": "391/3591"
+          },
+          {
+            "label": "Starts",
+            "value": "36"
+          }
+        ]
+      },
+      {
+        "label": "After 2 rounds",
+        "substrate": "Compare the same period disagreement in two experiments. Use the recorded sweep or independently resample the two operations of each round.",
+        "observer": "19 and 40",
+        "clock": "Read the periods at each full round, then center the comparison and normalize its variance.",
+        "reading": "Only the independent choices give a positive correlation. The recorded value fails the squared norm test.",
+        "values": [
+          {
+            "label": "Fresh choices",
+            "value": "649/32319"
+          },
+          {
+            "label": "Sweep",
+            "value": "-439/2793"
+          },
+          {
+            "label": "Starts",
+            "value": "35"
+          }
+        ]
+      },
+      {
+        "label": "After 3 rounds",
+        "substrate": "Compare the same period disagreement in two experiments. Use the recorded sweep or independently resample the two operations of each round.",
+        "observer": "19 and 40",
+        "clock": "Read the periods at each full round, then center the comparison and normalize its variance.",
+        "reading": "The sign difference persists at three rounds.",
+        "values": [
+          {
+            "label": "Fresh choices",
+            "value": "827/166212"
+          },
+          {
+            "label": "Sweep",
+            "value": "-89/2261"
+          },
+          {
+            "label": "Starts",
+            "value": "34"
+          }
+        ]
+      },
+      {
+        "label": "Pool three even lags",
+        "substrate": "Keep all starts that give a separation of 2, 12 or 14 rounds.",
+        "observer": "19 and 40",
+        "clock": "Use either starting alignment. Each even lag would give a nonnegative value under a stationary self-adjoint transfer.",
+        "reading": "Every nonconstant function of the period pair has a negative pooled value on these records.",
+        "values": [
+          {
+            "label": "Openings",
+            "value": "80"
+          },
+          {
+            "label": "Pairs per opening",
+            "value": "83"
+          }
+        ]
+      }
+    ]
+  }
+]
