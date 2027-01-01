@@ -6,7 +6,7 @@
       "OW-27"
     ],
     "title": "Can 23 tell which issue reached it?",
-    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/6cece5c336734cfef88d84b8d48daf4c816127cd/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SPACING.md#what-23-can-tell-about-40s-working-issue",
+    "source": "https://github.com/FloatingPragma/observer-patch-holography/blob/2a09305ec1027c76302a6492222bd68b4aef34bb/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SPACING.md#what-23-can-tell-about-40s-working-issue",
     "preparation": "Register 40 and 23 on the bounded Level 202 ring. Rotate the starting doors of 19 and 40 independently.",
     "scope": "At 23 the first direct frame predicts the issue position in 72 opening trials. Its physical time remains open.",
     "frames": [
@@ -120,6 +120,27 @@
           {
             "label": "Runs",
             "value": "360"
+          }
+        ]
+      },
+      {
+        "label": "Read the priority",
+        "substrate": "Keep the first direct receipt. Compare both orders for handling incoming payments.",
+        "observer": "23",
+        "clock": "Remember who paid first and wait for two or more different payers in one intake.",
+        "reading": "The first receipt cannot tell the two orders apart. In the first shared intake 40 comes last under ordinary priority and first under reversed priority.",
+        "values": [
+          {
+            "label": "Releases",
+            "value": "3240"
+          },
+          {
+            "label": "Earliest intake",
+            "value": "2"
+          },
+          {
+            "label": "Latest intake",
+            "value": "8"
           }
         ]
       }

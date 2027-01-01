@@ -12,7 +12,7 @@ from openwave_flight import frame
 OUT = Path(__file__).resolve().parents[1] / "docs/player/data/openwave-doors.json"
 
 FOLDER = "experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/"
-SOURCE = "https://github.com/FloatingPragma/observer-patch-holography/blob/6cece5c336734cfef88d84b8d48daf4c816127cd/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SPACING.md#what-23-can-tell-about-40s-working-issue"
+SOURCE = "https://github.com/FloatingPragma/observer-patch-holography/blob/2a09305ec1027c76302a6492222bd68b4aef34bb/model/candidate_laws/level_indexed_repair/experiments/tidal_shape/reply_area/three/echo/ring/pitch/transfer/list/click/arms/twins/exchange/SPACING.md#what-23-can-tell-about-40s-working-issue"
 
 
 def export(candidate):
@@ -23,6 +23,7 @@ def export(candidate):
         d["audit"]()
         frameset = run_path(str(candidate / FOLDER / "frame.py"))
         frameset["audit"]()
+        frameset["priorities"]()
     direct = {
         h[-1]: (t["peerFirstGateway"], r["version"], echo)
         for pr, h, fill, t, before, r, echo in json.loads(
@@ -79,6 +80,18 @@ def export(candidate):
             ("Door pairs", 9),
             ("Groups", len(regs) // 9),
             ("Runs", len(regs)),
+        )
+    )
+    frames.append(
+        frame(
+            "Read the priority",
+            "Keep the first direct receipt. Compare both orders for handling incoming payments.",
+            "23",
+            "Remember who paid first and wait for two or more different payers in one intake.",
+            "The first receipt cannot tell the two orders apart. In the first shared intake 40 comes last under ordinary priority and first under reversed priority.",
+            ("Releases", 3240),
+            ("Earliest intake", 2),
+            ("Latest intake", 8),
         )
     )
     return [
